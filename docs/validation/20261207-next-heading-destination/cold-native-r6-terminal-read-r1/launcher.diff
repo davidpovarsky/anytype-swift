@@ -1,0 +1,97 @@
+--- accepted-original
++++ r6-successful-terminal
+@@ -1,24 +1,24 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_READ_GRANT_SHA256="0644421d8ad40b989a76d1b3bcb430469873943503a77e6f9fa3c316740ac7eb"
++ROOT_READ_GRANT_SHA256="UNBOUND_ROOT_READ_GRANT"
+ assert len(ROOT_READ_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_READ_GRANT_SHA256),"Source-only read transport requires exact Root authority"
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1")
+-SCRIPT=BASE/"read-cold-native-r2-failure-diagnostic-r1.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7'
+-RECEIPT=BASE/"cold-native-r2-failure-diagnostic-transport-r1.json"
+-OUT=BASE/"cold-native-r2-failure-diagnostic-stdout-r1.bin"
+-ERR=BASE/"cold-native-r2-failure-diagnostic-stderr-r1.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r6-terminal-read-r1")
++SCRIPT=BASE/"read-cold-native-r6-terminal-r1.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='a02e6d72ac6ec6db77a00ae2c95d58b8c9a3a861867fb81fc22eeb3290444baf'
++RECEIPT=BASE/"cold-native-r6-terminal-transport-r1.json"
++OUT=BASE/"cold-native-r6-terminal-stdout-r1.bin"
++ERR=BASE/"cold-native-r6-terminal-stderr-r1.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+ import stat,resource
+ assert sys.platform=="linux"
+ assert resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024<=48*1024**2,"GCP startup RSS exceeds the modeled 48MiB base; no SSH launch"
+-PRIOR_BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1")
+-PRIOR_BINDINGS=[["native-cold-r2-transport.json",2229,"78ee7faea7bb2005e1bc32a3bf1248d4078e3e958d101255234aead90c5cd637"],["native-cold-r2-stdout.bin",550,"da59935aabf43534587588e2156cdd336c968e4d33ad99712391ef3ea55034db"],["native-cold-r2-stderr.bin",773,"0e331aab692cb454355015ee50ece9e8d0c576e771aee2a11fd81d23f1ef145f"],["native-invocation-started-r2.json",519,"f59abd6ecb37e58f4b7a9712613ddcaa67e4604c6f3d013ae42bb5e24e04a319"],["actual-first-terminal-read-r2.json",6047,"e0d83661a4c26c7c67e993e5a642c9a952a84655b8b1d4e15f237f30796c7ef8"]]
++PRIOR_BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r6-current-roles-transport-final")
++PRIOR_BINDINGS=[['native-cold-r6-current-roles-transport.json', 13216, '15652c8dd0cc198b6c9e3f748c6964c236f62035a38e5b6cd03b46f728f1e885'], ['native-cold-r6-current-roles-stdout.bin', 16987, '03bd209c99b35e29e1903ff7aabb1d1c43a4b11e52deed1460fee1a6ee6725e3'], ['native-cold-r6-current-roles-stderr.bin', 0, 'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855'], ['native-invocation-started-r6-current-roles.json', 519, '55362e25173befb8aa28f49e9e201c3a22c4de04c7f45b6e6e63d25367aa81fa'], ['original-native-terminal-r6.json', 15971, '95445607373768b7456ba91c2ded2d78be414637f61dc4491ad72bd47ca51927'], ['complete-original-native-gcp-intake-r6.json', 12683, 'bff30e33ba82d6736942a3ab8df4a6a8ad7fee6b62de6d1eb56cca38b512a53c'], ['gcp-native-terminal-closure-r6.json', 862, '4765d51be99a6fb559c7797689867f43e05f1a546c35917026b6c0de7ea8bade']]
+ for priorName,priorSize,priorSHA in PRIOR_BINDINGS:
+  priorPath=PRIOR_BASE/priorName;priorStat=priorPath.lstat()
+  assert stat.S_ISREG(priorStat.st_mode) and not priorPath.is_symlink()
+  priorBytes=priorPath.read_bytes();assert len(priorBytes)==priorSize and hashlib.sha256(priorBytes).hexdigest()==priorSHA
+ priorReadClosureObservations=[]
+-for priorIdentity in [2343113,2343106,2343114]:
++for priorIdentity in [2765670,2765663,2765671]:
+  priorObservation={"identity":priorIdentity,"notSignalAuthority":True}
+  for priorLabel,priorFn in [("pidState",os.kill),("groupState",os.killpg)]:
+   try:priorFn(priorIdentity,0);priorObservation[priorLabel]="PRESENT"
+@@ -26,8 +26,8 @@
+   except PermissionError:priorObservation[priorLabel]="EPERM"
+  assert priorObservation["pidState"]==priorObservation["groupState"]=="ESRCH",priorObservation
+  priorReadClosureObservations.append(priorObservation)
+-r={"schema":"pinkha-heading-cold-native-failure-diagnostic-ssh/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"readScope":"Selected complete actual R2 failure metadata/logs and original source/owned-process checks; private-cache custody pending","nativeDispatched":False,"fileBackedStdin":True,"remoteReadDeadlineSeconds":90,"outerWaitSeconds":120,"state":"preparing"}
+-r["priorNativeFailure"]={"job":"job_3d05db7758c2","proofSHA256":"e0d83661a4c26c7c67e993e5a642c9a952a84655b8b1d4e15f237f30796c7ef8","freshGCPNumericObservations":priorReadClosureObservations,"actualRemoteControllerPID":60101,"noNativeReplay":True}
++r={"schema":"pinkha-heading-cold-native-terminal-read-ssh/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"readScope":"Selected complete actual R6 successful terminal metadata/logs and original source/owned-process checks; full private-cache/binary/archive custody pending","nativeDispatched":False,"fileBackedStdin":True,"remoteReadDeadlineSeconds":90,"outerWaitSeconds":120,"state":"preparing"}
++r["priorNativeTerminal"]={"job":"job_7b4a3b280d7e","proofSHA256":"bff30e33ba82d6736942a3ab8df4a6a8ad7fee6b62de6d1eb56cca38b512a53c","freshGCPNumericObservations":priorReadClosureObservations,"actualRemoteControllerPID":62678,"noNativeReplay":True}
+ p=None;retired=False
+ def save():
+  RECEIPT.write_text(json.dumps(r,indent=2,sort_keys=True)+"\n")
+@@ -75,24 +75,24 @@
+  r["stderr"]={"path":str(ERR),"bytes":ERR.stat().st_size,"sha256":hashlib.sha256(ERR.read_bytes()).hexdigest()}
+  assert OUT.stat().st_size<=66*1024**2 and ERR.stat().st_size<=1024**2
+  value=json.loads(OUT.read_bytes())
+- assert value["schema"]=="pinkha-heading-cold-native-failure-diagnostic-transport/1"
++ assert value["schema"]=="pinkha-heading-cold-native-terminal-read-transport/1"
+  compressed=base64.b64decode(value["gzipBase64"],validate=True)
+  assert len(compressed)==value["gzipBytes"]<=49*1024**2 and hashlib.sha256(compressed).hexdigest()==value["gzipSHA256"]
+  import gzip,stat
+  raw=gzip.decompress(compressed)
+  assert len(raw)==value["rawBytes"]<=48*1024**2 and hashlib.sha256(raw).hexdigest()==value["rawSHA256"]
+  document=json.loads(raw)
+- assert document["schema"]=="pinkha-heading-cold-native-failure-diagnostic/1"
++ assert document["schema"]=="pinkha-heading-cold-native-terminal-read/1"
+  assert document["allCurrentNumericObservationsAbsent"] and len(document["locks"])==3 and all(x["free"] for x in document["locks"])
+  assert document["nativeDispatched"] is True and document["grammarDispatched"] is True and document["managedLeaseFinished"]
+  assert document["sourceInputsRehashed"]==301 and document["originalContractsRehashed"]==13 and document["originalDependencyFilesRehashed"]==417
+  assert document["originalColdCopyRowsRehashed"]==298 and len(document["pointerBindings"])==16
+- assert document["selectedFileCount"]==21 and document["selectedNodeCount"]==22 and document["selectedLogicalBytes"]<=32*1024**2
+- assert document["fullPhaseInventoryComplete"] is False and document["fullPrivateCacheCustodyComplete"] is False and document["nativeAcceptance"] is False
+- archive=BASE/"complete-selected-diagnostic-r1.json.gz"
++ assert document["selectedFileCount"]==25 and document["selectedNodeCount"]==26 and document["selectedLogicalBytes"]<=32*1024**2
++ assert document["fullPhaseInventoryComplete"] is False and document["fullPrivateCacheCustodyComplete"] is False and document["nativeAcceptance"] is True and document["actualTestCounts"]=={"observedStarted":10,"observedPassed":10,"observedFailed":0,"completionQualified":True} and document["nativeWaitedCode"]==0
++ archive=BASE/"complete-selected-terminal-r6.json.gz"
+  with archive.open("xb") as f:f.write(compressed)
+  copyRoot=BASE/"actual-selected-originals";copyRoot.mkdir(exist_ok=False)
+- nodes=document["phaseNodes"];assert len(nodes)==document["selectedNodeCount"]==22
++ nodes=document["phaseNodes"];assert len(nodes)==document["selectedNodeCount"]==26
+  for node in nodes:
+   rel=pathlib.PurePosixPath(node["relative"]);assert not rel.is_absolute() and ".." not in rel.parts
+   target=copyRoot/rel
+@@ -106,7 +106,7 @@
+   if node["type"]=="directory":os.chmod(target,node["mode"])
+  dispatchRaw=base64.b64decode(document["dispatchRawBase64"],validate=True)
+  assert len(dispatchRaw)==document["dispatchBinding"]["bytes"] and hashlib.sha256(dispatchRaw).hexdigest()==document["dispatchBinding"]["sha256"]
+- with (BASE/"controller-cold-r2-dispatch.json").open("xb") as f:f.write(dispatchRaw)
++ with (BASE/"controller-cold-r6-current-roles-dispatch.json").open("xb") as f:f.write(dispatchRaw)
+  managedRaw=base64.b64decode(document["managedLeaseRawBase64"],validate=True)
+  assert len(managedRaw)==document["managedLeaseBinding"]["bytes"] and hashlib.sha256(managedRaw).hexdigest()==document["managedLeaseBinding"]["sha256"]
+  with (BASE/"original-managed-lease.json").open("xb") as f:f.write(managedRaw)
+@@ -115,7 +115,7 @@
+  metadata["compressedSelectedOriginals"]={"path":str(archive),"bytes":len(compressed),"sha256":hashlib.sha256(compressed).hexdigest()}
+  metadata["notFullArchiveCustody"]=True
+  assert len(json.dumps(metadata,sort_keys=True).encode())<=4*1024**2
+- proof=BASE/"actual-cold-native-r2-failure-diagnostic-r1.json"
++ proof=BASE/"actual-cold-native-r6-terminal-r1.json"
+  with proof.open("x") as f:json.dump(metadata,f,sort_keys=True,indent=2);f.write("\n")
+  r["remoteSummary"]={"proofPath":str(proof),"proofBytes":proof.stat().st_size,"proofSHA256":hashlib.sha256(proof.read_bytes()).hexdigest(),
+   "completeSelectedGzipSHA256":value["gzipSHA256"],"selectedNodeCount":document["selectedNodeCount"],"selectedFileCount":document["selectedFileCount"],
