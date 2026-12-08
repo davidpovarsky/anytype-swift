@@ -189,6 +189,9 @@ def prepare_runtime(root,evidence,owner):
       record['finished_at']=stamp();write_new(directory/'preflight.json',record)
     return record
 def verify_end(args,proof):
+    if isinstance(proof,dict) and proof.get('schema')=='otzaria.original-editor.fresh-postbuild-execution/1':
+        from application_fresh_postbuild_input import verify_end as verify_fresh_end
+        return verify_fresh_end(args,proof)
     verify_files(proof['original_inputs'], relocated_derived=Path(proof['work_root'])/'producer-derived-preserved')
     require(controller_observation(args.control_root)==proof['controller'],
             'Actual post-build controller changed during execution')
@@ -202,6 +205,9 @@ def qualified_postbuild_proof(qualification):
     """Retain both genuine execution owners when Release carries the Debug proof."""
     proof=qualification.get('postbuild_execution')
     if proof is None:return None
+    if isinstance(proof,dict) and proof.get('schema')=='otzaria.original-editor.fresh-postbuild-execution/1':
+        from application_fresh_postbuild_input import qualified_postbuild_proof as fresh_proof
+        return fresh_proof(qualification)
     require(isinstance(proof,dict) and proof.get('schema')==SCHEMA
             and qualification.get('status')=='ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'
             and qualification.get('phase')=='COMPLETE'

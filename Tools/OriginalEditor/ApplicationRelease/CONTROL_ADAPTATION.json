@@ -154,6 +154,104 @@
       "original_sha256": "8dc9ffa797323ae69ee00bc22953442df582641e7fd2237712e944962264b1de",
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
+    "Tools/OriginalEditor/ApplicationRelease/application_fresh_postbuild_input.py": {
+      "current_sha256": "ecf0d8bdd11668e97e1600262ee3fb2aea019a7f6d1ee91709c71bd5a3edf18f",
+      "edits": [
+        {
+          "after": "Resume only the genuine fresh05 compiled Clang-source boundary.",
+          "before": "Resume only the unqualified native02 post-build boundary.",
+          "count": 1
+        },
+        {
+          "after": "COMPILE_CONTROL='ab611fb9341e7c4f68db22b13f9b43c1b985fa27'\nCOMPILED_OWNER='local-aa4e2f40-6080-4afa-87f9-dbb4e3d74951'",
+          "before": "COMPILE_CONTROL='9e26543d5fc567e84508e2897d367bffc1e4ff05'",
+          "count": 1
+        },
+        {
+          "after": "ANCHOR=Path(__file__).with_name('fresh05-postbuild-inputs.json')",
+          "before": "ANCHOR=Path(__file__).with_name('native02-postbuild-inputs.json')",
+          "count": 1
+        },
+        {
+          "after": "SCHEMA='otzaria.original-editor.fresh-postbuild-execution/1'",
+          "before": "SCHEMA='otzaria.original-editor.application-postbuild-execution/1'",
+          "count": 1
+        },
+        {
+          "after": "and execution.get('error_type')=='FileNotFoundError'\n            and execution.get('error')==(\"[Errno 2] No such file or directory: \"\n                \"'/Users/m1/builds/otz-integration-sdk-82e3b3e5/original-editor-producer/build/application50b-clang-source'\")\n            and execution['execution_identity'].get('run_id')==COMPILED_OWNER",
+          "before": "and execution.get('error')=='Actual command failed: actual-target-public-symbol-graph'",
+          "count": 1
+        },
+        {
+          "after": "'Consumed original fresh05 evidence changed: '",
+          "before": "'Consumed original native02 evidence changed: '",
+          "count": 1
+        },
+        {
+          "after": "and s.st_size==row['bytes'] and s.st_mtime_ns==row['mtime_ns']\n                and s.st_dev==row['device'] and s.st_ino==row['inode']",
+          "before": "and s.st_size==row['bytes'] and s.st_mtime_ns==row['mtime_ns']",
+          "count": 1
+        },
+        {
+          "after": "require(anchor.get('schema')=='otzaria.original-editor.fresh05-postbuild-inputs/1'\n            and anchor.get('compiled_control_sha')==COMPILE_CONTROL\n            and anchor.get('compiled_execution_identity',{}).get('run_id')==COMPILED_OWNER\n            and anchor.get('qualification_transferred') is False\n            and anchor.get('compiler_inputs_recreated') is False\n            and len(anchor.get('compiler_graph_inputs',{}))==12\n            and anchor['source_sha']==SOURCE and anchor['original_evidence']==str(origin)",
+          "before": "require(anchor['source_sha']==SOURCE and anchor['original_evidence']==str(origin)",
+          "count": 1
+        },
+        {
+          "after": "require(source_observation(root)==before\n            and anchor['compiled_execution_identity']==before['execution_identity'],\n            'Current exact source/lock/SDK or compiled identity differs from original compile')",
+          "before": "require(source_observation(root)==before,'Current exact source/lock/SDK differs from original compile')",
+          "count": 1
+        },
+        {
+          "after": "    require(original_distribution.is_dir() and not original_distribution.is_symlink()\n            and original_distribution.resolve(strict=True)==original_distribution\n            and inventory(original_distribution)==expected['files']==anchor['partial_export_files'],\n            'Original fresh05 unqualified export changed before continuation')",
+          "before": "    from application_postbuild_predecessor import verify_predecessor\n    previous=verify_predecessor(root,work)\n    retained_original=work/'distribution-native02-partial-preserved'\n    require(retained_original.is_dir() and not retained_original.is_symlink()\n            and retained_original.resolve(strict=True)==retained_original\n            and inventory(retained_original)==expected['files'],\n            'Original native02 pre-signing export changed before continuation')",
+          "count": 1
+        },
+        {
+          "after": "       'new_framework_builds':0,'original_failed_execution_preserved':True}",
+          "before": "       'new_framework_builds':0,'original_failed_execution_preserved':True,\n       'predecessor':previous}",
+          "count": 1
+        },
+        {
+          "after": "retained=work/'distribution-fresh05-partial-preserved'",
+          "before": "retained=work/'distribution-postbuild02-partial-preserved'",
+          "count": 1
+        },
+        {
+          "after": "    require(inventory(retained)==expected['files']==anchor['partial_export_files']\n            and not original_distribution.exists(),\n            'Original failed fresh05 export preservation changed bytes')",
+          "before": "    require(inventory(retained)==previous['partial_export_files'] and not original_distribution.exists(),\n            'Original failed signing export preservation changed bytes')",
+          "count": 1
+        },
+        {
+          "after": "       'manifest_sha256':sha256(origin/'framework-distribution.json'),\n       'preserved_failure_execution_id':COMPILED_OWNER,",
+          "before": "       'manifest_sha256':previous['partial_export_manifest_sha256'],\n       'preserved_failure_execution_id':previous['execution_id'],",
+          "count": 1
+        },
+        {
+          "after": "    verify_preserved_failure(proof)  # actual continuation completion",
+          "before": "    from application_postbuild_predecessor import verify_predecessor\n    require(verify_predecessor(Path(proof['root']),Path(proof['work_root']),preserved_export=True)\n            ==proof['predecessor'],'Original failed post-build predecessor changed')",
+          "count": 1
+        },
+        {
+          "after": "    verify_preserved_failure(proof)  # qualified Debug handoff",
+          "before": "    from application_postbuild_predecessor import verify_predecessor\n    require(verify_predecessor(Path(proof['root']),Path(proof['work_root']),preserved_export=True)\n            ==proof['predecessor'],'Qualified continuation lost its failed predecessor')",
+          "count": 1
+        },
+        {
+          "after": "            and proof.get('compiled_owner')==qualification.get('execution_identity')\n            and proof.get('compiled_owner',{}).get('run_id')==COMPILED_OWNER\n            and qualification.get('control_sha')==COMPILE_CONTROL",
+          "before": "            and proof.get('compiled_owner')==qualification.get('execution_identity')",
+          "count": 1
+        },
+        {
+          "after": "    return proof\n\ndef verify_preserved_failure(proof):\n    anchor=proof['original_inputs']\n    origin=Path(anchor['original_evidence'])\n    retained=Path(proof['work_root'])/'distribution-fresh05-partial-preserved'\n    require(retained.is_dir() and not retained.is_symlink() and retained.resolve()==retained\n            and inventory(retained)==anchor['partial_export_files'],\n            'Original fresh05 failed export is no longer preserved')\n    old,before,after,build=[read(origin/n) for n in\n        ('execution.json','source-before.json','source-after.json','framework-build.command.json')]\n    validate_failed_build(old,before,after,build)\n    require(proof['compiled_owner']==anchor['compiled_execution_identity']==before['execution_identity']\n            and proof['compiled_control']==old['execution_control'],\n            'Preserved fresh05 failed compiler owner changed')\n    record=read(Path(proof['evidence_root'])/'original-partial-export-preserved.json')\n    require(record=={'original':str(Path(proof['work_root'])/'distribution'),\n            'preserved_at':str(retained),\n            'manifest_sha256':sha256(origin/'framework-distribution.json'),\n            'preserved_failure_execution_id':COMPILED_OWNER,\n            'bytes_deleted':0,'qualification_transferred':False},\n            'Actual fresh05 export preservation receipt changed')\n",
+          "before": "    return proof\n",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py",
+      "original_sha256": "d5edb3e0b108be447d1c422dfa1cc5fb3f134f16784503366f0e5cdb4ce55878",
+      "original_source": "ab611fb9341e7c4f68db22b13f9b43c1b985fa27"
+    },
     "Tools/OriginalEditor/ApplicationRelease/application_hanlin_clang.py": {
       "current_sha256": "5d870aa135827c869c5a3f1ce402ed75e037e8dea1cbe3ba757c7b4ed9f268ff",
       "edits": [
@@ -302,7 +400,7 @@
       "original_source": "f34d0ffecf613c1219ac5bab00ae2bde2ca03507"
     },
     "Tools/OriginalEditor/ApplicationRelease/application_postbuild_input.py": {
-      "current_sha256": "d5edb3e0b108be447d1c422dfa1cc5fb3f134f16784503366f0e5cdb4ce55878",
+      "current_sha256": "6c59e081f45e6676d1e689e1781ab340d5f7162a4553a8d793c88e7ec9d0ee30",
       "edits": [
         {
           "after": "    from application_postbuild_predecessor import verify_predecessor\n    previous=verify_predecessor(root,work)\n    retained_original=work/'distribution-native02-partial-preserved'\n    require(retained_original.is_dir() and not retained_original.is_symlink()\n            and retained_original.resolve(strict=True)==retained_original\n            and inventory(retained_original)==expected['files'],\n            'Original native02 pre-signing export changed before continuation')",
@@ -342,6 +440,16 @@
         {
           "after": "retained=work/'distribution-postbuild02-partial-preserved'",
           "before": "retained=work/'distribution-postbuild01-partial-preserved'",
+          "count": 1
+        },
+        {
+          "after": "def verify_end(args,proof):\n    if isinstance(proof,dict) and proof.get('schema')=='otzaria.original-editor.fresh-postbuild-execution/1':\n        from application_fresh_postbuild_input import verify_end as verify_fresh_end\n        return verify_fresh_end(args,proof)",
+          "before": "def verify_end(args,proof):",
+          "count": 1
+        },
+        {
+          "after": "    if proof is None:return None\n    if isinstance(proof,dict) and proof.get('schema')=='otzaria.original-editor.fresh-postbuild-execution/1':\n        from application_fresh_postbuild_input import qualified_postbuild_proof as fresh_proof\n        return fresh_proof(qualification)\n",
+          "before": "    if proof is None:return None\n",
           "count": 1
         }
       ],
@@ -563,6 +671,29 @@
       "original_path": "Tools/OriginalEditor/HostedRelease/release_symbols.py",
       "original_sha256": "980a969633a98d93d51c572dc55b99d5dd2155fd144b9b1c4a8ada2ff049d4b2",
       "original_source": "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
+    },
+    "Tools/OriginalEditor/ApplicationRelease/run_application_debug_fresh_postbuild.py": {
+      "current_sha256": "097257739b75f7ddf12148b247c2fc6561c9e58ddc7d8c6295dbc5ec7641b986",
+      "edits": [
+        {
+          "after": "from application_fresh_postbuild_input import",
+          "before": "from application_postbuild_input import",
+          "count": 2
+        },
+        {
+          "after": "immutable fresh05 binary closure",
+          "before": "immutable native02 binary closure",
+          "count": 1
+        },
+        {
+          "after": "EXACT_ORIGINAL_FRESH05_EXPORT_BYTES",
+          "before": "EXACT_ORIGINAL_NATIVE02_EXPORT_BYTES",
+          "count": 1
+        }
+      ],
+      "original_path": "Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py",
+      "original_sha256": "f714dcc6ae52f90f2fb964822479b90887b29a4d946b2d0bbc87bf49fca31fb0",
+      "original_source": "ab611fb9341e7c4f68db22b13f9b43c1b985fa27"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_application_debug_postbuild.py": {
       "current_sha256": "f714dcc6ae52f90f2fb964822479b90887b29a4d946b2d0bbc87bf49fca31fb0",
