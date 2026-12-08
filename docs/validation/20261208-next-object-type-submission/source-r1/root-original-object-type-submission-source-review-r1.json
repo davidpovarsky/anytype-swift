@@ -1,0 +1,93 @@
+{
+  "schema": "pinkha-root-original-object-type-submission-source-review/1",
+  "reviewerAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "sourceOwnerAgent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "task": "1221279849119184",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baseline": "b4c5326a2ddc3470c767f900d5968af8bfc0a77f",
+  "candidate": "d5a46e800536d754920dfb4edc13988d4eb7be2d",
+  "docs": "a6414ff0510af3e200647b16ee56339a6ebc45e0",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_APP_AND_MOUNTED_FORM_ACCEPTANCE",
+  "actionableSourceFindings": [],
+  "sourceBoundary": "Four original view/model files, one genuine AnytypeTests fixture; original TypesService/RPC/DI/SDK and edit producer unchanged.",
+  "findings": [
+    {
+      "area": "Original create flow",
+      "result": "Create form opts out of the original immediate dismissal while the original edit/preview default remains true. The original StandardButton uses its existing inProgress and disabled behavior. Parent stores a real DismissAction and invokes it only after successful current creation."
+    },
+    {
+      "area": "Request and draft lifetime",
+      "result": "The original full ObjectTypeInfo is retained on submission; duplicate pending and already-successful submissions are rejected before creating another Task. Failure resets pending state, keeps the draft, shows original ToastBarData and permits explicit retry. Service CancellationError does not produce a false success or automatic retry."
+    },
+    {
+      "area": "Cancellation and owner replacement",
+      "result": "The Task captures owner weakly, binds original TypesService/space/draft before await, and checks exact request UUID/cancellation before service entry and before publication. onDisappear retires the ID and cancels the stored task; deinit cancels without retaining the form. Success publishes didCreate before calling dismissal, analytics and completion, preventing completion reentry from submitting a duplicate."
+    },
+    {
+      "area": "Original source contracts",
+      "result": "TypesServiceProtocol is Sendable and its concrete createType still performs the original objectCreateObjectType command with exact full name/plural/icon/color/space payload. No backend rollback, network cancellation guarantee, retry idempotency or alternative producer is claimed. Late physical RPC success may still occur after UI cancellation, while stale UI publication is suppressed."
+    },
+    {
+      "area": "Existing edit and form behavior",
+      "result": "The default ObjectTypeInfoView/VM initializer preserves original synchronous dismiss-then-complete edit behavior. Existing EditorSetCoordinatorView is byte-exact. Original name/plural derivation, icon selection/removal, preview disabled state, analytics entry, text fields and palette are unchanged."
+    },
+    {
+      "area": "Meaningful same fixture",
+      "result": "All fifteen methods invoke original APIs and existing TypesServiceProtocol. They cover exact Hebrew/decomposed Unicode and full payload, pending/success/reentrant duplicates, failure with draft preservation, explicit edited retry, service cancellation, release before Task entry, late success/failure after release, replacement and independent forms, and original synchronous edit/name/icon semantics. Fixture does not claim sheet mounting or real network validation."
+    },
+    {
+      "area": "Completion and cleanup witnesses",
+      "result": "TaskLocal retains a separate immutable lifetime token only in the original unstructured task; the fixture retains a distinct NSLock-protected completion flag. A rejected submission can finish synchronously without starting a task. Finite ContinuousClock waits observe completion; cleanup retires original owner references, resumes controlled pending continuations, waits every actual attempt and restores original Factory registrations/cache with push/pop. Actual Swift runtime qualification is still required."
+    }
+  ],
+  "remainingAcceptance": [
+    "Swift compilation and all fifteen original Anytype.app component methods: NOT_RUN.",
+    "The component fixture does not mount SwiftUI sheets or assert real DismissAction, snackbar presentation, keyboard state, or onDisappear lifecycle on a device. Original mounted form acceptance remains required.",
+    "Real TypesService RPC, offline behavior, backend creation after cancellation, iPad/iPhone and full App are not qualified by this source review.",
+    "No original source-owner transfer, shared integration or TestFlight acceptance follows from this review."
+  ],
+  "mutations": {
+    "productSource": false,
+    "sourceBranch": false,
+    "Mac": false,
+    "Native": false,
+    "ownReviewEvidenceOnly": true
+  },
+  "ownershipFreshness": {
+    "asanaTask": "1221279849119184",
+    "asanaModified": "2026-12-08T13:44:17.279Z",
+    "sourceOwnerHeartbeatSHA256": "73e2a30e134eb1ab191f85ba8b2607341971f8b3ae2f46a921f0d0feb71ca186",
+    "rawOwnerRecordPublished": false
+  },
+  "atUTC": "2026-12-08T14:00:06.068213+00:00",
+  "mechanicalProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-object-type-submission-source-peer-r1/root-complete-original-object-type-mechanical-review-r1.json",
+    "bytes": 18786,
+    "sha256": "579fcbf66ab9d636b720e71a9a3252c5fe22aab250944a8a4cbdbf4f0208538e",
+    "gitBlob": "a898fa506dfe189f4388f19a774f4596186f5af3"
+  },
+  "fullGitBodies": 10,
+  "fullGitBytes": 64799,
+  "wholeProductOperations": 18,
+  "protectedFiles": 19,
+  "protectedBytes": 272060,
+  "originalUnchangedFunctions": 5,
+  "fixtureMethods": [
+    "testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+    "testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+    "testSuccessfulFormCannotSubmitAnotherType",
+    "testSuccessfulCompletionReentryCannotCreateADuplicateType",
+    "testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+    "testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+    "testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+    "testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+    "testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+    "testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+    "testOldLifetimeCannotPublishIntoAReplacementForm",
+    "testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+    "testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+    "testOriginalNameValidationAndUserPluralArePreserved",
+    "testOriginalIconSelectionAndRemovalPreserveTheInfoPayload"
+  ]
+}
