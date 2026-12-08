@@ -1,0 +1,107 @@
+{
+  "schema": "pinkha.original-home-search-app-owner-handoff/2",
+  "task": "1221277464199043",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "sourceOwner": {
+    "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed"
+  },
+  "originalTarget": "AnytypeTests / existing Anytype.app host",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-next-homepage-search-lifetime-r2-20261208",
+  "sharedSource": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baseline": "d0020da32c633da8e5fcde886f3fb176d8aa3096",
+  "candidate": "126edde08a5e7e61c6d0d206e9f9c59b8933acce",
+  "originalProduct": {
+    "path": "Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerViewModel.swift",
+    "bytes": 3721,
+    "sha256": "6c091fd91d39461c63b41497189f47f2cc54fbf79e566e5d5c7c8e06ecff1719",
+    "gitBlob": "206bdadd5a2dbedcd1353d1c6fc8526a243bcd7c"
+  },
+  "identicalFixture": {
+    "path": "AnytypeTests/HomepageSettingsPickerSearchLifetimeTests.swift",
+    "bytes": 18129,
+    "sha256": "df12bc0e0c916e6933d472be6b15698262cb96f0c857022be648e1e45a5a6859",
+    "gitBlob": "9b41dc97a4d571dda489258010b0a09e90c89b8f",
+    "methods": [
+      "testCurrentSuccessPreservesOriginalRequestAndArchiveFiltering",
+      "testCurrentFailurePreservesOriginalEmptyCompletedState",
+      "testOlderSuccessCannotReplaceNewerResultsWithoutTaskCancellation",
+      "testOlderFailureCannotClearNewerResultsWithoutTaskCancellation",
+      "testChangedInputRejectsSuccessBeforeReplacementSearchStarts",
+      "testChangedInputRejectsFailureBeforeReplacementSearchStarts",
+      "testSameQueryNewAttemptRetiresEarlierCompletion",
+      "testReturningToEarlierQueryRetainsOnlyTheLatestAttempt",
+      "testCancelledSuccessCannotPublishCompletion",
+      "testCancelledGenericErrorCannotPublishEmptyCompletion",
+      "testCancellationDuringOriginalDebounceDoesNotCallService",
+      "testInputChangeDuringDebounceDoesNotSendNewQueryFromOldAttempt",
+      "testCancelledBeforeActorEntryCannotRetireCurrentSameQueryRequest"
+    ]
+  },
+  "sourceReview": {
+    "path": "docs/validation/20261208-next-homepage-search-lifetime/source-r2-entry-cancellation/root-original-home-search-source-review-r2.json",
+    "bytes": 15161,
+    "sha256": "2f6c9fdc476083fdf84af1c79ae3efa7e05b421b42cc5e2040c873cba8e3c678",
+    "verdict": "SOURCE_CLEAR_FOR_ORIGINAL_APP_OWNER_HANDOFF_ONLY"
+  },
+  "completeSourceProof": {
+    "path": "docs/validation/20261208-next-homepage-search-lifetime/source-r2-entry-cancellation/complete-original-source-and-fixture-inverse-r2.json",
+    "bytes": 21946,
+    "sha256": "95ec2641801449cc3358e923b4c9de0ea67f36c8811f0d9d39680b17fd449781",
+    "wholeOperations": 6,
+    "oldMethodsAndHelpersUnchanged": true,
+    "protectedOriginalInputs": 19
+  },
+  "completePublicReadback": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r2-entry-cancellation/full-public-source-readback-r1.json",
+    "bytes": 11347,
+    "sha256": "98ea65de6482d77b1bf6b35a28f3653b8478888595dc8530f610625c0e45a031",
+    "gitBlob": "7a7beb2dedd3b22221fae070cb2f9b6c17d8921b"
+  },
+  "behavior": "Capture the original search query and a per-request UUID; fence service admission, successful publication and error publication against current input/request and task cancellation. Reject already-cancelled tasks before claiming ownership, preserving an uncancelled same-query request. Preserve the original 300ms debounce, RPC cancellation, SearchService/SearchMiddleService, layout/space/archive filters, Home selection/persistence and dismissal.",
+  "realFixtureBoundary": "All 13 methods use the actual original HomepageSettingsPickerViewModel and SearchService. Only the existing SearchMiddleServiceProtocol completion order is controlled. Actual pinned Factory push/pop for the two existing search registrations; finite owned task/continuation cleanup before restoration. This is original component-fixture coverage source, not a real-network or mounted-App result.",
+  "requestedOriginalOwnerAction": "Schedule these thirteen original AnytypeTests methods in an existing authorized original Anytype.app test window. Run the identical full fixture at the exact baseline and candidate. Preserve source/project/dependency/signing provenance, every method outcome, complete logs, original XCResult, owned process closure and resource accounting. Do not start a competing App build from this handoff alone; return the existing window/route or the exact remaining blocker.",
+  "originalOwners": [
+    {
+      "recipient": "agent:agent-cd94bd3acbaf4889a458f07da79997df",
+      "scope": "original App build owner; current availability not inferred"
+    },
+    {
+      "recipient": "agent:agent-1e6cf9e5800d440fa61c3f297217391d",
+      "scope": "original App/export/CSQLite consumer; preserve held producer scope"
+    },
+    {
+      "recipient": "agent:PRO-03",
+      "scope": "original Unified Documents App target owner; historical alias retained, availability not inferred"
+    },
+    {
+      "recipient": "agent:agent-f87e755c608d446f94959595e2df6989",
+      "scope": "original Writer owner; no Writer edits or takeover"
+    }
+  ],
+  "acceptance": {
+    "source": "SOURCE_CLEAR",
+    "SwiftCompile": "NOT_RUN",
+    "App13": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "realNetwork": "NOT_RUN",
+    "devices": "NOT_RUN",
+    "sharedIntegration": "NOT_DONE",
+    "TestFlight": "NOT_DONE"
+  },
+  "resourceRole": {
+    "diskMiB": 160,
+    "memoryMiB": 256,
+    "purpose": "existing source only",
+    "newNativeGrant": false
+  },
+  "classification": "Original repository code and own fixture/source evidence only. All foreign ownership and canonical lease bodies remain private.",
+  "preservedHistory": {
+    "R1Baseline": "fa86800b8ce6330c51feb2d4babc95128f8c73e6",
+    "R1Candidate": "8c378b14301fb4511338bb2d9382fd5e20393888",
+    "R1Docs": "f4a5eb63dc56179c5173fba51de8979a4d734908",
+    "finding": "Source review detected a cancelled-before-entry request ownership race; R1 was never compiled or executed and is not recorded as an actual runtime failure. R2 retains all twelve previous fixture methods and adds one exact regression."
+  },
+  "otherSeparateDeliveries": "Leading15, corrected active-scene Table5 and Audio8 retain their separate exact baseline/candidate pairs and source reviews. This handoff neither combines their execution nor replaces their fixtures."
+}
