@@ -1,0 +1,47 @@
+{
+  "byteOffsets": {
+    "recordEndExclusive": 130715,
+    "recordStart": 130327,
+    "warningEndExclusive": 130566,
+    "warningStart": 130336
+  },
+  "completeFailingRecordSHA256": "1a48e5204b1a843161be634cd7fe20f2ccaa6ac37662ca8c08b22fb03d6a354a",
+  "completeFailingRecordUTF8": "Test Casewarning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n '-[PinkhaKitTests.PinkhaResearchSourceStudyTests testPreviousNextRefreshAndRequestTokensRetireAuthorityBeforeAwaitedWork]' passed (0.001 seconds).\n",
+  "completeParserBlock": "assert len(expectedNames)==len(set(expectedNames))==27\nreceipt[\"unchangedAcceptanceMethodsNotSelected\"]=[]\nstartedNames=[\".\".join(row) for row in re.findall(r\"Test Case '-\\[(?:\\w+\\.)?(PinkhaResearchSourceStudy(?:Navigation)?Tests) (test\\w+)\\]' started\",logText)]\npassedNames=[\".\".join(row) for row in re.findall(r\"Test Case '-\\[(?:\\w+\\.)?(PinkhaResearchSourceStudy(?:Navigation)?Tests) (test\\w+)\\]' passed\",logText)]\nreceipt[\"expectedMethods\"]=expectedNames\nreceipt[\"startedMethods\"]=startedNames\nreceipt[\"passedMethods\"]=passedNames\nreceipt[\"methodWitness\"]=dict(collections.Counter(passedNames))\nreceipt[\"nativeAcceptance\"]=(receipt[\"exitCode\"]==0 and collections.Counter(startedNames)==collections.Counter(expectedNames)\n and collections.Counter(passedNames)==collections.Counter(expectedNames) and \"Executed 27 tests, with 0 failures\" in logText)\n",
+  "fullAppDeviceQualification": false,
+  "fullOriginalLog": {
+    "bytes": 131460,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/terminal-read-r1/actual-selected-originals/swift-test.log",
+    "sha256": "c045c62cae9f42aa0b3672f34b478d5c57a85c89c0fe77b77793cfcff0620c46"
+  },
+  "logChanged": false,
+  "missingOriginalMethod": "PinkhaResearchSourceStudyTests.testPreviousNextRefreshAndRequestTokensRetireAuthorityBeforeAwaitedWork",
+  "nativeJob": "job_5df574053f01",
+  "nativeReceipt": {
+    "bytes": 2151707,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/terminal-read-r1/actual-selected-originals/receipt.json",
+    "sha256": "ad1423cb854ffc0b0d499c5f28b148c1515b9c0264a51e1e01676d15bb264455"
+  },
+  "nativeReplay": false,
+  "observedSuiteSummary": "Executed 27 tests, with 0 failures",
+  "originalNativeAcceptance": false,
+  "originalNativeExitCode": 0,
+  "originalOuterExitCode": 1,
+  "originalRunner": {
+    "bytes": 131538,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-bound-r1/run-source-study27-mac1-cold-r1.py",
+    "sha256": "f11539dd33591cfe68b059d1af48f18fa4b35d0862a4ce500e1c35b4d27da369"
+  },
+  "parserChanged": false,
+  "parserSourceEndLine": 1534,
+  "parserSourceStartLine": 1525,
+  "readerJob": "job_6d26bd70035b",
+  "reconciliationPerformed": false,
+  "schema": "pinkha-study27-original-parser-interleaving-diagnostic/1",
+  "strictOriginalCounts": {
+    "completionQualified": false,
+    "observedFailed": 0,
+    "observedPassed": 26,
+    "observedStarted": 27
+  }
+}
