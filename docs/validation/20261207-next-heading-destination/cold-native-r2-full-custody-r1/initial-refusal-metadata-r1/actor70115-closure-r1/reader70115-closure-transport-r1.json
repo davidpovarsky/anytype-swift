@@ -1,0 +1,130 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-08T01:35:59.452360+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 120,
+  "pgid": 2431184,
+  "pid": 2431184,
+  "priorNativeFailure": {
+    "actualRemoteControllerPID": 60101,
+    "freshGCPNumericObservations": [
+      {
+        "groupState": "ESRCH",
+        "identity": 2343113,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2343106,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2343114,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2392331,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2392324,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2392334,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2403966,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2403959,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2403967,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      }
+    ],
+    "job": "job_3d05db7758c2",
+    "noNativeReplay": true,
+    "proofSHA256": "e0d83661a4c26c7c67e993e5a642c9a952a84655b8b1d4e15f237f30796c7ef8"
+  },
+  "readScope": "Only exact emitted metadata reader70115 current numeric absence and three recorded locks; no payload/archive read",
+  "registeredBeforeUnmask": true,
+  "remotePhaseClosure": "EXACT_METADATA_READER70115_ABSENT_AND_THREE_RECORDED_LOCKS_FREE",
+  "remoteReadDeadlineSeconds": 90,
+  "remoteSourceSHA256": "5ed2026d6bc70eb0f43b66caeab1677ce5d72ec2d429f541b66566ed742b522a",
+  "remoteSummary": {
+    "allCurrentNumericObservationsAbsent": true,
+    "allThreeLocksFree": true,
+    "originalCustodyCurrentNumericClosureClaimed": false,
+    "originalCustodyPID": null,
+    "priorReaderPGID": 70115,
+    "priorReaderPID": 70115,
+    "proofBytes": 1848,
+    "proofPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/actor70115-closure-r1/actual-reader70115-closure-r1.json",
+    "proofSHA256": "c828e24d89bf790c1e784bff6f93263118dd2f4fc0901ef9515e8b7a8482f070",
+    "resourceRelease": false,
+    "thisReaderFreshAbsenceClaimed": false,
+    "thisReaderPGID": 22202,
+    "thisReaderPID": 22202
+  },
+  "schema": "pinkha-heading-metadata-reader70115-closure-ssh/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-08T01:35:57.828798+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/actor70115-closure-r1/reader70115-closure-stderr-r1.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1594,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/actor70115-closure-r1/reader70115-closure-stdout-r1.bin",
+    "sha256": "052027da1c973355f22f7abd13a7b35e833f86c5b0aa38386eb06b061786ba58"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 2431184,
+    "pid": 2431184,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}

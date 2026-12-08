@@ -1,0 +1,140 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-08T00:53:04.297623+00:00",
+  "exitCode": 0,
+  "fileBackedStdin": true,
+  "nativeDispatched": false,
+  "outerWaitSeconds": 120,
+  "pgid": 2403967,
+  "pid": 2403967,
+  "priorNativeFailure": {
+    "actualRemoteControllerPID": 60101,
+    "freshGCPNumericObservations": [
+      {
+        "groupState": "ESRCH",
+        "identity": 2343113,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2343106,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2343114,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2392331,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2392324,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      },
+      {
+        "groupState": "ESRCH",
+        "identity": 2392334,
+        "notSignalAuthority": true,
+        "pidState": "ESRCH"
+      }
+    ],
+    "job": "job_3d05db7758c2",
+    "noNativeReplay": true,
+    "proofSHA256": "e0d83661a4c26c7c67e993e5a642c9a952a84655b8b1d4e15f237f30796c7ef8"
+  },
+  "readScope": "Selected complete actual R2 failure metadata/logs and original source/owned-process checks; private-cache custody pending",
+  "registeredBeforeUnmask": true,
+  "remotePhaseClosure": "ACTUAL_ORIGINAL_REGISTERED_CHILDREN_AND_CONTROLLER_ABSENT_THREE_LOCKS_FREE_CUSTODY_PENDING",
+  "remoteReadDeadlineSeconds": 90,
+  "remoteSourceSHA256": "90ab6928f2120778cdf5101d0c237bd8713e4e7d05587206160b7d09bd6f8196",
+  "remoteSummary": {
+    "actualTestCounts": {
+      "completionQualified": false,
+      "observedFailed": 0,
+      "observedPassed": 0,
+      "observedStarted": 0
+    },
+    "allCurrentNumericObservationsAbsent": true,
+    "allThreeLocksFree": true,
+    "completeSelectedGzipSHA256": "6beb98b39e4c6d270371ed6cc4003b72fe20712622f7e32ede19662db2ca90d2",
+    "custodyOutputAndLeaseAbsent": true,
+    "fullPrivateCacheCustodyComplete": false,
+    "historicalControlDifferences": [
+      "mac1-heading-destination-cold-r1",
+      "mac1-heading-destination-cold-r1/prior-heading-hierarchy10-receipt.json",
+      "mac1-heading-destination-cold-r1/prior-heading-hierarchy10-root-proof.json",
+      "mac1-heading-destination-cold-r1/prior-heading-hierarchy10-sealer-receipt.json",
+      "mac1-heading-destination-cold-r1/prior-source-stage-receipt.json",
+      "mac1-heading-destination-cold-r1/prior-source-study10-receipt.json",
+      "mac1-heading-destination-cold-r1/prior-source-study10-root-proof.json",
+      "mac1-heading-destination-cold-r1/prior-source-study10-sealer-receipt.json",
+      "mac1-heading-destination-cold-r1/prior-topic10-root-proof.json"
+    ],
+    "historicalControlNodes": 112,
+    "nativeWaitedCode": -15,
+    "originalContractsRehashed": 13,
+    "originalCustodyCurrentNumericClosureClaimed": false,
+    "originalDependencyFilesRehashed": 417,
+    "originalNativeDispatched": true,
+    "proofBytes": 236682,
+    "proofPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/actual-heading-custody-initial-refusal-r1.json",
+    "proofSHA256": "b33a42938b96a406bee8b43640b4b2001cb84d6b50cc5f92d19a50be01dd24cf",
+    "readerPGID": 70115,
+    "readerPID": 70115,
+    "selectedFileCount": 21,
+    "selectedLogicalBytes": 3873862,
+    "selectedNodeCount": 22,
+    "sourceInputsRehashed": 301,
+    "whichCeilingsExceeded": {
+      "allocated": false,
+      "logical": true
+    }
+  },
+  "schema": "pinkha-heading-custody-initial-refusal-ssh/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-08T00:53:00.246075+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 0,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/heading-custody-initial-refusal-stderr-r1.bin",
+    "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "stdout": {
+    "bytes": 1358241,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/heading-custody-initial-refusal-stdout-r1.bin",
+    "sha256": "62300ba8d06fa49cdbbc14d46230a931dbad037d8fd834b2b8e0a298508edcb8"
+  },
+  "transportClosure": {
+    "exitCode": 0,
+    "groupState": "ESRCH",
+    "pgid": 2403967,
+    "pid": 2403967,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}
