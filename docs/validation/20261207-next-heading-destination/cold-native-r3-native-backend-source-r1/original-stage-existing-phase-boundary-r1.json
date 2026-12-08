@@ -1,0 +1,63 @@
+{
+  "schema": "pinkha-heading-original-stage-existing-phase-boundary/1",
+  "at": "2026-12-08T03:32:05.791277+00:00",
+  "sourceOnly": true,
+  "parent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/cold-controller-stage-r2.py",
+    "bytes": 819877,
+    "sha256": "db66893c7310854db0481ffd26e38a9f098bdcdbba8ba977930da6079f193fde"
+  },
+  "originalPreservationBlock": "  for boundary in ['before','after']:\n   priorControlNodes={};priorControlLogical=0;priorControlStack=[nativeRoot]\n   while priorControlStack:\n    target=priorControlStack.pop();relative=str(target.relative_to(nativeRoot))\n    if relative!='.' and pathlib.PurePosixPath(relative).parts[0] in newTopNames:continue\n    assert len(priorControlNodes)<4096 and time.monotonic()<SOURCE_DEADLINE,'Bounded preserved control inventory'\n    st=target.lstat()\n    item={'device':st.st_dev,'inode':st.st_ino,'mode':stat.S_IMODE(st.st_mode),'uid':st.st_uid,'gid':st.st_gid}\n    if relative!='.':item['mtimeNs']=st.st_mtime_ns\n    if stat.S_ISLNK(st.st_mode):\n     item.update(type='symlink',linkTarget=os.readlink(target))\n    elif stat.S_ISDIR(st.st_mode):\n     item['type']='directory'\n     with os.scandir(target) as entries:children=[pathlib.Path(entry.path) for entry in entries]\n     priorControlStack.extend(sorted(children,reverse=True))\n    elif stat.S_ISREG(st.st_mode):\n     assert st.st_size<=8*1024**2,'Preserved control member read cap'\n     raw=target.read_bytes();after=target.lstat()\n     assert (after.st_dev,after.st_ino,after.st_mode,after.st_uid,after.st_gid,after.st_size,after.st_mtime_ns)==(st.st_dev,st.st_ino,st.st_mode,st.st_uid,st.st_gid,st.st_size,st.st_mtime_ns)\n     assert len(raw)==st.st_size\n     priorControlLogical+=len(raw);assert priorControlLogical<=32*1024**2,'Preserved control logical-input cap'\n     item.update(type='file',bytes=len(raw),sha256=hashlib.sha256(raw).hexdigest())\n    else:raise AssertionError('Unsupported existing control node: '+relative)\n    priorControlNodes[relative]=item\n   for expected in ORIGINAL_SIX_CONTROLS:\n    actual=priorControlNodes[expected['name']]\n    assert actual['type']=='file' and all(actual[k]==expected[k] for k in ['bytes','sha256','mode']),expected['name']\n   warmPhase=nativeRoot/'mac1-heading-destination-r1-warm';warmStat=warmPhase.lstat()\n   assert stat.S_ISDIR(warmStat.st_mode) and not warmPhase.is_symlink() and list(warmPhase.iterdir())==[]\n   assert (warmStat.st_dev,warmStat.st_ino,stat.S_IMODE(warmStat.st_mode),warmStat.st_uid,warmStat.st_gid)==(16777232,126284849,0o755,501,20),'Retain original empty refusal phase identity'\n   assert not os.path.lexists(nativeRoot/'mac1-heading-destination-cold-r2')\n   r['existingNativeControlNodes'+boundary.title()]=priorControlNodes\n   r['existingNativeControlBytes'+boundary.title()]=priorControlLogical\n   if boundary=='after':\n    assert r['existingNativeControlNodesBefore']==priorControlNodes,'All old native-root nodes must remain exact; only root directory mtime is excluded for new direct children'\n    assert r['existingNativeControlBytesBefore']==priorControlLogical\n",
+  "currentRetainedAccounting": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-heading-current-custody-actual-peer-r1/metadata-explanation-r1/observed-sealed-manifest-accounting-r1.json",
+    "bytes": 528310,
+    "sha256": "ab162c9c4fcbb7b755d18d474b8a5a48c3aceceb181cce957537c23f784fa87b",
+    "provedCompilationCacheLogicalBytes": [
+      25769803776,
+      12884901888,
+      1073741824
+    ],
+    "provedCompilationCacheAllocatedBytes": [
+      1064960,
+      1064960,
+      1064960
+    ],
+    "historicalNativeBudgetSample": {
+      "logicalBytes": 39771986118,
+      "allocatedBytes": 48967680
+    },
+    "retainedTreeDifferentFromExactLiveSample": true
+  },
+  "concreteRefusal": {
+    "wholeFileReadPerMemberCap": 8388608,
+    "wholeOldTreeLogicalCap": 33554432,
+    "currentRetainedSparseFilesExceedBoth": true,
+    "unchangedTraversalCannotCompleteR3Stage": true
+  },
+  "possibleNarrowSourceDerivative": {
+    "status": "PROPOSAL_NOT_IMPLEMENTED_OR_AUTHORIZED_FOR_EXECUTION",
+    "sameCompleteBeforeAfterNodeSetsIdentityAndContentHashes": true,
+    "streamOriginalFileBytesInFixedChunks": true,
+    "prospectiveHistoricalLogicalEnvelopeBytes": 68719476736,
+    "sameOriginalEightStageAndFourTransportHelpers": true,
+    "same150SecondStageDeadline": true,
+    "noHistoricalNodesExcluded": true,
+    "noMetadataNormalization": true,
+    "noArchiveExtractionOrCopy": true,
+    "historicalContinuityStillFailed": true,
+    "rootSourceScopeRequiredBeforeAdditionalBlockChange": true
+  },
+  "nativeR3SourceTuple": {
+    "runner": "67e1980aef04748941b53b1a1023fb9ae8909fdc7d301915f489e9f18f7e58ed",
+    "spec": "2bf014e57ce6395d0180db9364f6866d57a453882032c8995f1bbf3d599b94c1"
+  },
+  "authoringDiagnostic": {
+    "type": "ValueError",
+    "message": "substring not found",
+    "premise": "Original source block indentation was assumed in a read-only string locator.",
+    "beforeAnyWrite": true,
+    "correction": "Exact unique control text locates its complete original line; no runtime source change."
+  },
+  "macAction": false,
+  "resourceRelease": false
+}
