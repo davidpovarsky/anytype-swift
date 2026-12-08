@@ -1,0 +1,216 @@
+{
+  "actionableFindings": [],
+  "atUTC": "2026-12-08T13:47:28.773621+00:00",
+  "candidate": "5647d0c7633413d0d50e174bf6775372b762426d",
+  "completeWholeInverseVerified": true,
+  "conclusions": {
+    "atomicPublication": "The original zero-argument production callback still acquires multispaceSubscriptionHelper.data.values.flatMap once. The new synchronous internal rebuild constructs a local dictionary outside the original AtomicStorage lock and assigns it once. The full value getter/setter are protected by the original OSAllocatedUnfairLock. Readers retain a Swift value snapshot; later replacement cannot expose the intermediate dictionary-building state.",
+    "batchRead": "relationsDetails(keys:spaceId:) captures searchDetailsByKey.value exactly once before keys.map. Ordered requests and duplicate requested keys therefore resolve against one complete published cache, with the unchanged deleted-property constructor for every missing key. Single string/bundled-key reads each acquire one complete snapshot. The unchanged ids/space overloads still read the original helper; no stronger guarantee is claimed for those separate APIs.",
+    "concurrencyLimits": "The deterministic suspended-acquisition fixture verifies that the previous complete lookup remains readable until publication; the reentrant acquisition fixture checks that no cache lock surrounds the callback. The 256-publication/2048-batch fixture is a finite real stress schedule, not proof that every possible scheduler interleaving occurred. Publication completion order is not upgraded to a generation/serialization guarantee; overlapping writers may still finish in either order, as outside this scoped fix.",
+    "fixtureLifetime": "Both GCD workers hold strong references to their own store, values, semaphores, group and AtomicStorage timeout flag. Waits are bounded (3-second entry/release, 5-second joins); deferred signals and joins run on assertion/throw exit. Queue-owned captures remain alive if a join times out, and the timeout fails the test; no worker cancellation or guaranteed drain beyond the observed wait is claimed without runtime.",
+    "originalSemantics": "PropertyDetailsKey preserves the same Swift String equality for key and spaceId. The complete duplicate diagnostic spelling, info fields and final assignment within original input order are unchanged; each duplicate still triggers the original assertion and the later value is the stored value if that assertion returns. The nine fixtures avoid deliberately invoking a potentially trapping duplicate assertion; duplicate behavior was checked from exact source, not measured.",
+    "productBoundary": "This closes the identified source interleaving in the key cache. It does not establish the cause or resolution of the historical physical iPad Add Property report. Parent App/device and original producer acceptance remain open.",
+    "providerAndDI": "The original Container subscriptionDataBuilder, MultispaceOneActiveSubscriptionHelper initialization, original start/stop/prepare calls and sync publication remain unchanged. The full original helper, protocol and genuine Services.PropertyDetails were read independently. No subscription, provider, SDK, DI or persistence replacement was introduced.",
+    "summary": "SOURCE_CLEAR: no actionable source defect found in the allocated complete-cache publication and per-key-batch snapshot change.",
+    "swiftSourceBoundary": "The new dictionary/AtomicStorage APIs and genuine PropertyDetails initializer match the complete original contracts. PropertyDetails is Hashable and Sendable, and original AtomicStorage<T> is @unchecked Sendable. The synchronous nonescaping closure and existing Anytype test import show no source-level type/isolation defect in this review. Actual Swift/App typecheck and target discovery remain NOT_RUN.",
+    "testSeam": "The new readValues closure is a nonescaping synchronous internal method reached by the actual zero-argument production path. It is used to suspend genuine snapshot acquisition and seed genuine PropertyDetails in the same real store, not a copied cache or model. It is absent from the historical original; this candidate-only fixture cannot be represented as an executable unchanged historical baseline."
+  },
+  "fixtureCoverage": [
+    {
+      "finding": "Real store seeded with two old values; original acquisition closure held on bounded semaphore; previous key batch and string key remain intact before release, then new pair expected.",
+      "method": "testExistingPropertiesRemainReadableWhileSnapshotAcquisitionIsSuspended",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "finding": "Actual acquisition callback inspects old complete cache, executes once and retires the removed key after the final publication.",
+      "method": "testSnapshotAcquisitionCanReadTheCompletePreviousCache",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "finding": "Requested second/first/second order plus missing placeholder and relationNotFound are checked on original methods.",
+      "method": "testKeyBatchPreservesRequestedOrderRepeatedKeysAndMissingPlaceholders",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "finding": "Same key with distinct spaceId resolves to its original value; third Space stays missing.",
+      "method": "testSameNativeKeyInDifferentSpacesRemainsIsolated",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "finding": "Removal and full surviving PropertyDetails value are checked after complete replacement.",
+      "method": "testReplacementRemovesRetiredPropertiesWithoutLosingRemainingFields",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "finding": "Empty replacement and empty request retain existing deleted/throw semantics.",
+      "method": "testEmptySnapshotClearsOnlyTheLookupResultAndRetainsMissingSemantics",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "finding": "Original .name bundled/string forms return the same value; absent Space throws.",
+      "method": "testBundledAndStringLookupsReadTheSamePublishedProperty",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "finding": "All2048 genuine values compared in forward and reversed key order, with no surrogate model.",
+      "method": "testCompleteTwoThousandFortyEightPropertySnapshotPreservesEveryNativeValue",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "finding": "256 real complete publications compete with2048 real128-key reads; every complete batch must equal either full generation. Finite stress schedule, not deterministic exhaustive interleavings.",
+      "method": "testConcurrentKeyBatchesNeverMixCompletePublishedGenerations",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "owner": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "freshHeartbeat": {
+      "at": 1796737142,
+      "bytes": 719,
+      "path": "/var/lib/project-heartbeat/sessions/7853a1da0910baa288f733d9bac9188b--chat-3c33b21eeb3f4aae90058dc1f3074308.json",
+      "sha256": "5f1bd9e4014d2e94dc7968c888632c548022ab1fd6d63966c87cbf5fd717fda3",
+      "state": "working"
+    },
+    "freshTaskModifiedAt": "2026-12-08T13:31:12.552Z",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "scopeUnchanged": true,
+    "task": "1221280190828630"
+  },
+  "parent": "83eac610282470663ef9ae493070ee4576f07d49",
+  "publicCompleteBodies": 12,
+  "publicCompleteBytes": 46434,
+  "publicInputs": [
+    {
+      "bytes": 5193,
+      "completeBytesEqual": true,
+      "gitBlob": "eb3e868fea50742818865f49af21f454d76b68fd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/README.md",
+      "ref": "5647d0c7633413d0d50e174bf6775372b762426d",
+      "repositoryPath": "docs/validation/20261208-next-property-cache-snapshot/README.md",
+      "sha256": "cc110fee1d193f7d4de0fbeb013ab22a9aea67a8e0f60ebd0e390888314e65f1"
+    },
+    {
+      "bytes": 4626,
+      "completeBytesEqual": true,
+      "gitBlob": "a858d36fc03fa64117d034b6edc0a0a564339e4a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift",
+      "ref": "5647d0c7633413d0d50e174bf6775372b762426d",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift",
+      "sha256": "3f85659cc4107784bff5ee64212246133ac13dd5f198aa825037411d15d79e42"
+    },
+    {
+      "bytes": 9404,
+      "completeBytesEqual": true,
+      "gitBlob": "6a3de2c028cdf3b0833bcd64bd2feff446cb29d3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/candidate/AnytypeTests/Services/PropertyDetailsStorageSnapshotTests.swift",
+      "ref": "5647d0c7633413d0d50e174bf6775372b762426d",
+      "repositoryPath": "AnytypeTests/Services/PropertyDetailsStorageSnapshotTests.swift",
+      "sha256": "fa0527bb0869d6ddaad930d2f3e3a07df7ed19946411c5d26dd379f38f6f44d4"
+    },
+    {
+      "bytes": 3291,
+      "completeBytesEqual": true,
+      "gitBlob": "7bef16f8f1ed0344fd3e9b117f788c8abc470ce6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/product-source-r1.diff",
+      "ref": "5647d0c7633413d0d50e174bf6775372b762426d",
+      "repositoryPath": "docs/validation/20261208-next-property-cache-snapshot/product-source-r1.diff",
+      "sha256": "ef26aca68e4a391afcb6e73a9144d7dfdeeb8f818f4623d5235c4ab6a159b24a"
+    },
+    {
+      "bytes": 1774,
+      "completeBytesEqual": true,
+      "gitBlob": "3fe6c2a851c3a8d103728ec14df7bc17e37531bd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/source-intake-r1.json",
+      "ref": "5647d0c7633413d0d50e174bf6775372b762426d",
+      "repositoryPath": "docs/validation/20261208-next-property-cache-snapshot/source-intake-r1.json",
+      "sha256": "51107f90aca6e18e464002b12a2081604f53bde9016598379a462b30aaf55e84"
+    },
+    {
+      "bytes": 3173,
+      "completeBytesEqual": true,
+      "gitBlob": "2a01cf35acaeb4cf11b8e27266ea009afe204fc1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/source-provenance-r1.json",
+      "ref": "5647d0c7633413d0d50e174bf6775372b762426d",
+      "repositoryPath": "docs/validation/20261208-next-property-cache-snapshot/source-provenance-r1.json",
+      "sha256": "9d25fc8b2872d249f95ae4b28e2ed0f8613a3ad28dbb0dbc439917751c45e184"
+    },
+    {
+      "bytes": 6212,
+      "completeBytesEqual": true,
+      "gitBlob": "5f1b76896c5b76eece9041c2f5c8bbd4f8cacb91",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/whole-source-inverse-r1.json",
+      "ref": "5647d0c7633413d0d50e174bf6775372b762426d",
+      "repositoryPath": "docs/validation/20261208-next-property-cache-snapshot/whole-source-inverse-r1.json",
+      "sha256": "3187ee33e72d49e3f74e64529188e1a92f8e43e58f67e9ba783cd919a52d2c4a"
+    },
+    {
+      "bytes": 4160,
+      "completeBytesEqual": true,
+      "gitBlob": "37c69725ac49d7ac7cc5949321a81704a7f45082",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift",
+      "sha256": "922edb31022ad1764e8cab565c345e5b55f868c82808a049f973e90ec5c520a6"
+    },
+    {
+      "bytes": 700,
+      "completeBytesEqual": true,
+      "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/original-inputs/originalAtomic.swift",
+      "ref": "git/blob/6941aa33ef89055fe7089d0250632881513425c4",
+      "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+    },
+    {
+      "bytes": 3338,
+      "completeBytesEqual": true,
+      "gitBlob": "d6a2e7d2c5de0b127f67fbe30802657ca1ef3f02",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/original-inputs/originalHelper.swift",
+      "ref": "git/blob/d6a2e7d2c5de0b127f67fbe30802657ca1ef3f02",
+      "sha256": "a7f00c548ca1d84d801f9e20cdebbcbbc7db83529b85ad75eadd88c21768b6ab"
+    },
+    {
+      "bytes": 3280,
+      "completeBytesEqual": true,
+      "gitBlob": "b1b1d1b17e9f6a9cf0bf8185fc7b55855b5c89e4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/original-inputs/originalModel.swift",
+      "ref": "git/blob/b1b1d1b17e9f6a9cf0bf8185fc7b55855b5c89e4",
+      "sha256": "c17a2acece619c180a284c717bd7b272ecc3b5a27a65ba9e9ba8d53ed5e05fb4"
+    },
+    {
+      "bytes": 1283,
+      "completeBytesEqual": true,
+      "gitBlob": "032416e84449fbc16782c49cf6321b9413810d0c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/original-inputs/originalProtocol.swift",
+      "ref": "git/blob/032416e84449fbc16782c49cf6321b9413810d0c",
+      "sha256": "5d61373ec19a1b7599fac2964174e30e7ca32e5f38f5a9d8a3fcaec3dcdebf59"
+    }
+  ],
+  "qualification": {
+    "Swift": "NOT_RUN",
+    "historicalBaselineFixtureCompatible": false,
+    "iPad": "NOT_RUN",
+    "iPhone": "NOT_RUN",
+    "mountedApp": "NOT_RUN",
+    "nativeSubscription": "NOT_RUN",
+    "originalP0Cause": "UNPROVEN",
+    "ownershipReleased": false,
+    "resourceRelease": false,
+    "sourceOnly": true,
+    "tests9": "NOT_RUN"
+  },
+  "retainedReviewerDiagnostic": {
+    "MacInvocations": 0,
+    "beforeProofWrite": true,
+    "correction": "Read and compare returned decoded UTF8 content and fixed blob title, preserving every source body.",
+    "failure": "SyntaxError: Unexpected token 'i', import Foundation is not valid JSON",
+    "issue": "Initial local response checker expected Git blob endpoint JSON/base64; connector returned decoded UTF8 source text.",
+    "runtimeSourceChanged": false
+  },
+  "reviewer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "role": "independent read-only source peer, no scope transfer",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab"
+  },
+  "schema": "pinkha-research-independent-property-snapshot-source-review/1",
+  "verdict": "SOURCE_CLEAR"
+}
