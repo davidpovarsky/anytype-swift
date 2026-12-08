@@ -1,0 +1,118 @@
+{
+  "actionableSourceDefects": [],
+  "actualProducerTwentyThreeControlProof": {
+    "bytes": 34199,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/parser-r2-observed-failed-boundary/actual-original-parser-source-controls-r1.json",
+    "sha256": "40f3e8f8159fd8c049167e88a2da98447561e63fe1093fbbfba809d6219f5109"
+  },
+  "atUTC": "2026-12-08T16:14:09.763450+00:00",
+  "completeReadScope": {
+    "all23RetainedControlInputsReadAndHashed": true,
+    "allEightOriginalProtectedBodiesVerifiedBeforeAfter": true,
+    "oldCounterHelperByteExact": {
+      "byteExact": true,
+      "bytes": 575,
+      "sha256": "c2744e3edbe7be4e2bd0ec74863eb5dd2b44032fb1d95ce02cba9caeb81871d2"
+    },
+    "oldTwelveCasesAndLoopByteExact": {
+      "byteExact": true,
+      "bytes": 2271,
+      "sha256": "8b3e1f13532b5befa72652b8fb466f0b940ab5e9ec765908ce3e0fdb99d69379"
+    },
+    "publicBodies": 5,
+    "publicBytes": 64349,
+    "wholeForwardReverseOperationCounts": [
+      6,
+      7
+    ],
+    "wholeOriginalNativeLogBytes": 129463
+  },
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_RUNTIME_INTEGRATION",
+  "findings": [
+    {
+      "evidence": "The same 231-byte warning is removed only after the exact Tes prefix, before the original t Case suffix, at a complete record boundary with a terminating LF. The selected method, failed state and 0.000-second duration must match the exact reconstructed 149-byte record.",
+      "finding": "Added failed-record profile is byte-exact to the physically observed 380-byte record.",
+      "implication": "The source does not generalize to unseen failed or passed records or strip unrelated warnings."
+    },
+    {
+      "evidence": "Full counter helper, all twelve case definitions and loop are byte-exact; all prior counts, expected/actual acceptance, raw hashes and derived witness metadata match. Only explanatory refusal text and derived-view boundary wording changed.",
+      "finding": "The original passed profile and its twelve source controls remain semantically intact.",
+      "implication": "The new failed profile does not remove a prior refusal or relax duplicate/missing/unknown-method checks."
+    },
+    {
+      "evidence": "Independent full-log parsing with the original fragment gives 10 starts, 3 passes, 6 parsed failures; the current fragment gives the exact 10 starts, 3 passes, 7 failures. Both strictNativePass values are false. The current derived view equals the complete original 129463 bytes minus the one exact 231-byte warning.",
+      "finding": "The genuine original Callout baseline stays failed.",
+      "implication": "This source correction restores one actual failed witness; it cannot authorize a successful baseline or candidate run."
+    },
+    {
+      "evidence": "All23 full private inputs and stored audit outcomes were compared, the exact producer proof is linked to its zero-stderr completed output. This peer did not rerun that suite. Only two direct full-log parsing checks were executed in its own new GCP namespace.",
+      "finding": "Producer controls remain honest source controls.",
+      "implication": "No new XCTest, Swift, App, archive-custody or Native acceptance is claimed."
+    }
+  ],
+  "fixedPublicSourceCommit": "b866b6a3044df268c574b0e2507f727d33dd0e3d",
+  "handoffCorrection": {
+    "authoritativeActual": "6 fragment + 7 checker operations",
+    "producerConfirmedReportingMistake": true,
+    "reported": "6+8 operations in chat",
+    "sourceAndInverseChanged": false
+  },
+  "independentChecker": {
+    "bytes": 11825,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-callout-parser-r2-source-peer-r1/check-independent-original-callout-parser-r2.py",
+    "sha256": "8a68920c05c6f25165186a7ef56925c00ac1e04f649441eb33cf4ec7257ef36c"
+  },
+  "independentCompleteProof": {
+    "bytes": 38405,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-callout-parser-r2-source-peer-r1/independent-whole-source-and-actual-control-proof-r1.json",
+    "sha256": "afa1d24613ab84184c731a0517e267283db3ea691e475547ac773c7d49c456af"
+  },
+  "privateEvidence": {
+    "authority": {
+      "bytes": 48687,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-callout-parser-r2-source-peer-r1/fresh-original-authority.private.json",
+      "sha256": "3134a058b192a4365ad5c60520010b5c5c44f3a8a720838ff0e6b6fcb05aadf5"
+    },
+    "completeFixedGitResponseBodies": {
+      "bytes": 69760,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-callout-parser-r2-source-peer-r1/fixed-public-original-inputs.private.json",
+      "sha256": "fa59516d966538a5ae8e325d08b85d504debeaa7e5906c63575391907f8ebeea"
+    },
+    "rawCopyDirectory": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-callout-parser-r2-source-peer-r1/complete-retained-log-parse.private"
+  },
+  "producerOwner": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "publication": "This final disposition, mechanical proof, checker and REVIEW.md are safe source/result summaries. Private authority, full original log copies, raw native receipts and canonical foreign lease material must remain on GCP/Mac.",
+  "reviewer": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308"
+  },
+  "runtimeAndOwnership": {
+    "EngineDiskMiB": 64,
+    "EngineNativeAllocation": 0,
+    "EngineRAMMiB": 256,
+    "allOriginalRuntimeControllersAndSpecsUnchanged": true,
+    "candidateExecutionAuthorized": false,
+    "originalPhysicalLogUnchanged": true,
+    "resourceOrOwnerRelease": false,
+    "sourceProducerOwnerRetained": true
+  },
+  "schema": "pinkha-independent-callout-known-failed-record-source-disposition/1",
+  "scope": "Independent read-only source/evidence review in GCP, plus exactly two pure parsing controls on private copies of the retained full actual log. No product edit, Mac action, Swift build or Native test.",
+  "sourceControlChecker": {
+    "bytes": 9802,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/parser-r2-observed-failed-boundary/source-controls-checker-r1.py",
+    "sha256": "144a2b5a3224c09359552ee2550ec4d4de6e8515d4521934b39e9339a62b8536"
+  },
+  "sourceFragment": {
+    "bytes": 3748,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/parser-r2-observed-failed-boundary/strict-original-interleaving-fragment-r2.py",
+    "sha256": "bca1103a21c5d49a84c0da284a89902200e51d9c3341dda2941eece736ac9af7"
+  },
+  "task": "1221279543708837",
+  "wholeIndexedInverse": {
+    "bytes": 13507,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/parser-r2-observed-failed-boundary/whole-original-parser-failed-boundary-source-inverse-r1.json",
+    "sha256": "69991311e0989596c76753bcd2c76b0b6e6ce478156166d163201e2165bd02ef"
+  }
+}
