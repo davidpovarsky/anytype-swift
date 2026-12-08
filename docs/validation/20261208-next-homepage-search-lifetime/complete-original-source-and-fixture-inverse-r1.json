@@ -1,0 +1,263 @@
+{
+  "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "atUTC": "2026-12-08T12:18:33.255990+00:00",
+  "base": {
+    "bytes": 3069,
+    "gitBlob": "dc9d7191306c6dffaafae347266e7c4731fe4c43",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r1/baseline/Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerViewModel.swift",
+    "sha256": "80b0756c9e7c90c6f376e416226ebda817ad35cbcc5c2e7c5efa0090d89a9aeb"
+  },
+  "baselineFixture": {
+    "bytes": 16968,
+    "gitBlob": "4efb33d23cab7ad347ed1e801bc61a81d0817ca9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r1/baseline/AnytypeTests/HomepageSettingsPickerSearchLifetimeTests.swift",
+    "sha256": "ad7c9fb9773277459c418b71d453ef9cee7eb34abd74b187e22382fb2ad8b03f"
+  },
+  "candidate": {
+    "bytes": 3673,
+    "gitBlob": "86bcafe6e674df7f495847f728bd8d76b6b6c086",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r1/candidate/Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerViewModel.swift",
+    "sha256": "139e934cb656c231f2c998290895abebbdb0d5dc2e1fac39b04297bdb92f8ed1"
+  },
+  "candidateFixture": {
+    "bytes": 16968,
+    "gitBlob": "4efb33d23cab7ad347ed1e801bc61a81d0817ca9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r1/candidate/AnytypeTests/HomepageSettingsPickerSearchLifetimeTests.swift",
+    "sha256": "ad7c9fb9773277459c418b71d453ef9cee7eb34abd74b187e22382fb2ad8b03f"
+  },
+  "classification": "PUBLIC_ORIGINAL_CODE_AND_OWN_PROOF_ONLY",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "fixtureCoverageMeaning": "Original VM and original SearchService component coverage with controlled existing SearchMiddleServiceProtocol response timing; real-network/full-App/device NOT_RUN.",
+  "methodCount": 12,
+  "operations": [
+    {
+      "kind": "private original-VM request identity",
+      "new": "    private let onHomepageSet: ((String, AnyHashable) -> Void)?\n\n    @ObservationIgnored\n    private var currentSearchID: UUID?\n",
+      "old": "    private let onHomepageSet: ((String, AnyHashable) -> Void)?\n"
+    },
+    {
+      "kind": "capture query and claim this original search attempt",
+      "new": "    func search() async {\n        let query = searchText\n        let searchID = UUID()\n        currentSearchID = searchID\n\n        do {\n            try await Task.sleep(for: .milliseconds(300))\n            guard !Task.isCancelled,\n                  currentSearchID == searchID,\n                  searchText == query else { return }\n",
+      "old": "    func search() async {\n        do {\n            try await Task.sleep(for: .milliseconds(300))\n"
+    },
+    {
+      "kind": "receive original result locally using captured query",
+      "new": "            let results = try await searchService.searchObjectsWithLayouts(\n                text: query,",
+      "old": "            objects = try await searchService.searchObjectsWithLayouts(\n                text: searchText,"
+    },
+    {
+      "kind": "fence original success publication",
+      "new": "            ).filter { !$0.isArchivedOrDeleted }\n            guard !Task.isCancelled,\n                  currentSearchID == searchID,\n                  searchText == query else { return }\n            objects = results\n            isSearchCompleted = true\n",
+      "old": "            ).filter { !$0.isArchivedOrDeleted }\n            isSearchCompleted = true\n"
+    },
+    {
+      "kind": "fence original generic-error publication",
+      "new": "        } catch {\n            guard !Task.isCancelled,\n                  currentSearchID == searchID,\n                  searchText == query else { return }\n            objects = []\n            isSearchCompleted = true\n",
+      "old": "        } catch {\n            objects = []\n            isSearchCompleted = true\n"
+    }
+  ],
+  "preservedBehavior": [
+    "Original300ms debounce",
+    "OriginalSearchService and SearchMiddleService",
+    "CurrentRPC cancellation",
+    "Original layout/archive/space filters",
+    "Homepage persistence and callbacks/dismissal",
+    "Original AnytypeTests synchronized App target",
+    "No singleton/account/global cache reset"
+  ],
+  "privateOwnershipOriginal": {
+    "bytes": 792302,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/complete-exact-two-path-home-owner-observation-r1.json",
+    "publicClassification": "HASH_REFERENCE_ONLY; raw registrations remain GCP/Mac-only",
+    "sha256": "4737b7dd6a19bfb648e64ad2e9e621834279a7d37604a3a7974dbf1bc4441a07"
+  },
+  "protectedOriginalInputs": [
+    {
+      "bytes": 8646,
+      "gitBlob": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/AGENTS.md",
+      "sha256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142"
+    },
+    {
+      "bytes": 4049,
+      "gitBlob": "c9cf15915259238639e22b0f0ae07a57374f677d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerView.swift",
+      "sha256": "947aa253d723532ce2f2d7ed328e8591317dc72ba142da811467297533163b2f"
+    },
+    {
+      "bytes": 3069,
+      "gitBlob": "dc9d7191306c6dffaafae347266e7c4731fe4c43",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerViewModel.swift",
+      "sha256": "80b0756c9e7c90c6f376e416226ebda817ad35cbcc5c2e7c5efa0090d89a9aeb"
+    },
+    {
+      "bytes": 9586,
+      "gitBlob": "d2cd815c8f61f7c772e560ac9f3eb44b0b6e77bc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/Object/Search/SearchService.swift",
+      "sha256": "56f881754745a32035ab6633ed9eb4bace2891d02626b9aaa4027fe3c1d06c97"
+    },
+    {
+      "bytes": 1765,
+      "gitBlob": "f1c47be2c7dad8dcfb7281a3206f811e8933e133",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/Object/Search/SearchServiceProtocol.swift",
+      "sha256": "b4edcce9eeb0cce1f4071dba6f895d46cc2dc5181553b697030d44ee0fa68e52"
+    },
+    {
+      "bytes": 19205,
+      "gitBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052"
+    },
+    {
+      "bytes": 17829,
+      "gitBlob": "57e247b98ef5d8898154794a4121a6b9ff69b931",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/SpaceStorage/SpaceViewsStorage.swift",
+      "sha256": "f1570f8cff28d87152ea455ded6bc0bdfeb729e0beb3a70e3a47fb06b4710a57"
+    },
+    {
+      "bytes": 6233,
+      "gitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Modules/ProtobufMessages/Sources/Invocation.swift",
+      "sha256": "bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e"
+    },
+    {
+      "bytes": 3606,
+      "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift",
+      "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+    },
+    {
+      "bytes": 1228,
+      "gitBlob": "c12e9f6de163760c6ec31e513746a9471df23c01",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Modules/Services/Sources/Services/SearchService/SearchMiddleService.swift",
+      "sha256": "65fe623f165d1998efe097aee73b465f18a7eaf4f620e173d226821840b81137"
+    },
+    {
+      "bytes": 6087,
+      "gitBlob": "c09ce17d891b4cb35a8a51abb73c26ec0775d57d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Modules/Services/Sources/ServicesDI.swift",
+      "sha256": "8ed0366e5d9762ccaa4a6e73654b3d1e5396fc5abfc9fea0f004ab6aa31626ab"
+    },
+    {
+      "bytes": 7960,
+      "gitBlob": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "sha256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9"
+    },
+    {
+      "bytes": 21317,
+      "gitBlob": "b81c82cbadcc07d2653a4a95bf3dfe151eabd600",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 1823,
+      "gitBlob": "f1e2522941e1b562978fc37994e7bac15cc3a0dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Modules/Services/Sources/Models/Details/ObjectDetails.swift",
+      "sha256": "6cc61e2d19350790f3fe41636fedcfd807054d835637322cdaf2b0ff3103a778"
+    },
+    {
+      "bytes": 643,
+      "gitBlob": "1020f9e960ee823dd5ce28e986e25162ddcf1d25",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Modules/Services/Sources/Services/SearchService/SearchRequest.swift",
+      "sha256": "49a02a5dde0567cad319913fbb6b1f504f351276702c9bb8bc297c4710f37c60"
+    },
+    {
+      "bytes": 1834,
+      "gitBlob": "2d220afbdf07750f94e034a876af6942ebbe4dad",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Anytype/Sources/ServiceLayer/HomepagePicker/HomepagePickerService.swift",
+      "sha256": "283a4505b0554ffc830c22fd6ef2c9348f99bd21f65d94bd5d13c908cd0d1ce7"
+    },
+    {
+      "bytes": 13133,
+      "gitBlob": "ff9aaae8e612ad9270b05b44607c5bf7ae71f20c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Factory8ca11a7/Sources/Factory/Factory/Containers.swift",
+      "sha256": "1341425400cf1e881d51eed94b8c3bd15951330b5b41eb6e22e480185ae390d1"
+    },
+    {
+      "bytes": 11901,
+      "gitBlob": "d44d8106cd4d2b7091f022ee78a5753fddd76b52",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Factory8ca11a7/Sources/Factory/Factory.docc/Development/Testing.md",
+      "sha256": "f600701792f3fc71fd13aba9909373c2448497e8995c50f54fed4ba510ee8b50"
+    },
+    {
+      "bytes": 166737,
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/source/Anytype.xcodeproj/project.pbxproj",
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    }
+  ],
+  "qualified": "83eac610282470663ef9ae493070ee4576f07d49",
+  "resourceRole": {
+    "AppAllocated": false,
+    "NativeAllocated": false,
+    "sourceDiskMiB": 160,
+    "sourceMemoryMiB": 256
+  },
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "schema": "PINKHA_ORIGINAL_HOME_SEARCH_LIFETIME_SOURCE_AND_FIXTURE_R1",
+  "scopedObservationCounts": {
+    "allOwnedChildGroupsClosed": 2483,
+    "discoveryTruncated": true,
+    "exactDirtyPaths": 0,
+    "exactHeartbeatClaims": 0,
+    "existingFixture": 0,
+    "gcpRows": 362,
+    "heartbeatFiles": 852,
+    "mac1Rows": 400,
+    "mac2Rows": 358,
+    "unknownRowsRetained": 346
+  },
+  "sourceAuthority": "Root direct conditional source allocation after complete original two-path ownership observations; owner project execution instruction covers this narrow original-VM correction. No shared exception register mutation.",
+  "task": "1221277464199043",
+  "testMethods": [
+    "testCurrentSuccessPreservesOriginalRequestAndArchiveFiltering",
+    "testCurrentFailurePreservesOriginalEmptyCompletedState",
+    "testOlderSuccessCannotReplaceNewerResultsWithoutTaskCancellation",
+    "testOlderFailureCannotClearNewerResultsWithoutTaskCancellation",
+    "testChangedInputRejectsSuccessBeforeReplacementSearchStarts",
+    "testChangedInputRejectsFailureBeforeReplacementSearchStarts",
+    "testSameQueryNewAttemptRetiresEarlierCompletion",
+    "testReturningToEarlierQueryRetainsOnlyTheLatestAttempt",
+    "testCancelledSuccessCannotPublishCompletion",
+    "testCancelledGenericErrorCannotPublishEmptyCompletion",
+    "testCancellationDuringOriginalDebounceDoesNotCallService",
+    "testInputChangeDuringDebounceDoesNotSendNewQueryFromOldAttempt"
+  ],
+  "testsNotRun": [
+    "Swift compilation",
+    "AnytypeTests baseline",
+    "AnytypeTests candidate",
+    "mounted App",
+    "physical device"
+  ],
+  "unchangedOriginalComputedProperties": [
+    {
+      "bytes": 57,
+      "sha256": "1ab93f28ec991639ed44719b69f7f60dc4df0560c58af9ffc52833420a709a9f"
+    },
+    {
+      "bytes": 191,
+      "sha256": "bbfefac9d737c0d65dc101082aaf1e0998466059ae2ee0630b3d7990a32c6558"
+    }
+  ],
+  "unchangedOriginalFunctions": [
+    {
+      "bytes": 471,
+      "name": "init",
+      "sha256": "5036fa823f438d800bfcf1c6b2924b8937f0efe34b548ab27cb9ce8f2a300a88"
+    },
+    {
+      "bytes": 289,
+      "name": "func onNoHomeSelected",
+      "sha256": "c6669e5282717fe55685bb0bae8bf64bc666326eed8dae2a7f5d953eab0ad166"
+    },
+    {
+      "bytes": 387,
+      "name": "func onObjectSelected",
+      "sha256": "388316b33582fb859fee1891771964e49f3e0965134831c28deaefb35366efd6"
+    }
+  ],
+  "upstream": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "wholeForwardAndInverseExact": true
+}

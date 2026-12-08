@@ -32,6 +32,9 @@ final class HomepageSettingsPickerViewModel {
     @ObservationIgnored
     private let onHomepageSet: ((String, AnyHashable) -> Void)?
 
+    @ObservationIgnored
+    private var currentSearchID: UUID?
+
     init(spaceId: String, onHomepageSet: ((String, AnyHashable) -> Void)?) {
         self.spaceId = spaceId
         self.onHomepageSet = onHomepageSet
@@ -45,22 +48,36 @@ final class HomepageSettingsPickerViewModel {
     }
 
     func search() async {
+        let query = searchText
+        let searchID = UUID()
+        currentSearchID = searchID
+
         do {
             try await Task.sleep(for: .milliseconds(300))
+            guard !Task.isCancelled,
+                  currentSearchID == searchID,
+                  searchText == query else { return }
             let spaceType = spaceViewsStorage.spaceView(spaceId: spaceId)?.spaceType
             let layouts: [DetailsLayout] = FeatureFlags.fixChannelHomeBackNavigation
                 ? DetailsLayout.visibleLayouts(spaceType: spaceType) - [.bookmark]
                 : DetailsLayout.visibleLayoutsWithFiles(spaceType: spaceType)
-            objects = try await searchService.searchObjectsWithLayouts(
-                text: searchText,
+            let results = try await searchService.searchObjectsWithLayouts(
+                text: query,
                 layouts: layouts,
                 excludedIds: [],
                 spaceId: spaceId
             ).filter { !$0.isArchivedOrDeleted }
+            guard !Task.isCancelled,
+                  currentSearchID == searchID,
+                  searchText == query else { return }
+            objects = results
             isSearchCompleted = true
         } catch is CancellationError {
             // Ignore
         } catch {
+            guard !Task.isCancelled,
+                  currentSearchID == searchID,
+                  searchText == query else { return }
             objects = []
             isSearchCompleted = true
         }
