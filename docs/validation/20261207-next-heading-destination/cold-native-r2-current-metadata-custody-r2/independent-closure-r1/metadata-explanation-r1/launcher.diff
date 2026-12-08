@@ -1,0 +1,32 @@
+--- launcher-original
++++ launcher-metadata-explanation
+@@ -2,11 +2,11 @@
+ """One independent read-only custody/archive observation; no native replay."""
+ import base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time
+ from pathlib import Path
+-BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1")
+-SOURCE=BASE/"read-current-originals-r1.py"
+-EXPECTED="6d3b81975bd31cc09b71d1095b7796da42d918e64355377b27d87bf51850e4ff"
+-ROOT_GRANT_SHA256="60a204e0964f053c240e98db98d6cc013974fab2f0b6501446a96923bddef380"
+-ROOT_GRANT_PATH=BASE/"root-one-independent-custody-read-grant-r1.json"
++BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1")
++SOURCE=BASE/"read-current-originals-metadata-explanation-r1.py"
++EXPECTED="f1240eb8cf68c91f1dede72ae2f8ad64704a6e74175a130d69c1e64618c78238"
++ROOT_GRANT_SHA256="4c656a166b652e473e3ba1d5606e845a196160307c2a390047630dae69879f8a"
++ROOT_GRANT_PATH=BASE/"root-one-metadata-explanation-read-grant-r1.json"
+ OUTPUT=BASE/"execution"
+ assert socket.gethostname()=="development-server" and os.getuid()==os.geteuid()==0
+ st=SOURCE.lstat();assert stat.S_ISREG(st.st_mode) and not SOURCE.is_symlink() and st.st_uid==0
+@@ -26,10 +26,10 @@
+ assert gcp_free>4*1024**3+64*1024**2,"Current GCP OS floor plus source output budget"
+ assert not os.path.lexists(OUTPUT)
+ OUTPUT.mkdir(mode=0o700)
+-remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-heading-current-state-custody-independent-read-r1>','exec'))")
++remote=("import base64,os\nif os.getpgrp()!=os.getpid():os.setsid()\nassert os.getpgrp()==os.getpid()\nEXECUTED_SOURCE=base64.b64decode("+repr(base64.b64encode(raw).decode())+");exec(compile(EXECUTED_SOURCE,'<exact-heading-current-state-metadata-explanation-read-r1>','exec'))")
+ argv=["sudo","-n","-u","ubuntu","-H","ssh","-T","-o","BatchMode=yes","-o","StrictHostKeyChecking=yes","-o","ConnectTimeout=6","scaleway-mac",shlex.join(["/usr/bin/python3","-c",remote])]
+ assert len(argv[-1].encode())<=96*1024,"Bounded exact remote command argument"
+-r={"schema":"pinkha.heading-current-state-complete-custody-readonly-transport/1","sourceSHA256":EXPECTED,
++r={"schema":"pinkha.heading-current-state-metadata-explanation-readonly-transport/1","sourceSHA256":EXPECTED,
+    "GCPHistoricalInputs":GCP_BINDINGS,"GCPCurrentTemporarySourceAllocationMiB":{"disk":256,"memory":512},
+    "rootAuthorizationReference":ROOT_GRANT_SHA256,"rootGrantSHA256":hashlib.sha256(grant_raw).hexdigest(),
+    "started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"argv":argv,"nativeInvocations":0,
