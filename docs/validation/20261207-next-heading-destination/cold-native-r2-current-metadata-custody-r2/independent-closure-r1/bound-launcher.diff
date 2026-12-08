@@ -1,0 +1,11 @@
+--- frozen-faaca223
++++ grant-bound-independent-launcher
+@@ -5,7 +5,7 @@
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1")
+ SOURCE=BASE/"read-current-originals-r1.py"
+ EXPECTED="6d3b81975bd31cc09b71d1095b7796da42d918e64355377b27d87bf51850e4ff"
+-ROOT_GRANT_SHA256="UNBOUND_ROOT_HEADING_CURRENT_STATE_CUSTODY_READ_GRANT"
++ROOT_GRANT_SHA256="60a204e0964f053c240e98db98d6cc013974fab2f0b6501446a96923bddef380"
+ ROOT_GRANT_PATH=BASE/"root-one-independent-custody-read-grant-r1.json"
+ OUTPUT=BASE/"execution"
+ assert socket.gethostname()=="development-server" and os.getuid()==os.geteuid()==0
