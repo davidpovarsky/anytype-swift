@@ -1,0 +1,164 @@
+{
+  "schema": "research-independent-sync-status-source-review-r1",
+  "reviewer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "role": "READ_ONLY_INDEPENDENT_SOURCE_REVIEW"
+  },
+  "producer": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "task": "1221282577372140",
+    "commit": "c20fc4bebb02a358cc61cb8dd89356f74f0c564d",
+    "parent": "83eac610282470663ef9ae493070ee4576f07d49"
+  },
+  "outcome": "SOURCE_CLEAR_WITH_TWO_DOCUMENTATION_CORRECTIONS_ACKNOWLEDGED_BY_OWNER",
+  "runtimeChangeRequested": false,
+  "source": {
+    "path": "Anytype/Sources/ServiceLayer/SyncStatus/SyncStatusStorage.swift",
+    "bytes": 4934,
+    "sha256": "44c7ddec5e52dba704a53d79500683b23ad955892adff5819d6601306afe5ea5"
+  },
+  "fixture": {
+    "path": "AnytypeTests/Services/SyncStatusStorageLifecycleTests.swift",
+    "bytes": 22913,
+    "sha256": "100a3f39a3d5434c2d08c286187bfed9c8933aea3fc12e0f7cebfc21d879afea",
+    "methods": 15,
+    "executed": 0,
+    "status": "NOT_RUN"
+  },
+  "mechanical": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-sync-status-lifecycle-source-peer-r1/independent-mechanical-source-review-r1.json",
+    "bytes": 12890,
+    "sha256": "7e96ea67648fd6deaad67af017f9abea5b79036ef242fc1caa231a2c5b59ba68",
+    "gitBlob": "c22c372c842a336b96afa8726ed47fd2ab213f90"
+  },
+  "completePublicBodies": {
+    "count": 17,
+    "bytes": 262244,
+    "scope": "All seven fixed product/doc bodies plus original store and nine original contract/project bodies independently fetched, byte-compared and Git-blob checked."
+  },
+  "analysis": [
+    {
+      "area": "Original registration boundary",
+      "finding": "The default initializer consumes the existing actor-isolated addHandlerAwaiting API. Its original body adds the subscriber synchronously before returning. Awaiting start now covers actual registration; no dispatcher, provider, RPC or DI replacement was introduced."
+    },
+    {
+      "area": "Await reentrancy and replacement",
+      "finding": "Each start installs a distinct AtomicStorage registration identity before the await. Stop clears the identity before cancelling, while later start replaces it before cancelling the previous handle. An older completion checks identity and cancels only its returned handle. It does not install itself or clear a newer generation."
+    },
+    {
+      "area": "Already-cancelled start",
+      "finding": "The initial Task.isCancelled guard precedes token assignment, cancellation of any existing subscription and storage mutation. A cancelled caller therefore does not displace an existing live registration."
+    },
+    {
+      "area": "Cancellation and install handoff",
+      "finding": "The same small AtomicStorage state serializes the cancelled flag and weak handle. If cancellation wins before canInstall, the returned handle is cancelled and the current cache is cleared. If cancellation wins after canInstall succeeds but before the operation returns, the weak handle can be cancelled and events fenced while an already-published snapshot remains until explicit stop. This is a documented boundary, not universal rollback."
+    },
+    {
+      "area": "Cancellation outside locks",
+      "finding": "cancel obtains a strong local handle and clears the weak reference under AtomicStorage.access, then invokes AnyCancellable.cancel outside that lock. This avoids reentrant arbitrary cancellation code while holding the registration lock. The original AtomicPublishedStorage is separately recursive for synchronous Combine publication."
+    },
+    {
+      "area": "Original event publication",
+      "finding": "Identity and cancelled checks precede every original middleware event. The unchanged event switch publishes the full original SpaceSyncStatusInfo keyed by the original id. A synchronous sink that cancels the pending start during the first event prevents later events in that bunch. This is not a claim of atomic rollback of an event that already passed the guard."
+    },
+    {
+      "area": "Stop semantics",
+      "finding": "stopSubscriptionAndClean is one actor turn without suspension: clear identity, mark/cancel previous token, release handle, publish the empty dictionary. Late captured callbacks and late registration completions cannot repopulate after this stop. Stop-before-install and repeated stop are legitimate states, so removing the former non-nil debug premise is consistent with the new lifecycle."
+    },
+    {
+      "area": "Weak ownership",
+      "finding": "The registered handler captures self weakly and its token strongly; the token holds the cancellable weakly. Thus store -> subscription -> handler -> token does not form a token -> subscription cycle. The registered closure remains available in the fixture after cancel specifically to model an original already-captured callback."
+    },
+    {
+      "area": "Preserved contract",
+      "finding": "The original protocol, parent metadata retention, exact two publisher bodies and complete event switch tail are byte-identical. The per-space publisher still omits absent keys through compactMap; stop does not introduce a nil emission."
+    },
+    {
+      "area": "Genuine fixture boundary",
+      "finding": "All 15 methods construct the original store, EventsBunch and protobuf aliases, with real Combine sinks and AnyCancellable handles. One exercises the default original dispatcher. The other cases suspend only the original async registration boundary through an internal candidate-only initializer, so no historical same-fixture baseline compatibility is claimed."
+    },
+    {
+      "area": "Finite fixture lifecycle",
+      "finding": "Two-second XCTest witnesses bound controlled registration entry and completion. Continuations are released/resumed outside the driver lock. A successful completion witness is followed by joining the retained task. A timed-out branch records a test failure, cancels and releases controlled continuations, and deliberately does not claim that the task was drained."
+    },
+    {
+      "area": "Original App target",
+      "finding": "The fixed project contains the AnytypeTests file-system-synchronized group in the actual AnytypeTests target; the new fixture is not an exception. Current original settings are Swift 5 language mode with complete concurrency checking. No Swift compilation or host test run was performed, so this is source membership evidence only."
+    }
+  ],
+  "fixtureCoverage": [
+    "Default start returns only after the original dispatcher registration",
+    "Events delivered while the registration call is still suspended",
+    "Multiple spaces and full latest protobuf payload retention",
+    "Stop/clear plus already-captured retired callback",
+    "Replacement cancels only the earlier handle",
+    "Stop while registration awaits and late returned handle",
+    "Reversed completion order for two starts",
+    "Cancelled older start cannot clear a newer generation",
+    "Cancellation before registration returns fences captured events",
+    "Already-cancelled start leaves current subscription intact",
+    "Synchronous publication cancellation suppresses later bunch events",
+    "Cleanup before start and repeated cleanup",
+    "Store deallocation without token/cancellable cycle",
+    "Unrelated and local events preserve the current snapshot",
+    "Cancelling a completed start does not substitute for explicit stop"
+  ],
+  "documentationFindings": [
+    {
+      "id": "D1",
+      "severity": "EVIDENCE_METADATA",
+      "path": "docs/validation/20261208-next-sync-status-lifecycle/source-conservation-r1.json",
+      "field": "unchangedPublisherBodiesSHA256",
+      "actualRecorded": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "reason": "Author's slice selected the protocol startSubscription preceding the implementation and hashed empty bytes.",
+      "independentBodies": [
+        {
+          "prefix": "    nonisolated func statusPublisher(",
+          "bytes": 206,
+          "sha256": "787ed6223f97403c52ccc729339e3a05c34f5a00c1825707e91d7c32c2670740",
+          "fullBody": "    nonisolated func statusPublisher(spaceId: String) -> AnyPublisher<SpaceSyncStatusInfo, Never> {\n        storage.publisher\n            .compactMap { $0[spaceId] }\n            .eraseToAnyPublisher()\n    }"
+        },
+        {
+          "prefix": "    nonisolated func allSpacesStatusPublisher(",
+          "bytes": 200,
+          "sha256": "a943cfc73e7c9db97b59b5ac78bdd2b70f0cafc70d1c762a001a41bf02fc15cf",
+          "fullBody": "    nonisolated func allSpacesStatusPublisher() -> AnyPublisher<[SpaceSyncStatusInfo], Never> {\n        storage.publisher\n            .map { Array($0.values) }\n            .eraseToAnyPublisher()\n    }"
+        }
+      ],
+      "joinedWithTwoNewlinesSHA256": "79bbe860079312a303b08c67bff64359a9554af6d6ce0cb2e33baf7b8273981c",
+      "requiredFollowup": "Preserve r1 and publish a normal correction with exact nonempty bodies/digests. The complete three-operation inverse independently proves the original bodies are unchanged.",
+      "ownerAcknowledged": true
+    },
+    {
+      "id": "D2",
+      "severity": "DOCUMENTATION_SCOPE",
+      "path": "docs/validation/20261208-next-sync-status-lifecycle/README.md",
+      "reason": "The universal claim that a cancelled current start clears when registration returns is broader than the commit/cancel interleaving after canInstall=true.",
+      "correctBoundary": "Clear on rejected canInstall; explicit stop is the unconditional cache-cleaning operation. Cancellation after installation may retain a prior snapshot while cancelling/fencing events.",
+      "requiredFollowup": "Narrow the wording in a normal docs descendant; preserve original c20fc evidence and runtime bytes.",
+      "ownerAcknowledged": true
+    }
+  ],
+  "boundaries": {
+    "MacReads": 0,
+    "NativeRuns": 0,
+    "SwiftCompilerRuns": 0,
+    "sourceEdits": 0,
+    "fixtureEdits": 0,
+    "ownershipTransferred": false,
+    "tests": "ALL_15_NOT_RUN",
+    "device": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "originalIncidentCausality": "NOT_ESTABLISHED",
+    "historicalSameFixtureBaseline": "NOT_CLAIMED",
+    "newReviewGateRequested": false
+  },
+  "priorReviewerDiagnostics": {
+    "shape": "read-only shape inspection expected dict but observed list, before writes",
+    "inverseKey": "read-only checker first used a guessed fixture body key before writes; inspected and used exact newBody; complete forward/reverse then passed",
+    "effect": "No producer source or fixture change, no Native execution"
+  },
+  "atUTC": "2026-12-08T14:49:08.622030+00:00"
+}
