@@ -288,7 +288,9 @@ def validate_contract(value):
     for name, row in controller['files'].items():
         safe_name(name)
         require(name.startswith('Tools/OriginalEditor/ApplicationRelease/')
-                and set(row) == {'bytes', 'sha256'} and type(row['bytes']) is int and row['bytes'] > 0
+                and set(row) == {'bytes', 'sha256'} and type(row['bytes']) is int
+                and (row['bytes'] > 0 or (row['bytes'] == 0 and name.endswith('.log')
+                     and row['sha256'] == hashlib.sha256(b'').hexdigest()))
                 and re.fullmatch(r'[a-f0-9]{64}', row['sha256']), 'Malformed exact controller file closure')
     owners = []
     for role in ('compiler', 'consumer'):

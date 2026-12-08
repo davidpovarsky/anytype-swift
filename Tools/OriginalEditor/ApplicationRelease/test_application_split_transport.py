@@ -165,6 +165,35 @@ class TransportTests(unittest.TestCase):
 
 
 class ProvenanceTests(unittest.TestCase):
+
+    def test_original_empty_review_logs_keep_complete_controller_closure(self):
+        value = contract()
+        names = ['actual-predecessor.stderr.log', 'actual-source.stderr.log',
+                 'focused.stdout.log', 'inverse.stderr.log']
+        for name in names:
+            path = Path(__file__).parent / 'SIGNING_SOURCE_REVIEW' / name
+            raw = path.read_bytes()
+            self.assertEqual(raw, b'')
+            value['controller']['files'][
+                'Tools/OriginalEditor/ApplicationRelease/SIGNING_SOURCE_REVIEW/' + name
+            ] = {'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
+        self.assertIs(t.validate_contract(value), value)
+        self.assertEqual(len(value['controller']['files']), 5)
+
+    def test_empty_code_or_forged_empty_receipt_remains_rejected(self):
+        empty = hashlib.sha256(b'').hexdigest()
+        for name, size, checksum in [
+                ('guard.py', 0, empty), ('profile.json', 0, empty),
+                ('review.log', 0, 'a' * 64), ('review.log', -1, empty),
+                ('review.log', False, empty)]:
+            with self.subTest(name=name, size=size, checksum=checksum):
+                value = contract()
+                value['controller']['files'][
+                    'Tools/OriginalEditor/ApplicationRelease/' + name
+                ] = {'bytes': size, 'sha256': checksum}
+                with self.assertRaisesRegex(ValueError, 'controller file closure'):
+                    t.validate_contract(value)
+
     def test_separate_truthful_owners_admit_provenance_only(self):
         value = contract()
         self.assertEqual(t.validate_contract(value), value)
