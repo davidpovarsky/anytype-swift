@@ -216,6 +216,8 @@ def derive(originals, record, additional):
     # compiler, signing, API, resource, ownership and archive predicates.
     replacements.update({
         'run_release.py': [
+            ('from application_release_package_cache import stage',
+             'from application_split_release_package_cache import stage'),
             ('from application_native_simulator_signing import ',
              'from application_split_native_simulator_signing import '),
             ('from application_additional_native_seals import ',

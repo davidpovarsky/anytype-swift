@@ -1,0 +1,12 @@
+Traceback (most recent call last):
+  File "/Users/m1/builds/otz-release-cache-control-492f9042/Tools/OriginalEditor/ApplicationRelease/generate_split_release_package_cache.py", line 257, in <module>
+    print(json.dumps(prepare(args.root, args.evidence, args.control, args.destination,
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-release-cache-control-492f9042/Tools/OriginalEditor/ApplicationRelease/generate_split_release_package_cache.py", line 211, in prepare
+    policy = bind_metadata(original, before, execution, json.loads(lock_raw), json.loads(state_raw),
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/m1/builds/otz-release-cache-control-492f9042/Tools/OriginalEditor/ApplicationRelease/generate_split_release_package_cache.py", line 113, in bind_metadata
+    require(state == expected_state, 'Original 47-artifact cache metadata changed beyond owner paths')
+  File "/Users/m1/builds/otz-release-cache-control-492f9042/Tools/OriginalEditor/ApplicationRelease/generate_split_release_package_cache.py", line 33, in require
+    raise ValueError(message)
+ValueError: Original 47-artifact cache metadata changed beyond owner paths
