@@ -1,0 +1,110 @@
+{
+  "GCPReadEnvelope": {
+    "OSDiskFloorGiB": 4,
+    "archiveCopiedToGCP": false,
+    "diskMiB": 64,
+    "memoryMiB": 256
+  },
+  "MacReadEnvelope": {
+    "diskMiB": 64,
+    "includedOnceInExistingPDFSourceEnvelope": true,
+    "memoryMiB": 256
+  },
+  "actualBaselinePreserved": {
+    "actualCases": {
+      "failed": 7,
+      "passed": 3,
+      "skipped": 0,
+      "total": 10
+    },
+    "nativeAcceptance": false,
+    "nativeExit": 65,
+    "wrapperBudgetFailure": {
+      "erasedByCustody": false,
+      "wrapperAllowanceBytes": 25165824,
+      "wrapperKernelMaxRSSBytes": 33161216,
+      "wrapperMemoryBudgetExceeded": true
+    }
+  },
+  "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "all11888ArchiveAndLiveNodesMustBeVerified": true,
+  "all198RawBodiesMustBeReverified": true,
+  "atUTC": "2026-12-08T05:21:57.685824+00:00",
+  "attempts": 1,
+  "authorized": true,
+  "automaticRetry": false,
+  "bounds": {
+    "captureBytes": 12582912,
+    "outerAlarmSeconds": 540,
+    "outerWaitSeconds": 510,
+    "outputBytes": 33554432,
+    "proposedSentinelSeconds": 570,
+    "readFileBytes": 8388608,
+    "remoteAlarmSeconds": 480,
+    "rssBytes": 243269632,
+    "workSeconds": 450
+  },
+  "candidateExecutionAuthorized": false,
+  "completeInverse": {
+    "bytes": 1354434,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/whole-original-custody-reader-inverse-r1.json",
+    "sha256": "660fbdbf3ec1bd229cc8490e9b9b26d7a561abae88b508db83daba230508cc98"
+  },
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "currentTotalHeldPDF": {
+    "diskMiB": 2720,
+    "memoryMiB": 2304
+  },
+  "exportedWitnessContentQualified": false,
+  "independentReadSelfClosureMustBeHonest": "Retain actual local parent reaping/ESRCH and actual read PID/PGID; do not claim a process has independently observed its own absence. Use only an existing authorized original closure path if necessary; no recursive observer suite.",
+  "launcherTemplate": {
+    "bytes": 10047,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/launch-current-originals-r1.template.py",
+    "sha256": "137943bab1540e41625c45af102fd039186dc4e1b8a50f52b0965807eb76fe0c"
+  },
+  "onFailure": "Retain complete raw evidence and finite terminal outcome; no automatic rerun.",
+  "oneTimeBinding": "Replace exactly UNBOUND_SEPARATE_ROOT_ATOMIC_BASELINE_R4_CUSTODY_READ_GRANT in the unchanged original launcher by this grant SHA256; prove whole-byte inverse, publish and read back complete source/authority, adapt the existing one-use invoker by literals only, then dispatch once immediately. No further Root source pause for that exact binding.",
+  "originalArchive": {
+    "allMembersReadBack": true,
+    "allOwnedCommandGroupsClosed": true,
+    "archive": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-phase.tar.gz",
+    "bytes": 538324203,
+    "fileBytes": 929708641,
+    "liveTreesStable": true,
+    "manifest": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-manifest.json",
+    "manifestSHA256": "1aac28717adceb8086e0be83db6dd2a7eb72e8347a42169aae71fa9a0afd7ab7",
+    "members": 11888,
+    "sha256": "682918412cb143080a1e8b74f712b4aa20ecd977f505d81eea61c541bd19219f"
+  },
+  "originalXCResultBinaryBytesStillVerified": 116258573,
+  "reader": {
+    "bytes": 61713,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/read-current-originals-r1.py",
+    "sha256": "94ea0fbbf0f40823fa2e770b32758465332bbdc507470d4fbf5a79c00f14ad66"
+  },
+  "requiredFreeLocks": 3,
+  "requiredOriginalIdentities": 91,
+  "resourceReleaseAuthorized": false,
+  "review": {
+    "bytes": 6239,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/root-complete-original-atomic-custody-source-review-r1.json",
+    "sha256": "6a765aa75959fa0eca10267c2773882cfe995962161fbead2230efc09ec3e244"
+  },
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "route": {
+    "GCP": "host_d9371d7904a92eba",
+    "Mac1": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "ssh": "sudo -n -u ubuntu -H ssh -T -o BatchMode=yes -o StrictHostKeyChecking=yes -o ConnectTimeout=6 scaleway-mac",
+    "uid": 501
+  },
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "schema": "pinkha.root-one-original-atomic-r4-custody-read-grant/1",
+  "scope": "Exactly one original read-only full archive and four-root live verification, original numeric process and three-lock closure observations, and complete22 witness plus14 control capture. No Native, product writes, lease mutation, cache reuse, deletion or release.",
+  "task": "1221258535194862",
+  "wireCapture": {
+    "bytes": 639828,
+    "files": 36,
+    "witnessBytes": 23032,
+    "witnessFiles": 22
+  }
+}
