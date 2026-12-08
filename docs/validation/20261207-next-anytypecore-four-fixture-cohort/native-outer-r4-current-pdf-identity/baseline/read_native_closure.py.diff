@@ -1,0 +1,15 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r3-module-lock-baseline-r2/baseline/read_native_closure.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/read_native_closure.py
+@@ -2,9 +2,9 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ work=Path(CFG["workspace"]);control=Path(CFG["control"]);phase=control/"evidence"/CFG["attempt"]
+-assert work==Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r2-255b921a")
+-assert control==Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r2")
+-assert CFG["attempt"]=="core40-baseline-r2-20261207"
++assert work==Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r3-255b921a")
++assert control==Path("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r3")
++assert CFG["attempt"]=="core40-baseline-r3-20261208"
+ state=Path("/Users/m1/.local/state/mac-storage/leases")
+ prefix="pinkha-next-anytypecore-cohort40-255b921a-"+CFG["attempt"]
+ r={"schema":"pinkha.anytypecore-cohort40-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],

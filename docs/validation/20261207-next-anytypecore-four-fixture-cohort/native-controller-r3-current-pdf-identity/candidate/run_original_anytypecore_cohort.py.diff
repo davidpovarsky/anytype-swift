@@ -1,0 +1,24 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r2-module-lock/candidate/run_original_anytypecore_cohort.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/candidate/run_original_anytypecore_cohort.py
+@@ -16,9 +16,9 @@
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+ COHORT = "candidate"
+-ATTEMPT = "core40-candidate-r2-20261207"
+-WORK = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-candidate-r2-255b921a")
+-CONTROL = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r2")
++ATTEMPT = "core40-candidate-r3-20261208"
++WORK = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-candidate-r3-255b921a")
++CONTROL = P("/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r3")
+ BASELINE_SOURCE = "b766e38a3f84b359d59e992eb513fbce54ee0e54"
+ CANDIDATE_SOURCE = "0af837576d9632f208adab56ce87892be64113cc"
+ PACKAGE_BYTES = {"baseline":188829,"candidate":189552}
+@@ -1143,7 +1143,7 @@
+         assert allocation["baselineOutcomeDispositionSHA256"]==disposition
+         assert isinstance(json.loads(exact_input("qualified-baseline-disposition.json",disposition)),dict)
+     assert set(x["agent_id"] for x in spec["peers"])=={
+-        ROOT_AGENT,"agent-30674a23edc04dc3b3771c6d255c64dd","agent-ebb7b5e133444fe2b05edab1e3730b6d"}
++        ROOT_AGENT,"agent-30674a23edc04dc3b3771c6d255c64dd","agent-8af61d3d52e94198b2d2a0e250635bbb"}
+     for peer in spec["peers"]:
+         assert peer["conversation_id"]==CONVERSATION
+         assert type(peer["diskBytes"]) is int and peer["diskBytes"]>=0
