@@ -1,0 +1,124 @@
+{
+  "allFourLauncherFunctionsExact": {
+    "interrupted": "99b51778159117d4730bf611ae2676e8894ea80519b4f13cf56e7ea402dcb538",
+    "observe": "9da0b74a575236819e4cca9d27af6962a37b1f6e5feac4548415177f1aa664e6",
+    "save": "6a277033ebf4ae781f15312dce1ca59cafba936373baa404e3455af165d6aab5",
+    "stop": "b8f249f2ac40836f0e35f10e9cbac1135aa2de146cc1cc64364a74a3cee45a68"
+  },
+  "allWholeInversesExact": true,
+  "atUTC": "2026-12-08T00:48:42.822083+00:00",
+  "freshCapacityAndAtomicIntentAndExecLifecycleUnchanged": true,
+  "invoker": {
+    "bytes": 3091,
+    "gitBlob": "855719571775caf62aed7e6eaca47275a4b13e60",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/invoke-one-heading-custody-initial-refusal-r1.py",
+    "sha256": "c4f17dbc58aa8d606cacc0fa636d974f87a8a9c6e1062c64e809e6bdd0883377"
+  },
+  "invokerOperations": [
+    {
+      "after": "D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1')",
+      "before": "D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1')",
+      "childSHA256": "9ebe6ac646a7ef34fca846248e2d6c3133173f7dd28efb6b16fe5ae9ab209357",
+      "count": 1,
+      "label": "own distinct metadata read namespace",
+      "parentSHA256": "d6900f0d05f31322427168332846a23fd21b958592ddf41445b6165d0a392da5"
+    },
+    {
+      "after": "CHECKS=[('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/root-one-custody-initial-refusal-read-grant-r1.json', 4851, '2547b5059581411440d58d038f1937b8d11e6742872b5310b38b10b05093491c'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/root-complete-initial-refusal-source-review-r1.json', 28629, 'f6b6d5cd1c928d58ad83bee3ee1a30202930a34e89248e92e14107a76c66e89d'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/read-heading-custody-initial-refusal-r1.py', 21792, '90ab6928f2120778cdf5101d0c237bd8713e4e7d05587206160b7d09bd6f8196'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/launch-heading-custody-initial-refusal-r1.py', 14251, 'cbe95ced2f982e03518c9228d5558f1b0678eca02705ed56b41eb6c805aa98f0')]",
+      "before": "CHECKS=[('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-one-native-failure-diagnostic-read-grant-r1.json', 4212, '0644421d8ad40b989a76d1b3bcb430469873943503a77e6f9fa3c316740ac7eb'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-complete-diagnostic-source-review-r1.json', 5657, '8a637e5484ba7961b0d063bc8334a194f1b889c5a99162ea16ba7f69e168a9ae'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/read-cold-native-r2-failure-diagnostic-r1.py', 17840, '6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/launch-cold-native-r2-failure-diagnostic-r1.py', 11191, '258f1ad923f65cf9531fdcdb203ca86c9f155e4dc63a0a6e88a214b9cbc923ab')]",
+      "childSHA256": "213cf2a683be551e8403c971b42b3031b54e514ad2507e3c99e64e0da59d66d5",
+      "count": 1,
+      "label": "exact current grant review source and launcher",
+      "parentSHA256": "9ebe6ac646a7ef34fca846248e2d6c3133173f7dd28efb6b16fe5ae9ab209357"
+    },
+    {
+      "after": "for name in ('metadata-read-invocation-intent-r1.json', 'heading-custody-initial-refusal-transport-r1.json', 'heading-custody-initial-refusal-stdout-r1.bin', 'heading-custody-initial-refusal-stderr-r1.bin', 'complete-selected-diagnostic-r1.json.gz', 'actual-selected-originals', 'actual-heading-custody-initial-refusal-r1.json', 'controller-cold-r2-dispatch.json', 'original-managed-lease.json'):",
+      "before": "for name in ('diagnostic-read-invocation-intent-r1.json', 'cold-native-r2-failure-diagnostic-transport-r1.json', 'cold-native-r2-failure-diagnostic-stdout-r1.bin', 'cold-native-r2-failure-diagnostic-stderr-r1.bin', 'complete-selected-diagnostic-r1.json.gz', 'actual-selected-originals', 'actual-cold-native-r2-failure-diagnostic-r1.json', 'controller-cold-r2-dispatch.json', 'original-managed-lease.json'):",
+      "childSHA256": "7be2fef356d838b5930d4b629055c097b2bcc0f3115126b93b5526cb30bec890",
+      "count": 1,
+      "label": "exclusive unchanged output refusal",
+      "parentSHA256": "213cf2a683be551e8403c971b42b3031b54e514ad2507e3c99e64e0da59d66d5"
+    },
+    {
+      "after": "The single custody-refusal metadata read has already started or has output",
+      "before": "The single diagnostic read has already started or has output",
+      "childSHA256": "28a367de811bf7b8d63ec8424848cb6be2773bcdec5c42fefbb82d92bd1807b7",
+      "count": 1,
+      "label": "truthful scoped refusal label",
+      "parentSHA256": "7be2fef356d838b5930d4b629055c097b2bcc0f3115126b93b5526cb30bec890"
+    },
+    {
+      "after": "pinkha-one-heading-custody-initial-refusal-read-intent/1",
+      "before": "pinkha-one-cold-r2-failure-diagnostic-read-intent/1",
+      "childSHA256": "358d1caaa9182d8e922cea97b9ba21ef8dbcc772421c84d8ce75ac8899b2e573",
+      "count": 1,
+      "label": "one exact reader intent schema",
+      "parentSHA256": "28a367de811bf7b8d63ec8424848cb6be2773bcdec5c42fefbb82d92bd1807b7"
+    },
+    {
+      "after": "\"grantSHA256\":'2547b5059581411440d58d038f1937b8d11e6742872b5310b38b10b05093491c'",
+      "before": "\"grantSHA256\":'0644421d8ad40b989a76d1b3bcb430469873943503a77e6f9fa3c316740ac7eb'",
+      "childSHA256": "60205d63692f7d20a149c37ebee26ead0df146376e1da761ad1fac7ff712a060",
+      "count": 1,
+      "label": "exact current grant field",
+      "parentSHA256": "358d1caaa9182d8e922cea97b9ba21ef8dbcc772421c84d8ce75ac8899b2e573"
+    },
+    {
+      "after": "ONE_EXACT_CUSTODY_REFUSAL_METADATA_READ_NOW",
+      "before": "ONE_EXACT_DIAGNOSTIC_READ_NOW",
+      "childSHA256": "fa701ad0175c67d104ad0f8c93e097f193e116d804a3d1af1f7f0819768e8d42",
+      "count": 1,
+      "label": "exact one operation label",
+      "parentSHA256": "60205d63692f7d20a149c37ebee26ead0df146376e1da761ad1fac7ff712a060"
+    },
+    {
+      "after": "D/\"metadata-read-invocation-intent-r1.json\"",
+      "before": "D/\"diagnostic-read-invocation-intent-r1.json\"",
+      "childSHA256": "bdb436cbb5805b73553a9bb779114b9140e1530145346b2f717652e6ed9ba2ef",
+      "count": 1,
+      "label": "exclusive intent",
+      "parentSHA256": "fa701ad0175c67d104ad0f8c93e097f193e116d804a3d1af1f7f0819768e8d42"
+    },
+    {
+      "after": "D/\"launch-heading-custody-initial-refusal-r1.py\"",
+      "before": "D/\"launch-cold-native-r2-failure-diagnostic-r1.py\"",
+      "childSHA256": "c4f17dbc58aa8d606cacc0fa636d974f87a8a9c6e1062c64e809e6bdd0883377",
+      "count": 1,
+      "label": "reviewed bound launcher",
+      "parentSHA256": "bdb436cbb5805b73553a9bb779114b9140e1530145346b2f717652e6ed9ba2ef"
+    }
+  ],
+  "invokerParent": {
+    "bytes": 2962,
+    "gitBlob": "8d5e0968735d94f4d20edda8c74c9fbdc61b6bcc",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/invoke-one-cold-r2-failure-diagnostic-read-r1.py",
+    "sha256": "d6900f0d05f31322427168332846a23fd21b958592ddf41445b6165d0a392da5"
+  },
+  "launcher": {
+    "bytes": 14251,
+    "gitBlob": "d81138619fba7021480980a26ce35dbdb1321882",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/launch-heading-custody-initial-refusal-r1.py",
+    "sha256": "cbe95ced2f982e03518c9228d5558f1b0678eca02705ed56b41eb6c805aa98f0"
+  },
+  "launcherOperations": [
+    {
+      "after": "2547b5059581411440d58d038f1937b8d11e6742872b5310b38b10b05093491c",
+      "before": "UNBOUND_ROOT_HEADING_CUSTODY_REFUSAL_READ",
+      "count": 1
+    }
+  ],
+  "launcherParent": {
+    "bytes": 14228,
+    "gitBlob": "ee9b21d76405d958380893a8014661a90878d4a5",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/launch-heading-custody-initial-refusal-r1.template.py",
+    "sha256": "695d386ff0f0df19110dda7f42b7afdd22489ee9f71fdef1807cda811366901b"
+  },
+  "noMacInvocation": true,
+  "readerUnchanged": {
+    "bytes": 21792,
+    "gitBlob": "b2505fc07bbc89c5b7dc25a36a0c37326807479d",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/read-heading-custody-initial-refusal-r1.py",
+    "sha256": "90ab6928f2120778cdf5101d0c237bd8713e4e7d05587206160b7d09bd6f8196"
+  },
+  "schema": "pinkha-heading-custody-initial-refusal-one-grant-inverse/1"
+}
