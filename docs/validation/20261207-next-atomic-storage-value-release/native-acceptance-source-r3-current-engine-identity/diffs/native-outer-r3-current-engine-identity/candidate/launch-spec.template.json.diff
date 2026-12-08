@@ -1,0 +1,78 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r2-module-lock/candidate/launch-spec.template.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/candidate/launch-spec.template.json
+@@ -1,28 +1,28 @@
+ {
+   "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+-  "allocationGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r2-module-lock/candidate/root-allocation.json",
++  "allocationGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/candidate/root-allocation.json",
+   "allocationSHA256": null,
+-  "attempt": "candidate-r2-module-lock-20261207-f4487ab8",
++  "attempt": "candidate-r3-current-engine-identity-20261208-f4487ab8",
+   "attempts": 1,
+   "automaticRetry": false,
+   "baselinePrerequisite": null,
+-  "bootstrapSHA256": "c2bd3618e857af14a29c5fe53f7abb013d0d79713a5aff2cea4c0a9716c57db2",
+-  "cancelReaderSHA256": "f53d496c34400a40dad41db60ab173fef30b11e4e47b91be8f00bee5410551d1",
++  "bootstrapSHA256": "9f5e6f5ba15ccc06f7ea70d39791f670bc90f030a1fada76d1968c921ac03ec4",
++  "cancelReaderSHA256": "5251d73cac15227694bf5b9175d8843023c3b84b9aef205fdc9ccd5b3a638f3f",
+   "candidateAuthorized": true,
+-  "closureReaderSHA256": "344b2311d16d511c1702b83e04ee2c9fe288a7c73a3313c80fe79a649d010333",
++  "closureReaderSHA256": "140accf400b3688ae579f04a8150481d53baa0327de59744158396a21a23367f",
+   "cohort": "candidate",
+-  "control": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r2-255b921a-f4487ab8/native-candidate-r2-module-lock",
+-  "controllerSHA256": "056bdd7f3090d1b1ac01765c4fd593ec1500acd20d8c1fddaeacd76ebf0e5c1b",
++  "control": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r3-255b921a-f4487ab8/native-candidate-r3-current-engine-identity",
++  "controllerSHA256": "d9ba9bbedea22ee5f9e4296291847837dbd1c28b70556430646b95c3ccb9f529",
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+   "executionBinding": null,
+-  "gcpExecutionDirectory": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/candidate-r2-module-lock-20261207-f4487ab8",
++  "gcpExecutionDirectory": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/candidate-r3-current-engine-identity-20261208-f4487ab8",
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+-  "launcherSHA256": "aeadb2e90900c46c3c6e1a1226640ab549316c95db8d29ce5e588d6cb972b787",
++  "launcherSHA256": "dbb80ba4046c69475c5725386dfd05956c141ef6107fca42173f8d6c9775c02f",
+   "methods": 10,
+   "nativeAllocation": false,
+   "nativeDiskBytes": 2684354560,
+   "nativeMemoryBytes": 2147483648,
+-  "nativeSpecSHA256": "8626d37ad45a0843a27e89552743be10f1ec30453f050d89492f3d4871f4e04c",
++  "nativeSpecSHA256": "abd7fa6ed02530c34a3205d12133a58adfe45b83dae3c03070f24b19392ffd26",
+   "outerTotalSeconds": 2640,
+   "peers": [
+     {
+@@ -34,7 +34,7 @@
+       "note": "Current source coordination forecast; future dispatch requires fresh actual binding."
+     },
+     {
+-      "agent_id": "agent-3f0aa566e5f5467cb3a39b8f30884658",
++      "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+       "diskBytes": 67108864,
+       "label": "engine",
+@@ -60,7 +60,7 @@
+       "sha256": null
+     },
+     "controller": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r2-module-lock/candidate/root-controller-source-review-r1.json",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r3-current-engine-identity/candidate/root-controller-source-review-r1.json",
+       "sha256": null
+     },
+     "native-preparation-source-allocation": {
+@@ -80,7 +80,7 @@
+       "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+     },
+     "whole-new-outer-review": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r2-module-lock/candidate/root-whole-outer-source-review-r1.json",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/candidate/root-whole-outer-source-review-r1.json",
+       "sha256": null
+     },
+     "whole-original-package-route": {
+@@ -98,7 +98,7 @@
+   "sourceDiskBytes": 167772160,
+   "sourceMemoryBytes": 268435456,
+   "status": "SOURCE_ONLY_UNBOUND_NO_NATIVE_AUTHORIZATION",
+-  "supervisorSHA256": "1c1ca9d9d8c9ce6470a32a77210904814040cfef222b4bbbb3f6d4a61c50b7dd",
++  "supervisorSHA256": "9c3dafc0565f04df934bef08de749ef22d09fb20b06237925daf9514b9ee6092",
+   "templateBoundary": "SOURCE ONLY. Exact whole source/current peer binding, Root one-use allocation and public payload readback are required. Candidate additionally requires actual complete baseline disposition; no automatic chaining.",
+-  "workspace": "/Users/m1/builds/pinkha-next-atomic-storage-candidate-r2-module-lock-255b921a-f4487ab8"
++  "workspace": "/Users/m1/builds/pinkha-next-atomic-storage-candidate-r3-current-engine-identity-255b921a-f4487ab8"
+ }

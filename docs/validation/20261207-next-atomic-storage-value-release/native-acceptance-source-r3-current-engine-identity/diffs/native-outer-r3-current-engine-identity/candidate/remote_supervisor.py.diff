@@ -1,0 +1,31 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r2-module-lock/candidate/remote_supervisor.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/candidate/remote_supervisor.py
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-atomic-storage-candidate-r2-module-lock-255b921a-f4487ab8")
+-CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r2-255b921a-f4487ab8")
++WORK = Path("/Users/m1/builds/pinkha-next-atomic-storage-candidate-r3-current-engine-identity-255b921a-f4487ab8")
++CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r3-255b921a-f4487ab8")
+ SOURCE = "e1d56f2a1474cb486e1acd475670470fe6b7be5a"
+-CONTROLLER_SHA = "056bdd7f3090d1b1ac01765c4fd593ec1500acd20d8c1fddaeacd76ebf0e5c1b"
++CONTROLLER_SHA = "d9ba9bbedea22ee5f9e4296291847837dbd1c28b70556430646b95c3ccb9f529"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-8af61d3d52e94198b2d2a0e250635bbb"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -50,12 +50,12 @@
+ bootstrap_mask = json.loads(os.environ.pop("SYNCHRONIZED_ARRAY_PARENT_SIGNAL_MASK"))
+ assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
+ assert args.source==SOURCE
+-assert re.fullmatch("candidate-r2-module-lock-20261207-f4487ab8",args.attempt)
++assert re.fullmatch("candidate-r3-current-engine-identity-20261208-f4487ab8",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"native-candidate-r2-module-lock"
++CONTROL = CONTROL_ROOT/"native-candidate-r3-current-engine-identity"
+ CONTROLLER = CONTROL/"run_original_anytypecore_baseline.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt

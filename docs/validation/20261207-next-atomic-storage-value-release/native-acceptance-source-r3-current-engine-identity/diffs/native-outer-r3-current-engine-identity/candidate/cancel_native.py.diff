@@ -1,0 +1,15 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r2-module-lock/candidate/cancel_native.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/candidate/cancel_native.py
+@@ -1,9 +1,9 @@
+ import hashlib,json,os,socket,stat
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+-root=Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r2-255b921a-f4487ab8")
+-assert CFG["control"]==str(root/"native-candidate-r2-module-lock")
+-assert CFG["attempt"]=="candidate-r2-module-lock-20261207-f4487ab8"
++root=Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r3-255b921a-f4487ab8")
++assert CFG["control"]==str(root/"native-candidate-r3-current-engine-identity")
++assert CFG["attempt"]=="candidate-r3-current-engine-identity-20261208-f4487ab8"
+ allocation=CFG["allocationRecord"];raw=CFG["allocationRaw"].encode()
+ assert hashlib.sha256(raw).hexdigest()==CFG["allocationSHA256"] and json.loads(raw)==allocation
+ assert allocation["schema"]=="pinkha.atomic-storage-root-native-allocation/1"

@@ -1,0 +1,38 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r2-module-lock/baseline/control_bootstrap.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/baseline/control_bootstrap.py
+@@ -2,14 +2,14 @@
+ from pathlib import Path
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+-ROOT=Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r2-255b921a-f4487ab8")
+-WORK=Path("/Users/m1/builds/pinkha-next-atomic-storage-baseline-r2-module-lock-255b921a-f4487ab8")
++ROOT=Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r3-255b921a-f4487ab8")
++WORK=Path("/Users/m1/builds/pinkha-next-atomic-storage-baseline-r3-current-engine-identity-255b921a-f4487ab8")
+ AGENT="agent-8af61d3d52e94198b2d2a0e250635bbb"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-f4487ab8e6b34c8dabbdda5d676e76ed"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="523cfc1622fa9b7ea749fb4b95b0f8f6d614e771"
+-CONTROL_SHA="9fabf7ff9826e124ff4dfb1f0ea802811b94238887a17e0dfa4fbfa6e7c6c8ba"
++CONTROL_SHA="933113aaeb21a0146beae8af1b4f8c359f6c1f5b93ead559b5dae3487770a25a"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+@@ -106,7 +106,7 @@
+     assert obj["schema"]=="pinkha.atomic-storage-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("baseline-r2-module-lock-20261207-f4487ab8",obj["attempt"])
++    assert re.fullmatch("baseline-r3-current-engine-identity-20261208-f4487ab8",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+     assert len(expected)==14 and set(obj["files"])==expected
+     files={}
+@@ -151,7 +151,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"native-baseline-r2-module-lock";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"native-baseline-r3-current-engine-identity";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():
