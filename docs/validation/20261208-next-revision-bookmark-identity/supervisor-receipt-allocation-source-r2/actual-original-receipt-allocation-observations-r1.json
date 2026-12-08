@@ -1,0 +1,218 @@
+{
+  "actualMacPeakBytes": 31686656,
+  "allOriginalMacFailuresRetained": true,
+  "atUTC": "2026-12-08T12:21:20.893496+00:00",
+  "exactOriginalPrefix": {
+    "MacGuardQualification": false,
+    "atUTC": "2026-12-08T11:59:41.090787+00:00",
+    "current": 6384300,
+    "exactOriginalPrefix": "    raw=regular(PHASE/\"receipt.json\",16*MIB)\n    receipt_input={\"path\":str(PHASE/\"receipt.json\"),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n    # json.loads(bytes) decodes the same text while its caller still owns raw.\n    # Retire that full binary copy before allocating the complete JSON object.\n    text=raw.decode(json.detect_encoding(raw),\"surrogatepass\")\n    del raw\n    v=json.loads(text)\n    del text\n",
+    "fullObjectSHA256": "49beec42a8892eea7b3833b8a15de788ce32331b8b7c5681775de7ad2738b689",
+    "largestRetainedAllocations": [
+      {
+        "bytes": 6371876,
+        "count": 78714,
+        "trace": "/usr/lib/python3.12/json/decoder.py:353"
+      },
+      {
+        "bytes": 2421,
+        "count": 39,
+        "trace": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7f50e30deb534ea5bd24a37f7e7f5849/measure-exact-original-bookmark-supervisor-receipt-prefix-r1.py:15"
+      },
+      {
+        "bytes": 2218,
+        "count": 14,
+        "trace": "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7f50e30deb534ea5bd24a37f7e7f5849/measure-exact-original-bookmark-supervisor-receipt-prefix-r1.py:17"
+      },
+      {
+        "bytes": 618,
+        "count": 2,
+        "trace": "/usr/lib/python3.12/pathlib.py:387"
+      },
+      {
+        "bytes": 548,
+        "count": 2,
+        "trace": "/usr/lib/python3.12/pathlib.py:357"
+      },
+      {
+        "bytes": 534,
+        "count": 2,
+        "trace": "/usr/lib/python3.12/json/__init__.py:299"
+      },
+      {
+        "bytes": 450,
+        "count": 2,
+        "trace": "/usr/lib/python3.12/json/__init__.py:244"
+      },
+      {
+        "bytes": 434,
+        "count": 2,
+        "trace": "<frozen posixpath>:71"
+      }
+    ],
+    "linuxPeakRSSBytes": 54902784,
+    "nativeReceiptBytes": 3883719,
+    "peak": 10281597,
+    "samples": [
+      {
+        "current": 3028,
+        "event": "line",
+        "line": 2,
+        "peak": 3060,
+        "source": "    raw=regular(PHASE/\"receipt.json\",16*MIB)"
+      },
+      {
+        "current": 3890013,
+        "event": "line",
+        "line": 3,
+        "peak": 3894974,
+        "source": "    receipt_input={\"path\":str(PHASE/\"receipt.json\"),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}"
+      },
+      {
+        "current": 3893719,
+        "event": "line",
+        "line": 6,
+        "peak": 3895579,
+        "source": "    text=raw.decode(json.detect_encoding(raw),\"surrogatepass\")"
+      },
+      {
+        "current": 7778280,
+        "event": "line",
+        "line": 7,
+        "peak": 7778280,
+        "source": "    del raw"
+      },
+      {
+        "current": 3894828,
+        "event": "line",
+        "line": 8,
+        "peak": 7779329,
+        "source": "    v=json.loads(text)"
+      },
+      {
+        "current": 10267893,
+        "event": "line",
+        "line": 9,
+        "peak": 10281597,
+        "source": "    del text"
+      },
+      {
+        "current": 6384306,
+        "event": "line",
+        "line": 10,
+        "peak": 10281597,
+        "source": "    return v"
+      },
+      {
+        "current": 6384635,
+        "event": "return",
+        "line": 10,
+        "peak": 10281597,
+        "source": "    return v"
+      }
+    ],
+    "sourceChanged": false
+  },
+  "freshOwnScope": {
+    "atUTC": "2026-12-08T12:18:01.665283+00:00",
+    "heartbeat": {
+      "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+      "agent_kind": "chatgpt",
+      "at": 1796731398,
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+      "evidence": "Root ended834bc/currenta55a: Native0, current64MiBdisk/256MiBRAM. Full36private20f5+Root1f5e; archive/live independent read pending. CoreR7 frozen5a7e; original supervisor allocation diagnosis on GCP",
+      "first_at": 1796683698,
+      "project": "Anytype / Pinkha",
+      "project_id": "7853a1da0910baa288f733d9bac9188b",
+      "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+      "stage": "SOURCE ONLY Engine64/256; Bookmark13PASS2FAIL; supervisor30.21875>24MiB FAILED",
+      "state": "working"
+    },
+    "heartbeatSHA256": "a304643ce1d95889aa58cec18965ef03a7d6a3128921cab6d457638e4e47520b",
+    "matchingProcessLines": [],
+    "namespace": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2",
+    "namespaceExists": false,
+    "originalRows": [
+      {
+        "bytes": 19620,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/remote_supervisor.py",
+        "sha256": "42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519"
+      },
+      {
+        "bytes": 3883719,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/026-receipt.json",
+        "sha256": "ab442b8639eb8d0484dd6269b7f91a44f606c31c5530cdde8e2eb7181808d7bf"
+      },
+      {
+        "bytes": 1551,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-bookmark-baseline-r1.json",
+        "sha256": "a55a7c857ccde4d9db45fd6cd054c083bd10fc2ea345e4319d9570d55f9d6cbd"
+      }
+    ],
+    "psExit": 0
+  },
+  "initialUnboundedAllStringExperiment": {
+    "MacAcceptance": false,
+    "current": 4615573,
+    "elapsed": 0.22424498002510518,
+    "exactOriginalCompleteValuePreserved": true,
+    "fullObjectSHA256": "49beec42a8892eea7b3833b8a15de788ce32331b8b7c5681775de7ad2738b689",
+    "integerEqualValueRedundancyBytes": 428560,
+    "integerUniqueValueCount": 4484,
+    "kind": "GCP_ALLOCATION_EXPERIMENT_ONLY_NOT_RUNTIME_SOURCE",
+    "nativeInvocations": 0,
+    "originalSourceModified": false,
+    "peak": 8721700,
+    "postMeasurementObjectShape": {
+      "NoneType": [
+        1,
+        16
+      ],
+      "bool": [
+        2,
+        56
+      ],
+      "dict": [
+        12322,
+        3228424
+      ],
+      "float": [
+        31,
+        744
+      ],
+      "int": [
+        19576,
+        557080
+      ],
+      "list": [
+        573,
+        134872
+      ],
+      "str": [
+        8193,
+        693980
+      ]
+    },
+    "source": "def decode_only():\n raw=P.read_bytes()\n receipt_input={\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n text=raw.decode(json.detect_encoding(raw),\"surrogatepass\")\n del raw\n strings={}\n def share_strings(record):\n  pending=[record]\n  while pending:\n   container=pending.pop()\n   for key,value in (container.items() if isinstance(container,dict) else enumerate(container)):\n    if isinstance(value,str):\n     container[key]=strings.setdefault(value,value)\n    elif isinstance(value,list):\n     pending.append(value)\n  return record\n value=json.loads(text,object_hook=share_strings)\n del text, strings\n return value\n",
+    "stringEqualValueRedundancyBytes": 1867,
+    "stringUniqueValueCount": 8169
+  },
+  "initialUnboundedDictionaryStringExperiment": {
+    "MacAcceptance": false,
+    "current": 4804501,
+    "elapsed": 0.3908621569862589,
+    "exactOriginalCompleteValuePreserved": true,
+    "fullObjectSHA256": "49beec42a8892eea7b3833b8a15de788ce32331b8b7c5681775de7ad2738b689",
+    "kind": "GCP_ALLOCATION_EXPERIMENT_ONLY_NOT_RUNTIME_SOURCE",
+    "nativeInvocations": 0,
+    "originalSourceModified": false,
+    "peak": 8910579,
+    "source": "def decode_only():\n raw=P.read_bytes()\n receipt_input={\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n text=raw.decode(json.detect_encoding(raw),\"surrogatepass\")\n del raw\n strings={}\n def share_strings(record):\n  for key,value in record.items():\n   if isinstance(value,str):record[key]=strings.setdefault(value,value)\n  return record\n value=json.loads(text,object_hook=share_strings)\n del text, strings\n return value\n"
+  },
+  "nativeActions": 0,
+  "newMacAcceptance": false,
+  "schema": "pinkha.bookmark.supervisor-actual-allocation-observations/1",
+  "sourceDerivativeMeasured": false,
+  "unchangedMacGuardBytes": 25165824
+}

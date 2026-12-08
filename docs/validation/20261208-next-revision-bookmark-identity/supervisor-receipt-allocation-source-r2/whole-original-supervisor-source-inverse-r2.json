@@ -1,0 +1,100 @@
+{
+  "Mac24MiBQualified": false,
+  "actualObservations": {
+    "bytes": 8549,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/actual-original-receipt-allocation-observations-r1.json",
+    "sha256": "6a232decb1f040521af2f461e1373f3f0ee8787439da1269ba52d98761768c07"
+  },
+  "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "allOriginalReceiptFieldsAndTypesRetained": true,
+  "allOriginalRuntimeGuardsUnchanged": true,
+  "atUTC": "2026-12-08T12:21:20.908775+00:00",
+  "author": {
+    "bytes": 6106,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/create-original-bounded-string-sharing-source-r2.py",
+    "sha256": "7eb7f2e0f40276432dfbc7d8fa36d948374bb28c0fc1b05bb27404696559f7bd"
+  },
+  "chains": [
+    {
+      "fullInverseExact": true,
+      "operations": [
+        {
+          "afterSHA256": "c9e3505a7e8fddd27064a66515c20d76a4903348fdf3a1e8c7bfbdd46a350be5",
+          "beforeSHA256": "42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519",
+          "count": 1,
+          "new": "    # Preserve every decoded value while sharing only equal immutable strings.\n    # The local cache is bounded and retired before receipt validation continues.\n    shared_strings={}\n    shared_string_bytes=0\n    def share_strings(record):\n        nonlocal shared_string_bytes\n        pending=[record]\n        while pending:\n            container=pending.pop()\n            for key,value in (container.items() if isinstance(container,dict) else enumerate(container)):\n                if isinstance(value,str):\n                    shared=shared_strings.get(value)\n                    if shared is not None:\n                        container[key]=shared\n                    elif len(shared_strings)<8192:\n                        size=sys.getsizeof(value)\n                        if shared_string_bytes+size<=512*1024:\n                            shared_strings[value]=value\n                            shared_string_bytes+=size\n                elif isinstance(value,list):\n                    pending.append(value)\n        return record\n    v=json.loads(text,object_hook=share_strings)\n    del text, shared_strings, share_strings\n",
+          "newPositions": [
+            7959
+          ],
+          "old": "    v=json.loads(text)\n    del text\n",
+          "oldPositions": [
+            7959
+          ]
+        }
+      ],
+      "original": {
+        "bytes": 19620,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/remote_supervisor.py",
+        "sha256": "42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519"
+      },
+      "output": {
+        "bytes": 20711,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/remote_supervisor.receipt-string-sharing.py",
+        "sha256": "c9e3505a7e8fddd27064a66515c20d76a4903348fdf3a1e8c7bfbdd46a350be5"
+      }
+    }
+  ],
+  "immutableStringCacheLimits": {
+    "entries": 8192,
+    "valueObjectBytes": 524288
+  },
+  "nativeInvocations": 0,
+  "originalArchiveCustodyQualificationUnchanged": true,
+  "originalInputsUnchanged": {
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/supervisor-receipt-memory-source-r1/control-original-supervisor-receipt-lifetime-r1.py": "ca645853d57e03bbd22b8322e57149a8a57c26b0704c0191bc2e467406e31931",
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-bookmark-baseline-r1.json": "a55a7c857ccde4d9db45fd6cd054c083bd10fc2ea345e4319d9570d55f9d6cbd",
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/026-receipt.json": "ab442b8639eb8d0484dd6269b7f91a44f606c31c5530cdde8e2eb7181808d7bf",
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/actual-outcome-intake-r1/complete-raw-read-r1/decoded-private-originals-r1/034-pinkha-next-revision-bookmark-255b921a-bookmark-baseline-r1-20261208.json": "75d94a63fdc5f57ad284f9195bd00aaa0caa7562283640f8b0b85d1a9cf2cd6d",
+    "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/remote_supervisor.py": "42648cfba6a2c65e0dac620f74b4d8c9e8d3b0710c9fe532cab0faabab294519"
+  },
+  "rootContinuation": "Original supervisor allocation/lifetime diagnosis and narrow source correction under the existing source64/256 allocation; no Mac or Native authority.",
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.bookmark.supervisor-bounded-string-sharing-source-inverse/1",
+  "sourceOutput": [
+    {
+      "bytes": 20711,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/remote_supervisor.receipt-string-sharing.py",
+      "sha256": "c9e3505a7e8fddd27064a66515c20d76a4903348fdf3a1e8c7bfbdd46a350be5"
+    }
+  ],
+  "sourceRole": {
+    "bytes": 1551,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-bookmark-baseline-r1.json",
+    "sha256": "a55a7c857ccde4d9db45fd6cd054c083bd10fc2ea345e4319d9570d55f9d6cbd"
+  },
+  "status": "SOURCE_ONLY_UNBOUND_NO_NATIVE",
+  "wholeFunctionProof": [
+    {
+      "changedFunctions": [
+        "reconcile"
+      ],
+      "functionCount": 12,
+      "original": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/baseline/outer/remote_supervisor.py",
+      "successor": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/supervisor-receipt-allocation-source-r2/remote_supervisor.receipt-string-sharing.py",
+      "unchangedCount": 11,
+      "unchangedFunctionHashes": {
+        "absent": "a5f4632891118f29aaf439ba7c1e39a08cc6d4c40030b3b6958e5cf1ac8a84cb",
+        "forward_cancel": "ab353efe93e97ad92e27a8bd89090bc709f904335853613a2421f0138bf4bcf0",
+        "now": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+        "observe": "3b0b3318523b119c88e10c8fd26d3a769a3d38a23b3b96da4859a808c0733404",
+        "observe_cancel": "b9063853a2ba7e55feb4b34883ca44a009d186d5c45ce0640e17936799cf1f14",
+        "on_signal": "2abb7c9556d60d17f1aea80b1ef0086877913a8346be2200b5c8605eccc1ed0b",
+        "put": "e49bc3145ac6b1c53fbeee260f3b87278325582c64ab5f86816183f0d819d6dd",
+        "reap": "89d7e2adcae5e7d23f82b390d2881d0282b9fc258bd3abb3820c90d3481e56eb",
+        "regular": "c228cbf4e239c5a6366aa8bd44e7e302837f4731cae541383196183ddd5f5ac6",
+        "save": "fa5acd445b0758d18bfaa901f6eff5b618f28e1098f352f5c2fe87ea22225031",
+        "sha": "326c610547d0e77bf443c04b2d9e0876c547d1ea874482d38a325ce9a2ee7e7f"
+      }
+    }
+  ]
+}
