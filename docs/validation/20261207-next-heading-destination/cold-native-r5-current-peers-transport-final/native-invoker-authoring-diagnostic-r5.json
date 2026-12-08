@@ -1,0 +1,24 @@
+{
+  "NativeInvocations": 0,
+  "allEightOutputsFreshAbsent": {
+    "exclusive-native-intent-r5-current-peers.json": true,
+    "invoke-one-native-r5-current-peers.py": true,
+    "native-cold-r5-current-peers-stderr.bin": true,
+    "native-cold-r5-current-peers-stdout.bin": true,
+    "native-cold-r5-current-peers-transport.json": true,
+    "native-invocation-started-r5-current-peers.json": true,
+    "original-native-invoker-r5.diff": true,
+    "whole-original-native-invoker-inverse-r5.json": true
+  },
+  "atUTC": "2026-12-08T07:27:42.935127+00:00",
+  "cause": "Whole-inverse authoring checker tested a bare replacement SHA for uniqueness, but the same new value is present in CHECKS and marker. Three inverse entries are narrowed to the unchanged existing marker field prefix; runtime substitutions and original AST remain unchanged.",
+  "failedBeforeAnyAuthoredOutput": true,
+  "observedError": {
+    "duration": 0.26,
+    "ok": true,
+    "output": "Traceback (most recent call last):\n  File \"<string>\", line 49, in <module>\nAssertionError",
+    "returncode": 1
+  },
+  "parentSHA256": "59b4af5158cd63937a6950182a1ca9dba5afd9a6559c0721e974434b23e95ffa",
+  "schema": "pinkha-heading-r5-native-invoker-authoring-diagnostic/1"
+}
