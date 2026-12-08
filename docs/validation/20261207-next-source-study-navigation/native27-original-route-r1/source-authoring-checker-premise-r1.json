@@ -1,0 +1,55 @@
+{
+  "MacActions": 0,
+  "NativeActions": 0,
+  "actualFourLiteralOnlyHelpers": [
+    "exception_hook",
+    "launch_owned",
+    "cold_materialize_original_package",
+    "cold_allocated_snapshot"
+  ],
+  "all35OriginalHelperASTComparisonsHadAlreadyPassed": true,
+  "atUTC": "2026-12-08T10:00:29.757016+00:00",
+  "completeTraceback": "Traceback (most recent call last):\n  File \"<string>\", line 197, in <module>\nAssertionError: ['exception_hook', 'launch_owned', 'cold_materialize_original_package', 'cold_allocated_snapshot']\n",
+  "correction": "Only the authoring checker expected-name literal is corrected; candidate runtime source is unchanged.",
+  "failedAssertion": "expected changed-helper name cold_budget; actual original enclosing helper is cold_allocated_snapshot",
+  "freshOutputAbsences": [
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/source-freeze-template-r1"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-template-r1"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/whole-original-study27-controls-inverse-r1.json"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/original-study27-route-plan-r1.json"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/source-controller.diff"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/source-body.diff"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/source-launcher.diff"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-runner.diff"
+    },
+    {
+      "exists": false,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-spec.diff"
+    }
+  ],
+  "phase": "GCP_SOURCE_AUTHORING_ONLY_BEFORE_ANY_RUNTIME_FILE_WRITE",
+  "schema": "pinkha-study27-source-authoring-checker-premise/1"
+}

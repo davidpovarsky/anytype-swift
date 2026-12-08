@@ -1,0 +1,11 @@
+--- R1
++++ R2
+@@ -712,7 +712,7 @@
+ coldArguments=["--package-path",str(buildBase),"--scratch-path",str(cache),"--cache-path",str(downloads),
+  "--config-path",str(evidence/"private-cache/configuration"),"--security-path",str(evidence/"private-cache/security")]
+ resolveCommand=["/usr/bin/xcrun","swift","package",*coldArguments,"resolve"]
+-cmd=["/usr/bin/xcrun","swift","test","--build-system","native",*coldArguments,"--disable-automatic-resolution","--jobs","1","--filter","PinkhaResearchSourceStudy(?:Navigation)?Tests"]
++cmd=["/usr/bin/xcrun","swift","test","--build-system","native",*coldArguments,"--disable-automatic-resolution","--jobs","1","--filter",r"\bPinkhaResearchSourceStudy(?:Navigation)?Tests\b"]
+ receipt={"source":source,"command":cmd,"started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"attempt":"mac1-source-study27-cold-r1",
+  "sourceCount":len(before),"dependencyCount":0,"dependencyPreparation":"DISTINCT_ORIGINAL_COLD_RESOLVE_PENDING","nativeDispatched":False,
+  "freeBefore":shutil.disk_usage("/System/Volumes/Data").free,"loadBefore":os.getloadavg(),"nativeBefore":native_state(),

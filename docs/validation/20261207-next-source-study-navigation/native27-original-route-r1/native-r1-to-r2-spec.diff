@@ -1,0 +1,101 @@
+--- R1
++++ R2
+@@ -181,7 +181,7 @@
+     "--jobs",
+     "1",
+     "--filter",
+-    "PinkhaResearchSourceStudy(?:Navigation)?Tests"
++    "\\bPinkhaResearchSourceStudy(?:Navigation)?Tests\\b"
+   ],
+   "controlRevision": 1,
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+@@ -946,10 +946,10 @@
+   "reviewStateAtFreeze": "SOURCE_ONLY_UNBOUND_NO_MAC_EXECUTION",
+   "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+   "runner": {
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-template-r1/run-source-study27-mac1-cold-r1.py",
+-    "bytes": 131533,
+-    "sha256": "7045cc4824542d4e3cda4275f25a891894ce36df826a47d9b29d1712f6ecf385",
+-    "gitBlob": "5a4adf7071bbcfaed2b79db1438374676970cbb0"
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-template-r2-exact-descriptors/run-source-study27-mac1-cold-r1.py",
++    "bytes": 131538,
++    "sha256": "6282da9f84839b8f4c4c020d1cb1c4f026d273eff7183b769e053ba8f3e93912",
++    "gitBlob": "bf03055df51e315e6366468af764de4cbf31349f"
+   },
+   "schema": "pinkha-source-study27-original-cold-native-spec/1",
+   "scopedSource": {
+@@ -999,7 +999,7 @@
+     "bytes": 0,
+     "nativeGrant": "UNBOUND"
+   },
+-  "sourceClass": "PinkhaResearchSourceStudy(?:Navigation)?Tests",
++  "sourceClass": "\\bPinkhaResearchSourceStudy(?:Navigation)?Tests\\b",
+   "sourceCount": 302,
+   "sourceReviews": [
+     {
+@@ -1407,21 +1407,22 @@
+     }
+   },
+   "originalDependencyGitMap": {
+-    "path": "/Users/m1/builds/pinkha-next-255b921a/source-study27-native/source-study27-cold-r1-control-inputs/original-fc4-git-map.json",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-route-proposal-r1/original-fc4-git-inputs.json",
+     "bytes": 74523,
+     "sha256": "45f25ddb5f09171a5bc17751ad4d6761655a24dab76bdec3e58790c92861403a",
+     "gitBlob": "d1e4288b836631587aa193965edbd0daa498a762",
+     "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+     "count": 417,
+     "totalBlobBytes": 3901278,
+-    "physicalSourceAlreadyFrozen": false
++    "physicalSourceAlreadyFrozen": false,
++    "stagedPath": "/Users/m1/builds/pinkha-next-255b921a/source-study27-native/source-study27-cold-r1-control-inputs/original-fc4-git-inputs.json"
+   },
+   "coldWholeOriginalPackage": {
+     "originalPackageInputs": 299,
+     "originalAppGrammarFiles": 3,
+     "sourceTotal": 302,
+     "contracts": 6,
+-    "sourceCopy": "/Users/m1/builds/pinkha-next-255b921a/source-study27-native/mac1-source-study27-cold-r1/original-package/PinkhaKit",
++    "sourceCopy": "All original files copied byte-for-byte with their original observed POSIX modes, exact original Package.swift/Package.resolved and resources. No harness, target rewrite or test adaptation.",
+     "originalPackageGitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+     "originalLockGitBlob": "2af49c1bc998201a451e057efa908d499ed561e7",
+     "fc4OriginalPackageGitBlob": "5ec0de7727f3e99768c8f49d95734c74d90c1571",
+@@ -1713,10 +1714,10 @@
+     512
+   ],
+   "originalMethodMap": {
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/original-method-map-r1.json",
+-    "bytes": 8236,
+-    "sha256": "580f11c04bafb7a547a21122f894e4653243a2773799232c6bebb43cbb054c9e",
+-    "gitBlob": "540383f5987614f71f124c45becbe770938e62ed"
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/original-method-map-r2.json",
++    "bytes": 8396,
++    "sha256": "477ef61a69a1b4d911568280da2e37b2722a837381e8c54ea5f6ff2f3bde49e6",
++    "gitBlob": "a7ccdda5f653a8ae2ca3d7cb2805f9714db0ca70"
+   },
+   "originalFullPackageMap": {
+     "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/public-git-input-map-r1.json",
+@@ -1729,5 +1730,24 @@
+     "bytes": 17204,
+     "sha256": "2ec68534fe0b1e3e401e5e9edb2a3ae25d760c44e1feb1be5a03da534bf1764d",
+     "gitBlob": "4bcb994ebae4d9bdb1e6cf6bc21dfc2de726a4ce"
++  },
++  "prepublicationDescriptorCorrection": {
++    "parentSpec": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-template-r1/native-spec-source-study27-cold-r1.json",
++      "bytes": 92294,
++      "sha256": "0440d0018aba995dbf9351c2420ad0871568fa06cbe942824c6af41fba1e3504",
++      "gitBlob": "3b3b7092b6b2bb4248a8fe44c50a948006d5c6ab"
++    },
++    "parentRunner": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-navigation-preclaim/native27-original-route-r1/native-template-r1/run-source-study27-mac1-cold-r1.py",
++      "bytes": 131533,
++      "sha256": "7045cc4824542d4e3cda4275f25a891894ce36df826a47d9b29d1712f6ecf385",
++      "gitBlob": "5a4adf7071bbcfaed2b79db1438374676970cbb0"
++    },
++    "originalDependencyMapPath": "Preserve exact retained GCP original-fc4-git-inputs.json metadata and separately name the exact unchanged runner-consumed Mac member; previous R1 descriptive path was not executed.",
++    "sourceCopy": "Restore original full byte/mode preservation description; actual new path remains in newPrivatePaths.originalPackageCopy.",
++    "filter": "One original command literal adds exact class-name word boundaries; all35 helpers byte-exact R1, fixtures and expected27 identities unchanged.",
++    "MacActions": 0,
++    "NativeActions": 0
+   }
+ }
