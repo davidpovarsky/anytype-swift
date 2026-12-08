@@ -1,0 +1,18 @@
+{
+  "NativeInvocations": 0,
+  "actualAPIInvocations": 1,
+  "actualAcknowledgement": {
+    "host": "host_d9371d7904a92eba",
+    "job_id": "job_1dd3d3d6d43a",
+    "message": "Task started in background as job_1dd3d3d6d43a. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\"job_1dd3d3d6d43a\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "ok": true,
+    "poll_hint": "notifications_check",
+    "status": "running",
+    "tool": "exec"
+  },
+  "atUTC": "2026-12-08T07:17:55.989359+00:00",
+  "automaticRetry": false,
+  "grantSHA256": "775a4018531e936d00d646333d770ac629da89f20ab3c365f3c51c46f44eb929",
+  "invokerSHA256": "adc3560bcbe059430beb359ac43b2f097b5a06ba50a8c1d4e5d422234c13b147",
+  "schema": "pinkha-heading-one-original-independent-read-submission/1"
+}
