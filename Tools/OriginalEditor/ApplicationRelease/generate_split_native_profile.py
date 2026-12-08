@@ -204,6 +204,8 @@ def derive(originals, record, additional):
              '=="' + record['source_contract_sha256'] + '"'),
             ('==27532', '==' + str(record['complete_physical_inventory_entries']))],
         'verify_application_framework_ownership.py': [
+            ('sys.path.insert(0, str(Path(__file__).resolve().parents[1]))',
+             "# Imported consumers keep their source-bound module search path.\n# A standalone invocation resolves source helpers from its explicit actual root.\nif __name__ == '__main__':\n    source_parser = argparse.ArgumentParser(add_help=False)\n    source_parser.add_argument('--root', type=Path, required=True)\n    source_args, _ = source_parser.parse_known_args()\n    sys.path.insert(0, str(source_args.root / 'Tools/OriginalEditor'))"),
             ('from application_source_owner import expected_source',
              'from application_split_source_owner import expected_source')],
         'application_hanlin_clang.py': [
@@ -226,6 +228,8 @@ def derive(originals, record, additional):
     # compiler, signing, API, resource, ownership and archive predicates.
     replacements.update({
         'run_release.py': [
+            ('    root, work, evidence = args.root, args.work, args.evidence\n',
+             "    root, work, evidence = args.root, args.work, args.evidence\n    source_tools = root / 'Tools/OriginalEditor'\n    sys.path.insert(0, str(source_tools))\n    receipt['source_reader_modules'] = {}\n    for name in ('application_framework_profile', 'application_local_execution',\n                 'application_control_adaptation', 'application_source_transition'):\n        relative = 'Tools/OriginalEditor/' + name + '.py'\n        path = root / relative\n        module = __import__(name)\n        require(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path\n                and Path(getattr(module, '__file__', '')) == path,\n                'Release source reader came from a different source root or cached module: ' + name)\n        raw = path.read_bytes()\n        require(raw == subprocess.check_output(\n                    ['git', '--no-replace-objects', '-C', str(root), 'show',\n                     args.sdk_source + ':' + relative], timeout=60),\n                'Release source reader differs from the exact committed SDK source: ' + name)\n        receipt['source_reader_modules'][name] = {\n            'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n"),
             ('from release_consumer_failure_capture import combine_launch_help, prepare_launch_capture',
              'from application_split_release_consumer_failure_capture import combine_launch_help, prepare_launch_capture'),
             ('from release_launch_services import capture_launch_service_events',

@@ -10,7 +10,13 @@ import sys
 import subprocess
 import traceback
 
-sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+# Imported consumers keep their source-bound module search path.
+# A standalone invocation resolves source helpers from its explicit actual root.
+if __name__ == '__main__':
+    source_parser = argparse.ArgumentParser(add_help=False)
+    source_parser.add_argument('--root', type=Path, required=True)
+    source_args, _ = source_parser.parse_known_args()
+    sys.path.insert(0, str(source_args.root / 'Tools/OriginalEditor'))
 from application_framework_profile import source_observation, sha256, blob
 from pbx_source import require
 from run_application_framework_acceptance import command, write

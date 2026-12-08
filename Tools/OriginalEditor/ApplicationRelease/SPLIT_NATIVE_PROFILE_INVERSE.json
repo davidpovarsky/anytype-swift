@@ -150,8 +150,12 @@
     },
     {
       "derived": "verify_application_split_framework_ownership.py",
-      "derived_sha256": "130fdaf734e90b8be8eeb02f13619cd4b4137023bc947a4bc1af5a6ba2a8de2b",
+      "derived_sha256": "352cd5eb8335f02c675b52c837dbd893316f127a2c3c9b53ca897bdfd120e529",
       "edits": [
+        [
+          "sys.path.insert(0, str(Path(__file__).resolve().parents[1]))",
+          "# Imported consumers keep their source-bound module search path.\n# A standalone invocation resolves source helpers from its explicit actual root.\nif __name__ == '__main__':\n    source_parser = argparse.ArgumentParser(add_help=False)\n    source_parser.add_argument('--root', type=Path, required=True)\n    source_args, _ = source_parser.parse_known_args()\n    sys.path.insert(0, str(source_args.root / 'Tools/OriginalEditor'))"
+        ],
         [
           "from application_source_owner import expected_source",
           "from application_split_source_owner import expected_source"
@@ -214,8 +218,12 @@
     },
     {
       "derived": "run_application_split_release.py",
-      "derived_sha256": "f99f95e04df620004c083eb0a3f441da56d3d07490be4bb720ca3a9548b513e9",
+      "derived_sha256": "aac7beb15934a915c51eed45514d2e4562c047627879d98d64368696523ccf45",
       "edits": [
+        [
+          "    root, work, evidence = args.root, args.work, args.evidence\n",
+          "    root, work, evidence = args.root, args.work, args.evidence\n    source_tools = root / 'Tools/OriginalEditor'\n    sys.path.insert(0, str(source_tools))\n    receipt['source_reader_modules'] = {}\n    for name in ('application_framework_profile', 'application_local_execution',\n                 'application_control_adaptation', 'application_source_transition'):\n        relative = 'Tools/OriginalEditor/' + name + '.py'\n        path = root / relative\n        module = __import__(name)\n        require(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path\n                and Path(getattr(module, '__file__', '')) == path,\n                'Release source reader came from a different source root or cached module: ' + name)\n        raw = path.read_bytes()\n        require(raw == subprocess.check_output(\n                    ['git', '--no-replace-objects', '-C', str(root), 'show',\n                     args.sdk_source + ':' + relative], timeout=60),\n                'Release source reader differs from the exact committed SDK source: ' + name)\n        receipt['source_reader_modules'][name] = {\n            'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}\n"
+        ],
         [
           "from release_consumer_failure_capture import combine_launch_help, prepare_launch_capture",
           "from application_split_release_consumer_failure_capture import combine_launch_help, prepare_launch_capture"
@@ -395,12 +403,12 @@
       "sha256": "d2f4ea7c88e1206ed4d73bb323284e4b6ce7ecabb83c2e8dc926da3fcbf5e363"
     },
     "run_application_split_release.py": {
-      "bytes": 39176,
-      "sha256": "f99f95e04df620004c083eb0a3f441da56d3d07490be4bb720ca3a9548b513e9"
+      "bytes": 40325,
+      "sha256": "aac7beb15934a915c51eed45514d2e4562c047627879d98d64368696523ccf45"
     },
     "verify_application_split_framework_ownership.py": {
-      "bytes": 18988,
-      "sha256": "130fdaf734e90b8be8eeb02f13619cd4b4137023bc947a4bc1af5a6ba2a8de2b"
+      "bytes": 19352,
+      "sha256": "352cd5eb8335f02c675b52c837dbd893316f127a2c3c9b53ca897bdfd120e529"
     }
   },
   "framework_acceptance": false,

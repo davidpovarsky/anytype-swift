@@ -196,6 +196,24 @@ def actual_resource_runs(root, evidence, derived, app, preflight_value, oracle, 
 
 def execute(args, receipt, execution, descriptor, control):
     root, work, evidence = args.root, args.work, args.evidence
+    source_tools = root / 'Tools/OriginalEditor'
+    sys.path.insert(0, str(source_tools))
+    receipt['source_reader_modules'] = {}
+    for name in ('application_framework_profile', 'application_local_execution',
+                 'application_control_adaptation', 'application_source_transition'):
+        relative = 'Tools/OriginalEditor/' + name + '.py'
+        path = root / relative
+        module = __import__(name)
+        require(path.is_file() and not path.is_symlink() and path.resolve(strict=True) == path
+                and Path(getattr(module, '__file__', '')) == path,
+                'Release source reader came from a different source root or cached module: ' + name)
+        raw = path.read_bytes()
+        require(raw == subprocess.check_output(
+                    ['git', '--no-replace-objects', '-C', str(root), 'show',
+                     args.sdk_source + ':' + relative], timeout=60),
+                'Release source reader differs from the exact committed SDK source: ' + name)
+        receipt['source_reader_modules'][name] = {
+            'path': str(path), 'bytes': len(raw), 'sha256': hashlib.sha256(raw).hexdigest()}
     from application_framework_profile import read_manifest, source_observation
     from application_framework_products import export_products, inventory, original_oracles
     from release_install_names import verify_consumer_install_name
