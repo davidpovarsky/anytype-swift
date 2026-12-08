@@ -1,0 +1,248 @@
+{
+  "allLocalProcessesClosed": true,
+  "allRemoteProcessesClosed": true,
+  "atUTC": "2026-12-08T16:57:18.133850+00:00",
+  "canonicalRawPayloadsOmitted": true,
+  "invoker": {
+    "bytes": 2020,
+    "gitBlobSHA": "f213d422589ccbee6424153e7dd691b534b68294",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/authorized-one-raw-read-invocation-bookmark15-r3.template.py",
+    "sha256": "e4b2a93f1adc920ee92cddc6db9342c87ea677d7990c03de422934fd34b18bfa"
+  },
+  "job": "job_de5e19bcb604",
+  "launcher": {
+    "bytes": 5000,
+    "gitBlobSHA": "5e91f181bb554ab1dfdef0203ce97450535f1a1d",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/launch-actual-failure-read-r1.py",
+    "sha256": "7f2434d2db54a2aea802e8ccf5b03c1dd5e2d38ef5eab6646c34fecec03bdaf1"
+  },
+  "nativeReplayAuthorized": false,
+  "nativeResult": {
+    "actualCases": {
+      "assertionFailures": [
+        "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a/component/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift:201: error: -[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\")",
+        "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a/component/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift:202: error: -[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite] : XCTAssertNil failed: \"{\"bookmarks\":[{\"createdAt\":17,\"id\":\"\",\"name\":\"לפני שחזור\",\"nativeRevisionID\":\"native-revision-recovery\"}],\"schema\":1}\" - Refusing an invalid recovery identity must not create metadata",
+        "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a/component/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift:233: error: -[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes] : XCTAssertEqual failed: (\"1\") is not equal to (\"0\")",
+        "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r3-255b921a/component/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift:234: error: -[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes] : XCTAssertTrue failed"
+      ],
+      "complete15": true,
+      "expected": [
+        "testNativeRevisionNamesSurviveStoreRecreation",
+        "testUnknownMetadataRemainsUntouched",
+        "testConcurrentMetadataMutationIsNotOverwritten",
+        "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames",
+        "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites",
+        "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval",
+        "testDuplicateNativeBlockIDsAreRejected",
+        "testSaveRejectsUnreadableMetadataBudgetWithoutMutation",
+        "testMergeRejectsUnreadableMetadataBudgetWithoutMutation",
+        "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove",
+        "testRevisionComparisonDetectsByteDistinctCanonicalText",
+        "testRevisionComparisonPreservesEmptyAndMovedNativeChanges",
+        "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite",
+        "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes",
+        "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove"
+      ],
+      "failed": 2,
+      "methods": {
+        "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites]' passed (0.001 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testConcurrentMetadataMutationIsNotOverwritten": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testConcurrentMetadataMutationIsNotOverwritten]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testConcurrentMetadataMutationIsNotOverwritten]' passed (0.000 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testDuplicateNativeBlockIDsAreRejected": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testDuplicateNativeBlockIDsAreRejected]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testDuplicateNativeBlockIDsAreRejected]' passed (0.000 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove]' passed (0.001 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite]' failed (0.036 seconds)."
+          ],
+          "failed": 1,
+          "passed": 0,
+          "skipped": 0,
+          "started": 1
+        },
+        "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes]' failed (0.001 seconds)."
+          ],
+          "failed": 1,
+          "passed": 0,
+          "skipped": 0,
+          "started": 1
+        },
+        "testMergeRejectsUnreadableMetadataBudgetWithoutMutation": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsUnreadableMetadataBudgetWithoutMutation]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testMergeRejectsUnreadableMetadataBudgetWithoutMutation]' passed (0.074 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testNativeRevisionNamesSurviveStoreRecreation": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testNativeRevisionNamesSurviveStoreRecreation]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testNativeRevisionNamesSurviveStoreRecreation]' passed (0.000 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames]' passed (0.000 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testRevisionComparisonDetectsByteDistinctCanonicalText": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText]' passed (0.000 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testRevisionComparisonPreservesEmptyAndMovedNativeChanges": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonPreservesEmptyAndMovedNativeChanges]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonPreservesEmptyAndMovedNativeChanges]' passed (0.000 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval]' passed (0.000 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testSaveRejectsUnreadableMetadataBudgetWithoutMutation": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testSaveRejectsUnreadableMetadataBudgetWithoutMutation]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testSaveRejectsUnreadableMetadataBudgetWithoutMutation]' passed (0.074 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove]' passed (0.076 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        },
+        "testUnknownMetadataRemainsUntouched": {
+          "events": [
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testUnknownMetadataRemainsUntouched]' started.",
+            "Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testUnknownMetadataRemainsUntouched]' passed (0.000 seconds)."
+          ],
+          "failed": 0,
+          "passed": 1,
+          "skipped": 0,
+          "started": 1
+        }
+      },
+      "nativeAcceptance": false,
+      "newMethods": 3,
+      "originalMethods": 12,
+      "passed": 13,
+      "rawNativeExit": 1,
+      "skipped": 0,
+      "started": 15,
+      "summaries": [
+        "\t Executed 15 tests, with 8 failures (2 unexpected) in 0.264 (0.265) seconds",
+        "\t Executed 15 tests, with 8 failures (2 unexpected) in 0.264 (0.265) seconds",
+        "\t Executed 15 tests, with 8 failures (2 unexpected) in 0.264 (0.266) seconds"
+      ],
+      "terminal": 15,
+      "unexpectedMethodEvents": [],
+      "wholeAppAcceptance": false
+    },
+    "cacheReuseSafe": true,
+    "custodyComplete": true,
+    "dependenciesStable": true,
+    "error": null,
+    "exit": 1,
+    "nativeAcceptance": false,
+    "nativeExit": 1,
+    "originalRouteStable": true,
+    "sourceStable": true,
+    "status": "ACTUAL_BASELINE_RESULT_RETAINED_ALL_CUSTODY_CLOSED",
+    "tests_run": 15
+  },
+  "originalOuter": {
+    "bytes": 64825,
+    "gitBlobSHA": "af8885cda07817c2bb76598bc30a06841d514ff2",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/revision-bookmark-native-execution/bookmark-baseline-r3-20261208/receipt.json",
+    "sha256": "a5b5ac2dde31328b43fa32141c7ba12778a5334b71087eb7a28a0d872956e435"
+  },
+  "privateOriginalsRemainPrivate": true,
+  "rawSSHExit": 1,
+  "reader": {
+    "bytes": 2769,
+    "gitBlobSHA": "a91b5af93ce654c4fabb8ff584fd0ae79488b273",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r3-anonymous-compact/baseline/actual-outcome-intake-r3/complete-raw-read-r3/actual-failure-mac1-r2.py",
+    "sha256": "df2ce81b9c148f28a6f4c4dba3b06849eb951b09d72559f08ec2b43b4acc6cb8"
+  },
+  "resourceHoldMiB": [
+    2624,
+    2304
+  ],
+  "schema": "pinkha.bookmark15-r3-original-terminal-intake-preparation/1",
+  "supervisorExit": 1,
+  "supervisorMemoryOutcome": "UNQUALIFIED_PENDING_FULL_RAW_RECEIPT"
+}
