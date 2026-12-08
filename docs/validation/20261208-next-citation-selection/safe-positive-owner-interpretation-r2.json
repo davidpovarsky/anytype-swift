@@ -1,0 +1,68 @@
+{
+  "allUnknownHistoricalOwnersHeld": true,
+  "atUTC": "2026-12-08T15:18:26.501162+00:00",
+  "conditionalSourceAuthoritySatisfiedForOwnScope": true,
+  "correctionOfDescriptor": "R1 field failedCommandsInObservedExactScope includes historical Git tree metadata errors where all exact physical scope paths are absent. They remain UNKNOWN, not exact dirty/status conflicts and not owner releases. No runtime or read guard changed and no repeat read occurred.",
+  "freshAsanaGit": {
+    "bytes": 28380,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/citation-selection-preclaim-r1/private-fresh-post-audit-asana-git-r1.json",
+    "sha256": "c8ad838e683fc69cc2d15959eff8fa6b8797cbadfadedaaa9b3bbdbd9e7f7175"
+  },
+  "hosts": [
+    {
+      "commandGroupsClosed": 543,
+      "dirtyExactScopeCount": 0,
+      "discoveryLimitReached": true,
+      "host": "gcp",
+      "materializedExactScopeRoots": 0,
+      "materializedScopeStatusErrors": 0,
+      "unknownRowsWithMaterializedScope": 0,
+      "unresolvedAllRows": 167,
+      "unresolvedTreeMetadataRows": 14
+    },
+    {
+      "commandGroupsClosed": 822,
+      "dirtyExactScopeCount": 0,
+      "discoveryLimitReached": true,
+      "host": "mac1",
+      "materializedExactScopeRoots": 18,
+      "materializedScopeStatusErrors": 0,
+      "unknownRowsWithMaterializedScope": 0,
+      "unresolvedAllRows": 111,
+      "unresolvedTreeMetadataRows": 30
+    },
+    {
+      "commandGroupsClosed": 863,
+      "dirtyExactScopeCount": 0,
+      "discoveryLimitReached": true,
+      "host": "mac2",
+      "materializedExactScopeRoots": 0,
+      "materializedScopeStatusErrors": 0,
+      "unknownRowsWithMaterializedScope": 0,
+      "unresolvedAllRows": 51,
+      "unresolvedTreeMetadataRows": 14
+    }
+  ],
+  "native": "NOT_RUN",
+  "originalGCPClosure": {
+    "bytes": 819,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/citation-selection-preclaim-r1/original-gcp-controller-and-transport-closure-r1.json",
+    "sha256": "b1b1e483ff31acaa304596ef7a3a0d147c2271c0c8d8f3fe8d4474e1afb2a44a"
+  },
+  "originalR1Interpretation": {
+    "bytes": 770913,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/citation-selection-preclaim-r1/private-complete-exact-scope-owner-interpretation-r1.json",
+    "sha256": "52503412da682be257510627a7940a267f305665f51d68fb1a6cf871d86b5db1"
+  },
+  "positiveOwner": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "currentRootAuthorization": "a05ad35d8a76a2eaddc9abe740c7832c4cfeb59f2e8ce5da217efe9a53b64357",
+    "fixedOriginalClaim": "09f11b69f32a94e252447654ef7098dfad8093e3",
+    "freshStory": "1221228953033234",
+    "parent": "1219855647918183",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "storyMatchesFixedGitBytes": true
+  },
+  "schema": "citation-selection-positive-owner-and-bounded-observation/2",
+  "sourceScope": "Only existing CitationReview Core/View and new CitationSelectionTests plus own docs in a new isolated branch. Existing physical trees, Workspace, formatter, provider and styles remain owned."
+}
