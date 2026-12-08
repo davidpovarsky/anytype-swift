@@ -1,4 +1,5 @@
 import AVKit
+import Combine
 import MediaPlayer
 import AnytypeCore
 
@@ -10,6 +11,7 @@ final class AnytypeAudioPlayer: AnytypeAudioPlayerProtocol {
     private var isInterrupted: Bool = false
     private var currentTrackName: String = ""
     private let stateObservation = PlayerItemStateObservation()
+    private var playbackEndedCancellable: AnyCancellable?
     
     var isPlaying: Bool {
         return audioPlayer.rate != 0 && audioPlayer.error == nil
@@ -118,10 +120,16 @@ private extension AnytypeAudioPlayer {
                        object: nil)
 
         // End track observer
-        NotificationCenter.default.addObserver(self,
-                                               selector: #selector(playerItemDidPlayToEndTime),
-                                               name: .AVPlayerItemDidPlayToEndTime,
-                                               object: nil)
+        playbackEndedCancellable = NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)
+            .receiveOnMain()
+            .sink { [weak self] notification in
+                MainActor.assumeIsolated {
+                    guard let self,
+                          let finishedItem = notification.object as? AVPlayerItem,
+                          finishedItem === self.audioPlayer.currentItem else { return }
+                    self.playerItemDidPlayToEndTime()
+                }
+            }
 
         // Periodic time observer
         let interval = CMTimeMake(value: 1, timescale: 10)

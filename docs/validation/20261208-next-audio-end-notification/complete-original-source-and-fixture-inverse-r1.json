@@ -1,0 +1,354 @@
+{
+  "schema": "pinkha.original-audio-current-item-notification-source/1",
+  "atUTC": "2026-12-08T11:48:43.886462+00:00",
+  "task": "1221277065297211",
+  "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "sharedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "originalUpstream": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "originalSourceMatchesUpstream": true,
+  "sourcePath": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/AnytypeAudioPlayer.swift",
+  "baseline": {
+    "bytes": 6061,
+    "sha256": "cfd4926fbc749c73c81b328f670baf88d655f39bc2c6b60179a52beec91841df",
+    "gitBlob": "436d31bc005643731892929fd170dc0242de5f92"
+  },
+  "candidate": {
+    "bytes": 6362,
+    "sha256": "17063cacc69de87e40fbbb84b767d67e64c586ef4ebac573960c5efac138ba19",
+    "gitBlob": "6848844ca755e5033e19a80214d97db25d822af9"
+  },
+  "exactSourceOperations": [
+    {
+      "kind": "Use the existing original Combine dependency",
+      "before": "import AVKit\n",
+      "after": "import AVKit\nimport Combine\n"
+    },
+    {
+      "kind": "Retain and retire the original player's notification subscription",
+      "before": "    private let stateObservation = PlayerItemStateObservation()\n",
+      "after": "    private let stateObservation = PlayerItemStateObservation()\n    private var playbackEndedCancellable: AnyCancellable?\n"
+    },
+    {
+      "kind": "Deliver original notifications on main and accept only the identical current item",
+      "before": "        NotificationCenter.default.addObserver(self,\n                                               selector: #selector(playerItemDidPlayToEndTime),\n                                               name: .AVPlayerItemDidPlayToEndTime,\n                                               object: nil)\n",
+      "after": "        playbackEndedCancellable = NotificationCenter.default.publisher(for: .AVPlayerItemDidPlayToEndTime)\n            .receiveOnMain()\n            .sink { [weak self] notification in\n                MainActor.assumeIsolated {\n                    guard let self,\n                          let finishedItem = notification.object as? AVPlayerItem,\n                          finishedItem === self.audioPlayer.currentItem else { return }\n                    self.playerItemDidPlayToEndTime()\n                }\n            }\n"
+    }
+  ],
+  "wholeForwardAndReverse": true,
+  "unchangedOriginalDeclarations": [
+    {
+      "declaration": "var isPlaying: Bool {",
+      "original": {
+        "bytes": 96,
+        "sha256": "9c0334b5856e7a1df067a43396c4f5031ebc0ea571cc7c61683e726d68a3b8ee",
+        "gitBlob": "315b6109421d7596921b8a5b6a6055674f6375c4"
+      },
+      "candidate": {
+        "bytes": 96,
+        "sha256": "9c0334b5856e7a1df067a43396c4f5031ebc0ea571cc7c61683e726d68a3b8ee",
+        "gitBlob": "315b6109421d7596921b8a5b6a6055674f6375c4"
+      }
+    },
+    {
+      "declaration": "func duration() async -> Double? {",
+      "original": {
+        "bytes": 125,
+        "sha256": "9f643aa15a7acfe44df821e13f657b8890b354e98bb55dcfd25dbd7b4b3129c7",
+        "gitBlob": "6f53da92372622f8f23770145cabda2cd78d0863"
+      },
+      "candidate": {
+        "bytes": 125,
+        "sha256": "9f643aa15a7acfe44df821e13f657b8890b354e98bb55dcfd25dbd7b4b3129c7",
+        "gitBlob": "6f53da92372622f8f23770145cabda2cd78d0863"
+      }
+    },
+    {
+      "declaration": "var currentTime: Double {",
+      "original": {
+        "bytes": 84,
+        "sha256": "51a75d8f2a4e11967b82081d3804fa867c5dc647e298114f34f5aae773bf5151",
+        "gitBlob": "cefe25b18e00631ec19f142e315370f65e8d9d61"
+      },
+      "candidate": {
+        "bytes": 84,
+        "sha256": "51a75d8f2a4e11967b82081d3804fa867c5dc647e298114f34f5aae773bf5151",
+        "gitBlob": "cefe25b18e00631ec19f142e315370f65e8d9d61"
+      }
+    },
+    {
+      "declaration": "init() {",
+      "original": {
+        "bytes": 123,
+        "sha256": "89812880edc1dc93fbbdac0dddd6eac01f7f50c437a05a32dbd9a894b60d7f46",
+        "gitBlob": "06a38a745b546740025e214456546cbf4205c006"
+      },
+      "candidate": {
+        "bytes": 123,
+        "sha256": "89812880edc1dc93fbbdac0dddd6eac01f7f50c437a05a32dbd9a894b60d7f46",
+        "gitBlob": "06a38a745b546740025e214456546cbf4205c006"
+      }
+    },
+    {
+      "declaration": "deinit {",
+      "original": {
+        "bytes": 222,
+        "sha256": "ed884e40d9287c5cb336504a69e84c739df15fc9e6e9afd5ec12c2b62a1340ba",
+        "gitBlob": "659801f998a19e90d5374aa21f94c640a41ad51a"
+      },
+      "candidate": {
+        "bytes": 222,
+        "sha256": "ed884e40d9287c5cb336504a69e84c739df15fc9e6e9afd5ec12c2b62a1340ba",
+        "gitBlob": "659801f998a19e90d5374aa21f94c640a41ad51a"
+      }
+    },
+    {
+      "declaration": "private func setupMPCommandCenter() {",
+      "original": {
+        "bytes": 964,
+        "sha256": "d851fa00df76285e6f1829205923ea4408a5ab83d63abf6025c443df261e278d",
+        "gitBlob": "403c43a9a19a2588c5dd80f1a486983f96a6ce85"
+      },
+      "candidate": {
+        "bytes": 964,
+        "sha256": "d851fa00df76285e6f1829205923ea4408a5ab83d63abf6025c443df261e278d",
+        "gitBlob": "403c43a9a19a2588c5dd80f1a486983f96a6ce85"
+      }
+    },
+    {
+      "declaration": "private func updatePlayingInfo() {",
+      "original": {
+        "bytes": 333,
+        "sha256": "e69ccb26ff4e93735201fafffe110898bc9cfe9f4caa32b1b9532ca251d571c1",
+        "gitBlob": "4d4e00ba53535715d80823820a447c53b049b149"
+      },
+      "candidate": {
+        "bytes": 333,
+        "sha256": "e69ccb26ff4e93735201fafffe110898bc9cfe9f4caa32b1b9532ca251d571c1",
+        "gitBlob": "4d4e00ba53535715d80823820a447c53b049b149"
+      }
+    },
+    {
+      "declaration": "func setAudio(playerItem: AVPlayerItem?, name: String, delegate: some AnytypeAudioPlayerDelegate) {",
+      "original": {
+        "bytes": 455,
+        "sha256": "3118242fa028dc9f22c467c4bfd67635f94562869eb23292d1beb552f13c04cc",
+        "gitBlob": "23529c7cd4669270819ac831a38fe633748f776e"
+      },
+      "candidate": {
+        "bytes": 455,
+        "sha256": "3118242fa028dc9f22c467c4bfd67635f94562869eb23292d1beb552f13c04cc",
+        "gitBlob": "23529c7cd4669270819ac831a38fe633748f776e"
+      }
+    },
+    {
+      "declaration": "func play() {",
+      "original": {
+        "bytes": 78,
+        "sha256": "3461fa585890231937396c1fc2a2410253e9e194257e8ff28b49bc01ef5e4d6a",
+        "gitBlob": "5ec29a6fd9c25170b7f581e1999df15a9e595aa8"
+      },
+      "candidate": {
+        "bytes": 78,
+        "sha256": "3461fa585890231937396c1fc2a2410253e9e194257e8ff28b49bc01ef5e4d6a",
+        "gitBlob": "5ec29a6fd9c25170b7f581e1999df15a9e595aa8"
+      }
+    },
+    {
+      "declaration": "func pause() {",
+      "original": {
+        "bytes": 80,
+        "sha256": "d971883c07461fb4f441f4317652e87f895236a219dd1cd102799beb6ee602fa",
+        "gitBlob": "c93f972b65c54f9e24dc194502f8679d1e390cb9"
+      },
+      "candidate": {
+        "bytes": 80,
+        "sha256": "d971883c07461fb4f441f4317652e87f895236a219dd1cd102799beb6ee602fa",
+        "gitBlob": "c93f972b65c54f9e24dc194502f8679d1e390cb9"
+      }
+    },
+    {
+      "declaration": "func setTrackTime(value: Double, completion: @escaping @MainActor () -> Void) {",
+      "original": {
+        "bytes": 392,
+        "sha256": "5c9b6ede64054650d4008200531136624988b9eaf488626eccfadc966d1df91d",
+        "gitBlob": "402f4da5c8ed20ce1213338493fea85ae204dcbf"
+      },
+      "candidate": {
+        "bytes": 392,
+        "sha256": "5c9b6ede64054650d4008200531136624988b9eaf488626eccfadc966d1df91d",
+        "gitBlob": "402f4da5c8ed20ce1213338493fea85ae204dcbf"
+      }
+    },
+    {
+      "declaration": "@objc func playerItemDidPlayToEndTime() {",
+      "original": {
+        "bytes": 140,
+        "sha256": "930bab34cf1f4d6aacf1f3515ae68deb99ebd24e87522093c7ea72b902c746cd",
+        "gitBlob": "150b28167f0b754e437a60f6fef7c4525144cf2b"
+      },
+      "candidate": {
+        "bytes": 140,
+        "sha256": "930bab34cf1f4d6aacf1f3515ae68deb99ebd24e87522093c7ea72b902c746cd",
+        "gitBlob": "150b28167f0b754e437a60f6fef7c4525144cf2b"
+      }
+    },
+    {
+      "declaration": "@objc func handleInterruption(notification: Notification) {",
+      "original": {
+        "bytes": 1011,
+        "sha256": "a3490f5819cc9a384170b5d26fed17d60b0f8312c92b775be02d26ea184bfe9f",
+        "gitBlob": "294dead2f7bfdbde1ad2399f1a20a68340c1d07d"
+      },
+      "candidate": {
+        "bytes": 1011,
+        "sha256": "a3490f5819cc9a384170b5d26fed17d60b0f8312c92b775be02d26ea184bfe9f",
+        "gitBlob": "294dead2f7bfdbde1ad2399f1a20a68340c1d07d"
+      }
+    }
+  ],
+  "changedOriginalFunction": {
+    "declaration": "func setupObservers() {",
+    "original": {
+      "bytes": 1366,
+      "sha256": "59494ffd269cc50a17abc0fabdfef779ecf8f74123eb66d0a65111a2ce6b93b7",
+      "gitBlob": "17b6b459334072685343c6d8ba8cba2efca0aab0"
+    },
+    "candidate": {
+      "bytes": 1594,
+      "sha256": "e637f97cdbd70470d93cc820fa87f5eb3994727b2db0bd09b7218654a7d80acf",
+      "gitBlob": "6584815f91fe82ae253c0a1937d934fdb89e0902"
+    }
+  },
+  "fixturePath": "AnytypeTests/AnytypeAudioPlayerNotificationOwnershipTests.swift",
+  "sameCompleteFixtureBaselineAndCandidate": {
+    "bytes": 14526,
+    "sha256": "c5e4a7ade5608365e8919e14f713a045bce3aab8f4be35301966550afa8195b3",
+    "gitBlob": "5cae9da751e500815eda4c6e9677630e2b63b910"
+  },
+  "actualFixtureMethods": [
+    "testCurrentItemEndKeepsOriginalSeekAndDelegateBehavior",
+    "testDifferentItemWithSameAssetDoesNotEndCurrentAudio",
+    "testRetiredItemDoesNotEndReplacementItemOrDelegate",
+    "testNilAndNonItemNotificationsDoNotEndCurrentAudio",
+    "testNotificationWithoutCurrentItemDoesNotNotifyDelegate",
+    "testBackgroundCurrentItemEndIsDeliveredOnMain",
+    "testQueuedEndForRetiredItemDoesNotEndItsReplacement",
+    "testCurrentItemCanFinishAfterIgnoredForeignNotifications"
+  ],
+  "protectedOriginalInputs": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/AnytypeAudioPlayerProtocol.swift",
+      "bytes": 606,
+      "sha256": "bbf7584a8c28a75904856b350be345216edcaa81cb9b59ec8dd32609c692f410",
+      "gitBlob": "0bfdb773a1f25cb853717b5896fd0efe86c0a524"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/PlayerItemStateObservation.swift",
+      "bytes": 1725,
+      "sha256": "61c13dbcd9fd7226488bd4f62ead62dcfeb6390267f89d884f71eaa975598844",
+      "gitBlob": "08c30b34b3774d2ce7bed2b4dc43434bd9bf5224"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/AnytypeSharedAudioplayer.swift",
+      "bytes": 1824,
+      "sha256": "179a648e6d075ddf2b7ba3059ab2614e73d26f0e879e2b1229c217efba511a6a",
+      "gitBlob": "ae3367ef6a3a206072201d3ce3029c45d8ec31af"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/AudioBlockPlayerDelegate.swift",
+      "bytes": 2294,
+      "sha256": "7ed94a49c131767efe2df853de8addfcc6e561c0788f814dd9b9110efec92489",
+      "gitBlob": "52244e8d5c07550a576137f96f898ab617cc97a7"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/AudioBlockViewModel.swift",
+      "bytes": 4504,
+      "sha256": "80147f2dada242cff8f4c9bfb7f59d328cf74f5319d72c6b143fdf13b5838504",
+      "gitBlob": "92aa5badea25f89fd2fe0693ff3b2be6b21972de"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/AudioBlockContentView.swift",
+      "bytes": 2279,
+      "sha256": "96cc38a7500c0026f3918f9ce5a26b4106fbea6c0b4df4115e615d9f4a809c37",
+      "gitBlob": "39ce8bae4d02993e7f6f20efc494085c00a9f595"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Video/VideoBlockContentView.swift",
+      "bytes": 1882,
+      "sha256": "e99a555b882b8ef38736097bb004352ca7a63e8019cdd903e3c32bc4c3f4e2b8",
+      "gitBlob": "0afa0e896aa5ee9314f5cc348550cc2d9d9491ef"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Video/VideoBlockViewModel.swift",
+      "bytes": 2933,
+      "sha256": "f6a3f4f12f73fa144e0ded9522546b83c1e95264288dbf9bd709187575482946",
+      "gitBlob": "beb267827634d20940fd012661f527282de6d535"
+    },
+    {
+      "path": "Anytype/Sources/FrameworkExtensions/Combine/CombineExtension.swift",
+      "bytes": 2392,
+      "sha256": "824bb30ecad16a1ee5bc05856033a113ea98f8532e05826033c6e9ef8d1bf941",
+      "gitBlob": "bd4174db18647d08e2f92ab9a5a147f710676f43"
+    },
+    {
+      "path": "Anytype/Sources/FrameworkExtensions/Combine/Publisher+Sink.swift",
+      "bytes": 470,
+      "sha256": "c0e4607232fb12bbd34fd9273f1ffdcee73f45c1c1fcf6fbf42a757ee5828759",
+      "gitBlob": "731ca28cfc13050018f14e2a2938184c31e8b998"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppConfigurators/Configurators/AudioPlaybackConfigurator.swift",
+      "bytes": 371,
+      "sha256": "fd17f9fb40e3993ce8babc25b243ce72bfa8360dca877385336f05441c714b48",
+      "gitBlob": "dd8e9c7e6415a7bd3462130683f0bb8e7ba4e655"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    }
+  ],
+  "protectedOriginalBytes": 188017,
+  "appleNotificationContract": {
+    "url": "https://developer.apple.com/documentation/avfoundation/avplayeritem/didplaytoendtimenotification",
+    "observedSummary": "Apple documents that the notification object is the item that finished and that notification delivery may use a different thread from observer registration.",
+    "retrievedAt": "2026-12-08"
+  },
+  "originalDeliveryContract": {
+    "receiveOnMainSHA256": "824bb30ecad16a1ee5bc05856033a113ea98f8532e05826033c6e9ef8d1bf941",
+    "receiveOnMainReusedUnchanged": true,
+    "sinkOnMainNotUsedAsEmissionThreadGuarantee": true,
+    "wholeOriginalCurrentItemHandlerUnchanged": true,
+    "publisherLifetime": "retained by the existing player with AnyCancellable, weak self, automatic cancellation on owner destruction"
+  },
+  "realFixtureInputs": {
+    "localPCMBytes": 16044,
+    "sampleRate": 8000,
+    "channels": 1,
+    "bitsPerSample": 16,
+    "playerAndItems": "original AnytypeAudioPlayer and AVPlayer/AVPlayerItem; real local WAV asset, same-URL distinct identities",
+    "emission": "actual NotificationCenter; background posting through owned finite Foundation Thread target/selector",
+    "backgroundPostingDeadlineSeconds": 2,
+    "itemAndSeekDeadlineSeconds": 5,
+    "negativeDeliveryBarrier": "original DispatchQueue.main scheduling plus a FIFO continuation barrier, without replacing the subscription"
+  },
+  "ownershipEvidencePrivate": {
+    "sha256": "393a5ae63430464557972edc3df7e7feaee5cee48da73183bf1648fd8d7b6892",
+    "publicRawOwnerOrLeaseBodies": false,
+    "observedRegistrations": 1118,
+    "observedChildGroupsClosed": 2479,
+    "missingUnknownRowsPreserved": 346,
+    "optionalDiscoveryTruncated": true
+  },
+  "sourceMiB": [
+    160,
+    256
+  ],
+  "swiftCompile": "NOT_RUN",
+  "App8": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "originalTarget": "AnytypeTests / Anytype.app; no new target/runner/SDK/player",
+  "classification": "Original repository source, own fixture and own source proof only. All raw foreign owner/lease packets remain private."
+}
