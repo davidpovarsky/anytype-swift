@@ -1,0 +1,363 @@
+{
+  "actualBothHostClosure": true,
+  "actualCounts": {
+    "failedTests": 0,
+    "passedTests": 40,
+    "skippedTests": 0,
+    "totalTestCount": 40
+  },
+  "actualFortyCases": [
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+      "result": "Passed"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()",
+      "nativeIdentifier": "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+      "nativeIdentifier": "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+      "nativeIdentifier": "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+      "result": "Passed"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()",
+      "nativeIdentifier": "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()",
+      "result": "Passed"
+    }
+  ],
+  "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "atUTC": "2026-12-08T06:58:07.232173+00:00",
+  "attachmentExportExit": 0,
+  "comparativeBaselineQualified": false,
+  "currentHeldMiB": [
+    2624,
+    2304
+  ],
+  "dependenciesStable": true,
+  "durationSeconds": 139.16,
+  "exportedWitnessContentQualified": false,
+  "finishedUTC": "2026-12-08T06:53:24.620154+00:00",
+  "fixtureCounts": {
+    "HandlerKeyStorageRegistrationTests": {
+      "complete10": true,
+      "failed": 0,
+      "passed": 10,
+      "skipped": 0
+    },
+    "SynchronizedArrayReleaseTests": {
+      "complete10": true,
+      "failed": 0,
+      "passed": 10,
+      "skipped": 0
+    },
+    "SynchronizedArrayThrowingIterationTests": {
+      "complete10": true,
+      "failed": 0,
+      "passed": 10,
+      "skipped": 0
+    },
+    "SynchronizedDictionaryReleaseTests": {
+      "complete10": true,
+      "failed": 0,
+      "passed": 10,
+      "skipped": 0
+    }
+  },
+  "freshKnownGCPCurrentAbsence": [
+    {
+      "groupAbsent": true,
+      "ownershipReacquired": false,
+      "pid": 2670298,
+      "pidAbsent": true
+    },
+    {
+      "groupAbsent": true,
+      "ownershipReacquired": false,
+      "pid": 2670299,
+      "pidAbsent": true
+    },
+    {
+      "groupAbsent": true,
+      "ownershipReacquired": false,
+      "pid": 2671578,
+      "pidAbsent": true
+    }
+  ],
+  "independentWholeArchiveQualified": false,
+  "job": "job_f1c47ee3e366",
+  "native": {
+    "cacheReuseSafe": true,
+    "custodyComplete": true,
+    "dependenciesStable": true,
+    "error": null,
+    "exit": 0,
+    "nativeAcceptance": true,
+    "nativeDispatched": true,
+    "nativeExit": 0,
+    "originalPinStable": true,
+    "resolveDispatched": true,
+    "resolveExit": 0,
+    "resolverOutputsStable": true,
+    "sourceAndDependencyProofComplete": true,
+    "sourceStable": true,
+    "status": "ACTUAL_CORE40_CANDIDATE_PASS_ALL_CUSTODY_CLOSED",
+    "tests_run": 40
+  },
+  "nativeQualifiedFromOriginalClosureReader": true,
+  "originalMacIdentitiesAllAbsent": true,
+  "originalMacIdentityRows": 90,
+  "originalNativeReceipt": {
+    "bytes": 4403951,
+    "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/receipt.json",
+    "sha256": "4e425e6f55d44ee30c85a518f17d0c8dfcee41d1d175adf4d0cefdcba88742ef"
+  },
+  "originalPinStable": true,
+  "originalSupervisorReceipt": {
+    "bytes": 108091,
+    "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/core40-candidate-r5-20261208-supervisor.json",
+    "sha256": "f6697d7e1d16fbf4fe1c1181bcec0afc8f4d0835ded733d04e9eea1061ef3bd8"
+  },
+  "originalTwoGCPSSHClosures": [
+    {
+      "childMaxRSSBytes": 24051712,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 1,
+      "groupAbsent": true,
+      "parentReaped": true,
+      "pgid": 2670299,
+      "pid": 2670299,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-08T06:53:22.537127+00:00",
+      "signalAuthorityRetired": true,
+      "waitStatus": 256
+    },
+    {
+      "childMaxRSSBytes": 24051712,
+      "closureVerified": true,
+      "currentNumericObservation": {
+        "groupAbsent": true,
+        "pidAbsent": true,
+        "reacquiresOwnership": false
+      },
+      "exit": 0,
+      "groupAbsent": true,
+      "parentReaped": true,
+      "pgid": 2671578,
+      "pid": 2671578,
+      "pidAbsent": true,
+      "retiredAt": "2026-12-08T06:53:24.572161+00:00",
+      "signalAuthorityRetired": true,
+      "waitStatus": 0
+    }
+  ],
+  "outerDisk": {
+    "allocated": 1548288,
+    "limit": 67108864,
+    "receiptAllowance": 1048576
+  },
+  "outerExit": 1,
+  "outerRSS": {
+    "largestReapedChild": 24051712,
+    "limit": 268435456,
+    "self": 24051712
+  },
+  "ownershipReleased": false,
+  "physicalBytesFreed": 0,
+  "rawSSHExit": 1,
+  "retryAuthorized": false,
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.core40.candidate-r5-actual-native-pass-with-wrapper-nonzero/1",
+  "sourceStable": true,
+  "summaryExit": 0,
+  "supervisorExit": 1,
+  "testsExit": 0,
+  "wrapperExitReason": "Supervisor24MiB high-water guard is a concrete source predicate; exact raw supervisor fields must be read before attribution. No bound weakened."
+}
