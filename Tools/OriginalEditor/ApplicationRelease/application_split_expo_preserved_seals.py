@@ -1,4 +1,4 @@
-"""Preserve the seven exact published Expo/React Simulator seals.
+"""Preserve the exact original Expo/React and NativeScript Simulator seals.
 
 This is the original native-preservation route with a closed current catalog
 selection. It never signs, thins, rebuilds or rewrites a native framework.
@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import platform
 import plistlib
+import subprocess
 
 from framework_products import framework_closure
 from pbx_source import require
@@ -17,12 +18,14 @@ from hosted_native_simulator_signing import read_profiles as legacy_profiles, re
 
 HERE = Path(__file__).resolve().parent
 PROFILE = HERE / 'application-split-expo-preserved-seals.json'
-PROFILE_SHA256 = '265e07c4c3783bc5d2b922a9f8a8794d691e46576765e7cd7b9f6c231e9eab84'
+PROFILE_SHA256 = '421fd0da6c43e441aea51d820a9a30f5b06c7857fbfe42a0187b7d4817735ab5'
 SOURCE = '917570b6e00a86235f62261ea31e4f0277f0a42d'
 REVISION = '284b54803ab9708526cb19afcd5b89f36b72b141'
 NAMES = {'ExpoBrownfield.framework', 'ExpoModulesCore.framework',
          'ExpoModulesJSI.framework', 'ExpoModulesWorklets.framework',
-         'React.framework', 'ReactNativeDependencies.framework', 'hermesvm.framework'}
+         'React.framework', 'ReactNativeDependencies.framework', 'hermesvm.framework',
+         'NSCWinterTC.framework', 'NativeScript.framework', 'TKLiveSync.framework'}
+SWIFTPM_NAMES = {'NativeScript.framework', 'TKLiveSync.framework'}
 
 
 def digest(raw):
@@ -39,6 +42,78 @@ def read_profiles():
             'Unreviewed original Expo seal preservation scope')
     return value
 
+
+def original_swiftpm_source(root, products, contract, profile, name):
+    """Read only the two exact ios-spm remote binary targets already compiled."""
+    require(name in SWIFTPM_NAMES, 'Unreviewed SwiftPM framework preservation')
+    pin = contract['swiftpm_origin']
+    packages = products.parents[2] / 'SourcePackages'
+    require(packages.resolve(strict=True) == packages
+            and packages.is_relative_to(root / 'build'),
+            'Original SwiftPM binary artifacts have another physical owner')
+    lock = root / pin['lock_path']
+    raw_lock = regular_file(lock, root)
+    require(digest(raw_lock) == pin['lock_sha256']
+            and raw_lock == subprocess.check_output(
+                ['git', '--no-replace-objects', '-C', str(root),
+                 'show', SOURCE + ':' + pin['lock_path']]),
+            'Original committed SwiftPM lock changed')
+    lock_value = json.loads(raw_lock)
+    require(lock_value['version'] == pin['lock_schema']
+            and [row for row in lock_value['pins'] if row['identity'] == 'ios-spm'] == [pin['pin']],
+            'Original locked NativeScript package source changed')
+    checkout = packages / pin['checkout_path']
+    raw_manifest = regular_file(checkout / 'Package.swift', root)
+    require(checkout.resolve(strict=True) == checkout
+            and subprocess.check_output(
+                ['git', '--no-replace-objects', '-C', str(checkout), 'rev-parse', 'HEAD'],
+                text=True).strip() == pin['pin']['state']['revision']
+            and digest(raw_manifest) == pin['manifest_sha256']
+            and raw_manifest == subprocess.check_output(
+                ['git', '--no-replace-objects', '-C', str(checkout),
+                 'show', pin['pin']['state']['revision'] + ':Package.swift']),
+            'Original NativeScript checkout or declared binary targets changed')
+    raw_workspace = regular_file(packages / 'workspace-state.json', root)
+    require(digest(raw_workspace) == pin['workspace_sha256'],
+            'Actual original SwiftPM artifact resolution changed')
+    workspace = json.loads(raw_workspace)
+    require(workspace['version'] == pin['workspace_version']
+            and [row for row in workspace['object']['dependencies']
+                 if row['packageRef']['identity'] == 'ios-spm'] == pin['workspace_dependencies'],
+            'Actual NativeScript package checkout binding changed')
+    artifact = profile['swiftpm_artifact']
+    require([row for row in workspace['object']['artifacts']
+             if row['targetName'] == profile['executable']] == [artifact]
+            and artifact['packageRef']['identity'] == pin['pin']['identity']
+            and artifact['packageRef']['location'] == pin['pin']['location']
+            and artifact['source']['type'] == 'remote'
+            and artifact['source']['checksum'] in raw_manifest.decode()
+            and ('/' + profile['executable'] + '.xcframework.zip') in raw_manifest.decode(),
+            'Actual SwiftPM binary target URL/checksum or artifact owner changed')
+    package_requirement = root / pin['hanlin_requirement']['path']
+    require(digest(regular_file(package_requirement, root)) == pin['hanlin_requirement']['sha256'],
+            'Original Hanlin NativeScript product dependency changed')
+    relative = Path(profile['relative_path'])
+    require(not relative.is_absolute() and '..' not in relative.parts,
+            'Unsafe original SwiftPM artifact slice')
+    original = packages / relative
+    xcframework = Path(artifact['path'])
+    require(xcframework == packages / profile['xcframework_path']
+            and xcframework.resolve(strict=True) == xcframework
+            and xcframework.is_relative_to(packages / 'artifacts/ios-spm'),
+            'Original SwiftPM XCFramework path changed or is aliased')
+    raw_info = regular_file(xcframework / 'Info.plist', root)
+    require(digest(raw_info) == profile['xcframework_info_sha256'],
+            'Original SwiftPM XCFramework declaration changed')
+    libraries = [row for row in plistlib.loads(raw_info)['AvailableLibraries']
+                 if row.get('SupportedPlatform') == 'ios'
+                 and row.get('SupportedPlatformVariant') == 'simulator']
+    require(libraries == [profile['slice']]
+            and set(libraries[0]['SupportedArchitectures']) == {'arm64', 'x86_64'}
+            and original == xcframework / libraries[0]['LibraryIdentifier'] / libraries[0]['LibraryPath']
+            and original.resolve(strict=True) == original,
+            'Original NativeScript iOS Simulator slice or architectures changed')
+    return original
 
 def source_identity(root, products, contract, name):
     root, products = Path(root), Path(products)
@@ -57,10 +132,16 @@ def source_identity(root, products, contract, name):
             and catalog['state'] == 'published',
             'Original Expo published catalog differs')
     profile = contract['profiles'][name]
+    if name in SWIFTPM_NAMES:
+        original = original_swiftpm_source(root, products, contract, profile, name)
+        metadata, files = observe_pinned_members(original, profile)
+        fat_layout(files[profile['executable']], profile, original=True)
+        return original, profile, identity, metadata, files
     rows = [item for item in catalog['artifacts'] if item['target'] == profile['executable']]
     require(len(rows) == 1 and rows[0] == profile['artifact'],
             'Original Expo artifact no longer matches its published source')
-    libraries = [row for row in rows[0]['libraries'] if row.get('variant') == 'simulator']
+    libraries = [row for row in rows[0]['libraries']
+                 if row.get('variant') == 'simulator' and row.get('platform') == 'ios']
     require(len(libraries) == 1 and libraries[0]['platform'] == 'ios'
             and set(libraries[0]['architectures']) == {'arm64', 'x86_64'}
             and libraries[0]['binarySHA256'] == profile['files'][profile['executable']]['sha256'],
