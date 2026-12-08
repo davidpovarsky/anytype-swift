@@ -1,0 +1,25 @@
+{
+  "schema": "pinkha-root-atomic-future-input-reviewer-correction/1",
+  "previousChecker": "22d71226c7033c5a04195d70c3386aa33def5ef5974f04b84b9a99452018e9b0",
+  "actualPreviousResult": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_86c1ba6a6d0b434b96685a44af7acc79/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_86c1ba6a6d0b434b96685a44af7acc79/script.py\", line 2, in <module>\n    p=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-module-lock-successor-source-review-r1/review-complete-original-successor-r2.py');b=p.read_bytes();assert hashlib.sha256(b).hexdigest()=='22d71226c7033c5a04195d70c3386aa33def5ef5974f04b84b9a99452018e9b0';exec(compile(b,str(p),'exec'),{'__name__':'__main__'})\n                                                                                                                                                                                                                                                                                                                             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/root-module-lock-successor-source-review-r1/review-complete-original-successor-r2.py\", line 105, in <module>\n    b=(p/'inputs'/r['path']).read_bytes();assert len(b)==r['bytes'] and sha(b)==r['sha256']\n      ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1021, in read_bytes\n    with self.open(mode='rb') as f:\n         ^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 1015, in open\n    return io.open(self, mode, buffering, encoding, errors, newline)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r2-module-lock/candidate/inputs/accepted-baseline-disposition.json'",
+    "duration": 0.94,
+    "returncode": 1,
+    "hub_request_id": "hreq_46d4e002fde54198"
+  },
+  "actualFutureInput": "{\"futureRows\": [{\"bytes\": null, \"mode\": \"100644\", \"path\": \"accepted-baseline-disposition.json\", \"sha256\": null}], \"baselinePrerequisite\": null}",
+  "correction": "Only the exact candidate accepted-baseline-disposition.json row must be null and absent now; all ten original physical inputs remain required and fully checked. Candidate marker true is preserved in BOTH allocation AND launch templates; spec resultPolicy.candidateAuthorized=false and actual authorization/nativeAllocation=false. This corrects the earlier over-narrow wording, not any source control.",
+  "productOrControlChanged": false,
+  "reviewOutputsWrittenBeforePreviousFailure": 0,
+  "MacOrNative": 0
+}

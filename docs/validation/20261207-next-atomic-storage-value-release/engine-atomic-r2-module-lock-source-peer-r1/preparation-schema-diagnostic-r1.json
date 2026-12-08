@@ -1,0 +1,23 @@
+{
+  "MacActions": 0,
+  "NativeRuns": 0,
+  "actualResult": {
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_bf7b911e39b64f5fb9318f36ed2fc881/script.py\", line 154, in <module>\n    assert len(ns[\"inputs\"])==10\n           ^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1
+  },
+  "artifactWritesBeforeFailure": false,
+  "atUTC": "2026-12-07T23:49:42.418935+00:00",
+  "checker": {
+    "bytes": 19489,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-atomic-r2-module-lock-source-peer-r1/preparation-checker-r1.py",
+    "sha256": "b7c2a244775cab887790520f198fabe85a239c4b904d38d887bc5025b1160aac"
+  },
+  "correction": "Require baseline ten declared/bound inputs; require candidate eleven declarations consisting of exact ten bound originals and exactly the null future disposition. Hash all ten current bodies and require absence of the future file; distinguish current 13-body payload from future complete payload of 14 baseline / 15 candidate including actual grant.",
+  "failedAssumption": "The review checker required ten declared inputs for both profiles. Actual frozen candidate spec declares ten bound original files plus exactly one future accepted-baseline-disposition.json input with null bytes/hash, physically absent.",
+  "reviewedControlsChanged": false,
+  "reviewerAgent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "reviewerRun": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha-atomic-independent-peer-preparation-schema-diagnostic/1",
+  "scope": "Checker-only correction in independent reviewer namespace; preserve all frozen producer source."
+}
