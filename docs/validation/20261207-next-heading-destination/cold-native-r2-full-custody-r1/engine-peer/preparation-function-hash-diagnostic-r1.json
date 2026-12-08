@@ -1,0 +1,22 @@
+{
+  "MacActions": 0,
+  "NativeRuns": 0,
+  "actualResult": {
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cfa0fa1945cf43a0b8b5a533502b5331/script.py\", line 57, in <module>\n    for k in unchanged:assert sha(cf[k])==inv[\"unchangedFunctionHashes\"][k]\n                              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1
+  },
+  "agentId": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "artifactWritesBeforeFailure": false,
+  "atUTC": "2026-12-08T00:19:29.621731+00:00",
+  "checker": {
+    "bytes": 17542,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-heading-full-custody-source-peer-r1/preparation-checker-r1.py",
+    "sha256": "605b20aadc1931efe4d7ed10cd7e081e0c612f68553dc21192ed18c78229a695"
+  },
+  "finding": "The reviewer extracted function bodies with ast.get_source_segment, which omits original leading indentation and final newline. Producer unchangedFunctionHashes hashes complete original function lines. Full forward/reverse chains and function equality had already passed. Only the reviewer extraction will change to exact splitlines(keepends=True)[lineno-1:end_lineno].",
+  "reviewedProgramsExecuted": false,
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "runtimeSourceChanged": false,
+  "schema": "pinkha-heading-full-custody-peer-preparation-hash-extraction-diagnostic/1"
+}

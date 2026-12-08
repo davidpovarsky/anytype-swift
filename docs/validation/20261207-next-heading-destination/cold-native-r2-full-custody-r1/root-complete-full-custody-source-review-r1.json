@@ -1,0 +1,954 @@
+{
+  "schema": "pinkha-root-heading-cold-r2-full-custody-source-review/1",
+  "at": "2026-12-08T00:18:25.008207+00:00",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "state": "SOURCE_CLEAR_PENDING_INDEPENDENT_PEER_AND_EXACT_GRANT",
+  "completeSourcesReadByRoot": true,
+  "fullDirectPublicBodies": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/seal-original-heading-cold-r2-failure-r1.py",
+      "bytes": 55892,
+      "sha256": "84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd",
+      "gitBlob": "ca9157fe35d2c7c3bfcb4f96d34919efd658e510",
+      "fixedPublicCommit": "c71d9f0326709c0c7eb8cf78f210ec245be1bcfa"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/launch-original-heading-cold-r2-custody-r1.template.py",
+      "bytes": 21032,
+      "sha256": "f7132c17eecb4f317ff935a63d2e6eb57d4470e2816268f3020b80d60accf5ea",
+      "gitBlob": "fa0f4297756f2fa32e8ed7aad374e3d8dfa2606a",
+      "fixedPublicCommit": "c71d9f0326709c0c7eb8cf78f210ec245be1bcfa"
+    }
+  ],
+  "wholeInverseChains": [
+    {
+      "parent": {
+        "bytes": 38974,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/seal_original_failure_r2.py",
+        "sha256": "7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2"
+      },
+      "child": {
+        "bytes": 55892,
+        "filename": "seal-original-heading-cold-r2-failure-r1.py",
+        "sha256": "84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd"
+      },
+      "wholeForwardReverseExact": true,
+      "operations": 13,
+      "allFunctionNamesExact": true,
+      "functions": 31,
+      "changedFunctions": [
+        "original_bindings",
+        "admission",
+        "original_package",
+        "inventory",
+        "snapshot",
+        "native_path",
+        "main",
+        "visit"
+      ],
+      "unchangedFunctions": 23
+    },
+    {
+      "parent": {
+        "bytes": 6595,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/launch_failure_custody.py",
+        "sha256": "68efdc45465b9b67860eebeb56e5dff073121bce2135e69feb16c8a87c3f9389"
+      },
+      "child": {
+        "bytes": 21032,
+        "filename": "launch-original-heading-cold-r2-custody-r1.template.py",
+        "sha256": "f7132c17eecb4f317ff935a63d2e6eb57d4470e2816268f3020b80d60accf5ea"
+      },
+      "wholeForwardReverseExact": true,
+      "operations": 9,
+      "allFunctionNamesExact": true,
+      "functions": 3,
+      "changedFunctions": [],
+      "unchangedFunctions": 3
+    }
+  ],
+  "all52GCPOriginalsBeforeAfter": [
+    {
+      "bytes": 95920,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-cold-native-r2-failure-diagnostic-r1.json",
+      "sha256": "4a3ad56803b3a11fb9126a54b57cbed46049b9e3636a3409768b2c851152912d",
+      "gitBlob": "9addec864fae0857a7d82eb3f61ab7311cb3a9ab"
+    },
+    {
+      "bytes": 1004852,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/complete-selected-diagnostic-r1.json.gz",
+      "sha256": "8dd6f6830a6f93621112856071529c12724ba7287c1aea5e37051548b9e2a822",
+      "gitBlob": "89fd64bc98978da00dde2a34836107cb8455e10b"
+    },
+    {
+      "bytes": 1340339,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stdout-r1.bin",
+      "sha256": "16c35b725f33f021c86beb1a3cff0b61831b484d9e0472c8f7c73e62cc672a8b",
+      "gitBlob": "47ae6440d0504f4658e46f7ab2323dfc61556abe"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stderr-r1.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "bytes": 3570,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-transport-r1.json",
+      "sha256": "31aab6193a40fa37646ee4565d98ec6fec503853a7b354999f31a04ec24541da",
+      "gitBlob": "b3ea6057884a25fa83836ead2136473c00529a24"
+    },
+    {
+      "bytes": 18810,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-full-selected-diagnostic-readback-r1.json",
+      "sha256": "2fcd3c773f584b37c0c36f417984047da5b72658c89bccdbcd5a2f984eb2c72a",
+      "gitBlob": "94f6b296ec14de44a4115f43597f5f77836f9248"
+    },
+    {
+      "bytes": 12475,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-actual-full-selected-diagnostic-review-r1.json",
+      "sha256": "e82c27b56364c6a6f7dcf80269e089d42bd8158e1c55da39bd53f6b21be766b5",
+      "gitBlob": "b3f75405f6f96508856a7a824360e7f9ab3811d2"
+    },
+    {
+      "bytes": 17197,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/original-managed-lease.json",
+      "sha256": "bb5ef77ec9c489fb25e29c9a534168459a9839fe8cc2a63f50edbb62c2637c15",
+      "gitBlob": "63a0f1fae29e3a5619e839451f426d4dfd512cd4"
+    },
+    {
+      "bytes": 569,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/controller-cold-r2-dispatch.json",
+      "sha256": "0a802b54dba099f9790e5a36e65bc4f7af90079a391d5a7922a8db00852f119d",
+      "gitBlob": "cf673d61b2c0885362d29da51eedb038073f98b4"
+    },
+    {
+      "bytes": 5657,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-complete-diagnostic-source-review-r1.json",
+      "sha256": "8a637e5484ba7961b0d063bc8334a194f1b889c5a99162ea16ba7f69e168a9ae",
+      "gitBlob": "bd42b181ff16d32ab84202882a9001e05ca30a68"
+    },
+    {
+      "bytes": 4212,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-one-native-failure-diagnostic-read-grant-r1.json",
+      "sha256": "0644421d8ad40b989a76d1b3bcb430469873943503a77e6f9fa3c316740ac7eb",
+      "gitBlob": "c6e75cd2298249a6de3424ac6db891af3934dce3"
+    },
+    {
+      "bytes": 17840,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/read-cold-native-r2-failure-diagnostic-r1.py",
+      "sha256": "6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7",
+      "gitBlob": "56081095c50160ef6f9dd790bee487d1dc44647e"
+    },
+    {
+      "bytes": 11191,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/launch-cold-native-r2-failure-diagnostic-r1.py",
+      "sha256": "258f1ad923f65cf9531fdcdb203ca86c9f155e4dc63a0a6e88a214b9cbc923ab",
+      "gitBlob": "ed0e416d22c4359825493598e7253636800139b6"
+    },
+    {
+      "bytes": 130818,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/run-heading-destination10-mac1-cold-r2.py",
+      "sha256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161",
+      "gitBlob": "99d8709b049892747bb74490958166a349972890"
+    },
+    {
+      "bytes": 86574,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/native-spec-cold-r2.json",
+      "sha256": "6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc",
+      "gitBlob": "8ccd8b96ab5c401ef4b3a62b7ddd0ac73991c7e4"
+    },
+    {
+      "bytes": 1330,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-remote-dispatch.py",
+      "sha256": "85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d",
+      "gitBlob": "b903eb2f386b103488d51cc28dbeb228ae12e137"
+    },
+    {
+      "bytes": 4978,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/launch-native-cold-r2.py",
+      "sha256": "faee67b5238171b2c792b749a1db55f87f665a625f815638b64ee1aabde197a9",
+      "gitBlob": "2c318c4f38e110d34f8d5cb3c9ca3b51fad7a5d9"
+    },
+    {
+      "bytes": 2229,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-transport.json",
+      "sha256": "78ee7faea7bb2005e1bc32a3bf1248d4078e3e958d101255234aead90c5cd637",
+      "gitBlob": "6f972c94ee509b746656d6c52bf3d6f2cd16a627"
+    },
+    {
+      "bytes": 550,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stdout.bin",
+      "sha256": "da59935aabf43534587588e2156cdd336c968e4d33ad99712391ef3ea55034db",
+      "gitBlob": "a93f449fb7c8bdbe35b1a64fe865b406e6f81ec0"
+    },
+    {
+      "bytes": 773,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stderr.bin",
+      "sha256": "0e331aab692cb454355015ee50ece9e8d0c576e771aee2a11fd81d23f1ef145f",
+      "gitBlob": "ca4c72aef4a64e46c197b8eef82b439f9b0dadb6"
+    },
+    {
+      "bytes": 7255,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-activation-r1/root-one-cold-native-activation-r2.json",
+      "sha256": "20f597d10663b0767f126d173ba7958040ec285f8fab8140db95b3c07c9ed2a5",
+      "gitBlob": "d409405d58eb8a7342a6226344f99db987d8bf43"
+    },
+    {
+      "bytes": 13226,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-conditional-grant-r1/root-one-cold-native-allocation-r2.json",
+      "sha256": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371",
+      "gitBlob": "8a58903c2d1e5072da269c038b525ab91e8b3103"
+    },
+    {
+      "bytes": 1495720,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-controller-stage-r2.json",
+      "sha256": "a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b",
+      "gitBlob": "9a38bdb82706c43591cfbfb12e4f571c4baccc34"
+    },
+    {
+      "bytes": 19627,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-control-independent-closure-r2.json",
+      "sha256": "f80dd5c3e30edd9ab876383ae8a0f11f2e5928fb8f5faecc7821680fc32d665c",
+      "gitBlob": "fc0a38c763be0911048a766c3de147fb809b79bb"
+    },
+    {
+      "bytes": 4022,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/root-actual-complete-source-stage-review-r1.json",
+      "sha256": "88aa578b772063ff1e24949f58882ddda27e031879c11e4aaabdbe1ff779edc6",
+      "gitBlob": "0355ad2c40c3670878167a082abb33576bd50859"
+    },
+    {
+      "bytes": 1691,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r1-root-acceptance-r1/root-ended-native-forecast-disposition-r1.json",
+      "sha256": "6c91712f4f0312521a6edc168d604c02d383455bb7d109fe61aef13b3fb5dc4c",
+      "gitBlob": "862ab631e0e055b64cbb9f68db2f21064d915c12"
+    },
+    {
+      "bytes": 1224,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json",
+      "sha256": "bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf",
+      "gitBlob": "1e56ac1184d8af58320796bed8b8f2e6dff9fb7c"
+    },
+    {
+      "bytes": 38974,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/seal_original_failure_r2.py",
+      "sha256": "7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2",
+      "gitBlob": "7e42b4a497ac99bec9315fd8b937eb6c456e7d46"
+    },
+    {
+      "bytes": 6595,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/launch_failure_custody.py",
+      "sha256": "68efdc45465b9b67860eebeb56e5dff073121bce2135e69feb16c8a87c3f9389",
+      "gitBlob": "2dea1269b631514adfb89b015da336ab4a7a2602"
+    },
+    {
+      "bytes": 55023,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/execution/receipt.json",
+      "sha256": "55d2a41086dae4dacd7501504532db8990f02cdbd865b3796cfe27aa287202da",
+      "gitBlob": "d2ab054750d157164f114d50397d2d6e841a2125"
+    },
+    {
+      "bytes": 972,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/execution/stdout.txt",
+      "sha256": "7740f9b278e1d294b744a77a7527041e92d8fba7e83efe9b1d98ba3cc5801a65",
+      "gitBlob": "0d08e56413268e9f10e0cebd9f80d182fe41e014"
+    },
+    {
+      "bytes": 613,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/.heading-cold-owner.json",
+      "sha256": "b34a82abba6c6fcad9959164f0ffc02aa3c88f5530d59ea6c05b3421b00b8f64",
+      "gitBlob": "981e979631acb5b3e1b24ba3245029c0aea956a2"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaAuthoringSidebar-grammar.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaNativeHeadingDestination-grammar.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaNativeHeadingDestinationTests-grammar.log",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+    },
+    {
+      "bytes": 2809,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/app-grammar.json",
+      "sha256": "9340ed5559ba2bd0a0ceac0db4b0d731e853ddbbdeb21c82de893b1e41f16639",
+      "gitBlob": "991816132947c9076ed576ac8dcdfb3536e2c84f"
+    },
+    {
+      "bytes": 122784,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/before-native-cold-dependency.json",
+      "sha256": "08e41b75407df5c7fd2a61baa5a2953994fac72a3884f194e223bfc5da3a1583",
+      "gitBlob": "e72aaa64c27643cbe815a43f823df5be1f74629b"
+    },
+    {
+      "bytes": 41497,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-budget-observations.jsonl",
+      "sha256": "6e2482e305c6398ae2c80ad30d82427631810025d749e0985655493cf26a3b1c",
+      "gitBlob": "dfe61417deaa9f176c807aff851c1e6f26a37dd2"
+    },
+    {
+      "bytes": 81062,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-original-package-before.json",
+      "sha256": "e1510d9db24cff2d8ce42fb859e612ad30b1e532f6ebf3c6335a35d55eef4713",
+      "gitBlob": "2c35ead3721f2ba4522dcc0e00c0fb0af836cc7c"
+    },
+    {
+      "bytes": 4368,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-preparation.json",
+      "sha256": "d62220b5930e8b97d97d32948550618a504bf57edb77ec612a39028a17c935e7",
+      "gitBlob": "c42d77ee6d22e1836bde60208e7da6dfac3fd470"
+    },
+    {
+      "bytes": 1574804,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/controller-error.json",
+      "sha256": "0450da13eafdd722fe833fb5a5566a7d729742b2cef6c6c190344761e4cd72aa",
+      "gitBlob": "e9940734db27a442c5da36734b60e8fbe1b97988"
+    },
+    {
+      "bytes": 78550,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/dependency-before.json",
+      "sha256": "951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46",
+      "gitBlob": "b93cff2496ff8b0f4fb6ef765dfe42e091c1cc75"
+    },
+    {
+      "bytes": 24629,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/managed-lease-closure.json",
+      "sha256": "156f763407ff0d87c14d3fe580cb60110e4186821f51bb7519f1bfe2791ab38d",
+      "gitBlob": "5cbe1ac5ed36362584445d233e7381e04dde6065"
+    },
+    {
+      "bytes": 68,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/pid.json",
+      "sha256": "1bb46c2d6d1f9667e40326506fa67f1495b096b53e937e4a37e70422b22fdafa",
+      "gitBlob": "338e9875aad480895034a61ca0ab040fa1b46684"
+    },
+    {
+      "bytes": 78550,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/prior-fc4-dependency-manifest.json",
+      "sha256": "951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46",
+      "gitBlob": "b93cff2496ff8b0f4fb6ef765dfe42e091c1cc75"
+    },
+    {
+      "bytes": 190731,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/prior-source-freeze.json",
+      "sha256": "3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb",
+      "gitBlob": "581f13534972249f8404938aaa357d1e90ea8fb3"
+    },
+    {
+      "bytes": 7328,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/progress.jsonl",
+      "sha256": "d1cbd598d10c897e1614bba3fafc029aa9a7a27873207270bdeb0951f5471751",
+      "gitBlob": "eb4e1915b139e5dd06dd45773ea48b0dca686609"
+    },
+    {
+      "bytes": 1601562,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/receipt.json",
+      "sha256": "6a5c950bf42a73f0f3d5b6edce4010ce6eb00be4c696de25d58bb1e9a4de4b3c",
+      "gitBlob": "63bfb24003fccad89a98cbd152c16dab91036676"
+    },
+    {
+      "bytes": 58977,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/source-before.json",
+      "sha256": "59ea8c04a4a8f0d5874eb7b775bb3385dd0e28a3f409334e7c383ff3dde6487a",
+      "gitBlob": "c1568458a8fdb811934b01f58411e831661a9a59"
+    },
+    {
+      "bytes": 5075,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/source-contracts-before.json",
+      "sha256": "bbf0e4041dd7e7a944b06c61204c18a5dfc01826560a784ab211f5083f29eb12",
+      "gitBlob": "a48ef62e4845a8775b86e67614da98ec530cbdca"
+    },
+    {
+      "bytes": 376,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-resolve.log",
+      "sha256": "dff5702a7f9ef2b668cd26b6ebe7bb5ac8166c8e0cc0466a35d64784e9155c09",
+      "gitBlob": "39d8f8a20ef220bf39424380f36f158f66485122"
+    },
+    {
+      "bytes": 79,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-test.log",
+      "sha256": "412f4ae722d0ca7e9341e49dfaa968f79d0a5c98336e0e6696c6ef43a702c81f",
+      "gitBlob": "784c265c904e0ada9ca18f33e8fb6ed1fc3541ba"
+    }
+  ],
+  "originalInputBytes": 8278075,
+  "remoteArgumentBytes": 74777,
+  "retainedActualDictionaryResult": {
+    "status": "ORIGINAL_BUILD_INTERRUPTION_SEALED_NO_NATIVE_REPLAY",
+    "exit": 0,
+    "receipt": "/Users/m1/builds/pinkha-next-synchronized-dictionary-failure-custody-255b921a/baseline-r1-budget-race/receipt.json",
+    "lease": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-synchronized-dictionary-255b921a-baseline-r1-failure-custody.json",
+    "allOwnChildrenClosed": true,
+    "originalFailureCustodyComplete": true,
+    "archive": {
+      "path": "/Users/m1/builds/pinkha-next-synchronized-dictionary-failure-custody-255b921a/baseline-r1-budget-race/complete-original-failure.tar.gz",
+      "bytes": 522521190,
+      "sha256": "3e2f732e27b1992b31588dc3cbbfd4ba82d28638b0ee067f27df15eb341bcbc9",
+      "members": 8219,
+      "fileBytes": 40348995666,
+      "allMembersReadBack": true,
+      "fullOriginalTreesStable": true,
+      "sparseLogicalBytesPreserved": true,
+      "originalAllocationMetadataRecorded": true,
+      "hardlinkTopologyAndXattrsRecordedInManifest": true,
+      "noSparseLayoutRestoreOrDeletionQualification": true
+    },
+    "error": null
+  },
+  "retainedActualDictionaryTransportStarted": "2026-12-07T18:26:58.829209+00:00",
+  "retainedActualDictionaryTransportFinished": "2026-12-07T18:29:11.341018+00:00",
+  "plan": {
+    "GCPInputs": {
+      "bytes": 8278075,
+      "count": 52,
+      "files": [
+        {
+          "bytes": 95920,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-cold-native-r2-failure-diagnostic-r1.json",
+          "sha256": "4a3ad56803b3a11fb9126a54b57cbed46049b9e3636a3409768b2c851152912d"
+        },
+        {
+          "bytes": 1004852,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/complete-selected-diagnostic-r1.json.gz",
+          "sha256": "8dd6f6830a6f93621112856071529c12724ba7287c1aea5e37051548b9e2a822"
+        },
+        {
+          "bytes": 1340339,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stdout-r1.bin",
+          "sha256": "16c35b725f33f021c86beb1a3cff0b61831b484d9e0472c8f7c73e62cc672a8b"
+        },
+        {
+          "bytes": 0,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-stderr-r1.bin",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 3570,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/cold-native-r2-failure-diagnostic-transport-r1.json",
+          "sha256": "31aab6193a40fa37646ee4565d98ec6fec503853a7b354999f31a04ec24541da"
+        },
+        {
+          "bytes": 18810,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-full-selected-diagnostic-readback-r1.json",
+          "sha256": "2fcd3c773f584b37c0c36f417984047da5b72658c89bccdbcd5a2f984eb2c72a"
+        },
+        {
+          "bytes": 12475,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-actual-full-selected-diagnostic-review-r1.json",
+          "sha256": "e82c27b56364c6a6f7dcf80269e089d42bd8158e1c55da39bd53f6b21be766b5"
+        },
+        {
+          "bytes": 17197,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/original-managed-lease.json",
+          "sha256": "bb5ef77ec9c489fb25e29c9a534168459a9839fe8cc2a63f50edbb62c2637c15"
+        },
+        {
+          "bytes": 569,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/controller-cold-r2-dispatch.json",
+          "sha256": "0a802b54dba099f9790e5a36e65bc4f7af90079a391d5a7922a8db00852f119d"
+        },
+        {
+          "bytes": 5657,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-complete-diagnostic-source-review-r1.json",
+          "sha256": "8a637e5484ba7961b0d063bc8334a194f1b889c5a99162ea16ba7f69e168a9ae"
+        },
+        {
+          "bytes": 4212,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/root-one-native-failure-diagnostic-read-grant-r1.json",
+          "sha256": "0644421d8ad40b989a76d1b3bcb430469873943503a77e6f9fa3c316740ac7eb"
+        },
+        {
+          "bytes": 17840,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/read-cold-native-r2-failure-diagnostic-r1.py",
+          "sha256": "6d53a2916bbbcbcb347cd72395f4da5c49e3abcbf0d07608b9c9a86caac62bb7"
+        },
+        {
+          "bytes": 11191,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/launch-cold-native-r2-failure-diagnostic-r1.py",
+          "sha256": "258f1ad923f65cf9531fdcdb203ca86c9f155e4dc63a0a6e88a214b9cbc923ab"
+        },
+        {
+          "bytes": 130818,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/run-heading-destination10-mac1-cold-r2.py",
+          "sha256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161"
+        },
+        {
+          "bytes": 86574,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/native-spec-cold-r2.json",
+          "sha256": "6b93ebfcd67f67f406d9c8e20f673924208f70df14eba11fe80d5269378a6ecc"
+        },
+        {
+          "bytes": 1330,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-remote-dispatch.py",
+          "sha256": "85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d"
+        },
+        {
+          "bytes": 4978,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/launch-native-cold-r2.py",
+          "sha256": "faee67b5238171b2c792b749a1db55f87f665a625f815638b64ee1aabde197a9"
+        },
+        {
+          "bytes": 2229,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-transport.json",
+          "sha256": "78ee7faea7bb2005e1bc32a3bf1248d4078e3e958d101255234aead90c5cd637"
+        },
+        {
+          "bytes": 550,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stdout.bin",
+          "sha256": "da59935aabf43534587588e2156cdd336c968e4d33ad99712391ef3ea55034db"
+        },
+        {
+          "bytes": 773,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/native-cold-r2-stderr.bin",
+          "sha256": "0e331aab692cb454355015ee50ece9e8d0c576e771aee2a11fd81d23f1ef145f"
+        },
+        {
+          "bytes": 7255,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-activation-r1/root-one-cold-native-activation-r2.json",
+          "sha256": "20f597d10663b0767f126d173ba7958040ec285f8fab8140db95b3c07c9ed2a5"
+        },
+        {
+          "bytes": 13226,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-root-conditional-grant-r1/root-one-cold-native-allocation-r2.json",
+          "sha256": "3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
+        },
+        {
+          "bytes": 1495720,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-controller-stage-r2.json",
+          "sha256": "a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b"
+        },
+        {
+          "bytes": 19627,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-control-independent-closure-r2.json",
+          "sha256": "f80dd5c3e30edd9ab876383ae8a0f11f2e5928fb8f5faecc7821680fc32d665c"
+        },
+        {
+          "bytes": 4022,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/root-actual-complete-source-stage-review-r1.json",
+          "sha256": "88aa578b772063ff1e24949f58882ddda27e031879c11e4aaabdbe1ff779edc6"
+        },
+        {
+          "bytes": 1691,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r1-root-acceptance-r1/root-ended-native-forecast-disposition-r1.json",
+          "sha256": "6c91712f4f0312521a6edc168d604c02d383455bb7d109fe61aef13b3fb5dc4c"
+        },
+        {
+          "bytes": 1224,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-core12-full-custody-r1/postflight-r1/root-ended-core12-native-forecast-disposition-r1.json",
+          "sha256": "bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf"
+        },
+        {
+          "bytes": 38974,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/seal_original_failure_r2.py",
+          "sha256": "7b1e0d296b116d8fd35651545c25ef8aa2bc45f51544505ad2ff9d5d6c200ca2"
+        },
+        {
+          "bytes": 6595,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/launch_failure_custody.py",
+          "sha256": "68efdc45465b9b67860eebeb56e5dff073121bce2135e69feb16c8a87c3f9389"
+        },
+        {
+          "bytes": 55023,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/execution/receipt.json",
+          "sha256": "55d2a41086dae4dacd7501504532db8990f02cdbd865b3796cfe27aa287202da"
+        },
+        {
+          "bytes": 972,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/failure-custody-r2-current-peers/execution/stdout.txt",
+          "sha256": "7740f9b278e1d294b744a77a7527041e92d8fba7e83efe9b1d98ba3cc5801a65"
+        },
+        {
+          "bytes": 613,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/.heading-cold-owner.json",
+          "sha256": "b34a82abba6c6fcad9959164f0ffc02aa3c88f5530d59ea6c05b3421b00b8f64"
+        },
+        {
+          "bytes": 0,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaAuthoringSidebar-grammar.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaNativeHeadingDestination-grammar.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 0,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/PinkhaNativeHeadingDestinationTests-grammar.log",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "bytes": 2809,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/app-grammar.json",
+          "sha256": "9340ed5559ba2bd0a0ceac0db4b0d731e853ddbbdeb21c82de893b1e41f16639"
+        },
+        {
+          "bytes": 122784,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/before-native-cold-dependency.json",
+          "sha256": "08e41b75407df5c7fd2a61baa5a2953994fac72a3884f194e223bfc5da3a1583"
+        },
+        {
+          "bytes": 41497,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-budget-observations.jsonl",
+          "sha256": "6e2482e305c6398ae2c80ad30d82427631810025d749e0985655493cf26a3b1c"
+        },
+        {
+          "bytes": 81062,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-original-package-before.json",
+          "sha256": "e1510d9db24cff2d8ce42fb859e612ad30b1e532f6ebf3c6335a35d55eef4713"
+        },
+        {
+          "bytes": 4368,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-preparation.json",
+          "sha256": "d62220b5930e8b97d97d32948550618a504bf57edb77ec612a39028a17c935e7"
+        },
+        {
+          "bytes": 1574804,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/controller-error.json",
+          "sha256": "0450da13eafdd722fe833fb5a5566a7d729742b2cef6c6c190344761e4cd72aa"
+        },
+        {
+          "bytes": 78550,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/dependency-before.json",
+          "sha256": "951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46"
+        },
+        {
+          "bytes": 24629,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/managed-lease-closure.json",
+          "sha256": "156f763407ff0d87c14d3fe580cb60110e4186821f51bb7519f1bfe2791ab38d"
+        },
+        {
+          "bytes": 68,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/pid.json",
+          "sha256": "1bb46c2d6d1f9667e40326506fa67f1495b096b53e937e4a37e70422b22fdafa"
+        },
+        {
+          "bytes": 78550,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/prior-fc4-dependency-manifest.json",
+          "sha256": "951a13207a9e36cd7c681ec54c0b18bf2b9220c8b6845c3725c4a84fd3360e46"
+        },
+        {
+          "bytes": 190731,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/prior-source-freeze.json",
+          "sha256": "3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb"
+        },
+        {
+          "bytes": 7328,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/progress.jsonl",
+          "sha256": "d1cbd598d10c897e1614bba3fafc029aa9a7a27873207270bdeb0951f5471751"
+        },
+        {
+          "bytes": 1601562,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/receipt.json",
+          "sha256": "6a5c950bf42a73f0f3d5b6edce4010ce6eb00be4c696de25d58bb1e9a4de4b3c"
+        },
+        {
+          "bytes": 58977,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/source-before.json",
+          "sha256": "59ea8c04a4a8f0d5874eb7b775bb3385dd0e28a3f409334e7c383ff3dde6487a"
+        },
+        {
+          "bytes": 5075,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/source-contracts-before.json",
+          "sha256": "bbf0e4041dd7e7a944b06c61204c18a5dfc01826560a784ab211f5083f29eb12"
+        },
+        {
+          "bytes": 376,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-resolve.log",
+          "sha256": "dff5702a7f9ef2b668cd26b6ebe7bb5ac8166c8e0cc0466a35d64784e9155c09"
+        },
+        {
+          "bytes": 79,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-test.log",
+          "sha256": "412f4ae722d0ca7e9341e49dfaa968f79d0a5c98336e0e6696c6ef43a702c81f"
+        }
+      ]
+    },
+    "actualDiagnosticJob": "job_9f44828401b7",
+    "actualOriginalOutcome": {
+      "App6AndMountedDevice": "NOT_RUN",
+      "completedNativeQualification": false,
+      "grammarExits": [
+        0,
+        0,
+        0
+      ],
+      "nativeChild": 60282,
+      "observedFailed": 0,
+      "observedPassed": 0,
+      "observedStarted": 0,
+      "resolveExit": 0,
+      "waitedCode": -15
+    },
+    "allForeignCurrentLeasesRemainFreshlyClassified": true,
+    "atUTC": "2026-12-07T23:59:12.653858+00:00",
+    "basis": {
+      "boundedEnvelopeNotPrediction": true,
+      "compressionNotInferredFromAllocatedBytes": true,
+      "predecessorActualFinished": "2026-12-07T18:29:11.341018+00:00",
+      "predecessorActualStarted": "2026-12-07T18:26:58.829209+00:00",
+      "predecessorArchiveBytes": 522521190,
+      "predecessorLogicalBytes": 40348995666,
+      "predecessorMembers": 8219,
+      "predecessorSeconds": 132.511809
+    },
+    "bounds": {
+      "GCPCurrentTemporarySourceMiB": [
+        256,
+        512
+      ],
+      "GCPDenseArchiveBytes": 0,
+      "GCPPhaseMemoryBytes": 268435456,
+      "GCPPhaseOutputBytes": 67108864,
+      "MacMemoryBytes": 268435456,
+      "MacPeakStopBytes": 243269632,
+      "hardCleanupSeconds": 540,
+      "logicalTotalBytes": 68719476736,
+      "nodes": 120000,
+      "outerAlarmSeconds": 630,
+      "outputAllocationBytes": 1073741824,
+      "sentinelSeconds": 660,
+      "singleLogicalFileBytes": 68719476736,
+      "sshSeconds": 600,
+      "tarInputMaxChunk": 1048576,
+      "workSeconds": 480
+    },
+    "completeScope": {
+      "additionalExactOriginalFiles": {
+        "accepted-excerpt/custodyLease.json": {
+          "bytes": 2686,
+          "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-excerpt-find-success-custody-r1.json",
+          "sha256": "2e2a2eb611a2f590d818783c41e8fb18aa78a56c1a791412037d5e93bae18407"
+        },
+        "accepted-excerpt/custodyReceipt.json": {
+          "bytes": 1227079,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/success-seal-r1-controller.json",
+          "sha256": "cf57405d13ce255a2ea5f98a3f9d7bcd4539573e6447b08c21bfbf92e5eee49a"
+        },
+        "accepted-excerpt/independentCustodyClosure.json": {
+          "bytes": 34291,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/success-seal-r1-independent-closure.json",
+          "sha256": "891f9ad2047e9c5481fd13463983210b04f5515e4840ed94822e115fe315f71f"
+        },
+        "accepted-excerpt/inputMap.json": {
+          "bytes": 21173,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/excerpt-find-307b962-evidence-r1-metadata/verification-inputs.json",
+          "sha256": "01e1399617f94cf65975618b3f54986225e3f41e390fe337d4f466d481121fa0"
+        },
+        "accepted-excerpt/native-binaryManifest.json": {
+          "bytes": 8299,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/binary-manifest.json",
+          "sha256": "9b7d0512409aef415778f58492c237528994bcf556ff0609060afd0b881f20eb"
+        },
+        "accepted-excerpt/native-independentClosure.json": {
+          "bytes": 15912,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/independent-readback-r1/receipt.json",
+          "sha256": "a9f881b1509c2c47001d0d1a1befc70727d4bfabfed2f88ce71aabd57109f54e"
+        },
+        "accepted-excerpt/native-log.json": {
+          "bytes": 10341,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/swift-test.log",
+          "sha256": "cec4b3fd506389f65efcd6faf0f050c030ed5b3d5c5493ba30645313326d2438"
+        },
+        "accepted-excerpt/native-managedClosure.json": {
+          "bytes": 4127,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/managed-lease-closure.json",
+          "sha256": "ee51857bb0e7834fc74efa16f8a36f69121475adf978ac8a9662e9056a28e9fd"
+        },
+        "accepted-excerpt/native-managedLease.json": {
+          "bytes": 3110,
+          "path": "/Users/m1/.local/state/mac-storage/leases/85e0f5a68b3410efcdb673f3.direct-swiftpm.json",
+          "sha256": "15ab4486916289b05db99e2d9ed4556f44be5178b6d367d709808a8dc92a9444"
+        },
+        "accepted-excerpt/native-receipt.json": {
+          "bytes": 1332113,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/mac1-excerpt-find-r1-warm/receipt.json",
+          "sha256": "e51c685e8537e96ceafa71de6189e42aeee296c44aa9bc3fb4f7632d6a1561a2"
+        },
+        "accepted-excerpt/rootProof.json": {
+          "bytes": 2182927,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1.json",
+          "sha256": "d164b9f5a305f6c085d20c67d2ca43ac9a29622f1365e22ef6dbf346fda0d9fe"
+        },
+        "accepted-excerpt/rootProofIndependentClosure.json": {
+          "bytes": 6771,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/root-complete-verification-r1-independent-closure.json",
+          "sha256": "317d10f0f1f4637030e3faba4b1d343949aa3e7fb31d45df237d2a52ad14e54a"
+        },
+        "dispatch/controller-cold-r2-dispatch.json": {
+          "bytes": 569,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/controller-cold-r2-dispatch.json",
+          "sha256": "0a802b54dba099f9790e5a36e65bc4f7af90079a391d5a7922a8db00852f119d"
+        },
+        "leases/original-native.json": {
+          "bytes": 17197,
+          "path": "/Users/m1/.local/state/mac-storage/leases/f69cf7336cbd8537f0da6502.direct-swiftpm.json",
+          "sha256": "bb5ef77ec9c489fb25e29c9a534168459a9839fe8cc2a63f50edbb62c2637c15"
+        },
+        "pins/parent.json": {
+          "bytes": 433,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find/.storage-pin",
+          "sha256": "43761d81cbb40922b4534c493581725fd0966f3ec7c15b903eb50cb1f8ced189"
+        },
+        "pins/workspace.json": {
+          "bytes": 449,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination/.storage-pin",
+          "sha256": "bd94bd161729cec4b6b8bab3e35ce56e279f12930742bd2bd741d6d7c82ac671"
+        },
+        "source-stage/actual-stage.json": {
+          "bytes": 1495720,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r2.json",
+          "sha256": "a39c545bac9e6795586d92b2ce1551dbff928b45280b841951259b73a92a979b"
+        },
+        "source-stage/sourceClosure.json": {
+          "bytes": 16876,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2-independent-closure.json",
+          "sha256": "6683e61d2a64f295ff68d12c5e3f307d6348fa1b479c8f3508b5174a47b38173"
+        },
+        "source-stage/sourceFreeze.json": {
+          "bytes": 190731,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/native-source-freeze-r2.json",
+          "sha256": "3b017810e1c239ba809f02fbb2ac38052d14d9deecc863618609682282c871eb"
+        },
+        "source-stage/sourcePhase.json": {
+          "bytes": 1736604,
+          "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/source-full-package-freeze-r2.json",
+          "sha256": "cf92ac87943e1aaa169f44d99c0408a30cce4e0f717676cd08953b0991fce11a"
+        }
+      },
+      "allRetainedR1AndWarmControls": true,
+      "completeOriginalR2PrivateCache": true,
+      "copiedOriginalPackage": 298,
+      "dependencyFiles": 417,
+      "historicalBeforeR2Nodes": 112,
+      "originalContracts": 13,
+      "originalNumericIdentities": 20,
+      "originalReadOnlyLocks": 3,
+      "originalStagedControls": 21,
+      "ownedNativeRoot": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native",
+      "pointers": 16,
+      "sourceFiles": 301,
+      "wholeHistoricalPackets": {
+        "excerpt.tar.gz": {
+          "hashKey": "previousPacketSHA256",
+          "path": "/Users/m1/builds/pinkha-next-255b921a/excerpt-find-native/excerpt-find-307b962-evidence-r1.tar.gz",
+          "pathKey": "previousPacket",
+          "sha256": "6ff777a1fa450ab977264a4399c1b68bdbf9bedffea6e9243188f5d87730f10c"
+        },
+        "heading.tar.gz": {
+          "hashKey": "historicalHeadingPacketSHA256",
+          "path": "/Users/m1/builds/pinkha-next-255b921a/heading-hierarchy-native/heading-hierarchy-13f560-evidence-r1.tar.gz",
+          "pathKey": "historicalHeadingPacket",
+          "sha256": "a9540e436136abfc68d41187e55c9d3caae35f605ca153fa8571968d66bb4d0a"
+        },
+        "study.tar.gz": {
+          "hashKey": "historicalStudyPacketSHA256",
+          "path": "/Users/m1/builds/pinkha-next-255b921a/source-study-native/source-study-22302a3-evidence-r1.tar.gz",
+          "pathKey": "historicalStudyPacket",
+          "sha256": "6b9e9403e437713f2112ef44455bcd09fed4e642a0a48d8274353a5c43a02253"
+        },
+        "topic.tar.gz": {
+          "hashKey": "historicalTopicPacketSHA256",
+          "path": "/Users/m1/builds/pinkha-next-255b921a/topic-questions-native/topic-questions-c9fea61-evidence-r2.tar.gz",
+          "pathKey": "historicalTopicPacket",
+          "sha256": "aaa251acdca979724ee933ff68d60df846cf5c9f19e72da8827ba4b0527bf3c1"
+        }
+      }
+    },
+    "consumedNativeJob": "job_3d05db7758c2",
+    "currentNewCustodyPeers": [
+      {
+        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+        "diskBytes": 268435456,
+        "memoryBytes": 268435456,
+        "owner": "/root"
+      },
+      {
+        "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+        "diskBytes": 67108864,
+        "endedNativeAuthority": "6c91712f4f0312521a6edc168d604c02d383455bb7d109fe61aef13b3fb5dc4c",
+        "memoryBytes": 268435456,
+        "owner": "/root/engine_editor_r2"
+      },
+      {
+        "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+        "diskBytes": 167772160,
+        "endedNativeAuthority": "bce47555684979f020fa2fd9c185310a37c03023381e8667dcaed37171f592cf",
+        "memoryBytes": 268435456,
+        "owner": "/root/pdf_export_r2"
+      }
+    ],
+    "executionAuthorized": false,
+    "measuredDiagnosticSample": {
+      "allocatedBytes": 48967680,
+      "isFinalInventory": false,
+      "logicalBytes": 39771986118,
+      "nodes": 1163,
+      "particularSparseOrCASFilename": "UNKNOWN_NOT_INFERRED"
+    },
+    "nextRequired": "Root full source/public review and separate one-custody grant before any Mac invocation; independent actual custody observer follows actual result, never automatic retry.",
+    "operation": "One exact derivative of actual Dictionary7b1e complete inventory, raw Darwin xattrs, streamed logical-byte tar/gzip, full streamed member readback, second complete original snapshot. No native/resolver/test/cache rewrite or dense logical copy.",
+    "originalNativeFrozenForecastsUnchanged": true,
+    "preservation": {
+      "PAXNanosecondMtime": true,
+      "allLogicalBytesHashedAndStored": true,
+      "blocksDevInoNlinkFlagsBirthtimeRecorded": true,
+      "cacheReuseAuthorized": false,
+      "deletionAuthorized": false,
+      "hardlinkRestoreQualified": false,
+      "literalSymlinks": true,
+      "originalsNeverRewritten": true,
+      "rawXattrsAndPOSIXMetadataManifest": true,
+      "sparseExtentRestorationQualified": false
+    },
+    "retainedAllocation": {
+      "ResearchMacTotalMiB": [
+        2624,
+        2304
+      ],
+      "custodyInsideExistingNativeMiB": [
+        1024,
+        256
+      ],
+      "releaseAuthority": "Root after actual complete custody and independent closure",
+      "separateSourceMiB": [
+        64,
+        256
+      ]
+    },
+    "rootSelectedDiagnosticAcceptance": "e82c27b56364c6a6f7dcf80269e089d42bd8158e1c55da39bd53f6b21be766b5",
+    "schema": "pinkha-heading-cold-r2-complete-custody-source-proposal/1",
+    "sourceOnly": true
+  },
+  "semanticFindings": [
+    "Every altered top-level scope and eight changed function bodies, including nested visit, were read in full. Other23 native and3launcher helper bodies are exact to actual7b1e/68ef.",
+    "Inventory includes whole owned native root with original R1/R2/private cache, all301source,13contracts,298copiedsource/417dependency validation,21currentcontrols/112historicalnodes,16pointers and four complete historical archives.",
+    "Explicit64GiB per-file and aggregate logical bounds coexist with separately recorded st_blocks allocation and original1GiB output/256MiB forecast/232MiB highwater stop. No inferred sparse filename or denseGCPcopy.",
+    "Unchanged1MiB streaming SHA/archive/member readback and second full original snapshot; original Darwin raw xattrs, POSIX metadata, flags/birthtime/hardlink identity in complete manifest and nanosecond PAXmtime. Hardlink/sparse-layout restoration and deletion are not qualified.",
+    "Actual19oldchildren+controller absence plus libproc and three original read-only locks are required; only retained newly created children can be signalled, and no numeric readback revives signal authority.",
+    "New custody peer identities are actual current Root/Engine/PDF; old live/unknown leases remain classified and counted. Own original2624/2304 manualhold remains despite oldinnerfinished. New1GiB/256MiB custody sits inside that hold.",
+    "Fresh capacity, exact original policy hashes and route authentication remain mandatory. No Native/resolver/test replay; new own custody output/lease only, originalfiles/leases unchanged.",
+    "Actual full archive/receipt/manifest and current independent sealer/transport closure still must be accepted before ended-only forecast disposition."
+  ],
+  "reviewerCorrection": {
+    "originalCheckerSHA256": "4f5859b4dcd2969774d2723574d6712be54e34d91281ad78d7b978784a5ed617",
+    "diagnosticSHA256": "fd6ed4f067f630a2de76592690f746534e1d829c2d775c13b383e017411dd960",
+    "reason": "Producer hashes preserve complete function source lines including indentation and final newline; full original and child bodies remain exactly equal."
+  },
+  "sourceOnlyChecks": true,
+  "MacInvocationByRoot": false,
+  "runtimeSourceExecuted": false,
+  "nativeReplay": false,
+  "resourceRelease": false
+}

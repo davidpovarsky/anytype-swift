@@ -1,0 +1,10 @@
+{
+  "MacInvocation": false,
+  "atUTC": "2026-12-08T00:24:10.126648+00:00",
+  "cause": "Bare actual grant digest also appears in CHECKS, making a reverse count premise nonunique. The corrected operation binds the exact grantSHA256 field literal; resulting runtime bytes and lifecycle are identical.",
+  "error": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_1547aaa78c8947a1a9bed26f10567da6/script.py\", line 49, in <module>\n    assert H(back)==op[\"childSHA256\"] and back.count(op[\"after\"])==1\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "runtimeOutputFilesAbsent": true,
+  "schema": "pinkha-source-authoring-inverse-diagnostic/1",
+  "sourceUnchanged": "84db459374286af2f033617da08fba22104ead2f99b6c9183d7e3d2a83712afd",
+  "stage": "prewrite source-generator whole-inverse assertion"
+}
