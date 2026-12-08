@@ -1,0 +1,12 @@
+import pathlib,hashlib,json,os,datetime,stat
+D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1')
+expected={'source-full-package-freeze-r1.py': (76547, 'fd804da2729c33d4e40d215365595c7536afe0d3cb596055df1bb38fd66ce77b'), 'launch-source-full-package-freeze-r1.py': (5755, '486f7fd1b794b402a0da77fde690239862d454e5ecd7a293f4266bb53c855b16'), 'root-one-original-callout10-candidate-source-stage-grant-r1.json': (9034, 'de2e4e06ea9dc3021e87c49623b73ced20114e9dcf0e249d6dd28ae7e96dfd4f'), 'full-public-readback-r1.json': (5527, '89d9c64d90eecb991efaba36be50804641241ec83240714633524aa5b9d61b82'), 'exclusive-source-stage-intent-r1.json': (3307, 'de3eac803efda6d1dfbc8b0a2805d14b5a6a49c51e798aef86eb6883c8a4fcd3'), 'root-current-source-role-floor-after-callout10-candidate-r1.json': (1765, '9e8a4c5cce2318f1b180843294366913ad3e2fa37befa3396375339b0d6844b6'), 'root-ended-callout10-candidate-native-resource-disposition-r1.json': (1647, '0d90349231f1fa982bdf92cdebb507be01100a74faf9865042b37d28d787eb82'), 'root-complete-original-callout10-candidate-qualification-r1.json': (12936, '93bdba1b3fb865cd9834243d0e9358910a28d14250daaf16b07f91501718bfac')}
+for name,(size,digest) in expected.items():
+ p=D/name;s=p.lstat();b=p.read_bytes()
+ assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and len(b)==s.st_size==size and hashlib.sha256(b).hexdigest()==digest
+for name in ['source-full-package-freeze-r1-transport.json', 'source-full-package-freeze-r1-stdout.bin', 'source-full-package-freeze-r1-stderr.bin', 'source-stage-invocation-r1.json']:
+ assert not os.path.lexists(D/name),name
+if os.getpgrp()!=os.getpid():os.setsid()
+record={'schema':'pinkha-callout10-candidate-one-authorized-source-stage-invocation/1','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'grantSHA256':expected['root-one-original-callout10-candidate-source-stage-grant-r1.json'][1],'intentSHA256':expected['exclusive-source-stage-intent-r1.json'][1],'count':1,'nativeInvocations':0,'retry':False,'sourceBudget':{'diskMiB':64,'ramMiB':256},'sourceOutcome':'PENDING_ACTUAL_RESULT','publicCommit':'0d94ce713ead02750e1c2c07746e3b7f833e43f5','publicReadbackSHA256':expected['full-public-readback-r1.json'][1]}
+with (D/'source-stage-invocation-r1.json').open('x') as f:json.dump(record,f,indent=2,sort_keys=True);f.write('\n')
+os.execv('/usr/bin/python3',['/usr/bin/python3',str(D/'launch-source-full-package-freeze-r1.py')])
