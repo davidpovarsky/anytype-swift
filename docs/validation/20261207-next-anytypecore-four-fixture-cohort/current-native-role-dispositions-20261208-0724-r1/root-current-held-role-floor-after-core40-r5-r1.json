@@ -1,0 +1,48 @@
+{
+  "atUTC": "2026-12-08T07:24:44.292378+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "engineEndedDisposition": {
+    "bytes": 2926,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-ended-core40-r5-native-forecast-disposition-r1.json",
+    "sha256": "fe25c8e16e6e414fa5083c7a59424dab07d68d7e8956320138aa0dead2c7e21c"
+  },
+  "futureGrowthMeaning": "Upper remaining phase commitments, not already-materialized bytes or free-space claims. Apply original canonical matching and max(0,roleFloor-matchedLive); preserve unknown/foreign/OS guards. Engine native growth zero; Atomic Native still unallocated.",
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "nativeSourceSnapshotF149": "Older source-bound f149 remains a conservative Engine2624 floor; it may not be treated as an additional actual Engine Native intent. Reducing that source-bound guard requires exact current binding; no runtime gate bypass.",
+  "otherOwnersReleased": false,
+  "physicalBytesFreed": 0,
+  "researchSeparateGCPMiB": [
+    256,
+    512
+  ],
+  "roles": [
+    {
+      "agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "diskMiB": 256,
+      "memoryMiB": 256,
+      "role": "root"
+    },
+    {
+      "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+      "diskMiB": 64,
+      "memoryMiB": 256,
+      "role": "engine"
+    },
+    {
+      "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "diskMiB": 2624,
+      "memoryMiB": 2304,
+      "role": "research"
+    },
+    {
+      "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+      "diskMiB": 160,
+      "memoryMiB": 256,
+      "role": "atomic"
+    }
+  ],
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha.root-current-held-role-floor/1",
+  "totalDiskMiB": 3104,
+  "totalMemoryMiB": 3072
+}
