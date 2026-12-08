@@ -1,0 +1,488 @@
+{
+  "atUTC": "2026-12-08T13:39:21.211426+00:00",
+  "task": "1221279849119184",
+  "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "chains": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeViewModel.swift",
+      "original": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/baseline/Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeViewModel.swift",
+        "bytes": 1159,
+        "sha256": "bde73c412f8a38b1ce711e24f8688ea2235f6655a1881a3a6419f2e23c4a2c00",
+        "gitBlob": "cc4fe9290171fb0c88aafbc193492f1d4f24f6fa"
+      },
+      "candidate": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/candidate/Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeViewModel.swift",
+        "bytes": 2948,
+        "sha256": "5d4b6874cdf79e138c80be61bca0359aade466af567801b9024c492e1dc71726",
+        "gitBlob": "05b7c67b1e76953e7eb339d1e107cee8666cf52c"
+      },
+      "operations": [
+        {
+          "oldLines": [
+            3,
+            3
+          ],
+          "newLines": [
+            3,
+            5
+          ],
+          "old": "",
+          "new": "import SwiftUI\nimport DesignKit\n"
+        },
+        {
+          "oldLines": [
+            16,
+            17
+          ],
+          "newLines": [
+            18,
+            31
+          ],
+          "old": "    let info: ObjectTypeInfo\n",
+          "new": "    private(set) var info: ObjectTypeInfo\n\n    var isCreating = false\n    var toastBarData: ToastBarData?\n\n    @ObservationIgnored\n    var dismiss: DismissAction?\n    @ObservationIgnored\n    private var creationTask: Task<Void, Never>?\n    @ObservationIgnored\n    private var creationID: UUID?\n    @ObservationIgnored\n    private var didCreate = false\n"
+        },
+        {
+          "oldLines": [
+            29,
+            31
+          ],
+          "newLines": [
+            43,
+            44
+          ],
+          "old": "        Task {\n            let type = try await typesService.createType(name: info.singularName, pluralName: info.pluralName, icon: info.icon, color: info.color, spaceId: data.spaceId)\n",
+          "new": "        guard !isCreating, !didCreate else { return }\n"
+        },
+        {
+          "oldLines": [
+            32,
+            33
+          ],
+          "newLines": [
+            45,
+            52
+          ],
+          "old": "            AnytypeAnalytics.instance().logCreateObjectType(route: data.route)\n",
+          "new": "        self.info = info\n        isCreating = true\n        toastBarData = nil\n        let requestID = UUID()\n        creationID = requestID\n        let service = typesService\n        let spaceID = data.spaceId\n"
+        },
+        {
+          "oldLines": [
+            34,
+            35
+          ],
+          "newLines": [
+            53,
+            77
+          ],
+          "old": "            completion?(type)\n",
+          "new": "        // Keep the original service operation in this form's lifetime without\n        // retaining the form across the native await.\n        creationTask = Task { [weak self] in\n            guard !Task.isCancelled, self?.creationID == requestID else { return }\n            do {\n                let type = try await service.createType(name: info.singularName, pluralName: info.pluralName, icon: info.icon, color: info.color, spaceId: spaceID)\n                guard !Task.isCancelled, let self, self.creationID == requestID else { return }\n\n                self.creationID = nil\n                self.creationTask = nil\n                self.isCreating = false\n                self.didCreate = true\n                self.dismiss?()\n                AnytypeAnalytics.instance().logCreateObjectType(route: self.data.route)\n                self.completion?(type)\n            } catch {\n                guard !Task.isCancelled, let self, self.creationID == requestID else { return }\n                self.creationID = nil\n                self.creationTask = nil\n                self.isCreating = false\n                if !(error is CancellationError) {\n                    self.toastBarData = ToastBarData(error.localizedDescription, type: .failure)\n                }\n            }\n"
+        },
+        {
+          "oldLines": [
+            37,
+            37
+          ],
+          "newLines": [
+            79,
+            90
+          ],
+          "old": "",
+          "new": "\n    func onDisappear() {\n        creationID = nil\n        creationTask?.cancel()\n        creationTask = nil\n        isCreating = false\n    }\n\n    deinit {\n        creationTask?.cancel()\n    }\n"
+        }
+      ],
+      "completeForwardExact": true,
+      "completeInverseExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeView.swift",
+      "original": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/baseline/Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeView.swift",
+        "bytes": 702,
+        "sha256": "ab5a97de21eba08e0148f6ec16a9a8c062136f49c3bfca7a85304fc964b48a7d",
+        "gitBlob": "8be448ce9fecb971d2ea1d7216bea65a0912b017"
+      },
+      "candidate": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/candidate/Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeView.swift",
+        "bytes": 992,
+        "sha256": "8feace57830abc98845888b64ffb2202c43856afdef664a81da8956399c85013",
+        "gitBlob": "e2d02ef976cd5101ea5395013a5e7c461d7d182d"
+      },
+      "operations": [
+        {
+          "oldLines": [
+            15,
+            15
+          ],
+          "newLines": [
+            15,
+            16
+          ],
+          "old": "",
+          "new": "    @Environment(\\.dismiss) private var dismiss\n"
+        },
+        {
+          "oldLines": [
+            21,
+            22
+          ],
+          "newLines": [
+            22,
+            23
+          ],
+          "old": "        ObjectTypeInfoView(info: model.info) { info in\n",
+          "new": "        ObjectTypeInfoView(info: model.info, dismissOnSave: false, isSubmitting: model.isCreating) { info in\n"
+        },
+        {
+          "oldLines": [
+            25,
+            25
+          ],
+          "newLines": [
+            26,
+            27
+          ],
+          "old": "",
+          "new": "            model.dismiss = dismiss\n"
+        },
+        {
+          "oldLines": [
+            27,
+            27
+          ],
+          "newLines": [
+            29,
+            32
+          ],
+          "old": "",
+          "new": "        .onDisappear { model.onDisappear() }\n        .interactiveDismissDisabled(model.isCreating)\n        .snackbar(toastBarData: $model.toastBarData)\n"
+        }
+      ],
+      "completeForwardExact": true,
+      "completeInverseExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift",
+      "original": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/baseline/Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift",
+        "bytes": 1788,
+        "sha256": "cfe5fb780c1537018d3c811dce252b1ffda78af2f18cd3f1a0a199c217d35f39",
+        "gitBlob": "e990b612faff06c58408dc00279f9c83a45b1e62"
+      },
+      "candidate": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/candidate/Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift",
+        "bytes": 1916,
+        "sha256": "cc5fd9859c56d1cc0bdfc7cff535a528ae1cd75859e40930c90ca8f2729ee93e",
+        "gitBlob": "bec4920a9d25f71cdd96e2c99c549893cd248758"
+      },
+      "operations": [
+        {
+          "oldLines": [
+            32,
+            32
+          ],
+          "newLines": [
+            32,
+            33
+          ],
+          "old": "",
+          "new": "    private let dismissOnSave: Bool\n"
+        },
+        {
+          "oldLines": [
+            33,
+            34
+          ],
+          "newLines": [
+            34,
+            35
+          ],
+          "old": "    init(info: ObjectTypeInfo, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {\n",
+          "new": "    init(info: ObjectTypeInfo, dismissOnSave: Bool = true, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {\n"
+        },
+        {
+          "oldLines": [
+            41,
+            41
+          ],
+          "newLines": [
+            42,
+            43
+          ],
+          "old": "",
+          "new": "        self.dismissOnSave = dismissOnSave\n"
+        },
+        {
+          "oldLines": [
+            50,
+            51
+          ],
+          "newLines": [
+            52,
+            53
+          ],
+          "old": "        dismiss?()\n",
+          "new": "        if dismissOnSave { dismiss?() }\n"
+        }
+      ],
+      "completeForwardExact": true,
+      "completeInverseExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoView.swift",
+      "original": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/baseline/Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoView.swift",
+        "bytes": 3437,
+        "sha256": "bb254c448ea6e4575cc5cae82d91c07bee4f3786fcf7092e19c5471d85729e8b",
+        "gitBlob": "cd8ec452534bec986a54ac1bb25cf28017ac550a"
+      },
+      "candidate": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/candidate/Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoView.swift",
+        "bytes": 3641,
+        "sha256": "7c8c9d8faa3fe40ff1fa37a6f7a75b622502190c8651936de329658e50cb3b67",
+        "gitBlob": "0433f25667ac38243efe8194eaa01c5ccb2528e9"
+      },
+      "operations": [
+        {
+          "oldLines": [
+            31,
+            31
+          ],
+          "newLines": [
+            31,
+            32
+          ],
+          "old": "",
+          "new": "    private let isSubmitting: Bool\n"
+        },
+        {
+          "oldLines": [
+            33,
+            35
+          ],
+          "newLines": [
+            34,
+            37
+          ],
+          "old": "    init(info: ObjectTypeInfo, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {\n        _model = State(initialValue: ObjectTypeInfoViewModel(info: info, completion: completion))\n",
+          "new": "    init(info: ObjectTypeInfo, dismissOnSave: Bool = true, isSubmitting: Bool = false, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {\n        self.isSubmitting = isSubmitting\n        _model = State(initialValue: ObjectTypeInfoViewModel(info: info, dismissOnSave: dismissOnSave, completion: completion))\n"
+        },
+        {
+          "oldLines": [
+            65,
+            66
+          ],
+          "newLines": [
+            67,
+            68
+          ],
+          "old": "        .disabled(model.mode.isPreview)\n",
+          "new": "        .disabled(model.mode.isPreview || isSubmitting)\n"
+        },
+        {
+          "oldLines": [
+            109,
+            110
+          ],
+          "newLines": [
+            111,
+            112
+          ],
+          "old": "            StandardButton(Loc.create, style: .primaryLarge) { model.onSaveTap() }\n",
+          "new": "            StandardButton(Loc.create, inProgress: isSubmitting, style: .primaryLarge) { model.onSaveTap() }\n"
+        }
+      ],
+      "completeForwardExact": true,
+      "completeInverseExact": true
+    }
+  ],
+  "unchangedOriginalFunctions": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeViewModel.swift",
+      "name": "onAppear",
+      "bytes": 102,
+      "sha256": "41861de6e5f99452cb08eab7fa4b3a94b78730cbb5a95cea9800eecb2ebc7d1f"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift",
+      "name": "onNameChange",
+      "bytes": 147,
+      "sha256": "58170f4b5864674042427f882639d2ef60d030330035c90e0258b836779db704"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift",
+      "name": "onIconTap",
+      "bytes": 60,
+      "sha256": "651f2a8b8cafeac5d647103b9e0605f23f1664580ac4d8a53ac933c3fa5b11ca"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift",
+      "name": "onIconSelect",
+      "bytes": 123,
+      "sha256": "ccd0cb6f92ede9d22f7a1db50f025b085cf085f00f32d2ed22fe4d56124aad12"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift",
+      "name": "onIconDelete",
+      "bytes": 80,
+      "sha256": "3074887189585d84e9f06dde6023aed495f0c82610ef0252fe34ca5ade6e1876"
+    }
+  ],
+  "protectedOriginalInputs": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/substantial-callout-and-objecttype-source-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/Object/TypesService/TypesService.swift",
+      "bytes": 6434,
+      "sha256": "a3f4540d430366a0668b913e6bba5599a59b6926958c55e90a883ae7091b41c0",
+      "gitBlob": "9ff3e5dc25923918eeb5214b92aed4bef84f7766"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/substantial-callout-and-objecttype-source-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/Object/TypesService/TypesServiceProtocol.swift",
+      "bytes": 1275,
+      "sha256": "ebb193ccc60a134b924cc5051764cf4f65ed863f8c60d426a7f8ec6ebd147f92",
+      "gitBlob": "f4778efead540f09c92ed73a62f98c427cf60032"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Anytype/Sources/Analytics/AnytypeAnalytics/AnytypeAnalytics.swift",
+      "bytes": 6121,
+      "sha256": "f3d647f5fec33a8d656ae8705868b464cb904916cd60c833a44c9f07225e5a91",
+      "gitBlob": "a2c74fb3fdc11788bd078f48091e43c1a55c7da9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Anytype/Sources/PresentationLayer/Flows/EditorSetFlow/EditorSetCoordinatorView.swift",
+      "bytes": 2631,
+      "sha256": "e622e90e5b90eef3a63c24dac8f19333b85f1675699bfd035d405bf939587619",
+      "gitBlob": "318743daefdbf509d854c36001a4db875f5a65e4"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Anytype/Sources/PresentationLayer/Modules/BookmarkCreate/BookmarkCreateViewModel.swift",
+      "bytes": 2619,
+      "sha256": "cdf3157707be844192d687e0b2b74648e5f49e8d0a359daa8acf698dbf726b46",
+      "gitBlob": "57f1d266f78e5a1310865140b0e08491387c0f74"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Anytype/Sources/PresentationLayer/Modules/ChatCreate/ChatCreateViewModel.swift",
+      "bytes": 7720,
+      "sha256": "5cff3e72d41348404c3717cf6a8951a86032dcdcfb888e3ea53da7dac7c873b3",
+      "gitBlob": "24f7041acca1eb479dfaa5e03b9e059170a8f1e8"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift",
+      "bytes": 7799,
+      "sha256": "f4840c91dacc44ed67c46d341538099baee2d145d65d593ac4d02eb1160a60d9",
+      "gitBlob": "4c9f0b3fd8a14cc033a45c4a17045e1315f9d31f"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Modules/DesignKit/Sources/DesignKit/Components/AsyncButton/AsyncStandardButton.swift",
+      "bytes": 1335,
+      "sha256": "3d330f11fa9fd1addfdc38e760e408bbbe6583fdfd2025b15d17559c9306e70f",
+      "gitBlob": "aed16908b2841e370ccd1438fab8109e4405a91d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Modules/DesignKit/Sources/DesignKit/Components/StandardButton/StandardButton.swift",
+      "bytes": 7636,
+      "sha256": "14a194fc677ddafed5045d978f588625b692b8f16a05419c6ef06e6c1f98fdef",
+      "gitBlob": "9f38da2c766528f3561fd943926fd5502d89f2c6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Modules/DesignKit/Sources/DesignKit/Toast/ToastBarData.swift",
+      "bytes": 260,
+      "sha256": "d88bae0778a73853829eb5c439330bb55e5bc4ec4c8b095e7a4e7071810ea21e",
+      "gitBlob": "a516f421ce20947b97ebd013f2fe98ca8731deb2"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Modules/Services/Sources/Models/Details/Entities/CustomIcon/CustomIcon.swift",
+      "bytes": 8302,
+      "sha256": "dfce1ca88a08e2a90e3e0f1b713e6d143f95a823cdcb83265dd72a9fcd24fc37",
+      "gitBlob": "81cf03c551e3f640b0331973d58ee16b24d93783"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Modules/Services/Sources/Models/Details/Entities/CustomIcon/CustomIconColor.swift",
+      "bytes": 583,
+      "sha256": "25558c26346e1a7e36399b33295a91ff19d2d7e889a470c2b3942f725560487a",
+      "gitBlob": "6865f884bbb9a47984d8927d8eb0df82a4699edd"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Modules/Services/Sources/Models/Details/ObjectDetails.swift",
+      "bytes": 1823,
+      "sha256": "6cc61e2d19350790f3fe41636fedcfd807054d835637322cdaf2b0ff3103a778",
+      "gitBlob": "f1e2522941e1b562978fc37994e7bac15cc3a0dc"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Modules/Services/Sources/Models/ObjectType.swift",
+      "bytes": 6045,
+      "sha256": "e292bfc5bce79a5422e6b10c45c593c73fd1b36dc4f3b032feb5b13a934bc94e",
+      "gitBlob": "3d792615db5aea8dace9737b4fa424a9b59f0c31"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/original-inputs/Modules/Services/Sources/Models/ObjectTypeUniqueKey.swift",
+      "bytes": 501,
+      "sha256": "54e8d8465ad80e1602b53d14ef460447b7b455231f882851ea0aadc699650ee4",
+      "gitBlob": "550daa1bedf03fd36ef8bd8626b26e9b34472163"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/source/Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "bytes": 19205,
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+      "gitBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Factory8ca11a7/Sources/Factory/Factory/Containers.swift",
+      "bytes": 13133,
+      "sha256": "1341425400cf1e881d51eed94b8c3bd15951330b5b41eb6e22e480185ae390d1",
+      "gitBlob": "ff9aaae8e612ad9270b05b44607c5bf7ae71f20c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Factory8ca11a7/Sources/Factory/Factory.docc/Development/Testing.md",
+      "bytes": 11901,
+      "sha256": "f600701792f3fc71fd13aba9909373c2448497e8995c50f54fed4ba510ee8b50",
+      "gitBlob": "d44d8106cd4d2b7091f022ee78a5753fddd76b52"
+    }
+  ],
+  "fixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/candidate/AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+    "bytes": 24108,
+    "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+    "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5"
+  },
+  "fixtureMethods": [
+    "testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+    "testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+    "testSuccessfulFormCannotSubmitAnotherType",
+    "testSuccessfulCompletionReentryCannotCreateADuplicateType",
+    "testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+    "testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+    "testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+    "testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+    "testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+    "testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+    "testOldLifetimeCannotPublishIntoAReplacementForm",
+    "testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+    "testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+    "testOriginalNameValidationAndUserPluralArePreserved",
+    "testOriginalIconSelectionAndRemovalPreserveTheInfoPayload"
+  ],
+  "fixtureIdenticalInBothPhases": true,
+  "fixtureProductionAPIs": "Only original baseline methods/initializers, no new production test hooks",
+  "Native": "NOT_RUN",
+  "SwiftCompilation": "NOT_RUN",
+  "App": "NOT_RUN",
+  "device": "NOT_RUN",
+  "scope": "Exactly four original source files plus one new original AnytypeTests fixture and own docs. No service/RPC/SDK/App host/project edits.",
+  "privateOwnershipEvidence": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/complete-original-object-type-five-path-ownership-r1.json",
+    "bytes": 1822891,
+    "sha256": "22f9404841aae56c0c36bb242acc4e5dde7bb81d81d140b5c7e0f583918a5062",
+    "rawPublication": false,
+    "observedGroupsClosed": 2495,
+    "unknownRecordsRetained": true
+  },
+  "authority": "Root direct source allocation after fresh Asana/Git/HB and complete original three-host audit; original UI exception applies only to these exact four files and new fixture."
+}
