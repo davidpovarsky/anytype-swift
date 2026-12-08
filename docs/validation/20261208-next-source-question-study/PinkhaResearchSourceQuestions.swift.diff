@@ -1,0 +1,65 @@
+--- Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift
++++ Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift
+@@ -123,6 +123,16 @@
+         // Shared copy-on-write storage, created once per projection. Full
+         // canonical payloads retain target, role, provenance and unknown fields.
+         fileprivate let records: [Data]
++    }
++
++    /// A displayed filtered selection plus the complete source-question authority
++    /// that admitted it. Its original UUIDs and order are not a new question index.
++    public struct StudyRequest: Sendable {
++        public let input: Input
++        public let questionIDs: [UUID]
++        public let startingQuestionID: UUID
++        fileprivate let allRows: [Row]
++        fileprivate let unavailableRecordCount: Int
+     }
+ 
+     private struct StorageKey: Hashable {
+@@ -280,6 +290,45 @@
+         return rows.filter { matchingIDs.contains($0.id) }
+     }
+ 
++    /// Capture what this source's local filters display. This request alone does
++    /// not authorize opening a study; the caller must reread through the original
++    /// sourceQuestions supplier and resolve it against that fresh projection.
++    public func prepareStudy(query: String = "", includesResolved: Bool = true,
++                             kind: PinkhaQuestionKind? = nil,
++                             startingAt questionID: UUID? = nil) throws -> StudyRequest {
++        let selected = filteredRows(query: query, includesResolved: includesResolved, kind: kind)
++        guard let first = selected.first else { throw PinkhaResearchError.missingItem }
++        let startingID = questionID ?? first.id
++        guard selected.contains(where: { $0.id == startingID }) else {
++            throw PinkhaResearchError.missingItem
++        }
++        return StudyRequest(input: input, questionIDs: selected.map(\.id),
++                            startingQuestionID: startingID, allRows: rows,
++                            unavailableRecordCount: unavailableRecordCount)
++    }
++
++    /// Resolve only after a fresh authorized read. Hidden questions, links and
++    /// unavailable counts remain part of entry authority even when just one row
++    /// is displayed. All rows share the same complete canonical membership, so
++    /// compare it once and compare the full ordered row sequence linearly.
++    public func study(for request: StudyRequest) throws -> PinkhaResearchQuestionStudy {
++        guard input == request.input, unavailableRecordCount == request.unavailableRecordCount,
++              rows.count == request.allRows.count,
++              let currentFirst = rows.first, let expectedFirst = request.allRows.first,
++              currentFirst.records == expectedFirst.records,
++              zip(rows, request.allRows).allSatisfy({ current, expected in
++                  current.id == expected.id && current.scopes == expected.scopes
++              }) else { throw PinkhaResearchError.missingItem }
++        let selectedIDs = Set(request.questionIDs)
++        let questions = rows.filter { selectedIDs.contains($0.id) }.map(\.question)
++        guard questions.map(\.id) == request.questionIDs else {
++            throw PinkhaResearchError.missingItem
++        }
++        return try PinkhaResearchQuestionStudy(questions: questions, spaceID: input.spaceID,
++            objectID: input.objectID, snapshotID: input.questionSnapshotID,
++            startingAt: request.startingQuestionID)
++    }
++
+     /// Resolve a reviewed row only from a fresh authorized projection. A retained
+     /// question ID cannot survive an unlink, retarget, recapture, payload change,
+     /// accepted-snapshot replacement or a change to the original link set.
