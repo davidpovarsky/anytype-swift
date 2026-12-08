@@ -1,0 +1,137 @@
+{
+  "schema": "independent-original-document-comparison-selection-source-review/1",
+  "reviewer": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "producer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "ownershipRetained": true,
+    "sourceFrozen": true
+  },
+  "task": "1221292169917622",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "product": "f73c80d2e68fc199edc3a1ad40e9240c2cf98b6b",
+  "fixedDocs": "0bf42599df6de65b8ad250cbc034840cc96ac546",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_CORE21_AND_APP_ACCEPTANCE",
+  "actionableFindings": [],
+  "requestedSourceChanges": [],
+  "completeMechanicalProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-document-comparison-selection-source-peer-r1/whole-original-source-mechanical-review-r1.json",
+    "bytes": 14071,
+    "sha256": "e70fc91f5521d8078cffae75d35f109c31fb4880193205f079b5732ec7b4a692"
+  },
+  "checker": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-document-comparison-selection-source-peer-r1/check-complete-original-source-r1.py",
+    "bytes": 7077,
+    "sha256": "5109948f6166554ccd9082ba1dadf2ea4c49bced4a50beea7f9e2a50070e266e"
+  },
+  "fullFixedBodies": 16,
+  "fullFixedBodyBytes": 306316,
+  "completeIndexedInverseSteps": [
+    2,
+    6
+  ],
+  "protectedFilesBeforeAndAfter": 16,
+  "exactOriginalRegions": [
+    {
+      "name": "Core Pair, requests and entire Presentation",
+      "bytes": 8891,
+      "sha256": "88f709a63f8f6754f424ad3806c7c5b5a8e29905df7d18926483756a65d52692"
+    },
+    {
+      "name": "Complete original App session",
+      "bytes": 6527,
+      "sha256": "0f70563899743b7f2c2010ffe304d3ff2c9e0a0555360ddbe5ed99910a27be23"
+    },
+    {
+      "name": "Choice, Location and Error helpers",
+      "bytes": 1551,
+      "sha256": "6c5b228c910bc9131f84f3439e1fc02251c6549ba3c43b96dbdc68b718b7b63a"
+    }
+  ],
+  "originalContractsReadFull": [
+    "PinkhaResearchModels.swift",
+    "TorahAssociationDisplayFormatter.swift",
+    "PinkhaResearchWorkspaceModel.swift",
+    "PinkhaResearchWorkspaceView.swift",
+    "PinkhaResearchCitationReview.swift"
+  ],
+  "sourceFindings": [
+    {
+      "topic": "Filtering and identity",
+      "finding": "filteredRows returns existing Row values from the immutable Review in original order. It neither constructs an Input nor regenerates carrier UUIDs, edits association metadata, sorts or deduplicates occurrences. Original ordinal gaps across non-reference records remain."
+    },
+    {
+      "topic": "Query and facet semantics",
+      "finding": "Whitespace-separated terms use AND semantics across the existing displayed localized label, provider ID, canonical reference, original block ID and recorded source-context edition. The location facet is an exact enum match. Case/diacritic folding is confined to matching; no source identity or stored text is normalized."
+    },
+    {
+      "topic": "Malformed records",
+      "finding": "Invalid semantic/source records stay in the complete Review and may match local presentation fields. Their original nil source guard still refuses selection. Unknown kinds remain in Input.records and the complete witness even though they have no selectable reference row."
+    },
+    {
+      "topic": "Duplicate editions and hidden choices",
+      "finding": "Duplicate association IDs remain distinct ordinal occurrences. Unicode-distinct recorded editions retain their exact source carriers even when matching folds them alike. The View resolves both chosen summaries from full review.rows, labels hidden choices and does not clear selections when query/facet changes."
+    },
+    {
+      "topic": "Whole action authorization",
+      "finding": "The unchanged Presentation passes the complete original Input to Pair and CompareRequest. completeCompare validates current scope, Review UUID, both selected ordinals and Input.matches(current). The original Input witness includes full ordered records, shadow unknown fields and exact Date bits. A changed hidden/unselected record cannot be authorized by the visible subset."
+    },
+    {
+      "topic": "App read and reader handoff",
+      "finding": "The full App session is byte-identical. It reads through Workspace.documentReferenceComparisonInput -> citationReviewInput -> original readNative/performRead, checks cancellation/generation after suspension, then completes the full Input validation. Reader handoff still requires actual matching sheet dismissal, a fresh whole input, current presenter authorization and the original synchronous owner check/openSource with no intervening await."
+    },
+    {
+      "topic": "Original presenter and access fences",
+      "finding": "The unchanged Workspace retains the session through onDismiss, compares the exact session identity and checks competing modals/readers before handoff. Original repository access notifications and workspace disappearance retire the session; the chooser adds no replacement router, provider or permission path."
+    },
+    {
+      "topic": "View behavior",
+      "finding": "The native List now renders visibleRows using existing ordinal IDs. It retains original total/other-kind counts, adds visible count, query/facet/clear/empty states and a separate selected-pair summary. Filter controls disable while reading/checking. A changed Review UUID resets only local query/facet state. Original choice/location/error helpers and renderer mounting are unchanged."
+    },
+    {
+      "topic": "Fixture review",
+      "finding": "All ten new genuine PinkhaKit fixture bodies and all eleven old bodies were read. Cases cover no-op whitespace filters, AND and locale behavior, custom/Hebrew labels, every location facet, invalid metadata, duplicate/Unicode editions, both hidden selections, hidden unknown/payload/date/order witness changes, replacement/cancellation and 4,096 occurrences. Tests use original domain types and original Presentation actions. No separate reducer or provider is implemented."
+    },
+    {
+      "topic": "Complexity and limits",
+      "finding": "Nonempty filters scan the existing row list and its display fields per query term; empty all-location filters return the existing rows. Display formatting and string matching retain their original costs. The 4,096-row fixture is a source-level correctness case, not a measured performance result. Mounted keyboard, RTL, VoiceOver and layout behavior remain untested."
+    }
+  ],
+  "verificationBoundary": {
+    "sourceMechanicalOnly": true,
+    "SwiftCompilation": "NOT_RUN",
+    "newCore10": "NOT_RUN",
+    "currentCombinedCore21": "NOT_RUN",
+    "originalCore11": "Historical exact original acceptance retained; no new execution by this peer",
+    "App": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "RTLVoiceOverDevices": "NOT_RUN",
+    "timingMeasurement": "NOT_RUN",
+    "MacActions": 0,
+    "NativeInvocations": 0,
+    "productWrites": 0
+  },
+  "ownership": {
+    "freshTaskModifiedAt": "2026-12-08T17:53:31.568Z",
+    "freshGitUnchangedAtClose": true,
+    "positiveResearchOwnerRetained": true,
+    "privateAuthorityPacketSHA256": "b66b153fd251295462109faa6d089b1ce07ef36d10f8185d77dd154024b8a2bc",
+    "ownEvidenceOnly": true,
+    "sourceMiB": [
+      64,
+      256
+    ],
+    "currentRoleSHA256": "f97c625809d973d9781a3a81f3d746fc1459a5955cb9b66b3b918b5fe235c21e"
+  },
+  "classification": {
+    "safeOwnSourceReview": true,
+    "foreignCanonicalRawIncluded": false,
+    "privateIntakeExcluded": true,
+    "publicationByReviewer": false
+  },
+  "atUTC": "2026-12-08T18:06:57.473659+00:00"
+}
