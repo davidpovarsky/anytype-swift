@@ -1,0 +1,26 @@
+{
+  "actualSubmissionCount": 1,
+  "atUTC": "2026-12-08T04:36:16.457907+00:00",
+  "automaticRetry": false,
+  "candidateAuthorized": false,
+  "caseCount": null,
+  "fullReadbackSHA256": "d6f87d4a391923770dfd10c7e55da9bb2aa841e6710975176f58a08b7fc69c6a",
+  "grantSHA256": "26f71a5f22ad07c4c48ae89cdc0b313aca3209e9e6fe3a513e167cf17d3b8aab",
+  "heldOwnTotalMiB": [
+    2720,
+    2304
+  ],
+  "invokerSHA256": "d1fbbf09168614215b022d366b2c6ba52981b0e52599b95eebc0fbdc4c5428d7",
+  "maximumInvocations": 1,
+  "publicCommit": "b16865c3b13339d6ecc515eeabdee2bd584f4377",
+  "schema": "pinkha.atomic-r4-one-actual-sentinel-submission/1",
+  "toolResponse": {
+    "host": "host_d9371d7904a92eba",
+    "job_id": "job_ca713065e43d",
+    "message": "Task started in background as job_ca713065e43d. It will not block. When you next need its result — or when the user asks if it finished — call notifications_check to see completed jobs, then notifications_get(job_id=\"job_ca713065e43d\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop — check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "ok": true,
+    "poll_hint": "notifications_check",
+    "status": "running",
+    "tool": "script_run"
+  }
+}
