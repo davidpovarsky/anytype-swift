@@ -1,0 +1,944 @@
+{
+  "MacActions": 0,
+  "actualOwnedGCPProcessClosure": [
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "retained-live-control-child",
+      "parentReaped": true,
+      "pgid": 2486422,
+      "pid": 2486422,
+      "pidAbsent": true,
+      "signals": []
+    },
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "second-live-control-child",
+      "parentReaped": true,
+      "pgid": 2486423,
+      "pid": 2486423,
+      "pidAbsent": true,
+      "signals": []
+    },
+    {
+      "exit": 0,
+      "groupAbsent": true,
+      "label": "retained-exited-control-child",
+      "parentReaped": true,
+      "pgid": 2486424,
+      "pid": 2486424,
+      "pidAbsent": true,
+      "signals": []
+    }
+  ],
+  "atUTC": "2026-12-08T02:57:43.676721+00:00",
+  "failed": 0,
+  "limits": {
+    "noNative": true,
+    "ownProbeDeadlineSeconds": 45,
+    "productionNativeNodeBoundUnchanged": 150000,
+    "productionRaceBoundUnchanged": 256
+  },
+  "method": "Exact frozen original helper/function bodies, real isolated UID501 filesystem entries and actual retained Python Popen objects. Deterministic os.walk interleave removes or renames real PCM temporary files; regular/symlink/directory/FIFO revivals and root/ancestor aliases are real isolated filesystem entries. One lstat permission error is explicitly injected. Runtime phase labels are modeled. This proves control boundaries only and gives zero Swift/XCTest/App credit.",
+  "observations": [
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/01-original-native-reproduces-observed-pcm-tmp-race/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "original-native-reproduces-observed-pcm-tmp-race",
+      "originalUnfixedNegativeControl": true,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "bounded-live-sampling",
+      "name": "native-pcm-temporary-disappears",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 28672,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 15,
+        "largestObservedAllocatedBytes": 28672,
+        "liveOriginalCommand": "original-native40",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 28672,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 28672,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/03-native-pcm-temporary-renamed-permanent-content-counted/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm"
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "bounded-live-sampling",
+      "name": "native-pcm-temporary-renamed-permanent-content-counted",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 32768,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 16,
+        "largestObservedAllocatedBytes": 32768,
+        "liveOriginalCommand": "original-native40",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 28672,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 32768,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 90112,
+      "expected": "bounded-live-sampling",
+      "name": "native-pcm-temporary-reappears-counted",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 90112,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 16,
+        "largestObservedAllocatedBytes": 90112,
+        "liveOriginalCommand": "original-native40",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 90112,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 90112,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/05-resolver-phase-cannot-forgive-derived-pcm-temporary/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "resolver-phase-cannot-forgive-derived-pcm-temporary",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/06-immutable-source-pcm-temporary-is-strict/work/source/Module/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 20480,
+      "expected": "FileNotFoundError",
+      "name": "immutable-source-pcm-temporary-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/07-immutable-control-input-is-strict/control/inputs/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 16384,
+      "expected": "FileNotFoundError",
+      "name": "immutable-control-input-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/08-permanent-derived-module-content-is-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE.pcm'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "permanent-derived-module-content-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/09-unrelated-swift-module-temporary-is-strict/work/cache/swift-modules/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 24576,
+      "expected": "FileNotFoundError",
+      "name": "unrelated-swift-module-temporary-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/10-other-temp-file-suffix-is-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-035daf0a.o.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "other-temp-file-suffix-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/11-lowercase-module-key-is-strict/work/cache/derived-data/ModuleCache.noindex/lowercase/ObjectiveC-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "lowercase-module-key-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/12-deeper-module-shape-is-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/deeper/ObjectiveC-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "FileNotFoundError",
+      "name": "deeper-module-shape-is-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/13-no-live-child-remains-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "no-live-child-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/14-retired-popen-remains-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "retired-popen-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/15-actually-exited-popen-remains-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "actually-exited-popen-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/16-finalizing-remains-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "finalizing-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/17-native-not-dispatched-remains-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "native-not-dispatched-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/18-two-live-children-remain-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "two-live-children-remain-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/19-schemes-command-remains-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "schemes-command-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/20-destinations-command-remains-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "destinations-command-remains-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "AssertionError",
+      "name": "wrong-owner-record-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "AssertionError",
+      "name": "wrong-owned-ancestor-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 13] Injected lstat permission boundary: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/23-permission-error-is-not-forgiven/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'",
+        "type": "PermissionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": true,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "PermissionError",
+      "name": "permission-error-is-not-forgiven",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "Finite generated-cache race evidence bound",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "AssertionError",
+      "name": "finite-256-race-bound-retained",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 256,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "A live original build root disappeared",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": false,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "AssertionError",
+      "name": "missing-live-root-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": false,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "AssertionError",
+      "name": "aliased-control-root-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": false,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "AssertionError",
+      "name": "aliased-work-root-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": true,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "AssertionError",
+      "name": "aliased-temporary-ancestor-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 36864,
+      "expected": "AssertionError",
+      "name": "temporary-symlink-revival-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "AssertionError",
+      "name": "temporary-directory-revival-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "",
+        "type": "AssertionError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": true,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "AssertionError",
+      "name": "temporary-fifo-revival-rejected",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 24576,
+      "expected": "bounded-live-sampling",
+      "name": "existing-native-swift-module-lock-scope-retained",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 24576,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 13,
+        "largestObservedAllocatedBytes": 24576,
+        "liveOriginalCommand": "original-native40",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 24576,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 24576,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 24576,
+      "expected": "bounded-live-sampling",
+      "name": "existing-resolver-swift-module-lock-scope-retained",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 24576,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 13,
+        "largestObservedAllocatedBytes": 24576,
+        "liveOriginalCommand": "original-resolve",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 24576,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 24576,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": null,
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 32768,
+      "expected": "bounded-live-sampling",
+      "name": "existing-native-build-intermediate-scope-retained",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 1,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": 32768,
+      "sampling": {
+        "atomicSnapshot": false,
+        "inspectedNodes": 17,
+        "largestObservedAllocatedBytes": 32768,
+        "liveOriginalCommand": "original-native40",
+        "recordedRaces": 1,
+        "samples": [
+          {
+            "allocatedBytes": 32768,
+            "racedEntries": 1,
+            "sweep": 0
+          },
+          {
+            "allocatedBytes": 32768,
+            "racedEntries": 0,
+            "sweep": 1
+          }
+        ],
+        "strictWhenNoLiveOriginalBuild": false
+      },
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/35-bounded-module-name-stays-strict/work/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/MMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMMM.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "bounded-module-name-stays-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    },
+    {
+      "actualError": {
+        "message": "[Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/pcm-tmp-boundary-probes-r1/36-bounded-module-key-stays-strict/work/cache/derived-data/ModuleCache.noindex/RRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRRR/ObjectiveC-035daf0a.pcm.tmp'",
+        "type": "FileNotFoundError"
+      },
+      "actualInterleave": {
+        "ancestorAliased": false,
+        "interleaved": true,
+        "permissionRaised": false,
+        "refilled": false,
+        "renamedTo": null
+      },
+      "currentActualFilesystemAllocatedBytes": 28672,
+      "expected": "FileNotFoundError",
+      "name": "bounded-module-key-stays-strict",
+      "originalUnfixedNegativeControl": false,
+      "recordedRaces": 0,
+      "result": "PASS_CONTROL_BOUNDARY",
+      "sample": null,
+      "sampling": null,
+      "scope": "GCP actual-filesystem+retained-Popen boundary probe; command label/phase modeled, no Xcode/Swift/native execution"
+    }
+  ],
+  "originalFixturesOrControllerMutated": false,
+  "passed": 36,
+  "runtimeProductAcceptance": false,
+  "schema": "pinkha.original-pcm-temporary-budget-controlled-filesystem-probes/1",
+  "source": {
+    "functionSHA256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d",
+    "originalFunctionSHA256": "81807f88f5bbe9f8493e782d31fad13b49268e7ff3a2a8dea0e73210159ba1fb",
+    "prototypeSHA256": "317aecba4f46fea7f8abc2de42c592c0ae403d23d6b7599cadffa5553968427b"
+  },
+  "testCount": 36
+}

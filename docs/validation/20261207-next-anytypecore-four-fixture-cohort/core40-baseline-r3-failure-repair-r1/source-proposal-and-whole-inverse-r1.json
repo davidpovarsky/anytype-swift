@@ -1,0 +1,190 @@
+{
+  "MacActions": 0,
+  "actualCases": null,
+  "actualCauseBoundary": "Current native40 .pcm.tmp ENOENT path is outside old swift-modules .pcm.lock and Build/Intermediates scopes; complete original raw traceback remains pending, so no underlying compiler/test failure is inferred.",
+  "actualFailureReceipt": {
+    "bytes": 68207,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-actual-failure-observation-r1/original-receipt.json",
+    "sha256": "24054e768c32babf932f13d96c15b8a5bf4fb57e38b914040fd8917a7141f9b6"
+  },
+  "actualNativeFailureJob": "job_b33cbbcdaf89",
+  "all227ProtectedUnchanged": true,
+  "atUTC": "2026-12-08T02:51:42.148731+00:00",
+  "files": [
+    {
+      "bytes": 9022,
+      "gitBlobSHA": "e96685c176dc2e0b25ccecaf495561f39184ba31",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/create-original-pcm-tmp-source-r1.py",
+      "sha256": "a0a5f6b439f62e88df6fc2d293425c1db7fe6b342adeeffdf22ecadd9d953c35"
+    },
+    {
+      "bytes": 6599,
+      "gitBlobSHA": "51ad32462690ff961d0e1e918a58a4433753ecac",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/allocated_owned_bytes.pcm-tmp-r1.py",
+      "sha256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d"
+    },
+    {
+      "bytes": 82774,
+      "gitBlobSHA": "b7284c657c89bccdc947446935d1f24194b5c322",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/baseline-controller-source-only-prototype-r1.py",
+      "sha256": "317aecba4f46fea7f8abc2de42c592c0ae403d23d6b7599cadffa5553968427b"
+    },
+    {
+      "bytes": 3600,
+      "gitBlobSHA": "fb12a3042d3a00bf9c2886e789439977680469bf",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/single-function-pcm-tmp-r1.diff",
+      "sha256": "bb9bde3a1db51b5e821384cecb85ec76047bdc39b277cf2b569cda498680c312"
+    }
+  ],
+  "futureNativeBoundary": "This prototype retains old consumed control literals solely to prove a one-function inverse. It is never a dispatch input. Any future attempt requires separately allocated fresh namespaces/current reviews/grant and complete actual prior custody.",
+  "literalChanges": [
+    {
+      "after": "    module_cache = WORK/\"cache/swift-modules\"\n    derived_module_cache = WORK/\"cache/derived-data/ModuleCache.noindex\"\n",
+      "afterSHA256": "5651e3ea3ca57b5bb6c7dd36cb710a6a016f04dc4da956f524a791c89b893f72",
+      "before": "    module_cache = WORK/\"cache/swift-modules\"\n",
+      "beforeSHA256": "81807f88f5bbe9f8493e782d31fad13b49268e7ff3a2a8dea0e73210159ba1fb",
+      "newBytes": 119,
+      "offset": 273,
+      "oldBytes": 46
+    },
+    {
+      "after": "                        # The actual native build may rename only this generated\n                        # two-level PCM temporary leaf. Permanent PCM content and\n                        # resolver/other phases retain their original strictness.\n                        native_pcm_tmp = (native is not None\n                            and p.is_relative_to(derived_module_cache)\n                            and len(p.relative_to(derived_module_cache).parts)==2\n                            and re.fullmatch(r\"[A-Z0-9]{1,64}\",p.parent.name) is not None\n                            and re.fullmatch(r\"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\\.pcm\\.tmp\",p.name) is not None)\n                        native_intermediate = native is not None and p.is_relative_to(volatile)\n",
+      "afterSHA256": "af7ba54fc0d0e01f5f77059f1abc3f1037098763fe0ffb6ef42dd4947582019c",
+      "before": "                        native_intermediate = native is not None and p.is_relative_to(volatile)\n",
+      "beforeSHA256": "5651e3ea3ca57b5bb6c7dd36cb710a6a016f04dc4da956f524a791c89b893f72",
+      "newBytes": 759,
+      "offset": 2667,
+      "oldBytes": 96
+    },
+    {
+      "after": "                                or not (native_intermediate or module_lock or native_pcm_tmp)):\n",
+      "afterSHA256": "832407ee35d8383f39199cd3b17de00528f63130003d86cce73f56bad34af4ef",
+      "before": "                                or not (native_intermediate or module_lock)):\n",
+      "beforeSHA256": "af7ba54fc0d0e01f5f77059f1abc3f1037098763fe0ffb6ef42dd4947582019c",
+      "newBytes": 96,
+      "offset": 3725,
+      "oldBytes": 78
+    },
+    {
+      "after": "                               \"generatedScope\":(\"derived-module-pcm-temporary\" if native_pcm_tmp\n                                                 else \"swift-module-lock\" if module_lock else \"build-intermediate\")}\n",
+      "afterSHA256": "69a24d7954db04855ed2612c3ce39c5521075ad73d9b1a7486db3a71503ed714",
+      "before": "                               \"generatedScope\":\"swift-module-lock\" if module_lock else \"build-intermediate\"}\n",
+      "beforeSHA256": "832407ee35d8383f39199cd3b17de00528f63130003d86cce73f56bad34af4ef",
+      "newBytes": 215,
+      "offset": 5073,
+      "oldBytes": 110
+    },
+    {
+      "after": "                        assert st.st_uid==501 and (stat.S_ISREG(st.st_mode) or (not native_pcm_tmp and stat.S_ISLNK(st.st_mode)))\n",
+      "afterSHA256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d",
+      "before": "                        assert st.st_uid==501 and (stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode))\n",
+      "beforeSHA256": "69a24d7954db04855ed2612c3ce39c5521075ad73d9b1a7486db3a71503ed714",
+      "newBytes": 130,
+      "offset": 5705,
+      "oldBytes": 105
+    }
+  ],
+  "nativeGrant": "UNBOUND",
+  "nativeInvocations": 0,
+  "newScope": "Only original-native40 retained sole live Popen; owned derived-data/ModuleCache.noindex/<uppercase alnum key>/<bounded module name>.pcm.tmp ENOENT, enumerated file only, exact owner record and ordinary UID501 ancestors. Regular owned revival only for the new temporary scope.",
+  "originalController": {
+    "bytes": 81890,
+    "gitBlobSHA": "b7710aac4b6dead76edc7f5d010a4fdda1ec89a3",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/baseline/run_original_anytypecore_cohort.py",
+    "sha256": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5"
+  },
+  "originalFunction": {
+    "bytes": 5715,
+    "gitBlobSHA": "d0b83a5d9103825dde5f53249d54cf8ff1b5dc45",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/allocated_owned_bytes.module-lock-r2.py",
+    "sha256": "81807f88f5bbe9f8493e782d31fad13b49268e7ff3a2a8dea0e73210159ba1fb"
+  },
+  "originalProductSources": {
+    "baseline": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+    "candidate": "0af837576d9632f208adab56ce87892be64113cc",
+    "dependencyEntries": 1028,
+    "methods": 40,
+    "modified": false,
+    "pins": 3,
+    "sourceFiles": 72
+  },
+  "preservedBounds": {
+    "allocatedByteAccounting": "st_blocks*512 and largest of observed sweeps unchanged",
+    "finalizing": "strict",
+    "logicalAndOtherCapacityGuards": "All42 other functions and every existing guard unchanged; original allocated sampler had no logical-byte counter and none is removed or replaced.",
+    "maxSweeps": 2,
+    "nodeBound": 150000,
+    "permanentPCM": "strict",
+    "permissionErrors": "strict",
+    "raceEvidenceBound": 256,
+    "sourceControlInputs": "strict",
+    "unknownOrMultipleChild": "strict"
+  },
+  "runtimeAcceptance": false,
+  "schema": "pinkha.core40.original-native-pcm-temporary-source/1",
+  "sourceAgent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "sourceGrant": {
+    "bytes": 2933,
+    "gitBlobSHA": "d36d0aa3916427073acf6cd3b3b2f33f9333686d",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/root-original-sampler-race-source-grant-r1.json",
+    "sha256": "c17d1455d9a404b2a4703cb24074fae602924efd91cabc79c9197dbaef21d813"
+  },
+  "sourceRun": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "status": "FROZEN_SOURCE_ONLY_BOUNDARY_PROBES_PENDING",
+  "unchanged42Functions": {
+    "absent": "d4445f4bc251516bc269914492b27a6aa0a1b7bfd4898fe2e6d7e3ca8fcbdf14",
+    "acquire": "2bf6c057e9694be0517e6ffd32ef8478ac27f9145e01c2a83a2c4febe9bbc291",
+    "actual_cases": "864e78d372e94698e291090cca0c1fb81d55f0fa715c7b911714f14e35a9773f",
+    "amount": "e0b3a3c64cef87760f3e2a7b79a09642c8f7f2a097622ec8b2549fb19a4c22c1",
+    "capacity": "415a62a53eae2b27c92234a571b3d263aaa366071aadbeb538b413bf8aa14e88",
+    "checkout_provenance": "8b6d29ea335220074b3c5408face6f0642960bbc9a73fbeb8e52f3f8d77e2c5b",
+    "close_phase": "5d5f27c39c7df8f3d52f8c33092e7f3471cbe3a3ed235730d17b6fb0c705ad8e",
+    "command": "74dcb243bae58397184ff9ecfc5a9d9dec647251f0560a6d0e583b82fab07300",
+    "current_child_closure": "260f0e8686ce075977a2098e2dfe8e555dca6560fc5d1d89f0e782d8b4eb2b54",
+    "dependency_snapshot": "c072d207bf175250a7a1e8715bebf74bf7e7d6971fbe362a42b5c10790450e95",
+    "exact_input": "c325d4faa43d90b67cca94e0cef91cc463c62577c1d7dabf5729a7eea23d7c41",
+    "execute_cohort": "77ebe662e60fe375e0a317691ba31dc7ea86ca6dcfba68c35330da19e7f7009d",
+    "interrupted": "2146adaa7151922bb21a13da60b56613bc9dd15b0b0ffda34fe493bdad6d94d1",
+    "lease_save": "ca09ae1e891602df8fe9d2047a555db43a6138b41d89e3f917f03017b0674b1a",
+    "load_accounting": "390567c70184b043dbda115185ba815aac53fb221a265c84afe91384cd855c54",
+    "main": "d281203a22cc307c93a6843c1ae492c781359448e288d742648c91507a033f76",
+    "materialize_package": "53445b79602546c412225d61ae5178fb6c623ac1a566784706fe1c8dc5d204a5",
+    "now": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+    "observe_budget": "35862aff37c4c32504e3fa65e09e700398c5d43ca839697ad83ca4cd0cc4613b",
+    "original_dependency_map": "fbbbac85acabc726975583837ec953bfc7b51ec38eaf5ae578db51332b7ecd82",
+    "original_xcode_command": "e5ae6ad903b439b93c46a0a6dc6f62c864cb450a49a8dbd036f950f49a15b733",
+    "owned_directory": "bc61aeff53d31774918fa553dcb66ee5287aa4e8f7ebab069bdaef3b4972c6c0",
+    "package_rows": "3125c9332309c97c6fb35b5973acd67cb7606ce6721a4c5176e51817a73b6935",
+    "policy_and_toolchain": "a8e613cc5be9f3c759abeca7f08499f5b50e6a56400faa3901d312d145f2231d",
+    "policy_inputs": "0b882c9cdd77b8470b1e7abee1f1b149d06509b51e095d15203361f0f7406ee4",
+    "put": "7c11b4a6d37a3baad0dcb4becd45e054941c9213ddc771fcd71b0fbd6d550046",
+    "readonly_git": "cac626046d02ac439a29a965e3582c78baf344333748c4504415febbf668dc4c",
+    "reap_owned": "fa9fc3feab19ec4c22e8ee929bd5672939c4c5e8e3f6ae6c9ffe7f0564695611",
+    "regular": "a6e346c1c9aa19485fd6d476a659e4d3e0052447331ec392176fbf86db6b5cc1",
+    "remaining": "1c4d51ad89a0dc217fc2fd42cc63e11bfb89aa71da7ec0fa823cf9536b9d0612",
+    "resolved_pin": "cf773c9aa9339d05123eb14267e6442f2064ed16dbb804472ad1f8736bb84469",
+    "resolver_outputs": "667f6f66d742efb814e49f78e3afb03b294ff7036ce5381b672e26cd7934ff41",
+    "run": "35798eaa27ee053e7e1134dfb6e27932331a724c3834e728a2343b423d470a52",
+    "save": "9aa7ac889fb584295793a10237a86d67904435d62cb461ad79c3cba67cbf0fd9",
+    "seal_complete_phase": "1e0b5acc3b377092745c14850f01b97b55ede4fbab7bb207e5d4770e8b4ee281",
+    "sha": "ff921e5e140a77bbefd9634b6e49ff98e94e4a3950d8322eafbff1ac1a18f1e4",
+    "source_snapshot": "d89c478a6d42b4463f8a181264bb4c34e163d92f257a5f97ffb037de2f7e3902",
+    "stable_identity": "0d2afb328fd3a35c62831bf5c4ec3fdd8fc367fd26be4152806e316d117af18e",
+    "stop_owned": "e46dd939b08fcea7d1799f8c835c5b0401a8c4065a01bc4b6e3ecbfbd3ba10e6",
+    "tree": "a4559814ac311b187e33538c2004126281910b05dbb4d6a2ef18c67843246410",
+    "validate_controls": "13e323bf5fe835fb72cc8d1c60d42e45baf0894a4807fe8f066499dff777fe87",
+    "xcode_arguments": "ee0338cdfe94603c5295116641d176cae3bd49fc26344fa41f627ebb823e5d61"
+  },
+  "wholeControllerInverse": {
+    "childSHA256": "317aecba4f46fea7f8abc2de42c592c0ae403d23d6b7599cadffa5553968427b",
+    "completeRoundTrip": true,
+    "newBytes": 6599,
+    "newFunctionSHA256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d",
+    "offset": 17006,
+    "oldBytes": 5715,
+    "oldFunctionSHA256": "81807f88f5bbe9f8493e782d31fad13b49268e7ff3a2a8dea0e73210159ba1fb",
+    "parentSHA256": "6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5",
+    "prefixSuffixUnchanged": true
+  },
+  "wholeFunctionForwardReverseEqual": true
+}

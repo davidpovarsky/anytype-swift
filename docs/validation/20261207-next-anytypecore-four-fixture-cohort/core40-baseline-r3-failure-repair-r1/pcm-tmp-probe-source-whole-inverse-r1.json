@@ -1,0 +1,253 @@
+{
+  "MacActions": 0,
+  "NativeInvocations": 0,
+  "atUTC": "2026-12-08T02:57:30.514676+00:00",
+  "changedInterleaveHelpers": {
+    "regular": {
+      "afterSHA256": "aaa6741864a9cee69c8a502ddebfaaf17a9b494b897912b5e680ccf07ed77015",
+      "beforeSHA256": "dacb7674826718073e7ceed8a4c8cc4e028977e6116ad869d21188b08e3841ad"
+    },
+    "walk": {
+      "afterSHA256": "c11919a742cabc257d4b07454a933b5bfb682a4642f4f185f8dc38d06b5db20f",
+      "beforeSHA256": "171c6bddda45a707e4da622d61ba39e3c04d60da63157deb7fdb7ba31cc04424"
+    }
+  },
+  "child": {
+    "bytes": 15043,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1/run-pcm-tmp-boundary-probes-r1.py",
+    "sha256": "dec182abec1bf49630a0186fbe39b4ee8b2ff2fc51b0892ccda68df96cd28c52"
+  },
+  "operations": [
+    {
+      "after": "D=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/core40-baseline-r3-failure-repair-r1\")",
+      "afterSHA256": "be4ca40d57e515a5d5a8a62fc23090e24d1bf62c17184dcacf772c85c9adaec4",
+      "before": "D=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1\")",
+      "beforeSHA256": "f3dba3546ede65556b58a6117c54c0a354c71acc5a1accd1b950dcd73e7fbe51",
+      "count": 1,
+      "offsets": [
+        98
+      ]
+    },
+    {
+      "after": "original=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/allocated_owned_bytes.module-lock-r2.py\").read_bytes()",
+      "afterSHA256": "80cdcff8c2dd967fb8d90b63b28f7865407c8629c229635a9e90fda7e44c6356",
+      "before": "original=(D/\"allocated_owned_bytes.original.py\").read_bytes()",
+      "beforeSHA256": "be4ca40d57e515a5d5a8a62fc23090e24d1bf62c17184dcacf772c85c9adaec4",
+      "count": 1,
+      "offsets": [
+        267
+      ]
+    },
+    {
+      "after": "candidate=(D/\"allocated_owned_bytes.pcm-tmp-r1.py\").read_bytes()",
+      "afterSHA256": "6dce3416b934fdcd260ad0d7796437ce700fbb0d1031b446af60279d331fea2c",
+      "before": "candidate=(D/\"allocated_owned_bytes.module-lock-r2.py\").read_bytes()",
+      "beforeSHA256": "80cdcff8c2dd967fb8d90b63b28f7865407c8629c229635a9e90fda7e44c6356",
+      "count": 1,
+      "offsets": [
+        441
+      ]
+    },
+    {
+      "after": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d",
+      "afterSHA256": "898ce592e3d67a2ae5a8aca22c0fab06c023cc5e3a8cc9a9c3f0e2d2de85de22",
+      "before": "81807f88f5bbe9f8493e782d31fad13b49268e7ff3a2a8dea0e73210159ba1fb",
+      "beforeSHA256": "6dce3416b934fdcd260ad0d7796437ce700fbb0d1031b446af60279d331fea2c",
+      "count": 1,
+      "offsets": [
+        530
+      ]
+    },
+    {
+      "after": "baseline-controller-source-only-prototype-r1.py",
+      "afterSHA256": "99267efc32052dacb7a20613585edb36faf05dd39682c9066f9e9dbda78408cb",
+      "before": "baseline-controller-source-only-prototype-r2.py",
+      "beforeSHA256": "898ce592e3d67a2ae5a8aca22c0fab06c023cc5e3a8cc9a9c3f0e2d2de85de22",
+      "count": 1,
+      "offsets": [
+        605
+      ]
+    },
+    {
+      "after": "case_root=D/\"pcm-tmp-boundary-probes-r1\"",
+      "afterSHA256": "144d86ce2fe0c718f0886287dcdf05f65a27bab5be0d06d61a32dfb97acdc52f",
+      "before": "case_root=D/\"filesystem-boundary-probes-r1\"",
+      "beforeSHA256": "99267efc32052dacb7a20613585edb36faf05dd39682c9066f9e9dbda78408cb",
+      "count": 1,
+      "offsets": [
+        878
+      ]
+    },
+    {
+      "after": "C=[\n {\"name\":\"original-native-reproduces-observed-pcm-tmp-race\",\"original\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"native-pcm-temporary-disappears\",\"accepted\":True},\n {\"name\":\"native-pcm-temporary-renamed-permanent-content-counted\",\"accepted\":True,\"rename\":True},\n {\"name\":\"native-pcm-temporary-reappears-counted\",\"accepted\":True,\"refill\":True},\n {\"name\":\"resolver-phase-cannot-forgive-derived-pcm-temporary\",\"label\":\"original-resolve\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"immutable-source-pcm-temporary-is-strict\",\"path\":\"source/Module/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"immutable-control-input-is-strict\",\"control\":True,\"path\":\"inputs/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"permanent-derived-module-content-is-strict\",\"path\":\"cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE.pcm\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"unrelated-swift-module-temporary-is-strict\",\"path\":\"cache/swift-modules/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"other-temp-file-suffix-is-strict\",\"path\":\"cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-035daf0a.o.tmp\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"lowercase-module-key-is-strict\",\"path\":\"cache/derived-data/ModuleCache.noindex/lowercase/ObjectiveC-035daf0a.pcm.tmp\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"deeper-module-shape-is-strict\",\"path\":\"cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/deeper/ObjectiveC-035daf0a.pcm.tmp\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"no-live-child-remains-strict\",\"nochild\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"retired-popen-remains-strict\",\"retired\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"actually-exited-popen-remains-strict\",\"closed\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"finalizing-remains-strict\",\"finalizing\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"native-not-dispatched-remains-strict\",\"nativeDispatched\":False,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"two-live-children-remain-strict\",\"two\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"schemes-command-remains-strict\",\"label\":\"original-schemes\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"destinations-command-remains-strict\",\"label\":\"original-destinations\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"wrong-owner-record-rejected\",\"wrongOwner\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"wrong-owned-ancestor-rejected\",\"wrongAncestor\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"permission-error-is-not-forgiven\",\"permission\":True,\"expected\":\"PermissionError\"},\n {\"name\":\"finite-256-race-bound-retained\",\"fullRaces\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"missing-live-root-rejected\",\"missingRoot\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"aliased-control-root-rejected\",\"controlRootAlias\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"aliased-work-root-rejected\",\"workRootAlias\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"aliased-temporary-ancestor-rejected\",\"aliasAncestor\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"temporary-symlink-revival-rejected\",\"refillSymlink\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"temporary-directory-revival-rejected\",\"refillDirectory\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"temporary-fifo-revival-rejected\",\"refillFIFO\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"existing-native-swift-module-lock-scope-retained\",\"path\":\"cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock\",\"accepted\":True,\"expectedScope\":\"swift-module-lock\"},\n {\"name\":\"existing-resolver-swift-module-lock-scope-retained\",\"label\":\"original-resolve\",\"path\":\"cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock\",\"accepted\":True,\"expectedScope\":\"swift-module-lock\"},\n {\"name\":\"existing-native-build-intermediate-scope-retained\",\"path\":\"cache/derived-data/Build/Intermediates.noindex/Module/temp.o\",\"accepted\":True,\"expectedScope\":\"build-intermediate\"},\n {\"name\":\"bounded-module-name-stays-strict\",\"path\":\"cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/\"+\"M\"*225+\".pcm.tmp\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"bounded-module-key-stays-strict\",\"path\":\"cache/derived-data/ModuleCache.noindex/\"+\"R\"*65+\"/ObjectiveC-035daf0a.pcm.tmp\",\"expected\":\"FileNotFoundError\"}\n]",
+      "afterSHA256": "8a87f71273f12aa361ebdd03c0e09d0786b656bdf84b42fd95aa6fa2d464c437",
+      "before": "C=[\n {\"name\":\"original-resolver-reproduces-observed-lock-race\",\"original\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"resolver-lock-disappears\",\"accepted\":True},\n {\"name\":\"resolver-lock-reappears-counted\",\"accepted\":True,\"refill\":True},\n {\"name\":\"native-lock-disappears\",\"label\":\"original-native40\",\"accepted\":True},\n {\"name\":\"native-lock-reappears-counted\",\"label\":\"original-native40\",\"accepted\":True,\"refill\":True},\n {\"name\":\"native-original-intermediate-path-retained\",\"label\":\"original-native40\",\"path\":\"cache/derived-data/Build/Intermediates.noindex/Module/temp.o\",\"accepted\":True},\n {\"name\":\"native-original-intermediate-refill-counted\",\"label\":\"original-native40\",\"path\":\"cache/derived-data/Build/Intermediates.noindex/Module/temp.o\",\"accepted\":True,\"refill\":True},\n {\"name\":\"immutable-source-unchanged-strictness\",\"path\":\"source/Module/Foundation.pcm.lock\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"immutable-control-input-strict\",\"control\":True,\"path\":\"inputs/Foundation.pcm.lock\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"module-content-is-not-a-lock\",\"path\":\"cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"unrecognized-module-key-is-strict\",\"path\":\"cache/swift-modules/lowercase/Foundation-24LYWIP48SHNP.pcm.lock\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"deeper-module-cache-shape-is-strict\",\"path\":\"cache/swift-modules/N48ZP3I2LNUD/deeper/Foundation-24LYWIP48SHNP.pcm.lock\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"schemes-command-remains-strict\",\"label\":\"original-schemes\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"destinations-command-remains-strict\",\"label\":\"original-destinations\",\"expected\":\"FileNotFoundError\"},\n {\"name\":\"no-live-child-remains-strict\",\"nochild\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"retired-popen-remains-strict\",\"retired\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"actually-exited-popen-remains-strict\",\"closed\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"finalizing-remains-strict\",\"finalizing\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"resolver-not-dispatched-remains-strict\",\"resolveDispatched\":False,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"resolver-with-observed-exit-remains-strict\",\"resolveExit\":0,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"native-not-dispatched-remains-strict\",\"label\":\"original-native40\",\"nativeDispatched\":False,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"two-live-children-remain-strict\",\"two\":True,\"expected\":\"FileNotFoundError\"},\n {\"name\":\"wrong-owner-record-rejected\",\"wrongOwner\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"wrong-owned-ancestor-rejected\",\"wrongAncestor\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"permission-error-is-not-forgiven\",\"permission\":True,\"expected\":\"PermissionError\"},\n {\"name\":\"finite-256-race-bound-retained\",\"fullRaces\":True,\"expected\":\"AssertionError\"},\n {\"name\":\"missing-live-root-is-rejected\",\"missingRoot\":True,\"expected\":\"AssertionError\"}\n]",
+      "beforeSHA256": "144d86ce2fe0c718f0886287dcdf05f65a27bab5be0d06d61a32dfb97acdc52f",
+      "count": 1,
+      "offsets": [
+        2324
+      ]
+    },
+    {
+      "after": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+      "afterSHA256": "9b18d130044fb65aef32d3ed2d9aeb9a1283b4b4895ba3a9ff179e18c33ff049",
+      "before": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+      "beforeSHA256": "8a87f71273f12aa361ebdd03c0e09d0786b656bdf84b42fd95aa6fa2d464c437",
+      "count": 1,
+      "offsets": [
+        7013
+      ]
+    },
+    {
+      "after": "relative=c.get(\"path\",\"cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp\")",
+      "afterSHA256": "6bd07652e965c1cc8722b9ffe3a4dfaa37d481939e41a573dc6296e99906052a",
+      "before": "relative=c.get(\"path\",\"cache/swift-modules/N48ZP3I2LNUD/Foundation-24LYWIP48SHNP.pcm.lock\")",
+      "beforeSHA256": "9b18d130044fb65aef32d3ed2d9aeb9a1283b4b4895ba3a9ff179e18c33ff049",
+      "count": 1,
+      "offsets": [
+        7375
+      ]
+    },
+    {
+      "after": "b\"original-pcm-temporary-fixture\\n\"",
+      "afterSHA256": "d9826f46726f4d57090e33ba4be21c469cf1e501b45e09e6f8a6f08752a88f50",
+      "before": "b\"original-lock-fixture\\n\"",
+      "beforeSHA256": "6bd07652e965c1cc8722b9ffe3a4dfaa37d481939e41a573dc6296e99906052a",
+      "count": 1,
+      "offsets": [
+        7571
+      ]
+    },
+    {
+      "after": "  if c.get(\"missingRoot\"):control.rmdir()\n  if c.get(\"controlRootAlias\"):\n   moved=root/\"actual-control\";control.rename(moved);control.symlink_to(moved,target_is_directory=True)\n  if c.get(\"workRootAlias\"):\n   moved=root/\"actual-work\";work.rename(moved);work.symlink_to(moved,target_is_directory=True)\n",
+      "afterSHA256": "46fa71325a1de395ac55b91ee131d0342f65edf4eb1c6ad35a542694e274d377",
+      "before": "  if c.get(\"missingRoot\"):control.rmdir()\n",
+      "beforeSHA256": "d9826f46726f4d57090e33ba4be21c469cf1e501b45e09e6f8a6f08752a88f50",
+      "count": 1,
+      "offsets": [
+        7682
+      ]
+    },
+    {
+      "after": "label=c.get(\"label\",\"original-native40\")",
+      "afterSHA256": "812cd0a78e64e300504b87804ce3859ec5d729d4c568318dc42c1f4d7c04c5c3",
+      "before": "label=c.get(\"label\",\"original-resolve\")",
+      "beforeSHA256": "46fa71325a1de395ac55b91ee131d0342f65edf4eb1c6ad35a542694e274d377",
+      "count": 1,
+      "offsets": [
+        7986
+      ]
+    },
+    {
+      "after": "state={\"interleaved\":False,\"refilled\":False,\"permissionRaised\":False,\"renamedTo\":None,\"ancestorAliased\":False}",
+      "afterSHA256": "7299ac0b6fee785ab64497715a0476635f755d2a5045067730e93529be3a10a9",
+      "before": "state={\"interleaved\":False,\"refilled\":False,\"permissionRaised\":False}",
+      "beforeSHA256": "812cd0a78e64e300504b87804ce3859ec5d729d4c568318dc42c1f4d7c04c5c3",
+      "count": 1,
+      "offsets": [
+        8500
+      ]
+    },
+    {
+      "after": "     if not c.get(\"permission\"):\n      if c.get(\"rename\"):\n       renamed=target.with_suffix(\"\");target.rename(renamed);state[\"renamedTo\"]=str(renamed)\n      else:target.unlink()\n      if c.get(\"aliasAncestor\"):\n       moved=target.parent.with_name(target.parent.name+\"-actual\");target.parent.rename(moved);target.parent.symlink_to(moved,target_is_directory=True);state[\"ancestorAliased\"]=True\n",
+      "afterSHA256": "491aaad996b5454ae69d41de3cb386484ff43ffd37e51ed4fe872cf0abe0f93c",
+      "before": "     if not c.get(\"permission\"):target.unlink()\n",
+      "beforeSHA256": "7299ac0b6fee785ab64497715a0476635f755d2a5045067730e93529be3a10a9",
+      "count": 1,
+      "offsets": [
+        8830
+      ]
+    },
+    {
+      "after": "   if P(path)==own and any(c.get(key)for key in (\"refill\",\"refillSymlink\",\"refillDirectory\",\"refillFIFO\"))and not state[\"refilled\"]:\n    if c.get(\"refillSymlink\"):\n     anchor=work/\"immutable-fixture.swift\";owner_write(anchor,b\"protected fixture content\\n\");target.symlink_to(anchor);os.lchown(target,501,-1)\n    elif c.get(\"refillDirectory\"):target.mkdir();os.chown(target,501,-1)\n    elif c.get(\"refillFIFO\"):os.mkfifo(target,0o644);os.chown(target,501,-1)\n    else:owner_write(target,b\"replacement-accounted-blocks\\n\"*2048)\n    state[\"refilled\"]=True\n",
+      "afterSHA256": "936901d7179c4345fb4398c1bcaa87002b13bd34bde2b872f11dac4df0f86511",
+      "before": "   if P(path)==own and c.get(\"refill\")and not state[\"refilled\"]:\n    owner_write(target,b\"replacement-accounted-blocks\\n\"*2048);state[\"refilled\"]=True\n",
+      "beforeSHA256": "491aaad996b5454ae69d41de3cb386484ff43ffd37e51ed4fe872cf0abe0f93c",
+      "count": 1,
+      "offsets": [
+        10218
+      ]
+    },
+    {
+      "after": "assert state[\"interleaved\"]or c.get(\"missingRoot\")or c.get(\"controlRootAlias\")or c.get(\"workRootAlias\"),c[\"name\"]",
+      "afterSHA256": "2bfc695016e9ebad341667438f491d0760c9f40e71ae30275dc1a52914eccfa6",
+      "before": "assert state[\"interleaved\"]or c.get(\"missingRoot\"),c[\"name\"]",
+      "beforeSHA256": "936901d7179c4345fb4398c1bcaa87002b13bd34bde2b872f11dac4df0f86511",
+      "count": 1,
+      "offsets": [
+        11137
+      ]
+    },
+    {
+      "after": "   assert races[0][\"childLabel\"]==label\n   assert races[0][\"generatedScope\"]==c.get(\"expectedScope\",\"derived-module-pcm-temporary\")\n",
+      "afterSHA256": "514f5e7baf65d8129850282cb124496b88b51a9769aa53bfce6216275c790e47",
+      "before": "   assert races[0][\"childLabel\"]==label\n",
+      "beforeSHA256": "2bfc695016e9ebad341667438f491d0760c9f40e71ae30275dc1a52914eccfa6",
+      "count": 1,
+      "offsets": [
+        11671
+      ]
+    },
+    {
+      "after": "   if c.get(\"refill\"):assert target.read_bytes()==b\"replacement-accounted-blocks\\n\"*2048 and target.stat().st_blocks>0\n   if c.get(\"rename\"):assert not target.exists() and P(state[\"renamedTo\"]).read_bytes()==b\"original-pcm-temporary-fixture\\n\" and P(state[\"renamedTo\"]).stat().st_blocks>0\n",
+      "afterSHA256": "44780af76da2127b9fa5bd821092b94b8a8008c4e370f266d1a5c2d39984c453",
+      "before": "   if c.get(\"refill\"):assert target.read_bytes()==b\"replacement-accounted-blocks\\n\"*2048 and target.stat().st_blocks>0\n",
+      "beforeSHA256": "514f5e7baf65d8129850282cb124496b88b51a9769aa53bfce6216275c790e47",
+      "count": 1,
+      "offsets": [
+        11880
+      ]
+    },
+    {
+      "after": "pinkha.original-pcm-temporary-budget-controlled-filesystem-probes/1",
+      "afterSHA256": "5bdb42c81c3dadfa1f0b6b559d41db1802cd04065f9853eb1b381993f9ee7ae6",
+      "before": "pinkha.original-module-lock-budget-controlled-filesystem-probes/1",
+      "beforeSHA256": "44780af76da2127b9fa5bd821092b94b8a8008c4e370f266d1a5c2d39984c453",
+      "count": 1,
+      "offsets": [
+        13703
+      ]
+    },
+    {
+      "after": "Deterministic os.walk interleave removes or renames real PCM temporary files; regular/symlink/directory/FIFO revivals and root/ancestor aliases are real isolated filesystem entries. One lstat permission error is explicitly injected.",
+      "afterSHA256": "00db2fb1fa7ea83f1cf6d731d49bfaf89f31bbc9e4073b102bf4a50d62d4bf1c",
+      "before": "Deterministic os.walk interleave removes real files; one lstat permission error explicitly injected.",
+      "beforeSHA256": "5bdb42c81c3dadfa1f0b6b559d41db1802cd04065f9853eb1b381993f9ee7ae6",
+      "count": 1,
+      "offsets": [
+        14280
+      ]
+    },
+    {
+      "after": "out=D/\"pcm-tmp-boundary-probes-r1.json\"",
+      "afterSHA256": "dec182abec1bf49630a0186fbe39b4ee8b2ff2fc51b0892ccda68df96cd28c52",
+      "before": "out=D/\"filesystem-boundary-probes-r1.json\"",
+      "beforeSHA256": "00db2fb1fa7ea83f1cf6d731d49bfaf89f31bbc9e4073b102bf4a50d62d4bf1c",
+      "count": 1,
+      "offsets": [
+        14717
+      ]
+    }
+  ],
+  "parent": {
+    "bytes": 12035,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-resolver-module-lock-fix-root-r1/run-filesystem-boundary-probes-r1.py",
+    "sha256": "f3dba3546ede65556b58a6117c54c0a354c71acc5a1accd1b950dcd73e7fbe51"
+  },
+  "reuse": "Original real-filesystem and retained-Popen harness with same 45-second deadline and sole cleanup. Modelled command labels remain explicit; no Swift/XCTest acceptance.",
+  "schema": "pinkha.core40.original-pcm-tmp-probe-source-derivation/1",
+  "sourceFunctionSHA256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d",
+  "sourceGrantSHA256": "c17d1455d9a404b2a4703cb24074fae602924efd91cabc79c9197dbaef21d813",
+  "status": "PREPARED_NOT_EXECUTED",
+  "unchangedEightHelperHashes": {
+    "absent": "d49e0450afbd05953a8f1aafbda9cdbf8d719df7dac5b7d93aa8c5e914b57af6",
+    "exact_blocks": "c3fcc1c459ff158c5b25712b2452b625a2811b600d748c925fe71782d9d875f3",
+    "now": "d4c9401fe48508973b09b76508527136e24c7d1f6eff9a2293f9c7a869817213",
+    "own_dirs": "886a67636f1f8f0489f67de001db69a553f7e74d3e714086600adebb530e65cc",
+    "owner_write": "acde241b55e1af6dd51cac2496a9c387201091970322b62267eb6bc90a654593",
+    "parked": "bbfdbbeeaa90556ecf34e4632e8aa1153a4ae844648d77d67929aafbd98b613c",
+    "path_lstat": "841d25924dbee28f947e0a2559b7790c48b4b75098b993afe0f5aecf2197ae98",
+    "remaining": "c51807f894ce9c9540ed5b289d484c6b66c2683bee08179c88f7ac0294226aba"
+  },
+  "wholeForwardReverseEqual": true
+}
