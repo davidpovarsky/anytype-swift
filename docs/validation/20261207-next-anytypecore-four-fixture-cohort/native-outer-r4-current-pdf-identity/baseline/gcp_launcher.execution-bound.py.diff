@@ -1,0 +1,26 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.review-bound.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/gcp_launcher.execution-bound.py
+@@ -14,7 +14,7 @@
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="b766e38a3f84b359d59e992eb513fbce54ee0e54"
+ CONTROLLER_SHA="6d13c006e56ed30406a62f119f9916a436e6874450d021d6e4a31260204d70b5"
+-NATIVE_SPEC_SHA="bcca4ae12badeae98a6a124060689e296883a15e38a0e3c56a01e461efa715b5"
++NATIVE_SPEC_SHA="57aabb2479f7d3746c6ac2a216826da12fc6b4c3dc8c293840bbf1535c858dad"
+ SUPERVISOR_SHA="7205c1a073db9792fdd8276da0a792b714a09b1024add10d4b6021647690b792"
+ BOOTSTRAP_SHA="a89639ef11210c15c19a9ff6d8729104093db7c2fe1aaecaea6cf04822e04cc6"
+ CANCEL_SHA="5464c7289931b2244c49a20f19278ca9097386d3fa04f6efe424c54d158958da"
+@@ -304,12 +304,12 @@
+ SNAPSHOT_CODE=plain(TRANSPORT_ROOT/"read_native_closure.py",64*1024).decode()
+ assert digest(bootstrap_code.encode())==BOOTSTRAP_SHA
+ assert digest(CANCEL_CODE.encode())==CANCEL_SHA and digest(SNAPSHOT_CODE.encode())==SNAPSHOT_SHA
+-native_spec_raw=plain(TRANSPORT_ROOT/"native-spec.json",MIB)
++native_spec_raw=plain(TRANSPORT_ROOT/"native-spec.execution-bound.json",MIB)
+ assert digest(native_spec_raw)==NATIVE_SPEC_SHA
+ native_spec=json.loads(native_spec_raw);assert native_spec["attempt"]==spec["attempt"]
+ fixed_inputs={
+     "run_original_anytypecore_cohort.py":(SOURCE_ROOT/"baseline/run_original_anytypecore_cohort.py",CONTROLLER_SHA),
+-    "native-spec.json":(TRANSPORT_ROOT/"native-spec.json",NATIVE_SPEC_SHA),
++    "native-spec.json":(TRANSPORT_ROOT/"native-spec.execution-bound.json",NATIVE_SPEC_SHA),
+     "remote_supervisor.py":(TRANSPORT_ROOT/"remote_supervisor.py",SUPERVISOR_SHA)}
+ for row in native_spec["inputs"]:
+     name=row["path"];assert not Path(name).is_absolute() and ".." not in Path(name).parts
