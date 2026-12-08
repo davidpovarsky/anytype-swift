@@ -1,0 +1,196 @@
+{
+  "NativeOrMacAuthority": false,
+  "RootAuthority": false,
+  "actualBaselineEvidence": {
+    "actualCounts": {
+      "failedTests": 7,
+      "passedTests": 3,
+      "skippedTests": 0,
+      "totalTestCount": 10
+    },
+    "actualNativeExit": 65,
+    "cohort": "baseline",
+    "fullCustodyArchive": {
+      "allMembersReadBack": true,
+      "allOwnedCommandGroupsClosed": true,
+      "archive": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-phase.tar.gz",
+      "bytes": 538324203,
+      "fileBytes": 929708641,
+      "liveTreesStable": true,
+      "manifest": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-manifest.json",
+      "manifestSHA256": "1aac28717adceb8086e0be83db6dd2a7eb72e8347a42169aae71fa9a0afd7ab7",
+      "members": 11888,
+      "sha256": "682918412cb143080a1e8b74f712b4aa20ecd977f505d81eea61c541bd19219f"
+    },
+    "fullPublicCommit": "53792110c742321f18fe53f9551c502e4692e0e5",
+    "fullPublicReadback": {
+      "bytes": 88470,
+      "gitBlobSHA": "eb68ce91a210c7d06d78d2c77ff18a50380cc691",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/complete-actual-custody-and-witness-public-readback-r3.json",
+      "sha256": "c050111ef379d2a07d3995dcef53bfee2421903007f0fc24c990befaa93cc8b6"
+    },
+    "nativeAcceptance": false,
+    "originalReaderClosure": {
+      "bytes": 4796,
+      "gitBlobSHA": "0f5aef61ccef3f832c560924fdee1291fbf5ab47",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-baseline-r4-final-reader-root-observation-r1.json",
+      "sha256": "315918da6b35bc994135ef382fe07eb0aceac18f6d27787519d6a645d7719cb0"
+    },
+    "qualification": {
+      "bytes": 78097,
+      "gitBlobSHA": "35406aabb596d37e0f6ba823fd476880f20a556d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/complete-original22-witness-semantic-qualification-r3.json",
+      "sha256": "536b4b351e4d77699c6a29c2e55adb787de6b5e79977eb7140126a2e60ca6ec8"
+    },
+    "qualifiedMethodCount": 10,
+    "source": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+    "wrapperBudgetFailure": {
+      "erasedByCustody": false,
+      "wrapperAllowanceBytes": 25165824,
+      "wrapperKernelMaxRSSBytes": 33161216,
+      "wrapperMemoryBudgetExceeded": true
+    }
+  },
+  "actualBaselineReplayed": false,
+  "atUTC": "2026-12-08T06:38:10.835349+00:00",
+  "currentResourceMiB": {
+    "disk": 160,
+    "memory": 256
+  },
+  "exactInputDestination": "inputs/accepted-baseline-disposition.json",
+  "frozenCandidateProduct": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+  "frozenIdentical10FixtureSHA256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946",
+  "originalAllocationCrossBindings": {
+    "baselineActualMethods": 10,
+    "baselineDispositionSHA256": "SAME_EXACT_ISSUED_ROOT_JSON_BODY_SHA256",
+    "baselineSource": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771"
+  },
+  "originalCandidateController": {
+    "bytes": 80011,
+    "gitBlobSHA": "d35b1468873a15e5a21b7d27f4b34c89199451b3",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r5-pcm-tmp-candidate/candidate/run_original_anytypecore_baseline.py",
+    "sha256": "a69bf1947c553e972c092739ceb571f20a8d0c0a6e54b4abdf5d69f3fb49e3bd"
+  },
+  "originalControllerReferenceToBindAfterRootIssue": {
+    "bytes": "EXACT_POSITIVE_INTEGER_AT_MOST_65536",
+    "cohort": "baseline",
+    "qualifiedMethodCount": 10,
+    "sha256": "SHA256_OF_THE_EXACT_ISSUED_ROOT_JSON_BODY",
+    "source": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771"
+  },
+  "originalOuter": {
+    "bytes": 26013,
+    "gitBlobSHA": "41ca5eb8cff93cd313e31f4bc9fcbfe01bec28ef",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r5-pcm-tmp-candidate/candidate/gcp_launcher.py",
+    "sha256": "3daa9ec2b55a21b3c3643dd77c0f2455bd6acfd06ce8fa4b7f7cee6e7ca44cc3"
+  },
+  "originalPrerequisiteFunction": {
+    "bytes": 1266,
+    "completeSource": "def accepted_baseline_prerequisite():\n    \"\"\"Bind complete Root acceptance bytes; never infer a baseline result from a forecast.\"\"\"\n    reference=spec.get(\"baselinePrerequisite\")\n    assert isinstance(reference,dict), \"UNBOUND: actual complete Atomic10 baseline disposition is required\"\n    assert reference[\"source\"]==\"523cfc1622fa9b7ea749fb4b95b0f8f6d614e771\"\n    assert reference[\"cohort\"]==\"baseline\" and reference[\"qualifiedMethodCount\"]==10\n    assert re.fullmatch(\"[0-9a-f]{64}\",reference[\"sha256\"])\n    assert type(reference[\"bytes\"]) is int and 0<reference[\"bytes\"]<=64*1024\n    raw=exact_input(\"accepted-baseline-disposition.json\",reference[\"sha256\"],64*1024)\n    assert len(raw)==reference[\"bytes\"] and isinstance(json.loads(raw),dict)\n    assert allocation[\"baselineDispositionSHA256\"]==reference[\"sha256\"]\n    assert allocation[\"baselineSource\"]==reference[\"source\"]\n    assert allocation[\"baselineActualMethods\"]==10\n    r[\"acceptedBaselineDisposition\"]={\"source\":reference[\"source\"],\"cohort\":\"baseline\",\n        \"qualifiedMethodCountBySeparateRootAllocation\":10,\"bytes\":len(raw),\"sha256\":reference[\"sha256\"],\n        \"fullRootDispositionBytesBound\":True,\"baselineResultNotInferredByThisReader\":True,\n        \"noBaselineWorkspaceOrCacheMutation\":True}\n",
+    "sha256": "f752fff758a507d498251cf7e1168088bacc34a8c04e55bb6dd15581a1196da6"
+  },
+  "payloadAfterBinding": {
+    "fileBodySumAtMostBytes": 1048576,
+    "fixedInputsWithControllerSpecSupervisor": 14,
+    "nativeInputFiles": 11,
+    "noNewWrapperOrRunner": true,
+    "serializedPayloadAtMostBytes": 2097152,
+    "withRootAllocation": 15
+  },
+  "preservedOriginalLimits": {
+    "candidateSupervisorAllowanceBytes": 50331648,
+    "jobs": 1,
+    "nativeSeconds": 900,
+    "outerSeconds": 2640,
+    "overallNativeControllerSeconds": 2100,
+    "resolveSeconds": 240,
+    "simulator": false,
+    "sourceMemoryBytes": 268435456
+  },
+  "priorNativeOrReaderFailuresNotErased": true,
+  "proposalOnly": true,
+  "proposedRootDispositionPurpose": "Qualify the complete original failing baseline for comparison; preserve all product and wrapper failures. This proposal does not issue or impersonate Root acceptance.",
+  "remainingOriginalActivationConditions": [
+    "Root must issue the actual complete baseline-disposition JSON body; its exact bytes/hash are still unbound here.",
+    "Bind the current native/outer source review hashes and the exact original whole-source/fixture/history reviews through the original indexed binder, including native+launch executionBinding and three current peer evidence rows.",
+    "Consume only Engine's accepted original sampler by the proven two-literal mapping if Root allocates that source continuation; preserve every other original function, products, 10 fixtures and limits. No new repair or repeated39 suite.",
+    "Issue a fresh one-use Native allocation for native2560MiB/2048MiB plus source160MiB/256MiB = total2720MiB/2304MiB, with exact current peers. Current commitment remains160/256 until that issue.",
+    "Bind original allocation and launch status ROOT_ALLOCATED_ONE_ORIGINAL_CANDIDATE, actual authorization references and strictly dependent digests; publish and fully read back every exact original control and payload.",
+    "Use the original one-use invoker once only after current original canonical capacity, own namespace/work/control/lease absence, strict SSH/toolchain/source/pin and retained-process lifecycle guards; unknown submission means reconcile without replay."
+  ],
+  "sameHashRequiredInNativeSpecInputAndBaselinePrerequisiteAndOuterReviewInputsAndAllocation": true,
+  "samplerConsumptionMapping": {
+    "EngineOriginalSourceUntouched": true,
+    "RootSamplerAcceptance": {
+      "bytes": 4939,
+      "gitBlobSHA": "91c1a75954cca2015f93ef475dd72e18037b3ff3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/root-complete-original-protoc-extraction-sampler-review-r2.json",
+      "sha256": "e2f6903787db8970b724006eca161616b9dd7757dab91054db594667000a0cf2"
+    },
+    "accepted39ControlOutcomes": {
+      "bytes": 41971,
+      "gitBlobSHA": "ba6199e22525cc5d8690d396df2845f29812be9f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/protoc-extraction-boundary-probes-r1.json",
+      "sha256": "028f7e625e944da3b1b15f4cdcd02377097a2a9d4cb423edc0600c26f6e99fd8"
+    },
+    "acceptedCoreFunction": {
+      "bytes": 12155,
+      "gitBlobSHA": "1dd76d7ce6290fbb88a9d82d46db13df24568f14",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-candidate-r4-extraction-race-source-r1/allocated_owned_bytes.protoc-extraction-r2.py",
+      "sha256": "e7844429694391b08945c7b30ca91c7a96ee506068a93c05e3ee4b08aececc86"
+    },
+    "completeForwardReverseExact": true,
+    "controlsRerun": false,
+    "literalChanges": [
+      {
+        "acceptedFunctionCount": 1,
+        "new": "\"original-native10\"",
+        "old": "\"original-native40\"",
+        "oldFunctionCount": 1
+      },
+      {
+        "acceptedFunctionCount": 2,
+        "new": "\".atomic-storage-owner.json\"",
+        "old": "\".anytypecore-cohort40-owner.json\"",
+        "oldFunctionCount": 1
+      }
+    ],
+    "newRuntimeWritten": false,
+    "oldFunctionsExactAfterOnlyTwoLiteralMappings": true,
+    "originalAtomicController": {
+      "bytes": 80011,
+      "gitBlobSHA": "d35b1468873a15e5a21b7d27f4b34c89199451b3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r5-pcm-tmp-candidate/candidate/run_original_anytypecore_baseline.py",
+      "sha256": "a69bf1947c553e972c092739ceb571f20a8d0c0a6e54b4abdf5d69f3fb49e3bd"
+    },
+    "originalAtomicSamplerBytes": 6593,
+    "originalAtomicSamplerSHA256": "897d73156bcd946f5148dd6da12d4dc02fef9e18e0447966b02922dd4a156972",
+    "originalCoreController": {
+      "bytes": 82778,
+      "gitBlobSHA": "19ce024da55274c05dd5c2428491cbbf0d68c070",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r5-pcm-tmp-candidate/candidate/run_original_anytypecore_cohort.py",
+      "sha256": "b6b1148837d4942da791513c45b1b0696a7fd3f3f2122aadddc0caa347a7b263"
+    },
+    "originalCoreSamplerBytes": 6599,
+    "originalCoreSamplerSHA256": "a909306ea8700ad258fe536a0330eb5b1384480ae9cc9264d8c6c2b002e40c8d",
+    "proposedMappedAtomicFunctionBytes": 12143,
+    "proposedMappedAtomicFunctionSHA256": "0180a49267ae5768ded92982783f2713d9c9d8436f2e6bcef096043d65cb614d",
+    "status": "READ_ONLY_PROVEN_TWO_LITERAL_CONSUMPTION_MAPPING_NO_ATOMIC_SOURCE_EDIT"
+  },
+  "schema": "pinkha.atomic-original-candidate-prerequisite-proposal/1",
+  "sourceAcceptedCurrentLeaves": {
+    "native": {
+      "bytes": 4011,
+      "gitBlobSHA": "d27d1210c9c961414de3ebdd36697cce370a6d35",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r5-pcm-tmp-candidate/candidate/root-controller-source-review-r1.json",
+      "sha256": "9e2f3fd022842f9e44c926fb846c8ea0f8aaf7d2eededf104f94695b8bb58af5"
+    },
+    "outer": {
+      "bytes": 24918,
+      "gitBlobSHA": "acdf2c64e2ebc1d816dc979c5cf0e89ba80b3738",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r5-pcm-tmp-candidate/candidate/root-whole-outer-source-review-r1.json",
+      "sha256": "84922b2ba77ca1ce8481a62e5c9221b91cf277f4f126643f02705fe1a25e4492"
+    }
+  },
+  "sourceOrLeaseMutation": false
+}
