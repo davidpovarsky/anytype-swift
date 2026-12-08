@@ -1,0 +1,21 @@
+{
+  "actualFailure": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2ddd7388eb6a4c9298e0a70e3a2b46c1/script.py"
+    ],
+    "cwd": null,
+    "duration": 0.47,
+    "hub_request_id": "hreq_a0bae648dab14497",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2ddd7388eb6a4c9298e0a70e3a2b46c1/script.py\", line 35, in <module>\n    l,ls=replay(l0,ops);assert l==v['launcher'].replace('__READER_SHA__',rh);assert defs(l0)==defs(l) and len(defs(l))==4\n         ^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_2ddd7388eb6a4c9298e0a70e3a2b46c1/script.py\", line 19, in replay\n    assert reverse.count(op['after'])==op['count'],(op['ordinal'],'inverse multiplicity')\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: (15, 'inverse multiplicity')",
+    "returncode": 1,
+    "sudo": true
+  },
+  "correction": "Use exact recorded occurrence positions for inverse reconstruction when a replacement value already exists elsewhere; no runtime source adjustment.",
+  "filesWritten": false,
+  "stage": "PREWRITE_SOURCE_VERIFIER"
+}
