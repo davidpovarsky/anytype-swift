@@ -1,0 +1,85 @@
+{
+  "NativeAuthorized": false,
+  "atomicExclusiveMarkerBeforeExecv": true,
+  "child": {
+    "bytes": 2131,
+    "gitBlob": "c663c3296ee1af124068959f0c25c2e19abf8622",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r5-current-peers-final/invoke-one-source-stage-r5-current-peers.py",
+    "sha256": "7045d3fb488de020ea559a61ab33a99e596837101a33931047e35b80f6baf489"
+  },
+  "fiveOriginalFullInputChecks": true,
+  "fourOriginalAbsenceGuards": true,
+  "grant": {
+    "bytes": 12197,
+    "gitBlob": "8d281be789c0dd9a27637692efedf6f58eeeb695",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r5-current-peers-final/root-one-cold-native-current-peer-allocation-r5.json",
+    "sha256": "86a8a1c5f9e4272f266886d7e803beb12053fa0e502ebaba83fa5395339dd98f"
+  },
+  "intent": {
+    "bytes": 2061,
+    "gitBlob": "8cec0de3fe99e1c221d23784a60c6b616a669d83",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r5-current-peers-final/exclusive-source-stage-intent-r5.json",
+    "sha256": "8a0ff105cac5f48bee90b89d02b41e942ea65294ee5567d50799e33359ccf3c6"
+  },
+  "literalNormalizedASTExact": true,
+  "markerNeverRemoved": true,
+  "operations": [
+    {
+      "after": "D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r5-current-peers-final')",
+      "before": "D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final')",
+      "childSHA256": "ae502a5fef508958f3bc17c7e902c02fd7113f1c9b0d6f95329fdbaf487e915d",
+      "count": 1,
+      "parentSHA256": "832224393339066c8ec55289f7d70126d3322789faf0ab2e7a91e4c6175bd73c"
+    },
+    {
+      "after": "expected={'cold-controller-stage-r5-current-peers.py': (822264, '2e254c7491db533380598e30deebc82c4cccc8b2a8e99651c8c83740d5415a81'), 'launch-cold-controller-stage-r5-current-peers.py': (6165, 'ef448fa05be47595e086f422c2c43150235e8d33c585046caaa513c463f7c191'), 'root-one-cold-native-current-peer-allocation-r5.json': (12197, '86a8a1c5f9e4272f266886d7e803beb12053fa0e502ebaba83fa5395339dd98f'), 'full-public-readback-r5.json': (9241, '06ad839bb696a6d41c80cfd577090211c96252a1537aa4cf7dbfa00a84006d17'), 'exclusive-source-stage-intent-r5.json': (2061, '8a0ff105cac5f48bee90b89d02b41e942ea65294ee5567d50799e33359ccf3c6')}",
+      "before": "expected={'cold-controller-stage-r4-unique-profile.py': (821647, '3b9245f92883745355ee32912d895bef831721597e2be044747c367738538b64'), 'launch-cold-controller-stage-r4-unique-profile.py': (6171, 'c4286a062e1b818505f15fd3fb31d2b01e1963436de1472c382c5d93fe43dacb'), 'root-one-cold-native-unique-profile-allocation-r4.json': (10939, '845b20a091e4efe9796e84da51aa53aa23e271ad61892e9f757efe81faa855b1'), 'full-public-readback-r4.json': (10792, 'b19c87b24d622638a731caaafd7c2e217498f2cfd4c79e955e907af883ef003d'), 'exclusive-source-stage-intent-r4.json': (1474, '38330fcca16e0146cdf5e5cf4370be61f16428e4452862fb1688b1a5533fe0f6')}",
+      "childSHA256": "72495181b708affba37cda0c225fd5fcbfeeabe490d7d018390c22076197b8af",
+      "count": 1,
+      "parentSHA256": "ae502a5fef508958f3bc17c7e902c02fd7113f1c9b0d6f95329fdbaf487e915d"
+    },
+    {
+      "after": "for name in ['cold-controller-stage-r5-current-peers-transport.json', 'cold-controller-stage-r5-current-peers-stdout.bin', 'cold-controller-stage-r5-current-peers-stderr.bin', 'source-stage-invocation-r5.json']:",
+      "before": "for name in ['cold-controller-stage-r4-unique-profile-transport.json', 'cold-controller-stage-r4-unique-profile-stdout.bin', 'cold-controller-stage-r4-unique-profile-stderr.bin', 'source-stage-invocation-r4.json']:",
+      "childSHA256": "ffe18929e614d5258933879dd06f96707644a9019b13961e76af282c1c267bf8",
+      "count": 1,
+      "parentSHA256": "72495181b708affba37cda0c225fd5fcbfeeabe490d7d018390c22076197b8af"
+    },
+    {
+      "after": "record={'schema':'pinkha-heading-one-authorized-cold-control-stage-invocation/2','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'grantSHA256':expected['root-one-cold-native-current-peer-allocation-r5.json'][1],'intentSHA256':expected['exclusive-source-stage-intent-r5.json'][1],'count':1,'nativeInvocations':0,'retry':False,'sourceBudget':{'diskMiB':64,'ramMiB':256},'sourceOutcome':'PENDING_ACTUAL_RESULT','publicCommit':'c0e0b60c94aa06b1f543ba51b4af1f48b1892d8f','publicReadbackSHA256':expected['full-public-readback-r5.json'][1]}",
+      "before": "record={'schema':'pinkha-heading-one-authorized-cold-control-stage-invocation/2','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'grantSHA256':expected['root-one-cold-native-unique-profile-allocation-r4.json'][1],'intentSHA256':expected['exclusive-source-stage-intent-r4.json'][1],'count':1,'nativeInvocations':0,'retry':False,'sourceBudget':{'diskMiB':64,'ramMiB':256},'sourceOutcome':'PENDING_ACTUAL_RESULT','publicCommit':'11a951c8358f7f3b4ecd607e248597cafc0f2ee3','publicReadbackSHA256':expected['full-public-readback-r4.json'][1]}",
+      "childSHA256": "e8f9382f917ae3049b2fdf747dfca52f6122f4068cec08da673361254ccafcf7",
+      "count": 1,
+      "parentSHA256": "ffe18929e614d5258933879dd06f96707644a9019b13961e76af282c1c267bf8"
+    },
+    {
+      "after": "with (D/'source-stage-invocation-r5.json').open('x')",
+      "before": "with (D/'source-stage-invocation-r4.json').open('x')",
+      "childSHA256": "bdabfae0f61a7e6ae7c83398b34192582386a4422cf4587d90abd0db80beb407",
+      "count": 1,
+      "parentSHA256": "e8f9382f917ae3049b2fdf747dfca52f6122f4068cec08da673361254ccafcf7"
+    },
+    {
+      "after": "str(D/'launch-cold-controller-stage-r5-current-peers.py')",
+      "before": "str(D/'launch-cold-controller-stage-r4-unique-profile.py')",
+      "childSHA256": "7045d3fb488de020ea559a61ab33a99e596837101a33931047e35b80f6baf489",
+      "count": 1,
+      "parentSHA256": "bdabfae0f61a7e6ae7c83398b34192582386a4422cf4587d90abd0db80beb407"
+    }
+  ],
+  "parent": {
+    "bytes": 2143,
+    "gitBlob": "6136c15349abcadf1c740e16f6120fc0369a9ebd",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/invoke-one-source-stage-r4-unique-profile.py",
+    "sha256": "832224393339066c8ec55289f7d70126d3322789faf0ab2e7a91e4c6175bd73c"
+  },
+  "readback": {
+    "bytes": 9241,
+    "gitBlob": "82fc668695ad8ae196c491ab74f8bb4ac60b0321",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r5-current-peers-final/full-public-readback-r5.json",
+    "sha256": "06ad839bb696a6d41c80cfd577090211c96252a1537aa4cf7dbfa00a84006d17"
+  },
+  "schema": "pinkha-heading-original-source-stage-invoker-r5-inverse/1",
+  "sourceStageMaximum": 1,
+  "wholeForwardInverseExact": true
+}
