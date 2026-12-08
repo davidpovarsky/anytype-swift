@@ -118,6 +118,14 @@ public enum PinkhaResearchCitationReview {
             case .row(let id):
                 guard let row = rows.first(where: { $0.id == id }) else { throw Failure.changed }
                 labels = [row.label]
+            case .rows(let ids):
+                // Values are occurrence ordinals inside this Review, not
+                // canonical source identities or the user's tap order.
+                let requested = Set(ids)
+                guard requested.count == ids.count else { throw Failure.changed }
+                let selected = rows.filter { requested.contains($0.id) }
+                guard selected.count == requested.count else { throw Failure.changed }
+                labels = selected.map(\.label)
             }
             guard !labels.isEmpty, labels.allSatisfy({ $0.contains { !$0.isWhitespace } }) else {
                 throw Failure.emptyLabel
@@ -127,7 +135,12 @@ public enum PinkhaResearchCitationReview {
         }
     }
 
-    public enum Target: Sendable, Equatable { case all, row(Int) }
+    public enum Target: Sendable, Equatable {
+        case all, row(Int)
+        /// An explicit set of original occurrence ordinals, scoped by the
+        /// CopyRequest's Review UUID. Duplicate or unknown ordinals are refused.
+        case rows([Int])
+    }
 
     public struct ReadRequest: Sendable {
         fileprivate let id = UUID()
@@ -217,7 +230,11 @@ public enum PinkhaResearchCitationReview {
         @discardableResult
         public mutating func completeCopy(_ request: CopyRequest) -> Bool {
             guard copyRequest?.id == request.id, review?.id == request.reviewID else { return false }
-            copiedCount = request.target == .all ? request.expected.rows.count : 1
+            switch request.target {
+            case .all: copiedCount = request.expected.rows.count
+            case .row: copiedCount = 1
+            case .rows(let ids): copiedCount = ids.count
+            }
             copyRequest = nil
             return true
         }
