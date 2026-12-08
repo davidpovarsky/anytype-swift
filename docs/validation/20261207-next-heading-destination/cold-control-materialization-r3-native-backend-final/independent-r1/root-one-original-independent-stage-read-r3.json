@@ -1,0 +1,186 @@
+{
+  "schema": "pinkha-root-one-original-heading-r3-stage-independent-read/1",
+  "atUTC": "2026-12-08T04:21:30.863559+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "ownerAgent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "task": "1221229866970859",
+  "status": "ONE_ORIGINAL_INDEPENDENT_STAGE_READ_AUTHORIZED_AFTER_FULL_PUBLIC_READBACK",
+  "authorization": {
+    "MacReadAndSingleCreateOnlyProof": true,
+    "NativeOrCompiler": false,
+    "oneInvocationMaximum": 1,
+    "retry": false,
+    "remoteSeconds": 150,
+    "outerSeconds": 180,
+    "alarmSeconds": 210,
+    "SentinelSeconds": 240,
+    "existingMacSourceMiB": [
+      64,
+      256
+    ],
+    "separateGCPSourceMiB": [
+      256,
+      512
+    ],
+    "additionalReservation": 0,
+    "immediateAfterExactBindingAndPublicReadback": true,
+    "noAdditionalRootPause": true
+  },
+  "actualStage": {
+    "controllerPGID": 78629,
+    "controllerPID": 78629,
+    "gcpBindings": [
+      {
+        "bytes": 2731,
+        "gitBlob": "f15b44dd5ed8510bc6513ed29266e81263a855c7",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/cold-controller-stage-r3-native-backend-transport.json",
+        "sha256": "212a3e52745f040b06cece0fbc1fc0aa0bacf6409260ca77895c006af979905e"
+      },
+      {
+        "bytes": 930,
+        "gitBlob": "8e6c48b6b1fb450cea4536dcb398727d7551a3d2",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/cold-controller-stage-r3-native-backend-stdout.bin",
+        "sha256": "d2d3107faae37855e60d0b527ccb27c8c37d7210538803cc58a503f5b41fa2a3"
+      },
+      {
+        "bytes": 0,
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/cold-controller-stage-r3-native-backend-stderr.bin",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      {
+        "bytes": 7130,
+        "gitBlob": "c283782540c28edf6c803fe8c7470278b4646c67",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/actual-source-stage-gcp-intake-r3.json",
+        "sha256": "66ce6e483d9b96257091ebdf89ba2b2da9cd432be79490d6200a616d53a8b587"
+      }
+    ],
+    "job": "job_a83ebc1e20e4",
+    "receiptBytes": 2597644,
+    "receiptSHA256": "89071bebf015ea0d559d738fc719bbb411819f3ea083345357bfe4df17463d5e"
+  },
+  "source": {
+    "bytes": 19446,
+    "gitBlob": "e07abfb695decdf281d50dd148b2471659d7c7b5",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/cold-control-independent-read-r3-native-backend.py",
+    "sha256": "7d74cf26302114eb64d527a6fae32c3e6a16f7f1400dbad00019785525a2e5db"
+  },
+  "launcher": {
+    "bytes": 7669,
+    "gitBlob": "aced593b41bf0758956034e0d5bb43f2bd2970bd",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/launch-cold-control-independent-read-r3-native-backend.py",
+    "sha256": "1e0a3ab4ce78eb7faa1f9662d8ecc4290675ff0f1971b1cb6bb17f2b2c0f34df"
+  },
+  "acceptedParentReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/root-independent-template-whole-source-review-r1.json",
+    "sha256": "429baa539ae408abe37b622d0c212470e5432b2842c72f895bd802da1a86c9ff"
+  },
+  "rootIndependentWholeVerification": {
+    "pairs": [
+      {
+        "parent": {
+          "bytes": 18158,
+          "gitBlob": "64aadc1df0d3bf236c79c3aad68ad72400cea0fc",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/cold-control-independent-read-r2.py",
+          "sha256": "f21f33a6e938a0a625c2ede79460606f1ad39adde3bff5090fd84681c3f7c26d"
+        },
+        "child": {
+          "bytes": 19446,
+          "gitBlob": "e07abfb695decdf281d50dd148b2471659d7c7b5",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/cold-control-independent-read-r3-native-backend.py",
+          "sha256": "7d74cf26302114eb64d527a6fae32c3e6a16f7f1400dbad00019785525a2e5db"
+        },
+        "fullForwardReverseOperations": 15,
+        "unchangedFunctions": [
+          "h",
+          "bind"
+        ],
+        "wholeBytesExact": true
+      },
+      {
+        "parent": {
+          "bytes": 7316,
+          "gitBlob": "497f604b7064a2f7fcca104873d31c4684cf4377",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r2-final/independent-r1/launch-cold-control-independent-read-r2.py",
+          "sha256": "b48b6ab6d69c845b4f2b3232fc8cf9b76536a3703b8632616a88b432f7dfc90f"
+        },
+        "child": {
+          "bytes": 7669,
+          "gitBlob": "aced593b41bf0758956034e0d5bb43f2bd2970bd",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/launch-cold-control-independent-read-r3-native-backend.py",
+          "sha256": "1e0a3ab4ce78eb7faa1f9662d8ecc4290675ff0f1971b1cb6bb17f2b2c0f34df"
+        },
+        "fullForwardReverseOperations": 15,
+        "unchangedFunctions": [
+          "save",
+          "observe",
+          "stop",
+          "interrupted"
+        ],
+        "wholeBytesExact": true
+      }
+    ],
+    "inputInverse": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/whole-original-stage-reader-inverse-r3.json",
+      "bytes": 39619,
+      "sha256": "6dfdbab0a66d8e0b83df2c1e3822b8be41b05791ba621c36861c547d403f3708"
+    },
+    "all2And4HelpersExact": true,
+    "all21Controls924018Bytes": true,
+    "sameStreamedHistoricalChecks": "Reuse already accepted full source-stage streaming contract; original per-file identity/hash/stable metadata equality,4096nodes,64GiBlogical total and150sec deadline remain. No skipped original member or metadata normalization."
+  },
+  "boundActualReceipt": {
+    "bytes": 2597644,
+    "sha256": "89071bebf015ea0d559d738fc719bbb411819f3ea083345357bfe4df17463d5e",
+    "controllerPID": 78629,
+    "controllerPGID": 78629
+  },
+  "conditionalStageGrantSHA256": "e7af6ef6d52a219e6655ca71fa02c5a4c00cf7cfe15c33fb9a0a8eccae7c1409",
+  "outputEnvelope": {
+    "actualReceiptBytes": 2597644,
+    "actualReceiptSHA256": "89071bebf015ea0d559d738fc719bbb411819f3ea083345357bfe4df17463d5e",
+    "completeBase64Bytes": 3463528,
+    "existingGcpSourceBudget": {
+      "diskBytes": 268435456,
+      "memoryBytes": 536870912
+    },
+    "existingProofCapBytes": 65536,
+    "fullSourceReceiptReturned": true,
+    "headroomBytes": 663192,
+    "historicalReadOnlyStream": {
+      "maxNodes": 4096,
+      "noCacheCopyOrReuse": true,
+      "oneChunkBytes": 1048576,
+      "totalLogicalBound": 68719476736
+    },
+    "macSourceBudget": {
+      "diskBytes": 67108864,
+      "memoryBytes": 268435456
+    },
+    "modeledExactOuterFramingBytes": 275,
+    "newExecutionAuthorized": false,
+    "noTruncationOrSubset": true,
+    "proofSerialization": "The original compact/default JSON embedding is no larger than the existing indent=2 proof capped at 65536 bytes; all escaping remains the default ensure_ascii=True. Outer scalar keys/path/hash/numbers are measured separately and covered by 2048 bytes.",
+    "proposedSentinelSeconds": 240,
+    "remoteAlarmSeconds": 150,
+    "reservedOuterFramingBytes": 2048,
+    "schema": "pinkha-heading-complete-original-stage-output-bound/1",
+    "stderrCapBytes": 1048576,
+    "stdoutCapBytes": 4194304,
+    "transportAlarmSeconds": 210,
+    "transportWaitSeconds": 180,
+    "wholeStdoutWorstCaseBytes": 3531112
+  },
+  "scope": "One exact original independent source-stage read; all 301 full source entries, 13 contracts, 4 pointers, 21 staged controls, full current historical streamed snapshot, 10 historical child closures, 11 fresh numeric observations and two free locks. Same original 2+4 helpers and finite lifecycle.",
+  "dispatchRequirements": [
+    "Publish and fully read back exact source,launcher,this grant and original one-use invoker before one dispatch.",
+    "Use original strict SSH identity/path and existing lifecycle only; preserve actual full stdout/stderr/receipt/proof on every outcome.",
+    "No Native,compiler,grammar,cache copy/reuse/mutation or resource/owner release. Native activation is a separate immediate next step after original actual source-stage and closure result.",
+    "This complete receipt observer has no new recursive self-absence gate: original transport closure and original known source-stage/child closure are the asserted scope.",
+    "Historical failed custody metadata continuity stays FAILED with cause UNATTRIBUTED; this current source-stage observation cannot waive or retroactively pass it."
+  ],
+  "otherOwnerRelease": false,
+  "physicalDeletionAuthorized": false
+}
