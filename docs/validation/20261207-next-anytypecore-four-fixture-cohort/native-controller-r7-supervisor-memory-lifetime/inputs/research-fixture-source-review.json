@@ -1,0 +1,76 @@
+{
+  "schema": "pinkha-synchronized-dictionary-release-ten-fixture-peer/1",
+  "reviewer": "/root/research_workspace",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "status": "SOURCE_CLEAR_BOUNDED_ORIGINAL_TYPE_FIXTURE_AND_CLEANUP",
+  "sourceBaseline": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+  "sourceCandidate": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+  "inputs": [
+    {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+      "ref": "dd3d8eaf1a591c45bccb7a0fcddf9db076464b6e",
+      "bytes": 1470,
+      "sha256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db",
+      "gitBlob": "20b8a645ba53f376300bf43ecab712dafb4000ee",
+      "fullPublicBytesExact": true
+    },
+    {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+      "ref": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+      "bytes": 1784,
+      "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531",
+      "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+      "fullPublicBytesExact": true
+    },
+    {
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "ref": "01eb9fe24b3da561ba208996b95c81d145c968a1",
+      "bytes": 16619,
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+      "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+      "fullPublicBytesExact": true
+    }
+  ],
+  "completeFixtureBytes": 16619,
+  "identicalBaselineCandidateFixture": true,
+  "methods": [
+    "testReplacementValueCanReadTheReplacementDuringDeinit",
+    "testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveValueCanReadTheMissingEntryDuringDeinit",
+    "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+    "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+    "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+    "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+    "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation"
+  ],
+  "scope": "Read the complete original and candidate SynchronizedDictionary and all ten fixture methods plus every helper. Independently fetched whole public original product, candidate product and candidate fixture, byte-equal to the fixed GCP originals. No runtime or compiler.",
+  "findings": [
+    "Candidate setter and removeValue retain the actual stored (key,value) tuple found under the existing lock, mutate the same original dictionary and unlock before withExtendedLifetime(retired). Equal lookup keys do not substitute for the outgoing stored key. removeAll retains the entire original dictionary value until after unlock. Existing getters, snapshots and dictionary(using:) behavior remain unchanged.",
+    "ReleaseProbe and ReferenceKey trigger the witness from their actual deinits. Each witness launches a real concurrent original public dictionary getter and waits for separate actual reader-entry and read-return signals with finite bounds. No lock reflection, forced unlock, substitute dictionary or new production observation seam is used.",
+    "The observed reader-return boolean is recorded before deinit finishes and later asserted unchanged. A timed-out original getter can resume after the original operation unlocks and is then genuinely drained; that later cleanup cannot change the recorded false result into PASS.",
+    "finish() waits for the real DispatchGroup and then an actual barrier on the witness queue, verifies exact release/read label membership and expected original read values, and emits keepAlways attachments. A group/barrier or membership failure retains the source storage and witness. The lifetime guarantee is about completed prior reader blocks and the reached barrier, not joining an inaccessible producer Task.",
+    "The original snapshot control explicitly retains the returned native dictionary through withExtendedLifetime, verifies no early value deinit, then drops that external snapshot and observes the actual missing-entry read. Equal-key overwrite independently compares actual native Dictionary key identity with the unchanged synchronized API.",
+    "The concurrency fixture uses four genuine writers with64 distinct keys each and one reader, explicit group enter/leave, a subsequent real queue barrier and guarded incomplete-object retention. Only after both complete does it verify all256 exact final key/value pairs and original removeAll. There are four worker blocks, not256 separate worker Tasks.",
+    "All ten fixtures are original AnytypeCore imports. Setter replacement, nil removal, removeValue, removeAll, outgoing reference keys and values, equal keys, externally held snapshots and concurrent original mutation/read behavior have separate observable assertions."
+  ],
+  "limits": [
+    "Source review only: all ten methods and both original/candidate native outcomes remain NOT_RUN.",
+    "Finite DispatchSemaphore watchdogs bound waits and report actual observations. They do not prove a forced scheduler interleaving or instantaneous reader admission.",
+    "Callbacks from key hashing/equality and dictionary(using:) still execute under the existing lock; reentrancy of those APIs is outside this fix.",
+    "Read-return and queue-barrier observations do not claim that a hidden Swift Task.value or OS thread was joined. No live Mac/process/resource/cache state was inspected or released.",
+    "No current throwing or crashing application caller, full App acceptance, device acceptance or general runtime safety claim is inferred."
+  ],
+  "actions": {
+    "GCPRead": true,
+    "GitHubRead": true,
+    "productWrites": false,
+    "Mac": false,
+    "compiler": false,
+    "native": false,
+    "cache": false,
+    "resourceDisposition": false
+  },
+  "reviewedAtUTC": "2026-12-07T15:00:54.497722+00:00"
+}
