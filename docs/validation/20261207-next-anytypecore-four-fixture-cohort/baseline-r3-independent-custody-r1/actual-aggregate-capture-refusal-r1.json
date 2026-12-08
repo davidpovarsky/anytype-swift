@@ -1,0 +1,109 @@
+{
+  "schema": "pinkha.core40.r3-original-custody-aggregate-refusal/1",
+  "actualJob": {
+    "id": "job_91fa8cdb115e",
+    "type": "job_result",
+    "source": "script_run@host_d9371d7904a92eba",
+    "severity": "warning",
+    "tool": "script_run",
+    "host": "host_d9371d7904a92eba",
+    "status": "failed",
+    "exit_code": 1,
+    "created_at": 1796700379.50238,
+    "started_at": "2026-12-08T03:26:19.525477+00:00",
+    "finished_at": "2026-12-08T03:27:06.498809+00:00",
+    "duration_s": 46.97,
+    "error": null,
+    "output_truncated": false,
+    "timeout_s": 540,
+    "read": false,
+    "notified": {
+      "telegram": null,
+      "resend": null
+    },
+    "notify_spec": {},
+    "output": "{\"receipt\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-independent-custody-r1/execution/receipt.json\", \"exit\": 1, \"allLocalProcessesClosed\": true, \"actualCustodyResult\": null, \"error\": null, \"readbackError\": null}"
+  },
+  "source": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-independent-custody-r1/read-current-originals-r1.py",
+    "bytes": 44118,
+    "sha256": "71e9c28404d64c8988ff4d0e96836c50f32b508bbaaf317afb40a4ca1442d749"
+  },
+  "launcher": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-independent-custody-r1/launch-current-originals-r1.py",
+    "bytes": 8990,
+    "sha256": "f15d6b16e06f8489c1f7ec38cf9b0ce829a96a628b112b2624b20d98eea673af"
+  },
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-independent-custody-r1/execution/receipt.json",
+      "bytes": 60728,
+      "sha256": "0b5ab4ae898757516668dda27fff3130c64da3a1b36442c2e0affb047436c0b3"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-independent-custody-r1/execution/stdout.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r3-independent-custody-r1/execution/stderr.txt",
+      "bytes": 165,
+      "sha256": "609a7681fcf103ce8821662e764297df2b25594f5c607d9ac5fa727f18a61262"
+    }
+  ],
+  "failure": {
+    "type": "AssertionError",
+    "line": 262,
+    "sourceLine": "b,item=read(OLD/name,row[\"sha256\"]);raw_bytes+=len(b);assert raw_bytes<=12*MIB",
+    "aggregateRawBoundBytes": 12582912,
+    "exactOverflowCount": null,
+    "exactOverflowNode": null,
+    "diagnosis": "Aggregate full current-control capture exceeds the unchanged 12 MiB bound. The traceback contains no inner read frame; the line's final aggregate assertion failed. No final JSON payload was emitted.",
+    "previousKnownRawPredictionBytes": 12415759,
+    "predictionLimitation": "Prediction covered archived raw files, final phase records, 15 inputs and eight known top-level/terminal files. The complete live control inventory has additional file content not included in that prediction."
+  },
+  "controlFlowEvidence": {
+    "inferenceFromExactExecutedSourceAndFailureLine": true,
+    "finalCustodyPass": false,
+    "completedBeforeLine262": [
+      "All 119 fixed current raw/control digests matched",
+      "All 51 recorded original process identities plus prior raw reader95090 passed PID and group absence assertions",
+      "All three original canonical locks were opened without creation/writes and found free",
+      "Complete archive527172372B hash and all8688 members/full40363097723 logical bytes matched original manifest",
+      "All four live trees matched original POSIX/PAX metadata and contents, retaining only existing raw-root historical-mtime boundary",
+      "All15 original input bodies722766B and72 original package/fixture bodies188829B matched"
+    ],
+    "notCompleted": [
+      "Complete raw current-control payload capture",
+      "Final repeat control/tree/known-identity checks",
+      "Final custody JSON/independent acceptance"
+    ]
+  },
+  "lifecycle": {
+    "gcpSSH": 2506718,
+    "exit": 1,
+    "parentReaped": true,
+    "signalAuthorityRetired": true,
+    "pidAbsent": true,
+    "groupAbsent": true,
+    "allLocalProcessesClosed": true,
+    "remoteObserverPID": null,
+    "remoteObserverPIDNotEmitted": true,
+    "remoteReaderStartsNoChildren": true,
+    "nonzeroSignalsSent": false,
+    "automaticRetry": false
+  },
+  "originalNative": {
+    "job": "job_b33cbbcdaf89",
+    "resolveExit": 0,
+    "nativeExit": -15,
+    "actualCases": null,
+    "tests_run": null,
+    "qualified": false
+  },
+  "NativeActions": 0,
+  "resourceRelease": false,
+  "metadataAltered": false,
+  "archiveCopiedOrExtracted": false,
+  "nextRuntime": "Fresh R4 remains separately ungranted pending Root current admission/disposition; this failed complete-capture result is retained as failure."
+}
