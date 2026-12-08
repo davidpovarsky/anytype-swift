@@ -1,0 +1,9 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1/launch-heading-metadata-reader261-closure-r1.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1/launch-heading-metadata-reader261-closure-r1.py
+@@ -1,5 +1,5 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_READ_GRANT_SHA256="UNBOUND_ROOT_HEADING_METADATA_READER261_CLOSURE"
++ROOT_READ_GRANT_SHA256="d075ce3d5f0fe67370d5f06ed0dda5eb70b1ebd88624d6c0dc218e29894ba687"
+ assert len(ROOT_READ_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_READ_GRANT_SHA256),"Source-only read transport requires exact Root authority"
+ BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1")
+ SCRIPT=BASE/"read-heading-metadata-reader261-closure-r1.py"
