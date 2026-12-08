@@ -1,0 +1,706 @@
+{
+  "MacReads": 0,
+  "NativeInvocations": 0,
+  "allOriginalHelperFunctionsByteExact": true,
+  "atUTC": "2026-12-08T09:50:11.092717+00:00",
+  "candidate": {
+    "bytes": 18918,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/qualify-original22-witnesses-r6.py",
+    "sha256": "df849d4fb41057b8b309d2d6b5da81b94e18f58698ac965e06214b6a959fcf47"
+  },
+  "original": {
+    "bytes": 17697,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3/actual-complete-readback-r3/qualify-original22-witnesses-r3.py",
+    "sha256": "4a4632392fc525761003f84777dbe7f127062e5d00fa8e28e25ebfe1a3891211"
+  },
+  "originalFunctions": [
+    "sha",
+    "blob",
+    "info",
+    "load_exact",
+    "put",
+    "jb",
+    "require_drain"
+  ],
+  "schema": "pinkha.atomic-candidate-r6-original22-witness-checker-source-binding/1",
+  "tieDiagnostic": {
+    "method": "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+    "ordering": "Only verified exact original event-prefix lengths; all membership, per-origin and full-prefix assertions preserved",
+    "originalManifestNamesAtSameTimestamp": [
+      "CFC64908-E460-467C-8222-1C0DD8D118FE.txt",
+      "0D2E0B46-1E3E-4FE7-AFDA-4537277773B2.txt"
+    ],
+    "sameTimestamp": 1796718970.767
+  },
+  "wholeInverse": [
+    {
+      "afterSHA256": "78501c1e19cbad07e498db3abe1a1bf96b70968c4422b5a96bb3f8cbd010e788",
+      "beforeSHA256": "4a4632392fc525761003f84777dbe7f127062e5d00fa8e28e25ebfe1a3891211",
+      "new": "N=A/\"candidate-r6-independent-custody-r1\"",
+      "newPositions": [
+        188
+      ],
+      "old": "N=A/\"baseline-r4-independent-custody-r1/complete-bootstrap-receipt-selection-r3\"",
+      "oldPositions": [
+        188
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "296d8c85704cf313c013283d067388a51278686e64860c8acad1d08c3ae312e4",
+      "beforeSHA256": "78501c1e19cbad07e498db3abe1a1bf96b70968c4422b5a96bb3f8cbd010e788",
+      "new": "actual-complete-readback-r6",
+      "newPositions": [
+        235
+      ],
+      "old": "actual-complete-readback-r3",
+      "oldPositions": [
+        235
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "2a86781fefaf74707252f50363d28c37bedda9c9aa80fa9f623cb7ab03ae5ad3",
+      "beforeSHA256": "296d8c85704cf313c013283d067388a51278686e64860c8acad1d08c3ae312e4",
+      "new": "complete-original-41-body-readback-r6.json",
+      "newPositions": [
+        833
+      ],
+      "old": "complete-original-40-body-readback-r3.json",
+      "oldPositions": [
+        833
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "c891da535044c89d0364b0617f889d15a21dd9838d7e7ac3a6e2cfa46223a096",
+      "beforeSHA256": "2a86781fefaf74707252f50363d28c37bedda9c9aa80fa9f623cb7ab03ae5ad3",
+      "new": "\"e5bc4c01e5f8698e78a8fc744d9a703db83d6c6eb245e037dc918df24f791727\",60366",
+      "newPositions": [
+        907
+      ],
+      "old": "\"553564f5c15f6fa17ce3c1dd51d2367743ab13859a0e9f88e1a23b242d201fd1\",59401",
+      "oldPositions": [
+        907
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "1555538ca802133fd33f45a6ef847b58308677e9a14ad8c4375e5d5f28e5f6a1",
+      "beforeSHA256": "c891da535044c89d0364b0617f889d15a21dd9838d7e7ac3a6e2cfa46223a096",
+      "new": "full22-witness-json-bodies-r6.json",
+      "newPositions": [
+        988
+      ],
+      "old": "full22-witness-json-bodies-r3.json",
+      "oldPositions": [
+        988
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "e4e09071b5b7fdf261383a42d40d93fd5c066d72079004ecdd9325988852bca8",
+      "beforeSHA256": "1555538ca802133fd33f45a6ef847b58308677e9a14ad8c4375e5d5f28e5f6a1",
+      "new": "\"b9876297615f05f88b7fe5e9ce4e8f7a56182e64a8d5cd1f8d95f1ad471f3389\",53308",
+      "newPositions": [
+        1051
+      ],
+      "old": "\"75f0be9c0a3fa841dbd16278e516d3ecafb77f59496ed64b7b9d58e7d9d2204e\",53346",
+      "oldPositions": [
+        1051
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "42f36ec08050b840a8dfb45b94597fe3d4d8781dc6d1b10e4370b576c02e7acf",
+      "beforeSHA256": "e4e09071b5b7fdf261383a42d40d93fd5c066d72079004ecdd9325988852bca8",
+      "new": "\"cec1fbcf3d3b1c020a43deab2513afc6fdc58b3e8b48249eadb5e114fffa8c88\",6366723",
+      "newPositions": [
+        1176
+      ],
+      "old": "\"e013d4f835a8f5112f5cfc8dd5cd80cf140de5d239f1a0d4440ea4ead7cd3591\",7314839",
+      "oldPositions": [
+        1176
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "1c06eec98e8a2cee87a3e201ca41beba553b543e468974b294d7f9211ee4c492",
+      "beforeSHA256": "42f36ec08050b840a8dfb45b94597fe3d4d8781dc6d1b10e4370b576c02e7acf",
+      "new": "candidate-r6-actual-result-observation-r1/raw-originals/000-actual-cases.json",
+      "newPositions": [
+        1281
+      ],
+      "old": "baseline-r4-actual-result-observation-r1/raw-originals/000-actual-cases.json",
+      "oldPositions": [
+        1281
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "6d65bb079cf9535d73e428678d8fe4936a871f19d818c2d0ea5700d845837aef",
+      "beforeSHA256": "1c06eec98e8a2cee87a3e201ca41beba553b543e468974b294d7f9211ee4c492",
+      "new": "\"2d6ac66612c7b9aed043a66107f8e72e73e6981bd9dee0608a5f9bcda27f05cf\",16071",
+      "newPositions": [
+        1391
+      ],
+      "old": "\"bec6ca437b537af1ce997e3e69bba19052efb244be2bd3492a8511cf9a02b185\",29796",
+      "oldPositions": [
+        1391
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "0106dd8ae0b6843b23661b34bc3bbb262a5d42af962f7478fbc074fb319633bb",
+      "beforeSHA256": "6d65bb079cf9535d73e428678d8fe4936a871f19d818c2d0ea5700d845837aef",
+      "new": "rp=N/\"root-original-custody-reader-closure-r6.json\"\nrootraw=load_exact(rp,\"8433b8b15ba47bf2988b7f5984382d9bd7c26861cf05b86d0f9e52cb10ea00ec\",2452);root=json.loads(rootraw)\nassert root[\"actualJob\"]==\"job_a1fda887fc5f\"\nassert root[\"actualReceipt\"][\"sha256\"]==\"e4ca208e1debb6d8950e19c10b0d50d22d84bf1acbbafe73d995d2d725e31bcc\" and root[\"actualReceipt\"][\"bytes\"]==100230\nassert root[\"originalMacReader\"][\"host\"]==\"109bcd84-6a7a-475f-9c53-0cf427912d04\" and root[\"originalMacReader\"][\"uid\"]==501\nassert root[\"originalMacReader\"][\"allOriginalReaderIdentitiesAbsent\"] is True\nassert root[\"originalMacReader\"][\"originalReaderObservation\"]==[{\"kind\":\"pid\",\"id\":72432,\"state\":\"ESRCH\",\"notFutureSignalAuthority\":True},{\"kind\":\"processGroup\",\"id\":72432,\"state\":\"ESRCH\",\"notFutureSignalAuthority\":True}]\nassert [(x[\"pid\"],x[\"pgid\"]) for x in root[\"originalGCPClosure\"]]==[(2794207,2794206),(2794208,2794208)]\nassert all(x[\"pidState\"]==\"ESRCH\" and x[\"groupState\"]==\"ESRCH\" and x[\"signalSent\"] is False for x in root[\"originalGCPClosure\"])\nassert root[\"newNativeAuthority\"] is False and root[\"ownerReleased\"] is False\nassert root[\"readTransport\"][\"code\"]==0 and not root[\"readTransport\"][\"timedOut\"] and all(x[\"exit\"]==0 and x[\"pidAbsent\"] and x[\"groupAbsent\"] for x in root[\"commands\"])\nbaselinepath=A/\"candidate-baseline-disposition-proposal-r1/root-accepted-qualified-failing-baseline-disposition-r1.json\"\nbaseline=load_exact(baselinepath,\"0397f5efc93336faeeccd2662d4c5401a7045a3f5ced52fdd09b07acc94af549\",12850)",
+      "newPositions": [
+        1865
+      ],
+      "old": "rp=B/\"atomic-baseline-r4-final-reader-root-observation-r1.json\"\nrootraw=load_exact(rp,\"315918da6b35bc994135ef382fe07eb0aceac18f6d27787519d6a645d7719cb0\",4796);root=json.loads(rootraw)\nassert root[\"original75863Closed\"] and root[\"actualMacObservation\"][\"originalReader\"]=={\"groupMembers\":[],\"groupState\":\"ESRCH\",\"notSignalAuthority\":True,\"pgid\":75863,\"pid\":75863,\"pidState\":\"ESRCH\"}\nassert root[\"originalReceipt\"][\"sha256\"]==\"dc8f1f4bae6dba67167e5e9715b07813799e186a29000b8ef64c9acf84f1c668\"\nassert root[\"actualMacObservation\"][\"currentObserverSelfAbsenceClaimed\"] is False",
+      "oldPositions": [
+        1865
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "6e5990d9cdf18c199c003faadcf89b07e0dd51ffc026b6e7f320c54132b51324",
+      "beforeSHA256": "0106dd8ae0b6843b23661b34bc3bbb262a5d42af962f7478fbc074fb319633bb",
+      "new": "all238BindingsVerified",
+      "newPositions": [
+        3495
+      ],
+      "old": "all237BindingsVerified",
+      "oldPositions": [
+        3495
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "51c8d1da299de7df05291f237c9082b2e5d0b218221ab6a2a802586753faa6aa",
+      "beforeSHA256": "6e5990d9cdf18c199c003faadcf89b07e0dd51ffc026b6e7f320c54132b51324",
+      "new": "actual[\"nativeAcceptance\"] is True",
+      "newPositions": [
+        3527
+      ],
+      "old": "actual[\"nativeAcceptance\"] is False",
+      "oldPositions": [
+        3527
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "6e49778aeb52cff3435a8c40c525a02ca9209a77bfe9cc8850377192cd7eb4f9",
+      "beforeSHA256": "51c8d1da299de7df05291f237c9082b2e5d0b218221ab6a2a802586753faa6aa",
+      "new": "2545463",
+      "newPositions": [
+        3649
+      ],
+      "old": "2295268",
+      "oldPositions": [
+        3649
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "5608adf662304b2f5e48af421c7bf88a0277a0e22372abd20e1cd68f906e56cc",
+      "beforeSHA256": "6e49778aeb52cff3435a8c40c525a02ca9209a77bfe9cc8850377192cd7eb4f9",
+      "new": "23016",
+      "newPositions": [
+        3684,
+        5984,
+        16313
+      ],
+      "old": "23032",
+      "oldPositions": [
+        3684,
+        5984,
+        16313
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "4c711f1aed872d2795f9020860264c9b849b7c228e42f3c4b3169363fa0bb46c",
+      "beforeSHA256": "5608adf662304b2f5e48af421c7bf88a0277a0e22372abd20e1cd68f906e56cc",
+      "new": "{\"counts\":{\"failedTests\":0,\"passedTests\":10,\"skippedTests\":0,\"totalTestCount\":10},\"exit\":0,\"nativeAcceptance\":True}",
+      "newPositions": [
+        3726
+      ],
+      "old": "{\"counts\":{\"failedTests\":7,\"passedTests\":3,\"skippedTests\":0,\"totalTestCount\":10},\"exit\":65,\"nativeAcceptance\":False}",
+      "oldPositions": [
+        3726
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "04fc0f951990dfad468817574c26d42bb6bf6f7bafe088131fc77f31a0aedb67",
+      "beforeSHA256": "4c711f1aed872d2795f9020860264c9b849b7c228e42f3c4b3169363fa0bb46c",
+      "new": "assert proof[\"wrapperBudgetObservation\"]=={\"originalBaselineBudgetFailurePreserved\":True,\"withinAuthorized48MiB\":True,\"wrapperAllowanceBytes\":50331648,\"wrapperKernelMaxRSSBytes\":34947072,\"wrapperMemoryBudgetExceededFieldPresent\":False,\"wrapperMemoryBudgetExceededValue\":None}",
+      "newPositions": [
+        3842
+      ],
+      "old": "assert proof[\"wrapperBudgetFailure\"]=={\"erasedByCustody\":False,\"wrapperAllowanceBytes\":25165824,\"wrapperKernelMaxRSSBytes\":33161216,\"wrapperMemoryBudgetExceeded\":True}",
+      "oldPositions": [
+        3842
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "3c00e9cfd28910ff34e3ad95f18ae104d8cac71587279d1e509204dcd422531e",
+      "beforeSHA256": "04fc0f951990dfad468817574c26d42bb6bf6f7bafe088131fc77f31a0aedb67",
+      "new": "qualify-original22-witnesses-r6.py",
+      "newPositions": [
+        4344
+      ],
+      "old": "qualify-original22-witnesses-r3.py",
+      "oldPositions": [
+        4344
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "402aacddfbfdc749d0d74ae9cdea5bb607326d2a4bb386abe1d499b5d9daa7c4",
+      "beforeSHA256": "3c00e9cfd28910ff34e3ad95f18ae104d8cac71587279d1e509204dcd422531e",
+      "new": "proof[\"full41Bodies\"]",
+      "newPositions": [
+        4438,
+        5008
+      ],
+      "old": "proof[\"full40Bodies\"]",
+      "oldPositions": [
+        4438,
+        5008
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "ebac108cb369f1f805208d71fbfbf769a67ad327dbcc3380f0295bca7dee1257",
+      "beforeSHA256": "402aacddfbfdc749d0d74ae9cdea5bb607326d2a4bb386abe1d499b5d9daa7c4",
+      "new": "len(full_body_rows)==41",
+      "newPositions": [
+        4739
+      ],
+      "old": "len(full_body_rows)==40",
+      "oldPositions": [
+        4739
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "0e7e0f27c751fd3320f1cd9e488bfa348658647a5a140bb3154823de5fe13456",
+      "beforeSHA256": "ebac108cb369f1f805208d71fbfbf769a67ad327dbcc3380f0295bca7dee1257",
+      "new": "cases[\"rawNativeExit\"]==0 and cases[\"nativeAcceptance\"] is True",
+      "newPositions": [
+        5511
+      ],
+      "old": "cases[\"rawNativeExit\"]==65 and cases[\"nativeAcceptance\"] is False",
+      "oldPositions": [
+        5511
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "79761c8da0f9e66a3a2de7cc921788e7c82321ac40e13bfd9b59994563113222",
+      "beforeSHA256": "0e7e0f27c751fd3320f1cd9e488bfa348658647a5a140bb3154823de5fe13456",
+      "new": "sum(w[n][\"bytes\"] for n in flat)==11208",
+      "newPositions": [
+        6008
+      ],
+      "old": "sum(w[n][\"bytes\"] for n in flat)==11229",
+      "oldPositions": [
+        6008
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "fa29d6a3a7702e5c1b3ad5ec2303c18732a266b4ec1ce1b391c5e022e3f9902c",
+      "beforeSHA256": "79761c8da0f9e66a3a2de7cc921788e7c82321ac40e13bfd9b59994563113222",
+      "new": "drains=sorted([(n,v) for n,v in items if v[\"kind\"]==\"owned-thread-drain\"],key=lambda item:len(item[1][\"witness\"][\"events\"]))\n  # Millisecond timestamps can tie; exact original event-prefix checks below establish snapshot order.",
+      "newPositions": [
+        8795
+      ],
+      "old": "drains=[(n,v) for n,v in items if v[\"kind\"]==\"owned-thread-drain\"]",
+      "oldPositions": [
+        8795
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "bf16e78dd1aed66524086258393551fa36e3644c4b4ab0a24006ca88157ce651",
+      "beforeSHA256": "fa29d6a3a7702e5c1b3ad5ec2303c18732a266b4ec1ce1b391c5e022e3f9902c",
+      "new": "   assert r[\"readerReturnedBeforeDeinitEnd\"] is True\n   assert ret<end",
+      "newPositions": [
+        10361
+      ],
+      "old": "   assert r[\"readerReturnedBeforeDeinitEnd\"] is is_external\n   assert (ret<end) if is_external else (end<ret)\n   if not is_external:\n    expected_failures += [\n     \"XCTAssertTrue failed - Actual original storage reentry did not complete while deinit \"+key+\" was active. A later drain does not erase this timeout.\",\n     'XCTAssertLessThan failed: (\"'+str(ret)+'\") is not less than (\"'+str(end)+'\")']",
+      "oldPositions": [
+        10361
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "b3ca352df6f8328dea6a0318c9f19de77305c3224c6b98be3934550017c3a886",
+      "beforeSHA256": "bf16e78dd1aed66524086258393551fa36e3644c4b4ab0a24006ca88157ce651",
+      "new": "\"timeoutRemainsFailure\":not r[\"readerReturnedBeforeDeinitEnd\"]",
+      "newPositions": [
+        10775
+      ],
+      "old": "\"timeoutRemainsFailure\":not is_external",
+      "oldPositions": [
+        10775
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "4192012aafbb416c600229d10667b9d466f89db8bfda8111a8eefd34eeb84ef5",
+      "beforeSHA256": "b3ca352df6f8328dea6a0318c9f19de77305c3224c6b98be3934550017c3a886",
+      "new": "assert c[\"result\"]==\"Passed\"",
+      "newPositions": [
+        11008
+      ],
+      "old": "assert c[\"result\"]==(\"Passed\" if name==\"testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt\" else \"Failed\")",
+      "oldPositions": [
+        11008
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "67b6ef304bed59cbc1c0d23df22f73d51603f7e2fc92134617ce421a709274ec",
+      "beforeSHA256": "4192012aafbb416c600229d10667b9d466f89db8bfda8111a8eefd34eeb84ef5",
+      "new": "sum(r[\"readerReturnedBeforeDeinitEnd\"] is False for r in release_rows)==0",
+      "newPositions": [
+        14529
+      ],
+      "old": "sum(r[\"readerReturnedBeforeDeinitEnd\"] is False for r in release_rows)==10",
+      "oldPositions": [
+        14529
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "472af6de82bea11e785f8278301adf5a2a5248fb2da7b7f0ebccf7144ccb9c1a",
+      "beforeSHA256": "67b6ef304bed59cbc1c0d23df22f73d51603f7e2fc92134617ce421a709274ec",
+      "new": "len(failure_rows)==0",
+      "newPositions": [
+        14610
+      ],
+      "old": "len(failure_rows)==20",
+      "oldPositions": [
+        14610
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "58a57b5853ad12dff8735834ff9fa91d8c5f0bef8e123efce9f6241df6eb7a2e",
+      "beforeSHA256": "472af6de82bea11e785f8278301adf5a2a5248fb2da7b7f0ebccf7144ccb9c1a",
+      "new": "sum(c[\"actualResult\"]==\"Failed\" for c in case_rows)==0",
+      "newPositions": [
+        14685
+      ],
+      "old": "sum(c[\"actualResult\"]==\"Failed\" for c in case_rows)==7",
+      "oldPositions": [
+        14685
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "b6a967c5a1cf8032ac0101e7b2ec1b71dbd0f20512a0d494cd8eb1996ee2aabc",
+      "beforeSHA256": "58a57b5853ad12dff8735834ff9fa91d8c5f0bef8e123efce9f6241df6eb7a2e",
+      "new": "sum(c[\"actualResult\"]==\"Passed\" for c in case_rows)==10",
+      "newPositions": [
+        14747
+      ],
+      "old": "sum(c[\"actualResult\"]==\"Passed\" for c in case_rows)==3",
+      "oldPositions": [
+        14747
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "49c77780526040fb1a2b9fa4d6dfacf073f523916b6c47fc75e3fa088541d972",
+      "beforeSHA256": "b6a967c5a1cf8032ac0101e7b2ec1b71dbd0f20512a0d494cd8eb1996ee2aabc",
+      "new": "pinkha.atomic-candidate-r6-original22-witness-semantic-qualification/1",
+      "newPositions": [
+        14823
+      ],
+      "old": "pinkha.atomic-r4-original22-witness-semantic-qualification/1",
+      "oldPositions": [
+        14823
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "7fd168ff1efdcef193dfca10a75ef41b78d209aaeafce4c4915ea72c49880ccd",
+      "beforeSHA256": "49c77780526040fb1a2b9fa4d6dfacf073f523916b6c47fc75e3fa088541d972",
+      "new": "\"verdict\":\"QUALIFIED_ACTUAL_PASSING_CANDIDATE\"",
+      "newPositions": [
+        15061
+      ],
+      "old": "\"verdict\":\"QUALIFIED_ACTUAL_FAILING_BASELINE\"",
+      "oldPositions": [
+        15061
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "88f0b55789480f6494d5b05740bce9169075835dd007997484f789237d34922b",
+      "beforeSHA256": "7fd168ff1efdcef193dfca10a75ef41b78d209aaeafce4c4915ea72c49880ccd",
+      "new": "\"actualNativeExit\":0",
+      "newPositions": [
+        15206
+      ],
+      "old": "\"actualNativeExit\":65",
+      "oldPositions": [
+        15206
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "e90d85b4a563ca93a1caa57701b2a06e03e94b47bfd293e79482938eabcf4ac0",
+      "beforeSHA256": "88f0b55789480f6494d5b05740bce9169075835dd007997484f789237d34922b",
+      "new": "\"nativeAcceptance\":True,\"candidateNativeProductPass\":True,\"baselineProductPass\":False",
+      "newPositions": [
+        15229
+      ],
+      "old": "\"nativeAcceptance\":False,\"baselineProductPass\":False",
+      "oldPositions": [
+        15229
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "64fc423f98e7855510bed12128bcb1175720e78c2d3ecd25c5a7d4069576c46d",
+      "beforeSHA256": "e90d85b4a563ca93a1caa57701b2a06e03e94b47bfd293e79482938eabcf4ac0",
+      "new": "\"rootBaselineDisposition\":info(baselinepath),\"rootCandidateDisposition\":\"PENDING_ROOT\"",
+      "newPositions": [
+        15354
+      ],
+      "old": "\"rootBaselineDisposition\":\"PENDING_ROOT\"",
+      "oldPositions": [
+        15354
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "95266d2f84a008dfb3f6e931f13141af955dd477b1ff453bd4e20f52bd4abd9f",
+      "beforeSHA256": "64fc423f98e7855510bed12128bcb1175720e78c2d3ecd25c5a7d4069576c46d",
+      "new": "\"originalReader72432IndependentlyAbsent\":True",
+      "newPositions": [
+        16023
+      ],
+      "old": "\"originalReader75863IndependentlyAbsent\":True",
+      "oldPositions": [
+        16023
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "0f0d0a72d1e9126eb898b67701e689c48f5904495ee4def618488569597bc040",
+      "beforeSHA256": "95266d2f84a008dfb3f6e931f13141af955dd477b1ff453bd4e20f52bd4abd9f",
+      "new": "\"rootObserverSelfAbsenceNotClaimed\":True",
+      "newPositions": [
+        16071
+      ],
+      "old": "\"rootObserver76527SelfAbsenceNotClaimed\":True",
+      "oldPositions": [
+        16071
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "5beedaf20b8fbc943c70efd4c2e94e634333ce586d3a09f2708a49de6f668093",
+      "beforeSHA256": "0f0d0a72d1e9126eb898b67701e689c48f5904495ee4def618488569597bc040",
+      "new": "\"full41OriginalBodiesReverified\"",
+      "newPositions": [
+        16164
+      ],
+      "old": "\"full40OriginalBodiesReverified\"",
+      "oldPositions": [
+        16164
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "7604f54b7dd2c450e0f95103dd2b3a8d5876ae1202c154858ce1ac797f201229",
+      "beforeSHA256": "5beedaf20b8fbc943c70efd4c2e94e634333ce586d3a09f2708a49de6f668093",
+      "new": "\"immutableReleaseTimeoutCount\":0,\"actualReentrySuccessCount\":11",
+      "newPositions": [
+        16554
+      ],
+      "old": "\"immutableReleaseTimeoutCount\":10,\"actualReentrySuccessCount\":1",
+      "oldPositions": [
+        16554
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "3fec9f1e139dd9feadc4e741aa0408ac9f27be0949c627ce43304598a8d43d1b",
+      "beforeSHA256": "7604f54b7dd2c450e0f95103dd2b3a8d5876ae1202c154858ce1ac797f201229",
+      "new": "\"all238BindingsAnd198RawBodiesReverifiedByOriginalRead\":True,\"archiveAndAll9949MembersCustodyPass\":True",
+      "newPositions": [
+        16763
+      ],
+      "old": "\"all237BindingsAnd198RawBodiesReverifiedByOriginalRead\":True,\"archiveAndAll11888MembersCustodyPass\":True",
+      "oldPositions": [
+        16763
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "02e4ea989ea0c5b6b4b1815713652b4886c1ae058fb993f03dba0abd0a574c3f",
+      "beforeSHA256": "3fec9f1e139dd9feadc4e741aa0408ac9f27be0949c627ce43304598a8d43d1b",
+      "new": "\"completeControlNodes\":345,\"completeControlRegularFiles\":337",
+      "newPositions": [
+        16896
+      ],
+      "old": "\"completeControlNodes\":2284,\"completeControlRegularFiles\":2276",
+      "oldPositions": [
+        16896
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "8237e3c41d6ca888eb3d49a74330cb84407d1f605a636fd48216c4e3d35d16c4",
+      "beforeSHA256": "02e4ea989ea0c5b6b4b1815713652b4886c1ae058fb993f03dba0abd0a574c3f",
+      "new": "\"wrapperBudgetObservation\":proof[\"wrapperBudgetObservation\"],\"acceptedBaselineBudgetFailurePreserved\":{\"actualBytes\":33161216,\"allowanceBytes\":25165824,\"failed\":True}",
+      "newPositions": [
+        16959
+      ],
+      "old": "\"wrapperBudgetFailure\":proof[\"wrapperBudgetFailure\"]",
+      "oldPositions": [
+        16959
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "b4a0d818dbd915d9b36d84b9913495a890dcb1c84d5358e7c6914ded5f5529d9",
+      "beforeSHA256": "8237e3c41d6ca888eb3d49a74330cb84407d1f605a636fd48216c4e3d35d16c4",
+      "new": "\"priorBaselineR1R2FailuresRetained\":[\"job_8c22a7ca4bcf\",\"job_fa408ed16e5f\"],\"priorCandidateBootstrapFailureRetained\":True",
+      "newPositions": [
+        17128
+      ],
+      "old": "\"priorR1R2FailuresRetained\":[\"job_8c22a7ca4bcf\",\"job_fa408ed16e5f\"]",
+      "oldPositions": [
+        17128
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "d8b914cc423472d7297871d9d6d4bfb923ca20e91936c1d900d7321e6896513f",
+      "beforeSHA256": "b4a0d818dbd915d9b36d84b9913495a890dcb1c84d5358e7c6914ded5f5529d9",
+      "new": "\"priorBaselineR1R2RemoteReaderIDsRemainUnknown\":True,\n \"tiedAttachmentTimestampsHandledByExactOriginalEventPrefixes\":True",
+      "newPositions": [
+        17252
+      ],
+      "old": "\"priorR1R2RemoteReaderIDsRemainUnknown\":True",
+      "oldPositions": [
+        17252
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "6f36a09049ed0402474f445c95b6818374e51ff1b7d29b77da2e8897c04946a6",
+      "beforeSHA256": "d8b914cc423472d7297871d9d6d4bfb923ca20e91936c1d900d7321e6896513f",
+      "new": "\"This checker does not authorize another execution or grant Root final product acceptance.\"",
+      "newPositions": [
+        17528
+      ],
+      "old": "\"No candidate execution or acceptance.\"",
+      "oldPositions": [
+        17528
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "a4dafbbb2ac32c3b2e446fb1cd3ff5b90df8d96e0a6ecfe7a6611b2fc6e6351d",
+      "beforeSHA256": "6f36a09049ed0402474f445c95b6818374e51ff1b7d29b77da2e8897c04946a6",
+      "new": "\"All seven accepted baseline method failures and the 31.625MiB/24MiB baseline wrapper failure remain failures; the actual candidate is 10 PASS with original enforced 48MiB wrapper.\"",
+      "newPositions": [
+        17620
+      ],
+      "old": "\"All seven actual baseline method failures and the 31.625MiB/24MiB wrapper failure remain failures.\"",
+      "oldPositions": [
+        17620
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "915e157a451b28c4f1220c6e84d8fd9e42f4b3161905e095184c3ab7ec6ee840",
+      "beforeSHA256": "a4dafbbb2ac32c3b2e446fb1cd3ff5b90df8d96e0a6ecfe7a6611b2fc6e6351d",
+      "new": "complete-original22-witness-semantic-qualification-r6.json",
+      "newPositions": [
+        17970
+      ],
+      "old": "complete-original22-witness-semantic-qualification-r3.json",
+      "oldPositions": [
+        17970
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "59ad9aeba9e9a7195b3da62ff2e96dd9c50fd07470a83da5d9769e2545177b54",
+      "beforeSHA256": "915e157a451b28c4f1220c6e84d8fd9e42f4b3161905e095184c3ab7ec6ee840",
+      "new": "root-original-reader72432-independent-observation-r6.json",
+      "newPositions": [
+        18058
+      ],
+      "old": "root-original-reader75863-independent-observation-r1.json",
+      "oldPositions": [
+        18058
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "8720ed16e61ac2a2178b50d433a695238c4f9747da4bc8296e4ac9dda4b9f27b",
+      "beforeSHA256": "59ad9aeba9e9a7195b3da62ff2e96dd9c50fd07470a83da5d9769e2545177b54",
+      "new": "complete-original-custody-stdout-r6.json.gz",
+      "newPositions": [
+        18230
+      ],
+      "old": "complete-original-custody-stdout-r3.json.gz",
+      "oldPositions": [
+        18230
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "dab64a8b9add8d441a11f9f7219eaa897fab98d7b8af0ab1953ba14d9a95f920",
+      "beforeSHA256": "8720ed16e61ac2a2178b50d433a695238c4f9747da4bc8296e4ac9dda4b9f27b",
+      "new": "complete-original-custody-lossless-envelope-r6.json",
+      "newPositions": [
+        18303
+      ],
+      "old": "complete-original-custody-lossless-envelope-r3.json",
+      "oldPositions": [
+        18303
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "b4fa3eae9722c516fd598f2c70ad3969b5ead2ae32d3cc3df117d69f2c7869b7",
+      "beforeSHA256": "dab64a8b9add8d441a11f9f7219eaa897fab98d7b8af0ab1953ba14d9a95f920",
+      "new": "pinkha.atomic-candidate-r6-original-custody-lossless-public-envelope/1",
+      "newPositions": [
+        18370
+      ],
+      "old": "pinkha.atomic-r4-original-custody-lossless-public-envelope/1",
+      "oldPositions": [
+        18370
+      ],
+      "wholeInverseExact": true
+    },
+    {
+      "afterSHA256": "df849d4fb41057b8b309d2d6b5da81b94e18f58698ac965e06214b6a959fcf47",
+      "beforeSHA256": "b4fa3eae9722c516fd598f2c70ad3969b5ead2ae32d3cc3df117d69f2c7869b7",
+      "new": "\"immutableTimeouts\":0,\"releaseSuccesses\":11",
+      "newPositions": [
+        18740
+      ],
+      "old": "\"immutableTimeouts\":10,\"releaseSuccesses\":1",
+      "oldPositions": [
+        18740
+      ],
+      "wholeInverseExact": true
+    }
+  ]
+}

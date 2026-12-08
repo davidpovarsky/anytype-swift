@@ -1,0 +1,1506 @@
+{
+  "05227016-1DE4-4E49-A332-BF4DA8F1E287.txt": {
+    "body": {
+      "drained": true,
+      "expected": {
+        "1": []
+      },
+      "kind": "actual-deinit-reentry",
+      "membershipExact": true,
+      "origins": {
+        "1": "remove"
+      },
+      "witness": {
+        "events": [
+          "operation.start.sameInstance",
+          "operation.return.sameInstance",
+          "operation.start.remove",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.remove"
+        ],
+        "operationThreads": {
+          "remove": 81890506,
+          "sameInstance": 81890505
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [],
+            "threadID": 81890507
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890506
+          }
+        ]
+      }
+    },
+    "bytes": 533,
+    "local": {
+      "bytes": 533,
+      "gitBlobSHA": "e79bda7cdf5907405fc8fa6b8eb18f54c4b762a7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/04-05227016-1DE4-4E49-A332-BF4DA8F1E287.txt",
+      "sha256": "f4959b2e6c81412665a6c232fcd273f336ba9331af37ea3183d48965d5fba38a"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/05227016-1DE4-4E49-A332-BF4DA8F1E287.txt",
+    "sha256": "f4959b2e6c81412665a6c232fcd273f336ba9331af37ea3183d48965d5fba38a"
+  },
+  "0D2E0B46-1E3E-4FE7-AFDA-4537277773B2.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.first",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.first",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.first"
+        ],
+        "operationThreads": {
+          "first": 81890532
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2
+            ],
+            "threadID": 81890533
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890532
+          }
+        ]
+      }
+    },
+    "bytes": 484,
+    "local": {
+      "bytes": 484,
+      "gitBlobSHA": "acc001dbad01dbefd898ce0789d56655e7df8714",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/05-0D2E0B46-1E3E-4FE7-AFDA-4537277773B2.txt",
+      "sha256": "6ebb9631ab38ceae39ef7fb03c0266619a862d061e21174d8c9d6c6418bf83ee"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/0D2E0B46-1E3E-4FE7-AFDA-4537277773B2.txt",
+    "sha256": "6ebb9631ab38ceae39ef7fb03c0266619a862d061e21174d8c9d6c6418bf83ee"
+  },
+  "0EBFD654-54E4-409D-9AF6-A15F53EF97CE.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.sameInstance"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.sameInstance",
+          "operation.return.sameInstance"
+        ],
+        "operationThreads": {
+          "sameInstance": 81890505
+        },
+        "reads": [],
+        "releases": []
+      }
+    },
+    "bytes": 303,
+    "local": {
+      "bytes": 303,
+      "gitBlobSHA": "678c9c9853a3db7d9c6fae59e1e996846c25ac08",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/06-0EBFD654-54E4-409D-9AF6-A15F53EF97CE.txt",
+      "sha256": "d33a30b5c44ac192102ed8f3a7e9daaded1157c9ca2e440da0656739462ed391"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/0EBFD654-54E4-409D-9AF6-A15F53EF97CE.txt",
+    "sha256": "d33a30b5c44ac192102ed8f3a7e9daaded1157c9ca2e440da0656739462ed391"
+  },
+  "38196206-EA17-4A03-929C-2614F791B60D.txt": {
+    "body": {
+      "drained": true,
+      "expected": {
+        "1": [
+          2,
+          3
+        ]
+      },
+      "kind": "actual-deinit-reentry",
+      "membershipExact": true,
+      "origins": {
+        "1": "setter"
+      },
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890512
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2,
+              3
+            ],
+            "threadID": 81890513
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890512
+          }
+        ]
+      }
+    },
+    "bytes": 452,
+    "local": {
+      "bytes": 452,
+      "gitBlobSHA": "9a743cb7f3792ff5bd5da3e3dc36cf651755b447",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/07-38196206-EA17-4A03-929C-2614F791B60D.txt",
+      "sha256": "366dbd595cc07ab1ab64226bf2f376fc920cd1851287f491bfe10caffa1b891f"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/38196206-EA17-4A03-929C-2614F791B60D.txt",
+    "sha256": "366dbd595cc07ab1ab64226bf2f376fc920cd1851287f491bfe10caffa1b891f"
+  },
+  "3E2A71CF-7DE4-4F02-9AE8-3E404A0F8B43.txt": {
+    "body": {
+      "drained": true,
+      "expected": {
+        "1": [
+          2,
+          2
+        ]
+      },
+      "kind": "actual-deinit-reentry",
+      "membershipExact": true,
+      "origins": {
+        "1": "setter"
+      },
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890530
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2,
+              2
+            ],
+            "threadID": 81890531
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890530
+          }
+        ]
+      }
+    },
+    "bytes": 452,
+    "local": {
+      "bytes": 452,
+      "gitBlobSHA": "67d25bcb282ce048b19d60748e78ae0100203bb1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/08-3E2A71CF-7DE4-4F02-9AE8-3E404A0F8B43.txt",
+      "sha256": "4a7a372291d4637422a0aa15c5fab88bc50f87d780a5b0939416871ca60466e5"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/3E2A71CF-7DE4-4F02-9AE8-3E404A0F8B43.txt",
+    "sha256": "4a7a372291d4637422a0aa15c5fab88bc50f87d780a5b0939416871ca60466e5"
+  },
+  "553E5C74-7736-4177-8366-DE67E12B07A2.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890512
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2,
+              3
+            ],
+            "threadID": 81890513
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890512
+          }
+        ]
+      }
+    },
+    "bytes": 490,
+    "local": {
+      "bytes": 490,
+      "gitBlobSHA": "c524508c7950b294e7a65e614c9005f2bd8ab930",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/09-553E5C74-7736-4177-8366-DE67E12B07A2.txt",
+      "sha256": "464aacea444f1edd8925fac641b4793e84647854d4778b539da23300f19d215e"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/553E5C74-7736-4177-8366-DE67E12B07A2.txt",
+    "sha256": "464aacea444f1edd8925fac641b4793e84647854d4778b539da23300f19d215e"
+  },
+  "5B167BC6-AD46-4F4F-BE57-015EDC3BE13C.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890521
+        },
+        "reads": [],
+        "releases": []
+      }
+    },
+    "bytes": 279,
+    "local": {
+      "bytes": 279,
+      "gitBlobSHA": "dfbcdaeedf982f458c3de1547ccb2eda99ec44e9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/10-5B167BC6-AD46-4F4F-BE57-015EDC3BE13C.txt",
+      "sha256": "92c3cddfe15e558a2b82d5afff95dfc291121c975015cfe15394b451b562ccb9"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/5B167BC6-AD46-4F4F-BE57-015EDC3BE13C.txt",
+    "sha256": "92c3cddfe15e558a2b82d5afff95dfc291121c975015cfe15394b451b562ccb9"
+  },
+  "63557D6D-26CE-4879-BE8B-6B3ACF280A72.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.remove",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.sameInstance",
+          "operation.return.sameInstance",
+          "operation.start.remove",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.remove"
+        ],
+        "operationThreads": {
+          "remove": 81890506,
+          "sameInstance": 81890505
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [],
+            "threadID": 81890507
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890506
+          }
+        ]
+      }
+    },
+    "bytes": 574,
+    "local": {
+      "bytes": 574,
+      "gitBlobSHA": "7662d4baeb116be831fe9b7fff8f91fc0a5a2c1d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/11-63557D6D-26CE-4879-BE8B-6B3ACF280A72.txt",
+      "sha256": "9c72af52957c2c0542194bad119978a6a23c2c01a4888e2eb2f4611fc7d23b17"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/63557D6D-26CE-4879-BE8B-6B3ACF280A72.txt",
+    "sha256": "9c72af52957c2c0542194bad119978a6a23c2c01a4888e2eb2f4611fc7d23b17"
+  },
+  "6CAFA21A-89C2-4576-B7D3-9B058588209E.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890526
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2
+            ],
+            "threadID": 81890527
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890526
+          }
+        ]
+      }
+    },
+    "bytes": 488,
+    "local": {
+      "bytes": 488,
+      "gitBlobSHA": "68fdcbfa3a252b5ca6b05968c14f1518e6bb9d75",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/12-6CAFA21A-89C2-4576-B7D3-9B058588209E.txt",
+      "sha256": "9a01a3baf328dba22cfb73ddeb2081fe518b4f62262a8d2811df5569d2309696"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/6CAFA21A-89C2-4576-B7D3-9B058588209E.txt",
+    "sha256": "9a01a3baf328dba22cfb73ddeb2081fe518b4f62262a8d2811df5569d2309696"
+  },
+  "780242D8-4050-477C-A337-A4119F235853.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.externalRelease",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "operation.return.setter",
+          "operation.start.externalRelease",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.externalRelease"
+        ],
+        "operationThreads": {
+          "externalRelease": 81890522,
+          "setter": 81890521
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2
+            ],
+            "threadID": 81890523
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890522
+          }
+        ]
+      }
+    },
+    "bytes": 593,
+    "local": {
+      "bytes": 593,
+      "gitBlobSHA": "a57036b37843956b1709e6369fb720add0d803f4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/13-780242D8-4050-477C-A337-A4119F235853.txt",
+      "sha256": "a542f7d965d27e9c4f4a12db00a254e92d36214f9ce818648fd18a15601258ea"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/780242D8-4050-477C-A337-A4119F235853.txt",
+    "sha256": "a542f7d965d27e9c4f4a12db00a254e92d36214f9ce818648fd18a15601258ea"
+  },
+  "7848B451-AE3E-4E2C-BB3F-64605AD6C6D3.txt": {
+    "body": {
+      "drained": true,
+      "expected": {
+        "1": []
+      },
+      "kind": "actual-deinit-reentry",
+      "membershipExact": true,
+      "origins": {
+        "1": "setter"
+      },
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890524
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [],
+            "threadID": 81890525
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890524
+          }
+        ]
+      }
+    },
+    "bytes": 446,
+    "local": {
+      "bytes": 446,
+      "gitBlobSHA": "583305de522ff8b8f576b01958b9d9c1298165a0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/14-7848B451-AE3E-4E2C-BB3F-64605AD6C6D3.txt",
+      "sha256": "0f12a472d8d5d8e30da86d56a6da25f3a5314e568a1d6940b101b2430c0e9893"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/7848B451-AE3E-4E2C-BB3F-64605AD6C6D3.txt",
+    "sha256": "0f12a472d8d5d8e30da86d56a6da25f3a5314e568a1d6940b101b2430c0e9893"
+  },
+  "7A15F29C-99D7-4C4F-B4BC-1FCB74BA4E1B.txt": {
+    "body": {
+      "drained": true,
+      "expected": {
+        "1": [
+          2
+        ]
+      },
+      "kind": "actual-deinit-reentry",
+      "membershipExact": true,
+      "origins": {
+        "1": "externalRelease"
+      },
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "operation.return.setter",
+          "operation.start.externalRelease",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.externalRelease"
+        ],
+        "operationThreads": {
+          "externalRelease": 81890522,
+          "setter": 81890521
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2
+            ],
+            "threadID": 81890523
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890522
+          }
+        ]
+      }
+    },
+    "bytes": 553,
+    "local": {
+      "bytes": 553,
+      "gitBlobSHA": "f7fcd5b8f082ab2365e2e3fb238ad2d18f103eda",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/15-7A15F29C-99D7-4C4F-B4BC-1FCB74BA4E1B.txt",
+      "sha256": "5a5fc06e9f19599205c388c56cfecac16eb81bd4cf5429a6330852ba2fa31334"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/7A15F29C-99D7-4C4F-B4BC-1FCB74BA4E1B.txt",
+    "sha256": "5a5fc06e9f19599205c388c56cfecac16eb81bd4cf5429a6330852ba2fa31334"
+  },
+  "8A6F4239-4B7F-479C-BD92-205310B917ED.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890530
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2,
+              2
+            ],
+            "threadID": 81890531
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890530
+          }
+        ]
+      }
+    },
+    "bytes": 490,
+    "local": {
+      "bytes": 490,
+      "gitBlobSHA": "0ee1ed2b720ee2e596073057a1ff9928a81bcddd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/16-8A6F4239-4B7F-479C-BD92-205310B917ED.txt",
+      "sha256": "fa131db8e1569196c032a77ae9a417ff3dadd0cbe666487161f6ccee827cab01"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/8A6F4239-4B7F-479C-BD92-205310B917ED.txt",
+    "sha256": "fa131db8e1569196c032a77ae9a417ff3dadd0cbe666487161f6ccee827cab01"
+  },
+  "BD8A3A07-4FB2-40B6-8016-F232D6018358.txt": {
+    "body": {
+      "drained": true,
+      "expected": {
+        "1": [
+          2
+        ]
+      },
+      "kind": "actual-deinit-reentry",
+      "membershipExact": true,
+      "origins": {
+        "1": "setter"
+      },
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890526
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2
+            ],
+            "threadID": 81890527
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890526
+          }
+        ]
+      }
+    },
+    "bytes": 448,
+    "local": {
+      "bytes": 448,
+      "gitBlobSHA": "3334f27dfce9d83e404403e875b3a6b56ef105ee",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/17-BD8A3A07-4FB2-40B6-8016-F232D6018358.txt",
+      "sha256": "a1dcbc8975fcd001cfdee2a499e1e320e7863da1ab823dac693e4724ca904515"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/BD8A3A07-4FB2-40B6-8016-F232D6018358.txt",
+    "sha256": "a1dcbc8975fcd001cfdee2a499e1e320e7863da1ab823dac693e4724ca904515"
+  },
+  "CE12779A-6808-4B27-A125-8B510881D986.txt": {
+    "body": {
+      "drained": true,
+      "expected": {
+        "1": [
+          2
+        ],
+        "2": [
+          3
+        ]
+      },
+      "kind": "actual-deinit-reentry",
+      "membershipExact": true,
+      "origins": {
+        "1": "first",
+        "2": "second"
+      },
+      "witness": {
+        "events": [
+          "operation.start.first",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.first",
+          "operation.start.second",
+          "deinit.enter.2",
+          "read.enter.2",
+          "read.return.2",
+          "deinit.exit.2",
+          "operation.return.second"
+        ],
+        "operationThreads": {
+          "first": 81890532,
+          "second": 81890534
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2
+            ],
+            "threadID": 81890533
+          },
+          {
+            "id": 2,
+            "ids": [
+              3
+            ],
+            "threadID": 81890535
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890532
+          },
+          {
+            "id": 2,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890534
+          }
+        ]
+      }
+    },
+    "bytes": 730,
+    "local": {
+      "bytes": 730,
+      "gitBlobSHA": "3281144d23ef0829f302db7324a6328eb634c82d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/18-CE12779A-6808-4B27-A125-8B510881D986.txt",
+      "sha256": "20e4620a53e12b7f6f85ba79f78ff9bb0ee37f3724154377e21970dffbba255e"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/CE12779A-6808-4B27-A125-8B510881D986.txt",
+    "sha256": "20e4620a53e12b7f6f85ba79f78ff9bb0ee37f3724154377e21970dffbba255e"
+  },
+  "CFC64908-E460-467C-8222-1C0DD8D118FE.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.second",
+          "ASR.reader.2"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.first",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.first",
+          "operation.start.second",
+          "deinit.enter.2",
+          "read.enter.2",
+          "read.return.2",
+          "deinit.exit.2",
+          "operation.return.second"
+        ],
+        "operationThreads": {
+          "first": 81890532,
+          "second": 81890534
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              2
+            ],
+            "threadID": 81890533
+          },
+          {
+            "id": 2,
+            "ids": [
+              3
+            ],
+            "threadID": 81890535
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890532
+          },
+          {
+            "id": 2,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890534
+          }
+        ]
+      }
+    },
+    "bytes": 750,
+    "local": {
+      "bytes": 750,
+      "gitBlobSHA": "34cab11581a8dfc87eaaf7268ad8b802bbe6778f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/19-CFC64908-E460-467C-8222-1C0DD8D118FE.txt",
+      "sha256": "362b901b1c8ebc2a35393a6f24395384517456a12302247d094fe6b31f6a24c3"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/CFC64908-E460-467C-8222-1C0DD8D118FE.txt",
+    "sha256": "362b901b1c8ebc2a35393a6f24395384517456a12302247d094fe6b31f6a24c3"
+  },
+  "D6D2B5BD-50FA-43FA-BC32-8ABEF902568C.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890524
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [],
+            "threadID": 81890525
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890524
+          }
+        ]
+      }
+    },
+    "bytes": 487,
+    "local": {
+      "bytes": 487,
+      "gitBlobSHA": "e90e49ab45f2ab9c32f61e5aa4a9a303b635a83f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/20-D6D2B5BD-50FA-43FA-BC32-8ABEF902568C.txt",
+      "sha256": "1e7480f5692dea644153632eea04685389474f0a28f8a5756ff3f7142fbd38bf"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/D6D2B5BD-50FA-43FA-BC32-8ABEF902568C.txt",
+    "sha256": "1e7480f5692dea644153632eea04685389474f0a28f8a5756ff3f7142fbd38bf"
+  },
+  "E03206D4-16B7-41DB-9C3C-971A74E92E07.txt": {
+    "body": {
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.operation.setter",
+          "ASR.reader.1",
+          "ASR.reader.2",
+          "ASR.reader.3"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "owned-thread-drain",
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "deinit.enter.2",
+          "read.enter.2",
+          "read.return.2",
+          "deinit.exit.2",
+          "deinit.enter.3",
+          "read.enter.3",
+          "read.return.3",
+          "deinit.exit.3",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890517
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              5,
+              4
+            ],
+            "threadID": 81890518
+          },
+          {
+            "id": 2,
+            "ids": [
+              5,
+              4
+            ],
+            "threadID": 81890519
+          },
+          {
+            "id": 3,
+            "ids": [
+              5,
+              4
+            ],
+            "threadID": 81890520
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890517
+          },
+          {
+            "id": 2,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890517
+          },
+          {
+            "id": 3,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890517
+          }
+        ]
+      }
+    },
+    "bytes": 916,
+    "local": {
+      "bytes": 916,
+      "gitBlobSHA": "538c33358c2e076215a24a539a9c3ee691f1f98b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/21-E03206D4-16B7-41DB-9C3C-971A74E92E07.txt",
+      "sha256": "de2eb392ba90fb5a0032b09b26eeb8fc0d02a33e2123d16e78040687f8cb1a91"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/E03206D4-16B7-41DB-9C3C-971A74E92E07.txt",
+    "sha256": "de2eb392ba90fb5a0032b09b26eeb8fc0d02a33e2123d16e78040687f8cb1a91"
+  },
+  "E6429D26-3506-4024-ACB5-91F372470D2C.txt": {
+    "body": {
+      "accessStarted": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.access",
+          "ASR.contendingSetter"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "original-access-order",
+      "log": {
+        "errors": [],
+        "events": [
+          "access.inside",
+          "setter.aboutToCall",
+          "access.return",
+          "setter.return"
+        ],
+        "results": [
+          7
+        ]
+      },
+      "setterReturnedDuringHeldAccess": false,
+      "setterStarted": true
+    },
+    "bytes": 352,
+    "local": {
+      "bytes": 352,
+      "gitBlobSHA": "9d7973af2bf1db4cd8b125c02acec37780e238a2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/22-E6429D26-3506-4024-ACB5-91F372470D2C.txt",
+      "sha256": "091b0b931976edd1671ac671b9f3b49f437a8e60f563aa80621c5e6856b34bbf"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/E6429D26-3506-4024-ACB5-91F372470D2C.txt",
+    "sha256": "091b0b931976edd1671ac671b9f3b49f437a8e60f563aa80621c5e6856b34bbf"
+  },
+  "F4744563-2360-4973-8DC6-5AFA27D03AA6.txt": {
+    "body": {
+      "drained": true,
+      "expected": {
+        "1": [
+          5,
+          4
+        ],
+        "2": [
+          5,
+          4
+        ],
+        "3": [
+          5,
+          4
+        ]
+      },
+      "kind": "actual-deinit-reentry",
+      "membershipExact": true,
+      "origins": {
+        "1": "setter",
+        "2": "setter",
+        "3": "setter"
+      },
+      "witness": {
+        "events": [
+          "operation.start.setter",
+          "deinit.enter.1",
+          "read.enter.1",
+          "read.return.1",
+          "deinit.exit.1",
+          "deinit.enter.2",
+          "read.enter.2",
+          "read.return.2",
+          "deinit.exit.2",
+          "deinit.enter.3",
+          "read.enter.3",
+          "read.return.3",
+          "deinit.exit.3",
+          "operation.return.setter"
+        ],
+        "operationThreads": {
+          "setter": 81890517
+        },
+        "reads": [
+          {
+            "id": 1,
+            "ids": [
+              5,
+              4
+            ],
+            "threadID": 81890518
+          },
+          {
+            "id": 2,
+            "ids": [
+              5,
+              4
+            ],
+            "threadID": 81890519
+          },
+          {
+            "id": 3,
+            "ids": [
+              5,
+              4
+            ],
+            "threadID": 81890520
+          }
+        ],
+        "releases": [
+          {
+            "id": 1,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890517
+          },
+          {
+            "id": 2,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890517
+          },
+          {
+            "id": 3,
+            "readerEnteredInTime": true,
+            "readerReturnedBeforeDeinitEnd": true,
+            "threadID": 81890517
+          }
+        ]
+      }
+    },
+    "bytes": 894,
+    "local": {
+      "bytes": 894,
+      "gitBlobSHA": "6a9066832d9c3ab4a3caf1cc76e74164b9ae5045",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/23-F4744563-2360-4973-8DC6-5AFA27D03AA6.txt",
+      "sha256": "c7c878ee861ad3ea1d4ae91e5051ccf33f9a3862cd40b50470370bf3957d2ce1"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/F4744563-2360-4973-8DC6-5AFA27D03AA6.txt",
+    "sha256": "c7c878ee861ad3ea1d4ae91e5051ccf33f9a3862cd40b50470370bf3957d2ce1"
+  },
+  "FA314D63-53AD-458C-B437-DB312BFCA932.txt": {
+    "body": {
+      "allEntered": true,
+      "drain": {
+        "allThreadsFinished": true,
+        "groupCompleted": true,
+        "names": [
+          "ASR.concurrent.0",
+          "ASR.concurrent.1",
+          "ASR.concurrent.2",
+          "ASR.concurrent.3"
+        ],
+        "unfinishedNames": []
+      },
+      "kind": "concurrent-original-API",
+      "log": {
+        "errors": [],
+        "finishedWorkers": [
+          0,
+          2,
+          3,
+          1
+        ],
+        "reads": 96,
+        "released": [
+          13,
+          25,
+          1,
+          37,
+          2,
+          3,
+          4,
+          5,
+          26,
+          14,
+          27,
+          6,
+          28,
+          29,
+          7,
+          38,
+          8,
+          9,
+          10,
+          15,
+          11,
+          30,
+          16,
+          12,
+          31,
+          39,
+          32,
+          33,
+          17,
+          40,
+          41,
+          34,
+          42,
+          43,
+          18,
+          44,
+          35,
+          19,
+          36,
+          20,
+          21,
+          22,
+          45,
+          46,
+          47,
+          23,
+          24,
+          48
+        ],
+        "workerThreads": {
+          "0": 81890508,
+          "1": 81890509,
+          "2": 81890510,
+          "3": 81890511
+        }
+      }
+    },
+    "bytes": 494,
+    "local": {
+      "bytes": 494,
+      "gitBlobSHA": "92317593a0b2d4ce8f2f4cfeae1dbb69657cad0b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/24-FA314D63-53AD-458C-B437-DB312BFCA932.txt",
+      "sha256": "0ffc5af5ab7aab27d4036ee0532ea4b42c42392fda746e5fd5366d18d1261d0d"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/FA314D63-53AD-458C-B437-DB312BFCA932.txt",
+    "sha256": "0ffc5af5ab7aab27d4036ee0532ea4b42c42392fda746e5fd5366d18d1261d0d"
+  },
+  "manifest.json": {
+    "body": [
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "05227016-1DE4-4E49-A332-BF4DA8F1E287.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_DDFDCC50-66E2-49AF-BE63-61AC64EDDBC6.txt",
+            "timestamp": 1796718970.639
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "63557D6D-26CE-4879-BE8B-6B3ACF280A72.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_0D8916C0-CD70-4D67-A1C4-AC0EF65ADC45.txt",
+            "timestamp": 1796718970.639
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "0EBFD654-54E4-409D-9AF6-A15F53EF97CE.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_C9CC5FEF-C7A2-4303-B7C9-1E3BAEA57800.txt",
+            "timestamp": 1796718970.638
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "FA314D63-53AD-458C-B437-DB312BFCA932.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_F1D16166-DA24-4FE4-9D77-67DE77ED0418.txt",
+            "timestamp": 1796718970.641
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "38196206-EA17-4A03-929C-2614F791B60D.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_7B0092CC-E5D0-4D0E-AA86-EB2F364EFC48.txt",
+            "timestamp": 1796718970.643
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "553E5C74-7736-4177-8366-DE67E12B07A2.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_531CAE7A-52F1-465B-8A59-5E2ACC525445.txt",
+            "timestamp": 1796718970.643
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "F4744563-2360-4973-8DC6-5AFA27D03AA6.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_DCB47201-97B3-4525-8A43-3C9C76E44437.txt",
+            "timestamp": 1796718970.645
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "E03206D4-16B7-41DB-9C3C-971A74E92E07.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_F42F6155-DA2B-4938-9CFE-881343C17BD5.txt",
+            "timestamp": 1796718970.644
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "7A15F29C-99D7-4C4F-B4BC-1FCB74BA4E1B.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_495D2E29-BF38-4766-B5F9-22B7E4A1E4A3.txt",
+            "timestamp": 1796718970.647
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "780242D8-4050-477C-A337-A4119F235853.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_EBAE0169-5A38-4232-A5B6-A8E9A6D08315.txt",
+            "timestamp": 1796718970.647
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "5B167BC6-AD46-4F4F-BE57-015EDC3BE13C.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_0F1447E1-4E52-4A2B-8F43-EE4BC81A2E4A.txt",
+            "timestamp": 1796718970.646
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "7848B451-AE3E-4E2C-BB3F-64605AD6C6D3.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_FCCE4DB6-F91C-46FB-BABD-274F0B84E1B1.txt",
+            "timestamp": 1796718970.649
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "D6D2B5BD-50FA-43FA-BC32-8ABEF902568C.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_54E6D9B3-ED94-4D0A-A468-B61B7E5753B3.txt",
+            "timestamp": 1796718970.648
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "BD8A3A07-4FB2-40B6-8016-F232D6018358.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_D29ED78D-5A08-4FB4-BEE4-27383F263B93.txt",
+            "timestamp": 1796718970.652
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "6CAFA21A-89C2-4576-B7D3-9B058588209E.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_6B1E8CB5-6B8A-427A-A294-49885B5604CF.txt",
+            "timestamp": 1796718970.652
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "E6429D26-3506-4024-ACB5-91F372470D2C.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_ED0BC642-668A-4FE0-826B-9B427F68CB22.txt",
+            "timestamp": 1796718970.763
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "3E2A71CF-7DE4-4F02-9AE8-3E404A0F8B43.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_77D2D984-D87A-4E99-A162-800AF3A1091B.txt",
+            "timestamp": 1796718970.765
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "8A6F4239-4B7F-479C-BD92-205310B917ED.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_816E2307-E416-49EC-A32D-C2F3D66C9E53.txt",
+            "timestamp": 1796718970.765
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock"
+      },
+      {
+        "attachments": [
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "CE12779A-6808-4B27-A125-8B510881D986.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_AE5C6A99-8D76-416F-9E29-A2F69CA871BB.txt",
+            "timestamp": 1796718970.768
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "CFC64908-E460-467C-8222-1C0DD8D118FE.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_5792FF9A-0228-4A6B-9463-5FF34079C9AD.txt",
+            "timestamp": 1796718970.767
+          },
+          {
+            "configurationName": "Test Scheme Action",
+            "deviceId": "00006020-001C403E2233C01E",
+            "deviceName": "My Mac",
+            "exportedFileName": "0D2E0B46-1E3E-4FE7-AFDA-4537277773B2.txt",
+            "isAssociatedWithFailure": false,
+            "suggestedHumanReadableName": "public.plain-text_0_A0AA857E-6140-4CE7-999B-078B76F68A4A.txt",
+            "timestamp": 1796718970.767
+          }
+        ],
+        "testIdentifier": "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()",
+        "testIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock"
+      }
+    ],
+    "bytes": 11808,
+    "local": {
+      "bytes": 11808,
+      "gitBlobSHA": "24cf4cc664b20ef742cc8a8a30e373afe059f3c4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/actual-complete-readback-r6/decoded-original-bodies/25-manifest.json",
+      "sha256": "1bae897a5ed356a51cab58da8e45fb6026724c7eda86ad2a1ff73208a3768e4e"
+    },
+    "path": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity/evidence/candidate-r6-controller-identity-20261208-f4487ab8/native-attachments/manifest.json",
+    "sha256": "1bae897a5ed356a51cab58da8e45fb6026724c7eda86ad2a1ff73208a3768e4e"
+  }
+}

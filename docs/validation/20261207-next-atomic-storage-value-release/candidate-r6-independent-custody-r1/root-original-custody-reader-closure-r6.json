@@ -1,0 +1,76 @@
+{
+  "schema": "pinkha.root-original-atomic-r6-custody-reader-closure/1",
+  "atUTC": "2026-12-08T09:47:16.152633+00:00",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "actualJob": "job_a1fda887fc5f",
+  "actualReceipt": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-independent-custody-r1/execution/receipt.json",
+    "bytes": 100230,
+    "sha256": "e4ca208e1debb6d8950e19c10b0d50d22d84bf1acbbafe73d995d2d725e31bcc"
+  },
+  "originalMacReader": {
+    "atUTC": "2026-12-08T09:47:16.091419+00:00",
+    "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+    "uid": 501,
+    "originalReaderObservation": [
+      {
+        "kind": "pid",
+        "id": 72432,
+        "state": "ESRCH",
+        "notFutureSignalAuthority": true
+      },
+      {
+        "kind": "processGroup",
+        "id": 72432,
+        "state": "ESRCH",
+        "notFutureSignalAuthority": true
+      }
+    ],
+    "allOriginalReaderIdentitiesAbsent": true,
+    "freeDiskBytes": 10681298944,
+    "MacWrites": 0,
+    "signalsSent": 0,
+    "physicalDeletionOrOwnershipRelease": false
+  },
+  "originalGCPClosure": [
+    {
+      "label": "original-one-use",
+      "pid": 2794207,
+      "pgid": 2794206,
+      "signalSent": false,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "label": "original-ssh",
+      "pid": 2794208,
+      "pgid": 2794208,
+      "signalSent": false,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    }
+  ],
+  "readTransport": {
+    "code": 0,
+    "stdout": "{\"atUTC\": \"2026-12-08T09:47:16.091419+00:00\", \"host\": \"109bcd84-6a7a-475f-9c53-0cf427912d04\", \"uid\": 501, \"originalReaderObservation\": [{\"kind\": \"pid\", \"id\": 72432, \"state\": \"ESRCH\", \"notFutureSignalAuthority\": true}, {\"kind\": \"processGroup\", \"id\": 72432, \"state\": \"ESRCH\", \"notFutureSignalAuthority\": true}], \"allOriginalReaderIdentitiesAbsent\": true, \"freeDiskBytes\": 10681298944, \"MacWrites\": 0, \"signalsSent\": 0, \"physicalDeletionOrOwnershipRelease\": false}\n",
+    "stderr": "",
+    "timedOut": false
+  },
+  "commands": [
+    {
+      "pid": 2798602,
+      "exit": 0,
+      "pidAbsent": true,
+      "groupAbsent": true,
+      "timedOut": false
+    }
+  ],
+  "sourceResourcesRemainMiB": [
+    160,
+    256
+  ],
+  "newNativeAuthority": false,
+  "physicalBytesFreed": 0,
+  "ownerReleased": false,
+  "fullWitnessSemanticsQualifiedByThisClosure": false
+}
