@@ -1,0 +1,26 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/actual-failure-mac1-r2.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/actual-failure-mac1-r2.py
+@@ -2,9 +2,9 @@
+ from pathlib import Path
+ signal.alarm(30)
+ assert socket.gethostname()=="109bcd84-6a7a-475f-9c53-0cf427912d04" and os.getuid()==os.geteuid()==501
+-WORK=Path("/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8")
+-CONTROL=Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp")
+-PHASE=CONTROL/"evidence/baseline-r4-pcm-tmp-20261208-f4487ab8"
++WORK=Path("/Users/m1/builds/pinkha-next-atomic-storage-candidate-r6-controller-identity-255b921a-f4487ab8")
++CONTROL=Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r6-controller-identity-255b921a-f4487ab8/native-candidate-r6-controller-identity")
++PHASE=CONTROL/"evidence/candidate-r6-controller-identity-20261208-f4487ab8"
+ START=time.monotonic();total=0;files=[]
+ def stable(s):
+  return (s.st_dev,s.st_ino,s.st_mode,s.st_uid,s.st_gid,s.st_size,s.st_mtime_ns,s.st_ctime_ns,getattr(s,"st_birthtime",None),getattr(s,"st_flags",None))
+@@ -21,8 +21,8 @@
+  s=p.lstat();phase_nodes.append({"path":str(p),"mode":s.st_mode,"bytes":s.st_size,"mtime_ns":s.st_mtime_ns})
+  if stat.S_ISREG(s.st_mode) and not p.is_symlink() and (p.suffix in (".json",".stdout",".stderr") or p.name.endswith(".log")):take(p)
+ assert len(phase_nodes)<=256
+-for p in (CONTROL/"baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json",CONTROL/"baseline-r4-pcm-tmp-20261208-f4487ab8-inner.stdout",CONTROL/"baseline-r4-pcm-tmp-20261208-f4487ab8-inner.stderr",WORK/".atomic-storage-owner.json",Path("/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8.json"),Path("/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json")):
++for p in (CONTROL/"candidate-r6-controller-identity-20261208-f4487ab8-supervisor.json",CONTROL/"candidate-r6-controller-identity-20261208-f4487ab8-inner.stdout",CONTROL/"candidate-r6-controller-identity-20261208-f4487ab8-inner.stderr",WORK/".atomic-storage-owner.json",Path("/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-candidate-r6-controller-identity-20261208-f4487ab8.json"),Path("/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-candidate-r6-controller-identity-20261208-f4487ab8-supervisor.json")):
+  if os.path.lexists(p):take(p)
+-r={"schema":"pinkha.atomic-storage-actual-baseline-raw-read/1","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"readerPID":os.getpid(),"readerPGID":os.getpgrp(),"signalsSent":False,"childrenSpawned":0,"nativeInvocations":0,"files":files,"phaseNodes":phase_nodes,"totalRawBytes":total,"elapsed":time.monotonic()-START,"peakSelfRSSBytes":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"allOwnedCommandGroupsClosed":True,"closureBoundary":"This read spawned no subprocess; original native closure remains the separately retained launcher/read result."}
++r={"schema":"pinkha.atomic-storage-actual-candidate-raw-read/1","at":datetime.datetime.now(datetime.timezone.utc).isoformat(),"readerPID":os.getpid(),"readerPGID":os.getpgrp(),"signalsSent":False,"childrenSpawned":0,"nativeInvocations":0,"files":files,"phaseNodes":phase_nodes,"totalRawBytes":total,"elapsed":time.monotonic()-START,"peakSelfRSSBytes":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,"allOwnedCommandGroupsClosed":True,"closureBoundary":"This read spawned no subprocess; original native closure remains the separately retained launcher/read result."}
+ assert r["peakSelfRSSBytes"]<=192*1024**2
+ print(json.dumps(r,sort_keys=True),flush=True)

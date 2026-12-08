@@ -1,0 +1,18 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/launch-actual-failure-read-r1.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/launch-actual-failure-read-r1.py
+@@ -1,5 +1,5 @@
+ import pathlib,json,hashlib,subprocess,os,time,datetime,signal,sys,resource
+-P=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1')
++P=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1')
+ SIGS={signal.SIGHUP,signal.SIGINT,signal.SIGTERM,signal.SIGALRM}
+ OWN=[];RETIRED=set();ROWS=[]
+ START=time.monotonic()
+@@ -66,7 +66,7 @@
+    except BaseException as e:row["decodeError"]={"type":type(e).__name__,"message":str(e)}
+   if ep.exists():
+    raw=ep.read_bytes();row["stderr"]={"path":str(ep),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+- receipt={"schema":"pinkha-atomic-storage-actual-baseline-readonly-transport/1","startedMonotonic":START,"endedUTC":now(),"elapsed":time.monotonic()-START,"error":error,"rows":ROWS,"allOwnedGroupsClosed":all(x.get("verified") for x in ROWS),"summaries":summaries,"peakSelfRSSBytes":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,"nativeInvocationCount":0,"sourceWritesPerformed":False,"ownerReleaseInferred":False}
++ receipt={"schema":"pinkha-atomic-storage-actual-candidate-readonly-transport/1","startedMonotonic":START,"endedUTC":now(),"elapsed":time.monotonic()-START,"error":error,"rows":ROWS,"allOwnedGroupsClosed":all(x.get("verified") for x in ROWS),"summaries":summaries,"peakSelfRSSBytes":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,"nativeInvocationCount":0,"sourceWritesPerformed":False,"ownerReleaseInferred":False}
+  raw=(json.dumps(receipt,ensure_ascii=False,sort_keys=True,indent=2)+"\n").encode();dest=P/"actual-failure-audit-transport-r2.json"
+  with dest.open("xb") as f:f.write(raw)
+  print(json.dumps({"receipt":str(dest),"sha256":hashlib.sha256(raw).hexdigest(),"error":error,"allOwnedGroupsClosed":receipt["allOwnedGroupsClosed"],"summaries":summaries},ensure_ascii=False))
