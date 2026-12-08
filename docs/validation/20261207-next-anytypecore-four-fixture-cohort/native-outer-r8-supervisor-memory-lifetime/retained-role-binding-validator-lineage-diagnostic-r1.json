@@ -1,0 +1,19 @@
+{
+  "actualToolResult": {
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c6d3a1ebb5444f3cbddc0e7aefa43397/verify-original-role-binding-and-publication-inventory-r1.py"
+    ],
+    "cwd": null,
+    "duration": 0.22,
+    "hub_request_id": "hreq_268dcf1f7dc744f3",
+    "interpreter": "python3",
+    "ok": false,
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c6d3a1ebb5444f3cbddc0e7aefa43397/verify-original-role-binding-and-publication-inventory-r1.py\", line 12, in <module>\n    assert set(old)==set(new) and len(new)==9 and old==new\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "returncode": 1,
+    "sudo": true
+  },
+  "cause": "The validation-only lookup selected the older 676e binder with a different set of nine helpers. This role author instead reuses all nine complete helpers of the actual current N7 author7ccf3a1b exactly, as verified from full function lines. No producer or runtime source changed."
+}
