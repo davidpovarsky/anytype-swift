@@ -1,0 +1,748 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/run_original_revision_bookmarks.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/run_original_revision_bookmarks.py
+@@ -15,7 +15,7 @@
+ RUN = "chat-3c33b21eeb3f4aae90058dc1f3074308"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ OWN_DISK, OWN_MEMORY = 2560*MIB, 2048*MIB
+@@ -65,18 +65,32 @@
+             h.update(data)
+     return h.hexdigest()
+ 
+-def put(path, value):
++def put(path, value, *, compact=False):
+     path = P(path)
+     temporary = path.with_name(path.name + ".next-" + str(os.getpid()))
+     with temporary.open("x") as f:
+-        json.dump(value, f, indent=2, sort_keys=True)
++        if compact and isinstance(value, dict) and all(isinstance(key, str) for key in value):
++            # JSON whitespace only: nested entries occupy separate ASCII lines
++            # so the original supervisor releases each input before the next.
++            f.write("{  \n")
++            keys = sorted(value)
++            for index, key in enumerate(keys):
++                json.dump(key, f)
++                f.write(":")
++                json.dump(value[key], f, separators=(",", ":"), sort_keys=True, indent=0)
++                f.write(",\n" if index + 1 < len(keys) else "\n")
++            f.write("}")
++        elif compact:
++            json.dump(value, f, separators=(",", ":"), sort_keys=True)
++        else:
++            json.dump(value, f, indent=2, sort_keys=True)
+         f.write("\n")
+         f.flush()
+         os.fsync(f.fileno())
+     os.replace(temporary, path)
+ 
+ def save():
+-    put(phase / "receipt.json", r)
++    put(phase / "receipt.json", r, compact=True)
+ 
+ def lease_save():
+     if lease is not None:
+@@ -718,7 +732,7 @@
+     global spec,allocation,inputs,accounting,initial_allocated,package,phase,leasepath
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r1")
++    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5")
+     for p in [P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",LEDGER,LEDGER/"leases",LEDGER/"locks"]:
+         st=p.lstat()
+         assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p
+@@ -738,7 +752,7 @@
+     assert spec["work"]==str(WORK) and spec["host"]==EXPECTED_HOST
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert re.fullmatch("bookmark-candidate-r1-20261208",spec["attempt"])
++    assert re.fullmatch("bookmark-candidate-r5-20261208",spec["attempt"])
+     assert allocation["schema"]=="pinkha.revision-bookmark-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     for key,expected in {"source":spec["source"],"cohort":'candidate',"methods":15,"attempt":spec["attempt"],
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/remote_supervisor.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/remote_supervisor.py
+@@ -17,10 +17,10 @@
+ import traceback
+ 
+ MIB = 1024**2
+-WORK = Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a")
++WORK = Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a")
+ CONTROL_ROOT = Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a")
+ SOURCE = "fb46c3e00019fd2f12e93a264f46d4a9c0b4bcb4"
+-CONTROLLER_SHA = "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92"
++CONTROLLER_SHA = "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c"
+ SOURCE_SPEC_SHA = None
+ AGENT = "agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION = "conv-255b921ab603498188a57fe1ea49dfdb"
+@@ -50,12 +50,12 @@
+ bootstrap_mask = json.loads(os.environ.pop("REVISION_BOOKMARK_PARENT_SIGNAL_MASK"))
+ assert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)
+ assert args.source==SOURCE
+-assert re.fullmatch("bookmark-candidate-r1-20261208",args.attempt)
++assert re.fullmatch("bookmark-candidate-r5-20261208",args.attempt)
+ for digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):
+     assert re.fullmatch("[a-f0-9]{64}",digest)
+ assert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501
+ assert os.getpgrp()==os.getpid(), "Supervisor requires a dedicated actual session"
+-CONTROL = CONTROL_ROOT/"candidate-r1"
++CONTROL = CONTROL_ROOT/"candidate-r5"
+ CONTROLLER = CONTROL/"run_original_revision_bookmarks.py"
+ SOURCE_SPEC = CONTROL/"native-spec.json"
+ PHASE = CONTROL/"evidence"/args.attempt
+@@ -179,14 +179,163 @@
+     save()
+ 
+ def reconcile():
+-    raw=regular(PHASE/"receipt.json",16*MIB)
+-    receipt_input={"path":str(PHASE/"receipt.json"),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+-    # json.loads(bytes) decodes the same text while its caller still owns raw.
+-    # Retire that full binary copy before allocating the complete JSON object.
+-    text=raw.decode(json.detect_encoding(raw),"surrogatepass")
+-    del raw
+-    v=json.loads(text)
+-    del text
++    import mmap
++    receipt_path=PHASE/"receipt.json"
++    before=receipt_path.lstat()
++    assert stat.S_ISREG(before.st_mode) and not receipt_path.is_symlink()
++    assert before.st_uid==501 and receipt_path.resolve()==receipt_path and before.st_size<=16*MIB
++    identity=(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)
++    # Preserve every decoded value while sharing only equal immutable strings.
++    # The local cache is bounded and retired before receipt validation continues.
++    shared_strings={}
++    shared_string_bytes=0
++    def share_string(value):
++        nonlocal shared_string_bytes
++        shared=shared_strings.get(value)
++        if shared is not None:
++            return shared
++        if len(shared_strings)<8192:
++            size=sys.getsizeof(value)
++            if shared_string_bytes+size<=512*1024:
++                shared_strings[value]=value
++                shared_string_bytes+=size
++        return value
++    def share_strings(record):
++        pending=[record]
++        while pending:
++            container=pending.pop()
++            for key,value in (container.items() if isinstance(container,dict) else enumerate(container)):
++                if isinstance(value,str):
++                    container[key]=share_string(value)
++                elif isinstance(value,list):
++                    pending.append(value)
++        return record
++    # Whitespace framing keeps each nested container entry bounded. Standard
++    # JSONDecoder still decodes every key, scalar and inline complete value.
++    # Every mutable container is independently allocated, and every input byte
++    # remains covered by the original path/descriptor identity and full hash.
++    decoder=json.JSONDecoder(object_hook=share_strings)
++    def read_framed_receipt():
++        with receipt_path.open("rb") as receipt_file:
++            opened=os.fstat(receipt_file.fileno())
++            assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)
++            prefix=receipt_file.read(4)
++            if prefix!=b"{  \n":
++                return None
++            digest=hashlib.sha256(prefix)
++            consumed=len(prefix)
++            value={}
++            # Frames contain only an independent container and comma state.
++            stack=[[value,False,True]]
++            while True:
++                raw_line=receipt_file.readline(before.st_size-consumed+1)
++                if not raw_line:
++                    raise ValueError("Incomplete framed original receipt")
++                consumed+=len(raw_line)
++                assert consumed<=before.st_size, "Original receipt grew during framed read"
++                digest.update(raw_line)
++                member=raw_line.decode("ascii")
++                del raw_line
++                frame=stack[-1]
++                container=frame[0]
++                closing=member[:1]
++                if closing in ("}","]"):
++                    expected="}" if isinstance(container,dict) else "]"
++                    delimiter=member[1:]
++                    if closing!=expected or delimiter not in (",\n","\n"):
++                        raise ValueError("Invalid framed container close")
++                    if frame[1] and frame[2]:
++                        raise ValueError("Trailing framed member comma")
++                    stack.pop()
++                    if not stack:
++                        if delimiter!="\n" or receipt_file.read(1):
++                            raise ValueError("Trailing framed receipt bytes")
++                        assert consumed==before.st_size
++                        after=receipt_path.lstat()
++                        after_open=os.fstat(receipt_file.fileno())
++                        assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
++                        assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)
++                        return share_strings(value),{"path":str(receipt_path),"bytes":consumed,"sha256":digest.hexdigest()}
++                    stack[-1][2]=delimiter==",\n"
++                    del member
++                    continue
++                if frame[1] and not frame[2]:
++                    raise ValueError("Missing framed member comma")
++                start=0
++                if isinstance(container,dict):
++                    key,key_end=decoder.raw_decode(member)
++                    if not isinstance(key,str) or member[key_end:key_end+1]!=":":
++                        raise ValueError("Invalid framed original member key")
++                    key=share_string(key)
++                    start=key_end+1
++                opening=member[start:start+1]
++                if opening in ("{","[") and member[start+1:]=="\n":
++                    # Deep or differently spaced legacy JSON retains the
++                    # original full standard-decoder fallback.
++                    if len(stack)>=128:
++                        raise ValueError("Use original decoder for deep framing")
++                    item={} if opening=="{" else []
++                    if isinstance(container,dict):
++                        container[key]=item
++                    else:
++                        container.append(item)
++                    frame[1]=True
++                    frame[2]=False
++                    stack.append([item,False,True])
++                else:
++                    item,item_end=decoder.raw_decode(member,start)
++                    delimiter=member[item_end:]
++                    if delimiter not in (",\n","\n"):
++                        raise ValueError("Incomplete framed original member")
++                    if isinstance(item,str):
++                        item=share_string(item)
++                    elif isinstance(item,list):
++                        item=share_strings(item)
++                    # Last duplicate key wins, exactly as in the original decoder.
++                    if isinstance(container,dict):
++                        container[key]=item
++                    else:
++                        container.append(item)
++                    frame[1]=True
++                    frame[2]=delimiter==",\n"
++                    del item
++                del member
++    try:
++        framed=read_framed_receipt()
++    except (ValueError,UnicodeError):
++        # Historical JSON encodings, whitespace and unframed values retain the
++        # original complete decoder path. Identity failures never use fallback.
++        framed=None
++    if framed is None:
++        shared_strings.clear()
++        shared_string_bytes=0
++        # The original full byte snapshot lives in a private anonymous buffer.
++        # Closing it releases those pages before the complete JSON graph is built.
++        # It never maps the source file, so truncation cannot invalidate this buffer.
++        with mmap.mmap(-1,max(1,before.st_size),access=mmap.ACCESS_WRITE) as allocation:
++            with memoryview(allocation)[:before.st_size] as raw:
++                with receipt_path.open("rb",buffering=0) as receipt_file:
++                    opened=os.fstat(receipt_file.fileno())
++                    assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)
++                    position=0
++                    while position<len(raw):
++                        count=receipt_file.readinto(raw[position:])
++                        assert count is not None and count>0, "Incomplete original receipt snapshot"
++                        position+=count
++                    after=receipt_path.lstat()
++                    after_open=os.fstat(receipt_file.fileno())
++                    assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
++                    assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)
++                receipt_input={"path":str(receipt_path),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++                # Encoding detection needs at most the original first four bytes.
++                # The standard decoder consumes the buffer directly, without a
++                # second full Python bytes allocation. Empty inputs stay empty.
++                text=str(raw,json.detect_encoding(bytes(raw[:4])),"surrogatepass")
++        v=json.loads(text,object_hook=share_strings)
++        del text
++    else:
++        v,receipt_input=framed
++    del framed, decoder, read_framed_receipt, shared_strings, share_strings, share_string
+     assert v["schema"]=="pinkha.original-revision-bookmark-native-controller/1"
+     assert v["agent_id"]==AGENT and v["conversation_id"]==CONVERSATION and v["run"]==RUN
+     assert v["source"]==args.source and v["attempt"]==args.attempt and v["cohort"]=="candidate"
+@@ -231,7 +380,7 @@
+     if v["exit"]==0:
+         assert v["status"]=="ACTUAL_BOOKMARK15_PASS_ALL_CUSTODY_CLOSED"
+         assert all(v[k] is True for k in ("sourceStable","dependenciesStable","custodyComplete","cacheReuseSafe","nativeAcceptance","originalRouteStable"))
+-        assert v["sourceInputCount"]==5 and v["sourceInputBytes"]==80092 and v["tests_run"]==15
++        assert v["sourceInputCount"]==5 and v["sourceInputBytes"]==80840 and v["tests_run"]==15
+         assert v["actualCases"]["passed"]==15 and v["actualCases"]["failed"]==0 and v["actualCases"]["complete15"] is True
+         assert v["completeCustody"]["allMembersReadBack"] is True and v["completeCustody"]["liveTreesStable"] is True
+         assert r["innerLease"]["state"]=="finished"
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/control_bootstrap.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/control_bootstrap.py
+@@ -3,13 +3,13 @@
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ ROOT=Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a")
+-WORK=Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a")
++WORK=Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a")
+ AGENT="agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-3c33b21eeb3f4aae90058dc1f3074308"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="fb46c3e00019fd2f12e93a264f46d4a9c0b4bcb4"
+-CONTROL_SHA="449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92"
++CONTROL_SHA="b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c"
+ started=time.monotonic()
+ cancelled=None
+ control=None
+@@ -106,7 +106,7 @@
+     assert obj["schema"]=="pinkha.revision-bookmark-native-control-payload/1"
+     assert obj["agent_id"]==AGENT and obj["conversation_id"]==CONVERSATION and obj["run"]==RUN
+     assert obj["source"]==SOURCE and obj["attempt"]==CFG["attempt"]
+-    assert re.fullmatch("bookmark-candidate-r1-20261208",obj["attempt"])
++    assert re.fullmatch("bookmark-candidate-r5-20261208",obj["attempt"])
+     expected=set(CFG["fileIdentities"])
+     assert len(expected)==27 and set(obj["files"])==expected
+     files={}
+@@ -147,7 +147,7 @@
+     disk_admission(files,native_spec)
+     assert int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)<=24*MIB
+     directory(ROOT,True)
+-    target=ROOT/"candidate-r1";assert not os.path.lexists(target),"No repeated or ambiguous controls"
++    target=ROOT/"candidate-r5";assert not os.path.lexists(target),"No repeated or ambiguous controls"
+     target.mkdir(mode=0o700);control=target;directory(control)
+     r.update(control=str(control),status="OWN_CONTROLS_STAGING");record()
+     for name,data in files.items():
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/read_native_closure.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/read_native_closure.py
+@@ -2,9 +2,9 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ work=Path(CFG["workspace"]);control=Path(CFG["control"]);phase=control/"evidence"/CFG["attempt"]
+-assert work==Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a")
+-assert control==Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r1")
+-assert CFG["attempt"]=="bookmark-candidate-r1-20261208"
++assert work==Path("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a")
++assert control==Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5")
++assert CFG["attempt"]=="bookmark-candidate-r5-20261208"
+ state=Path("/Users/m1/.local/state/mac-storage/leases")
+ prefix="pinkha-next-revision-bookmark-255b921a-"+CFG["attempt"]
+ r={"schema":"pinkha.revision-bookmark-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/cancel_native.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/cancel_native.py
+@@ -2,8 +2,8 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ root=Path("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a")
+-assert CFG["control"]==str(root/"candidate-r1")
+-assert CFG["attempt"]=="bookmark-candidate-r1-20261208"
++assert CFG["control"]==str(root/"candidate-r5")
++assert CFG["attempt"]=="bookmark-candidate-r5-20261208"
+ allocation=CFG["allocationRecord"];raw=CFG["allocationRaw"].encode()
+ assert hashlib.sha256(raw).hexdigest()==CFG["allocationSHA256"] and json.loads(raw)==allocation
+ assert allocation["schema"]=="pinkha.revision-bookmark-root-native-allocation/1"
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-component.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/inputs/original-component.json
+@@ -30,11 +30,11 @@
+       "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5"
+     },
+     {
+-      "bytes": 52993,
++      "bytes": 53741,
+       "mode": "100644",
+       "relative": "run-final.py",
+-      "sha": "13ed835f4f392548e9b070d8f1f3687487fc7445",
+-      "sha256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92"
++      "sha": "05a654bb2639f557feab8d9d80312fb597963d38",
++      "sha256": "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c"
+     }
+   ],
+   "methods": 15,
+@@ -43,9 +43,9 @@
+     "swift",
+     "test",
+     "--package-path",
+-    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a/component",
++    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a/component",
+     "--scratch-path",
+-    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a/component/.build",
++    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a/component/.build",
+     "--jobs",
+     "2",
+     "--filter",
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/inputs/original-blobs/13ed835f4f392548e9b070d8f1f3687487fc7445
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/inputs/original-blobs/05a654bb2639f557feab8d9d80312fb597963d38
+@@ -15,7 +15,7 @@
+ RUN = "chat-3c33b21eeb3f4aae90058dc1f3074308"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a")
++WORK = P("/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ OWN_DISK, OWN_MEMORY = 2560*MIB, 2048*MIB
+@@ -65,18 +65,32 @@
+             h.update(data)
+     return h.hexdigest()
+ 
+-def put(path, value):
++def put(path, value, *, compact=False):
+     path = P(path)
+     temporary = path.with_name(path.name + ".next-" + str(os.getpid()))
+     with temporary.open("x") as f:
+-        json.dump(value, f, indent=2, sort_keys=True)
++        if compact and isinstance(value, dict) and all(isinstance(key, str) for key in value):
++            # JSON whitespace only: nested entries occupy separate ASCII lines
++            # so the original supervisor releases each input before the next.
++            f.write("{  \n")
++            keys = sorted(value)
++            for index, key in enumerate(keys):
++                json.dump(key, f)
++                f.write(":")
++                json.dump(value[key], f, separators=(",", ":"), sort_keys=True, indent=0)
++                f.write(",\n" if index + 1 < len(keys) else "\n")
++            f.write("}")
++        elif compact:
++            json.dump(value, f, separators=(",", ":"), sort_keys=True)
++        else:
++            json.dump(value, f, indent=2, sort_keys=True)
+         f.write("\n")
+         f.flush()
+         os.fsync(f.fileno())
+     os.replace(temporary, path)
+ 
+ def save():
+-    put(phase / "receipt.json", r)
++    put(phase / "receipt.json", r, compact=True)
+ 
+ def lease_save():
+     if lease is not None:
+@@ -718,7 +732,7 @@
+     global spec,allocation,inputs,accounting,initial_allocated,package,phase,leasepath
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r1")
++    assert control==P("/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5")
+     for p in [P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",LEDGER,LEDGER/"leases",LEDGER/"locks"]:
+         st=p.lstat()
+         assert stat.S_ISDIR(st.st_mode) and not p.is_symlink() and p.resolve()==p
+@@ -738,7 +752,7 @@
+     assert spec["work"]==str(WORK) and spec["host"]==EXPECTED_HOST
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert re.fullmatch("bookmark-candidate-r1-20261208",spec["attempt"])
++    assert re.fullmatch("bookmark-candidate-r5-20261208",spec["attempt"])
+     assert allocation["schema"]=="pinkha.revision-bookmark-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     for key,expected in {"source":spec["source"],"cohort":'candidate',"methods":15,"attempt":spec["attempt"],
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/native-spec.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/native-spec.json
+@@ -1,17 +1,22 @@
+ {
+-  "attempt": "bookmark-candidate-r1-20261208",
+-  "baselineDisposition": null,
++  "attempt": "bookmark-candidate-r5-20261208",
++  "baselineDisposition": {
++    "bytes": 25111,
++    "gitBlobSHA": "bfd9d718c5734f80473fed6c91dea68952af28d2",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-bookmark-r5-actual-independent-review-r1/root-complete-original-baseline-r5-independent-disposition-r1.json",
++    "sha256": "17d447b0e80a59b82077a154c1007d20fbf158beb83968ffa169f904d9f2adfc"
++  },
+   "cohort": "candidate",
+-  "componentManifestSHA256": "fc02b224f1ee313a786f0ebe03cfc3898bc3ec1a18fcf1117178d58092e734b0",
++  "componentManifestSHA256": "667ca43fecbedb611aa811e0207af6a6a951efe259752ee72bb4eb56a296abd7",
+   "componentRunner": "run-final.py",
+-  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r1",
+-  "controllerSHA256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92",
++  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5",
++  "controllerSHA256": "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c",
+   "currentExactToolchainGate": "Original Mac1 Xcode27.0 / 27A266a, original policy_and_toolchain() unchanged",
+   "currentRoleAuthority": {
+-    "bytes": 2901,
+-    "gitBlobSHA": "53b2e3aecf706138715ef699c24f623b862d7285",
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-core40-r6-refusal-r1.json",
+-    "sha256": "6a4dcd8f4afb96d1f01507d451c830d018a17636bf798989e08ca153c0b0fa8c"
++    "bytes": 3847,
++    "gitBlobSHA": "5eaaeb5186bcb5450c0ceb1ad68c69791e152f83",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-only-role-floor-after-bookmark-r5-baseline-r1.json",
++    "sha256": "19d6880b15b7173d3f6bfdbdfa2ad73791282516fce850735cae55eb713dc247"
+   },
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "inputs": [
+@@ -40,10 +45,10 @@
+       "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+     },
+     {
+-      "bytes": 52993,
+-      "mode": "100644",
+-      "path": "original-blobs/13ed835f4f392548e9b070d8f1f3687487fc7445",
+-      "sha256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92"
++      "bytes": 53741,
++      "mode": "100644",
++      "path": "original-blobs/05a654bb2639f557feab8d9d80312fb597963d38",
++      "sha256": "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c"
+     },
+     {
+       "bytes": 17667,
+@@ -73,7 +78,7 @@
+       "bytes": 2199,
+       "mode": "100644",
+       "path": "original-component.json",
+-      "sha256": "fc02b224f1ee313a786f0ebe03cfc3898bc3ec1a18fcf1117178d58092e734b0"
++      "sha256": "667ca43fecbedb611aa811e0207af6a6a951efe259752ee72bb4eb56a296abd7"
+     },
+     {
+       "bytes": 398,
+@@ -181,13 +186,13 @@
+       "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+       "diskBytes": 167772160,
+-      "label": "atomic",
++      "label": "pdf",
+       "memoryBytes": 268435456
+     }
+   ],
+   "schema": "pinkha.revision-bookmark-component-native-spec/1",
+   "source": "fb46c3e00019fd2f12e93a264f46d4a9c0b4bcb4",
+-  "sourceBytes": 80092,
++  "sourceBytes": 80840,
+   "sourceDiskBytes": 67108864,
+   "sourceMemoryBytes": 268435456,
+   "sourceOnlyNativeAuthorized": false,
+@@ -199,5 +204,5 @@
+   },
+   "wholeAppAcceptance": false,
+   "wholeComponentFiles": 5,
+-  "work": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a"
++  "work": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a"
+ }
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/native-spec.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/native-spec.json
+@@ -1,17 +1,22 @@
+ {
+-  "attempt": "bookmark-candidate-r1-20261208",
+-  "baselineDisposition": null,
++  "attempt": "bookmark-candidate-r5-20261208",
++  "baselineDisposition": {
++    "bytes": 25111,
++    "gitBlobSHA": "bfd9d718c5734f80473fed6c91dea68952af28d2",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-bookmark-r5-actual-independent-review-r1/root-complete-original-baseline-r5-independent-disposition-r1.json",
++    "sha256": "17d447b0e80a59b82077a154c1007d20fbf158beb83968ffa169f904d9f2adfc"
++  },
+   "cohort": "candidate",
+-  "componentManifestSHA256": "fc02b224f1ee313a786f0ebe03cfc3898bc3ec1a18fcf1117178d58092e734b0",
++  "componentManifestSHA256": "667ca43fecbedb611aa811e0207af6a6a951efe259752ee72bb4eb56a296abd7",
+   "componentRunner": "run-final.py",
+-  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r1",
+-  "controllerSHA256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92",
++  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5",
++  "controllerSHA256": "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c",
+   "currentExactToolchainGate": "Original Mac1 Xcode27.0 / 27A266a, original policy_and_toolchain() unchanged",
+   "currentRoleAuthority": {
+-    "bytes": 2901,
+-    "gitBlobSHA": "53b2e3aecf706138715ef699c24f623b862d7285",
+-    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-core40-r6-refusal-r1.json",
+-    "sha256": "6a4dcd8f4afb96d1f01507d451c830d018a17636bf798989e08ca153c0b0fa8c"
++    "bytes": 3847,
++    "gitBlobSHA": "5eaaeb5186bcb5450c0ceb1ad68c69791e152f83",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-only-role-floor-after-bookmark-r5-baseline-r1.json",
++    "sha256": "19d6880b15b7173d3f6bfdbdfa2ad73791282516fce850735cae55eb713dc247"
+   },
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "inputs": [
+@@ -40,10 +45,10 @@
+       "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+     },
+     {
+-      "bytes": 52993,
+-      "mode": "100644",
+-      "path": "original-blobs/13ed835f4f392548e9b070d8f1f3687487fc7445",
+-      "sha256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92"
++      "bytes": 53741,
++      "mode": "100644",
++      "path": "original-blobs/05a654bb2639f557feab8d9d80312fb597963d38",
++      "sha256": "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c"
+     },
+     {
+       "bytes": 17667,
+@@ -73,7 +78,7 @@
+       "bytes": 2199,
+       "mode": "100644",
+       "path": "original-component.json",
+-      "sha256": "fc02b224f1ee313a786f0ebe03cfc3898bc3ec1a18fcf1117178d58092e734b0"
++      "sha256": "667ca43fecbedb611aa811e0207af6a6a951efe259752ee72bb4eb56a296abd7"
+     },
+     {
+       "bytes": 398,
+@@ -181,13 +186,13 @@
+       "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+       "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+       "diskBytes": 167772160,
+-      "label": "atomic",
++      "label": "pdf",
+       "memoryBytes": 268435456
+     }
+   ],
+   "schema": "pinkha.revision-bookmark-component-native-spec/1",
+   "source": "fb46c3e00019fd2f12e93a264f46d4a9c0b4bcb4",
+-  "sourceBytes": 80092,
++  "sourceBytes": 80840,
+   "sourceDiskBytes": 67108864,
+   "sourceMemoryBytes": 268435456,
+   "sourceOnlyNativeAuthorized": false,
+@@ -199,5 +204,5 @@
+   },
+   "wholeAppAcceptance": false,
+   "wholeComponentFiles": 5,
+-  "work": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a"
++  "work": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a"
+ }
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/gcp_launcher.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/gcp_launcher.template.py
+@@ -3,22 +3,22 @@
+ import argparse,base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time,traceback
+ from pathlib import Path
+ BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a")
+-TRANSPORT_ROOT=BASE/'engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer'
+-SOURCE_ROOT=BASE/'engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate'
++TRANSPORT_ROOT=BASE/'engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer'
++SOURCE_ROOT=BASE/'engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate'
+ CONTROL_ROOT="/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a"
+-WORK="/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a"
++WORK="/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a"
+ AGENT="agent-e5f3e53795564c35a8d9e0db3f7368b4"
+ CONVERSATION="conv-255b921ab603498188a57fe1ea49dfdb"
+ RUN="chat-3c33b21eeb3f4aae90058dc1f3074308"
+ ROOT_AGENT="agent-47d24eb4e77347f6a89ad79ed46edd17"
+ HOST="109bcd84-6a7a-475f-9c53-0cf427912d04"
+ SOURCE="fb46c3e00019fd2f12e93a264f46d4a9c0b4bcb4"
+-CONTROLLER_SHA="449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92"
+-NATIVE_SPEC_SHA="fd3deae6defb077717136ad71b751a2314ccc4e568e87b2b2746e38800bfabbc"
+-SUPERVISOR_SHA="2acaf6e950a83aeee2a80ed4a42b0bbddd7e29890acc16c1530779aac9986a02"
+-BOOTSTRAP_SHA="9063789028ac624b99fe6b796e8c5341660dadaef34d838655af575f704142e8"
+-CANCEL_SHA="a4fb9eff47a2f509cc5298b9bf7b9815d5a0010b814a35cc85709ead01f5c70f"
+-SNAPSHOT_SHA="38889e9aeb1572785dc597e8bcbc8fee8ac4208d05c24b79263b2e212f2aad0c"
++CONTROLLER_SHA="b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c"
++NATIVE_SPEC_SHA="61af97cb4f0242b4ba1349d0b7a32c1416398c51de4132bc2e79efdf66bae2e8"
++SUPERVISOR_SHA="f4205d70a544feea10d38c3c7693ca7ad26f0933b0a12237982b2183628c9991"
++BOOTSTRAP_SHA="0f15877d8949b7b8bea0af5c21c17641491615617a0693e374d45509161c18b5"
++CANCEL_SHA="8d8fc84904dbe15775e67e834d9b0329546a3da7af93a8edf8e181e83345ee26"
++SNAPSHOT_SHA="d8824f32afe4140aec9bf176afd7cc4ae2ed19b4911a72c7df5b3d699189fe67"
+ MIB=1024**2
+ HANDLED={signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}
+ START=time.monotonic()
+@@ -257,8 +257,8 @@
+        "cancelReaderSHA256":CANCEL_SHA,"closureReaderSHA256":SNAPSHOT_SHA,
+        "launcherSHA256":args.expected_launcher_sha256}.items():assert spec[key]==value,key
+ assert spec["rootAuthorizationReference"]
+-assert re.fullmatch("bookmark-candidate-r1-20261208",spec["attempt"])
+-control=CONTROL_ROOT+"/candidate-r1";assert spec["control"]==control
++assert re.fullmatch("bookmark-candidate-r5-20261208",spec["attempt"])
++control=CONTROL_ROOT+"/candidate-r5";assert spec["control"]==control
+ assert spec["nativeDiskBytes"]==2560*MIB and spec["nativeMemoryBytes"]==2048*MIB
+ assert spec["sourceDiskBytes"]==64*MIB and spec["sourceMemoryBytes"]==256*MIB
+ assert spec["outerTotalSeconds"]==1350 and spec["candidateAuthorized"] is True
+@@ -274,7 +274,7 @@
+         "nativeDiskBytes":2560*MIB,"nativeMemoryBytes":2048*MIB,"cohort":"candidate","methods":15}.items():
+     assert allocation[key]==value,key
+ assert allocation["candidateAuthorized"] is True
+-expected_reviews={"controller":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-controller-source-review-r1.json","sha256":"UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_SHA256"},"current-held-peer-envelopes":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-core40-r6-refusal-r1.json","sha256":"6a4dcd8f4afb96d1f01507d451c830d018a17636bf798989e08ca153c0b0fa8c"},"original-bookmark-product":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-revision-bookmark-identity-source-peer-r1/independent-original-source-and-fixture-review-r1.json","sha256":"61298f130b78eb3425da855caf964e9bc8f479fc661374bd3ff2d556776db40b"},"original-route":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/complete-original-five-input-component-freeze-r1.json","sha256":"a1c720388743374f43437be80ebe44d7b59c9bbbb18aaff62d18cd37ad5d44c4"},"outer":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-whole-outer-source-review-r1.json","sha256":"UNBOUND_ROOT_OUTER_SOURCE_REVIEW_SHA256"}}
++expected_reviews={"controller":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/root-controller-source-review-r1.json","sha256":"UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_SHA256"},"current-held-peer-envelopes":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-only-role-floor-after-bookmark-r5-baseline-r1.json","sha256":"19d6880b15b7173d3f6bfdbdfa2ad73791282516fce850735cae55eb713dc247"},"original-baseline-disposition":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/root-bookmark-r5-actual-independent-review-r1/root-complete-original-baseline-r5-independent-disposition-r1.json","sha256":"17d447b0e80a59b82077a154c1007d20fbf158beb83968ffa169f904d9f2adfc"},"original-bookmark-product":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-revision-bookmark-identity-source-peer-r1/independent-original-source-and-fixture-review-r1.json","sha256":"61298f130b78eb3425da855caf964e9bc8f479fc661374bd3ff2d556776db40b"},"original-route":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/complete-original-five-input-component-freeze-r1.json","sha256":"a1c720388743374f43437be80ebe44d7b59c9bbbb18aaff62d18cd37ad5d44c4"},"outer":{"path":"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/root-whole-outer-source-review-r1.json","sha256":"UNBOUND_ROOT_OUTER_SOURCE_REVIEW_SHA256"}}
+ assert spec["reviewInputs"]==expected_reviews
+ for name,item in expected_reviews.items():assert digest(plain(item["path"],MIB))==item["sha256"],name
+ route_path=TRANSPORT_ROOT/"existing-ubuntu-mac1-route-r3.json"
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/root-allocation.template.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/root-allocation.template.json
+@@ -1,12 +1,17 @@
+ {
+   "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+-  "attempt": "bookmark-candidate-r1-20261208",
++  "attempt": "bookmark-candidate-r5-20261208",
+   "attempts": 1,
+   "authorized": false,
+-  "baselineDisposition": null,
++  "baselineDisposition": {
++    "bytes": 25111,
++    "gitBlobSHA": "bfd9d718c5734f80473fed6c91dea68952af28d2",
++    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-bookmark-r5-actual-independent-review-r1/root-complete-original-baseline-r5-independent-disposition-r1.json",
++    "sha256": "17d447b0e80a59b82077a154c1007d20fbf158beb83968ffa169f904d9f2adfc"
++  },
+   "candidateAuthorized": true,
+   "cohort": "candidate",
+-  "controllerSHA256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92",
++  "controllerSHA256": "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c",
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+   "methods": 15,
+@@ -17,6 +22,6 @@
+   "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+   "schema": "pinkha.revision-bookmark-root-native-allocation/1",
+   "source": "fb46c3e00019fd2f12e93a264f46d4a9c0b4bcb4",
+-  "specSHA256": "fd3deae6defb077717136ad71b751a2314ccc4e568e87b2b2746e38800bfabbc",
+-  "supervisorSHA256": "2acaf6e950a83aeee2a80ed4a42b0bbddd7e29890acc16c1530779aac9986a02"
++  "specSHA256": "61af97cb4f0242b4ba1349d0b7a32c1416398c51de4132bc2e79efdf66bae2e8",
++  "supervisorSHA256": "f4205d70a544feea10d38c3c7693ca7ad26f0933b0a12237982b2183628c9991"
+ }
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/launch-spec.template.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/launch-spec.template.json
+@@ -1,29 +1,33 @@
+ {
+   "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+-  "allocationGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/candidate/outer/root-allocation.json",
++  "allocationGCPPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/candidate/outer/root-allocation.json",
+   "allocationSHA256": "UNBOUND_ROOT_ALLOCATION_SHA256",
+-  "attempt": "bookmark-candidate-r1-20261208",
+-  "bootstrapSHA256": "9063789028ac624b99fe6b796e8c5341660dadaef34d838655af575f704142e8",
+-  "cancelReaderSHA256": "a4fb9eff47a2f509cc5298b9bf7b9815d5a0010b814a35cc85709ead01f5c70f",
++  "attempt": "bookmark-candidate-r5-20261208",
++  "bootstrapSHA256": "0f15877d8949b7b8bea0af5c21c17641491615617a0693e374d45509161c18b5",
++  "cancelReaderSHA256": "8d8fc84904dbe15775e67e834d9b0329546a3da7af93a8edf8e181e83345ee26",
+   "candidateAuthorized": true,
+-  "closureReaderSHA256": "38889e9aeb1572785dc597e8bcbc8fee8ac4208d05c24b79263b2e212f2aad0c",
+-  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r1",
+-  "controllerSHA256": "449d6e2570c1b33a5b4aeeaca0b65bb9a66a773db3cd04f7faff586943f2fc92",
++  "closureReaderSHA256": "d8824f32afe4140aec9bf176afd7cc4ae2ed19b4911a72c7df5b3d699189fe67",
++  "control": "/Users/m1/builds/pinkha-next-revision-bookmark-controls-255b921a/candidate-r5",
++  "controllerSHA256": "b55291a793ce3b60de1307eea8b7ed07d45b8eeca1691009624f2ce623fbf36c",
+   "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+   "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+-  "launcherSHA256": "d98eda550b73c04a8e910c466a100d9f0bcaae94c516fe227e78a9c30a72ebbf",
++  "launcherSHA256": "f0e2a5b4ac93eec4c9e576c7317347ab959a17daee34bcd642866debef021fdd",
+   "nativeDiskBytes": 2684354560,
+   "nativeMemoryBytes": 2147483648,
+-  "nativeSpecSHA256": "fd3deae6defb077717136ad71b751a2314ccc4e568e87b2b2746e38800bfabbc",
++  "nativeSpecSHA256": "61af97cb4f0242b4ba1349d0b7a32c1416398c51de4132bc2e79efdf66bae2e8",
+   "outerTotalSeconds": 1350,
+   "reviewInputs": {
+     "controller": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-controller-source-review-r1.json",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/root-controller-source-review-r1.json",
+       "sha256": "UNBOUND_ROOT_CONTROLLER_SOURCE_REVIEW_SHA256"
+     },
+     "current-held-peer-envelopes": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-core40-r6-refusal-r1.json",
+-      "sha256": "6a4dcd8f4afb96d1f01507d451c830d018a17636bf798989e08ca153c0b0fa8c"
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-only-role-floor-after-bookmark-r5-baseline-r1.json",
++      "sha256": "19d6880b15b7173d3f6bfdbdfa2ad73791282516fce850735cae55eb713dc247"
++    },
++    "original-baseline-disposition": {
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-bookmark-r5-actual-independent-review-r1/root-complete-original-baseline-r5-independent-disposition-r1.json",
++      "sha256": "17d447b0e80a59b82077a154c1007d20fbf158beb83968ffa169f904d9f2adfc"
+     },
+     "original-bookmark-product": {
+       "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-revision-bookmark-identity-source-peer-r1/independent-original-source-and-fixture-review-r1.json",
+@@ -34,7 +38,7 @@
+       "sha256": "a1c720388743374f43437be80ebe44d7b59c9bbbb18aaff62d18cd37ad5d44c4"
+     },
+     "outer": {
+-      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r1/root-whole-outer-source-review-r1.json",
++      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-retained-controls-r5-candidate-nested-framing/root-whole-outer-source-review-r1.json",
+       "sha256": "UNBOUND_ROOT_OUTER_SOURCE_REVIEW_SHA256"
+     }
+   },
+@@ -47,6 +51,6 @@
+   "sourceDiskBytes": 67108864,
+   "sourceMemoryBytes": 268435456,
+   "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+-  "supervisorSHA256": "2acaf6e950a83aeee2a80ed4a42b0bbddd7e29890acc16c1530779aac9986a02",
+-  "workspace": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r1-255b921a"
++  "supervisorSHA256": "f4205d70a544feea10d38c3c7693ca7ad26f0933b0a12237982b2183628c9991",
++  "workspace": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-candidate-r5-255b921a"
+ }
