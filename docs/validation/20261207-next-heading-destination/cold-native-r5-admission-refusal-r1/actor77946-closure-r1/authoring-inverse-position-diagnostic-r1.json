@@ -1,0 +1,9 @@
+{
+  "atUTC": "2026-12-08T07:41:38.100158+00:00",
+  "cause": "The author-only reverse checker required each new substring to be globally unique, but the same exact new transport hash is intentionally bound in both a current raw metadata row and the returned-proof assertion.",
+  "correction": "Retain exact recorded occurrence offsets and reverse each replacement at its known offset, checking whole SHA before and after every step. Runtime source, checks and helper bodies are not changed by this checker correction.",
+  "failedBeforeAnyWrites": true,
+  "nativeOrMacInvocation": false,
+  "originalError": "AssertionError: ebd61b517e7a8c1d8efd7878a884b58f82417710e38223d660277df95e9cb7fe",
+  "schema": "pinkha-source-author-only-inverse-check-diagnostic/1"
+}

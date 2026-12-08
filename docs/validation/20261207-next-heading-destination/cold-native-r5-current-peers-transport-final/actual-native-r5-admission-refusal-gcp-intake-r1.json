@@ -1,0 +1,324 @@
+{
+  "App3Grammar": "NOT_RUN_ADMISSION_REFUSED",
+  "App6AndMountedDeviceAcceptance": "OPEN",
+  "Core10": "NOT_RUN_ADMISSION_REFUSED",
+  "MacController": {
+    "freshAbsenceObserved": false,
+    "pgid": 77946,
+    "pid": 77946
+  },
+  "R5ConsumedNoReplay": true,
+  "atUTC": "2026-12-08T07:41:38.100158+00:00",
+  "classification": "ADMISSION_REFUSED_BEFORE_NATIVE",
+  "completeAdmission": {
+    "admissionPassed": false,
+    "configurationUnchanged": true,
+    "dependencyCount": 0,
+    "dependencyUnchanged": null,
+    "ended": "2026-12-08T07:29:55.287030+00:00",
+    "freeBefore": 12009508864,
+    "gitStatusAfter": "?? .storage-pin\n",
+    "globalHeadroom": 3367,
+    "inheritedProcessLimits": {
+      "effectiveLimit": 3500,
+      "hard": 4000,
+      "kernelUIDLimit": 3500,
+      "soft": 3500
+    },
+    "inputsUnchanged": true,
+    "memoryFreeFraction": 0.72,
+    "nativeDispatched": false,
+    "noDispatch": true,
+    "reservationBudget": {
+      "announcedConcurrent": [
+        {
+          "additionalDisk": 268435456,
+          "additionalMemory": 268435456,
+          "disk": 268435456,
+          "matchedLeases": [],
+          "memory": 268435456,
+          "owner": "Root current source/intake256MiB/256MiB; agent47d24/chat244d; no new Native allocation from this proposal",
+          "processes": 2
+        },
+        {
+          "additionalDisk": 2751463424,
+          "additionalMemory": 2415919104,
+          "disk": 2751463424,
+          "matchedLeases": [],
+          "memory": 2415919104,
+          "owner": "Engine current agente5f3/chat3c33 total2624MiB/2304MiB under Rootf149; ONE new Core40 candidateR5 native2560/2048 plus source64/256 counted once, physical originals retained",
+          "processes": 4
+        },
+        {
+          "additionalDisk": 167772160,
+          "additionalMemory": 268435456,
+          "disk": 167772160,
+          "matchedLeases": [],
+          "memory": 268435456,
+          "owner": "PDF / Atomic current agent8af61/chatf448 source160MiB/256MiB only under Root14998; ended Native forecast retired, bounded read included once, no new Native commitment",
+          "processes": 4
+        },
+        {
+          "additionalDisk": 67108864,
+          "additionalMemory": 268435456,
+          "disk": 67108864,
+          "matchedLeases": [],
+          "memory": 268435456,
+          "owner": "Research current agent30674/chatb757 separate continuing source64MiB/256MiB; ended-phase held allocation is separately controlled by Root; no new phase allocation here",
+          "processes": 2
+        }
+      ],
+      "authority": "Existing exact HeadingDestination consumer/test claim1221229866970859; same original301/13/fc4 and App3 grammar. Fresh distinct R5 own phase/profile after actual R4 admission refusal and controller1240 closure; all older phases and physical evidence retained. Source64/256 and proposed native2560/2048 with build disk stop2048MiB and512MiB closure margin remain unchanged. Current Engine2624/2304 Core40 candidateR5 commitment and PDF / Atomic160/256 source floor follow Rootf1496663a2f37a8c9663c38c59e948ad466279cb36dfb6297527f610f5235a03. Each existing role is counted once by the unchanged live-plus-max-difference formula; any newly allocated phase must be explicitly rebound at its actual Root allocation. All original unknown owner/device/foreign canonical obligations and OS floors remain unchanged.",
+      "diagnosticProcessForecast": 97,
+      "memoryForecast": {
+        "OSAndDynamicMargin": 1610612736,
+        "ownColdNative": 2147483648
+      },
+      "otherLiveGrowth": 2151677952,
+      "otherLiveMemory": 25165824,
+      "ownIncrement": 2684354560,
+      "pendingDisk": 3254779904,
+      "pendingMemory": 3221225472,
+      "processAdmissionGate": false,
+      "requiredBytes": 12385779712,
+      "requiredMemory": 7004487680,
+      "sharedOS": 4294967296,
+      "zeroQuantifiedIncrementReservations": [
+        "/Users/m1/.local/state/mac-storage/leases/vreader-simulator-2c29b841-mac1-iphone-20261207.json"
+      ]
+    },
+    "runnerSHA256": "cc7c4e6397c33fd6b288c2c1c63f785f94380c9e2b7f53cd9e1801c3e3411ebf",
+    "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+    "sourceCount": 301,
+    "started": "2026-12-08T07:29:54.772191+00:00",
+    "uidHeadroom": 3143
+  },
+  "completeDispatch": {
+    "at": "2026-12-08T07:29:53.625080+00:00",
+    "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+    "pgid": 77946,
+    "pid": 77946,
+    "rootReviewSHA256": "86a8a1c5f9e4272f266886d7e803beb12053fa0e502ebaba83fa5395339dd98f",
+    "runner": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r5-current-peers.py",
+    "runnerSHA256": "cc7c4e6397c33fd6b288c2c1c63f785f94380c9e2b7f53cd9e1801c3e3411ebf",
+    "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+    "specSHA256": "dd1eb9777184fd90ab7301aab1e279f833e378b8d053d609def484108a6ad380"
+  },
+  "completeTransport": {
+    "command": [
+      "sudo",
+      "-n",
+      "-u",
+      "ubuntu",
+      "-H",
+      "ssh",
+      "-o",
+      "BatchMode=yes",
+      "-o",
+      "StrictHostKeyChecking=yes",
+      "-o",
+      "ConnectTimeout=5",
+      "scaleway-mac",
+      "python3 -"
+    ],
+    "ended": "2026-12-08T07:29:55.467897+00:00",
+    "exitCode": 75,
+    "fileBackedStdin": true,
+    "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+    "nativeDeadlineSeconds": 1200,
+    "outerWaitSeconds": 1500,
+    "pgid": 2695499,
+    "pid": 2695499,
+    "registeredBeforeUnmask": true,
+    "remoteJSONLines": [
+      {
+        "at": "2026-12-08T07:29:53.625080+00:00",
+        "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+        "pgid": 77946,
+        "pid": 77946,
+        "rootReviewSHA256": "86a8a1c5f9e4272f266886d7e803beb12053fa0e502ebaba83fa5395339dd98f",
+        "runner": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r5-current-peers.py",
+        "runnerSHA256": "cc7c4e6397c33fd6b288c2c1c63f785f94380c9e2b7f53cd9e1801c3e3411ebf",
+        "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+        "specSHA256": "dd1eb9777184fd90ab7301aab1e279f833e378b8d053d609def484108a6ad380"
+      },
+      {
+        "admissionPassed": false,
+        "configurationUnchanged": true,
+        "dependencyCount": 0,
+        "dependencyUnchanged": null,
+        "ended": "2026-12-08T07:29:55.287030+00:00",
+        "freeBefore": 12009508864,
+        "gitStatusAfter": "?? .storage-pin\n",
+        "globalHeadroom": 3367,
+        "inheritedProcessLimits": {
+          "effectiveLimit": 3500,
+          "hard": 4000,
+          "kernelUIDLimit": 3500,
+          "soft": 3500
+        },
+        "inputsUnchanged": true,
+        "memoryFreeFraction": 0.72,
+        "nativeDispatched": false,
+        "noDispatch": true,
+        "reservationBudget": {
+          "announcedConcurrent": [
+            {
+              "additionalDisk": 268435456,
+              "additionalMemory": 268435456,
+              "disk": 268435456,
+              "matchedLeases": [],
+              "memory": 268435456,
+              "owner": "Root current source/intake256MiB/256MiB; agent47d24/chat244d; no new Native allocation from this proposal",
+              "processes": 2
+            },
+            {
+              "additionalDisk": 2751463424,
+              "additionalMemory": 2415919104,
+              "disk": 2751463424,
+              "matchedLeases": [],
+              "memory": 2415919104,
+              "owner": "Engine current agente5f3/chat3c33 total2624MiB/2304MiB under Rootf149; ONE new Core40 candidateR5 native2560/2048 plus source64/256 counted once, physical originals retained",
+              "processes": 4
+            },
+            {
+              "additionalDisk": 167772160,
+              "additionalMemory": 268435456,
+              "disk": 167772160,
+              "matchedLeases": [],
+              "memory": 268435456,
+              "owner": "PDF / Atomic current agent8af61/chatf448 source160MiB/256MiB only under Root14998; ended Native forecast retired, bounded read included once, no new Native commitment",
+              "processes": 4
+            },
+            {
+              "additionalDisk": 67108864,
+              "additionalMemory": 268435456,
+              "disk": 67108864,
+              "matchedLeases": [],
+              "memory": 268435456,
+              "owner": "Research current agent30674/chatb757 separate continuing source64MiB/256MiB; ended-phase held allocation is separately controlled by Root; no new phase allocation here",
+              "processes": 2
+            }
+          ],
+          "authority": "Existing exact HeadingDestination consumer/test claim1221229866970859; same original301/13/fc4 and App3 grammar. Fresh distinct R5 own phase/profile after actual R4 admission refusal and controller1240 closure; all older phases and physical evidence retained. Source64/256 and proposed native2560/2048 with build disk stop2048MiB and512MiB closure margin remain unchanged. Current Engine2624/2304 Core40 candidateR5 commitment and PDF / Atomic160/256 source floor follow Rootf1496663a2f37a8c9663c38c59e948ad466279cb36dfb6297527f610f5235a03. Each existing role is counted once by the unchanged live-plus-max-difference formula; any newly allocated phase must be explicitly rebound at its actual Root allocation. All original unknown owner/device/foreign canonical obligations and OS floors remain unchanged.",
+          "diagnosticProcessForecast": 97,
+          "memoryForecast": {
+            "OSAndDynamicMargin": 1610612736,
+            "ownColdNative": 2147483648
+          },
+          "otherLiveGrowth": 2151677952,
+          "otherLiveMemory": 25165824,
+          "ownIncrement": 2684354560,
+          "pendingDisk": 3254779904,
+          "pendingMemory": 3221225472,
+          "processAdmissionGate": false,
+          "requiredBytes": 12385779712,
+          "requiredMemory": 7004487680,
+          "sharedOS": 4294967296,
+          "zeroQuantifiedIncrementReservations": [
+            "/Users/m1/.local/state/mac-storage/leases/vreader-simulator-2c29b841-mac1-iphone-20261207.json"
+          ]
+        },
+        "runnerSHA256": "cc7c4e6397c33fd6b288c2c1c63f785f94380c9e2b7f53cd9e1801c3e3411ebf",
+        "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+        "sourceCount": 301,
+        "started": "2026-12-08T07:29:54.772191+00:00",
+        "uidHeadroom": 3143
+      }
+    ],
+    "remotePhaseClosure": "PENDING_INDEPENDENT_READBACK",
+    "remoteSourceSHA256": "955e119585c40f73a6b30ce2d00576e0fb4a0cd5214ca0af907e44cecb1a37a9",
+    "schema": "pinkha-heading-destination-cold-native-transport/1",
+    "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+    "started": "2026-12-08T07:29:52.138624+00:00",
+    "state": "closed",
+    "stderr": {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-current-peers-transport-final/native-cold-r5-current-peers-stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 3845,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-current-peers-transport-final/native-cold-r5-current-peers-stdout.bin",
+      "sha256": "253b24d60faa0d3dda39699bd2f83d153d0c69fa2ad6eefa9b8e0c8b758e6d9a"
+    },
+    "transportClosure": {
+      "exitCode": 75,
+      "groupState": "ESRCH",
+      "pgid": 2695499,
+      "pid": 2695499,
+      "pidState": "ESRCH",
+      "reaped": true,
+      "verified": true
+    }
+  },
+  "currentRoleAuthority": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-held-role-floor-with-atomic-candidate-r5-r1.json",
+    "sha256": "53257ff49ea0f1e320da5e7c6873192e8a9c3cff94f099e6e97498ae9794489e"
+  },
+  "diskShortfallBytes": 376270848,
+  "freshGCPNumericObservations": [
+    {
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 2695491,
+      "pid": 2695498,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupState": "ESRCH",
+      "notSignalAuthority": true,
+      "pgid": 2695499,
+      "pid": 2695499,
+      "pidState": "ESRCH"
+    }
+  ],
+  "fullOriginalFiles": [
+    {
+      "bytes": 6344,
+      "gitBlob": "603b2b1af55be5688096d97ea4997d3432db8e27",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-current-peers-transport-final/native-cold-r5-current-peers-transport.json",
+      "sha256": "ebd61b517e7a8c1d8efd7878a884b58f82417710e38223d660277df95e9cb7fe"
+    },
+    {
+      "bytes": 3845,
+      "gitBlob": "42e1a2935fbf4d47ee7f1e33cb11aaad1d165708",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-current-peers-transport-final/native-cold-r5-current-peers-stdout.bin",
+      "sha256": "253b24d60faa0d3dda39699bd2f83d153d0c69fa2ad6eefa9b8e0c8b758e6d9a"
+    },
+    {
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-current-peers-transport-final/native-cold-r5-current-peers-stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 519,
+      "gitBlob": "fdec88a55da5ed9ca0335a6b74d7cba5c56f5bc9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-current-peers-transport-final/native-invocation-started-r5-current-peers.json",
+      "sha256": "73f6cdde237c2634df5f98d02b2df702ca645c01c2698ce4ed7e11d1b5aa9ab1"
+    }
+  ],
+  "futureAdmissionQualification": "Retiring the old source-bound Engine Native floor alone explains a conservative component; Root has now committed Atomic2720/2304. A future exact current-role derivative must retain fresh original admission checks, not assume that it fits.",
+  "historicalPhysicalIdentityContinuity": "FAILED",
+  "job": "job_2ebe3b58abb9",
+  "metadataChangeCause": "UNATTRIBUTED",
+  "nativePhaseActualLiveRAMBytes": 0,
+  "nativePhaseActualRemainingGrowthBytes": 0,
+  "remainingGrowthQualification": "The actual R5 phase refused before Native and ended. The manually held forecast remains unchanged until Root disposition; this is not a reservation release or a host-wide current resource observation.",
+  "retainedResearchMiB": {
+    "separateGCPDisk": 256,
+    "separateGCPMemory": 512,
+    "sourceDisk": 64,
+    "sourceMemory": 256,
+    "totalDisk": 2624,
+    "totalMemory": 2304
+  },
+  "schema": "pinkha-original-heading-r5-admission-refusal-gcp-intake/1",
+  "terminal": {
+    "bytes": 1218,
+    "gitBlob": "78da2bc4cbb9ac5f773fb70168f5e8c5d2688df9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-current-peers-transport-final/actual-native-terminal-r5.json",
+    "sha256": "401563abd7688a879e78080b00edb946c4aa1e34887853744c29d30988cb75d6"
+  }
+}

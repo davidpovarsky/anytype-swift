@@ -1,0 +1,14 @@
+import pathlib,hashlib,stat,os,json,datetime,shutil,sys
+D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-admission-refusal-r1/actor77946-closure-r1')
+CHECKS=[('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-admission-refusal-r1/actor77946-closure-r1/root-explicit-controller77946-read-authorization-r1.json', 2293, '2e0c806d3d241c56d7fe1a09ed45088f728506990eeeafaa3c086026cec6d0d2'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-admission-refusal-r1/actor1240-closure-r1/root-complete-controller1240-closure-source-review-r1.json', 6381, '2b04e8c99f59c5dcbd8a9261b4019a531ae692b702c733a2934ce90a3439b081'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-admission-refusal-r1/actor77946-closure-r1/read-heading-r5-controller77946-closure-r1.py', 4150, '4b242d0cc6d737a0d7777ec409ea1412120052251e2ef36d4782626f296d916f'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r5-admission-refusal-r1/actor77946-closure-r1/launch-heading-r5-controller77946-closure-r2.py', 21158, '0a77fa84571910b8b03fdcc1eee90ea1b7677177293496951073f53b482c7a10')]
+for name,size,digest in CHECKS:
+ p=pathlib.Path(name);s=p.lstat();assert stat.S_ISREG(s.st_mode) and not p.is_symlink();b=p.read_bytes();assert len(b)==size and hashlib.sha256(b).hexdigest()==digest
+for name in ('controller77946-closure-invocation-intent-r1.json', 'controller77946-closure-transport-r1.json', 'controller77946-closure-stdout-r1.bin', 'controller77946-closure-stderr-r1.bin', 'actual-controller77946-closure-r1.json'):
+ assert not os.path.lexists(D/name),"The single controller77946 closure read has already started or has output"
+assert sys.platform=="linux"
+memory={line.split(":")[0]:int(line.split()[1])*1024 for line in pathlib.Path("/proc/meminfo").read_text().splitlines() if len(line.split())>=2 and line.split()[1].isdigit()}
+disk=shutil.disk_usage(D)
+assert disk.free>=4*1024**3 and memory["MemAvailable"]>=2*1024**3,"Fresh GCP capacity refused; no SSH launched"
+intent={"schema":"pinkha-one-heading-controller77946-closure-intent/1","atUTC":datetime.datetime.now(datetime.timezone.utc).isoformat(),"grantSHA256":'2e0c806d3d241c56d7fe1a09ed45088f728506990eeeafaa3c086026cec6d0d2',"count":1,"state":"ONE_EXACT_CONTROLLER77946_CLOSURE_READ_NOW","pid":os.getpid(),"pgid":os.getpgrp(),"freshGCP":{"freeDiskBytes":disk.free,"availableMemoryBytes":memory["MemAvailable"]},"temporaryGCPMiB":{"disk":256,"memory":512},"nativeReplay":False,"resourceRelease":False}
+with (D/"controller77946-closure-invocation-intent-r1.json").open("x") as f:json.dump(intent,f,indent=2,sort_keys=True);f.write("\n")
+os.execv("/usr/bin/python3",["/usr/bin/python3",str(D/"launch-heading-r5-controller77946-closure-r2.py")])
