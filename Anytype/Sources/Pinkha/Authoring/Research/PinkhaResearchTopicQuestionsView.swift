@@ -16,6 +16,10 @@ struct PinkhaResearchTopicQuestionsView: View {
     @State private var questionKind: PinkhaQuestionKind?
     @State private var includesResolved = true
     @State private var sourceID: UUID?
+    @State private var questionStudy: PinkhaResearchQuestionStudySession?
+    @State private var questionStudyEditor: PinkhaResearchQuestionStudy.Editor?
+    @State private var showsQuestionEditor = false
+    @State private var editingQuestion: PinkhaOpenQuestion?
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
@@ -26,8 +30,16 @@ struct PinkhaResearchTopicQuestionsView: View {
         return projection
     }
 
+    private var canPresentQuestion: Bool {
+        reviewingQuestion == nil && !showsQuestionEditor && questionStudyEditor == nil
+            && (questionStudy == nil || questionStudy?.isClosed == true)
+    }
+
     var body: some View {
         let projection = activeQuestions
+        let studySession = questionStudy
+        let studyDismissalID = studySession?.state.reviewID
+        let studyEditor = questionStudyEditor
         NavigationStack {
             List {
                 Section {
@@ -40,7 +52,7 @@ struct PinkhaResearchTopicQuestionsView: View {
                     Button(tr(projection == nil ? "קריאת הקושיות המקושרות" : "רענון הקישורים",
                               projection == nil ? "Read linked questions" : "Refresh links")) { readQuestions() }
                         .disabled(state.isLoading || state.isOpening || model.isLoading || model.isSaving
-                                  || model.topicSources.isEmpty || reviewingQuestion != nil)
+                                  || model.topicSources.isEmpty || !canPresentQuestion)
                         .accessibilityIdentifier("pinkha-topic-questions-read")
                     if state.isLoading || state.isOpening {
                         ProgressView(state.isOpening ? tr("בודק את הקושיה…", "Checking question…")
@@ -72,9 +84,25 @@ struct PinkhaResearchTopicQuestionsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) { retire(); dismiss() }
+                    Button(tr("סגירה", "Close")) { retire(); questionStudy?.retire(); dismiss() }
                 }
             }
+            .sheet(isPresented: $showsQuestionEditor, onDismiss: {
+                questionEditorDidDismiss(studyEditor, session: studySession)
+            }) {
+                PinkhaResearchQuestionEditor(model: model, expected: editingQuestion)
+            }
+            .sheet(item: Binding(
+                get: { questionStudy?.presentation },
+                set: { value in
+                    if case nil = value, let studyDismissalID, questionStudy === studySession {
+                        studySession?.hideReview(studyDismissalID)
+                    }
+                }), onDismiss: {
+                    questionStudyDidDismiss(studyDismissalID, session: studySession)
+                }) { _ in
+                    if let studySession { PinkhaResearchQuestionStudyView(session: studySession) }
+                }
             .sheet(item: $reviewingQuestion, onDismiss: {
                 // Preserve the original review/save lifetime. Dismissal requests
                 // a fresh read; it is never treated as a successful write.
@@ -97,8 +125,9 @@ struct PinkhaResearchTopicQuestionsView: View {
             let error = ($0.userInfo?["reason"] as? String)
                 .flatMap(TorahRelatedDocumentsAccessError.init(rawValue:)) ?? .invalidated
             retire(error: error)
+            questionStudy?.retire()
         }
-        .onDisappear { retire() }
+        .onDisappear { retire(); questionStudy?.retire() }
         .accessibilityIdentifier("pinkha-topic-questions")
     }
 
@@ -133,7 +162,7 @@ struct PinkhaResearchTopicQuestionsView: View {
                     "Search matches question and resolution text. Selecting a capture filters by that saved capture and keeps the other matching sources on each question. Coverage and link data remain complete; opening a question checks them again."))
         }
         .disabled(state.isOpening || state.isLoading || model.isLoading || model.isSaving
-                  || reviewingQuestion != nil)
+                  || !canPresentQuestion)
     }
 
     private func resetFilters() {
@@ -152,6 +181,19 @@ struct PinkhaResearchTopicQuestionsView: View {
                            "\(visibleRows.count) of \(projection.rows.count) linked questions"), style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-topic-questions-filter-count")
+            if !visibleRows.isEmpty {
+                Button(tr("לימוד קושיות הקבוצה המוצגות", "Study displayed group questions")) {
+                    startStudy()
+                }
+                .disabled(state.isOpening || state.isLoading || model.isLoading || model.isSaving
+                          || !canPresentQuestion)
+                .accessibilityIdentifier("pinkha-topic-questions-start-study")
+                AnytypeText(tr("הסבב שומר את הקושיות המוצגות בסדר הזה, כולל בחירת לכידת המקור. רענון בסבב מעדכן את תוכנן ואת זמינותן בלי להוסיף קושיות או לעקוב אחר שינויים בקישורי הקבוצה.",
+                               "The working set captures the displayed questions in this order, including the selected capture filter. Refreshing it updates their content and availability without adding questions or following changes to the group's links."),
+                            style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("pinkha-topic-questions-study-scope")
+            }
             if projection.rows.isEmpty {
                 AnytypeText(tr("לא נמצאו קושיות מקושרות בקריאה הזאת.",
                                "No linked questions were found in this read."), style: .bodyRegular)
@@ -183,6 +225,10 @@ struct PinkhaResearchTopicQuestionsView: View {
                         navigate(to: row, review: true)
                     }
                     .accessibilityIdentifier("pinkha-topic-question-review")
+                    Button(tr("לימוד מהקושיה הזאת", "Study from this question")) {
+                        startStudy(at: row.id)
+                    }
+                    .accessibilityIdentifier("pinkha-topic-question-study-from")
                     Button(tr("מעבר למקום במסמך", "Go to location in document")) {
                         navigate(to: row, review: false)
                     }
@@ -190,7 +236,7 @@ struct PinkhaResearchTopicQuestionsView: View {
                 }
                 .buttonStyle(.borderless)
                 .disabled(state.isOpening || state.isLoading || model.isLoading || model.isSaving
-                          || reviewingQuestion != nil)
+                          || !canPresentQuestion)
             }
         }
     }
@@ -261,7 +307,7 @@ struct PinkhaResearchTopicQuestionsView: View {
     }
 
     private func navigate(to row: PinkhaResearchTopicQuestions.Row, review: Bool) {
-        guard !state.isOpening, !state.isLoading, reviewingQuestion == nil,
+        guard !state.isOpening, !state.isLoading, canPresentQuestion,
               let visible = activeQuestions else { return }
         let request: PinkhaResearchTopicQuestionsState.ActionRequest
         do {
@@ -275,7 +321,7 @@ struct PinkhaResearchTopicQuestionsView: View {
             do {
                 let current = try await model.topicQuestions(for: request.input)
                 try Task.checkCancellation()
-                guard workID == operation, reviewingQuestion == nil, state.accepts(request) else { return }
+                guard workID == operation, canPresentQuestion, state.accepts(request) else { return }
                 try model.validateTopicQuestionsInput(request.input)
                 guard let question = try state.completeAction(request, fresh: current) else { return }
                 // No suspension between the current owner/payload check and the
@@ -289,12 +335,76 @@ struct PinkhaResearchTopicQuestionsView: View {
         }
     }
 
+    private func startStudy(at questionID: UUID? = nil) {
+        guard !state.isOpening, !state.isLoading, canPresentQuestion,
+              let visible = activeQuestions else { return }
+        let selection: PinkhaResearchTopicQuestions.StudyRequest
+        let action: PinkhaResearchTopicQuestionsState.ActionRequest
+        do {
+            try model.validateTopicQuestionsInput(visible.input)
+            selection = try visible.prepareStudy(query: query, questionKind: questionKind,
+                includesResolved: includesResolved, sourceID: sourceID, startingAt: questionID)
+            guard let row = visible.rows.first(where: { $0.id == selection.startingQuestionID }) else {
+                throw PinkhaResearchError.missingItem
+            }
+            // Reuse the original once-only action and busy state. A replacement
+            // read or retirement invalidates this admission before any await.
+            action = try state.beginAction(row)
+        } catch { retire(error: error); return }
+        let operation = UUID()
+        workID = operation
+        workTask = Task {
+            defer { finishWork(operation) }
+            do {
+                let current = try await model.topicQuestions(for: action.input)
+                try Task.checkCancellation()
+                guard workID == operation, canPresentQuestion, state.accepts(action) else { return }
+                try model.validateTopicQuestionsInput(action.input)
+                let study = try current.study(for: selection)
+                guard try state.completeAction(action, fresh: current) != nil else { return }
+                // No suspension between original action consumption and handing
+                // the captured questions to the unchanged original study owner.
+                questionStudy = PinkhaResearchQuestionStudySession(model: model, state: study)
+            } catch {
+                guard workID == operation else { return }
+                state.failAction(action, error: error is CancellationError ? nil : error)
+            }
+        }
+    }
+
+    /// The original review's actual dismissal and second authorized read admit
+    /// its editor. A binding update or cancellation cannot stand in for that.
+    private func questionStudyDidDismiss(_ presentationID: UUID?,
+                                         session: PinkhaResearchQuestionStudySession?) {
+        guard let presentationID, let session, questionStudy === session else { return }
+        session.reviewDidDismiss(presentationID) { editor in
+            guard questionStudy === session, !showsQuestionEditor, questionStudyEditor == nil,
+                  reviewingQuestion == nil else { return false }
+            editingQuestion = editor.input.question
+            questionStudyEditor = editor
+            showsQuestionEditor = true
+            return true
+        }
+    }
+
+    private func questionEditorDidDismiss(_ editor: PinkhaResearchQuestionStudy.Editor?,
+                                          session: PinkhaResearchQuestionStudySession?) {
+        guard let editor, let session, questionStudy === session,
+              questionStudyEditor?.id == editor.id else { return }
+        questionStudyEditor = nil
+        editingQuestion = nil
+        session.editorDidDismiss(editor.id)
+    }
+
     private func finishWork(_ operation: UUID) {
         guard workID == operation else { return }
         workID = nil
         workTask = nil
     }
 
+    /// Retire only this list's pending entry/read. The existing Study session
+    /// owns its captured refresh and acknowledged writes; model reload/save
+    /// notifications must not cancel that original continuation.
     private func retire(error: (any Error)? = nil) {
         workID = nil
         workTask?.cancel()
