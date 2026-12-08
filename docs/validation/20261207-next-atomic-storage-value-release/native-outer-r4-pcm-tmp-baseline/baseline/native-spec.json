@@ -1,0 +1,204 @@
+{
+  "attempt": "baseline-r4-pcm-tmp-20261208-f4487ab8",
+  "candidateSourceNotAuthorized": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+  "cohort": "baseline",
+  "control": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp",
+  "controllerSHA256": "d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c",
+  "dependencies": {
+    "actualArtifactCount": "NOT_RUN; preserve complete actual tree",
+    "defaultProtocPreserved": true,
+    "originalLiteralSymlinks": 2,
+    "pins": 3,
+    "privateGitReads": "No network/lazy fetch; actual own clone origin and exact same-phase object provenance only",
+    "regularFiles": 1026,
+    "trackedEntries": 1028
+  },
+  "destination": "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+  "executionBinding": null,
+  "expectedCases": [
+    "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+    "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+    "AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()",
+    "AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()",
+    "AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()",
+    "AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()",
+    "AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()",
+    "AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()",
+    "AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()",
+    "AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()"
+  ],
+  "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+  "inputs": [
+    {
+      "bytes": 6408,
+      "mode": "100644",
+      "path": "canonical-phase-accounting-r2.py",
+      "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+    },
+    {
+      "bytes": 7494,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/legacy-native03-current-closure.json",
+      "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+    },
+    {
+      "bytes": 29808,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/legacy-primary.json",
+      "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+    },
+    {
+      "bytes": 11508,
+      "mode": "100644",
+      "path": "canonical-phase-proof-inputs/root-cold-r4-receipt.json",
+      "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+    },
+    {
+      "bytes": 21317,
+      "mode": "100644",
+      "path": "original-App-Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 216553,
+      "mode": "100644",
+      "path": "original-dependency-git-map.json",
+      "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+    },
+    {
+      "bytes": 204187,
+      "mode": "100644",
+      "path": "original-package-inputs.json",
+      "sha256": "86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30"
+    },
+    {
+      "bytes": 6522,
+      "mode": "100644",
+      "path": "original-target-membership.json",
+      "sha256": "c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7"
+    },
+    {
+      "bytes": 1965,
+      "mode": "100644",
+      "path": "root-native-preparation-source-allocation.json",
+      "sha256": "c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3"
+    },
+    {
+      "bytes": 1649,
+      "mode": "100644",
+      "path": "root-product-source-allocation.json",
+      "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+    }
+  ],
+  "jobs": 1,
+  "lifecycle": {
+    "actualExecution": "NOT_RUN",
+    "directSourceParentControllerSHA256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f",
+    "noSignalAfterRetirement": true,
+    "original14FunctionsExact": true,
+    "parentControllerSHA256": "fe05444a3535bdd58e5156227adc84e8e2befe6f3bb3ce06359e9c9d8e77ef3f",
+    "retainedProcessObject": true,
+    "soleWait4Reaper": true
+  },
+  "methods": 10,
+  "nativeDiskBytes": 2684354560,
+  "nativeMemoryBytes": 2147483648,
+  "originalPackage": {
+    "baselineBytes": 150664,
+    "candidateBytes": 150745,
+    "existingTestFiles": 6,
+    "generatedPackageLock": "Must be created by the original resolver; never synthesized",
+    "newFixtureFiles": 1,
+    "newTestFiles": 1,
+    "originalFiles": 68,
+    "originalManifestsUnchanged": true,
+    "packages": [
+      "AnytypeCore",
+      "Logger",
+      "AppTarget"
+    ],
+    "phaseBytes": 150664,
+    "phaseFiles": 69,
+    "sourceMaterialization": "Complete original package closure; no copied class or substitute test target",
+    "testTarget": "AnytypeCoreTests"
+  },
+  "ownership": {
+    "noCacheReuse": true,
+    "noOldTaskStreamWorkspaceReadOrMutation": true,
+    "oldRawPending67feConservativelyCountedByCanonicalPolicy": true,
+    "originalOwnersReleased": false,
+    "sharedRootRefsReadOrWritten": false
+  },
+  "peers": [
+    {
+      "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 268435456,
+      "label": "root",
+      "memoryBytes": 268435456,
+      "note": "Current source coordination forecast; future dispatch requires fresh actual binding."
+    },
+    {
+      "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 2751463424,
+      "label": "engine",
+      "memoryBytes": 2415919104,
+      "note": "Current conservative held envelope 2624MiB disk/2304MiB memory; Root-confirmed unreleased original phase, Engine grant0be85a85 and current Root host observation2ee22d2d. Original live ledger admission still applies; no release or new Native authority."
+    },
+    {
+      "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+      "diskBytes": 2751463424,
+      "label": "research",
+      "memoryBytes": 2415919104,
+      "note": "Current conservative held envelope 2624MiB disk/2304MiB memory; Root-confirmed unreleased original phase, Engine grant0be85a85 and current Root host observation2ee22d2d. Original live ledger admission still applies; no release or new Native authority."
+    }
+  ],
+  "qualifiedRootHEAD": "83eac610282470663ef9ae493070ee4576f07d49",
+  "resultPolicy": {
+    "actualAssertionsDistinctFromFailedMethodCount": true,
+    "actualBaselineAndCandidateOutcomes": "NOT_RUN; each result must come from the original Xcode method nodes",
+    "attachmentExportIsSeparateActualObservation": true,
+    "baselineFailureAssumed": false,
+    "candidateAuthorized": false,
+    "compileAndResolveFailuresPreserved": true,
+    "complete10RequiresOriginalXCResultCaseMembership": true,
+    "currentApplicationCaller": false,
+    "fullExistingPrivateTreesAndRawEvidenceRetained": true,
+    "metadataRestoreQualification": false,
+    "originalKeepAlwaysAttachmentsKeptInCompleteXCResult": true,
+    "unreadNativeMethodCountIsNull": true,
+    "wholeApp": false
+  },
+  "routeSource": {
+    "parentControllerSHA256": "fcc01ca5420fa012b972a0ba4ac3bbba77a65ff9ef05436bd02ff732e6a6b57f",
+    "parentInnerPublic": "b13516ed8490e128519d9fbf7538820722a96033",
+    "parentOuterPublic": "a6ee66087bad634b28a626a226ea414571d9becc",
+    "wholeOriginalInputsProofSHA256": "2c75a8498e1e24dacb19ea7f593161a313f69215df86ee3190cee8a688181b23"
+  },
+  "schema": "pinkha.atomic-storage-baseline-native-spec/1",
+  "simulator": false,
+  "source": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+  "sourceDiskBytes": 167772160,
+  "sourceMemoryBytes": 268435456,
+  "sourceReview": {
+    "fixturePeer": null,
+    "rootController": null,
+    "rootOuter": null,
+    "rootProduct": null
+  },
+  "status": "SOURCE_ONLY_REQUIRES_SEPARATE_ROOT_GRANT",
+  "timeoutsSeconds": {
+    "cleanup": 180,
+    "destination": 90,
+    "native": 900,
+    "overall": 2100,
+    "perMethod": 60,
+    "resolve": 240,
+    "scheme": 90,
+    "xcresultReaderEach": 60
+  },
+  "transport": "UNBOUND; the original finite strict-SSH lifecycle is source-only. No Mac/source-stage/native permission.",
+  "work": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8"
+}

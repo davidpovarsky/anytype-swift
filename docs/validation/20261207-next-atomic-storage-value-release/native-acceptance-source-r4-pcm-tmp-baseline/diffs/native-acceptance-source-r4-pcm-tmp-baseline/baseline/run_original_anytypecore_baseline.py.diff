@@ -1,0 +1,78 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r3-current-engine-identity/baseline/run_original_anytypecore_baseline.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r4-pcm-tmp-baseline/baseline/run_original_anytypecore_baseline.py
+@@ -15,7 +15,7 @@
+ RUN = "chat-f4487ab8e6b34c8dabbdda5d676e76ed"
+ ROOT_AGENT = "agent-47d24eb4e77347f6a89ad79ed46edd17"
+ EXPECTED_HOST = "109bcd84-6a7a-475f-9c53-0cf427912d04"
+-WORK = P("/Users/m1/builds/pinkha-next-atomic-storage-baseline-r3-current-engine-identity-255b921a-f4487ab8")
++WORK = P("/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8")
+ LEDGER = P("/Users/m1/.local/state/mac-storage")
+ DEV = P("/Applications/Xcode.app/Contents/Developer")
+ PRODUCT = "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift"
+@@ -344,6 +344,7 @@
+     import errno
+     volatile = WORK/"cache/derived-data/Build/Intermediates.noindex"
+     module_cache = WORK/"cache/swift-modules"
++    derived_module_cache = WORK/"cache/derived-data/ModuleCache.noindex"
+     active = [(label,p) for label,p in children
+               if id(p) not in retired_popen_identities and p.returncode is None]
+     native = active[0][1] if (not finalizing and r.get("nativeDispatched") is True
+@@ -380,12 +381,20 @@
+                             and len(p.relative_to(module_cache).parts)==2
+                             and re.fullmatch(r"[A-Z0-9]{1,64}",p.parent.name) is not None
+                             and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\.pcm\.lock",p.name) is not None)
++                        # The actual native build may rename only this generated
++                        # two-level PCM temporary leaf. Permanent PCM content and
++                        # resolver/other phases retain their original strictness.
++                        native_pcm_tmp = (native is not None
++                            and p.is_relative_to(derived_module_cache)
++                            and len(p.relative_to(derived_module_cache).parts)==2
++                            and re.fullmatch(r"[A-Z0-9]{1,64}",p.parent.name) is not None
++                            and re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.+-]{0,223}\.pcm\.tmp",p.name) is not None)
+                         native_intermediate = native is not None and p.is_relative_to(volatile)
+                         if (missing.errno!=errno.ENOENT or live is None or finalizing
+                                 or id(live) in retired_popen_identities
+                                 or live.returncode is not None
+                                 or p.parent!=P(directory) or p.name not in fs
+-                                or not (native_intermediate or module_lock)):
++                                or not (native_intermediate or module_lock or native_pcm_tmp)):
+                             raise
+                         owner=json.loads(regular(WORK/".atomic-storage-owner.json"))
+                         assert (owner["agent_id"]==AGENT and owner["conversation_id"]==CONVERSATION
+@@ -403,7 +412,8 @@
+                         event={"path":str(p),"at":now(),"sweep":sweep,
+                                "childLabel":live_label,"observedErrno":missing.errno,
+                                "originalInputsExcluded":True,"missingOnImmediateReread":None,
+-                               "generatedScope":"swift-module-lock" if module_lock else "build-intermediate"}
++                               "generatedScope":("derived-module-pcm-temporary" if native_pcm_tmp
++                                                 else "swift-module-lock" if module_lock else "build-intermediate")}
+                         races.append(event); raced += 1
+                         try:
+                             st=p.lstat()
+@@ -412,7 +422,7 @@
+                             event["missingOnImmediateReread"]=True
+                             continue
+                         event["missingOnImmediateReread"]=False
+-                        assert st.st_uid==501 and (stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode))
++                        assert st.st_uid==501 and (stat.S_ISREG(st.st_mode) or (not native_pcm_tmp and stat.S_ISLNK(st.st_mode)))
+                     key=(st.st_dev,st.st_ino)
+                     if key not in seen:
+                         total+=st.st_blocks*512; seen.add(key)
+@@ -1053,7 +1063,7 @@
+     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine=="arm64"
+     assert os.getpgrp()==os.getpid(), "Explicit own controller session required"
+     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()
+-    assert control==P("/Users/m1/builds/pinkha-next-atomic-storage-controls-r3-255b921a-f4487ab8/native-baseline-r3-current-engine-identity")
++    assert control==P("/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp")
+     for p in (P("/Users/m1"),P("/Users/m1/builds"),control.parent,control,control/"inputs",
+               LEDGER,LEDGER/"leases",LEDGER/"locks"):
+         st=p.lstat()
+@@ -1082,7 +1092,7 @@
+     assert spec["destination"]==DESTINATION and spec["jobs"]==1 and spec["simulator"] is False
+     assert (spec["nativeDiskBytes"],spec["nativeMemoryBytes"])==(OWN_DISK,OWN_MEMORY)
+     assert (spec["sourceDiskBytes"],spec["sourceMemoryBytes"])==(SOURCE_DISK,SOURCE_MEMORY)
+-    assert spec["attempt"]=="baseline-r3-current-engine-identity-20261208-f4487ab8"
++    assert spec["attempt"]=="baseline-r4-pcm-tmp-20261208-f4487ab8"
+     assert allocation["schema"]=="pinkha.atomic-storage-root-native-allocation/1"
+     assert allocation["authorized"] is True and allocation["attempts"]==1
+     assert re.fullmatch("[0-9a-f]{64}",allocation["rootAuthorizationReference"])

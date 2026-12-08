@@ -1,0 +1,15 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/baseline/read_native_closure.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/read_native_closure.py
+@@ -2,9 +2,9 @@
+ from pathlib import Path
+ assert socket.gethostname()==CFG["host"] and os.getuid()==os.geteuid()==501
+ work=Path(CFG["workspace"]);control=Path(CFG["control"]);phase=control/"evidence"/CFG["attempt"]
+-assert work==Path("/Users/m1/builds/pinkha-next-atomic-storage-baseline-r3-current-engine-identity-255b921a-f4487ab8")
+-assert control==Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r3-255b921a-f4487ab8/native-baseline-r3-current-engine-identity")
+-assert CFG["attempt"]=="baseline-r3-current-engine-identity-20261208-f4487ab8"
++assert work==Path("/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8")
++assert control==Path("/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp")
++assert CFG["attempt"]=="baseline-r4-pcm-tmp-20261208-f4487ab8"
+ state=Path("/Users/m1/.local/state/mac-storage/leases")
+ prefix="pinkha-next-atomic-storage-255b921a-"+CFG["attempt"]
+ r={"schema":"pinkha.atomic-storage-native-remote-closure-snapshot/1","signalsSent":False,"files":{},"processes":[],

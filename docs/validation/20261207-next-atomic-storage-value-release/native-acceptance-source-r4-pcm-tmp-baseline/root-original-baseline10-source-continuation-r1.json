@@ -1,0 +1,60 @@
+{
+  "schema": "pinkha.root.atomic-sampler-focused-source-acceptance/1",
+  "atUTC": "2026-12-08T03:14:29.422372+00:00",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "owner": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "task": "1221258535194862",
+  "status": "ACCEPTED_ORIGINAL_SAMPLER_SOURCE_ONLY",
+  "completeAtomicFunction": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/sampler-pcm-integration-source-r1/allocated_owned_bytes.atomic-pcm-tmp-r1.py",
+    "bytes": 6593,
+    "sha256": "897d73156bcd946f5148dd6da12d4dc02fef9e18e0447966b02922dd4a156972"
+  },
+  "completeAuthorProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/sampler-pcm-integration-source-r1/complete-source-inverse-and-control-reuse-r1.json",
+    "bytes": 233590,
+    "sha256": "257f34d2c3fd9c777e7122fc0fe1576970cbb5ea14b4995555ebe5d6cc61ad06"
+  },
+  "profiles": [
+    {
+      "profile": "baseline",
+      "changedFunction": "allocated_owned_bytes",
+      "unchangedFunctions": 42,
+      "sourceSHA256": "9078d536b31e7d0cc4e29c9b67b4ce9cf8aa4001eabccb07fac432daa7ee2ff5",
+      "nativeAuthorized": false
+    },
+    {
+      "profile": "candidate",
+      "changedFunction": "allocated_owned_bytes",
+      "unchangedFunctions": 43,
+      "sourceSHA256": "1cd792d19f409cafc3ec6b8d283862de3b24a878cd739bcba4bb9e0a58c4ab63",
+      "nativeAuthorized": false
+    }
+  ],
+  "exactCoreMapping": [
+    {
+      "before": "original-native40",
+      "after": "original-native10"
+    },
+    {
+      "before": ".anytypecore-cohort40-owner.json",
+      "after": ".atomic-storage-owner.json"
+    }
+  ],
+  "reason": "Root independently compared the complete Atomic function to the accepted complete Core function, differing only in the original Atomic phase/owner literals. Both original Atomic controller callers/owner bindings are preserved; only one function changes. Existing actual36 GCP controls apply to this exact two-literal mapping. No additional uncovered behavior requires duplicate test execution.",
+  "existingCoreActualControlProofSHA256": "f7ff767cdc8bb08359d177bd062fcfbaa3204b874bc3a98a2a1c010f4e2ac9f2",
+  "existingActualGCPControlsReused": 36,
+  "newRuntimeTests": 0,
+  "SwiftXCTestNativeCredit": 0,
+  "candidateRemainsInert": true,
+  "preservedProduct": {
+    "sourceFiles": 69,
+    "fixtureMethods": 10,
+    "dependencyPins": 3,
+    "dependencyEntries": 1028,
+    "appPins": 80,
+    "productRootAcceptanceSHA256": "4c9c9878a0f89c6664683814a643b855f5ccd21c5154b048f066f357d0136bdc"
+  },
+  "future": "Publish full source/readback; derive a fresh original baseline10 control namespace using this exact sampler and strictly necessary current source-review/path/hash bindings. Do not execute either source-only prototype. Fresh current owner/host admission and Root one-attempt baseline grant required. Original candidate remains gated by actual baseline disposition.",
+  "resourceRelease": false
+}
