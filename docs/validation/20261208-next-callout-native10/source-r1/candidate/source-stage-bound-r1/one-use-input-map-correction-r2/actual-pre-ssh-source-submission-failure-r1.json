@@ -1,0 +1,24 @@
+{
+  "created_at": 1796746521.5295625,
+  "duration_s": 0.22,
+  "error": null,
+  "exit_code": 1,
+  "finished_at": "2026-12-08T16:15:21.776937+00:00",
+  "host": "host_d9371d7904a92eba",
+  "id": "job_cfa070264b97",
+  "notified": {
+    "resend": null,
+    "telegram": null
+  },
+  "notify_spec": {},
+  "output": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/invoke-one-original-callout10-candidate-source-stage-r1.py\", line 5, in <module>\n    p=D/name;s=p.lstat();b=p.read_bytes()\n               ^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 849, in lstat\n    return self.stat(follow_symlinks=False)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/pathlib.py\", line 842, in stat\n    return os.stat(self, follow_symlinks=follow_symlinks)\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nFileNotFoundError: [Errno 2] No such file or directory: '/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/root-current-source-role-floor-after-callout10-candidate-r1.json'",
+  "output_truncated": false,
+  "read": false,
+  "severity": "warning",
+  "source": "exec@host_d9371d7904a92eba",
+  "started_at": "2026-12-08T16:15:21.557000+00:00",
+  "status": "failed",
+  "timeout_s": 240,
+  "tool": "exec",
+  "type": "job_result"
+}
