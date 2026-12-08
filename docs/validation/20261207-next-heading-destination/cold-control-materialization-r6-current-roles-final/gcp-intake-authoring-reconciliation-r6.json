@@ -1,0 +1,43 @@
+{
+  "NativeInvocations": 0,
+  "atUTC": "2026-12-08T08:22:51.658268+00:00",
+  "finding": "The three new GCP intake outputs were each explicitly observed absent after the uncertain write/read tool errors. Only the ordinary evidence writer was then executed; it succeeded with exclusive creates. The consumed Mac source-stage job2866 was never repeated.",
+  "retainedToolResponses": {
+    "exactSuccessfulRead": {
+      "content": [
+        {
+          "text": "{\"ok\":true,\"output\":\"[{\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/original-source-stage-single-submission-r6.json\\\", \\\"exists\\\": false, \\\"sha256\\\": null}, {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/original-source-stage-terminal-r6.json\\\", \\\"exists\\\": false, \\\"sha256\\\": null}, {\\\"path\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/complete-actual-source-stage-gcp-intake-r6.json\\\", \\\"exists\\\": false, \\\"sha256\\\": null}]\",\"duration\":0.16,\"returncode\":0}",
+          "type": "text"
+        }
+      ],
+      "isError": false,
+      "structuredContent": {
+        "duration": 0.16,
+        "ok": true,
+        "output": "[{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/original-source-stage-single-submission-r6.json\", \"exists\": false, \"sha256\": null}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/original-source-stage-terminal-r6.json\", \"exists\": false, \"sha256\": null}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/complete-actual-source-stage-gcp-intake-r6.json\", \"exists\": false, \"sha256\": null}]",
+        "returncode": 0
+      }
+    },
+    "firstIntakeWrite": {
+      "content": [
+        {
+          "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_exec`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+          "type": "text"
+        }
+      ],
+      "isError": true
+    },
+    "firstReadReconciliation": {
+      "content": [
+        {
+          "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_exec`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+          "type": "text"
+        }
+      ],
+      "isError": true
+    }
+  },
+  "runtimeReplayed": false,
+  "schema": "pinkha-original-r6-gcp-evidence-authoring-reconciliation/1",
+  "sourceStageSubmissions": 1
+}

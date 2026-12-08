@@ -1,0 +1,139 @@
+{
+  "NativeInvocations": 0,
+  "ResearchSourceMiB": [
+    64,
+    256
+  ],
+  "actualMacReceiptProducerBinding": {
+    "admission": {
+      "availableMemory": 12541304504,
+      "freeDisk": 13699633152,
+      "requiredDisk": 7017070592,
+      "requiredMemory": 2709520384
+    },
+    "allOwnedChildrenClosed": true,
+    "cacheCopy": false,
+    "cacheMutation": false,
+    "cacheReuse": false,
+    "children": 10,
+    "compilerDispatched": false,
+    "controllerPGID": 42867,
+    "controllerPID": 42867,
+    "error": null,
+    "historicalCacheReadOnlyHashing": true,
+    "nativeControlDirectory": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r6-current-roles-control-inputs",
+    "nativeDispatched": false,
+    "receiptBytes": 3074243,
+    "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r6-current-roles.json",
+    "receiptSHA256": "4ba231a6853dea04daa3993563c5ab5b7bf7d840c04ea35d9cd5bed563c498a5",
+    "sourceBytes": 3628921,
+    "sourceCount": 301,
+    "sourcePrepared": true,
+    "stagedControlBytes": 926965,
+    "stagedControlFiles": 21,
+    "status": "SOURCE_PREPARED"
+  },
+  "atUTC": "2026-12-08T08:20:20.450858+00:00",
+  "completeMacReceiptIndependentlyRead": false,
+  "currentGCPNumericObservations": [
+    {
+      "groupState": "ESRCH",
+      "label": "original-stage-invoker",
+      "notSignalAuthority": true,
+      "pgid": 2730876,
+      "pid": 2730876,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupState": "ESRCH",
+      "label": "retained-strict-SSH",
+      "notSignalAuthority": true,
+      "pgid": 2730877,
+      "pid": 2730877,
+      "pidState": "ESRCH"
+    }
+  ],
+  "fullRawFiles": [
+    {
+      "bytes": 2724,
+      "content": "{\n  \"command\": [\n    \"sudo\",\n    \"-n\",\n    \"-u\",\n    \"ubuntu\",\n    \"-H\",\n    \"ssh\",\n    \"-o\",\n    \"BatchMode=yes\",\n    \"-o\",\n    \"StrictHostKeyChecking=yes\",\n    \"-o\",\n    \"ConnectTimeout=5\",\n    \"scaleway-mac\",\n    \"python3 -\"\n  ],\n  \"ended\": \"2026-12-08T08:18:00.475429+00:00\",\n  \"exitCode\": 0,\n  \"fileBackedStdin\": true,\n  \"nativeDispatched\": false,\n  \"outerWaitSeconds\": 180,\n  \"pgid\": 2730877,\n  \"pid\": 2730877,\n  \"registeredBeforeUnmask\": true,\n  \"remoteDeadlineSeconds\": 150,\n  \"remoteSourceSHA256\": \"432ffa8986edefed267bdf444b465d8ccf685ae54d4255fd21dd97bd60decfa1\",\n  \"remoteSummary\": {\n    \"admission\": {\n      \"availableMemory\": 12541304504,\n      \"freeDisk\": 13699633152,\n      \"requiredDisk\": 7017070592,\n      \"requiredMemory\": 2709520384\n    },\n    \"allOwnedChildrenClosed\": true,\n    \"cacheCopy\": false,\n    \"cacheMutation\": false,\n    \"cacheReuse\": false,\n    \"children\": 10,\n    \"compilerDispatched\": false,\n    \"controllerPGID\": 42867,\n    \"controllerPID\": 42867,\n    \"error\": null,\n    \"historicalCacheReadOnlyHashing\": true,\n    \"nativeControlDirectory\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r6-current-roles-control-inputs\",\n    \"nativeDispatched\": false,\n    \"receiptBytes\": 3074243,\n    \"receiptPath\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r6-current-roles.json\",\n    \"receiptSHA256\": \"4ba231a6853dea04daa3993563c5ab5b7bf7d840c04ea35d9cd5bed563c498a5\",\n    \"sourceBytes\": 3628921,\n    \"sourceCount\": 301,\n    \"sourcePrepared\": true,\n    \"stagedControlBytes\": 926965,\n    \"stagedControlFiles\": 21,\n    \"status\": \"SOURCE_PREPARED\"\n  },\n  \"schema\": \"pinkha-heading-destination-cold-control-stage-transport/1\",\n  \"source\": \"d4712b7042d0928f902e1b06a5cf114c685291bd\",\n  \"stagedControlBytes\": 926965,\n  \"stagedControlFiles\": 21,\n  \"started\": \"2026-12-08T08:17:17.325428+00:00\",\n  \"state\": \"closed\",\n  \"stderr\": {\n    \"bytes\": 0,\n    \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/cold-controller-stage-r6-current-roles-stderr.bin\",\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"stdout\": {\n    \"bytes\": 927,\n    \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/cold-controller-stage-r6-current-roles-stdout.bin\",\n    \"sha256\": \"564b734d7ee07a7fa6acde5fd22894c4ca976fca21e7d55ff7f722286bfce3e7\"\n  },\n  \"transportClosure\": {\n    \"exitCode\": 0,\n    \"groupState\": \"ESRCH\",\n    \"pgid\": 2730877,\n    \"pid\": 2730877,\n    \"pidState\": \"ESRCH\",\n    \"reaped\": true,\n    \"verified\": true\n  }\n}\n",
+      "gitBlob": "c08442e91a448b3176d7b8983d6d52c5b05eb767",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/cold-controller-stage-r6-current-roles-transport.json",
+      "sha256": "96d72da49c0300c28d6981e8782121aa427bb32febbec671727af66941d4aa96"
+    },
+    {
+      "bytes": 927,
+      "content": "{\"receiptPath\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r6-current-roles.json\", \"receiptSHA256\": \"4ba231a6853dea04daa3993563c5ab5b7bf7d840c04ea35d9cd5bed563c498a5\", \"receiptBytes\": 3074243, \"controllerPID\": 42867, \"controllerPGID\": 42867, \"status\": \"SOURCE_PREPARED\", \"sourcePrepared\": true, \"sourceCount\": 301, \"sourceBytes\": 3628921, \"stagedControlFiles\": 21, \"stagedControlBytes\": 926965, \"nativeControlDirectory\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r6-current-roles-control-inputs\", \"children\": 10, \"allOwnedChildrenClosed\": true, \"admission\": {\"freeDisk\": 13699633152, \"requiredDisk\": 7017070592, \"availableMemory\": 12541304504, \"requiredMemory\": 2709520384}, \"error\": null, \"nativeDispatched\": false, \"compilerDispatched\": false, \"historicalCacheReadOnlyHashing\": true, \"cacheReuse\": false, \"cacheMutation\": false, \"cacheCopy\": false}\n",
+      "gitBlob": "c65e6bb15a9f420d39217a54441a513e39f48acd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/cold-controller-stage-r6-current-roles-stdout.bin",
+      "sha256": "564b734d7ee07a7fa6acde5fd22894c4ca976fca21e7d55ff7f722286bfce3e7"
+    },
+    {
+      "bytes": 0,
+      "content": "",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/cold-controller-stage-r6-current-roles-stderr.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 652,
+      "content": "{\n  \"at\": \"2026-12-08T08:17:17.267667+00:00\",\n  \"count\": 1,\n  \"grantSHA256\": \"106541c4ca24c79df27d4f85099ef6cf6a8e12d29f3df58564955e17a487a3b5\",\n  \"intentSHA256\": \"e69e669f9a4495e7c5a9760df16d6e839d51faeb659ff5a0ccddad43c6e8f96e\",\n  \"nativeInvocations\": 0,\n  \"pgid\": 2730876,\n  \"pid\": 2730876,\n  \"publicCommit\": \"64253a6727f0ea24abc11c72a1e52df40e281efb\",\n  \"publicReadbackSHA256\": \"d7a9b027419e077784a7fbcbffd0fed3b04565d642f8a5566c1e0cd91aa75a00\",\n  \"retry\": false,\n  \"schema\": \"pinkha-heading-one-authorized-cold-control-stage-invocation/2\",\n  \"sourceBudget\": {\n    \"diskMiB\": 64,\n    \"ramMiB\": 256\n  },\n  \"sourceOutcome\": \"PENDING_ACTUAL_RESULT\"\n}\n",
+      "gitBlob": "7019666ab9655b411a75b74a5cebaceb37919ddc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/source-stage-invocation-r6.json",
+      "sha256": "a606741c1f09b64ee0aea11a989293f0e50ec495365225cf56b690004a4c2e01"
+    },
+    {
+      "bytes": 1196,
+      "content": "{\n  \"NativeInvocations\": 0,\n  \"actual\": {\n    \"host\": \"host_d9371d7904a92eba\",\n    \"job_id\": \"job_2866ea85e4b0\",\n    \"message\": \"Task started in background as job_2866ea85e4b0. It will not block. When you next need its result \\u2014 or when the user asks if it finished \\u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\\\"job_2866ea85e4b0\\\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \\u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.\",\n    \"ok\": true,\n    \"poll_hint\": \"notifications_check\",\n    \"status\": \"running\",\n    \"tool\": \"exec\"\n  },\n  \"atUTC\": \"2026-12-08T08:20:20.450858+00:00\",\n  \"command\": \"sudo /usr/bin/python3 /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/invoke-one-source-stage-r6-current-roles.py\",\n  \"schema\": \"pinkha-original-r6-one-source-stage-submission/1\",\n  \"toolSubmissions\": 1\n}\n",
+      "gitBlob": "54c0893fb3809d3beda797d936c2a8db025307b5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/original-source-stage-single-submission-r6.json",
+      "sha256": "d1c0afcb68631c3074620df533716500ac25f16df6a358a6b4ca3f98f9f53864"
+    },
+    {
+      "bytes": 2143,
+      "content": "{\n  \"created_at\": 1796717837.1618311,\n  \"duration_s\": 43.31,\n  \"error\": null,\n  \"exit_code\": 0,\n  \"finished_at\": \"2026-12-08T08:18:00.493110+00:00\",\n  \"host\": \"host_d9371d7904a92eba\",\n  \"id\": \"job_2866ea85e4b0\",\n  \"notified\": {\n    \"resend\": null,\n    \"telegram\": null\n  },\n  \"notify_spec\": {},\n  \"output\": \"{\\\"receiptPath\\\": \\\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/cold-controller-stage-r6-current-roles-transport.json\\\", \\\"receiptSHA256\\\": \\\"96d72da49c0300c28d6981e8782121aa427bb32febbec671727af66941d4aa96\\\", \\\"receiptBytes\\\": 2724, \\\"state\\\": \\\"closed\\\", \\\"exitCode\\\": 0, \\\"remoteSummary\\\": {\\\"receiptPath\\\": \\\"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r6-current-roles.json\\\", \\\"receiptSHA256\\\": \\\"4ba231a6853dea04daa3993563c5ab5b7bf7d840c04ea35d9cd5bed563c498a5\\\", \\\"receiptBytes\\\": 3074243, \\\"controllerPID\\\": 42867, \\\"controllerPGID\\\": 42867, \\\"status\\\": \\\"SOURCE_PREPARED\\\", \\\"sourcePrepared\\\": true, \\\"sourceCount\\\": 301, \\\"sourceBytes\\\": 3628921, \\\"stagedControlFiles\\\": 21, \\\"stagedControlBytes\\\": 926965, \\\"nativeControlDirectory\\\": \\\"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r6-current-roles-control-inputs\\\", \\\"children\\\": 10, \\\"allOwnedChildrenClosed\\\": true, \\\"admission\\\": {\\\"freeDisk\\\": 13699633152, \\\"requiredDisk\\\": 7017070592, \\\"availableMemory\\\": 12541304504, \\\"requiredMemory\\\": 2709520384}, \\\"error\\\": null, \\\"nativeDispatched\\\": false, \\\"compilerDispatched\\\": false, \\\"historicalCacheReadOnlyHashing\\\": true, \\\"cacheReuse\\\": false, \\\"cacheMutation\\\": false, \\\"cacheCopy\\\": false}, \\\"frozenSource\\\": null, \\\"transportClosure\\\": {\\\"pid\\\": 2730877, \\\"pgid\\\": 2730877, \\\"reaped\\\": true, \\\"exitCode\\\": 0, \\\"pidState\\\": \\\"ESRCH\\\", \\\"groupState\\\": \\\"ESRCH\\\", \\\"verified\\\": true}, \\\"error\\\": null}\",\n  \"output_truncated\": false,\n  \"read\": false,\n  \"severity\": \"info\",\n  \"source\": \"exec@host_d9371d7904a92eba\",\n  \"started_at\": \"2026-12-08T08:17:17.182140+00:00\",\n  \"status\": \"succeeded\",\n  \"timeout_s\": 240,\n  \"tool\": \"exec\",\n  \"type\": \"job_result\"\n}\n",
+      "gitBlob": "0beb50f524351b272eca0a8a36ae69d4225f1ff4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/original-source-stage-terminal-r6.json",
+      "sha256": "f98c3e44eaf3ff0cafde84a0e5586747e35bdf9b6b5479f56a7bb84ba9308b02"
+    }
+  ],
+  "historicalCause": "UNATTRIBUTED",
+  "historicalPhysicalContinuity": "FAILED",
+  "independentReadEnvelope": {
+    "actualReceiptBytes": 3074243,
+    "base64MaximumBytes": 4098992,
+    "framingMaximumBytes": 2048,
+    "maximumStdoutBytes": 4166576,
+    "proofMaximumBytes": 65536,
+    "unchangedStdoutCap": 4194304
+  },
+  "job": {
+    "created_at": 1796717837.1618311,
+    "duration_s": 43.31,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T08:18:00.493110+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_2866ea85e4b0",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"receiptPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r6-current-roles-final/cold-controller-stage-r6-current-roles-transport.json\", \"receiptSHA256\": \"96d72da49c0300c28d6981e8782121aa427bb32febbec671727af66941d4aa96\", \"receiptBytes\": 2724, \"state\": \"closed\", \"exitCode\": 0, \"remoteSummary\": {\"receiptPath\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r6-current-roles.json\", \"receiptSHA256\": \"4ba231a6853dea04daa3993563c5ab5b7bf7d840c04ea35d9cd5bed563c498a5\", \"receiptBytes\": 3074243, \"controllerPID\": 42867, \"controllerPGID\": 42867, \"status\": \"SOURCE_PREPARED\", \"sourcePrepared\": true, \"sourceCount\": 301, \"sourceBytes\": 3628921, \"stagedControlFiles\": 21, \"stagedControlBytes\": 926965, \"nativeControlDirectory\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r6-current-roles-control-inputs\", \"children\": 10, \"allOwnedChildrenClosed\": true, \"admission\": {\"freeDisk\": 13699633152, \"requiredDisk\": 7017070592, \"availableMemory\": 12541304504, \"requiredMemory\": 2709520384}, \"error\": null, \"nativeDispatched\": false, \"compilerDispatched\": false, \"historicalCacheReadOnlyHashing\": true, \"cacheReuse\": false, \"cacheMutation\": false, \"cacheCopy\": false}, \"frozenSource\": null, \"transportClosure\": {\"pid\": 2730877, \"pgid\": 2730877, \"reaped\": true, \"exitCode\": 0, \"pidState\": \"ESRCH\", \"groupState\": \"ESRCH\", \"verified\": true}, \"error\": null}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-08T08:17:17.182140+00:00",
+    "status": "succeeded",
+    "timeout_s": 240,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "schema": "pinkha-original-r6-actual-source-stage-gcp-intake/1",
+  "separateGCPMiB": [
+    256,
+    512
+  ]
+}
