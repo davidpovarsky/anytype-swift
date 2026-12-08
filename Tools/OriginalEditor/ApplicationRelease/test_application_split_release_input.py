@@ -52,12 +52,21 @@ class ReleaseSplitInputControls(unittest.TestCase):
                        'execution_identity': identity}
         before_path = Path(owner['evidence']) / 'source-before.json'
         transport.write_new(before_path, self.before)
-        controller = {**contract['controller'], 'root': str(self.base / 'control')}
+        controller = {'repository': contract['repository'], **contract['controller'],
+                      'root': str(self.base / 'control')}
+        runner = 'Tools/OriginalEditor/ApplicationRelease/run_application_split_compiler.py'
+        execution_control = {
+            'schema': transport.SCHEMA, 'source_sha': self.before['head_sha'],
+            'controller': copy.deepcopy(controller),
+            'actual_runner': {'path': runner, 'sha256': 'e' * 64},
+            'actual_runtime_assertions_removed': False, 'native_abi_verifiers_changed': False,
+            'retained_cache_grants_acceptance': False,
+        }
         self.handoff = {
             'schema': transport.SCHEMA, 'status': 'COMPILER_EXPORT_READY_RUNTIME_NOT_RUN',
             'contract_sha256': transport.canonical(contract), 'compiler': owner,
             'intended_consumer': contract['consumer'], 'source': contract['source'],
-            'controller': controller, 'compiled_owner': identity,
+            'controller': copy.deepcopy(execution_control), 'compiled_owner': identity,
             'source_before_sha256': transport.digest(before_path), 'native_stageb_qualified': False,
         }
         self.handoff_path = Path(owner['evidence']) / 'compiler-handoff.json'
@@ -72,18 +81,12 @@ class ReleaseSplitInputControls(unittest.TestCase):
             'signature_verified': True, 'cleanup_complete': True,
             'verified_runtime_observations': observations,
         }
-        runner = 'Tools/OriginalEditor/ApplicationRelease/run_application_split_compiler.py'
         self.q = {
             'status': 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS',
             'phase': 'COMPLETE', 'source_sha': self.before['head_sha'], 'control_sha': controller['sha'],
             'execution_identity': identity, 'original_framework_build': 'PASS',
             'external_consumer_build': 'PASS', 'verified_runtime_observations': observations,
-            'execution_control': {
-                'schema': transport.SCHEMA, 'source_sha': self.before['head_sha'],
-                'controller': {'repository': contract['repository'], **controller},
-                'actual_runner': {'path': runner, 'sha256': 'e' * 64},
-                'actual_runtime_assertions_removed': False, 'native_abi_verifiers_changed': False,
-            },
+            'execution_control': copy.deepcopy(execution_control),
             'retained_signed_consumer': {
                 'framework_producer': identity,
                 'consumer_producer': {
@@ -111,9 +114,36 @@ class ReleaseSplitInputControls(unittest.TestCase):
             },
         }
 
-        result['retained_signed_consumer'] = copy.deepcopy(self.q['retained_signed_consumer'])
-        result['execution_identity'] = copy.deepcopy(self.q['retained_signed_consumer']['consumer_producer'])
-        result['split_execution'] = copy.deepcopy(result['execution_identity']['local_execution'])
+        self.rebind_returned_fixture(self.q)
+
+    def rebind_returned_fixture(self, q):
+        # Match the original producer's split between exported receipt and proof.
+        split = q['split_host_execution']
+        result = split['consumer_receipt']
+        retained = q['retained_signed_consumer']
+        consumer = retained['consumer_producer']
+        descriptor = consumer['local_execution']
+        returned = Path(split['contract']['compiler']['work']) / 'returned-consumer'
+        proof = returned / 'proof'
+        proof.mkdir(parents=True, exist_ok=True)
+        def write(path, value):
+            path.write_text(json.dumps(value, sort_keys=True, indent=2) + '\n')
+        write(proof / 'split-execution.json', descriptor)
+        consumer['local_execution_sha256'] = transport.digest(proof / 'split-execution.json')
+        result['retained_signed_consumer'] = copy.deepcopy(retained)
+        executed = {k: copy.deepcopy(v) for k, v in result.items()
+                    if k not in ('proof_files', 'execution_sha256')}
+        executed['execution_identity'] = copy.deepcopy(consumer)
+        executed['split_execution'] = copy.deepcopy(descriptor)
+        write(proof / 'execution.json', executed)
+        result['execution_sha256'] = transport.digest(proof / 'execution.json')
+        result['proof_files'] = {
+            name: {'bytes': (proof / name).stat().st_size, 'sha256': transport.digest(proof / name)}
+            for name in ('execution.json', 'split-execution.json')}
+        write(returned / 'consumer-result.json', result)
+        split['consumer_result_sha256'] = transport.digest(returned / 'consumer-result.json')
+        split['consumer_execution'] = copy.deepcopy(descriptor)
+        self.returned = returned
 
     def tearDown(self):
         self.temp.cleanup()
@@ -202,6 +232,23 @@ class ReleaseSplitInputControls(unittest.TestCase):
             with self.subTest(mutation=mutate), self.assertRaises(ValueError):
                 self.verify(q)
 
+    def test_nested_original_controller_and_full_observation_cannot_drift(self):
+        runner = 'Tools/OriginalEditor/ApplicationRelease/run_application_split_compiler.py'
+        for mutate in (
+            lambda q: q['execution_control']['controller'].update(repository='different/repository'),
+            lambda q: q['execution_control']['controller'].update(root='/different/retained-controller'),
+            lambda q: q['execution_control']['controller'].update(sha='0' * 40),
+            lambda q: q['execution_control']['controller'].update(tree='0' * 40),
+            lambda q: q['execution_control']['controller']['files'][runner].update(sha256='0' * 64),
+            lambda q: q['execution_control']['controller']['files'][runner].update(bytes=0),
+            lambda q: q['execution_control'].update(retained_cache_grants_acceptance=True),
+            lambda q: q['execution_control'].update(unrecorded_controller_claim=True),
+        ):
+            q = copy.deepcopy(self.q)
+            mutate(q)
+            with self.subTest(mutation=mutate), self.assertRaisesRegex(ValueError, 'original qualified controller'):
+                self.verify(q)
+
     def test_signed_consumer_cannot_borrow_compiler_identity(self):
         q = copy.deepcopy(self.q)
         q['retained_signed_consumer']['consumer_producer'] = q['execution_identity']
@@ -230,17 +277,23 @@ class ReleaseSplitInputControls(unittest.TestCase):
             for key in path[:-1]:
                 target = target[key]
             target[path[-1]] = value
-            result = q['split_host_execution']['consumer_receipt']
-            result['retained_signed_consumer'] = copy.deepcopy(q['retained_signed_consumer'])
-            result['execution_identity'] = copy.deepcopy(q['retained_signed_consumer']['consumer_producer'])
-            result['split_execution'] = copy.deepcopy(local)
+            self.rebind_returned_fixture(q)
             with self.subTest(field=path), self.assertRaises(ValueError):
                 self.verify(q)
         for field in ('execution_identity', 'split_execution'):
+            self.rebind_returned_fixture(self.q)
             q = copy.deepcopy(self.q)
             q['split_host_execution']['consumer_receipt'][field] = {}
             with self.subTest(returned_field=field), self.assertRaises(ValueError):
                 self.verify(q)
+
+    def test_returned_original_execution_and_descriptor_bytes_cannot_drift(self):
+        for name in ('execution.json', 'split-execution.json'):
+            self.rebind_returned_fixture(self.q)
+            path = self.returned / 'proof' / name
+            path.write_bytes(path.read_bytes() + b' ')
+            with self.subTest(proof=name), self.assertRaisesRegex(ValueError, 'Exact receipt bytes'):
+                self.verify()
 
     def test_release_receipt_cannot_replace_original_debug(self):
         q = copy.deepcopy(self.q)

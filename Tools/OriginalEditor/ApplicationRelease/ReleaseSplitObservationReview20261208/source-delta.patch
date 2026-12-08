@@ -1,0 +1,214 @@
+diff --git a/Tools/OriginalEditor/ApplicationRelease/application_split_admission.py b/Tools/OriginalEditor/ApplicationRelease/application_split_admission.py
+index 4c6a1d4..ae8a28d 100644
+--- a/Tools/OriginalEditor/ApplicationRelease/application_split_admission.py
++++ b/Tools/OriginalEditor/ApplicationRelease/application_split_admission.py
+@@ -780,6 +780,26 @@ def verify_release_debug_split(qualification, before):
+     result = split.get('consumer_receipt')
+     require(isinstance(result, dict), 'Release split consumer receipt is missing')
+     validate_phase_pair(handoff, result, contract)
++    # The original consumer exporter stores execution identity in the returned
++    # proof, not in consumer-result.json. Read that exact serialized authority.
++    returned = Path(contract['compiler']['work']) / 'returned-consumer'
++    proof = returned / 'proof'
++    require(returned.is_dir() and proof.is_dir()
++            and returned.resolve(strict=True) == returned and proof.resolve(strict=True) == proof
++            and returned.is_relative_to(root / 'build'),
++            'Release consumer proof is missing, aliased or outside its original compiler owner')
++    returned_result = read_exact(returned / 'consumer-result.json', split.get('consumer_result_sha256'))
++    require(returned_result == result, 'Release consumer receipt differs from the actual returned bytes')
++    proofs = {}
++    for name in ('execution.json', 'split-execution.json'):
++        row = result.get('proof_files', {}).get(name, {})
++        path = proof / name
++        proofs[name] = read_exact(path, row.get('sha256'))
++        require(path.stat().st_size == row.get('bytes'), 'Release consumer proof byte count differs')
++    require(result.get('execution_sha256') == result['proof_files']['execution.json']['sha256'],
++            'Release consumer execution digest differs from its original proof')
++    executed = proofs['execution.json']
++    validate_phase_pair(handoff, executed, contract)
+     require(handoff.get('source') == contract['source']
+             and handoff.get('compiled_owner') == before['execution_identity']
+             and handoff.get('source_before_sha256') == digest(before_path)
+@@ -792,14 +812,21 @@ def verify_release_debug_split(qualification, before):
+             and qualification.get('verified_runtime_observations') == result['verified_runtime_observations'],
+             'Release requires the completed genuine compiler and EN/HE consumer proof')
+     observation = qualification.get('execution_control', {})
+-    controller = handoff.get('controller', {})
+-    require(observation.get('schema') == SCHEMA
++    original_control = handoff.get('controller', {})
++    controller = original_control.get('controller', {}) if isinstance(original_control, dict) else {}
++    require(isinstance(observation, dict) and isinstance(original_control, dict)
++            and isinstance(controller, dict) and observation == original_control
++            and observation.get('schema') == SCHEMA
+             and observation.get('source_sha') == before['head_sha']
++            and set(controller) == {'repository', 'root', 'sha', 'tree', 'files'}
++            and controller.get('repository') == contract['repository']
++            and isinstance(controller.get('root'), str) and Path(controller['root']).is_absolute()
+             and observation.get('controller') == {'repository': contract['repository'], **controller}
+             and {key: controller.get(key) for key in ('sha', 'tree', 'files')} == contract['controller']
+             and qualification.get('control_sha') == controller.get('sha')
+             and observation.get('actual_runtime_assertions_removed') is False
+-            and observation.get('native_abi_verifiers_changed') is False,
++            and observation.get('native_abi_verifiers_changed') is False
++            and observation.get('retained_cache_grants_acceptance') is False,
+             'Release split controller is not the original qualified controller')
+     runner = CONTROL_PREFIX + 'run_application_split_compiler.py'
+     require(runner in contract['controller']['files']
+@@ -809,10 +836,13 @@ def verify_release_debug_split(qualification, before):
+     retained = qualification.get('retained_signed_consumer', {})
+     consumer = retained.get('consumer_producer', {})
+     consumer_local = consumer.get('local_execution', {})
+-    require(retained == result.get('retained_signed_consumer')
++    require(retained == result.get('retained_signed_consumer') == executed.get('retained_signed_consumer')
+             and retained.get('framework_producer') == before['execution_identity']
+-            and consumer == result.get('execution_identity')
+-            and consumer_local == result.get('split_execution')
++            and consumer == executed.get('execution_identity')
++            and consumer_local == executed.get('split_execution') == split.get('consumer_execution')
++                == proofs['split-execution.json']
++            and consumer.get('local_execution_sha256')
++                == result['proof_files']['split-execution.json']['sha256']
+             and consumer.get('producer_kind') == 'local-mac'
+             and consumer.get('run_id') == contract['consumer']['execution_id']
+             and consumer.get('source_sha') == before['head_sha']
+diff --git a/Tools/OriginalEditor/ApplicationRelease/test_application_split_release_input.py b/Tools/OriginalEditor/ApplicationRelease/test_application_split_release_input.py
+index 52ada95..dba5d8a 100644
+--- a/Tools/OriginalEditor/ApplicationRelease/test_application_split_release_input.py
++++ b/Tools/OriginalEditor/ApplicationRelease/test_application_split_release_input.py
+@@ -52,12 +52,21 @@ class ReleaseSplitInputControls(unittest.TestCase):
+                        'execution_identity': identity}
+         before_path = Path(owner['evidence']) / 'source-before.json'
+         transport.write_new(before_path, self.before)
+-        controller = {**contract['controller'], 'root': str(self.base / 'control')}
++        controller = {'repository': contract['repository'], **contract['controller'],
++                      'root': str(self.base / 'control')}
++        runner = 'Tools/OriginalEditor/ApplicationRelease/run_application_split_compiler.py'
++        execution_control = {
++            'schema': transport.SCHEMA, 'source_sha': self.before['head_sha'],
++            'controller': copy.deepcopy(controller),
++            'actual_runner': {'path': runner, 'sha256': 'e' * 64},
++            'actual_runtime_assertions_removed': False, 'native_abi_verifiers_changed': False,
++            'retained_cache_grants_acceptance': False,
++        }
+         self.handoff = {
+             'schema': transport.SCHEMA, 'status': 'COMPILER_EXPORT_READY_RUNTIME_NOT_RUN',
+             'contract_sha256': transport.canonical(contract), 'compiler': owner,
+             'intended_consumer': contract['consumer'], 'source': contract['source'],
+-            'controller': controller, 'compiled_owner': identity,
++            'controller': copy.deepcopy(execution_control), 'compiled_owner': identity,
+             'source_before_sha256': transport.digest(before_path), 'native_stageb_qualified': False,
+         }
+         self.handoff_path = Path(owner['evidence']) / 'compiler-handoff.json'
+@@ -72,18 +81,12 @@ class ReleaseSplitInputControls(unittest.TestCase):
+             'signature_verified': True, 'cleanup_complete': True,
+             'verified_runtime_observations': observations,
+         }
+-        runner = 'Tools/OriginalEditor/ApplicationRelease/run_application_split_compiler.py'
+         self.q = {
+             'status': 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS',
+             'phase': 'COMPLETE', 'source_sha': self.before['head_sha'], 'control_sha': controller['sha'],
+             'execution_identity': identity, 'original_framework_build': 'PASS',
+             'external_consumer_build': 'PASS', 'verified_runtime_observations': observations,
+-            'execution_control': {
+-                'schema': transport.SCHEMA, 'source_sha': self.before['head_sha'],
+-                'controller': {'repository': contract['repository'], **controller},
+-                'actual_runner': {'path': runner, 'sha256': 'e' * 64},
+-                'actual_runtime_assertions_removed': False, 'native_abi_verifiers_changed': False,
+-            },
++            'execution_control': copy.deepcopy(execution_control),
+             'retained_signed_consumer': {
+                 'framework_producer': identity,
+                 'consumer_producer': {
+@@ -111,9 +114,36 @@ class ReleaseSplitInputControls(unittest.TestCase):
+             },
+         }
+ 
+-        result['retained_signed_consumer'] = copy.deepcopy(self.q['retained_signed_consumer'])
+-        result['execution_identity'] = copy.deepcopy(self.q['retained_signed_consumer']['consumer_producer'])
+-        result['split_execution'] = copy.deepcopy(result['execution_identity']['local_execution'])
++        self.rebind_returned_fixture(self.q)
++
++    def rebind_returned_fixture(self, q):
++        # Match the original producer's split between exported receipt and proof.
++        split = q['split_host_execution']
++        result = split['consumer_receipt']
++        retained = q['retained_signed_consumer']
++        consumer = retained['consumer_producer']
++        descriptor = consumer['local_execution']
++        returned = Path(split['contract']['compiler']['work']) / 'returned-consumer'
++        proof = returned / 'proof'
++        proof.mkdir(parents=True, exist_ok=True)
++        def write(path, value):
++            path.write_text(json.dumps(value, sort_keys=True, indent=2) + '\n')
++        write(proof / 'split-execution.json', descriptor)
++        consumer['local_execution_sha256'] = transport.digest(proof / 'split-execution.json')
++        result['retained_signed_consumer'] = copy.deepcopy(retained)
++        executed = {k: copy.deepcopy(v) for k, v in result.items()
++                    if k not in ('proof_files', 'execution_sha256')}
++        executed['execution_identity'] = copy.deepcopy(consumer)
++        executed['split_execution'] = copy.deepcopy(descriptor)
++        write(proof / 'execution.json', executed)
++        result['execution_sha256'] = transport.digest(proof / 'execution.json')
++        result['proof_files'] = {
++            name: {'bytes': (proof / name).stat().st_size, 'sha256': transport.digest(proof / name)}
++            for name in ('execution.json', 'split-execution.json')}
++        write(returned / 'consumer-result.json', result)
++        split['consumer_result_sha256'] = transport.digest(returned / 'consumer-result.json')
++        split['consumer_execution'] = copy.deepcopy(descriptor)
++        self.returned = returned
+ 
+     def tearDown(self):
+         self.temp.cleanup()
+@@ -202,6 +232,23 @@ class ReleaseSplitInputControls(unittest.TestCase):
+             with self.subTest(mutation=mutate), self.assertRaises(ValueError):
+                 self.verify(q)
+ 
++    def test_nested_original_controller_and_full_observation_cannot_drift(self):
++        runner = 'Tools/OriginalEditor/ApplicationRelease/run_application_split_compiler.py'
++        for mutate in (
++            lambda q: q['execution_control']['controller'].update(repository='different/repository'),
++            lambda q: q['execution_control']['controller'].update(root='/different/retained-controller'),
++            lambda q: q['execution_control']['controller'].update(sha='0' * 40),
++            lambda q: q['execution_control']['controller'].update(tree='0' * 40),
++            lambda q: q['execution_control']['controller']['files'][runner].update(sha256='0' * 64),
++            lambda q: q['execution_control']['controller']['files'][runner].update(bytes=0),
++            lambda q: q['execution_control'].update(retained_cache_grants_acceptance=True),
++            lambda q: q['execution_control'].update(unrecorded_controller_claim=True),
++        ):
++            q = copy.deepcopy(self.q)
++            mutate(q)
++            with self.subTest(mutation=mutate), self.assertRaisesRegex(ValueError, 'original qualified controller'):
++                self.verify(q)
++
+     def test_signed_consumer_cannot_borrow_compiler_identity(self):
+         q = copy.deepcopy(self.q)
+         q['retained_signed_consumer']['consumer_producer'] = q['execution_identity']
+@@ -230,18 +277,24 @@ class ReleaseSplitInputControls(unittest.TestCase):
+             for key in path[:-1]:
+                 target = target[key]
+             target[path[-1]] = value
+-            result = q['split_host_execution']['consumer_receipt']
+-            result['retained_signed_consumer'] = copy.deepcopy(q['retained_signed_consumer'])
+-            result['execution_identity'] = copy.deepcopy(q['retained_signed_consumer']['consumer_producer'])
+-            result['split_execution'] = copy.deepcopy(local)
++            self.rebind_returned_fixture(q)
+             with self.subTest(field=path), self.assertRaises(ValueError):
+                 self.verify(q)
+         for field in ('execution_identity', 'split_execution'):
++            self.rebind_returned_fixture(self.q)
+             q = copy.deepcopy(self.q)
+             q['split_host_execution']['consumer_receipt'][field] = {}
+             with self.subTest(returned_field=field), self.assertRaises(ValueError):
+                 self.verify(q)
+ 
++    def test_returned_original_execution_and_descriptor_bytes_cannot_drift(self):
++        for name in ('execution.json', 'split-execution.json'):
++            self.rebind_returned_fixture(self.q)
++            path = self.returned / 'proof' / name
++            path.write_bytes(path.read_bytes() + b' ')
++            with self.subTest(proof=name), self.assertRaisesRegex(ValueError, 'Exact receipt bytes'):
++                self.verify()
++
+     def test_release_receipt_cannot_replace_original_debug(self):
+         q = copy.deepcopy(self.q)
+         q['split_host_execution']['contract']['configuration'] = 'Release-Anytype'

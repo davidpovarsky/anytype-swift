@@ -780,6 +780,26 @@ def verify_release_debug_split(qualification, before):
     result = split.get('consumer_receipt')
     require(isinstance(result, dict), 'Release split consumer receipt is missing')
     validate_phase_pair(handoff, result, contract)
+    # The original consumer exporter stores execution identity in the returned
+    # proof, not in consumer-result.json. Read that exact serialized authority.
+    returned = Path(contract['compiler']['work']) / 'returned-consumer'
+    proof = returned / 'proof'
+    require(returned.is_dir() and proof.is_dir()
+            and returned.resolve(strict=True) == returned and proof.resolve(strict=True) == proof
+            and returned.is_relative_to(root / 'build'),
+            'Release consumer proof is missing, aliased or outside its original compiler owner')
+    returned_result = read_exact(returned / 'consumer-result.json', split.get('consumer_result_sha256'))
+    require(returned_result == result, 'Release consumer receipt differs from the actual returned bytes')
+    proofs = {}
+    for name in ('execution.json', 'split-execution.json'):
+        row = result.get('proof_files', {}).get(name, {})
+        path = proof / name
+        proofs[name] = read_exact(path, row.get('sha256'))
+        require(path.stat().st_size == row.get('bytes'), 'Release consumer proof byte count differs')
+    require(result.get('execution_sha256') == result['proof_files']['execution.json']['sha256'],
+            'Release consumer execution digest differs from its original proof')
+    executed = proofs['execution.json']
+    validate_phase_pair(handoff, executed, contract)
     require(handoff.get('source') == contract['source']
             and handoff.get('compiled_owner') == before['execution_identity']
             and handoff.get('source_before_sha256') == digest(before_path)
@@ -792,14 +812,21 @@ def verify_release_debug_split(qualification, before):
             and qualification.get('verified_runtime_observations') == result['verified_runtime_observations'],
             'Release requires the completed genuine compiler and EN/HE consumer proof')
     observation = qualification.get('execution_control', {})
-    controller = handoff.get('controller', {})
-    require(observation.get('schema') == SCHEMA
+    original_control = handoff.get('controller', {})
+    controller = original_control.get('controller', {}) if isinstance(original_control, dict) else {}
+    require(isinstance(observation, dict) and isinstance(original_control, dict)
+            and isinstance(controller, dict) and observation == original_control
+            and observation.get('schema') == SCHEMA
             and observation.get('source_sha') == before['head_sha']
+            and set(controller) == {'repository', 'root', 'sha', 'tree', 'files'}
+            and controller.get('repository') == contract['repository']
+            and isinstance(controller.get('root'), str) and Path(controller['root']).is_absolute()
             and observation.get('controller') == {'repository': contract['repository'], **controller}
             and {key: controller.get(key) for key in ('sha', 'tree', 'files')} == contract['controller']
             and qualification.get('control_sha') == controller.get('sha')
             and observation.get('actual_runtime_assertions_removed') is False
-            and observation.get('native_abi_verifiers_changed') is False,
+            and observation.get('native_abi_verifiers_changed') is False
+            and observation.get('retained_cache_grants_acceptance') is False,
             'Release split controller is not the original qualified controller')
     runner = CONTROL_PREFIX + 'run_application_split_compiler.py'
     require(runner in contract['controller']['files']
@@ -809,10 +836,13 @@ def verify_release_debug_split(qualification, before):
     retained = qualification.get('retained_signed_consumer', {})
     consumer = retained.get('consumer_producer', {})
     consumer_local = consumer.get('local_execution', {})
-    require(retained == result.get('retained_signed_consumer')
+    require(retained == result.get('retained_signed_consumer') == executed.get('retained_signed_consumer')
             and retained.get('framework_producer') == before['execution_identity']
-            and consumer == result.get('execution_identity')
-            and consumer_local == result.get('split_execution')
+            and consumer == executed.get('execution_identity')
+            and consumer_local == executed.get('split_execution') == split.get('consumer_execution')
+                == proofs['split-execution.json']
+            and consumer.get('local_execution_sha256')
+                == result['proof_files']['split-execution.json']['sha256']
             and consumer.get('producer_kind') == 'local-mac'
             and consumer.get('run_id') == contract['consumer']['execution_id']
             and consumer.get('source_sha') == before['head_sha']

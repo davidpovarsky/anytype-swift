@@ -1,0 +1,128 @@
+{
+  "actual_input_negative_controls": [
+    {
+      "field": "repository",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "root",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "sha",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "tree",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "files",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "runner-path",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "runner-hash",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "runtime-flag",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "abi-flag",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "cache-acceptance-flag",
+      "reason": "Release split controller is not the original qualified controller",
+      "rejected": true
+    },
+    {
+      "field": "returned-execution-hash",
+      "reason": "Release consumer receipt differs from the actual returned bytes",
+      "rejected": true
+    },
+    {
+      "field": "returned-proof-hash",
+      "reason": "Release consumer receipt differs from the actual returned bytes",
+      "rejected": true
+    },
+    {
+      "field": "consumer-execution",
+      "reason": "Release cannot relabel the independent signed consumer",
+      "rejected": true
+    }
+  ],
+  "actual_inputs_unchanged": true,
+  "errors": 0,
+  "failures": 0,
+  "files": {
+    "application_split_admission.py": {
+      "bytes": 58740,
+      "sha256": "39e6b91957e067402c09d112f74ca7dbe1732ad1de691aff655d0d21c1cc66d8"
+    },
+    "test_application_split_release_input.py": {
+      "bytes": 16129,
+      "sha256": "634a74e6e39b78fc4c27130ef051c1d534777cf1309430569baff2ca593f8849"
+    }
+  },
+  "green": {
+    "compiler": {
+      "evidence": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence",
+      "execution_id": "local-ee2fdc2e-75c0-4631-8535-a05bed8266fc",
+      "host": {
+        "architecture": "arm64",
+        "hostname": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "system": "Darwin"
+      },
+      "root": "/Users/m1/builds/otz-sdk-successor-475cf768/source",
+      "work": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-work"
+    },
+    "consumer": {
+      "evidence": "/Users/m1/builds/otz-sdk-split-consumer-492f9042/source/build/split-consumer01-evidence",
+      "execution_id": "local-527213e5-a3b1-4bdc-a38a-1e3e3dcaa99d",
+      "host": {
+        "architecture": "arm64",
+        "hostname": "b9c3396a-d75c-4700-870e-9cb7387c97ae",
+        "system": "Darwin"
+      },
+      "root": "/Users/m1/builds/otz-sdk-split-consumer-492f9042/source",
+      "work": "/Users/m1/builds/otz-sdk-split-consumer-492f9042/source/build/split-consumer01-work"
+    },
+    "new_native_or_release_acceptance": false,
+    "source_sha": "917570b6e00a86235f62261ea31e4f0277f0a42d",
+    "status": "ORIGINAL_COMPLETED_SPLIT_DEBUG_INPUT_VERIFIED"
+  },
+  "inputs": {
+    "handoff": {
+      "path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/compiler-handoff.json",
+      "sha256": "0457e4bcfcc62ada107ffdc6a76a0d709490a6c3d46414548131d5054ccec34b"
+    },
+    "qualification": {
+      "path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-work/distribution/QUALIFICATION.json",
+      "sha256": "74a8b34e2408fd607ca97ba1adc694eec8788cce178ea8019b7049bf8d234830"
+    },
+    "source_before": {
+      "path": "/Users/m1/builds/otz-sdk-successor-475cf768/source/build/split-compiler01-evidence/source-before.json",
+      "sha256": "744e49e266b9b485adba33737a432f4b1dfd11280fd19f5688c924a4bb1d5af1"
+    }
+  },
+  "native_builds_or_tests_repeated": false,
+  "red": "Original nested controller and fixture-only consumer execution fields rejected actual receipt",
+  "source_or_frozen_control_modified": false,
+  "status": "PASS_ACTUAL_SERIALIZED_SPLIT_QUALIFICATION_SHAPE",
+  "tests": 13
+}
