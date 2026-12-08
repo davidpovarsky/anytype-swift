@@ -1,0 +1,20 @@
+{
+  "atUTC": "2026-12-08T21:59:51.895378+00:00",
+  "correctedChecker": {
+    "bytes": 17817,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-bookmark-r6-integration-source-peer-r1/verify-whole-original-bookmark-r6-source-r2.py",
+    "sha256": "43ca221223171db46a9dead2fbfe0486a03a39c6728328e790bc6bbf0345d278"
+  },
+  "newPredicate": "assert b'MIB = 1024**2' in sup and b'\"memoryBytes\":24*MIB' in sup and b'if r[\"wrapperKernelMaxRSSBytes\"]>24*MIB:' in sup",
+  "oldChecker": {
+    "bytes": 17772,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-bookmark-r6-integration-source-peer-r1/verify-whole-original-bookmark-r6-source-r1.py",
+    "sha256": "2dd54aad44209e2d51b5f80c1a14c974b74ec8ce85fed49872e682a2fff7acc5"
+  },
+  "oldPredicate": "assert b'24*1024*1024' in sup or b'24*1024**2' in sup or b'25165824' in sup",
+  "originalFirstStderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-root-bookmark-r6-integration-source-peer-r1/verify-whole-original-bookmark-r6-source-r1.py\", line 204, in <module>\n    assert b'24*1024*1024' in sup or b'24*1024**2' in sup or b'25165824' in sup\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+  "reason": "The checker guessed three expanded numeric spellings. The original full supervisor instead declares MIB = 1024**2 and uses memoryBytes:24*MIB and the unchanged greater-than 24*MIB enforcement. Only this reviewer predicate is corrected; runtime/source/fixtures are untouched.",
+  "retainedSourceControlsRerun": false,
+  "schema": "engine-reviewer-only-memory-expression-diagnostic/1",
+  "sourceDefect": false
+}
