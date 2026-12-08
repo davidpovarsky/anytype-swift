@@ -1,0 +1,298 @@
+{
+  "MacAction": false,
+  "NativeReplay": false,
+  "all25PhysicalBodiesAndOriginalWireMetadataComparisonPreserved": true,
+  "all6OriginalFunctionsByteExact": {
+    "decode": "def decode(raw):\n s=raw.decode();v,n=json.JSONDecoder().raw_decode(s);assert s[n:] in (\"\",\"\\n\",\"\\\\n\");return v\n",
+    "desc": "def desc(p):\n b=p.read_bytes();return {\"path\":str(p),\"bytes\":len(b),\"sha256\":hashlib.sha256(b).hexdigest()}\n",
+    "methods": "def methods(data):\n text=data.decode()\n return {state:[\".\".join(row) for row in re.findall(r\"Test Case '-\\[(?:\\w+\\.)?(PinkhaDOCXCalloutExportTests) (test\\w+)\\]' \"+state,text)] for state in (\"started\",\"passed\",\"failed\")}\n",
+    "save": "def save(name,v):\n p=R/name;b=(json.dumps(v,ensure_ascii=False,indent=2,sort_keys=True)+\"\\n\").encode()\n with p.open(\"xb\") as f:f.write(b)\n return desc(p)\n",
+    "stable": "def stable(p):\n a=stamp(p);b=p.read_bytes();assert stamp(p)==a;return b\n",
+    "stamp": "def stamp(p):\n st=p.lstat();return [st.st_dev,st.st_ino,st.st_mode,st.st_size,st.st_mtime_ns,st.st_ctime_ns]\n"
+  },
+  "chain": {
+    "candidate": {
+      "bytes": 11973,
+      "gitBlob": "bca344b933f4ac17322c16cd0d14fc3ed83a259e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1/derive-complete-original-candidate-terminal-evidence-r1.py",
+      "sha256": "6f2085bf6fc1b24c7817c396869a03c39f679d7a057571214a515112fba0462a"
+    },
+    "operations": [
+      {
+        "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1",
+        "offset": 1170,
+        "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/terminal-read-r1"
+      },
+      {
+        "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1",
+        "offset": 768,
+        "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/terminal-read-r1"
+      },
+      {
+        "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1",
+        "offset": 71,
+        "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/terminal-read-r1"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 13465,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 12614,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 12536,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 12478,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 12404,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 12348,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 11959,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 11832,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 11394,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 11345,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 11127,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 10112,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 9841,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 6055,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 4678,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 3952,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 3484,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 3293,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 3072,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 1307,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "callout10-candidate",
+        "offset": 897,
+        "old": "callout10-baseline"
+      },
+      {
+        "new": "job_49d6361ed7a2",
+        "offset": 11258,
+        "old": "job_06aa5b9754ff"
+      },
+      {
+        "new": "job_49d6361ed7a2",
+        "offset": 227,
+        "old": "job_06aa5b9754ff"
+      },
+      {
+        "new": "job_055686755f7d",
+        "offset": 12119,
+        "old": "job_15ad38fd86f9"
+      },
+      {
+        "new": "job_055686755f7d",
+        "offset": 11289,
+        "old": "job_15ad38fd86f9"
+      },
+      {
+        "new": "dc4c97b5841535ec2c0e116b2bac638e46c16330318a4e50c0cb7fd0088f2224",
+        "offset": 3173,
+        "old": "a46c170655f4eefa41bc2819244dfb7ea4136d8cb500aaed8d75c95f24015a03"
+      },
+      {
+        "new": "dc4c97b5841535ec2c0e116b2bac638e46c16330318a4e50c0cb7fd0088f2224",
+        "offset": 976,
+        "old": "a46c170655f4eefa41bc2819244dfb7ea4136d8cb500aaed8d75c95f24015a03"
+      },
+      {
+        "new": "32548ca4890d4672517edf045396a305182d7f904a47ec630ab77707bf45867d",
+        "offset": 3381,
+        "old": "de6a267daeddb7af1c0cb35ededb1db38aa56a6be6bbb88570d2a8e62bebeaee"
+      },
+      {
+        "new": "32548ca4890d4672517edf045396a305182d7f904a47ec630ab77707bf45867d",
+        "offset": 1403,
+        "old": "de6a267daeddb7af1c0cb35ededb1db38aa56a6be6bbb88570d2a8e62bebeaee"
+      },
+      {
+        "new": "fe22957a6be24268c9922bc090052a4cec2094664accdaefc3f2181bac0287a6",
+        "offset": 3844,
+        "old": "1c37a64666ad615caab9b03c1d1272c5f9788782e38e279f7578d0287196c1de"
+      },
+      {
+        "new": "fe22957a6be24268c9922bc090052a4cec2094664accdaefc3f2181bac0287a6",
+        "offset": 1513,
+        "old": "1c37a64666ad615caab9b03c1d1272c5f9788782e38e279f7578d0287196c1de"
+      },
+      {
+        "new": "3589528",
+        "offset": 4637,
+        "old": "3538564"
+      },
+      {
+        "new": "3589528",
+        "offset": 1675,
+        "old": "3538564"
+      },
+      {
+        "new": "document[\"nativeWaitedCode\"]==0 and document[\"nativeAcceptance\"] is True",
+        "offset": 5512,
+        "old": "document[\"nativeWaitedCode\"]==1 and document[\"nativeAcceptance\"] is False"
+      },
+      {
+        "new": "e1be58a35d383fdcdaa223580d3eac814e3d48602ab54c3f2837de135ea8d1d2",
+        "offset": 6146,
+        "old": "eefdc09de3fde9fa6021ab80c7eb030816a45f1ea0314c9ea42d6a0bb7c338a6"
+      },
+      {
+        "new": "3073682,3073675,3073683",
+        "offset": 6299,
+        "old": "3026849,3026842,3026850"
+      },
+      {
+        "new": "len(log)==126755",
+        "offset": 6786,
+        "old": "len(log)==129463"
+      },
+      {
+        "new": "f1f2e4613d69d76a576d2dca310dc7a1500caff7d7edd55139c8a7bcb95e049d",
+        "offset": 6841,
+        "old": "40a82d66f2b7d1373364d2d0d9d9d6d3d338670481798591b57028599e70e8a3"
+      },
+      {
+        "new": "def methods(data):\n text=data.decode()\n return {state:[\".\".join(row) for row in re.findall(r\"Test Case '-\\[(?:\\w+\\.)?(PinkhaDOCXCalloutExportTests) (test\\w+)\\]' \"+state,text)] for state in (\"started\",\"passed\",\"failed\")}\nstrict=methods(log);expected=document[\"expectedTestMethods\"]\nassert strict==document[\"observedTestMethods\"] and [len(strict[x]) for x in (\"started\",\"passed\",\"failed\")]==[10,10,0]\nassert sorted(strict[\"started\"])==sorted(strict[\"passed\"])==expected and strict[\"failed\"]==[]\nassert all(len(value)==len(set(value)) for value in strict.values())\n",
+        "offset": 6907,
+        "old": "warning=b\"warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\\n\"\nassert len(warning)==231 and log.count(warning)==1\na=log.index(warning);z=a+len(warning);assert (a,z)==(126972,127203)\nrecordStart=log.rfind(b\"\\n\",0,a)+1;recordEnd=log.index(b\"\\n\",z)+1\nassert log[recordStart:a]==b\"Tes\"\nexpectedSuffix=b\"t Case '-[PinkhaKitTests.PinkhaDOCXCalloutExportTests testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji]' failed (0.000 seconds).\\n\"\nassert log[z:recordEnd]==expectedSuffix\nderived=log[:a]+log[z:]\nexpectedRecord=b\"Test Case '-[PinkhaKitTests.PinkhaDOCXCalloutExportTests testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji]' failed (0.000 seconds).\\n\"\nassert derived[recordStart:recordEnd-231]==expectedRecord and len(derived)==len(log)-231\ndef methods(data):\n text=data.decode()\n return {state:[\".\".join(row) for row in re.findall(r\"Test Case '-\\[(?:\\w+\\.)?(PinkhaDOCXCalloutExportTests) (test\\w+)\\]' \"+state,text)] for state in (\"started\",\"passed\",\"failed\")}\nstrict=methods(log);after=methods(derived);expected=document[\"expectedTestMethods\"]\nassert strict==document[\"observedTestMethods\"] and [len(strict[x]) for x in (\"started\",\"passed\",\"failed\")]==[10,3,6]\nassert sorted(after[\"started\"])==expected and sorted(after[\"passed\"]+after[\"failed\"])==expected and [len(after[x]) for x in (\"started\",\"passed\",\"failed\")]==[10,3,7]\nassert all(len(v)==len(set(v)) for v in after.values()) and set(after[\"passed\"]).isdisjoint(after[\"failed\"])\nassert after[\"passed\"]==strict[\"passed\"] and set(after[\"failed\"])-set(strict[\"failed\"])=={\"PinkhaDOCXCalloutExportTests.testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji\"}\n"
+      },
+      {
+        "new": "\"fullRawTerminal\":\"passed\" if name in strict[\"passed\"] else \"failed\"",
+        "offset": 8265,
+        "old": "\"exactDerivedDiagnosticTerminal\":\"passed\" if name in after[\"passed\"] else \"failed\""
+      },
+      {
+        "new": "assert sum(len(c[\"assertionLines\"]) for c in cases)==0",
+        "offset": 8336,
+        "old": "assert sum(len(c[\"assertionLines\"]) for c in cases)==7"
+      },
+      {
+        "new": "Executed 10 tests, with 0 failures (0 unexpected)",
+        "offset": 8465,
+        "old": "Executed 10 tests, with 7 failures (6 unexpected)"
+      },
+      {
+        "new": "diag={\"schema\":\"pinkha-callout10-candidate-full-original-raw-record-qualification/1\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"classification\":\"Own original named test records and hashes; full original log remains PRIVATE_GCP_MAC\",\"rawLog\":desc(logPath),\"originalReader\":desc(R/\"read-callout10-candidate-terminal-r1.py\"),\"originalRawCounts\":document[\"actualTestCounts\"],\"rawMethods\":strict,\"allTenOriginalCaseRecords\":cases,\"suiteRows\":suite,\"nativeAcceptance\":True,\"nativeExitCode\":0,\"all20OriginalNamedEventsAndZeroFailureSuiteExact\":True,\"rawNormalization\":\"NONE\",\"rawPreserved\":True,\"baselineFailedQualificationSHA256\":\"93bdba1b3fb865cd9834243d0e9358910a28d14250daaf16b07f91501718bfac\",\"baselineFailuresPreserved\":True,\"rootIndependentAcceptance\":\"PENDING\",\"newNativeOrReplay\":False}\n",
+        "offset": 8539,
+        "old": "diag={\"schema\":\"pinkha-callout10-candidate-exact-interleaved-record-diagnostic/1\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"classification\":\"Own test record facts and hashes; full original log remains PRIVATE_GCP_MAC\",\"rawLog\":desc(logPath),\"originalReader\":desc(R/\"read-callout10-candidate-terminal-r1.py\"),\"originalRawCounts\":document[\"actualTestCounts\"],\"warning\":{\"bytes\":len(warning),\"sha256\":hashlib.sha256(warning).hexdigest(),\"textIncludingLF\":warning.decode(),\"start\":a,\"endExclusive\":z},\"completeInterleavedRecord\":{\"start\":recordStart,\"endExclusive\":recordEnd,\"bytes\":recordEnd-recordStart,\"sha256\":hashlib.sha256(log[recordStart:recordEnd]).hexdigest(),\"text\":log[recordStart:recordEnd].decode()},\"diagnosticDerivedView\":{\"notRaw\":True,\"notRuntimeParserChange\":True,\"notAcceptance\":True,\"removedOnlyExactSpan\":[a,z],\"bytes\":len(derived),\"sha256\":hashlib.sha256(derived).hexdigest(),\"completedRecord\":expectedRecord.decode(),\"counts\":{k:len(v) for k,v in after.items()},\"methods\":after},\"allTenOriginalCaseRecords\":cases,\"suiteRows\":suite,\"nativeAcceptance\":False,\"nativeExitCode\":1,\"baselineComparisonQualified\":False,\"rootIndependentReconciliation\":\"PENDING\",\"old003897ParserCoversThisBoundary\":False,\"rawPreserved\":True,\"newNativeOrReplay\":False}\n"
+      },
+      {
+        "new": "original-full-raw-record-qualification-callout10-candidate-r1.json",
+        "offset": 10045,
+        "old": "original-parser-interleaving-diagnostic-callout10-candidate-r1.json"
+      },
+      {
+        "new": "\"nativeExitCode\":0,\"nativeAcceptance\":True",
+        "offset": 11236,
+        "old": "\"nativeExitCode\":1,\"nativeAcceptance\":False"
+      },
+      {
+        "new": "\"fullRawRecordQualification\":diagD",
+        "offset": 11326,
+        "old": "\"exactRecordDiagnostic\":diagD"
+      },
+      {
+        "new": "441772ef3c7a9c3b8e1d8037f4f663164ef23187d880a6465d70b71428cedb6a",
+        "offset": 11523,
+        "old": "a87d78082eb3d2a3f0fd6e42688ca8079a822f8f3920116b437f75d1430736fc"
+      },
+      {
+        "new": "print(json.dumps({\"job\":jobD,\"qualification\":diagD,\"closure\":closureD,\"intake\":intakeD,\"all25FullBodiesReverified\":True,\"strictRawCounts\":document[\"actualTestCounts\"],\"allOriginalRawEvents\":strict,\"caseAssertions\":[{\"name\":c[\"name\"],\"rawStrictTerminal\":c[\"rawStrictTerminal\"],\"assertions\":c[\"assertionLines\"]} for c in cases]},ensure_ascii=False))",
+        "offset": 11781,
+        "old": "print(json.dumps({\"job\":jobD,\"diagnostic\":diagD,\"closure\":closureD,\"intake\":intakeD,\"all25FullBodiesReverified\":True,\"strictRawCounts\":document[\"actualTestCounts\"],\"diagnosticCounts\":diag[\"diagnosticDerivedView\"][\"counts\"],\"warning\":diag[\"warning\"],\"record\":diag[\"completeInterleavedRecord\"],\"derived\":{k:v for k,v in diag[\"diagnosticDerivedView\"].items() if k!=\"methods\"},\"caseAssertions\":[{\"name\":c[\"name\"],\"rawStrictTerminal\":c[\"rawStrictTerminal\"],\"assertions\":c[\"assertionLines\"]} for c in cases]},ensure_ascii=False))"
+      },
+      {
+        "new": "JOB=json.loads('{\"id\":\"job_49d6361ed7a2\",\"type\":\"job_result\",\"source\":\"exec@host_d9371d7904a92eba\",\"severity\":\"info\",\"tool\":\"exec\",\"host\":\"host_d9371d7904a92eba\",\"status\":\"succeeded\",\"exit_code\":0,\"created_at\":1796749590.5935595,\"started_at\":\"2026-12-08T17:06:30.612786+00:00\",\"finished_at\":\"2026-12-08T17:06:35.020676+00:00\",\"duration_s\":4.41,\"error\":null,\"output_truncated\":false,\"timeout_s\":180,\"read\":false,\"notified\":{\"telegram\":null,\"resend\":null},\"notify_spec\":{},\"output\":\"{\\\\\"receiptPath\\\\\": \\\\\"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1/callout10-candidate-terminal-transport-r1.json\\\\\", \\\\\"receiptSHA256\\\\\": \\\\\"dc4c97b5841535ec2c0e116b2bac638e46c16330318a4e50c0cb7fd0088f2224\\\\\", \\\\\"receiptBytes\\\\\": 3710, \\\\\"state\\\\\": \\\\\"closed\\\\\", \\\\\"exitCode\\\\\": 0, \\\\\"remoteSummary\\\\\": {\\\\\"proofPath\\\\\": \\\\\"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1/actual-callout10-candidate-terminal-r1.json\\\\\", \\\\\"proofBytes\\\\\": 101519, \\\\\"proofSHA256\\\\\": \\\\\"32548ca4890d4672517edf045396a305182d7f904a47ec630ab77707bf45867d\\\\\", \\\\\"completeSelectedGzipSHA256\\\\\": \\\\\"fe22957a6be24268c9922bc090052a4cec2094664accdaefc3f2181bac0287a6\\\\\", \\\\\"selectedNodeCount\\\\\": 26, \\\\\"selectedFileCount\\\\\": 25, \\\\\"selectedLogicalBytes\\\\\": 3589528, \\\\\"allCurrentNumericObservationsAbsent\\\\\": true, \\\\\"allThreeLocksFree\\\\\": true, \\\\\"originalNativeDispatched\\\\\": true, \\\\\"nativeWaitedCode\\\\\": 0, \\\\\"actualTestCounts\\\\\": {\\\\\"completionQualified\\\\\": true, \\\\\"observedFailed\\\\\": 0, \\\\\"observedPassed\\\\\": 10, \\\\\"observedStarted\\\\\": 10}, \\\\\"whichCeilingsExceeded\\\\\": {\\\\\"allocated\\\\\": false, \\\\\"logical\\\\\": false}, \\\\\"sourceInputsRehashed\\\\\": 302, \\\\\"originalContractsRehashed\\\\\": 6, \\\\\"originalDependencyFilesRehashed\\\\\": 417, \\\\\"fullPrivateCacheCustodyComplete\\\\\": false}, \\\\\"frozenSource\\\\\": null, \\\\\"transportClosure\\\\\": {\\\\\"pid\\\\\": 3078057, \\\\\"pgid\\\\\": 3078057, \\\\\"reaped\\\\\": true, \\\\\"exitCode\\\\\": 0, \\\\\"pidState\\\\\": \\\\\"ESRCH\\\\\", \\\\\"groupState\\\\\": \\\\\"ESRCH\\\\\", \\\\\"verified\\\\\": true}, \\\\\"error\\\\\": null}\"}')",
+        "offset": 201,
+        "old": "JOB=json.loads(\"{\\\"id\\\":\\\"job_49d6361ed7a2\\\",\\\"type\\\":\\\"job_result\\\",\\\"source\\\":\\\"exec@host_d9371d7904a92eba\\\",\\\"severity\\\":\\\"info\\\",\\\"tool\\\":\\\"exec\\\",\\\"host\\\":\\\"host_d9371d7904a92eba\\\",\\\"status\\\":\\\"succeeded\\\",\\\"exit_code\\\":0,\\\"created_at\\\":1796745043.3321662,\\\"started_at\\\":\\\"2026-12-08T15:50:43.356539+00:00\\\",\\\"finished_at\\\":\\\"2026-12-08T15:50:48.040527+00:00\\\",\\\"duration_s\\\":4.68,\\\"error\\\":null,\\\"output_truncated\\\":false,\\\"timeout_s\\\":180,\\\"read\\\":false,\\\"notified\\\":{\\\"telegram\\\":null,\\\"resend\\\":null},\\\"notify_spec\\\":{},\\\"output\\\":\\\"{\\\\\\\"receiptPath\\\\\\\": \\\\\\\"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1/callout10-candidate-terminal-transport-r1.json\\\\\\\", \\\\\\\"receiptSHA256\\\\\\\": \\\\\\\"dc4c97b5841535ec2c0e116b2bac638e46c16330318a4e50c0cb7fd0088f2224\\\\\\\", \\\\\\\"receiptBytes\\\\\\\": 3705, \\\\\\\"state\\\\\\\": \\\\\\\"closed\\\\\\\", \\\\\\\"exitCode\\\\\\\": 0, \\\\\\\"remoteSummary\\\\\\\": {\\\\\\\"proofPath\\\\\\\": \\\\\\\"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/terminal-read-r1/actual-callout10-candidate-terminal-r1.json\\\\\\\", \\\\\\\"proofBytes\\\\\\\": 101586, \\\\\\\"proofSHA256\\\\\\\": \\\\\\\"32548ca4890d4672517edf045396a305182d7f904a47ec630ab77707bf45867d\\\\\\\", \\\\\\\"completeSelectedGzipSHA256\\\\\\\": \\\\\\\"fe22957a6be24268c9922bc090052a4cec2094664accdaefc3f2181bac0287a6\\\\\\\", \\\\\\\"selectedNodeCount\\\\\\\": 26, \\\\\\\"selectedFileCount\\\\\\\": 25, \\\\\\\"selectedLogicalBytes\\\\\\\": 3589528, \\\\\\\"allCurrentNumericObservationsAbsent\\\\\\\": true, \\\\\\\"allThreeLocksFree\\\\\\\": true, \\\\\\\"originalNativeDispatched\\\\\\\": true, \\\\\\\"nativeWaitedCode\\\\\\\": 1, \\\\\\\"actualTestCounts\\\\\\\": {\\\\\\\"completionQualified\\\\\\\": false, \\\\\\\"observedFailed\\\\\\\": 6, \\\\\\\"observedPassed\\\\\\\": 3, \\\\\\\"observedStarted\\\\\\\": 10}, \\\\\\\"whichCeilingsExceeded\\\\\\\": {\\\\\\\"allocated\\\\\\\": false, \\\\\\\"logical\\\\\\\": false}, \\\\\\\"sourceInputsRehashed\\\\\\\": 302, \\\\\\\"originalContractsRehashed\\\\\\\": 6, \\\\\\\"originalDependencyFilesRehashed\\\\\\\": 417, \\\\\\\"fullPrivateCacheCustodyComplete\\\\\\\": false}, \\\\\\\"frozenSource\\\\\\\": null, \\\\\\\"transportClosure\\\\\\\": {\\\\\\\"pid\\\\\\\": 3036912, \\\\\\\"pgid\\\\\\\": 3036912, \\\\\\\"reaped\\\\\\\": true, \\\\\\\"exitCode\\\\\\\": 0, \\\\\\\"pidState\\\\\\\": \\\\\\\"ESRCH\\\\\\\", \\\\\\\"groupState\\\\\\\": \\\\\\\"ESRCH\\\\\\\", \\\\\\\"verified\\\\\\\": true}, \\\\\\\"error\\\\\\\": null}\\\"}\")"
+      }
+    ],
+    "original": {
+      "bytes": 14038,
+      "gitBlob": "c742c2051a42b9bae7165d6e8c6b869a731c09fd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/baseline/terminal-read-r1/derive-complete-original-terminal-evidence-r1.py",
+      "sha256": "465f2f52665cc935d3258b11cbd89e378a2acb8050b4263068433d3c369368b0"
+    },
+    "wholeForwardEqual": true,
+    "wholeInverseEqual": true
+  },
+  "noWarningNormalizationOrTestChange": true,
+  "rawCountsBoundToActual": [
+    10,
+    10,
+    0
+  ],
+  "schema": "pinkha-original-callout10-candidate-full-evidence-deriver-inverse/1"
+}
