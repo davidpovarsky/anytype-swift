@@ -1,0 +1,101 @@
+{
+  "schemaVersion": 1,
+  "status": "SOURCE_IMPLEMENTED_NOT_COMPILED_NOT_EXECUTED",
+  "repository": "davidpovarsky/anytype-swift",
+  "branch": "codex/chatgpt-wave15-next-native-inline-toc-20261207",
+  "task": "1221263943046499",
+  "parentTask": "1220172423938123",
+  "conversationId": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "ownerAgent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "ownerRun": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baselineCommit": "5e46e7b9d243d5a91b282bbbadcb3f379a04feaa",
+  "candidateCommit": "d4b33cde06f576468acc6274f926888af21102a0",
+  "baselineTree": "7254887186a6b85b024f3e69ccc81c0dcbc2a2b8",
+  "candidateTree": "38f5f03765967f3fd6b623276314f26d07b67606",
+  "files": [
+    {
+      "label": "baselineProvider",
+      "ref": "5e46e7b9d243d5a91b282bbbadcb3f379a04feaa",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/TableOfContents/TableOfContentsContentProvider.swift",
+      "bytes": 2926,
+      "sha256": "b1e72d814d9a666cdb955070b83fba45f83ee2ac635f308af095b42e69ece503",
+      "gitBlob": "dd98f156108845ac782e0b0f9a9dbaf5afb600fb",
+      "wholeBodyEqual": true
+    },
+    {
+      "label": "baselineFixture",
+      "ref": "5e46e7b9d243d5a91b282bbbadcb3f379a04feaa",
+      "path": "AnytypeTests/TableOfContentsContentProviderTests.swift",
+      "bytes": 20268,
+      "sha256": "307ad34b0403189fd5ed4972cdf209742d41139543a592c94b11cb854eeb7653",
+      "gitBlob": "de349618fb016cc4e078967017e880855a168ce8",
+      "wholeBodyEqual": true
+    },
+    {
+      "label": "candidateProvider",
+      "ref": "d4b33cde06f576468acc6274f926888af21102a0",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/TableOfContents/TableOfContentsContentProvider.swift",
+      "bytes": 3761,
+      "sha256": "d41919fd795e130c8713a03fadfaa43f1dc9811ce1e0f646b9954771db52bcee",
+      "gitBlob": "1e2821f531749b0cee2214414b9afecabf3a2be5",
+      "wholeBodyEqual": true
+    },
+    {
+      "label": "candidateFixture",
+      "ref": "d4b33cde06f576468acc6274f926888af21102a0",
+      "path": "AnytypeTests/TableOfContentsContentProviderTests.swift",
+      "bytes": 20268,
+      "sha256": "307ad34b0403189fd5ed4972cdf209742d41139543a592c94b11cb854eeb7653",
+      "gitBlob": "de349618fb016cc4e078967017e880855a168ce8",
+      "wholeBodyEqual": true
+    }
+  ],
+  "sourceOnlyScope": {
+    "modify": [
+      "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/TableOfContents/TableOfContentsContentProvider.swift"
+    ],
+    "add": [
+      "AnytypeTests/TableOfContentsContentProviderTests.swift"
+    ],
+    "docsPrefix": "docs/validation/20261207-next-native-inline-toc/"
+  },
+  "rootGrantSHA256": "9123c7e0635d3da4379e182b6b85d3e78a5852b135bad03a9bd74e8ce4436526",
+  "inverseProofSHA256": "ba0a9cb0d0be6d2434e28c07d5a72c581ae2d748915fafd3bf5b5b300eb8eca7",
+  "testsDeclared": 14,
+  "testsExecuted": 0,
+  "nativeRuns": 0,
+  "appBuilds": 0,
+  "deviceAcceptance": false,
+  "sourceStagedOnMac": false,
+  "sourceBudgetMiB": {
+    "disk": 160,
+    "memory": 256
+  },
+  "upstream": {
+    "classification": "UPSTREAM_OWNED",
+    "repo": "anyproto/anytype-swift",
+    "commit": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "originalProviderGitBlob": "dd98f156108845ac782e0b0f9a9dbaf5afb600fb",
+    "narrowCurrentUserAuthorization": true,
+    "globalRegisterChanged": false
+  },
+  "originalSourceIntake": {
+    "bytes": 93277,
+    "sha256": "981ad2e4b043167ec00d5d9ad51fa14d899f6947c89db197dd148b57afdb0f66",
+    "fileCount": 21,
+    "wholeOriginalSourceBytes": 85526
+  },
+  "initialCheckerFailure": {
+    "scope": "STATIC_TEST_METHOD_ENUMERATION",
+    "diagnosticSHA256": "2815902facfa7a0747a1d3a9fd266e7dea95fd3a79e8331200d77eec0082b5c4",
+    "sourceChangedForCheckerFix": false
+  },
+  "pending": [
+    "Independent complete source peer",
+    "Original App consumer/build and SDK/CSQLite handoff",
+    "Exact original AnytypeTests baseline and candidate execution",
+    "Original editor iPhone/iPad product acceptance"
+  ],
+  "createdAt": "2026-12-08T00:26:44.293190+00:00"
+}

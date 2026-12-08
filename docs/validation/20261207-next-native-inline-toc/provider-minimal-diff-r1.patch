@@ -1,0 +1,30 @@
+--- baseline/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/TableOfContents/TableOfContentsContentProvider.swift
++++ candidate/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/TableOfContents/TableOfContentsContentProvider.swift
+@@ -32,9 +32,26 @@
+             self?.updateContent()
+         }.store(in: &subscriptions)
+         
+-        document.resetBlocksPublisher.receiveOnMain().sink { [weak self] _ in
++        // A full refresh can change heading styles without changing the block IDs.
++        document.subscibeFor(update: [.general]).receiveOnMain().sink { [weak self] _ in
+             self?.updateContent()
+         }.store(in: &subscriptions)
++        
++        document.resetBlocksPublisher.receiveOnMain().sink { [weak self] blockIds in
++            guard let self, self.affectsTableOfContents(blockIds: blockIds) else { return }
++            self.updateContent()
++        }.store(in: &subscriptions)
++    }
++    
++    private func affectsTableOfContents(blockIds: Set<String>) -> Bool {
++        blockIds.contains { blockId in
++            // Keep removals and demotions of existing headings observable.
++            if blockSubscriptions[blockId] != nil { return true }
++            guard let style = document.infoContainer.get(id: blockId)?.textContent?.contentType else {
++                return false
++            }
++            return Constants.sortedHeaderStyles.contains(style)
++        }
+     }
+     
+     private func updateContent() {

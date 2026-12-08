@@ -1,0 +1,116 @@
+{
+  "createdAt": "2026-12-08T00:24:08.379764+00:00",
+  "status": "SOURCE_ONLY_STATIC_CHECK_COMPLETE_NOT_SWIFT_COMPILED",
+  "rootGrantSHA256": "9123c7e0635d3da4379e182b6b85d3e78a5852b135bad03a9bd74e8ce4436526",
+  "baselineFunctionCount": 5,
+  "candidateFunctionCount": 6,
+  "rawUnchangedFunctions": [
+    "init",
+    "updateContent",
+    "buildTableOfContents",
+    "setupSubsriptionFor"
+  ],
+  "wholeProviderInverseVerified": true,
+  "originalFunctions": {
+    "init": {
+      "body": "    init(document: some BaseDocumentProtocol) {\n        self.document = document\n        startUpdateContent()\n    }",
+      "bytes": 115,
+      "sha256": "d4b01d3d52c68d7911d6fbd050cfaa6589e9c906e46f34cb94835e6b195d8a55"
+    },
+    "startUpdateContent": {
+      "body": "    private func startUpdateContent() {\n        updateContent()\n        \n        document.flattenBlockIds.receiveOnMain().sink { [weak self] _ in\n            self?.updateContent()\n        }.store(in: &subscriptions)\n        \n        document.resetBlocksPublisher.receiveOnMain().sink { [weak self] _ in\n            self?.updateContent()\n        }.store(in: &subscriptions)\n    }",
+      "bytes": 378,
+      "sha256": "6f80d9fc1286d066ce481904941faf192c0c5dcffc00b1d3523ba7915fdd2bc8"
+    },
+    "updateContent": {
+      "body": "    private func updateContent() {\n        // Remove all subscriptions\n        let newContent = buildTableOfContents()\n//        guard newContent != content else { return }\n        content = newContent\n    }",
+      "bytes": 207,
+      "sha256": "b91919fa5e520bfc5727b435b9d9b3bbd3690025424dc418313253e7218d236d"
+    },
+    "buildTableOfContents": {
+      "body": "    private func buildTableOfContents() -> TableOfContentData {\n        var hasHeader = [Bool](repeating: false, count: Constants.sortedHeaderStyles.count)\n        blockSubscriptions.removeAll()\n        \n        var items = [TableOfContentItem]()\n        for child in document.children {\n            switch child.content {\n            case let .text(content):\n                guard let position = Constants.sortedHeaderStyles.firstIndex(of: content.contentType) else {\n                    continue\n                }\n                \n                // Subscription on infocontainer child\n                let depth = hasHeader[0..<position].filter { $0 }.count\n                hasHeader[position] = true\n                for index in position+1..<hasHeader.count {\n                    hasHeader[index] = false\n                }\n                let title = content.text.withPlaceholder\n                let item = TableOfContentItem(blockId: child.id, title: title, level: depth)\n                setupSubsriptionFor(item: item)\n                items.append(item)\n            default:\n                break\n            }\n        }\n        \n        if items.isEmpty {\n            return .empty(Loc.TalbeOfContents.empty)\n        } else {\n            return .items(items)\n        }\n    }",
+      "bytes": 1280,
+      "sha256": "b03588d22212b3fa57c2e51ec018220e80519d6df1725bf5e65e5d9b2e23e694"
+    },
+    "setupSubsriptionFor": {
+      "body": "    private func setupSubsriptionFor(item: TableOfContentItem) {\n        blockSubscriptions[item.blockId] = document.subscribeForBlockInfo(blockId: item.blockId)\n            .receiveOnMain().sink { [weak item] information in\n                item?.title = information.textContent?.text ?? Loc.untitled\n        }\n    }",
+      "bytes": 316,
+      "sha256": "bf7e3166d479308b32f494887742912a808a826c3c1f20f98b208588d2521598"
+    }
+  },
+  "candidateFunctions": {
+    "init": {
+      "body": "    init(document: some BaseDocumentProtocol) {\n        self.document = document\n        startUpdateContent()\n    }",
+      "bytes": 115,
+      "sha256": "d4b01d3d52c68d7911d6fbd050cfaa6589e9c906e46f34cb94835e6b195d8a55"
+    },
+    "startUpdateContent": {
+      "body": "    private func startUpdateContent() {\n        updateContent()\n        \n        document.flattenBlockIds.receiveOnMain().sink { [weak self] _ in\n            self?.updateContent()\n        }.store(in: &subscriptions)\n        \n        // A full refresh can change heading styles without changing the block IDs.\n        document.subscibeFor(update: [.general]).receiveOnMain().sink { [weak self] _ in\n            self?.updateContent()\n        }.store(in: &subscriptions)\n        \n        document.resetBlocksPublisher.receiveOnMain().sink { [weak self] blockIds in\n            guard let self, self.affectsTableOfContents(blockIds: blockIds) else { return }\n            self.updateContent()\n        }.store(in: &subscriptions)\n    }",
+      "bytes": 728,
+      "sha256": "3161fae43c4e9e55b3cfd90cc8461910ccd198f9a52ae8e3e76314e336a4411a"
+    },
+    "affectsTableOfContents": {
+      "body": "    private func affectsTableOfContents(blockIds: Set<String>) -> Bool {\n        blockIds.contains { blockId in\n            // Keep removals and demotions of existing headings observable.\n            if blockSubscriptions[blockId] != nil { return true }\n            guard let style = document.infoContainer.get(id: blockId)?.textContent?.contentType else {\n                return false\n            }\n            return Constants.sortedHeaderStyles.contains(style)\n        }\n    }",
+      "bytes": 479,
+      "sha256": "84e38a3927894e1244a050fbe1180bb927ee6b878a51f810253fe49eec9bb35f"
+    },
+    "updateContent": {
+      "body": "    private func updateContent() {\n        // Remove all subscriptions\n        let newContent = buildTableOfContents()\n//        guard newContent != content else { return }\n        content = newContent\n    }",
+      "bytes": 207,
+      "sha256": "b91919fa5e520bfc5727b435b9d9b3bbd3690025424dc418313253e7218d236d"
+    },
+    "buildTableOfContents": {
+      "body": "    private func buildTableOfContents() -> TableOfContentData {\n        var hasHeader = [Bool](repeating: false, count: Constants.sortedHeaderStyles.count)\n        blockSubscriptions.removeAll()\n        \n        var items = [TableOfContentItem]()\n        for child in document.children {\n            switch child.content {\n            case let .text(content):\n                guard let position = Constants.sortedHeaderStyles.firstIndex(of: content.contentType) else {\n                    continue\n                }\n                \n                // Subscription on infocontainer child\n                let depth = hasHeader[0..<position].filter { $0 }.count\n                hasHeader[position] = true\n                for index in position+1..<hasHeader.count {\n                    hasHeader[index] = false\n                }\n                let title = content.text.withPlaceholder\n                let item = TableOfContentItem(blockId: child.id, title: title, level: depth)\n                setupSubsriptionFor(item: item)\n                items.append(item)\n            default:\n                break\n            }\n        }\n        \n        if items.isEmpty {\n            return .empty(Loc.TalbeOfContents.empty)\n        } else {\n            return .items(items)\n        }\n    }",
+      "bytes": 1280,
+      "sha256": "b03588d22212b3fa57c2e51ec018220e80519d6df1725bf5e65e5d9b2e23e694"
+    },
+    "setupSubsriptionFor": {
+      "body": "    private func setupSubsriptionFor(item: TableOfContentItem) {\n        blockSubscriptions[item.blockId] = document.subscribeForBlockInfo(blockId: item.blockId)\n            .receiveOnMain().sink { [weak item] information in\n                item?.title = information.textContent?.text ?? Loc.untitled\n        }\n    }",
+      "bytes": 316,
+      "sha256": "bf7e3166d479308b32f494887742912a808a826c3c1f20f98b208588d2521598"
+    }
+  },
+  "sameFixtureBytes": true,
+  "fixtureTestCount": 14,
+  "fixtureTests": [
+    "initialHeadingHierarchyAndIDs",
+    "generalRefreshPromotesSameIDParagraph",
+    "generalRefreshDemotesSameIDHeading",
+    "generalRefreshRelevelsFollowingHeadings",
+    "generalRefreshRemovesLastHeading",
+    "blockStyleChangesRemainObservable",
+    "childIDChangesRemainObservable",
+    "paragraphEditPreservesHeadingIdentity",
+    "mixedBlockBatchRetainsHeadingChanges",
+    "headingTextBlockUpdateRemainsObservable",
+    "unhandledTitleKeepsOriginalHeadingItem",
+    "longDocumentParagraphBurstPreservesSubscriptions",
+    "firstGeneralRefreshLoadsAnEmptyDocument",
+    "providerReleaseCancelsAllSubscriptions"
+  ],
+  "fixtureDelivery": "Original receiveOnMain schedules on DispatchQueue.main; two explicit continuation queue turns cover provider update and its subsequent initial heading-value deliveries. No sleeps or timing thresholds.",
+  "meaningfulObservations": [
+    "Exact public content IDs, titles and hierarchy",
+    "Heading reference identity",
+    "Actual subscriptions/cancellations at original protocol publisher boundary",
+    "Original unhandled title with unchanged children snapshot",
+    "No TOC content replacement for unrelated paragraph changes",
+    "Provider weak-reference release and cancellation balance"
+  ],
+  "notClaimed": [
+    "Swift parse/typecheck",
+    "Compiled App target membership",
+    "Executed baseline failure or candidate pass",
+    "Measured wall-clock speedup",
+    "BaseDocument event producer acceptance",
+    "UIKit rendering, device interaction or deployment"
+  ],
+  "diff": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-inline-toc-preclaim-r1/source-r1/provider-minimal-diff-r1.patch",
+    "bytes": 1493,
+    "sha256": "10c0d286c3d9b32aa37dfe3b43325aec9aff2d6474aa660167a4448ac136e158"
+  },
+  "testsExecuted": 0,
+  "nativeRuns": 0,
+  "sourceStagedOnMac": false
+}
