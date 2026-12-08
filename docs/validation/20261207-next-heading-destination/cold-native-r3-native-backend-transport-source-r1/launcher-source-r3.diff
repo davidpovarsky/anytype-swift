@@ -1,0 +1,22 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1/launch-native-cold-r2.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-transport-source-r1/launch-native-cold-r3-native-backend.py
+@@ -1,12 +1,12 @@
+ import pathlib,subprocess,os,signal,sys,json,hashlib,datetime,base64,traceback
+-ROOT_COLD_GRANT_SHA256="3b74a295f9d23bd31b17bcd9ada00979bb963d605fea466cc7dc225091a7e371"
++ROOT_COLD_GRANT_SHA256="UNBOUND_ROOT_HEADING_COLD_NATIVE_BACKEND_R3"
+ assert len(ROOT_COLD_GRANT_SHA256)==64 and all(c in "0123456789abcdef" for c in ROOT_COLD_GRANT_SHA256),"Source-only cold transport requires a separately bound Root grant"
+-BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-transport-r1")
+-SCRIPT=BASE/"native-cold-r2-remote-dispatch.py"
+-assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='85ace070ec6ecc7a9da448e414a4f3f9ad176615ac3222df89b15f3b66a9bb8d'
+-RECEIPT=BASE/"native-cold-r2-transport.json"
+-OUT=BASE/"native-cold-r2-stdout.bin"
+-ERR=BASE/"native-cold-r2-stderr.bin"
++BASE=pathlib.Path("/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-transport-source-r1")
++SCRIPT=BASE/"native-cold-r3-native-backend-remote-dispatch.py"
++assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='ba7c5ed2b9c69aac0f9bde604bf369c48de61e0d99fe09ad270dbf9f4316735b'
++RECEIPT=BASE/"native-cold-r3-native-backend-transport.json"
++OUT=BASE/"native-cold-r3-native-backend-stdout.bin"
++ERR=BASE/"native-cold-r3-native-backend-stderr.bin"
+ assert not any(p.exists() for p in [RECEIPT,OUT,ERR])
+ r={"schema":"pinkha-heading-destination-cold-native-transport/1","source":"d4712b7042d0928f902e1b06a5cf114c685291bd","started":datetime.datetime.now(datetime.timezone.utc).isoformat(),"remoteSourceSHA256":hashlib.sha256(SCRIPT.read_bytes()).hexdigest(),"nativeAdmission":"PENDING_RUNNER_FRESH_GUARDS","fileBackedStdin":True,"nativeDeadlineSeconds":1200,"outerWaitSeconds":1500,"state":"preparing"}
+ p=None;retired=False
