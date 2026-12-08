@@ -1,0 +1,180 @@
+{
+  "actionableSourceDefects": [],
+  "activity": {
+    "MacCalls": 0,
+    "NativeInvocations": 0,
+    "SwiftInvocations": 0,
+    "ownershipReleases": 0,
+    "producerEdits": 0,
+    "producerPublicationWrites": 0,
+    "productionControlsExecuted": 0,
+    "reviewOnlyCheckerRuns": 1
+  },
+  "atUTC": "2026-12-08T20:49:17.851755+00:00",
+  "coverageLimits": {
+    "AppTypecheck": "NOT_RUN",
+    "RTLAndAccessibilityOnDevice": "NOT_RUN",
+    "asyncSessionAndNativeServiceExecution": "NOT_RUN; source review covers call ordering but the ten new methods do not exercise the actual MainActor Session or real native RPC.",
+    "backendRollback": "No rollback promise is made for an acknowledged or uncertain already-dispatched write.",
+    "focusedCore40": "NOT_RUN",
+    "iPadIPhone": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "new10": "Complete real Core state-machine methods reviewed; NOT_RUN.",
+    "original30": "Whole fixture bodies and declared methods unchanged; NOT_RUN in this review.",
+    "performance": "NOT_MEASURED",
+    "readOnlyPermissionAndOwnerChangesOnDevice": "NOT_RUN"
+  },
+  "fixedDocs": "27a18910c995c058f814ab883c94a2467b2d82ea",
+  "fixtureReview": [
+    {
+      "coverage": "Exact full submitted payload, Hebrew/decomposed text, anchor/resolution/creation preservation, no acknowledgement from a read/navigation, one write admission and other-action exclusion.",
+      "name": "testResolveChangesOnlyStateAndTimestampAfterFullOriginalValidation"
+    },
+    {
+      "coverage": "Resolved to open preserves full original resolution/anchor; displayed state changes only after an accepted fresh snapshot.",
+      "name": "testReopenRetainsResolutionAnchorAndRawPayloadUntilFreshRead"
+    },
+    {
+      "coverage": "Hidden text/state/resolution/timestamp mismatches, missing/duplicate rows, wrong scope, reordered extras and reappearing hidden missing rows use original full witnesses.",
+      "name": "testStateActionValidatesEveryHiddenCapturedQuestionAndMissingWitness"
+    },
+    {
+      "coverage": "Generic action rejection, foreign/stale card, visible navigation ticket, duplicate request, refresh-required and missing-row rejection.",
+      "name": "testOnlyCurrentVisibleNonmissingCardCanAdmitStateChange"
+    },
+    {
+      "coverage": "Original presentation/order/index/snapshot stay until read, old callback retirement, duplicate/error-after-ack rejection and authoritative reread differing from submitted value.",
+      "name": "testAcknowledgementRetiresCardButPreservesCaptureUntilActualRead"
+    },
+    {
+      "coverage": "Both prewrite and postadmission errors preserve accepted values, block retry/other actions, require explicit refresh and reject prior generation tickets.",
+      "name": "testFailureBeforeOrDuringWriteRequiresExplicitRefreshAndNeverRetries"
+    },
+    {
+      "coverage": "Checking/saving/refreshing with both binding-first and onDismiss-first closure, late success/error rejection, no presentation resurrection.",
+      "name": "testDismissalAtReadWriteOrRefreshRetiresLateCallbacksWithoutReopening"
+    },
+    {
+      "coverage": "Separate sessions, navigation tickets, refreshed generations and retired sessions cannot admit or complete another write.",
+      "name": "testForeignNavigationAndRetiredGenerationTicketsCannotWrite"
+    },
+    {
+      "coverage": "Duplicate hidden rows, unchanged snapshot and wrong scope are rejected before publication; failed refresh blocks writes; missing original current row remains readable and original next navigation works.",
+      "name": "testInvalidOrFailedRereadCannotPartiallyPublishOrPermitAnotherWrite"
+    },
+    {
+      "coverage": "Two resolve/reopen rounds over512 actual captured values retain all UUID/order/index/presentation/resolution, ignore an extra new row, and preserve direct-index/previous navigation. No timing claim.",
+      "name": "testRepeatedResolveReopenKeepsLargeCapturedUUIDOrderAndOriginalNavigation"
+    }
+  ],
+  "freshAuthority": {
+    "bytes": 61108,
+    "classification": "PRIVATE; not for public publication",
+    "observations": "Fresh full Asana/current fixed Git/HB/GCP source-writer intake at20:34:39 UTC; retained original three-host exact-scope authority, source-owner freeze, and no exact other GCP writer. No stale heartbeat release or new Mac observation inferred.",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-question-study-state-change-source-peer-r1/fresh-original-peer-authority-r1.private.json",
+    "sha256": "52b42e95618803379dc1d3cb637cac83f2e59215e8a0913847ae90ed070724b2"
+  },
+  "functionConservation": {
+    "core": {
+      "added": [
+        "beginStateChange",
+        "beginStateWrite",
+        "completeStateWrite"
+      ],
+      "changed": [
+        "begin",
+        "accept",
+        "fail(Action)",
+        "hideReview",
+        "reviewDidDismiss"
+      ],
+      "current": 27,
+      "old": 24,
+      "unchanged": 19
+    },
+    "qualification": "Complete lexical function bodies independently compared; complete indexed byte inverses are authoritative. No Swift compiler/typechecker execution.",
+    "review": {
+      "current": 8,
+      "old": 8,
+      "unchanged": 8
+    },
+    "session": {
+      "added": [
+        "changeStateFromReview"
+      ],
+      "current": 16,
+      "old": 15,
+      "unchanged": 15
+    }
+  },
+  "mechanical": {
+    "actualCommitGraph": "Product is direct original ad2fe child; exactly three modified original consumers and one new fixture; all subsequent docs-only changes preserve product; old three fixtures untouched.",
+    "allBeforeAfterByteIdentical": true,
+    "bytes": 73582,
+    "completeCapturedBodies": 24,
+    "completeFixedOriginalBodies": 12,
+    "completeFixedOriginalBytes": 265129,
+    "completeFixedPublicBodies": 12,
+    "completeFixedPublicBytes": 202057,
+    "firstCheckerExecution": "PASS",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-question-study-state-change-source-peer-r1/whole-original-source-and-fixture-mechanical-review-r1.json",
+    "protectedProducerBodies": 22,
+    "sha256": "96556e247c8ddd8b596bb963a36bd5193ec626ec799c78bc7c2788c5ed9019ea",
+    "wholeInverseOperations": [
+      8,
+      3,
+      3
+    ]
+  },
+  "observedDocsLeaf": "fd14437fe74c2f08c48c15333bc5778b6f9510ab",
+  "parent": "ad2fe856ae9a20092d117caf5657a52c8bfabd24",
+  "privateMaterialExcluded": true,
+  "product": "ebc7f03079a36bb3a37cb3ad19ea583258dd3e14",
+  "requestedProducerChanges": [],
+  "resource": {
+    "NativeFutureDiskMiB": 0,
+    "NativeFutureMemoryMiB": 0,
+    "currentRoleReference": "Root7ac5 reserves only Engine Native. Core18 R2 retains19d as an UNBOUND source snapshot.",
+    "ownSourceDiskMiB": 160,
+    "ownSourceMemoryMiB": 256
+  },
+  "reviewer": {
+    "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed"
+  },
+  "schema": "independent-original-question-study-state-source-verdict/1",
+  "scope": "Read-only independent review of the original QuestionStudy current-card Resolve/Reopen consumer. Producer and original Workspace, repository, native owner, provider and persistence ownership remain unchanged.",
+  "semanticReview": [
+    {
+      "finding": "The review button retains its actual reviewContentID. The Session admits only the visible current card, an accepted original snapshot and current edit permission. Core additionally requires reviewing, no pending refresh/index, the matching content ID and a nonmissing entry. The generic navigation entry cannot admit changeState; the navigation accept method cannot acknowledge it. The Action retains the complete captured entries and original scope/session/snapshot/epoch/UUID target.",
+      "topic": "Admission and identity"
+    },
+    {
+      "finding": "Session awaits the unchanged model.validateQuestionStudyAction, which brackets the original authorized read with scope/snapshot checks and validates every captured full-question witness. It then checks cancellation and edit permission and consumes beginStateWrite before awaiting the unchanged throwing saveQuestion(updated, expected: request.source.question). Original repository.updateQuestion full expected-value comparison and compareAndSet, native owner mutation admission and actual acknowledgement stay unchanged. No alternative store, RPC or permissive upsert was introduced.",
+      "topic": "Original full read and write ownership"
+    },
+    {
+      "finding": "The submitted value is copied from the exact original source question; only state and updatedAt change. ID, space/object/block, semantic anchor, full raw text, kind, full resolution and createdAt remain original. Open resolves and resolved reopens without clearing a saved resolution. Full JSON/UTF8 assertions cover payload preservation and canonical-equivalent but byte-distinct text.",
+      "topic": "Submitted value fidelity"
+    },
+    {
+      "finding": "Core transitions checking to savingState synchronously before the await. Duplicate state-write admission, navigation, index, editor and refresh/removal admission are blocked. Displayed entries remain the last accepted values. Only a matching savingState acknowledgement starts the original refresh; late, duplicate, foreign or navigation tickets are rejected. The card content identity rotates after acknowledgement, while the outer presentation, captured order and selected index remain.",
+      "topic": "One write and acknowledgement"
+    },
+    {
+      "finding": "The acknowledgement is not treated as a parsed saved state. The existing reload route supplies the accepted current snapshot, which can differ from the submitted value. Session retirement on original sheet closure/access/lifetime changes invalidates both read and write completions and cancels its owned task; late callbacks cannot reopen it. The post-save path intentionally does not reinterpret a returned acknowledgement as cancellation. This prevents a false retry claim without promising rollback of an already dispatched native write.",
+      "topic": "Fresh continuation and cancellation"
+    },
+    {
+      "finding": "A validation or save error keeps the original displayed values, clears admission and requires explicit refresh. There is no automatic save retry. Failed or invalid rereads cannot partially publish the captured set. Missing rows keep their last accepted text and cannot be written; a later explicit read decides actual current state rather than inferring that a failed acknowledgement meant no write.",
+      "topic": "Failure and uncertainty"
+    },
+    {
+      "finding": "The existing reader receives optional changeState and saving-state controls. Standalone review remains unchanged when these controls are absent. Actual UI guards preserve read-only, busy, loading, missing-row, source-navigation and confirmed-removal exclusion. Hebrew/English labels, accessible action/progress identifiers and full text selection remain. Original source navigation, removal, editor handoff, sheet binding/onDismiss and lazy UUID index functions are byte-identical.",
+      "topic": "Original presentation and coexistence"
+    }
+  ],
+  "task": "1221299975830155",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_CORE40_AND_APP_ACCEPTANCE"
+}
