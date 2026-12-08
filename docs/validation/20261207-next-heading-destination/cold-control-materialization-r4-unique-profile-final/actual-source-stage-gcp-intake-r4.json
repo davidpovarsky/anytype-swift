@@ -1,0 +1,112 @@
+{
+  "schema": "pinkha-heading-r4-source-stage-complete-gcp-intake/1",
+  "atUTC": "2026-12-08T05:21:27.995293+00:00",
+  "job": {
+    "ok": true,
+    "job": {
+      "id": "job_e31fcfab9c04",
+      "type": "job_result",
+      "source": "exec@host_d9371d7904a92eba",
+      "severity": "info",
+      "tool": "exec",
+      "host": "host_d9371d7904a92eba",
+      "status": "succeeded",
+      "exit_code": 0,
+      "created_at": 1796707092.6133525,
+      "started_at": "2026-12-08T05:18:12.632770+00:00",
+      "finished_at": "2026-12-08T05:18:56.184571+00:00",
+      "duration_s": 43.55,
+      "error": null,
+      "output_truncated": false,
+      "timeout_s": 240,
+      "read": false,
+      "notified": {
+        "telegram": null,
+        "resend": null
+      },
+      "notify_spec": {},
+      "output": "{\"receiptPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/cold-controller-stage-r4-unique-profile-transport.json\", \"receiptSHA256\": \"c56ca874d53392f07b8026bef1f3952e091efa05a48953435e7726e8b872ac85\", \"receiptBytes\": 2731, \"state\": \"closed\", \"exitCode\": 0, \"remoteSummary\": {\"receiptPath\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r4-unique-profile.json\", \"receiptSHA256\": \"405ebac57b74bb95799a0355679c209d9829e0ac08b663da23f07b98bf3d1a71\", \"receiptBytes\": 2803881, \"controllerPID\": 39587, \"controllerPGID\": 39587, \"status\": \"SOURCE_PREPARED\", \"sourcePrepared\": true, \"sourceCount\": 301, \"sourceBytes\": 3628921, \"stagedControlFiles\": 21, \"stagedControlBytes\": 926790, \"nativeControlDirectory\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r4-unique-profile-control-inputs\", \"children\": 10, \"allOwnedChildrenClosed\": true, \"admission\": {\"freeDisk\": 24214818816, \"requiredDisk\": 12385779712, \"availableMemory\": 12369505812, \"requiredMemory\": 7004487680}, \"error\": null, \"nativeDispatched\": false, \"compilerDispatched\": false, \"historicalCacheReadOnlyHashing\": true, \"cacheReuse\": false, \"cacheMutation\": false, \"cacheCopy\": false}, \"frozenSource\": null, \"transportClosure\": {\"pid\": 2586027, \"pgid\": 2586027, \"reaped\": true, \"exitCode\": 0, \"pidState\": \"ESRCH\", \"groupState\": \"ESRCH\", \"verified\": true}, \"error\": null}"
+    }
+  },
+  "originalGCPFiles": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/cold-controller-stage-r4-unique-profile-transport.json",
+      "bytes": 2731,
+      "sha256": "c56ca874d53392f07b8026bef1f3952e091efa05a48953435e7726e8b872ac85",
+      "gitBlob": "6eb3bcb8efb1caea0fe5f4cedac6c83ba90620c9",
+      "content": "{\n  \"command\": [\n    \"sudo\",\n    \"-n\",\n    \"-u\",\n    \"ubuntu\",\n    \"-H\",\n    \"ssh\",\n    \"-o\",\n    \"BatchMode=yes\",\n    \"-o\",\n    \"StrictHostKeyChecking=yes\",\n    \"-o\",\n    \"ConnectTimeout=5\",\n    \"scaleway-mac\",\n    \"python3 -\"\n  ],\n  \"ended\": \"2026-12-08T05:18:56.171996+00:00\",\n  \"exitCode\": 0,\n  \"fileBackedStdin\": true,\n  \"nativeDispatched\": false,\n  \"outerWaitSeconds\": 180,\n  \"pgid\": 2586027,\n  \"pid\": 2586027,\n  \"registeredBeforeUnmask\": true,\n  \"remoteDeadlineSeconds\": 150,\n  \"remoteSourceSHA256\": \"3b9245f92883745355ee32912d895bef831721597e2be044747c367738538b64\",\n  \"remoteSummary\": {\n    \"admission\": {\n      \"availableMemory\": 12369505812,\n      \"freeDisk\": 24214818816,\n      \"requiredDisk\": 12385779712,\n      \"requiredMemory\": 7004487680\n    },\n    \"allOwnedChildrenClosed\": true,\n    \"cacheCopy\": false,\n    \"cacheMutation\": false,\n    \"cacheReuse\": false,\n    \"children\": 10,\n    \"compilerDispatched\": false,\n    \"controllerPGID\": 39587,\n    \"controllerPID\": 39587,\n    \"error\": null,\n    \"historicalCacheReadOnlyHashing\": true,\n    \"nativeControlDirectory\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r4-unique-profile-control-inputs\",\n    \"nativeDispatched\": false,\n    \"receiptBytes\": 2803881,\n    \"receiptPath\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r4-unique-profile.json\",\n    \"receiptSHA256\": \"405ebac57b74bb95799a0355679c209d9829e0ac08b663da23f07b98bf3d1a71\",\n    \"sourceBytes\": 3628921,\n    \"sourceCount\": 301,\n    \"sourcePrepared\": true,\n    \"stagedControlBytes\": 926790,\n    \"stagedControlFiles\": 21,\n    \"status\": \"SOURCE_PREPARED\"\n  },\n  \"schema\": \"pinkha-heading-destination-cold-control-stage-transport/1\",\n  \"source\": \"d4712b7042d0928f902e1b06a5cf114c685291bd\",\n  \"stagedControlBytes\": 926790,\n  \"stagedControlFiles\": 21,\n  \"started\": \"2026-12-08T05:18:12.778393+00:00\",\n  \"state\": \"closed\",\n  \"stderr\": {\n    \"bytes\": 0,\n    \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/cold-controller-stage-r4-unique-profile-stderr.bin\",\n    \"sha256\": \"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"\n  },\n  \"stdout\": {\n    \"bytes\": 930,\n    \"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/cold-controller-stage-r4-unique-profile-stdout.bin\",\n    \"sha256\": \"b4d0b62ecbfbf1913df65e043ef88e5b6efea82f86f63acc1382709f83e8d0bc\"\n  },\n  \"transportClosure\": {\n    \"exitCode\": 0,\n    \"groupState\": \"ESRCH\",\n    \"pgid\": 2586027,\n    \"pid\": 2586027,\n    \"pidState\": \"ESRCH\",\n    \"reaped\": true,\n    \"verified\": true\n  }\n}\n"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/cold-controller-stage-r4-unique-profile-stdout.bin",
+      "bytes": 930,
+      "sha256": "b4d0b62ecbfbf1913df65e043ef88e5b6efea82f86f63acc1382709f83e8d0bc",
+      "gitBlob": "25a6a703a91774ee4d5e746fa75c4b145d918408",
+      "content": "{\"receiptPath\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r4-unique-profile.json\", \"receiptSHA256\": \"405ebac57b74bb95799a0355679c209d9829e0ac08b663da23f07b98bf3d1a71\", \"receiptBytes\": 2803881, \"controllerPID\": 39587, \"controllerPGID\": 39587, \"status\": \"SOURCE_PREPARED\", \"sourcePrepared\": true, \"sourceCount\": 301, \"sourceBytes\": 3628921, \"stagedControlFiles\": 21, \"stagedControlBytes\": 926790, \"nativeControlDirectory\": \"/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r4-unique-profile-control-inputs\", \"children\": 10, \"allOwnedChildrenClosed\": true, \"admission\": {\"freeDisk\": 24214818816, \"requiredDisk\": 12385779712, \"availableMemory\": 12369505812, \"requiredMemory\": 7004487680}, \"error\": null, \"nativeDispatched\": false, \"compilerDispatched\": false, \"historicalCacheReadOnlyHashing\": true, \"cacheReuse\": false, \"cacheMutation\": false, \"cacheCopy\": false}\n"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/cold-controller-stage-r4-unique-profile-stderr.bin",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "content": ""
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r4-unique-profile-final/source-stage-invocation-r4.json",
+      "bytes": 652,
+      "sha256": "d845fc43123f3d8ba8939ba1a8657aaa909ccdc5b255c8492c455732ce687047",
+      "gitBlob": "6b5dd39044051b138b321310b0202414a3bd98d4",
+      "content": "{\n  \"at\": \"2026-12-08T05:18:12.717554+00:00\",\n  \"count\": 1,\n  \"grantSHA256\": \"845b20a091e4efe9796e84da51aa53aa23e271ad61892e9f757efe81faa855b1\",\n  \"intentSHA256\": \"38330fcca16e0146cdf5e5cf4370be61f16428e4452862fb1688b1a5533fe0f6\",\n  \"nativeInvocations\": 0,\n  \"pgid\": 2586026,\n  \"pid\": 2586026,\n  \"publicCommit\": \"11a951c8358f7f3b4ecd607e248597cafc0f2ee3\",\n  \"publicReadbackSHA256\": \"b19c87b24d622638a731caaafd7c2e217498f2cfd4c79e955e907af883ef003d\",\n  \"retry\": false,\n  \"schema\": \"pinkha-heading-one-authorized-cold-control-stage-invocation/2\",\n  \"sourceBudget\": {\n    \"diskMiB\": 64,\n    \"ramMiB\": 256\n  },\n  \"sourceOutcome\": \"PENDING_ACTUAL_RESULT\"\n}\n"
+    }
+  ],
+  "freshOwnedGCPProcessObservations": [
+    {
+      "label": "original-stage-invoker",
+      "pid": 2586026,
+      "pgid": 2586026,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    },
+    {
+      "label": "original-stage-ssh",
+      "pid": 2586027,
+      "pgid": 2586027,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH",
+      "groupState": "ESRCH"
+    }
+  ],
+  "markerSuffixPreserved": "'\\n'",
+  "sourceReceiptFullBytesNotYetReadFromMac": true,
+  "actualStageReceipt": {
+    "admission": {
+      "availableMemory": 12369505812,
+      "freeDisk": 24214818816,
+      "requiredDisk": 12385779712,
+      "requiredMemory": 7004487680
+    },
+    "allOwnedChildrenClosed": true,
+    "cacheCopy": false,
+    "cacheMutation": false,
+    "cacheReuse": false,
+    "children": 10,
+    "compilerDispatched": false,
+    "controllerPGID": 39587,
+    "controllerPID": 39587,
+    "error": null,
+    "historicalCacheReadOnlyHashing": true,
+    "nativeControlDirectory": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r4-unique-profile-control-inputs",
+    "nativeDispatched": false,
+    "receiptBytes": 2803881,
+    "receiptPath": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-preclaim/cold-controller-stage-r4-unique-profile.json",
+    "receiptSHA256": "405ebac57b74bb95799a0355679c209d9829e0ac08b663da23f07b98bf3d1a71",
+    "sourceBytes": 3628921,
+    "sourceCount": 301,
+    "sourcePrepared": true,
+    "stagedControlBytes": 926790,
+    "stagedControlFiles": 21,
+    "status": "SOURCE_PREPARED"
+  },
+  "NativeActivated": false,
+  "noResourceRelease": true
+}
