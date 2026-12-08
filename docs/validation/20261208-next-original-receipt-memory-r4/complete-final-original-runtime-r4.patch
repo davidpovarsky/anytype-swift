@@ -1,0 +1,150 @@
+--- original-r3/remote_supervisor.py
++++ final-r4/remote_supervisor.py
+@@ -185,28 +185,6 @@
+     assert stat.S_ISREG(before.st_mode) and not receipt_path.is_symlink()
+     assert before.st_uid==501 and receipt_path.resolve()==receipt_path and before.st_size<=16*MIB
+     identity=(before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)
+-    # The original full byte snapshot lives in a private anonymous buffer.
+-    # Closing it releases those pages before the complete JSON graph is built.
+-    # It never maps the source file, so truncation cannot invalidate this buffer.
+-    with mmap.mmap(-1,max(1,before.st_size),access=mmap.ACCESS_WRITE) as allocation:
+-        with memoryview(allocation)[:before.st_size] as raw:
+-            with receipt_path.open("rb",buffering=0) as receipt_file:
+-                opened=os.fstat(receipt_file.fileno())
+-                assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)
+-                position=0
+-                while position<len(raw):
+-                    count=receipt_file.readinto(raw[position:])
+-                    assert count is not None and count>0, "Incomplete original receipt snapshot"
+-                    position+=count
+-                after=receipt_path.lstat()
+-                after_open=os.fstat(receipt_file.fileno())
+-                assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
+-                assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)
+-            receipt_input={"path":str(receipt_path),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
+-            # Encoding detection needs at most the original first four bytes.
+-            # The standard decoder consumes the buffer directly, without a
+-            # second full Python bytes allocation. Empty inputs stay empty.
+-            text=str(raw,json.detect_encoding(bytes(raw[:4])),"surrogatepass")
+     # Preserve every decoded value while sharing only equal immutable strings.
+     # The local cache is bounded and retired before receipt validation continues.
+     shared_strings={}
+@@ -229,8 +207,94 @@
+                 elif isinstance(value,list):
+                     pending.append(value)
+         return record
+-    v=json.loads(text,object_hook=share_strings)
+-    del text, shared_strings, share_strings
++    # The original producer may frame each complete top-level member on one
++    # ASCII line using JSON whitespace only. Decode each full value with the
++    # standard decoder, retaining every member and independent mutable container.
++    # The hash covers exactly the bytes consumed; both path and open descriptor
++    # must retain the original identity until the entire stream has been read.
++    decoder=json.JSONDecoder(object_hook=share_strings)
++    def read_framed_receipt():
++        with receipt_path.open("rb") as receipt_file:
++            opened=os.fstat(receipt_file.fileno())
++            assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)
++            prefix=receipt_file.read(3)
++            if prefix!=b"{ \n":
++                return None
++            digest=hashlib.sha256(prefix)
++            consumed=len(prefix)
++            value={}
++            seen_member=False
++            previous_comma=True
++            while True:
++                raw_line=receipt_file.readline(before.st_size-consumed+1)
++                if not raw_line:
++                    raise ValueError("Incomplete framed original receipt")
++                consumed+=len(raw_line)
++                assert consumed<=before.st_size, "Original receipt grew during framed read"
++                digest.update(raw_line)
++                if raw_line==b"}\n":
++                    if seen_member and previous_comma:
++                        raise ValueError("Trailing framed member comma")
++                    if receipt_file.read(1):
++                        raise ValueError("Trailing framed receipt bytes")
++                    assert consumed==before.st_size
++                    after=receipt_path.lstat()
++                    after_open=os.fstat(receipt_file.fileno())
++                    assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
++                    assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)
++                    return share_strings(value),{"path":str(receipt_path),"bytes":consumed,"sha256":digest.hexdigest()}
++                if seen_member and not previous_comma:
++                    raise ValueError("Missing framed member comma")
++                member=raw_line.decode("ascii")
++                del raw_line
++                key,key_end=decoder.raw_decode(member)
++                if not isinstance(key,str) or member[key_end:key_end+1]!=":":
++                    raise ValueError("Invalid framed original member key")
++                item,item_end=decoder.raw_decode(member,key_end+1)
++                delimiter=member[item_end:]
++                if delimiter not in (",\n","\n"):
++                    raise ValueError("Incomplete framed original member")
++                # Last duplicate key wins, exactly as in the original decoder.
++                value[key]=item
++                seen_member=True
++                previous_comma=delimiter==",\n"
++                del member,item
++    try:
++        framed=read_framed_receipt()
++    except (ValueError,UnicodeError):
++        # Historical JSON encodings, whitespace and unframed values retain the
++        # original complete decoder path. Identity failures never use fallback.
++        framed=None
++    if framed is None:
++        shared_strings.clear()
++        shared_string_bytes=0
++        # The original full byte snapshot lives in a private anonymous buffer.
++        # Closing it releases those pages before the complete JSON graph is built.
++        # It never maps the source file, so truncation cannot invalidate this buffer.
++        with mmap.mmap(-1,max(1,before.st_size),access=mmap.ACCESS_WRITE) as allocation:
++            with memoryview(allocation)[:before.st_size] as raw:
++                with receipt_path.open("rb",buffering=0) as receipt_file:
++                    opened=os.fstat(receipt_file.fileno())
++                    assert identity==(opened.st_dev,opened.st_ino,opened.st_size,opened.st_mtime_ns,opened.st_ctime_ns)
++                    position=0
++                    while position<len(raw):
++                        count=receipt_file.readinto(raw[position:])
++                        assert count is not None and count>0, "Incomplete original receipt snapshot"
++                        position+=count
++                    after=receipt_path.lstat()
++                    after_open=os.fstat(receipt_file.fileno())
++                    assert identity==(after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)
++                    assert identity==(after_open.st_dev,after_open.st_ino,after_open.st_size,after_open.st_mtime_ns,after_open.st_ctime_ns)
++                receipt_input={"path":str(receipt_path),"bytes":len(raw),"sha256":hashlib.sha256(raw).hexdigest()}
++                # Encoding detection needs at most the original first four bytes.
++                # The standard decoder consumes the buffer directly, without a
++                # second full Python bytes allocation. Empty inputs stay empty.
++                text=str(raw,json.detect_encoding(bytes(raw[:4])),"surrogatepass")
++        v=json.loads(text,object_hook=share_strings)
++        del text
++    else:
++        v,receipt_input=framed
++    del framed, decoder, read_framed_receipt, shared_strings, share_strings
+     assert v["schema"]=="pinkha.original-revision-bookmark-native-controller/1"
+     assert v["agent_id"]==AGENT and v["conversation_id"]==CONVERSATION and v["run"]==RUN
+     assert v["source"]==args.source and v["attempt"]==args.attempt and v["cohort"]=="baseline"
+--- original-r3/run_original_revision_bookmarks.py
++++ final-r4/run_original_revision_bookmarks.py
+@@ -69,7 +69,18 @@
+     path = P(path)
+     temporary = path.with_name(path.name + ".next-" + str(os.getpid()))
+     with temporary.open("x") as f:
+-        if compact:
++        if compact and isinstance(value, dict) and all(isinstance(key, str) for key in value):
++            # JSON whitespace only: every complete member stays on one ASCII
++            # line so the original supervisor can release its input promptly.
++            f.write("{ \n")
++            keys = sorted(value)
++            for index, key in enumerate(keys):
++                json.dump(key, f)
++                f.write(":")
++                json.dump(value[key], f, separators=(",", ":"), sort_keys=True)
++                f.write(",\n" if index + 1 < len(keys) else "\n")
++            f.write("}")
++        elif compact:
+             json.dump(value, f, separators=(",", ":"), sort_keys=True)
+         else:
+             json.dump(value, f, indent=2, sort_keys=True)
