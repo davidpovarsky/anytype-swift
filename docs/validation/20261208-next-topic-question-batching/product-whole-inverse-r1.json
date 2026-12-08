@@ -1,0 +1,142 @@
+{
+  "createdAtUTC": "2026-12-08T13:31:05.143087+00:00",
+  "profiles": [
+    {
+      "child": {
+        "bytes": 15856,
+        "gitBlob": "9f6269c3e1a05d43d2ac852b2a032a843d048b02",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-batching-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+        "sha256": "7ae489e1056a64bfbdf0ac1f51cdefc62e150c434b06cb62b0652e5606e48917"
+      },
+      "fullForwardAndReverseExact": true,
+      "operations": [
+        {
+          "after": "        unavailableRecordCount = membership.unavailableRecordCount\n",
+          "before": "        unavailableRecordCount = unavailable\n",
+          "childSHA256": "d989c9ba87dd1026afba2ad267b3620dd7353290893d66a75ccc0ae2a66c4c6f",
+          "ordinal": 1,
+          "parentSHA256": "d85916932f1a7c21c5469ebd9542171e85c6b16d7eb7a9b78b635e4928bb8efc",
+          "startCharacter": 8771
+        },
+        {
+          "after": "            return Row(question: question, scopes: scopes, input: input, records: membership.records)\n",
+          "before": "            return Row(question: question, scopes: scopes, input: input, records: membership)\n",
+          "childSHA256": "9e363eb7751ff325bd566165677025a61cdf03f0d0a863225db9fbc8a24884b3",
+          "ordinal": 2,
+          "parentSHA256": "d989c9ba87dd1026afba2ad267b3620dd7353290893d66a75ccc0ae2a66c4c6f",
+          "startCharacter": 8667
+        },
+        {
+          "after": "            if membership.documentLinked { scopes.append(.document) }\n            if membership.linkedBlocks.contains(Data(question.blockID.utf8)) { scopes.append(.block) }\n            if let anchor = question.anchor, membership.linkedAnchors.contains(anchor) { scopes.append(.excerpt) }\n",
+          "before": "            if documentLinked { scopes.append(.document) }\n            if linkedBlocks.contains(Data(question.blockID.utf8)) { scopes.append(.block) }\n            if let anchor = question.anchor, linkedAnchors.contains(anchor) { scopes.append(.excerpt) }\n",
+          "childSHA256": "288998fff002bb44b2bbec37b32d35e1519a75bf10f0a142924dbe445b1c98dc",
+          "ordinal": 3,
+          "parentSHA256": "9e363eb7751ff325bd566165677025a61cdf03f0d0a863225db9fbc8a24884b3",
+          "startCharacter": 8358
+        },
+        {
+          "after": "\n        private let acceptedInput: Input\n        private let counts: [StorageKey: Int]\n        private let recordsByReference: [ReferenceKey: [TorahStoredAssociationRecord]]\n        private let questionBlocks: Set<Data>\n        private let questionAnchors: Set<PinkhaSemanticTextAnchor>\n        private var memberships: [ReferenceKey: Membership] = [:]\n\n        init(input: Input, records: [TorahStoredAssociationRecord]) {\n            acceptedInput = input\n            let scoped = records.filter {\n                $0.spaceId.utf8.elementsEqual(input.spaceID.utf8)\n                    && $0.objectId.utf8.elementsEqual(input.objectID.utf8)\n            }\n            counts = Dictionary(grouping: scoped, by: StorageKey.init).mapValues(\\.count)\n            questionBlocks = Set(input.questions.map { Data($0.blockID.utf8) })\n            questionAnchors = Set(input.questions.compactMap(\\.anchor))\n            recordsByReference = Dictionary(grouping: scoped.filter { $0.item.kind == .ref }) {\n                ReferenceKey(providerID: $0.item.providerID, canonicalKey: $0.item.canonicalKey)\n            }\n        }\n\n        mutating func projection(input: Input) throws -> PinkhaResearchSourceQuestions {\n            guard acceptedInput.sharesQuestionSnapshot(with: input) else {\n                throw PinkhaResearchError.invalidScope\n            }\n            return acceptedProjection(input: input)\n        }\n\n        fileprivate mutating func acceptedProjection(input: Input) -> PinkhaResearchSourceQuestions {\n            let source = input.source.association\n            let key = ReferenceKey(providerID: source.providerID, canonicalKey: source.canonicalKey)\n            let membership: Membership\n            if let existing = memberships[key] {\n                membership = existing\n            } else {\n                let resolved = resolveMembership(for: key)\n                memberships[key] = resolved\n                membership = resolved\n            }\n            return PinkhaResearchSourceQuestions(input: input, membership: membership)\n        }\n\n        private func resolveMembership(for key: ReferenceKey) -> Membership {\n            var documentLinked = false\n            var linkedBlocks = Set<Data>()\n            var linkedAnchors = Set<PinkhaSemanticTextAnchor>()\n            var membership: [Data] = []\n            var unavailable = 0\n\n            for record in recordsByReference[key, default: []] {\n                do {\n                    let scope: Scope\n                    let anchor = try TorahSemanticAnchorAssociation.decoding(record.item, location: record.location)?.anchor\n                    if let anchor {\n                        guard questionAnchors.contains(anchor) else { continue }\n                        scope = .excerpt\n                    } else if let blockID = record.blockId {\n                        guard !blockID.isEmpty else { throw PinkhaResearchError.invalidScope }\n                        guard questionBlocks.contains(Data(blockID.utf8)) else { continue }\n                        scope = .block\n                    } else {\n                        scope = .document\n                    }\n                    guard !record.item.id.isEmpty, counts[StorageKey(record)] == 1 else {\n                        throw TorahAssociationRepositoryError.malformedCanonicalData\n                    }\n                    _ = try TorahAssociationInspectorSelection.resolve(record.item)\n                    let payload = try PinkhaResearchSourceQuestions.witness(record)\n                    membership.append(payload)\n                    switch scope {\n                    case .document: documentLinked = true\n                    case .block:\n                        if let blockID = record.blockId { linkedBlocks.insert(Data(blockID.utf8)) }\n                    case .excerpt:\n                        if let anchor { linkedAnchors.insert(anchor) }\n                    }\n                } catch {\n                    unavailable += 1\n                }\n            }\n            // Keep the original complete canonical payloads and supplier-order\n            // independence. Every capture receives its own Input and Row values.\n            membership.sort { $0.lexicographicallyPrecedes($1) }\n            return Membership(documentLinked: documentLinked, linkedBlocks: linkedBlocks,\n                              linkedAnchors: linkedAnchors, records: membership,\n                              unavailableRecordCount: unavailable)\n        }\n    }\n\n    private struct Membership {\n        let documentLinked: Bool\n        let linkedBlocks: Set<Data>\n        let linkedAnchors: Set<PinkhaSemanticTextAnchor>\n        let records: [Data]\n        let unavailableRecordCount: Int\n    }\n\n    private init(input: Input, membership: Membership) {\n        self.input = input\n        rows = input.questions.compactMap { question in\n",
+          "before": "        // Supplier order is not relationship identity. No per-question rescan of\n        // all records and no expansion of every document link into every question.\n        membership.sort { $0.lexicographicallyPrecedes($1) }\n        self.rows = input.questions.compactMap { question in\n",
+          "childSHA256": "9236fa10d4246d30d5dac97eb3b248ad33468b12eb5084a5e82fe0f7f6a992a1",
+          "ordinal": 4,
+          "parentSHA256": "288998fff002bb44b2bbec37b32d35e1519a75bf10f0a142924dbe445b1c98dc",
+          "startCharacter": 8033
+        },
+        {
+          "after": "    /// Preparation belongs only to one projection's immutable question snapshot.\n    /// All association kinds contribute collision counts; only canonical reference\n    /// membership is shared between distinct captures of that same reference.\n    struct Batch {\n        private struct ReferenceKey: Hashable {\n            let providerID: Data\n            let canonicalKey: Data\n\n            init(providerID: String, canonicalKey: String) {\n                self.providerID = Data(providerID.utf8)\n                self.canonicalKey = Data(canonicalKey.utf8)\n",
+          "before": "        for record in scoped where record.item.kind == .ref\n            && record.item.providerID.utf8.elementsEqual(source.providerID.utf8)\n            && record.item.canonicalKey.utf8.elementsEqual(source.canonicalKey.utf8) {\n            do {\n                let scope: Scope\n                let anchor = try TorahSemanticAnchorAssociation.decoding(record.item, location: record.location)?.anchor\n                if let anchor {\n                    guard questionAnchors.contains(anchor) else { continue }\n                    scope = .excerpt\n                } else if let blockID = record.blockId {\n                    guard !blockID.isEmpty else { throw PinkhaResearchError.invalidScope }\n                    guard questionBlocks.contains(Data(blockID.utf8)) else { continue }\n                    scope = .block\n                } else {\n                    scope = .document\n                }\n                guard !record.item.id.isEmpty, counts[StorageKey(record)] == 1 else {\n                    throw TorahAssociationRepositoryError.malformedCanonicalData\n                }\n                _ = try TorahAssociationInspectorSelection.resolve(record.item)\n                let payload = try Self.witness(record)\n                membership.append(payload)\n                switch scope {\n                case .document: documentLinked = true\n                case .block:\n                    if let blockID = record.blockId { linkedBlocks.insert(Data(blockID.utf8)) }\n                case .excerpt:\n                    if let anchor { linkedAnchors.insert(anchor) }\n                }\n            } catch {\n                unavailable += 1\n",
+          "childSHA256": "89605bf1696293595476b44343774e1a1bcdbded1e62e47a3dffce3eab1b8067",
+          "ordinal": 5,
+          "parentSHA256": "9236fa10d4246d30d5dac97eb3b248ad33468b12eb5084a5e82fe0f7f6a992a1",
+          "startCharacter": 6368
+        },
+        {
+          "after": "        var batch = Batch(input: input, records: records)\n        self = batch.acceptedProjection(input: input)\n    }\n",
+          "before": "        self.input = input\n        let scoped = records.filter {\n            $0.spaceId.utf8.elementsEqual(input.spaceID.utf8)\n                && $0.objectId.utf8.elementsEqual(input.objectID.utf8)\n        }\n        // The original storage key is shared by every association kind. A topic\n        // or another reference with the same key cannot authorize first-wins data.\n        let counts = Dictionary(grouping: scoped, by: StorageKey.init).mapValues(\\.count)\n        let questionBlocks = Set(input.questions.map { Data($0.blockID.utf8) })\n        let questionAnchors = Set(input.questions.compactMap(\\.anchor))\n        let source = input.source.association\n        var documentLinked = false\n        var linkedBlocks = Set<Data>()\n        var linkedAnchors = Set<PinkhaSemanticTextAnchor>()\n        var membership: [Data] = []\n        var unavailable = 0\n",
+          "childSHA256": "138afe68507a200efa538bcd6dc2d1bcf0ef983bd91eb9330d56582bb8a3b8a7",
+          "ordinal": 6,
+          "parentSHA256": "89605bf1696293595476b44343774e1a1bcdbded1e62e47a3dffce3eab1b8067",
+          "startCharacter": 5508
+        },
+        {
+          "after": "        }\n\n        /// Reuse this immutable accepted question snapshot for another original\n        /// capture. Each capture still validates and witnesses its own source.\n        func retargeted(to source: PinkhaCollectedSource) throws -> Self {\n            try Self(source: source, replacing: self)\n        }\n\n        private init(source: PinkhaCollectedSource, replacing accepted: Self) throws {\n            guard !source.association.providerID.isEmpty,\n                  !source.association.canonicalKey.isEmpty else {\n                throw PinkhaResearchError.invalidScope\n            }\n            _ = try TorahAssociationInspectorSelection.resolve(source.association)\n            self.source = source\n            questions = accepted.questions\n            spaceID = accepted.spaceID\n            objectID = accepted.objectID\n            questionSnapshotID = accepted.questionSnapshotID\n            sourcePayload = try PinkhaResearchSourceQuestions.witness(source)\n            questionsPayload = accepted.questionsPayload\n        }\n\n        fileprivate func sharesQuestionSnapshot(with other: Self) -> Bool {\n            questionSnapshotID == other.questionSnapshotID\n                && spaceID.utf8.elementsEqual(other.spaceID.utf8)\n                && objectID.utf8.elementsEqual(other.objectID.utf8)\n                && questionsPayload == other.questionsPayload\n",
+          "before": "",
+          "childSHA256": "7ae489e1056a64bfbdf0ac1f51cdefc62e150c434b06cb62b0652e5606e48917",
+          "ordinal": 7,
+          "parentSHA256": "138afe68507a200efa538bcd6dc2d1bcf0ef983bd91eb9330d56582bb8a3b8a7",
+          "startCharacter": 2044
+        }
+      ],
+      "parent": {
+        "bytes": 11672,
+        "gitBlob": "be0f29a283f4add40afee3fd73869b2b35579751",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-batching-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+        "sha256": "d85916932f1a7c21c5469ebd9542171e85c6b16d7eb7a9b78b635e4928bb8efc"
+      },
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift"
+    },
+    {
+      "child": {
+        "bytes": 14139,
+        "gitBlob": "1ddfb628c6165b6296442d4184163fb9dc7db11e",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-batching-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "sha256": "5c52ec43bd1f991bdd9f4319d90d7e664b2c598efaa3d8b8cbd4031289ab99cf"
+      },
+      "fullForwardAndReverseExact": true,
+      "operations": [
+        {
+          "after": "            let resolved = try batch.projection(input: input.sourceInput(for: source.id))\n",
+          "before": "            let resolved = PinkhaResearchSourceQuestions(input: try input.sourceInput(for: source.id),\n                                                         records: records)\n",
+          "childSHA256": "0415a1c1054a1a6972e82f39cc62bc129326dd76c5a74274dc898b04a64bb04d",
+          "ordinal": 1,
+          "parentSHA256": "b11c739ed00d3f74c0c6eb8fe61dd1e40ac4987c5847d9d2f74af85ec2514e03",
+          "startCharacter": 8202
+        },
+        {
+          "after": "        // Prepare the accepted questions, all-kind collision counts and reference\n        // buckets once. Each original capture still validates its own Input and\n        // receives distinct coverage, UUID, ordinal and edition provenance.\n        var batch = PinkhaResearchSourceQuestions.Batch(\n            input: try input.sourceInput(for: input.sources[0].id), records: records)\n",
+          "before": "        // One original resolver at a time; no provider calls or parallel native\n        // reads. Each distinct capture/edition remains a separate provenance.\n",
+          "childSHA256": "60236820cf41c9d63769dcdbf87b222c5b19832cddbcd9cdec9a6349c47e4a6d",
+          "ordinal": 2,
+          "parentSHA256": "0415a1c1054a1a6972e82f39cc62bc129326dd76c5a74274dc898b04a64bb04d",
+          "startCharacter": 7939
+        },
+        {
+          "after": "            return try questionInput.retargeted(to: source)\n",
+          "before": "            return try .init(source: source, questions: questions, spaceID: spaceID,\n                             objectID: objectID, questionSnapshotID: questionSnapshotID)\n",
+          "childSHA256": "5c52ec43bd1f991bdd9f4319d90d7e664b2c598efaa3d8b8cbd4031289ab99cf",
+          "ordinal": 3,
+          "parentSHA256": "60236820cf41c9d63769dcdbf87b222c5b19832cddbcd9cdec9a6349c47e4a6d",
+          "startCharacter": 3966
+        }
+      ],
+      "parent": {
+        "bytes": 14117,
+        "gitBlob": "591c432bc450ff09704c07b478f372ea36fe0254",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-batching-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "sha256": "b11c739ed00d3f74c0c6eb8fe61dd1e40ac4987c5847d9d2f74af85ec2514e03"
+      },
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift"
+    }
+  ],
+  "runtimeNotRun": true,
+  "sameFixtureBothProfiles": {
+    "bytes": 30665,
+    "gitBlob": "fd000c3d35592498b3067cf13c4eaa18cbdb36da",
+    "methods": [
+      "testInterleavedRepeatedReferencesKeepEveryCaptureEditionOrdinalAndScope",
+      "testCanonicallyEquivalentUTF8KeysRemainDistinctAcrossInterleavedCaptures",
+      "testAllKindsAndReferencesStillParticipateInStorageCollisionRefusal",
+      "testMalformedFutureAndUnknownPayloadsKeepPerCapturePartialResults",
+      "testNonFirstRepeatedCaptureFullWitnessStillRetiresActions",
+      "testCompleteOrderedRecordWitnessRejectsHiddenChangesDespiteEqualRows",
+      "testStandaloneReorderingRemainsHarmlessWhileTopicAuthorityBindsFullOrder",
+      "testPreparationCannotEscapeItsQuestionsTargetOrSnapshotGeneration",
+      "testLargeMixedGroupRetainsCompleteResultsAndJoinsCancelledConstruction",
+      "testFiniteOriginalConstructionMeasurementsWithExactSemanticChecks"
+    ],
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-question-batching-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift",
+    "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift",
+    "sha256": "760271540d85ba0970afd8660bf02e27dd629ee27bd5bbb9c4b1b5c65f35a0f2"
+  },
+  "schema": "pinkha-topic-question-batching-whole-product-inverse/1"
+}

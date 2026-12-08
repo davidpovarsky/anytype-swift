@@ -37,6 +37,34 @@ public struct PinkhaResearchSourceQuestions: Sendable {
             questionsPayload = try PinkhaResearchSourceQuestions.witness(questions)
         }
 
+        /// Reuse this immutable accepted question snapshot for another original
+        /// capture. Each capture still validates and witnesses its own source.
+        func retargeted(to source: PinkhaCollectedSource) throws -> Self {
+            try Self(source: source, replacing: self)
+        }
+
+        private init(source: PinkhaCollectedSource, replacing accepted: Self) throws {
+            guard !source.association.providerID.isEmpty,
+                  !source.association.canonicalKey.isEmpty else {
+                throw PinkhaResearchError.invalidScope
+            }
+            _ = try TorahAssociationInspectorSelection.resolve(source.association)
+            self.source = source
+            questions = accepted.questions
+            spaceID = accepted.spaceID
+            objectID = accepted.objectID
+            questionSnapshotID = accepted.questionSnapshotID
+            sourcePayload = try PinkhaResearchSourceQuestions.witness(source)
+            questionsPayload = accepted.questionsPayload
+        }
+
+        fileprivate func sharesQuestionSnapshot(with other: Self) -> Bool {
+            questionSnapshotID == other.questionSnapshotID
+                && spaceID.utf8.elementsEqual(other.spaceID.utf8)
+                && objectID.utf8.elementsEqual(other.objectID.utf8)
+                && questionsPayload == other.questionsPayload
+        }
+
         /// Presentation only: the model owns an immutable accepted snapshot and
         /// retires its generation before any reload or mutation. This check must
         /// not replace full payload validation around native reads or row actions.
@@ -112,68 +140,132 @@ public struct PinkhaResearchSourceQuestions: Sendable {
     public let unavailableRecordCount: Int
 
     public init(input: Input, records: [TorahStoredAssociationRecord]) {
-        self.input = input
-        let scoped = records.filter {
-            $0.spaceId.utf8.elementsEqual(input.spaceID.utf8)
-                && $0.objectId.utf8.elementsEqual(input.objectID.utf8)
-        }
-        // The original storage key is shared by every association kind. A topic
-        // or another reference with the same key cannot authorize first-wins data.
-        let counts = Dictionary(grouping: scoped, by: StorageKey.init).mapValues(\.count)
-        let questionBlocks = Set(input.questions.map { Data($0.blockID.utf8) })
-        let questionAnchors = Set(input.questions.compactMap(\.anchor))
-        let source = input.source.association
-        var documentLinked = false
-        var linkedBlocks = Set<Data>()
-        var linkedAnchors = Set<PinkhaSemanticTextAnchor>()
-        var membership: [Data] = []
-        var unavailable = 0
+        var batch = Batch(input: input, records: records)
+        self = batch.acceptedProjection(input: input)
+    }
 
-        for record in scoped where record.item.kind == .ref
-            && record.item.providerID.utf8.elementsEqual(source.providerID.utf8)
-            && record.item.canonicalKey.utf8.elementsEqual(source.canonicalKey.utf8) {
-            do {
-                let scope: Scope
-                let anchor = try TorahSemanticAnchorAssociation.decoding(record.item, location: record.location)?.anchor
-                if let anchor {
-                    guard questionAnchors.contains(anchor) else { continue }
-                    scope = .excerpt
-                } else if let blockID = record.blockId {
-                    guard !blockID.isEmpty else { throw PinkhaResearchError.invalidScope }
-                    guard questionBlocks.contains(Data(blockID.utf8)) else { continue }
-                    scope = .block
-                } else {
-                    scope = .document
-                }
-                guard !record.item.id.isEmpty, counts[StorageKey(record)] == 1 else {
-                    throw TorahAssociationRepositoryError.malformedCanonicalData
-                }
-                _ = try TorahAssociationInspectorSelection.resolve(record.item)
-                let payload = try Self.witness(record)
-                membership.append(payload)
-                switch scope {
-                case .document: documentLinked = true
-                case .block:
-                    if let blockID = record.blockId { linkedBlocks.insert(Data(blockID.utf8)) }
-                case .excerpt:
-                    if let anchor { linkedAnchors.insert(anchor) }
-                }
-            } catch {
-                unavailable += 1
+    /// Preparation belongs only to one projection's immutable question snapshot.
+    /// All association kinds contribute collision counts; only canonical reference
+    /// membership is shared between distinct captures of that same reference.
+    struct Batch {
+        private struct ReferenceKey: Hashable {
+            let providerID: Data
+            let canonicalKey: Data
+
+            init(providerID: String, canonicalKey: String) {
+                self.providerID = Data(providerID.utf8)
+                self.canonicalKey = Data(canonicalKey.utf8)
             }
         }
-        // Supplier order is not relationship identity. No per-question rescan of
-        // all records and no expansion of every document link into every question.
-        membership.sort { $0.lexicographicallyPrecedes($1) }
-        self.rows = input.questions.compactMap { question in
-            var scopes: [Scope] = []
-            if documentLinked { scopes.append(.document) }
-            if linkedBlocks.contains(Data(question.blockID.utf8)) { scopes.append(.block) }
-            if let anchor = question.anchor, linkedAnchors.contains(anchor) { scopes.append(.excerpt) }
-            guard !scopes.isEmpty else { return nil }
-            return Row(question: question, scopes: scopes, input: input, records: membership)
+
+        private let acceptedInput: Input
+        private let counts: [StorageKey: Int]
+        private let recordsByReference: [ReferenceKey: [TorahStoredAssociationRecord]]
+        private let questionBlocks: Set<Data>
+        private let questionAnchors: Set<PinkhaSemanticTextAnchor>
+        private var memberships: [ReferenceKey: Membership] = [:]
+
+        init(input: Input, records: [TorahStoredAssociationRecord]) {
+            acceptedInput = input
+            let scoped = records.filter {
+                $0.spaceId.utf8.elementsEqual(input.spaceID.utf8)
+                    && $0.objectId.utf8.elementsEqual(input.objectID.utf8)
+            }
+            counts = Dictionary(grouping: scoped, by: StorageKey.init).mapValues(\.count)
+            questionBlocks = Set(input.questions.map { Data($0.blockID.utf8) })
+            questionAnchors = Set(input.questions.compactMap(\.anchor))
+            recordsByReference = Dictionary(grouping: scoped.filter { $0.item.kind == .ref }) {
+                ReferenceKey(providerID: $0.item.providerID, canonicalKey: $0.item.canonicalKey)
+            }
         }
-        unavailableRecordCount = unavailable
+
+        mutating func projection(input: Input) throws -> PinkhaResearchSourceQuestions {
+            guard acceptedInput.sharesQuestionSnapshot(with: input) else {
+                throw PinkhaResearchError.invalidScope
+            }
+            return acceptedProjection(input: input)
+        }
+
+        fileprivate mutating func acceptedProjection(input: Input) -> PinkhaResearchSourceQuestions {
+            let source = input.source.association
+            let key = ReferenceKey(providerID: source.providerID, canonicalKey: source.canonicalKey)
+            let membership: Membership
+            if let existing = memberships[key] {
+                membership = existing
+            } else {
+                let resolved = resolveMembership(for: key)
+                memberships[key] = resolved
+                membership = resolved
+            }
+            return PinkhaResearchSourceQuestions(input: input, membership: membership)
+        }
+
+        private func resolveMembership(for key: ReferenceKey) -> Membership {
+            var documentLinked = false
+            var linkedBlocks = Set<Data>()
+            var linkedAnchors = Set<PinkhaSemanticTextAnchor>()
+            var membership: [Data] = []
+            var unavailable = 0
+
+            for record in recordsByReference[key, default: []] {
+                do {
+                    let scope: Scope
+                    let anchor = try TorahSemanticAnchorAssociation.decoding(record.item, location: record.location)?.anchor
+                    if let anchor {
+                        guard questionAnchors.contains(anchor) else { continue }
+                        scope = .excerpt
+                    } else if let blockID = record.blockId {
+                        guard !blockID.isEmpty else { throw PinkhaResearchError.invalidScope }
+                        guard questionBlocks.contains(Data(blockID.utf8)) else { continue }
+                        scope = .block
+                    } else {
+                        scope = .document
+                    }
+                    guard !record.item.id.isEmpty, counts[StorageKey(record)] == 1 else {
+                        throw TorahAssociationRepositoryError.malformedCanonicalData
+                    }
+                    _ = try TorahAssociationInspectorSelection.resolve(record.item)
+                    let payload = try PinkhaResearchSourceQuestions.witness(record)
+                    membership.append(payload)
+                    switch scope {
+                    case .document: documentLinked = true
+                    case .block:
+                        if let blockID = record.blockId { linkedBlocks.insert(Data(blockID.utf8)) }
+                    case .excerpt:
+                        if let anchor { linkedAnchors.insert(anchor) }
+                    }
+                } catch {
+                    unavailable += 1
+                }
+            }
+            // Keep the original complete canonical payloads and supplier-order
+            // independence. Every capture receives its own Input and Row values.
+            membership.sort { $0.lexicographicallyPrecedes($1) }
+            return Membership(documentLinked: documentLinked, linkedBlocks: linkedBlocks,
+                              linkedAnchors: linkedAnchors, records: membership,
+                              unavailableRecordCount: unavailable)
+        }
+    }
+
+    private struct Membership {
+        let documentLinked: Bool
+        let linkedBlocks: Set<Data>
+        let linkedAnchors: Set<PinkhaSemanticTextAnchor>
+        let records: [Data]
+        let unavailableRecordCount: Int
+    }
+
+    private init(input: Input, membership: Membership) {
+        self.input = input
+        rows = input.questions.compactMap { question in
+            var scopes: [Scope] = []
+            if membership.documentLinked { scopes.append(.document) }
+            if membership.linkedBlocks.contains(Data(question.blockID.utf8)) { scopes.append(.block) }
+            if let anchor = question.anchor, membership.linkedAnchors.contains(anchor) { scopes.append(.excerpt) }
+            guard !scopes.isEmpty else { return nil }
+            return Row(question: question, scopes: scopes, input: input, records: membership.records)
+        }
+        unavailableRecordCount = membership.unavailableRecordCount
     }
 
     /// Resolve a reviewed row only from a fresh authorized projection. A retained
