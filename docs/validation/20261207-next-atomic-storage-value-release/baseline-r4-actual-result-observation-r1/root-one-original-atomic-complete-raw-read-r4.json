@@ -1,0 +1,139 @@
+{
+  "schema": "pinkha.root-one-original-atomic-complete-raw-read-r4/1",
+  "at": "2026-12-08T04:49:16.003969+00:00",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "root_agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "actor": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "task": "1221258535194862",
+  "oneInvocation": true,
+  "automaticRetry": false,
+  "authority": "One original unchanged bounded read of the actual Atomic baseline R4 complete receipt, original full logs/controls and manifest tuple. Publish and full-readback exact grant/source/one-use invoker, then invoke once. No further Root source pause required.",
+  "actualJob": "job_ca713065e43d",
+  "actualGCPReceipt": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/baseline-r4-pcm-tmp-20261208-f4487ab8/receipt.json",
+    "bytes": 134091,
+    "sha256": "40b22f4898113f698a228de2fd763c73f5bcf2d840e434de0c39aa8938ffd52b"
+  },
+  "nativeReceipt": {
+    "bytes": 4049040,
+    "sha256": "13a964a1b437e9aaa61d382f07dee77b850eff6bd0b6bf84ea228b48de9e9294"
+  },
+  "reader": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/actual-failure-mac1-r2.py",
+    "bytes": 2840,
+    "sha256": "85a1bce47bb7fbbc7facd045412be7ebf8b5cacdba9ad7eb95bcf05b6498c0e6"
+  },
+  "launcher": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/launch-actual-failure-read-r1.py",
+    "bytes": 4921,
+    "sha256": "a0445f3c2707ab18a8c5a03eb05e2a60d4b0e09028435bb02c6247541dc4b6e8"
+  },
+  "originalParents": {
+    "reader": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/actual-failure-mac1-r2.py",
+    "readerSHA": "bbb3763336bbd23e6a8aeaba905643a95cbe0f6d44169313c2dfeb3f19f00b58",
+    "launcher": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/launch-actual-failure-read-r1.py",
+    "launcherSHA": "a0997df63f37039fa1354135212ec7707904550b0714af19634315fa343e7ccf",
+    "parentGrant": "8fe2c55c873b1a3e26a94d712ed50b99d7c70ff3faafd2780d23ffee6cceff5f"
+  },
+  "rootFullSourceChecks": {
+    "originalFunctionsByteExact": [
+      2,
+      4
+    ],
+    "allBodiesRead": true,
+    "fullChangedLiterals": [
+      {
+        "body": "reader",
+        "stringChanges": [
+          {
+            "line": 5,
+            "old": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a",
+            "new": "/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8"
+          },
+          {
+            "line": 6,
+            "old": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4",
+            "new": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp"
+          },
+          {
+            "line": 7,
+            "old": "evidence/core40-baseline-r4-20261208",
+            "new": "evidence/baseline-r4-pcm-tmp-20261208-f4487ab8"
+          },
+          {
+            "line": 26,
+            "old": "pinkha.anytypecore-cohort40-actual-failure-raw-read/1",
+            "new": "pinkha.atomic-storage-actual-baseline-raw-read/1"
+          },
+          {
+            "line": 24,
+            "old": "core40-baseline-r4-20261208-supervisor.json",
+            "new": "baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json"
+          },
+          {
+            "line": 24,
+            "old": "core40-baseline-r4-20261208-inner.stdout",
+            "new": "baseline-r4-pcm-tmp-20261208-f4487ab8-inner.stdout"
+          },
+          {
+            "line": 24,
+            "old": "core40-baseline-r4-20261208-inner.stderr",
+            "new": "baseline-r4-pcm-tmp-20261208-f4487ab8-inner.stderr"
+          },
+          {
+            "line": 24,
+            "old": ".anytypecore-cohort40-owner.json",
+            "new": ".atomic-storage-owner.json"
+          },
+          {
+            "line": 24,
+            "old": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208.json",
+            "new": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8.json"
+          },
+          {
+            "line": 24,
+            "old": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208-supervisor.json",
+            "new": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json"
+          }
+        ],
+        "wholeDiff": "--- \n+++ \n@@ -4,5 +4,5 @@\n assert socket.gethostname()==\"109bcd84-6a7a-475f-9c53-0cf427912d04\" and os.getuid()==os.geteuid()==501\n-WORK=Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a\")\n-CONTROL=Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4\")\n-PHASE=CONTROL/\"evidence/core40-baseline-r4-20261208\"\n+WORK=Path(\"/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8\")\n+CONTROL=Path(\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp\")\n+PHASE=CONTROL/\"evidence/baseline-r4-pcm-tmp-20261208-f4487ab8\"\n START=time.monotonic();total=0;files=[]\n@@ -23,5 +23,5 @@\n assert len(phase_nodes)<=256\n-for p in (CONTROL/\"core40-baseline-r4-20261208-supervisor.json\",CONTROL/\"core40-baseline-r4-20261208-inner.stdout\",CONTROL/\"core40-baseline-r4-20261208-inner.stderr\",WORK/\".anytypecore-cohort40-owner.json\",Path(\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208.json\"),Path(\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208-supervisor.json\")):\n+for p in (CONTROL/\"baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json\",CONTROL/\"baseline-r4-pcm-tmp-20261208-f4487ab8-inner.stdout\",CONTROL/\"baseline-r4-pcm-tmp-20261208-f4487ab8-inner.stderr\",WORK/\".atomic-storage-owner.json\",Path(\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8.json\"),Path(\"/Users/m1/.local/state/mac-storage/leases/pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json\")):\n  if os.path.lexists(p):take(p)\n-r={\"schema\":\"pinkha.anytypecore-cohort40-actual-failure-raw-read/1\",\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"readerPID\":os.getpid(),\"readerPGID\":os.getpgrp(),\"signalsSent\":False,\"childrenSpawned\":0,\"nativeInvocations\":0,\"files\":files,\"phaseNodes\":phase_nodes,\"totalRawBytes\":total,\"elapsed\":time.monotonic()-START,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"allOwnedCommandGroupsClosed\":True,\"closureBoundary\":\"This read spawned no subprocess; original native closure remains the separately retained launcher/read result.\"}\n+r={\"schema\":\"pinkha.atomic-storage-actual-baseline-raw-read/1\",\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"readerPID\":os.getpid(),\"readerPGID\":os.getpgrp(),\"signalsSent\":False,\"childrenSpawned\":0,\"nativeInvocations\":0,\"files\":files,\"phaseNodes\":phase_nodes,\"totalRawBytes\":total,\"elapsed\":time.monotonic()-START,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss,\"allOwnedCommandGroupsClosed\":True,\"closureBoundary\":\"This read spawned no subprocess; original native closure remains the separately retained launcher/read result.\"}\n assert r[\"peakSelfRSSBytes\"]<=192*1024**2\n"
+      },
+      {
+        "body": "launcher",
+        "stringChanges": [
+          {
+            "line": 2,
+            "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1",
+            "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1"
+          },
+          {
+            "line": 69,
+            "old": "pinkha-anytypecore-cohort40-actual-failure-readonly-transport/1",
+            "new": "pinkha-atomic-storage-actual-baseline-readonly-transport/1"
+          }
+        ],
+        "wholeDiff": "--- \n+++ \n@@ -1,3 +1,3 @@\n import pathlib,json,hashlib,subprocess,os,time,datetime,signal,sys,resource\n-P=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1')\n+P=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1')\n SIGS={signal.SIGHUP,signal.SIGINT,signal.SIGTERM,signal.SIGALRM}\n@@ -68,3 +68,3 @@\n    raw=ep.read_bytes();row[\"stderr\"]={\"path\":str(ep),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n- receipt={\"schema\":\"pinkha-anytypecore-cohort40-actual-failure-readonly-transport/1\",\"startedMonotonic\":START,\"endedUTC\":now(),\"elapsed\":time.monotonic()-START,\"error\":error,\"rows\":ROWS,\"allOwnedGroupsClosed\":all(x.get(\"verified\") for x in ROWS),\"summaries\":summaries,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\"nativeInvocationCount\":0,\"sourceWritesPerformed\":False,\"ownerReleaseInferred\":False}\n+ receipt={\"schema\":\"pinkha-atomic-storage-actual-baseline-readonly-transport/1\",\"startedMonotonic\":START,\"endedUTC\":now(),\"elapsed\":time.monotonic()-START,\"error\":error,\"rows\":ROWS,\"allOwnedGroupsClosed\":all(x.get(\"verified\") for x in ROWS),\"summaries\":summaries,\"peakSelfRSSBytes\":resource.getrusage(resource.RUSAGE_SELF).ru_maxrss*1024,\"nativeInvocationCount\":0,\"sourceWritesPerformed\":False,\"ownerReleaseInferred\":False}\n  raw=(json.dumps(receipt,ensure_ascii=False,sort_keys=True,indent=2)+\"\\n\").encode();dest=P/\"actual-failure-audit-transport-r2.json\"\n"
+      }
+    ]
+  },
+  "bounds": {
+    "perFileBytes": 12582912,
+    "rawBytes": 16777216,
+    "rssBytes": 201326592,
+    "remoteSeconds": 30,
+    "sshWaitSeconds": 50,
+    "outerSeconds": 60,
+    "sentinelSeconds": 90
+  },
+  "resourceAccounting": "Within already retained Atomic2720/2304MiB; no added Native forecast. Source160/256 counted once. Engine2624/2304 and Research2624/2304 retained conservatively. No phase release inferred.",
+  "forbidden": {
+    "nativeRun": true,
+    "candidate": true,
+    "archiveExtraction": true,
+    "cacheMutation": true,
+    "foreignOwnershipChanges": true,
+    "recursiveReaderSelfAbsenceGate": true
+  },
+  "acceptance": "Complete raw read only. Actual baseline10/3pass7fail/exit65 remains failure. Independent complete archive/current-node and exported witness content remain required; no automatic product PASS."
+}
