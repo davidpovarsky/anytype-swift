@@ -1,0 +1,94 @@
+{
+  "actualJob": {
+    "created_at": 1796710245.1970165,
+    "duration_s": 1.75,
+    "error": null,
+    "exit_code": 0,
+    "finished_at": "2026-12-08T06:10:46.966943+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_9fb69886585d",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "{\"receiptPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-admission-refusal-r1/actor1240-closure-r1/controller1240-closure-transport-r1.json\", \"receiptSHA256\": \"bb00b2fc814e9edbcd5d3aa545a2cef1c49ac39afa5f3750ca1b20b394f33a6b\", \"receiptBytes\": 3190, \"state\": \"closed\", \"exitCode\": 0, \"remoteSummary\": {\"proofPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-admission-refusal-r1/actor1240-closure-r1/actual-controller1240-closure-r1.json\", \"proofBytes\": 1862, \"proofSHA256\": \"20052cba5eed4a5fb34fca21cf30e043d5de0a7e4e7c42280f499a528edfbebd\", \"priorControllerPID\": 1240, \"priorControllerPGID\": 1240, \"allCurrentNumericObservationsAbsent\": true, \"allThreeLocksFree\": true, \"thisReaderPID\": 34095, \"thisReaderPGID\": 34095, \"thisReaderFreshAbsenceClaimed\": false, \"originalCustodyPID\": null, \"originalCustodyCurrentNumericClosureClaimed\": false, \"resourceRelease\": false}, \"frozenSource\": null, \"transportClosure\": {\"pid\": 2622780, \"pgid\": 2622780, \"reaped\": true, \"exitCode\": 0, \"pidState\": \"ESRCH\", \"groupState\": \"ESRCH\", \"verified\": true}, \"error\": null}",
+    "output_truncated": false,
+    "read": false,
+    "severity": "info",
+    "source": "exec@host_d9371d7904a92eba",
+    "started_at": "2026-12-08T06:10:45.221300+00:00",
+    "status": "succeeded",
+    "timeout_s": 180,
+    "tool": "exec",
+    "type": "job_result"
+  },
+  "atUTC": "2026-12-08T06:11:46.855398+00:00",
+  "emittedCurrentReader": {
+    "freshAbsenceClaimed": false,
+    "pgid": 34095,
+    "pid": 34095
+  },
+  "freshGCPNumericObservations": [
+    {
+      "groupState": "ESRCH",
+      "identity": 2622772,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupState": "ESRCH",
+      "identity": 2622779,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH"
+    },
+    {
+      "groupState": "ESRCH",
+      "identity": 2622780,
+      "notSignalAuthority": true,
+      "pidState": "ESRCH"
+    }
+  ],
+  "fullActualRawFiles": [
+    {
+      "bytes": 3190,
+      "gitBlob": "ab993d302b99d823ff3935e12b7903b510d200ce",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-admission-refusal-r1/actor1240-closure-r1/controller1240-closure-transport-r1.json",
+      "sha256": "bb00b2fc814e9edbcd5d3aa545a2cef1c49ac39afa5f3750ca1b20b394f33a6b"
+    },
+    {
+      "bytes": 1608,
+      "gitBlob": "51ba1eaa281b0809e2fb5f5c4599e22772c3bd12",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-admission-refusal-r1/actor1240-closure-r1/controller1240-closure-stdout-r1.bin",
+      "sha256": "c902c38af682397a137ccdaf1fb29446e74102f7952025e7f2362b394fc6174b"
+    },
+    {
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-admission-refusal-r1/actor1240-closure-r1/controller1240-closure-stderr-r1.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 518,
+      "gitBlob": "d67c44ad3c8bce19968036e24b3db58b78106cdc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-admission-refusal-r1/actor1240-closure-r1/controller1240-closure-invocation-intent-r1.json",
+      "sha256": "cd8e7a227907a9d597767883a00ee237d41c5479e6305cbff00b1efd5f316888"
+    },
+    {
+      "bytes": 1862,
+      "gitBlob": "1d022681b68d29a3faa032ae3235a9a685dab1d7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-admission-refusal-r1/actor1240-closure-r1/actual-controller1240-closure-r1.json",
+      "sha256": "20052cba5eed4a5fb34fca21cf30e043d5de0a7e4e7c42280f499a528edfbebd"
+    }
+  ],
+  "fullPrivateCacheCustodyComplete": false,
+  "fullStdoutAndSavedProofEqual": true,
+  "historicalMetadataContinuity": "FAILED_UNATTRIBUTED",
+  "originalController1240Absent": true,
+  "originalCustodyPID": null,
+  "originalNativeReplay": false,
+  "originalR4NativeOutcome": "ADMISSION_REFUSED_BEFORE_NATIVE_EXIT75",
+  "resourceRelease": false,
+  "schema": "pinkha-heading-controller1240-complete-actual-closure/1",
+  "threeOriginalLocksFree": true
+}
