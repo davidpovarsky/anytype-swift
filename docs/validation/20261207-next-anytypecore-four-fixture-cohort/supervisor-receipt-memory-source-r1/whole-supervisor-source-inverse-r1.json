@@ -1,0 +1,2043 @@
+{
+  "actualNativeActions": 0,
+  "allOutsideReconcileExact": true,
+  "atUTC": "2026-12-08T08:51:24.697896+00:00",
+  "completeForwardAndReverseEqual": true,
+  "currentRoleIsSourceOnly": true,
+  "derivative": {
+    "bytes": 20065,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/supervisor-receipt-memory-source-r1/remote_supervisor.memory-lifetime.py",
+    "sha256": "9bb3a113b3ea5a807d0384c6fcb06786cfe37aa10f1160c65bcfb613fa536a9a"
+  },
+  "macActions": 0,
+  "operations": [
+    {
+      "after": "    raw=regular(PHASE/\"receipt.json\",16*MIB)\n    receipt_input={\"path\":str(PHASE/\"receipt.json\"),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n    # json.loads(bytes) decodes the same text while its caller still owns raw.\n    # Retire that full binary copy before allocating the complete JSON object.\n    text=raw.decode(json.detect_encoding(raw),\"surrogatepass\")\n    del raw\n    v=json.loads(text)\n    del text\n",
+      "before": "    raw=regular(PHASE/\"receipt.json\",16*MIB);v=json.loads(raw)\n",
+      "index": 7593
+    },
+    {
+      "after": "    r[\"innerReceipt\"]=receipt_input\n",
+      "before": "    r[\"innerReceipt\"]={\"path\":str(PHASE/\"receipt.json\"),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n",
+      "index": 9171
+    }
+  ],
+  "original": {
+    "bytes": 19782,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r7-protoc-extraction-candidate/candidate/remote_supervisor.py",
+    "sha256": "935c5898dd70b6e272e9dfb24c132c2b5996320ea4c20fbf5710721369275125"
+  },
+  "protectedAfter": [
+    {
+      "bytes": 19782,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r7-protoc-extraction-candidate/candidate/remote_supervisor.py",
+      "sha256": "935c5898dd70b6e272e9dfb24c132c2b5996320ea4c20fbf5710721369275125"
+    },
+    {
+      "bytes": 96748,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/000-actual-cases.json",
+      "sha256": "d6263b6627956ab8e77cdb3f606a0527c1bb4329ba05db7322c8a14035950f03"
+    },
+    {
+      "bytes": 548245,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/001-after-native-dependencies.json",
+      "sha256": "2f3c8d0521afc8d27f3567facae8725124cd47ca1393e90f3970f0bdd3e52af0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/002-after-native-pulse-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27691,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/003-after-native-pulse-git-tree.stdout",
+      "sha256": "3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/004-after-native-swift-log-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2988,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/005-after-native-swift-log-git-tree.stdout",
+      "sha256": "abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/006-after-native-swift-protobuf-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82315,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/007-after-native-swift-protobuf-git-tree.stdout",
+      "sha256": "65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f"
+    },
+    {
+      "bytes": 548245,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/008-before-native-dependencies.json",
+      "sha256": "2f3c8d0521afc8d27f3567facae8725124cd47ca1393e90f3970f0bdd3e52af0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/009-before-native-pulse-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27691,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/010-before-native-pulse-git-tree.stdout",
+      "sha256": "3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/011-before-native-swift-log-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2988,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/012-before-native-swift-log-git-tree.stdout",
+      "sha256": "abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/013-before-native-swift-protobuf-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82315,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/014-before-native-swift-protobuf-git-tree.stdout",
+      "sha256": "65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f"
+    },
+    {
+      "bytes": 3415754,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/015-complete-manifest.json",
+      "sha256": "19f2fe49c59343d952a87c5554584fc0dd544c7dee71af0e61fd13e492d47227"
+    },
+    {
+      "bytes": 14167,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/016-executed-spec.json",
+      "sha256": "261fb15736593db29289111f759d1ec908fd508102f273cb248e8c8acc557763"
+    },
+    {
+      "bytes": 4402735,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/017-execution-receipt-before-seal.json",
+      "sha256": "4bbdbe5eecac019c9a53d7d48fe989a538cfa0d94f3ada244c34f1f45885690e"
+    },
+    {
+      "bytes": 8028,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/018-native-lease-before-seal.json",
+      "sha256": "f77c71a9b24b6b0ed7fc3399e2ff8349006f757fc6f83a8813d36a4dea805259"
+    },
+    {
+      "bytes": 146,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/019-original-destinations.stderr",
+      "sha256": "fb70671f75e88cfc8833cb1e1ca2600a0dabee9a88275cbcd3f0fe1ae4ea55cc"
+    },
+    {
+      "bytes": 6483,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/020-original-destinations.stdout",
+      "sha256": "07775c86466a07b5dc6876bf0c3625963e62fde089d92dede9df44bd3089792c"
+    },
+    {
+      "bytes": 1205,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/021-original-native40.stderr",
+      "sha256": "940e68abfb42e4ceb5d44b7bb06bb44b71d49049e3cb4a98a34d8bdfb1311aab"
+    },
+    {
+      "bytes": 638910,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/022-original-native40.stdout",
+      "sha256": "4f9f968645b38a5345f5c2cefa6f8651e96a48979f43378d186f9d06479712e6"
+    },
+    {
+      "bytes": 146,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/023-original-resolve.stderr",
+      "sha256": "75ccbdc28010daf9a602eafe3a1f199e685a9160edca3c17bd9fa9b2c9c1974e"
+    },
+    {
+      "bytes": 1656,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/024-original-resolve.stdout",
+      "sha256": "44161364aba5f3a908f802e233e4435787bb8d42e0edc35b172e22e205c3b34d"
+    },
+    {
+      "bytes": 146,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/025-original-schemes.stderr",
+      "sha256": "69f9f8a29c298a375217afb93300ada9b6e6386ce7b583583326b31d453cfb40"
+    },
+    {
+      "bytes": 98,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/026-original-schemes.stdout",
+      "sha256": "37ccb5d450b2de9c85818847eed65ba9633e4a9f8131ff812c4a37632d9c538f"
+    },
+    {
+      "bytes": 24847,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/027-original-xcode-help.stderr",
+      "sha256": "4c0f1d25c362f0cdd828783321605d0d2ced90629fc66560286284b82182dc4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/028-original-xcode-help.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/029-read-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/030-read-1.stdout",
+      "sha256": "4585ab9bab68bf96d33159b6d82d395cf0020b52dbb61845630e37c79928015f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/031-read-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 122,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/032-read-10.stdout",
+      "sha256": "4f7e828544841cb8835e74d163778cffd64866639d49b4bac1979ae12d71c492"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/033-read-11.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/034-read-11.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/035-read-12.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/036-read-12.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/037-read-13.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/038-read-13.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/039-read-14.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/040-read-14.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/041-read-15.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/042-read-15.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/043-read-16.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/044-read-16.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/045-read-17.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/046-read-17.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/047-read-18.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/048-read-18.stdout",
+      "sha256": "b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/049-read-19.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/050-read-19.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/051-read-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/052-read-2.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/053-read-20.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/054-read-20.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/055-read-21.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 126,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/056-read-21.stdout",
+      "sha256": "eaead6c6fc13930539cf9296beebafb40b981829ddd36446c7c7b2b031a2ba34"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/057-read-22.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/058-read-22.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/059-read-23.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/060-read-23.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/061-read-24.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/062-read-24.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/063-read-25.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/064-read-25.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/065-read-26.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/066-read-26.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/067-read-27.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/068-read-27.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/069-read-28.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/070-read-28.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/071-read-29.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/072-read-29.stdout",
+      "sha256": "fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/073-read-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/074-read-3.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/075-read-30.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/076-read-30.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/077-read-31.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/078-read-31.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/079-read-32.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 131,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/080-read-32.stdout",
+      "sha256": "2cdc4d2060448c962fb8e936bf4504c3503d00effb54ce80a5fe25b6a4012c02"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/081-read-33.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/082-read-33.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/083-read-34.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/084-read-34.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/085-read-35.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/086-read-35.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/087-read-36.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/088-read-36.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/089-read-37.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/090-read-37.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/091-read-38.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/092-read-38.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/093-read-39.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/094-read-39.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/095-read-4.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "bytes": 98,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/096-read-4.stdout",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/097-read-40.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/098-read-40.stdout",
+      "sha256": "4585ab9bab68bf96d33159b6d82d395cf0020b52dbb61845630e37c79928015f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/099-read-41.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/100-read-41.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/101-read-42.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/102-read-42.stdout",
+      "sha256": "dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/103-read-43.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/104-read-43.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/105-read-44.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/106-read-44.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/107-read-45.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 122,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/108-read-45.stdout",
+      "sha256": "4f7e828544841cb8835e74d163778cffd64866639d49b4bac1979ae12d71c492"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/109-read-46.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/110-read-46.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/111-read-47.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/112-read-47.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/113-read-48.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/114-read-48.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/115-read-49.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/116-read-49.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/117-read-5.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/118-read-5.stdout",
+      "sha256": "98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/119-read-50.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/120-read-50.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/121-read-51.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/122-read-51.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/123-read-52.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/124-read-52.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/125-read-53.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/126-read-53.stdout",
+      "sha256": "b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/127-read-54.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/128-read-54.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/129-read-55.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/130-read-55.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/131-read-56.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 126,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/132-read-56.stdout",
+      "sha256": "eaead6c6fc13930539cf9296beebafb40b981829ddd36446c7c7b2b031a2ba34"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/133-read-57.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/134-read-57.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/135-read-58.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/136-read-58.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/137-read-59.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/138-read-59.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/139-read-6.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 99,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/140-read-6.stdout",
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/141-read-60.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/142-read-60.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/143-read-61.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/144-read-61.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/145-read-62.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/146-read-62.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/147-read-63.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/148-read-63.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/149-read-64.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/150-read-64.stdout",
+      "sha256": "fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/151-read-65.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/152-read-65.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/153-read-66.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/154-read-66.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/155-read-67.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 131,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/156-read-67.stdout",
+      "sha256": "2cdc4d2060448c962fb8e936bf4504c3503d00effb54ce80a5fe25b6a4012c02"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/157-read-68.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/158-read-68.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/159-read-69.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/160-read-69.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/161-read-7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/162-read-7.stdout",
+      "sha256": "dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/163-read-70.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/164-read-70.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/165-read-71.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/166-read-71.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/167-read-72.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/168-read-72.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/169-read-73.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/170-read-73.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/171-read-74.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/172-read-74.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/173-read-8.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/174-read-8.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/175-read-9.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/176-read-9.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 4403951,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/177-receipt.json",
+      "sha256": "4e425e6f55d44ee30c85a518f17d0c8dfcee41d1d175adf4d0cefdcba88742ef"
+    },
+    {
+      "bytes": 1266,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/178-resolved-pin-after.json",
+      "sha256": "f167bb421a6fe8dbf84cba76427511374156329f80bdef4ab8fe00a9867ac086"
+    },
+    {
+      "bytes": 1266,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/179-resolved-pin-before.json",
+      "sha256": "f167bb421a6fe8dbf84cba76427511374156329f80bdef4ab8fe00a9867ac086"
+    },
+    {
+      "bytes": 42431,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/180-resolver-outputs-after.json",
+      "sha256": "a76bcdaab4afb3bb176c9cf68259abaddd0e7f3115778e6f41f7bd78b6eb1866"
+    },
+    {
+      "bytes": 42431,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/181-resolver-outputs-before.json",
+      "sha256": "a76bcdaab4afb3bb176c9cf68259abaddd0e7f3115778e6f41f7bd78b6eb1866"
+    },
+    {
+      "bytes": 1231,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/182-root-allocation.json",
+      "sha256": "fb778455b30863c3cb066bfa6ce35aa39b3fabbf56cdfc6e3d80283e0690c681"
+    },
+    {
+      "bytes": 651,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/183-seal-readback.json",
+      "sha256": "ee9b9018dd56d1c18439d1a17b026779ced55a5028a7469eb186bdebd09a7b0c"
+    },
+    {
+      "bytes": 19961,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/184-source-after-final.json",
+      "sha256": "a791f9aa2545b2a5ff786bb7d1b444ec6c0fd13de5033b4b5de1c9505a0b7ae0"
+    },
+    {
+      "bytes": 19961,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/185-source-after.json",
+      "sha256": "a791f9aa2545b2a5ff786bb7d1b444ec6c0fd13de5033b4b5de1c9505a0b7ae0"
+    },
+    {
+      "bytes": 19961,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/186-source-before.json",
+      "sha256": "a791f9aa2545b2a5ff786bb7d1b444ec6c0fd13de5033b4b5de1c9505a0b7ae0"
+    },
+    {
+      "bytes": 355,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/187-workspace-owner-before-seal.json",
+      "sha256": "3860edc31eee7b012782bb2b824f948c344be443a727005cb845dbefdf039cf2"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/188-xcresult-attachments.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 14282,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/189-xcresult-attachments.stdout",
+      "sha256": "ba58a193559d07150a47f84f59d5047ac9701329ba55b852f94a62cb4de7b193"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/190-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1164,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/191-xcresult-summary.stdout",
+      "sha256": "c857c844d470b8309ee9be1488fb55e3f3e679020871b4271f74cfca6b586f90"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/192-xcresult-tests.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27716,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/193-xcresult-tests.stdout",
+      "sha256": "e6680258483f965c96feada086ed564d7c7559615b5c3025892c1a89f0a5ae98"
+    },
+    {
+      "bytes": 108091,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/194-core40-candidate-r5-20261208-supervisor.json",
+      "sha256": "f6697d7e1d16fbf4fe1c1181bcec0afc8f4d0835ded733d04e9eea1061ef3bd8"
+    },
+    {
+      "bytes": 1214,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/195-.anytypecore-cohort40-owner.json",
+      "sha256": "6a819408e3f2aa8448cf444383a9e369afb5fa7a68950abd29efbe20e40c1491"
+    },
+    {
+      "bytes": 59256,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/196-pinkha-next-anytypecore-cohort40-255b921a-core40-candidate-r5-20261208.json",
+      "sha256": "69c38dfec31cdd37c84527a08bf07e4c1b8f78d764af6e401d8fff7909fb012a"
+    },
+    {
+      "bytes": 1330,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/197-pinkha-next-anytypecore-cohort40-255b921a-core40-candidate-r5-20261208-supervisor.json",
+      "sha256": "079ff6a1348366009201ca2a6e33000e7efa842460840c81873ac6fd282ce88a"
+    }
+  ],
+  "protectedBefore": [
+    {
+      "bytes": 19782,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r7-protoc-extraction-candidate/candidate/remote_supervisor.py",
+      "sha256": "935c5898dd70b6e272e9dfb24c132c2b5996320ea4c20fbf5710721369275125"
+    },
+    {
+      "bytes": 96748,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/000-actual-cases.json",
+      "sha256": "d6263b6627956ab8e77cdb3f606a0527c1bb4329ba05db7322c8a14035950f03"
+    },
+    {
+      "bytes": 548245,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/001-after-native-dependencies.json",
+      "sha256": "2f3c8d0521afc8d27f3567facae8725124cd47ca1393e90f3970f0bdd3e52af0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/002-after-native-pulse-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27691,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/003-after-native-pulse-git-tree.stdout",
+      "sha256": "3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/004-after-native-swift-log-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2988,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/005-after-native-swift-log-git-tree.stdout",
+      "sha256": "abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/006-after-native-swift-protobuf-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82315,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/007-after-native-swift-protobuf-git-tree.stdout",
+      "sha256": "65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f"
+    },
+    {
+      "bytes": 548245,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/008-before-native-dependencies.json",
+      "sha256": "2f3c8d0521afc8d27f3567facae8725124cd47ca1393e90f3970f0bdd3e52af0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/009-before-native-pulse-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27691,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/010-before-native-pulse-git-tree.stdout",
+      "sha256": "3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/011-before-native-swift-log-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2988,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/012-before-native-swift-log-git-tree.stdout",
+      "sha256": "abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/013-before-native-swift-protobuf-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82315,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/014-before-native-swift-protobuf-git-tree.stdout",
+      "sha256": "65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f"
+    },
+    {
+      "bytes": 3415754,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/015-complete-manifest.json",
+      "sha256": "19f2fe49c59343d952a87c5554584fc0dd544c7dee71af0e61fd13e492d47227"
+    },
+    {
+      "bytes": 14167,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/016-executed-spec.json",
+      "sha256": "261fb15736593db29289111f759d1ec908fd508102f273cb248e8c8acc557763"
+    },
+    {
+      "bytes": 4402735,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/017-execution-receipt-before-seal.json",
+      "sha256": "4bbdbe5eecac019c9a53d7d48fe989a538cfa0d94f3ada244c34f1f45885690e"
+    },
+    {
+      "bytes": 8028,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/018-native-lease-before-seal.json",
+      "sha256": "f77c71a9b24b6b0ed7fc3399e2ff8349006f757fc6f83a8813d36a4dea805259"
+    },
+    {
+      "bytes": 146,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/019-original-destinations.stderr",
+      "sha256": "fb70671f75e88cfc8833cb1e1ca2600a0dabee9a88275cbcd3f0fe1ae4ea55cc"
+    },
+    {
+      "bytes": 6483,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/020-original-destinations.stdout",
+      "sha256": "07775c86466a07b5dc6876bf0c3625963e62fde089d92dede9df44bd3089792c"
+    },
+    {
+      "bytes": 1205,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/021-original-native40.stderr",
+      "sha256": "940e68abfb42e4ceb5d44b7bb06bb44b71d49049e3cb4a98a34d8bdfb1311aab"
+    },
+    {
+      "bytes": 638910,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/022-original-native40.stdout",
+      "sha256": "4f9f968645b38a5345f5c2cefa6f8651e96a48979f43378d186f9d06479712e6"
+    },
+    {
+      "bytes": 146,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/023-original-resolve.stderr",
+      "sha256": "75ccbdc28010daf9a602eafe3a1f199e685a9160edca3c17bd9fa9b2c9c1974e"
+    },
+    {
+      "bytes": 1656,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/024-original-resolve.stdout",
+      "sha256": "44161364aba5f3a908f802e233e4435787bb8d42e0edc35b172e22e205c3b34d"
+    },
+    {
+      "bytes": 146,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/025-original-schemes.stderr",
+      "sha256": "69f9f8a29c298a375217afb93300ada9b6e6386ce7b583583326b31d453cfb40"
+    },
+    {
+      "bytes": 98,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/026-original-schemes.stdout",
+      "sha256": "37ccb5d450b2de9c85818847eed65ba9633e4a9f8131ff812c4a37632d9c538f"
+    },
+    {
+      "bytes": 24847,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/027-original-xcode-help.stderr",
+      "sha256": "4c0f1d25c362f0cdd828783321605d0d2ced90629fc66560286284b82182dc4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/028-original-xcode-help.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/029-read-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/030-read-1.stdout",
+      "sha256": "4585ab9bab68bf96d33159b6d82d395cf0020b52dbb61845630e37c79928015f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/031-read-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 122,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/032-read-10.stdout",
+      "sha256": "4f7e828544841cb8835e74d163778cffd64866639d49b4bac1979ae12d71c492"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/033-read-11.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/034-read-11.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/035-read-12.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/036-read-12.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/037-read-13.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/038-read-13.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/039-read-14.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/040-read-14.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/041-read-15.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/042-read-15.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/043-read-16.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/044-read-16.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/045-read-17.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/046-read-17.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/047-read-18.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/048-read-18.stdout",
+      "sha256": "b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/049-read-19.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/050-read-19.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/051-read-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/052-read-2.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/053-read-20.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/054-read-20.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/055-read-21.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 126,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/056-read-21.stdout",
+      "sha256": "eaead6c6fc13930539cf9296beebafb40b981829ddd36446c7c7b2b031a2ba34"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/057-read-22.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/058-read-22.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/059-read-23.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/060-read-23.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/061-read-24.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/062-read-24.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/063-read-25.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/064-read-25.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/065-read-26.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/066-read-26.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/067-read-27.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/068-read-27.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/069-read-28.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/070-read-28.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/071-read-29.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/072-read-29.stdout",
+      "sha256": "fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/073-read-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/074-read-3.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/075-read-30.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/076-read-30.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/077-read-31.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/078-read-31.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/079-read-32.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 131,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/080-read-32.stdout",
+      "sha256": "2cdc4d2060448c962fb8e936bf4504c3503d00effb54ce80a5fe25b6a4012c02"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/081-read-33.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/082-read-33.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/083-read-34.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/084-read-34.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/085-read-35.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/086-read-35.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/087-read-36.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/088-read-36.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/089-read-37.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/090-read-37.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/091-read-38.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/092-read-38.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/093-read-39.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/094-read-39.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/095-read-4.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "bytes": 98,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/096-read-4.stdout",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/097-read-40.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/098-read-40.stdout",
+      "sha256": "4585ab9bab68bf96d33159b6d82d395cf0020b52dbb61845630e37c79928015f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/099-read-41.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/100-read-41.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/101-read-42.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/102-read-42.stdout",
+      "sha256": "dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/103-read-43.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/104-read-43.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/105-read-44.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/106-read-44.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/107-read-45.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 122,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/108-read-45.stdout",
+      "sha256": "4f7e828544841cb8835e74d163778cffd64866639d49b4bac1979ae12d71c492"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/109-read-46.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/110-read-46.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/111-read-47.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/112-read-47.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/113-read-48.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/114-read-48.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/115-read-49.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/116-read-49.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/117-read-5.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/118-read-5.stdout",
+      "sha256": "98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/119-read-50.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/120-read-50.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/121-read-51.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/122-read-51.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/123-read-52.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/124-read-52.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/125-read-53.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/126-read-53.stdout",
+      "sha256": "b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/127-read-54.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/128-read-54.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/129-read-55.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/130-read-55.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/131-read-56.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 126,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/132-read-56.stdout",
+      "sha256": "eaead6c6fc13930539cf9296beebafb40b981829ddd36446c7c7b2b031a2ba34"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/133-read-57.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/134-read-57.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/135-read-58.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/136-read-58.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/137-read-59.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/138-read-59.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/139-read-6.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 99,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/140-read-6.stdout",
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/141-read-60.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/142-read-60.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/143-read-61.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/144-read-61.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/145-read-62.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/146-read-62.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/147-read-63.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/148-read-63.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/149-read-64.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/150-read-64.stdout",
+      "sha256": "fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/151-read-65.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/152-read-65.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/153-read-66.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/154-read-66.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/155-read-67.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 131,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/156-read-67.stdout",
+      "sha256": "2cdc4d2060448c962fb8e936bf4504c3503d00effb54ce80a5fe25b6a4012c02"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/157-read-68.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/158-read-68.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/159-read-69.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/160-read-69.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/161-read-7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/162-read-7.stdout",
+      "sha256": "dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/163-read-70.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/164-read-70.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/165-read-71.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/166-read-71.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/167-read-72.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/168-read-72.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/169-read-73.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/170-read-73.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/171-read-74.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/172-read-74.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/173-read-8.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/174-read-8.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/175-read-9.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/176-read-9.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 4403951,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/177-receipt.json",
+      "sha256": "4e425e6f55d44ee30c85a518f17d0c8dfcee41d1d175adf4d0cefdcba88742ef"
+    },
+    {
+      "bytes": 1266,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/178-resolved-pin-after.json",
+      "sha256": "f167bb421a6fe8dbf84cba76427511374156329f80bdef4ab8fe00a9867ac086"
+    },
+    {
+      "bytes": 1266,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/179-resolved-pin-before.json",
+      "sha256": "f167bb421a6fe8dbf84cba76427511374156329f80bdef4ab8fe00a9867ac086"
+    },
+    {
+      "bytes": 42431,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/180-resolver-outputs-after.json",
+      "sha256": "a76bcdaab4afb3bb176c9cf68259abaddd0e7f3115778e6f41f7bd78b6eb1866"
+    },
+    {
+      "bytes": 42431,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/181-resolver-outputs-before.json",
+      "sha256": "a76bcdaab4afb3bb176c9cf68259abaddd0e7f3115778e6f41f7bd78b6eb1866"
+    },
+    {
+      "bytes": 1231,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/182-root-allocation.json",
+      "sha256": "fb778455b30863c3cb066bfa6ce35aa39b3fabbf56cdfc6e3d80283e0690c681"
+    },
+    {
+      "bytes": 651,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/183-seal-readback.json",
+      "sha256": "ee9b9018dd56d1c18439d1a17b026779ced55a5028a7469eb186bdebd09a7b0c"
+    },
+    {
+      "bytes": 19961,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/184-source-after-final.json",
+      "sha256": "a791f9aa2545b2a5ff786bb7d1b444ec6c0fd13de5033b4b5de1c9505a0b7ae0"
+    },
+    {
+      "bytes": 19961,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/185-source-after.json",
+      "sha256": "a791f9aa2545b2a5ff786bb7d1b444ec6c0fd13de5033b4b5de1c9505a0b7ae0"
+    },
+    {
+      "bytes": 19961,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/186-source-before.json",
+      "sha256": "a791f9aa2545b2a5ff786bb7d1b444ec6c0fd13de5033b4b5de1c9505a0b7ae0"
+    },
+    {
+      "bytes": 355,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/187-workspace-owner-before-seal.json",
+      "sha256": "3860edc31eee7b012782bb2b824f948c344be443a727005cb845dbefdf039cf2"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/188-xcresult-attachments.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 14282,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/189-xcresult-attachments.stdout",
+      "sha256": "ba58a193559d07150a47f84f59d5047ac9701329ba55b852f94a62cb4de7b193"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/190-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 1164,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/191-xcresult-summary.stdout",
+      "sha256": "c857c844d470b8309ee9be1488fb55e3f3e679020871b4271f74cfca6b586f90"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/192-xcresult-tests.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27716,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/193-xcresult-tests.stdout",
+      "sha256": "e6680258483f965c96feada086ed564d7c7559615b5c3025892c1a89f0a5ae98"
+    },
+    {
+      "bytes": 108091,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/194-core40-candidate-r5-20261208-supervisor.json",
+      "sha256": "f6697d7e1d16fbf4fe1c1181bcec0afc8f4d0835ded733d04e9eea1061ef3bd8"
+    },
+    {
+      "bytes": 1214,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/195-.anytypecore-cohort40-owner.json",
+      "sha256": "6a819408e3f2aa8448cf444383a9e369afb5fa7a68950abd29efbe20e40c1491"
+    },
+    {
+      "bytes": 59256,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/196-pinkha-next-anytypecore-cohort40-255b921a-core40-candidate-r5-20261208.json",
+      "sha256": "69c38dfec31cdd37c84527a08bf07e4c1b8f78d764af6e401d8fff7909fb012a"
+    },
+    {
+      "bytes": 1330,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/197-pinkha-next-anytypecore-cohort40-255b921a-core40-candidate-r5-20261208-supervisor.json",
+      "sha256": "079ff6a1348366009201ca2a6e33000e7efa842460840c81873ac6fd282ce88a"
+    }
+  ],
+  "regularFileIdentitySizeAndMetadataGuardsUnchanged": true,
+  "schema": "pinkha.core40-supervisor-json-lifetime-source-inverse/1",
+  "unchanged24MiBGuard": true,
+  "unchangedFunctionHashes": {
+    "absent": "a5f4632891118f29aaf439ba7c1e39a08cc6d4c40030b3b6958e5cf1ac8a84cb",
+    "forward_cancel": "ab353efe93e97ad92e27a8bd89090bc709f904335853613a2421f0138bf4bcf0",
+    "now": "42153326a0ae28acecf1d85fee098e2fcab9ab2303bf51137f0258ca0ed6cade",
+    "observe": "3b0b3318523b119c88e10c8fd26d3a769a3d38a23b3b96da4859a808c0733404",
+    "observe_cancel": "943d720bef2a8eb5923613814e6df5e55e2d073d79d95b550f87ac18d8306eed",
+    "on_signal": "2abb7c9556d60d17f1aea80b1ef0086877913a8346be2200b5c8605eccc1ed0b",
+    "put": "e49bc3145ac6b1c53fbeee260f3b87278325582c64ab5f86816183f0d819d6dd",
+    "reap": "89d7e2adcae5e7d23f82b390d2881d0282b9fc258bd3abb3820c90d3481e56eb",
+    "regular": "c228cbf4e239c5a6366aa8bd44e7e302837f4731cae541383196183ddd5f5ac6",
+    "save": "fa5acd445b0758d18bfaa901f6eff5b618f28e1098f352f5c2fe87ea22225031",
+    "sha": "326c610547d0e77bf443c04b2d9e0876c547d1ea874482d38a325ce9a2ee7e7f"
+  },
+  "unchangedNativeFixtures": true,
+  "wholeDerivative": "#!/usr/bin/env python3\n\"\"\"One finite cooperative original AnytypeCore Core40 candidate supervisor; separate Root native grant required.\"\"\"\nimport argparse\nimport datetime\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport resource\nimport signal\nimport socket\nimport stat\nimport subprocess\nimport sys\nimport time\nimport traceback\n\nMIB = 1024**2\nWORK = Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-candidate-r5-255b921a\")\nCONTROL_ROOT = Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a\")\nSOURCE = \"0af837576d9632f208adab56ce87892be64113cc\"\nCONTROLLER_SHA = \"bf0eedac2c50d5d75503c46a0ad8836dd8d1df27fd1a1222f9d9d5166cd55db8\"\nSOURCE_SPEC_SHA = None\nAGENT = \"agent-e5f3e53795564c35a8d9e0db3f7368b4\"\nCONVERSATION = \"conv-255b921ab603498188a57fe1ea49dfdb\"\nRUN = \"chat-3c33b21eeb3f4aae90058dc1f3074308\"\nROOT_AGENT = \"agent-47d24eb4e77347f6a89ad79ed46edd17\"\nHOST = \"109bcd84-6a7a-475f-9c53-0cf427912d04\"\nHANDLED = {signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}\nSTART = time.monotonic()\nWORK_DEADLINE = START+2130\nHARD = START+2340\np = None\nretired = None\ncancelled = None\nforwarded = False\nlaunch_started = False\nlease = None\ncode = 125\na = argparse.ArgumentParser()\na.add_argument(\"--source\",required=True)\na.add_argument(\"--attempt\",required=True)\na.add_argument(\"--allocation-plan\",required=True)\na.add_argument(\"--allocation-plan-sha256\",required=True)\na.add_argument(\"--expected-supervisor-sha256\",required=True)\na.add_argument(\"--spec-sha256\",required=True)\nargs = a.parse_args()\nSOURCE_SPEC_SHA=args.spec_sha256\nbootstrap_mask = json.loads(os.environ.pop(\"ANYTYPECORE_COHORT40_PARENT_SIGNAL_MASK\"))\nassert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)\nassert args.source==SOURCE\nassert re.fullmatch(\"core40-candidate-r5-20261208\",args.attempt)\nfor digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):\n    assert re.fullmatch(\"[a-f0-9]{64}\",digest)\nassert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501\nassert os.getpgrp()==os.getpid(), \"Supervisor requires a dedicated actual session\"\nCONTROL = CONTROL_ROOT/\"candidate-r5\"\nCONTROLLER = CONTROL/\"run_original_anytypecore_cohort.py\"\nSOURCE_SPEC = CONTROL/\"native-spec.json\"\nPHASE = CONTROL/\"evidence\"/args.attempt\nPREFIX = CONTROL/(args.attempt+\"-supervisor\")\nRECEIPT = Path(str(PREFIX)+\".json\")\nCANCEL = CONTROL_ROOT/(args.attempt+\".cancel.json\")\nLEASE_DIR = Path(\"/Users/m1/.local/state/mac-storage/leases\")\nLEASE_PATH = LEASE_DIR/(\"pinkha-next-anytypecore-cohort40-255b921a-\"+args.attempt+\"-supervisor.json\")\nINNER_LEASE = LEASE_DIR/(\"pinkha-next-anytypecore-cohort40-255b921a-\"+args.attempt+\".json\")\nr = {\"schema\":\"pinkha.anytypecore-cohort40-native-supervisor/1\",\"agent_id\":AGENT,\n     \"conversation_id\":CONVERSATION,\"run\":RUN,\"source_sha\":args.source,\n     \"phase\":\"original-candidate40\",\"attempt\":args.attempt,\"status\":\"PREFLIGHT\",\n     \"supervisor_sha256\":args.expected_supervisor_sha256,\n     \"controller_sha256\":CONTROLLER_SHA,\"source_spec_sha256\":SOURCE_SPEC_SHA,\n     \"allocation_plan_sha256\":args.allocation_plan_sha256,\n     \"wrapperPID\":os.getpid(),\"wrapperPGID\":os.getpgrp(),\n     \"resourceBudget\":{\"diskBytes\":4*MIB,\"memoryBytes\":24*MIB},\n     \"withinExistingSourceBudget\":{\"diskBytes\":64*MIB,\"memoryBytes\":256*MIB},\n     \"signals\":[],\"nonzeroGroupSignals\":False,\"controllerForceKilled\":False,\n     \"nativeTestsBySupervisor\":0,\"generatorInvocations\":0,\"compilerCommands\":0,\"deviceActions\":0}\n\ndef now():\n    return datetime.datetime.now(datetime.timezone.utc).isoformat()\n\ndef sha(path):\n    h=hashlib.sha256()\n    with Path(path).open(\"rb\") as f:\n        for data in iter(lambda:f.read(MIB),b\"\"):\n            assert time.monotonic()<HARD\n            h.update(data)\n    return h.hexdigest()\n\ndef regular(path,maximum):\n    path=Path(path)\n    before=path.lstat()\n    assert stat.S_ISREG(before.st_mode) and not path.is_symlink()\n    assert before.st_uid==501 and path.resolve()==path and before.st_size<=maximum\n    raw=path.read_bytes()\n    after=path.lstat()\n    assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==(\n        after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n    return raw\n\ndef put(path,value):\n    path=Path(path)\n    temp=path.with_name(path.name+\".next-\"+str(os.getpid()))\n    with temp.open(\"x\") as f:\n        json.dump(value,f,indent=2,sort_keys=True)\n        f.write(\"\\n\");f.flush();os.fsync(f.fileno())\n    os.replace(temp,path)\n\ndef save():\n    if lease is not None:put(LEASE_PATH,lease)\n    put(RECEIPT,r)\n\ndef absent(pid,group=False):\n    try:\n        (os.killpg if group else os.kill)(pid,0)\n        return False\n    except ProcessLookupError:\n        return True\n    except PermissionError:\n        return False\n\ndef on_signal(number,frame):\n    global cancelled\n    if cancelled is None:cancelled=int(number)\n    r[\"signals\"].append({\"signal\":int(number),\"at\":now()})\n\ndef reap():\n    global retired\n    if p is None or retired is not None:return retired is not None\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,HANDLED)\n    try:\n        pid,status,usage=os.wait4(p.pid,os.WNOHANG)\n        assert pid in (0,p.pid)\n        if not pid:return False\n        p.returncode=os.waitstatus_to_exitcode(status)\n        retired={\"pid\":p.pid,\"pgid\":p.pid,\"exit\":p.returncode,\"waitStatus\":status,\n                 \"parentReaped\":True,\"signalAuthorityRetired\":True,\n                 \"childMaxRSSBytes\":int(usage.ru_maxrss),\"retiredAt\":now(),\n                 \"pidAbsent\":absent(p.pid),\"groupAbsent\":absent(p.pid,True)}\n        retired[\"closureVerified\"]=retired[\"pidAbsent\"] and retired[\"groupAbsent\"]\n        return True\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef observe():\n    if p is None:return {\"notSpawned\":not launch_started,\"launchIdentityUnknown\":launch_started}\n    value={\"pidAbsent\":absent(p.pid),\"groupAbsent\":absent(p.pid,True),\"reacquiresOwnership\":False}\n    if retired is None:\n        return {\"pid\":p.pid,\"pgid\":p.pid,\"parentReaped\":False,\"signalAuthorityRetired\":False,**value}\n    if not retired[\"closureVerified\"] and value[\"pidAbsent\"] and value[\"groupAbsent\"]:\n        retired.update(pidAbsent=True,groupAbsent=True,closureVerified=True,closureVerifiedAt=now())\n    return {**retired,\"currentNumericObservation\":value}\n\ndef observe_cancel():\n    global cancelled\n    if not os.path.lexists(CANCEL):return\n    raw=regular(CANCEL,16*1024);v=json.loads(raw)\n    assert v=={\"schema\":\"pinkha.anytypecore-cohort40-native-cancel/1\",\"agent_id\":AGENT,\n               \"conversation_id\":CONVERSATION,\"run\":RUN,\"attempt\":args.attempt,\n               \"source_sha\":args.source,\"supervisor_sha256\":args.expected_supervisor_sha256,\n               \"allocation_plan_sha256\":args.allocation_plan_sha256,\n               \"request\":\"COOPERATIVE_CANCEL_THIS_EXACT_PHASE\"}\n    r[\"cancelFile\"]={\"path\":str(CANCEL),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n    if cancelled is None:cancelled=\"owned-exact-cancel-file\"\n\ndef forward_cancel():\n    global forwarded\n    if p is None or retired is not None or forwarded:return\n    assert p.returncode is None\n    # Send to the actual retained controller PID only. Its own cooperative\n    # handler closes the native/resolve/read groups it actually owns.\n    try:\n        os.kill(p.pid,signal.SIGTERM)\n        r[\"controllerCancellationForwardedAt\"]=now()\n    except ProcessLookupError:\n        r[\"controllerAbsentBeforeForward\"]=True\n    forwarded=True\n    save()\n\ndef reconcile():\n    raw=regular(PHASE/\"receipt.json\",16*MIB)\n    receipt_input={\"path\":str(PHASE/\"receipt.json\"),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n    # json.loads(bytes) decodes the same text while its caller still owns raw.\n    # Retire that full binary copy before allocating the complete JSON object.\n    text=raw.decode(json.detect_encoding(raw),\"surrogatepass\")\n    del raw\n    v=json.loads(text)\n    del text\n    assert v[\"schema\"]==\"pinkha.original-anytypecore-cohort40-native-controller/1\"\n    assert v[\"agent_id\"]==AGENT and v[\"conversation_id\"]==CONVERSATION and v[\"run\"]==RUN\n    assert v[\"source\"]==args.source and v[\"attempt\"]==args.attempt and v[\"cohort\"]==\"candidate\"\n    assert v[\"controllerSHA256\"]==CONTROLLER_SHA and v[\"specSHA256\"]==SOURCE_SPEC_SHA\n    assert v[\"allocationSHA256\"]==args.allocation_plan_sha256\n    assert v[\"controller_pid\"]==p.pid and v[\"controller_pgid\"]==p.pid\n    assert v[\"workspace\"]==str(WORK) and v[\"phase\"]==str(PHASE)\n    assert all(v[k]==0 for k in (\"generatorInvocations\",\"simulatorActions\",\"deviceActions\"))\n    assert v[\"innerChildrenClosed\"] is True and v[\"allActualChildrenClosed\"] is True\n    assert v[\"closure_pending\"] is False and not v.get(\"terminalWriteError\")\n    assert isinstance(v[\"commands\"],list)\n    for item in v[\"commands\"]:\n        assert not item.get(\"launchIdentityUnknown\")\n        if not item.get(\"launchStarted\"):continue\n        assert item[\"parentReaped\"] is True and item[\"signalAuthorityRetired\"] is True\n        assert item[\"closureVerified\"] is True and not item.get(\"outputCloseErrors\")\n    r[\"innerReceipt\"]=receipt_input\n    if os.path.lexists(INNER_LEASE):\n        lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)\n        assert lv[\"schema\"]==\"pinkha.anytypecore-cohort40-native-lease/1\"\n        assert lv[\"agent_id\"]==AGENT and lv[\"conversation_id\"]==CONVERSATION and lv[\"run\"]==RUN\n        assert lv[\"workspace\"]==str(WORK) and lv[\"source\"]==args.source\n        # The original producer updates phase to each actual owned child label.\n        # Commands from admission precede lease creation; leased children are its suffix.\n        lease_children=lv[\"owned_children\"]; assert isinstance(lease_children,list)\n        launched=[{\"phase\":item[\"label\"],\"pid\":item[\"pid\"],\"pgid\":item[\"pgid\"]}\n                  for item in v[\"commands\"] if item.get(\"launchStarted\") is True]\n        assert lease_children==(launched[-len(lease_children):] if lease_children else [])\n        assert lv[\"phase\"]==(lease_children[-1][\"phase\"] if lease_children else args.attempt)\n        assert lv[\"controllerSHA256\"]==CONTROLLER_SHA and lv[\"specSHA256\"]==SOURCE_SPEC_SHA\n        assert lv[\"pid\"]==p.pid and lv[\"pgid\"]==p.pid\n        assert lv[\"state\"]==\"finished\" and lv[\"closure_pending\"] is False\n        assert lv[\"closure_state\"]==\"verified\" and not lv.get(\"child_pid\") and lv[\"exit\"]==v[\"exit\"]\n        assert all(x.get(\"historicallyClosed\") is True for x in lv[\"actual_children\"])\n        r[\"innerLease\"]={\"path\":str(INNER_LEASE),\"bytes\":len(lr),\"sha256\":hashlib.sha256(lr).hexdigest(),\"state\":\"finished\"}\n    else:\n        assert v[\"exit\"]!=0 and v[\"nativeDispatched\"] is False and v[\"cacheReuseSafe\"] is False\n        r[\"innerLease\"]={\"path\":str(INNER_LEASE),\"absent\":True,\"nativeQualified\":False}\n    assert v[\"exit\"]==p.returncode\n    assert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA\n    assert sha(args.allocation_plan)==args.allocation_plan_sha256\n    if v[\"exit\"]==0:\n        assert v[\"status\"]==\"ACTUAL_CORE40_CANDIDATE_PASS_ALL_CUSTODY_CLOSED\"\n        assert all(v[k] is True for k in (\"sourceStable\",\"dependenciesStable\",\"resolverOutputsStable\",\"originalPinStable\",\n            \"sourceAndDependencyProofComplete\",\"custodyComplete\",\"cacheReuseSafe\",\"nativeAcceptance\"))\n        assert v[\"sourceInputCount\"]==72 and v[\"sourceInputBytes\"]==189552 and v[\"tests_run\"]==40\n        assert v[\"actualCases\"][\"counts\"]=={\"totalTestCount\":40,\"passedTests\":40,\"failedTests\":0,\"skippedTests\":0}\n        assert v[\"actualCases\"][\"complete40\"] is True and v[\"actualCases\"][\"nativeAcceptance\"] is True\n        assert v[\"completeCustody\"][\"allMembersReadBack\"] is True and v[\"completeCustody\"][\"liveTreesStable\"] is True\n        assert r[\"innerLease\"][\"state\"]==\"finished\"\n    r[\"nativeResult\"]={k:v.get(k) for k in (\"status\",\"exit\",\"sourceStable\",\"dependenciesStable\",\n        \"tests_run\",\"nativeDispatched\",\"resolveDispatched\",\"resolveExit\",\"nativeExit\",\"nativeAcceptance\",\n        \"resolverOutputsStable\",\"originalPinStable\",\"sourceAndDependencyProofComplete\",\n        \"custodyComplete\",\"cacheReuseSafe\",\"actualCases\",\"error\")}\n    r[\"originalChildClosureCount\"]=sum(x.get(\"launchStarted\") is True for x in v[\"commands\"])\n    return v\n\nassert hashlib.sha256(regular(Path(__file__),256*1024)).hexdigest()==args.expected_supervisor_sha256\nassert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA\nassert sha(\"/Users/m1/AGENTS.md\")==\"5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc\"\nallocation_path=Path(args.allocation_plan)\nassert allocation_path==CONTROL/\"root-allocation.json\"\nallocation_raw=regular(allocation_path,MIB)\nassert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_plan_sha256\nallocation=json.loads(allocation_raw)\nassert allocation[\"schema\"]==\"pinkha.anytypecore-cohort40-root-native-allocation/1\"\nassert allocation[\"authorized\"] is True and allocation[\"attempts\"]==1\nassert allocation[\"root_agent_id\"]==ROOT_AGENT\nassert allocation[\"agent_id\"]==AGENT and allocation[\"conversation_id\"]==CONVERSATION and allocation[\"run\"]==RUN\nassert allocation[\"host\"]==HOST and allocation[\"attempt\"]==args.attempt and allocation[\"source\"]==args.source\nassert allocation[\"controllerSHA256\"]==CONTROLLER_SHA and allocation[\"specSHA256\"]==SOURCE_SPEC_SHA\nassert allocation[\"supervisorSHA256\"]==args.expected_supervisor_sha256\nassert re.fullmatch(\"[a-f0-9]{64}\",allocation[\"rootAuthorizationReference\"])\nassert re.fullmatch(\"[a-f0-9]{64}\",allocation[\"rootSourceReviewSHA256\"])\nassert allocation[\"nativeDiskBytes\"]==5*1024**3//2 and allocation[\"nativeMemoryBytes\"]==2*1024**3\nassert allocation[\"candidateAuthorized\"] is True and allocation[\"cohort\"]==\"candidate\" and allocation[\"methods\"]==40\nfor path in (CONTROL_ROOT,CONTROL,LEASE_DIR):\n    st=path.lstat()\n    assert stat.S_ISDIR(st.st_mode) and st.st_uid==501 and path.resolve()==path\nfor path in (PHASE,RECEIPT,LEASE_PATH,INNER_LEASE,Path(str(PREFIX)+\".stdout\"),Path(str(PREFIX)+\".stderr\")):\n    assert not os.path.lexists(path), \"No repeated or ambiguous native phase\"\n\nfor number in HANDLED:signal.signal(number,on_signal)\nsignal.pthread_sigmask(signal.SIG_SETMASK,set(bootstrap_mask))\nsignal.setitimer(signal.ITIMER_REAL,max(0.01,WORK_DEADLINE-time.monotonic()))\nstdout=stderr=None\ntry:\n    lease={\"schema\":\"pinkha.anytypecore-cohort40-native-supervisor-lease/1\",\"project\":\"Anytype / Pinkha\",\n           \"workspace\":str(CONTROL),\"agent_id\":AGENT,\"conversation_id\":CONVERSATION,\"run\":RUN,\n           \"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"source_head\":args.source,\"attempt\":args.attempt,\n           \"state\":\"running\",\"closure_state\":\"pending\",\"closure_pending\":True,\n           \"estimate_incremental_bytes\":4*MIB,\"estimate_memory_bytes\":24*MIB,\n           \"budgetWithinExistingSource\":True,\"sourceBudgetDiskBytes\":64*MIB,\"sourceBudgetMemoryBytes\":256*MIB,\n           \"controller_sha256\":CONTROLLER_SHA,\"supervisor_sha256\":args.expected_supervisor_sha256,\n           \"allocation_plan_sha256\":args.allocation_plan_sha256,\"source_spec_sha256\":SOURCE_SPEC_SHA,\"started\":now()}\n    r.update(started=now(),status=\"SOURCE_SUPERVISOR_STARTING\")\n    save()\n    argv=[sys.executable,str(CONTROLLER),\"--spec\",str(SOURCE_SPEC),\"--spec-sha256\",SOURCE_SPEC_SHA,\n          \"--allocation\",str(allocation_path),\"--allocation-sha256\",args.allocation_plan_sha256]\n    r[\"exactControllerArgv\"]=argv\n    stdout=Path(str(PREFIX)+\".stdout\").open(\"xb\")\n    stderr=Path(str(PREFIX)+\".stderr\").open(\"xb\")\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,HANDLED)\n    try:\n        observe_cancel()\n        if cancelled is not None:raise InterruptedError(\"Cancellation observed before controller spawn\")\n        inherited=sorted(int(x) for x in previous)\n        bootstrap=(\"import os,signal,sys;signal.pthread_sigmask(signal.SIG_SETMASK,\"\n                   +repr(inherited)+\");os.execvpe(sys.argv[1],sys.argv[1:],os.environ)\")\n        launch_started=True\n        p=subprocess.Popen([sys.executable,\"-c\",bootstrap,*argv],cwd=CONTROL,\n            stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,start_new_session=True,\n            env={**os.environ,\"DEVELOPER_DIR\":\"/Applications/Xcode.app/Contents/Developer\"})\n        r.update(status=\"CONTROLLER_RUNNING\",controllerPID=p.pid,controllerPGID=p.pid)\n        lease.update(child_pid=p.pid,child_pgid=p.pid)\n        save()\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    while not reap():\n        observe_cancel()\n        if cancelled is not None or time.monotonic()>=WORK_DEADLINE:\n            if cancelled is None:cancelled=\"finite-controller-deadline\"\n            forward_cancel()\n            break\n        if Path(str(PREFIX)+\".stdout\").stat().st_size+Path(str(PREFIX)+\".stderr\").stat().st_size>8*MIB:\n            cancelled=\"bounded-supervisor-log-limit\"\n            forward_cancel()\n            break\n        time.sleep(0.1)\nexcept BaseException as error:\n    r.update(error={\"type\":type(error).__name__,\"message\":str(error),\"traceback\":traceback.format_exc()},\n             status=\"SUPERVISOR_FAILURE_RETAINED\")\n    if cancelled is None:cancelled=\"supervisor-exception\"\nfinally:\n    signal.setitimer(signal.ITIMER_REAL,0)\n    try:\n        if p is not None and retired is None:\n            forward_cancel()\n            grace_end=min(HARD,time.monotonic()+200)\n            while time.monotonic()<grace_end and not reap():\n                time.sleep(0.1)\n        r[\"controllerClosure\"]=observe()\n        r[\"launchIdentityUnknown\"]=bool(launch_started and p is None)\n        # No forced kill follows this grace. The original controller may still\n        # own separately grouped source/read children and must retain authority.\n        if p is not None and retired is not None and r[\"controllerClosure\"][\"closureVerified\"]:\n            reconcile()\n            complete=True\n        elif p is None and not launch_started:\n            assert not os.path.lexists(PHASE) and not os.path.lexists(INNER_LEASE)\n            r[\"noControllerDispatched\"]=True\n            complete=True\n        else:\n            complete=False\n    except BaseException as error:\n        complete=False\n        r[\"closureError\"]={\"type\":type(error).__name__,\"message\":str(error),\"traceback\":traceback.format_exc()}\n    finally:\n        errors=[]\n        for handle in (stdout,stderr):\n            if handle is not None:\n                try:handle.close()\n                except BaseException as error:errors.append(repr(error))\n        r[\"outputCloseErrors\"]=errors\n        if errors:complete=False\n    r[\"allOriginalProcessesClosed\"]=complete\n    if complete:\n        if p is None:code=2\n        else:code=p.returncode if 0<=p.returncode<125 else (125 if p.returncode==125 else 1)\n        if r.get(\"error\") and code==0:code=1\n        r[\"status\"]=\"ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED\"\n    else:\n        code=125\n        r[\"status\"]=\"CLOSURE_PENDING\"\n    r.update(finished=now(),exitCode=code,cancellationRequested=cancelled,\n             wrapperKernelMaxRSSBytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),\n             rssBoundary=\"Kernel high-water observation; not simultaneous descendant physical peak\")\n    if r[\"wrapperKernelMaxRSSBytes\"]>24*MIB:\n        r[\"wrapperMemoryBudgetExceeded\"]=True\n        if code==0:code=1;r[\"exitCode\"]=1\n    if lease is not None:\n        lease.update(state=\"finished\" if complete else \"running\",\n                     closure_state=\"verified\" if complete else \"pending\",closure_pending=not complete,\n                     status=r[\"status\"],exit_code=code,finished=now() if complete else None)\n        if complete:\n            lease.pop(\"child_pid\",None);lease.pop(\"child_pgid\",None)\n        save()\n    print(json.dumps({\"status\":r[\"status\"],\"exitCode\":code,\"receipt\":str(RECEIPT),\n          \"lease\":str(LEASE_PATH),\"allOriginalProcessesClosed\":complete,\n          \"nativeResult\":r.get(\"nativeResult\"),\"error\":r.get(\"error\"),\"closureError\":r.get(\"closureError\")}),flush=True)\nsys.exit(code)\n",
+  "wholeOriginal": "#!/usr/bin/env python3\n\"\"\"One finite cooperative original AnytypeCore Core40 candidate supervisor; separate Root native grant required.\"\"\"\nimport argparse\nimport datetime\nimport hashlib\nimport json\nimport os\nfrom pathlib import Path\nimport re\nimport resource\nimport signal\nimport socket\nimport stat\nimport subprocess\nimport sys\nimport time\nimport traceback\n\nMIB = 1024**2\nWORK = Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-candidate-r5-255b921a\")\nCONTROL_ROOT = Path(\"/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a\")\nSOURCE = \"0af837576d9632f208adab56ce87892be64113cc\"\nCONTROLLER_SHA = \"bf0eedac2c50d5d75503c46a0ad8836dd8d1df27fd1a1222f9d9d5166cd55db8\"\nSOURCE_SPEC_SHA = None\nAGENT = \"agent-e5f3e53795564c35a8d9e0db3f7368b4\"\nCONVERSATION = \"conv-255b921ab603498188a57fe1ea49dfdb\"\nRUN = \"chat-3c33b21eeb3f4aae90058dc1f3074308\"\nROOT_AGENT = \"agent-47d24eb4e77347f6a89ad79ed46edd17\"\nHOST = \"109bcd84-6a7a-475f-9c53-0cf427912d04\"\nHANDLED = {signal.SIGALRM,signal.SIGHUP,signal.SIGINT,signal.SIGTERM}\nSTART = time.monotonic()\nWORK_DEADLINE = START+2130\nHARD = START+2340\np = None\nretired = None\ncancelled = None\nforwarded = False\nlaunch_started = False\nlease = None\ncode = 125\na = argparse.ArgumentParser()\na.add_argument(\"--source\",required=True)\na.add_argument(\"--attempt\",required=True)\na.add_argument(\"--allocation-plan\",required=True)\na.add_argument(\"--allocation-plan-sha256\",required=True)\na.add_argument(\"--expected-supervisor-sha256\",required=True)\na.add_argument(\"--spec-sha256\",required=True)\nargs = a.parse_args()\nSOURCE_SPEC_SHA=args.spec_sha256\nbootstrap_mask = json.loads(os.environ.pop(\"ANYTYPECORE_COHORT40_PARENT_SIGNAL_MASK\"))\nassert isinstance(bootstrap_mask,list) and all(type(n) is int for n in bootstrap_mask)\nassert args.source==SOURCE\nassert re.fullmatch(\"core40-candidate-r5-20261208\",args.attempt)\nfor digest in (args.allocation_plan_sha256,args.expected_supervisor_sha256,SOURCE_SPEC_SHA):\n    assert re.fullmatch(\"[a-f0-9]{64}\",digest)\nassert socket.gethostname()==HOST and os.getuid()==os.geteuid()==501\nassert os.getpgrp()==os.getpid(), \"Supervisor requires a dedicated actual session\"\nCONTROL = CONTROL_ROOT/\"candidate-r5\"\nCONTROLLER = CONTROL/\"run_original_anytypecore_cohort.py\"\nSOURCE_SPEC = CONTROL/\"native-spec.json\"\nPHASE = CONTROL/\"evidence\"/args.attempt\nPREFIX = CONTROL/(args.attempt+\"-supervisor\")\nRECEIPT = Path(str(PREFIX)+\".json\")\nCANCEL = CONTROL_ROOT/(args.attempt+\".cancel.json\")\nLEASE_DIR = Path(\"/Users/m1/.local/state/mac-storage/leases\")\nLEASE_PATH = LEASE_DIR/(\"pinkha-next-anytypecore-cohort40-255b921a-\"+args.attempt+\"-supervisor.json\")\nINNER_LEASE = LEASE_DIR/(\"pinkha-next-anytypecore-cohort40-255b921a-\"+args.attempt+\".json\")\nr = {\"schema\":\"pinkha.anytypecore-cohort40-native-supervisor/1\",\"agent_id\":AGENT,\n     \"conversation_id\":CONVERSATION,\"run\":RUN,\"source_sha\":args.source,\n     \"phase\":\"original-candidate40\",\"attempt\":args.attempt,\"status\":\"PREFLIGHT\",\n     \"supervisor_sha256\":args.expected_supervisor_sha256,\n     \"controller_sha256\":CONTROLLER_SHA,\"source_spec_sha256\":SOURCE_SPEC_SHA,\n     \"allocation_plan_sha256\":args.allocation_plan_sha256,\n     \"wrapperPID\":os.getpid(),\"wrapperPGID\":os.getpgrp(),\n     \"resourceBudget\":{\"diskBytes\":4*MIB,\"memoryBytes\":24*MIB},\n     \"withinExistingSourceBudget\":{\"diskBytes\":64*MIB,\"memoryBytes\":256*MIB},\n     \"signals\":[],\"nonzeroGroupSignals\":False,\"controllerForceKilled\":False,\n     \"nativeTestsBySupervisor\":0,\"generatorInvocations\":0,\"compilerCommands\":0,\"deviceActions\":0}\n\ndef now():\n    return datetime.datetime.now(datetime.timezone.utc).isoformat()\n\ndef sha(path):\n    h=hashlib.sha256()\n    with Path(path).open(\"rb\") as f:\n        for data in iter(lambda:f.read(MIB),b\"\"):\n            assert time.monotonic()<HARD\n            h.update(data)\n    return h.hexdigest()\n\ndef regular(path,maximum):\n    path=Path(path)\n    before=path.lstat()\n    assert stat.S_ISREG(before.st_mode) and not path.is_symlink()\n    assert before.st_uid==501 and path.resolve()==path and before.st_size<=maximum\n    raw=path.read_bytes()\n    after=path.lstat()\n    assert (before.st_dev,before.st_ino,before.st_size,before.st_mtime_ns,before.st_ctime_ns)==(\n        after.st_dev,after.st_ino,after.st_size,after.st_mtime_ns,after.st_ctime_ns)\n    return raw\n\ndef put(path,value):\n    path=Path(path)\n    temp=path.with_name(path.name+\".next-\"+str(os.getpid()))\n    with temp.open(\"x\") as f:\n        json.dump(value,f,indent=2,sort_keys=True)\n        f.write(\"\\n\");f.flush();os.fsync(f.fileno())\n    os.replace(temp,path)\n\ndef save():\n    if lease is not None:put(LEASE_PATH,lease)\n    put(RECEIPT,r)\n\ndef absent(pid,group=False):\n    try:\n        (os.killpg if group else os.kill)(pid,0)\n        return False\n    except ProcessLookupError:\n        return True\n    except PermissionError:\n        return False\n\ndef on_signal(number,frame):\n    global cancelled\n    if cancelled is None:cancelled=int(number)\n    r[\"signals\"].append({\"signal\":int(number),\"at\":now()})\n\ndef reap():\n    global retired\n    if p is None or retired is not None:return retired is not None\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,HANDLED)\n    try:\n        pid,status,usage=os.wait4(p.pid,os.WNOHANG)\n        assert pid in (0,p.pid)\n        if not pid:return False\n        p.returncode=os.waitstatus_to_exitcode(status)\n        retired={\"pid\":p.pid,\"pgid\":p.pid,\"exit\":p.returncode,\"waitStatus\":status,\n                 \"parentReaped\":True,\"signalAuthorityRetired\":True,\n                 \"childMaxRSSBytes\":int(usage.ru_maxrss),\"retiredAt\":now(),\n                 \"pidAbsent\":absent(p.pid),\"groupAbsent\":absent(p.pid,True)}\n        retired[\"closureVerified\"]=retired[\"pidAbsent\"] and retired[\"groupAbsent\"]\n        return True\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n\ndef observe():\n    if p is None:return {\"notSpawned\":not launch_started,\"launchIdentityUnknown\":launch_started}\n    value={\"pidAbsent\":absent(p.pid),\"groupAbsent\":absent(p.pid,True),\"reacquiresOwnership\":False}\n    if retired is None:\n        return {\"pid\":p.pid,\"pgid\":p.pid,\"parentReaped\":False,\"signalAuthorityRetired\":False,**value}\n    if not retired[\"closureVerified\"] and value[\"pidAbsent\"] and value[\"groupAbsent\"]:\n        retired.update(pidAbsent=True,groupAbsent=True,closureVerified=True,closureVerifiedAt=now())\n    return {**retired,\"currentNumericObservation\":value}\n\ndef observe_cancel():\n    global cancelled\n    if not os.path.lexists(CANCEL):return\n    raw=regular(CANCEL,16*1024);v=json.loads(raw)\n    assert v=={\"schema\":\"pinkha.anytypecore-cohort40-native-cancel/1\",\"agent_id\":AGENT,\n               \"conversation_id\":CONVERSATION,\"run\":RUN,\"attempt\":args.attempt,\n               \"source_sha\":args.source,\"supervisor_sha256\":args.expected_supervisor_sha256,\n               \"allocation_plan_sha256\":args.allocation_plan_sha256,\n               \"request\":\"COOPERATIVE_CANCEL_THIS_EXACT_PHASE\"}\n    r[\"cancelFile\"]={\"path\":str(CANCEL),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n    if cancelled is None:cancelled=\"owned-exact-cancel-file\"\n\ndef forward_cancel():\n    global forwarded\n    if p is None or retired is not None or forwarded:return\n    assert p.returncode is None\n    # Send to the actual retained controller PID only. Its own cooperative\n    # handler closes the native/resolve/read groups it actually owns.\n    try:\n        os.kill(p.pid,signal.SIGTERM)\n        r[\"controllerCancellationForwardedAt\"]=now()\n    except ProcessLookupError:\n        r[\"controllerAbsentBeforeForward\"]=True\n    forwarded=True\n    save()\n\ndef reconcile():\n    raw=regular(PHASE/\"receipt.json\",16*MIB);v=json.loads(raw)\n    assert v[\"schema\"]==\"pinkha.original-anytypecore-cohort40-native-controller/1\"\n    assert v[\"agent_id\"]==AGENT and v[\"conversation_id\"]==CONVERSATION and v[\"run\"]==RUN\n    assert v[\"source\"]==args.source and v[\"attempt\"]==args.attempt and v[\"cohort\"]==\"candidate\"\n    assert v[\"controllerSHA256\"]==CONTROLLER_SHA and v[\"specSHA256\"]==SOURCE_SPEC_SHA\n    assert v[\"allocationSHA256\"]==args.allocation_plan_sha256\n    assert v[\"controller_pid\"]==p.pid and v[\"controller_pgid\"]==p.pid\n    assert v[\"workspace\"]==str(WORK) and v[\"phase\"]==str(PHASE)\n    assert all(v[k]==0 for k in (\"generatorInvocations\",\"simulatorActions\",\"deviceActions\"))\n    assert v[\"innerChildrenClosed\"] is True and v[\"allActualChildrenClosed\"] is True\n    assert v[\"closure_pending\"] is False and not v.get(\"terminalWriteError\")\n    assert isinstance(v[\"commands\"],list)\n    for item in v[\"commands\"]:\n        assert not item.get(\"launchIdentityUnknown\")\n        if not item.get(\"launchStarted\"):continue\n        assert item[\"parentReaped\"] is True and item[\"signalAuthorityRetired\"] is True\n        assert item[\"closureVerified\"] is True and not item.get(\"outputCloseErrors\")\n    r[\"innerReceipt\"]={\"path\":str(PHASE/\"receipt.json\"),\"bytes\":len(raw),\"sha256\":hashlib.sha256(raw).hexdigest()}\n    if os.path.lexists(INNER_LEASE):\n        lr=regular(INNER_LEASE,16*MIB);lv=json.loads(lr)\n        assert lv[\"schema\"]==\"pinkha.anytypecore-cohort40-native-lease/1\"\n        assert lv[\"agent_id\"]==AGENT and lv[\"conversation_id\"]==CONVERSATION and lv[\"run\"]==RUN\n        assert lv[\"workspace\"]==str(WORK) and lv[\"source\"]==args.source\n        # The original producer updates phase to each actual owned child label.\n        # Commands from admission precede lease creation; leased children are its suffix.\n        lease_children=lv[\"owned_children\"]; assert isinstance(lease_children,list)\n        launched=[{\"phase\":item[\"label\"],\"pid\":item[\"pid\"],\"pgid\":item[\"pgid\"]}\n                  for item in v[\"commands\"] if item.get(\"launchStarted\") is True]\n        assert lease_children==(launched[-len(lease_children):] if lease_children else [])\n        assert lv[\"phase\"]==(lease_children[-1][\"phase\"] if lease_children else args.attempt)\n        assert lv[\"controllerSHA256\"]==CONTROLLER_SHA and lv[\"specSHA256\"]==SOURCE_SPEC_SHA\n        assert lv[\"pid\"]==p.pid and lv[\"pgid\"]==p.pid\n        assert lv[\"state\"]==\"finished\" and lv[\"closure_pending\"] is False\n        assert lv[\"closure_state\"]==\"verified\" and not lv.get(\"child_pid\") and lv[\"exit\"]==v[\"exit\"]\n        assert all(x.get(\"historicallyClosed\") is True for x in lv[\"actual_children\"])\n        r[\"innerLease\"]={\"path\":str(INNER_LEASE),\"bytes\":len(lr),\"sha256\":hashlib.sha256(lr).hexdigest(),\"state\":\"finished\"}\n    else:\n        assert v[\"exit\"]!=0 and v[\"nativeDispatched\"] is False and v[\"cacheReuseSafe\"] is False\n        r[\"innerLease\"]={\"path\":str(INNER_LEASE),\"absent\":True,\"nativeQualified\":False}\n    assert v[\"exit\"]==p.returncode\n    assert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA\n    assert sha(args.allocation_plan)==args.allocation_plan_sha256\n    if v[\"exit\"]==0:\n        assert v[\"status\"]==\"ACTUAL_CORE40_CANDIDATE_PASS_ALL_CUSTODY_CLOSED\"\n        assert all(v[k] is True for k in (\"sourceStable\",\"dependenciesStable\",\"resolverOutputsStable\",\"originalPinStable\",\n            \"sourceAndDependencyProofComplete\",\"custodyComplete\",\"cacheReuseSafe\",\"nativeAcceptance\"))\n        assert v[\"sourceInputCount\"]==72 and v[\"sourceInputBytes\"]==189552 and v[\"tests_run\"]==40\n        assert v[\"actualCases\"][\"counts\"]=={\"totalTestCount\":40,\"passedTests\":40,\"failedTests\":0,\"skippedTests\":0}\n        assert v[\"actualCases\"][\"complete40\"] is True and v[\"actualCases\"][\"nativeAcceptance\"] is True\n        assert v[\"completeCustody\"][\"allMembersReadBack\"] is True and v[\"completeCustody\"][\"liveTreesStable\"] is True\n        assert r[\"innerLease\"][\"state\"]==\"finished\"\n    r[\"nativeResult\"]={k:v.get(k) for k in (\"status\",\"exit\",\"sourceStable\",\"dependenciesStable\",\n        \"tests_run\",\"nativeDispatched\",\"resolveDispatched\",\"resolveExit\",\"nativeExit\",\"nativeAcceptance\",\n        \"resolverOutputsStable\",\"originalPinStable\",\"sourceAndDependencyProofComplete\",\n        \"custodyComplete\",\"cacheReuseSafe\",\"actualCases\",\"error\")}\n    r[\"originalChildClosureCount\"]=sum(x.get(\"launchStarted\") is True for x in v[\"commands\"])\n    return v\n\nassert hashlib.sha256(regular(Path(__file__),256*1024)).hexdigest()==args.expected_supervisor_sha256\nassert sha(CONTROLLER)==CONTROLLER_SHA and sha(SOURCE_SPEC)==SOURCE_SPEC_SHA\nassert sha(\"/Users/m1/AGENTS.md\")==\"5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc\"\nallocation_path=Path(args.allocation_plan)\nassert allocation_path==CONTROL/\"root-allocation.json\"\nallocation_raw=regular(allocation_path,MIB)\nassert hashlib.sha256(allocation_raw).hexdigest()==args.allocation_plan_sha256\nallocation=json.loads(allocation_raw)\nassert allocation[\"schema\"]==\"pinkha.anytypecore-cohort40-root-native-allocation/1\"\nassert allocation[\"authorized\"] is True and allocation[\"attempts\"]==1\nassert allocation[\"root_agent_id\"]==ROOT_AGENT\nassert allocation[\"agent_id\"]==AGENT and allocation[\"conversation_id\"]==CONVERSATION and allocation[\"run\"]==RUN\nassert allocation[\"host\"]==HOST and allocation[\"attempt\"]==args.attempt and allocation[\"source\"]==args.source\nassert allocation[\"controllerSHA256\"]==CONTROLLER_SHA and allocation[\"specSHA256\"]==SOURCE_SPEC_SHA\nassert allocation[\"supervisorSHA256\"]==args.expected_supervisor_sha256\nassert re.fullmatch(\"[a-f0-9]{64}\",allocation[\"rootAuthorizationReference\"])\nassert re.fullmatch(\"[a-f0-9]{64}\",allocation[\"rootSourceReviewSHA256\"])\nassert allocation[\"nativeDiskBytes\"]==5*1024**3//2 and allocation[\"nativeMemoryBytes\"]==2*1024**3\nassert allocation[\"candidateAuthorized\"] is True and allocation[\"cohort\"]==\"candidate\" and allocation[\"methods\"]==40\nfor path in (CONTROL_ROOT,CONTROL,LEASE_DIR):\n    st=path.lstat()\n    assert stat.S_ISDIR(st.st_mode) and st.st_uid==501 and path.resolve()==path\nfor path in (PHASE,RECEIPT,LEASE_PATH,INNER_LEASE,Path(str(PREFIX)+\".stdout\"),Path(str(PREFIX)+\".stderr\")):\n    assert not os.path.lexists(path), \"No repeated or ambiguous native phase\"\n\nfor number in HANDLED:signal.signal(number,on_signal)\nsignal.pthread_sigmask(signal.SIG_SETMASK,set(bootstrap_mask))\nsignal.setitimer(signal.ITIMER_REAL,max(0.01,WORK_DEADLINE-time.monotonic()))\nstdout=stderr=None\ntry:\n    lease={\"schema\":\"pinkha.anytypecore-cohort40-native-supervisor-lease/1\",\"project\":\"Anytype / Pinkha\",\n           \"workspace\":str(CONTROL),\"agent_id\":AGENT,\"conversation_id\":CONVERSATION,\"run\":RUN,\n           \"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"source_head\":args.source,\"attempt\":args.attempt,\n           \"state\":\"running\",\"closure_state\":\"pending\",\"closure_pending\":True,\n           \"estimate_incremental_bytes\":4*MIB,\"estimate_memory_bytes\":24*MIB,\n           \"budgetWithinExistingSource\":True,\"sourceBudgetDiskBytes\":64*MIB,\"sourceBudgetMemoryBytes\":256*MIB,\n           \"controller_sha256\":CONTROLLER_SHA,\"supervisor_sha256\":args.expected_supervisor_sha256,\n           \"allocation_plan_sha256\":args.allocation_plan_sha256,\"source_spec_sha256\":SOURCE_SPEC_SHA,\"started\":now()}\n    r.update(started=now(),status=\"SOURCE_SUPERVISOR_STARTING\")\n    save()\n    argv=[sys.executable,str(CONTROLLER),\"--spec\",str(SOURCE_SPEC),\"--spec-sha256\",SOURCE_SPEC_SHA,\n          \"--allocation\",str(allocation_path),\"--allocation-sha256\",args.allocation_plan_sha256]\n    r[\"exactControllerArgv\"]=argv\n    stdout=Path(str(PREFIX)+\".stdout\").open(\"xb\")\n    stderr=Path(str(PREFIX)+\".stderr\").open(\"xb\")\n    previous=signal.pthread_sigmask(signal.SIG_BLOCK,HANDLED)\n    try:\n        observe_cancel()\n        if cancelled is not None:raise InterruptedError(\"Cancellation observed before controller spawn\")\n        inherited=sorted(int(x) for x in previous)\n        bootstrap=(\"import os,signal,sys;signal.pthread_sigmask(signal.SIG_SETMASK,\"\n                   +repr(inherited)+\");os.execvpe(sys.argv[1],sys.argv[1:],os.environ)\")\n        launch_started=True\n        p=subprocess.Popen([sys.executable,\"-c\",bootstrap,*argv],cwd=CONTROL,\n            stdin=subprocess.DEVNULL,stdout=stdout,stderr=stderr,start_new_session=True,\n            env={**os.environ,\"DEVELOPER_DIR\":\"/Applications/Xcode.app/Contents/Developer\"})\n        r.update(status=\"CONTROLLER_RUNNING\",controllerPID=p.pid,controllerPGID=p.pid)\n        lease.update(child_pid=p.pid,child_pgid=p.pid)\n        save()\n    finally:\n        signal.pthread_sigmask(signal.SIG_SETMASK,previous)\n    while not reap():\n        observe_cancel()\n        if cancelled is not None or time.monotonic()>=WORK_DEADLINE:\n            if cancelled is None:cancelled=\"finite-controller-deadline\"\n            forward_cancel()\n            break\n        if Path(str(PREFIX)+\".stdout\").stat().st_size+Path(str(PREFIX)+\".stderr\").stat().st_size>8*MIB:\n            cancelled=\"bounded-supervisor-log-limit\"\n            forward_cancel()\n            break\n        time.sleep(0.1)\nexcept BaseException as error:\n    r.update(error={\"type\":type(error).__name__,\"message\":str(error),\"traceback\":traceback.format_exc()},\n             status=\"SUPERVISOR_FAILURE_RETAINED\")\n    if cancelled is None:cancelled=\"supervisor-exception\"\nfinally:\n    signal.setitimer(signal.ITIMER_REAL,0)\n    try:\n        if p is not None and retired is None:\n            forward_cancel()\n            grace_end=min(HARD,time.monotonic()+200)\n            while time.monotonic()<grace_end and not reap():\n                time.sleep(0.1)\n        r[\"controllerClosure\"]=observe()\n        r[\"launchIdentityUnknown\"]=bool(launch_started and p is None)\n        # No forced kill follows this grace. The original controller may still\n        # own separately grouped source/read children and must retain authority.\n        if p is not None and retired is not None and r[\"controllerClosure\"][\"closureVerified\"]:\n            reconcile()\n            complete=True\n        elif p is None and not launch_started:\n            assert not os.path.lexists(PHASE) and not os.path.lexists(INNER_LEASE)\n            r[\"noControllerDispatched\"]=True\n            complete=True\n        else:\n            complete=False\n    except BaseException as error:\n        complete=False\n        r[\"closureError\"]={\"type\":type(error).__name__,\"message\":str(error),\"traceback\":traceback.format_exc()}\n    finally:\n        errors=[]\n        for handle in (stdout,stderr):\n            if handle is not None:\n                try:handle.close()\n                except BaseException as error:errors.append(repr(error))\n        r[\"outputCloseErrors\"]=errors\n        if errors:complete=False\n    r[\"allOriginalProcessesClosed\"]=complete\n    if complete:\n        if p is None:code=2\n        else:code=p.returncode if 0<=p.returncode<125 else (125 if p.returncode==125 else 1)\n        if r.get(\"error\") and code==0:code=1\n        r[\"status\"]=\"ORIGINAL_RESULT_RETAINED_ALL_OWNED_CLOSED\"\n    else:\n        code=125\n        r[\"status\"]=\"CLOSURE_PENDING\"\n    r.update(finished=now(),exitCode=code,cancellationRequested=cancelled,\n             wrapperKernelMaxRSSBytes=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss),\n             rssBoundary=\"Kernel high-water observation; not simultaneous descendant physical peak\")\n    if r[\"wrapperKernelMaxRSSBytes\"]>24*MIB:\n        r[\"wrapperMemoryBudgetExceeded\"]=True\n        if code==0:code=1;r[\"exitCode\"]=1\n    if lease is not None:\n        lease.update(state=\"finished\" if complete else \"running\",\n                     closure_state=\"verified\" if complete else \"pending\",closure_pending=not complete,\n                     status=r[\"status\"],exit_code=code,finished=now() if complete else None)\n        if complete:\n            lease.pop(\"child_pid\",None);lease.pop(\"child_pgid\",None)\n        save()\n    print(json.dumps({\"status\":r[\"status\"],\"exitCode\":code,\"receipt\":str(RECEIPT),\n          \"lease\":str(LEASE_PATH),\"allOriginalProcessesClosed\":complete,\n          \"nativeResult\":r.get(\"nativeResult\"),\"error\":r.get(\"error\"),\"closureError\":r.get(\"closureError\")}),flush=True)\nsys.exit(code)\n"
+}

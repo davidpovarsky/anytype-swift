@@ -1,0 +1,90 @@
+{
+  "actualChildGroupsClosed": 2,
+  "actualControls": {
+    "bytes": 11259,
+    "gitBlob": "9300c06b09cdaff9eae39f022432d05e8cb4c634",
+    "name": "actual-original-reconcile-lifetime-controls-r1.json",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/supervisor-receipt-memory-source-r1/actual-original-reconcile-lifetime-controls-r1.json",
+    "sha256": "869f0d973968cda92d4dfeb079840e4bd2a70f48017cc7c85c5640de80259970"
+  },
+  "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "allOutsideReconcileByteExact": true,
+  "atUTC": "2026-12-08T08:55:00.034755+00:00",
+  "change": "Compute original receipt bytes and SHA256 metadata, decode using the exact json.loads byte-input encoding detection and surrogatepass behavior, delete the binary bytes before parsing, and delete the text after parsing. Assign the same original receipt metadata at the original validation point. No input field or assertion is removed.",
+  "completeReturnedObjectAndSupervisorResultEqual": true,
+  "concreteCause": "The original reconcile caller retained all 4403951 receipt bytes while json.loads decoded a simultaneous complete text copy and constructed the full receipt object. This unnecessary overlapping binary lifetime was reproduced with the exact retained original receipt.",
+  "controls": {
+    "bytes": 10810,
+    "gitBlob": "52faa24ce6d55ca8e01ef31f01340a1cdfa313ad",
+    "name": "control-original-supervisor-receipt-lifetime-r1.py",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/supervisor-receipt-memory-source-r1/control-original-supervisor-receipt-lifetime-r1.py",
+    "sha256": "ca645853d57e03bbd22b8322e57149a8a57c26b0704c0191bc2e467406e31931"
+  },
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "currentSourceRoleAuthority": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-atomic-r6-r1.json",
+    "sha256": "88056c55c6eef1beafc8ef3a50daba7b5c5dac3ffe6cc28a6406ecc0283c3b1b"
+  },
+  "encodingControls": 11,
+  "engineMiB": [
+    64,
+    256
+  ],
+  "execution": {
+    "bytes": 525,
+    "gitBlob": "96e262fcc661d2a58eb062b35431b1e96906b630",
+    "name": "actual-gcp-control-execution-r1.json",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/supervisor-receipt-memory-source-r1/actual-gcp-control-execution-r1.json",
+    "sha256": "41fef3db1245fd5c890b6d38fec22e2c6886dc55ba52a31fb2632ac190cb848a"
+  },
+  "indexedChanges": 2,
+  "inverse": {
+    "bytes": 166032,
+    "gitBlob": "3fd9d2cf6fde63c2177b6640cd1b5fa0d353b58f",
+    "name": "whole-supervisor-source-inverse-r1.json",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/supervisor-receipt-memory-source-r1/whole-supervisor-source-inverse-r1.json",
+    "sha256": "938bde9889b780bbcb52ce6ba298e3e4181c8975175f5f68e5c3d532a201b87d"
+  },
+  "limitations": [
+    "The GCP trace establishes the eliminated allocation and semantic equality for the real receipt. It is not a Mac RSS measurement or evidence that the entire supervisor now fits 24 MiB.",
+    "Original actual Native40PASS, supervisor and outer exit1, measured34275328-byte Mac peak and comparisonQualified=false remain immutable.",
+    "This is an isolated source prototype; no current Native launch, staging, replay, cleanup, allocation or resource release is authorized.",
+    "TaskStream bound sources9aacc/e435 are unchanged while Root prepares the next current-role authority."
+  ],
+  "macActions": 0,
+  "macBudgetPassAfterChange": null,
+  "macPeakAfterChange": null,
+  "measuredGCPPythonTracedPeakAfterBytes": 11847700,
+  "measuredGCPPythonTracedPeakBeforeBytes": 16251195,
+  "measuredSavedBytes": 4403495,
+  "nativeActions": 0,
+  "negativeControls": 11,
+  "newNativeAllocationMiB": [
+    0,
+    0
+  ],
+  "original24MiBGuardBytes": 25165824,
+  "originalModuleExecuted": false,
+  "originalNativeReceipt": {
+    "bytes": 4403951,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/177-receipt.json",
+    "sha256": "4e425e6f55d44ee30c85a518f17d0c8dfcee41d1d175adf4d0cefdcba88742ef"
+  },
+  "originalSupervisor": {
+    "bytes": 19782,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r7-protoc-extraction-candidate/candidate/remote_supervisor.py",
+    "sha256": "935c5898dd70b6e272e9dfb24c132c2b5996320ea4c20fbf5710721369275125"
+  },
+  "protectedFiles": 199,
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.core40-original-supervisor-memory-source-report/1",
+  "source": {
+    "bytes": 20065,
+    "gitBlob": "a4b62aa25559b63a2ab9d765139af9ff4dfb8ec2",
+    "name": "remote_supervisor.memory-lifetime.py",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/supervisor-receipt-memory-source-r1/remote_supervisor.memory-lifetime.py",
+    "sha256": "9bb3a113b3ea5a807d0384c6fcb06786cfe37aa10f1160c65bcfb613fa536a9a"
+  },
+  "status": "SOURCE_IMPLEMENTED_GCP_ALLOCATION_REDUCTION_MEASURED",
+  "unchangedFunctions": 11
+}
