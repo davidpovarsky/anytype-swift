@@ -1,0 +1,44 @@
+{
+  "absentBeforeWriteFreshlyReconciled": true,
+  "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "automaticRetry": false,
+  "candidateAuthorized": false,
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "independentCustodyAccepted": false,
+  "notification": {
+    "job": {
+      "created_at": 1796697182.0373642,
+      "duration_s": 207.9,
+      "error": null,
+      "exit_code": 1,
+      "finished_at": "2026-12-08T02:36:29.963391+00:00",
+      "host": "host_d9371d7904a92eba",
+      "id": "job_b33cbbcdaf89",
+      "notified": {
+        "resend": null,
+        "telegram": null
+      },
+      "notify_spec": {},
+      "output": "{\"oneUseMarker\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/baseline/one-use-dispatch-start-r3.json\", \"localPID\": 2468088, \"status\": \"EXACT_LOCAL_EXEC_REQUESTED_REMOTE_ADMISSION_UNKNOWN\"}\n{\"status\": \"ACTUAL_CORE40_BASELINE_RESULT_AND_BOTH_HOST_CLOSURES_RETAINED\", \"exitCode\": 1, \"receipt\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-cohort40-native-execution/core40-baseline-r3-20261208/receipt.json\", \"allLocalProcessesClosed\": true, \"allRemoteProcessesClosed\": true, \"nativeResult\": {\"actualCases\": null, \"cacheReuseSafe\": false, \"custodyComplete\": true, \"dependenciesStable\": null, \"error\": {\"message\": \"[Errno 2] No such file or directory: '/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r3-255b921a/cache/derived-data/ModuleCache.noindex/RG1VYQVYZSI/ObjectiveC-1G8H182PQX3QE-035daf0a.pcm.tmp'\", \"type\": \"FileNotFoundError\"}, \"exit\": 1, \"nativeAcceptance\": false, \"nativeDispatched\": true, \"nativeExit\": -15, \"originalPinStable\": null, \"resolveDispatched\": true, \"resolveExit\": 0, \"resolverOutputsStable\": null, \"sourceAndDependencyProofComplete\": null, \"sourceStable\": true, \"status\": \"ACTUAL_PHASE_FAILURE_RETAINED\", \"tests_run\": null}, \"error\": null, \"remoteClosureReadError\": null}",
+      "output_truncated": false,
+      "read": false,
+      "severity": "warning",
+      "source": "script_run@host_d9371d7904a92eba",
+      "started_at": "2026-12-08T02:33:02.062607+00:00",
+      "status": "failed",
+      "timeout_s": 2700,
+      "tool": "script_run",
+      "type": "job_result"
+    },
+    "ok": true
+  },
+  "observedAtUTC": "2026-12-08T02:39:48.705827+00:00",
+  "resourceHold": {
+    "diskMiB": 2624,
+    "memoryMiB": 2304
+  },
+  "resourceRelease": false,
+  "retainedConnectorFailures": 2,
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.core40-actual-terminal-notification/1"
+}
