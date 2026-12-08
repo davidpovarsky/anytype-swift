@@ -14,8 +14,8 @@ import subprocess
 import sys
 
 BASE = "be91054a401c4d70d1d31a81730c8dfbd281ab0d"
-BRANCH = "otz/original-editor-application50b-82e3b3e5"
-SDK = "50b69740252c519d46a46ec0e766b17cf25c8064"
+BRANCH = "otz/original-editor-app-successor-475cf768"
+SDK = "284b54803ab9708526cb19afcd5b89f36b72b141"
 KIT = "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
 PROJECT = "Anytype.xcodeproj/project.pbxproj"
 PACKAGE = "Modules/PinkhaKit/Package.swift"
@@ -176,7 +176,7 @@ def observe(root, current_profile):
     from application_hanlin_input import verify
     sdk = verify(ROOT/"Dependencies/Hanlin")
     require(sdk["revision"] == SDK and sdk["applicationSDK"]["mode"] == "application-v1"
-            and sdk["applicationSDK"]["completePhysicalInventoryEntries"] == 27532,
+            and sdk["applicationSDK"]["completePhysicalInventoryEntries"] == 27539,
             "Original installed application SDK differs")
     transition = {"schema":value["schema"], "base_source":BASE,
                   "current_source":git(root,"rev-parse","HEAD"),

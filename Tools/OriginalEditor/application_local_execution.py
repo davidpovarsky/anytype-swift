@@ -15,7 +15,7 @@ import uuid
 SCHEMA = 'otzaria.original-editor.local-execution/1'
 REPOSITORY = 'davidpovarsky/anytype-swift'
 LOCAL_BRANCH = 'codex/otzaria-annotation-sdk-requalification-20261125'
-LOCAL_BRANCHES = ('otz/original-editor-application50b-82e3b3e5',)
+LOCAL_BRANCHES = ('otz/original-editor-app-successor-475cf768',)
 
 
 def require(value, message):

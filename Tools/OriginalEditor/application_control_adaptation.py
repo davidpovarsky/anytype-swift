@@ -3,7 +3,7 @@ from __future__ import annotations
 import hashlib,json,subprocess
 from pathlib import Path
 BASE="be91054a401c4d70d1d31a81730c8dfbd281ab0d"
-BRANCH="otz/original-editor-application50b-82e3b3e5"
+BRANCH="otz/original-editor-app-successor-475cf768"
 MANIFEST="Tools/OriginalEditor/ApplicationSDK50b/CONTROL_ADAPTATION.json"
 def require(ok,message):
     if not ok: raise ValueError(message)
