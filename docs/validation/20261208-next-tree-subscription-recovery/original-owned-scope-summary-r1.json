@@ -1,0 +1,104 @@
+{
+  "Native": 0,
+  "actor": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "allObservedGroupsAndThreeTransportGroupsClosed": true,
+  "allUnknownsHeld": true,
+  "atUTC": "2026-12-08T19:05:35.138986+00:00",
+  "commandGroups": 2611,
+  "evidenceBoundary": "Only exact observed paths; incomplete discovery/missing/bare/broken registrations remain protected and cannot release original owners.",
+  "exactDirtyRows": 0,
+  "fullPrivateOriginal": {
+    "bytes": 1928398,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/complete-original-tree-ownership-r1.private.json",
+    "sha256": "501002e1802a243982d17570f203dd009109fb5d13adc06b3adbe99482d5a289"
+  },
+  "hosts": [
+    {
+      "commandGroups": 604,
+      "discovery": {
+        "depthLimit": 5,
+        "directoryLimit": 20000,
+        "errors": [],
+        "truncated": true,
+        "visitedDirectories": 20001
+      },
+      "freshPIDAndGroupAbsent": true,
+      "host": "gcp",
+      "pgid": 3129414,
+      "physicalRows": 6,
+      "pid": 3129414,
+      "registrations": 362,
+      "rows": 362,
+      "unknownRows": 161
+    },
+    {
+      "commandGroups": 1034,
+      "discovery": {
+        "depthLimit": 5,
+        "directoryLimit": 20000,
+        "errors": [],
+        "truncated": true,
+        "visitedDirectories": 20001
+      },
+      "freshPIDAndGroupAbsent": true,
+      "host": "mac1",
+      "pgid": 3131488,
+      "physicalRows": 5,
+      "pid": 3131488,
+      "registrations": 427,
+      "rows": 427,
+      "unknownRows": 110
+    },
+    {
+      "commandGroups": 973,
+      "discovery": {
+        "depthLimit": 5,
+        "directoryLimit": 20000,
+        "errors": [],
+        "truncated": true,
+        "visitedDirectories": 20001
+      },
+      "freshPIDAndGroupAbsent": true,
+      "host": "mac2",
+      "pgid": 3132097,
+      "physicalRows": 7,
+      "pid": 3132097,
+      "registrations": 361,
+      "rows": 361,
+      "unknownRows": 138
+    }
+  ],
+  "materializedUnknownRows": 4,
+  "originalRaw": [
+    {
+      "bytes": 263477,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/ownership-gcp-r1.stdout",
+      "sha256": "034fe00ebee34c26a87ff8ff5050730bf6f2d40a5e2ce32df7b1ca0b10974bc6"
+    },
+    {
+      "bytes": 482777,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/ownership-mac1-r1.stdout",
+      "sha256": "c6aabf4beb90b090c4d2a2633cdf24c8a63cdba33f2275d9568d43106f207e34"
+    },
+    {
+      "bytes": 409745,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/ownership-mac2-r1.stdout",
+      "sha256": "dca778a735324769cd801925a66c2f842abfea14a107b6e9aa114388e77d9274"
+    }
+  ],
+  "physicalExactOriginalFiles": 18,
+  "productClaim": "NOT_YET_CLAIMED",
+  "registrationAbsenceNotRelease": true,
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha-original-tree-exact-ownership-summary/1",
+  "scope": [
+    "Anytype/Sources/ServiceLayer/Subscriptions/Tree/TreeSubscriptionManager.swift",
+    "AnytypeTests/Services/TreeSubscriptionManagerRecoveryTests.swift"
+  ],
+  "sourceBudgetMiB": [
+    64,
+    256
+  ],
+  "unexpectedPhysicalRows": 0,
+  "unknownRows": 409
+}

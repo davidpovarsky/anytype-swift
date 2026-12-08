@@ -1,0 +1,78 @@
+{
+  "schema": "original-tree-recovery-whole-source-inverse-v1",
+  "original": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/source-r1/original/Anytype/Sources/ServiceLayer/Subscriptions/Tree/TreeSubscriptionManager.swift",
+    "bytes": 2377,
+    "sha256": "119d34cb1816509b547b39957805e152e238d337d3c38332dedbfde86e0b85d5",
+    "gitBlobSHA": "46d65ed388b78d53c066139388af9faa1abd3ba1"
+  },
+  "baseline": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/Subscriptions/Tree/TreeSubscriptionManager.swift",
+    "bytes": 2939,
+    "sha256": "91fb80dade07092dd5de9d56afe149e515488e810998eeee6bb1851202db3139",
+    "gitBlobSHA": "d17fcc25b3e8edc017b97ee6da5616b2514c9753"
+  },
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/Subscriptions/Tree/TreeSubscriptionManager.swift",
+    "bytes": 4171,
+    "sha256": "010066f8f8a9eceb48fc0d8e5f81aeaa2f48ccefad1394085ab5ec1aebf43dad",
+    "gitBlobSHA": "d5e7fdf0cb3b70110c92d92033ff8f0976814124"
+  },
+  "baselineFixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/source-r1/baseline/AnytypeTests/Services/TreeSubscriptionManagerRecoveryTests.swift",
+    "bytes": 19456,
+    "sha256": "ee956cb6bde995350c73f75cd175e06b9957ff562ab25e4c1d8cfc8c04911de6",
+    "gitBlobSHA": "680712b7f5bb2507ad67d1943ad55b01af644618"
+  },
+  "candidateFixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-tree-subscription-recovery-preclaim-r1/source-r1/candidate/AnytypeTests/Services/TreeSubscriptionManagerRecoveryTests.swift",
+    "bytes": 19456,
+    "sha256": "ee956cb6bde995350c73f75cd175e06b9957ff562ab25e4c1d8cfc8c04911de6",
+    "gitBlobSHA": "680712b7f5bb2507ad67d1943ad55b01af644618"
+  },
+  "chains": [
+    {
+      "parent": "original",
+      "child": "baseline",
+      "operations": [
+        {
+          "name": "default-original-DI-seam-1",
+          "before": "    private let subscriptionDataBuilder: any TreeSubscriptionDataBuilderProtocol = Container.shared.treeSubscriptionDataBuilder()\n    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol = Container.shared.subscriptionStorageProvider()\n    private let subscriptionStorage: any SubscriptionStorageProtocol",
+          "after": "    private let subscriptionDataBuilder: any TreeSubscriptionDataBuilderProtocol\n    private let subscriptionStorageProvider: (any SubscriptionStorageProviderProtocol)?\n    private let subscriptionStorage: any SubscriptionStorageProtocol"
+        },
+        {
+          "name": "default-original-DI-seam-2",
+          "before": "    init() {\n        subscriptionStorage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionDataBuilder.subscriptionId)",
+          "after": "    init() {\n        let builder = Container.shared.treeSubscriptionDataBuilder()\n        let provider = Container.shared.subscriptionStorageProvider()\n        let storage = provider.createSubscriptionStorage(subId: builder.subscriptionId)\n        self.init(subscriptionDataBuilder: builder, subscriptionStorage: storage, subscriptionStorageProvider: provider)\n    }\n    \n    init(\n        subscriptionDataBuilder: any TreeSubscriptionDataBuilderProtocol,\n        subscriptionStorage: any SubscriptionStorageProtocol,\n        subscriptionStorageProvider: (any SubscriptionStorageProviderProtocol)? = nil\n    ) {\n        self.subscriptionDataBuilder = subscriptionDataBuilder\n        self.subscriptionStorageProvider = subscriptionStorageProvider\n        self.subscriptionStorage = subscriptionStorage"
+        }
+      ],
+      "forwardWholeEqual": true,
+      "reverseWholeEqual": true
+    },
+    {
+      "parent": "baseline",
+      "child": "candidate",
+      "operations": [
+        {
+          "name": "actor-local-serialized-mutation-state",
+          "before": "    private let detailsSubject = PassthroughSubject<[ObjectDetails], Never>()",
+          "after": "    private let detailsSubject = PassthroughSubject<[ObjectDetails], Never>()\n    private var mutationInProgress = false\n    private var mutationWaiters: [CheckedContinuation<Void, Never>] = []"
+        },
+        {
+          "name": "acknowledge-only-successful-original-request",
+          "before": "    func startOrUpdateSubscription(spaceId: String, objectIds newObjectIds: [String]) async -> Bool {\n        let newObjectIdsSet = Set(newObjectIds)\n        let objectIdsSet = Set(objectIds)\n        guard objectIdsSet != newObjectIdsSet || !subscriptionStarted else { return false }\n        \n        objectIds = newObjectIds\n        subscriptionStarted = true\n        \n        if newObjectIds.isEmpty {\n            try? await subscriptionStorage.stopSubscription()\n            detailsSubject.send([])\n            return true\n        }\n        \n        let subscriptionData = subscriptionDataBuilder.build(spaceId: spaceId, objectIds: objectIds)\n        try? await subscriptionStorage.startOrUpdateSubscription(data: subscriptionData)\n        return true\n    }\n    \n",
+          "after": "    func startOrUpdateSubscription(spaceId: String, objectIds newObjectIds: [String]) async -> Bool {\n        guard !Task.isCancelled else { return false }\n        await beginMutation()\n        defer { endMutation() }\n        guard !Task.isCancelled else { return false }\n        \n        let newObjectIdsSet = Set(newObjectIds)\n        let objectIdsSet = Set(objectIds)\n        guard objectIdsSet != newObjectIdsSet || !subscriptionStarted else { return false }\n        \n        do {\n            if newObjectIds.isEmpty {\n                try await subscriptionStorage.stopSubscription()\n            } else {\n                let subscriptionData = subscriptionDataBuilder.build(spaceId: spaceId, objectIds: newObjectIds)\n                try await subscriptionStorage.startOrUpdateSubscription(data: subscriptionData)\n            }\n        } catch {\n            // The original storage retains the prior subscription on RPC failure.\n            // Keep its acknowledged request so this request can be retried.\n            return false\n        }\n        \n        objectIds = newObjectIds\n        subscriptionStarted = true\n        if newObjectIds.isEmpty {\n            detailsSubject.send([])\n        }\n        return true\n    }\n    \n"
+        },
+        {
+          "name": "serialize-original-stop-with-start-and-update",
+          "before": "    func stopAllSubscriptions() async {\n        try? await subscriptionStorage.stopSubscription()\n        objectIds.removeAll()\n        subscriptionStarted = false\n    }\n",
+          "after": "    func stopAllSubscriptions() async {\n        await beginMutation()\n        defer { endMutation() }\n        \n        try? await subscriptionStorage.stopSubscription()\n        objectIds.removeAll()\n        subscriptionStarted = false\n    }\n    \n    // Keep mutation order across the original storage's suspension points.\n    // Actor isolation alone permits a later stop/update to overtake an RPC.\n    private func beginMutation() async {\n        guard mutationInProgress else {\n            mutationInProgress = true\n            return\n        }\n        await withCheckedContinuation { mutationWaiters.append($0) }\n    }\n    \n    private func endMutation() {\n        if mutationWaiters.isEmpty {\n            mutationInProgress = false\n        } else {\n            mutationWaiters.removeFirst().resume()\n        }\n    }\n"
+        }
+      ],
+      "forwardWholeEqual": true,
+      "reverseWholeEqual": true
+    }
+  ],
+  "sameFifteenFixtureBytes": true,
+  "SwiftExecuted": false
+}
