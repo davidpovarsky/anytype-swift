@@ -1,0 +1,209 @@
+{
+  "schema": "pinkha-heading-original-controller6843-whole-source-inverse/1",
+  "readerParent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1/read-heading-metadata-reader261-closure-r1.py",
+    "bytes": 4097,
+    "sha256": "f05064e276023016dcb0332118f4bfc7e7831d1db9260101289d89948bc015d6",
+    "gitBlob": "abad467b1efb7ecbd7425413252772e0fca83595"
+  },
+  "readerChild": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/read-heading-r3-controller6843-closure-r1.py",
+    "bytes": 7033,
+    "sha256": "444604d565b126d59cf0510d07ce03c1ac5b5a8df04bd1740a5e70792fdf81d3",
+    "gitBlob": "f88d631124048623ae7d79b11d2896b4616e1ff4"
+  },
+  "readerOperations": [
+    {
+      "before": "N=ROOT/\"heading-destination-native\";P=N/\"mac1-heading-destination-cold-r2\"",
+      "after": "N=ROOT/\"heading-destination-native\";P=N/\"mac1-heading-destination-cold-r3-native-backend\"",
+      "count": 1,
+      "parentSHA256": "f05064e276023016dcb0332118f4bfc7e7831d1db9260101289d89948bc015d6",
+      "childSHA256": "e169f1ed64bbafca75573307ff6b69a96ab54f5199cbdfdd7b5be055d7d90edf"
+    },
+    {
+      "before": "# Exact previously emitted reader identity only; no signal authority and no inference about the unknown old sealer.\n",
+      "after": "# Bind only the actual failed R3 dispatch, its pre-lease error and the exact retained old lease identity.\ndispatchRaw,dispatchStat=regular(N/\"controller-cold-r3-native-backend-dispatch.json\",65536)\nassert len(dispatchRaw)==582 and hashlib.sha256(dispatchRaw).hexdigest()==\"f6dc9e164b85557fadd9284b94ba4953c91011b52bba0d48c77206a678645149\"\ndispatchValue=json.loads(dispatchRaw)\nassert dispatchValue[\"pid\"]==dispatchValue[\"pgid\"]==6843\nassert dispatchValue[\"runnerSHA256\"]==\"2ddd3d11742ff65acfc7746e40bc898cea0d406fc01dc5426bef79925574ce0f\"\nassert dispatchValue[\"specSHA256\"]==\"f860620d0eefd99d30d4ac5a8dbc74d0f198ec3dd490e6293bdbacef701261f0\"\nphaseStat=P.lstat();assert stat.S_ISDIR(phaseStat.st_mode) and not P.is_symlink() and phaseStat.st_uid==501\nerrorRaw,errorStat=regular(P/\"controller-error.json\")\nerrorValue=json.loads(errorRaw)\nassert errorValue[\"source\"]==\"d4712b7042d0928f902e1b06a5cf114c685291bd\"\nassert errorValue[\"attempt\"]==\"mac1-heading-destination-cold-r3-native-backend\"\nassert errorValue[\"nativeDispatched\"] is False and errorValue[\"sourceCount\"]==301 and errorValue[\"dependencyCount\"]==0\nassert errorValue[\"controllerError\"][\"type\"]==\"AssertionError\"\nassert \"line 734\" in errorValue[\"controllerError\"][\"traceback\"] and \"assert not storageLeasePath.exists()\" in errorValue[\"controllerError\"][\"traceback\"]\nassert len(errorValue[\"controllerError\"][\"traceback\"].encode())<=8192\nassert errorValue[\"storagePlan\"][\"profile\"]==\"PinkhaKit-macOS27.0-heading-destination10-cold-Mac1-R1\"\nassert errorValue[\"storagePlan\"][\"job_key\"]==\"f69cf7336cbd8537f0da6502\"\nassert not errorValue.get(\"ownedLaunches\") and not errorValue.get(\"managedLeaseClosure\")\nretainedLeasePath=pathlib.Path(\"/Users/m1/.local/state/mac-storage/leases/f69cf7336cbd8537f0da6502.direct-swiftpm.json\")\nretainedLease=bind(retainedLeasePath)\nassert retainedLease[\"uid\"]==501\nuncreated=[]\nfor name in [\"private-cache\",\"original-package\",\"swift-test.log\",\"app-grammar.json\",\"managed-lease-closure.json\",\"receipt.json\"]:\n p=P/name;assert not os.path.lexists(p),str(p);uncreated.append(str(p))\nactualFailure={\"dispatch\":bind(N/\"controller-cold-r3-native-backend-dispatch.json\"),\n \"controllerError\":bind(P/\"controller-error.json\"),\"error\":errorValue[\"controllerError\"],\n \"source\":errorValue[\"source\"],\"attempt\":errorValue[\"attempt\"],\"sourceCount\":errorValue[\"sourceCount\"],\n \"dependencyCount\":errorValue[\"dependencyCount\"],\"nativeDispatched\":errorValue[\"nativeDispatched\"],\n \"actualStoragePlan\":errorValue[\"storagePlan\"],\"retainedOldLeaseCurrentIdentity\":retainedLease,\n \"phase\":{\"path\":str(P),\"device\":phaseStat.st_dev,\"inode\":phaseStat.st_ino,\"mode\":stat.S_IMODE(phaseStat.st_mode),\"uid\":phaseStat.st_uid,\"gid\":phaseStat.st_gid,\"mtimeNs\":phaseStat.st_mtime_ns},\n \"uncreatedOwnedPaths\":uncreated,\"fullPhaseArchiveAcceptance\":False,\"testMethodCounts\":None}\n# Exact previously emitted controller identity only; no signal authority and no inference about the unknown old sealer.\n",
+      "count": 1,
+      "parentSHA256": "e169f1ed64bbafca75573307ff6b69a96ab54f5199cbdfdd7b5be055d7d90edf",
+      "childSHA256": "ea54390ac6f1d08653a4c4978831cb28db2e22962de586935b177600bfb96097"
+    },
+    {
+      "before": "for pid in [261]:",
+      "after": "for pid in [6843]:",
+      "count": 1,
+      "parentSHA256": "ea54390ac6f1d08653a4c4978831cb28db2e22962de586935b177600bfb96097",
+      "childSHA256": "d2be2186d1ba812caae4ebe062edef080dccea1cef21e1184eb7191617c6387e"
+    },
+    {
+      "before": "assert len(observations)==1 and observations[0][\"pid\"]==observations[0][\"pgid\"]==261",
+      "after": "assert len(observations)==1 and observations[0][\"pid\"]==observations[0][\"pgid\"]==6843",
+      "count": 1,
+      "parentSHA256": "d2be2186d1ba812caae4ebe062edef080dccea1cef21e1184eb7191617c6387e",
+      "childSHA256": "353dd7b0ac0af88b14e4f17300cc1b71de3bf38ad33e99df5662b12616bff315"
+    },
+    {
+      "before": "document={\"schema\":\"pinkha-heading-metadata-reader261-current-closure/1\",\n \"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\n \"boundPriorMetadataProof\":{\"bytes\":439025,\"sha256\":\"e2534f2ebbf703ac20148c5c912cea74d0906636c4fb9abac583061b33ab9e4c\"},\n \"boundPriorMetadataTransportSHA256\":\"c43d2e876db59f266b3ca00e49d7c6d6296a5eb8314652251ab3472d30481392\",\n \"priorReaderPID\":261,\"priorReaderPGID\":261,\"currentNumericObservations\":observations,\n \"allCurrentNumericObservationsAbsent\":True,\"allThreeLocksFree\":True,\"locks\":locks,\n \"thisReaderPID\":os.getpid(),\"thisReaderPGID\":os.getpgrp(),\"thisReaderFreshAbsenceClaimed\":False,\n \"originalCustodyPID\":None,\"originalCustodyPIDReason\":\"Not emitted before the original prewrite assertion\",\n \"originalCustodyCurrentNumericClosureClaimed\":False,\n \"historicalPhysicalIdentityContinuity\":\"FAILED\",\"metadataChangeCause\":\"UNATTRIBUTED\",\n \"nativeInvocations\":0,\"MacSourceOrMetadataWrites\":False,\"nonzeroSignalsSent\":False,\n \"fullPrivateCacheCustodyComplete\":False,\"resourceRelease\":False,\n \"qualificationBoundary\":\"Only current absence of exact metadata reader261 PID/PGID/libproc group and three recorded free locks; no payload, archive, sparse restore, unknown sealer or current observer numeric-closure acceptance.\"}\n",
+      "after": "document={\"schema\":\"pinkha-heading-r3-controller6843-current-closure/1\",\n \"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\n \"boundPriorMetadataProof\":{\"bytes\":563,\"sha256\":\"66fb878969a205dfa6421873ccf07ae28d1c6bde5c219f74cc22a06d74007a79\"},\n \"boundPriorMetadataTransportSHA256\":\"70ca08a18b2e8f86a7976dd1f19c39d965ffe3e4588363ae82e6357f3d836bed\",\n \"priorControllerPID\":6843,\"priorControllerPGID\":6843,\"currentNumericObservations\":observations,\n \"actualFailedR3\":actualFailure,\n \"allCurrentNumericObservationsAbsent\":True,\"allThreeLocksFree\":True,\"locks\":locks,\n \"thisReaderPID\":os.getpid(),\"thisReaderPGID\":os.getpgrp(),\"thisReaderFreshAbsenceClaimed\":False,\n \"originalCustodyPID\":None,\"originalCustodyPIDReason\":\"Not emitted before the original prewrite assertion\",\n \"originalCustodyCurrentNumericClosureClaimed\":False,\n \"historicalPhysicalIdentityContinuity\":\"FAILED\",\"metadataChangeCause\":\"UNATTRIBUTED\",\n \"nativeInvocations\":0,\"MacSourceOrMetadataWrites\":False,\"nonzeroSignalsSent\":False,\n \"fullPrivateCacheCustodyComplete\":False,\"resourceRelease\":False,\n \"qualificationBoundary\":\"Exact actual R3 controller6843 absence and three original locks plus bounded immutable dispatch/error/old-lease identity. No archive, sparse restore, unknown historical sealer or observer-self closure qualification; original historical failure retained.\"}\n",
+      "count": 1,
+      "parentSHA256": "353dd7b0ac0af88b14e4f17300cc1b71de3bf38ad33e99df5662b12616bff315",
+      "childSHA256": "444604d565b126d59cf0510d07ce03c1ac5b5a8df04bd1740a5e70792fdf81d3"
+    }
+  ],
+  "launcherParent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1/launch-heading-metadata-reader261-closure-r1.template.py",
+    "bytes": 17953,
+    "sha256": "de6af89a50124973c8fc0fc01aaf30686664f7b4423dde48a46f592cc3f7f3cb",
+    "gitBlob": "0dcdfe9861b2beb52c8dfd63f491ca9196988d34"
+  },
+  "launcherChild": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/launch-heading-r3-controller6843-closure-r1.template.py",
+    "bytes": 20531,
+    "sha256": "b8c205bf04f20e77637ab98957b991036f63ad30c19cd3c9b093c11bb8537454",
+    "gitBlob": "bd90728dcaa6af56299a7e7f00bd49259390235e"
+  },
+  "launcherOperations": [
+    {
+      "before": "ROOT_READ_GRANT_SHA256=\"UNBOUND_ROOT_HEADING_METADATA_READER261_CLOSURE\"",
+      "after": "ROOT_READ_GRANT_SHA256=\"UNBOUND_ROOT_HEADING_R3_CONTROLLER6843_CLOSURE\"",
+      "count": 1,
+      "parentSHA256": "de6af89a50124973c8fc0fc01aaf30686664f7b4423dde48a46f592cc3f7f3cb",
+      "childSHA256": "b4bd4ce09f243e57b57e2106ddd0e0b2e6091db552e501c7cb428c3ffb39c648"
+    },
+    {
+      "before": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1\")",
+      "after": "BASE=pathlib.Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1\")",
+      "count": 1,
+      "parentSHA256": "b4bd4ce09f243e57b57e2106ddd0e0b2e6091db552e501c7cb428c3ffb39c648",
+      "childSHA256": "677217f025ccde74354dc0821e6240bb098b0f112ee2ede73ac1208a5add5c8e"
+    },
+    {
+      "before": "SCRIPT=BASE/\"read-heading-metadata-reader261-closure-r1.py\"",
+      "after": "SCRIPT=BASE/\"read-heading-r3-controller6843-closure-r1.py\"",
+      "count": 1,
+      "parentSHA256": "677217f025ccde74354dc0821e6240bb098b0f112ee2ede73ac1208a5add5c8e",
+      "childSHA256": "43023f96868dd79df4485bd90c71431853f6b3e9bc44e35b1c66795140a797b2"
+    },
+    {
+      "before": "assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='f05064e276023016dcb0332118f4bfc7e7831d1db9260101289d89948bc015d6'",
+      "after": "assert hashlib.sha256(SCRIPT.read_bytes()).hexdigest()=='444604d565b126d59cf0510d07ce03c1ac5b5a8df04bd1740a5e70792fdf81d3'",
+      "count": 1,
+      "parentSHA256": "43023f96868dd79df4485bd90c71431853f6b3e9bc44e35b1c66795140a797b2",
+      "childSHA256": "dc412ac65f84eb1a4e5ca18653c47605c4ead2b5c938d2e769493c6417e5902e"
+    },
+    {
+      "before": "RECEIPT=BASE/\"reader261-closure-transport-r1.json\"",
+      "after": "RECEIPT=BASE/\"controller6843-closure-transport-r1.json\"",
+      "count": 1,
+      "parentSHA256": "dc412ac65f84eb1a4e5ca18653c47605c4ead2b5c938d2e769493c6417e5902e",
+      "childSHA256": "40c00444b4d6db4a2a86dfbdcf18fdcd6af4ac5597cc0ba79a523acc998dbfa7"
+    },
+    {
+      "before": "OUT=BASE/\"reader261-closure-stdout-r1.bin\"",
+      "after": "OUT=BASE/\"controller6843-closure-stdout-r1.bin\"",
+      "count": 1,
+      "parentSHA256": "40c00444b4d6db4a2a86dfbdcf18fdcd6af4ac5597cc0ba79a523acc998dbfa7",
+      "childSHA256": "b13892f6cb1e3123ceafdb045b5af771b142b1c25359f0f96a7e0ae24266b82e"
+    },
+    {
+      "before": "ERR=BASE/\"reader261-closure-stderr-r1.bin\"",
+      "after": "ERR=BASE/\"controller6843-closure-stderr-r1.bin\"",
+      "count": 1,
+      "parentSHA256": "b13892f6cb1e3123ceafdb045b5af771b142b1c25359f0f96a7e0ae24266b82e",
+      "childSHA256": "341de7b2bd0dce220be4eb7d72ca9ee4688d95387dd742de2f36b321722c10c5"
+    },
+    {
+      "before": "for metadataItem in METADATA_READER_BINDINGS:\n",
+      "after": "METADATA_READER_BINDINGS += json.loads('[{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-transport-final/native-cold-r3-native-backend-transport.json\",\"bytes\":2296,\"sha256\":\"70ca08a18b2e8f86a7976dd1f19c39d965ffe3e4588363ae82e6357f3d836bed\",\"gitBlob\":\"d6be60ebcef442c6bd9c05d9df22a62f3a7d970e\"},{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-transport-final/native-cold-r3-native-backend-stdout.bin\",\"bytes\":563,\"sha256\":\"66fb878969a205dfa6421873ccf07ae28d1c6bde5c219f74cc22a06d74007a79\",\"gitBlob\":\"caaaefa8bac3764552466c8e9d9d72c26a059133\"},{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-transport-final/native-cold-r3-native-backend-stderr.bin\",\"bytes\":245,\"sha256\":\"67f8d4db4ee822cb9951dda176d396f794baeb191859cce639def83c1dc6ae26\",\"gitBlob\":\"a14e82c887f0e1435d802b1232c58df8f004be27\"},{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-transport-final/native-invocation-started-r3-native-backend.json\",\"bytes\":519,\"sha256\":\"e07af1f90dd832e49184a95782ad16bdec75bea422f578bd2c1e8a50d73a4aee\",\"gitBlob\":\"16e3d0ea64110aed3c3dc25fef2e03afb1b620e4\"},{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/complete-original-gcp-refusal-intake-r1.json\",\"bytes\":14060,\"sha256\":\"d5b2cd1b835bbabce1818ae85036eb84e962835169b25ea4603799d1f7392aac\",\"gitBlob\":\"f631184c6587f7207a1085c3a91c3f47bc716469\"},{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-bound-r1/run-heading-destination10-mac1-cold-r3-native-backend.py\",\"bytes\":131017,\"sha256\":\"2ddd3d11742ff65acfc7746e40bc898cea0d406fc01dc5426bef79925574ce0f\",\"gitBlob\":\"10d256128753d1090d728f5087168e170276a198\"},{\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-bound-r1/native-spec-cold-r3-native-backend.json\",\"bytes\":87952,\"sha256\":\"f860620d0eefd99d30d4ac5a8dbc74d0f198ec3dd490e6293bdbacef701261f0\",\"gitBlob\":\"a8da3a23564fc2a03c27705bc1cd166497ca4dca\"}]')\nfor metadataItem in METADATA_READER_BINDINGS:\n",
+      "count": 1,
+      "parentSHA256": "341de7b2bd0dce220be4eb7d72ca9ee4688d95387dd742de2f36b321722c10c5",
+      "childSHA256": "968d6a70016b1650532c341b709ef05e67d357fa54b73289f2601a801f38c505"
+    },
+    {
+      "before": "for priorIdentity in [2343113,2343106,2343114,2392331,2392324,2392334,2403966,2403959,2403967,2484957,2484956,2484964]:",
+      "after": "for priorIdentity in [2343113,2343106,2343114,2392331,2392324,2392334,2403966,2403959,2403967,2484957,2484956,2484964,2558042,2558035,2558043]:",
+      "count": 1,
+      "parentSHA256": "968d6a70016b1650532c341b709ef05e67d357fa54b73289f2601a801f38c505",
+      "childSHA256": "f23d4b456715095243ac8c56f01bb840df62f55a96194486340cf05220d04d8c"
+    },
+    {
+      "before": "\"schema\":\"pinkha-heading-metadata-reader261-closure-ssh/1\"",
+      "after": "\"schema\":\"pinkha-heading-r3-controller6843-closure-ssh/1\"",
+      "count": 1,
+      "parentSHA256": "f23d4b456715095243ac8c56f01bb840df62f55a96194486340cf05220d04d8c",
+      "childSHA256": "a3800345050484809a421100a5ae18fa6e2952d9561f74dc5e6f66787ab1368c"
+    },
+    {
+      "before": "\"readScope\":\"Only exact emitted metadata reader261 current numeric absence and three recorded locks; no payload/archive read\"",
+      "after": "\"readScope\":\"Exact failed R3 controller6843 absence, three original locks and bounded dispatch/error/old-lease current identity; no archive walk or Native\"",
+      "count": 1,
+      "parentSHA256": "a3800345050484809a421100a5ae18fa6e2952d9561f74dc5e6f66787ab1368c",
+      "childSHA256": "e317564c0b4d827fd8f6050ab4d4e57f200ccb9345f9521384a5b28693eaaa04"
+    },
+    {
+      "before": "r[\"priorNativeFailure\"]={\"job\":\"job_3d05db7758c2\",\"proofSHA256\":\"e0d83661a4c26c7c67e993e5a642c9a952a84655b8b1d4e15f237f30796c7ef8\",\"freshGCPNumericObservations\":priorReadClosureObservations,\"actualRemoteControllerPID\":60101,\"noNativeReplay\":True}",
+      "after": "r[\"priorNativeFailure\"]={\"job\":\"job_3077c4dbc43d\",\"proofSHA256\":\"d5b2cd1b835bbabce1818ae85036eb84e962835169b25ea4603799d1f7392aac\",\"freshGCPNumericObservations\":priorReadClosureObservations,\"actualRemoteControllerPID\":6843,\"noNativeReplay\":True}",
+      "count": 1,
+      "parentSHA256": "e317564c0b4d827fd8f6050ab4d4e57f200ccb9345f9521384a5b28693eaaa04",
+      "childSHA256": "8599f195a5f0a34a8ce61b29c2fbcc88c3571cb48c03d7fe48e157996aba110b"
+    },
+    {
+      "before": "assert value[\"schema\"]==\"pinkha-heading-metadata-reader261-current-closure/1\"",
+      "after": "assert value[\"schema\"]==\"pinkha-heading-r3-controller6843-current-closure/1\"",
+      "count": 1,
+      "parentSHA256": "8599f195a5f0a34a8ce61b29c2fbcc88c3571cb48c03d7fe48e157996aba110b",
+      "childSHA256": "9fb1066f6bb7bf7a466db1119ee75704ccbf7049994563efa900c77e7ec071b5"
+    },
+    {
+      "before": "assert value[\"boundPriorMetadataProof\"]=={\"bytes\":439025,\"sha256\":\"e2534f2ebbf703ac20148c5c912cea74d0906636c4fb9abac583061b33ab9e4c\"}",
+      "after": "assert value[\"boundPriorMetadataProof\"]=={\"bytes\":563,\"sha256\":\"66fb878969a205dfa6421873ccf07ae28d1c6bde5c219f74cc22a06d74007a79\"}",
+      "count": 1,
+      "parentSHA256": "9fb1066f6bb7bf7a466db1119ee75704ccbf7049994563efa900c77e7ec071b5",
+      "childSHA256": "d21c52710c5e136b983649f85a681c2de3a0a78ccb58325f8d0b529379165a96"
+    },
+    {
+      "before": "assert value[\"boundPriorMetadataTransportSHA256\"]==\"c43d2e876db59f266b3ca00e49d7c6d6296a5eb8314652251ab3472d30481392\"",
+      "after": "assert value[\"boundPriorMetadataTransportSHA256\"]==\"70ca08a18b2e8f86a7976dd1f19c39d965ffe3e4588363ae82e6357f3d836bed\"",
+      "count": 1,
+      "parentSHA256": "d21c52710c5e136b983649f85a681c2de3a0a78ccb58325f8d0b529379165a96",
+      "childSHA256": "4c8585019e465cac1496fbabbc5a639d174b04b69a783d4424410d22e5b0d7c4"
+    },
+    {
+      "before": "assert value[\"priorReaderPID\"]==value[\"priorReaderPGID\"]==261",
+      "after": "assert value[\"priorControllerPID\"]==value[\"priorControllerPGID\"]==6843\n assert value[\"actualFailedR3\"][\"nativeDispatched\"] is False and value[\"actualFailedR3\"][\"testMethodCounts\"] is None\n assert value[\"actualFailedR3\"][\"actualStoragePlan\"][\"job_key\"]==\"f69cf7336cbd8537f0da6502\"",
+      "count": 1,
+      "parentSHA256": "4c8585019e465cac1496fbabbc5a639d174b04b69a783d4424410d22e5b0d7c4",
+      "childSHA256": "e4ef9fed64310e119ebd94f69efa7206ede4a5578be4219ba398312244bc4a22"
+    },
+    {
+      "before": "assert row[\"pid\"]==row[\"pgid\"]==261",
+      "after": "assert row[\"pid\"]==row[\"pgid\"]==6843",
+      "count": 1,
+      "parentSHA256": "e4ef9fed64310e119ebd94f69efa7206ede4a5578be4219ba398312244bc4a22",
+      "childSHA256": "252feb19c70cd9c13785a0a7c3e9b6de5c9212a2549e0cfa19dd7bfad41332bf"
+    },
+    {
+      "before": "proof=BASE/\"actual-reader261-closure-r1.json\"",
+      "after": "proof=BASE/\"actual-controller6843-closure-r1.json\"",
+      "count": 1,
+      "parentSHA256": "252feb19c70cd9c13785a0a7c3e9b6de5c9212a2549e0cfa19dd7bfad41332bf",
+      "childSHA256": "0ccd0c22657497a9d3c2242f60c5015b03031286da587a76d895c277cd28e312"
+    },
+    {
+      "before": "\"priorReaderPID\":261,\"priorReaderPGID\":261",
+      "after": "\"priorControllerPID\":6843,\"priorControllerPGID\":6843",
+      "count": 1,
+      "parentSHA256": "0ccd0c22657497a9d3c2242f60c5015b03031286da587a76d895c277cd28e312",
+      "childSHA256": "43644275cfcdae2a633946a45efc8cb33f9c12d1aae1b0a42cd9244f42bf4d4b"
+    },
+    {
+      "before": "r[\"remotePhaseClosure\"]=\"EXACT_METADATA_READER261_ABSENT_AND_THREE_RECORDED_LOCKS_FREE\"",
+      "after": "r[\"remotePhaseClosure\"]=\"EXACT_R3_CONTROLLER6843_ABSENT_AND_THREE_RECORDED_LOCKS_FREE\"",
+      "count": 1,
+      "parentSHA256": "43644275cfcdae2a633946a45efc8cb33f9c12d1aae1b0a42cd9244f42bf4d4b",
+      "childSHA256": "b8c205bf04f20e77637ab98957b991036f63ad30c19cd3c9b093c11bb8537454"
+    }
+  ],
+  "wholeForwardAndReverseExact": true,
+  "readerHelpersExact": 3,
+  "launcherHelpersExact": 4
+}
