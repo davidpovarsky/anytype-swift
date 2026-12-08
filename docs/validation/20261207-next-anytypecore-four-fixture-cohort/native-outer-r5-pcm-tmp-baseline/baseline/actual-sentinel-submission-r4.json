@@ -1,0 +1,23 @@
+{
+  "actualSubmission": {
+    "host": "host_d9371d7904a92eba",
+    "job_id": "job_8d12acd3e1c8",
+    "message": "Task started in background as job_8d12acd3e1c8. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\"job_8d12acd3e1c8\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "ok": true,
+    "poll_hint": "notifications_check",
+    "status": "running",
+    "tool": "script_run"
+  },
+  "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "atUTC": "2026-12-08T04:07:04.390169+00:00",
+  "automaticRetry": false,
+  "candidateAuthorized": false,
+  "grantSHA256": "1cf2e600cd3dcb43c0ce0558b1c56c242c9133a4db530fbcb6015458e66f4918",
+  "invokerSHA256": "46c6e3ec247b1ba43f6ac50b8f52cccacb4f6b6023f4b38a972f0249c3833323",
+  "maximumSubmissions": 1,
+  "nativeStartedObserved": false,
+  "publicCommit": "dad84ada00ec0bf87287d86464f1223f7569f27e",
+  "resourceRelease": false,
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.core40-r4-actual-sentinel-submission/1"
+}

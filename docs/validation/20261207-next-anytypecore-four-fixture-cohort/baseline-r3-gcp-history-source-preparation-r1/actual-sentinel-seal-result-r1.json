@@ -1,0 +1,27 @@
+{
+  "job": {
+    "created_at": 1796702905.481088,
+    "duration_s": 1.21,
+    "error": null,
+    "exit_code": 1,
+    "finished_at": "2026-12-08T04:08:26.719758+00:00",
+    "host": "host_d9371d7904a92eba",
+    "id": "job_343f52a08819",
+    "notified": {
+      "resend": null,
+      "telegram": null
+    },
+    "notify_spec": {},
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_34d345eb305e490abafa5e1283f73180/script.py\", line 47, in <module>\n    assert archive.stat().st_size<=8*1024**2\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "output_truncated": false,
+    "read": true,
+    "severity": "warning",
+    "source": "script_run@host_d9371d7904a92eba",
+    "started_at": "2026-12-08T04:08:25.505580+00:00",
+    "status": "failed",
+    "timeout_s": 90,
+    "tool": "script_run",
+    "type": "job_result"
+  },
+  "ok": true
+}
