@@ -1,0 +1,93 @@
+{
+  "schema": "root-independent-original-profile-storage-source-review/1",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "run": "chat-244d5457ef784b1384cfaa7e4fc4d880",
+  "owner": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "task": "1221300368905908",
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_APP_ACCEPTANCE",
+  "actionableSourceDefects": [],
+  "product": "64230ae102b24ad94c58eb213d5b5f2847290e2d",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "fixedSourceDocs": "d43984e411f413b234ff8dd55b148f760a5002af",
+  "observedBranchHead": "1c255dadcdbc34348d9706fc704f9d1b00313ea3",
+  "source": {
+    "bytes": 3897,
+    "sha256": "673f4ba1854f0904f36c98e3cf8dcf95a0fcd99f853633bccf8bb0ab7f3d3897"
+  },
+  "fixture": {
+    "bytes": 21124,
+    "sha256": "6457881928e2478046ad9bd5ec6f9562b40da39c8dc70b064013b3d09fd1a20d",
+    "declaredMethods": 15,
+    "executedMethods": 0
+  },
+  "findings": [
+    {
+      "topic": "Concrete original defect",
+      "conclusion": "The original1691B store is a ServicesDI singleton. stopSubscription awaits the service without clearing its stored Profile. The original SingleObjectSubscriptionService uses try? for initial registration and can return without data. A subsequent account can therefore retain the earlier account snapshot. This is a source/lifetime defect, not a witnessed mounted UI or server incident."
+    },
+    {
+      "topic": "Isolation and publication",
+      "conclusion": "The candidate keeps the existing protocol and synchronous getter/publisher while serializing session mutations in the original ProfileStorage actor. AtomicPublishedStorage is already thread-safe and Sendable in the original contract. A session UUID is assigned and the original placeholder published before start awaits. Stop invalidates the UUID and clears Profile before its underlying await. Retained callbacks have no valid current generation after retirement."
+    },
+    {
+      "topic": "Account and object identity",
+      "conclusion": "One captured AccountData supplies both space and object request targets. The callback validates current generation, byte-exact account ID, technical space and profile object, then byte-exact returned object. Canonically equivalent but byte-distinct opaque IDs do not pass. A callback with a different current account clears the previous snapshot; a wrong returned object does not overwrite an otherwise valid current snapshot."
+    },
+    {
+      "topic": "Cancellation and original lifecycle",
+      "conclusion": "Cancellation before start registers no service. Cancellation observed after the original start returns clears only the same current generation. Original LoginStateService retains/cancels startup, awaits primary/membership tasks and the native attempt drain before the original stop sequence. That complete contract was read. The candidate deliberately does not claim arbitrary simultaneous unfenced provider start/stop is safe, does not stop a provider that might register after an unjoined start, and does not manufacture an atomic AccountManager transaction."
+    },
+    {
+      "topic": "Original behavior preserved",
+      "conclusion": "The protocol body, per-instance UUID subscription ID, default Container factories, synchronous getter bodies, sharedSpacesLimit request key and all four Profile field expressions remain. Auth/Login, DI, provider/RPC/SDK, AccountManager, AtomicPublishedStorage and UI sources are unchanged. The internal injectable initializer takes the same original protocols."
+    },
+    {
+      "topic": "Genuine fixture scope",
+      "conclusion": "All15 complete XCTest methods were read. They drive the original ProfileStorage with actual ObjectDetails, AccountData wire conversion and Combine publisher. The protocol driver records requests and retains callbacks without reproducing production acceptance logic. Gates and completion expectations cover suspended stop/cancellation; they are released without sleep/polling. The provider no-snapshot test models the original nonthrowing service boundary, not an actual RPC/server failure. These are executable App test sources, not executed test results."
+    },
+    {
+      "topic": "Full source and publication provenance",
+      "conclusion": "Independent complete fetches verified7 product/evidence bodies65656B at fixedd439 and16 original contracts102587B at fixed83e,23 full bodies168243B total. Git metadata confirms product64230 is a direct83e child and changes exactly ProfileStorage plus the new fixture. A separate GCP-only checker completed48 stable full-read events and all45 forward/reverse source operations exactly; no Swift execution."
+    },
+    {
+      "topic": "UI boundary remains open",
+      "conclusion": "SettingsViewModel already accepts its first profile name and retains that loaded flag. This unchanged consumer behavior is explicitly documented by the author. Source clearance here does not qualify a mounted Settings or account-switch journey; that original UI still needs acceptance and any separately owned correction supported by fresh ownership."
+    }
+  ],
+  "evidence": {
+    "mechanical": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-profile-storage-source-peer-r1/whole-original-profile-source-mechanical-review-r1.json",
+      "bytes": 19941,
+      "sha256": "c3006a17a90ee508941cdcd3d5f48c60803a4547f4cfa8eb80cada4e60e75495"
+    },
+    "checker": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-profile-storage-source-peer-r1/verify-whole-original-profile-source-r1.py",
+      "bytes": 7808,
+      "sha256": "242395c5efa9f793dd491e1232a7976a05f3a230ef3c6d7e8b28ae2684d0ed17"
+    },
+    "actualCompleteGitReadback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-profile-storage-source-peer-r1/independent-complete-public-source-readback-r1.json",
+      "bytes": 15123,
+      "sha256": "76c0b005d3465a1297208c84dfa7525dad2de35afd05eb7b65566cf59eee7f92"
+    },
+    "privateFreshIntake": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-profile-storage-source-peer-r1/fresh-original-task-git-own-heartbeat-intake.private.json",
+      "bytes": 13977,
+      "sha256": "b08bce4c034016b41183c9ce02b4b1c9bdd0caaef3311c9fb2be7b8bf1e95fe8"
+    }
+  },
+  "limits": {
+    "MacCalls": 0,
+    "SwiftParse": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "AppHostedXCTest": "15 NOT_RUN",
+    "deviceSimulator": "NOT_RUN",
+    "mountedSettings": "NOT_RUN",
+    "accountServer": "NOT_RUN",
+    "productionSourcesEditedByReviewer": 0,
+    "originalOwnerRetained": true,
+    "taskCompletion": false,
+    "NativeAllocation": "Engine0 under current6a41"
+  },
+  "atUTC": "2026-12-08T21:36:42.874145+00:00"
+}
