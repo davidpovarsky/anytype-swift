@@ -1,0 +1,23 @@
+{
+  "actual_observation_sha256": "f9e7c36d9c0422f6158323a3ee3e4e09066b14c3666bc3dd8999942e3318c3fa",
+  "derived_path": "Tools/OriginalEditor/ApplicationRelease/application_split_native_device_export_xcode272.py",
+  "derived_sha256": "7f1a5c481bccd233182063ae09c5126a5d0b10c4cf352f528d073822e989027e",
+  "new_native_acceptance": false,
+  "original_controller": "e259e3460db9a567aecadc557d09626c73fdc82a",
+  "original_input_output_and_semantic_checks_unchanged": true,
+  "original_path": "Tools/OriginalEditor/ApplicationRelease/application_split_native_device_export.py",
+  "original_profile_sha256": "192fdd22d2027a86860f024fef212a1c952bc49146aeb2b2c532670b4b1213b9",
+  "original_sha256": "e8a81dcec8bc83de91ad6215003b2fbbcb1b8e19d9cf1e2d847670b67119d5e1",
+  "patches": [
+    {
+      "after": "    from application_bitcode_strip_xcode272 import validate_tool_identity\n    tool_review = validate_tool_identity(root, tool, tool_identity, packaging, evidence, command)",
+      "before": "    require(tool_identity == packaging['apple_bitcode_strip'], 'Actual Apple bitcode-strip bytes differ')"
+    },
+    {
+      "after": "            'apple_tool': {'path': str(tool), **tool_identity}, 'runtime_preservation': preservation,\n            **({'apple_tool_review': tool_review} if tool_review is not None else {}),",
+      "before": "            'apple_tool': {'path': str(tool), **tool_identity}, 'runtime_preservation': preservation,"
+    }
+  ],
+  "policy_sha256": "01220a54eea9627f05567051b35068f63ca0df80c84671a940a6b5e567941e87",
+  "schema": "otzaria.exact-original-apple-tool-successor-inverse/1"
+}

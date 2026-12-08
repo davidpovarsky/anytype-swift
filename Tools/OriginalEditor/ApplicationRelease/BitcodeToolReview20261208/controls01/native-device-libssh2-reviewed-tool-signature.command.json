@@ -1,0 +1,21 @@
+{
+  "command": [
+    "codesign",
+    "--verify",
+    "--strict",
+    "-R",
+    "=identifier \"com.apple.bitcode_strip\" and anchor apple",
+    "/Applications/Xcode_27.2.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/bitcode_strip"
+  ],
+  "cwd": "/Users/m1/builds/otz-sdk-successor-475cf768/source",
+  "finished_at": "2026-12-08T20:05:05.421452+00:00",
+  "owned_group_drained": true,
+  "process_group": 74529,
+  "returncode": 0,
+  "started_at": "2026-12-08T20:05:05.390997+00:00",
+  "stderr_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "stdout_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "timed_out": false,
+  "timeout_seconds": 30,
+  "unexpected_children_after_parent_exit": false
+}
