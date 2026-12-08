@@ -1,0 +1,20 @@
+{
+  "NativeInvocationCount": 0,
+  "actualRawReadSubmissionCount": 1,
+  "atUTC": "2026-12-08T04:52:12.934215+00:00",
+  "automaticRetry": false,
+  "grantSHA256": "5fa490507846bdbd4239eff5f5eef4158304927d04076997e22f71a955aca1e3",
+  "invokerSHA256": "727391a638d361444ea55b1b78c35c12626149e63e8daef99d666111fca14ac3",
+  "readbackSHA256": "3c77ab12f70f626830d3e18ecd8b2569361069210a466cb58a566e60e47e841f",
+  "resourceRelease": false,
+  "sourceCommit": "12cff909456b7350a0c5bd8000446014dc8f648a",
+  "toolResponse": {
+    "host": "host_d9371d7904a92eba",
+    "job_id": "job_f27562a76af5",
+    "message": "Task started in background as job_f27562a76af5. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\"job_f27562a76af5\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "ok": true,
+    "poll_hint": "notifications_check",
+    "status": "running",
+    "tool": "script_run"
+  }
+}
