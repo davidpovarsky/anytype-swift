@@ -1,0 +1,29 @@
+--- original/strict-original-interleaving-fragment-r2.py
++++ candidate/strict-original-interleaving-fragment-r3.py
+@@ -4,7 +4,8 @@
+ knownInterleavingWarning=b"warning: '--build-system native' has been deprecated and will be removed in a future release; please report an issue at https://github.com/swiftlang/swift-package-manager/issues if you are unable to adopt the default build system.\n"
+ knownInterleavingProfiles=[
+  (b"Test Case",b"passed",None),
+- (b"Tes",b"failed",b"Test Case '-[PinkhaKitTests.PinkhaDOCXCalloutExportTests testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji]' failed (0.000 seconds).\n")
++ (b"Tes",b"failed",b"Test Case '-[PinkhaKitTests.PinkhaDOCXCalloutExportTests testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji]' failed (0.000 seconds).\n"),
++ (b"Test Case '-[PinkhaKitTests.PinkhaResearchSharedDocumentsTests testCapturePairRequiresDistinctCanonicalSourcesAndExactSc", b'passed', b"Test Case '-[PinkhaKitTests.PinkhaResearchSharedDocumentsTests testCapturePairRequiresDistinctCanonicalSourcesAndExactScope]' passed (0.000 seconds).\n")
+ ]
+ interleavingOffsets=sorted((match.start(),prefix,state,exactRecord) for prefix,state,exactRecord in knownInterleavingProfiles for match in re.finditer(re.escape(prefix+knownInterleavingWarning),rawLogBytes))
+ assert len(interleavingOffsets)<=1,"Only the one observed original SwiftPM warning interleaving is supported"
+@@ -21,7 +22,7 @@
+  derivedRecord=rawLogBytes[recordStart:warningStart]+rawLogBytes[warningEnd:recordEnd]
+  match=re.fullmatch(rb"Test Case '-\[(?:\w+\.)?(\w+) (test\w+)\]' "+state+rb" \([0-9]+(?:\.[0-9]+)? seconds\)\.\n",derivedRecord)
+  assert match,"Only the exact complete original terminal-record grammar for the observed profile may be reconstructed"
+- if exactRecord is not None:assert derivedRecord==exactRecord,"Only the physically observed failed-record bytes may be reconstructed"
++ if exactRecord is not None:assert derivedRecord==exactRecord,"Only the physically observed exact terminal-record bytes may be reconstructed"
+  method=".".join(value.decode("ascii") for value in match.groups())
+  assert method in expectedNames,"The reconstructed record must name an exact original selected method"
+  assert rawLogBytes[warningStart:warningEnd]==knownInterleavingWarning and len(knownInterleavingWarning)==231
+@@ -33,6 +34,6 @@
+  "viewBytes":len(strictLogView),"viewSHA256":hashlib.sha256(strictLogView).hexdigest(),"normalizations":list(reversed(interleavingWitnesses)),
+  "knownOriginalInsertedBytes":231,"knownOriginalInsertedSHA256":hashlib.sha256(knownInterleavingWarning).hexdigest(),
+  "originalRawPreserved":True,"strictOriginalMethodCountersAndExitUnchanged":True,
+- "boundary":"Only the exact retained SwiftPM warning plus LF within the original Test Case passed profile or the physically observed exact Tes/t Case Callout image-icon failed record. Failed remains failed; no blanket stripping, changed method grammar, raw mutation or Native acceptance waiver."}
++ "boundary":"Only the exact retained SwiftPM warning plus LF within the original Test Case passed profile, the physically observed exact Tes/t Case Callout image-icon failed record, or the exact SharedDocuments CapturePair passed record split at ExactSc/ope. Each exact record retains its state and full selected-method identity. No blanket stripping, changed method grammar, raw mutation or Native acceptance waiver."}
+ (evidence/"xctest-log-derived-view.json").write_text(json.dumps(receipt["originalStrictParserDerivedView"],sort_keys=True,indent=2)+"\n")
+ logText=strictLogView.decode("utf-8")
