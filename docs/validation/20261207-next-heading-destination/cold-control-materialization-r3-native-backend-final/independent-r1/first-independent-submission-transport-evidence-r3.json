@@ -1,0 +1,83 @@
+{
+  "actualAcceptedJobId": null,
+  "background": true,
+  "command": "sudo /usr/bin/python3 /mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/invoke-one-independent-read-r3-native-backend.py",
+  "nativeActivated": false,
+  "noKnownOwnMatchingNotification": true,
+  "noMacQuery": true,
+  "noResubmission": true,
+  "preservedAt": "2026-12-08T04:25:44.398829+00:00",
+  "reconciliation": {
+    "bytes": 1728,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/first-independent-submission-reconciliation-r3.json",
+    "sha256": "79542465a6e0dfdc529c6b26aa186c0530335451e8dc9363a1710448d7cb6337"
+  },
+  "schema": "pinkha-heading-independent-read-first-submission-transport-evidence/1",
+  "submissionResult": {
+    "content": [
+      {
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_exec`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+        "type": "text"
+      }
+    ],
+    "isError": true
+  },
+  "timeout": 240,
+  "toolSubmissions": 1,
+  "unattributedNotifications": [
+    {
+      "job": {
+        "created_at": 1796703812.8461554,
+        "duration_s": 44.57,
+        "error": null,
+        "exit_code": 0,
+        "finished_at": "2026-12-08T04:24:17.438328+00:00",
+        "host": "host_d9371d7904a92eba",
+        "id": "job_836d111db0ec",
+        "notified": {
+          "resend": null,
+          "telegram": null
+        },
+        "notify_spec": {},
+        "output": "\u26a0\ufe0f Sin salida",
+        "output_truncated": false,
+        "read": true,
+        "severity": "info",
+        "source": "exec@host_d9371d7904a92eba",
+        "started_at": "2026-12-08T04:23:32.868036+00:00",
+        "status": "succeeded",
+        "timeout_s": 240,
+        "tool": "exec",
+        "type": "job_result"
+      },
+      "ok": true
+    },
+    {
+      "job": {
+        "created_at": 1796703447.810488,
+        "duration_s": 58.81,
+        "error": null,
+        "exit_code": 1,
+        "finished_at": "2026-12-08T04:18:26.646361+00:00",
+        "host": "host_d9371d7904a92eba",
+        "id": "job_fb7e009fd703",
+        "notified": {
+          "resend": null,
+          "telegram": null
+        },
+        "notify_spec": {},
+        "output": "\u26a0\ufe0f Sin salida",
+        "output_truncated": false,
+        "read": true,
+        "severity": "warning",
+        "source": "exec@host_d9371d7904a92eba",
+        "started_at": "2026-12-08T04:17:27.832905+00:00",
+        "status": "failed",
+        "timeout_s": 240,
+        "tool": "exec",
+        "type": "job_result"
+      },
+      "ok": true
+    }
+  ]
+}

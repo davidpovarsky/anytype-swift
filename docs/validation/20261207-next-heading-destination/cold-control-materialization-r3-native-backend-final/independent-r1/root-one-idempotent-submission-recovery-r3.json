@@ -1,0 +1,28 @@
+{
+  "schema": "pinkha-root-one-same-idempotent-submission-recovery/1",
+  "atUTC": "2026-12-08T04:27:19.791674+00:00",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "ownerAgent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "originalGrantSHA256": "24c38de5f286d6060e8f62d7834c222d26ab8a8d5209867d1cce50cc11b64488",
+  "sameInvoker": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/invoke-one-independent-read-r3-native-backend.py",
+    "bytes": 2161,
+    "sha256": "f9ce50fbe783757dc61fe80257c37b7ccdeaf1cf13cdde5ff0f78d4244dc5a8d"
+  },
+  "unknownFirstSubmission": "Sentinel Internal error without job ID; not asserted failed or absent remotely.",
+  "positiveReconciliation": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-control-materialization-r3-native-backend-final/independent-r1/first-independent-submission-reconciliation-r3.json",
+    "bytes": 1728,
+    "sha256": "79542465a6e0dfdc529c6b26aa186c0530335451e8dc9363a1710448d7cb6337"
+  },
+  "authorization": "Exactly one additional API submission of this SAME immutable original invoker. At most ONE actual Mac read total under original24c38, including any delayed first request. Existing atomic create-exclusive marker before execv must remain authoritative and never be deleted.",
+  "maximumAdditionalAPISubmissions": 1,
+  "maximumActualMacReadsAcrossBothRequests": 1,
+  "noSourceChanges": true,
+  "NativeAuthorized": false,
+  "automaticRetry": false,
+  "noMarkerRemovalOrBypass": true,
+  "unknownOutcomeHandling": "Reconcile existing marker/outputs/notifications; never submit again under this record.",
+  "fullOriginalBoundsAndChecksUnchanged": true
+}
