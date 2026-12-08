@@ -44,7 +44,7 @@ class NativeBindingControls(unittest.TestCase):
         root, record, before, additional = self.fixture()
         native.validate_binding(record, before, root)
         files, manifest = native.derive(self.originals, record, additional)
-        self.assertEqual(len(files), 15)
+        self.assertEqual(len(files), 19)
         self.assertFalse(manifest['framework_acceptance'])
 
     def test_wrong_source_rejected(self):

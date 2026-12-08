@@ -745,3 +745,85 @@ def prepare_finalization(args, receipt):
     verify_physical_inputs(handoff['compiler_physical_inputs'])
     return {'before': before, 'control': handoff['controller'], 'installation': installation,
             'hanlin_before': hanlin_before, 'exported': exported, 'exported_proof': handoff['original_distribution']}
+
+
+def verify_release_debug_split(qualification, before):
+    """Read the completed original two-host proof; never replay or reassign it."""
+    split = qualification.get('split_host_execution')
+    require(isinstance(split, dict) and split.get('schema') == SCHEMA
+            and split.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and split.get('compiler_physical_identity_transferred') is False,
+            'Release requires completed original split provenance')
+    contract = validate_contract(split.get('contract', {}))
+    local = before['execution_identity']['local_execution']
+    require(contract['configuration'] == 'Debug-Anytype'
+            and contract['source']['sha'] == before['head_sha'] == qualification.get('source_sha')
+            and contract['source']['tree'] == local['source_tree']
+            and contract['source']['branch'] == local['head_branch']
+            and split.get('compiler') == contract['compiler']
+            and split.get('consumer') == contract['consumer']
+            and contract['compiler']['execution_id'] == before['run_id'] == local['execution_id']
+            and contract['compiler']['host'] == local['host'] == split.get('finalization_host')
+            and contract['compiler']['root'] == local['root']
+            and contract['compiler']['work'] == local['work_root']
+            and contract['compiler']['evidence'] == local['evidence_root'],
+            'Release cannot substitute the qualified split source or either owner')
+    root = Path(local['root'])
+    evidence = Path(contract['compiler']['evidence'])
+    handoff_path = evidence / 'compiler-handoff.json'
+    before_path = evidence / 'source-before.json'
+    require(handoff_path.resolve(strict=True) == handoff_path
+            and before_path.resolve(strict=True) == before_path
+            and evidence.is_relative_to(root / 'build'),
+            'Release split evidence is aliased or outside its compiler owner')
+    handoff = read_exact(handoff_path, split.get('compiler_handoff_sha256'))
+    result = split.get('consumer_receipt')
+    require(isinstance(result, dict), 'Release split consumer receipt is missing')
+    validate_phase_pair(handoff, result, contract)
+    require(handoff.get('source') == contract['source']
+            and handoff.get('compiled_owner') == before['execution_identity']
+            and handoff.get('source_before_sha256') == digest(before_path)
+            and json.loads(before_path.read_bytes()) == before
+            and qualification.get('execution_identity') == before['execution_identity']
+            and qualification.get('status') == 'ACTUAL_ORIGINAL_FRAMEWORK_EXTERNAL_IMPORT_LINK_RESOURCES_PASS'
+            and qualification.get('phase') == 'COMPLETE'
+            and qualification.get('original_framework_build') == 'PASS'
+            and qualification.get('external_consumer_build') == 'PASS'
+            and qualification.get('verified_runtime_observations') == result['verified_runtime_observations'],
+            'Release requires the completed genuine compiler and EN/HE consumer proof')
+    observation = qualification.get('execution_control', {})
+    controller = handoff.get('controller', {})
+    require(observation.get('schema') == SCHEMA
+            and observation.get('source_sha') == before['head_sha']
+            and observation.get('controller') == {'repository': contract['repository'], **controller}
+            and {key: controller.get(key) for key in ('sha', 'tree', 'files')} == contract['controller']
+            and qualification.get('control_sha') == controller.get('sha')
+            and observation.get('actual_runtime_assertions_removed') is False
+            and observation.get('native_abi_verifiers_changed') is False,
+            'Release split controller is not the original qualified controller')
+    runner = CONTROL_PREFIX + 'run_application_split_compiler.py'
+    require(runner in contract['controller']['files']
+            and observation.get('actual_runner') == {
+                'path': runner, 'sha256': contract['controller']['files'][runner]['sha256']},
+            'Release split compiler dispatch differs')
+    retained = qualification.get('retained_signed_consumer', {})
+    consumer = retained.get('consumer_producer', {})
+    consumer_local = consumer.get('local_execution', {})
+    require(retained == result.get('retained_signed_consumer')
+            and retained.get('framework_producer') == before['execution_identity']
+            and consumer.get('producer_kind') == 'local-mac'
+            and consumer.get('run_id') == contract['consumer']['execution_id']
+            and consumer.get('source_sha') == before['head_sha']
+            and consumer_local.get('host') == contract['consumer']['host']
+            and consumer_local.get('execution_id') == contract['consumer']['execution_id']
+            and consumer_local.get('root') == contract['consumer']['root']
+            and consumer_local.get('work_root') == contract['consumer']['work']
+            and consumer_local.get('evidence_root') == contract['consumer']['evidence']
+            and consumer_local.get('source_sha') == contract['source']['sha']
+            and consumer_local.get('source_tree') == contract['source']['tree']
+            and consumer_local.get('head_branch') == contract['source']['branch']
+            and consumer != before['execution_identity'],
+            'Release cannot relabel the independent signed consumer')
+    return {'status': 'ORIGINAL_COMPLETED_SPLIT_DEBUG_INPUT_VERIFIED',
+            'source_sha': before['head_sha'], 'compiler': contract['compiler'],
+            'consumer': contract['consumer'], 'new_native_or_release_acceptance': False}

@@ -37,6 +37,10 @@ NAMES = (
     'application_hanlin_clang.py',
     'application_clang_product_closure.py',
     'application-hanlin-clang-source.json',
+    'run_release.py',
+    'release_ownership.py',
+    'release_clang.py',
+    'archived_packet_inputs.py',
 )
 
 
@@ -180,6 +184,54 @@ def derive(originals, record, additional):
             ('from application_hanlin_clang import HanlinDeclarations',
              'from application_split_hanlin_clang import HanlinDeclarations')],
     }
+    # Release uses the same actual new source and preserves the original
+    # compiler, signing, API, resource, ownership and archive predicates.
+    replacements.update({
+        'run_release.py': [
+            ('from application_native_simulator_signing import ',
+             'from application_split_native_simulator_signing import '),
+            ('from application_additional_native_seals import ',
+             'from application_split_additional_native_seals import '),
+            ('from application_native_device_export import ',
+             'from application_split_native_device_export import '),
+            ('from application_python_device_export import ',
+             'from application_split_python_device_export import '),
+            ('from application_hanlin_clang import ',
+             'from application_split_hanlin_clang import '),
+            ('from release_clang import export_clang_declarations',
+             'from application_split_release_clang import export_clang_declarations'),
+            ('from release_ownership import verify_ownership',
+             'from application_split_release_ownership import verify_ownership'),
+            ('from archived_packet_inputs import debug_control_binding',
+             'from application_split_archived_packet_inputs import debug_control_binding'),
+        ],
+        'release_ownership.py': [
+            ('from verify_application_framework_ownership import ',
+             'from verify_application_split_framework_ownership import '),
+            ('from application_source_owner import expected_source',
+             'from application_split_source_owner import expected_source'),
+        ],
+        'release_clang.py': [
+            ('from application_hanlin_clang import HanlinDeclarations',
+             'from application_split_hanlin_clang import HanlinDeclarations'),
+        ],
+        'archived_packet_inputs.py': [
+            ('before["head_sha"]=="' + OLD_SOURCE + '"',
+             'before["head_sha"]=="' + record['source_sha'] + '"'),
+            ('observation.get("schema")=="otzaria.original-editor.application-debug-control/1"',
+             'observation.get("schema")=="otzaria.original-editor.local-split-host/1"'),
+            ('    from application_postbuild_input import qualified_postbuild_proof',
+             '    from application_split_admission import verify_release_debug_split\n'
+             '    verify_release_debug_split(q, before)\n'
+             '    from application_postbuild_input import qualified_postbuild_proof'),
+        ],
+    })
+    release_names = {
+        'run_release.py': 'run_application_split_release.py',
+        'release_ownership.py': 'application_split_release_ownership.py',
+        'release_clang.py': 'application_split_release_clang.py',
+        'archived_packet_inputs.py': 'application_split_archived_packet_inputs.py',
+    }
     generated = {PROFILE_NAME: native_raw, ADDITIONAL_NAME: additional_raw, CLANG_NAME: encoded(clang_profile)}
     rows = []
     for old_name, edits in replacements.items():
@@ -187,7 +239,7 @@ def derive(originals, record, additional):
         for old, new in edits:
             require(text.count(old) == 1, 'Ambiguous original native adaptation: ' + old_name)
             text = text.replace(old, new, 1)
-        new_name = old_name.replace('application_', 'application_split_', 1)
+        new_name = release_names.get(old_name, old_name.replace('application_', 'application_split_', 1))
         generated[new_name] = text.encode()
         rows.append({'original': old_name, 'original_sha256': digest(originals[old_name]),
                      'derived': new_name, 'derived_sha256': digest(text.encode()), 'edits': edits})
