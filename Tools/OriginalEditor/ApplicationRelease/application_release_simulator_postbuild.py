@@ -90,7 +90,7 @@ def validate_terminal(anchor, previous, before, after, build, descriptor):
             'Original Release compiler/source/ABI owner differs')
     require(previous.get('status') == 'FAIL'
             and previous.get('phase') == 'ORIGINAL_RELEASE_FRAMEWORK_BUILD'
-            and previous.get('error_type') == 'ValueError'
+            and previous.get('error_type') == 'RuntimeError'
             and previous.get('error') == 'Unreviewed universal framework signing transform'
             and previous.get('configuration') == 'Release-Anytype'
             and previous.get('platform') == 'iphonesimulator'
