@@ -1,0 +1,280 @@
+{
+  "actualFailure": {
+    "GiBApprox": 37.04054850898683,
+    "allocatedBytes": 48967680,
+    "allocatedSideExceeded": false,
+    "allocationBytes": 2684354560,
+    "completeNativeTestCount": null,
+    "decimalGB": 39.771986118,
+    "diskStopBytes": 2147483648,
+    "freeSpaceSideWithinRecordedFloor": true,
+    "logicalBytes": 39771986118,
+    "logicalSideExceeded": true,
+    "memorySideWithinRecordedLimit": true,
+    "nativeLog": "Building for debugging...\n[Pre-planning 1 / 184]\n[Planning deferred tasks]\n",
+    "observedMethodNames": []
+  },
+  "actualOriginalCommand": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/original-package/PinkhaKit",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/scratch",
+    "--cache-path",
+    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/downloads",
+    "--config-path",
+    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/configuration",
+    "--security-path",
+    "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/private-cache/security",
+    "--disable-automatic-resolution",
+    "--jobs",
+    "1",
+    "--filter",
+    "PinkhaHeadingDestinationIntentTests"
+  ],
+  "admissionImplication": {
+    "alternateBuildFlagEstablished": false,
+    "minimumIsNotCompleteFutureBuildReservation": true,
+    "minimumObservedLogicalThresholdBytes": 39771986118,
+    "retainedDenseCopyGuard": "max(currentAllocated,currentLogical)+roundedCopyUpperForecastBytes+32MiB <= COLD_DISK",
+    "specificCASOrSparseFilenameIdentified": false,
+    "unchangedTwoGiBLogicalGateCannotAdmitObservedState": true,
+    "validNextDecision": "Use already-produced path attribution and exact installed-help bytes before proposing a supported original-runtime change; otherwise a new explicit finite allocation must cover observed logical state, future growth and original copy/free-space guards. No cap is changed."
+  },
+  "alreadyProducedResolvingArtifact": {
+    "analysisPlan": "Filter exact prefix and descendants; preserve every path, group hardlinks by (dev,ino), require identical accounting values within each inode, rank unique regular/link logical and all-type allocated contributions, and retain alias paths. Never use whole archive totals as failed-phase totals.",
+    "hashAuthority": "Producer receipt.manifestSHA256, verified by unchanged reader before decoding.",
+    "manifestPresentOnGCPInThisAnalysis": false,
+    "path": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-cold-r2-current-state-custody-r2/complete-manifest.json",
+    "producerInventoryFunction": "def inventory(prefix,path,rows):\n    path=P(path)\n    logical=sum(x[\"size\"] for x in rows.values() if x[\"type\"]==\"file\")\n    def visit(p,name):\n        nonlocal logical\n        remaining();observe_budget(\"strict-original-inventory\");assert len(rows)<120000\n        a=p.lstat();assert a.st_uid==501\n        row={\"mode\":stat.S_IMODE(a.st_mode),\"uid\":a.st_uid,\"gid\":a.st_gid,\"size\":a.st_size,\n             \"mtime_ns\":a.st_mtime_ns,\"ctime_ns\":a.st_ctime_ns,\"birthtime\":getattr(a,\"st_birthtime\",None),\n             \"flags\":getattr(a,\"st_flags\",None),\"dev\":a.st_dev,\"ino\":a.st_ino,\"nlink\":a.st_nlink,\n             \"blocks512\":a.st_blocks,\"allocatedBytes\":a.st_blocks*512}\n        row[\"xattrsBase64\"]=native_xattrs(p)\n        if stat.S_ISREG(a.st_mode):\n            assert a.st_size<=64*GIB\n            logical+=a.st_size;assert logical<=64*GIB\n            row[\"type\"]=\"file\";row[\"sha256\"]=sha(p)\n        elif stat.S_ISLNK(a.st_mode):\n            row[\"type\"]=\"symlink\";row[\"target\"]=os.readlink(p)\n        elif stat.S_ISDIR(a.st_mode):\n            row[\"type\"]=\"directory\";row[\"size\"]=0\n        else:raise AssertionError(\"Unsupported original node \"+str(p))\n        after=p.lstat();assert stable(after)==stable(a) and after.st_blocks==a.st_blocks\n        rows[name]=row\n        if row[\"type\"]==\"directory\":\n            for child in sorted(p.iterdir(),key=lambda x:x.name):visit(child,name+\"/\"+child.name)\n    visit(path,prefix)\n",
+    "readerReturnField": "files.manifest.base64",
+    "readerSourceMapping": [
+      {
+        "line": 378,
+        "source": "b,mrow=read(OUT/\"complete-manifest.json\",r[\"manifestSHA256\"])"
+      },
+      {
+        "line": 379,
+        "source": "mrow[\"base64\"]=base64.b64encode(b).decode();files[\"manifest\"]=mrow"
+      },
+      {
+        "line": 380,
+        "source": "manifest=json.loads(b);rows=manifest[\"rows\"];assert manifest[\"attempt\"]==ATTEMPT and len(rows)==manifest[\"members\"]==1651"
+      },
+      {
+        "line": 447,
+        "source": "source_manifest=json.loads(read_exact(FAILED/\"source-before.json\",ACTUAL_DIRECT[\"source-before.json\"][\"sha256\"]))"
+      },
+      {
+        "line": 450,
+        "source": "contract_manifest=json.loads(read_exact(FAILED/\"source-contracts-before.json\",ACTUAL_DIRECT[\"source-contracts-before.json\"][\"sha256\"]))"
+      }
+    ],
+    "requiredFields": [
+      "type",
+      "size",
+      "blocks512",
+      "allocatedBytes",
+      "dev",
+      "ino",
+      "nlink",
+      "sha256",
+      "target",
+      "mtime_ns",
+      "ctime_ns"
+    ],
+    "rowsField": "rows",
+    "scopePrefix": "original-controls/mac1-heading-destination-cold-r2",
+    "temporalBoundary": "Manifest captures post-failure current-state custody. Error/receipt/lease/journal files may have been added or enlarged after final live sample. Report differences; never force equality by omitting nodes."
+  },
+  "exactAttributionStatus": "UNRESOLVED: no per-file sizes in selected retained GCP originals; failed independent reader returned no full manifest.",
+  "existingHelpArtifactPaths": {
+    "package": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/cold-query-1.log",
+    "test": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r2/cold-query-0.log"
+  },
+  "generatedAt": "2026-12-08T02:55:57.910367+00:00",
+  "historicalMetadataChangeCause": "UNATTRIBUTED",
+  "historicalPhysicalIdentityContinuity": "FAILED",
+  "independentReadBoundary": {
+    "actorClosureBinding": "UNBOUND because no actual remote observer PID/PGID emitted. No number inferred from transport or original native IDs.",
+    "custodyAcceptanceClaimed": false,
+    "freshObserverSelfAbsenceClaimed": false,
+    "job": "job_1d053dfddadd",
+    "observerPIDPGID": null,
+    "operator": "PDF agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "outcomeSource": "Root and sole-operator messages; their complete original actual failure intake remains separate.",
+    "reportedOutcome": "FAILED at current-node metadata tuple assertion, line430",
+    "reportedStdoutBytes": 0
+  },
+  "inputs": [
+    {
+      "bytes": 130818,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-bound-controls-r1/run-heading-destination10-mac1-cold-r2.py",
+      "sha256": "0f08493b13da56655b5d5b8773c37c9e060e88fa8aad6d070dc1e43f3b81b161"
+    },
+    {
+      "bytes": 41497,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/cold-budget-observations.jsonl",
+      "sha256": "6e2482e305c6398ae2c80ad30d82427631810025d749e0985655493cf26a3b1c"
+    },
+    {
+      "bytes": 1601562,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/receipt.json",
+      "sha256": "6a5c950bf42a73f0f3d5b6edce4010ce6eb00be4c696de25d58bb1e9a4de4b3c"
+    },
+    {
+      "bytes": 79,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-failure-diagnostic-r1/actual-selected-originals/swift-test.log",
+      "sha256": "412f4ae722d0ca7e9341e49dfaa968f79d0a5c98336e0e6696c6ef43a702c81f"
+    },
+    {
+      "bytes": 69723,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/seal-original-heading-cold-r2-current-state-r2.py",
+      "sha256": "cf9f9ab613da4527d1932a4bedfb21cb7cebab0be87eb465fe75686be729662c"
+    },
+    {
+      "bytes": 56009,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/read-current-originals-r1.py",
+      "sha256": "6d3b81975bd31cc09b71d1095b7796da42d918e64355377b27d87bf51850e4ff"
+    }
+  ],
+  "installedOriginalHelpSHA256": {
+    "package": "6a801b4e9cc5b6304fdfdfb2243b9aff75ea2b27b4b8afaa3c1372032af3f458",
+    "test": "b921feb18e071c02caec6f212db25dc19480a4b238b58e52eaf3855c41977fa3"
+  },
+  "journal": {
+    "delta": {
+      "allocatedBytes": 7806976,
+      "logicalBytes": 39733055148,
+      "nodes": 44
+    },
+    "failureObservation": {
+      "activeOwnedGroupRSS": 126746624,
+      "allocationBytes": 2684354560,
+      "at": "2026-12-07T22:59:54.436766+00:00",
+      "currentAllocatedObservation": {
+        "activeMutableObservation": true,
+        "actualOwnedLabel": "Original full PinkhaKit Core10",
+        "allocatedBytes": 48967680,
+        "elapsedSeconds": 0.03771012500000026,
+        "logicalBytes": 39771986118,
+        "nodes": 1163,
+        "strictImmutableInventoryClaim": false,
+        "transientMissing": []
+      },
+      "diskStopBytes": 2147483648,
+      "elapsedSeconds": 13.388504833,
+      "freeBytes": 77339607040,
+      "groupObservations": [
+        {
+          "label": "Original full PinkhaKit Core10",
+          "pgid": 60282,
+          "values": [
+            {
+              "numericObservationOnly": true,
+              "physicalFootprintBytes": 73188168,
+              "pid": 60282,
+              "residentBytes": 126746624
+            }
+          ]
+        }
+      ],
+      "label": "original-cold-native10",
+      "memoryBytes": 2147483648,
+      "requiredFreeBytes": 13406359552,
+      "selfHighWaterRSS": 447332352,
+      "sumRSS": 574078976
+    },
+    "lastEarlierObservation": {
+      "activeOwnedGroupRSS": 126746624,
+      "allocationBytes": 2684354560,
+      "at": "2026-12-07T22:59:54.188107+00:00",
+      "currentAllocatedObservation": {
+        "activeMutableObservation": true,
+        "actualOwnedLabel": "Original full PinkhaKit Core10",
+        "allocatedBytes": 41160704,
+        "elapsedSeconds": 0.04694700000000118,
+        "logicalBytes": 38930970,
+        "nodes": 1119,
+        "strictImmutableInventoryClaim": false,
+        "transientMissing": []
+      },
+      "diskStopBytes": 2147483648,
+      "elapsedSeconds": 13.139845708,
+      "freeBytes": 77339607040,
+      "groupObservations": [
+        {
+          "label": "Original full PinkhaKit Core10",
+          "pgid": 60282,
+          "values": [
+            {
+              "numericObservationOnly": true,
+              "physicalFootprintBytes": 73188168,
+              "pid": 60282,
+              "residentBytes": 126746624
+            }
+          ]
+        }
+      ],
+      "label": "original-cold-native10",
+      "memoryBytes": 2147483648,
+      "requiredFreeBytes": 13414166528,
+      "selfHighWaterRSS": 447332352,
+      "sumRSS": 574078976
+    },
+    "observationFields": [
+      "activeMutableObservation",
+      "actualOwnedLabel",
+      "allocatedBytes",
+      "elapsedSeconds",
+      "logicalBytes",
+      "nodes",
+      "strictImmutableInventoryClaim",
+      "transientMissing"
+    ],
+    "perPathSizesPresent": false,
+    "rows": 49,
+    "snapshotSemantics": "Own evidence subtree, deduplicated by (st_dev,st_ino). All node types add st_blocks*512; regular and symlink nodes add st_size. Directory st_size is not charged."
+  },
+  "originalHelpCaptureSource": "def cold_owned_query(command,label,seconds=20):\n index=len(ownedChildren)\n path=evidence/(\"cold-query-\"+str(index)+\".log\")\n with path.open(\"x\") as out:\n  child=launch_owned(command,label,out,coldEnvironment)\n  try:\n   try:code=cold_wait_owned(child,label,seconds)\n   except subprocess.TimeoutExpired:\n    receipt.setdefault(\"coldQueryTimeouts\",[]).append(label)\n    code=terminate_own(child)\n  except BaseException:\n   terminate_own(child);raise\n  finally:closure=record_owned_closure(child)\n raw=cold_checked_file(path,8*1024**2)\n assert closure[\"verified\"] and code==0,{\"label\":label,\"code\":code,\"closure\":closure,\"log\":str(path)}\n return raw.decode()",
+  "preparationDiagnostic": {
+    "cause": "Literal backticks in the proposed Markdown text closed its outer JavaScript template.",
+    "correction": "Build report as structured data and plain strings.",
+    "message": "SyntaxError: Unexpected identifier 'complete'",
+    "remoteReadOrWriteOccurred": false,
+    "scope": "functions.exec JavaScript parsing only, before any nested tool or GCP command"
+  },
+  "resourceDisposition": {
+    "GCPTemporarySourceMiB": [
+      256,
+      512
+    ],
+    "MacHeldMiB": [
+      2624,
+      2304
+    ],
+    "physicalBytesFreed": 0,
+    "released": false
+  },
+  "schema": "pinkha.heading-cold-r2-retained-budget-attribution/1",
+  "scope": "Existing GCP originals only; no Mac observation, archive extraction, packet copy, native rerun or policy modification.",
+  "verifiedOriginalBudgetFunctions": {
+    "cold_allocated_snapshot": {
+      "endLine": 1122,
+      "line": 1079,
+      "source": "def cold_allocated_snapshot(activeChild=None):\n active=activeChild is not None and activeChild.returncode is None and any(p is activeChild for _,p in ownedChildren) and id(activeChild) not in retiredChildren\n active_label=next((name for name,p in ownedChildren if p is activeChild),None)\n allocated=0;logical=0;count=0;seen=set();stack=[evidence];misses=[]\n cold_private_directory(evidence)\n assert cold_checked_file(coldOwnerPath,65536)==coldOwnerRaw\n started=time.monotonic()\n mutable=evidence/\"private-cache\"\n protected=[cache/\"checkouts\",cache/\"repositories\",downloads,evidence/\"private-cache/configuration\",evidence/\"private-cache/security\"]\n while stack:\n  p=stack.pop()\n  assert time.monotonic()-started<8 and count<=100000,\"bounded own budget enumeration\"\n  # Source files, owner/phase roots, and closed Git/dependency state are never\n  # volatile. During resolve only, its new private scratch/downloads can change.\n  allowed_missing=(active and p!=mutable and mutable in p.parents and\n   (active_label==\"Original full PinkhaKit cold resolve\" or\n    (active_label==\"Original full PinkhaKit Core10\" or str(active_label).startswith(\"App syntax parse: \")) and\n    not any(p==q or q in p.parents for q in protected)))\n  try:st=p.lstat()\n  except FileNotFoundError:\n   if allowed_missing:\n    assert len(misses)<256,\"bounded active compiler temporary observations\"\n    misses.append(str(p));continue\n   raise\n  count+=1;key=(st.st_dev,st.st_ino)\n  if key not in seen:\n   seen.add(key);allocated+=st.st_blocks*512\n   if stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode):logical+=st.st_size\n  if stat.S_ISDIR(st.st_mode):\n   try:\n    with os.scandir(p) as it:\n     for x in it:\n      stack.append(pathlib.Path(x.path))\n      assert count+len(stack)<=100000,\"bounded own enumeration queue\"\n   except FileNotFoundError:\n    if allowed_missing:\n     assert len(misses)<256\n     misses.append(str(p));continue\n    raise\n  else:assert stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode),str(p)\n return {\"allocatedBytes\":allocated,\"logicalBytes\":logical,\"nodes\":count,\n  \"transientMissing\":misses,\"activeMutableObservation\":active,\n  \"actualOwnedLabel\":active_label,\"strictImmutableInventoryClaim\":False,\n  \"elapsedSeconds\":time.monotonic()-started}\n"
+    },
+    "cold_budget": {
+      "endLine": 1166,
+      "line": 1123,
+      "source": "def cold_budget(label,child=None,force=False):\n global coldLastDisk,coldLastDiskAt\n now=time.monotonic()\n assert now-COLD_STARTED<COLD_PHASE_SECONDS,\"cold overall deadline\"\n assert cold_checked_file(coldOwnerPath,65536)==coldOwnerRaw\n if force or coldLastDisk is None or now-coldLastDiskAt>=1.0:\n  coldLastDisk=cold_allocated_snapshot(child);coldLastDiskAt=time.monotonic()\n  coldMetrics[\"transientMissingObservations\"]+=len(coldLastDisk[\"transientMissing\"])\n  coldMetrics[\"maxAllocatedBytes\"]=max(coldMetrics[\"maxAllocatedBytes\"],coldLastDisk[\"allocatedBytes\"])\n  coldMetrics[\"maxLogicalBytes\"]=max(coldMetrics[\"maxLogicalBytes\"],coldLastDisk[\"logicalBytes\"])\n self_rss=int(resource.getrusage(resource.RUSAGE_SELF).ru_maxrss)\n groups=[];resident=0\n for label0,p in ownedChildren:\n  if p.returncode is not None:continue\n  group=direct_pids(2,p.pid,allow_empty=True);values=[]\n  for pid in group[\"pids\"]:\n   usage=ColdRusageV0();ctypes.set_errno(0)\n   code=libproc.proc_pid_rusage(pid,0,ctypes.byref(usage));err=ctypes.get_errno()\n   if code and err==3:\n    values.append({\"pid\":pid,\"state\":\"vanished-during-current-numeric-observation\"});continue\n   assert code==0,{\"rusagePID\":pid,\"return\":code,\"errno\":err}\n   resident+=int(usage.ri_resident_size)\n   values.append({\"pid\":pid,\"residentBytes\":int(usage.ri_resident_size),\n    \"physicalFootprintBytes\":int(usage.ri_phys_footprint),\"numericObservationOnly\":True})\n  groups.append({\"label\":label0,\"pgid\":p.pid,\"values\":values})\n total_rss=self_rss+resident\n coldMetrics[\"maxRSSBytes\"]=max(coldMetrics[\"maxRSSBytes\"],total_rss)\n free=shutil.disk_usage(\"/System/Volumes/Data\").free\n required_free=max(0,requiredBytes-min(coldLastDisk[\"allocatedBytes\"],COLD_DISK))\n disk_limit=COLD_BUILD_DISK_STOP if child is not None and child.returncode is None else COLD_DISK\n sample={\"at\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"label\":label,\n  \"elapsedSeconds\":time.monotonic()-COLD_STARTED,\"selfHighWaterRSS\":self_rss,\n  \"activeOwnedGroupRSS\":resident,\"sumRSS\":total_rss,\"groupObservations\":groups,\n  \"currentAllocatedObservation\":coldLastDisk,\"freeBytes\":free,\"requiredFreeBytes\":required_free,\n  \"diskStopBytes\":disk_limit,\"allocationBytes\":COLD_DISK,\"memoryBytes\":COLD_MEMORY}\n last=coldMetrics[\"lastSampleMonotonic\"]\n if last is not None:coldMetrics[\"maxBudgetIntervalSeconds\"]=max(coldMetrics[\"maxBudgetIntervalSeconds\"],now-last)\n coldMetrics[\"lastSampleMonotonic\"]=now;coldMetrics[\"samples\"]+=1\n receipt[\"coldResourceHighWater\"]=dict(coldMetrics)\n with (evidence/\"cold-budget-observations.jsonl\").open(\"a\") as f:f.write(json.dumps(sample,sort_keys=True)+\"\\n\")\n assert coldLastDisk[\"allocatedBytes\"]<=disk_limit and coldLastDisk[\"logicalBytes\"]<=disk_limit,\"cold disk observation ceiling\"\n assert total_rss<=COLD_MEMORY,\"cold owned process memory ceiling\"\n assert free>=required_free,\"original OS/peer/remaining-cold-growth floor\"\n return sample\n"
+    },
+    "cold_bundle_copy_budget": {
+      "endLine": 1296,
+      "line": 1275,
+      "source": "def cold_bundle_copy_budget(bundle):\n started=time.monotonic();nodes=0;required=0\n unit=max(4096,int(os.statvfs(evidence).f_frsize))\n stack=[bundle]\n while stack:\n  assert time.monotonic()-started<8 and nodes<100000\n  p=stack.pop();st=p.lstat();nodes+=1\n  assert stat.S_ISDIR(st.st_mode) or stat.S_ISREG(st.st_mode) or stat.S_ISLNK(st.st_mode)\n  required+=unit\n  if stat.S_ISDIR(st.st_mode):\n   with os.scandir(p) as it:\n    for entry in it:\n     stack.append(pathlib.Path(entry.path))\n     assert nodes+len(stack)<=100000\n  else:required+=((st.st_size+unit-1)//unit)*unit\n sample=cold_budget(\"before-sealed-bundle-copy\",force=True)\n observed=sample[\"currentAllocatedObservation\"]\n assert max(observed[\"allocatedBytes\"],observed[\"logicalBytes\"])+required+32*1024**2<=COLD_DISK\n assert shutil.disk_usage(evidence).free-required>=requiredBytes-COLD_DISK+32*1024**2\n return {\"nodes\":nodes,\"allocationUnit\":unit,\"roundedCopyUpperForecastBytes\":required,\n  \"metadataReserveBytes\":32*1024**2,\"currentObserved\":observed,\n  \"claim\":\"Finite pre-copy admission estimate; actual allocation is checked again after copy.\"}\n"
+    }
+  }
+}

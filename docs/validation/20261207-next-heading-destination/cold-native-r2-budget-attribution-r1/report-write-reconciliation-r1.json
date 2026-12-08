@@ -1,0 +1,114 @@
+{
+  "atUTC": "2026-12-08T02:57:15.253151+00:00",
+  "completedFiles": [
+    {
+      "bytes": 20518,
+      "gitBlob": "b109ae24081f3c3c31a7a3e95452ef17489e1195",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-budget-attribution-r1/retained-source-budget-attribution-r1.json",
+      "sha256": "3add048de330352b55e98642247dfa14b9fd000021d2379faca1af06e2b68c03"
+    },
+    {
+      "bytes": 2285,
+      "gitBlob": "8dbad9fa1afd60fd94d0643e69cea1e1da3d1a30",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-budget-attribution-r1/FINDINGS.md",
+      "sha256": "7d0326f32199b7ed52b5410f947b4ee65bf9c0c0a3b8cb6a84be9caca5b8536e"
+    }
+  ],
+  "completion": "The unchanged generator checked that its own destination directory did not exist, used exclusive mkdir and xb files, then compared both complete written bodies. A delayed duplicate generator cannot overwrite this directory.",
+  "items": [
+    {
+      "detail": "Client received a tool-call error string and JSON parsing failed. The raw first reply was not retained; no success was inferred.",
+      "kind": "GCP source-only write response uncertain"
+    },
+    {
+      "kind": "read-only GCP reconciliation failed",
+      "result": {
+        "content": [
+          {
+            "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_exec`\n\nCaused by:\n    Mcp error: -32603: Internal error",
+            "type": "text"
+          }
+        ],
+        "isError": true
+      }
+    },
+    {
+      "kind": "structured read of FINDINGS.md",
+      "result": {
+        "content": [
+          {
+            "text": "{\"ok\":false,\"error\":\"not_found\",\"message\":\"path does not exist: '/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-budget-attribution-r1/FINDINGS.md'\",\"details\":{},\"hub_request_id\":\"hreq_e8eab4e3391e4f2b\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "details": {},
+          "error": "not_found",
+          "hub_request_id": "hreq_e8eab4e3391e4f2b",
+          "message": "path does not exist: '/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-budget-attribution-r1/FINDINGS.md'",
+          "ok": false
+        }
+      }
+    },
+    {
+      "kind": "structured read of JSON proof",
+      "result": {
+        "content": [
+          {
+            "text": "{\"ok\":false,\"error\":\"not_found\",\"message\":\"path does not exist: '/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-budget-attribution-r1/retained-source-budget-attribution-r1.json'\",\"details\":{},\"hub_request_id\":\"hreq_6dc95e86ac024c8a\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "details": {},
+          "error": "not_found",
+          "hub_request_id": "hreq_6dc95e86ac024c8a",
+          "message": "path does not exist: '/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-budget-attribution-r1/retained-source-budget-attribution-r1.json'",
+          "ok": false
+        }
+      }
+    },
+    {
+      "kind": "structured exact-directory list",
+      "result": {
+        "content": [
+          {
+            "text": "{\"ok\":false,\"error\":\"not_found\",\"message\":\"path does not exist: '/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-budget-attribution-r1'\",\"details\":{},\"hub_request_id\":\"hreq_d9e44294e316448f\"}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "details": {},
+          "error": "not_found",
+          "hub_request_id": "hreq_d9e44294e316448f",
+          "message": "path does not exist: '/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-budget-attribution-r1'",
+          "ok": false
+        }
+      }
+    },
+    {
+      "kind": "final read-only GCP exact directory observation",
+      "result": {
+        "content": [
+          {
+            "text": "{\"ok\":true,\"output\":\"{\\\"exists\\\": false, \\\"symlink\\\": false, \\\"files\\\": []}\",\"duration\":0.22,\"returncode\":0}",
+            "type": "text"
+          }
+        ],
+        "isError": false,
+        "structuredContent": {
+          "duration": 0.22,
+          "ok": true,
+          "output": "{\"exists\": false, \"symlink\": false, \"files\": []}",
+          "returncode": 0
+        }
+      }
+    }
+  ],
+  "runtimeOrControlChanges": 0,
+  "schema": "pinkha-heading-budget-report-write-reconciliation/1",
+  "scope": "GCP report creation only; no Mac or reader invocation"
+}
