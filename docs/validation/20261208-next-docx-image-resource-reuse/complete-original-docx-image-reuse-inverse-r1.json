@@ -1,0 +1,52 @@
+{
+  "baseline": {
+    "bytes": 55518,
+    "gitBlob": "9a320d3b3bf37dcada17a60bfa9b165c95b96507",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-native-image-media-reuse-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "sha256": "d70716b0b340b2613c6d048e1f02538202bad47de9038d37d77aae21579395c6"
+  },
+  "candidate": {
+    "bytes": 56432,
+    "gitBlob": "effd2f06daaea3ff8c602768ca15b29061ef6ed8",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-native-image-media-reuse-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "sha256": "d17c70ee6820ef5e2f6f8407cdb66e3f3f2e05233ec5b33c5376b2b0005b72b9"
+  },
+  "fixtureBaseline": {
+    "bytes": 25260,
+    "gitBlob": "8f66890c114e7c1e2c04fd73dfae84456a651841",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-native-image-media-reuse-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXImageResourceReuseTests.swift",
+    "sha256": "bc95cd231e2e7ff56c66957c583435fa3ba87312d50ac15a231ef1d77d45c483"
+  },
+  "fixtureCandidate": {
+    "bytes": 25260,
+    "gitBlob": "8f66890c114e7c1e2c04fd73dfae84456a651841",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-native-image-media-reuse-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXImageResourceReuseTests.swift",
+    "sha256": "bc95cd231e2e7ff56c66957c583435fa3ba87312d50ac15a231ef1d77d45c483"
+  },
+  "forwardAndReverseWholeBytes": true,
+  "nativeExecuted": false,
+  "operationCount": 3,
+  "operations": [
+    {
+      "after": "        var imagesByBlockID: [String: ImageResource] = [:]\n        // One export may contain many occurrences of the same immutable native\n        // image. Match opaque identity bytes before comparing the full capture.\n        var imagesByNativeObjectID: [Data: [ImageResource]] = [:]\n",
+      "before": "        var imagesByBlockID: [String: ImageResource] = [:]\n",
+      "occurrences": 1,
+      "why": "Add only a per-Writer exact-native-identity resource lookup"
+    },
+    {
+      "after": "            // Drawing identity and geometry belong to each occurrence. Media\n            // identity belongs to one complete, byte-equivalent native capture.\n            let drawingID = imagesByBlockID.count + 1\n            let nativeID = Data(image.nativeObjectID.utf8)\n            let resource: ImageResource\n            if let reused = imagesByNativeObjectID[nativeID]?.first(where: {\n                $0.image == image &&\n                $0.image.fileName.utf8.elementsEqual(image.fileName.utf8)\n            }) {\n                resource = reused\n            } else {\n                let number = images.count + 1\n                resource = ImageResource(image: image, relationshipID: \"image\\(number)\",\n                    target: \"media/image\\(number).\\(image.format.fileExtension)\", drawingID: number,\n                    displayData: image.orientation == .up ? nil : try Self.orientedDisplayPNG(image))\n                images.append(resource)\n                imagesByNativeObjectID[nativeID, default: []].append(resource)\n            }\n            imagesByBlockID[blockID] = resource\n            let name = try xml(image.fileName.isEmpty ? \"Image \\(drawingID)\" : image.fileName)\n",
+      "before": "            let number = images.count + 1\n            let resource = ImageResource(image: image, relationshipID: \"image\\(number)\",\n                target: \"media/image\\(number).\\(image.format.fileExtension)\", drawingID: number,\n                displayData: image.orientation == .up ? nil : try Self.orientedDisplayPNG(image))\n            images.append(resource)\n            imagesByBlockID[blockID] = resource\n            let name = try xml(image.fileName.isEmpty ? \"Image \\(number)\" : image.fileName)\n",
+      "occurrences": 1,
+      "why": "Reuse only a full immutable capture; compute each drawing identity independently"
+    },
+    {
+      "after": "<wp:docPr id=\"\\(drawingID)\"",
+      "before": "<wp:docPr id=\"\\(number)\"",
+      "occurrences": 1,
+      "why": "Preserve a unique docPr for every rendered occurrence"
+    }
+  ],
+  "parent": "e7f0b77cfe25f7586ede07bed24c95381e3d44e2",
+  "sameFixture": true,
+  "schema": "pinkha-original-docx-image-reuse-inverse/1"
+}
