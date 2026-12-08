@@ -1,0 +1,168 @@
+{
+  "MacCalls": 0,
+  "NativeInvocations": 0,
+  "atUTC": "2026-12-08T21:22:39.033677+00:00",
+  "candidateUnchanged": true,
+  "checks": [
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "original-real-unlink-reproduces-ENOENT",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": null,
+      "name": "active-private-file-disappearance",
+      "observedException": null,
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": null,
+      "name": "active-private-directory-disappearance",
+      "observedException": null,
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "closed-child-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "retired-child-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "unregistered-child-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "other-child-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "control-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "source-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "checkouts-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "repositories-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "artifacts-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "downloads-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "configuration-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "security-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "workspace-state.json-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "protected-scandir-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "FileNotFoundError",
+      "name": "closed-scandir-remains-strict",
+      "observedException": "FileNotFoundError",
+      "pass": true,
+      "realFilesystemRemovals": 1
+    },
+    {
+      "expectedException": "PermissionError",
+      "name": "permission-error-propagates",
+      "observedException": "PermissionError",
+      "pass": true,
+      "realFilesystemRemovals": 0
+    },
+    {
+      "expectedException": "NotADirectoryError",
+      "name": "non-directory-error-propagates",
+      "observedException": "NotADirectoryError",
+      "pass": true,
+      "realFilesystemRemovals": 0
+    },
+    {
+      "expectedException": "AssertionError",
+      "name": "257-missing-nodes-fails-closed",
+      "observedException": "AssertionError",
+      "pass": true,
+      "realFilesystemRemovals": 257
+    },
+    {
+      "amounts": [
+        77824,
+        77824
+      ],
+      "name": "original-inode-physical-block-accounting-and-symlink-nonfollow-preserved",
+      "pass": true
+    }
+  ],
+  "failed": 0,
+  "originalUnchanged": true,
+  "passed": 22,
+  "schema": "pinkha-original-allocation-filesystem-source-controls/1",
+  "scope": "Actual extracted allocation helpers on owned GCP temporary filesystem; genuine unlink/rmdir races and explicit OS error controls. Synthetic child lifecycle records only. No Swift, Mac or Native execution."
+}

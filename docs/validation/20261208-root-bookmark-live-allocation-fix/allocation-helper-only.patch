@@ -1,0 +1,61 @@
+--- original-b552/run_original_revision_bookmarks.py
++++ root-source-only/run_original_revision_bookmarks.py
+@@ -347,18 +347,56 @@
+     return rows
+ 
+ def allocated_owned_bytes():
++    # Only the original, registered, unreaped Native child owns mutable output.
++    active = any(label == "original-native15" and child.returncode is None
++                 and id(child) not in retired_popen_identities
++                 and child_rows.get(id(child), {}).get("launchStarted") is True
++                 for label, child in children)
++    mutable = WORK/"component"/".build"
++    protected = [mutable/name for name in
++                 ("checkouts", "repositories", "artifacts", "downloads",
++                  "configuration", "security", "workspace-state.json")]
++    missing = []
++    def allowed_missing(path):
++        return (active and mutable in path.parents
++                and not any(path == root or root in path.parents for root in protected))
++    def record_missing(path):
++        assert len(missing) < 256, "Bounded active compiler temporary observations"
++        missing.append(str(path.relative_to(WORK)))
++    def walk_error(error):
++        if (isinstance(error, FileNotFoundError)
++                and isinstance(error.filename, str)
++                and allowed_missing(P(error.filename))):
++            record_missing(P(error.filename))
++            return
++        raise error
+     total=count=0; seen=set()
+     for root in [control,WORK]:
+         if not os.path.lexists(root): continue
+         assert root.is_dir() and not root.is_symlink() and root.resolve()==root
+-        for directory,ds,fs in os.walk(root,followlinks=False):
++        for directory,ds,fs in os.walk(root,followlinks=False,onerror=walk_error):
+             for p in [P(directory),*[P(directory)/n for n in fs],
+                       *[P(directory)/n for n in ds if (P(directory)/n).is_symlink()]]:
+                 count+=1
+                 assert count<=150000, "Private input/cache/output node bound"
+-                st=p.lstat(); key=(st.st_dev,st.st_ino)
++                try:
++                    st=p.lstat()
++                except FileNotFoundError:
++                    if not allowed_missing(p):
++                        raise
++                    record_missing(p)
++                    continue
++                key=(st.st_dev,st.st_ino)
+                 if key not in seen:
+                     total+=st.st_blocks*512; seen.add(key)
++    previous = r.get("transientAllocationObservations", {})
++    r["transientAllocationObservations"] = {
++        "totalMissingObservations": previous.get("totalMissingObservations", 0)+len(missing),
++        "lastSampleMissingCount": len(missing),
++        "lastNonemptySamplePaths": missing or previous.get("lastNonemptySamplePaths", []),
++        "activeOwnedNative": active,
++        "strictOutsidePrivateMutableOutput": True,
++        "completeMissingPathHistoryClaimed": False}
+     return total
+ 
+ def observe_budget(label, force=False):
