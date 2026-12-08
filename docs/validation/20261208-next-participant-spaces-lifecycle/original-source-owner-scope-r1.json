@@ -1,0 +1,130 @@
+{
+  "allObservedMaterializedSourceSHA256": "f6a761b04d4af9a19e9fa851fbc9eb07ba21d21f47b9e792b52c4ffa42fa0896",
+  "atUTC": "2026-12-08T22:11:23.941184+00:00",
+  "boundedDiscoveryIsNotGlobalAbsence": true,
+  "controllerClosure": {
+    "controllerPGID": 3230367,
+    "controllerPID": 3230368,
+    "groupAbsent": true,
+    "pidAbsent": true
+  },
+  "currentRole": {
+    "bytes": 3721,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-after-core18-complete-terminal-r1.json",
+    "sha256": "847e0dd646304b8381ceabbf3fae5ae95a9d2b3207b4084cec7cc953a9707d3d"
+  },
+  "dirtyExactRows": 0,
+  "durationSeconds": 72.53,
+  "exit": 0,
+  "job": "job_ffc86cb89423",
+  "materializedBrokenGitRowsStillUnknown": 4,
+  "materializedOriginalCopies": 18,
+  "missingOrUnknownRowsStillHeld": 409,
+  "nativeInvocations": 0,
+  "noCurrentMacReaderPendingInThisLane": true,
+  "observedRoots": 1166,
+  "originalCommandGroups": 2645,
+  "originalJob": {
+    "bytes": 4843,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/actual-one-original-ownership-job-r1.private.json",
+    "sha256": "34fbbed2066a974e93607fc26fb0e84a52ce01b25270ce41720993a02b9f20d2"
+  },
+  "originalReaderSHA256": "bc98f57f4870e60554bbff379d09287d4723eafb1d348c88dd39dac9e50287e2",
+  "privateFullAccounting": {
+    "bytes": 900698,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/complete-original-exact-ownership-accounting-r1.private.json",
+    "sha256": "c86bb5fe786a8102e2e4841782508a0cfa195dfdffe7b4466e4ec4b19ffbf1e2"
+  },
+  "remoteReaderSelfAbsenceIndependentlyObserved": false,
+  "schema": "engine-original-participant-exact-owner-read-safe-closure/1",
+  "scope": [
+    "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+    "AnytypeTests/Services/ParticipantSpacesStorageLifecycleTests.swift"
+  ],
+  "scopeConclusion": "No dirty exact source/fixture path observed. All 18 materialized source copies equal shared83e bytes. Four broken-Git foreign physical scopes remain UNKNOWN/held and are excluded from any writes. Fresh shared-source/project and exact owner checks remain required for the isolated new consumer claim; none of these observations releases provider/SDK/native producer ownership.",
+  "sourceMiB": [
+    64,
+    256
+  ],
+  "threeHosts": [
+    {
+      "commands": 606,
+      "discovery": {
+        "depthLimit": 5,
+        "directoryLimit": 20000,
+        "errors": [],
+        "truncated": true,
+        "visitedDirectories": 20001
+      },
+      "freshPGIDAbsent": true,
+      "freshPIDAbsent": true,
+      "host": "gcp",
+      "observedRoots": 363,
+      "pgid": 3230370,
+      "pid": 3230370,
+      "raw": {
+        "bytes": 270150,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/ownership-gcp-r1.stdout",
+        "sha256": "3065935ac4790c5081dedb43c6f85d0b5b82016e00045765de0eb9010d291155"
+      },
+      "result": {
+        "bytes": 1086,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/ownership-gcp-result-r1.json",
+        "sha256": "ecce6ae051003394714f0d864c16a202dc841c9aefbb7877c269c983ac5efb87"
+      }
+    },
+    {
+      "commands": 1058,
+      "discovery": {
+        "depthLimit": 5,
+        "directoryLimit": 20000,
+        "errors": [],
+        "truncated": true,
+        "visitedDirectories": 20001
+      },
+      "freshPGIDAbsent": true,
+      "freshPIDAbsent": true,
+      "host": "mac1",
+      "observedRoots": 438,
+      "pgid": 3231630,
+      "pid": 3231630,
+      "raw": {
+        "bytes": 509801,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/ownership-mac1-r1.stdout",
+        "sha256": "c510cb580d660de8629cfba0bfb77de4de3135587cfa12ed3be7aebb80c3fc58"
+      },
+      "result": {
+        "bytes": 1092,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/ownership-mac1-result-r1.json",
+        "sha256": "47ef1f9df7738119179d3832323730bef896e73d47147c60b0710bd1705610cc"
+      }
+    },
+    {
+      "commands": 981,
+      "discovery": {
+        "depthLimit": 5,
+        "directoryLimit": 20000,
+        "errors": [],
+        "truncated": true,
+        "visitedDirectories": 20001
+      },
+      "freshPGIDAbsent": true,
+      "freshPIDAbsent": true,
+      "host": "mac2",
+      "observedRoots": 365,
+      "pgid": 3231692,
+      "pid": 3231692,
+      "raw": {
+        "bytes": 419568,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/ownership-mac2-r1.stdout",
+        "sha256": "023546783f36bddbeb218c2fe205bffff3f0aac378034f8695f26230acf74915"
+      },
+      "result": {
+        "bytes": 1090,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/ownership-mac2-result-r1.json",
+        "sha256": "0fd9aff8aca07339a7b871b05ce0edebe8a68c8ef305e23cb035da0db3b8c0cb"
+      }
+    }
+  ],
+  "unknownOwnershipReleaseInferred": false
+}
