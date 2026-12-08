@@ -1,0 +1,106 @@
+{
+  "schema": "pinkha-heading-controller6843-final-authority-invoker-inverse/1",
+  "atUTC": "2026-12-08T04:56:35.232165+00:00",
+  "grant": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/root-one-original-controller6843-closure-read-r1.json",
+    "bytes": 4398,
+    "sha256": "b447e7c888c2cae6fd68b14e7d13a90db712e3c870fa5358e14dcee024ab2b25",
+    "gitBlob": "d9a35ee865367bd26e7f81afb1c22df2df9e948c"
+  },
+  "launcher": {
+    "parent": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/launch-heading-r3-controller6843-closure-r1.template.py",
+      "bytes": 20531,
+      "sha256": "b8c205bf04f20e77637ab98957b991036f63ad30c19cd3c9b093c11bb8537454",
+      "gitBlob": "bd90728dcaa6af56299a7e7f00bd49259390235e"
+    },
+    "child": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/launch-heading-r3-controller6843-closure-r1.py",
+      "bytes": 20549,
+      "sha256": "30dcc34bc4a9543ed92e9181c3fd70601869aa8b33d4da665dd0c2ee58ba2183",
+      "gitBlob": "a01f06720476dac0fa3822a693ae48e49191be2b"
+    },
+    "operations": [
+      {
+        "before": "ROOT_READ_GRANT_SHA256=\"UNBOUND_ROOT_HEADING_R3_CONTROLLER6843_CLOSURE\"",
+        "after": "ROOT_READ_GRANT_SHA256=\"b447e7c888c2cae6fd68b14e7d13a90db712e3c870fa5358e14dcee024ab2b25\"",
+        "count": 1
+      }
+    ],
+    "wholeInverseExact": true,
+    "all4FunctionsExact": true
+  },
+  "invoker": {
+    "parent": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1/invoke-one-heading-metadata-reader261-closure-r1.py",
+      "bytes": 3116,
+      "sha256": "66bcb3102fe406dc0b861d2b8ab86f6aa2a6c0260dd45b8026903da35152e6b9",
+      "gitBlob": "0e6ce980947a50797340b0db8772d9f78c3ff150"
+    },
+    "child": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/invoke-one-heading-controller6843-closure-r1.py",
+      "bytes": 2941,
+      "sha256": "cb9e2c734f3306d302cfcdea8e0fe4cfbf278314255062efe2ab5cf46f183e56",
+      "gitBlob": "321ba2664006c1e0e2028aafbda840ff0db5405b"
+    },
+    "operations": [
+      {
+        "before": "D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1')",
+        "after": "D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1')",
+        "count": 1,
+        "parentSHA256": "66bcb3102fe406dc0b861d2b8ab86f6aa2a6c0260dd45b8026903da35152e6b9",
+        "childSHA256": "8f6498c89125764d88e6e2811a14c68d215f210db4fe043dc33c4cc6713af73a"
+      },
+      {
+        "before": "CHECKS=[('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1/root-one-original-reader261-closure-grant-r1.json', 4911, 'd075ce3d5f0fe67370d5f06ed0dda5eb70b1ebd88624d6c0dc218e29894ba687'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-full-custody-r1/initial-refusal-metadata-r1/actor70115-closure-r1/root-complete-reader70115-source-review-r1.json', 10674, 'c98a853b5fee9939ceac98e023312df895cfc608d665797672b44d7eaa3a0015'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1/read-heading-metadata-reader261-closure-r1.py', 4097, 'f05064e276023016dcb0332118f4bfc7e7831d1db9260101289d89948bc015d6'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r2-current-metadata-custody-r2/independent-closure-r1/metadata-explanation-r1/actor261-closure-r1/launch-heading-metadata-reader261-closure-r1.py', 17970, '37dc229e7fad2f9108d238b7374adcd24d092671166cbc6d945de3ba131fb072')]",
+        "after": "CHECKS=[('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/root-one-original-controller6843-closure-read-r1.json', 4398, 'b447e7c888c2cae6fd68b14e7d13a90db712e3c870fa5358e14dcee024ab2b25'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/whole-controller6843-source-inverse-r1.json', 20953, '87775050bb420edb44d7913dbadabff07a56a08d1e6789c81b6cdec01b51afa7'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/read-heading-r3-controller6843-closure-r1.py', 7033, '444604d565b126d59cf0510d07ce03c1ac5b5a8df04bd1740a5e70792fdf81d3'), ('/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-refusal-r1/actor6843-closure-r1/launch-heading-r3-controller6843-closure-r1.py', 20549, '30dcc34bc4a9543ed92e9181c3fd70601869aa8b33d4da665dd0c2ee58ba2183')]",
+        "count": 1,
+        "parentSHA256": "8f6498c89125764d88e6e2811a14c68d215f210db4fe043dc33c4cc6713af73a",
+        "childSHA256": "7d35a3bf904856f952bf9bda3d996b2a7d8dc15a328514362c594e300a58c186"
+      },
+      {
+        "before": "for name in ('reader261-closure-invocation-intent-r1.json', 'reader261-closure-transport-r1.json', 'reader261-closure-stdout-r1.bin', 'reader261-closure-stderr-r1.bin', 'actual-reader261-closure-r1.json'):",
+        "after": "for name in ('controller6843-closure-invocation-intent-r1.json', 'controller6843-closure-transport-r1.json', 'controller6843-closure-stdout-r1.bin', 'controller6843-closure-stderr-r1.bin', 'actual-controller6843-closure-r1.json'):",
+        "count": 1,
+        "parentSHA256": "7d35a3bf904856f952bf9bda3d996b2a7d8dc15a328514362c594e300a58c186",
+        "childSHA256": "49c15a10eadc36b90f2dcdaf3b86062d3b70e1b2d8bbe0d9d352e21c4d754301"
+      },
+      {
+        "before": " assert not os.path.lexists(D/name),\"The single reader261 closure read has already started or has output\"",
+        "after": " assert not os.path.lexists(D/name),\"The single controller6843 closure read has already started or has output\"",
+        "count": 1,
+        "parentSHA256": "49c15a10eadc36b90f2dcdaf3b86062d3b70e1b2d8bbe0d9d352e21c4d754301",
+        "childSHA256": "810dfe259a5f1ee9b71320d68e9f54e06d1fd017d502ec1d773c30ac71f76e1a"
+      },
+      {
+        "before": "intent={\"schema\":\"pinkha-one-heading-metadata-reader261-closure-intent/1\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"grantSHA256\":'d075ce3d5f0fe67370d5f06ed0dda5eb70b1ebd88624d6c0dc218e29894ba687',\"count\":1,\"state\":\"ONE_EXACT_READER261_CLOSURE_READ_NOW\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"freshGCP\":{\"freeDiskBytes\":disk.free,\"availableMemoryBytes\":memory[\"MemAvailable\"]},\"temporaryGCPMiB\":{\"disk\":256,\"memory\":512},\"nativeReplay\":False,\"resourceRelease\":False}",
+        "after": "intent={\"schema\":\"pinkha-one-heading-r3-controller6843-closure-intent/1\",\"atUTC\":datetime.datetime.now(datetime.timezone.utc).isoformat(),\"grantSHA256\":'b447e7c888c2cae6fd68b14e7d13a90db712e3c870fa5358e14dcee024ab2b25',\"count\":1,\"state\":\"ONE_EXACT_CONTROLLER6843_CLOSURE_READ_NOW\",\"pid\":os.getpid(),\"pgid\":os.getpgrp(),\"freshGCP\":{\"freeDiskBytes\":disk.free,\"availableMemoryBytes\":memory[\"MemAvailable\"]},\"temporaryGCPMiB\":{\"disk\":256,\"memory\":512},\"nativeReplay\":False,\"resourceRelease\":False}",
+        "count": 1,
+        "parentSHA256": "810dfe259a5f1ee9b71320d68e9f54e06d1fd017d502ec1d773c30ac71f76e1a",
+        "childSHA256": "725a6182bf5fed073d039bcbbdbee7cac6194a39ca8e5ba067ec54e7103e2f13"
+      },
+      {
+        "before": "with (D/\"reader261-closure-invocation-intent-r1.json\").open(\"x\") as f:json.dump(intent,f,indent=2,sort_keys=True);f.write(\"\\n\")",
+        "after": "with (D/\"controller6843-closure-invocation-intent-r1.json\").open(\"x\") as f:json.dump(intent,f,indent=2,sort_keys=True);f.write(\"\\n\")",
+        "count": 1,
+        "parentSHA256": "725a6182bf5fed073d039bcbbdbee7cac6194a39ca8e5ba067ec54e7103e2f13",
+        "childSHA256": "a14aadcda3134c50e453e5e724a6c572c8ae8275a1badf3d5d9725a549435048"
+      },
+      {
+        "before": "os.execv(\"/usr/bin/python3\",[\"/usr/bin/python3\",str(D/\"launch-heading-metadata-reader261-closure-r1.py\")])",
+        "after": "os.execv(\"/usr/bin/python3\",[\"/usr/bin/python3\",str(D/\"launch-heading-r3-controller6843-closure-r1.py\")])",
+        "count": 1,
+        "parentSHA256": "a14aadcda3134c50e453e5e724a6c572c8ae8275a1badf3d5d9725a549435048",
+        "childSHA256": "cb9e2c734f3306d302cfcdea8e0fe4cfbf278314255062efe2ab5cf46f183e56"
+      }
+    ],
+    "wholeInverseExact": true,
+    "normalizedASTExact": true,
+    "atomicExclusiveIntentBeforeExecPreserved": true
+  },
+  "authorizedOnce": true,
+  "submissions": 0,
+  "actualMacReads": 0,
+  "newNative": false,
+  "SentinelSeconds": 180
+}
