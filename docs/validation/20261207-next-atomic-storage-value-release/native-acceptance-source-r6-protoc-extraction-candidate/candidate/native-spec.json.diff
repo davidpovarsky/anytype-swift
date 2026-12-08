@@ -1,0 +1,96 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r5-pcm-tmp-candidate/candidate/native-spec.json
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r6-protoc-extraction-candidate/candidate/native-spec.json
+@@ -1,10 +1,16 @@
+ {
+   "attempt": "candidate-r5-pcm-tmp-20261208-f4487ab8",
+-  "baselinePrerequisite": null,
++  "baselinePrerequisite": {
++    "bytes": 12850,
++    "cohort": "baseline",
++    "qualifiedMethodCount": 10,
++    "sha256": "0397f5efc93336faeeccd2662d4c5401a7045a3f5ced52fdd09b07acc94af549",
++    "source": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771"
++  },
+   "baselineSource": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+   "cohort": "candidate",
+   "control": "/Users/m1/builds/pinkha-next-atomic-storage-controls-r5-pcm-tmp-255b921a-f4487ab8/native-candidate-r5-pcm-tmp",
+-  "controllerSHA256": "a69bf1947c553e972c092739ceb571f20a8d0c0a6e54b4abdf5d69f3fb49e3bd",
++  "controllerSHA256": "0267fe79e81af8a2e57c801faf817591edeb315ef49fcfb8d360482e2510ea26",
+   "dependencies": {
+     "actualArtifactCount": "NOT_RUN; preserve complete actual tree",
+     "defaultProtocPreserved": true,
+@@ -15,7 +21,33 @@
+     "trackedEntries": 1028
+   },
+   "destination": "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+-  "executionBinding": null,
++  "executionBinding": {
++    "actualNativeAuthority": "SEPARATE_ROOT_GRANT_REQUIRED",
++    "currentPeerEvidence": [
++      {
++        "agent_id": "agent-47d24eb4e77347f6a89ad79ed46edd17",
++        "bytes": 2913,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-current-native-admission-r5-root/root-current-held-peer-envelopes-20261208-0639-r1.json",
++        "sha256": "f1496663a2f37a8c9663c38c59e948ad466279cb36dfb6297527f610f5235a03"
++      },
++      {
++        "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
++        "bytes": 2913,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-current-native-admission-r5-root/root-current-held-peer-envelopes-20261208-0639-r1.json",
++        "sha256": "f1496663a2f37a8c9663c38c59e948ad466279cb36dfb6297527f610f5235a03"
++      },
++      {
++        "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
++        "bytes": 2913,
++        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/core40-current-native-admission-r5-root/root-current-held-peer-envelopes-20261208-0639-r1.json",
++        "sha256": "f1496663a2f37a8c9663c38c59e948ad466279cb36dfb6297527f610f5235a03"
++      }
++    ],
++    "qualifiedRootHEAD": "83eac610282470663ef9ae493070ee4576f07d49",
++    "resourceRelease": false,
++    "sourceOnly": true,
++    "state": "BOUND_FOR_SEPARATE_ROOT_ALLOCATION"
++  },
+   "expectedCases": [
+     "AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()",
+     "AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()",
+@@ -91,10 +123,10 @@
+       "sha256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc"
+     },
+     {
+-      "bytes": null,
++      "bytes": 12850,
+       "mode": "100644",
+       "path": "accepted-baseline-disposition.json",
+-      "sha256": null
++      "sha256": "0397f5efc93336faeeccd2662d4c5401a7045a3f5ced52fdd09b07acc94af549"
+     }
+   ],
+   "jobs": 1,
+@@ -143,7 +175,7 @@
+       "diskBytes": 268435456,
+       "label": "root",
+       "memoryBytes": 268435456,
+-      "note": "Current conservative Root-confirmed envelope retained for source preparation. No release, dispatch or historical review reuse; the original live canonical capacity checks and a separate current Root allocation remain mandatory."
++      "note": "Exact current Root f1496663 held-role envelope; source preparation only. Original live canonical capacity/unknown/foreign/OS guards and separate one-use Native allocation remain required."
+     },
+     {
+       "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+@@ -151,7 +183,7 @@
+       "diskBytes": 2751463424,
+       "label": "engine",
+       "memoryBytes": 2415919104,
+-      "note": "Current conservative Root-confirmed envelope retained for source preparation. No release, dispatch or historical review reuse; the original live canonical capacity checks and a separate current Root allocation remain mandatory."
++      "note": "Exact current Root f1496663 held-role envelope; source preparation only. Original live canonical capacity/unknown/foreign/OS guards and separate one-use Native allocation remain required."
+     },
+     {
+       "agent_id": "agent-30674a23edc04dc3b3771c6d255c64dd",
+@@ -159,7 +191,7 @@
+       "diskBytes": 2751463424,
+       "label": "research",
+       "memoryBytes": 2415919104,
+-      "note": "Current conservative Root-confirmed envelope retained for source preparation. No release, dispatch or historical review reuse; the original live canonical capacity checks and a separate current Root allocation remain mandatory."
++      "note": "Exact current Root f1496663 held-role envelope; source preparation only. Original live canonical capacity/unknown/foreign/OS guards and separate one-use Native allocation remain required."
+     }
+   ],
+   "qualifiedRootHEAD": "83eac610282470663ef9ae493070ee4576f07d49",
