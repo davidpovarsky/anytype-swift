@@ -1,0 +1,10 @@
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableBlockView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableBlockView.swift
+@@ -25,6 +25,7 @@
+     }
+ 
+     func update(with configuration: SimpleTableBlockContentConfiguration) {
++        cancellables.removeAll()
+         viewModel = nil
+         spreadsheetLayout.invalidateEverything()
+         modelsSubscriptions.removeAll()
