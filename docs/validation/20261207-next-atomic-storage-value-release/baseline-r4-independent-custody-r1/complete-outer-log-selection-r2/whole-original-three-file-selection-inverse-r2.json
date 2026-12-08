@@ -1,0 +1,1549 @@
+{
+  "MacActions": 0,
+  "NativeInvocations": 0,
+  "actualCustodyPass": false,
+  "actualPriorCustodyFailureRetained": true,
+  "actualWrapperBudgetFailure": {
+    "erasedByCustody": false,
+    "wrapperAllowanceBytes": 25165824,
+    "wrapperKernelMaxRSSBytes": 33161216,
+    "wrapperMemoryBudgetExceeded": true
+  },
+  "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "all198RawMetadataTuplesExact": true,
+  "all22WitnessBindingsExact": true,
+  "all234PriorBindingsExact": true,
+  "allProtectedBodiesReverified": true,
+  "allWholeForwardInverseExact": true,
+  "archiveAndFourRootLiveVerificationBlockByteExact": true,
+  "atUTC": "2026-12-08T05:54:48.163339+00:00",
+  "boundBodyCount": 237,
+  "candidateExecutionAuthorized": false,
+  "controlNodeCount": 2283,
+  "controlRegularFileCount": 2275,
+  "launcher": {
+    "childBytes": 10561,
+    "childSHA256": "537c233ba088f518de68f7b5cbf12be93b6a569427c951aa885ef44132353459",
+    "operations": [
+      {
+        "byteOffsetsBefore": [
+          230
+        ],
+        "new": "BASE=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2\")",
+        "occurrences": 1,
+        "old": "BASE=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1\")",
+        "sha256After": "3d2fa0c98b428e8a3c4ef343e0461d958ef792f58589c4273a4a684f986d805c",
+        "sha256Before": "137943bab1540e41625c45af102fd039186dc4e1b8a50f52b0965807eb76fe0c"
+      },
+      {
+        "byteOffsetsBefore": [
+          398
+        ],
+        "new": "SOURCE=BASE/\"read-current-originals-r2.py\"",
+        "occurrences": 1,
+        "old": "SOURCE=BASE/\"read-current-originals-r1.py\"",
+        "sha256After": "19844ea83c6bb1d50c47e48cc4d657680e5feb87f9028d77eee62a1409da8892",
+        "sha256Before": "3d2fa0c98b428e8a3c4ef343e0461d958ef792f58589c4273a4a684f986d805c"
+      },
+      {
+        "byteOffsetsBefore": [
+          441
+        ],
+        "new": "EXPECTED=\"06961bdb605e745926a704f54754cf2a602121faccaec766c187715e71cec1e2\"",
+        "occurrences": 1,
+        "old": "EXPECTED=\"94ea0fbbf0f40823fa2e770b32758465332bbdc507470d4fbf5a79c00f14ad66\"",
+        "sha256After": "60ccfcd260533bfba001d618b3d785e0274ad36f2b94de8c37d9ab9224632f3f",
+        "sha256Before": "19844ea83c6bb1d50c47e48cc4d657680e5feb87f9028d77eee62a1409da8892"
+      },
+      {
+        "byteOffsetsBefore": [
+          517
+        ],
+        "new": "ROOT_GRANT_SHA256=\"UNBOUND_SEPARATE_ROOT_ATOMIC_BASELINE_R4_CUSTODY_R2_GRANT\"",
+        "occurrences": 1,
+        "old": "ROOT_GRANT_SHA256=\"UNBOUND_SEPARATE_ROOT_ATOMIC_BASELINE_R4_CUSTODY_READ_GRANT\"",
+        "sha256After": "eed63a8303b92c023bbbb3f494f0e855aa15c752691b3714c5591bd9605073a9",
+        "sha256Before": "60ccfcd260533bfba001d618b3d785e0274ad36f2b94de8c37d9ab9224632f3f"
+      },
+      {
+        "byteOffsetsBefore": [
+          595
+        ],
+        "new": "ROOT_GRANT_PATH=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/root-one-original-atomic-r4-custody-read-r2.json\")",
+        "occurrences": 1,
+        "old": "ROOT_GRANT_PATH=Path(\"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/root-one-original-atomic-r4-custody-read-grant-r1.json\")",
+        "sha256After": "e3a4c580376c0d0bbee06d60e42bfa3ca77492b40fac98f1013c5378de18d8a9",
+        "sha256Before": "eed63a8303b92c023bbbb3f494f0e855aa15c752691b3714c5591bd9605073a9"
+      },
+      {
+        "byteOffsetsBefore": [
+          7039
+        ],
+        "new": "assert len(v[\"originalBindings\"])==237 and v[\"originalRawResultAndLeasesUnchanged\"] is True",
+        "occurrences": 1,
+        "old": "assert len(v[\"originalBindings\"])==234 and v[\"originalRawResultAndLeasesUnchanged\"] is True",
+        "sha256After": "428130f9b44ce1fcd720b29982ed238a96c5704f2209509dc4b91e76e4b0b48c",
+        "sha256Before": "e3a4c580376c0d0bbee06d60e42bfa3ca77492b40fac98f1013c5378de18d8a9"
+      },
+      {
+        "byteOffsetsBefore": [
+          7738
+        ],
+        "new": "assert len(v[\"rawFiles\"])==39 and v[\"rawCapturedBytes\"]==718799 and len(v[\"captured22Witnesses\"])==22\n            assert v[\"all237OriginalBodiesReverified\"] is True and v[\"completeControlMembershipMatched\"] is True and v[\"completeControlRegularFiles\"]==2275\n            assert len(v[\"additionalExpectedBodies\"])==len(v[\"additionalPhysicalMetadataBefore\"])==3\n            assert v[\"additionalPhysicalMetadataBefore\"]==v[\"additionalPhysicalMetadataAfter\"]\n            assert all(x[\"previousPhysicalBodyCaptured\"] is False for x in v[\"additionalExpectedBodies\"])",
+        "occurrences": 1,
+        "old": "assert len(v[\"rawFiles\"])==36 and v[\"rawCapturedBytes\"]==639828 and len(v[\"captured22Witnesses\"])==22",
+        "sha256After": "a0e24aad8c4650d7dc9b2231792d90167d2a2ed0088d1c6d9e6f66962ab7177f",
+        "sha256Before": "428130f9b44ce1fcd720b29982ed238a96c5704f2209509dc4b91e76e4b0b48c"
+      },
+      {
+        "byteOffsetsBefore": [
+          9722
+        ],
+        "new": "observationCount=91,originalSourceCount=69,originalBindingsCount=237,",
+        "occurrences": 1,
+        "old": "observationCount=91,originalSourceCount=69,originalBindingsCount=234,",
+        "sha256After": "537c233ba088f518de68f7b5cbf12be93b6a569427c951aa885ef44132353459",
+        "sha256Before": "a0e24aad8c4650d7dc9b2231792d90167d2a2ed0088d1c6d9e6f66962ab7177f"
+      }
+    ],
+    "parent": {
+      "bytes": 10047,
+      "gitBlobSHA": "f1007d4fb1dceeada4a186baad49ed4d37353a21",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/launch-current-originals-r1.template.py",
+      "sha256": "137943bab1540e41625c45af102fd039186dc4e1b8a50f52b0965807eb76fe0c"
+    },
+    "wholeForwardAndReverseExact": true
+  },
+  "launcherFunctionsUnchanged": {
+    "absent": {
+      "bytes": 168,
+      "sha256": "399526b7069896ff6ff07566a90f5d26cab3c4ff64de1476cd581b3ddd9ef09e"
+    },
+    "interrupted": {
+      "bytes": 112,
+      "sha256": "bc62d15f7090c5242be6bb6ef284618e83434bbac33f7683c19d4ee22fb23377"
+    },
+    "write": {
+      "bytes": 224,
+      "sha256": "84d2a92a07f17a47a2a80580a4bd81fbc5a3a83747ccd84ad92f15f2e09cffce"
+    }
+  },
+  "nativeReceiptValidationBlockByteExact": true,
+  "originalNineAuthorHelpers": {
+    "blob": {
+      "bytes": 83,
+      "sha256": "6f261e745a4a1696b8d84b3fac142ea9305495d3d83b7a73a6299e0f0aa5f0cc"
+    },
+    "encoded": {
+      "bytes": 94,
+      "sha256": "a7bf472a0de8628b2a21d38b15e50a3137b5b8b0570342793b2c1d18afaab63f"
+    },
+    "functions": {
+      "bytes": 172,
+      "sha256": "7cd997716849b418cd73a0c3b377a7fd1fda4fe9f789831d9bc916d99452cae8"
+    },
+    "ident": {
+      "bytes": 106,
+      "sha256": "f87fa6f5fa2bcdd25ee8cecade72a06d4d0fc2eee1b087a1793b18c1dc710770"
+    },
+    "info": {
+      "bytes": 119,
+      "sha256": "4f0dc2ac24ffe6949a129c6203efc20a922338d2f9a3ec9d33a05caf49dda954"
+    },
+    "read": {
+      "bytes": 190,
+      "sha256": "1db2503b84ca6ace5dc654d17e05ba440842148558a6dad0ead5259ab111000e"
+    },
+    "reviews": {
+      "bytes": 217,
+      "sha256": "c8f999c3e187d26b635d43f434424b10233a7e972a447fba9f2b4b7c2d5c1e65"
+    },
+    "sha": {
+      "bytes": 48,
+      "sha256": "8c62ec29bc04c726d98da2222e3947e1306848fca5f401e205da48af4d70628d"
+    },
+    "transform": {
+      "bytes": 818,
+      "sha256": "4df18910986f021e60c4cd29468075c4903cb562be5418a16a43848eabe000c3"
+    }
+  },
+  "protectedOriginalBodies": [
+    {
+      "bytes": 61713,
+      "gitBlobSHA": "804cb94bf1050a5e93a06cc9bf932ba9bce375bb",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/read-current-originals-r1.py",
+      "sha256": "94ea0fbbf0f40823fa2e770b32758465332bbdc507470d4fbf5a79c00f14ad66"
+    },
+    {
+      "bytes": 10047,
+      "gitBlobSHA": "f1007d4fb1dceeada4a186baad49ed4d37353a21",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/launch-current-originals-r1.template.py",
+      "sha256": "137943bab1540e41625c45af102fd039186dc4e1b8a50f52b0965807eb76fe0c"
+    },
+    {
+      "bytes": 43985,
+      "gitBlobSHA": "68383a39155b3f95a8a193fa9eb0f059d869ebf2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r3-current-engine-identity/create-root-review-binding-r1.py",
+      "sha256": "7852da99fe7eee5f66fc0361893fa81efcb43cb916d3f10f43c2d596fe8f82eb"
+    },
+    {
+      "bytes": 164327,
+      "gitBlobSHA": "893f3867af990a2f8f2d696fa2ee5c3af932d6f3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/complete-original-raw-readback-r4.json",
+      "sha256": "dcb5efdd101bfb66de6ef655edb21a7f859bf5fe6807ee556f32c2dbb62c6caa"
+    },
+    {
+      "bytes": 824901,
+      "gitBlobSHA": "fff77a42634c0349741a79277897dea6ffcd100a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/baseline-r4-pcm-tmp-20261208-f4487ab8/control-payload.json",
+      "sha256": "5964f8d6b95555985b778894c58413c6e5ab10a9a7a3ff40c81dae8f0601e0cf"
+    },
+    {
+      "bytes": 29796,
+      "gitBlobSHA": "eace10033345d0998d07544bb4a456a4d10cf507",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/000-actual-cases.json",
+      "sha256": "bec6ca437b537af1ce997e3e69bba19052efb244be2bd3492a8511cf9a02b185"
+    },
+    {
+      "bytes": 549775,
+      "gitBlobSHA": "8dbfc204e196fb7527d1aea59650dbf3e813f9a3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/001-after-native-dependencies.json",
+      "sha256": "f4ca5df30a4ccbc7875f129d65c6e89d6f13b353b010cae1c2798d1f85ec0bd9"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/002-after-native-pulse-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27691,
+      "gitBlobSHA": "4b54281cecb5105cdd9625707b31fcff540aaae5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/003-after-native-pulse-git-tree.stdout",
+      "sha256": "3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/004-after-native-swift-log-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2988,
+      "gitBlobSHA": "d04e827d69f7e6f3e4e24ac5eaace96223352b81",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/005-after-native-swift-log-git-tree.stdout",
+      "sha256": "abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/006-after-native-swift-protobuf-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82315,
+      "gitBlobSHA": "07241874aa8a54a941337ce4a0e10e7ea044120e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/007-after-native-swift-protobuf-git-tree.stdout",
+      "sha256": "65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f"
+    },
+    {
+      "bytes": 549775,
+      "gitBlobSHA": "8dbfc204e196fb7527d1aea59650dbf3e813f9a3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/008-before-native-dependencies.json",
+      "sha256": "f4ca5df30a4ccbc7875f129d65c6e89d6f13b353b010cae1c2798d1f85ec0bd9"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/009-before-native-pulse-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 27691,
+      "gitBlobSHA": "4b54281cecb5105cdd9625707b31fcff540aaae5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/010-before-native-pulse-git-tree.stdout",
+      "sha256": "3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/011-before-native-swift-log-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 2988,
+      "gitBlobSHA": "d04e827d69f7e6f3e4e24ac5eaace96223352b81",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/012-before-native-swift-log-git-tree.stdout",
+      "sha256": "abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/013-before-native-swift-protobuf-git-tree.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 82315,
+      "gitBlobSHA": "07241874aa8a54a941337ce4a0e10e7ea044120e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/014-before-native-swift-protobuf-git-tree.stdout",
+      "sha256": "65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f"
+    },
+    {
+      "bytes": 4035809,
+      "gitBlobSHA": "6107799a67e0d567493e0286cbbecd76e3eaa840",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/015-complete-manifest.json",
+      "sha256": "1aac28717adceb8086e0be83db6dd2a7eb72e8347a42169aae71fa9a0afd7ab7"
+    },
+    {
+      "bytes": 9965,
+      "gitBlobSHA": "56793ae19d15baffb107e9e05cbc38d90612a16d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/016-executed-spec.json",
+      "sha256": "ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa"
+    },
+    {
+      "bytes": 4047747,
+      "gitBlobSHA": "1c50f415903e8ea6b90c4590fac67cfa3e2b0297",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/017-execution-receipt-before-seal.json",
+      "sha256": "23cb2b67152302499ae8d2ec234ad649284e7f00708e2e1b128f8bcc42526122"
+    },
+    {
+      "bytes": 8033,
+      "gitBlobSHA": "f0e6c0727e6b67f7259eb8a24463d8ac3a588ff8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/018-native-lease-before-seal.json",
+      "sha256": "8103b3b17e41ae1a561c4fd30057714308e86daab8aa23518b89d895e826c151"
+    },
+    {
+      "bytes": 146,
+      "gitBlobSHA": "1afcc870f17ca685d928e5a2f21fe240d6e05afe",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/019-original-destinations.stderr",
+      "sha256": "f5c54659a707485f386c3306b6e74076d772dafcaaac272a5b1217ccc4126646"
+    },
+    {
+      "bytes": 6543,
+      "gitBlobSHA": "fd8d84158e71d58e0125be03451fb6d206a348da",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/020-original-destinations.stdout",
+      "sha256": "173192f44a62ce09feadeec2168988f1b3a2b55691a6296858f64446b230624f"
+    },
+    {
+      "bytes": 3033,
+      "gitBlobSHA": "f4cd00cf0013469db9692b74d757879f5c7209f2",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/021-original-native10.stderr",
+      "sha256": "2d7cf32689096d46f40834db857065aeebe4a2f1f203c957e2036f2f17af690e"
+    },
+    {
+      "bytes": 655461,
+      "gitBlobSHA": "ee1501771a3933e0d21b44b9b6c50650805c1a33",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/022-original-native10.stdout",
+      "sha256": "9bcdee2107137accff465120bc572df8f012d64c73aa04ba26aa89e0461e09dd"
+    },
+    {
+      "bytes": 146,
+      "gitBlobSHA": "0ce01c2aa19fa8b459e7e25560a881b7576d3966",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/023-original-resolve.stderr",
+      "sha256": "6969c080f787cc7a2273f404d6839f858ed0e4edb9c93e37549a312332092e98"
+    },
+    {
+      "bytes": 1716,
+      "gitBlobSHA": "bbba731a8a768b5c50e2b91f8173eba1765a0afc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/024-original-resolve.stdout",
+      "sha256": "9ccaaaa6bfc105ba0d30dfa293ba0d11609b9400a4aa538060a97e8c36839941"
+    },
+    {
+      "bytes": 146,
+      "gitBlobSHA": "5a471618c17bb8c607758e5d1948f756d9de6301",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/025-original-schemes.stderr",
+      "sha256": "7f101820a8be57ef322cd52fa37f8b76d3b91b249bbe08e51c1563006d317af4"
+    },
+    {
+      "bytes": 98,
+      "gitBlobSHA": "4e83f5a21f2fe617834c02c448e5a36bd3f66dc4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/026-original-schemes.stdout",
+      "sha256": "37ccb5d450b2de9c85818847eed65ba9633e4a9f8131ff812c4a37632d9c538f"
+    },
+    {
+      "bytes": 24847,
+      "gitBlobSHA": "4c5ff4c320d353f560ebc6babf5029242c624899",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/027-original-xcode-help.stderr",
+      "sha256": "4c0f1d25c362f0cdd828783321605d0d2ced90629fc66560286284b82182dc4b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/028-original-xcode-help.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/029-read-1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobSHA": "77cda3407a3a4e2c1ce2c687c39747a41c3e5e86",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/030-read-1.stdout",
+      "sha256": "fef3a60849679a2aa5db941d5b3e3292d34671736ee9f7ba7cfcdfe4cdc073d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/031-read-10.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 132,
+      "gitBlobSHA": "349aa2ee6b3639121ee177c77d6413140fdb72c9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/032-read-10.stdout",
+      "sha256": "f985216176a57b18189341861f84140979e6d6e2aa7822fd7eb15f6103af6f36"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/033-read-11.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/034-read-11.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/035-read-12.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "gitBlobSHA": "5209015f74d423e9c01049d50b92b615cf746870",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/036-read-12.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/037-read-13.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e204dad7e4726c06a2c3c241bf6743285b584b1f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/038-read-13.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/039-read-14.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/040-read-14.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/041-read-15.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "gitBlobSHA": "5209015f74d423e9c01049d50b92b615cf746870",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/042-read-15.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/043-read-16.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e204dad7e4726c06a2c3c241bf6743285b584b1f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/044-read-16.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/045-read-17.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/046-read-17.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/047-read-18.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "578b36ea79207f9b18d13ac33706a3748a1ddf3b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/048-read-18.stdout",
+      "sha256": "b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/049-read-19.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "8ae0132e0e40539506a58db7d8ad0c67706a5d29",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/050-read-19.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/051-read-2.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "gitBlobSHA": "c612a244f33fb4c9433989c59ce5a0d51aa80e5e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/052-read-2.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/053-read-20.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "gitBlobSHA": "c508d5366f70bba37fcc09d128b6537c4adb2c79",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/054-read-20.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/055-read-21.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 136,
+      "gitBlobSHA": "101817410530d707314cedd56d8348e007d73254",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/056-read-21.stdout",
+      "sha256": "31bd597c07647e9fee58547e988473a1dc55f89fa5f1a7217ff73f245af7b7bc"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/057-read-22.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/058-read-22.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/059-read-23.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "gitBlobSHA": "db03746a503172d3437190e67493de95d2898696",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/060-read-23.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/061-read-24.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "8ae0132e0e40539506a58db7d8ad0c67706a5d29",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/062-read-24.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/063-read-25.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/064-read-25.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/065-read-26.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "gitBlobSHA": "db03746a503172d3437190e67493de95d2898696",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/066-read-26.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/067-read-27.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "8ae0132e0e40539506a58db7d8ad0c67706a5d29",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/068-read-27.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/069-read-28.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/070-read-28.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/071-read-29.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "f4d09cf39d6c99e10b4940cd81ee62586c922ed5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/072-read-29.stdout",
+      "sha256": "fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/073-read-3.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 33,
+      "gitBlobSHA": "23ffaeea794879d2dcdbe9f4ae13d9ce30399f05",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/074-read-3.stdout",
+      "sha256": "694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/075-read-30.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e371b6dca05bd64774dd5cb6161d38d2bdd010d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/076-read-30.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/077-read-31.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "gitBlobSHA": "c508d5366f70bba37fcc09d128b6537c4adb2c79",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/078-read-31.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/079-read-32.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 141,
+      "gitBlobSHA": "667ae1da879c960896d48c49679cb3111005f136",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/080-read-32.stdout",
+      "sha256": "382fcaea5b911275017e8286ed0c27ccef6155f8894974c7be618be64231c1a7"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/081-read-33.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/082-read-33.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/083-read-34.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "gitBlobSHA": "0f5651106603176e161c7e7731dfd13f75de8324",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/084-read-34.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/085-read-35.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e371b6dca05bd64774dd5cb6161d38d2bdd010d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/086-read-35.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/087-read-36.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/088-read-36.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/089-read-37.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "gitBlobSHA": "0f5651106603176e161c7e7731dfd13f75de8324",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/090-read-37.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/091-read-38.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e371b6dca05bd64774dd5cb6161d38d2bdd010d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/092-read-38.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/093-read-39.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/094-read-39.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "gitBlobSHA": "156c118032d5dbcad7097b0cc1bb24ee84a59d72",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/095-read-4.stderr",
+      "sha256": "bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e"
+    },
+    {
+      "bytes": 98,
+      "gitBlobSHA": "1b0f2ac9777e4f29e87fa4b3e03628285366b803",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/096-read-4.stdout",
+      "sha256": "04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/097-read-40.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 110,
+      "gitBlobSHA": "77cda3407a3a4e2c1ce2c687c39747a41c3e5e86",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/098-read-40.stdout",
+      "sha256": "fef3a60849679a2aa5db941d5b3e3292d34671736ee9f7ba7cfcdfe4cdc073d0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/099-read-41.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 12,
+      "gitBlobSHA": "c612a244f33fb4c9433989c59ce5a0d51aa80e5e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/100-read-41.stdout",
+      "sha256": "c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/101-read-42.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "40ee3480d12fe7724084d1bea52450b407cc36ef",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/102-read-42.stdout",
+      "sha256": "dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/103-read-43.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e204dad7e4726c06a2c3c241bf6743285b584b1f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/104-read-43.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/105-read-44.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "gitBlobSHA": "c508d5366f70bba37fcc09d128b6537c4adb2c79",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/106-read-44.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/107-read-45.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 132,
+      "gitBlobSHA": "349aa2ee6b3639121ee177c77d6413140fdb72c9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/108-read-45.stdout",
+      "sha256": "f985216176a57b18189341861f84140979e6d6e2aa7822fd7eb15f6103af6f36"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/109-read-46.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/110-read-46.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/111-read-47.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "gitBlobSHA": "5209015f74d423e9c01049d50b92b615cf746870",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/112-read-47.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/113-read-48.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e204dad7e4726c06a2c3c241bf6743285b584b1f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/114-read-48.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/115-read-49.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/116-read-49.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/117-read-5.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 64,
+      "gitBlobSHA": "1e22d1247b39a774457094ce741ed43f0037e80b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/118-read-5.stdout",
+      "sha256": "98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/119-read-50.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 30,
+      "gitBlobSHA": "5209015f74d423e9c01049d50b92b615cf746870",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/120-read-50.stdout",
+      "sha256": "46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/121-read-51.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e204dad7e4726c06a2c3c241bf6743285b584b1f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/122-read-51.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/123-read-52.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/124-read-52.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/125-read-53.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "578b36ea79207f9b18d13ac33706a3748a1ddf3b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/126-read-53.stdout",
+      "sha256": "b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/127-read-54.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "8ae0132e0e40539506a58db7d8ad0c67706a5d29",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/128-read-54.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/129-read-55.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "gitBlobSHA": "c508d5366f70bba37fcc09d128b6537c4adb2c79",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/130-read-55.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/131-read-56.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 136,
+      "gitBlobSHA": "101817410530d707314cedd56d8348e007d73254",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/132-read-56.stdout",
+      "sha256": "31bd597c07647e9fee58547e988473a1dc55f89fa5f1a7217ff73f245af7b7bc"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/133-read-57.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/134-read-57.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/135-read-58.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "gitBlobSHA": "db03746a503172d3437190e67493de95d2898696",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/136-read-58.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/137-read-59.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "8ae0132e0e40539506a58db7d8ad0c67706a5d29",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/138-read-59.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/139-read-6.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 99,
+      "gitBlobSHA": "a53ce04491c76edad580ad796cff34b62f28c4c6",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/140-read-6.stdout",
+      "sha256": "7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/141-read-60.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/142-read-60.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/143-read-61.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 35,
+      "gitBlobSHA": "db03746a503172d3437190e67493de95d2898696",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/144-read-61.stdout",
+      "sha256": "65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/145-read-62.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "8ae0132e0e40539506a58db7d8ad0c67706a5d29",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/146-read-62.stdout",
+      "sha256": "741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/147-read-63.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/148-read-63.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/149-read-64.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "f4d09cf39d6c99e10b4940cd81ee62586c922ed5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/150-read-64.stdout",
+      "sha256": "fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/151-read-65.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e371b6dca05bd64774dd5cb6161d38d2bdd010d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/152-read-65.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/153-read-66.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "gitBlobSHA": "c508d5366f70bba37fcc09d128b6537c4adb2c79",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/154-read-66.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/155-read-67.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 141,
+      "gitBlobSHA": "667ae1da879c960896d48c49679cb3111005f136",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/156-read-67.stdout",
+      "sha256": "382fcaea5b911275017e8286ed0c27ccef6155f8894974c7be618be64231c1a7"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/157-read-68.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/158-read-68.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/159-read-69.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "gitBlobSHA": "0f5651106603176e161c7e7731dfd13f75de8324",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/160-read-69.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/161-read-7.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "40ee3480d12fe7724084d1bea52450b407cc36ef",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/162-read-7.stdout",
+      "sha256": "dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/163-read-70.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e371b6dca05bd64774dd5cb6161d38d2bdd010d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/164-read-70.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/165-read-71.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 5,
+      "gitBlobSHA": "27ba77ddaf61532f217964734769a42cdabc17dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/166-read-71.stdout",
+      "sha256": "a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/167-read-72.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 40,
+      "gitBlobSHA": "0f5651106603176e161c7e7731dfd13f75de8324",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/168-read-72.stdout",
+      "sha256": "bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/169-read-73.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e371b6dca05bd64774dd5cb6161d38d2bdd010d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/170-read-73.stdout",
+      "sha256": "b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/171-read-74.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/172-read-74.stdout",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/173-read-8.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 41,
+      "gitBlobSHA": "e204dad7e4726c06a2c3c241bf6743285b584b1f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/174-read-8.stdout",
+      "sha256": "b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/175-read-9.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6,
+      "gitBlobSHA": "c508d5366f70bba37fcc09d128b6537c4adb2c79",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/176-read-9.stdout",
+      "sha256": "2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0"
+    },
+    {
+      "bytes": 4049040,
+      "gitBlobSHA": "885f7d133d9bddcadec514f12ee74897c3bb0d1c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/177-receipt.json",
+      "sha256": "13a964a1b437e9aaa61d382f07dee77b850eff6bd0b6bf84ea228b48de9e9294"
+    },
+    {
+      "bytes": 1276,
+      "gitBlobSHA": "49533156aa4de7d9127f08e991076ae2d68b7d40",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/178-resolved-pin-after.json",
+      "sha256": "d896006729148d6be844b5f029f0f8da3bd606392606076698b1ddb38d8926ce"
+    },
+    {
+      "bytes": 1276,
+      "gitBlobSHA": "49533156aa4de7d9127f08e991076ae2d68b7d40",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/179-resolved-pin-before.json",
+      "sha256": "d896006729148d6be844b5f029f0f8da3bd606392606076698b1ddb38d8926ce"
+    },
+    {
+      "bytes": 42501,
+      "gitBlobSHA": "30247a37d5ee1e3f2cf3e9425477be023e0d5c04",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/180-resolver-outputs-after.json",
+      "sha256": "42b6c2e7dbc07168e9ae482cab92307ab875a6a39798fa6fd778d3e7e74bfe6a"
+    },
+    {
+      "bytes": 42501,
+      "gitBlobSHA": "30247a37d5ee1e3f2cf3e9425477be023e0d5c04",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/181-resolver-outputs-before.json",
+      "sha256": "42b6c2e7dbc07168e9ae482cab92307ab875a6a39798fa6fd778d3e7e74bfe6a"
+    },
+    {
+      "bytes": 1094,
+      "gitBlobSHA": "ac0a87cb80eb775701597b848716e17d77bacc58",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/182-root-allocation.json",
+      "sha256": "c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82"
+    },
+    {
+      "bytes": 725,
+      "gitBlobSHA": "abf8982f729c0a68a32d1361f4e6aa0b42001f87",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/183-seal-readback.json",
+      "sha256": "3bca6b4f15d96a47798801acf6262618f9a450f5e2985b262d0ce6cdd4c035c2"
+    },
+    {
+      "bytes": 19073,
+      "gitBlobSHA": "24b41c5b0e52b8fe1c61b5950a9a8ad439077d00",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/184-source-after-final.json",
+      "sha256": "4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547"
+    },
+    {
+      "bytes": 19073,
+      "gitBlobSHA": "24b41c5b0e52b8fe1c61b5950a9a8ad439077d00",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/185-source-after.json",
+      "sha256": "4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547"
+    },
+    {
+      "bytes": 19073,
+      "gitBlobSHA": "24b41c5b0e52b8fe1c61b5950a9a8ad439077d00",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/186-source-before.json",
+      "sha256": "4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547"
+    },
+    {
+      "bytes": 358,
+      "gitBlobSHA": "5a6a0622eb652cc079b0b882d43488a40e7ee59b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/187-workspace-owner-before-seal.json",
+      "sha256": "2b0525716354e8e7161330ecee44ddf54a153a9b6bfc05387e3e061bafea52dd"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/188-xcresult-attachments.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 4117,
+      "gitBlobSHA": "8f1ac83b0ad9edcb005290dbbe2e0be159cd24c1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/189-xcresult-attachments.stdout",
+      "sha256": "570f23752599d0b5dcd3920d50027f812404952781551dff78e24a8c27efc8c5"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/190-xcresult-summary.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 6071,
+      "gitBlobSHA": "b0f86ba0a018ea48b7111ef467aa538a0ff45f1c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/191-xcresult-summary.stdout",
+      "sha256": "dc345a5bea9f8ebd141e3ee8c114a4c2b04c5162f15f600427735766d0a0f0b0"
+    },
+    {
+      "bytes": 0,
+      "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/192-xcresult-tests.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 18720,
+      "gitBlobSHA": "35018b23bcaa029642c9a18167f793ce38c615d3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/193-xcresult-tests.stdout",
+      "sha256": "2277fa3806c598201f6d4283c839f2976a32ac44327d434270e44f4c81a0f15e"
+    },
+    {
+      "bytes": 36324,
+      "gitBlobSHA": "03d89e63a1ef5e70cdb3441ced3154d53a2a9906",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/194-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json",
+      "sha256": "bd27ed9f1e7da2227aab1805871029c9fd8c53f46c81814dad45ad8327f59e68"
+    },
+    {
+      "bytes": 1328,
+      "gitBlobSHA": "0a459f0f2a742a20413626d0ff8539a1dbe423da",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/195-.atomic-storage-owner.json",
+      "sha256": "338d4b5b5474c38b1a07f14dfef073e5ddad147999dee85643d0dd22655bbff9"
+    },
+    {
+      "bytes": 59270,
+      "gitBlobSHA": "ba80fd361e12f4859da0246bca26c06db604dc58",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/196-pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8.json",
+      "sha256": "ce68de9e9a72206577aa5a16345234e1941e5c8b804c4079e9ea18709183b6e1"
+    },
+    {
+      "bytes": 1363,
+      "gitBlobSHA": "68711926e6cd27978df45bf9887246de260f02cd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/raw-originals/197-pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json",
+      "sha256": "57607d7aabbf26de0addb4bc380a00d6e26db69cc452d4a9ebb5febeccba297c"
+    }
+  ],
+  "reader": {
+    "childBytes": 66996,
+    "childSHA256": "06961bdb605e745926a704f54754cf2a602121faccaec766c187715e71cec1e2",
+    "operations": [
+      {
+        "byteOffsetsBefore": [
+          5712
+        ],
+        "new": "CFG=json.loads('{\"actualCasesSHA256\":\"d8a1a0da61960e37823c57c3ce33bfaf39e7302aae19ab2d5b01572dc5434305\",\"additionalExpectedBodies\":[{\"basis\":\"Original executed controller body from exact original payload plus sealed manifest row; physical file not in the prior 198 raw body capture\",\"bytes\":78557,\"path\":\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/executed-controller.py\",\"previousPhysicalBodyCaptured\":false,\"sha256\":\"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\"},{\"basis\":\"Expected body derived from the exact original terminal print expression and original 13a964a1 receipt; not a prior physical log observation\",\"bytes\":414,\"path\":\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stdout\",\"previousPhysicalBodyCaptured\":false,\"sha256\":\"1ba9c6bfa3a3f3b6a3f992e0bd51cc62552741d82396d383eb2c3fb59385890b\"},{\"basis\":\"Expected empty original controller stderr derived from original successful terminal control path and retained receipt; not a prior physical log observation\",\"bytes\":0,\"path\":\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stderr\",\"previousPhysicalBodyCaptured\":false,\"sha256\":\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\"}],\"additionalPhysicalPaths\":[\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/executed-controller.py\",\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stdout\",\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stderr\"],\"allocation\":\"c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82\",\"archive\":{\"allMembersReadBack\":true,\"allOwnedCommandGroupsClosed\":true,\"archive\":\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-phase.tar.gz\",\"bytes\":538324203,\"fileBytes\":929708641,\"liveTreesStable\":true,\"manifest\":\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-manifest.json\",\"manifestSHA256\":\"1aac28717adceb8086e0be83db6dd2a7eb72e8347a42169aae71fa9a0afd7ab7\",\"members\":11888,\"sha256\":\"682918412cb143080a1e8b74f712b4aa20ecd977f505d81eea61c541bd19219f\"},\"bindings\":[[3,\"pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json\",1363,\"57607d7aabbf26de0addb4bc380a00d6e26db69cc452d4a9ebb5febeccba297c\",[420,501,20,1796704723537034519],\"retainedRaw\"],[3,\"pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8.json\",59270,\"ce68de9e9a72206577aa5a16345234e1941e5c8b804c4079e9ea18709183b6e1\",[420,501,20,1796704723381324037],\"retainedRaw\"],[2,\".atomic-storage-owner.json\",1328,\"338d4b5b5474c38b1a07f14dfef073e5ddad147999dee85643d0dd22655bbff9\",[420,501,20,1796704723381893868],\"retainedRaw\"],[1,\"baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json\",36324,\"bd27ed9f1e7da2227aab1805871029c9fd8c53f46c81814dad45ad8327f59e68\",[420,501,20,1796704723538154264],\"retainedRaw\"],[0,\"actual-cases.json\",29796,\"bec6ca437b537af1ce997e3e69bba19052efb244be2bd3492a8511cf9a02b185\",[420,501,20,1796704680465741957],\"retainedRaw\"],[0,\"after-native-dependencies.json\",549775,\"f4ca5df30a4ccbc7875f129d65c6e89d6f13b353b010cae1c2798d1f85ec0bd9\",[420,501,20,1796704698921805314],\"retainedRaw\"],[0,\"after-native-pulse-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704686232420171],\"retainedRaw\"],[0,\"after-native-pulse-git-tree.stdout\",27691,\"3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219\",[420,501,20,1796704686263247143],\"retainedRaw\"],[0,\"after-native-swift-log-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704692329965776],\"retainedRaw\"],[0,\"after-native-swift-log-git-tree.stdout\",2988,\"abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13\",[420,501,20,1796704692359556961],\"retainedRaw\"],[0,\"after-native-swift-protobuf-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704698355468352],\"retainedRaw\"],[0,\"after-native-swift-protobuf-git-tree.stdout\",82315,\"65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f\",[420,501,20,1796704698394206254],\"retainedRaw\"],[0,\"before-native-dependencies.json\",549775,\"f4ca5df30a4ccbc7875f129d65c6e89d6f13b353b010cae1c2798d1f85ec0bd9\",[420,501,20,1796704579545610659],\"retainedRaw\"],[0,\"before-native-pulse-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574957001914],\"retainedRaw\"],[0,\"before-native-pulse-git-tree.stdout\",27691,\"3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219\",[420,501,20,1796704574988424468],\"retainedRaw\"],[0,\"before-native-swift-log-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577039673173],\"retainedRaw\"],[0,\"before-native-swift-log-git-tree.stdout\",2988,\"abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13\",[420,501,20,1796704577070194855],\"retainedRaw\"],[0,\"before-native-swift-protobuf-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704579280419655],\"retainedRaw\"],[0,\"before-native-swift-protobuf-git-tree.stdout\",82315,\"65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f\",[420,501,20,1796704579311685543],\"retainedRaw\"],[0,\"complete-manifest.json\",4035809,\"1aac28717adceb8086e0be83db6dd2a7eb72e8347a42169aae71fa9a0afd7ab7\",[420,501,20,1796704700391796401],\"retainedRaw\"],[0,\"executed-spec.json\",9965,\"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\",[420,501,20,1796704552776646534],\"retainedRaw\"],[0,\"execution-receipt-before-seal.json\",4047747,\"23cb2b67152302499ae8d2ec234ad649284e7f00708e2e1b128f8bcc42526122\",[420,501,20,1796704699181652921],\"retainedRaw\"],[0,\"native-lease-before-seal.json\",8033,\"8103b3b17e41ae1a561c4fd30057714308e86daab8aa23518b89d895e826c151\",[420,501,20,1796704699186360071],\"retainedRaw\"],[0,\"original-destinations.stderr\",146,\"f5c54659a707485f386c3306b6e74076d772dafcaaac272a5b1217ccc4126646\",[420,501,20,1796704582280607030],\"retainedRaw\"],[0,\"original-destinations.stdout\",6543,\"173192f44a62ce09feadeec2168988f1b3a2b55691a6296858f64446b230624f\",[420,501,20,1796704582407295782],\"retainedRaw\"],[0,\"original-native10.stderr\",3033,\"2d7cf32689096d46f40834db857065aeebe4a2f1f203c957e2036f2f17af690e\",[420,501,20,1796704677337571293],\"retainedRaw\"],[0,\"original-native10.stdout\",655461,\"9bcdee2107137accff465120bc572df8f012d64c73aa04ba26aa89e0461e09dd\",[420,501,20,1796704678547774357],\"retainedRaw\"],[0,\"original-resolve.stderr\",146,\"6969c080f787cc7a2273f404d6839f858ed0e4edb9c93e37549a312332092e98\",[420,501,20,1796704572763625929],\"retainedRaw\"],[0,\"original-resolve.stdout\",1716,\"9ccaaaa6bfc105ba0d30dfa293ba0d11609b9400a4aa538060a97e8c36839941\",[420,501,20,1796704572854328144],\"retainedRaw\"],[0,\"original-schemes.stderr\",146,\"7f101820a8be57ef322cd52fa37f8b76d3b91b249bbe08e51c1563006d317af4\",[420,501,20,1796704580763525653],\"retainedRaw\"],[0,\"original-schemes.stdout\",98,\"37ccb5d450b2de9c85818847eed65ba9633e4a9f8131ff812c4a37632d9c538f\",[420,501,20,1796704580846510938],\"retainedRaw\"],[0,\"original-xcode-help.stderr\",24847,\"4c0f1d25c362f0cdd828783321605d0d2ced90629fc66560286284b82182dc4b\",[420,501,20,1796704555201683519],\"retainedRaw\"],[0,\"original-xcode-help.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704554244267422],\"retainedRaw\"],[0,\"read-1.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704552806485177],\"retainedRaw\"],[0,\"read-1.stdout\",110,\"fef3a60849679a2aa5db941d5b3e3292d34671736ee9f7ba7cfcdfe4cdc073d0\",[420,501,20,1796704552826813437],\"retainedRaw\"],[0,\"read-10.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573571340441],\"retainedRaw\"],[0,\"read-10.stdout\",132,\"f985216176a57b18189341861f84140979e6d6e2aa7822fd7eb15f6103af6f36\",[420,501,20,1796704573602491370],\"retainedRaw\"],[0,\"read-11.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573735659141],\"retainedRaw\"],[0,\"read-11.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704573765641117],\"retainedRaw\"],[0,\"read-12.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573938451245],\"retainedRaw\"],[0,\"read-12.stdout\",30,\"46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd\",[420,501,20,1796704573967700806],\"retainedRaw\"],[0,\"read-13.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574100624870],\"retainedRaw\"],[0,\"read-13.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704574132877920],\"retainedRaw\"],[0,\"read-14.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574263682116],\"retainedRaw\"],[0,\"read-14.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704574293361176],\"retainedRaw\"],[0,\"read-15.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574457975668],\"retainedRaw\"],[0,\"read-15.stdout\",30,\"46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd\",[420,501,20,1796704574487049021],\"retainedRaw\"],[0,\"read-16.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574611883281],\"retainedRaw\"],[0,\"read-16.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704574642527420],\"retainedRaw\"],[0,\"read-17.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574766989097],\"retainedRaw\"],[0,\"read-17.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574766933473],\"retainedRaw\"],[0,\"read-18.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575146621857],\"retainedRaw\"],[0,\"read-18.stdout\",41,\"b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6\",[420,501,20,1796704575177139872],\"retainedRaw\"],[0,\"read-19.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575299369058],\"retainedRaw\"],[0,\"read-19.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704575330231655],\"retainedRaw\"],[0,\"read-2.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704552918320066],\"retainedRaw\"],[0,\"read-2.stdout\",12,\"c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b\",[420,501,20,1796704552938535952],\"retainedRaw\"],[0,\"read-20.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575489880373],\"retainedRaw\"],[0,\"read-20.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704575519843681],\"retainedRaw\"],[0,\"read-21.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575644795315],\"retainedRaw\"],[0,\"read-21.stdout\",136,\"31bd597c07647e9fee58547e988473a1dc55f89fa5f1a7217ff73f245af7b7bc\",[420,501,20,1796704575674231084],\"retainedRaw\"],[0,\"read-22.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575809356265],\"retainedRaw\"],[0,\"read-22.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704575839114491],\"retainedRaw\"],[0,\"read-23.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576001553282],\"retainedRaw\"],[0,\"read-23.stdout\",35,\"65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f\",[420,501,20,1796704576031408258],\"retainedRaw\"],[0,\"read-24.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576157028973],\"retainedRaw\"],[0,\"read-24.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704576187034031],\"retainedRaw\"],[0,\"read-25.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576311335918],\"retainedRaw\"],[0,\"read-25.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704576340117356],\"retainedRaw\"],[0,\"read-26.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576509568664],\"retainedRaw\"],[0,\"read-26.stdout\",35,\"65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f\",[420,501,20,1796704576540076554],\"retainedRaw\"],[0,\"read-27.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576673329741],\"retainedRaw\"],[0,\"read-27.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704576704852044],\"retainedRaw\"],[0,\"read-28.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576838258689],\"retainedRaw\"],[0,\"read-28.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576838205356],\"retainedRaw\"],[0,\"read-29.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577210193518],\"retainedRaw\"],[0,\"read-29.stdout\",41,\"fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7\",[420,501,20,1796704577240209285],\"retainedRaw\"],[0,\"read-3.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704553194574447],\"retainedRaw\"],[0,\"read-3.stdout\",33,\"694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77\",[420,501,20,1796704553455367302],\"retainedRaw\"],[0,\"read-30.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577375519881],\"retainedRaw\"],[0,\"read-30.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704577407539308],\"retainedRaw\"],[0,\"read-31.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577577024448],\"retainedRaw\"],[0,\"read-31.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704577606399009],\"retainedRaw\"],[0,\"read-32.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577743650432],\"retainedRaw\"],[0,\"read-32.stdout\",141,\"382fcaea5b911275017e8286ed0c27ccef6155f8894974c7be618be64231c1a7\",[420,501,20,1796704577772481745],\"retainedRaw\"],[0,\"read-33.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577908463589],\"retainedRaw\"],[0,\"read-33.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704577937906566],\"retainedRaw\"],[0,\"read-34.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578115270178],\"retainedRaw\"],[0,\"read-34.stdout\",40,\"bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214\",[420,501,20,1796704578145414778],\"retainedRaw\"],[0,\"read-35.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578279585421],\"retainedRaw\"],[0,\"read-35.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704578310654810],\"retainedRaw\"],[0,\"read-36.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578443868205],\"retainedRaw\"],[0,\"read-36.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704578473719473],\"retainedRaw\"],[0,\"read-37.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578652116290],\"retainedRaw\"],[0,\"read-37.stdout\",40,\"bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214\",[420,501,20,1796704578681117685],\"retainedRaw\"],[0,\"read-38.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578816780614],\"retainedRaw\"],[0,\"read-38.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704578847465462],\"retainedRaw\"],[0,\"read-39.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578976625289],\"retainedRaw\"],[0,\"read-39.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578976574789],\"retainedRaw\"],[0,\"read-4.stderr\",30,\"bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e\",[420,501,20,1796704553776090731],\"retainedRaw\"],[0,\"read-4.stdout\",98,\"04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83\",[420,501,20,1796704553813419389],\"retainedRaw\"],[0,\"read-40.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704582748264222],\"retainedRaw\"],[0,\"read-40.stdout\",110,\"fef3a60849679a2aa5db941d5b3e3292d34671736ee9f7ba7cfcdfe4cdc073d0\",[420,501,20,1796704582773204966],\"retainedRaw\"],[0,\"read-41.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704582998157073],\"retainedRaw\"],[0,\"read-41.stdout\",12,\"c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b\",[420,501,20,1796704583022698485],\"retainedRaw\"],[0,\"read-42.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704680661754502],\"retainedRaw\"],[0,\"read-42.stdout\",41,\"dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5\",[420,501,20,1796704680694994383],\"retainedRaw\"],[0,\"read-43.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704681185185952],\"retainedRaw\"],[0,\"read-43.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704681215663051],\"retainedRaw\"],[0,\"read-44.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704681700922305],\"retainedRaw\"],[0,\"read-44.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704681729167537],\"retainedRaw\"],[0,\"read-45.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704682206299112],\"retainedRaw\"],[0,\"read-45.stdout\",132,\"f985216176a57b18189341861f84140979e6d6e2aa7822fd7eb15f6103af6f36\",[420,501,20,1796704682236380588],\"retainedRaw\"],[0,\"read-46.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704682718336437],\"retainedRaw\"],[0,\"read-46.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704682747020126],\"retainedRaw\"],[0,\"read-47.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704683220468631],\"retainedRaw\"],[0,\"read-47.stdout\",30,\"46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd\",[420,501,20,1796704683248892820],\"retainedRaw\"],[0,\"read-48.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704683720915914],\"retainedRaw\"],[0,\"read-48.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704683749961934],\"retainedRaw\"],[0,\"read-49.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704684221888028],\"retainedRaw\"],[0,\"read-49.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704684250590800],\"retainedRaw\"],[0,\"read-5.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704553938567938],\"retainedRaw\"],[0,\"read-5.stdout\",64,\"98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57\",[420,501,20,1796704553965787590],\"retainedRaw\"],[0,\"read-50.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704684727221668],\"retainedRaw\"],[0,\"read-50.stdout\",30,\"46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd\",[420,501,20,1796704684754867986],\"retainedRaw\"],[0,\"read-51.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704685226157207],\"retainedRaw\"],[0,\"read-51.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704685255863017],\"retainedRaw\"],[0,\"read-52.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704685728014235],\"retainedRaw\"],[0,\"read-52.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704685727952777],\"retainedRaw\"],[0,\"read-53.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704686767241663],\"retainedRaw\"],[0,\"read-53.stdout\",41,\"b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6\",[420,501,20,1796704686795582811],\"retainedRaw\"],[0,\"read-54.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704687270304103],\"retainedRaw\"],[0,\"read-54.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704687299976413],\"retainedRaw\"],[0,\"read-55.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704687782372261],\"retainedRaw\"],[0,\"read-55.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704687811170658],\"retainedRaw\"],[0,\"read-56.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704688291092723],\"retainedRaw\"],[0,\"read-56.stdout\",136,\"31bd597c07647e9fee58547e988473a1dc55f89fa5f1a7217ff73f245af7b7bc\",[420,501,20,1796704688320707533],\"retainedRaw\"],[0,\"read-57.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704688794717702],\"retainedRaw\"],[0,\"read-57.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704688823319808],\"retainedRaw\"],[0,\"read-58.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704689296591063],\"retainedRaw\"],[0,\"read-58.stdout\",35,\"65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f\",[420,501,20,1796704689324278339],\"retainedRaw\"],[0,\"read-59.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704689807467850],\"retainedRaw\"],[0,\"read-59.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704689837124160],\"retainedRaw\"],[0,\"read-6.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704554087814776],\"retainedRaw\"],[0,\"read-6.stdout\",99,\"7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1\",[420,501,20,1796704554111971814],\"retainedRaw\"],[0,\"read-60.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704690309054338],\"retainedRaw\"],[0,\"read-60.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704690339121814],\"retainedRaw\"],[0,\"read-61.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704690819183920],\"retainedRaw\"],[0,\"read-61.stdout\",35,\"65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f\",[420,501,20,1796704690848447898],\"retainedRaw\"],[0,\"read-62.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704691324970308],\"retainedRaw\"],[0,\"read-62.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704691356621695],\"retainedRaw\"],[0,\"read-63.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704691828332539],\"retainedRaw\"],[0,\"read-63.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704691828289039],\"retainedRaw\"],[0,\"read-64.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704692840348023],\"retainedRaw\"],[0,\"read-64.stdout\",41,\"fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7\",[420,501,20,1796704692868529838],\"retainedRaw\"],[0,\"read-65.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704693340888473],\"retainedRaw\"],[0,\"read-65.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704693372302069],\"retainedRaw\"],[0,\"read-66.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704693853683170],\"retainedRaw\"],[0,\"read-66.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704693882588525],\"retainedRaw\"],[0,\"read-67.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704694357392026],\"retainedRaw\"],[0,\"read-67.stdout\",141,\"382fcaea5b911275017e8286ed0c27ccef6155f8894974c7be618be64231c1a7\",[420,501,20,1796704694385748465],\"retainedRaw\"],[0,\"read-68.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704694860448924],\"retainedRaw\"],[0,\"read-68.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704694892785391],\"retainedRaw\"],[0,\"read-69.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704695358363508],\"retainedRaw\"],[0,\"read-69.stdout\",40,\"bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214\",[420,501,20,1796704695385790076],\"retainedRaw\"],[0,\"read-7.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573046026288],\"retainedRaw\"],[0,\"read-7.stdout\",41,\"dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5\",[420,501,20,1796704573077269426],\"retainedRaw\"],[0,\"read-70.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704695697625037],\"retainedRaw\"],[0,\"read-70.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704695730360919],\"retainedRaw\"],[0,\"read-71.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704696209267113],\"retainedRaw\"],[0,\"read-71.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704696237624678],\"retainedRaw\"],[0,\"read-72.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704696740221161],\"retainedRaw\"],[0,\"read-72.stdout\",40,\"bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214\",[420,501,20,1796704696768554726],\"retainedRaw\"],[0,\"read-73.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704697264900650],\"retainedRaw\"],[0,\"read-73.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704697308850117],\"retainedRaw\"],[0,\"read-74.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704697819863611],\"retainedRaw\"],[0,\"read-74.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704697819807070],\"retainedRaw\"],[0,\"read-8.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573208752869],\"retainedRaw\"],[0,\"read-8.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704573241495794],\"retainedRaw\"],[0,\"read-9.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573410875560],\"retainedRaw\"],[0,\"read-9.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704573440607869],\"retainedRaw\"],[0,\"receipt.json\",4049040,\"13a964a1b437e9aaa61d382f07dee77b850eff6bd0b6bf84ea228b48de9e9294\",[420,501,20,1796704723470662424],\"retainedRaw\"],[0,\"resolved-pin-after.json\",1276,\"d896006729148d6be844b5f029f0f8da3bd606392606076698b1ddb38d8926ce\",[420,501,20,1796704698989500988],\"retainedRaw\"],[0,\"resolved-pin-before.json\",1276,\"d896006729148d6be844b5f029f0f8da3bd606392606076698b1ddb38d8926ce\",[420,501,20,1796704572999373123],\"retainedRaw\"],[0,\"resolver-outputs-after.json\",42501,\"42b6c2e7dbc07168e9ae482cab92307ab875a6a39798fa6fd778d3e7e74bfe6a\",[420,501,20,1796704698989213739],\"retainedRaw\"],[0,\"resolver-outputs-before.json\",42501,\"42b6c2e7dbc07168e9ae482cab92307ab875a6a39798fa6fd778d3e7e74bfe6a\",[420,501,20,1796704579610377510],\"retainedRaw\"],[0,\"root-allocation.json\",1094,\"c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82\",[420,501,20,1796704552776904575],\"retainedRaw\"],[0,\"seal-readback.json\",725,\"3bca6b4f15d96a47798801acf6262618f9a450f5e2985b262d0ce6cdd4c035c2\",[420,501,20,1796704723286436212],\"retainedRaw\"],[0,\"source-after-final.json\",19073,\"4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547\",[420,501,20,1796704699097043226],\"retainedRaw\"],[0,\"source-after.json\",19073,\"4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547\",[420,501,20,1796704698999765284],\"retainedRaw\"],[0,\"source-before.json\",19073,\"4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547\",[420,501,20,1796704553119911924],\"retainedRaw\"],[0,\"workspace-owner-before-seal.json\",358,\"2b0525716354e8e7161330ecee44ddf54a153a9b6bfc05387e3e061bafea52dd\",[420,501,20,1796704699186236446],\"retainedRaw\"],[0,\"xcresult-attachments.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704680027258534],\"retainedRaw\"],[0,\"xcresult-attachments.stdout\",4117,\"570f23752599d0b5dcd3920d50027f812404952781551dff78e24a8c27efc8c5\",[420,501,20,1796704680083722664],\"retainedRaw\"],[0,\"xcresult-summary.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704678946025632],\"retainedRaw\"],[0,\"xcresult-summary.stdout\",6071,\"dc345a5bea9f8ebd141e3ee8c114a4c2b04c5162f15f600427735766d0a0f0b0\",[420,501,20,1796704679151569476],\"retainedRaw\"],[0,\"xcresult-tests.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704679477616553],\"retainedRaw\"],[0,\"xcresult-tests.stdout\",18720,\"2277fa3806c598201f6d4283c839f2976a32ac44327d434270e44f4c81a0f15e\",[420,501,20,1796704679526522169],\"retainedRaw\"],[1,\"inputs/canonical-phase-accounting-r2.py\",6408,\"77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6\",null,\"wireControl\"],[1,\"inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json\",7494,\"736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02\",null,\"wireControl\"],[1,\"inputs/canonical-phase-proof-inputs/legacy-primary.json\",29808,\"e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448\",null,\"wireControl\"],[1,\"inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json\",11508,\"5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415\",null,\"wireControl\"],[1,\"inputs/original-App-Package.resolved\",21317,\"3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9\",null,\"wireControl\"],[1,\"inputs/original-dependency-git-map.json\",216553,\"f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c\",null,\"wireControl\"],[1,\"inputs/original-package-inputs.json\",204187,\"86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30\",null,\"wireControl\"],[1,\"inputs/original-target-membership.json\",6522,\"c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7\",null,\"wireControl\"],[1,\"inputs/root-native-preparation-source-allocation.json\",1965,\"c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3\",null,\"wireControl\"],[1,\"inputs/root-product-source-allocation.json\",1649,\"65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc\",null,\"wireControl\"],[1,\"native-spec.json\",9965,\"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\",null,\"wireControl\"],[1,\"remote_supervisor.py\",19769,\"df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa\",null,\"wireControl\"],[1,\"root-allocation.json\",1094,\"c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82\",null,\"wireControl\"],[1,\"run_original_anytypecore_baseline.py\",78557,\"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\",null,\"wireControl\"],[0,\"native-attachments/02E230DA-0071-44FB-9525-D1171137F70C.txt\",534,\"9b04ca2b33d6744e7f698c9164045fd4125b1c30de90388ed1ec6732eb3c8041\",null,\"wireWitness\"],[0,\"native-attachments/0ACEB7F5-CDC4-446D-B2D5-5B515B188937.txt\",897,\"d07323da383d5b3378a4cd457ef7047a6c8727137d29a78abdeb484e35a9c45e\",null,\"wireWitness\"],[0,\"native-attachments/20589F8A-D848-4C8F-A637-538D69005717.txt\",485,\"94c66f2a9b00f25d0505693509994f74cd0e2266d2ac6181b782769cba422bd5\",null,\"wireWitness\"],[0,\"native-attachments/27CC079E-14A8-4042-9CEC-CCCA205188DA.txt\",352,\"091b0b931976edd1671ac671b9f3b49f437a8e60f563aa80621c5e6856b34bbf\",null,\"wireWitness\"],[0,\"native-attachments/3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt\",593,\"839e5a0f2b49e68774b459a3321d9491dd53c9fbe4f136b5c217d4d23523460d\",null,\"wireWitness\"],[0,\"native-attachments/56A73A7B-9885-4864-A3C0-412F00E5317F.txt\",489,\"479f3211b28915e0521d211fa8ae06c3f1621c8cae1b05db77591b91cc519e44\",null,\"wireWitness\"],[0,\"native-attachments/5B9BA6CB-50E8-441A-A779-E0EAB05E393E.txt\",453,\"6febec2035eef919602a8a5c74da7653f4b7c09f22da311ef3137e4e5115f34f\",null,\"wireWitness\"],[0,\"native-attachments/65EAB262-EAEC-4D4E-92FA-801799B909F7.txt\",491,\"f6fa3ef39c83b81955022001624f8b1e88fd67243cf3b43bc50c9587f2aed25a\",null,\"wireWitness\"],[0,\"native-attachments/67F81916-592A-4152-9960-AAAED21B3C2E.txt\",752,\"527a598b5e8aa90c4d55e2adf182443fe2973397a71b8918e564fa8d7e345f22\",null,\"wireWitness\"],[0,\"native-attachments/6DF51741-A224-48D7-89E3-7C8F0D327F83.txt\",553,\"1c5ff36135c50fb7856663ad10fa646168ac968f06188392be237bf1155dad3a\",null,\"wireWitness\"],[0,\"native-attachments/8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt\",303,\"9d1eda3262d48d4c05db6017b6c2a91791c0cfb27bb2c4eb5e1d1727f864bf1d\",null,\"wireWitness\"],[0,\"native-attachments/899871A0-B36B-44AC-A826-9E8B689F7F04.txt\",494,\"ec04fd23f8dded6fef7ea95271d9668c128bcadc8abf8979bc986c624437eea2\",null,\"wireWitness\"],[0,\"native-attachments/929C43DF-5324-4746-8170-BED310573093.txt\",488,\"3e2ea5b17400899a4a386e21a905bad84a3808c42b1da0798a8808cfc423afb1\",null,\"wireWitness\"],[0,\"native-attachments/9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt\",919,\"2225802d6e361d8d8dab1a75475328103ced225c4268c91f0627314154ac58df\",null,\"wireWitness\"],[0,\"native-attachments/A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt\",575,\"5589158375747fc5ef99e1ea3280fcea927c4ba4d31b4dd80e3c3a1a5563277a\",null,\"wireWitness\"],[0,\"native-attachments/A7C432C3-7E25-4D2D-AB31-D11591C33952.txt\",447,\"f12b7d31e3472292376b9e8cc90496c30414732eee1e32b933b31dfbc6df632c\",null,\"wireWitness\"],[0,\"native-attachments/B739C08C-B0FE-4A8C-BCE2-567171FB3282.txt\",449,\"c89c1f9651449de6534920bd912f200b14f7e05cf50854a879750cf7928b7267\",null,\"wireWitness\"],[0,\"native-attachments/CB536182-58EB-4B55-8E7E-8F71C305850F.txt\",453,\"f7ca61270e8ed433fe30e5fa792d6889c7092de81205c242bb44e8f4ddb60d77\",null,\"wireWitness\"],[0,\"native-attachments/CCFFA06D-745A-4AAE-9D42-0D02D5AE66DE.txt\",732,\"619a549456182ed6f38b6adf2c22cfe6e9b94e89f979e4238fc43ab979dbff5d\",null,\"wireWitness\"],[0,\"native-attachments/E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt\",491,\"b4df91c0f5efe3c1b96cef4abad101c1b46f2e4a8661f6f564eff4e17b72878f\",null,\"wireWitness\"],[0,\"native-attachments/EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt\",279,\"d3c8b79f506612958964fe75842e79d5643ff343c4078f4f093a60281b4b1ed9\",null,\"wireWitness\"],[0,\"native-attachments/manifest.json\",11803,\"c8be9daeb10abbf148761ada24bef9c3bba2250ed40179d83a070dcd186c088e\",null,\"wireWitness\"],[0,\"executed-controller.py\",78557,\"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\",null,\"wireControl\"],[1,\"baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stdout\",414,\"1ba9c6bfa3a3f3b6a3f992e0bd51cc62552741d82396d383eb2c3fb59385890b\",null,\"wireControl\"],[1,\"baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",null,\"wireControl\"]],\"controller\":\"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\",\"expectedCases\":[\"AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()\",\"AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()\",\"AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()\",\"AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()\",\"AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()\",\"AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()\",\"AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()\",\"AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()\",\"AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()\",\"AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()\"],\"labels\":[\"read-1\",\"read-2\",\"read-3\",\"read-4\",\"read-5\",\"read-6\",\"original-xcode-help\",\"original-resolve\",\"read-7\",\"read-8\",\"read-9\",\"read-10\",\"read-11\",\"read-12\",\"read-13\",\"read-14\",\"read-15\",\"read-16\",\"read-17\",\"before-native-pulse-git-tree\",\"read-18\",\"read-19\",\"read-20\",\"read-21\",\"read-22\",\"read-23\",\"read-24\",\"read-25\",\"read-26\",\"read-27\",\"read-28\",\"before-native-swift-log-git-tree\",\"read-29\",\"read-30\",\"read-31\",\"read-32\",\"read-33\",\"read-34\",\"read-35\",\"read-36\",\"read-37\",\"read-38\",\"read-39\",\"before-native-swift-protobuf-git-tree\",\"original-schemes\",\"original-destinations\",\"read-40\",\"read-41\",\"original-native10\",\"xcresult-summary\",\"xcresult-tests\",\"xcresult-attachments\",\"read-42\",\"read-43\",\"read-44\",\"read-45\",\"read-46\",\"read-47\",\"read-48\",\"read-49\",\"read-50\",\"read-51\",\"read-52\",\"after-native-pulse-git-tree\",\"read-53\",\"read-54\",\"read-55\",\"read-56\",\"read-57\",\"read-58\",\"read-59\",\"read-60\",\"read-61\",\"read-62\",\"read-63\",\"after-native-swift-log-git-tree\",\"read-64\",\"read-65\",\"read-66\",\"read-67\",\"read-68\",\"read-69\",\"read-70\",\"read-71\",\"read-72\",\"read-73\",\"read-74\",\"after-native-swift-protobuf-git-tree\"],\"originalPayloadPaths\":[\"inputs/canonical-phase-accounting-r2.py\",\"inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json\",\"inputs/canonical-phase-proof-inputs/legacy-primary.json\",\"inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json\",\"inputs/original-App-Package.resolved\",\"inputs/original-dependency-git-map.json\",\"inputs/original-package-inputs.json\",\"inputs/original-target-membership.json\",\"inputs/root-native-preparation-source-allocation.json\",\"inputs/root-product-source-allocation.json\",\"native-spec.json\",\"remote_supervisor.py\",\"root-allocation.json\",\"run_original_anytypecore_baseline.py\"],\"processPIDs\":[90585,90598,90599,90600,90602,90604,90605,90607,90611,90618,90893,90895,90898,90903,90905,90906,90907,90909,90912,90922,90925,90926,90927,90928,90929,90932,90936,90937,90939,90942,90945,90947,90950,90952,90953,90954,90961,90968,90973,90975,90976,90979,90981,90983,90987,90988,90990,91000,91008,91009,91010,91734,91737,91739,91740,91742,91743,91746,91751,91752,91754,91756,91758,91759,91761,91762,91763,91765,91769,91771,91772,91776,91777,91778,91781,91782,91784,91785,91787,91788,91790,91791,91793,91796,91797,91799,91800,91802,91809,91811],\"readerPID\":34939,\"retainedRawBytes\":14475093,\"retainedRawCount\":198,\"retainedRawEnvelope\":{\"bytes\":19421264,\"gitBlobSHA\":\"0d5a6294f004f2513228fb703ad002c9c46bbc5a\",\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/actual-failure-mac1-r2.stdout\",\"sha256\":\"ad9c659274ce6c7a84ca5ce830ac4257ecee80a279c5fe79af3159e84b879deb\"},\"retainedRawReadback\":{\"bytes\":164327,\"gitBlobSHA\":\"893f3867af990a2f8f2d696fa2ee5c3af932d6f3\",\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/complete-original-raw-readback-r4.json\",\"sha256\":\"dcb5efdd101bfb66de6ef655edb21a7f859bf5fe6807ee556f32c2dbb62c6caa\"},\"roots\":[\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8\",\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp\",\"/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8\",\"/Users/m1/.local/state/mac-storage/leases\"],\"source\":\"523cfc1622fa9b7ea749fb4b95b0f8f6d614e771\",\"spec\":\"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\",\"wireBytes\":718799,\"wireCount\":39,\"witnessBytes\":23032,\"witnessCount\":22,\"wrapperBudgetFailure\":{\"erasedByCustody\":false,\"wrapperAllowanceBytes\":25165824,\"wrapperKernelMaxRSSBytes\":33161216,\"wrapperMemoryBudgetExceeded\":true},\"xcresultBytes\":116258573,\"xcresultFiles\":2040}')",
+        "occurrences": 1,
+        "old": "CFG=json.loads('{\"actualCasesSHA256\":\"d8a1a0da61960e37823c57c3ce33bfaf39e7302aae19ab2d5b01572dc5434305\",\"allocation\":\"c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82\",\"archive\":{\"allMembersReadBack\":true,\"allOwnedCommandGroupsClosed\":true,\"archive\":\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-phase.tar.gz\",\"bytes\":538324203,\"fileBytes\":929708641,\"liveTreesStable\":true,\"manifest\":\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8/complete-manifest.json\",\"manifestSHA256\":\"1aac28717adceb8086e0be83db6dd2a7eb72e8347a42169aae71fa9a0afd7ab7\",\"members\":11888,\"sha256\":\"682918412cb143080a1e8b74f712b4aa20ecd977f505d81eea61c541bd19219f\"},\"bindings\":[[3,\"pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json\",1363,\"57607d7aabbf26de0addb4bc380a00d6e26db69cc452d4a9ebb5febeccba297c\",[420,501,20,1796704723537034519],\"retainedRaw\"],[3,\"pinkha-next-atomic-storage-255b921a-baseline-r4-pcm-tmp-20261208-f4487ab8.json\",59270,\"ce68de9e9a72206577aa5a16345234e1941e5c8b804c4079e9ea18709183b6e1\",[420,501,20,1796704723381324037],\"retainedRaw\"],[2,\".atomic-storage-owner.json\",1328,\"338d4b5b5474c38b1a07f14dfef073e5ddad147999dee85643d0dd22655bbff9\",[420,501,20,1796704723381893868],\"retainedRaw\"],[1,\"baseline-r4-pcm-tmp-20261208-f4487ab8-supervisor.json\",36324,\"bd27ed9f1e7da2227aab1805871029c9fd8c53f46c81814dad45ad8327f59e68\",[420,501,20,1796704723538154264],\"retainedRaw\"],[0,\"actual-cases.json\",29796,\"bec6ca437b537af1ce997e3e69bba19052efb244be2bd3492a8511cf9a02b185\",[420,501,20,1796704680465741957],\"retainedRaw\"],[0,\"after-native-dependencies.json\",549775,\"f4ca5df30a4ccbc7875f129d65c6e89d6f13b353b010cae1c2798d1f85ec0bd9\",[420,501,20,1796704698921805314],\"retainedRaw\"],[0,\"after-native-pulse-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704686232420171],\"retainedRaw\"],[0,\"after-native-pulse-git-tree.stdout\",27691,\"3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219\",[420,501,20,1796704686263247143],\"retainedRaw\"],[0,\"after-native-swift-log-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704692329965776],\"retainedRaw\"],[0,\"after-native-swift-log-git-tree.stdout\",2988,\"abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13\",[420,501,20,1796704692359556961],\"retainedRaw\"],[0,\"after-native-swift-protobuf-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704698355468352],\"retainedRaw\"],[0,\"after-native-swift-protobuf-git-tree.stdout\",82315,\"65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f\",[420,501,20,1796704698394206254],\"retainedRaw\"],[0,\"before-native-dependencies.json\",549775,\"f4ca5df30a4ccbc7875f129d65c6e89d6f13b353b010cae1c2798d1f85ec0bd9\",[420,501,20,1796704579545610659],\"retainedRaw\"],[0,\"before-native-pulse-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574957001914],\"retainedRaw\"],[0,\"before-native-pulse-git-tree.stdout\",27691,\"3a6e107c1ecb87aae627042c30ffba55c78ca11a68149ac23d7281122ee93219\",[420,501,20,1796704574988424468],\"retainedRaw\"],[0,\"before-native-swift-log-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577039673173],\"retainedRaw\"],[0,\"before-native-swift-log-git-tree.stdout\",2988,\"abf97c3bce8cfd7878f4f839819c422134e5206c5641d3efd6ba79134194fc13\",[420,501,20,1796704577070194855],\"retainedRaw\"],[0,\"before-native-swift-protobuf-git-tree.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704579280419655],\"retainedRaw\"],[0,\"before-native-swift-protobuf-git-tree.stdout\",82315,\"65074fbdbb80f48458ecda17d6ebd1187e7e795f27e939042b92c337b851209f\",[420,501,20,1796704579311685543],\"retainedRaw\"],[0,\"complete-manifest.json\",4035809,\"1aac28717adceb8086e0be83db6dd2a7eb72e8347a42169aae71fa9a0afd7ab7\",[420,501,20,1796704700391796401],\"retainedRaw\"],[0,\"executed-spec.json\",9965,\"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\",[420,501,20,1796704552776646534],\"retainedRaw\"],[0,\"execution-receipt-before-seal.json\",4047747,\"23cb2b67152302499ae8d2ec234ad649284e7f00708e2e1b128f8bcc42526122\",[420,501,20,1796704699181652921],\"retainedRaw\"],[0,\"native-lease-before-seal.json\",8033,\"8103b3b17e41ae1a561c4fd30057714308e86daab8aa23518b89d895e826c151\",[420,501,20,1796704699186360071],\"retainedRaw\"],[0,\"original-destinations.stderr\",146,\"f5c54659a707485f386c3306b6e74076d772dafcaaac272a5b1217ccc4126646\",[420,501,20,1796704582280607030],\"retainedRaw\"],[0,\"original-destinations.stdout\",6543,\"173192f44a62ce09feadeec2168988f1b3a2b55691a6296858f64446b230624f\",[420,501,20,1796704582407295782],\"retainedRaw\"],[0,\"original-native10.stderr\",3033,\"2d7cf32689096d46f40834db857065aeebe4a2f1f203c957e2036f2f17af690e\",[420,501,20,1796704677337571293],\"retainedRaw\"],[0,\"original-native10.stdout\",655461,\"9bcdee2107137accff465120bc572df8f012d64c73aa04ba26aa89e0461e09dd\",[420,501,20,1796704678547774357],\"retainedRaw\"],[0,\"original-resolve.stderr\",146,\"6969c080f787cc7a2273f404d6839f858ed0e4edb9c93e37549a312332092e98\",[420,501,20,1796704572763625929],\"retainedRaw\"],[0,\"original-resolve.stdout\",1716,\"9ccaaaa6bfc105ba0d30dfa293ba0d11609b9400a4aa538060a97e8c36839941\",[420,501,20,1796704572854328144],\"retainedRaw\"],[0,\"original-schemes.stderr\",146,\"7f101820a8be57ef322cd52fa37f8b76d3b91b249bbe08e51c1563006d317af4\",[420,501,20,1796704580763525653],\"retainedRaw\"],[0,\"original-schemes.stdout\",98,\"37ccb5d450b2de9c85818847eed65ba9633e4a9f8131ff812c4a37632d9c538f\",[420,501,20,1796704580846510938],\"retainedRaw\"],[0,\"original-xcode-help.stderr\",24847,\"4c0f1d25c362f0cdd828783321605d0d2ced90629fc66560286284b82182dc4b\",[420,501,20,1796704555201683519],\"retainedRaw\"],[0,\"original-xcode-help.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704554244267422],\"retainedRaw\"],[0,\"read-1.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704552806485177],\"retainedRaw\"],[0,\"read-1.stdout\",110,\"fef3a60849679a2aa5db941d5b3e3292d34671736ee9f7ba7cfcdfe4cdc073d0\",[420,501,20,1796704552826813437],\"retainedRaw\"],[0,\"read-10.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573571340441],\"retainedRaw\"],[0,\"read-10.stdout\",132,\"f985216176a57b18189341861f84140979e6d6e2aa7822fd7eb15f6103af6f36\",[420,501,20,1796704573602491370],\"retainedRaw\"],[0,\"read-11.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573735659141],\"retainedRaw\"],[0,\"read-11.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704573765641117],\"retainedRaw\"],[0,\"read-12.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573938451245],\"retainedRaw\"],[0,\"read-12.stdout\",30,\"46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd\",[420,501,20,1796704573967700806],\"retainedRaw\"],[0,\"read-13.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574100624870],\"retainedRaw\"],[0,\"read-13.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704574132877920],\"retainedRaw\"],[0,\"read-14.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574263682116],\"retainedRaw\"],[0,\"read-14.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704574293361176],\"retainedRaw\"],[0,\"read-15.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574457975668],\"retainedRaw\"],[0,\"read-15.stdout\",30,\"46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd\",[420,501,20,1796704574487049021],\"retainedRaw\"],[0,\"read-16.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574611883281],\"retainedRaw\"],[0,\"read-16.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704574642527420],\"retainedRaw\"],[0,\"read-17.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574766989097],\"retainedRaw\"],[0,\"read-17.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704574766933473],\"retainedRaw\"],[0,\"read-18.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575146621857],\"retainedRaw\"],[0,\"read-18.stdout\",41,\"b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6\",[420,501,20,1796704575177139872],\"retainedRaw\"],[0,\"read-19.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575299369058],\"retainedRaw\"],[0,\"read-19.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704575330231655],\"retainedRaw\"],[0,\"read-2.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704552918320066],\"retainedRaw\"],[0,\"read-2.stdout\",12,\"c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b\",[420,501,20,1796704552938535952],\"retainedRaw\"],[0,\"read-20.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575489880373],\"retainedRaw\"],[0,\"read-20.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704575519843681],\"retainedRaw\"],[0,\"read-21.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575644795315],\"retainedRaw\"],[0,\"read-21.stdout\",136,\"31bd597c07647e9fee58547e988473a1dc55f89fa5f1a7217ff73f245af7b7bc\",[420,501,20,1796704575674231084],\"retainedRaw\"],[0,\"read-22.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704575809356265],\"retainedRaw\"],[0,\"read-22.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704575839114491],\"retainedRaw\"],[0,\"read-23.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576001553282],\"retainedRaw\"],[0,\"read-23.stdout\",35,\"65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f\",[420,501,20,1796704576031408258],\"retainedRaw\"],[0,\"read-24.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576157028973],\"retainedRaw\"],[0,\"read-24.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704576187034031],\"retainedRaw\"],[0,\"read-25.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576311335918],\"retainedRaw\"],[0,\"read-25.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704576340117356],\"retainedRaw\"],[0,\"read-26.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576509568664],\"retainedRaw\"],[0,\"read-26.stdout\",35,\"65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f\",[420,501,20,1796704576540076554],\"retainedRaw\"],[0,\"read-27.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576673329741],\"retainedRaw\"],[0,\"read-27.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704576704852044],\"retainedRaw\"],[0,\"read-28.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576838258689],\"retainedRaw\"],[0,\"read-28.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704576838205356],\"retainedRaw\"],[0,\"read-29.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577210193518],\"retainedRaw\"],[0,\"read-29.stdout\",41,\"fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7\",[420,501,20,1796704577240209285],\"retainedRaw\"],[0,\"read-3.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704553194574447],\"retainedRaw\"],[0,\"read-3.stdout\",33,\"694b44731d0b415c5b11d844151e466d7f5e200a95627efda377f232f1a6ab77\",[420,501,20,1796704553455367302],\"retainedRaw\"],[0,\"read-30.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577375519881],\"retainedRaw\"],[0,\"read-30.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704577407539308],\"retainedRaw\"],[0,\"read-31.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577577024448],\"retainedRaw\"],[0,\"read-31.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704577606399009],\"retainedRaw\"],[0,\"read-32.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577743650432],\"retainedRaw\"],[0,\"read-32.stdout\",141,\"382fcaea5b911275017e8286ed0c27ccef6155f8894974c7be618be64231c1a7\",[420,501,20,1796704577772481745],\"retainedRaw\"],[0,\"read-33.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704577908463589],\"retainedRaw\"],[0,\"read-33.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704577937906566],\"retainedRaw\"],[0,\"read-34.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578115270178],\"retainedRaw\"],[0,\"read-34.stdout\",40,\"bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214\",[420,501,20,1796704578145414778],\"retainedRaw\"],[0,\"read-35.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578279585421],\"retainedRaw\"],[0,\"read-35.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704578310654810],\"retainedRaw\"],[0,\"read-36.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578443868205],\"retainedRaw\"],[0,\"read-36.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704578473719473],\"retainedRaw\"],[0,\"read-37.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578652116290],\"retainedRaw\"],[0,\"read-37.stdout\",40,\"bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214\",[420,501,20,1796704578681117685],\"retainedRaw\"],[0,\"read-38.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578816780614],\"retainedRaw\"],[0,\"read-38.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704578847465462],\"retainedRaw\"],[0,\"read-39.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578976625289],\"retainedRaw\"],[0,\"read-39.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704578976574789],\"retainedRaw\"],[0,\"read-4.stderr\",30,\"bbc8b176d3c74d4c5a7fd00b40280f98168e116d5272273bfe8e71407625540e\",[420,501,20,1796704553776090731],\"retainedRaw\"],[0,\"read-4.stdout\",98,\"04630ab8fa201f57c63c59730e638135e32584a97e16e004a417eb8ed283dc83\",[420,501,20,1796704553813419389],\"retainedRaw\"],[0,\"read-40.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704582748264222],\"retainedRaw\"],[0,\"read-40.stdout\",110,\"fef3a60849679a2aa5db941d5b3e3292d34671736ee9f7ba7cfcdfe4cdc073d0\",[420,501,20,1796704582773204966],\"retainedRaw\"],[0,\"read-41.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704582998157073],\"retainedRaw\"],[0,\"read-41.stdout\",12,\"c42316e609a7bc837c19fd213e9c8bb81b92613a194f5dab1f8cbc0efabb8f9b\",[420,501,20,1796704583022698485],\"retainedRaw\"],[0,\"read-42.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704680661754502],\"retainedRaw\"],[0,\"read-42.stdout\",41,\"dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5\",[420,501,20,1796704680694994383],\"retainedRaw\"],[0,\"read-43.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704681185185952],\"retainedRaw\"],[0,\"read-43.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704681215663051],\"retainedRaw\"],[0,\"read-44.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704681700922305],\"retainedRaw\"],[0,\"read-44.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704681729167537],\"retainedRaw\"],[0,\"read-45.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704682206299112],\"retainedRaw\"],[0,\"read-45.stdout\",132,\"f985216176a57b18189341861f84140979e6d6e2aa7822fd7eb15f6103af6f36\",[420,501,20,1796704682236380588],\"retainedRaw\"],[0,\"read-46.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704682718336437],\"retainedRaw\"],[0,\"read-46.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704682747020126],\"retainedRaw\"],[0,\"read-47.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704683220468631],\"retainedRaw\"],[0,\"read-47.stdout\",30,\"46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd\",[420,501,20,1796704683248892820],\"retainedRaw\"],[0,\"read-48.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704683720915914],\"retainedRaw\"],[0,\"read-48.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704683749961934],\"retainedRaw\"],[0,\"read-49.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704684221888028],\"retainedRaw\"],[0,\"read-49.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704684250590800],\"retainedRaw\"],[0,\"read-5.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704553938567938],\"retainedRaw\"],[0,\"read-5.stdout\",64,\"98ec1edfdd0153a7f67baccc3fc2481b06de7a75d245263efaab2412ee753e57\",[420,501,20,1796704553965787590],\"retainedRaw\"],[0,\"read-50.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704684727221668],\"retainedRaw\"],[0,\"read-50.stdout\",30,\"46da89bff03615b6242c9a30442535bfc64579044e4ca58a2943d455d95affbd\",[420,501,20,1796704684754867986],\"retainedRaw\"],[0,\"read-51.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704685226157207],\"retainedRaw\"],[0,\"read-51.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704685255863017],\"retainedRaw\"],[0,\"read-52.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704685728014235],\"retainedRaw\"],[0,\"read-52.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704685727952777],\"retainedRaw\"],[0,\"read-53.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704686767241663],\"retainedRaw\"],[0,\"read-53.stdout\",41,\"b7ca60a25aead2844ac66ea25189f3ccbf01c89f102e635015c6a3de3b1237b6\",[420,501,20,1796704686795582811],\"retainedRaw\"],[0,\"read-54.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704687270304103],\"retainedRaw\"],[0,\"read-54.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704687299976413],\"retainedRaw\"],[0,\"read-55.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704687782372261],\"retainedRaw\"],[0,\"read-55.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704687811170658],\"retainedRaw\"],[0,\"read-56.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704688291092723],\"retainedRaw\"],[0,\"read-56.stdout\",136,\"31bd597c07647e9fee58547e988473a1dc55f89fa5f1a7217ff73f245af7b7bc\",[420,501,20,1796704688320707533],\"retainedRaw\"],[0,\"read-57.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704688794717702],\"retainedRaw\"],[0,\"read-57.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704688823319808],\"retainedRaw\"],[0,\"read-58.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704689296591063],\"retainedRaw\"],[0,\"read-58.stdout\",35,\"65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f\",[420,501,20,1796704689324278339],\"retainedRaw\"],[0,\"read-59.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704689807467850],\"retainedRaw\"],[0,\"read-59.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704689837124160],\"retainedRaw\"],[0,\"read-6.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704554087814776],\"retainedRaw\"],[0,\"read-6.stdout\",99,\"7da0fd6d11521838939c36a6c45bfaeb893ecd0f8db281f9093f2c93af465ed1\",[420,501,20,1796704554111971814],\"retainedRaw\"],[0,\"read-60.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704690309054338],\"retainedRaw\"],[0,\"read-60.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704690339121814],\"retainedRaw\"],[0,\"read-61.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704690819183920],\"retainedRaw\"],[0,\"read-61.stdout\",35,\"65d64e0eb42aa6bb704baa26b6dc4d18744ef844ab7fff77ff03c104f012042f\",[420,501,20,1796704690848447898],\"retainedRaw\"],[0,\"read-62.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704691324970308],\"retainedRaw\"],[0,\"read-62.stdout\",41,\"741e06cd6eb839f1b44b5d5dd352bb2c743b1c869a89d7e553e9f01afa77909e\",[420,501,20,1796704691356621695],\"retainedRaw\"],[0,\"read-63.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704691828332539],\"retainedRaw\"],[0,\"read-63.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704691828289039],\"retainedRaw\"],[0,\"read-64.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704692840348023],\"retainedRaw\"],[0,\"read-64.stdout\",41,\"fe7f84c60c3c716739a959417c2d3aa184241caa640264790c0cb79a042e38d7\",[420,501,20,1796704692868529838],\"retainedRaw\"],[0,\"read-65.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704693340888473],\"retainedRaw\"],[0,\"read-65.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704693372302069],\"retainedRaw\"],[0,\"read-66.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704693853683170],\"retainedRaw\"],[0,\"read-66.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704693882588525],\"retainedRaw\"],[0,\"read-67.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704694357392026],\"retainedRaw\"],[0,\"read-67.stdout\",141,\"382fcaea5b911275017e8286ed0c27ccef6155f8894974c7be618be64231c1a7\",[420,501,20,1796704694385748465],\"retainedRaw\"],[0,\"read-68.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704694860448924],\"retainedRaw\"],[0,\"read-68.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704694892785391],\"retainedRaw\"],[0,\"read-69.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704695358363508],\"retainedRaw\"],[0,\"read-69.stdout\",40,\"bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214\",[420,501,20,1796704695385790076],\"retainedRaw\"],[0,\"read-7.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573046026288],\"retainedRaw\"],[0,\"read-7.stdout\",41,\"dbff78486effba1dbfef4f5d83b764285cf9f7e2853e860c3a1892a22b7831e5\",[420,501,20,1796704573077269426],\"retainedRaw\"],[0,\"read-70.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704695697625037],\"retainedRaw\"],[0,\"read-70.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704695730360919],\"retainedRaw\"],[0,\"read-71.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704696209267113],\"retainedRaw\"],[0,\"read-71.stdout\",5,\"a17fcf0a2f50e2d495e4f90ce263410edc183add6c62699a2facbccf60410f74\",[420,501,20,1796704696237624678],\"retainedRaw\"],[0,\"read-72.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704696740221161],\"retainedRaw\"],[0,\"read-72.stdout\",40,\"bfa038a4f7986e14baf16700e3973f56b9f3a5b0262f93ffc58cf44c39065214\",[420,501,20,1796704696768554726],\"retainedRaw\"],[0,\"read-73.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704697264900650],\"retainedRaw\"],[0,\"read-73.stdout\",41,\"b543506577c8639549addb4b7101dc78e51e71a3e8a29c536f668ad58714cade\",[420,501,20,1796704697308850117],\"retainedRaw\"],[0,\"read-74.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704697819863611],\"retainedRaw\"],[0,\"read-74.stdout\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704697819807070],\"retainedRaw\"],[0,\"read-8.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573208752869],\"retainedRaw\"],[0,\"read-8.stdout\",41,\"b20b037f96468abd37127adae11558d1c5e137d3ae845af0710cdd22ccce6c4b\",[420,501,20,1796704573241495794],\"retainedRaw\"],[0,\"read-9.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704573410875560],\"retainedRaw\"],[0,\"read-9.stdout\",6,\"2ed27c1421e6928dbe13dbfdb5c59e1045b30341fe7ebe05700006bc5ac572c0\",[420,501,20,1796704573440607869],\"retainedRaw\"],[0,\"receipt.json\",4049040,\"13a964a1b437e9aaa61d382f07dee77b850eff6bd0b6bf84ea228b48de9e9294\",[420,501,20,1796704723470662424],\"retainedRaw\"],[0,\"resolved-pin-after.json\",1276,\"d896006729148d6be844b5f029f0f8da3bd606392606076698b1ddb38d8926ce\",[420,501,20,1796704698989500988],\"retainedRaw\"],[0,\"resolved-pin-before.json\",1276,\"d896006729148d6be844b5f029f0f8da3bd606392606076698b1ddb38d8926ce\",[420,501,20,1796704572999373123],\"retainedRaw\"],[0,\"resolver-outputs-after.json\",42501,\"42b6c2e7dbc07168e9ae482cab92307ab875a6a39798fa6fd778d3e7e74bfe6a\",[420,501,20,1796704698989213739],\"retainedRaw\"],[0,\"resolver-outputs-before.json\",42501,\"42b6c2e7dbc07168e9ae482cab92307ab875a6a39798fa6fd778d3e7e74bfe6a\",[420,501,20,1796704579610377510],\"retainedRaw\"],[0,\"root-allocation.json\",1094,\"c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82\",[420,501,20,1796704552776904575],\"retainedRaw\"],[0,\"seal-readback.json\",725,\"3bca6b4f15d96a47798801acf6262618f9a450f5e2985b262d0ce6cdd4c035c2\",[420,501,20,1796704723286436212],\"retainedRaw\"],[0,\"source-after-final.json\",19073,\"4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547\",[420,501,20,1796704699097043226],\"retainedRaw\"],[0,\"source-after.json\",19073,\"4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547\",[420,501,20,1796704698999765284],\"retainedRaw\"],[0,\"source-before.json\",19073,\"4c36743664657bc25e87f13d07ee54b0512d35db2773fdb95d48d53371f31547\",[420,501,20,1796704553119911924],\"retainedRaw\"],[0,\"workspace-owner-before-seal.json\",358,\"2b0525716354e8e7161330ecee44ddf54a153a9b6bfc05387e3e061bafea52dd\",[420,501,20,1796704699186236446],\"retainedRaw\"],[0,\"xcresult-attachments.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704680027258534],\"retainedRaw\"],[0,\"xcresult-attachments.stdout\",4117,\"570f23752599d0b5dcd3920d50027f812404952781551dff78e24a8c27efc8c5\",[420,501,20,1796704680083722664],\"retainedRaw\"],[0,\"xcresult-summary.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704678946025632],\"retainedRaw\"],[0,\"xcresult-summary.stdout\",6071,\"dc345a5bea9f8ebd141e3ee8c114a4c2b04c5162f15f600427735766d0a0f0b0\",[420,501,20,1796704679151569476],\"retainedRaw\"],[0,\"xcresult-tests.stderr\",0,\"e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855\",[420,501,20,1796704679477616553],\"retainedRaw\"],[0,\"xcresult-tests.stdout\",18720,\"2277fa3806c598201f6d4283c839f2976a32ac44327d434270e44f4c81a0f15e\",[420,501,20,1796704679526522169],\"retainedRaw\"],[1,\"inputs/canonical-phase-accounting-r2.py\",6408,\"77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6\",null,\"wireControl\"],[1,\"inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json\",7494,\"736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02\",null,\"wireControl\"],[1,\"inputs/canonical-phase-proof-inputs/legacy-primary.json\",29808,\"e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448\",null,\"wireControl\"],[1,\"inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json\",11508,\"5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415\",null,\"wireControl\"],[1,\"inputs/original-App-Package.resolved\",21317,\"3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9\",null,\"wireControl\"],[1,\"inputs/original-dependency-git-map.json\",216553,\"f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c\",null,\"wireControl\"],[1,\"inputs/original-package-inputs.json\",204187,\"86f43397c34d506540dbe14cabe2e3ba8e692c91307ef4586a799e4b5bac0c30\",null,\"wireControl\"],[1,\"inputs/original-target-membership.json\",6522,\"c692b0761c86bcd97d75284ff1f952eb0d5ed70f800aba1a79a4151f3975bcc7\",null,\"wireControl\"],[1,\"inputs/root-native-preparation-source-allocation.json\",1965,\"c4b59f273f5c3c8f6dace25bd2b0811a51b0d3cd3a672a80ff346948d1aab0a3\",null,\"wireControl\"],[1,\"inputs/root-product-source-allocation.json\",1649,\"65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc\",null,\"wireControl\"],[1,\"native-spec.json\",9965,\"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\",null,\"wireControl\"],[1,\"remote_supervisor.py\",19769,\"df7b39d4287f5ca202ae499583cb6b00c40fb7e5adbb70df752533216943fdaa\",null,\"wireControl\"],[1,\"root-allocation.json\",1094,\"c99cf3d4961c315dfbed417c41766103be30d3bfec6f064172db069c1e5e6f82\",null,\"wireControl\"],[1,\"run_original_anytypecore_baseline.py\",78557,\"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\",null,\"wireControl\"],[0,\"native-attachments/02E230DA-0071-44FB-9525-D1171137F70C.txt\",534,\"9b04ca2b33d6744e7f698c9164045fd4125b1c30de90388ed1ec6732eb3c8041\",null,\"wireWitness\"],[0,\"native-attachments/0ACEB7F5-CDC4-446D-B2D5-5B515B188937.txt\",897,\"d07323da383d5b3378a4cd457ef7047a6c8727137d29a78abdeb484e35a9c45e\",null,\"wireWitness\"],[0,\"native-attachments/20589F8A-D848-4C8F-A637-538D69005717.txt\",485,\"94c66f2a9b00f25d0505693509994f74cd0e2266d2ac6181b782769cba422bd5\",null,\"wireWitness\"],[0,\"native-attachments/27CC079E-14A8-4042-9CEC-CCCA205188DA.txt\",352,\"091b0b931976edd1671ac671b9f3b49f437a8e60f563aa80621c5e6856b34bbf\",null,\"wireWitness\"],[0,\"native-attachments/3B04E885-50B2-4958-9B8C-3235C95F7EFD.txt\",593,\"839e5a0f2b49e68774b459a3321d9491dd53c9fbe4f136b5c217d4d23523460d\",null,\"wireWitness\"],[0,\"native-attachments/56A73A7B-9885-4864-A3C0-412F00E5317F.txt\",489,\"479f3211b28915e0521d211fa8ae06c3f1621c8cae1b05db77591b91cc519e44\",null,\"wireWitness\"],[0,\"native-attachments/5B9BA6CB-50E8-441A-A779-E0EAB05E393E.txt\",453,\"6febec2035eef919602a8a5c74da7653f4b7c09f22da311ef3137e4e5115f34f\",null,\"wireWitness\"],[0,\"native-attachments/65EAB262-EAEC-4D4E-92FA-801799B909F7.txt\",491,\"f6fa3ef39c83b81955022001624f8b1e88fd67243cf3b43bc50c9587f2aed25a\",null,\"wireWitness\"],[0,\"native-attachments/67F81916-592A-4152-9960-AAAED21B3C2E.txt\",752,\"527a598b5e8aa90c4d55e2adf182443fe2973397a71b8918e564fa8d7e345f22\",null,\"wireWitness\"],[0,\"native-attachments/6DF51741-A224-48D7-89E3-7C8F0D327F83.txt\",553,\"1c5ff36135c50fb7856663ad10fa646168ac968f06188392be237bf1155dad3a\",null,\"wireWitness\"],[0,\"native-attachments/8413B8D4-5B8E-46B0-9C23-59AA8217A95F.txt\",303,\"9d1eda3262d48d4c05db6017b6c2a91791c0cfb27bb2c4eb5e1d1727f864bf1d\",null,\"wireWitness\"],[0,\"native-attachments/899871A0-B36B-44AC-A826-9E8B689F7F04.txt\",494,\"ec04fd23f8dded6fef7ea95271d9668c128bcadc8abf8979bc986c624437eea2\",null,\"wireWitness\"],[0,\"native-attachments/929C43DF-5324-4746-8170-BED310573093.txt\",488,\"3e2ea5b17400899a4a386e21a905bad84a3808c42b1da0798a8808cfc423afb1\",null,\"wireWitness\"],[0,\"native-attachments/9FF1A2A6-B0FB-40AD-BD91-E781155A5325.txt\",919,\"2225802d6e361d8d8dab1a75475328103ced225c4268c91f0627314154ac58df\",null,\"wireWitness\"],[0,\"native-attachments/A39F57A5-3DC4-48DF-ADC5-500F064079E8.txt\",575,\"5589158375747fc5ef99e1ea3280fcea927c4ba4d31b4dd80e3c3a1a5563277a\",null,\"wireWitness\"],[0,\"native-attachments/A7C432C3-7E25-4D2D-AB31-D11591C33952.txt\",447,\"f12b7d31e3472292376b9e8cc90496c30414732eee1e32b933b31dfbc6df632c\",null,\"wireWitness\"],[0,\"native-attachments/B739C08C-B0FE-4A8C-BCE2-567171FB3282.txt\",449,\"c89c1f9651449de6534920bd912f200b14f7e05cf50854a879750cf7928b7267\",null,\"wireWitness\"],[0,\"native-attachments/CB536182-58EB-4B55-8E7E-8F71C305850F.txt\",453,\"f7ca61270e8ed433fe30e5fa792d6889c7092de81205c242bb44e8f4ddb60d77\",null,\"wireWitness\"],[0,\"native-attachments/CCFFA06D-745A-4AAE-9D42-0D02D5AE66DE.txt\",732,\"619a549456182ed6f38b6adf2c22cfe6e9b94e89f979e4238fc43ab979dbff5d\",null,\"wireWitness\"],[0,\"native-attachments/E7C55E5F-ADCE-455B-AE1C-4FC127FBA353.txt\",491,\"b4df91c0f5efe3c1b96cef4abad101c1b46f2e4a8661f6f564eff4e17b72878f\",null,\"wireWitness\"],[0,\"native-attachments/EC1D9C5A-125F-46B1-873F-7CE3E4615F1B.txt\",279,\"d3c8b79f506612958964fe75842e79d5643ff343c4078f4f093a60281b4b1ed9\",null,\"wireWitness\"],[0,\"native-attachments/manifest.json\",11803,\"c8be9daeb10abbf148761ada24bef9c3bba2250ed40179d83a070dcd186c088e\",null,\"wireWitness\"]],\"controller\":\"d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c\",\"expectedCases\":[\"AtomicStorageReleaseTests/testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval()\",\"AtomicStorageReleaseTests/testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference()\",\"AtomicStorageReleaseTests/testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns()\",\"AtomicStorageReleaseTests/testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue()\",\"AtomicStorageReleaseTests/testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt()\",\"AtomicStorageReleaseTests/testNilSetterReleasesTheLastOptionalReferenceAfterUnlock()\",\"AtomicStorageReleaseTests/testNonoptionalReferenceSetterPermitsReentryDuringDeinit()\",\"AtomicStorageReleaseTests/testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter()\",\"AtomicStorageReleaseTests/testReferenceInsideAValueIsReleasedAfterUnlock()\",\"AtomicStorageReleaseTests/testSequentialSettersReleaseEachReplacedReferenceAfterUnlock()\"],\"labels\":[\"read-1\",\"read-2\",\"read-3\",\"read-4\",\"read-5\",\"read-6\",\"original-xcode-help\",\"original-resolve\",\"read-7\",\"read-8\",\"read-9\",\"read-10\",\"read-11\",\"read-12\",\"read-13\",\"read-14\",\"read-15\",\"read-16\",\"read-17\",\"before-native-pulse-git-tree\",\"read-18\",\"read-19\",\"read-20\",\"read-21\",\"read-22\",\"read-23\",\"read-24\",\"read-25\",\"read-26\",\"read-27\",\"read-28\",\"before-native-swift-log-git-tree\",\"read-29\",\"read-30\",\"read-31\",\"read-32\",\"read-33\",\"read-34\",\"read-35\",\"read-36\",\"read-37\",\"read-38\",\"read-39\",\"before-native-swift-protobuf-git-tree\",\"original-schemes\",\"original-destinations\",\"read-40\",\"read-41\",\"original-native10\",\"xcresult-summary\",\"xcresult-tests\",\"xcresult-attachments\",\"read-42\",\"read-43\",\"read-44\",\"read-45\",\"read-46\",\"read-47\",\"read-48\",\"read-49\",\"read-50\",\"read-51\",\"read-52\",\"after-native-pulse-git-tree\",\"read-53\",\"read-54\",\"read-55\",\"read-56\",\"read-57\",\"read-58\",\"read-59\",\"read-60\",\"read-61\",\"read-62\",\"read-63\",\"after-native-swift-log-git-tree\",\"read-64\",\"read-65\",\"read-66\",\"read-67\",\"read-68\",\"read-69\",\"read-70\",\"read-71\",\"read-72\",\"read-73\",\"read-74\",\"after-native-swift-protobuf-git-tree\"],\"processPIDs\":[90585,90598,90599,90600,90602,90604,90605,90607,90611,90618,90893,90895,90898,90903,90905,90906,90907,90909,90912,90922,90925,90926,90927,90928,90929,90932,90936,90937,90939,90942,90945,90947,90950,90952,90953,90954,90961,90968,90973,90975,90976,90979,90981,90983,90987,90988,90990,91000,91008,91009,91010,91734,91737,91739,91740,91742,91743,91746,91751,91752,91754,91756,91758,91759,91761,91762,91763,91765,91769,91771,91772,91776,91777,91778,91781,91782,91784,91785,91787,91788,91790,91791,91793,91796,91797,91799,91800,91802,91809,91811],\"readerPID\":34939,\"retainedRawBytes\":14475093,\"retainedRawCount\":198,\"retainedRawEnvelope\":{\"bytes\":19421264,\"gitBlobSHA\":\"0d5a6294f004f2513228fb703ad002c9c46bbc5a\",\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/actual-failure-mac1-r2.stdout\",\"sha256\":\"ad9c659274ce6c7a84ca5ce830ac4257ecee80a279c5fe79af3159e84b879deb\"},\"retainedRawReadback\":{\"bytes\":164327,\"gitBlobSHA\":\"893f3867af990a2f8f2d696fa2ee5c3af932d6f3\",\"path\":\"/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-actual-result-observation-r1/complete-original-raw-readback-r4.json\",\"sha256\":\"dcb5efdd101bfb66de6ef655edb21a7f859bf5fe6807ee556f32c2dbb62c6caa\"},\"roots\":[\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp/evidence/baseline-r4-pcm-tmp-20261208-f4487ab8\",\"/Users/m1/builds/pinkha-next-atomic-storage-controls-r4-pcm-tmp-255b921a-f4487ab8/native-baseline-r4-pcm-tmp\",\"/Users/m1/builds/pinkha-next-atomic-storage-baseline-r4-pcm-tmp-255b921a-f4487ab8\",\"/Users/m1/.local/state/mac-storage/leases\"],\"source\":\"523cfc1622fa9b7ea749fb4b95b0f8f6d614e771\",\"spec\":\"ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa\",\"wireBytes\":639828,\"wireCount\":36,\"witnessBytes\":23032,\"witnessCount\":22,\"wrapperBudgetFailure\":{\"erasedByCustody\":false,\"wrapperAllowanceBytes\":25165824,\"wrapperKernelMaxRSSBytes\":33161216,\"wrapperMemoryBudgetExceeded\":true},\"xcresultBytes\":116258573,\"xcresultFiles\":2040}')",
+        "sha256After": "82ce0b46a20134f8e5f61cb0574b651878cc0e160401b3cc80fd5ebef885c3a5",
+        "sha256Before": "94ea0fbbf0f40823fa2e770b32758465332bbdc507470d4fbf5a79c00f14ad66"
+      },
+      {
+        "byteOffsetsBefore": [
+          48455
+        ],
+        "new": "assert len(bound)==237 and len(retained_raw)==198",
+        "occurrences": 1,
+        "old": "assert len(bound)==234 and len(retained_raw)==198",
+        "sha256After": "6487414c4804260fe16a2533ab5e96a1536008578c5bc1b5c93463b098f28dda",
+        "sha256Before": "82ce0b46a20134f8e5f61cb0574b651878cc0e160401b3cc80fd5ebef885c3a5"
+      },
+      {
+        "byteOffsetsBefore": [
+          48566
+        ],
+        "new": "assert len(wire_expected)==39 and sum(x[\"bytes\"] for x in wire_expected.values())==718799",
+        "occurrences": 1,
+        "old": "assert len(wire_expected)==36 and sum(x[\"bytes\"] for x in wire_expected.values())==639828",
+        "sha256After": "efb0b386865e29d4c124f3e100c18ac5d37a2b8de1321040fad433ca7e70f0bf",
+        "sha256Before": "6487414c4804260fe16a2533ab5e96a1536008578c5bc1b5c93463b098f28dda"
+      },
+      {
+        "byteOffsetsBefore": [
+          48911
+        ],
+        "new": "additional_metadata_before={p:stable(Path(p).lstat()) for p in CFG[\"additionalPhysicalPaths\"]}\nassert len(additional_metadata_before)==3\noriginals=[]\nfor path,h in CFG[\"expected\"].items():",
+        "occurrences": 1,
+        "old": "originals=[]\nfor path,h in CFG[\"expected\"].items():",
+        "sha256After": "629d37a4cbdd2e2b64b5ce256c064f248f80ff7079422dbdc60a635e21d04dd2",
+        "sha256Before": "efb0b386865e29d4c124f3e100c18ac5d37a2b8de1321040fad433ca7e70f0bf"
+      },
+      {
+        "byteOffsetsBefore": [
+          60367
+        ],
+        "new": "# Capture exactly the 22 exported witnesses, 14 staged controls, and three\n# missing original files. The two log bodies are source-derived expectations;\n# full physical bytes and stable current metadata must match or the read fails.",
+        "occurrences": 1,
+        "old": "# Capture exactly the 22 exported witnesses and 14 small original controls.",
+        "sha256After": "ef19e473050ddfef81bae1d6eec1da7dff2d9f687218da181a11113cc3a04143",
+        "sha256Before": "629d37a4cbdd2e2b64b5ce256c064f248f80ff7079422dbdc60a635e21d04dd2"
+      },
+      {
+        "byteOffsetsBefore": [
+          60600
+        ],
+        "new": "control_before=tree(OLD)\n# The complete producer-declared control node set is exact, including the\n# original staged controls, terminal phase outputs, and all supervisor files.\nexpected_control_types={\".\":\"directory\"}\nfor prefix,root in ((\"raw-evidence\",OUT),(\"frozen-controls\",OLD/\"inputs\")):\n    for name,row in manifest[\"trees\"][prefix].items():\n        path=root if name==\".\" else root/name\n        relative=path.relative_to(OLD).as_posix()\n        assert relative not in expected_control_types\n        expected_control_types[relative]=row[\"type\"]\nfor name in [*CFG[\"originalPayloadPaths\"],\n             *(str(Path(\"evidence\")/ATTEMPT/x) for x in (\"receipt.json\",\"complete-manifest.json\",\"complete-phase.tar.gz\",\"seal-readback.json\")),\n             *(ATTEMPT+\"-supervisor\"+suffix for suffix in (\".json\",\".stdout\",\".stderr\"))]:\n    assert not Path(name).is_absolute() and \"..\" not in Path(name).parts\n    if name in expected_control_types:assert expected_control_types[name]==\"file\"\n    else:expected_control_types[name]=\"file\"\nfor name in list(expected_control_types):\n    for parent_name in Path(name).parents:\n        key=parent_name.as_posix()\n        if key in expected_control_types:assert expected_control_types[key]==\"directory\"\n        else:expected_control_types[key]=\"directory\"\nassert sum(t==\"file\" for t in expected_control_types.values())==2275\nassert {name:row[\"type\"] for name,row in control_before.items()}==expected_control_types,\"Complete original control node membership mismatch\"\ncaptured={};raw_bytes=0;suppressed_raw=set();suppressed_xcresult={}",
+        "occurrences": 1,
+        "old": "control_before=tree(OLD)\ncaptured={};raw_bytes=0;suppressed_raw=set();suppressed_xcresult={}",
+        "sha256After": "5de8ae16ed5fcdc6c03d46a6eab50c77561be38bae6b4c22f424eea7389b19f3",
+        "sha256Before": "ef19e473050ddfef81bae1d6eec1da7dff2d9f687218da181a11113cc3a04143"
+      },
+      {
+        "byteOffsetsBefore": [
+          63665
+        ],
+        "new": "assert set(captured)==set(wire_expected) and len(captured)==39 and raw_bytes==718799",
+        "occurrences": 1,
+        "old": "assert set(captured)==set(wire_expected) and len(captured)==36 and raw_bytes==639828",
+        "sha256After": "9cf0de09cf524d41a5c7528409768ac954ce3676c1d16cb51bbaff5e2b0c0693",
+        "sha256Before": "5de8ae16ed5fcdc6c03d46a6eab50c77561be38bae6b4c22f424eea7389b19f3"
+      },
+      {
+        "byteOffsetsBefore": [
+          64083
+        ],
+        "new": "additional_metadata_after={p:stable(Path(p).lstat()) for p in CFG[\"additionalPhysicalPaths\"]}\nassert additional_metadata_after==additional_metadata_before,\"Additional original physical metadata changed\"\nassert tree(OLD)==control_before",
+        "occurrences": 1,
+        "old": "assert tree(OLD)==control_before",
+        "sha256After": "05a61f0344bd765469de1aa286e4b0b833ad52fd280fe7503b923e9a542380ed",
+        "sha256Before": "9cf0de09cf524d41a5c7528409768ac954ce3676c1d16cb51bbaff5e2b0c0693"
+      },
+      {
+        "byteOffsetsBefore": [
+          65826
+        ],
+        "new": " \"retainedRawMetadataBindings\":retained_raw,\"wireSelection\":wire_expected,\n \"additionalExpectedBodies\":CFG[\"additionalExpectedBodies\"],\n \"additionalPhysicalMetadataBefore\":additional_metadata_before,\"additionalPhysicalMetadataAfter\":additional_metadata_after,\n \"all237OriginalBodiesReverified\":True,\"completeControlMembershipMatched\":True,\"completeControlRegularFiles\":2275,",
+        "occurrences": 1,
+        "old": " \"retainedRawMetadataBindings\":retained_raw,\"wireSelection\":wire_expected,",
+        "sha256After": "06961bdb605e745926a704f54754cf2a602121faccaec766c187715e71cec1e2",
+        "sha256Before": "05a61f0344bd765469de1aa286e4b0b833ad52fd280fe7503b923e9a542380ed"
+      }
+    ],
+    "parent": {
+      "bytes": 61713,
+      "gitBlobSHA": "804cb94bf1050a5e93a06cc9bf932ba9bce375bb",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/read-current-originals-r1.py",
+      "sha256": "94ea0fbbf0f40823fa2e770b32758465332bbdc507470d4fbf5a79c00f14ad66"
+    },
+    "wholeForwardAndReverseExact": true
+  },
+  "readerFunctionsUnchanged": {
+    "absent": {
+      "bytes": 190,
+      "sha256": "d41391a10fa7a2f2237b7be049c9aae2a7af51c2f6eabd3abbaa19ab725701c8"
+    },
+    "native_xattrs": {
+      "bytes": 1471,
+      "sha256": "cdce1dee607b56e9732814f972123ce309e3d5dc4a8c6d1142e69e89c4a56233"
+    },
+    "read": {
+      "bytes": 387,
+      "sha256": "04c8dc9886b158c5a24489ef49bc1fe05376684c20c4bdfa9de351d3a11efce5"
+    },
+    "remaining": {
+      "bytes": 48,
+      "sha256": "109e82fa313bea4f947b3e2d59b58dbacbacc29811440ce9ebb4f28a0d3fed50"
+    },
+    "stable": {
+      "bytes": 175,
+      "sha256": "cec4fe46b4059cc35f973db119ff0a817ed6e9b0a4f75378e5bfa4db50d2b2cb"
+    },
+    "stable_identity": {
+      "bytes": 296,
+      "sha256": "ba6e7a379687c8f38dd468a1850222b168c3a0be9c5c117fd4ff175f86a4d15f"
+    },
+    "stream_hash": {
+      "bytes": 327,
+      "sha256": "d7b1583b172bd1f7aee3c5aed7b318b74ee72cd3c286b883b9db9b1714cddc75"
+    },
+    "tree": {
+      "bytes": 1580,
+      "sha256": "0ea83ed1f62e0109d2dcfbb40c9373157fa5b4ddd02191298093b31cd1b87115"
+    }
+  },
+  "remoteArgumentBytes": 89585,
+  "resourceRelease": false,
+  "rootGrant": "UNBOUND",
+  "rootGrantPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/root-one-original-atomic-r4-custody-read-r2.json",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "schema": "pinkha.atomic-r4-original-custody-three-file-selection-whole-inverse/2",
+  "sourceAuthority": "Explicit Root source-only instruction: exact executed-controller and source-derived two log expectations, whole control membership, unchanged original limits",
+  "unchangedLimits": {
+    "RSSBytes": 243269632,
+    "SentinelSeconds": 570,
+    "captureBytes": 12582912,
+    "fileBytes": 8388608,
+    "maxRemoteArgumentBytes": 98304,
+    "outerAlarmSeconds": 540,
+    "outerWaitSeconds": 510,
+    "outputBytes": 33554432,
+    "readerAlarmSeconds": 480,
+    "readerWorkSeconds": 450
+  },
+  "unknownPriorRemoteReaderPIDRemainsUnknown": true,
+  "wireBytes": 718799,
+  "wireFileCount": 39
+}

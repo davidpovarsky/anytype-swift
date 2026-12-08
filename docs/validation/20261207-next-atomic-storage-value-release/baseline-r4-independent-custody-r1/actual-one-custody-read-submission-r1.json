@@ -1,0 +1,50 @@
+{
+  "NativeInvocations": 0,
+  "actualOneUseSource": {
+    "bytes": 1926,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/authorized-one-custody-read-invocation-r1.py",
+    "sha256": "c6cbd1d03bdb21a4ae98af57f0334982898b43f5c3083ea62dc3b6253efa8dd4"
+  },
+  "atUTC": "2026-12-08T05:27:14.659954+00:00",
+  "automaticRetry": false,
+  "grant": "a42e50b6e69e8ba105e0f26d516d0e19d843b16dc73aa511312561650c28a153",
+  "intent": {
+    "bytes": 694,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/root-one-read-invocation-intent-r1.json",
+    "sha256": "de41732df0f4c5ce15d55a83a6bbab6f4a0ea38c9e10baa8032be7f774a3a6e4"
+  },
+  "originalIntent": {
+    "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "at": "2026-12-08T05:26:15.158678+00:00",
+    "authorization": "Root a42e50b6e69e8ba105e0f26d516d0e19d843b16dc73aa511312561650c28a153 one original full archive and witness read; no native replay",
+    "automaticRetry": false,
+    "grantSHA256": "a42e50b6e69e8ba105e0f26d516d0e19d843b16dc73aa511312561650c28a153",
+    "kind": "AUTHORIZED_ORIGINAL_ATOMIC_FULL_CUSTODY_READ_ONLY",
+    "nativeInvocationCount": 0,
+    "originalNativeJob": "job_ca713065e43d",
+    "pgid": 2593207,
+    "pid": 2593208,
+    "ppid": 2593207,
+    "resourceRelease": false,
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "sourceSHA256": "c6cbd1d03bdb21a4ae98af57f0334982898b43f5c3083ea62dc3b6253efa8dd4"
+  },
+  "originalTransportCurrent": {
+    "closure_pending": false,
+    "pgid": 2593211,
+    "pid": 2593211,
+    "started": "2026-12-08T05:26:15.268483+00:00",
+    "state": "finished"
+  },
+  "resourceRelease": false,
+  "schema": "pinkha.atomic-original-full-custody-actual-submission/1",
+  "submission": {
+    "host": "host_d9371d7904a92eba",
+    "job_id": "job_8c22a7ca4bcf",
+    "message": "Task started in background as job_8c22a7ca4bcf. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\"job_8c22a7ca4bcf\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "ok": true,
+    "poll_hint": "notifications_check",
+    "status": "running",
+    "tool": "script_run"
+  }
+}

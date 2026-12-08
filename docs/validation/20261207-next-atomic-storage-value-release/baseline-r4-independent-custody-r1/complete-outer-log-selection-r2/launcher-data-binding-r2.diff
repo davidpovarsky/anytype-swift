@@ -1,0 +1,48 @@
+--- /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/launch-current-originals-r1.template.py
++++ /mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/launch-current-originals-r2.template.py
+@@ -2,11 +2,11 @@
+ """One independent read-only custody/archive observation; no native replay."""
+ import base64,datetime,hashlib,json,os,re,resource,shlex,shutil,signal,socket,stat,subprocess,sys,time
+ from pathlib import Path
+-BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1")
+-SOURCE=BASE/"read-current-originals-r1.py"
+-EXPECTED="94ea0fbbf0f40823fa2e770b32758465332bbdc507470d4fbf5a79c00f14ad66"
+-ROOT_GRANT_SHA256="UNBOUND_SEPARATE_ROOT_ATOMIC_BASELINE_R4_CUSTODY_READ_GRANT"
+-ROOT_GRANT_PATH=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/root-one-original-atomic-r4-custody-read-grant-r1.json")
++BASE=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2")
++SOURCE=BASE/"read-current-originals-r2.py"
++EXPECTED="06961bdb605e745926a704f54754cf2a602121faccaec766c187715e71cec1e2"
++ROOT_GRANT_SHA256="UNBOUND_SEPARATE_ROOT_ATOMIC_BASELINE_R4_CUSTODY_R2_GRANT"
++ROOT_GRANT_PATH=Path("/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/root-one-original-atomic-r4-custody-read-r2.json")
+ OUTPUT=BASE/"execution"
+ assert socket.gethostname()=="development-server" and os.getuid()==os.geteuid()==0
+ st=SOURCE.lstat();assert stat.S_ISREG(st.st_mode) and not SOURCE.is_symlink() and st.st_uid==0
+@@ -101,13 +101,17 @@
+             assert len(v["locks"])==3 and all(x["free"] is True for x in v["locks"])
+             assert len(v["original69Files"])==69 and sum(x["bytes"] for x in v["original69Files"])==150664
+             assert len(v["declared10Inputs"])==10 and sum(x["bytes"] for x in v["declared10Inputs"])==507411
+-            assert len(v["originalBindings"])==234 and v["originalRawResultAndLeasesUnchanged"] is True
++            assert len(v["originalBindings"])==237 and v["originalRawResultAndLeasesUnchanged"] is True
+             assert v["actualResolveExit"]==0 and v["actualNativeExit"]==65 and v["actualTests"]==10
+             assert v["actualCases"]["counts"]=={"failedTests":7,"passedTests":3,"skippedTests":0,"totalTestCount":10}
+             assert v["all198RetainedRawBodiesReverified"] is True and v["retainedRawCount"]==198 and v["retainedRawBytes"]==14475093
+             assert v["retainedRawEnvelope"]["sha256"]=="ad9c659274ce6c7a84ca5ce830ac4257ecee80a279c5fe79af3159e84b879deb"
+             assert v["retainedRawReadback"]["sha256"]=="dcb5efdd101bfb66de6ef655edb21a7f859bf5fe6807ee556f32c2dbb62c6caa"
+-            assert len(v["rawFiles"])==36 and v["rawCapturedBytes"]==639828 and len(v["captured22Witnesses"])==22
++            assert len(v["rawFiles"])==39 and v["rawCapturedBytes"]==718799 and len(v["captured22Witnesses"])==22
++            assert v["all237OriginalBodiesReverified"] is True and v["completeControlMembershipMatched"] is True and v["completeControlRegularFiles"]==2275
++            assert len(v["additionalExpectedBodies"])==len(v["additionalPhysicalMetadataBefore"])==3
++            assert v["additionalPhysicalMetadataBefore"]==v["additionalPhysicalMetadataAfter"]
++            assert all(x["previousPhysicalBodyCaptured"] is False for x in v["additionalExpectedBodies"])
+             assert sum(x["bytes"] for x in v["captured22Witnesses"].values())==23032
+             assert v["fullXCResultArchiveAndLiveBytesVerified"] is True and v["suppressedXCResultWireBytes"]==116258573
+             assert v["actualWrapperBudgetFailure"]=={'wrapperMemoryBudgetExceeded': True, 'wrapperKernelMaxRSSBytes': 33161216, 'wrapperAllowanceBytes': 25165824, 'erasedByCustody': False}
+@@ -119,7 +123,7 @@
+             assert v["originalControllerSHA256"]=="d9fe2ec4142b139cac6574717dc3a7c0522d5ee828f1db8e948321bc4ed6357c"
+             assert v["originalSpecSHA256"]=="ae65e483a970ca5fb9d0b5e4b125f4669bf591689399b4c55b4b5ca4853a62fa"
+             r["actualCustodyResult"]={k:v[k] for k in ("schema","atUTC","readerPID","readerPGID","custodyPass","archive","logicalFileBytes","rawCapturedBytes","noSourceOrLeaseWrites","resourceReleaseRequiresRootDisposition")}
+-            r["actualCustodyResult"].update(observationCount=91,originalSourceCount=69,originalBindingsCount=234,
++            r["actualCustodyResult"].update(observationCount=91,originalSourceCount=69,originalBindingsCount=237,
+                 all11888MembersIndependentlyReadAndMatched=True,all11888ManifestNodesCurrentlyExact=True,
+                 fullRawPath=str(OUTPUT/"stdout.txt"),fullRawSHA256=r["stdout.txt"]["sha256"],fullRawBytes=r["stdout.txt"]["bytes"])
+             r["independentMacClosureStillRequired"]=True

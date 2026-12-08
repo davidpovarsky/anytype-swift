@@ -1,0 +1,66 @@
+{
+  "NativeInvocations": 0,
+  "atUTC": "2026-12-08T05:35:22.159560+00:00",
+  "automaticRetry": false,
+  "baselineWrapperBudgetFailurePreserved": true,
+  "custodyAccepted": false,
+  "durationSeconds": 8.15,
+  "exit": 1,
+  "freshLocalNumericObservations": [
+    {
+      "groupAbsent": true,
+      "label": "original-one-use-launcher",
+      "pgid": 2593207,
+      "pid": 2593208,
+      "pidAbsent": true,
+      "signalsSent": false
+    },
+    {
+      "groupAbsent": true,
+      "label": "actual-ssh",
+      "pgid": 2593211,
+      "pid": 2593211,
+      "pidAbsent": true,
+      "signalsSent": false
+    }
+  ],
+  "fullFiles": [
+    {
+      "bytes": 84182,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/actual-one-read-failure-r1/receipt.json",
+      "sha256": "72399271b1a1420ba8b50f966210b1609c17b8666f2b507c9d95162f93b0cf2b"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/actual-one-read-failure-r1/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 364,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/actual-one-read-failure-r1/stderr.txt",
+      "sha256": "9a92e04ac9ec87c325e52520d5e58453547cfde22ac5d3a36fe3545cb9d2f52b"
+    },
+    {
+      "bytes": 929,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/actual-one-read-failure-r1/sentinel-terminal-notification.json",
+      "sha256": "6776c41c5e35a9ebaa5eb4912b4c34eff3b8be9528481155dcf812f1188867ff"
+    }
+  ],
+  "job": "job_8c22a7ca4bcf",
+  "newMacQueries": 0,
+  "originalBaselineTests": {
+    "exit": 65,
+    "failed": 7,
+    "passed": 3,
+    "total": 10
+  },
+  "originalLocalTransportClosed": true,
+  "refusal": "Original reader line307: Unexpected unbound capture path for exact original supervisor.stderr.",
+  "remoteReaderPID": "UNKNOWN_NOT_EMITTED",
+  "remoteReaderSelfAbsenceClaimed": false,
+  "resourceRelease": false,
+  "rootGrantConsumed": "a42e50b6e69e8ba105e0f26d516d0e19d843b16dc73aa511312561650c28a153",
+  "schema": "pinkha.atomic-original-custody-real-failure-intake/1",
+  "sourceProgressBoundary": "The traceback reaches capture selection after the earlier source predicates, but no final custody PASS, member-count output or witness-body output was emitted.",
+  "witnessContentQualified": false
+}
