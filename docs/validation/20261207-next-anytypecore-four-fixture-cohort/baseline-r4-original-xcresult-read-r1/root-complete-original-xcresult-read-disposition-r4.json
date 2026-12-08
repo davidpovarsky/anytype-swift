@@ -1,0 +1,332 @@
+{
+  "schema": "pinkha.root-complete-original-core40-xcresult-read/1",
+  "atUTC": "2026-12-08T05:02:42.160618+00:00",
+  "job": "job_c6ceb03ee562",
+  "transport": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/original-xcresult-read-transport-r4.json",
+    "bytes": 3434,
+    "sha256": "c94f4e79e5ae74603526ed8e508c28c2f9ed55366eda06bbeef467b25f615735"
+  },
+  "wrapperExit": 0,
+  "actualCommandExits": [
+    64,
+    64
+  ],
+  "rows": [
+    {
+      "row": {
+        "command": [
+          "sudo",
+          "-n",
+          "-u",
+          "ubuntu",
+          "-H",
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=yes",
+          "-o",
+          "ConnectTimeout=5",
+          "-o",
+          "ServerAliveInterval=10",
+          "-o",
+          "ServerAliveCountMax=2",
+          "scaleway-mac",
+          "python3 -"
+        ],
+        "decodeError": {
+          "message": "Expecting value: line 1 column 1 (char 0)",
+          "type": "JSONDecodeError"
+        },
+        "exitCode": 64,
+        "groupState": "ESRCH",
+        "host": "xcresult-summary",
+        "pgid": 2569321,
+        "pid": 2569321,
+        "pidState": "ESRCH",
+        "reaped": true,
+        "sourceSHA256": "0a0002d1c6038f2477f27677d9116d9f7d02bebad6440f6ce7c659fce421c068",
+        "startedUTC": "2026-12-08T04:52:48.779091+00:00",
+        "stderr": {
+          "bytes": 4119,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/xcresult-summary-r4.stderr",
+          "sha256": "4fca761abbbc3121f9c987438ab32a2ffa56c5c236c78acd5c8a6b634ec00748"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/xcresult-summary-r4.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "verified": true
+      },
+      "originalSamePIDExec": {
+        "MacWritesRequested": false,
+        "NativeInvocations": 0,
+        "argv": [
+          "/usr/bin/xcrun",
+          "xcresulttool",
+          "get",
+          "test-results",
+          "summary",
+          "--path",
+          "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult"
+        ],
+        "atUTC": "2026-12-08T04:52:50.416290+00:00",
+        "bindings": [
+          {
+            "bytes": 16194,
+            "label": "control-native-spec.json",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/native-spec.json",
+            "sha256": "75e094278e5ac21a3467dcec6d1e8d09e87c9f003d4a6672b413ba24b5af0558"
+          },
+          {
+            "bytes": 19775,
+            "label": "control-remote_supervisor.py",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/remote_supervisor.py",
+            "sha256": "fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103"
+          },
+          {
+            "bytes": 1197,
+            "label": "control-root-allocation.json",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/root-allocation.json",
+            "sha256": "8ba2cf7883fcff70fbbd0eff9b36b7dbc48b937f393836ee811ab15bf5b825e6"
+          },
+          {
+            "bytes": 82774,
+            "label": "control-run_original_anytypecore_cohort.py",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/run_original_anytypecore_cohort.py",
+            "sha256": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d"
+          },
+          {
+            "bytes": 33431,
+            "label": "nativeLease",
+            "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208.json",
+            "sha256": "208460f9e7451e7422355e9cf3b62b7baae698bfe083bb81dde6dd2ad8fb98c9"
+          },
+          {
+            "bytes": 3841456,
+            "label": "nativeReceipt",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/receipt.json",
+            "sha256": "bdc17c83448ffa7f5235d2f7448947a1e54fd7421533c7f221a9ba33ac1e1796"
+          },
+          {
+            "bytes": 1328,
+            "label": "supervisorLease",
+            "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208-supervisor.json",
+            "sha256": "6858aa85837ee0661d21d75f92195ec9a5eb27218e71cb255e97d6c366750558"
+          },
+          {
+            "bytes": 4008,
+            "label": "supervisorReceipt",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/core40-baseline-r4-20261208-supervisor.json",
+            "sha256": "a3f47c829483c2ddb89bace07c26da0250615f466d899025836109c16ccb9d0a"
+          }
+        ],
+        "closureBoundary": "Reader records its current identity and then execs the original read command in the same PID. The GCP parent owns, waits and closes its SSH group. This is not a separate post-exit remote numeric-absence observation or a claim about future xcresulttool helper processes.",
+        "deadlineSeconds": 60,
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "originalControllerResultUnchanged": true,
+        "policies": [
+          {
+            "bytes": 9449,
+            "path": "/Users/m1/AGENTS.md",
+            "sha256": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc"
+          },
+          {
+            "bytes": 9060,
+            "path": "/Users/m1/builds/AGENTS.md",
+            "sha256": "a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76"
+          },
+          {
+            "bytes": 33379,
+            "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+            "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+          }
+        ],
+        "readerPGID": 35186,
+        "readerPID": 35186,
+        "readerSubprocessesSpawned": 0,
+        "resultBundle": {
+          "device": 16777232,
+          "gid": 20,
+          "inode": 128994256,
+          "mode": 493,
+          "mtimeNs": 1796702814531584089,
+          "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult",
+          "uid": 501
+        },
+        "schema": "pinkha-core40-r4-original-xcresult-same-pid-read/1",
+        "uid": 501
+      },
+      "completeError": "Error: Failed to create a new result bundle reader, underlying error: Info.plist at /Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult/Info.plist does not exist, the result bundle might be corrupted or the provided path is not a result bundle\nUsage: xcresulttool <subcommand>\n  See 'xcresulttool --help' for more information."
+    },
+    {
+      "row": {
+        "command": [
+          "sudo",
+          "-n",
+          "-u",
+          "ubuntu",
+          "-H",
+          "ssh",
+          "-o",
+          "BatchMode=yes",
+          "-o",
+          "StrictHostKeyChecking=yes",
+          "-o",
+          "ConnectTimeout=5",
+          "-o",
+          "ServerAliveInterval=10",
+          "-o",
+          "ServerAliveCountMax=2",
+          "scaleway-mac",
+          "python3 -"
+        ],
+        "decodeError": {
+          "message": "Expecting value: line 1 column 1 (char 0)",
+          "type": "JSONDecodeError"
+        },
+        "exitCode": 64,
+        "groupState": "ESRCH",
+        "host": "xcresult-tests",
+        "pgid": 2569368,
+        "pid": 2569368,
+        "pidState": "ESRCH",
+        "reaped": true,
+        "sourceSHA256": "0818a99297a16cea485a85b908c64e7cfc9b54ff6c2ba435d91ea4724e6c021a",
+        "startedUTC": "2026-12-08T04:52:50.601692+00:00",
+        "stderr": {
+          "bytes": 4117,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/xcresult-tests-r4.stderr",
+          "sha256": "c3052151eb8d8fce63cfab321c49606660f424e33e210b5a60d6a6a11a8305a3"
+        },
+        "stdout": {
+          "bytes": 0,
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/xcresult-tests-r4.stdout",
+          "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        "verified": true
+      },
+      "originalSamePIDExec": {
+        "MacWritesRequested": false,
+        "NativeInvocations": 0,
+        "argv": [
+          "/usr/bin/xcrun",
+          "xcresulttool",
+          "get",
+          "test-results",
+          "tests",
+          "--path",
+          "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult"
+        ],
+        "atUTC": "2026-12-08T04:52:52.228742+00:00",
+        "bindings": [
+          {
+            "bytes": 16194,
+            "label": "control-native-spec.json",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/native-spec.json",
+            "sha256": "75e094278e5ac21a3467dcec6d1e8d09e87c9f003d4a6672b413ba24b5af0558"
+          },
+          {
+            "bytes": 19775,
+            "label": "control-remote_supervisor.py",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/remote_supervisor.py",
+            "sha256": "fc815ff8d59dac677de504c4b1cf179f608c0feb76ea6218e35720919b77a103"
+          },
+          {
+            "bytes": 1197,
+            "label": "control-root-allocation.json",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/root-allocation.json",
+            "sha256": "8ba2cf7883fcff70fbbd0eff9b36b7dbc48b937f393836ee811ab15bf5b825e6"
+          },
+          {
+            "bytes": 82774,
+            "label": "control-run_original_anytypecore_cohort.py",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/run_original_anytypecore_cohort.py",
+            "sha256": "2dd117b3a758d2c6f9117e9f17265e356a36f9caf24c880365bf77061c5b1c0d"
+          },
+          {
+            "bytes": 33431,
+            "label": "nativeLease",
+            "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208.json",
+            "sha256": "208460f9e7451e7422355e9cf3b62b7baae698bfe083bb81dde6dd2ad8fb98c9"
+          },
+          {
+            "bytes": 3841456,
+            "label": "nativeReceipt",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/receipt.json",
+            "sha256": "bdc17c83448ffa7f5235d2f7448947a1e54fd7421533c7f221a9ba33ac1e1796"
+          },
+          {
+            "bytes": 1328,
+            "label": "supervisorLease",
+            "path": "/Users/m1/.local/state/mac-storage/leases/pinkha-next-anytypecore-cohort40-255b921a-core40-baseline-r4-20261208-supervisor.json",
+            "sha256": "6858aa85837ee0661d21d75f92195ec9a5eb27218e71cb255e97d6c366750558"
+          },
+          {
+            "bytes": 4008,
+            "label": "supervisorReceipt",
+            "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/core40-baseline-r4-20261208-supervisor.json",
+            "sha256": "a3f47c829483c2ddb89bace07c26da0250615f466d899025836109c16ccb9d0a"
+          }
+        ],
+        "closureBoundary": "Reader records its current identity and then execs the original read command in the same PID. The GCP parent owns, waits and closes its SSH group. This is not a separate post-exit remote numeric-absence observation or a claim about future xcresulttool helper processes.",
+        "deadlineSeconds": 60,
+        "host": "109bcd84-6a7a-475f-9c53-0cf427912d04",
+        "originalControllerResultUnchanged": true,
+        "policies": [
+          {
+            "bytes": 9449,
+            "path": "/Users/m1/AGENTS.md",
+            "sha256": "5732d515f02686712a71ddbfaa35e619817971a40abb2a84f861bd41c6293cdc"
+          },
+          {
+            "bytes": 9060,
+            "path": "/Users/m1/builds/AGENTS.md",
+            "sha256": "a77f838d3190af534973dfa965364396a69201f73ac415b1579b0269fa360c76"
+          },
+          {
+            "bytes": 33379,
+            "path": "/Users/m1/.local/share/mac-storage/mac_storage.py",
+            "sha256": "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+          }
+        ],
+        "readerPGID": 35199,
+        "readerPID": 35199,
+        "readerSubprocessesSpawned": 0,
+        "resultBundle": {
+          "device": 16777232,
+          "gid": 20,
+          "inode": 128994256,
+          "mode": 493,
+          "mtimeNs": 1796702814531584089,
+          "path": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult",
+          "uid": 501
+        },
+        "schema": "pinkha-core40-r4-original-xcresult-same-pid-read/1",
+        "uid": 501
+      },
+      "completeError": "Error: Failed to create a new result bundle reader, underlying error: Info.plist at /Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult/Info.plist does not exist, the result bundle might be corrupted or the provided path is not a result bundle\nUsage: xcresulttool <subcommand>\n  See 'xcresulttool --help' for more information."
+    }
+  ],
+  "fullOriginalBytesRead": 11670,
+  "decision": "BOTH ORIGINAL XCRESULT READS FAILED: missing Info.plist; no case membership can be obtained. Wrapper completion is not product or XCResult PASS.",
+  "baselineNativeQualified": false,
+  "nativeReceiptPreserved": {
+    "nativeExit": -15,
+    "tests_run": null,
+    "nativeAcceptance": false
+  },
+  "actualCompleteStdoutEvidenceRetained": {
+    "startedAndTerminal": 40,
+    "passed": 9,
+    "failed": 31,
+    "assertions": 133,
+    "diagnosisSHA": "ebe0a4aaf7095e0192f858485a99c7c2c813a047e5ed339a8e029f516d1e38fe"
+  },
+  "candidateExecutionAuthorized": false,
+  "noBundleRepair": true,
+  "noRetry": true,
+  "noRemoteObserverSelfAbsenceClaim": true
+}

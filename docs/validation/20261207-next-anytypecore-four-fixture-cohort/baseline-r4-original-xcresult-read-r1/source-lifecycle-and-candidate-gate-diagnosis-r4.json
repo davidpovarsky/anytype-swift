@@ -1,0 +1,556 @@
+{
+  "schema": "pinkha.core40-original-baseline-lifecycle-and-candidate-contract-diagnosis/1",
+  "status": "ACTUAL_BASELINE_FAILED_XCRESULT_INCOMPLETE_NO_CANDIDATE_AUTHORITY_FROM_REPORT",
+  "agent_id": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "task": "1221258390677659",
+  "actual": {
+    "nativeJob": "job_8d12acd3e1c8",
+    "nativeReturnCode": -15,
+    "controllerTestsRun": null,
+    "controllerActualCases": null,
+    "nativeAcceptance": false,
+    "observedStdoutMethods": 40,
+    "observedPassedMethods": 9,
+    "observedFailedMethods": 31,
+    "observedAssertionFailures": 133,
+    "unexpectedFailures": 0,
+    "completeXCTestSuiteSeconds": 79.035,
+    "stdoutLastWriteUTC": "2026-12-08T04:09:13.801979925Z",
+    "secondsFromLastStdoutToNativeExit": 759.850171,
+    "qualifiedBaseline": false,
+    "comparativeBaselineQualification": false,
+    "xcresultReadJob": "job_c6ceb03ee562",
+    "xcresultTransportWrapperExit": 0,
+    "xcresultSummaryExit": 64,
+    "xcresultTestsExit": 64,
+    "xcresultError": "Both original xcresulttool commands reported that the original result bundle Info.plist does not exist. Both stdout files are empty.",
+    "testOrBuildRetry": false,
+    "causality": "Unknown. The complete fixture source and actual assertions do not establish that a test-owned worker remained undrained. A post-suite runner/result-finalization issue is possible but unproved. The IDELaunchSession warning precedes the tests and is not causal proof."
+  },
+  "evidence": {
+    "rawReadback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/complete-original-raw-readback-r4.json",
+      "bytes": 92831,
+      "sha256": "cab96c34bb2905e4ae86f52a61faefe844daae65ebd0708fdea657d2da697863"
+    },
+    "exact40Diagnosis": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/actual-forty-method-log-diagnosis-r4.json",
+      "bytes": 110861,
+      "sha256": "ebe0a4aaf7095e0192f858485a99c7c2c813a047e5ed339a8e029f516d1e38fe"
+    },
+    "stdout": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/raw-originals/014-original-native40.stdout",
+      "bytes": 686358,
+      "sha256": "4ca459b6e9beee3a7d7476de85403859c46b41d47cfa07e893962cf426ec4d0a"
+    },
+    "stderr": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-actual-failure-observation-r1/raw-originals/013-original-native40.stderr",
+      "bytes": 860,
+      "sha256": "9d1f0926a2e1d15b9e560315cd51ca898e102f3f6a65ec29dde237720679ec6f"
+    },
+    "originalPackageInput": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r4-pcm-tmp-baseline/inputs/original-package-inputs.json",
+      "bytes": 265863,
+      "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+    },
+    "rootXCResultDisposition": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/baseline-r4-original-xcresult-read-r1/root-complete-original-xcresult-read-disposition-r4.json",
+      "bytes": 14867,
+      "sha256": "17876525c594628c9a19f6d2f32e280e357bdbf442e44b79f0f3f750e6036761"
+    }
+  },
+  "fixtureResults": [
+    {
+      "testClass": "HandlerKeyStorageRegistrationTests",
+      "passed": 1,
+      "failed": 9,
+      "assertions": 93,
+      "regression": "Original addHandler never inserts its original per-key HandlerStorage into cancellableHandlers; original lookups return empty snapshots and the tracked capture is released before an absent returned snapshot can own it.",
+      "cleanup": "The concurrent test runs four structured TaskGroup rounds, joins all 64 children via for-await completion, then awaits the actual detached worker.value, verifies zero pending start-gate continuations and cancels the original native tokens. The ten-second operation and five-second drain failures retain actual unresolved work and emit explicit failing assertions. No such failure appeared.",
+      "actualUndrainedWorkerEvidence": false
+    },
+    {
+      "testClass": "SynchronizedArrayReleaseTests",
+      "passed": 3,
+      "failed": 7,
+      "assertions": 13,
+      "regression": "Original setter/removeAll/predicate removal releases outgoing references while holding the original NSLock. Every observed failing assertion is the bounded getter's inability to return before deinit finishes.",
+      "cleanup": "observeRelease waits at most three seconds for reader entry and three for return; deinit then returns, allowing original mutation to unlock. finish() requires ten-second reader group drain plus five-second queue barrier, exact release/read membership and correct final values. No drain, membership, reader-entry, final-value, concurrent-operation or atomic-boundary assertion failed.",
+      "actualUndrainedWorkerEvidence": false
+    },
+    {
+      "testClass": "SynchronizedArrayThrowingIterationTests",
+      "passed": 3,
+      "failed": 7,
+      "assertions": 14,
+      "regression": "Original forEach exits by throwing before its trailing unlock. Every observed failure is the original lock-release witness, including eight independent repeats in one test.",
+      "cleanup": "After exact original-lock layout and same-thread ownership checks, observeIteration records attachment and failure before its original same-thread failing-baseline recovery unlock. Only then are subsequent operations/contenders introduced. Real parallel work is joined through a DispatchGroup and queue barrier. No layout, thread ownership, operation-drain or barrier failure appeared.",
+      "actualUndrainedWorkerEvidence": false
+    },
+    {
+      "testClass": "SynchronizedDictionaryReleaseTests",
+      "passed": 2,
+      "failed": 8,
+      "assertions": 13,
+      "regression": "Original replacement, nil setter, removeValue and removeAll can release outgoing values and actual stored keys while the NSLock remains held. Every failing assertion is the bounded original getter's inability to finish during deinit.",
+      "cleanup": "The original observeRelease/deinit has finite three-second entry/return waits and lets original mutation unlock. finish() requires ten-second real-reader group drain and five-second queue barrier, exact release/read membership and final values. The separate concurrent fixture joins every writer/reader and its barrier. None of these cleanup or membership assertions failed.",
+      "actualUndrainedWorkerEvidence": false
+    }
+  ],
+  "fixtures": [
+    {
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "bytes": 16423,
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "testClass": "HandlerKeyStorageRegistrationTests",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "bytes": 16619,
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+      "testClass": "SynchronizedDictionaryReleaseTests",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "bytes": 18993,
+      "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+      "testClass": "SynchronizedArrayReleaseTests",
+      "fullBodyRead": true
+    },
+    {
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+      "bytes": 13464,
+      "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+      "testClass": "SynchronizedArrayThrowingIterationTests",
+      "fullBodyRead": true
+    }
+  ],
+  "productOriginalAndCandidate": [
+    {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "baselineBytes": 584,
+      "baselineSHA256": "a6a8b2358e585cca17565319cb668ab1433143bfcd8cc189c107f7c008677e1f",
+      "candidateBytes": 630,
+      "candidateSHA256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6",
+      "baselineBody": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n",
+      "candidateBody": "import Foundation\n@preconcurrency import Combine\n\npublic actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {\n    \n    private var cancellableHandlers = [Key: HandlerStorage<Handler>]()\n    \n    public init() {}\n    \n    public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {\n        let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()\n        cancellableHandlers[key] = keyStorage\n        return await keyStorage.addHandler(handler: handler)\n    }\n    \n    public func handlers(key: Key) async -> [Handler] {\n        return await cancellableHandlers[key]?.handlers() ?? []\n    }\n}\n"
+    },
+    {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+      "baselineBytes": 1470,
+      "baselineSHA256": "8a65129f10093e643f35fb0e58e3892975bd1e1dd56dd6c9f0a2400ee530c8db",
+      "candidateBytes": 1784,
+      "candidateSHA256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531",
+      "baselineBody": "/// A thread-safe dictionary.\nimport Foundation\n\npublic final class SynchronizedDictionary<K, V> : @unchecked Sendable where K: Hashable {\n\n    // MARK: - Private variables\n    \n    private var dictionary: [K: V] = [:]\n    private let lock = NSLock()\n\n    // MARK: - Initializers\n\n    public init() {}\n\n    // MARK: - Public functions\n\n    public subscript(key: K) -> V? {\n        get {\n            var value: V?\n\n            lock.lock()\n            value = self.dictionary[key]\n            lock.unlock()\n\n            return value\n        }\n        set {\n            lock.lock()\n            dictionary[key] = newValue\n            lock.unlock()\n        }\n    }\n    \n    public func removeValue(forKey key: K) {\n        lock.lock()\n        dictionary.removeValue(forKey: key)\n        lock.unlock()\n    }\n    \n    public var keys: Dictionary<K, V>.Keys {\n        lock.lock()\n        let keys = dictionary.keys\n        lock.unlock()\n        \n        return keys\n    }\n    \n    public var values: Dictionary<K, V>.Values {\n        lock.lock()\n        let values = dictionary.values\n        lock.unlock()\n        \n        return values\n    }\n    \n    public func removeAll() {\n        lock.lock()\n        dictionary.removeAll()\n        lock.unlock()\n    }\n    \n    public func dictionary<T>(using lockDictionary: (Dictionary<K, V>) -> T) -> T {\n        lock.lock()\n        let generic = lockDictionary(dictionary)\n        lock.unlock()\n        \n        return generic\n    }\n}\n",
+      "candidateBody": "/// A thread-safe dictionary.\nimport Foundation\n\npublic final class SynchronizedDictionary<K, V> : @unchecked Sendable where K: Hashable {\n\n    // MARK: - Private variables\n    \n    private var dictionary: [K: V] = [:]\n    private let lock = NSLock()\n\n    // MARK: - Initializers\n\n    public init() {}\n\n    // MARK: - Public functions\n\n    public subscript(key: K) -> V? {\n        get {\n            var value: V?\n\n            lock.lock()\n            value = self.dictionary[key]\n            lock.unlock()\n\n            return value\n        }\n        set {\n            lock.lock()\n            let retired = dictionary.index(forKey: key).map { dictionary[$0] }\n            dictionary[key] = newValue\n            lock.unlock()\n            withExtendedLifetime(retired) {}\n        }\n    }\n    \n    public func removeValue(forKey key: K) {\n        lock.lock()\n        let retired = dictionary.index(forKey: key).map { dictionary[$0] }\n        dictionary.removeValue(forKey: key)\n        lock.unlock()\n        withExtendedLifetime(retired) {}\n    }\n    \n    public var keys: Dictionary<K, V>.Keys {\n        lock.lock()\n        let keys = dictionary.keys\n        lock.unlock()\n        \n        return keys\n    }\n    \n    public var values: Dictionary<K, V>.Values {\n        lock.lock()\n        let values = dictionary.values\n        lock.unlock()\n        \n        return values\n    }\n    \n    public func removeAll() {\n        lock.lock()\n        let retired = dictionary\n        dictionary.removeAll()\n        lock.unlock()\n        withExtendedLifetime(retired) {}\n    }\n    \n    public func dictionary<T>(using lockDictionary: (Dictionary<K, V>) -> T) -> T {\n        lock.lock()\n        let generic = lockDictionary(dictionary)\n        lock.unlock()\n        \n        return generic\n    }\n}\n"
+    },
+    {
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "baselineBytes": 2066,
+      "baselineSHA256": "0cd8b1bd4588adedc7bdffedbde4e9f8b7a9960173ee236128a714f6c74fb4a0",
+      "candidateBytes": 2429,
+      "candidateSHA256": "610b0d7ab6fb676db29f7953e67bd14a9cbadd6ed577fda8f298176ca28fb337",
+      "baselineBody": "/// A thread-safe array.\nimport Foundation\n\npublic final class SynchronizedArray<T>: @unchecked Sendable {\n\n    // MARK: - Private variables\n\n    private var storage: [T]\n    private let lock = NSLock()\n\n    // MARK: - Initializers\n\n    public init(array: [T] = []) {\n        self.storage = array\n    }\n\n    // MARK: - Public functions\n\n    public var array: [T] {\n        lock.lock()\n        defer { lock.unlock() }\n        return storage\n    }\n    \n    public func append(_ newElement: T) {\n        lock.lock()\n        storage.append(newElement)\n        lock.unlock()\n    }\n    \n    public func append(contentsOf newElements: [T]) {\n        lock.lock()\n        storage.append(contentsOf: newElements)\n        lock.unlock()\n    }\n\n    public subscript(index: Int) -> T {\n        get {\n            var element: T!\n\n            lock.lock()\n            element = self.storage[index]\n            lock.unlock()\n\n            return element\n        }\n        set {\n            lock.lock()\n            storage[index] = newValue\n            lock.unlock()\n        }\n    }\n\n    @discardableResult\n    public func removeFirst() -> T {\n        lock.lock()\n        let first = storage.removeFirst()\n        lock.unlock()\n\n        return first\n    }\n\n    public var first: T? {\n        lock.lock()\n        let first = storage.first\n        lock.unlock()\n\n        return first\n    }\n\n    public var count: Int {\n        lock.lock()\n        let count = storage.count\n        lock.unlock()\n\n        return count\n    }\n\n    public func forEach(_ body: (T) throws -> Void) rethrows {\n        lock.lock()\n        try storage.forEach(body)\n        lock.unlock()\n    }\n\n    public func removeAll() {\n        lock.lock()\n        storage.removeAll()\n        lock.unlock()\n    }\n\n    public func removeAll(where shouldBeRemoved: (T) -> Bool) {\n        lock.lock()\n        storage.removeAll(where: shouldBeRemoved)\n        lock.unlock()\n    }\n    \n    public func mutate(_ closure: (_ array: inout [T]) -> Void)  {\n        lock.lock()\n        closure(&storage)\n        lock.unlock()\n    }\n}\n\n",
+      "candidateBody": "/// A thread-safe array.\nimport Foundation\n\npublic final class SynchronizedArray<T>: @unchecked Sendable {\n\n    // MARK: - Private variables\n\n    private var storage: [T]\n    private let lock = NSLock()\n\n    // MARK: - Initializers\n\n    public init(array: [T] = []) {\n        self.storage = array\n    }\n\n    // MARK: - Public functions\n\n    public var array: [T] {\n        lock.lock()\n        defer { lock.unlock() }\n        return storage\n    }\n    \n    public func append(_ newElement: T) {\n        lock.lock()\n        storage.append(newElement)\n        lock.unlock()\n    }\n    \n    public func append(contentsOf newElements: [T]) {\n        lock.lock()\n        storage.append(contentsOf: newElements)\n        lock.unlock()\n    }\n\n    public subscript(index: Int) -> T {\n        get {\n            var element: T!\n\n            lock.lock()\n            element = self.storage[index]\n            lock.unlock()\n\n            return element\n        }\n        set {\n            lock.lock()\n            let removed = storage[index]\n            storage[index] = newValue\n            lock.unlock()\n            withExtendedLifetime(removed) {}\n        }\n    }\n\n    @discardableResult\n    public func removeFirst() -> T {\n        lock.lock()\n        let first = storage.removeFirst()\n        lock.unlock()\n\n        return first\n    }\n\n    public var first: T? {\n        lock.lock()\n        let first = storage.first\n        lock.unlock()\n\n        return first\n    }\n\n    public var count: Int {\n        lock.lock()\n        let count = storage.count\n        lock.unlock()\n\n        return count\n    }\n\n    public func forEach(_ body: (T) throws -> Void) rethrows {\n        lock.lock()\n        defer { lock.unlock() }\n        try storage.forEach(body)\n    }\n\n    public func removeAll() {\n        lock.lock()\n        let removed = storage\n        storage.removeAll()\n        lock.unlock()\n        withExtendedLifetime(removed) {}\n    }\n\n    public func removeAll(where shouldBeRemoved: (T) -> Bool) {\n        lock.lock()\n        var removed: [T] = []\n        storage.removeAll { element in\n            let remove = shouldBeRemoved(element)\n            if remove { removed.append(element) }\n            return remove\n        }\n        lock.unlock()\n        withExtendedLifetime(removed) {}\n    }\n    \n    public func mutate(_ closure: (_ array: inout [T]) -> Void)  {\n        lock.lock()\n        closure(&storage)\n        lock.unlock()\n    }\n}\n\n"
+    }
+  ],
+  "failedMethods": [
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+      "assertions": 72,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+      "assertions": 4,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+      "assertions": 3,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+      "assertions": 2,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+      "assertions": 3,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+      "assertions": 1,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+      "assertions": 3,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+      "assertions": 2,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+      "assertions": 3,
+      "category": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+      "assertions": 1,
+      "category": "SynchronizedArrayReleaseTests"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+      "assertions": 3,
+      "category": "SynchronizedArrayReleaseTests"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+      "assertions": 2,
+      "category": "SynchronizedArrayReleaseTests"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+      "assertions": 2,
+      "category": "SynchronizedArrayReleaseTests"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+      "assertions": 3,
+      "category": "SynchronizedArrayReleaseTests"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+      "assertions": 1,
+      "category": "SynchronizedArrayReleaseTests"
+    },
+    {
+      "case": "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+      "assertions": 1,
+      "category": "SynchronizedArrayReleaseTests"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+      "assertions": 1,
+      "category": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+      "assertions": 1,
+      "category": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+      "assertions": 1,
+      "category": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+      "assertions": 8,
+      "category": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+      "assertions": 1,
+      "category": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+      "assertions": 1,
+      "category": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "case": "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+      "assertions": 1,
+      "category": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+      "assertions": 1,
+      "category": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+      "assertions": 1,
+      "category": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+      "assertions": 1,
+      "category": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+      "assertions": 4,
+      "category": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+      "assertions": 3,
+      "category": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+      "assertions": 1,
+      "category": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+      "assertions": 1,
+      "category": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "case": "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+      "assertions": 1,
+      "category": "SynchronizedDictionaryReleaseTests"
+    }
+  ],
+  "originalNativeArgv": [
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/python3",
+    "-c",
+    "import os,sys; os.chdir(sys.argv[1]); os.execvpe(sys.argv[2],sys.argv[2:],os.environ)",
+    "/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a/source/Modules/AnytypeCore",
+    "/Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+    "test",
+    "-scheme",
+    "AnytypeCore",
+    "-derivedDataPath",
+    "/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a/cache/derived-data",
+    "-clonedSourcePackagesDirPath",
+    "/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a/cache/source-packages",
+    "-packageCachePath",
+    "/Users/m1/builds/pinkha-next-anytypecore-cohort40-baseline-r4-255b921a/cache/package-cache",
+    "-disableAutomaticPackageResolution",
+    "-onlyUsePackageVersionsFromResolvedFile",
+    "-destination",
+    "platform=macOS,variant=Mac Catalyst,arch=arm64,id=00006020-001C403E2233C01E",
+    "-jobs",
+    "1",
+    "-parallel-testing-enabled",
+    "NO",
+    "-test-timeouts-enabled",
+    "YES",
+    "-default-test-execution-time-allowance",
+    "30",
+    "-maximum-test-execution-time-allowance",
+    "60",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+    "-only-testing:AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock",
+    "-only-testing:AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit",
+    "-only-testing:AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+    "-resultBundlePath",
+    "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/baseline-r4/evidence/core40-baseline-r4-20261208/AnytypeCoreCohort40.xcresult",
+    "CODE_SIGNING_ALLOWED=NO"
+  ],
+  "originalCandidateContract": {
+    "controller": {
+      "body": "EXACT_SAME_FUNCTION",
+      "controllerSHA256": "eb3b73f406e95f1edb3b368e4c4e4a1d3bf5b1a520423700dcb1c3f42a946dc7",
+      "line": 1097,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r3-current-pdf-identity/candidate/run_original_anytypecore_cohort.py",
+      "sha256": "13e323bf5fe835fb72cc8d1c60d42e45baf0894a4807fe8f066499dff777fe87"
+    },
+    "candidateBindingRequirement": "Candidate remains non-executable until a separate real Root baseline disposition is appended as qualified-baseline-disposition.json, the exact spec/allocation digest matches, and a separate one-attempt candidate grant is supplied.",
+    "outer": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-outer-r4-current-pdf-identity/candidate/gcp_launcher.review-bound.py",
+      "bytes": 31484,
+      "sha256": "ab9e68a3e8f79320aa98ffabaff6cf33710dd079eedabb9801da64dc8ce703e1",
+      "fullBodyRead": true,
+      "requirements": [
+        "Exact current source/spec/launcher/allocation identities; explicit ROOT_ALLOCATED_ONE_ORIGINAL_CORE40_CANDIDATE and one-attempt authorization.",
+        "Exact 64-hex baselineOutcomeDispositionSHA256 in spec and allocation; a real hashed native-spec input required by the native validate_controls().",
+        "All 26 exact accepted source review inputs; original candidate 20-member payload; original owned process/lifecycle/result/custody/capacity guards.",
+        "The candidate's own complete40 result still requires original XCResult exact case membership, actual counts and per-fixture exact10; no stdout fallback."
+      ]
+    },
+    "historicalReviewMatches": {
+      "allReviewsCount": 26,
+      "gateMatches": [
+        {
+          "matches": [
+            {
+              "field": ".files[11].local",
+              "text": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/baseline-to-candidate.diff"
+            },
+            {
+              "field": ".files[11].path",
+              "text": "docs/validation/20261207-next-anytypecore-four-fixture-cohort/native-controller-r1/baseline-to-candidate.diff"
+            }
+          ],
+          "name": "core40-controller-public-readback",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r1/public-full-readback-r1.json",
+          "sha256": "f3f0807c01e04f314e65639597237adc721940855341e38251533676d05f807e",
+          "totalMatches": 2
+        },
+        {
+          "matches": [
+            {
+              "field": ".sourceConclusions[5]",
+              "text": "Current candidate controls remain unbound and require a future genuine baseline disposition input plus separate candidate allocation. This review does not supply that missing future authority."
+            }
+          ],
+          "name": "core40-package-parser-peer",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-core40-package-and-case-source-peer-review-r1.json",
+          "sha256": "17c3926267f8c96f7a23c8ae2daa051ad2e21b3cc49c4cca9cc86ad8293cac3a",
+          "totalMatches": 1
+        },
+        {
+          "matches": [
+            {
+              "field": ".observations.sourceObservation.output",
+              "text": "{\"cohortProof\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-array-value-release-preclaim/source-r1/docs/cohort-compatibility-r1.json\", \"bytes\": 25826, \"sha256\": \"ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee\"}, \"newDirectoryAbsent\": true, \"currentHB\": {\"project\": \"Anytype / Pinkha\", \"project_id\": \"7853a1da0910baa288f733d9bac9188b\", \"run\": \"chat-f5a7a372d31b4181a25a185af4a8ccc8\", \"state\": \"working\", \"stage\": \"Array release1221257475746888 sourcecomplete5f2c92; PDFpeerab0f CLEAR. Core40 cohortassessmentebbf complete; original controls unchanged. Engine64/256 Native0.\", \"evidence\": \"a5c product22805/same10fixture3285; full21readbacke6a60. Core68originals+4fixtures72/40,3pins1028; AsyncTools15/13 separate2pins1067. DictionaryR2a6ee queued. Research2624/2304 held; PDFsource160/256.\", \"at\": 1796675311, \"conversation_id\": \"conv-255b921ab603498188a57fe1ea49dfdb\", \"agent_id\": \"agent-3f0aa566e5f5467cb3a39b8f30884658\", \"agent_kind\": \"chatgpt\", \"conversation_title\": \"PINKHA-NEXT-COMPLETION-PRO\", \"first_at\": 1796504404}, \"counts\": {\"AnytypeCore\": {\"allCompiledTestFiles\": 10, \"dependencyEntries\": 1028, \"dependencyPins\": 3, \"distinctProductPathsChanged\": 3, \"framework\": \"XCTest\", \"newFixtureFiles\": 4, \"originalBytes\": 123330, \"originalLocalPackageFiles\": 68, \"originalManifestDifferencesAcrossFourLanes\": 0, \"originalSourceDifferencesAcrossFourLanes\": 0, \"originalTestDifferencesAcrossFourLanes\": 0, \"originalTestFiles\": 6, \"packageBreakdown\": {\"AnytypeCore\": 58, \"AppTarget\": 2, \"Logger\": 8}, \"pinsetDifferencesAcrossFourLanes\": 0, \"productionSwiftFiles\": 54, \"proposedBaselineBytes\": 188829, \"proposedCandidateBytes\": 189552, \"proposedCompletePackageFiles\": 72, \"selectedNewMethods\": 40}, \"AsyncTools\": {\"allCompiledTestFiles\": 5, \"baselineBytes\": 54669, \"candidateBytes\": 54717, \"completePackageFiles\": 15, \"dependencyEntries\": 1067, \"dependencyPins\": 2, \"distinctProductPathsChanged\": 1, \"newFixtureFiles\": 1, \"originalPackageFiles\": 14, \"originalTestFiles\": 4, \"productionSwiftFiles\": 9, \"selectedNewMethods\": 13, \"target\": \"AsyncToolsTests\"}, \"crossPackage\": {\"arithmeticCombinedDependencyEntries\": 2095, \"dependencyIdentityOverlap\": 0, \"distinctOriginalTestTargets\": 2, \"distinctPinIdentities\": 5, \"originalLocalPathOverlap\": 0, \"selectedNewMethodsAcrossBoth\": 53, \"sharedBuildThroughUnmodifiedAnytypeCoreManifest\": false}}}"
+            },
+            {
+              "field": ".observations.task.data[0].name",
+              "text": "[IN PROGRESS][AnytypeCore] Original four-fixture baseline and candidate cohort40"
+            }
+          ],
+          "name": "core40-source-claim",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/source-r1/docs/source-claim-r1.json",
+          "sha256": "15faeb07989be27c93c7524ba0e3824166d8c24c54bfb3f5ee3c109dfc58a683",
+          "totalMatches": 2
+        },
+        {
+          "matches": [
+            {
+              "field": ".fixtureRequirements",
+              "text": "Use exclusively owned original instances. Outgoing reference deinit schedules an actual original getter on an owned queue and waits a finite deadline, recording real results. Assertions preserve failure before cleanup; after original mutation returns, join every created reader/mutator. Timeout retains unresolved actual objects. No private lock Mirror/unlock seam, scheduler-yield inference or presumed baseline-red. Identical ten fixtures in fixture-only original baseline and candidate."
+            },
+            {
+              "field": ".publication",
+              "text": "New isolated branch from currentCDD, fixture-only original baseline then one candidate product commit, normal pushes only; retain full original source/manifests/dependencies/identities. Source-only result does not complete task."
+            }
+          ],
+          "name": "historical-dictionary-source-scope-allocation",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/root-source-allocation-r1.json",
+          "sha256": "dede7d53773f33870b1a906d50b3a11d2642578385297c4fbd5c994e4a540805",
+          "totalMatches": 2
+        },
+        {
+          "matches": [
+            {
+              "field": ".next",
+              "text": "Bind this fullsource review and peer to wholeoriginal AnytypeCore/Logger/AppTarget69-file/dependency route, then separate fresh native allocation with identicalfixture baseline/candidate."
+            },
+            {
+              "field": ".review[0]",
+              "text": "Full original1470/candidate1784 and all16619fixture bytes independently fetched fromGitHub; same test Gitblob baseline/candidate, one direct candidate commit and one changed product path verified."
+            }
+          ],
+          "name": "original-product-fixture",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/synchronized-dictionary-release-preclaim/source-r1/root-whole-source-review-r1.json",
+          "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac",
+          "totalMatches": 2
+        },
+        {
+          "matches": [
+            {
+              "field": ".bounds",
+              "text": "Original outer2640/inner2100 cleanup180/resolve240/native900 and original owned-PID,signal-mask,wait,reap,retire,full-source/dependency/custody/lock checks unchanged by whole inversion. Baseline10 only; candidate not authorized."
+            }
+          ],
+          "name": "parent-outer-lifecycle",
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/keyed-handler-registration-preclaim/native-outer-r1/root-whole-outer-source-review-r1.json",
+          "sha256": "48ad217fe4e3e8ac83a4d5efb659788fd106aa5f920ddda39cbc9e9f396adc7f",
+          "totalMatches": 1
+        }
+      ]
+    },
+    "semanticFinding": "No explicit complete-baseline-XCResult prerequisite was found in the full current candidate controller/outer source, the 26 retained review inputs, fresh full task notes or the reviewed repository operating documents. The written requirement is a genuine, accepted Root baseline disposition plus a separate explicit candidate allocation. The qualified filename and dictionary shape alone do not confer semantic permission. Root must explicitly accept the honest FAILED/INCOMPLETE-XCRESULT baseline evidence for independent candidate validation, retaining baseline/comparative qualification false; this report grants nothing and alters no guard.",
+    "asana": {
+      "task": "1221258390677659",
+      "modified_at": "2026-12-08T04:51:23.581Z",
+      "notesSHA256": "8842dad2e0d95c21ef747db7767d9333dd6e11e61b5cc51ee70056b7af3abafc",
+      "exactRelevantLines": [
+        "CORE40 INNER/OUTER SOURCE FREEZE COMPLETE (no native grant): controller public6ee10133 baseline d250f092/spec4e0faec4, candidate310ad2b4/spec601beee6; all36 full bodies readbackf3f0807c and Research package/case peer17c39262. Root independently source-cleared inner a0f9a284 after all72+72 source bodies/40 fixture identities and whole31+4 inverses. Current outer normal public leaf f48466e6278d3a4b37a238a9ec4a8cdd9155b56b under native-outer-r2-control-path/: baseline launcher cd48f083, supervisor88c22652, bootstrap47b800c4, closureaa328e91, cancel08f787b7; candidate remains separately inert. Full83 public bodies/1,268,695 B match two physical reads and Git blobs, proof1f51ca60206b45172d821661ac4d4d1b50d0858263cdde997e6f70eacdb359d9. Whole outer inversefa99cdc9, complete namespace/payload source audit248ca46e. Baseline19 prospective payload entries/838354 decoded bytes; candidate runtime requires20 including future actual baseline disposition. Current false allocations and Root outer review fields remain UNBOUND.",
+        "Core40 exact Root review binding published as f8797dc81cff98f2c55503d9fdfe4dd67dc3c0e3, a normal docs-only child of a9f787. All 25 files / 336,145 B fully read back byte-for-byte and Git-blob exact; proof native-outer-r2-control-path/root-review-binding-public-full-readback-r1.json SHA d2fb77a2ff0b43040ce4f0fda1bcb8049682c28d6eaccb4381afc9ca407789d5. Exact inner a0f9a284 / outer a22e461b bindings only, full inverse bc9d6e3d and all 18 launcher functions per profile unchanged. Baseline review-bound launcher 5f4cedf3, false allocation ab8916c0, false launch 9857de39; candidate 54952c5c / 6b72180f / b9d1cc6a remains inert and requires an actual accepted baseline disposition. Native controllers d250/310, native specs4e0/601, all72 original/fixture rows, all40 cases, 15 inputs/722766 B, source/dependency/owner/failure evidence and frozen peer floors remain unchanged. Source64MiB/256MiB, Native0; no actual allocation or Mac attempt created. Three local authoring metadata diagnostics are retained; all stopped before writes. Atomic10 separate source peer77f236 is also public; no Atomic source merged into Core40.",
+        "SOURCE SUCCESSOR IMPLEMENTED AND PUBLISHED: normal child1b9a2b00a9547b2c6dae881691633c74b267aff5 adds exact Root81807 module-lock sampler to fresh baseline-r2/candidate-r2 controls. Baseline77547cab/spec ecd659e4, candidate9ff44927/spec f9f031e2. Whole source/inverse261ee44: only approved function plus exact new ownidentity/path/dependenthash literals; other42nativefunctions and18reviewboundlauncherhelpers perprofile byte-identical. Same72packagefiles, four40methodfixtures,15inputs722766B,3pins/1028dependencyentries unchanged; originalbaselineb766/candidate0af productsourceunchanged. All64fullpublicbodies1422830B match GCP/Git, proof e76d56d8/47310B and originalinputfullcomparison97a0d615/11341B. IndependentPDFworker c6702dbd/99cf6a3b SOURCECLEAR without corrections; peer/fullreadback docsleaf publication completing. All current Root controller/outer reviews and Native grants remain UNBOUND or false; candidate exact actual qualifiedbaseline disposition mandatory/UNBOUND. No Macstage, Xcode, Swift or XCTest run of successor. HeadingR2 owns currentNative allocation. One preparation-only inverse substring assertion stopped before runtimewrites, retained as810b511 with bothauthoring scripts; exactnon-overlapping fullpath/quotedliteral correction verified wholebyteinverse. Parent/productacceptance OPEN.",
+        "Original controller tests_run=null/nativeAcceptance=false remain unchanged. Required original XCResult membership and qualified-baseline disposition remain pending. Exact original summary/tests readers0a0002/0818 and launcherecf1 are public39aba113 (all7 full bodies103,513B matched), using unchanged four SSH lifecycle helpers and original60s commands. Rootc7505d88 now authorizes ONE sequential read; binding/publication precedes sole dispatch. No test/build retry,candidate,physical cleanup or release;Engine2624/2304 held. Task remainsOPEN."
+      ]
+    },
+    "repositoryDocuments": [
+      {
+        "url": "https://github.com/davidpovarsky/anytype-swift/blob/0af837576d9632f208adab56ce87892be64113cc/AGENTS.md",
+        "gitBlob": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+        "sha256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142",
+        "fullBodyRead": true,
+        "scope": "Continuing owner authority with truthful evidence and actual acceptance; no source text requiring baseline PASS or complete baseline XCResult before independent candidate testing was found."
+      },
+      {
+        "url": "https://github.com/davidpovarsky/anytype-swift/blob/0af837576d9632f208adab56ce87892be64113cc/docs/ai-team/ASANA_POLICY.md",
+        "gitBlob": "b3f3f1cc58e5a009e545e23e1bd69b8440cc37d4",
+        "sha256": "5761adb6d8cb501f98458f90c0346f865d01eb73d006529853f60d07fbd372a3",
+        "fullBodyRead": true,
+        "scope": "Continuing owner authority with truthful evidence and actual acceptance; no source text requiring baseline PASS or complete baseline XCResult before independent candidate testing was found."
+      },
+      {
+        "url": "https://github.com/davidpovarsky/anytype-swift/blob/0af837576d9632f208adab56ce87892be64113cc/docs/ai-team/TEAM.md",
+        "gitBlob": "a08fa943ade8866ea757887831b26f70674829df",
+        "sha256": "a6378e8dbb666c3f0db193b8476e256d6b07c17a643cdb7a6301b638892840e0",
+        "fullBodyRead": true,
+        "scope": "Continuing owner authority with truthful evidence and actual acceptance; no source text requiring baseline PASS or complete baseline XCResult before independent candidate testing was found."
+      }
+    ]
+  },
+  "retainedProcessObservation": {
+    "code": 0,
+    "lines": [
+      "77042 77041 77042       11:21 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "77049 77042 77049       11:20 /Applications/Xcode.app/Contents/Developer/Library/Frameworks/Python3.framework/Versions/3.9/Resources/Python.app/Contents/MacOS/Python",
+      "77386 77049 77386       10:53 /Applications/Xcode.app/Contents/Developer/usr/bin/xcodebuild",
+      "77388 77386 77388       10:52 /Applications/Xcode.app/Contents/SharedFrameworks/DVTInstrumentsFoundation.framework/Resources/DTServiceHub",
+      "77391 77386 77391       10:52 /Applications/Xcode.app/Contents/SharedFrameworks/SwiftBuild.framework/Versions/A/PlugIns/SWBBuildService.bundle/Contents/MacOS/SWBBuildService"
+    ],
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-acceptance-source-r4-pcm-tmp-baseline/read-only-admission-r1/ownership-mac1-r1.stdout",
+    "sha256": "2165d88caf9168c904630184ddab97312841ae41206f927ddfe86c8ee508b54e",
+    "timedOut": false
+  },
+  "processObservationLimit": "Retained 04:17 read showed xcodebuild77386, DTServiceHub77388 and SWBBuildService77391, with no matched xctest/XCTest/PackageTests command name. This name-based old snapshot does not prove absence of every test-owned process or worker and is not a fresh closure claim.",
+  "nextConcreteAction": "Preserve all failures and original fields; prepare an isolated literal-derived candidate controller from current accepted R4 sampler and original candidate0af/source72/four40 fixtures. Keep all original assertions, per-method and command timeouts, source/dependency/result/closure/custody guards. Await a separate exact Root honest baseline disposition and one-candidate grant before execution. No baseline retry, Info.plist synthesis, bundle repair, source/test weakening, Mac action or resource release is authorized by this diagnosis."
+}
