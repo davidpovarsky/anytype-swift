@@ -1,0 +1,72 @@
+{
+  "schema": "pinkha.root-one-original-atomic-candidate-r6-raw-read-grant/1",
+  "atUTC": "2026-12-08T08:56:04.373894+00:00",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversationId": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "ownerAgent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "ownerRun": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "task": "1221258535194862",
+  "journal": "1221271349974736",
+  "status": "AUTHORIZED_ONE_ORIGINAL_BOUNDED_RAW_READ",
+  "maximumInvocations": 1,
+  "maximumMacReadInvocations": 1,
+  "NativeAuthorized": false,
+  "automaticRetry": false,
+  "sourceReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/root-complete-original-raw-reader-and-public-review-r6.json",
+    "bytes": 20845,
+    "sha256": "fd6ec39ebb70f761e9139ad011f74cfd745f56c79c47de6cf8b89387d71ecd2f"
+  },
+  "currentRoles": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-atomic-r6-r1.json",
+    "bytes": 2143,
+    "sha256": "88056c55c6eef1beafc8ef3a50daba7b5c5dac3ffe6cc28a6406ecc0283c3b1b"
+  },
+  "sourceResourceMiB": [
+    160,
+    256
+  ],
+  "runtimeSources": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/actual-failure-mac1-r2.py",
+      "bytes": 2957,
+      "sha256": "b4d7813345c74d455192970bbfda8df835287faec2d2200a4b32a48ed5369aa2",
+      "gitBlob": "5daa3aca8ddb24175bfe0f3b69a47e600da5e05f"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/candidate-r6-actual-result-observation-r1/launch-actual-failure-read-r1.py",
+      "bytes": 4923,
+      "sha256": "00049b3b6203658ed4fb7781ece8e09de4c192c46d60c5041f48c3eeb57a8dc8",
+      "gitBlob": "dd95e5f1571417671bb0f005e3d9ae0c0fe84285"
+    }
+  ],
+  "exactReaderSHA256": "b4d7813345c74d455192970bbfda8df835287faec2d2200a4b32a48ed5369aa2",
+  "exactLauncherSHA256": "00049b3b6203658ed4fb7781ece8e09de4c192c46d60c5041f48c3eeb57a8dc8",
+  "nativeJob": "job_e9b8885e40b2",
+  "actualReceipt": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-native-execution/candidate-r6-controller-identity-20261208-f4487ab8/receipt.json",
+    "bytes": 106586,
+    "sha256": "3a16322cdd29000623cca2a7444e74d723a57a6cfd597e67d2e1f7d5589dce70"
+  },
+  "bounds": {
+    "perFileBytes": 12582912,
+    "aggregateRawBytes": 16777216,
+    "MacRSSBytes": 201326592,
+    "remoteAlarmSeconds": 30,
+    "retainedWaitSeconds": 50,
+    "outerAlarmSeconds": 60,
+    "SentinelSeconds": 90
+  },
+  "dispatchRequirements": [
+    "Use only the original one-use invoker with exact literal grant/source bindings and atomic create-only marker; preserve whole forward/reverse proof and original closure behavior.",
+    "Normally publish and fully read back the exact grant and bound invoker, then submit the exact original raw read once immediately without another Root pause.",
+    "The original read is limited to its exact current candidate R6 evidence/owner/lease paths, nativeInvocationCount0 and no source mutation. Do not add diagnostics, observers, Native reruns, retention/deletion or foreign actions.",
+    "Retain complete stdout/stderr/original receipt and closure. If submission is ambiguous, reconcile exact existing outputs/marker before any further action; no automatic retry.",
+    "Raw receipt/log reading does not substitute for original independent archive/live custody or22 complete witness-content qualification. Keep candidate10PASS and all original baseline/failure evidence distinct."
+  ],
+  "sourceAndEvidenceUnchanged": true,
+  "physicalBytesFreed": 0,
+  "physicalDeletionAuthorized": false,
+  "ownershipReleased": false,
+  "AppOrTestFlightAccepted": false
+}
