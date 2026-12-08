@@ -17,6 +17,7 @@ SOURCE='f34d0ffecf613c1219ac5bab00ae2bde2ca03507'
 COMPILE_CONTROL='ab611fb9341e7c4f68db22b13f9b43c1b985fa27'
 COMPILED_OWNER='local-aa4e2f40-6080-4afa-87f9-dbb4e3d74951'
 ANCHOR=Path(__file__).with_name('fresh05-postbuild-inputs.json')
+PREDECESSOR=Path(__file__).with_name('fresh05-postbuild01-closed.json')
 SCHEMA='otzaria.original-editor.fresh-postbuild-execution/1'
 def read(p):return json.loads(Path(p).read_bytes())
 def stamp():return datetime.now(timezone.utc).isoformat()
@@ -136,9 +137,11 @@ def admission(args):
             'Original products unavailable or consumer continuation already started')
     original_distribution=work/'distribution'
     expected=read(origin/'framework-distribution.json')
-    require(original_distribution.is_dir() and not original_distribution.is_symlink()
-            and original_distribution.resolve(strict=True)==original_distribution
-            and inventory(original_distribution)==expected['files']==anchor['partial_export_files'],
+    previous=verify_predecessor(root,work)
+    initial_export=work/'distribution-fresh05-partial-preserved'
+    require(initial_export.is_dir() and not initial_export.is_symlink()
+            and initial_export.resolve(strict=True)==initial_export
+            and inventory(initial_export)==expected['files']==anchor['partial_export_files'],
             'Original fresh05 unqualified export changed before continuation')
     for name in ('local-execution.json','source-before.json','original-native-adoption.json'):
         raw=(origin/name).read_bytes()
@@ -152,18 +155,19 @@ def admission(args):
        'root':str(root),'evidence_root':str(evidence),'work_root':str(work),
        'host':machine_identity(),'argv':list(sys.orig_argv),
        'started_at':stamp(),'acceptance':'PROVENANCE_ONLY_NOT_ACCEPTANCE',
-       'new_framework_builds':0,'original_failed_execution_preserved':True}
+       'new_framework_builds':0,'original_failed_execution_preserved':True,
+       'predecessor':previous,'predecessor_anchor_sha256':sha256(PREDECESSOR)}
     write_new(evidence/'postbuild-execution.json',value)
-    retained=work/'distribution-fresh05-partial-preserved'
+    retained=Path(previous['preserved_export'])
     require(not retained.exists(),'Prior unqualified export preservation already exists')
     original_distribution.rename(retained)
-    require(inventory(retained)==expected['files']==anchor['partial_export_files']
+    require(inventory(retained)==previous['partial_export_files']
             and not original_distribution.exists(),
-            'Original failed fresh05 export preservation changed bytes')
+            'Original failed fresh05 postbuild01 export preservation changed bytes')
     write_new(evidence/'original-partial-export-preserved.json',{
        'original':str(original_distribution),'preserved_at':str(retained),
-       'manifest_sha256':sha256(origin/'framework-distribution.json'),
-       'preserved_failure_execution_id':COMPILED_OWNER,
+       'manifest_sha256':previous['partial_export_manifest_sha256'],
+       'preserved_failure_execution_id':previous['execution_id'],
        'bytes_deleted':0,'qualification_transferred':False})
     return {'original':old,'before':before,'original_distribution':expected,'compiled_control':compiled,
             'postbuild_execution':value,'derived':derived}
@@ -249,10 +253,85 @@ def verify_preserved_failure(proof):
     require(proof['compiled_owner']==anchor['compiled_execution_identity']==before['execution_identity']
             and proof['compiled_control']==old['execution_control'],
             'Preserved fresh05 failed compiler owner changed')
+    previous=verify_predecessor(Path(proof['root']),Path(proof['work_root']),preserved_export=True)
+    require(proof.get('predecessor')==previous
+            and proof.get('predecessor_anchor_sha256')==sha256(PREDECESSOR),
+            'Actual fresh05 failed continuation predecessor differs')
     record=read(Path(proof['evidence_root'])/'original-partial-export-preserved.json')
     require(record=={'original':str(Path(proof['work_root'])/'distribution'),
-            'preserved_at':str(retained),
-            'manifest_sha256':sha256(origin/'framework-distribution.json'),
-            'preserved_failure_execution_id':COMPILED_OWNER,
+            'preserved_at':previous['preserved_export'],
+            'manifest_sha256':previous['partial_export_manifest_sha256'],
+            'preserved_failure_execution_id':previous['execution_id'],
             'bytes_deleted':0,'qualification_transferred':False},
-            'Actual fresh05 export preservation receipt changed')
+            'Actual fresh05 postbuild01 export preservation receipt changed')
+
+def validate_predecessor(execution,before,after,descriptor,record):
+    require(before==after and before.get('head_sha')==SOURCE
+            and before.get('execution_identity')==record['compiled_owner'],
+            'Failed continuation source or compiler owner changed')
+    require(execution.get('status')=='FAIL'
+            and execution.get('phase')=='CONTINUATION_ORIGINAL_COMPILED_OUTPUTS'
+            and execution.get('error')=='Aliased native source input'
+            and execution.get('error_type')=='ValueError'
+            and execution.get('original_framework_build')=='PASS'
+            and execution.get('external_consumer_build')=='NOT_RUN'
+            and execution.get('verified_runtime_observations')==[]
+            and execution.get('current_framework_builds')==0
+            and execution.get('finished_at'),
+            'Different or unfinished fresh05 postbuild01 boundary')
+    require(execution.get('execution_identity')==record['compiled_owner']
+            and execution.get('execution_control')==record['compiled_control']
+            and execution.get('postbuild_execution')==descriptor
+            and descriptor.get('schema')==SCHEMA
+            and descriptor.get('execution_id')==record['execution_id']
+                =='local-820688e1-e2f2-42e7-ab1c-9a1d2975d3c1'
+            and descriptor.get('compiled_owner')==record['compiled_owner']
+            and descriptor.get('compiled_control')==record['compiled_control']
+            and descriptor.get('controller')==record['controller']
+            and descriptor.get('new_framework_builds')==0
+            and descriptor.get('original_failed_execution_preserved') is True
+            and descriptor.get('acceptance')=='PROVENANCE_ONLY_NOT_ACCEPTANCE'
+            and descriptor.get('anchor_sha256')==record['original_anchor_sha256']==sha256(ANCHOR)
+            and descriptor.get('original_inputs')==read(ANCHOR),
+            'Failed continuation cannot borrow another execution or compiler proof')
+
+def verify_predecessor(root,work,*,preserved_export=False):
+    record=read(PREDECESSOR);root,work=Path(root),Path(work)
+    require(record.get('schema')=='otzaria.original-editor.fresh05-closed-postbuild-inputs/1'
+            and record.get('source_sha')==SOURCE and record.get('work_root')==str(work)
+            and record.get('compiled_owner',{}).get('run_id')==COMPILED_OWNER
+            and record.get('compiled_control',{}).get('controller',{}).get('sha')==COMPILE_CONTROL
+            and record.get('controller',{}).get('sha')=='7075d00e470866d681927b045cd2903b51569847'
+            and record.get('new_framework_builds')==0
+            and record.get('qualification_transferred') is False,
+            'Fresh05 failed continuation anchor differs')
+    evidence=Path(record['evidence_root'])
+    require(evidence.parent==root/'build' and evidence.resolve(strict=True)==evidence
+            and not evidence.is_symlink()
+            and Path(record['descriptor'])==evidence/'postbuild-execution.json',
+            'Failed continuation evidence escaped its physical producer')
+    for name,row in record['original_files'].items():
+        path=Path(name)
+        require(path.parent==evidence and path.is_file() and not path.is_symlink()
+                and path.resolve(strict=True)==path
+                and path.stat().st_size==row['bytes'] and sha256(path)==row['sha256'],
+                'Closed fresh05 continuation evidence changed: '+name)
+    descriptor=read(record['descriptor'])
+    require(sha256(Path(record['descriptor']))==record['descriptor_sha256'],
+            'Failed continuation descriptor bytes changed')
+    validate_predecessor(read(evidence/'execution.json'),read(evidence/'source-before.json'),
+                         read(evidence/'source-after.json'),descriptor,record)
+    require(controller_observation(Path(record['controller']['root']))==record['controller'],
+            'Actual failed continuation controller changed')
+    manifest=Path(record['partial_export_manifest_path'])
+    require(manifest.parent==evidence and sha256(manifest)==record['partial_export_manifest_sha256']
+            and read(manifest)=={'status':'OBSERVED_ONLY_NOT_QUALIFIED','files':record['partial_export_files']},
+            'Original failed native-source export observation changed')
+    preserved=work/'distribution-fresh05-postbuild01-partial-preserved'
+    require(record['preserved_export']==str(preserved),
+            'Failed continuation preservation path differs')
+    target=preserved if preserved_export else work/'distribution'
+    require(target.is_dir() and not target.is_symlink() and target.resolve(strict=True)==target
+            and inventory(target)==record['partial_export_files'],
+            'Original failed continuation export changed')
+    return record

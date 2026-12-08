@@ -3,7 +3,7 @@ import hashlib,json,subprocess
 from pathlib import Path
 from hosted_native_simulator_signing import regular_file,read_profiles,digest
 from pbx_source import require
-PIN=Path(__file__).with_name('application-native-simulator-source.json')
+PIN=Path(__file__).with_name('application-native-simulator-source-fresh05.json')
 SOURCE='f34d0ffecf613c1219ac5bab00ae2bde2ca03507'
 REVISION='50b69740252c519d46a46ec0e766b17cf25c8064'
 def bound_file(path,boundary,expected):
