@@ -1,0 +1,2905 @@
+{
+  "MacReadsByThisChecker": 0,
+  "actualCases": {
+    "bytes": 96748,
+    "gitBlobSHA": "4beec7be4c652a8cbe58b315fa8cfaac5ff9a642",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-actual-outcome-intake-r1/raw-originals/000-actual-cases.json",
+    "sha256": "d6263b6627956ab8e77cdb3f606a0527c1bb4329ba05db7322c8a14035950f03"
+  },
+  "actualCounts": {
+    "failedTests": 0,
+    "passedTests": 40,
+    "skippedTests": 0,
+    "totalTestCount": 40
+  },
+  "actualCustodyJob": "job_04c67a5e9c46",
+  "actualCustodyProof": {
+    "bytes": 102659,
+    "gitBlobSHA": "610caee7727d07b697288c71c803e53a07967785",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/complete-original-88-body-readback-r1.json",
+    "sha256": "9e43d7ce33cd0cfdaf515531451f06c4e1248cc70d12c6236dcd93f99b942d22"
+  },
+  "actualGCPClosure": [
+    {
+      "groupAbsent": true,
+      "label": "actual-one-use-launcher",
+      "pgid": 2721709,
+      "pid": 2721710,
+      "pidAbsent": true,
+      "signalsSent": false
+    },
+    {
+      "groupAbsent": true,
+      "label": "actual-ssh",
+      "pgid": 2721712,
+      "pid": 2721712,
+      "pidAbsent": true,
+      "signalsSent": false
+    }
+  ],
+  "actualNativeExit": 0,
+  "actualNativeJob": "job_f1c47ee3e366",
+  "actualNativeOuterExit": 1,
+  "actualReentrantDeinitReaderSuccesses": 28,
+  "actualReleaseObservations": [
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "2B7A0FF7-1B46-4A54-BE31-B6A8B2B09369.txt",
+      "label": "same",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "3706102D-132C-49A9-80CD-112174343BB5.txt",
+      "label": "all-0",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "3706102D-132C-49A9-80CD-112174343BB5.txt",
+      "label": "all-1",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "3706102D-132C-49A9-80CD-112174343BB5.txt",
+      "label": "all-2",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "1EB02895-7824-4DD2-BA60-CFC87EA0FC16.txt",
+      "label": "keep-a",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "1EB02895-7824-4DD2-BA60-CFC87EA0FC16.txt",
+      "label": "keep-b",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "a,c",
+      "file": "FC98CFC5-E01A-463D-8585-1ABE98F23AB2.txt",
+      "label": "b",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "a,c",
+      "file": "FC98CFC5-E01A-463D-8585-1ABE98F23AB2.txt",
+      "label": "d",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "AF3B7C71-1DC0-4076-84F8-289F0FEAE519.txt",
+      "label": "value-0",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "AF3B7C71-1DC0-4076-84F8-289F0FEAE519.txt",
+      "label": "value-1",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "AF3B7C71-1DC0-4076-84F8-289F0FEAE519.txt",
+      "label": "value-2",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "new-box",
+      "file": "4B9B663B-B4DE-4D7D-8387-5ED7C21613CB.txt",
+      "label": "old-box",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "new",
+      "file": "74C73EC8-8BD7-4620-B955-E5EAE22F32E8.txt",
+      "label": "old",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "F177B9A4-71B5-4F1F-91C3-13B24A80FAAB.txt",
+      "label": "snapshot-value",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "new",
+      "file": "3F3DE533-7930-4952-BEA0-71A493311C99.txt",
+      "label": "old",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "missing",
+      "file": "A849FFCB-4000-425D-BCC4-21FD4E937CC4.txt",
+      "label": "stored-key",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "missing",
+      "file": "00882366-1883-4097-83B6-9232840FAB51.txt",
+      "label": "removed",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "8DFB1D0C-A568-4B43-8652-881B58D8010D.txt",
+      "label": "key-1",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "8DFB1D0C-A568-4B43-8652-881B58D8010D.txt",
+      "label": "key-2",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "8DFB1D0C-A568-4B43-8652-881B58D8010D.txt",
+      "label": "value-1",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "8DFB1D0C-A568-4B43-8652-881B58D8010D.txt",
+      "label": "value-2",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "F266DDCA-6E1E-4E87-9F7D-197821C288D1.txt",
+      "label": "value-0",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "F266DDCA-6E1E-4E87-9F7D-197821C288D1.txt",
+      "label": "value-1",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "0",
+      "file": "F266DDCA-6E1E-4E87-9F7D-197821C288D1.txt",
+      "label": "value-2",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "missing",
+      "file": "450A4F8C-A2B4-4CB6-AE98-F59687175643.txt",
+      "label": "removed",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "missing",
+      "file": "499B9AF5-B4E2-407E-BE05-6325EE946161.txt",
+      "label": "stored-key",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "new",
+      "file": "20B5A3F9-FE31-45FE-ADA3-0811185B9DF1.txt",
+      "label": "old",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()"
+    },
+    {
+      "actualReadReturnedDuringDeinit": true,
+      "actualReaderBodyEntered": true,
+      "expectedRead": "missing",
+      "file": "5B6DE9EF-7E75-45A4-A2E9-A144BD56D9CD.txt",
+      "label": "snapshot-value",
+      "originalReaderOperationsAndQueueDrained": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()"
+    }
+  ],
+  "actualThrowingIterationReleaseObservations": 18,
+  "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "all18ThrowingIterationObservationsRequiredNoFailingBaselineCleanup": true,
+  "all285BindingsAnd198RawBodiesReverifiedByOriginalRead": true,
+  "all40MethodIdentifiersExactlyMatchOriginalFourFixtures": true,
+  "archive": {
+    "allMembersReadBack": true,
+    "allOwnedCommandGroupsClosed": true,
+    "archive": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/complete-phase.tar.gz",
+    "bytes": 423655280,
+    "fileBytes": 816420091,
+    "liveTreesStable": true,
+    "manifest": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/complete-manifest.json",
+    "manifestSHA256": "19f2fe49c59343d952a87c5554584fc0dd544c7dee71af0e61fd13e492d47227",
+    "members": 10091,
+    "sha256": "eb98113c71c9cd1940c23d722a9daef399c734e0ff5432725eede318c6fc195c"
+  },
+  "archiveAndAll10091MembersCustodyPass": true,
+  "atUTC": "2026-12-08T08:17:25.874561+00:00",
+  "attachmentBytes": 9916,
+  "attachmentFiles": 63,
+  "attachmentIsAssociatedWithFailureFieldIsNotATestVerdict": true,
+  "baselineDisposition": "ACCEPTED_FAILED_INCOMPLETE_FOR_INDEPENDENT_CANDIDATE_ONLY",
+  "baselineSource": "b766e38a3f84b359d59e992eb513fbce54ee0e54",
+  "candidateProductSource": "0af837576d9632f208adab56ce87892be64113cc",
+  "caseQualifications": [
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "actualRounds": 4,
+      "attachments": [
+        {
+          "file": "950878C2-5F9B-4A21-AD2F-88DDBFE516DB.txt",
+          "local": {
+            "bytes": 99,
+            "gitBlobSHA": "eeed6524d453cd5bd23655e7492b9c36dad80b11",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/43-950878C2-5F9B-4A21-AD2F-88DDBFE516DB.txt",
+            "sha256": "a4f43a03a609b4e3a73083bf0eb6a25a2f5cabb8c54d4550aa4dc9fe2587d7d3"
+          },
+          "rawUTF8Body": "Round 0: joined 64 real registration children; shared snapshot count 64; retained 128 native tokens"
+        },
+        {
+          "file": "EF77842F-5706-4BC9-ABF9-992C3FE2A0CB.txt",
+          "local": {
+            "bytes": 99,
+            "gitBlobSHA": "ee516badc8ed309690c2acd69638c8719ec5685a",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/61-EF77842F-5706-4BC9-ABF9-992C3FE2A0CB.txt",
+            "sha256": "5fcbaee3b0f8e18c3367bac16fd3690810b8f64b0a112f0734a533ece3f2f1be"
+          },
+          "rawUTF8Body": "Round 1: joined 64 real registration children; shared snapshot count 64; retained 128 native tokens"
+        },
+        {
+          "file": "726C77DD-E634-4804-BC7A-377DCD5CD3D7.txt",
+          "local": {
+            "bytes": 99,
+            "gitBlobSHA": "694c0dc65045cf44395899a5e53593a3f6552137",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/35-726C77DD-E634-4804-BC7A-377DCD5CD3D7.txt",
+            "sha256": "135ae1d867fa4063b3e7f6d3a2b5faff5306745979fbc25837c7da9e1a296111"
+          },
+          "rawUTF8Body": "Round 2: joined 64 real registration children; shared snapshot count 64; retained 128 native tokens"
+        },
+        {
+          "file": "571FC7F7-4B15-481B-993B-7ED844FAA2B5.txt",
+          "local": {
+            "bytes": 99,
+            "gitBlobSHA": "9f53d5aabf414091d44f75f57fdef793ef435b1d",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/29-571FC7F7-4B15-481B-993B-7ED844FAA2B5.txt",
+            "sha256": "4c0e316c0ce16e9db51a24528930ec97c055a47f158a35f1939390287ec58160"
+          },
+          "rawUTF8Body": "Round 3: joined 64 real registration children; shared snapshot count 64; retained 128 native tokens"
+        }
+      ],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "joinedStructuredChildrenPerRound": 64,
+      "nativeNode": {
+        "duration": "0,012s",
+        "durationInSeconds": 0.012340068817138672,
+        "name": "testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "nativeTokensPerRound": 128,
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler()",
+      "sourceFunctionBytes": 1726,
+      "sourceFunctionSHA256": "0d9d076e451e8dca005d226f4e9d104a8996b42c2fdb88e7ef3c261fada33bc7"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachmentNotProducedByOriginalFunction": true,
+      "attachments": [],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,001s",
+        "durationInSeconds": 0.0010470151901245117,
+        "name": "testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+      "sourceFunctionBytes": 1329,
+      "sourceFunctionSHA256": "e96dc8d9fb9cd1346a5b892a0ca15b4923e80a97ac34db9def67ffe9a9c447c5"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachmentNotProducedByOriginalFunction": true,
+      "attachments": [],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,0011s",
+        "durationInSeconds": 0.0010510683059692383,
+        "name": "testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+      "sourceFunctionBytes": 980,
+      "sourceFunctionSHA256": "d790a2021866d144b200d64d0c52797060a4b2275ae6934dbd88d1d69d4052c5"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachmentNotProducedByOriginalFunction": true,
+      "attachments": [],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,00091s",
+        "durationInSeconds": 0.0009059906005859375,
+        "name": "testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+      "sourceFunctionBytes": 904,
+      "sourceFunctionSHA256": "4a0574ad3e84f90447b15aa267e9ee64170d62252c5aa20d20cacb36e0909757"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachmentNotProducedByOriginalFunction": true,
+      "attachments": [],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,00089s",
+        "durationInSeconds": 0.0008939504623413086,
+        "name": "testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+      "sourceFunctionBytes": 1058,
+      "sourceFunctionSHA256": "1ee84884021b8779235fd956a46d0bd206c49626d5f0ff5c4ae9a30246b616cf"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "775CE58A-2550-4E9F-A4F9-8486C661B338.txt",
+          "local": {
+            "bytes": 55,
+            "gitBlobSHA": "b5d61c2cbfe3387939fc99a4504383ada4a42cb5",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/39-775CE58A-2550-4E9F-A4F9-8486C661B338.txt",
+            "sha256": "3e2a9e77c993c4d0b531742189b6a3ea21086cc4ae14977c2d24bb9bf8e9beaf"
+          },
+          "rawUTF8Body": "Retained native token; registered snapshot values: [41]"
+        }
+      ],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,0011s",
+        "durationInSeconds": 0.0010819435119628906,
+        "name": "testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable()",
+      "sourceFunctionBytes": 623,
+      "sourceFunctionSHA256": "01c88f19fe6f8c68849d481870ae7fcb3f4fdfe2021aa7452f2bd531bf16977d"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachmentNotProducedByOriginalFunction": true,
+      "attachments": [],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,00071s",
+        "durationInSeconds": 0.0007070302963256836,
+        "name": "testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+      "sourceFunctionBytes": 953,
+      "sourceFunctionSHA256": "46892b5e4985934f7701b2eab41173549135e411eb8b7b61595bb89d705ab65d"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachmentNotProducedByOriginalFunction": true,
+      "attachments": [],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,00085s",
+        "durationInSeconds": 0.0008529424667358398,
+        "name": "testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+      "sourceFunctionBytes": 930,
+      "sourceFunctionSHA256": "d9d182982a33312efd820b7e47c238d85fb1b4a0470de2a36621e7b97f1ec54e"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachmentNotProducedByOriginalFunction": true,
+      "attachments": [],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,00095s",
+        "durationInSeconds": 0.000950932502746582,
+        "name": "testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+      "sourceFunctionBytes": 878,
+      "sourceFunctionSHA256": "5d8f557bb1bb0fab79071ff730827263a1acfc76d8eff6d47f873f5c5add8f0a"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachmentNotProducedByOriginalFunction": true,
+      "attachments": [],
+      "claimLimit": "Original native Combine registration/cancellation and snapshot assertions are supported by Passed XCTest. Only the two source-defined attachment methods are asserted to export evidence.",
+      "nativeNode": {
+        "duration": "0,00076s",
+        "durationInSeconds": 0.0007569789886474609,
+        "name": "testUnknownKeysHaveNoHandlers()",
+        "nodeIdentifier": "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()",
+      "sourceFunctionBytes": 318,
+      "sourceFunctionSHA256": "5dd279ec17f892a7438b96361341ea1b6d70758c4c541e27abbe34b08c5e8541"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "2B7A0FF7-1B46-4A54-BE31-B6A8B2B09369.txt",
+          "local": {
+            "bytes": 289,
+            "gitBlobSHA": "9181df09d4a47c8be6a5d36cdd63a702a87ee08e",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/16-2B7A0FF7-1B46-4A54-BE31-B6A8B2B09369.txt",
+            "sha256": "eeb5e0c1bca160bbe33f485b20b62e3cb6dff370106085c7a84a06d81791a4ad"
+          },
+          "rawUTF8Body": "{\"expected\":{\"same\":\"0\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"same\",\"value\":\"0\"}],\"releaseRecords\":[{\"label\":\"same\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "same": "0"
+      },
+      "nativeNode": {
+        "duration": "0,0014s",
+        "durationInSeconds": 0.0014109611511230469,
+        "name": "testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testAssigningTheSameReferenceDoesNotReleaseItEarly()",
+      "sourceFunctionBytes": 625,
+      "sourceFunctionSHA256": "17b08b8c2341ba56fa17fb5df51b139f9a58204a8e3f5d56d39670c36bd3dc56"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualReaders": 1,
+      "actualResult": "Passed",
+      "actualWorkers": 4,
+      "attachments": [
+        {
+          "file": "EC744F85-9E2A-4A3D-8CA8-59C7D072F401.txt",
+          "local": {
+            "bytes": 167,
+            "gitBlobSHA": "d81cec4e94bd5cfca58cd456a31384aab0e90608",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/59-EC744F85-9E2A-4A3D-8CA8-59C7D072F401.txt",
+            "sha256": "32c0365516f7a809e7bbfd4ce8c08057df17d2c4e1a503b88e2f1e3d0c3e081a"
+          },
+          "rawUTF8Body": "{\"errors\":[],\"kind\":\"parallel-original-array-operations\",\"operationsDrained\":true,\"queueBarrierReached\":true,\"readers\":1,\"unresolvedObjectsRetained\":false,\"workers\":4}"
+        }
+      ],
+      "claimLimit": "Actual original workers/reader completed and queue barrier reached. Final complete-value membership assertions are supported by the unchanged Passed XCTest case.",
+      "nativeNode": {
+        "duration": "0,0019s",
+        "durationInSeconds": 0.0018769502639770508,
+        "name": "testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation()",
+      "sourceFunctionBytes": 2480,
+      "sourceFunctionSHA256": "aa4876e4046e7ae93c7b404f739b635fb76c554aaeeed5d697ebc8313d2dddc8"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "3706102D-132C-49A9-80CD-112174343BB5.txt",
+          "local": {
+            "bytes": 538,
+            "gitBlobSHA": "a6b1e1390cc21f6bffd602f7673fa11abcf2a33a",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/18-3706102D-132C-49A9-80CD-112174343BB5.txt",
+            "sha256": "85e0d9ee6465f773f1e35475685792aa057ea28ecddf91ba1ee0b66ccff17134"
+          },
+          "rawUTF8Body": "{\"expected\":{\"all-0\":\"0\",\"all-1\":\"0\",\"all-2\":\"0\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"all-0\",\"value\":\"0\"},{\"label\":\"all-1\",\"value\":\"0\"},{\"label\":\"all-2\",\"value\":\"0\"}],\"releaseRecords\":[{\"label\":\"all-0\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"all-1\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"all-2\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "all-0": "0",
+        "all-1": "0",
+        "all-2": "0"
+      },
+      "nativeNode": {
+        "duration": "0,00093s",
+        "durationInSeconds": 0.0009319782257080078,
+        "name": "testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits()",
+      "sourceFunctionBytes": 909,
+      "sourceFunctionSHA256": "dc9b9c47827eff987c7083cf1dde917f52fea1ad1bda57b9c873835655c55b85"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "1EB02895-7824-4DD2-BA60-CFC87EA0FC16.txt",
+          "local": {
+            "bytes": 421,
+            "gitBlobSHA": "5d646ffc2b7a6f056a02afb22b94507551a4c8e5",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/12-1EB02895-7824-4DD2-BA60-CFC87EA0FC16.txt",
+            "sha256": "89b1298ee3ed4da982b0c7314061b2201e3e4ccf4cbeadbc4ebe37f4aad630da"
+          },
+          "rawUTF8Body": "{\"expected\":{\"keep-a\":\"0\",\"keep-b\":\"0\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"keep-a\",\"value\":\"0\"},{\"label\":\"keep-b\",\"value\":\"0\"}],\"releaseRecords\":[{\"label\":\"keep-a\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"keep-b\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "keep-a": "0",
+        "keep-b": "0"
+      },
+      "nativeNode": {
+        "duration": "0,001s",
+        "durationInSeconds": 0.0010089874267578125,
+        "name": "testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testNoMatchingPredicateKeepsEveryValueUntilActualRemoval()",
+      "sourceFunctionBytes": 880,
+      "sourceFunctionSHA256": "567bf3517f1756605c968f93717197b3d590c9b6fbbb8077b1f2f9d364d28310"
+    },
+    {
+      "actualBoundedNonreturnMilliseconds": 100,
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "CD805C0D-D7FC-4844-B501-9BC06AAB11A3.txt",
+          "local": {
+            "bytes": 273,
+            "gitBlobSHA": "042b8e0bdc285f69771ab04e55f448cad6749170",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/54-CD805C0D-D7FC-4844-B501-9BC06AAB11A3.txt",
+            "sha256": "2c1743c1a048ceb034debe03828eaa5b7eb1fe41e8ce6717b9f376026368f3d4"
+          },
+          "rawUTF8Body": "{\"errors\":[],\"kind\":\"held-original-predicate-and-reader\",\"operationsDrained\":true,\"predicateEntered\":true,\"queueBarrierReached\":true,\"readerEntered\":true,\"readerReturnedDuringHeldObservation\":false,\"reads\":[[1,3,5]],\"unresolvedObjectsRetained\":false,\"visits\":[0,1,2,3,4,5]}"
+        }
+      ],
+      "claimLimit": "One actual reader did not return during the original 100 ms held-predicate observation; no universal scheduling claim.",
+      "nativeNode": {
+        "duration": "0,11s",
+        "durationInSeconds": 0.1116180419921875,
+        "name": "testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader()",
+      "sourceFunctionBytes": 3262,
+      "sourceFunctionSHA256": "5d19f4c2f74e19762838932416d01d6f136c3a3b9de35b28a064ba082910fe33"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "FC98CFC5-E01A-463D-8585-1ABE98F23AB2.txt",
+          "local": {
+            "bytes": 399,
+            "gitBlobSHA": "effe10a8938ce0d278c4b28cff6ec382a9205032",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/65-FC98CFC5-E01A-463D-8585-1ABE98F23AB2.txt",
+            "sha256": "cca40393102e803044009607f8007096705a651fb4d775bfd5bebabc6a7bb59e"
+          },
+          "rawUTF8Body": "{\"expected\":{\"b\":\"a,c\",\"d\":\"a,c\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"b\",\"value\":\"a,c\"},{\"label\":\"d\",\"value\":\"a,c\"}],\"releaseRecords\":[{\"label\":\"b\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"d\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "b": "a,c",
+        "d": "a,c"
+      },
+      "nativeNode": {
+        "duration": "0,0018s",
+        "durationInSeconds": 0.0017560720443725586,
+        "name": "testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState()",
+      "sourceFunctionBytes": 944,
+      "sourceFunctionSHA256": "ae24114a25d24027a64cb2c218cb1b232d71079623c173058d2b8053fa7459ff"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "AF3B7C71-1DC0-4076-84F8-289F0FEAE519.txt",
+          "local": {
+            "bytes": 556,
+            "gitBlobSHA": "3c647764b5fc99ab29cd182fbb79d511ad27bb28",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/48-AF3B7C71-1DC0-4076-84F8-289F0FEAE519.txt",
+            "sha256": "50a16abe9b2950a24deb5be418814c39ba8472173ccd46f4e20e83f374f1e2d4"
+          },
+          "rawUTF8Body": "{\"expected\":{\"value-0\":\"0\",\"value-1\":\"0\",\"value-2\":\"0\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"value-0\",\"value\":\"0\"},{\"label\":\"value-1\",\"value\":\"0\"},{\"label\":\"value-2\",\"value\":\"0\"}],\"releaseRecords\":[{\"label\":\"value-0\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"value-1\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"value-2\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "value-0": "0",
+        "value-1": "0",
+        "value-2": "0"
+      },
+      "nativeNode": {
+        "duration": "0,0017s",
+        "durationInSeconds": 0.0016679763793945312,
+        "name": "testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit()",
+      "sourceFunctionBytes": 570,
+      "sourceFunctionSHA256": "b2b29dadc0ebfa3cd82558c0a9c15c940cc6965e6f495ac1e22a02a04c4d9bd2"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "4B9B663B-B4DE-4D7D-8387-5ED7C21613CB.txt",
+          "local": {
+            "bytes": 310,
+            "gitBlobSHA": "6b3ae56d81b0c2289ab8c686099834ffe6ffd9da",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/26-4B9B663B-B4DE-4D7D-8387-5ED7C21613CB.txt",
+            "sha256": "aaa4d851072a58b63c80afd3749d983f75144ffdeef90da11b1522d8c0ed96ba"
+          },
+          "rawUTF8Body": "{\"expected\":{\"old-box\":\"new-box\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"old-box\",\"value\":\"new-box\"}],\"releaseRecords\":[{\"label\":\"old-box\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "old-box": "new-box"
+      },
+      "nativeNode": {
+        "duration": "0,0016s",
+        "durationInSeconds": 0.0015759468078613281,
+        "name": "testReplacementRetainsReferenceInsideOriginalValueType()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testReplacementRetainsReferenceInsideOriginalValueType()",
+      "sourceFunctionBytes": 462,
+      "sourceFunctionSHA256": "b8b8e984dd2dbf29da2fac1b6f5b4bf33b02110ae5a2264414121d9f57bac4b1"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "74C73EC8-8BD7-4620-B955-E5EAE22F32E8.txt",
+          "local": {
+            "bytes": 290,
+            "gitBlobSHA": "e9c182034fb63e98f946bd1b572c50f27f813648",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/36-74C73EC8-8BD7-4620-B955-E5EAE22F32E8.txt",
+            "sha256": "1d84dfa225c8433e91dd47aaceda14cec3ec39167274c3ce00b99e81eaac6ae2"
+          },
+          "rawUTF8Body": "{\"expected\":{\"old\":\"new\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"old\",\"value\":\"new\"}],\"releaseRecords\":[{\"label\":\"old\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "old": "new"
+      },
+      "nativeNode": {
+        "duration": "0,0013s",
+        "durationInSeconds": 0.0013489723205566406,
+        "name": "testReplacementValueCanReadTheReplacementDuringDeinit()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+      "sourceFunctionBytes": 477,
+      "sourceFunctionSHA256": "c88472da08df5a11102478e2137fe07535d8e681225ce965eb0d55a3509eb99a"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "F177B9A4-71B5-4F1F-91C3-13B24A80FAAB.txt",
+          "local": {
+            "bytes": 319,
+            "gitBlobSHA": "a0f1ec80b1d1ac3ad2affbdc3f3eaa3300e4b826",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/62-F177B9A4-71B5-4F1F-91C3-13B24A80FAAB.txt",
+            "sha256": "9b369c335a3c779322235f19402be6749ef80dc03ce8074e93c5758aa2c330a7"
+          },
+          "rawUTF8Body": "{\"expected\":{\"snapshot-value\":\"0\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"snapshot-value\",\"value\":\"0\"}],\"releaseRecords\":[{\"label\":\"snapshot-value\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "snapshot-value": "0"
+      },
+      "nativeNode": {
+        "duration": "0,0014s",
+        "durationInSeconds": 0.001443028450012207,
+        "name": "testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+        "nodeIdentifier": "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease()",
+      "sourceFunctionBytes": 764,
+      "sourceFunctionSHA256": "6330e6b5317d1ba827c15798eef455913c5c2d61790bdad466617ad8ae3cb32f"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "47304EF8-073D-44CC-973B-3285A1E98467.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/23-47304EF8-073D-44CC-973B-3285A1E98467.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "5DA0E9D5-0CA0-475F-8216-C8529E6E62ED.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/32-5DA0E9D5-0CA0-475F-8216-C8529E6E62ED.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "9EC4654E-5BFB-4D47-9B5F-7DEB72770BB3.txt",
+          "local": {
+            "bytes": 38,
+            "gitBlobSHA": "6f1c48936fa6431f1e6e5ed6a85b715cdebee251",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/44-9EC4654E-5BFB-4D47-9B5F-7DEB72770BB3.txt",
+            "sha256": "ec36ec2c629434957b27afe947b34be510e1c679b36d7dee001ca984b5c173ad"
+          },
+          "rawUTF8Body": "parallel append operation drain = true"
+        },
+        {
+          "file": "40AF9BDD-A705-4A1F-BF5F-6232D4F35725.txt",
+          "local": {
+            "bytes": 34,
+            "gitBlobSHA": "d64ae610c5279cfe45a04ccd2aa3cba3ef066f15",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/21-40AF9BDD-A705-4A1F-BF5F-6232D4F35725.txt",
+            "sha256": "44677df4ad9c71bc8d87be7df0815b843f745f6b3c2177df1e656c320160507a"
+          },
+          "rawUTF8Body": "parallel append queue fence = true"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0031s",
+        "durationInSeconds": 0.003123044967651367,
+        "name": "testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "parallelAppendOperationAndBarrierCompleted": true,
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testBoundedParallelAppendsDrainAfterThrowReleaseWitness()",
+      "sourceFunctionBytes": 2139,
+      "sourceFunctionSHA256": "74fe69df05e893b9494c508eeadbf8117a35adcd931d231a929bb423fdaa3ee9"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "FF4034EF-E657-455A-8D7B-9822142BC6A9.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/66-FF4034EF-E657-455A-8D7B-9822142BC6A9.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "4FB95409-BB4F-4278-A253-A7A966896CB7.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/28-4FB95409-BB4F-4278-A253-A7A966896CB7.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0016s",
+        "durationInSeconds": 0.0016009807586669922,
+        "name": "testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testCallbackStillRunsUnderOriginalNonrecursiveLock()",
+      "sourceFunctionBytes": 870,
+      "sourceFunctionSHA256": "eb13486cc37cff6d38a84ab309ea5daacb5dd3d7ec67a72da4642df758e54c14"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "21CB6C12-C3C0-4BB2-866D-0D50F57E483D.txt",
+          "local": {
+            "bytes": 68,
+            "gitBlobSHA": "e9055b1b472719d119e7b55225003424a29db0df",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/15-21CB6C12-C3C0-4BB2-866D-0D50F57E483D.txt",
+            "sha256": "d0db5a339a9fef42d606cffdcab0bfadd2c44f1ffcaba564374db108ae517d9e"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = false; original lock released = true"
+        },
+        {
+          "file": "1ACE1CCC-EAB7-4005-A008-DE5CA0213DC7.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/10-1ACE1CCC-EAB7-4005-A008-DE5CA0213DC7.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0015s",
+        "durationInSeconds": 0.0014560222625732422,
+        "name": "testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock()",
+      "sourceFunctionBytes": 515,
+      "sourceFunctionSHA256": "6d5b78b6c616d642f8f0ca5ac75e6a9268647e832e2c243d8461611da08fb151"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "BB000DE9-563B-4F78-992E-C80883AA70F2.txt",
+          "local": {
+            "bytes": 68,
+            "gitBlobSHA": "e9055b1b472719d119e7b55225003424a29db0df",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/51-BB000DE9-563B-4F78-992E-C80883AA70F2.txt",
+            "sha256": "d0db5a339a9fef42d606cffdcab0bfadd2c44f1ffcaba564374db108ae517d9e"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = false; original lock released = true"
+        },
+        {
+          "file": "06A26F56-C7B6-4309-AACC-9A67A02EDBB1.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/05-06A26F56-C7B6-4309-AACC-9A67A02EDBB1.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0015s",
+        "durationInSeconds": 0.0014820098876953125,
+        "name": "testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration()",
+      "sourceFunctionBytes": 717,
+      "sourceFunctionSHA256": "6d2b37fa5c68c7e54b7de359c5a910a61457904f1d16692b56877ef4836c8510"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "0AD34C37-20CC-4300-B190-19AF209AC4D2.txt",
+          "local": {
+            "bytes": 68,
+            "gitBlobSHA": "e9055b1b472719d119e7b55225003424a29db0df",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/06-0AD34C37-20CC-4300-B190-19AF209AC4D2.txt",
+            "sha256": "d0db5a339a9fef42d606cffdcab0bfadd2c44f1ffcaba564374db108ae517d9e"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = false; original lock released = true"
+        },
+        {
+          "file": "DF7240A4-403C-4C91-9E42-7A56EB1CCEBB.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/58-DF7240A4-403C-4C91-9E42-7A56EB1CCEBB.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0013s",
+        "durationInSeconds": 0.0013049840927124023,
+        "name": "testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testNonthrowingIterationPreservesOrderDuplicatesAndStorage()",
+      "sourceFunctionBytes": 545,
+      "sourceFunctionSHA256": "c336a5045d04e09968475a0cbd3c642b6fd02cf11efa76373fe861bcd5ffd151"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "4E191C50-CDC1-46D6-898C-A67FF40DA8B0.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/27-4E191C50-CDC1-46D6-898C-A67FF40DA8B0.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "D0EDD0E5-6D25-4053-B2F7-976FC4A05BEA.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/55-D0EDD0E5-6D25-4053-B2F7-976FC4A05BEA.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0014s",
+        "durationInSeconds": 0.0014400482177734375,
+        "name": "testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testOriginalReadsAndMutationsWorkAfterThrowingIteration()",
+      "sourceFunctionBytes": 893,
+      "sourceFunctionSHA256": "c522c1b92f495c2f963f9ca1d5b3cfdf24ff7175405dea2e907ff9fa4e907839"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 9,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "76641503-6599-458B-A298-74F08AD77D33.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/38-76641503-6599-458B-A298-74F08AD77D33.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "721FEAD4-2D09-4BEB-8152-C4A255EAE183.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/34-721FEAD4-2D09-4BEB-8152-C4A255EAE183.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "B9D0EEC1-0905-42F9-A25C-FCAE1742A2AF.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/50-B9D0EEC1-0905-42F9-A25C-FCAE1742A2AF.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "F4B0564F-97FE-4D15-BA67-A770B1402C8F.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/64-F4B0564F-97FE-4D15-BA67-A770B1402C8F.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "1E36908D-E2B7-40E3-91D0-F3E082E94186.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/11-1E36908D-E2B7-40E3-91D0-F3E082E94186.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "A58E7EAD-4B4C-4B45-8152-5E0CD6ABB741.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/45-A58E7EAD-4B4C-4B45-8152-5E0CD6ABB741.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "EEC06E8E-49E7-44BA-8EDF-147370E8F820.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/60-EEC06E8E-49E7-44BA-8EDF-147370E8F820.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "0E00E5BA-7EE8-4A76-8703-36CD07FA55F9.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/08-0E00E5BA-7EE8-4A76-8703-36CD07FA55F9.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "2EA7EF8C-F7E9-4463-8A83-68A71A00DA9B.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/17-2EA7EF8C-F7E9-4463-8A83-68A71A00DA9B.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "4913F6E6-171C-4F13-8D7C-773B64E10EA2.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/24-4913F6E6-171C-4F13-8D7C-773B64E10EA2.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "A97B86FF-CBB6-4E96-AC77-FA8232FEE4F0.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/47-A97B86FF-CBB6-4E96-AC77-FA8232FEE4F0.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "3F2FB2E9-9627-4EF3-9C6B-BAF857A22453.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/19-3F2FB2E9-9627-4EF3-9C6B-BAF857A22453.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "948A7D01-2211-4470-B6D6-6925A5FCC247.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/42-948A7D01-2211-4470-B6D6-6925A5FCC247.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "DD17BF9A-1EEC-4028-87C0-656336EB033C.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/57-DD17BF9A-1EEC-4028-87C0-656336EB033C.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "16640797-4F98-47BF-A221-B23DA6A90B78.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/09-16640797-4F98-47BF-A221-B23DA6A90B78.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "7507CF52-611D-4E82-B735-301774B3DB80.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/37-7507CF52-611D-4E82-B735-301774B3DB80.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        },
+        {
+          "file": "B76275C1-D879-4275-B004-66D56623201E.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/49-B76275C1-D879-4275-B004-66D56623201E.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "DBB95B6B-9903-4301-8DD3-8B95D82E3071.txt",
+          "local": {
+            "bytes": 68,
+            "gitBlobSHA": "e9055b1b472719d119e7b55225003424a29db0df",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/56-DBB95B6B-9903-4301-8DD3-8B95D82E3071.txt",
+            "sha256": "d0db5a339a9fef42d606cffdcab0bfadd2c44f1ffcaba564374db108ae517d9e"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = false; original lock released = true"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,006s",
+        "durationInSeconds": 0.005980014801025391,
+        "name": "testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease()",
+      "sourceFunctionBytes": 1008,
+      "sourceFunctionSHA256": "f48704a5bb94c363169b37b90e929c61a3c2428ece5f527074d5b3a9af0eab17"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "1F94AE2C-DC02-47ED-8C77-AE6067D3FA49.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/13-1F94AE2C-DC02-47ED-8C77-AE6067D3FA49.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "C233CB50-0752-4D5B-9601-669B2F84B05E.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/52-C233CB50-0752-4D5B-9601-669B2F84B05E.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0011s",
+        "durationInSeconds": 0.0011379718780517578,
+        "name": "testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testThrowAtFirstElementPreservesExactErrorAndStopsVisiting()",
+      "sourceFunctionBytes": 604,
+      "sourceFunctionSHA256": "4c55f23b36bef702aa533cba21fe105c577611505ba73c620d5d22eede242ae1"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "57E2333B-D271-41CE-A8DF-0C17F970EA85.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/30-57E2333B-D271-41CE-A8DF-0C17F970EA85.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "C2A6ACE2-B1DA-4129-8CAA-A27C35DC9D83.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/53-C2A6ACE2-B1DA-4129-8CAA-A27C35DC9D83.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0011s",
+        "durationInSeconds": 0.001107931137084961,
+        "name": "testThrowAtLastElementStillReleasesLock()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testThrowAtLastElementStillReleasesLock()",
+      "sourceFunctionBytes": 589,
+      "sourceFunctionSHA256": "770453b0e7d6d7424a92e959b3f8a6d7e96a4c30b1f374af4829942049a0c43d"
+    },
+    {
+      "actualFailingBaselineCleanupPerformed": false,
+      "actualFailureMessages": [],
+      "actualReleaseObservations": 1,
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "8927CF2C-03C0-4E5C-BFC9-400DC7F6EE05.txt",
+          "local": {
+            "bytes": 67,
+            "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/40-8927CF2C-03C0-4E5C-BFC9-400DC7F6EE05.txt",
+            "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+          },
+          "rawUTF8Body": "before cleanup: forEach threw = true; original lock released = true"
+        },
+        {
+          "file": "6B2799A2-24DF-4FAA-A50A-901398097AA6.txt",
+          "local": {
+            "bytes": 59,
+            "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/33-6B2799A2-24DF-4FAA-A50A-901398097AA6.txt",
+            "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+          },
+          "rawUTF8Body": "after witness: failing-baseline same-thread cleanup = false"
+        }
+      ],
+      "claimLimit": "Every original release witness reports released=true before cleanup and recovered=false afterward. Manifest membership/counts bind all attachments; no per-iteration identity or stronger timestamp ordering is invented.",
+      "nativeNode": {
+        "duration": "0,0011s",
+        "durationInSeconds": 0.001107931137084961,
+        "name": "testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+        "nodeIdentifier": "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedArrayThrowingIterationTests/testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates()",
+      "sourceFunctionBytes": 652,
+      "sourceFunctionSHA256": "3f81b5de5d7d6154e2f655060dfe768e9517d3d897f0d99d4f3bf2fb636f95de"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualReaders": 1,
+      "actualResult": "Passed",
+      "actualWorkers": 4,
+      "attachments": [
+        {
+          "file": "0CABF49A-84ED-4624-9999-817DB37735F8.txt",
+          "local": {
+            "bytes": 161,
+            "gitBlobSHA": "0efb5e573cd6ade2571c40b72fe1a7a180aad885",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/07-0CABF49A-84ED-4624-9999-817DB37735F8.txt",
+            "sha256": "cc802c9267f088ac043067f2ff82b24778314d374366260bb0cf0506e32eb88d"
+          },
+          "rawUTF8Body": "{\"errors\":[],\"kind\":\"parallel-original-operations\",\"operationsDrained\":true,\"queueBarrierReached\":true,\"readers\":1,\"unresolvedObjectsRetained\":false,\"workers\":4}"
+        }
+      ],
+      "claimLimit": "Actual original workers/reader completed and queue barrier reached. Final complete-value membership assertions are supported by the unchanged Passed XCTest case.",
+      "nativeNode": {
+        "duration": "0,0029s",
+        "durationInSeconds": 0.0028870105743408203,
+        "name": "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation()",
+      "sourceFunctionBytes": 2939,
+      "sourceFunctionSHA256": "7d4e35ce6125278ad209e64dee2c744373f0a5504983681d52a101c05723e67a"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "3F3DE533-7930-4952-BEA0-71A493311C99.txt",
+          "local": {
+            "bytes": 290,
+            "gitBlobSHA": "e9c182034fb63e98f946bd1b572c50f27f813648",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/20-3F3DE533-7930-4952-BEA0-71A493311C99.txt",
+            "sha256": "1d84dfa225c8433e91dd47aaceda14cec3ec39167274c3ce00b99e81eaac6ae2"
+          },
+          "rawUTF8Body": "{\"expected\":{\"old\":\"new\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"old\",\"value\":\"new\"}],\"releaseRecords\":[{\"label\":\"old\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "old": "new"
+      },
+      "nativeNode": {
+        "duration": "0,0011s",
+        "durationInSeconds": 0.0010570287704467773,
+        "name": "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity()",
+      "sourceFunctionBytes": 891,
+      "sourceFunctionSHA256": "fbbc56fab9a296890e28a64d0012831191f1afa3c04ba1c2e2d950ad4403995d"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "A849FFCB-4000-425D-BCC4-21FD4E937CC4.txt",
+          "local": {
+            "bytes": 319,
+            "gitBlobSHA": "1ebc39051e4d5ee18009eb85357eafbad558d511",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/46-A849FFCB-4000-425D-BCC4-21FD4E937CC4.txt",
+            "sha256": "43f76fee65cd61c194017c7b8788e5d3eb7dbdb7fc4add895f8a501b996cda6d"
+          },
+          "rawUTF8Body": "{\"expected\":{\"stored-key\":\"missing\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"stored-key\",\"value\":\"missing\"}],\"releaseRecords\":[{\"label\":\"stored-key\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "stored-key": "missing"
+      },
+      "nativeNode": {
+        "duration": "0,00091s",
+        "durationInSeconds": 0.0009130239486694336,
+        "name": "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+      "sourceFunctionBytes": 532,
+      "sourceFunctionSHA256": "ccead2b64f4f62549b81a8466453dfc2a0fc194e668ec315542078eefb4c4c37"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "00882366-1883-4097-83B6-9232840FAB51.txt",
+          "local": {
+            "bytes": 310,
+            "gitBlobSHA": "1d00c8a2c5cc76508d24b491c95596a4638f72ba",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/04-00882366-1883-4097-83B6-9232840FAB51.txt",
+            "sha256": "2344eba84a6203c9159bb18f34641569a1d89fde438fd5c2f5b508db8d5dd47b"
+          },
+          "rawUTF8Body": "{\"expected\":{\"removed\":\"missing\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"removed\",\"value\":\"missing\"}],\"releaseRecords\":[{\"label\":\"removed\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "removed": "missing"
+      },
+      "nativeNode": {
+        "duration": "0,00091s",
+        "durationInSeconds": 0.0009080171585083008,
+        "name": "testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testNilSetterValueCanReadTheMissingEntryDuringDeinit()",
+      "sourceFunctionBytes": 493,
+      "sourceFunctionSHA256": "8a465fd7a25b789b3d63234c7e5dd6be3c2996a015bdcc518edde9e63eea4219"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "8DFB1D0C-A568-4B43-8652-881B58D8010D.txt",
+          "local": {
+            "bytes": 673,
+            "gitBlobSHA": "4d6a389bee910a72705369b88bd87401745db2be",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/41-8DFB1D0C-A568-4B43-8652-881B58D8010D.txt",
+            "sha256": "c742d508df498d0e80ba8eb85ef2bd89bc7515768d17c6d6221083fe9ef1e72f"
+          },
+          "rawUTF8Body": "{\"expected\":{\"key-1\":\"0\",\"key-2\":\"0\",\"value-1\":\"0\",\"value-2\":\"0\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"key-1\",\"value\":\"0\"},{\"label\":\"key-2\",\"value\":\"0\"},{\"label\":\"value-1\",\"value\":\"0\"},{\"label\":\"value-2\",\"value\":\"0\"}],\"releaseRecords\":[{\"label\":\"key-1\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"key-2\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"value-1\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"value-2\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "key-1": "0",
+        "key-2": "0",
+        "value-1": "0",
+        "value-2": "0"
+      },
+      "nativeNode": {
+        "duration": "0,00097s",
+        "durationInSeconds": 0.0009710788726806641,
+        "name": "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock()",
+      "sourceFunctionBytes": 597,
+      "sourceFunctionSHA256": "2a6440e17ae6961bd85fa54536cc42b5a3ddf9bc465f8d4229769de3bcc06be9"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "F266DDCA-6E1E-4E87-9F7D-197821C288D1.txt",
+          "local": {
+            "bytes": 556,
+            "gitBlobSHA": "3c647764b5fc99ab29cd182fbb79d511ad27bb28",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/63-F266DDCA-6E1E-4E87-9F7D-197821C288D1.txt",
+            "sha256": "50a16abe9b2950a24deb5be418814c39ba8472173ccd46f4e20e83f374f1e2d4"
+          },
+          "rawUTF8Body": "{\"expected\":{\"value-0\":\"0\",\"value-1\":\"0\",\"value-2\":\"0\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"value-0\",\"value\":\"0\"},{\"label\":\"value-1\",\"value\":\"0\"},{\"label\":\"value-2\",\"value\":\"0\"}],\"releaseRecords\":[{\"label\":\"value-0\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"value-1\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true},{\"label\":\"value-2\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "value-0": "0",
+        "value-1": "0",
+        "value-2": "0"
+      },
+      "nativeNode": {
+        "duration": "0,0009s",
+        "durationInSeconds": 0.0008999109268188477,
+        "name": "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit()",
+      "sourceFunctionBytes": 627,
+      "sourceFunctionSHA256": "fb8c77da069c8e11fcaccc07ff4d2f0072282af54d7bedec527a27f080663d2b"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "450A4F8C-A2B4-4CB6-AE98-F59687175643.txt",
+          "local": {
+            "bytes": 310,
+            "gitBlobSHA": "1d00c8a2c5cc76508d24b491c95596a4638f72ba",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/22-450A4F8C-A2B4-4CB6-AE98-F59687175643.txt",
+            "sha256": "2344eba84a6203c9159bb18f34641569a1d89fde438fd5c2f5b508db8d5dd47b"
+          },
+          "rawUTF8Body": "{\"expected\":{\"removed\":\"missing\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"removed\",\"value\":\"missing\"}],\"releaseRecords\":[{\"label\":\"removed\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "removed": "missing"
+      },
+      "nativeNode": {
+        "duration": "0,00091s",
+        "durationInSeconds": 0.0009130239486694336,
+        "name": "testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveValueCanReadTheMissingEntryDuringDeinit()",
+      "sourceFunctionBytes": 504,
+      "sourceFunctionSHA256": "f5240bb0a296b8a4f0782a1f2341615f1dacd320df605cb5e48fb24f01265855"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "499B9AF5-B4E2-407E-BE05-6325EE946161.txt",
+          "local": {
+            "bytes": 319,
+            "gitBlobSHA": "1ebc39051e4d5ee18009eb85357eafbad558d511",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/25-499B9AF5-B4E2-407E-BE05-6325EE946161.txt",
+            "sha256": "43f76fee65cd61c194017c7b8788e5d3eb7dbdb7fc4add895f8a501b996cda6d"
+          },
+          "rawUTF8Body": "{\"expected\":{\"stored-key\":\"missing\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"stored-key\",\"value\":\"missing\"}],\"releaseRecords\":[{\"label\":\"stored-key\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "stored-key": "missing"
+      },
+      "nativeNode": {
+        "duration": "0,00088s",
+        "durationInSeconds": 0.000883936882019043,
+        "name": "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey()",
+      "sourceFunctionBytes": 548,
+      "sourceFunctionSHA256": "36a0f7abab74772b008151c4ae8740767a965bbb9e453679958110ccd09cd615"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "20B5A3F9-FE31-45FE-ADA3-0811185B9DF1.txt",
+          "local": {
+            "bytes": 290,
+            "gitBlobSHA": "e9c182034fb63e98f946bd1b572c50f27f813648",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/14-20B5A3F9-FE31-45FE-ADA3-0811185B9DF1.txt",
+            "sha256": "1d84dfa225c8433e91dd47aaceda14cec3ec39167274c3ce00b99e81eaac6ae2"
+          },
+          "rawUTF8Body": "{\"expected\":{\"old\":\"new\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"old\",\"value\":\"new\"}],\"releaseRecords\":[{\"label\":\"old\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "old": "new"
+      },
+      "nativeNode": {
+        "duration": "0,00092s",
+        "durationInSeconds": 0.0009219646453857422,
+        "name": "testReplacementValueCanReadTheReplacementDuringDeinit()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testReplacementValueCanReadTheReplacementDuringDeinit()",
+      "sourceFunctionBytes": 521,
+      "sourceFunctionSHA256": "fc423dde462cc87e7496bf04b551dc00f23d0eec2dd9de3bd7fbc901248d7c83"
+    },
+    {
+      "actualFailureMessages": [],
+      "actualResult": "Passed",
+      "attachments": [
+        {
+          "file": "5B6DE9EF-7E75-45A4-A2E9-A144BD56D9CD.txt",
+          "local": {
+            "bytes": 331,
+            "gitBlobSHA": "3a032963c722cc5c18f24cce1b3364d36e2840ac",
+            "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/31-5B6DE9EF-7E75-45A4-A2E9-A144BD56D9CD.txt",
+            "sha256": "f6c0c386a78f91591928704e611d868f1471b68b41672c14c6d317ad7335d5ea"
+          },
+          "rawUTF8Body": "{\"expected\":{\"snapshot-value\":\"missing\"},\"kind\":\"actual-deinit-reentrant-original-read\",\"readerOperationsAndQueueDrained\":true,\"readRecords\":[{\"label\":\"snapshot-value\",\"value\":\"missing\"}],\"releaseRecords\":[{\"label\":\"snapshot-value\",\"readerReturnedBeforeDeinitFinished\":true,\"readerStarted\":true}],\"unresolvedObjectsRetained\":false}"
+        }
+      ],
+      "claimLimit": "Actual reader-body and return witnesses plus group/barrier completion; no kernel-thread identity or closure-deallocation claim.",
+      "expectedDerivedFromPinnedOriginalFunction": {
+        "snapshot-value": "missing"
+      },
+      "nativeNode": {
+        "duration": "0,00092s",
+        "durationInSeconds": 0.0009158849716186523,
+        "name": "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()",
+        "nodeIdentifier": "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()",
+        "nodeIdentifierURL": "test://com.apple.xcode/AnytypeCore/AnytypeCoreTests/SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+        "nodeType": "Test Case",
+        "result": "Passed"
+      },
+      "semanticEvidenceQualified": true,
+      "sourceCase": "SynchronizedDictionaryReleaseTests/testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease()",
+      "sourceFunctionBytes": 850,
+      "sourceFunctionSHA256": "cfe4017e3c18d67bbd23a6f9a7febad19a07bf4b6cb234c01924f640f607c648"
+    }
+  ],
+  "checker": {
+    "bytes": 19852,
+    "gitBlobSHA": "6777c97de2e12daadae525d12e18048e2e720275",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/qualify-original64-witnesses-r1.py",
+    "sha256": "3d1274c75c7ea1784a72f21c0de5bff4c989d9a39818e2fda5885a4e6514ba70"
+  },
+  "claimLimits": [
+    "No App/iOS/iPad, TestFlight or full-project acceptance.",
+    "Original failing/incomplete baseline and comparativeBaselineQualified=false remain unchanged.",
+    "The original supervisor/outer memory-budget failure remains exit1 (32.6875 MiB measured versus the unchanged 24 MiB allowance).",
+    "The complete original raw receipt remains unchanged with exportedWitnessContentQualified=false; this separate derived semantic report records the later qualification.",
+    "No archive extraction/copy, original mutation, metadata restoration or independent extended-attribute validation is claimed.",
+    "The original reader returned normally through the closed SSH transport; it did not independently observe its own absence."
+  ],
+  "comparativeBaselineQualified": false,
+  "completeControlNodes": 460,
+  "completeControlRegularFiles": 452,
+  "completeWitnessBodies": {
+    "bytes": 103003,
+    "gitBlobSHA": "a66cd4a4ea9806eb6346ac812672dbc2cee5b5c7",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/full64-witness-utf8-bodies-r1.json",
+    "sha256": "f5e4159903c748cfd29ffbb8728e2187bca8155487e9d2f15528be22ca0531fb"
+  },
+  "currentApplicationCallerClaim": false,
+  "currentResourceCommitmentMiB": {
+    "NativeFuture": 0,
+    "disk": 64,
+    "memory": 256
+  },
+  "eachAttachmentUniquelyAssociatedByOriginalXCResultExportManifest": true,
+  "eightSourceDefinedMethodsWithoutAttachments": [
+    "HandlerKeyStorageRegistrationTests/testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate()",
+    "HandlerKeyStorageRegistrationTests/testExplicitCancellationRemovesOnlyItsNativeRegistration()",
+    "HandlerKeyStorageRegistrationTests/testInterleavedKeysKeepTheirOwnRegistrationOrder()",
+    "HandlerKeyStorageRegistrationTests/testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore()",
+    "HandlerKeyStorageRegistrationTests/testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation()",
+    "HandlerKeyStorageRegistrationTests/testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences()",
+    "HandlerKeyStorageRegistrationTests/testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration()",
+    "HandlerKeyStorageRegistrationTests/testUnknownKeysHaveNoHandlers()"
+  ],
+  "exactManifestCoversEverySourceDefinedAttachment": true,
+  "exportedWitnessContentQualified": true,
+  "full64OriginalWitnessFiles": 64,
+  "full88OriginalBodiesReverified": [
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 1715922,
+        "gitBlobSHA": "b96ac7f775ccbd785fc135570bdb437bfefff814",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/00-bootstrap-receipt.json",
+        "sha256": "ed6b5fda9818f107758de069d1e87cfe69ab485cfdf442f115f9d89ec2381e36"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/bootstrap-receipt.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 0,
+        "gitBlobSHA": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/01-core40-candidate-r5-20261208-supervisor.stderr",
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/core40-candidate-r5-20261208-supervisor.stderr"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 372,
+        "gitBlobSHA": "0b3da81e331360c7807bd77fc986abe0e45ee83f",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/02-core40-candidate-r5-20261208-supervisor.stdout",
+        "sha256": "7e6d36fbdf8907b395f66e5b9085908af1ecf2407b486440d6da385c58b43828"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/core40-candidate-r5-20261208-supervisor.stdout"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 88334,
+        "gitBlobSHA": "7b59e90fb4def8d5403e43c20526ffca9a3eb7f4",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/03-executed-controller.py",
+        "sha256": "bf0eedac2c50d5d75503c46a0ad8836dd8d1df27fd1a1222f9d9d5166cd55db8"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/executed-controller.py"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 310,
+        "gitBlobSHA": "1d00c8a2c5cc76508d24b491c95596a4638f72ba",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/04-00882366-1883-4097-83B6-9232840FAB51.txt",
+        "sha256": "2344eba84a6203c9159bb18f34641569a1d89fde438fd5c2f5b508db8d5dd47b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/00882366-1883-4097-83B6-9232840FAB51.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/05-06A26F56-C7B6-4309-AACC-9A67A02EDBB1.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/06A26F56-C7B6-4309-AACC-9A67A02EDBB1.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 68,
+        "gitBlobSHA": "e9055b1b472719d119e7b55225003424a29db0df",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/06-0AD34C37-20CC-4300-B190-19AF209AC4D2.txt",
+        "sha256": "d0db5a339a9fef42d606cffdcab0bfadd2c44f1ffcaba564374db108ae517d9e"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/0AD34C37-20CC-4300-B190-19AF209AC4D2.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 161,
+        "gitBlobSHA": "0efb5e573cd6ade2571c40b72fe1a7a180aad885",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/07-0CABF49A-84ED-4624-9999-817DB37735F8.txt",
+        "sha256": "cc802c9267f088ac043067f2ff82b24778314d374366260bb0cf0506e32eb88d"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/0CABF49A-84ED-4624-9999-817DB37735F8.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/08-0E00E5BA-7EE8-4A76-8703-36CD07FA55F9.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/0E00E5BA-7EE8-4A76-8703-36CD07FA55F9.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/09-16640797-4F98-47BF-A221-B23DA6A90B78.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/16640797-4F98-47BF-A221-B23DA6A90B78.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/10-1ACE1CCC-EAB7-4005-A008-DE5CA0213DC7.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/1ACE1CCC-EAB7-4005-A008-DE5CA0213DC7.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/11-1E36908D-E2B7-40E3-91D0-F3E082E94186.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/1E36908D-E2B7-40E3-91D0-F3E082E94186.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 421,
+        "gitBlobSHA": "5d646ffc2b7a6f056a02afb22b94507551a4c8e5",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/12-1EB02895-7824-4DD2-BA60-CFC87EA0FC16.txt",
+        "sha256": "89b1298ee3ed4da982b0c7314061b2201e3e4ccf4cbeadbc4ebe37f4aad630da"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/1EB02895-7824-4DD2-BA60-CFC87EA0FC16.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/13-1F94AE2C-DC02-47ED-8C77-AE6067D3FA49.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/1F94AE2C-DC02-47ED-8C77-AE6067D3FA49.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 290,
+        "gitBlobSHA": "e9c182034fb63e98f946bd1b572c50f27f813648",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/14-20B5A3F9-FE31-45FE-ADA3-0811185B9DF1.txt",
+        "sha256": "1d84dfa225c8433e91dd47aaceda14cec3ec39167274c3ce00b99e81eaac6ae2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/20B5A3F9-FE31-45FE-ADA3-0811185B9DF1.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 68,
+        "gitBlobSHA": "e9055b1b472719d119e7b55225003424a29db0df",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/15-21CB6C12-C3C0-4BB2-866D-0D50F57E483D.txt",
+        "sha256": "d0db5a339a9fef42d606cffdcab0bfadd2c44f1ffcaba564374db108ae517d9e"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/21CB6C12-C3C0-4BB2-866D-0D50F57E483D.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 289,
+        "gitBlobSHA": "9181df09d4a47c8be6a5d36cdd63a702a87ee08e",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/16-2B7A0FF7-1B46-4A54-BE31-B6A8B2B09369.txt",
+        "sha256": "eeb5e0c1bca160bbe33f485b20b62e3cb6dff370106085c7a84a06d81791a4ad"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/2B7A0FF7-1B46-4A54-BE31-B6A8B2B09369.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/17-2EA7EF8C-F7E9-4463-8A83-68A71A00DA9B.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/2EA7EF8C-F7E9-4463-8A83-68A71A00DA9B.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 538,
+        "gitBlobSHA": "a6b1e1390cc21f6bffd602f7673fa11abcf2a33a",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/18-3706102D-132C-49A9-80CD-112174343BB5.txt",
+        "sha256": "85e0d9ee6465f773f1e35475685792aa057ea28ecddf91ba1ee0b66ccff17134"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/3706102D-132C-49A9-80CD-112174343BB5.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/19-3F2FB2E9-9627-4EF3-9C6B-BAF857A22453.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/3F2FB2E9-9627-4EF3-9C6B-BAF857A22453.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 290,
+        "gitBlobSHA": "e9c182034fb63e98f946bd1b572c50f27f813648",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/20-3F3DE533-7930-4952-BEA0-71A493311C99.txt",
+        "sha256": "1d84dfa225c8433e91dd47aaceda14cec3ec39167274c3ce00b99e81eaac6ae2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/3F3DE533-7930-4952-BEA0-71A493311C99.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 34,
+        "gitBlobSHA": "d64ae610c5279cfe45a04ccd2aa3cba3ef066f15",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/21-40AF9BDD-A705-4A1F-BF5F-6232D4F35725.txt",
+        "sha256": "44677df4ad9c71bc8d87be7df0815b843f745f6b3c2177df1e656c320160507a"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/40AF9BDD-A705-4A1F-BF5F-6232D4F35725.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 310,
+        "gitBlobSHA": "1d00c8a2c5cc76508d24b491c95596a4638f72ba",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/22-450A4F8C-A2B4-4CB6-AE98-F59687175643.txt",
+        "sha256": "2344eba84a6203c9159bb18f34641569a1d89fde438fd5c2f5b508db8d5dd47b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/450A4F8C-A2B4-4CB6-AE98-F59687175643.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/23-47304EF8-073D-44CC-973B-3285A1E98467.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/47304EF8-073D-44CC-973B-3285A1E98467.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/24-4913F6E6-171C-4F13-8D7C-773B64E10EA2.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/4913F6E6-171C-4F13-8D7C-773B64E10EA2.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 319,
+        "gitBlobSHA": "1ebc39051e4d5ee18009eb85357eafbad558d511",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/25-499B9AF5-B4E2-407E-BE05-6325EE946161.txt",
+        "sha256": "43f76fee65cd61c194017c7b8788e5d3eb7dbdb7fc4add895f8a501b996cda6d"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/499B9AF5-B4E2-407E-BE05-6325EE946161.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 310,
+        "gitBlobSHA": "6b3ae56d81b0c2289ab8c686099834ffe6ffd9da",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/26-4B9B663B-B4DE-4D7D-8387-5ED7C21613CB.txt",
+        "sha256": "aaa4d851072a58b63c80afd3749d983f75144ffdeef90da11b1522d8c0ed96ba"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/4B9B663B-B4DE-4D7D-8387-5ED7C21613CB.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/27-4E191C50-CDC1-46D6-898C-A67FF40DA8B0.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/4E191C50-CDC1-46D6-898C-A67FF40DA8B0.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/28-4FB95409-BB4F-4278-A253-A7A966896CB7.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/4FB95409-BB4F-4278-A253-A7A966896CB7.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 99,
+        "gitBlobSHA": "9f53d5aabf414091d44f75f57fdef793ef435b1d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/29-571FC7F7-4B15-481B-993B-7ED844FAA2B5.txt",
+        "sha256": "4c0e316c0ce16e9db51a24528930ec97c055a47f158a35f1939390287ec58160"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/571FC7F7-4B15-481B-993B-7ED844FAA2B5.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/30-57E2333B-D271-41CE-A8DF-0C17F970EA85.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/57E2333B-D271-41CE-A8DF-0C17F970EA85.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 331,
+        "gitBlobSHA": "3a032963c722cc5c18f24cce1b3364d36e2840ac",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/31-5B6DE9EF-7E75-45A4-A2E9-A144BD56D9CD.txt",
+        "sha256": "f6c0c386a78f91591928704e611d868f1471b68b41672c14c6d317ad7335d5ea"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/5B6DE9EF-7E75-45A4-A2E9-A144BD56D9CD.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/32-5DA0E9D5-0CA0-475F-8216-C8529E6E62ED.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/5DA0E9D5-0CA0-475F-8216-C8529E6E62ED.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/33-6B2799A2-24DF-4FAA-A50A-901398097AA6.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/6B2799A2-24DF-4FAA-A50A-901398097AA6.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/34-721FEAD4-2D09-4BEB-8152-C4A255EAE183.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/721FEAD4-2D09-4BEB-8152-C4A255EAE183.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 99,
+        "gitBlobSHA": "694c0dc65045cf44395899a5e53593a3f6552137",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/35-726C77DD-E634-4804-BC7A-377DCD5CD3D7.txt",
+        "sha256": "135ae1d867fa4063b3e7f6d3a2b5faff5306745979fbc25837c7da9e1a296111"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/726C77DD-E634-4804-BC7A-377DCD5CD3D7.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 290,
+        "gitBlobSHA": "e9c182034fb63e98f946bd1b572c50f27f813648",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/36-74C73EC8-8BD7-4620-B955-E5EAE22F32E8.txt",
+        "sha256": "1d84dfa225c8433e91dd47aaceda14cec3ec39167274c3ce00b99e81eaac6ae2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/74C73EC8-8BD7-4620-B955-E5EAE22F32E8.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/37-7507CF52-611D-4E82-B735-301774B3DB80.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/7507CF52-611D-4E82-B735-301774B3DB80.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/38-76641503-6599-458B-A298-74F08AD77D33.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/76641503-6599-458B-A298-74F08AD77D33.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 55,
+        "gitBlobSHA": "b5d61c2cbfe3387939fc99a4504383ada4a42cb5",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/39-775CE58A-2550-4E9F-A4F9-8486C661B338.txt",
+        "sha256": "3e2a9e77c993c4d0b531742189b6a3ea21086cc4ae14977c2d24bb9bf8e9beaf"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/775CE58A-2550-4E9F-A4F9-8486C661B338.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/40-8927CF2C-03C0-4E5C-BFC9-400DC7F6EE05.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/8927CF2C-03C0-4E5C-BFC9-400DC7F6EE05.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 673,
+        "gitBlobSHA": "4d6a389bee910a72705369b88bd87401745db2be",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/41-8DFB1D0C-A568-4B43-8652-881B58D8010D.txt",
+        "sha256": "c742d508df498d0e80ba8eb85ef2bd89bc7515768d17c6d6221083fe9ef1e72f"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/8DFB1D0C-A568-4B43-8652-881B58D8010D.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/42-948A7D01-2211-4470-B6D6-6925A5FCC247.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/948A7D01-2211-4470-B6D6-6925A5FCC247.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 99,
+        "gitBlobSHA": "eeed6524d453cd5bd23655e7492b9c36dad80b11",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/43-950878C2-5F9B-4A21-AD2F-88DDBFE516DB.txt",
+        "sha256": "a4f43a03a609b4e3a73083bf0eb6a25a2f5cabb8c54d4550aa4dc9fe2587d7d3"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/950878C2-5F9B-4A21-AD2F-88DDBFE516DB.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 38,
+        "gitBlobSHA": "6f1c48936fa6431f1e6e5ed6a85b715cdebee251",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/44-9EC4654E-5BFB-4D47-9B5F-7DEB72770BB3.txt",
+        "sha256": "ec36ec2c629434957b27afe947b34be510e1c679b36d7dee001ca984b5c173ad"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/9EC4654E-5BFB-4D47-9B5F-7DEB72770BB3.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/45-A58E7EAD-4B4C-4B45-8152-5E0CD6ABB741.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/A58E7EAD-4B4C-4B45-8152-5E0CD6ABB741.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 319,
+        "gitBlobSHA": "1ebc39051e4d5ee18009eb85357eafbad558d511",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/46-A849FFCB-4000-425D-BCC4-21FD4E937CC4.txt",
+        "sha256": "43f76fee65cd61c194017c7b8788e5d3eb7dbdb7fc4add895f8a501b996cda6d"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/A849FFCB-4000-425D-BCC4-21FD4E937CC4.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/47-A97B86FF-CBB6-4E96-AC77-FA8232FEE4F0.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/A97B86FF-CBB6-4E96-AC77-FA8232FEE4F0.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 556,
+        "gitBlobSHA": "3c647764b5fc99ab29cd182fbb79d511ad27bb28",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/48-AF3B7C71-1DC0-4076-84F8-289F0FEAE519.txt",
+        "sha256": "50a16abe9b2950a24deb5be418814c39ba8472173ccd46f4e20e83f374f1e2d4"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/AF3B7C71-1DC0-4076-84F8-289F0FEAE519.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/49-B76275C1-D879-4275-B004-66D56623201E.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/B76275C1-D879-4275-B004-66D56623201E.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/50-B9D0EEC1-0905-42F9-A25C-FCAE1742A2AF.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/B9D0EEC1-0905-42F9-A25C-FCAE1742A2AF.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 68,
+        "gitBlobSHA": "e9055b1b472719d119e7b55225003424a29db0df",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/51-BB000DE9-563B-4F78-992E-C80883AA70F2.txt",
+        "sha256": "d0db5a339a9fef42d606cffdcab0bfadd2c44f1ffcaba564374db108ae517d9e"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/BB000DE9-563B-4F78-992E-C80883AA70F2.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/52-C233CB50-0752-4D5B-9601-669B2F84B05E.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/C233CB50-0752-4D5B-9601-669B2F84B05E.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/53-C2A6ACE2-B1DA-4129-8CAA-A27C35DC9D83.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/C2A6ACE2-B1DA-4129-8CAA-A27C35DC9D83.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 273,
+        "gitBlobSHA": "042b8e0bdc285f69771ab04e55f448cad6749170",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/54-CD805C0D-D7FC-4844-B501-9BC06AAB11A3.txt",
+        "sha256": "2c1743c1a048ceb034debe03828eaa5b7eb1fe41e8ce6717b9f376026368f3d4"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/CD805C0D-D7FC-4844-B501-9BC06AAB11A3.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/55-D0EDD0E5-6D25-4053-B2F7-976FC4A05BEA.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/D0EDD0E5-6D25-4053-B2F7-976FC4A05BEA.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 68,
+        "gitBlobSHA": "e9055b1b472719d119e7b55225003424a29db0df",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/56-DBB95B6B-9903-4301-8DD3-8B95D82E3071.txt",
+        "sha256": "d0db5a339a9fef42d606cffdcab0bfadd2c44f1ffcaba564374db108ae517d9e"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/DBB95B6B-9903-4301-8DD3-8B95D82E3071.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/57-DD17BF9A-1EEC-4028-87C0-656336EB033C.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/DD17BF9A-1EEC-4028-87C0-656336EB033C.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/58-DF7240A4-403C-4C91-9E42-7A56EB1CCEBB.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/DF7240A4-403C-4C91-9E42-7A56EB1CCEBB.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 167,
+        "gitBlobSHA": "d81cec4e94bd5cfca58cd456a31384aab0e90608",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/59-EC744F85-9E2A-4A3D-8CA8-59C7D072F401.txt",
+        "sha256": "32c0365516f7a809e7bbfd4ce8c08057df17d2c4e1a503b88e2f1e3d0c3e081a"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/EC744F85-9E2A-4A3D-8CA8-59C7D072F401.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/60-EEC06E8E-49E7-44BA-8EDF-147370E8F820.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/EEC06E8E-49E7-44BA-8EDF-147370E8F820.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 99,
+        "gitBlobSHA": "ee516badc8ed309690c2acd69638c8719ec5685a",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/61-EF77842F-5706-4BC9-ABF9-992C3FE2A0CB.txt",
+        "sha256": "5fcbaee3b0f8e18c3367bac16fd3690810b8f64b0a112f0734a533ece3f2f1be"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/EF77842F-5706-4BC9-ABF9-992C3FE2A0CB.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 319,
+        "gitBlobSHA": "a0f1ec80b1d1ac3ad2affbdc3f3eaa3300e4b826",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/62-F177B9A4-71B5-4F1F-91C3-13B24A80FAAB.txt",
+        "sha256": "9b369c335a3c779322235f19402be6749ef80dc03ce8074e93c5758aa2c330a7"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/F177B9A4-71B5-4F1F-91C3-13B24A80FAAB.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 556,
+        "gitBlobSHA": "3c647764b5fc99ab29cd182fbb79d511ad27bb28",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/63-F266DDCA-6E1E-4E87-9F7D-197821C288D1.txt",
+        "sha256": "50a16abe9b2950a24deb5be418814c39ba8472173ccd46f4e20e83f374f1e2d4"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/F266DDCA-6E1E-4E87-9F7D-197821C288D1.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 59,
+        "gitBlobSHA": "5e0fd71f4ed1d4edeb92a60f7f7d3c311d4ca955",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/64-F4B0564F-97FE-4D15-BA67-A770B1402C8F.txt",
+        "sha256": "34c7e5f8a59c8b6156a9387ec094a685d1427cfa0656fdcfd09ee204d3a2837b"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/F4B0564F-97FE-4D15-BA67-A770B1402C8F.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 399,
+        "gitBlobSHA": "effe10a8938ce0d278c4b28cff6ec382a9205032",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/65-FC98CFC5-E01A-463D-8585-1ABE98F23AB2.txt",
+        "sha256": "cca40393102e803044009607f8007096705a651fb4d775bfd5bebabc6a7bb59e"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/FC98CFC5-E01A-463D-8585-1ABE98F23AB2.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 67,
+        "gitBlobSHA": "f010b4c552eef88ed0bead15586b0c9f18774816",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/66-FF4034EF-E657-455A-8D7B-9822142BC6A9.txt",
+        "sha256": "d54777ad84f0d22d3672edf41379e470cf15a81cff809e6fe631b379815042b2"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/FF4034EF-E657-455A-8D7B-9822142BC6A9.txt"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 37323,
+        "gitBlobSHA": "200cfc8219b02d79af00fbd611823973c6bebca9",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/67-manifest.json",
+        "sha256": "2222a0c328674e65609c47f1c1bc3d48b53b6703bdb1653186aa0a5b0d155754"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/evidence/core40-candidate-r5-20261208/native-attachments/manifest.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 6408,
+        "gitBlobSHA": "91245dc408fa2809a0bd2eeb6d32a2bf3cf3204c",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/68-canonical-phase-accounting-r2.py",
+        "sha256": "77ffe2813a58313da5620b0a7681f3547275751c8256cd0a97235bc240a3c5d6"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/canonical-phase-accounting-r2.py"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 7494,
+        "gitBlobSHA": "58515f18aef6857f6fde6e5a594910ee7b776e2b",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/69-legacy-native03-current-closure.json",
+        "sha256": "736b12c745016f95dfab3ec91c0d23b5861fd6a53a745a2a668fbf5db3e7ed02"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/canonical-phase-proof-inputs/legacy-native03-current-closure.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 29808,
+        "gitBlobSHA": "cc0565b499b42ab3d0d930fee896f043e31a74fa",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/70-legacy-primary.json",
+        "sha256": "e7bf5b30044e114eae4efb441f86daa0adecd12a3ee721030c661b9f405e4448"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/canonical-phase-proof-inputs/legacy-primary.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 11508,
+        "gitBlobSHA": "b4542286bc1c079bf9bfa5b3c9ba0f7ea598cf11",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/71-root-cold-r4-receipt.json",
+        "sha256": "5e74175d5a92828b1b988b3cc2b7d06807564d0d457ab43d10fc930c434a6415"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/canonical-phase-proof-inputs/root-cold-r4-receipt.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 25826,
+        "gitBlobSHA": "80a8c31c88dc13280c49b3117230936e58374010",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/72-cohort-compatibility-r1.json",
+        "sha256": "ebbf972b3a22a6bb0cd4592355dcf2fb48bf5ae5b732b9f1c7b74e3032ba2aee"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/cohort-compatibility-r1.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 25383,
+        "gitBlobSHA": "31f52f7aafde89d39c60200497978f0fd13be2f1",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/73-cohort-pdf-array-source-review-r1.json",
+        "sha256": "ab0f3b5fe5e0deee4befad3811a0de09e4974d0f704109ae826d9faa5971a1d5"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/cohort-pdf-array-source-review-r1.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 61078,
+        "gitBlobSHA": "378ed7a8e3ee59a4371f645c5cd80b79bac20a8d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/74-cohort-public-source-readback-r1.json",
+        "sha256": "fc6171a0071cecf51c8a5ebb213838bea4ba0de35b7c9b1663aae91e6b244893"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/cohort-public-source-readback-r1.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 19411,
+        "gitBlobSHA": "ec67f6ec4731df72982356738ba9f3457e5fd95c",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/75-cohort-source-materialization-r1.json",
+        "sha256": "407238ebd9372797cc0dcbfe42d13e6c1250204f49441db281c13f6830b13991"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/cohort-source-materialization-r1.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 6459,
+        "gitBlobSHA": "6956dea5e729e49ecada4feded8e45ff6998b902",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/76-historical-dictionary-target-membership.json",
+        "sha256": "3058d44604d146350c733377c8e4c1a4cfba70c1fc0a89e322c0494ce2538112"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/historical-dictionary-target-membership.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 21317,
+        "gitBlobSHA": "b81c82cbadcc07d2653a4a95bf3dfe151eabd600",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/77-original-App-Package.resolved",
+        "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/original-App-Package.resolved"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 216553,
+        "gitBlobSHA": "ed24383084d717a838fe30e039fece2ecf619040",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/78-original-dependency-git-map.json",
+        "sha256": "f63e585e4308c82276910f8a1a9ea6d1fca0e715e3a64a40341519d78b5bd82c"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/original-dependency-git-map.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 265863,
+        "gitBlobSHA": "0814d3aaaaa8913ac427944eed0e661400cc4c4f",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/79-original-package-inputs.json",
+        "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/original-package-inputs.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 14861,
+        "gitBlobSHA": "3cac89d38c633378044ef9699afb6362cbee8af6",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/80-original-target-membership.json",
+        "sha256": "7f5c2075fe565577c89631e482f7a1c50f1e1154267aa167c1c1dc8b623cbe23"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/original-target-membership.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 5100,
+        "gitBlobSHA": "1fca9ec3dee6d71b5449ff6c97617e8f1cd9e255",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/81-qualified-baseline-disposition.json",
+        "sha256": "ccc44b2a01ba4c4767e367b80946edbfd396b161ac623510a18be387c94c5448"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/qualified-baseline-disposition.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 6079,
+        "gitBlobSHA": "d9732e35403b7bd2e59ab24068c3593310a8166a",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/82-research-fixture-source-review.json",
+        "sha256": "b483ae36291b282650def540876b0a05bf2e5b22431e68c38dbf29834b7fe7f9"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/research-fixture-source-review.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 4718,
+        "gitBlobSHA": "6ab67a5902941c44b48fe1d3e4c592c74df73fff",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/83-root-product-fixture-source-review.json",
+        "sha256": "c1aebcd86e2597a89b96ed47b31cc57d8ee815960ebf5636766613002624c4ac"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/inputs/root-product-fixture-source-review.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 14167,
+        "gitBlobSHA": "418def3e96e3cee58b72dab16234e57eea7151e1",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/84-native-spec.json",
+        "sha256": "261fb15736593db29289111f759d1ec908fd508102f273cb248e8c8acc557763"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/native-spec.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 19782,
+        "gitBlobSHA": "9d25398300f18922f1462d82f013069e22c3634d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/85-remote_supervisor.py",
+        "sha256": "935c5898dd70b6e272e9dfb24c132c2b5996320ea4c20fbf5710721369275125"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/remote_supervisor.py"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 1231,
+        "gitBlobSHA": "ced1e98b5c0ba17967adbe572939b85cb9d3ecbd",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/86-root-allocation.json",
+        "sha256": "fb778455b30863c3cb066bfa6ce35aa39b3fabbf56cdfc6e3d80283e0690c681"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/root-allocation.json"
+    },
+    {
+      "fullBytesMatched": true,
+      "local": {
+        "bytes": 88334,
+        "gitBlobSHA": "7b59e90fb4def8d5403e43c20526ffca9a3eb7f4",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/actual-complete-readback-r1/decoded-original-bodies/87-run_original_anytypecore_cohort.py",
+        "sha256": "bf0eedac2c50d5d75503c46a0ad8836dd8d1df27fd1a1222f9d9d5166cd55db8"
+      },
+      "originalPath": "/Users/m1/builds/pinkha-next-anytypecore-cohort40-controls-255b921a/candidate-r5/run_original_anytypecore_cohort.py"
+    }
+  ],
+  "fullActualOutput": {
+    "bytes": 6774954,
+    "gitBlobSHA": "b70da6e68fd2e4a82fc019a1e3774595a238f49a",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/candidate-r5-independent-custody-r1/execution/stdout.txt",
+    "sha256": "a18603e7f8eacd8f0d5b662758e831445235d3b2022cf5308b7c7abb845bbebb"
+  },
+  "fullIndependentArchiveCustodyPass": true,
+  "identicalOriginalFourFixtures": [
+    {
+      "bytes": 13464,
+      "gitBlobSHA": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+      "identicalOriginalFixture": true,
+      "methods": [
+        "testEmptyIterationDoesNotCallThrowingBodyAndReleasesLock",
+        "testNonthrowingIterationPreservesOrderDuplicatesAndStorage",
+        "testThrowAtFirstElementPreservesExactErrorAndStopsVisiting",
+        "testThrowInMiddleStopsAtExactOccurrenceAmongDuplicates",
+        "testThrowAtLastElementStillReleasesLock",
+        "testRepeatedThrowsOnSameInstanceRetainIndependentErrorAndRelease",
+        "testErrorCaughtInsideCallbackDoesNotEscapeOrStopIteration",
+        "testCallbackStillRunsUnderOriginalNonrecursiveLock",
+        "testOriginalReadsAndMutationsWorkAfterThrowingIteration",
+        "testBoundedParallelAppendsDrainAfterThrowReleaseWitness"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+      "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+      "testClass": "SynchronizedArrayThrowingIterationTests"
+    },
+    {
+      "bytes": 16423,
+      "gitBlobSHA": "0988f64226e91944f688755b2c6763347616136d",
+      "identicalOriginalFixture": true,
+      "methods": [
+        "testUnknownKeysHaveNoHandlers",
+        "testRetainedNativeTokenMakesTheRegisteredHandlerRetrievable",
+        "testSequentialRegistrationsPreserveOrderAndDuplicateOccurrences",
+        "testInterleavedKeysKeepTheirOwnRegistrationOrder",
+        "testExplicitCancellationRemovesOnlyItsNativeRegistration",
+        "testTokenDeinitializationCancelsOnlyItsOwnKeyedRegistration",
+        "testNewRegistrationAfterCancellationUsesTheOriginalPerKeyStore",
+        "testEqualKeysShareRegistrationsWhileHashCollisionsStaySeparate",
+        "testReturnedKeyedSnapshotRetainsTheOriginalHandlerAfterCancellation",
+        "testConcurrentFirstRegistrationsRetainEverySharedAndDistinctKeyHandler"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "testClass": "HandlerKeyStorageRegistrationTests"
+    },
+    {
+      "bytes": 16619,
+      "gitBlobSHA": "97d725adb804174d400320e334188681a23e961e",
+      "identicalOriginalFixture": true,
+      "methods": [
+        "testReplacementValueCanReadTheReplacementDuringDeinit",
+        "testNilSetterValueCanReadTheMissingEntryDuringDeinit",
+        "testRemoveValueCanReadTheMissingEntryDuringDeinit",
+        "testRemoveAllValuesCanReadTheEmptyOriginalDictionaryDuringDeinit",
+        "testNilSetterRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+        "testRemoveValueRetainsTheStoredKeyRatherThanOnlyTheEqualLookupKey",
+        "testRemoveAllRetainsBothStoredKeysAndValuesThroughUnlock",
+        "testEqualKeyOverwritePreservesTheNativeStoredKeyIdentity",
+        "testReturnedOriginalSnapshotKeepsRemovedValueUntilExternalRelease",
+        "testConcurrentOriginalMutationsAndSnapshotsDrainEveryIntroducedOperation"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+      "testClass": "SynchronizedDictionaryReleaseTests"
+    },
+    {
+      "bytes": 18993,
+      "gitBlobSHA": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+      "identicalOriginalFixture": true,
+      "methods": [
+        "testReplacementValueCanReadTheReplacementDuringDeinit",
+        "testReplacementRetainsReferenceInsideOriginalValueType",
+        "testRemoveAllValuesCanReadTheEmptyOriginalArrayDuringDeinit",
+        "testPredicateRemovalReleasesOnlySelectedValuesAfterFinalOrderedState",
+        "testEmptyAndAllMatchingPredicateRemovalPreserveNativeVisits",
+        "testNoMatchingPredicateKeepsEveryValueUntilActualRemoval",
+        "testAssigningTheSameReferenceDoesNotReleaseItEarly",
+        "testReturnedOriginalSnapshotKeepsRemovedValuesUntilExternalRelease",
+        "testPredicateKeepsItsOriginalAtomicBoundaryAgainstARealReader",
+        "testConcurrentOriginalAppendsRemovalsAndSnapshotsDrainEveryOperation"
+      ],
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+      "testClass": "SynchronizedArrayReleaseTests"
+    }
+  ],
+  "independentExtendedAttributesClaimed": false,
+  "metadataRestorationQualified": false,
+  "methodsWithExportedAttachments": 32,
+  "nativeAcceptance": true,
+  "newCandidateExecutionAuthorized": false,
+  "newNativeInvocations": 0,
+  "originalPackageInput": {
+    "bytes": 265863,
+    "gitBlobSHA": "0814d3aaaaa8913ac427944eed0e661400cc4c4f",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/anytypecore-four-fixture-cohort-preclaim/native-controller-r6-protoc-extraction-candidate/inputs/original-package-inputs.json",
+    "sha256": "2e97c6a08e0972403c8235dddea36965a05573b8d55125c1f6ad09665917a397"
+  },
+  "originalRawProducerWitnessFlagRemainsFalse": true,
+  "originalReaderIndependentSelfAbsenceObserved": false,
+  "originalReaderPGID": 24140,
+  "originalReaderPID": 24140,
+  "originalReaderReturnedNormally": true,
+  "priorActualNativeFailuresPreserved": true,
+  "qualifiedNativeMethodCount": 40,
+  "resourceRelease": false,
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.core40-r5-original64-witness-semantic-qualification/1",
+  "sharedQualifiedSource": "83eac610282470663ef9ae493070ee4576f07d49",
+  "verdict": "QUALIFIED_ACTUAL_INDEPENDENT_CANDIDATE_40_PASS_WITH_RETAINED_OUTER_FAILURE",
+  "wholeAppAcceptance": false,
+  "witnessFormatCounts": {
+    "jsonAttachments": 20,
+    "jsonManifest": 1,
+    "plainUTF8Attachments": 43
+  },
+  "witnessKindCounts": {
+    "actual-deinit-reentrant-original-read": 17,
+    "held-original-predicate-and-reader": 1,
+    "original-handler-registration-utf8": 5,
+    "original-throwing-iteration-utf8": 38,
+    "parallel-original-array-operations": 1,
+    "parallel-original-operations": 1
+  },
+  "witnessTotalBytes": 47239,
+  "wrapperBudgetFailure": {
+    "erasedByCustody": false,
+    "wrapperAllowanceBytes": 25165824,
+    "wrapperKernelMaxRSSBytes": 34275328,
+    "wrapperMemoryBudgetExceeded": true
+  }
+}
