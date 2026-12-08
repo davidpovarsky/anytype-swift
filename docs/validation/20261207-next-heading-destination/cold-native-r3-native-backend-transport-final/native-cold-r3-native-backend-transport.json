@@ -1,0 +1,65 @@
+{
+  "command": [
+    "sudo",
+    "-n",
+    "-u",
+    "ubuntu",
+    "-H",
+    "ssh",
+    "-o",
+    "BatchMode=yes",
+    "-o",
+    "StrictHostKeyChecking=yes",
+    "-o",
+    "ConnectTimeout=5",
+    "scaleway-mac",
+    "python3 -"
+  ],
+  "ended": "2026-12-08T04:39:38.593198+00:00",
+  "exitCode": 1,
+  "fileBackedStdin": true,
+  "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+  "nativeDeadlineSeconds": 1200,
+  "outerWaitSeconds": 1500,
+  "pgid": 2558043,
+  "pid": 2558043,
+  "registeredBeforeUnmask": true,
+  "remoteJSONLines": [
+    {
+      "at": "2026-12-08T04:39:36.910777+00:00",
+      "nativeAdmission": "PENDING_RUNNER_FRESH_GUARDS",
+      "pgid": 6843,
+      "pid": 6843,
+      "rootReviewSHA256": "e7af6ef6d52a219e6655ca71fa02c5a4c00cf7cfe15c33fb9a0a8eccae7c1409",
+      "runner": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r3-native-backend.py",
+      "runnerSHA256": "2ddd3d11742ff65acfc7746e40bc898cea0d406fc01dc5426bef79925574ce0f",
+      "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+      "specSHA256": "f860620d0eefd99d30d4ac5a8dbc74d0f198ec3dd490e6293bdbacef701261f0"
+    }
+  ],
+  "remotePhaseClosure": "PENDING_INDEPENDENT_READBACK",
+  "remoteSourceSHA256": "44329bf4d7d2db50887b85fef1c08b440f679ca3048f179c755225756c5840aa",
+  "schema": "pinkha-heading-destination-cold-native-transport/1",
+  "source": "d4712b7042d0928f902e1b06a5cf114c685291bd",
+  "started": "2026-12-08T04:39:35.515210+00:00",
+  "state": "closed",
+  "stderr": {
+    "bytes": 245,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-transport-final/native-cold-r3-native-backend-stderr.bin",
+    "sha256": "67f8d4db4ee822cb9951dda176d396f794baeb191859cce639def83c1dc6ae26"
+  },
+  "stdout": {
+    "bytes": 563,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-transport-final/native-cold-r3-native-backend-stdout.bin",
+    "sha256": "66fb878969a205dfa6421873ccf07ae28d1c6bde5c219f74cc22a06d74007a79"
+  },
+  "transportClosure": {
+    "exitCode": 1,
+    "groupState": "ESRCH",
+    "pgid": 2558043,
+    "pid": 2558043,
+    "pidState": "ESRCH",
+    "reaped": true,
+    "verified": true
+  }
+}

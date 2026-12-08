@@ -1,0 +1,284 @@
+{
+  "schema": "pinkha-heading-original-r4-profile-whole-inverse/1",
+  "runnerParent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-bound-r1/run-heading-destination10-mac1-cold-r3-native-backend.py",
+    "bytes": 131017,
+    "sha256": "2ddd3d11742ff65acfc7746e40bc898cea0d406fc01dc5426bef79925574ce0f",
+    "gitBlob": "10d256128753d1090d728f5087168e170276a198"
+  },
+  "runnerChild": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-unique-profile-source-r1/run-heading-destination10-mac1-cold-r4-unique-profile.template.py",
+    "bytes": 131017,
+    "sha256": "ba53dbf160c106763d0804747be0c791abbe41ceae0aea29eb9cb0479c5c24b4",
+    "gitBlob": "be4246f523af9e7bbce0336e35156548b4f7efee"
+  },
+  "runnerOperations": [
+    {
+      "before": "COLD_GRANT_SHA256=\"e7af6ef6d52a219e6655ca71fa02c5a4c00cf7cfe15c33fb9a0a8eccae7c1409\"",
+      "after": "COLD_GRANT_SHA256=\"UNBOUND_ROOT_HEADING_COLD_R4_UNIQUE_PROFILE\"",
+      "count": 1,
+      "parentSHA256": "2ddd3d11742ff65acfc7746e40bc898cea0d406fc01dc5426bef79925574ce0f",
+      "childSHA256": "1038f97d37c8f6e83cfcf4c4d292362b584b856efd3e0b88d42e96377f42f545"
+    },
+    {
+      "before": "evidence=nativeRoot/\"mac1-heading-destination-cold-r3-native-backend\"",
+      "after": "evidence=nativeRoot/\"mac1-heading-destination-cold-r4-unique-profile\"",
+      "count": 1,
+      "parentSHA256": "1038f97d37c8f6e83cfcf4c4d292362b584b856efd3e0b88d42e96377f42f545",
+      "childSHA256": "9a85a7b54083ec8e3d7ccde7f8287d2002108a6a0324fa144f22efe000cac9d5"
+    },
+    {
+      "before": "coldControls=nativeRoot/\"cold-r3-native-backend-control-inputs\"",
+      "after": "coldControls=nativeRoot/\"cold-r4-unique-profile-control-inputs\"",
+      "count": 1,
+      "parentSHA256": "9a85a7b54083ec8e3d7ccde7f8287d2002108a6a0324fa144f22efe000cac9d5",
+      "childSHA256": "4eabe42a1e84699ea80e7367096090259ff9a7d48d704a924304cc8adeb1c94c"
+    },
+    {
+      "before": "grantPath=coldControls/\"root-one-cold-native-backend-allocation-r3.json\"",
+      "after": "grantPath=coldControls/\"root-one-cold-native-unique-profile-allocation-r4.json\"",
+      "count": 1,
+      "parentSHA256": "4eabe42a1e84699ea80e7367096090259ff9a7d48d704a924304cc8adeb1c94c",
+      "childSHA256": "e0843ef3a569ce64d947b4d7114eb21b2fc7a6423bc65fe88601fe4db2b2d442"
+    },
+    {
+      "before": "\"attempt\":\"mac1-heading-destination-cold-r3-native-backend\"",
+      "after": "\"attempt\":\"mac1-heading-destination-cold-r4-unique-profile\"",
+      "count": 1,
+      "parentSHA256": "e0843ef3a569ce64d947b4d7114eb21b2fc7a6423bc65fe88601fe4db2b2d442",
+      "childSHA256": "4e1621c7b45d700f22020cd90ed96426bf877db4590dfb3999f016013e452ac8"
+    },
+    {
+      "before": "\"--profile\",\"PinkhaKit-macOS27.0-heading-destination10-cold-Mac1-R1\"",
+      "after": "\"--profile\",\"PinkhaKit-macOS27.0-heading-destination10-cold-Mac1-R4-NativeBackend\"",
+      "count": 1,
+      "parentSHA256": "4e1621c7b45d700f22020cd90ed96426bf877db4590dfb3999f016013e452ac8",
+      "childSHA256": "ba53dbf160c106763d0804747be0c791abbe41ceae0aea29eb9cb0479c5c24b4"
+    }
+  ],
+  "runnerFunctionBodiesByteExact": 35,
+  "runnerNormalizedASTExact": true,
+  "specParent": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r3-native-backend-bound-r1/native-spec-cold-r3-native-backend.json",
+    "bytes": 87952,
+    "sha256": "f860620d0eefd99d30d4ac5a8dbc74d0f198ec3dd490e6293bdbacef701261f0",
+    "gitBlob": "a8da3a23564fc2a03c27705bc1cd166497ca4dca"
+  },
+  "specChild": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/heading-destination-preclaim/cold-native-r4-unique-profile-source-r1/native-spec-cold-r4-unique-profile.template.json",
+    "bytes": 87932,
+    "sha256": "16927cb624001b78749ef728ad3f0c6567176d1d6437a0958132fb96e0f14ff7",
+    "gitBlob": "288386a98a5b06342f295c056cee27178248d90c"
+  },
+  "specIndexedEdits": [
+    {
+      "path": [
+        "command",
+        6
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/original-package/PinkhaKit",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/original-package/PinkhaKit"
+    },
+    {
+      "path": [
+        "command",
+        8
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/scratch",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/scratch"
+    },
+    {
+      "path": [
+        "command",
+        10
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/downloads",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/downloads"
+    },
+    {
+      "path": [
+        "command",
+        12
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/configuration",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/configuration"
+    },
+    {
+      "path": [
+        "command",
+        14
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/security",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/security"
+    },
+    {
+      "path": [
+        "resolveCommand",
+        4
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/original-package/PinkhaKit",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/original-package/PinkhaKit"
+    },
+    {
+      "path": [
+        "resolveCommand",
+        6
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/scratch",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/scratch"
+    },
+    {
+      "path": [
+        "resolveCommand",
+        8
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/downloads",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/downloads"
+    },
+    {
+      "path": [
+        "resolveCommand",
+        10
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/configuration",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/configuration"
+    },
+    {
+      "path": [
+        "resolveCommand",
+        12
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/security",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/security"
+    },
+    {
+      "path": [
+        "phase"
+      ],
+      "before": "mac1-heading-destination-cold-r3-native-backend",
+      "after": "mac1-heading-destination-cold-r4-unique-profile"
+    },
+    {
+      "path": [
+        "runner",
+        "path"
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r3-native-backend.py",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/run-heading-destination10-mac1-cold-r4-unique-profile.py"
+    },
+    {
+      "path": [
+        "runner",
+        "sha256"
+      ],
+      "before": "2ddd3d11742ff65acfc7746e40bc898cea0d406fc01dc5426bef79925574ce0f",
+      "after": "ba53dbf160c106763d0804747be0c791abbe41ceae0aea29eb9cb0479c5c24b4"
+    },
+    {
+      "path": [
+        "runner",
+        "gitBlob"
+      ],
+      "before": "10d256128753d1090d728f5087168e170276a198",
+      "after": "be4246f523af9e7bbce0336e35156548b4f7efee"
+    },
+    {
+      "path": [
+        "coldGrant",
+        "state"
+      ],
+      "before": "BOUND_SOURCE_STAGE_AUTHORIZED_NATIVE_AWAITS_SEPARATE_ACTIVATION",
+      "after": "UNBOUND_SOURCE_ONLY_REQUIRES_EXACT_ROOT_GRANT"
+    },
+    {
+      "path": [
+        "coldGrant",
+        "literal"
+      ],
+      "before": "e7af6ef6d52a219e6655ca71fa02c5a4c00cf7cfe15c33fb9a0a8eccae7c1409",
+      "after": "UNBOUND_ROOT_HEADING_COLD_R4_UNIQUE_PROFILE"
+    },
+    {
+      "path": [
+        "coldGrant",
+        "expectedPath"
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r3-native-backend-control-inputs/root-one-cold-native-backend-allocation-r3.json",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r4-unique-profile-control-inputs/root-one-cold-native-unique-profile-allocation-r4.json"
+    },
+    {
+      "path": [
+        "newPrivatePaths",
+        "phase"
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile"
+    },
+    {
+      "path": [
+        "newPrivatePaths",
+        "originalPackageCopy"
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/original-package/PinkhaKit",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/original-package/PinkhaKit"
+    },
+    {
+      "path": [
+        "newPrivatePaths",
+        "scratch"
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/scratch",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/scratch"
+    },
+    {
+      "path": [
+        "newPrivatePaths",
+        "downloads"
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r3-native-backend/private-cache/downloads",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/mac1-heading-destination-cold-r4-unique-profile/private-cache/downloads"
+    },
+    {
+      "path": [
+        "newPrivatePaths",
+        "controls"
+      ],
+      "before": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r3-native-backend-control-inputs",
+      "after": "/Users/m1/builds/pinkha-next-255b921a/heading-destination-native/cold-r4-unique-profile-control-inputs"
+    },
+    {
+      "path": [
+        "reviewStateAtFreeze"
+      ],
+      "before": "Root complete original native-backend/current-peer/stage source accepted16ebda88. Exact e7af6ef6 binds source and authorizes one original control stage only. Native remains NOT_RUN and executionAllowed=false until complete actual stage/independent closure plus separate current Root activation. The original --build-system native command, all35 helpers, inputs, budgets and conservative peer floors remain unchanged.",
+      "after": "SOURCE_ONLY_UNBOUND. Original R3 job3077 refused the retained R1 storage profile lease at line734. This separate original R4 profile/attempt derivative preserves all35 helpers, source/contract/pin inputs, backend native, resource ceilings and existence guards. Source-only preparation is authorized; stage/Native execution are NOT authorized by this proposal. Original failed R3 and all earlier leases/evidence remain unchanged."
+    },
+    {
+      "path": [
+        "controlRevision"
+      ],
+      "before": 6,
+      "after": 7
+    },
+    {
+      "path": [
+        "admissionAttemptNumber"
+      ],
+      "before": 3,
+      "after": 4
+    },
+    {
+      "path": [
+        "nativeAttemptNumber"
+      ],
+      "before": 4,
+      "after": 5
+    }
+  ],
+  "specRawSerializer": {
+    "sort_keys": false,
+    "ensure_ascii": false
+  },
+  "bothWholeInverseExact": true,
+  "runtimeInvoked": false
+}
