@@ -663,7 +663,7 @@
       "original_source": "9e26543d5fc567e84508e2897d367bffc1e4ff05"
     },
     "Tools/OriginalEditor/ApplicationRelease/run_application_debug_requalification.py": {
-      "current_sha256": "d3f4e07e8dcbc3a85b3808046d17744d16b6c3918873364a7cf926f0d66417c1",
+      "current_sha256": "6e1119dac579cdb96c60892c8087d538691f7e369fc3ece7024fdf4b98fbf1b0",
       "edits": [
         {
           "after": "from application_framework_products import consumer_project, export_products, inventory, original_oracles, verify_observation, verify_public_surface",
@@ -688,6 +688,61 @@
         {
           "after": "    parser.add_argument('--source-only', action='store_true')\n    parser.add_argument('--compiler-input', choices=['fresh', 'retained-same-source'], required=True)\n    parser.add_argument('--retained-build-evidence', type=Path)\n    parser.add_argument('--retained-derived-data', type=Path)\n    parser.add_argument('--control-root', type=Path, default=Path(__file__).resolve().parents[3])",
           "before": "    parser.add_argument('--source-only', action='store_true')",
+          "count": 1
+        },
+        {
+          "after": "from application_clang_product_closure import export_clang_declarations",
+          "before": "from hosted_clang_product_closure import export_clang_declarations",
+          "count": 1
+        },
+        {
+          "after": "from application_hanlin_clang import retain_actual_clang_inputs",
+          "before": "from hosted_hanlin_clang import retain_actual_clang_inputs",
+          "count": 1
+        },
+        {
+          "after": "from application_consumer_failure_capture import prepare_launch_capture, combine_launch_help, read_regular",
+          "before": "from consumer_failure_capture import prepare_launch_capture, combine_launch_help, read_regular",
+          "count": 1
+        },
+        {
+          "after": "from application_framework_consumer_retention import retain_built_consumer",
+          "before": "from hosted_framework_consumer_retention import retain_built_consumer",
+          "count": 1
+        },
+        {
+          "after": "str(args.control_root / 'Tools/OriginalEditor/ApplicationRelease/collect_application_compiler_symbolgraphs.py')",
+          "before": "str(root / 'Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py')",
+          "count": 1
+        },
+        {
+          "after": "str(args.control_root / 'Tools/OriginalEditor/ApplicationRelease/application_consumer_failure_capture.py')",
+          "before": "str(root / 'Tools/OriginalEditor/consumer_failure_capture.py')",
+          "count": 1
+        },
+        {
+          "after": "from application_native_simulator_signing import (",
+          "before": "from hosted_native_simulator_signing import (",
+          "count": 1
+        },
+        {
+          "after": "from application_additional_native_seals import (NAMES as ADDITIONAL_NATIVE_NAMES,\n    prepare_native_simulator_export as prepare_additional_native_export)\nfrom pbx_source import require\n",
+          "before": "from pbx_source import require\n",
+          "count": 1
+        },
+        {
+          "after": "elif name in NATIVE_SIMULATOR_NAMES | ADDITIONAL_NATIVE_NAMES:",
+          "before": "elif name in NATIVE_SIMULATOR_NAMES:",
+          "count": 1
+        },
+        {
+          "after": "                    native_signer = prepare_additional_native_export if name in ADDITIONAL_NATIVE_NAMES else prepare_native_simulator_export\n                    transformation = native_signer(root, products, exported, evidence, name, command)",
+          "before": "                    transformation = prepare_native_simulator_export(root, products, exported, evidence, name, command)",
+          "count": 1
+        },
+        {
+          "after": "                allowed_changed = {prefix + executable}\n                if name in ADDITIONAL_NATIVE_NAMES and prefix + '_CodeSignature/CodeResources' in exported_proof['files']:\n                    allowed_changed.add(prefix + '_CodeSignature/CodeResources')\n                require(set(after_signing) == set(exported_proof['files']) | {prefix + '_CodeSignature/CodeResources'}\n                        and {path for path in exported_proof['files']\n                             if after_signing[path] != exported_proof['files'][path]} == allowed_changed,\n                        'Pinned native sealing changed unrelated distribution bytes')",
+          "before": "                require(set(after_signing) == set(exported_proof['files']) | {prefix + '_CodeSignature/CodeResources'}\n                        and {path for path in exported_proof['files']\n                             if after_signing[path] != exported_proof['files'][path]} == {prefix + executable},\n                        'Pinned native sealing changed unrelated distribution bytes')",
           "count": 1
         }
       ],

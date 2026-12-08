@@ -22,21 +22,23 @@ import sys
 import time
 import uuid
 
-from hosted_clang_product_closure import export_clang_declarations
-from hosted_hanlin_clang import retain_actual_clang_inputs
+from application_clang_product_closure import export_clang_declarations
+from application_hanlin_clang import retain_actual_clang_inputs
 from application_framework_profile import BRANCH, TARGET, blob, git, read_manifest, sha256, source_observation
 from application_framework_products import consumer_project, export_products, inventory, original_oracles, verify_observation, verify_public_surface
 from amplitude_simulator_signing import prepare_amplitude_simulator_export
-from hosted_native_simulator_signing import (NAMES as NATIVE_SIMULATOR_NAMES,
+from application_native_simulator_signing import (NAMES as NATIVE_SIMULATOR_NAMES,
                                               prepare_native_simulator_export)
 from anycrypto_simulator_signing import (NAME as ANYCRYPTO_NAME, EXECUTABLE as ANYCRYPTO_EXECUTABLE,
                                         diagnose_generated_package_exports, prepare_anycrypto_simulator_export)
 from hosted_package_simulator_signing import (PROFILES as OBSERVED_PACKAGE_PROFILES,
                                                prepare_observed_package_simulator_export)
+from application_additional_native_seals import (NAMES as ADDITIONAL_NATIVE_NAMES,
+    prepare_native_simulator_export as prepare_additional_native_export)
 from pbx_source import require
 from framework_install_names import verify_framework_install_name, verify_consumer_install_name
-from consumer_failure_capture import prepare_launch_capture, combine_launch_help, read_regular
-from hosted_framework_consumer_retention import retain_built_consumer
+from application_consumer_failure_capture import prepare_launch_capture, combine_launch_help, read_regular
+from application_framework_consumer_retention import retain_built_consumer
 from application_local_execution import current_identity
 
 
@@ -413,7 +415,7 @@ def execute(args, receipt):
     sdk_path = command(['xcrun', '--sdk', 'iphonesimulator', '--show-sdk-path'], root, evidence,
                        'actual-simulator-sdk-path', 30).strip()
     graph_directory = evidence / 'actual-public-symbol-graphs'
-    command([sys.executable, str(root / 'Tools/OriginalEditor/collect_hosted_compiler_symbolgraphs.py'),
+    command([sys.executable, str(args.control_root / 'Tools/OriginalEditor/ApplicationRelease/collect_application_compiler_symbolgraphs.py'),
              '--root', str(root), '--derived', str(derived), '--evidence', str(evidence),
              '--sdk', sdk_path, '--output-dir', str(graph_directory)],
             root, evidence, 'actual-target-public-symbol-graph', 120)
@@ -535,11 +537,12 @@ def execute(args, receipt):
                 exported_proof['bytes'] = sum(item['bytes'] for item in after_signing.values())
                 exported_proof.setdefault('simulator_signing_transformations', []).append(transformation)
                 write(evidence / 'framework-distribution.json', exported_proof)
-            elif name in NATIVE_SIMULATOR_NAMES:
+            elif name in NATIVE_SIMULATOR_NAMES | ADDITIONAL_NATIVE_NAMES:
                 label = 'native-' + executable
                 write(evidence / ('framework-distribution-before-' + label + '-signing.json'), exported_proof)
                 try:
-                    transformation = prepare_native_simulator_export(root, products, exported, evidence, name, command)
+                    native_signer = prepare_additional_native_export if name in ADDITIONAL_NATIVE_NAMES else prepare_native_simulator_export
+                    transformation = native_signer(root, products, exported, evidence, name, command)
                 except BaseException:
                     try:
                         write(evidence / ('framework-distribution-after-failed-' + label + '-signing.json'),
@@ -552,9 +555,12 @@ def execute(args, receipt):
                 write(evidence / ('framework-distribution-after-' + label + '-signing.json'),
                       {'status': 'OBSERVED_ONLY_NOT_QUALIFIED', 'files': after_signing})
                 prefix = 'Frameworks/' + name + '/'
+                allowed_changed = {prefix + executable}
+                if name in ADDITIONAL_NATIVE_NAMES and prefix + '_CodeSignature/CodeResources' in exported_proof['files']:
+                    allowed_changed.add(prefix + '_CodeSignature/CodeResources')
                 require(set(after_signing) == set(exported_proof['files']) | {prefix + '_CodeSignature/CodeResources'}
                         and {path for path in exported_proof['files']
-                             if after_signing[path] != exported_proof['files'][path]} == {prefix + executable},
+                             if after_signing[path] != exported_proof['files'][path]} == allowed_changed,
                         'Pinned native sealing changed unrelated distribution bytes')
                 exported_proof['files'] = after_signing
                 exported_proof['bytes'] = sum(item['bytes'] for item in after_signing.values())
@@ -668,7 +674,7 @@ def execute(args, receipt):
             write(evidence / 'execution.json', receipt)
         except BaseException:
             try:
-                command([sys.executable, str(root / 'Tools/OriginalEditor/consumer_failure_capture.py'),
+                command([sys.executable, str(args.control_root / 'Tools/OriginalEditor/ApplicationRelease/application_consumer_failure_capture.py'),
                          '--capture-failure', str(capture_request)], root, evidence, name + '-failure-capture', 15)
             except BaseException as diagnostic_error:
                 try:
