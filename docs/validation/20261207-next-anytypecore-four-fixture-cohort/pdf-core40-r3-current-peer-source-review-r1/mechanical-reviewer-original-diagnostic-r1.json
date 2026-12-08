@@ -1,0 +1,11 @@
+{
+  "schema": "pinkha.independent-reviewer-diagnostic/1",
+  "priorChecker": "independent-source-checker-r1.py",
+  "priorCheckerBytes": 16321,
+  "priorCheckerSHA256": "f6a9007700cd2167f6a7a9674ceb788305dad282bb08306a41176934cd3cab8a",
+  "returncode": 1,
+  "completeOutput": "{\"checkerPath\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-core40-r3-current-peer-source-review-r1/independent-source-checker-r1.py\", \"bytes\": 16321, \"sha256\": \"f6a9007700cd2167f6a7a9674ceb788305dad282bb08306a41176934cd3cab8a\"}\nTraceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_fb52086011c04fd682005f97a0776895/script.py\", line 3, in <module>\n    exec(compile(sys.argv[1],str(p),'exec'))\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-core40-r3-current-peer-source-review-r1/independent-source-checker-r1.py\", line 131, in <module>\n    assert literals['CONTROL_ROOT']==spec['control'] and literals['WORK']==spec['work'] and literals['SOURCE']==spec['source']\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "reason": "Reviewer assumed CONTROL_ROOT equaled native profile control directory. Actual unchanged launcher retains shared parent CONTROL_ROOT and derives control as CONTROL_ROOT + /baseline-r3 or /candidate-r3, with an original exact spec control assertion. Corrected checker verifies full profile-derived path, launch workspace/source, and exact original derivation text. No producer source changed, imported, or executed.",
+  "producerSourceMutated": false,
+  "NativeRuns": 0
+}
