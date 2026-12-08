@@ -1,0 +1,146 @@
+{
+  "NativeAuthorized": false,
+  "acceptedSource": true,
+  "atUTC": "2026-12-08T07:59:30.506571+00:00",
+  "completePublicBodiesVerified": 50,
+  "controllerReview": {
+    "bytes": 30041,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r9-current-engine-work5/root-controller-source-review-r9.json",
+    "sha256": "d870b78bbef91b505b0da1aedc6afccb2b92ac66f5f2635ae54d1febec87087f"
+  },
+  "currentRoleAuthority": {
+    "bytes": 2010,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-floor-after-heading-and-atomic-r5-r1.json",
+    "sha256": "a0ed502d753ea37f3de187699375c9ae027e36b339ea9aad9dc0c6dfa40a5502"
+  },
+  "next": "Bind exact controller/outer review digests and current a0ed or then-current role authority into original source; preserve original assertions, methods and fresh scope. Separate actual Native grant required.",
+  "publicCommit": "8231afc3a5351fe62b0c457585fbb6617afa9318",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha.root-taskstream-original-outer-r8-source-review/1",
+  "wholeSourceReview": {
+    "diffs": [
+      {
+        "diff": "--- \n+++ \n@@ -67,5 +67,5 @@\n     assert hashlib.sha256(owner_raw).hexdigest()==\"11417a18a9c1686b71cc09ff10491040a1107ae1b1aafa9a7fc2c916afd1feaf\"\n     owner=json.loads(owner_raw)\n-    assert owner[\"agent_id\"]==AGENT and owner[\"conversation_id\"]==CONVERSATION\n+    assert owner[\"agent_id\"]==\"agent-3f0aa566e5f5467cb3a39b8f30884658\" and owner[\"conversation_id\"]==CONVERSATION\n     assert owner[\"attempt\"]==disposition[\"attempt\"] and owner[\"source\"]==disposition[\"source\"]\n     assert owner[\"phaseFinished\"] is True and owner[\"cacheReuseSafe\"] is False\n",
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r9-current-engine-work5/run_original_task_stream_baseline.py",
+        "function": "protected_resolve_failure_snapshot"
+      },
+      {
+        "diff": "--- \n+++ \n@@ -3,5 +3,5 @@\n     assert socket.gethostname()==EXPECTED_HOST and os.getuid()==501 and os.uname().machine==\"arm64\"\n     assert P(__file__).absolute()==P(__file__).resolve() and not P(__file__).is_symlink()\n-    assert control==P(\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r4\")\n+    assert control==P(\"/Users/m1/builds/pinkha-next-task-stream-controls-255b921a/native-r5\")\n     for p in [P(\"/Users/m1\"),P(\"/Users/m1/builds\"),control.parent,control,control/\"inputs\",LEDGER,LEDGER/\"leases\",LEDGER/\"locks\"]:\n         st=p.lstat()\n@@ -23,5 +23,5 @@\n     assert (spec[\"nativeDiskBytes\"],spec[\"nativeMemoryBytes\"])==(OWN_DISK,OWN_MEMORY)\n     assert (spec[\"sourceDiskBytes\"],spec[\"sourceMemoryBytes\"])==(SOURCE_DISK,SOURCE_MEMORY)\n-    assert re.fullmatch(\"baseline-r4-20261207-1100\",spec[\"attempt\"])\n+    assert re.fullmatch(\"baseline-r5-20261208-0700\",spec[\"attempt\"])\n     assert allocation[\"schema\"]==\"pinkha.task-stream-root-native-allocation/1\"\n     assert allocation[\"authorized\"] is True and allocation[\"attempts\"]==1\n@@ -33,5 +33,5 @@\n     assert allocation[\"candidateAuthorized\"] is False\n     assert set(x[\"agent_id\"] for x in spec[\"peers\"])=={\n-        ROOT_AGENT,\"agent-30674a23edc04dc3b3771c6d255c64dd\",\"agent-ebb7b5e133444fe2b05edab1e3730b6d\"}\n+        ROOT_AGENT,\"agent-30674a23edc04dc3b3771c6d255c64dd\",\"agent-8af61d3d52e94198b2d2a0e250635bbb\"}\n     for peer in spec[\"peers\"]:\n         assert peer[\"conversation_id\"]==CONVERSATION\n",
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r9-current-engine-work5/run_original_task_stream_baseline.py",
+        "function": "validate_controls"
+      }
+    ],
+    "groups": [
+      {
+        "changed": [
+          "protected_resolve_failure_snapshot",
+          "validate_controls"
+        ],
+        "equal": 38,
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r9-current-engine-work5/run_original_task_stream_baseline.py"
+      },
+      {
+        "changed": [],
+        "equal": 12,
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/remote_supervisor.py"
+      },
+      {
+        "changed": [],
+        "equal": 5,
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/control_bootstrap.py"
+      },
+      {
+        "changed": [],
+        "equal": 5,
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/read_native_closure.py"
+      },
+      {
+        "changed": [],
+        "equal": 0,
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/cancel_native.py"
+      },
+      {
+        "changed": [],
+        "equal": 18,
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/gcp_launcher.template.py"
+      }
+    ],
+    "identityConstants": [
+      {
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/remote_supervisor.py",
+        "name": "CONTROLLER_SHA",
+        "value": "1b2688080219285e079aabfaa656fe4378cedec7a19e885e1b1d22923bbc5bba"
+      },
+      {
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/control_bootstrap.py",
+        "name": "CONTROL_SHA",
+        "value": "1b2688080219285e079aabfaa656fe4378cedec7a19e885e1b1d22923bbc5bba"
+      },
+      {
+        "file": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/gcp_launcher.template.py",
+        "name": "CONTROLLER_SHA",
+        "value": "1b2688080219285e079aabfaa656fe4378cedec7a19e885e1b1d22923bbc5bba"
+      }
+    ],
+    "inputs": 32,
+    "outputs": 43,
+    "protected": 80,
+    "sourceDirectoryNames": [
+      "SOURCE_DELIVERY.json",
+      "inputs",
+      "run_original_task_stream_baseline.py",
+      "create-original-taskstream-current-engine-source-r1.py",
+      "full-public-source-readback-r1.json",
+      "SOURCE_PROPOSAL.json",
+      "native-spec.json",
+      "complete-original-source-freeze-r1.json"
+    ],
+    "wholeInverses": [
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/run_original_task_stream_baseline.py",
+        "operations": 7,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r9-current-engine-work5/run_original_task_stream_baseline.py"
+      },
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/remote_supervisor.py",
+        "operations": 6,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/remote_supervisor.py"
+      },
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/control_bootstrap.py",
+        "operations": 6,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/control_bootstrap.py"
+      },
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/read_native_closure.py",
+        "operations": 3,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/read_native_closure.py"
+      },
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/cancel_native.py",
+        "operations": 2,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/cancel_native.py"
+      },
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r8-private-work4/native-spec.json",
+        "operations": 1,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-controller-r9-current-engine-work5/native-spec.json"
+      },
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/gcp_launcher.template.py",
+        "operations": 14,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/gcp_launcher.template.py"
+      },
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/root-allocation.template.json",
+        "operations": 1,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/root-allocation.template.json"
+      },
+      {
+        "from": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r7-private-work4/launch-spec.template.json",
+        "operations": 1,
+        "to": "/mnt/development/projects/evidence/pinkha-next-255b921a/task-stream-completion-preclaim/native-outer-r8-current-engine-work5/launch-spec.template.json"
+      }
+    ]
+  }
+}
