@@ -1,0 +1,54 @@
+Building for debugging...
+[Pre-planning 1 / 66]
+[Planning deferred tasks]
+[27 / 50]
+[28 / 51] PinkhaKit
+[35 / 88]
+[38 / 88]
+[43 / 88]
+[45 / 88]
+[47 / 88]
+[51 / 88]
+[53 / 88]
+[56 / 88]
+[59 / 88]
+[60 / 88]
+[61 / 88]
+[62 / 88]
+[65 / 88] PinkhaKit
+[76 / 88] PinkhaKitTests-product
+[78 / 89] PinkhaKitTests-product
+[83 / 125]
+[85 / 125]
+[89 / 125]
+[93 / 125]
+[96 / 125]
+[98 / 125]
+[101 / 125]
+[104 / 125]
+[106 / 125]
+[107 / 125]
+[110 / 125]
+[111 / 125]
+[114 / 125] PinkhaKitTests-product
+[119 / 125] PinkhaKitTests-product
+[121 / 125] PinkhaKitTests-product
+Build complete! (10,32 secs)
+Test Suite 'Selected tests' started at 2026-12-04 07:24:53.844.
+Test Suite 'PinkhaKitTests.xctest' started at 2026-12-04 07:24:53.845.
+Test Suite 'PinkhaRevisionBookmarksTests' started at 2026-12-04 07:24:53.845.
+Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText]' started.
+/Users/m1/builds/pinkha-completion-revision-bytes-f3d749a0/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift:141: error: -[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText] : XCTAssertEqual failed: ("0") is not equal to ("1") - Hebrew presentation form: byte-distinct native revision text must be visible
+/Users/m1/builds/pinkha-completion-revision-bytes-f3d749a0/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift:141: error: -[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText] : XCTAssertEqual failed: ("0") is not equal to ("1") - Hebrew niqqud order: byte-distinct native revision text must be visible
+/Users/m1/builds/pinkha-completion-revision-bytes-f3d749a0/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift:141: error: -[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText] : XCTAssertEqual failed: ("0") is not equal to ("1") - Latin composed accent: byte-distinct native revision text must be visible
+Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonDetectsByteDistinctCanonicalText]' failed (0.031 seconds).
+Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonPreservesEmptyAndMovedNativeChanges]' started.
+Test Case '-[PinkhaKitTests.PinkhaRevisionBookmarksTests testRevisionComparisonPreservesEmptyAndMovedNativeChanges]' passed (0.000 seconds).
+Test Suite 'PinkhaRevisionBookmarksTests' failed at 2026-12-04 07:24:53.876.
+	 Executed 2 tests, with 3 failures (0 unexpected) in 0.031 (0.032) seconds
+Test Suite 'PinkhaKitTests.xctest' failed at 2026-12-04 07:24:53.876.
+	 Executed 2 tests, with 3 failures (0 unexpected) in 0.031 (0.032) seconds
+Test Suite 'Selected tests' failed at 2026-12-04 07:24:53.876.
+	 Executed 2 tests, with 3 failures (0 unexpected) in 0.031 (0.032) seconds
+Note: Some test targets reported failures:
+  - PinkhaKitTests (XCTest)

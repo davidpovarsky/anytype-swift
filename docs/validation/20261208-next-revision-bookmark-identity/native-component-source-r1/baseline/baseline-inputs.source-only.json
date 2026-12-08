@@ -1,0 +1,87 @@
+{
+  "AppUIOrNativeProviderAcceptance": false,
+  "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+  "actualGrant": null,
+  "all15ExpectedMethods": [
+    "testNativeRevisionNamesSurviveStoreRecreation",
+    "testUnknownMetadataRemainsUntouched",
+    "testConcurrentMetadataMutationIsNotOverwritten",
+    "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames",
+    "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites",
+    "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval",
+    "testDuplicateNativeBlockIDsAreRejected",
+    "testSaveRejectsUnreadableMetadataBudgetWithoutMutation",
+    "testMergeRejectsUnreadableMetadataBudgetWithoutMutation",
+    "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove",
+    "testRevisionComparisonDetectsByteDistinctCanonicalText",
+    "testRevisionComparisonPreservesEmptyAndMovedNativeChanges",
+    "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite",
+    "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes",
+    "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove"
+  ],
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baselineFailureCountsAssumed": false,
+  "branch": "codex/chatgpt-wave15-next-revision-bookmark-identity-20261208",
+  "existingOriginalRetainedLifecycleBindingPending": true,
+  "files": [
+    {
+      "bytes": 7761,
+      "gitBlobSHA": "d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/baseline/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift",
+      "sha256": "ca5f074520f81f34451961732262b353cc34244378c547fb86e2f356a11f5471",
+      "target": "Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift"
+    },
+    {
+      "bytes": 1163,
+      "gitBlobSHA": "a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/baseline/Sources/PinkhaKit/Authoring/Research/PinkhaResearchMetadataStore.swift",
+      "sha256": "24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b",
+      "target": "Sources/PinkhaKit/Authoring/Research/PinkhaResearchMetadataStore.swift"
+    },
+    {
+      "bytes": 17667,
+      "gitBlobSHA": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/baseline/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f",
+      "target": "Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift"
+    },
+    {
+      "bytes": 398,
+      "gitBlobSHA": "b71bf9fa331dd67b37b63ec66f97bf6673cff5d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/baseline/Package.swift",
+      "sha256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5",
+      "target": "Package.swift"
+    },
+    {
+      "bytes": 1786,
+      "gitBlobSHA": "3e42c8a2ab4a94b15e5f31a85c57a327406268f4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/native-component-source-r1/baseline/run-baseline.py",
+      "sha256": "96d3edcf204b3f6132f9d3eba5d5dbb817431814409b8345685044f06b1b6591",
+      "target": "run-baseline.py"
+    }
+  ],
+  "historicalRunnerDerivativeIsCommandInputOnlyUntilRetainedDirectChildLifecycleIsBound": true,
+  "nativeAuthorized": false,
+  "nativeSelectedFilter": "PinkhaRevisionBookmarksTests",
+  "originalCommand": [
+    "/usr/bin/xcrun",
+    "swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a/.build",
+    "--jobs",
+    "2",
+    "--filter",
+    "PinkhaRevisionBookmarksTests"
+  ],
+  "originalComponentPackageSHA256": "43cef5937fdefb4cc69799ec908e31d256a1eee13ba3e9babed4f622c937dab5",
+  "originalNativeCommandDeadlineSeconds": 180,
+  "profile": "baseline",
+  "prospectiveMacRoot": "/Users/m1/builds/pinkha-next-revision-bookmark-identity-baseline-r1-255b921a",
+  "schema": "pinkha.original-bookmark15-five-input-source/1",
+  "sourceOnly": true,
+  "task": "1221275045435624",
+  "unsafeHistoricalDetachedStageIsNotExecutableAuthority": true
+}
