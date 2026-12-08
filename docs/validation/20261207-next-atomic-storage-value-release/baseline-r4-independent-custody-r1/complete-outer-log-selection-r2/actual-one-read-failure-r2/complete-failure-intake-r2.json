@@ -1,0 +1,80 @@
+{
+  "NativeInvocations": 0,
+  "actualCustodyPass": false,
+  "actualDurationSeconds": 8,
+  "actualError": "Traceback (most recent call last):\n  File \"<string>\", line 4, in <module>\n  File \"<exact-atomic-ended-r4-native-custody-read>\", line 321, in <module>\nAssertionError: Complete original control node membership mismatch\n",
+  "actualExit": 1,
+  "actualLocalClosure": [
+    {
+      "groupAbsent": true,
+      "label": "original-one-use-launcher",
+      "pgid": 2618385,
+      "pid": 2618386,
+      "pidAbsent": true,
+      "signalsSent": false
+    },
+    {
+      "groupAbsent": true,
+      "label": "actual-ssh",
+      "pgid": 2618387,
+      "pid": 2618387,
+      "pidAbsent": true,
+      "signalsSent": false
+    }
+  ],
+  "actualWitnessQualification": false,
+  "assertionBeforeSummaryDoesNotConferCustodyPass": true,
+  "atUTC": "2026-12-08T06:06:22.407720+00:00",
+  "automaticRetry": false,
+  "completeRawFiles": [
+    {
+      "bytes": 91226,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/actual-one-read-failure-r2/receipt.json",
+      "sha256": "4c2a96f6e46f6626417fa83189b77eeea297998de6aa420bbf7d288e8026ec85"
+    },
+    {
+      "bytes": 0,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/actual-one-read-failure-r2/stdout.txt",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "bytes": 217,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/actual-one-read-failure-r2/stderr.txt",
+      "sha256": "3727426dd593ca9a0de1275e7e42fd601df82a20b6c781c8ab9cede207f4fab9"
+    },
+    {
+      "bytes": 959,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/actual-one-read-failure-r2/sentinel-terminal-notification.json",
+      "sha256": "a206c698460ebde8f77d6c2d0983f68da88a8c2e319e36c2ea1882c9fdd3fa34"
+    }
+  ],
+  "currentOwnEnvelopeMiB": {
+    "disk": 160,
+    "memory": 256
+  },
+  "job": "job_fa408ed16e5f",
+  "nativeBaseline": {
+    "exit": 65,
+    "failed": 7,
+    "passed": 3,
+    "tests": 10,
+    "wrapperBudgetFailurePreserved": true
+  },
+  "noNewMacAction": true,
+  "originalParentReaped": true,
+  "originalSignalAuthorityRetired": true,
+  "prior8c22FailurePreserved": true,
+  "remoteReaderIndependentAbsence": false,
+  "remoteReaderPID": "UNKNOWN_NOT_EMITTED",
+  "resourceRelease": false,
+  "rootGrantConsumed": "f365bf97a61e19bbfa515f16cac218d6b9a0056827139aec17a9a3fcc1af8da4",
+  "schema": "pinkha.atomic-original-custody-r2-actual-failure-intake/1",
+  "sourceDiagnosis": {
+    "actualSetDifferenceNotEmitted": true,
+    "omittedFromR2ExpectedMembership": true,
+    "originalBootstrapCreates": "bootstrap-receipt.json",
+    "soleCauseNotYetPhysicallyAttributed": true,
+    "sourcePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/native-outer-r4-pcm-tmp-baseline/baseline/control_bootstrap.py",
+    "sourceSHA256": "2af89afe4452788bdb3f3434c3dc05f156d7eb91fa7e454488d1a532cbae3417"
+  }
+}

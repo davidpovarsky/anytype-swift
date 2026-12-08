@@ -1,0 +1,59 @@
+{
+  "NativeInvocations": 0,
+  "RootForecastDisposition": "14998aa0df389de682e91344205c9fe385ba04ced08059973e973a72fa9be673",
+  "acknowledgement": {
+    "host": "host_d9371d7904a92eba",
+    "job_id": "job_fa408ed16e5f",
+    "message": "Task started in background as job_fa408ed16e5f. It will not block. When you next need its result \u2014 or when the user asks if it finished \u2014 call notifications_check to see completed jobs, then notifications_get(job_id=\"job_fa408ed16e5f\") for the full output. IMPORTANT: this is event-driven, NOT a polling loop \u2014 check when the user asks or when you actually need the result, never repeatedly in a loop (each check is a full turn and there is no sleep between checks, so looping just burns turns for nothing). If you want to be pinged the moment it finishes, relaunch with notify_telegram.",
+    "ok": true,
+    "poll_hint": "notifications_check",
+    "status": "running",
+    "tool": "script_run"
+  },
+  "actualIntentBody": {
+    "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "at": "2026-12-08T06:03:47.426771+00:00",
+    "authorization": "Root f365bf97a61e19bbfa515f16cac218d6b9a0056827139aec17a9a3fcc1af8da4 one original full archive and witness read; no native replay",
+    "automaticRetry": false,
+    "grantSHA256": "f365bf97a61e19bbfa515f16cac218d6b9a0056827139aec17a9a3fcc1af8da4",
+    "kind": "AUTHORIZED_ORIGINAL_ATOMIC_FULL_CUSTODY_READ_ONLY",
+    "nativeInvocationCount": 0,
+    "originalNativeJob": "job_ca713065e43d",
+    "pgid": 2618385,
+    "pid": 2618386,
+    "ppid": 2618385,
+    "resourceRelease": false,
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "sourceSHA256": "151a8781fdbc4faa8c01d56933323c4b4056fa7ade9e4cd796eeaf24650eadc3"
+  },
+  "actualInvoker": {
+    "bytes": 1958,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/authorized-one-custody-read-invocation-r2.py",
+    "sha256": "151a8781fdbc4faa8c01d56933323c4b4056fa7ade9e4cd796eeaf24650eadc3"
+  },
+  "atUTC": "2026-12-08T06:04:20.750083+00:00",
+  "automaticRetry": false,
+  "currentOwnSourceEnvelopeMiB": {
+    "disk": 160,
+    "memory": 256
+  },
+  "grant": {
+    "bytes": 6640,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/root-one-original-atomic-r4-custody-read-r2.json",
+    "sha256": "f365bf97a61e19bbfa515f16cac218d6b9a0056827139aec17a9a3fcc1af8da4"
+  },
+  "intent": {
+    "bytes": 694,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/baseline-r4-independent-custody-r1/complete-outer-log-selection-r2/root-one-read-invocation-intent-r2.json",
+    "sha256": "6c54fb9f0242f6f567ab00c5b76a3423a012b0dc0d5d7e1e5bda471cb96a1347"
+  },
+  "originalBounds": {
+    "Sentinel": 570,
+    "outerAlarm": 540,
+    "outerWait": 510,
+    "readerAlarm": 480,
+    "readerWork": 450
+  },
+  "resourceReleaseByThisRead": false,
+  "schema": "pinkha.atomic-r4-one-custody-r2-actual-submission/1"
+}
