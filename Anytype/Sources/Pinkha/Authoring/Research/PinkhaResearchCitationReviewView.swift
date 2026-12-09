@@ -13,6 +13,8 @@ struct PinkhaResearchCitationReviewView: View {
     @State private var state = PinkhaResearchCitationReview.Presentation()
     @State private var task: Task<Void, Never>?
     @State private var generation = UUID()
+    @State private var selectionReviewID: UUID?
+    @State private var selectedRowIDs: Set<Int> = []
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
@@ -80,6 +82,27 @@ struct PinkhaResearchCitationReviewView: View {
                             }
                             .disabled(isBusy)
                             .accessibilityIdentifier("pinkha-citation-copy-all")
+                            AnytypeText(tr("נבחרו להעתקה: ", "Selected for copying: ")
+                                + "\(selectedIDs(in: review).count)", style: .caption1Regular)
+                                .accessibilityIdentifier("pinkha-citation-selected-count")
+                            HStack {
+                                Button(tr("בחירת הכול", "Select all")) { selectAll(in: review) }
+                                    .disabled(isBusy || selectedIDs(in: review).count == review.rows.count)
+                                    .accessibilityIdentifier("pinkha-citation-select-all")
+                                Spacer()
+                                Button(tr("ניקוי הבחירה", "Clear selection")) {
+                                    clearSelection(reviewID: review.id)
+                                }
+                                .disabled(isBusy || selectedIDs(in: review).isEmpty)
+                                .accessibilityIdentifier("pinkha-citation-clear-selection")
+                            }
+                            .buttonStyle(.borderless)
+                            Button(tr("העתקת מראי המקום שנבחרו", "Copy selected references"),
+                                   systemImage: "doc.on.doc") {
+                                copy(.rows(selectedIDs(in: review).sorted()), reviewID: review.id)
+                            }
+                            .disabled(isBusy || selectedIDs(in: review).isEmpty)
+                            .accessibilityIdentifier("pinkha-citation-copy-selected")
                         }
                         if let count = state.copiedCount {
                             AnytypeText(tr("נשלחו ללוח ההעתקה: ", "Sent to clipboard: ") + "\(count)",
@@ -89,6 +112,15 @@ struct PinkhaResearchCitationReviewView: View {
                     }
                     ForEach(review.rows) { row in
                         Section {
+                            Toggle(isOn: Binding(
+                                get: { selectedIDs(in: review).contains(row.id) },
+                                set: { setSelected($0, rowID: row.id, reviewID: review.id) }
+                            )) {
+                                Text(tr("בחירה להעתקה", "Select for copying"))
+                            }
+                            .disabled(isBusy)
+                            .accessibilityLabel(tr("בחירת מראה מקום: ", "Select reference: ") + row.label)
+                            .accessibilityIdentifier("pinkha-citation-select-\(row.id)")
                             AnytypeText(row.label, style: .bodyRegular)
                             AnytypeText(row.record.item.providerID + " · " + row.record.item.canonicalKey,
                                         style: .caption1Regular)
@@ -128,6 +160,10 @@ struct PinkhaResearchCitationReviewView: View {
                     Button(tr("סיום", "Done")) { retire(); dismiss() }
                 }
             }
+            .onChange(of: state.review?.id) { _, _ in
+                selectionReviewID = nil
+                selectedRowIDs = []
+            }
             .onChange(of: style) { _, _ in reformat() }
             .onChange(of: Data(locale.identifier.utf8)) { _, _ in reformat() }
             .onChange(of: model.sourceSnapshotID) { _, _ in retire() }
@@ -141,6 +177,34 @@ struct PinkhaResearchCitationReviewView: View {
             .onDisappear { retire() }
             .accessibilityIdentifier("pinkha-citation-review")
         }
+    }
+
+    private func selectedIDs(in review: PinkhaResearchCitationReview.Review) -> Set<Int> {
+        guard state.review?.id == review.id, selectionReviewID == review.id else { return [] }
+        return selectedRowIDs
+    }
+
+    private func setSelected(_ selected: Bool, rowID: Int, reviewID: UUID) {
+        guard !isBusy, let review = state.review, review.id == reviewID,
+              review.rows.contains(where: { $0.id == rowID }) else { return }
+        if selectionReviewID != reviewID {
+            selectionReviewID = reviewID
+            selectedRowIDs = []
+        }
+        if selected { selectedRowIDs.insert(rowID) }
+        else { selectedRowIDs.remove(rowID) }
+    }
+
+    private func selectAll(in review: PinkhaResearchCitationReview.Review) {
+        guard !isBusy, state.review?.id == review.id else { return }
+        selectionReviewID = review.id
+        selectedRowIDs = Set(review.rows.map(\.id))
+    }
+
+    private func clearSelection(reviewID: UUID) {
+        guard !isBusy, state.review?.id == reviewID else { return }
+        selectionReviewID = nil
+        selectedRowIDs = []
     }
 
     private func read() {
