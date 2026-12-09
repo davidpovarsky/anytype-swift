@@ -1,0 +1,221 @@
+{
+  "atUTC": "2026-12-09T10:08:29.398862+00:00",
+  "chains": [
+    {
+      "after": {
+        "bytes": 159504,
+        "sha256": "1ab2f2437358d3c381a239248c2f8c37721e8170f07d6823baa6f204c51767cb"
+      },
+      "before": {
+        "bytes": 159116,
+        "sha256": "8f44a59abc4350f0fa6ac309005968fd267e8b2552b5c370582715c0c2220c2b"
+      },
+      "completeForwardInverseAndFunctionsExact": true,
+      "functionCount": 35,
+      "name": "native/run-current-core400-r13-mac1-cold-r1.py",
+      "operations": 2
+    },
+    {
+      "after": {
+        "bytes": 1578600,
+        "sha256": "fab48ad38d05a27a9503528092078d158f47312d834ed9571a2f50b6301ffe3e"
+      },
+      "before": {
+        "bytes": 1424828,
+        "sha256": "920cd453e2ef7d36ab69391f340dc3ae9823dfe1375b256bbf51202bd6de819b"
+      },
+      "completeForwardInverseAndFunctionsExact": true,
+      "functionCount": 8,
+      "name": "materializer/materialize-current-core400-r13-native-controls-r1.py",
+      "operations": 52
+    },
+    {
+      "after": {
+        "bytes": 5666,
+        "sha256": "589c65f88c5dbf7c1e79be0579c6bc8236d5c8d44b6915674a5da0638be6e3d1"
+      },
+      "before": {
+        "bytes": 5635,
+        "sha256": "d50c82b86cd7f841e9facb8beb77acfdcb9ffe29accc97679e17bef9f2eb7eb2"
+      },
+      "completeForwardInverseAndFunctionsExact": true,
+      "functionCount": 4,
+      "name": "materializer/launch-materialize-current-core400-r13-controls-r1.py",
+      "operations": 7
+    },
+    {
+      "after": {
+        "bytes": 1356,
+        "sha256": "2a5dd14e567253395c96da13db3d7e71a636df704a89bcd9bf8acbf090f896e7"
+      },
+      "before": {
+        "bytes": 1356,
+        "sha256": "241f04ebd04bb4ae5155494e49995c5d62720ccf86122ff4a5bb095cdec1c5e4"
+      },
+      "completeForwardInverseAndFunctionsExact": true,
+      "functionCount": 0,
+      "name": "native-transport/current-core400-r13-native-remote-dispatch-r1.py",
+      "operations": 4
+    },
+    {
+      "after": {
+        "bytes": 5093,
+        "sha256": "1875359a6bc6e201453e60daceb2aa090a3c880ae10a8a4124ba03ac636d19eb"
+      },
+      "before": {
+        "bytes": 5070,
+        "sha256": "a8fd9781af923367ee4906c560754bfa9846b8ff8170c4aa56d7e0489da1edd2"
+      },
+      "completeForwardInverseAndFunctionsExact": true,
+      "functionCount": 4,
+      "name": "native-transport/launch-current-core400-r13-native-r1.py",
+      "operations": 2
+    },
+    {
+      "after": {
+        "bytes": 2189,
+        "sha256": "ccd4d68eeb88a6bfb16525c6ba3f57ab24a6b97969df88564b9c62e1f6b3a6b1"
+      },
+      "before": {
+        "bytes": 2202,
+        "sha256": "f5e2255508fa015fbc30899a2a1b9c0409d651f9079b724ba7d64b9088a01244"
+      },
+      "completeForwardInverseAndFunctionsExact": true,
+      "functionCount": 0,
+      "name": "materializer/invoke-one-original-current-core400-r13-control-materialization-r1.py",
+      "operations": 8
+    }
+  ],
+  "expectedMethodCount": 400,
+  "originalInverseSHA256": "1f88c45d0f94919973dba4a067a754fb92d06376f12bd897c09674dab4ba3415",
+  "ownR1Diagnostic": "R1 complete six inverse checks passed, then own summary counter compared lists to numeric counts. R2 explicitly verifies unique original list counts400/37; original controls and expectations unchanged. No Mac/Native dispatch by this review.",
+  "protectedOriginals": [
+    {
+      "bytes": 1424828,
+      "gitBlob": "080e356e573c8a42884b54b721c91b07beee8257",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/control-materialization-bound-r1/materialize-shared-documents-core18-native-controls-r1.py",
+      "sha256": "920cd453e2ef7d36ab69391f340dc3ae9823dfe1375b256bbf51202bd6de819b"
+    },
+    {
+      "bytes": 5635,
+      "gitBlob": "ba9bd474b44a3b093596b5947d99394c39d9f345",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/control-materialization-bound-r1/launch-materialize-shared-documents-core18-controls-r1.py",
+      "sha256": "d50c82b86cd7f841e9facb8beb77acfdcb9ffe29accc97679e17bef9f2eb7eb2"
+    },
+    {
+      "bytes": 2202,
+      "gitBlob": "16dfbc044a040970a4e8f89009960d94ce8dae87",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/control-materialization-bound-r1/invoke-one-original-shared-documents-core18-control-materialization-r1.py",
+      "sha256": "f5e2255508fa015fbc30899a2a1b9c0409d651f9079b724ba7d64b9088a01244"
+    },
+    {
+      "bytes": 2037,
+      "gitBlob": "551d4e36d1d78f3c5485cd36a841e002010d7b4b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/control-materialization-bound-r1/original-control-materialization-plan-r1.json",
+      "sha256": "33fcaad51aee200b74ef202e021e2786f67b96ef3ccc5aa16696293c4071c00c"
+    },
+    {
+      "bytes": 159116,
+      "gitBlob": "9d95d509f00c4f9651f5f4029577cf86682ce0d1",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/current-forecast-r1/native/run-current-core400-r13-mac1-cold-r1.py",
+      "sha256": "8f44a59abc4350f0fa6ac309005968fd267e8b2552b5c370582715c0c2220c2b"
+    },
+    {
+      "bytes": 228819,
+      "gitBlob": "0d4f0cb90a4d94c3ec0a2c3f7692d41bfd08d07b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/current-forecast-r1/native/native-spec-current-core400-r13-cold-r1.json",
+      "sha256": "2f986818ef9fb658b516163604a44e1e3167a27eafc6cd3b52a515091371be77"
+    },
+    {
+      "bytes": 1356,
+      "gitBlob": "a68a877037f423b58e525600b09d6928fa73d9b4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/current-forecast-r1/native-transport/current-core400-r13-native-remote-dispatch-r1.py",
+      "sha256": "241f04ebd04bb4ae5155494e49995c5d62720ccf86122ff4a5bb095cdec1c5e4"
+    },
+    {
+      "bytes": 5070,
+      "gitBlob": "74197b399a2f6009259db90681b6ea1511d5dc3b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/current-forecast-r1/native-transport/launch-current-core400-r13-native-r1.py",
+      "sha256": "a8fd9781af923367ee4906c560754bfa9846b8ff8170c4aa56d7e0489da1edd2"
+    },
+    {
+      "bytes": 115561,
+      "gitBlob": "49d80c7c11d5b3bd6c7f4b5fddaddae90a29c7f4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-core400-source-bound-r1/source-full-package-freeze-core400-r13-r1.py",
+      "sha256": "35082b37fd5880db0c42bc7ccb04d14740a161af37578853cdbeb31c912aa1ec"
+    },
+    {
+      "bytes": 5766,
+      "gitBlob": "618cea9a852a002fbebfb4e4388fd2ac08366299",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-core400-source-bound-r1/launch-source-full-package-freeze-core400-r13-r1.py",
+      "sha256": "00667b9e4a68f65789c5086d26480c3003cee70cbe565e274c246057a6f90778"
+    },
+    {
+      "bytes": 12168,
+      "gitBlob": "0be0519a3dbc6c8d746dab9832c0e5c1442625a7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-core400-source-bound-r1/ROOT_ONE_USE_SOURCE_GRANT_R1.json",
+      "sha256": "7e1d885ba4fb4092f4de82483fa80cdc277a75a1e187034a6fbe7b0f3bc1bb61"
+    },
+    {
+      "bytes": 272169,
+      "gitBlob": "3a4f61e627c5efed81739938fda5cd29e97a897b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-core400-source-bound-r1/native-source-freeze-r1.json",
+      "sha256": "61e1d1e14f3f59eb121c78f7e5942f93b1f4d225c36543ce176483dd6bd0cd1c"
+    },
+    {
+      "bytes": 3016963,
+      "gitBlob": "146eebc481d772aaf36b7ee83786ddd85a17a4ac",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/source-terminal-bound-r1/source-full-package-freeze-core400-r13-r1.json",
+      "sha256": "cc2582314985927040050393a48397712a12dea8ab239eb2aefa7b46c9861274"
+    },
+    {
+      "bytes": 23120,
+      "gitBlob": "0f9bcaa0e06797fb0da0df01501da7dba1190680",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/source-terminal-bound-r1/source-independent-closure-core400-r13-r1.json",
+      "sha256": "6673418bd78510c59925f156d361877e1d28787fa364d219a84b37f8377b94c1"
+    },
+    {
+      "bytes": 2880,
+      "gitBlob": "b701112111dfd0d4d68279cfe5cf769e16573828",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/source-terminal-bound-r1/source-independent-read-core400-r13-r1-transport.json",
+      "sha256": "7db7426572ecc2a38d61bdf5dd4dc4cc2710617aa7629de4e03b4bf162cd60fe"
+    },
+    {
+      "bytes": 7540,
+      "gitBlob": "2c19328342942385668ae04485d2d82a5a395732",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/source-terminal-bound-r1/source-independent-read-core400-r13-r1.py",
+      "sha256": "8019580391b8b4d6a408f99e653b8bd70293b9af3e12a70ce29b33da3a693e29"
+    },
+    {
+      "bytes": 8560,
+      "gitBlob": "e7613c9b4543ad4a5b19110e759d11b073b9515c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/source-terminal-bound-r1/launch-source-independent-read-core400-r13-r1.py",
+      "sha256": "7945edc94cffb327482000d76fb19af43fd0c913c800f4480fa9aef62917b932"
+    },
+    {
+      "bytes": 41112,
+      "gitBlob": "a6c7474667c56cfa6995a80cc9dd6fd827634a11",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-space-current-source-review-r1/LATEST_CURRENT_NATIVE_AUTHORITY_INBOX_R1.private.json",
+      "sha256": "41a64cccff662039f8927de80a7b2beb32857c195d2ad918ba4dcceef3b0f7f7"
+    },
+    {
+      "bytes": 14059,
+      "gitBlob": "8c667aa872331df3ff9d1a26f92a59ea05c5dc9e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-gsd-package3-ended-phase-resource-review-r1/ROOT_EXACT_GSD_PACKAGE3_PHASE_DISPOSITION_R1.json",
+      "sha256": "ade9275ad3a251ae3729deddd6d2bd9dbb642527c1f6273b3fdf23a4b2f6cb90"
+    }
+  ],
+  "sourceClassCount": 37,
+  "specChangedKeys": [
+    "actualSourceStage",
+    "atUTC",
+    "currentForecast",
+    "freshMacOwnershipAndCapacity",
+    "orderedNext",
+    "runner",
+    "sourceStage",
+    "sourceStageGrant",
+    "stageLauncher"
+  ],
+  "status": "ROOT_INDEPENDENT_WHOLE_ORIGINAL_INVERSES_AND_FUNCTIONS_VERIFIED"
+}
