@@ -1,0 +1,214 @@
+{
+  "schema": "original-topic-question-overlap-whole-inverse-v1",
+  "base": "3c4e290d60d0805402ce32e484008fdadff0453e",
+  "baseTree": "e64ab2e544c31f3859b9bb0c5e8e2c294196d693",
+  "chains": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+      "original": {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "bytes": 18450,
+        "sha256": "62d8eba4c89dc3ba7e04115a01bd00d3456127c0d578d1b62723537f8aef0ba7",
+        "gitBlob": "ee7b1160eb892318da93a90cb014f82c4eea1d7f"
+      },
+      "current": {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "bytes": 24452,
+        "sha256": "e336a2be6b5323d66335975f0aa6c7fa0768398f8e10ba1f9c8315c0d76e5e0e",
+        "gitBlob": "2d02be19228856e108fddc01f408e3b97fe23fbe"
+      },
+      "operationCount": 1,
+      "forwardAndInverseFullBytesExact": true,
+      "operations": [
+        {
+          "operation": "insert",
+          "oldStartLine": 369,
+          "oldEndLine": 369,
+          "newStartLine": 369,
+          "newEndLine": 495,
+          "before": "",
+          "after": "\n\n/// A local shared-question view over an already accepted, complete group read.\n/// It never reads the provider or narrows the original authority. Canonical\n/// sources count once; each captured edition and match remains a full witness.\npublic struct PinkhaResearchTopicQuestionOverlap: Sendable {\n    public struct SourceID: Hashable, Sendable {\n        public let providerBytes: Data\n        public let referenceBytes: Data\n\n        public init(providerID: String, canonicalRef: String) {\n            providerBytes = Data(providerID.utf8)\n            referenceBytes = Data(canonicalRef.utf8)\n        }\n\n        public var stableID: String {\n            providerBytes.base64EncodedString() + \":\" + referenceBytes.base64EncodedString()\n        }\n    }\n\n    public struct Capture: Identifiable, Sendable {\n        public var id: UUID { source.id }\n        public let source: PinkhaCollectedSource\n        /// The zero-based ordinal in the complete original group.\n        public let ordinal: Int\n        public let coverage: PinkhaResearchTopicQuestions.Coverage?\n    }\n\n    public struct Source: Identifiable, Sendable {\n        public let id: SourceID\n        public let captures: [Capture]\n    }\n\n    public struct Evidence: Identifiable, Sendable {\n        public var id: SourceID { source.id }\n        public let source: Source\n        /// Original matches, including every repeated capture's exact scopes.\n        public let matches: [PinkhaResearchTopicQuestions.Match]\n        public var isObserved: Bool { !matches.isEmpty }\n        public var hasUnavailableCoverage: Bool {\n            source.captures.contains { $0.coverage == nil || ($0.coverage?.unavailableRecordCount ?? 0) > 0 }\n        }\n    }\n\n    public struct Question: Identifiable, Sendable {\n        public var id: UUID { original.id }\n        public let original: PinkhaResearchTopicQuestions.Row\n        public let evidence: [Evidence]\n        public var observedSourceCount: Int { evidence.filter(\\.isObserved).count }\n        public var isObservedForEverySelectedSource: Bool { evidence.allSatisfy(\\.isObserved) }\n    }\n\n    public let original: PinkhaResearchTopicQuestions\n    public let selectedSources: [Source]\n    /// Questions observed for at least one selected source, in original order.\n    /// A missing observation is not proof that a relationship does not exist.\n    public let questions: [Question]\n\n    public static func sources(in original: PinkhaResearchTopicQuestions) -> [Source] {\n        var order: [SourceID] = []\n        var captures: [SourceID: [Capture]] = [:]\n        for (ordinal, source) in original.input.sources.enumerated() {\n            let key = SourceID(providerID: source.association.providerID,\n                               canonicalRef: source.association.canonicalKey)\n            if captures[key] == nil { order.append(key) }\n            captures[key, default: []].append(Capture(source: source, ordinal: ordinal,\n                coverage: original.coverage.first { $0.sourceID == source.id && $0.sourceOrdinal == ordinal }))\n        }\n        return order.map { Source(id: $0, captures: captures[$0] ?? []) }\n    }\n\n    public init(original: PinkhaResearchTopicQuestions, selectedSourceIDs: Set<SourceID>) throws {\n        try Task.checkCancellation()\n        let choices = Self.sources(in: original)\n        guard selectedSourceIDs.count >= 2,\n              selectedSourceIDs.isSubset(of: Set(choices.map(\\.id))) else {\n            throw PinkhaResearchError.invalidSource\n        }\n        let selected = choices.filter { selectedSourceIDs.contains($0.id) }\n        self.original = original\n        selectedSources = selected\n        var questions: [Question] = []\n        for row in original.rows {\n            try Task.checkCancellation()\n            let evidence = selected.map { source in\n                let captureIDs = Set(source.captures.map(\\.id))\n                return Evidence(source: source, matches: row.matches.filter { captureIDs.contains($0.sourceID) })\n            }\n            if evidence.contains(where: \\.isObserved) {\n                questions.append(Question(original: row, evidence: evidence))\n            }\n        }\n        self.questions = questions\n    }\n\n    public var sharedQuestions: [Question] {\n        questions.filter(\\.isObservedForEverySelectedSource)\n    }\n\n    /// All normal query/kind/open semantics come from the original projection.\n    /// Returned rows retain unselected matches and the entire hidden witness.\n    public func filteredRows(query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                             includesResolved: Bool = true) -> [PinkhaResearchTopicQuestions.Row] {\n        let sharedIDs = Set(sharedQuestions.map(\\.id))\n        return original.filteredRows(query: query, questionKind: questionKind,\n            includesResolved: includesResolved).filter { sharedIDs.contains($0.id) }\n    }\n\n    public func evidence(for questionID: UUID) -> [Evidence] {\n        questions.first { $0.id == questionID }?.evidence ?? []\n    }\n\n    /// The original fresh authorized read, complete record comparison and\n    /// once-only action still admit the existing QuestionStudy session.\n    public func prepareStudy(query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                             includesResolved: Bool = true,\n                             startingAt questionID: UUID? = nil) throws -> PinkhaResearchTopicQuestions.StudyRequest {\n        try Task.checkCancellation()\n        let rows = filteredRows(query: query, questionKind: questionKind, includesResolved: includesResolved)\n        guard let first = rows.first else { throw PinkhaResearchError.missingItem }\n        let start = questionID ?? first.id\n        guard rows.contains(where: { $0.id == start }) else { throw PinkhaResearchError.missingItem }\n        return .init(input: original.input, questionIDs: rows.map(\\.id), startingQuestionID: start,\n                     allRows: original.rows, coverage: original.coverage)\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+      "original": {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+        "bytes": 24493,
+        "sha256": "21c676037597c18287ee2b7bff72fca5994819c7e28150b31a5cd1061e8e83ee",
+        "gitBlob": "e43fa0cc8afe2323b1c627f4313d2eb8b667d9c6"
+      },
+      "current": {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+        "bytes": 36773,
+        "sha256": "221eb74989b81e9986bbda10a9e34b414b9fa0af7d4fba6b237571ab2867f030",
+        "gitBlob": "852675d39544aefee14b0b7dce5c95acef9fabdb"
+      },
+      "operationCount": 16,
+      "forwardAndInverseFullBytesExact": true,
+      "operations": [
+        {
+          "operation": "insert",
+          "oldStartLine": 18,
+          "oldEndLine": 18,
+          "newStartLine": 18,
+          "newEndLine": 19,
+          "before": "",
+          "after": "    @State private var overlap = PinkhaResearchTopicQuestionOverlapPresentation()\n"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 67,
+          "oldEndLine": 67,
+          "newStartLine": 68,
+          "newEndLine": 69,
+          "before": "",
+          "after": "                    sharedQuestionControls(projection)\n"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 115,
+          "oldEndLine": 116,
+          "newStartLine": 117,
+          "newEndLine": 122,
+          "before": "        .onChange(of: state.projection?.id) { _, _ in resetFilters() }\n",
+          "after": "        .onChange(of: state.projection?.id) { _, _ in\n            resetFilters()\n            if let projection = activeQuestions { overlap.accept(projection) }\n            else { overlap.retire() }\n        }\n"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 147,
+          "oldEndLine": 151,
+          "newStartLine": 153,
+          "newEndLine": 159,
+          "before": "            Picker(tr(\"לכידת מקור\", \"Source capture\"), selection: $sourceID) {\n                Text(tr(\"כל המקורות בקבוצה\", \"All captures in group\")).tag(Optional<UUID>.none)\n                ForEach(Array(projection.input.sources.enumerated()), id: \\.element.id) { ordinal, source in\n                    Text(sourceLabel(source, ordinal: ordinal)).tag(Optional(source.id))\n",
+          "after": "            if overlap.mode == .allQuestions {\n                Picker(tr(\"לכידת מקור\", \"Source capture\"), selection: $sourceID) {\n                    Text(tr(\"כל המקורות בקבוצה\", \"All captures in group\")).tag(Optional<UUID>.none)\n                    ForEach(Array(projection.input.sources.enumerated()), id: \\.element.id) { ordinal, source in\n                        Text(sourceLabel(source, ordinal: ordinal)).tag(Optional(source.id))\n                    }\n"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 152,
+          "oldEndLine": 152,
+          "newStartLine": 160,
+          "newEndLine": 161,
+          "before": "",
+          "after": "                .accessibilityIdentifier(\"pinkha-topic-questions-source\")\n"
+        },
+        {
+          "operation": "delete",
+          "oldStartLine": 153,
+          "oldEndLine": 154,
+          "newStartLine": 162,
+          "newEndLine": 162,
+          "before": "            .accessibilityIdentifier(\"pinkha-topic-questions-source\")\n",
+          "after": ""
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 155,
+          "oldEndLine": 156,
+          "newStartLine": 163,
+          "newEndLine": 165,
+          "before": "                .disabled(query.isEmpty && questionKind == nil && includesResolved && sourceID == nil)\n",
+          "after": "                .disabled(query.isEmpty && questionKind == nil && includesResolved && sourceID == nil\n                          && overlap.mode == .allQuestions && overlap.selectedSourceIDs.isEmpty)\n"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 160,
+          "oldEndLine": 162,
+          "newStartLine": 169,
+          "newEndLine": 174,
+          "before": "            Text(tr(\"החיפוש בודק את טקסט הקושיה והתירוץ. בחירת מקור מסננת לפי הלכידה שנבחרה, ושומרת גם את שאר המקורות התואמים בכל קושיה. נתוני הכיסוי וכל הקישורים נשארים מלאים; פתיחת קושיה בודקת אותם מחדש.\",\n                    \"Search matches question and resolution text. Selecting a capture filters by that saved capture and keeps the other matching sources on each question. Coverage and link data remain complete; opening a question checks them again.\"))\n",
+          "after": "            Text(overlap.mode == .sharedQuestions\n                ? tr(\"החיפוש, הסוג והמצב מסננים את הקושיות המשותפות למקורות שנבחרו. מסנן לכידה יחידה אינו חל במצב הזה. כל המקורות, הכיסוי והקישורים נשמרים לבדיקה החוזרת לפני פתיחה.\",\n                     \"Search, kind and resolution state filter the questions shared by the selected sources. The single-capture filter does not apply in this mode. All captures, coverage and links remain available for the fresh check before opening.\")\n                : tr(\"החיפוש בודק את טקסט הקושיה והתירוץ. בחירת מקור מסננת לפי הלכידה שנבחרה, ושומרת גם את שאר המקורות התואמים בכל קושיה. נתוני הכיסוי וכל הקישורים נשארים מלאים; פתיחת קושיה בודקת אותם מחדש.\",\n                     \"Search matches question and resolution text. Selecting a capture filters by that saved capture and keeps the other matching sources on each question. Coverage and link data remain complete; opening a question checks them again.\"))\n"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 172,
+          "oldEndLine": 172,
+          "newStartLine": 184,
+          "newEndLine": 261,
+          "before": "",
+          "after": "        if let reviewID = overlap.reviewID { _ = overlap.clear(reviewID: reviewID) }\n    }\n\n    @ViewBuilder\n    private func sharedQuestionControls(_ projection: PinkhaResearchTopicQuestions) -> some View {\n        Section {\n            Picker(tr(\"רשימת קושיות\", \"Question list\"), selection: Binding(\n                get: { overlap.mode },\n                set: { _ = overlap.setMode($0, reviewID: projection.id) })) {\n                Text(tr(\"כל המקושרות\", \"All linked\")).tag(PinkhaResearchTopicQuestionOverlapPresentation.Mode.allQuestions)\n                Text(tr(\"משותפות למקורות\", \"Shared by sources\")).tag(PinkhaResearchTopicQuestionOverlapPresentation.Mode.sharedQuestions)\n            }\n            .accessibilityIdentifier(\"pinkha-topic-question-overlap-mode\")\n            if overlap.mode == .sharedQuestions {\n                ForEach(overlap.sources) { source in\n                    Toggle(isOn: Binding(\n                        get: { overlap.selectedSourceIDs.contains(source.id) },\n                        set: { _ = overlap.setSelected($0, sourceID: source.id, reviewID: projection.id) })) {\n                        VStack(alignment: .leading, spacing: 3) {\n                            ForEach(source.captures) { capture in\n                                AnytypeText(sourceLabel(capture.source, ordinal: capture.ordinal), style: .caption1Regular)\n                            }\n                            if let capture = source.captures.first {\n                                AnytypeText(capture.source.association.canonicalKey, style: .caption1Regular)\n                                    .foregroundStyle(Color.Text.secondary)\n                            }\n                        }\n                    }\n                    .accessibilityIdentifier(\"pinkha-topic-question-overlap-source-\" + source.id.stableID)\n                }\n                AnytypeText(tr(\"\\(overlap.selectedSourceIDs.count) מקורות שונים נבחרו\",\n                               \"\\(overlap.selectedSourceIDs.count) distinct sources selected\"), style: .caption1Regular)\n                    .accessibilityIdentifier(\"pinkha-topic-question-overlap-count\")\n                if overlap.selectedSourceIDs.count < 2 {\n                    AnytypeText(tr(\"בחר לפחות שני מראי מקום שונים. לכידות חוזרות ומהדורות של אותו מקור נספרות פעם אחת.\",\n                                   \"Choose at least two different canonical sources. Repeated captures and editions of one source count once.\"),\n                                style: .caption1Regular)\n                        .accessibilityIdentifier(\"pinkha-topic-question-overlap-guidance\")\n                }\n                if let error = overlap.error {\n                    AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .caption1Regular)\n                        .accessibilityIdentifier(\"pinkha-topic-question-overlap-error\")\n                }\n            }\n        } header: {\n            Text(tr(\"לימוד משותף מכמה מקורות\", \"Study questions shared by sources\"))\n        } footer: {\n            Text(tr(\"מוצגות רק קושיות שנצפה עבורן קישור לכל מקור שנבחר בקריאה הזאת. קישור למסמך כולו נחשב כפי שהוא, ואינו הוכחה לקישור ישיר לקטע הקושיה. קישורים שאינם זמינים עלולים להסתיר התאמות; הכיסוי נשאר מלא.\",\n                    \"Only questions with an observed link for every selected source in this read are shown. A whole-document link keeps that scope and does not prove a direct link to the question's excerpt. Unavailable links may hide matches; coverage remains complete.\"))\n        }\n        .disabled(!overlap.isCurrent(projection.id) || state.isOpening || state.isLoading\n                  || model.isLoading || model.isSaving || !canPresentQuestion)\n    }\n\n    @ViewBuilder\n    private func sharedEvidence(_ row: PinkhaResearchTopicQuestions.Row) -> some View {\n        if overlap.mode == .sharedQuestions, let shared = overlap.projection {\n            let evidence = shared.evidence(for: row.id)\n            AnytypeText(tr(\"קישור נצפה בכל \\(evidence.count) המקורות שנבחרו\",\n                           \"Links observed for all \\(evidence.count) selected sources\"), style: .caption1Regular)\n                .accessibilityIdentifier(\"pinkha-topic-question-overlap-evidence\")\n            ForEach(evidence) { source in\n                ForEach(source.source.captures) { capture in\n                    if let coverage = capture.coverage {\n                        if coverage.unavailableRecordCount > 0 {\n                            AnytypeText(tr(\"בלכידה \\(capture.ordinal + 1): \\(coverage.unavailableRecordCount) קישורים נוספים אינם זמינים לבדיקה.\",\n                                           \"Capture \\(capture.ordinal + 1): \\(coverage.unavailableRecordCount) other links are unavailable for review.\"),\n                                        style: .caption1Regular)\n                                .foregroundStyle(Color.Text.secondary)\n                        }\n                    } else {\n                        AnytypeText(tr(\"אין נתון כיסוי ללכידה \\(capture.ordinal + 1).\",\n                                       \"Coverage is unavailable for capture \\(capture.ordinal + 1).\"), style: .caption1Regular)\n                    }\n                }\n            }\n        }\n"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 176,
+          "oldEndLine": 178,
+          "newStartLine": 265,
+          "newEndLine": 270,
+          "before": "        let visibleRows = projection.filteredRows(query: query, questionKind: questionKind,\n                                                   includesResolved: includesResolved, sourceID: sourceID)\n",
+          "after": "        let visibleRows = overlap.mode == .sharedQuestions\n            ? overlap.visibleRows(reviewID: projection.id, query: query, questionKind: questionKind,\n                                  includesResolved: includesResolved)\n            : projection.filteredRows(query: query, questionKind: questionKind,\n                                      includesResolved: includesResolved, sourceID: sourceID)\n"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 190,
+          "oldEndLine": 192,
+          "newStartLine": 282,
+          "newEndLine": 287,
+          "before": "                AnytypeText(tr(\"הסבב שומר את הקושיות המוצגות בסדר הזה, כולל בחירת לכידת המקור. רענון בסבב מעדכן את תוכנן ואת זמינותן בלי להוסיף קושיות או לעקוב אחר שינויים בקישורי הקבוצה.\",\n                               \"The working set captures the displayed questions in this order, including the selected capture filter. Refreshing it updates their content and availability without adding questions or following changes to the group's links.\"),\n",
+          "after": "                AnytypeText(overlap.mode == .sharedQuestions\n                    ? tr(\"הסבב שומר את הקושיות המשותפות המוצגות בסדר הזה. רענון מעדכן את תוכנן ואת זמינותן, בלי להוסיף קושיות ובלי לחשב מחדש את החיתוך או את קישורי המקורות.\",\n                         \"The working set captures these shared questions in this order. Refreshing updates their content and availability without adding questions or recomputing the intersection or source links.\")\n                    : tr(\"הסבב שומר את הקושיות המוצגות בסדר הזה, כולל בחירת לכידת המקור. רענון בסבב מעדכן את תוכנן ואת זמינותן בלי להוסיף קושיות או לעקוב אחר שינויים בקישורי הקבוצה.\",\n                         \"The working set captures the displayed questions in this order, including the selected capture filter. Refreshing it updates their content and availability without adding questions or following changes to the group's links.\"),\n"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 196,
+          "oldEndLine": 197,
+          "newStartLine": 291,
+          "newEndLine": 301,
+          "before": "            if projection.rows.isEmpty {\n",
+          "after": "            if overlap.mode == .sharedQuestions && visibleRows.isEmpty {\n                AnytypeText(overlap.selectedSourceIDs.count < 2\n                    ? tr(\"בחר לפחות שני מקורות כדי להציג קושיות משותפות.\",\n                         \"Choose at least two sources to show shared questions.\")\n                    : tr(\"בקריאה הזאת לא נצפתה קושיה התואמת למסננים עם קישור לכל המקורות שנבחרו. קישורים שאינם זמינים עלולים להסתיר התאמות.\",\n                         \"This read found no question matching the filters with an observed link to every selected source. Unavailable links may hide matches.\"),\n                    style: .bodyRegular)\n                    .foregroundStyle(Color.Text.secondary)\n                    .accessibilityIdentifier(\"pinkha-topic-question-overlap-empty\")\n            } else if projection.rows.isEmpty {\n"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 213,
+          "oldEndLine": 213,
+          "newStartLine": 317,
+          "newEndLine": 318,
+          "before": "",
+          "after": "                    sharedEvidence(row)\n"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 344,
+          "oldEndLine": 346,
+          "newStartLine": 449,
+          "newEndLine": 456,
+          "before": "            selection = try visible.prepareStudy(query: query, questionKind: questionKind,\n                includesResolved: includesResolved, sourceID: sourceID, startingAt: questionID)\n",
+          "after": "            if overlap.mode == .sharedQuestions {\n                selection = try overlap.prepareStudy(reviewID: visible.id, query: query, questionKind: questionKind,\n                    includesResolved: includesResolved, startingAt: questionID)\n            } else {\n                selection = try visible.prepareStudy(query: query, questionKind: questionKind,\n                    includesResolved: includesResolved, sourceID: sourceID, startingAt: questionID)\n            }\n"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 412,
+          "oldEndLine": 412,
+          "newStartLine": 522,
+          "newEndLine": 523,
+          "before": "",
+          "after": "        overlap.retire()\n"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 414,
+          "oldEndLine": 414,
+          "newStartLine": 525,
+          "newEndLine": 614,
+          "before": "",
+          "after": "\n\n/// The live View's local selection owner. Review UUIDs fence delayed bindings;\n/// this value neither performs native work nor acknowledges a native result.\n@MainActor\nstruct PinkhaResearchTopicQuestionOverlapPresentation {\n    enum Mode: Hashable { case allQuestions, sharedQuestions }\n\n    private(set) var reviewID: UUID?\n    private(set) var mode: Mode = .allQuestions\n    private(set) var sources: [PinkhaResearchTopicQuestionOverlap.Source] = []\n    private(set) var selectedSourceIDs: Set<PinkhaResearchTopicQuestionOverlap.SourceID> = []\n    private(set) var projection: PinkhaResearchTopicQuestionOverlap?\n    private(set) var error: (any Error)?\n    private var original: PinkhaResearchTopicQuestions?\n\n    func isCurrent(_ id: UUID) -> Bool { reviewID == id && original?.id == id }\n\n    mutating func accept(_ review: PinkhaResearchTopicQuestions) {\n        guard reviewID != review.id else { return }\n        retire()\n        original = review\n        reviewID = review.id\n        sources = PinkhaResearchTopicQuestionOverlap.sources(in: review)\n    }\n\n    @discardableResult\n    mutating func setMode(_ mode: Mode, reviewID: UUID) -> Bool {\n        guard isCurrent(reviewID) else { return false }\n        self.mode = mode\n        rebuild()\n        return true\n    }\n\n    @discardableResult\n    mutating func setSelected(_ selected: Bool, sourceID: PinkhaResearchTopicQuestionOverlap.SourceID,\n                             reviewID: UUID) -> Bool {\n        guard isCurrent(reviewID), sources.contains(where: { $0.id == sourceID }) else { return false }\n        if selected { selectedSourceIDs.insert(sourceID) }\n        else { selectedSourceIDs.remove(sourceID) }\n        rebuild()\n        return true\n    }\n\n    @discardableResult\n    mutating func clear(reviewID: UUID) -> Bool {\n        guard isCurrent(reviewID) else { return false }\n        mode = .allQuestions\n        selectedSourceIDs.removeAll()\n        projection = nil\n        error = nil\n        return true\n    }\n\n    func visibleRows(reviewID: UUID, query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                     includesResolved: Bool = true) -> [PinkhaResearchTopicQuestions.Row] {\n        guard isCurrent(reviewID), mode == .sharedQuestions else { return [] }\n        return projection?.filteredRows(query: query, questionKind: questionKind,\n                                        includesResolved: includesResolved) ?? []\n    }\n\n    func prepareStudy(reviewID: UUID, query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                      includesResolved: Bool = true,\n                      startingAt questionID: UUID? = nil) throws -> PinkhaResearchTopicQuestions.StudyRequest {\n        guard isCurrent(reviewID), mode == .sharedQuestions, let projection else {\n            throw PinkhaResearchError.missingItem\n        }\n        return try projection.prepareStudy(query: query, questionKind: questionKind,\n                                           includesResolved: includesResolved, startingAt: questionID)\n    }\n\n    mutating func retire() {\n        reviewID = nil\n        mode = .allQuestions\n        sources.removeAll()\n        selectedSourceIDs.removeAll()\n        projection = nil\n        error = nil\n        original = nil\n    }\n\n    private mutating func rebuild() {\n        projection = nil\n        error = nil\n        guard mode == .sharedQuestions, selectedSourceIDs.count >= 2, let original else { return }\n        do { projection = try .init(original: original, selectedSourceIDs: selectedSourceIDs) }\n        catch { self.error = error }\n    }\n}\n"
+        }
+      ]
+    }
+  ],
+  "originalCoreEntirePrefixExact": true,
+  "newFixtures": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionOverlapTests.swift",
+      "bytes": 28386,
+      "sha256": "431440a719a3aeb2728f61b64a43058ff93e668a23fcf4017cadd15fa19cf6d8",
+      "gitBlob": "95945fab9c90857e4d229e91fac329426ef0f961"
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchTopicQuestionOverlapPresentationTests.swift",
+      "bytes": 25691,
+      "sha256": "93c5bfded2140c260804cbc48bf441cab090b7affb68035db09e618b6d82f343",
+      "gitBlob": "8bf316f07c47fae406202ae7f40319b689fbf2a1"
+    }
+  ],
+  "runtime": "NOT_RUN"
+}
