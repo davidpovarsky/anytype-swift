@@ -353,7 +353,13 @@ extension Container {
     }
 
     var pendingShareService: Factory<any PendingShareServiceProtocol> {
-        self { PendingShareService() }.singleton
+        self {
+            PendingShareService(
+                storage: self.pendingShareStorage(),
+                workspaceService: self.workspaceService(),
+                participantSpacesStorage: self.participantSpacesStorage()
+            )
+        }.singleton
     }
     
     var membershipMetadataProvider: Factory<any MembershipMetadataProviderProtocol> {
