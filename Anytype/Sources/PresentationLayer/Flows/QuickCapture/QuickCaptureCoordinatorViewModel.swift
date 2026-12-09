@@ -23,6 +23,14 @@ struct QuickCaptureSpaceSwitchConfirmation {
     fileprivate let generation: Int
 }
 
+struct QuickCaptureClearDraftConfirmation {
+    fileprivate let id: UUID
+    fileprivate let sourceObjectId: String
+    fileprivate let sourceSpaceId: String
+    fileprivate let sourceDocument: ObjectIdentifier
+    fileprivate let generation: Int
+}
+
 @MainActor
 @Observable
 final class QuickCaptureCoordinatorViewModel {
@@ -55,6 +63,7 @@ final class QuickCaptureCoordinatorViewModel {
     private(set) var draftSpaceIds = Set<String>()
     var showSpacePicker = false
     var showClearDraftConfirmation = false
+    private(set) var pendingClearDraftConfirmation: QuickCaptureClearDraftConfirmation?
     var pendingSpaceSwitch: SpaceView?
     private(set) var pendingSpaceSwitchConfirmation: QuickCaptureSpaceSwitchConfirmation?
     var toastBarData: ToastBarData?
@@ -84,6 +93,10 @@ final class QuickCaptureCoordinatorViewModel {
     private var spaceConflictTask: Task<Void, Never>?
     @ObservationIgnored
     private var spaceConflictOperationId: UUID?
+    @ObservationIgnored
+    private var clearDraftTask: Task<Void, Never>?
+    @ObservationIgnored
+    private var clearDraftOperationId: UUID?
 
     @ObservationIgnored
     lazy var pageNavigation = PageNavigation(
@@ -102,7 +115,7 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     var isInteractionLocked: Bool {
-        hasDismissed || isProcessing || hasPublished || pendingSpaceSwitch != nil || editorData == nil
+        hasDismissed || isProcessing || hasPublished || showClearDraftConfirmation || pendingSpaceSwitch != nil || editorData == nil
     }
 
     var hasDraftsInOtherSpaces: Bool {
@@ -199,8 +212,11 @@ final class QuickCaptureCoordinatorViewModel {
             scheduleEmptyDraftCleanup(document: document)
         }
         let conflictTask = spaceConflictTask
+        let clearingTask = clearDraftTask
         conflictTask?.cancel()
+        clearingTask?.cancel()
         await conflictTask?.value
+        await clearingTask?.value
         for task in cleanupTasks.values { await task.value }
     }
 
@@ -279,25 +295,153 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     func onTapClearDraft() {
-        guard !isInteractionLocked else { return }
+        guard !isInteractionLocked, let confirmation = makeClearDraftConfirmation() else { return }
+        // A new explicit review supersedes a previously hidden space dialog.
+        onCancelSpaceSwitch()
+        pendingClearDraftConfirmation = confirmation
         showClearDraftConfirmation = true
     }
 
+    // Preserve the original direct entry point. A presented review keeps its
+    // earlier source; callers without a dialog capture the source at entry.
     func onConfirmClearDraft() {
-        guard !isInteractionLocked, let spaceId = spaceView?.targetSpaceId, let document else { return }
+        let requiresPendingConfirmation = pendingClearDraftConfirmation != nil
+        guard let confirmation = pendingClearDraftConfirmation ?? makeClearDraftConfirmation() else { return }
+        _ = admitClearDraft(confirmation, requiresPendingConfirmation: requiresPendingConfirmation)
+    }
+
+    @discardableResult
+    func onConfirmClearDraft(_ confirmation: QuickCaptureClearDraftConfirmation) -> Task<Void, Never>? {
+        admitClearDraft(confirmation, requiresPendingConfirmation: true)
+    }
+
+    func onClearDraftPresentationDismissed() {
+        // The original SwiftUI dialog also closes this binding for a selected
+        // action. Explicit Cancel, a new draft or dismissal retires the review.
+        showClearDraftConfirmation = false
+    }
+
+    func onCancelClearDraft(_ confirmation: QuickCaptureClearDraftConfirmation) {
+        guard pendingClearDraftConfirmation?.id == confirmation.id else { return }
+        onCancelClearDraft()
+    }
+
+    private func onCancelClearDraft() {
+        showClearDraftConfirmation = false
+        pendingClearDraftConfirmation = nil
+    }
+
+    private func makeClearDraftConfirmation() -> QuickCaptureClearDraftConfirmation? {
+        guard !hasDismissed, let document, let editorData, let spaceView,
+              document.objectId.utf8.elementsEqual(editorData.objectId.utf8),
+              document.spaceId.utf8.elementsEqual(editorData.spaceId.utf8),
+              document.spaceId.utf8.elementsEqual(spaceView.targetSpaceId.utf8) else { return nil }
+        return QuickCaptureClearDraftConfirmation(
+            id: UUID(),
+            sourceObjectId: document.objectId,
+            sourceSpaceId: document.spaceId,
+            sourceDocument: ObjectIdentifier(document),
+            generation: draftGeneration
+        )
+    }
+
+    private func matchesClearDraftSource(_ confirmation: QuickCaptureClearDraftConfirmation) -> Bool {
+        guard let document, let editorData, let spaceView else { return false }
+        return ObjectIdentifier(document) == confirmation.sourceDocument &&
+            document.objectId.utf8.elementsEqual(confirmation.sourceObjectId.utf8) &&
+            document.spaceId.utf8.elementsEqual(confirmation.sourceSpaceId.utf8) &&
+            editorData.objectId.utf8.elementsEqual(confirmation.sourceObjectId.utf8) &&
+            editorData.spaceId.utf8.elementsEqual(confirmation.sourceSpaceId.utf8) &&
+            spaceView.targetSpaceId.utf8.elementsEqual(confirmation.sourceSpaceId.utf8)
+    }
+
+    private func admitClearDraft(
+        _ confirmation: QuickCaptureClearDraftConfirmation,
+        requiresPendingConfirmation: Bool
+    ) -> Task<Void, Never>? {
+        guard !Task.isCancelled, !isProcessing, !hasPublished, pendingSpaceSwitch == nil,
+              isCurrentDraftOperation(confirmation.generation), matchesClearDraftSource(confirmation),
+              !requiresPendingConfirmation || pendingClearDraftConfirmation?.id == confirmation.id else { return nil }
+
+        // Admission consumes the reviewed source before scheduling any work.
+        let generation = beginDraftOperation()
+        let operationId = UUID()
+        clearDraftOperationId = operationId
         isProcessing = true
         finishEditing()
-        Task {
-            defer { isProcessing = false }
-            do {
-                try await quickCaptureService.clearDraft(objectId: document.objectId, spaceId: spaceId)
-            } catch {
-                // The draft survived - keep showing it instead of pretending it is gone
-                toastBarData = ToastBarData(Loc.QuickCapture.clearDraftFailed, type: .failure)
+        let task = Task {
+            await clearReviewedDraft(confirmation, generation: generation, operationId: operationId)
+        }
+        clearDraftTask = task
+        return task
+    }
+
+    private func clearReviewedDraft(
+        _ confirmation: QuickCaptureClearDraftConfirmation,
+        generation: Int,
+        operationId: UUID
+    ) async {
+        defer {
+            if clearDraftOperationId == operationId {
+                clearDraftOperationId = nil
+                clearDraftTask = nil
+                isProcessing = false
+            }
+        }
+        func isCurrentOperation() -> Bool {
+            clearDraftOperationId == operationId && isCurrentDraftOperation(generation) && !hasPublished
+        }
+
+        do {
+            guard isCurrentOperation(), matchesClearDraftSource(confirmation), !Task.isCancelled else { return }
+            try await quickCaptureService.clearDraft(
+                objectId: confirmation.sourceObjectId,
+                spaceId: confirmation.sourceSpaceId
+            )
+        } catch {
+            guard isCurrentOperation(), matchesClearDraftSource(confirmation),
+                  !Task.isCancelled, !(error is CancellationError) else { return }
+            // No successful deletion was acknowledged to this consumer.
+            toastBarData = ToastBarData(Loc.QuickCapture.clearDraftFailed, type: .failure)
+            return
+        }
+
+        // A positive original ACK is not undone by late task cancellation.
+        // Retired owners publish nothing; a current owner stops displaying the
+        // deleted draft before attempting a separately fallible fresh lookup.
+        guard isCurrentOperation(), matchesClearDraftSource(confirmation) else { return }
+        resetDraftState()
+        draftLoadFailed = false
+
+        do {
+            guard !Task.isCancelled else {
+                draftLoadFailed = true
                 return
             }
-            resetDraftState()
-            await openDraft(spaceId: spaceId)
+            await cleanupTasks[confirmation.sourceSpaceId]?.value
+            guard isCurrentOperation() else { return }
+            guard !Task.isCancelled else {
+                draftLoadFailed = true
+                return
+            }
+            // Keep this admitted generation while reopening. Calling the public
+            // openDraft entry would retire/cancel this same owned operation.
+            let details = try await quickCaptureService.obtainDraft(spaceId: confirmation.sourceSpaceId)
+            guard isCurrentOperation() else { return }
+            guard !Task.isCancelled else {
+                draftLoadFailed = true
+                return
+            }
+            setupDraft(details: details, spaceId: confirmation.sourceSpaceId)
+            draftLoadFailed = false
+        } catch {
+            guard isCurrentOperation() else { return }
+            // The clear already succeeded. The original retry placeholder only
+            // retries opening a draft; it must never dispatch clear again.
+            draftLoadFailed = true
+            if !Task.isCancelled, !(error is CancellationError) {
+                toastBarData = ToastBarData(error.localizedDescription, type: .failure)
+            }
         }
     }
 
@@ -553,7 +697,9 @@ final class QuickCaptureCoordinatorViewModel {
 
     private func beginDraftOperation() -> Int {
         onCancelSpaceSwitch()
+        onCancelClearDraft()
         spaceConflictTask?.cancel()
+        clearDraftTask?.cancel()
         draftGeneration += 1
         return draftGeneration
     }

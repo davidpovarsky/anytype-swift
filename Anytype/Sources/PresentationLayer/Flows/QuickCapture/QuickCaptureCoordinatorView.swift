@@ -115,11 +115,15 @@ struct QuickCaptureCoordinatorView: View {
         .padding(.vertical, 8)
         .confirmationDialog(
             Loc.QuickCapture.clearDraftTitle,
-            isPresented: $model.showClearDraftConfirmation,
-            titleVisibility: .visible
-        ) {
+            isPresented: clearDraftConfirmation,
+            titleVisibility: .visible,
+            presenting: model.pendingClearDraftConfirmation
+        ) { confirmation in
             Button(Loc.QuickCapture.clearDraft, role: .destructive) {
-                model.onConfirmClearDraft()
+                model.onConfirmClearDraft(confirmation)
+            }
+            Button(Loc.cancel, role: .cancel) {
+                model.onCancelClearDraft(confirmation)
             }
         }
         .confirmationDialog(
@@ -140,6 +144,13 @@ struct QuickCaptureCoordinatorView: View {
         } message: { _ in
             Text(Loc.QuickCapture.switchDraftMessage)
         }
+    }
+
+    private var clearDraftConfirmation: Binding<Bool> {
+        Binding(
+            get: { model.showClearDraftConfirmation },
+            set: { if !$0 { model.onClearDraftPresentationDismissed() } }
+        )
     }
 
     private var spaceSwitchConfirmation: Binding<Bool> {
