@@ -1,0 +1,28 @@
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Stylers/TextBlockLeadingView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Stylers/TextBlockLeadingView.swift
+@@ -29,8 +29,8 @@
+         onNumberedMarkerLayout?()
+     }
+     
+-    func update(blockId: String, style: TextBlockLeadingStyle) {
+-        guard currentBockId != blockId || currentStyle != style else { return }
++    func update(blockId: String, style: TextBlockLeadingStyle, forceActionRefresh: Bool = false) {
++        guard forceActionRefresh || currentBockId != blockId || currentStyle != style else { return }
+         
+         removeAllSubviews()
+         isHidden = false
+--- a/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift
++++ b/Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift
+@@ -403,7 +403,11 @@
+ 
+         textContainerView.updateWritingContext(configuration.pinkhaWritingContext,
+                                                input: textView.textView)
+-        textBlockLeadingView.update(blockId: configuration.blockId, style: TextBlockLeadingStyle(with: configuration))
++        textBlockLeadingView.update(
++            blockId: configuration.blockId,
++            style: TextBlockLeadingStyle(with: configuration),
++            forceActionRefresh: !sameInputOwner
++        )
+         PinkhaTextBlockLeadingMarkerAdapter.applyNumberAlignment(
+             context: configuration.pinkhaWritingContext,
+             content: configuration.content,

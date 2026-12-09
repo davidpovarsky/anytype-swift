@@ -1,0 +1,208 @@
+{
+  "schema": "pinkha.root-original-home-search-source-review/2",
+  "atUTC": "2026-12-08T12:43:36.544693+00:00",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "task": "1221277464199043",
+  "verdict": "SOURCE_CLEAR_FOR_ORIGINAL_APP_OWNER_HANDOFF_ONLY",
+  "baseline": "d0020da32c633da8e5fcde886f3fb176d8aa3096",
+  "candidate": "126edde08a5e7e61c6d0d206e9f9c59b8933acce",
+  "originalSource": {
+    "bytes": 3069,
+    "gitBlob": "dc9d7191306c6dffaafae347266e7c4731fe4c43",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r2-entry-cancellation/baseline/Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerViewModel.swift",
+    "sha256": "80b0756c9e7c90c6f376e416226ebda817ad35cbcc5c2e7c5efa0090d89a9aeb"
+  },
+  "candidateSource": {
+    "bytes": 3721,
+    "gitBlob": "206bdadd5a2dbedcd1353d1c6fc8526a243bcd7c",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r2-entry-cancellation/candidate/Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerViewModel.swift",
+    "sha256": "6c091fd91d39461c63b41497189f47f2cc54fbf79e566e5d5c7c8e06ecff1719"
+  },
+  "fixture": {
+    "bytes": 18129,
+    "gitBlob": "9b41dc97a4d571dda489258010b0a09e90c89b8f",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r2-entry-cancellation/candidate/AnytypeTests/HomepageSettingsPickerSearchLifetimeTests.swift",
+    "sha256": "df12bc0e0c916e6933d472be6b15698262cb96f0c857022be648e1e45a5a6859"
+  },
+  "sourceWholeForwardAndReverseOperations": 6,
+  "onlyR1ToR2SourceCorrection": {
+    "kind": "Reject already-cancelled task before taking request ownership",
+    "new": "    func search() async {\n        guard !Task.isCancelled else { return }\n        let query = searchText",
+    "old": "    func search() async {\n        let query = searchText"
+  },
+  "completeFixtureInsertion": {
+    "added": "    func testCancelledBeforeActorEntryCannotRetireCurrentSameQueryRequest() async throws {\n        try await withFixture { fixture in\n            let current = fixture.startSearch(\"same query\")\n            _ = try await fixture.waitForRequest(at: 0)\n\n            // Both operations run synchronously on this MainActor. The new\n            // task is cancelled before its first actor entry or suspension.\n            let cancelled = fixture.startSearch(\"same query\")\n            fixture.cancel(cancelled)\n            try await fixture.waitForSearch(cancelled)\n            XCTAssertTrue(fixture.isCancelled(cancelled))\n            XCTAssertFalse(fixture.isCancelled(current))\n\n            let expected = [fixture.details(\"still-current-result\")]\n            try await fixture.middle.complete(0, with: expected)\n            try await fixture.waitForSearch(current)\n\n            let count = await fixture.middle.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(fixture.model.objects, expected)\n            XCTAssertTrue(fixture.model.isSearchCompleted)\n            XCTAssertEqual(fixture.model.searchText, \"same query\")\n        }\n    }\n\n",
+    "before": "    private func withFixture(\n",
+    "wholeForwardAndReverseExact": true
+  },
+  "all12PriorFixtureMethodsAndEveryHelperByteExact": true,
+  "methods": [
+    "testCurrentSuccessPreservesOriginalRequestAndArchiveFiltering",
+    "testCurrentFailurePreservesOriginalEmptyCompletedState",
+    "testOlderSuccessCannotReplaceNewerResultsWithoutTaskCancellation",
+    "testOlderFailureCannotClearNewerResultsWithoutTaskCancellation",
+    "testChangedInputRejectsSuccessBeforeReplacementSearchStarts",
+    "testChangedInputRejectsFailureBeforeReplacementSearchStarts",
+    "testSameQueryNewAttemptRetiresEarlierCompletion",
+    "testReturningToEarlierQueryRetainsOnlyTheLatestAttempt",
+    "testCancelledSuccessCannotPublishCompletion",
+    "testCancelledGenericErrorCannotPublishEmptyCompletion",
+    "testCancellationDuringOriginalDebounceDoesNotCallService",
+    "testInputChangeDuringDebounceDoesNotSendNewQueryFromOldAttempt",
+    "testCancelledBeforeActorEntryCannotRetireCurrentSameQueryRequest"
+  ],
+  "all19OriginalInputsFullBytesVerified": [
+    {
+      "bytes": 8646,
+      "gitBlob": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/AGENTS.md",
+      "sha256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142"
+    },
+    {
+      "bytes": 4049,
+      "gitBlob": "c9cf15915259238639e22b0f0ae07a57374f677d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerView.swift",
+      "sha256": "947aa253d723532ce2f2d7ed328e8591317dc72ba142da811467297533163b2f"
+    },
+    {
+      "bytes": 3069,
+      "gitBlob": "dc9d7191306c6dffaafae347266e7c4731fe4c43",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerViewModel.swift",
+      "sha256": "80b0756c9e7c90c6f376e416226ebda817ad35cbcc5c2e7c5efa0090d89a9aeb"
+    },
+    {
+      "bytes": 9586,
+      "gitBlob": "d2cd815c8f61f7c772e560ac9f3eb44b0b6e77bc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/Object/Search/SearchService.swift",
+      "sha256": "56f881754745a32035ab6633ed9eb4bace2891d02626b9aaa4027fe3c1d06c97"
+    },
+    {
+      "bytes": 1765,
+      "gitBlob": "f1c47be2c7dad8dcfb7281a3206f811e8933e133",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/Object/Search/SearchServiceProtocol.swift",
+      "sha256": "b4edcce9eeb0cce1f4071dba6f895d46cc2dc5181553b697030d44ee0fa68e52"
+    },
+    {
+      "bytes": 19205,
+      "gitBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052"
+    },
+    {
+      "bytes": 17829,
+      "gitBlob": "57e247b98ef5d8898154794a4121a6b9ff69b931",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Anytype/Sources/ServiceLayer/SpaceStorage/SpaceViewsStorage.swift",
+      "sha256": "f1570f8cff28d87152ea455ded6bc0bdfeb729e0beb3a70e3a47fb06b4710a57"
+    },
+    {
+      "bytes": 6233,
+      "gitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Modules/ProtobufMessages/Sources/Invocation.swift",
+      "sha256": "bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e"
+    },
+    {
+      "bytes": 3606,
+      "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift",
+      "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0"
+    },
+    {
+      "bytes": 1228,
+      "gitBlob": "c12e9f6de163760c6ec31e513746a9471df23c01",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Modules/Services/Sources/Services/SearchService/SearchMiddleService.swift",
+      "sha256": "65fe623f165d1998efe097aee73b465f18a7eaf4f620e173d226821840b81137"
+    },
+    {
+      "bytes": 6087,
+      "gitBlob": "c09ce17d891b4cb35a8a51abb73c26ec0775d57d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/Modules/Services/Sources/ServicesDI.swift",
+      "sha256": "8ed0366e5d9762ccaa4a6e73654b3d1e5396fc5abfc9fea0f004ab6aa31626ab"
+    },
+    {
+      "bytes": 7960,
+      "gitBlob": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/original-source/docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "sha256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9"
+    },
+    {
+      "bytes": 21317,
+      "gitBlob": "b81c82cbadcc07d2653a4a95bf3dfe151eabd600",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 1823,
+      "gitBlob": "f1e2522941e1b562978fc37994e7bac15cc3a0dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Modules/Services/Sources/Models/Details/ObjectDetails.swift",
+      "sha256": "6cc61e2d19350790f3fe41636fedcfd807054d835637322cdaf2b0ff3103a778"
+    },
+    {
+      "bytes": 643,
+      "gitBlob": "1020f9e960ee823dd5ce28e986e25162ddcf1d25",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Modules/Services/Sources/Services/SearchService/SearchRequest.swift",
+      "sha256": "49a02a5dde0567cad319913fbb6b1f504f351276702c9bb8bc297c4710f37c60"
+    },
+    {
+      "bytes": 1834,
+      "gitBlob": "2d220afbdf07750f94e034a876af6942ebbe4dad",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Anytype/Sources/ServiceLayer/HomepagePicker/HomepagePickerService.swift",
+      "sha256": "283a4505b0554ffc830c22fd6ef2c9348f99bd21f65d94bd5d13c908cd0d1ce7"
+    },
+    {
+      "bytes": 13133,
+      "gitBlob": "ff9aaae8e612ad9270b05b44607c5bf7ae71f20c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Factory8ca11a7/Sources/Factory/Factory/Containers.swift",
+      "sha256": "1341425400cf1e881d51eed94b8c3bd15951330b5b41eb6e22e480185ae390d1"
+    },
+    {
+      "bytes": 11901,
+      "gitBlob": "d44d8106cd4d2b7091f022ee78a5753fddd76b52",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/fixture-original-inputs/Factory8ca11a7/Sources/Factory/Factory.docc/Development/Testing.md",
+      "sha256": "f600701792f3fc71fd13aba9909373c2448497e8995c50f54fed4ba510ee8b50"
+    },
+    {
+      "bytes": 166737,
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/source/Anytype.xcodeproj/project.pbxproj",
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    }
+  ],
+  "protectedBytes": 306651,
+  "actualGitAncestryAndScopeVerified": true,
+  "full7PublicBodiesReadback": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r2-entry-cancellation/full-public-source-readback-r1.json",
+    "bytes": 11347,
+    "sha256": "98ea65de6482d77b1bf6b35a28f3653b8478888595dc8530f610625c0e45a031",
+    "gitBlob": "7a7beb2dedd3b22221fae070cb2f9b6c17d8921b"
+  },
+  "fullPublicBytes": 70324,
+  "retainedR1Review": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/homepage-search-publication-preclaim-r1/source-r1/root-original-home-search-source-review-r1.json",
+    "bytes": 3855,
+    "sha256": "4e6891bb4c014b058edb9efb448d271fc88d3e9adf99bed08c5e82a74bfec444",
+    "gitBlob": "1ada7852edbcddca3bbe99126db7eb87a2f5b640"
+  },
+  "sourceFindingResolved": "Entry Task cancellation is checked before UUID/currentSearchID ownership. The exact new same-query cancelled-before-actor-entry fixture exercises the previously identified lost-current-result sequence.",
+  "semanticFindings": [
+    "The original300ms debounce and original SearchService/SearchMiddleService are retained.",
+    "Before service admission, success publication and generic-error publication, current Task/query/UUID are checked; no await separates the publication check from objects/isSearchCompleted assignment.",
+    "The new entry guard avoids retiring a live request from an already-cancelled search before any claim.",
+    "Actual original view .task(id:model.searchText) remains unchanged; no replacement UI or search provider.",
+    "Actual original SearchService forwards full query/space/layout/exclusion filters into the original SearchMiddleServiceProtocol and preserves archive filtering.",
+    "Actual pinnedFactory8ca11a7 push/pop preserve and restore registrations/options/cache/autoRegistrationCheckNeeded. Only the two existing search factories are overridden; no singleton/account/storage reset.",
+    "All fixtures use original VM and SearchService, finite request/entry/completion waits, controlled original middle-service completion ordering, full task cancellation/continuation retirement/join before Factory pop.",
+    "Original Home selection/persistence callbacks, dismissal, properties and layout/space/archive/deleted behavior remain unchanged."
+  ],
+  "App13": "NOT_RUN",
+  "SwiftCompile": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "device": "NOT_RUN",
+  "newNativeAllocation": false,
+  "currentSourceMiB": [
+    160,
+    256
+  ],
+  "nextAction": "Normal publish/readback of this own Root review and exact original App handoff to retained owners. Original AnytypeTests/Anytype.app window required; no alternate test host.",
+  "classification": "Own source and hashes only; foreign raw ownership remains private."
+}

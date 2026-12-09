@@ -30,8 +30,9 @@ final class ObjectTypeInfoViewModel {
     private var typesService: any TypesServiceProtocol
     
     private let completion: (_ info: ObjectTypeInfo) -> ()
+    private let dismissOnSave: Bool
     
-    init(info: ObjectTypeInfo, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {
+    init(info: ObjectTypeInfo, dismissOnSave: Bool = true, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {
         self.name = info.singularName
         self.pluralName = info.pluralName
         self.icon = info.icon
@@ -39,6 +40,7 @@ final class ObjectTypeInfoViewModel {
         self.mode = info.mode
     
         self.completion = completion
+        self.dismissOnSave = dismissOnSave
     }
     
     func onNameChange(old: String, new: String) {
@@ -48,7 +50,7 @@ final class ObjectTypeInfoViewModel {
     }
     
     func onSaveTap() {
-        dismiss?()
+        if dismissOnSave { dismiss?() }
         completion(ObjectTypeInfo(singularName: name, pluralName: pluralName, icon: icon, color: color, mode: mode))
     }
     

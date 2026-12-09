@@ -1,0 +1,37 @@
+{
+  "atUTC": "2026-12-08T13:36:48.313783+00:00",
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/baseline/AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+      "bytes": 24108,
+      "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+      "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/object-type-create-submission-preclaim-r1/source-r1/candidate/AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+      "bytes": 24108,
+      "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+      "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5"
+    }
+  ],
+  "methods": [
+    "testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+    "testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+    "testSuccessfulFormCannotSubmitAnotherType",
+    "testSuccessfulCompletionReentryCannotCreateADuplicateType",
+    "testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+    "testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+    "testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+    "testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+    "testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+    "testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+    "testOldLifetimeCannotPublishIntoAReplacementForm",
+    "testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+    "testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+    "testOriginalNameValidationAndUserPluralArePreserved",
+    "testOriginalIconSelectionAndRemovalPreserveTheInfoPayload"
+  ],
+  "Native": "NOT_RUN",
+  "App": "NOT_RUN",
+  "identicalBaselineCandidate": true
+}

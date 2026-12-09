@@ -1,0 +1,84 @@
+{
+  "App": "NOT_RUN",
+  "NativeGrant": false,
+  "actualGitMembership": {
+    "baseline": [
+      {
+        "path": "AnytypeTests/SimpleTableSubscriptionLifetimeTests.swift",
+        "sha": "8fb05a06e91f888127598983df8a4faae376ad84",
+        "status": "added"
+      }
+    ],
+    "candidate": [
+      {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableBlockView.swift",
+        "sha": "115701ae02c580c27273acf6af32ef3381f1e3ed",
+        "status": "modified"
+      },
+      {
+        "path": "docs/validation/20261208-next-simple-table-subscription-lifetime-r2/README.md",
+        "sha": "80ce3abeedf41531082876eb4d9dfd4a6d068e81",
+        "status": "added"
+      },
+      {
+        "path": "docs/validation/20261208-next-simple-table-subscription-lifetime-r2/complete-original-source-and-active-scene-fixture-inverse-r2.json",
+        "sha": "ff041f9803bba4aeed2ae52c488356b45e1bd5a7",
+        "status": "added"
+      },
+      {
+        "path": "docs/validation/20261208-next-simple-table-subscription-lifetime-r2/original-fixture-active-scene.patch",
+        "sha": "9fd5cd31a5347707e6b74e3a75ad9d470abab26d",
+        "status": "added"
+      }
+    ]
+  },
+  "agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "all21OriginalProtectedPathsUnchangedByActualCommitGraphs": true,
+  "allSixFixtureForwardAndInverseOperationsExact": true,
+  "atUTC": "2026-12-08T11:44:34.971714+00:00",
+  "authorizedNextAction": "Send replacement identical-fixture baseline/candidate pair and this source peer review to the already-held original App owners; no alternate host, SDK, catalog or runner.",
+  "baseline": "79228a0acda56e4ccec4e1131564d2aa9b1d2484",
+  "candidate": "eda6acecfed7fae8246f2185cd725b35e3911193",
+  "completeActualGitFixture": {
+    "bytes": 15408,
+    "gitBlob": "8fb05a06e91f888127598983df8a4faae376ad84",
+    "sha256": "6c79439eb1097088b57a2ac726bbb77c39245da91ee9c9b1b82c9a4abe14759a"
+  },
+  "completeActualProduct": {
+    "bytes": 3536,
+    "gitBlob": "115701ae02c580c27273acf6af32ef3381f1e3ed",
+    "sha256": "a8092f9ff3963a5ca0a5b4822a283ee5d7924f2d40ce403e32e57a041a0a14dd"
+  },
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "device": "NOT_RUN",
+  "fixtureIdenticalBothSides": true,
+  "fullInverse": {
+    "bytes": 13501,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/source-r2-active-scene/complete-original-source-and-active-scene-fixture-inverse-r2.json",
+    "sha256": "8c185e1581cf269330ce697ef501943b5dec93f87fa55a8c6a53645f08e8cc21"
+  },
+  "native": "NOT_RUN",
+  "oldPairState": "UNEXECUTED_SOURCE_HISTORY_PRESERVED_NOT_ACTUAL_TEST_FAILURE",
+  "originalMethods": [
+    "testRebindingRetiresPreviousEditingAndLockPublications",
+    "testRebindingRetiresPreviousCellSelectionPublications",
+    "testSameTableReconfigurationRetiresItsPreviousOwner",
+    "testRepeatedOwnerChangesAndReturningTableKeepCurrentOwnership",
+    "testCurrentOwnerKeepsOriginalRowColumnAndCellSelectionAfterReuse"
+  ],
+  "originalProductSoleCancellableRetirementUnchanged": true,
+  "readback": {
+    "bytes": 6411,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-images-next-original-preclaim-r1/source-r2-active-scene/full-public-source-and-scene-fixture-readback-r2.json",
+    "sha256": "c42e349e54374e0b415b890099cc0fcba1c68d8280df97b9d67025815a3ddac7"
+  },
+  "schema": "pinkha.root.original-table-scene-fixture-source-review/2",
+  "semanticFindings": [
+    "Requires an existing foregroundActive original Anytype.app UIWindowScene through XCTUnwrap; missing host fails without skip.",
+    "Mounts UIWindow(windowScene:), uses real scene bounds and makeKeyAndVisible; actual mounted table cells awaited with original bounded200x10ms loop and original animated data source.",
+    "Rechecks active scene when real cells are available; restores previous original key window on idempotent close.",
+    "All five original test bodies preserved except throwing construction; original state manager, builder, cell identity and model integrity checks remain."
+  ],
+  "task": "1221276204164635",
+  "verdict": "SOURCE_CLEAR_FOR_ORIGINAL_APP_OWNER_HANDOFF_NOT_NATIVE_ACCEPTANCE"
+}

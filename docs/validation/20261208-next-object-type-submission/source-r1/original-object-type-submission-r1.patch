@@ -1,0 +1,179 @@
+--- a/Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeViewModel.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeViewModel.swift
+@@ -1,6 +1,8 @@
+ import Foundation
+ import Services
+ import AnytypeCore
++import SwiftUI
++import DesignKit
+ 
+ @MainActor
+ @Observable
+@@ -14,7 +16,19 @@
+     private let completion: ((_ type: ObjectType) -> ())?
+ 
+     @ObservationIgnored
+-    let info: ObjectTypeInfo
++    private(set) var info: ObjectTypeInfo
++
++    var isCreating = false
++    var toastBarData: ToastBarData?
++
++    @ObservationIgnored
++    var dismiss: DismissAction?
++    @ObservationIgnored
++    private var creationTask: Task<Void, Never>?
++    @ObservationIgnored
++    private var creationID: UUID?
++    @ObservationIgnored
++    private var didCreate = false
+ 
+     init(data: CreateObjectTypeData, completion: ((_ type: ObjectType) -> ())?) {
+         self.data = data
+@@ -27,12 +41,51 @@
+     }
+ 
+     func onCreate(info: ObjectTypeInfo) {
+-        Task {
+-            let type = try await typesService.createType(name: info.singularName, pluralName: info.pluralName, icon: info.icon, color: info.color, spaceId: data.spaceId)
++        guard !isCreating, !didCreate else { return }
+ 
+-            AnytypeAnalytics.instance().logCreateObjectType(route: data.route)
++        self.info = info
++        isCreating = true
++        toastBarData = nil
++        let requestID = UUID()
++        creationID = requestID
++        let service = typesService
++        let spaceID = data.spaceId
+ 
+-            completion?(type)
++        // Keep the original service operation in this form's lifetime without
++        // retaining the form across the native await.
++        creationTask = Task { [weak self] in
++            guard !Task.isCancelled, self?.creationID == requestID else { return }
++            do {
++                let type = try await service.createType(name: info.singularName, pluralName: info.pluralName, icon: info.icon, color: info.color, spaceId: spaceID)
++                guard !Task.isCancelled, let self, self.creationID == requestID else { return }
++
++                self.creationID = nil
++                self.creationTask = nil
++                self.isCreating = false
++                self.didCreate = true
++                self.dismiss?()
++                AnytypeAnalytics.instance().logCreateObjectType(route: self.data.route)
++                self.completion?(type)
++            } catch {
++                guard !Task.isCancelled, let self, self.creationID == requestID else { return }
++                self.creationID = nil
++                self.creationTask = nil
++                self.isCreating = false
++                if !(error is CancellationError) {
++                    self.toastBarData = ToastBarData(error.localizedDescription, type: .failure)
++                }
++            }
+         }
+     }
++
++    func onDisappear() {
++        creationID = nil
++        creationTask?.cancel()
++        creationTask = nil
++        isCreating = false
++    }
++
++    deinit {
++        creationTask?.cancel()
++    }
+ }
+--- a/Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeView.swift
++++ b/Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeView.swift
+@@ -13,17 +13,22 @@
+ struct CreateObjectTypeView: View {
+ 
+     @State private var model: CreateObjectTypeViewModel
++    @Environment(\.dismiss) private var dismiss
+ 
+     init(data: CreateObjectTypeData, completion: ((_ type: ObjectType) -> ())? = nil) {
+         _model = State(initialValue: CreateObjectTypeViewModel(data: data, completion: completion))
+     }
+     
+     var body: some View {
+-        ObjectTypeInfoView(info: model.info) { info in
++        ObjectTypeInfoView(info: model.info, dismissOnSave: false, isSubmitting: model.isCreating) { info in
+             model.onCreate(info: info)
+         }
+         .onAppear {
++            model.dismiss = dismiss
+             model.onAppear()
+         }
++        .onDisappear { model.onDisappear() }
++        .interactiveDismissDisabled(model.isCreating)
++        .snackbar(toastBarData: $model.toastBarData)
+     }
+ }
+--- a/Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift
++++ b/Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift
+@@ -30,8 +30,9 @@
+     private var typesService: any TypesServiceProtocol
+     
+     private let completion: (_ info: ObjectTypeInfo) -> ()
++    private let dismissOnSave: Bool
+     
+-    init(info: ObjectTypeInfo, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {
++    init(info: ObjectTypeInfo, dismissOnSave: Bool = true, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {
+         self.name = info.singularName
+         self.pluralName = info.pluralName
+         self.icon = info.icon
+@@ -39,6 +40,7 @@
+         self.mode = info.mode
+     
+         self.completion = completion
++        self.dismissOnSave = dismissOnSave
+     }
+     
+     func onNameChange(old: String, new: String) {
+@@ -48,7 +50,7 @@
+     }
+     
+     func onSaveTap() {
+-        dismiss?()
++        if dismissOnSave { dismiss?() }
+         completion(ObjectTypeInfo(singularName: name, pluralName: pluralName, icon: icon, color: color, mode: mode))
+     }
+     
+--- a/Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoView.swift
++++ b/Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoView.swift
+@@ -29,10 +29,12 @@
+ 
+ struct ObjectTypeInfoView: View {
+     @State private var model: ObjectTypeInfoViewModel
++    private let isSubmitting: Bool
+     @Environment(\.dismiss) private var dismiss
+ 
+-    init(info: ObjectTypeInfo, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {
+-        _model = State(initialValue: ObjectTypeInfoViewModel(info: info, completion: completion))
++    init(info: ObjectTypeInfo, dismissOnSave: Bool = true, isSubmitting: Bool = false, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {
++        self.isSubmitting = isSubmitting
++        _model = State(initialValue: ObjectTypeInfoViewModel(info: info, dismissOnSave: dismissOnSave, completion: completion))
+     }
+     
+     var body: some View {
+@@ -63,7 +65,7 @@
+             button
+             Spacer.fixedHeight(15)
+         }
+-        .disabled(model.mode.isPreview)
++        .disabled(model.mode.isPreview || isSubmitting)
+         .padding(.horizontal, 16)
+         .background(Color.Background.secondary)
+     }
+@@ -107,7 +109,7 @@
+     private var button: some View {
+         switch model.mode {
+         case .create:
+-            StandardButton(Loc.create, style: .primaryLarge) { model.onSaveTap() }
++            StandardButton(Loc.create, inProgress: isSubmitting, style: .primaryLarge) { model.onSaveTap() }
+                 .disabled(!model.isCreateButtonEnabled)
+         case .edit:
+             StandardButton(Loc.save, style: .primaryLarge) { model.onSaveTap() }

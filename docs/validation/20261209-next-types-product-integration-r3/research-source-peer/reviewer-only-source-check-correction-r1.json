@@ -1,0 +1,30 @@
+{
+  "correctedChecker": {
+    "bytes": 22406,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-cross-space-types-original-source-peer-r1/check-complete-original-cross-space-types-source-r2.py",
+    "sha256": "9bd8c6e0db429af44122b71630e4c5031e908fda745af691b2e4a1cbdd343773"
+  },
+  "explanation": "The reviewer-only substring SubscriptionStorage(subId: also occurs within the declaration createSubscriptionStorage(subId:. Counting the complete original let storage = SubscriptionStorage(subId: call fixes that observation. No producer source, fixture, contract or acceptance predicate changed.",
+  "operations": [
+    {
+      "after": "provider_factory.count(\"let storage = SubscriptionStorage(subId:\")==1",
+      "before": "provider_factory.count(\"SubscriptionStorage(subId:\")==1"
+    }
+  ],
+  "originalChecker": {
+    "bytes": 22392,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-cross-space-types-original-source-peer-r1/check-complete-original-cross-space-types-source-r1.py",
+    "sha256": "907e3a3f4dc65654f3cc11e3e9892f4bcb755d4e65f8a71334dcc70cfa3514bb"
+  },
+  "originalCompleteStderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-cross-space-types-original-source-peer-r1/check-complete-original-cross-space-types-source-r1.py\", line 218, in <module>\n    require(\"original provider weak cache and one actual storage factory retained\",\"private var subscriptionCache = [String: Weak<SubscriptionStorage>]()\" in provider and provider_factory.count(\"SubscriptionStorage(subId:\")==1)\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-cross-space-types-original-source-peer-r1/check-complete-original-cross-space-types-source-r1.py\", line 53, in require\n    assert condition, label\n           ^^^^^^^^^\nAssertionError: original provider weak cache and one actual storage factory retained\n",
+  "originalReturnCode": 1,
+  "producerSourceChanged": false,
+  "producerTestOrRuntimeExecuted": false,
+  "retainedOriginalFailedExecution": {
+    "bytes": 1409,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-cross-space-types-original-source-peer-r1/actual-independent-original-source-check-r1.json",
+    "sha256": "b05506479bed5ecf8287af8e71d969f4d7fc3f7b8473f6eb086fbab47b71b3d5"
+  },
+  "schema": "research-types-reviewer-only-correction/1",
+  "wholeForwardAndReverseExact": true
+}

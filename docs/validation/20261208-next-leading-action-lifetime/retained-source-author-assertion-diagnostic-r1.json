@@ -1,0 +1,20 @@
+{
+  "priorSourceAuthorResult": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_065c193f524744f29490a0a277a1d522/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_065c193f524744f29490a0a277a1d522/script.py\", line 20, in <module>\n    assert b'for style:' not in fixture\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+    "duration": 0.25,
+    "returncode": 1,
+    "hub_request_id": "hreq_dd26807a14834787"
+  },
+  "cause": "An overbroad author-only substring assertion matched the valid actionName(for style:) parameter declaration. The loop was already the intended inferred pattern. No production, fixture, or proof outputs were written before this assertion.",
+  "correction": "Restrict the author check to the exact indented for-loop prefix. Source strings unchanged."
+}

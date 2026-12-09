@@ -29,10 +29,12 @@ struct ObjectTypeInfo: Identifiable, Hashable {
 
 struct ObjectTypeInfoView: View {
     @State private var model: ObjectTypeInfoViewModel
+    private let isSubmitting: Bool
     @Environment(\.dismiss) private var dismiss
 
-    init(info: ObjectTypeInfo, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {
-        _model = State(initialValue: ObjectTypeInfoViewModel(info: info, completion: completion))
+    init(info: ObjectTypeInfo, dismissOnSave: Bool = true, isSubmitting: Bool = false, completion: @escaping (_ info: ObjectTypeInfo) -> ()) {
+        self.isSubmitting = isSubmitting
+        _model = State(initialValue: ObjectTypeInfoViewModel(info: info, dismissOnSave: dismissOnSave, completion: completion))
     }
     
     var body: some View {
@@ -63,7 +65,7 @@ struct ObjectTypeInfoView: View {
             button
             Spacer.fixedHeight(15)
         }
-        .disabled(model.mode.isPreview)
+        .disabled(model.mode.isPreview || isSubmitting)
         .padding(.horizontal, 16)
         .background(Color.Background.secondary)
     }
@@ -107,7 +109,7 @@ struct ObjectTypeInfoView: View {
     private var button: some View {
         switch model.mode {
         case .create:
-            StandardButton(Loc.create, style: .primaryLarge) { model.onSaveTap() }
+            StandardButton(Loc.create, inProgress: isSubmitting, style: .primaryLarge) { model.onSaveTap() }
                 .disabled(!model.isCreateButtonEnabled)
         case .edit:
             StandardButton(Loc.save, style: .primaryLarge) { model.onSaveTap() }
