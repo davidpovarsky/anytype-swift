@@ -1,0 +1,172 @@
+{
+  "schema": "pinkha-root-current-source-consumption-r14",
+  "atUTC": "2026-12-09T07:39:25.722678+00:00",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "base": "45c5465f0ff3292ab1e3f5aaab100981d2825133",
+  "baseTree": "ed5dbef31f8048f4ed49c141dae5d0402d4ad03b",
+  "originalAgent": "agent-e2a8983ce38a48c29f0de285776e3d45",
+  "originalSource": "2a5c43ef966ea341fd95e03b94bea3d0363815bd",
+  "originalFinal": "e2ff0b195183e624657d4d66b09f61a067ebf5b6",
+  "originalAncestry": [
+    "c1eacdbafb14f21b61e3696b0eb0776a2ae5941a",
+    "2a5c43ef966ea341fd95e03b94bea3d0363815bd",
+    "e2ff0b195183e624657d4d66b09f61a067ebf5b6"
+  ],
+  "normalOrderedParents": [
+    "45c5465f0ff3292ab1e3f5aaab100981d2825133",
+    "e2ff0b195183e624657d4d66b09f61a067ebf5b6"
+  ],
+  "sourceOnly": true,
+  "task": "1221310716694777",
+  "exactConsumedBodies": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+      "bytes": 47786,
+      "sha256": "b5cfa307476f31a27af63748c00f7a23b67e8757e72a31be4b174dcf97021485",
+      "gitBlob": "d292857ec48d6a29fa776ea9c776cf54f694e820"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureClearBusyLifetimeTests.swift",
+      "bytes": 51401,
+      "sha256": "dc7d98ff4658a081f5675af523656b02d727d042da3fed5ca4a7a944d7d68890",
+      "gitBlob": "652773ee083d5b13fd8a816becdfd9d275a0af36"
+    },
+    {
+      "path": "docs/validation/20261209-next-native-quick-capture-clear-busy/README.md",
+      "bytes": 8720,
+      "sha256": "da087c4dc8a27c24d3251be7038f6fbb88ac0b2e9b76798ac193a71818ddf40c",
+      "gitBlob": "4fb3746083079e8367b23e31c65612305e7f0248"
+    },
+    {
+      "path": "docs/validation/20261209-next-native-quick-capture-clear-busy/source-review-r1.json",
+      "bytes": 46521,
+      "sha256": "2c77c7430c6362efb72947e8ee963b0ce839db14b8014d716cbf41be878ae76e",
+      "gitBlob": "81ab0f57a63d497c20f6ebffaaec18c088e11d65"
+    },
+    {
+      "path": "docs/validation/20261209-next-native-quick-capture-clear-busy/publication-readback-r1.json",
+      "bytes": 23801,
+      "sha256": "f7d053a4a3fe32b786fa44004854b3fb47497f39e7dd8ff3c87a07374e8057e6",
+      "gitBlob": "2dae25e5cac59b4f67a4a97aca68579ace113f2a"
+    }
+  ],
+  "sourceBehavior": [
+    "Retain every unfinished original Clear task under its operation identity and record the generation of the active Clear busy lease.",
+    "Keep original synchronous reviewed/no-argument admission and store the actual task before returning.",
+    "Before next draft generation, release only a still-current Clear-owned busy lease, retire its active identity and cancel all retained Clear handles without dropping unfinished ones.",
+    "Remove only the actually completed handle and release busy only for the current operation/stored/current generation; old ACK/error/reopen cannot unlock newer Send/Clear/space work or a published sheet.",
+    "Preserve original positive ACK after late cancellation, current deleted-editor reset, fresh lookup and original retry behavior without deletion replay or rollback.",
+    "Preserve the pre-retirement canCleanUp decision; onDismiss cancels and awaits all unfinished Clears alongside the original existing cleanup, Send and subscription work."
+  ],
+  "rootIndependentReview": {
+    "fullOriginalVMChangeAndNewFixtureRead": true,
+    "newMethods": [
+      "testReplacementReleasesTheOldClearBusyLeaseBeforeItsPositiveAck",
+      "testReplacementReleasesTheOldClearBusyLeaseBeforeItsFailure",
+      "testReopeningTheSameIdsAndDocumentStillRetiresTheOldClearBusyLease",
+      "testReplacementReleasesBusyWhileTheOldAcknowledgedClearIsStillReopening",
+      "testRetiredClearAckCannotUnlockANewerOriginalSend",
+      "testRetiredClearErrorCannotUnlockANewerOriginalSend",
+      "testRetiredClearAckCannotUnlockOrResetTheNewPublishedSheet",
+      "testRetiredClearErrorCannotUnlockOrToastIntoTheNewPublishedSheet",
+      "testRetiredClearAckCannotUnlockANewerReviewedClear",
+      "testRetiredClearErrorCannotUnlockANewerReviewedClear",
+      "testRetiredReopenAckCannotUnlockOrReplaceANewerClear",
+      "testRetiredReopenErrorCannotUnlockOrOfferRetryOverANewerClear",
+      "testRetiredClearAckCannotUnlockTheActualNewSpaceInspection",
+      "testRetiredClearErrorCannotUnlockTheActualNewSpaceInspection",
+      "testDismissalWaitsForRetiredClearAckAfterNewestClearAck",
+      "testDismissalWaitsForRetiredClearErrorAfterNewestClearAck",
+      "testDismissalWaitsForNewestClearAckAfterRetiredClearAck",
+      "testDismissalWaitsForNewestClearErrorAfterRetiredClearAck",
+      "testDismissalRetainsAllThreeUnfinishedClearOperations",
+      "testDismissalAlsoWaitsForRetiredReopenAfterNewerClearFinishes",
+      "testRetiredClearCompletionDoesNotForgetTheCurrentClearBeforeDismissal",
+      "testCompletedCurrentClearDoesNotForgetAnOlderClearBeforeDismissal",
+      "testSuccessfulClearReopenReleasesItsOwnLeaseAfterReplacingTheDocument",
+      "testFailedCurrentClearReleasesItsLeaseAndAllowsAnExplicitNewClear",
+      "testLateCancelledCurrentClearAckKeepsOriginalRetryWithoutRepeatingClear",
+      "testFailedReopenReleasesTheCurrentLeaseForTheOriginalRetryEntry",
+      "testCancellationBeforeOwnedClearEntryAllowsDismissalWithoutDispatch",
+      "testOriginalVoidEntryStillAdmitsOnceAndCanBeUsedAfterActualCompletion",
+      "testBusyDismissalKeepsItsPreRetirementNoCleanupDecisionForAnEmptyDraft",
+      "testDismissedCoordinatorRejectsOldReviewedAndDirectClearWithoutANewHandle"
+    ],
+    "newFixtureHelpersAndSchedulesRead": true,
+    "freshCurrentVMPreimageExact": "c299bac756196169b9956c8ae154925a1e61f996",
+    "canonicalNewFixtureAbsence": "404 from current45c",
+    "fullWholeLineForwardAndInverseExact": true,
+    "originalSourceBodyEditsByRoot": 0,
+    "sourceFinding": "Current replacement can retire only Clear current generation busy while retaining unfinished handles. Deferred old completion cannot release newer Send/Clear/space/published state. Preserve positiveoriginalACK/deleted-editorreset/freshlookup/retry andcapturecleanupdecisionbeforebusyretirement. Current R12Study/R13strictfixture unrelated preserved by base-tree overlay.",
+    "sourceReproduction": "Code-path observation only; baseline/candidate native schedules NOT_RUN."
+  },
+  "originalProducerSourceQualification": {
+    "protectedFullOriginalBodies": 41,
+    "priorFixtureFiles": 10,
+    "priorFixtureDeclarations": 235,
+    "priorFrameworkCounts": {
+      "XCTest": 134,
+      "SwiftTesting": 101
+    },
+    "newXCTestDeclarations": 30,
+    "totalQuickCaptureDeclarations": 265,
+    "newSharedScenarioHelpers": 6,
+    "newMethodsDelegatingToScenarioHelpers": 16,
+    "originalCoordinatorRegionsByteIdentical": 14,
+    "fullForwardInverseEdits": 9,
+    "View": "bd223a1facf1fd824a61da34abb455bb98cf1877",
+    "originalSendAndSubscriptions": true,
+    "originalClearReviewSourceACKAndRetry": true,
+    "originalServiceDraftStorageProviderAndSDKOwnership": true,
+    "originalSpaceAppearDiscoveryBodies": true,
+    "originalProjectSchemeAndPlan": true,
+    "canonicalLowerRoot": "AnytypeTests",
+    "canonicalFixtureTree": "80937937012c625731389ca7c1f662180ac23e9d",
+    "distinctUpperRootUnchanged": "a18fa30d4934f9390475f0d02a61ff0750452dea",
+    "all48OriginalCanonicalLeavesUnchanged": true
+  },
+  "publicationPlan": {
+    "baseTreeOverlay": true,
+    "onlyFiveExactOriginalBodiesPlusThisProof": true,
+    "sharedBranchSingleRootWriter": true,
+    "force": false,
+    "allActualFinalBodiesToBeReadBack": true
+  },
+  "trackedSources": {
+    "bodies": 129,
+    "bytes": 2342518,
+    "ledger": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-clear-busy-current-review-r1/COMPLETE_CUMULATIVE_ORIGINAL_SOURCE_LEDGER_R14.json",
+      "bytes": 36662,
+      "sha256": "3b477399a988c38eb7591879efcd0444c635dec15d97bfe06988f56b8a247b3c",
+      "gitBlob": "805e07823e67964fed0806c74332bc25ffa3297d"
+    }
+  },
+  "completeInputs": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-clear-busy-current-review-r1/COMPLETE_ROOT_CLEAR_R14_INPUTS_R1.private.json",
+    "bytes": 273047,
+    "sha256": "d3544b2a82b1246ff49bf81c45d41011e5247eecaaaf1b1cb140411c86c8ce32",
+    "gitBlob": "38d2f23f700e256c26bb201eb0650aac6a891753"
+  },
+  "runtime": {
+    "SwiftGrammar": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "App": "NOT_RUN",
+    "newAndRetainedFixtureExecution": "NOT_RUN",
+    "iPhone": "NOT_RUN",
+    "iPad": "NOT_RUN",
+    "MacInvocations": 0,
+    "NativeInvocations": 0
+  },
+  "limitations": [
+    "Baseline source observation is a replacement staying busy until old Clear completion. Newer busy-action overlap becomes reachable after retirement repair; no baseline or candidate runtime schedule was executed here.",
+    "All30 new cases are source declarations. Six shared assertion helpers contain the complete asynchronous schedules for16 parameter-variant declarations; the remaining14 have inline schedules.",
+    "Busy release follows operation/generation ownership, not the already deleted document's identity; the same successful Clear must release busy after reopening its fresh document.",
+    "An admitted original deletion may still positively acknowledge after cancellation, including when that same object has been reopened. This consumer layer adds no deletion precondition, data rollback, replay, native authority or service atomicity.",
+    "Dismissal waits for actual cooperative completion with no forced deadline. The fixture's30ms held-RPC observation window is not a production timeout or performance proof.",
+    "Source qualification does not establish mounted SwiftUI outside-tap, App compile, native SDK, offline, data durability or distribution acceptance.",
+    "Space/conflict/onAppear/discovery follow-ups remain separate and unchanged. No additional production mutation is assigned by this handoff."
+  ],
+  "scopeBoundary": "Original service/storage/editor/provider/project/plan remain inherited. No source rollback ornativeatomicityclaim; ownerclaims preserved. Space/appear/discovery followups separate. TaskremainsOPEN."
+}

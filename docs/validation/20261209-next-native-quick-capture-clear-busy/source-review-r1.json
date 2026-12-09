@@ -1,0 +1,1105 @@
+{
+  "schema": "original-quickcapture-clear-busy-source-review-r1",
+  "base": "c1eacdbafb14f21b61e3696b0eb0776a2ae5941a",
+  "baseTree": "584b121df49cd60d2a4bd1d005393a03cd522f15",
+  "branch": "codex/chatgpt-next-native-quickcapture-clear-busy-e2a8983c-20261209",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "sourceFiles": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+      "bytes": 47786,
+      "sha256": "b5cfa307476f31a27af63748c00f7a23b67e8757e72a31be4b174dcf97021485",
+      "gitBlob": "d292857ec48d6a29fa776ea9c776cf54f694e820"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureClearBusyLifetimeTests.swift",
+      "bytes": 51401,
+      "sha256": "dc7d98ff4658a081f5675af523656b02d727d042da3fed5ca4a7a944d7d68890",
+      "gitBlob": "652773ee083d5b13fd8a816becdfd9d275a0af36"
+    }
+  ],
+  "completeForwardInverseEdits": [
+    {
+      "label": "retain-all-unfinished-clear-handles-and-active-generation",
+      "old": "    @ObservationIgnored\n    private var clearDraftTask: Task<Void, Never>?\n    @ObservationIgnored\n    private var clearDraftOperationId: UUID?\n",
+      "new": "    @ObservationIgnored\n    private var clearDraftTasks = [UUID: Task<Void, Never>]()\n    @ObservationIgnored\n    private var clearDraftOperationId: UUID?\n    @ObservationIgnored\n    private var clearDraftOperationGeneration: Int?\n",
+      "oldSHA256": "52eee67e2298f510af8319c88298ac0cbf9643106fa5fd14e28bd28dcd1c297e",
+      "newSHA256": "56bd19d05516102b1d58e11b3aa344025fc540351a24b2c6881f04d0ca0a04b5"
+    },
+    {
+      "label": "snapshot-all-clear-handles-for-dismissal",
+      "old": "        let clearingTask = clearDraftTask\n",
+      "new": "        let clearingTasks = Array(clearDraftTasks.values)\n",
+      "oldSHA256": "386889de314e6270da375966bb265fb5adc12ff028907da9d73f6e3a973d30c1",
+      "newSHA256": "20b3433f956acf27f1c16e7bbc82e9ba34727f7a21ed3a83220d8c1f28895833"
+    },
+    {
+      "label": "cancel-every-owned-clear-at-dismissal",
+      "old": "        clearingTask?.cancel()\n",
+      "new": "        for task in clearingTasks { task.cancel() }\n",
+      "oldSHA256": "3a65a2f5e3c4b58e5e226850e38aef1f1d5a67902423915a3c255b651cea0b59",
+      "newSHA256": "a357a2f7589767c177cfa64cbcafb5eef16e32627ef87f6048b5509de1db06dd"
+    },
+    {
+      "label": "await-every-actual-clear-completion-at-dismissal",
+      "old": "        await clearingTask?.value\n",
+      "new": "        for task in clearingTasks { await task.value }\n",
+      "oldSHA256": "2fde4ec2a56428457d9687b1c7d9c8f6717e9f2c12e2f599257b0df38b6fb24d",
+      "newSHA256": "e5b097897046da8952186f285bad649f7bb3d807e9fc3d6c71485f6c2ebd0031"
+    },
+    {
+      "label": "bind-current-clear-busy-generation-at-admission",
+      "old": "        clearDraftOperationId = operationId\n        isProcessing = true\n",
+      "new": "        clearDraftOperationId = operationId\n        clearDraftOperationGeneration = generation\n        isProcessing = true\n",
+      "oldSHA256": "a3cdb58c849af6b3f678a6d3c4159cb3070ebefbb5421059a08c69d01f0b860c",
+      "newSHA256": "14062114b9369fe1ebc97605de3771fc5e6fb0110c7aba17f5337bfed83ddbef"
+    },
+    {
+      "label": "store-each-admitted-clear-handle-without-forgetting-retired-work",
+      "old": "        clearDraftTask = task\n        return task\n",
+      "new": "        clearDraftTasks[operationId] = task\n        return task\n",
+      "oldSHA256": "437ba84587d75824ca2249f474383587f0ca38aae08a687b14687c0fe3eff643",
+      "newSHA256": "7c0966e00f8fe823061982cc28cb30832d53d316b5517791062a808dc2a28a41"
+    },
+    {
+      "label": "retire-actual-handle-and-release-only-current-owned-busy",
+      "old": "        defer {\n            if clearDraftOperationId == operationId {\n                clearDraftOperationId = nil\n                clearDraftTask = nil\n                isProcessing = false\n            }\n        }\n",
+      "new": "        defer {\n            // The clear may have reopened a fresh document in this generation.\n            // Its busy lease belongs to the operation, not the deleted document.\n            let ownsBusyState = clearDraftOperationId == operationId &&\n                clearDraftOperationGeneration == generation && draftGeneration == generation\n            clearDraftTasks.removeValue(forKey: operationId)\n            if clearDraftOperationId == operationId {\n                clearDraftOperationId = nil\n                clearDraftOperationGeneration = nil\n            }\n            // A retired clear cannot unlock a newer action or a published sheet.\n            if ownsBusyState && !hasPublished { isProcessing = false }\n        }\n",
+      "oldSHA256": "3a45bf00382a597c2a18a45e5fd28a0267518ddd9508e96c2c929ff378a71c03",
+      "newSHA256": "843486df4588ffa0bd242e2cb8ee74b02e1ef68555b47dc852b17cea7e94a2cd"
+    },
+    {
+      "label": "retire-clear-lease-before-next-generation",
+      "old": "        clearDraftTask?.cancel()\n        retireSendOperations()\n",
+      "new": "        retireClearDraftOperations()\n        retireSendOperations()\n",
+      "oldSHA256": "541ddea89422df933a2a08cebcdaf6710563146c4717dea2202c50e63fbf9862",
+      "newSHA256": "7864ab37c1d3dbb30e8c55b154080637fdef4e19a0e06ad8644b89bf67b17e20"
+    },
+    {
+      "label": "release-only-current-clear-lease-while-retaining-unfinished-tasks",
+      "old": "    private func retireSendOperations() {\n",
+      "new": "    private func retireClearDraftOperations() {\n        // Replacing the draft must not stay busy while a cancelled original\n        // clear/reopen RPC is still finishing. Retire only this clear's lease.\n        if clearDraftOperationId != nil, clearDraftOperationGeneration == draftGeneration, !hasPublished {\n            isProcessing = false\n        }\n        clearDraftOperationId = nil\n        clearDraftOperationGeneration = nil\n        // Actual completion removes each handle; dismissal still owns all of\n        // them even when another clear has been admitted on a replacement.\n        for task in clearDraftTasks.values { task.cancel() }\n    }\n\n    private func retireSendOperations() {\n",
+      "oldSHA256": "6e90e431e2faa427377bb714500ae9701e2432f966f8953f23807dd1f591cab1",
+      "newSHA256": "774401dd3aa7578aced7657780fab59ea06fe175ca8b672362ca22325c9cb915"
+    }
+  ],
+  "protectedOriginalBodies": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+      "bytes": 8980,
+      "sha256": "2bf12f51d1fab03a1d1dd2707427d911b1207d9d6bdcddd9ecc1a86d304f0eee",
+      "gitBlob": "bd223a1facf1fd824a61da34abb455bb98cf1877"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSubscriptionLifetimeTests.swift",
+      "bytes": 59473,
+      "sha256": "c8498c02d091d58ad1f1de384dfd2dbc1269b1c7cd8af2d24ca4e02fdab3e036",
+      "gitBlob": "3af3ad6f104df4dece4959889e312b9ff1a88fa6"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSendLifetimeTests.swift",
+      "bytes": 54708,
+      "sha256": "7f0024e7a3ecf23d38afd7681bc20d55e7bfb80eb1a04ca852e91f0d00642879",
+      "gitBlob": "cf9c365112f964e999056f342be5c68c3ec5bb56"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift",
+      "bytes": 20871,
+      "sha256": "24f410455e225c36c4e8de2fce03ecb21220c67a6f9d8fea77bf6eb568790a5b",
+      "gitBlob": "2f8738d8856c579f5656dfadacf34cc9250651fe"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraft.swift",
+      "bytes": 20908,
+      "sha256": "fa3439886758884570c0fa7d06e6d756165e97b1182d43a802bd0794955c52e9",
+      "gitBlob": "b6f925f868ac1e2bb2de7b00de70baba6db2a3dd"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraftStorage.swift",
+      "bytes": 3018,
+      "sha256": "0e9946084a677831cd98d6fa3eae95f5de6b72a9603fbc1258eb8febf68dbbdc",
+      "gitBlob": "06556689551e3e63f0c038dfbbbc99e85e19d99a"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftStorageTests.swift",
+      "bytes": 10632,
+      "sha256": "e1088acac8fac56e63c1a02d7724b98d197a3ddc8e714eb9c03554c50c3ca1d9",
+      "gitBlob": "aa1de501063a8d6a7f5ef6629449c04ce2ba9c5b"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+      "bytes": 8311,
+      "sha256": "efa0c2c15cad55c3be40fd08629ecd628c6a3ff323b89b907302f80f0f504d50",
+      "gitBlob": "a664ad23fd82f7215b387699caedd396887635e0"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+      "bytes": 2713,
+      "sha256": "c2a391c5591e2d84d4df678c332c9c21680da28a80a508981f9c61193633457c",
+      "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+      "bytes": 5294,
+      "sha256": "002b3a8ee0a79a0836f2dc728ef6e0991c8854f5586e35166f1b4633712c7c29",
+      "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift",
+      "bytes": 18419,
+      "sha256": "d2ee99e38f23df03c4c096ec7cbd337ad4ba7840a00c30924e2c201adfa0b456",
+      "gitBlob": "28bfbb7ad4963e004129c1295186da121f203022"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+      "bytes": 44359,
+      "sha256": "e91246cddc1e75f23baa0c8ddbff89f4b434983ae02886e13a842702604272b9",
+      "gitBlob": "a33326c129be0d9ea8cad0b8c7ac14274150498b"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+      "bytes": 36458,
+      "sha256": "c963f709aeaeab0038a015303dafeb15552cfa93535302bd9d8fb7938eb4d5c7",
+      "gitBlob": "67458350c413f754e9752e949a30329640bd67ac"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureDraftActionLifetimeTests.swift",
+      "bytes": 39046,
+      "sha256": "2bef3021d82269d6bfdbd55376c2b8584006de14bd5e4a0c2a8af683165070de",
+      "gitBlob": "e84799dd06b8285c722629afcb73852d3fcd315f"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477"
+    },
+    {
+      "path": "Anytype/Sources/Analytics/AnytypeAnalytics/AnytypeAnalytics.swift",
+      "bytes": 6121,
+      "sha256": "f3d647f5fec33a8d656ae8705868b464cb904916cd60c833a44c9f07225e5a91",
+      "gitBlob": "a2c74fb3fdc11788bd078f48091e43c1a55c7da9"
+    },
+    {
+      "path": "Anytype/Sources/Analytics/AnytypeAnalytics/AnytypeAnalytics+Events.swift",
+      "bytes": 60680,
+      "sha256": "e3806d8dadb732a1e9def76bd5fe35d4afbcead20049577999117002e141cb36",
+      "gitBlob": "0e647f82bbbadab9475dcb95abdd5b383d774915"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppConfigurators/Configurators/AnalyticsConfigurator.swift",
+      "bytes": 1898,
+      "sha256": "23bc0c56e113e4d81950cbf04b0a86790990bde0ff7581080c7a56c1600b4179",
+      "gitBlob": "9089be610711cf88b9904b20e3c7df2baee2bf32"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppConfigurators/AppConfigurator.swift",
+      "bytes": 745,
+      "sha256": "6505f1efe268ca9c68b0c9e753ecb22d83b97bf7951b737721810412ab86c3cc",
+      "gitBlob": "17b3133094cc79c285c29d898b2e322bd27bfe1b"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppDelegate.swift",
+      "bytes": 6887,
+      "sha256": "a89b45dae21995084e9fa6a9bfa02f87c1d960bc9988ad8fe4f3a1513a38f84d",
+      "gitBlob": "ebb6c943e24ac57b9f62f30e94d58db8586fff9d"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol.swift",
+      "bytes": 960,
+      "sha256": "c41dd53747e0f8245aac0c173e0738cbcb8419f717a8f73ae05a6f11479f3b10",
+      "gitBlob": "ebd88df90a7355661c1adaa92000853df0410f9f"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocument.swift",
+      "bytes": 21360,
+      "sha256": "104434695ee96b9b3f956930684dd59493ae958d09b77f48bd601106e6a266b3",
+      "gitBlob": "7ba871812e4e02277a980401789d5467f749ac4f"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Account/AccountManager.swift",
+      "bytes": 1291,
+      "sha256": "954494a8c39f3c913dccb824a4064fdc1199ea46b0afbd9c54fd35f7105b224b",
+      "gitBlob": "8b5d3d362f2c73b248b8b5b68e6ecda9a62f09e2"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Subscriptions/OpenedDocumentsProvider.swift",
+      "bytes": 1645,
+      "sha256": "750daf124050d987c6773827c0aa6dc0f829f47b3215dc5d312a757bbb9d8a2b",
+      "gitBlob": "0462c6c0a8408c775b99991776edaaa5b625fabc"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/DocumentsProvider/DocumentsProvider.swift",
+      "bytes": 4805,
+      "sha256": "7d776c62831f27f56c85e74f3bbf25a2adf80e376c7bac27d5a424010dd34246",
+      "gitBlob": "c2084935888ac6d0a46f508be1ea6ddfd42663dd"
+    },
+    {
+      "path": "AnytypeTests/Markdown/Mocks/MockBaseDocument.swift",
+      "bytes": 3314,
+      "sha256": "75fd381db7b276bbfaec20f00a359ddd21f2525f2cf3c69faa08647fbb6a743a",
+      "gitBlob": "54b20af353ebedc6dc3b6a0e8f271c1b686a8af5"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/NavigationBar/SyncStatus/SyncStatusData.swift",
+      "bytes": 1428,
+      "sha256": "9c5b93965e181f651e4d9ab56bb1e125933f1efe46b16411561b1dfbe94e9345",
+      "gitBlob": "507c45234219b02c1a2c327c712cbcd0af6c1152"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountData.swift",
+      "bytes": 603,
+      "sha256": "cc30fb617864d35f82b07d220aa3f35f9804cd2d5e3d042fd7faffd019cc933b",
+      "gitBlob": "bcab335b6a9bef338df5d6a30291ae53f730628d"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountInfo.swift",
+      "bytes": 2767,
+      "sha256": "062b04e94232d70587a364a86369ccd9cc53736670177ee1fb0d5fc15985d6cd",
+      "gitBlob": "404e08f19fd7b4b6dfe1b2912ec6fd0823f8aafa"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountStatus.swift",
+      "bytes": 1074,
+      "sha256": "0b85558d5bcf88ef59c7f5462eee8a9100c9e6290bf356446ef30d18344f2d8d",
+      "gitBlob": "d9a7782ef1f102f43d719fba9df2d91f048cc668"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountConfiguration.swift",
+      "bytes": 1016,
+      "sha256": "0e080e3628005d394041141b06fb56acf66c4ce0a22afb9e9153f2056c3d845a",
+      "gitBlob": "bfe6c6dfbd4e6ab536ca642b7b4529173fc86cb1"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+      "bytes": 5994,
+      "sha256": "ca5d2957f2b3d6a691670d20e25cce1b5c2c663f7a4210f3c913fcd00332c082",
+      "gitBlob": "9b1cdc6356067353a8a5ab0c6079aeb79adab0e0"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+      "bytes": 2450,
+      "sha256": "da98aa3e52834bb8716233d11ee79a5f2c2ea9dbf4d6fd7e7edec6943c1b887d",
+      "gitBlob": "4678f4569647d7f07b82fb98635676519bb9f5a9"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+      "bytes": 1988,
+      "sha256": "e831c211f172ccf9f6f79d59db569ef7ce38d73486209a95134d684b9d53c2bb",
+      "gitBlob": "28b6281e2541f1d7ad6ecde321997562dc59a14a"
+    },
+    {
+      "path": "Anytype/Sources/PreviewMocks/Mocks/Models/ParticipantSpaceViewDataMock.swift",
+      "bytes": 438,
+      "sha256": "70f7bd54686473dc3990c6793538d163cea48c61404f124d3666b349598f1cfa",
+      "gitBlob": "c37cf244dd5ced09bcca7260cc0e9fbf1022ba49"
+    },
+    {
+      "path": "Anytype/Sources/PreviewMocks/Mocks/Models/SpaceViewMock.swift",
+      "bytes": 1384,
+      "sha256": "d4b14b0bd77dd98d2fa2269507cf8c2a67f732e8aa8e145eb0a4fdc9f1512dc1",
+      "gitBlob": "f49b05b99a54f216801d1f93f6f75955cda4a449"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/SpaceStorage/Models/SpaceView.swift",
+      "bytes": 8436,
+      "sha256": "3e0eb5c308f1577f9ac0361025c93dc711acee3bae4ec538a3430c7bc10707c9",
+      "gitBlob": "c8e826322240520f1df6812a33f886ee1db0a58d"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Space/SpaceAliases.swift",
+      "bytes": 438,
+      "sha256": "6028032d83fbeb2f2c7195a79ef3dcb287dc6477fb0ec6508bd52af336ed2464",
+      "gitBlob": "46b97c846d6dd059bcb8bbd6f16618f1b3aefd0f"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Space/SpaceAccessType.swift",
+      "bytes": 668,
+      "sha256": "ad7f5f39a27351c4962ed4ef3271ca1bebbe31e5689f598b1fd1d27c5923b6b7",
+      "gitBlob": "b521513485504e960858f2223cf153d84261b8c5"
+    }
+  ],
+  "preservedCoordinatorRegions": [
+    {
+      "name": "originalAppearanceAndDiscovery",
+      "bytes": 1354,
+      "sha256": "57120a727b6f65341bcad5ec7831761562e0d82e6f59ec87b2f1f6a8b81a813c",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalSubscriptionEntryAndPairs",
+      "bytes": 2119,
+      "sha256": "1ab828739d4cf3bfcfe21667968f14723b42e66b1fb470ceb215900738a6c8e1",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalSendFlow",
+      "bytes": 4278,
+      "sha256": "3b6abb03fb3f11c3d21bb0eb49d9b6960e301a2a38922949f3b7f6dab3216a2d",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalClearReviewAndExactSource",
+      "bytes": 3016,
+      "sha256": "5e3e12e8601054821a7ccd015801015894068b2c6bfe9ef1eafbf2edcb65a643",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalSpaceSelectionAndConfirmation",
+      "bytes": 8214,
+      "sha256": "d3593ebf5673874f3546fa6ccc38bcea72f021b01176e0e132f378c9ed7793f4",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalMove",
+      "bytes": 1228,
+      "sha256": "313c05f4ea953cc559ae130d1af039d7a2a5c87c67b92ee14e108b29d7186414",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalSendRetirement",
+      "bytes": 708,
+      "sha256": "0a0fb4feeea7036929e0fb6ddd405bb0fb3f858647a7f73c51276731075da541",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalGenerationPredicate",
+      "bytes": 131,
+      "sha256": "35157d7d36a4340591f41b045b8ab2796472d2e604b3a9865d4c3f7835cac900",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalSubscriptionQualificationAndConsumers",
+      "bytes": 4239,
+      "sha256": "5e775c19454cfd1e82ec5ec609e8337df88689dfef6605e3812a8eedbea956bd",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalOpenAndSetup",
+      "bytes": 2516,
+      "sha256": "021b21fd4b6daa8512928a038df42b4959e2829b19b67da3cfc75d7d1d8cef72",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalCleanupAndSpaceLookup",
+      "bytes": 973,
+      "sha256": "89959f54628bcd517623639fe8b9d41b4aa46e98155c2b9ee069e9eb23f0aa3e",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalResetAndEditorUtilities",
+      "bytes": 1075,
+      "sha256": "28ac382829e8fd5bc2ba308db8986b7e7cae6c867b00787b5e532a4e59f721c1",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalClearSourceChecksPositiveACKAndFreshLookupRetry",
+      "bytes": 2591,
+      "sha256": "e61747b2e67a240163ce6c14195439775dfe7354e937b846e07d1f44923e99a4",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalSynchronousClearAdmissionGuards",
+      "bytes": 478,
+      "sha256": "7db469b8dab6c4292d3054c551379c03e39d79997fb231643adf828b9b7fca68",
+      "fullBodyPreserved": true
+    }
+  ],
+  "originalServiceCallInventoryUnchanged": {
+    "discoverDrafts": 1,
+    "commitDraft": 1,
+    "clearDraft": 2,
+    "obtainDraft": 3,
+    "hasDraftWithContent": 1,
+    "lastCaptureSpaceId": 1,
+    "moveDraft": 1,
+    "deleteDraftIfEmpty": 1
+  },
+  "originalPreRetirementCleanupDecisionUnchanged": true,
+  "existingFixtureInventory": [
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSubscriptionLifetimeTests.swift",
+      "gitBlob": "3af3ad6f104df4dece4959889e312b9ff1a88fa6",
+      "xctestDeclarations": 34,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSendLifetimeTests.swift",
+      "gitBlob": "cf9c365112f964e999056f342be5c68c3ec5bb56",
+      "xctestDeclarations": 36,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftStorageTests.swift",
+      "gitBlob": "aa1de501063a8d6a7f5ef6629449c04ce2ba9c5b",
+      "xctestDeclarations": 12,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+      "gitBlob": "a664ad23fd82f7215b387699caedd396887635e0",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 19,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+      "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 4,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+      "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 7,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift",
+      "gitBlob": "28bfbb7ad4963e004129c1295186da121f203022",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 30,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+      "gitBlob": "a33326c129be0d9ea8cad0b8c7ac14274150498b",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 41,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+      "gitBlob": "67458350c413f754e9752e949a30329640bd67ac",
+      "xctestDeclarations": 24,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureDraftActionLifetimeTests.swift",
+      "gitBlob": "e84799dd06b8285c722629afcb73852d3fcd315f",
+      "xctestDeclarations": 28,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    }
+  ],
+  "newFixtureCases": [
+    {
+      "name": "testReplacementReleasesTheOldClearBusyLeaseBeforeItsPositiveAck",
+      "bytes": 163,
+      "sha256": "e47fd3b5c61f709fe0c47d064a4dff101dd1de63248d769f02f67f3786deda29",
+      "sharedScenario": "checkReplacementReleasesClear",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testReplacementReleasesTheOldClearBusyLeaseBeforeItsFailure",
+      "bytes": 160,
+      "sha256": "380f0bac92a0741ee62703235b606d2f283f321546356ee553fcec47fd4cc182",
+      "sharedScenario": "checkReplacementReleasesClear",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testReopeningTheSameIdsAndDocumentStillRetiresTheOldClearBusyLease",
+      "bytes": 1199,
+      "sha256": "afa22e1a47346d8b61f324a0ab82202bed7b54be2650f404a674a9b5f758014d",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testReplacementReleasesBusyWhileTheOldAcknowledgedClearIsStillReopening",
+      "bytes": 1188,
+      "sha256": "3eada69ef0bca0531a3b4039a7f83e81bbe3c81fb5038a09f06e0ca6fa8ba04f",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearAckCannotUnlockANewerOriginalSend",
+      "bytes": 172,
+      "sha256": "9fe7994a8480350304c8a8c153ee60a1bb555c0041e6647cdb1144b98a8368e2",
+      "sharedScenario": "checkRetiredClearAgainstSend",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearErrorCannotUnlockANewerOriginalSend",
+      "bytes": 175,
+      "sha256": "201b12c930e6ba1d7a49a116c99b2dfcfe37b91e204b882f7b05c7f153eab359",
+      "sharedScenario": "checkRetiredClearAgainstSend",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearAckCannotUnlockOrResetTheNewPublishedSheet",
+      "bytes": 180,
+      "sha256": "9efed3efc7ab3cc65d87a6f13ea904e0476eb9864a1c531cbcb40cc8bcee9268",
+      "sharedScenario": "checkRetiredClearAgainstSend",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearErrorCannotUnlockOrToastIntoTheNewPublishedSheet",
+      "bytes": 187,
+      "sha256": "74a347997fba7a37009bb3804c3f5121a4a1bb34c6a21a94bd47ccb030cc9cbc",
+      "sharedScenario": "checkRetiredClearAgainstSend",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearAckCannotUnlockANewerReviewedClear",
+      "bytes": 150,
+      "sha256": "acd5008f75189c3c3fb64560c7f88fc7c1d1a81102bff1981fa145eaf779a389",
+      "sharedScenario": "checkRetiredClearAgainstClear",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearErrorCannotUnlockANewerReviewedClear",
+      "bytes": 153,
+      "sha256": "f137638b847852bb494ceb8ee897817ee8c22f1c236d71971764a2bf0253c14d",
+      "sharedScenario": "checkRetiredClearAgainstClear",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredReopenAckCannotUnlockOrReplaceANewerClear",
+      "bytes": 155,
+      "sha256": "a6bad5f2fa432c868ecb45865d87b33cf8d03750c1e8e63f184cb2bd441f49bb",
+      "sharedScenario": "checkRetiredReopenAgainstClear",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredReopenErrorCannotUnlockOrOfferRetryOverANewerClear",
+      "bytes": 165,
+      "sha256": "d34ef7a554a2ebd9b65361c7f6d7ea4479f958394835edbd42472f352b591a24",
+      "sharedScenario": "checkRetiredReopenAgainstClear",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearAckCannotUnlockTheActualNewSpaceInspection",
+      "bytes": 168,
+      "sha256": "ebd0f94ba278521d90c5b9617e074d544cf1d7b98f8377e2346c567b0f7c51f1",
+      "sharedScenario": "checkRetiredClearAgainstSpaceInspection",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearErrorCannotUnlockTheActualNewSpaceInspection",
+      "bytes": 171,
+      "sha256": "90417dd631e286a29fcb3f2a83077f036a77ecd64935b7f9712bb3800a6b9164",
+      "sharedScenario": "checkRetiredClearAgainstSpaceInspection",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalWaitsForRetiredClearAckAfterNewestClearAck",
+      "bytes": 174,
+      "sha256": "dd28d438ce41c80bffdf98502dff4e134af24816aa93ebddab9d3284fea207a2",
+      "sharedScenario": "checkDismissalDrainsBoth",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalWaitsForRetiredClearErrorAfterNewestClearAck",
+      "bytes": 175,
+      "sha256": "75efd2776f29a8f9ad03a00e61c83e25bc0e884578461739bd814bc71af0c6b7",
+      "sharedScenario": "checkDismissalDrainsBoth",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalWaitsForNewestClearAckAfterRetiredClearAck",
+      "bytes": 175,
+      "sha256": "e84aa5b853f96711632cc7c4c5df38bc41bec63851658e6efdcc7b93e1512f67",
+      "sharedScenario": "checkDismissalDrainsBoth",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalWaitsForNewestClearErrorAfterRetiredClearAck",
+      "bytes": 176,
+      "sha256": "55b94a2ebbf771b816a3a9337093001492060c6cc64a30cb2dca0f26bde9ac42",
+      "sharedScenario": "checkDismissalDrainsBoth",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalRetainsAllThreeUnfinishedClearOperations",
+      "bytes": 1846,
+      "sha256": "66e4f0d9a30bb5e4c9d63c1452af0c392fa9e2761b32e2e219ca6238b729826f",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalAlsoWaitsForRetiredReopenAfterNewerClearFinishes",
+      "bytes": 1552,
+      "sha256": "fd53d4767eeba4ee2b7c5adaeca6535152bfcba4683c8cf666ac3c2927c3cbc2",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredClearCompletionDoesNotForgetTheCurrentClearBeforeDismissal",
+      "bytes": 1106,
+      "sha256": "f6c77a9eef6539b30fc79e38876fac487771ebeb1d406e896f1d894fb7fd6e8e",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCompletedCurrentClearDoesNotForgetAnOlderClearBeforeDismissal",
+      "bytes": 1343,
+      "sha256": "114bfb9d7e3038b1cd7ddda59ca5ec2d93e2bf6220aa30b9c225db0dfb06eeb3",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testSuccessfulClearReopenReleasesItsOwnLeaseAfterReplacingTheDocument",
+      "bytes": 1146,
+      "sha256": "67c2a42a89daaf757a9a394fc9d522b0cf32951e97df4428cd3ec76b39c7c1e7",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testFailedCurrentClearReleasesItsLeaseAndAllowsAnExplicitNewClear",
+      "bytes": 1173,
+      "sha256": "519e5490b40aee18b03cb765b58c8e104994214b04b8277136ebc42d8d374e7d",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testLateCancelledCurrentClearAckKeepsOriginalRetryWithoutRepeatingClear",
+      "bytes": 1474,
+      "sha256": "c779af343177d398fc9f3ac67cd01df9b1129baf4b6a1afe3926553972f5c220",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testFailedReopenReleasesTheCurrentLeaseForTheOriginalRetryEntry",
+      "bytes": 1328,
+      "sha256": "d0f8de59f6c54216130fcfd8f126bc922a09b3cac554ac10e3f8a9349f357d89",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCancellationBeforeOwnedClearEntryAllowsDismissalWithoutDispatch",
+      "bytes": 872,
+      "sha256": "4e65e5c2e52e5435f1b5e35bf726c1eb9081b1cee06c71ab16fb1757f783efff",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalVoidEntryStillAdmitsOnceAndCanBeUsedAfterActualCompletion",
+      "bytes": 1368,
+      "sha256": "47089d8df8fd62e55468c10288a9332158d37a17aefe13480c3c22e78ebe1719",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testBusyDismissalKeepsItsPreRetirementNoCleanupDecisionForAnEmptyDraft",
+      "bytes": 1051,
+      "sha256": "43d307a1ed9a1bd8dbf056778ec6eabf039f3108203c2a0b12ee592b1f8d60cd",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissedCoordinatorRejectsOldReviewedAndDirectClearWithoutANewHandle",
+      "bytes": 717,
+      "sha256": "4f53b4f8367455cd59a7968eb6cd2045906727b800d137e08ecd9355fc893c2a",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "newSharedScenarioHelpers": [
+    {
+      "name": "checkReplacementReleasesClear",
+      "bytes": 1312,
+      "sha256": "06a08e5536ac40f266c52adfa5ea7b36417560abf34b04782aaab4265e9910a9",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "checkRetiredClearAgainstSend",
+      "bytes": 2203,
+      "sha256": "03bdc69c014df1c723853097be620e96d1d7797acc2a605bf5c0efe21facc10a",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "checkRetiredClearAgainstClear",
+      "bytes": 1452,
+      "sha256": "77db5a9bffa4574ed3c928598cd906667ffe6959db7036dfec03a4e989a1f08a",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "checkRetiredReopenAgainstClear",
+      "bytes": 1629,
+      "sha256": "b745e8699da385c33cbfed2cddf41494a3eba9d0bdf3ef679378ca8e16c03fa2",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "checkRetiredClearAgainstSpaceInspection",
+      "bytes": 1563,
+      "sha256": "c23a74b43733cf27def55e56ca4ef76877ddaaa01d2d8b2e759f6bd146bd1920",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "checkDismissalDrainsBoth",
+      "bytes": 1879,
+      "sha256": "84fed16e4024e41b6d52db7c41f333dabd1c78186b2dcc30fe031ce1fa5a618d",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "declarations": {
+    "retainedXCTest": 134,
+    "retainedSwiftTesting": 101,
+    "retainedTotal": 235,
+    "newXCTest": 30,
+    "total": 265,
+    "executed": 0
+  },
+  "fixtureQualification": {
+    "originalCallbacksAndProtocolBoundaries": true,
+    "noPrivateOrBusyStateAssignments": true,
+    "nativeModelAndPermissionsNotReplaced": true,
+    "sharedScenarioMethodCount": 6,
+    "delegatingTestMethods": 16,
+    "pendingObservationMilliseconds": 30,
+    "pendingObservationIsNotProductionDeadlineOrPerformanceProof": true
+  },
+  "membership": {
+    "classification": "SOURCE_ONLY_NATIVE_DISCOVERY_NOT_RUN",
+    "canonicalRoot": "AnytypeTests",
+    "distinctUpperRoot": "AnyTypeTests",
+    "projectBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+    "schemeBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+    "planBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+    "exactOriginalPBXObjects": [
+      {
+        "id": "3D0DC0E12DFC9BC000E555FD",
+        "body": "\t\t3D0DC0E12DFC9BC000E555FD /* AnytypeTests */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = AnytypeTests; sourceTree = \"<group>\"; };"
+      },
+      {
+        "id": "03C5C53F22DFD90C00DD91DE",
+        "body": "\t\t03C5C53F22DFD90C00DD91DE /* AnytypeTests */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = 03C5C54722DFD90C00DD91DE /* Build configuration list for PBXNativeTarget \"AnytypeTests\" */;\n\t\t\tbuildPhases = (\n\t\t\t\t03C5C53C22DFD90C00DD91DE /* Sources */,\n\t\t\t\t03C5C53D22DFD90C00DD91DE /* Frameworks */,\n\t\t\t\t03C5C53E22DFD90C00DD91DE /* Resources */,\n\t\t\t\t2A90C467285B5A9100B6B44E /* Embed Frameworks */,\n\t\t\t);\n\t\t\tbuildRules = (\n\t\t\t);\n\t\t\tdependencies = (\n\t\t\t\t03C5C54622DFD90C00DD91DE /* PBXTargetDependency */,\n\t\t\t);\n\t\t\tfileSystemSynchronizedGroups = (\n\t\t\t\t3D0DC0E12DFC9BC000E555FD /* AnytypeTests */,\n\t\t\t);\n\t\t\tname = AnytypeTests;\n\t\t\tpackageProductDependencies = (\n\t\t\t\tFA9B01012F112500006805CC /* PinkhaAnyNative */,\n\t\t\t\t746F06002DB8E712005795F7 /* DesignKit */,\n\t\t\t\tFA9B01022F112500006805CC /* PinkhaAnyUI */,\n\t\t\t\tFA9B01032F112500006805CC /* PinkhaAnyRuntime */,\n\t\t\t\tFA9B01042F112500006805CC /* PinkhaAnyEngine */,\n\t\t\t\tFA9B01052F112500006805CC /* PinkhaAnyIntegration */,\n\t\t\t\tFA9101012F112100006805CC /* PinkhaKit */,\n\t\t\t\tFC0201012F202612006805CC /* PinkhaSharedTorah */,\n\t\t\t\tFA9101022F112100006805CC /* Loc */,\n\t\t\t\tFA9101032F112100006805CC /* TorahInspectorUI */,\n\t\t\t\tFA9101042F112100006805CC /* TorahInspectorCore */,\n\t\t\t\tFA8201012F111900006805CC /* PinkhaTorahPresentation */,\n\t\t\t\tFA9501022F112500006805CC /* PinkhaSharing */,\n\t\t\t\tFA9601022F112500006805CC /* PinkhaEngineHost */,\n\t\t\t\tFA9701022F112500006805CC /* PinkhaAnyHost */,\n\t\t\t\tFA7401012F111900006805CC /* PinkhaHanlinUI */,\n\t\t\t\tFA7201012F111900006805CC /* PinkhaHanlinCore */,\n\t\t\t\tFAB201012F112300006805CC /* HanlinMiniAppsBridge */,\n\t\t\t\tFC0301012F202612006805CC /* HanlinExternalBridgeUI */,\n\t\t\t\tFA6201012F111800006805CC /* HanlinHostContracts */,\n\t\t\t\tFA6201022F111800006805CC /* HanlinPlatformContracts */,\n\t\t\t\tFA6201032F111800006805CC /* HanlinAgentCore */,\n\t\t\t\tFA6201042F111800006805CC /* HanlinChatCore */,\n\t\t\t\tFA6200072F111800006805CC /* HanlinChatUI */,\n\t\t\t\t2A90C465285B5A9100B6B44E /* AnytypeCore */,\n\t\t\t\t2A90C469285B5A9100B6B44E /* Services */,\n\t\t\t\t2A90C46C285B5A9100B6B44E /* ProtobufMessages */,\n\t\t\t\t2A90C46F285B5AA700B6B44E /* SwiftProtobuf */,\n\t\t\t\t3DF266E02BE9382F0038249A /* Factory */,\n\t\t\t);\n\t\t\tproductName = AnytypeTests;\n\t\t\tproductReference = 03C5C54022DFD90C00DD91DE /* AnytypeTests.xctest */;\n\t\t\tproductType = \"com.apple.product-type.bundle.unit-test\";\n\t\t};"
+      },
+      {
+        "id": "3D0DC1052DFC9BC000E555FD",
+        "body": "\t\t3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tAnytypeTests.xctestplan,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift,\n\t\t\t\tHelpers/VersionCompareTests.swift,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = 03C5C53F22DFD90C00DD91DE /* AnytypeTests */;\n\t\t};"
+      }
+    ],
+    "membershipExceptions": [
+      "AnytypeTests.xctestplan",
+      "Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift",
+      "Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift",
+      "Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift",
+      "Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift",
+      "Helpers/VersionCompareTests.swift",
+      "Info.plist"
+    ],
+    "schemePlanReferences": [
+      {
+        "reference": "container:AnytypeTests/AnytypeTests.xctestplan",
+        "default": "YES"
+      }
+    ],
+    "testPlanTarget": {
+      "target": {
+        "containerPath": "container:Anytype.xcodeproj",
+        "identifier": "03C5C53F22DFD90C00DD91DE",
+        "name": "AnytypeTests"
+      }
+    },
+    "baseRoots": [
+      {
+        "path": "AnyTypeTests",
+        "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea",
+        "entries": 202
+      },
+      {
+        "path": "AnytypeTests",
+        "sha": "861f152093a11c6b86486fa8bf3dc0edd74aa78d",
+        "entries": 56
+      }
+    ],
+    "fullReconstructedSubtrees": [
+      {
+        "root": "AnyTypeTests",
+        "path": "",
+        "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea",
+        "directEntries": 16
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Chat",
+        "sha": "5d3e5e718f94eeb32c907fa7638e25d095b0b9b0",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ChatActivity",
+        "sha": "29970e74800deb31d026d21509495b30c5d1013e",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Discussion",
+        "sha": "db5775e357e1c93fbec565141b67639a16fe8810",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Emoji",
+        "sha": "a7bd196a75cbd26bb9c84f427f799a3004d77854",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Extensions",
+        "sha": "aa8eeb2ba58cfcd6403de90feec20813518677af",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Formatters",
+        "sha": "d71be3c87eec752a8d9bca6d0ee6fd3cc6d5aa25",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Helpers",
+        "sha": "e32fb6b964229c0039b2d225ae8a327af059d545",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Helpers/TypePropertiesMoveHandler",
+        "sha": "815c6266a45c60aec394bb7fdafd1114ed3ecf39",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Home",
+        "sha": "a59fc9480201da46f535eea7379719f4704082da",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Kanban",
+        "sha": "7b3be4cb0349c78a9dd7ce92d68a3853a9a84d5e",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Markdown",
+        "sha": "c36193a2a2122303e91d6fc5529351c2e9b96faf",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Markdown/Mocks",
+        "sha": "09d9cf3d09b0c262c2cd5c276cccb4174ae2292e",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pagination",
+        "sha": "9a35265a12d434fe9c74ca66d6387cff9d4d9812",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pinkha",
+        "sha": "01559f8d32bf0613ef12eec096f6ddfc17a9dc16",
+        "directEntries": 71
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pinkha/Authoring",
+        "sha": "1b07e3185dc47f409c6fbf55771bc6a2284ccd83",
+        "directEntries": 10
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer",
+        "sha": "5ca43531b235cbf02f5b4d8c9297c18759cbb124",
+        "directEntries": 6
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/EditorPage",
+        "sha": "abeb7c1a371742b3a9195c88155424774eab5d43",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/HomeWidgets",
+        "sha": "28a9a838ceb1280714502867d6f23742763d3aac",
+        "directEntries": 7
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/Membership",
+        "sha": "62b620347ef321c4343cf599349e82fd8df59e47",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/SpaceHub",
+        "sha": "7f285e3e20539e0df39bcf392520967e0c94ab0b",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/SpaceNotificationsSettings",
+        "sha": "87ecddee7eddd6391984d4958fce79ac590984e2",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/UnifiedSearch",
+        "sha": "6074fb47d575d469e1e938efd83c5fd19ab0af24",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer",
+        "sha": "2766b8c792a1d76f5b64c6b21b06a281da3ba86d",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/Badge",
+        "sha": "e1dc76f7fd83d727bda46f9c59115354d22c251f",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/BlockIdGenerator",
+        "sha": "902f9ce2d9a6cc836ca9c3fad548975e629c94b4",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/LocalDiscovery",
+        "sha": "6ab68ab436cc44cd01720e764d6414ffcbd46e60",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/ObjectsUnread",
+        "sha": "8480c020aa87d57f68b9793111edb228c441a653",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/SessionCreatedBlocks",
+        "sha": "dbb41fa0dfa75aa3804237b783fd47591e7d6c01",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Services",
+        "sha": "3899e2c536376fba2cd9e7be92087738c7e57ad3",
+        "directEntries": 31
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Services/Mocks",
+        "sha": "9df5e1a70490caff58a0220a598885747315c7d0",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Text",
+        "sha": "838e9290d7540d903fa535e32231f5819d241520",
+        "directEntries": 1
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "",
+        "sha": "861f152093a11c6b86486fa8bf3dc0edd74aa78d",
+        "directEntries": 16
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "AttributedStringParser",
+        "sha": "c6a7f69e28035b72893bc9838d496cc2c3871641",
+        "directEntries": 1
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "ManagedOriginalEditor",
+        "sha": "b79c3468fcf737e3ea30adfb3bfb5a72a81871dd",
+        "directEntries": 7
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Markdown",
+        "sha": "58a49e2334504b5cb088842283facbe42ea7f94c",
+        "directEntries": 3
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Markdown/Mocks",
+        "sha": "22bcfd7c56dfe66f1411d36726897d860a54f67b",
+        "directEntries": 8
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Pinkha",
+        "sha": "85dcdffaab233ebc36229d4d253ce783f36ce6f4",
+        "directEntries": 2
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Pinkha/Authoring",
+        "sha": "d5c1183501c5d4c9a7a12f13eda03a0f7a2ae4e2",
+        "directEntries": 4
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Services",
+        "sha": "434887b8f326d728f1f6ec0b99c0c52f58764cf8",
+        "directEntries": 14
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "TextBlockApplyMarkup",
+        "sha": "e23b4a6cc9972b68cb1a4f13a6fe0caf75470b7a",
+        "directEntries": 1
+      }
+    ],
+    "baseTopTreeRecomputed": true,
+    "newFixtureAbsentFromBase": true,
+    "newFixtureExcludedByOriginalMembershipExceptions": false,
+    "existingASCIICompatibleCasefoldFileCollisions": 0
+  },
+  "validation": {
+    "sourceForwardInverseAndBodyChecks": "PASS",
+    "whitespaceCheck": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "SwiftGrammar": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "App": "NOT_RUN",
+    "newFixtureExecution": "NOT_RUN",
+    "existingFixtureExecution": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "iPhoneIPad": "NOT_RUN",
+    "liveSDKOfflineData": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "MacInvocations": 0,
+    "NativeInvocations": 0
+  },
+  "limits": [
+    "The baseline source observation is replacement remaining busy while old Clear finishes; newer busy-action continuations become reachable after retirement repair and have not been executed here.",
+    "Clear busy release is local operation/generation ownership; it adds no original service atomicity, native authority, deletion rollback or replay.",
+    "An already admitted clear can still acknowledge deletion, including an object reopened under a new generation; original service/data semantics remain unchanged.",
+    "Dismissal awaits actual cooperative completion of every owned Clear handle without a forced deadline.",
+    "Original View/Send/subscriptions/space/onAppear/discovery and all producer contracts are preserved; other busy/discovery follow-ups remain separate.",
+    "Source delivery does not close IDEA08 or broader native/product acceptance."
+  ]
+}
