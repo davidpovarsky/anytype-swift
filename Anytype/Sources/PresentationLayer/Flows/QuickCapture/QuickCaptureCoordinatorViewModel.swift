@@ -110,9 +110,13 @@ final class QuickCaptureCoordinatorViewModel {
     @ObservationIgnored
     private var hasDismissed = false
     @ObservationIgnored
-    private var spaceConflictTask: Task<Void, Never>?
+    private var spaceDraftTasks = [UUID: Task<Void, Never>]()
     @ObservationIgnored
-    private var spaceConflictOperationId: UUID?
+    private var spaceDraftOperationId: UUID?
+    @ObservationIgnored
+    private var spaceDraftOperationGeneration: Int?
+    @ObservationIgnored
+    private var spaceDraftOperationOwnsBusy = false
     @ObservationIgnored
     private var clearDraftTasks = [UUID: Task<Void, Never>]()
     @ObservationIgnored
@@ -198,17 +202,34 @@ final class QuickCaptureCoordinatorViewModel {
     // MARK: - Lifecycle
 
     func onAppear() async {
-        guard !hasDismissed, editorData.isNil, !isProcessing else { return }
-        isProcessing = true
+        guard !Task.isCancelled, !hasDismissed, !hasPublished, editorData.isNil, !isProcessing else { return }
+        let operation = beginSpaceDraftOperation(ownsBusy: true)
         draftLoadFailed = false
-        defer { isProcessing = false }
-        typeSuggestionService.prewarm()
-        let spaces = sortedEditableSpaces
-        guard let targetSpace = lastCaptureSpace(in: spaces) ?? spaces.first else {
-            dismiss?()
-            return
+        let task = Task {
+            defer {
+                finishSpaceDraftOperation(generation: operation.generation, operationId: operation.id)
+            }
+            guard isCurrentSpaceDraftOperation(generation: operation.generation, operationId: operation.id),
+                  !Task.isCancelled else { return }
+            typeSuggestionService.prewarm()
+            let spaces = sortedEditableSpaces
+            guard let targetSpace = lastCaptureSpace(in: spaces) ?? spaces.first else {
+                dismiss?()
+                return
+            }
+            // Continue this admission; the public entry would supersede it.
+            await continueOpeningDraft(
+                spaceId: targetSpace.targetSpaceId,
+                generation: operation.generation,
+                operationId: operation.id
+            )
         }
-        await openDraft(spaceId: targetSpace.targetSpaceId)
+        spaceDraftTasks[operation.id] = task
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
     }
 
     func discoverDrafts() async {
@@ -336,16 +357,16 @@ final class QuickCaptureCoordinatorViewModel {
         if canCleanUp, let document {
             scheduleEmptyDraftCleanup(document: document)
         }
-        let conflictTask = spaceConflictTask
+        let spaceTasks = Array(spaceDraftTasks.values)
         let clearingTasks = Array(clearDraftTasks.values)
         let sendingTasks = Array(sendTasks.values)
         let observingTasks = Array(draftSubscriptionTasks.values)
         let discoveringTasks = Array(draftDiscoveryTasks.values)
-        conflictTask?.cancel()
+        for task in spaceTasks { task.cancel() }
         for task in clearingTasks { task.cancel() }
         for task in sendingTasks { task.cancel() }
         for task in observingTasks { task.cancel() }
-        await conflictTask?.value
+        for task in spaceTasks { await task.value }
         for task in clearingTasks { await task.value }
         for task in sendingTasks { await task.value }
         for task in observingTasks { await task.value }
@@ -650,32 +671,56 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     func onSelectSpace(_ selected: SpaceView) {
-        guard !isInteractionLocked else { return }
+        guard !Task.isCancelled, !isInteractionLocked else { return }
         showSpacePicker = false
-        guard let currentSpaceId = spaceView?.targetSpaceId, selected.targetSpaceId != currentSpaceId else { return }
-        let generation = beginDraftOperation()
-        isProcessing = true
+        guard let currentSpaceId = spaceView?.targetSpaceId, selected.targetSpaceId != currentSpaceId,
+              let source = makeSpaceSwitchConfirmation(selected),
+              source.sourceSpaceId.utf8.elementsEqual(currentSpaceId.utf8) else { return }
+        let operation = beginSpaceDraftOperation(ownsBusy: true)
         finishEditing()
-        Task {
-            defer { isProcessing = false }
-            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+        let task = Task {
+            defer {
+                finishSpaceDraftOperation(generation: operation.generation, operationId: operation.id)
+            }
+            func isCurrentSource() -> Bool {
+                isCurrentSpaceDraftOperation(generation: operation.generation, operationId: operation.id) &&
+                    matchesSource(source)
+            }
+            guard isCurrentSource(), !Task.isCancelled else { return }
             do {
                 if QuickCaptureSpaceSwitch.action(hasContent: isNotEmpty, hasLocalEdits: hasTypedThisSession, targetHasContent: false) == .openTarget {
-                    await openDraft(spaceId: selected.targetSpaceId)
+                    await continueOpeningDraft(
+                        spaceId: selected.targetSpaceId,
+                        generation: operation.generation,
+                        operationId: operation.id
+                    )
                     return
                 }
                 let targetHoldsDraft = try await quickCaptureService.hasDraftWithContent(spaceId: selected.targetSpaceId)
-                guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+                guard isCurrentSource(), !Task.isCancelled else { return }
+                // Keep the original live content/local-edit decision after the
+                // query. The frozen witness identifies the source, not its text.
                 switch QuickCaptureSpaceSwitch.action(hasContent: isNotEmpty, hasLocalEdits: hasTypedThisSession, targetHasContent: targetHoldsDraft) {
-                case .openTarget: await openDraft(spaceId: selected.targetSpaceId)
-                case .move: await moveDraft(to: selected)
-                case .confirm: presentSpaceSwitch(selected, generation: generation)
+                case .openTarget:
+                    await continueOpeningDraft(
+                        spaceId: selected.targetSpaceId,
+                        generation: operation.generation,
+                        operationId: operation.id
+                    )
+                case .move:
+                    await moveDraft(
+                        to: selected, source: source,
+                        generation: operation.generation, operationId: operation.id
+                    )
+                case .confirm:
+                    presentSpaceSwitch(selected, generation: operation.generation)
                 }
             } catch {
-                guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+                guard isCurrentSource(), !Task.isCancelled else { return }
                 toastBarData = ToastBarData(Loc.QuickCapture.operationFailed, type: .failure)
             }
         }
+        spaceDraftTasks[operation.id] = task
     }
 
     // Keep the original direct-call API. Its source is captured at entry; the UI
@@ -721,20 +766,17 @@ final class QuickCaptureCoordinatorViewModel {
 
         // Claim and consume the review synchronously, before creating a task.
         // A second tap or retained action cannot enter the service a second time.
-        let generation = beginDraftOperation()
-        let operationId = UUID()
-        spaceConflictOperationId = operationId
-        isProcessing = true
+        let operation = beginSpaceDraftOperation(ownsBusy: true)
         finishEditing()
         let task = Task {
             await resolveSpaceConflict(
                 confirmation,
                 discardCurrent: discardCurrent,
-                generation: generation,
-                operationId: operationId
+                generation: operation.generation,
+                operationId: operation.id
             )
         }
-        spaceConflictTask = task
+        spaceDraftTasks[operation.id] = task
         return task
     }
 
@@ -745,15 +787,11 @@ final class QuickCaptureCoordinatorViewModel {
         operationId: UUID
     ) async {
         defer {
-            if spaceConflictOperationId == operationId {
-                spaceConflictOperationId = nil
-                spaceConflictTask = nil
-                isProcessing = false
-            }
+            finishSpaceDraftOperation(generation: generation, operationId: operationId)
         }
         func isCurrentSource() -> Bool {
-            spaceConflictOperationId == operationId &&
-                isCurrentDraftOperation(generation) && matchesSource(confirmation)
+            isCurrentSpaceDraftOperation(generation: generation, operationId: operationId) &&
+                matchesSource(confirmation)
         }
         do {
             guard isCurrentSource(), !Task.isCancelled else { return }
@@ -832,24 +870,34 @@ final class QuickCaptureCoordinatorViewModel {
         return spaces.first { $0.targetSpaceId == spaceId }
     }
 
-    private func moveDraft(to selected: SpaceView) async {
-        guard !hasPublished, let currentSpaceId = spaceView?.targetSpaceId, let document else { return }
-        let generation = beginDraftOperation()
+    private func moveDraft(
+        to selected: SpaceView,
+        source: QuickCaptureSpaceSwitchConfirmation,
+        generation: Int,
+        operationId: UUID
+    ) async {
+        func isCurrentSource() -> Bool {
+            isCurrentSpaceDraftOperation(generation: generation, operationId: operationId) &&
+                matchesSource(source)
+        }
+        guard isCurrentSource(), !Task.isCancelled else { return }
         do {
             await cleanupTasks[selected.targetSpaceId]?.value
-            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+            guard isCurrentSource(), !Task.isCancelled else { return }
             let details = try await quickCaptureService.moveDraft(
-                objectId: document.objectId,
-                from: currentSpaceId,
+                objectId: source.sourceObjectId,
+                from: source.sourceSpaceId,
                 to: selected.targetSpaceId
             )
-            guard isCurrentDraftOperation(generation) else { return }
+            // Preserve the current positive original ACK after late cancellation.
+            // This consumer adds no native move/deletion authority.
+            guard isCurrentSource() else { return }
             setupDraft(details: details, spaceId: selected.targetSpaceId)
         } catch QuickCaptureError.targetHasContent {
-            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+            guard isCurrentSource(), !Task.isCancelled else { return }
             presentSpaceSwitch(selected, generation: generation)
         } catch {
-            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+            guard isCurrentSource(), !Task.isCancelled else { return }
             // The source draft is untouched on failure - the user stays on their text
             toastBarData = ToastBarData(Loc.QuickCapture.moveFailed, type: .failure)
         }
@@ -897,12 +945,57 @@ final class QuickCaptureCoordinatorViewModel {
     private func beginDraftOperation() -> Int {
         onCancelSpaceSwitch()
         onCancelClearDraft()
-        spaceConflictTask?.cancel()
+        retireSpaceDraftOperations()
         retireClearDraftOperations()
         retireSendOperations()
         draftGeneration += 1
         refreshDraftSubscriptions()
         return draftGeneration
+    }
+
+    private func beginSpaceDraftOperation(ownsBusy: Bool) -> (id: UUID, generation: Int) {
+        // Only external entries supersede a generation. Internal open/move
+        // continuations carry this admission instead of retiring themselves.
+        let generation = beginDraftOperation()
+        let operationId = UUID()
+        spaceDraftOperationId = operationId
+        spaceDraftOperationGeneration = generation
+        spaceDraftOperationOwnsBusy = ownsBusy
+        if ownsBusy { isProcessing = true }
+        return (operationId, generation)
+    }
+
+    private func isCurrentSpaceDraftOperation(generation: Int, operationId: UUID) -> Bool {
+        spaceDraftOperationId == operationId && spaceDraftOperationGeneration == generation &&
+            isCurrentDraftOperation(generation) && !hasPublished
+    }
+
+    private func finishSpaceDraftOperation(generation: Int, operationId: UUID) {
+        // Successful setup can change the document in the same generation.
+        // This busy lease belongs to the admitted operation, not the old editor.
+        let ownsBusyState = spaceDraftOperationId == operationId &&
+            spaceDraftOperationGeneration == generation && draftGeneration == generation &&
+            spaceDraftOperationOwnsBusy
+        spaceDraftTasks.removeValue(forKey: operationId)
+        if spaceDraftOperationId == operationId {
+            spaceDraftOperationId = nil
+            spaceDraftOperationGeneration = nil
+            spaceDraftOperationOwnsBusy = false
+        }
+        if ownsBusyState && !hasPublished { isProcessing = false }
+    }
+
+    private func retireSpaceDraftOperations() {
+        // Replacement becomes usable without waiting for an obsolete RPC.
+        // Keep every unfinished handle until its actual completion for dismissal.
+        if spaceDraftOperationId != nil, spaceDraftOperationGeneration == draftGeneration,
+           spaceDraftOperationOwnsBusy, !hasPublished {
+            isProcessing = false
+        }
+        spaceDraftOperationId = nil
+        spaceDraftOperationGeneration = nil
+        spaceDraftOperationOwnsBusy = false
+        for task in spaceDraftTasks.values { task.cancel() }
     }
 
     private func retireClearDraftOperations() {
@@ -1029,15 +1122,41 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     func openDraft(spaceId: String) async {
-        guard !hasDismissed, !Task.isCancelled else { return }
-        let generation = beginDraftOperation()
+        guard !hasDismissed, !hasPublished, !Task.isCancelled else { return }
+        // External open remains nonbusy; it retires only the superseded
+        // operation's busy lease rather than acquiring one of its own.
+        let operation = beginSpaceDraftOperation(ownsBusy: false)
+        let task = Task {
+            defer {
+                finishSpaceDraftOperation(generation: operation.generation, operationId: operation.id)
+            }
+            await continueOpeningDraft(
+                spaceId: spaceId,
+                generation: operation.generation,
+                operationId: operation.id
+            )
+        }
+        spaceDraftTasks[operation.id] = task
+        // An old caller cancels its captured task, never a successor's handle.
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
+    private func continueOpeningDraft(spaceId: String, generation: Int, operationId: UUID) async {
+        guard isCurrentSpaceDraftOperation(generation: generation, operationId: operationId),
+              !Task.isCancelled else { return }
         // Name the destination while it loads instead of showing an empty chip
         if editorData == nil { spaceView = findSpaceView(spaceId: spaceId) }
         do {
             await cleanupTasks[spaceId]?.value
-            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+            guard isCurrentSpaceDraftOperation(generation: generation, operationId: operationId),
+                  !Task.isCancelled else { return }
             let details = try await quickCaptureService.obtainDraft(spaceId: spaceId)
-            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+            guard isCurrentSpaceDraftOperation(generation: generation, operationId: operationId),
+                  !Task.isCancelled else { return }
             let previousDocument = document
             let canCleanUpPrevious = !hasTypedThisSession
             setupDraft(details: details, spaceId: spaceId)
@@ -1045,7 +1164,8 @@ final class QuickCaptureCoordinatorViewModel {
                 scheduleEmptyDraftCleanup(document: previousDocument)
             }
         } catch {
-            guard isCurrentDraftOperation(generation), !Task.isCancelled, !(error is CancellationError) else { return }
+            guard isCurrentSpaceDraftOperation(generation: generation, operationId: operationId),
+                  !Task.isCancelled, !(error is CancellationError) else { return }
             toastBarData = ToastBarData(error.localizedDescription, type: .failure)
             draftLoadFailed = editorData == nil
         }
