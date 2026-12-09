@@ -1,0 +1,575 @@
+{
+  "schema": "pinkha.original-object-file-retained-delete-fixtures/1",
+  "files": [
+    {
+      "path": "AnytypeTests/ObjectPropertyListSearchLifetimeTests.swift",
+      "priorMethods": [
+        {
+          "name": "testFirstSearchWaitsForActualSelectionSnapshot",
+          "bytes": 657,
+          "sha256": "e7f5a04de5c6b8bca6c6b2afc1b2f237ca234d6af49409aafd6089fad2270676",
+          "gitBlob": "d0cb662623dc1e776f10c50e1406741e07526a94",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testSelectedAndRawQueriesUseOneCapturedSnapshot",
+          "bytes": 868,
+          "sha256": "068b98a6be92a902c58a3dd6aeb8316b36a4b779ea25dce5f445995088b2b095",
+          "gitBlob": "630a5aff0c16e381c3aac495075bdd9f7b74b5b1",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOldSelectedResultCannotStartRawQueryForNewText",
+          "bytes": 682,
+          "sha256": "8316b24e2bb2247923e2d982a3e292bd0502e9d3dbc06be2e6d23aa5ecfd68d1",
+          "gitBlob": "0d0aad0b70cc561afb54e44a60a44593fa54e57d",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testLateRawResultCannotOverwriteNewCompletedQuery",
+          "bytes": 1139,
+          "sha256": "bc6afd9513d16f042d24bde53378dfcbaddc910de7b4886be95bd57d25ea92ea",
+          "gitBlob": "031dbd67631098ed508b540e8fa0994e1d01fbd8",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testLateErrorCannotReplaceNewSuccess",
+          "bytes": 1033,
+          "sha256": "faee84ab379c3dd43b85a8bbb28e1f6cc4408f71bd26ae71917b8a709f8d5a71",
+          "gitBlob": "038a4bb4d475560b906dd1267b01c4982a6c9d96",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReadFailureRetainsRowsAndExplicitRetryRecovers",
+          "bytes": 732,
+          "sha256": "5e32e3c91509ab38b0e19196d0af0ed050a35bf3076b30d8f1a2cae2a7d1949f",
+          "gitBlob": "0b871fb2bda531e994ce49f786e849bc444c870c",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testSelectionChangeInvalidatesAnAwaitedQuery",
+          "bytes": 731,
+          "sha256": "4a2ab76c38d9b29d93bceb1dd3c41c40dec4664dea6f0525571b9b21773ecc99",
+          "gitBlob": "5dfe34929173ecbbe82344172c477e5a19f6b898",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testSelectionChangeRefreshesSameTextWithNewOrder",
+          "bytes": 490,
+          "sha256": "ac973b09fb4e3996c68042f9c5dc23348244f56751b67f3e5f17531d0b1174e8",
+          "gitBlob": "99bb51ca7466f2d45ff7070b4b08e79f0912afbe",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testDuplicateSearchIdentifiersAreVisibleFailureNotSilentlyDropped",
+          "bytes": 784,
+          "sha256": "9b908d20948d9fe63c4aef3ce9f745b6631d7412eb0afc54c1a2416423b10fca",
+          "gitBlob": "ab0ca47791b2372e9014b48d31ad744be8f4be58",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testQueryRawUTF8ChangeProducesDifferentSearchKey",
+          "bytes": 413,
+          "sha256": "b7e89997dfce5f871d5d75639ff0dc0448f3fed7f28334fe8e56ec97d6e918d3",
+          "gitBlob": "b5544d3c8b542380b7d6aa160818b1d1bc2e7a67",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testDisappearanceSuppressesSuspendedSearchPublication",
+          "bytes": 700,
+          "sha256": "5b7bb94d234343c310374c345efe58a0266061da20212373504261d83777d25f",
+          "gitBlob": "35cec6b8c730a2ab716fd34a8aa2e0694c5f884d",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testPreCancelledSearchNeverInvokesInteractor",
+          "bytes": 384,
+          "sha256": "2acf128bfd93064b5e65487b9f9d08088d6242fc5a94a46d1923ea59c995bfc2",
+          "gitBlob": "d1817dc5d4975243bba7ceda7f2cc0ca50a0b769",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReadonlyPreloadedHiddenAndLegacyRowsNeverQueryFilteredSearch",
+          "bytes": 720,
+          "sha256": "5c42a32600b7319bca2c0f0e2104166062e0c3c1fcb885c96fa808e1f2030cc4",
+          "gitBlob": "f39f79f8362c45566a9f5f3c2bd46cb0021d6113",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReadonlyEmptyPreloadIsAnActualEmptySnapshot",
+          "bytes": 330,
+          "sha256": "b9b5d085cbffb043fa507800ce55d414333477f057eba479653329c55ece8f88",
+          "gitBlob": "b451600deb4752f5e9d7c8700653abf603593535",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOneReplacementDrainsPreviousOwnedReader",
+          "bytes": 458,
+          "sha256": "17147644eb6b8c0254c674b6718895f2b74fff7740a0d87929f4ea6e071f023f",
+          "gitBlob": "c6c6830b210423792de5dd4ef4663c3c3a7188dd",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testTwoOverlappingSameKeyReplacementsInstallOnlyOneReader",
+          "bytes": 862,
+          "sha256": "57763cc26c646bdc9ea57907af77bab376f32549a42970494641c5159c9a3d04",
+          "gitBlob": "e53f8d475ffd23bb06035b71429dc8a4cc558979",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testCancelledReplacementDoesNotLeaveAnOrphanReader",
+          "bytes": 403,
+          "sha256": "4668901d8b26e08245a2b5e54fdb1b8cb6de0c7bd89285626647005602080fd4",
+          "gitBlob": "750a88db4382a6d44af89daea4c41e3c2f0ce5e3",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testDisappearanceRetiresPendingReplacementAdmissions",
+          "bytes": 442,
+          "sha256": "c1d1b3643817d72b44c2701274e79085a52b793403aa82b179d9c2fad4d1c4c6",
+          "gitBlob": "9b481ee853bc921590ea6df6999d37026b239578",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testProducerScopeMismatchFailsClosedBeforeAnySubscriptionOrSearch",
+          "bytes": 523,
+          "sha256": "35a2bfceb442ce751969f7258cf34c1b1385980378da85f46987f689310cfeff",
+          "gitBlob": "9c165312aee891ed3fe7be22cba988ac03627fca",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOriginalObjectScreenAndNormalScreenRoutesStayDistinct",
+          "bytes": 664,
+          "sha256": "4c8d3649ca282ea8f307d8efde6513f6b05b37096cd439a17524f13aee967933",
+          "gitBlob": "065a811a0be21953dc95a374dfb541d787498443",
+          "bodyUnchanged": true
+        }
+      ],
+      "newMethods": [],
+      "methodCount": 20,
+      "XCTAssertCalls": 69,
+      "XCTUnwrapCalls": 0,
+      "App": "NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/ObjectPropertyListOperationLifetimeTests.swift",
+      "priorMethods": [
+        {
+          "name": "testReadonlyRejectsAllMutationsWithoutRemovingInspection",
+          "bytes": 635,
+          "sha256": "5d2322a8d32b17ec54e6658080a4bdd19b001e6e1e8032490d000f10dc650b0c",
+          "gitBlob": "ca622b48499a43cd1191991c0e0b5ca232bc528f",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOriginalDuplicateRestrictionIsEnforcedAtActionBoundary",
+          "bytes": 420,
+          "sha256": "7cb984d640c84ffd4921c59a3e0e35bccbd315546311027af3fbf8de8f756d45",
+          "gitBlob": "1b832e4d2feed3b4904fc520420cffe318bf7bcc",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOriginalDeletionRestrictionIsEnforcedAtActionBoundary",
+          "bytes": 410,
+          "sha256": "c276d1258aa456f750c566eb7fe601da76a468db008d907f0abc282486c902d0",
+          "gitBlob": "e224567755e216aef6eeec9127ba909d04c3660b",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testPreCancelledCallerCannotAdmitSelection",
+          "bytes": 385,
+          "sha256": "84cae44320ff6c89c6f6ab7c6bce7ce2d04d6b5a47cc9aa3268dcfa5657278a8",
+          "gitBlob": "a4bcd59c19695591d4ffd7ffb5d0d394b684fb8c",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOnePendingSelectionRejectsAllOtherMutationKinds",
+          "bytes": 882,
+          "sha256": "69575488483b97a47f51355b9f6b5e343cc4f57a610a14cb3525f13a29522f08",
+          "gitBlob": "44f5f356a8d6f72083d12852d8fbe5a4a3db4675",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testClearIsSingleAdmittedCallAndDoesNotCloseSingleSelection",
+          "bytes": 599,
+          "sha256": "204de97bd08902cea6cda1d3353b1030e5cff378aca29bf6414ad9c73b156a23",
+          "gitBlob": "ee9716d7818c034f643ca19152c018115f04d781",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testDuplicateIsSingleAdmittedCallWithExactOriginalID",
+          "bytes": 731,
+          "sha256": "a98965813c96ebf7cf36031689cf70fba90c88aeb1c8c25871cd853452438134",
+          "gitBlob": "aec57ed1d2750edbf57869c1e03197b8b8e35338",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testDisappearanceRetainsAdmittedDuplicateUntilOriginalReturn",
+          "bytes": 834,
+          "sha256": "4b331c87e4b825729cbed07c4e5ac52b43d35706a6aa588ba122b68e7e5bb066",
+          "gitBlob": "978122240be63929c436c98322a2199db2f69e80",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testSelectionFailureDoesNotTreatOptimisticIDsAsSavedState",
+          "bytes": 790,
+          "sha256": "d1b11e0996afbd99589a80c5bf204c70ef21e96db1ee74325449d617939fede0",
+          "gitBlob": "3ddbfed6230b94bb14bd7dade37b7e27ba20124f",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testClearFailureKeepsUncertaintyEvenAfterOptimisticEmptyValue",
+          "bytes": 580,
+          "sha256": "851bc9822714f4123d6751ccb9179992f0309437cbb88552fb3af5a32022e442",
+          "gitBlob": "06564955c4fb7dd5a446c34ea624170bacd05896",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testKnownDuplicateIDSurvivesSelectionFailureWithoutRecreation",
+          "bytes": 874,
+          "sha256": "dc283dbc7f5e339405d5eb7bc91564cdcb4d164d6bf9a598278ada88d6775ca0",
+          "gitBlob": "70587bfec636ae520d6a788b0425671c9347d899",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testThrownDuplicateHasNoInventedIDOrSelectionRetry",
+          "bytes": 562,
+          "sha256": "b8fd1841a436d9840976904d821ed61e4210e3f99e401411a1769907dd65957e",
+          "gitBlob": "d27f1bb325232712117fd7214728ef82e8737d2d",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testEmptyDuplicateReturnCannotSelectAnInvalidID",
+          "bytes": 482,
+          "sha256": "e606753f649f5f3275724f53b1aa3f9f81fe07b42950ab71ed7cadb6901c81c7",
+          "gitBlob": "098fdf204205e37dd43003a26a22ba433ee81cac",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testSameObjectDuplicateReturnCannotToggleOriginalSelection",
+          "bytes": 482,
+          "sha256": "21d31ce9a8ebccc770dc8df19b611c89edb92c03e67fc6f82cf7f9abadcdf23f",
+          "gitBlob": "af73a9138cb78c675f444c35cfbdb22e63ec52d4",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testArchiveKeepsRowUntilArchiveAndUnlinkActuallyReturn",
+          "bytes": 1139,
+          "sha256": "677bb8e30a64879159a90b9444780239265f5decd2c1163281cd7b918fe6bde6",
+          "gitBlob": "4f8626e978e23e28c820cbec178ff40744d35426",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testArchiveThrowNeverInvokesUnlinkOrRemovesRow",
+          "bytes": 553,
+          "sha256": "f992eb3654c3e1e92279767c95698936793ea90855b40d03b51b98e136ad6d92",
+          "gitBlob": "3ee429e92b4e811f86f434d8f3498aff0b01644d",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testArchiveReturnThenUnlinkFailureKeepsKnownPartialOutcome",
+          "bytes": 938,
+          "sha256": "040cc551ea9c448c1e0026e272892951479bcaaea0c21b60f0ebda8b44f99039",
+          "gitBlob": "de2cc382d76fd78c8adf02290da278822518f8a7",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOriginalSingleSelectionClosesOnceOnlyAfterReturnedWrite",
+          "bytes": 652,
+          "sha256": "81ff2f19f127e509a27b315e7d42ce0675f6b3976dd66cfd07d88f3c9b637c65",
+          "gitBlob": "8b0c23d80ec43c5ef3390a921c1c47f3e33facdb",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testSingleSelectionCompletionWaitsForActualVisibleConsumer",
+          "bytes": 613,
+          "sha256": "cbae6602c37dd788ae0d7a2a0ba36b2ab270797f9aadc1b4b2a6d83fd4f151de",
+          "gitBlob": "c8f34b150da183376ca5c3924bb4210bb6393151",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testRetiredContextDoesNotResumeAnOldSuccessfulClose",
+          "bytes": 758,
+          "sha256": "41369da560c112f4cf790baaed16ac4ef80307764c6708ddd34b08f04296e565",
+          "gitBlob": "10ae1ff2959aa1b4c96e85de5975e5c18ac89d38",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testCancellationErrorIsUncertainAndDoesNotAllowAnotherWrite",
+          "bytes": 530,
+          "sha256": "f439339babb4a606cdd381184d6147d79972f02b477645535c7988677aa184fb",
+          "gitBlob": "1ff89c7b12ce032f438c4fc8aeb4169e7d75b3a2",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReadRetryAndPublisherEmissionCannotClearWriteUncertainty",
+          "bytes": 807,
+          "sha256": "ffd31155403ea2e2f4d9d92a59f8aedb162d510d9b5701abbac879b36b4c08fe",
+          "gitBlob": "266aea4af8460f6d3f78e4bc43afb242e980a5be",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReturnedOperationAllowsLaterIntentOnlyWithCurrentProjection",
+          "bytes": 810,
+          "sha256": "e90b5e6d6762e761e90a586f1a3289046d3eb811d6247456fe873e6ef713ec8f",
+          "gitBlob": "76297abf1421523ef5c1627f523ccceff3c4d010",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testSuccessfulDuplicatePreservesOriginalNoAutoCloseBehavior",
+          "bytes": 441,
+          "sha256": "17e453d99fd1935ffceaeebef701ed46ba73ebfa16acef8333995960de8bf0b4",
+          "gitBlob": "df381982e236edfdd3be424bd08212f7c95ef1d3",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOldOptionCannotBypassNewOriginalRestrictionSnapshot",
+          "bytes": 625,
+          "sha256": "2c03e25d658db13a3c60a770b82a036969504c1f815ee58bb89bf7111d55762a",
+          "gitBlob": "3164bd7af5d7062625d5c0d3df09d8772de0e5af",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testUncertainWriteDoesNotInventAnEditGateForOriginalInspection",
+          "bytes": 519,
+          "sha256": "f847b3600188cff8273321c94ec693c50230c44cb94f906e67158bb720236fa6",
+          "gitBlob": "9ec268c862d24b66703fa198dda430bd94d8ff44",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testMultipleDeleteIndicesRequireExplicitSingleObjectConfirmation",
+          "bytes": 596,
+          "sha256": "d470c0217303e5a60d7a79b27818aa0ea022b12cbb8e240aa2f1f0ef7be65fa3",
+          "gitBlob": "8341fc051cc6c3082507ed30a2adde8d3f9582ec",
+          "bodyUnchanged": true
+        }
+      ],
+      "newMethods": [
+        {
+          "name": "testRetainedDeleteCallbackRejectsReorderedQualifiedRows",
+          "bytes": 1125,
+          "sha256": "dc4ae427a826979c4fea3137b5d838d479a625dfe923aaeb5c59ec1927bb4bdf",
+          "gitBlob": "3fbf551e6c0d51cbb148225b82a9c03d70b2e7bb"
+        },
+        {
+          "name": "testRetainedDeleteCallbackRejectsReplacedRowsWithSameSearchKey",
+          "bytes": 967,
+          "sha256": "9bb0c1802043a42397d8a56fa27d266389e7cfcdb0c6e214e70e8f7aa8d1e0c9",
+          "gitBlob": "d3009879ffc4c2b08780afe202fb47515dcb7fbd"
+        },
+        {
+          "name": "testRetainedDeleteCallbackRejectsChangedRowContentWithSameIDsAndSearchKey",
+          "bytes": 1125,
+          "sha256": "2de10d43d02f25fcbc745aa5be62f37f1604beca1b5aca0c55151d6765693be4",
+          "gitBlob": "1a85cad6a5a7bd38886a1c42b13555b75a977bd6"
+        },
+        {
+          "name": "testRetainedDeleteCallbackRejectsChangedQueryEvenWhenRowsAreEqual",
+          "bytes": 956,
+          "sha256": "125ecafaba006badaa572d3370788166d2c6c00deabbda5a44904713f2b7da39",
+          "gitBlob": "97d172f8cb29639ec9449dc5e51c0d968cd5f883"
+        },
+        {
+          "name": "testRetainedDeleteCallbackRejectsNewPresentationOfEqualRows",
+          "bytes": 1070,
+          "sha256": "00017fb16afb7fc86cbfd32e0b1f1cdfb084a78aca2ab14536bac52b5ca12577",
+          "gitBlob": "893bf00d440f7418c26a18cf0380cfa810a88285"
+        },
+        {
+          "name": "testCurrentRenderedDeleteCallbackConfirmsAndArchivesExactlyItsOriginalRow",
+          "bytes": 1605,
+          "sha256": "173058a989d1f10c31e18309fb74ca7de85f4cd6d8fd5f8a6074b6e24e54cf3c",
+          "gitBlob": "eab6ee231ac04357344b096f5a9a48ce02086f00"
+        },
+        {
+          "name": "testReadonlyRenderedDeleteCallbackKeepsOriginalInspectionAvailable",
+          "bytes": 912,
+          "sha256": "48b6f5f6342613542040c905ae440ee63c17fa7d53df1aafbacd3c41e4f12aaf",
+          "gitBlob": "02637295a314742d2211fddae8e87ffda5ba166c"
+        }
+      ],
+      "methodCount": 34,
+      "XCTAssertCalls": 170,
+      "XCTUnwrapCalls": 0,
+      "App": "NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/ObjectPropertyListConfirmationLifetimeTests.swift",
+      "priorMethods": [
+        {
+          "name": "testConfirmationCannotAdmitBeforeActualChildAppears",
+          "bytes": 547,
+          "sha256": "fd99ecf577eec18908cabddf46c441603222df4a04501c093d20902c039f9661",
+          "gitBlob": "733cec47f4bab5d9d60e934d8ef10d004c1b11e1",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testMatchingConfirmedActionIsOneShotAcrossRepeatedButtons",
+          "bytes": 946,
+          "sha256": "391951c9f14b6fd503937c9aa144e537b87585a3031bbefae41fbf4292b4eb3c",
+          "gitBlob": "41cd3bc7e0ba30583281914db038eb5a948f837f",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testCancelDoesNotArchiveAndReservationLastsUntilRealDismissal",
+          "bytes": 775,
+          "sha256": "447175265d547c745a5946d8abe87214609ed843cbf6452d942f7899a82382fa",
+          "gitBlob": "1a7626c187d3a4fc108d816cb9f46e7540384fe6",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testBindingNilAloneIsNotActualDismissalOrWriteApproval",
+          "bytes": 648,
+          "sha256": "6e017cc7fe32364e1c47cf4ed408c31ffc666b57613168c6d6288beca5bc403a",
+          "gitBlob": "d0d3cb2a1e70ee322795bbdb611f12e1dd1cc7a5",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testUnrelatedDismissalCannotConsumeActualRecord",
+          "bytes": 531,
+          "sha256": "01bf5c8658833f9191c36eb0ceac6c17faf206f17544747cab2d930d4820967a",
+          "gitBlob": "e13cfc6c59c600d3ebc6557a8a8ce94f5b3772fb",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOldDismissalCannotRetireNewConfirmation",
+          "bytes": 555,
+          "sha256": "fdf68aff0639e1522c5f1afd54ca67192fbae0b36026d117bbb6b4690365c1cb",
+          "gitBlob": "ef8a9455c5050c66a55810707689b825c4224383",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOldConfirmAndCancelCannotChangeNewRecord",
+          "bytes": 628,
+          "sha256": "68c8f1d018f793cdbfe41deaebe098190ce96faabdce1df0b635e8ceda52e0d0",
+          "gitBlob": "1e60ae6bcaaf9d70036d4de71b367de4a8f25628",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOutsideTapCancelsOnlyTheActuallyPresentedRecord",
+          "bytes": 650,
+          "sha256": "d8c6d7dab4fb4f8f52cba8cca7029f477dfe3ff43e20005e838bcd0bf97f40c4",
+          "gitBlob": "cf693400e2a0102820837d696630a7e5452380cf",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testRealDismissalWithoutButtonDeliversCancellationOnce",
+          "bytes": 581,
+          "sha256": "5c3f54458ce1ce41d525d712e01bed636e0820e35b007cfa4f45a57a34ae20d4",
+          "gitBlob": "8979db3eca28e6408745f9c936d6e8ff70c1d86c",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testChangedOriginalConfigurationRetiresPendingConfirmation",
+          "bytes": 696,
+          "sha256": "098d9427ddb1ee1e3e60ddf3f9512306dbcfd6d579bfc99bdd3f28b627f60a89",
+          "gitBlob": "ff5d0b822c9041dedccb730d22692a75475f9c56",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testCoveredParentNeedsActualMatchingChildBeforeAdmission",
+          "bytes": 928,
+          "sha256": "5fdf3ace84addab0314c5874ac4017a807700e1b88b8fad6b9b2f98203fcdaa6",
+          "gitBlob": "4ba0720abb8a663996c20b73ba14a8484aed86ff",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReturnedArchiveWaitsForDismissalThenActualParentVisibility",
+          "bytes": 905,
+          "sha256": "925893431c040dbbce4619f1741fb680629b233fdb96036a0d2cd5e1927b53d5",
+          "gitBlob": "03606f453807a209962d873e5caf387b93fdf8f4",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReturnedArchiveWaitsForActualDismissalWhenParentAppearsFirst",
+          "bytes": 825,
+          "sha256": "8eae683bafa4ed803639a3063946f90c6ad3c5a0dc313f2cafe723b7021288fb",
+          "gitBlob": "e5b29adbab35f2d6e65d5a6acd80f2e5640947f3",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testWrongChildDismissalCannotResumeReturnedOperation",
+          "bytes": 641,
+          "sha256": "6250efc4f6aa55503fd36e88be51fa1fce05d4dae671e6da9b44ad706cdb6242",
+          "gitBlob": "ec864d8d8812a87bf932ce488a92833b530ad595",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testClosingParentDoesNotCancelAdmittedOriginalArchive",
+          "bytes": 922,
+          "sha256": "632c8a25874bae5c2f2cc5a4249aa1f19ea2862e4debfbf56873d3fc800f2290",
+          "gitBlob": "ad3eceb9893ca6ffcd48db79b579c2b493dba8f4",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testSecondOptionCannotReplaceTheConfirmedOriginalOption",
+          "bytes": 657,
+          "sha256": "a6f9852bd883f9b8808df9b0e4980ea06b0e2bc8a346b0987d46f7a8b9b04a72",
+          "gitBlob": "09e8e497417adcc67892a68e877c72e320a271aa",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testOriginalReadonlyNavigationForwardsOnceAndCloseIsIdempotent",
+          "bytes": 673,
+          "sha256": "308394fcbee8e67c787d91e7a7c811c502af863c0dfdfc2e1db789a6b2f0b5c6",
+          "gitBlob": "db66a50ab00659136fe462468d4b13f7a9104a83",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testNilOriginalNavigationDoesNotDismissParent",
+          "bytes": 382,
+          "sha256": "fe7a5bb2845cbe34116eb63b2805f931f6e006fe534f6096afd36387c4dc85b7",
+          "gitBlob": "431a5095e44592e4a2b2430a9741ac50c0aae573",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testNoOriginalVMReservationMeansNoDestructiveConfirmation",
+          "bytes": 531,
+          "sha256": "12640d8571584c3d1032d48205b00fc3b05d37b7b318dd5d51d459e9062915d7",
+          "gitBlob": "51413d431da88e24254b33a4bc8fffae3b34006c",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReadonlyWorkflowCannotReserveDestructiveConfirmation",
+          "bytes": 523,
+          "sha256": "707c7f265a66cb297769fb56cfcd259b6776fd91d2e63b4dc91295cbc91c1c0b",
+          "gitBlob": "99a0f1e8987005ef27383e6834080f8507827497",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testUncertainOutcomeSurvivesSameCoordinatorConsumerReplacement",
+          "bytes": 1904,
+          "sha256": "8132622ad3e561b52e5c52ca4d0ee99efdd0dfaca3833eeb76857d7967a72eb2",
+          "gitBlob": "ef9428ba8aec37f851199f11f99c104789101bf3",
+          "bodyUnchanged": true
+        },
+        {
+          "name": "testReadonlyIncomingRowsCannotSilentlyReuseOldStateNavigation",
+          "bytes": 1018,
+          "sha256": "6b977844cf298ca1d2b70dac389a73bbb802e612cd06dac606ca8edc1181ee15",
+          "gitBlob": "9105675d5273a72a55b976db8a86b17f4260cdbe",
+          "bodyUnchanged": true
+        }
+      ],
+      "newMethods": [],
+      "methodCount": 22,
+      "XCTAssertCalls": 92,
+      "XCTUnwrapCalls": 7,
+      "App": "NOT_RUN"
+    }
+  ],
+  "all69PriorMethodBodiesExact": true,
+  "newMethods": [
+    "testRetainedDeleteCallbackRejectsReorderedQualifiedRows",
+    "testRetainedDeleteCallbackRejectsReplacedRowsWithSameSearchKey",
+    "testRetainedDeleteCallbackRejectsChangedRowContentWithSameIDsAndSearchKey",
+    "testRetainedDeleteCallbackRejectsChangedQueryEvenWhenRowsAreEqual",
+    "testRetainedDeleteCallbackRejectsNewPresentationOfEqualRows",
+    "testCurrentRenderedDeleteCallbackConfirmsAndArchivesExactlyItsOriginalRow",
+    "testReadonlyRenderedDeleteCallbackKeepsOriginalInspectionAvailable"
+  ],
+  "totalMethods": 76,
+  "App": "NOT_RUN",
+  "Swift": "NOT_RUN",
+  "Native": "NOT_RUN"
+}

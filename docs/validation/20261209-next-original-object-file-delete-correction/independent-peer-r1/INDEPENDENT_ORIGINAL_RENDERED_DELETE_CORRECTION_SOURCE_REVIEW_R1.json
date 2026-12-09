@@ -1,0 +1,144 @@
+{
+  "schema": "pinkha.independent-original-rendered-delete-correction-source-review/1",
+  "disposition": "SOURCE_CLEAR_PENDING_NATIVE_ACCEPTANCE",
+  "sourceCommit": "9574f9fbc5fe9ed007e4a140ec23f015034a376e",
+  "sourceTree": "a91987e86b3298e1cd87e0cd3fa3e500291be3ea",
+  "parent": "f995c51d21af5480783709025d27526b6206184b",
+  "scope": "Actual immutable original-author three-Swift correction and exact register append, with all seven Object/File consumers/fixtures and thirty-four original contracts retained. This resolves one source blocker; it is not a runtime verdict.",
+  "historicalBlocker": {
+    "id": "OBJECT_FILE_STALE_INDEX_CALLBACK",
+    "originalSource": "d20ec5deefdd0083f97e69c1a4335dcd7afb8ab8",
+    "originalFinal": "f995c51d21af5480783709025d27526b6206184b",
+    "originalProofSHA256": "b97d24a83b5f6cc187153817e5ea54d35d0c36a46b232632f13d013a1d81e249",
+    "originalDisposition": "SOURCE_BLOCKED_RETAINED_DELETE_CALLBACK_IDENTITY",
+    "resolution": "Resolved for the actual reviewed production View path at source 9574f9fb. The original failing R3 history remains immutable."
+  },
+  "sourceReasoning": [
+    {
+      "aspect": "Actual immutable render capture",
+      "finding": "listContent first evaluates let snapshot = viewModel.deletionSnapshot, then constructs Group and ForEach(snapshot.options). Its actual onDelete closure passes that same captured snapshot. It does not obtain a fresh witness at callback invocation."
+    },
+    {
+      "aspect": "Complete correspondence",
+      "finding": "DeletionSnapshot contains SearchKey with presentation UUID, raw UTF-8 query and selection/retry revisions; ordered full ObjectPropertyOption values; raw UTF-8 option IDs and normal/object screen spaces; and the captured mayDelete state. Full value comparison rejects a changed order, option identity/content, query, presentation or admission state."
+    },
+    {
+      "aspect": "Guard ordering",
+      "finding": "The snapshot overload ignores an empty index set, then compares the complete captured snapshot against current deletionSnapshot before index count, first-index extraction, bounds check or object selection. It requires captured mayDelete, checks bounds in snapshot.options and resolves the original option from snapshot.options."
+    },
+    {
+      "aspect": "Original destructive admission preserved",
+      "finding": "The resolved original option still passes unchanged canChangeOptions, currentOption, disableDeletion, output and pending-deletion guards before reserving a confirmation. All actual child-appearance/onDismiss/parent-visibility gates and retained mutation/service-return/uncertainty semantics remain in their original unchanged functions."
+    },
+    {
+      "aspect": "Narrow compatibility overload",
+      "finding": "The old index-only overload remains as an immediate-call adapter for existing synchronous clients and fixtures. The reviewed production View uses the explicit captured-snapshot overload. This review does not assert that arbitrary unknown external retained callers of the immediate adapter have a witness, nor claim exhaustive repository-wide caller exclusivity."
+    },
+    {
+      "aspect": "Readonly behavior",
+      "finding": "A readonly snapshot has mayDelete false and cannot admit a confirmation or mutation. Original full-option inspection stays available. No provider, readonly backlink/legacy filtering, native binding, editor route, DI or original target was replaced."
+    },
+    {
+      "aspect": "Source conservation",
+      "finding": "All four whole file forward/reverse chains are exact. Thirty-six of thirty-seven old VM function bodies are identical; only the original index adapter changes, and one snapshot overload is added. All other VM bytes are accounted for by the immutable snapshot type/property additions. The View has exactly three capture/ForEach/callback changes. All other four Swift files, thirty-four contracts and all sixty-nine old fixture method bodies remain exact."
+    }
+  ],
+  "newRegressionSourceReview": [
+    {
+      "name": "testRetainedDeleteCallbackRejectsReorderedQualifiedRows",
+      "meaning": "Retains a closure with the actual initial VM snapshot, emits a new selected order, completes real VM search, and verifies no confirmation, working state, archive, duplicate or selected-model mutation."
+    },
+    {
+      "name": "testRetainedDeleteCallbackRejectsReplacedRowsWithSameSearchKey",
+      "meaning": "Changes the search provider result while keeping SearchKey equal, then verifies the saved callback rejects the replaced row without producer/service calls."
+    },
+    {
+      "name": "testRetainedDeleteCallbackRejectsChangedRowContentWithSameIDsAndSearchKey",
+      "meaning": "Keeps IDs and SearchKey equal but changes full row content/restriction. The captured full value fails before index interpretation and records an interaction error without confirmation."
+    },
+    {
+      "name": "testRetainedDeleteCallbackRejectsChangedQueryEvenWhenRowsAreEqual",
+      "meaning": "Keeps rows equal while changing raw query correspondence; the saved callback is rejected before any destructive action."
+    },
+    {
+      "name": "testRetainedDeleteCallbackRejectsNewPresentationOfEqualRows",
+      "meaning": "Waits for actual previous reader/subscription drain, starts a fresh presentation with equal rows and verifies the old presentation callback cannot open a confirmation."
+    },
+    {
+      "name": "testCurrentRenderedDeleteCallbackConfirmsAndArchivesExactlyItsOriginalRow",
+      "meaning": "A current snapshot targets its exact second row. Before confirmation, archive/removal-method calls remain empty. After confirmation it expects one archive of the exact ID, then the original removal-method invocation after archive return. Reusing that callback after the successful projection changes cannot create a second confirmation. This is source inspection of protocol call assertions, not a claim of a native storage command."
+    },
+    {
+      "name": "testReadonlyRenderedDeleteCallbackKeepsOriginalInspectionAvailable",
+      "meaning": "A readonly saved callback remains non-mutating while the unchanged original object inspection route still receives the intended screen."
+    }
+  ],
+  "fixtureVerification": {
+    "oldMethods": 69,
+    "newMethods": 7,
+    "totalMethods": 76,
+    "methodClasses": [
+      {
+        "fixture": "ObjectPropertyListSearchLifetimeTests",
+        "methods": 20
+      },
+      {
+        "fixture": "ObjectPropertyListOperationLifetimeTests",
+        "methods": 34
+      },
+      {
+        "fixture": "ObjectPropertyListConfirmationLifetimeTests",
+        "methods": 22
+      }
+    ],
+    "XCTAssert": 331,
+    "XCTUnwrap": 7,
+    "XCTFail": 5,
+    "allOldBodiesExact": true,
+    "productionUse": "New tests capture snapshots from the real original VM after controlled original searches and call its production snapshot overload through a retained closure. They do not mount SwiftUI or execute a replacement admission model. The actual View capture is independently checked in source.",
+    "cleanup": "Every new test invokes the unchanged original harness stopAndAssert; existing reader/operation drain assertions precede emergency cleanup.",
+    "status": "NOT_RUN"
+  },
+  "evidence": {
+    "mechanical": {
+      "file": "COMPLETE_INDEPENDENT_RENDERED_DELETE_CORRECTION_MECHANICAL_PROOF_R1.json",
+      "bytes": 63857,
+      "sha256": "37e1ac7fdbb5ad6b4232cc8df67b1e73ff0f7e1a78a736e4bd073586f4b8299d"
+    },
+    "publication": {
+      "file": "COMPLETE_INDEPENDENT_CORRECTED_SOURCE_PUBLICATION_PROOF_R1.json",
+      "bytes": 9480,
+      "sha256": "9d6b61a4ba34fd6a05697e90a69d41cf1ddfb4c1aa36364b90e09365392d84d2",
+      "completeBodies": 4,
+      "bodyBytes": 250561,
+      "canonicalTrees": 22
+    },
+    "originalSourcePeer": {
+      "semanticSHA256": "b97d24a83b5f6cc187153817e5ea54d35d0c36a46b232632f13d013a1d81e249",
+      "mechanicalSHA256": "55cbd763b09b52477720b286a43c40272e7ba3a3543b1b45a446515c7c558f09"
+    }
+  },
+  "integrationRequirements": [
+    "Consume the actual normal correction ancestry on top of all seven original R3 consumers/fixtures, preserving the source author.",
+    "Preserve the exact existing 182279-byte author's register prefix and append only the exact 2548-byte corrective explanation when merging disjoint register additions.",
+    "Preserve every original model/service/DI/project/target and all 69 old methods. All 76 App methods and real SwiftUI lifecycle/native/storage acceptance remain required.",
+    "Retain the historical R3 blocker rather than relabeling d20/f995 as source-cleared."
+  ],
+  "limits": [
+    "No Swift compiler, XCTest, App, mounted UI, Mac, Native, device or RTL execution occurred in this peer.",
+    "Actual SwiftUI event scheduling and mounted retained-callback behavior remain runtime acceptance work.",
+    "Original optimistic/partial failure and same-live-coordinator uncertainty limits remain unchanged. Cross-session producer recovery is OPEN; search retry or reopening is not recovery.",
+    "Original async service return is not a durable-storage/synchronization acknowledgement.",
+    "This proof binds source commit 9574f9fb; a later documentation-only leaf is not assumed before its actual handoff."
+  ],
+  "reviewerActions": {
+    "productEdits": 0,
+    "GitWrites": 0,
+    "AsanaWrites": 0,
+    "Mac": 0,
+    "SSH": 0,
+    "Swift": 0,
+    "Native": 0
+  },
+  "atUTC": "2026-12-09T23:14:15.981464+00:00"
+}

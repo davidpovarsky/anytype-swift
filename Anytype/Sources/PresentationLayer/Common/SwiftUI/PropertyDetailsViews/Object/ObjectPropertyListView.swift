@@ -4,9 +4,15 @@ import WrappingHStack
 struct ObjectPropertyListView: View {
 
     @State var viewModel: ObjectPropertyListViewModel
+    private let input: ObjectPropertyListInput
 
-    init(data: ObjectPropertyListData, output: (any ObjectPropertyListModuleOutput)?) {
-        _viewModel = State(initialValue: ObjectPropertyListViewModel(data: data, output: output))
+    init(
+        data: ObjectPropertyListData,
+        output: (any ObjectPropertyListModuleOutput)?,
+        workflow: ObjectPropertyListWorkflow? = nil
+    ) {
+        input = ObjectPropertyListInput(data)
+        _viewModel = State(initialValue: ObjectPropertyListViewModel(data: data, output: output, workflow: workflow))
     }
     
     var body: some View {
@@ -14,8 +20,8 @@ struct ObjectPropertyListView: View {
             searchText: $viewModel.searchText,
             title: viewModel.configuration.title,
             isEditable: viewModel.configuration.isEditable,
-            isEmpty: viewModel.isEmpty,
-            isClearAvailable: viewModel.selectedOptionsIds.isNotEmpty,
+            isEmpty: viewModel.isEmpty && viewModel.searchError == nil && viewModel.workflow.outcomeNotice == nil && viewModel.contextNotice == nil && viewModel.interactionError == nil,
+            isClearAvailable: viewModel.canClear,
             isCreateAvailable: false,
             listContent: {
                 listContent
@@ -25,24 +31,79 @@ struct ObjectPropertyListView: View {
                 viewModel.onClear()
             }
         )
-        .task {
-            await viewModel.startSelectedOptionsSubscription()
+        .onAppear {
+            viewModel.workflow.inputDidChange(input)
+            viewModel.presentationDidAppear()
         }
-        .task(id: viewModel.searchText) {
-            await viewModel.searchTextChanged()
+        .onDisappear { viewModel.presentationDidDisappear() }
+        .onChange(of: input) { viewModel.workflow.inputDidChange(input) }
+        .onChange(of: viewModel.workflow.canPublish) { viewModel.resumePresentation() }
+        .task(id: viewModel.readerKey) {
+            let key = viewModel.readerKey
+            await viewModel.startSelectedOptionsSubscription(key)
+        }
+        .task(id: viewModel.searchKey) {
+            let key = viewModel.searchKey
+            await viewModel.searchTextChanged(key)
         }
     }
     
+    @ViewBuilder
+    private var workflowStatus: some View {
+        if viewModel.isSearching || viewModel.workflow.isWorking {
+            HStack(spacing: 8) {
+                ProgressView()
+                AnytypeText(
+                    viewModel.workflow.isWorking
+                        ? ObjectPropertyListWorkflow.text("Updating property…", "מעדכן את המאפיין…")
+                        : ObjectPropertyListWorkflow.text("Searching…", "מחפש…"),
+                    style: .uxBodyRegular
+                )
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
+        }
+        if let notice = viewModel.contextNotice ?? viewModel.workflow.outcomeNotice {
+            VStack(alignment: .leading, spacing: 8) {
+                AnytypeText(notice, style: .uxBodyRegular)
+                if let error = viewModel.workflow.operationError {
+                    AnytypeText(error, style: .uxBodyRegular)
+                        .foregroundStyle(Color.Text.secondary)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
+        }
+        if let error = viewModel.searchError {
+            VStack(alignment: .leading, spacing: 8) {
+                AnytypeText(error, style: .uxBodyRegular)
+                Button(ObjectPropertyListWorkflow.text("Retry search", "נסה לחפש שוב")) {
+                    viewModel.retrySearch()
+                }
+                .disabled(viewModel.workflow.isWorking || !viewModel.workflow.canPublish)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(20)
+        }
+        if let error = viewModel.interactionError {
+            AnytypeText(error, style: .uxBodyRegular)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(20)
+        }
+    }
+
     private var listContent: some View {
-        Group {
+        let snapshot = viewModel.deletionSnapshot
+        return Group {
+            workflowStatus
             header
-            ForEach(viewModel.options) { option in
+            ForEach(snapshot.options) { option in
                 optionRow(with: option)
-                    .deleteDisabled(option.disableDeletion)
+                    .deleteDisabled(option.disableDeletion || !viewModel.canChangeOptions)
             }
             .if(viewModel.configuration.isEditable, transform: {
                 $0.onDelete {
-                    viewModel.onOptionDelete(with: $0)
+                    viewModel.onOptionDelete(with: $0, snapshot: snapshot)
                 }
             })
         }
@@ -77,10 +138,20 @@ struct ObjectPropertyListView: View {
                 Spacer()
                 
                 if viewModel.configuration.isEditable {
-                    PropertyListSelectionView(
-                        selectionMode: viewModel.configuration.selectionMode,
-                        selectedIndex: viewModel.selectedOptionsIds.firstIndex(of: option.id)
-                    )
+                    if viewModel.canDisplaySelection {
+                        PropertyListSelectionView(
+                            selectionMode: viewModel.configuration.selectionMode,
+                            selectedIndex: viewModel.selectedOptionsIds.firstIndex(where: {
+                                $0.utf8.elementsEqual(option.id.utf8)
+                            })
+                        )
+                    } else {
+                        Image(systemName: "questionmark.circle")
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityLabel(ObjectPropertyListWorkflow.text(
+                                "Selection is not confirmed", "הבחירה אינה מאושרת"
+                            ))
+                    }
                 }
             }
         }
@@ -97,12 +168,14 @@ struct ObjectPropertyListView: View {
                     Button(Loc.duplicate) {
                         viewModel.onObjectDuplicate(option)
                     }
+                    .disabled(!viewModel.canChangeOptions)
                 }
                 
                 if !option.disableDeletion {
                     Button(Loc.delete, role: .destructive) {
                         viewModel.onOptionDelete(option)
                     }
+                    .disabled(!viewModel.canChangeOptions)
                 }
             }
         })

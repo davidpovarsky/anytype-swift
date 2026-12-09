@@ -1292,3 +1292,58 @@ Full source/inverse/target evidence: docs/validation/20261209-next-topic-questio
 - Preserves the original difference admission and exact text-run algorithm, original14 Core methods, current Study543ce lineage, Pane/Find/Alignment/model/reader/insertion/renderer/provider/SDK ownership, and all four target configuration bodies. No producer or upstream source change.
 - Own normal branch: codex/chatgpt-wave15-next-original-source-difference-review-20261209-r1. Evidence: docs/validation/20261209-next-source-difference-review/.
 - Source-only proof: whole6+14 inverses; new16 Core and16 App methods. All Swift/Core/App/Native/provider/mounted/RTL/device/performance outcomes remain NOT_RUN. No retry, persistence or permission guarantee is introduced.
+
+
+## 2026-12-09 — Original Object/File property consumer workflow (R3)
+
+Authority: exact downstream consumer allocation ca61672420e6197401dabdb6e543413d1c5ab601898fa79eac0ef88fd06d2c10, original-editor child 1221361969631409. Author: agent-e6604d60d24c436c8a635beca4de9641, run chat-5ffd8605bd054ec092acbe84f5f2d7b9. Immutable source base cce4cac36532847da827847cc10e5f905af1de13; append after the complete 176654-byte existing register. This is a new explicit consumer allocation, not release of an original producer or editor.
+
+### Why this upstream exception is necessary
+
+The original Object/File selector discarded search/write failures and allowed asynchronous actions to outlive their UI without a retained result or matching confirmation lifetime. The original selected-options producer publishes optimistic IDs before its throwing service return. A duplicate can return an object ID before linking it fails; an archive can return before unlinking fails. These partial outcomes cannot be represented honestly by a silently dismissed picker, a successful-looking optimistic checkbox, or automatic retry.
+
+### Exact original consumer boundary
+
+Only these original files change:
+
+- Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListViewModel.swift
+- Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListView.swift
+- Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/Coordinator/ObjectPropertyListCoordinatorViewModel.swift
+- Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/Coordinator/ObjectPropertyListCoordinatorView.swift
+
+The new genuine original-target fixtures are AnytypeTests/ObjectPropertyListSearchLifetimeTests.swift, AnytypeTests/ObjectPropertyListOperationLifetimeTests.swift and AnytypeTests/ObjectPropertyListConfirmationLifetimeTests.swift. No other production, provider, service, model, SDK, DI, scheme, project, original fixture or editor body changes.
+
+The existing ObjectPropertyListData, interactors, PropertyValueCoordinator callers and ObjectActions/Properties services remain the production route. Existing initializer callers and parameterless subscription/search methods remain supported. Per-instance original protocol parameters allow genuine VM tests; production defaults retain the original concrete model and injected service.
+
+### Resulting behavior
+
+A current incoming-input value and raw UTF-8 object/Space/relation/filter/readonly-row correspondence prevent a retained State instance from silently using a different caller context. This value is not a native account owner, editor lease, Invocation binding or authority to dispatch. Readonly resolved backlink rows and original normal-versus-object ScreenData routes remain unchanged.
+
+One selected-options reader owns its actual publisher subscription. A unique start claim is acquired before waiting for the previous reader to finish, so overlapping replacements cannot both install. Search uses one captured query and selected-ID snapshot, checks correspondence after both original awaits, preserves the last qualified rows on failure and provides explicit search retry. Empty/ambiguous search identifiers are reported rather than silently discarded.
+
+One operation is admitted synchronously. Its retained, non-detached task inherits the original caller context and is never cancelled by disappearance. The complete original archive-then-unlink and duplicate-then-select operations finish through their actual service returns. A returned copy ID or archive stage is retained when the subsequent step fails. Any thrown outcome, including CancellationError, blocks further mutation in this workflow and hides an unconfirmed selection indicator. Read retry, optimistic publication and sheet dismissal do not clear that uncertainty.
+
+The original destructive confirmation is correlated by its actual UUID. Buttons must come from the matching visible child; setting its binding to nil is only a dismissal request. Its retained record ends on the matching original onDismiss. UI continuation additionally waits for the actual parent and consumer to be visible; explicit retirement suppresses an old close or row removal. Readonly inspection does not acquire an edit gate. Notices and accessibility text include Hebrew and use the existing leading-aligned layout.
+
+### Validation and remaining owner boundaries
+
+There are 69 authored original App-target methods: 20 search/reader, 27 operation and 22 confirmation/lifetime cases. They exercise actual consumer VMs/coordinator methods and existing protocol publishers/controlled awaits. They require real overlap and assert zero active subscriptions, returned reader invocations and drained controlled operations before emergency cleanup. Source conservation verifies complete forward/reverse body reconstruction, 34 untouched original contracts and unchanged target membership.
+
+All 69 App methods, Swift compilation, mounted UI, keyboard, RTL, iPad/iPhone, storage/reopen, native authorization and Native acceptance are NOT_RUN in this GCP-only lane. Source integrity is not runtime acceptance. No historical checker is replayed and no gate is weakened.
+
+The held original producer has no implemented authoritative rollback/reload or create-idempotence contract. A new coordinator or a reopened application is not proof of recovery; durable cross-session recovery remains OPEN with its original owners. Native service return is not a separate durable storage or sync acknowledgment. This exception does not implement or claim either contract.
+
+## 2026-12-09 — Original Object/File rendered-delete correspondence correction
+
+Owner: agent-e6604d60d24c436c8a635beca4de9641 / chat-5ffd8605bd054ec092acbe84f5f2d7b9. Task: 1221361969631409. Positive exact correction grant: d886cfb07b1e771dc840eb2f13222c62e1072df6572a28d200d4dbbc70849d10.
+
+Historical source d20ec5deefdd0083f97e69c1a4335dcd7afb8ab8 and final f995c51d21af5480783709025d27526b6206184b remain intact. The independent source peer identified a retained-index defect: a delete callback from rendered [A,B] could resolve index 0 against a later qualified [B,A] result. This is a source counterexample; no runtime reproduction or acceptance is claimed. The historical SOURCE_BLOCKED verdict is retained.
+
+This normal corrective successor changes only:
+- ObjectPropertyListViewModel.swift: an immutable value snapshot of the rendered options, full option equality, raw object/Space identifiers, actual SearchKey/presentation and consumer availability. The complete snapshot is checked before interpreting an IndexSet or reserving confirmation. Existing option-specific restrictions, original permission/uncertainty guards and native mutation routes remain unchanged.
+- ObjectPropertyListView.swift: one snapshot is captured when constructing the list; both ForEach and its retained onDelete closure use that value. The snapshot is not reconstructed inside the callback.
+- ObjectPropertyListOperationLifetimeTests.swift: seven additional real-VM retained-callback regressions cover reordered rows, replacement under the same SearchKey, changed row contents, changed query, a new presentation, exact current target archive/unlink, and readonly inspection.
+
+The immediate-call compatibility overload is retained for original synchronous callers and existing fixtures. The actual UI uses the explicit captured-snapshot overload. A stale callback displays a list-changed message and issues no confirmation or mutation; the user must choose a current row. No rollback, authoritative refresh, safe write retry or cross-session producer recovery is invented.
+
+All 69 existing fixture method bodies, the other four Swift bodies, all 34 original contracts, original target/configuration and the complete 182279-byte register prefix are preserved. There are now 76 authored App methods (20 search +34 operation +22 confirmation), all NOT_RUN. Swift compilation, mounted UI, devices, storage/reopen and Native acceptance remain NOT_RUN. Independent source clearance requires review of the exact corrective postimages; it is not product acceptance.
