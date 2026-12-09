@@ -1,0 +1,182 @@
+{
+  "schema": "own-scope-ownership-public-summary-r1",
+  "task": "1221305984023945",
+  "owner": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab"
+  },
+  "positiveOriginal": {
+    "commit": "b46a9f84e6679d603b5031d4aa4860907bcc0aec",
+    "delivery": "docs/verification/pinkha-question-linked-sources-20261206.md",
+    "claimStory": "1221196454825677",
+    "handoffStory": "1221196862253602"
+  },
+  "audit": {
+    "job": "job_ef28586a2a1d",
+    "exit": 0,
+    "durationSeconds": 52.51,
+    "closedChildGroups": 2407,
+    "gcpControllerAndThreeTransports": "PID and PGID absent in original retained closure",
+    "postExitMacReaderSelfAbsence": "NOT_SEPARATELY_OBSERVED",
+    "native": false,
+    "mutation": false
+  },
+  "classification": {
+    "hosts": [
+      {
+        "host": "gcp",
+        "ownershipMarkers": {
+          "no-specific-marker": 232,
+          "UNKNOWN_TREE": 14,
+          "UNKNOWN_REVISION": 124,
+          "BARE_WORKING_TREE_NOT_APPLICABLE": 1
+        },
+        "unknownRows": 167,
+        "unknownPhysical": [],
+        "physicalVariants": {},
+        "indexPhysicalMismatch": [],
+        "fixtureSeen": false
+      },
+      {
+        "host": "mac1",
+        "ownershipMarkers": {
+          "no-specific-marker": 322,
+          "UNKNOWN_TREE": 30,
+          "UNKNOWN_REVISION": 3,
+          "BARE_WORKING_TREE_NOT_APPLICABLE": 6,
+          "OBSERVED_ONLY_NOT_A_RELEASE": 83
+        },
+        "unknownRows": 111,
+        "unknownPhysical": [],
+        "physicalVariants": {
+          "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift": [
+            {
+              "type": "file",
+              "bytes": 16113,
+              "sha256": "545f3b008543d462352c2fd89c3f334bd157c6de2356a3f59a94d5674a13f4b7",
+              "gitBlob": "9d5c88969805f8b6fd1fdd0e57404c78042bb445",
+              "count": 4
+            },
+            {
+              "type": "file",
+              "bytes": 20927,
+              "sha256": "2b7a3b1cb3dfc3278056b8bfd6ff7d76d54c087653eb5fabd5562360254f051b",
+              "gitBlob": "861c1ee7d86701972b960a96a50048a8419659e7",
+              "count": 7
+            }
+          ],
+          "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift": [
+            {
+              "type": "file",
+              "bytes": 8047,
+              "sha256": "c71b7f4d380fd2221c34e6964d37317ca12d6d0cceee7175f8c0d20b0c292a3c",
+              "gitBlob": "61f0a595ac879405ecf2a1255a0b7474368d0d6d",
+              "count": 58
+            }
+          ]
+        },
+        "indexPhysicalMismatch": [],
+        "fixtureSeen": false
+      },
+      {
+        "host": "mac2",
+        "ownershipMarkers": {
+          "no-specific-marker": 247,
+          "UNKNOWN_REVISION": 4,
+          "UNKNOWN_TREE": 103,
+          "BARE_WORKING_TREE_NOT_APPLICABLE": 1,
+          "OBSERVED_ONLY_NOT_A_RELEASE": 13
+        },
+        "unknownRows": 166,
+        "unknownPhysical": [],
+        "physicalVariants": {
+          "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift": [
+            {
+              "type": "file",
+              "bytes": 8047,
+              "sha256": "c71b7f4d380fd2221c34e6964d37317ca12d6d0cceee7175f8c0d20b0c292a3c",
+              "gitBlob": "61f0a595ac879405ecf2a1255a0b7474368d0d6d",
+              "count": 7
+            }
+          ],
+          "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift": [
+            {
+              "type": "file",
+              "bytes": 16113,
+              "sha256": "545f3b008543d462352c2fd89c3f334bd157c6de2356a3f59a94d5674a13f4b7",
+              "gitBlob": "9d5c88969805f8b6fd1fdd0e57404c78042bb445",
+              "count": 5
+            },
+            {
+              "type": "file",
+              "bytes": 6674,
+              "sha256": "ba519c0fc9414a37661102224ef892ccd4d813df33f6cbb9deda23a6137f0a2a",
+              "gitBlob": "26e5d6f634af85d0b324edde9992da3568394f0e",
+              "count": 1
+            }
+          ]
+        },
+        "indexPhysicalMismatch": [],
+        "fixtureSeen": false
+      }
+    ],
+    "boundedUnknownRows": 444,
+    "dirtyExactScopeRows": 0,
+    "newFixtureSeen": false,
+    "unknownScopePhysicalRows": 0,
+    "indexPhysicalMismatches": 0,
+    "qualification": "The initial terminal summary counted every ownership marker broadly. These explicit categories preserve UNKNOWN_TREE/UNKNOWN_REVISION/read errors separately from BARE and OBSERVED_ONLY_NOT_A_RELEASE; no historical raw report is changed.",
+    "discoveryLimits": "Original finite depth/node limits and truncation remain. This is an exact-scope continuation with positive original ownership, not a global ownership release."
+  },
+  "privateOriginalReferences": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/complete-original-exact-scope-accounting-r1.private.json",
+      "bytes": 512486,
+      "sha256": "154c3cec3cd23dbfbb2fdbf9ca78decad0ed3ccb1c527e224f3d392fa58b418c",
+      "gitBlob": "dc9391bdf3f5bd7823e95b9b7a1d6471d333e835"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/three-host-ownership-execution-r1.json",
+      "bytes": 4636,
+      "sha256": "b969e26063a272e5ca9700396a4ca8917a53c1edea48ade9d1034bb2242d2fe4",
+      "gitBlob": "b090e9997d03a5060dd83d4a8dd9c86fd856dd74"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/complete-original-three-host-route-closure-r1.json",
+      "bytes": 4140,
+      "sha256": "bfe040e8aea018ea10aa3d62aeb15c5bd09c3cc63411cc1c61e78c0b66df2888",
+      "gitBlob": "2d194cdbcb8b597d99f326eafea05d4ec5751399"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/gcp-original-ownership-controller-and-transport-closure-r1.json",
+      "bytes": 802,
+      "sha256": "6025d85d50b6f992f9919c622fc4ab709403bd41d397c5bcd1b163d58ae480ae",
+      "gitBlob": "2c94b46d4f898446be34d052d788624862b4561b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/complete-fresh-pre-invocation-intake-r1.private.json",
+      "bytes": 946149,
+      "sha256": "d68a32130b58a741803b93283c22aec37ebaf2f97cc1b3253aa1560c03d74775",
+      "gitBlob": "a5e4e2c96bd3970aa0b1d0f842976192d4c923cd"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/original-ownership-author-r1-failure-and-reconciliation-r1.private.json",
+      "bytes": 7761,
+      "sha256": "64fefdc3bdfeb8831b24c330896d6396a71a90f2a06b702b7d2086baf316311e",
+      "gitBlob": "c14063e4ac8564e8a6d73336500b73d4d9345c04"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/actual-source-claim-heartbeat-r1.private.json",
+      "bytes": 1518,
+      "sha256": "1d9dbe5667801e96e92ded554acbb6444fe46bd41c396157083682ccddcf15a5",
+      "gitBlob": "0875ce6e14d182463fdcb69967da90be160d2f0d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/actual-source-claim-heartbeat-r2.private.json",
+      "bytes": 4352,
+      "sha256": "af222c3b59e5ac7e115b1dcc8f25d5a1e9fae219e08cf065e6c9165116849243",
+      "gitBlob": "fc439d6abd9148de476f5c4dfcefcc1b213535ba"
+    }
+  ],
+  "privateClassification": "Full fleet/raw registry, leases, task notes, heartbeat and discovery packets are not published."
+}
