@@ -1,0 +1,155 @@
+{
+  "schema": "e660-complete-status-reader-correction-forward-reverse/4",
+  "atUTC": "2026-12-09T18:04:29.426295+00:00",
+  "base": "864f002b5379e6fad75b11856c087f4d4c9f5cc3",
+  "baseTree": "67132e4b73dd5bc9793f6af7010a0024bf844aa3",
+  "sourceOnly": true,
+  "finding": "STATUS-TAG-READER-ADMISSION-01",
+  "completeChangedFiles": 3,
+  "completeOperationCount": 6,
+  "files": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift",
+      "preimage": {
+        "bytes": 17102,
+        "sha256": "96b9a5546bc8645106f84dfdd7cb290f3f7cb8c21df655e8d15e285529c6b91c",
+        "gitBlob": "01a62012e824ac2b8c3f3ca61935dbdcc277d054"
+      },
+      "postimage": {
+        "bytes": 17595,
+        "sha256": "7dc588727585ca73c0f643a9f1d9fe3feca7a75593cfee9a7ae7def1379cac08",
+        "gitBlob": "81b2cd459dd8f472354370bdebe130b4caf13c59"
+      },
+      "completeOperations": [
+        {
+          "startByte": 1215,
+          "before": "    private var selectionReader: SelectPropertySelectionReader?\n",
+          "after": "    private var selectionReader: SelectPropertySelectionReader?\n    @ObservationIgnored\n    private var selectionReaderStartID: UUID?\n",
+          "beforeWhole": {
+            "bytes": 17102,
+            "sha256": "96b9a5546bc8645106f84dfdd7cb290f3f7cb8c21df655e8d15e285529c6b91c",
+            "gitBlob": "01a62012e824ac2b8c3f3ca61935dbdcc277d054"
+          },
+          "afterWhole": {
+            "bytes": 17172,
+            "sha256": "83a223adefa4a3d3a075979f5af527bce0c4c27da61fbe952f720d7e21d1d63e",
+            "gitBlob": "62bd4cad4c4c9d40e3d226f30817c8d69bd33cae"
+          }
+        },
+        {
+          "startByte": 3814,
+          "before": "    func onDisappear() {\n        readerID = nil\n",
+          "after": "    func onDisappear() {\n        readerID = nil\n        selectionReaderStartID = nil\n",
+          "beforeWhole": {
+            "bytes": 17172,
+            "sha256": "83a223adefa4a3d3a075979f5af527bce0c4c27da61fbe952f720d7e21d1d63e",
+            "gitBlob": "62bd4cad4c4c9d40e3d226f30817c8d69bd33cae"
+          },
+          "afterWhole": {
+            "bytes": 17209,
+            "sha256": "ba284911de78b53c8833a67d279dbce08e2bbf43e15f5b4cc13d526aafd80d21",
+            "gitBlob": "d97caa4462da41079533dede100faed50d4b202e"
+          }
+        },
+        {
+          "startByte": 4259,
+          "before": "        guard let requestedID, currentReader(requestedID), !Task.isCancelled else { return }\n        if let previous = selectionReader {\n",
+          "after": "        guard let requestedID, currentReader(requestedID), !Task.isCancelled else { return }\n        // Claim replacement ownership before awaiting the preceding owner. Two\n        // same-readerID starts must not both install after that owner drains.\n        let startID = UUID()\n        selectionReaderStartID = startID\n        defer {\n            if selectionReaderStartID == startID { selectionReaderStartID = nil }\n        }\n        if let previous = selectionReader {\n",
+          "beforeWhole": {
+            "bytes": 17209,
+            "sha256": "ba284911de78b53c8833a67d279dbce08e2bbf43e15f5b4cc13d526aafd80d21",
+            "gitBlob": "d97caa4462da41079533dede100faed50d4b202e"
+          },
+          "afterWhole": {
+            "bytes": 17546,
+            "sha256": "ded344acd58230eca83074fbc8f30c96a1d15599d51654a9a57e6e6715846c1a",
+            "gitBlob": "ce9fd5fd058665d4090ac1cf00afafe4dae651f4"
+          }
+        },
+        {
+          "startByte": 4821,
+          "before": "        guard currentReader(requestedID), !Task.isCancelled else { return }\n        let reader = SelectPropertySelectionReader()\n",
+          "after": "        guard selectionReaderStartID == startID, currentReader(requestedID),\n              !Task.isCancelled else { return }\n        let reader = SelectPropertySelectionReader()\n",
+          "beforeWhole": {
+            "bytes": 17546,
+            "sha256": "ded344acd58230eca83074fbc8f30c96a1d15599d51654a9a57e6e6715846c1a",
+            "gitBlob": "ce9fd5fd058665d4090ac1cf00afafe4dae651f4"
+          },
+          "afterWhole": {
+            "bytes": 17595,
+            "sha256": "7dc588727585ca73c0f643a9f1d9fe3feca7a75593cfee9a7ae7def1379cac08",
+            "gitBlob": "81b2cd459dd8f472354370bdebe130b4caf13c59"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift",
+      "preimage": {
+        "bytes": 14674,
+        "sha256": "c50b2ac03d4b4b718c9414f8ffccd9562bfcb2b3119987af75d4d33a67fbf028",
+        "gitBlob": "92f887dffbbd7e596daac980b0bedab64447c176"
+      },
+      "postimage": {
+        "bytes": 26344,
+        "sha256": "f624c94cf0c326676d648dec0d127773e8a3fd987becdb345e6db7427204c800",
+        "gitBlob": "7739f765a4b80072c857931a93d58f00af8bfb26"
+      },
+      "completeOperations": [
+        {
+          "startByte": 14672,
+          "before": "}\n",
+          "after": "\n    func testOverlappingSameIDReplacementsKeepOneReaderAndDrainWithoutCancellation() async throws {\n        try await withStatusTagReaderOverlapFixture { f in\n            try await f.loadOriginalSource()\n            f.startOverlappingReplacements()\n            try await f.requireObservedOverlap()\n            try await f.waitForCurrentReplacement()\n\n            XCTAssertEqual(f.selected.activeReaders, 1)\n            XCTAssertEqual(f.selected.maximumReaders, 1)\n            XCTAssertTrue(f.finished.contains(f.replacementEntries[0]))\n            XCTAssertFalse(f.finished.contains(f.replacementEntries[1]))\n            XCTAssertFalse(f.wasCancelled(\"R0\"))\n            XCTAssertFalse(f.wasCancelled(f.replacementEntries[0]))\n            XCTAssertFalse(f.wasCancelled(f.replacementEntries[1]))\n            XCTAssertFalse(f.mutationAdmittedDuringOverlap)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n\n            f.selected.publish([\"b\"])\n            try await waitForStatusTag(\"current replacement consumes original publisher\") {\n                f.model.selectedOptionsIds == [\"b\"] && f.model.canMutate\n            }\n            // Both calls are synchronous on MainActor. The queued delivery must\n            // encounter a retired reader before it can update the consumer.\n            f.selected.publish([\"queued-after-retirement\"])\n            f.model.onDisappear()\n            try await f.waitForAllReadersWithoutCancellation()\n            await Task.yield()\n\n            XCTAssertEqual(f.model.selectedOptionsIds, [\"b\"])\n            XCTAssertFalse(f.model.hasSelectedSnapshot)\n            XCTAssertFalse(f.model.canMutate)\n            XCTAssertFalse(f.workflow.parentReadReady)\n            XCTAssertEqual(f.selected.activeReaders, 0)\n            XCTAssertEqual(f.selected.maximumReaders, 1)\n            XCTAssertTrue(f.allReadersFinished)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testCancellingSupersededStartDuringRealOverlapCannotRetireCurrentReader() async throws {\n        try await withStatusTagReaderOverlapFixture { f in\n            try await f.loadOriginalSource()\n            f.startOverlappingReplacements {\n                f.cancelFirstReplacement()\n            }\n            try await f.requireObservedOverlap()\n            try await f.waitForCurrentReplacement()\n\n            XCTAssertTrue(f.wasCancelled(f.replacementEntries[0]))\n            XCTAssertFalse(f.wasCancelled(f.replacementEntries[1]))\n            XCTAssertTrue(f.finished.contains(f.replacementEntries[0]))\n            XCTAssertEqual(f.selected.activeReaders, 1)\n            XCTAssertEqual(f.selected.maximumReaders, 1)\n            XCTAssertFalse(f.mutationAdmittedDuringOverlap)\n\n            f.selected.publish([\"current-after-cancelled-start\"])\n            try await waitForStatusTag(\"superseded cleanup preserves current readiness\") {\n                f.model.selectedOptionsIds == [\"current-after-cancelled-start\"]\n                    && f.model.hasSelectedSnapshot && f.workflow.parentReadReady\n            }\n            f.model.onDisappear()\n            try await f.waitForAllReadersWithoutCancellation()\n            XCTAssertEqual(f.selected.activeReaders, 0)\n            XCTAssertFalse(f.model.hasSelectedSnapshot)\n            XCTAssertFalse(f.workflow.parentReadReady)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testParentIdentityChangeDuringRealOverlapRejectsBothCapturedStarts() async throws {\n        try await withStatusTagReaderOverlapFixture { f in\n            try await f.loadOriginalSource()\n            let oldID = try XCTUnwrap(f.model.readerID)\n            f.startOverlappingReplacements {\n                f.model.onDisappear()\n                f.model.onAppear()\n            }\n            try await f.requireObservedOverlap()\n            try await f.waitForAllReadersWithoutCancellation()\n\n            let newID = try XCTUnwrap(f.model.readerID)\n            XCTAssertNotEqual(newID, oldID)\n            XCTAssertEqual(f.selected.activeReaders, 0)\n            XCTAssertEqual(f.selected.maximumReaders, 1)\n            XCTAssertFalse(f.model.hasSelectedSnapshot)\n            XCTAssertFalse(f.model.hasCurrentSearch)\n            XCTAssertFalse(f.model.optionSelected(\"a\"))\n            XCTAssertFalse(f.workflow.parentReadReady)\n            XCTAssertFalse(f.wasCancelled(\"R0\"))\n            XCTAssertFalse(f.wasCancelled(f.replacementEntries[0]))\n            XCTAssertFalse(f.wasCancelled(f.replacementEntries[1]))\n            XCTAssertTrue(f.selected.calls.isEmpty)\n\n            f.selected.publish([\"fresh-parent\"])\n            f.startFreshCurrentReader()\n            try await waitForStatusTag(\"fresh identity alone may subscribe\") {\n                f.model.selectedOptionsIds == [\"fresh-parent\"] && f.model.hasSelectedSnapshot\n            }\n            XCTAssertEqual(f.selected.activeReaders, 1)\n            XCTAssertEqual(f.selected.maximumReaders, 1)\n            XCTAssertFalse(f.model.canMutate) // A new original catalog read is still required.\n            f.model.onDisappear()\n            try await f.waitForAllReadersWithoutCancellation()\n            XCTAssertEqual(f.selected.activeReaders, 0)\n            XCTAssertTrue(f.allReadersFinished)\n        }\n    }\n}\n\n\n/// Uses the existing original-protocol publisher/counters and the real VM.\n/// Priority only arranges the attempt: each test must observe R0 cancelled\n/// while its real owner still holds the snapshot, or fail without qualification.\n@MainActor\nprivate final class StatusTagReaderOverlapFixture {\n    let selected: StatusTagSelectedModel\n    let search: StatusTagSearchService\n    let output: StatusTagOutput\n    let workflow: SelectPropertyWorkflow\n    let model: SelectPropertyListViewModel\n    private(set) var replacementEntries: [String] = []\n    private(set) var finished: Set<String> = []\n    private(set) var observedOverlap = false\n    private(set) var mutationAdmittedDuringOverlap = false\n    private var readers: [String: Task<Void, Never>] = [:]\n    private var capturedReaderID: UUID?\n    private var onSecondEntry: (@MainActor () -> Void)?\n\n    init() {\n        let config = statusTagConfiguration()\n        let selected = StatusTagSelectedModel(config: config, ids: [\"a\"])\n        let search = StatusTagSearchService()\n        let output = StatusTagOutput()\n        let workflow = SelectPropertyWorkflow(configuration: config)\n        self.selected = selected\n        self.search = search\n        self.output = output\n        self.workflow = workflow\n        model = SelectPropertyListViewModel(\n            style: .tag,\n            configuration: config,\n            relationSelectedOptionsModel: selected,\n            searchService: search,\n            output: output,\n            workflow: workflow\n        )\n    }\n\n    var allReadersFinished: Bool { finished.count == readers.count }\n\n    func wasCancelled(_ label: String) -> Bool {\n        readers[label]?.isCancelled ?? false\n    }\n\n    func loadOriginalSource() async throws {\n        model.onAppear()\n        capturedReaderID = try XCTUnwrap(model.readerID)\n        start(\"R0\", readerID: capturedReaderID, priority: .background)\n        try await waitForStatusTag(\"R0 original publisher snapshot\") {\n            self.model.hasSelectedSnapshot && self.selected.activeReaders == 1\n        }\n        let request = model.searchRequest\n        let task = Task { @MainActor [model] in await model.searchTextChanged(request: request) }\n        _ = try await search.waitForCall(0)\n        try await search.complete(0, options: [statusTagOption(\"a\"), statusTagOption(\"b\")])\n        await task.value\n        XCTAssertTrue(model.canMutate)\n        XCTAssertEqual(selected.activeReaders, 1)\n    }\n\n    func startOverlappingReplacements(onSecondEntry: (@MainActor () -> Void)? = nil) {\n        self.onSecondEntry = onSecondEntry\n        // Enqueue both actual calls before yielding this MainActor turn. No\n        // fabricated reader, finish event or replacement implementation is used.\n        start(\"A\", readerID: capturedReaderID, priority: .userInitiated)\n        start(\"B\", readerID: capturedReaderID, priority: .userInitiated)\n    }\n\n    func startFreshCurrentReader() {\n        start(\"fresh\", readerID: model.readerID, priority: .userInitiated)\n    }\n\n    func cancelFirstReplacement() {\n        guard let first = replacementEntries.first else { return }\n        readers[first]?.cancel()\n    }\n\n    private func start(_ label: String, readerID: UUID?, priority: TaskPriority) {\n        precondition(readers[label] == nil)\n        readers[label] = Task(priority: priority) { @MainActor [self] in\n            if label == \"A\" || label == \"B\" {\n                replacementEntries.append(label)\n                if replacementEntries.count == 2 {\n                    // retire() has cancelled the real Combine subscription, but\n                    // R0's owner defer has not cleared its original snapshot.\n                    observedOverlap = selected.activeReaders == 0\n                        && model.hasSelectedSnapshot && !finished.contains(\"R0\")\n                    if observedOverlap {\n                        mutationAdmittedDuringOverlap = model.optionSelected(\"a\")\n                        let action = onSecondEntry\n                        onSecondEntry = nil\n                        action?()\n                    }\n                }\n            }\n            await model.startSelectedOptionsSubscription(readerID: readerID)\n            finished.insert(label)\n        }\n    }\n\n    func requireObservedOverlap() async throws {\n        try await waitForStatusTag(\"two real replacement entries\") {\n            self.replacementEntries.count == 2\n        }\n        XCTAssertTrue(observedOverlap, \"The required R0-owner overlap must actually occur.\")\n        guard observedOverlap else {\n            throw StatusTagFixtureError.timeout(\"required real R0-owner overlap was not established\")\n        }\n        XCTAssertFalse(mutationAdmittedDuringOverlap)\n        XCTAssertTrue(selected.calls.isEmpty)\n    }\n\n    func waitForCurrentReplacement() async throws {\n        let superseded = try XCTUnwrap(replacementEntries.first)\n        try await waitForStatusTag(\"superseded start returns and one current reader remains\") {\n            self.finished.contains(\"R0\") && self.finished.contains(superseded)\n                && self.selected.activeReaders == 1 && self.model.hasSelectedSnapshot\n        }\n        XCTAssertEqual(selected.maximumReaders, 1)\n        XCTAssertTrue(model.canMutate)\n        XCTAssertTrue(workflow.parentReadReady)\n    }\n\n    func waitForAllReadersWithoutCancellation() async throws {\n        // Success is established before the emergency cleanup below. An\n        // orphaned losing task times out; cleanup cancellation cannot pass it.\n        try await waitForStatusTag(\"all real reader invocations return without extra cancellation\") {\n            self.allReadersFinished\n        }\n        for task in readers.values { await task.value }\n        XCTAssertEqual(selected.activeReaders, 0)\n    }\n\n    func cleanupAfterResult() async {\n        onSecondEntry = nil\n        model.onDisappear()\n        for task in readers.values { task.cancel() }\n        selected.close()\n        await search.close()\n        for task in readers.values { await task.value }\n    }\n}\n\n@MainActor\nprivate func withStatusTagReaderOverlapFixture(\n    _ body: @MainActor (StatusTagReaderOverlapFixture) async throws -> Void\n) async throws {\n    let fixture = StatusTagReaderOverlapFixture()\n    do {\n        try await body(fixture)\n        await fixture.cleanupAfterResult()\n    } catch {\n        await fixture.cleanupAfterResult()\n        throw error\n    }\n}\n",
+          "beforeWhole": {
+            "bytes": 14674,
+            "sha256": "c50b2ac03d4b4b718c9414f8ffccd9562bfcb2b3119987af75d4d33a67fbf028",
+            "gitBlob": "92f887dffbbd7e596daac980b0bedab64447c176"
+          },
+          "afterWhole": {
+            "bytes": 26344,
+            "sha256": "f624c94cf0c326676d648dec0d127773e8a3fd987becdb345e6db7427204c800",
+            "gitBlob": "7739f765a4b80072c857931a93d58f00af8bfb26"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "preimage": {
+        "bytes": 156977,
+        "sha256": "628adeb3a32d0cd54824a2dfd0e25299caac8e846672b9e1ef2c27729ce3977f",
+        "gitBlob": "36a343a1d73adcbe650e8ee8ae4900cd5e630e64"
+      },
+      "postimage": {
+        "bytes": 159979,
+        "sha256": "e7c640835e40d6486aac6c97293f98a9e1470dd689e0130479965f4f8f08dea2",
+        "gitBlob": "d8c178baac930b6c318f5cf8357897237055a4ce"
+      },
+      "completeOperations": [
+        {
+          "startByte": 156977,
+          "before": "",
+          "after": "\n\n## 2026-12-09 — Original Status/Tags reader admission correction R4\n\n- Original author: agent e6604d60d24c436c8a635beca4de9641, run chat-5ffd8605bd054ec092acbe84f5f2d7b9, conversation conv-255b921ab603498188a57fe1ea49dfdb.\n- Positive exact allocation: task [1221359189976854](https://app.asana.com/0/1219604672449660/1221359189976854), Root grant SHA256 `26367277b941deb0f7b8563b6e4458282f179539127f3e55e9c31eb99bde4ac9`, fixed original final `864f002b5379e6fad75b11856c087f4d4c9f5cc3`.\n- Independent original finding: `STATUS-TAG-READER-ADMISSION-01`, peer `b9c159e2cd377a022405312beeb62cf65899310ef6036bbeec19b7c699f43099`. The frozen R3 delivery and its historical verdict remain preserved.\n- Exact production correction: `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift`.\n- Exact regression extension: `AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift`.\n\nTwo uncancelled starts sharing one readerID could both await the same retiring owner, then install independent subscriptions. Existing callback identity checks prevented a stale display update but did not close the overwritten subscription. The original consumer now claims a unique start identity before its first suspension, rechecks that identity after the genuine previous-owner completion, and clears it only when still owned. Actual disappearance invalidates a pending admission. Original subscription cancellation, owner-finish waiting, parent/configuration fences, search, retained uncancelled writes and sticky uncertainty remain unchanged.\n\nThree genuine regression methods extend the existing fixture file. They drive the real ViewModel and existing original-protocol publisher/counters, require observation of the actual retired-R0/pending-owner window, check one surviving subscription and complete disappearance drainage without cancelling an orphan to obtain success, and cover queued values, cancelled superseded starts and a replaced parent identity. Task priorities arrange an attempt; they are not accepted as proof that overlap happened. If the required overlap is not observed, the fixture fails. Emergency cancellation runs only after the result for cleanup.\n\nAll original 76 methods and assertions remain exact; the three new methods bring the source cohort to 79 genuine App methods. All Swift compilation, XCTest/App execution, mounted UI/RTL/device, native transport and durability gates remain NOT_RUN in this source-only correction. Independent successor peer acceptance is pending. No producer recovery, alternate model, SDK ownership or runtime claim is introduced.\n\nThe complete preceding 156,977-byte register body (SHA256 `628adeb3a32d0cd54824a2dfd0e25299caac8e846672b9e1ef2c27729ce3977f`), seven other Status source/fixture bodies, 26 protected contracts and the original 158 shared product bodies remain preserved. Evidence is under `docs/validation/20261209-next-status-tag-reader-admission-r4/`. Task and parent remain OPEN.\n",
+          "beforeWhole": {
+            "bytes": 156977,
+            "sha256": "628adeb3a32d0cd54824a2dfd0e25299caac8e846672b9e1ef2c27729ce3977f",
+            "gitBlob": "36a343a1d73adcbe650e8ee8ae4900cd5e630e64"
+          },
+          "afterWhole": {
+            "bytes": 159979,
+            "sha256": "e7c640835e40d6486aac6c97293f98a9e1470dd689e0130479965f4f8f08dea2",
+            "gitBlob": "d8c178baac930b6c318f5cf8357897237055a4ce"
+          }
+        }
+      ],
+      "wholeForwardExact": true,
+      "wholeReverseExact": true
+    }
+  ],
+  "allWholeForwardReverseExact": true,
+  "Native": "NOT_RUN"
+}
