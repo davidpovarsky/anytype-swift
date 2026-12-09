@@ -1,0 +1,55 @@
+{
+  "baseBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+  "bytes": 19455,
+  "consumerUnionBlob": "1ba6d93ffe7cfe49c806af5e57107c1c7fe2a555",
+  "currentMediaBlob": "03f22ff1985b288e512f9144b4402929dd08feec",
+  "exactOriginalPendingHunk": {
+    "after": "        self {\n            PendingShareService(\n                storage: self.pendingShareStorage(),\n                workspaceService: self.workspaceService(),\n                participantSpacesStorage: self.participantSpacesStorage()\n            )\n        }.singleton\n",
+    "afterRange": [
+      355,
+      362
+    ],
+    "baseRange": [
+      355,
+      356
+    ],
+    "before": "        self { PendingShareService() }.singleton\n",
+    "operation": "replace"
+  },
+  "exactPreservedMediaHunk": {
+    "after": "        self { MediaCacheHeatingService(fileService: self.fileService()) }\n",
+    "afterRange": [
+      544,
+      545
+    ],
+    "baseRange": [
+      544,
+      545
+    ],
+    "before": "        self { MediaCacheHeatingService() }\n",
+    "operation": "replace"
+  },
+  "existingMediaProvenance": {
+    "after": "03f22ff1985b288e512f9144b4402929dd08feec",
+    "before": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+    "bytes": 19236,
+    "gitBlob": "03f22ff1985b288e512f9144b4402929dd08feec",
+    "kind": "media",
+    "mode": "100644",
+    "originalBase": "1e640c7058d04649cd826a05cefc3258be79baf7",
+    "originalHead": "7798651ab32d7dd2e1abea58c9c878a06f823208",
+    "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+    "sha256": "e71081867e4b8adc7756283f44547dba24cb99d38f68c6ab98afc8fa729fd423",
+    "type": "blob"
+  },
+  "forwardFromCurrentPlusPendingEqualsForwardFromPendingPlusMedia": true,
+  "mediaInjectionBodyPreservedByteExact": true,
+  "noOtherByteChanges": true,
+  "onlyConsumerCompositionBody": true,
+  "originalPendingBlob": "af046bbb0406286744aa00b9b2139dc785a9ea07",
+  "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+  "reverseBothOrdersRestoreOriginalBaseByteExact": true,
+  "reverseMediaRestoresOriginalPendingByteExact": true,
+  "reversePendingRestoresCurrentMediaByteExact": true,
+  "sha256": "30c993bc8eb588c47e776cf3d1b98da181451b5a167028706e9779213d5345bc"
+}

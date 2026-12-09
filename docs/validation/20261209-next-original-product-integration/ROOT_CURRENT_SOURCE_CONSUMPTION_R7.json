@@ -1,0 +1,498 @@
+{
+  "DIWholeOriginalComposition": {
+    "baseBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+    "bytes": 19455,
+    "consumerUnionBlob": "1ba6d93ffe7cfe49c806af5e57107c1c7fe2a555",
+    "currentMediaBlob": "03f22ff1985b288e512f9144b4402929dd08feec",
+    "exactOriginalPendingHunk": {
+      "after": "        self {\n            PendingShareService(\n                storage: self.pendingShareStorage(),\n                workspaceService: self.workspaceService(),\n                participantSpacesStorage: self.participantSpacesStorage()\n            )\n        }.singleton\n",
+      "afterRange": [
+        355,
+        362
+      ],
+      "baseRange": [
+        355,
+        356
+      ],
+      "before": "        self { PendingShareService() }.singleton\n",
+      "operation": "replace"
+    },
+    "exactPreservedMediaHunk": {
+      "after": "        self { MediaCacheHeatingService(fileService: self.fileService()) }\n",
+      "afterRange": [
+        544,
+        545
+      ],
+      "baseRange": [
+        544,
+        545
+      ],
+      "before": "        self { MediaCacheHeatingService() }\n",
+      "operation": "replace"
+    },
+    "existingMediaProvenance": {
+      "after": "03f22ff1985b288e512f9144b4402929dd08feec",
+      "before": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "bytes": 19236,
+      "gitBlob": "03f22ff1985b288e512f9144b4402929dd08feec",
+      "kind": "media",
+      "mode": "100644",
+      "originalBase": "1e640c7058d04649cd826a05cefc3258be79baf7",
+      "originalHead": "7798651ab32d7dd2e1abea58c9c878a06f823208",
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "e71081867e4b8adc7756283f44547dba24cb99d38f68c6ab98afc8fa729fd423",
+      "type": "blob"
+    },
+    "forwardFromCurrentPlusPendingEqualsForwardFromPendingPlusMedia": true,
+    "mediaInjectionBodyPreservedByteExact": true,
+    "noOtherByteChanges": true,
+    "onlyConsumerCompositionBody": true,
+    "originalPendingBlob": "af046bbb0406286744aa00b9b2139dc785a9ea07",
+    "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+    "reverseBothOrdersRestoreOriginalBaseByteExact": true,
+    "reverseMediaRestoresOriginalPendingByteExact": true,
+    "reversePendingRestoresCurrentMediaByteExact": true,
+    "sha256": "30c993bc8eb588c47e776cf3d1b98da181451b5a167028706e9779213d5345bc"
+  },
+  "all19BodyBytes": 269189,
+  "all19FixedPublishedBodies": [
+    {
+      "after": "a543a35b5e355a3ed75834386283bf397475bb9e",
+      "before": null,
+      "bytes": 25475,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": null,
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "a543a35b5e355a3ed75834386283bf397475bb9e",
+      "path": "AnyTypeTests/Services/PendingShareRetryTests.swift",
+      "sha256": "97ad640fee4f8280be65df0e6f8e63e3db413871875864b8a52104da7a645309",
+      "type": "blob"
+    },
+    {
+      "after": "2dba45eb9336b82e46c514ff726b9626b0b1ca95",
+      "before": null,
+      "bytes": 8073,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": null,
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "2dba45eb9336b82e46c514ff726b9626b0b1ca95",
+      "path": "AnyTypeTests/Services/PendingShareStorageTests.swift",
+      "sha256": "05fe537a2a730c5ec60a4d0a962812837765e7862c08013faab46d37b4ec28d3",
+      "type": "blob"
+    },
+    {
+      "after": "6b4b2eeecacc69fa0b5bc868d8f6a143add11300",
+      "before": "722c1cd4ba09d034505f079e7d82e08957b8998c",
+      "bytes": 17588,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": "722c1cd4ba09d034505f079e7d82e08957b8998c",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "6b4b2eeecacc69fa0b5bc868d8f6a143add11300",
+      "path": "Anytype/Sources/PresentationLayer/Modules/SpaceShare/SpaceShareViewModel.swift",
+      "sha256": "d8ab603b42b87fabf95e3c5d5103e9ed6e8ef13cc110cd542a9bc6e6e445f758",
+      "type": "blob"
+    },
+    {
+      "after": "08295611a44016f812f5d872c13a97d3c2a6e068",
+      "before": "17ff276e53375a7026caf3015c4b86ad308afb74",
+      "bytes": 5834,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": "17ff276e53375a7026caf3015c4b86ad308afb74",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "08295611a44016f812f5d872c13a97d3c2a6e068",
+      "path": "Anytype/Sources/ServiceLayer/PendingShare/PendingShareRetryService.swift",
+      "sha256": "8a796270ff14338cd46b03c49e0afe158b805a2d4b288b52c80c2a20997dc05f",
+      "type": "blob"
+    },
+    {
+      "after": "d01593b7b5abb0655fbe068d1470743e8fc8e6b8",
+      "before": "4f5c4685ed56ec86b6d7be36984caaa86878ba54",
+      "bytes": 4008,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": "4f5c4685ed56ec86b6d7be36984caaa86878ba54",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "d01593b7b5abb0655fbe068d1470743e8fc8e6b8",
+      "path": "Anytype/Sources/ServiceLayer/PendingShare/PendingShareStorage.swift",
+      "sha256": "f48b3b470ea65ecf7689f99af05c614493d5406a719ec2df5c072d06d7c04762",
+      "type": "blob"
+    },
+    {
+      "after": "1ba6d93ffe7cfe49c806af5e57107c1c7fe2a555",
+      "before": "03f22ff1985b288e512f9144b4402929dd08feec",
+      "bytes": 19455,
+      "consumption": "exact original PendingShare factory hunk on current Media body",
+      "mode": "100644",
+      "originalBase": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "af046bbb0406286744aa00b9b2139dc785a9ea07",
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "30c993bc8eb588c47e776cf3d1b98da181451b5a167028706e9779213d5345bc",
+      "type": "blob"
+    },
+    {
+      "bytes": 4018,
+      "gitBlob": "2ed358b9fb121adbe5b6c0bdf1e8609869497a04",
+      "mode": "100644",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "path": "docs/validation/20261206-next-pending-share-ownership/SCOPE.md",
+      "sha256": "135ceef0f0da61922bb1a5b799d3aaebdfd79c1bb5f45541230192e07a0a347e",
+      "type": "blob"
+    },
+    {
+      "bytes": 30032,
+      "gitBlob": "52303e39f1be6d8a5932c4eccb3603a4cdea1f09",
+      "mode": "100644",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "path": "docs/validation/20261206-next-pending-share-ownership/genuine-sdk-source-binding.json",
+      "sha256": "346d97443f9c11219cc878e3b964351221bc093ec05b202e319715e78b3d7862",
+      "type": "blob"
+    },
+    {
+      "bytes": 685,
+      "gitBlob": "40338ce7a3ddd5cf525ac503a00db8d2bec24271",
+      "mode": "100644",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "path": "docs/validation/20261206-next-pending-share-ownership/hosted-native-source-preparation-receipt-r2.json",
+      "sha256": "9b51a4e4055d7ac4118effe41a52e2134bda332f5731f3ce92515b1d38f7fd57",
+      "type": "blob"
+    },
+    {
+      "bytes": 3116,
+      "gitBlob": "ff989938853d9b0ab19e5fb8965dc6529f974b5e",
+      "mode": "100644",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "path": "docs/validation/20261206-next-pending-share-ownership/original-driver-flag-mapping.json",
+      "sha256": "e857bf90dfb7f265b19d72b79764845fe1e02494c89178d1fbe94b14b1cab710",
+      "type": "blob"
+    },
+    {
+      "bytes": 3635,
+      "gitBlob": "9754ef0c18e7201926bc40e0c207fb136ac5bef8",
+      "mode": "100644",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "path": "docs/validation/20261206-next-pending-share-ownership/original-runtime-plan-boundaries.md",
+      "sha256": "528894b20be53fa2365b9b4768a9444501ccf7db77d82ead1cf705d916dd1eff",
+      "type": "blob"
+    },
+    {
+      "bytes": 2238,
+      "gitBlob": "349e861ce37b13f7a5eec6c23bc058f336bdc252",
+      "mode": "100644",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "path": "docs/validation/20261206-next-pending-share-ownership/runtime-source-preparation-receipt.json",
+      "sha256": "7f078f0c4116269cdb7a482bafce7c76d69c5f2dc0206778cd225fa34307abf8",
+      "type": "blob"
+    },
+    {
+      "bytes": 88027,
+      "gitBlob": "637972e28038f61eebd3289a47d604b2084406eb",
+      "path": "docs/validation/20261209-next-pending-share-consumer-integration/complete-pending-share-consumer-source-proof-r1.json",
+      "sha256": "dcbbc3a475db242434429ed21cc05475bb1a408d98577d2293d9d06b403885a6",
+      "wholeBodyExact": true
+    },
+    {
+      "bytes": 2337,
+      "gitBlob": "031569ba3984e15ad3dc42d56939c7fe03f7b375",
+      "path": "docs/validation/20261209-next-pending-share-consumer-integration/exact-pending-share-consumer-tree-elements-r1.json",
+      "sha256": "41a521ef425900d7ebc048b0b81bbba271e25d1c9cb09ff7f73d4cf46cb571a6",
+      "wholeBodyExact": true
+    },
+    {
+      "bytes": 2175,
+      "gitBlob": "e7212f057b001042fcf66a6ae162516047298b69",
+      "path": "docs/validation/20261209-next-pending-share-consumer-integration/original-pending-share-DI-forward-reverse-union-r1.json",
+      "sha256": "391d29d4e33e184b34b07b033b3c47ebff4aacbd1725b71a651a6524ab34f3ea",
+      "wholeBodyExact": true
+    },
+    {
+      "bytes": 25443,
+      "gitBlob": "d64c293d68327d91415aaa6bc31d56514db4b08c",
+      "path": "docs/validation/20261209-next-pending-share-consumer-integration/complete-pending-share-original-inventory-r1.json",
+      "sha256": "5cec1e4b048e7dbe96263118715f83953f52ae2dc27e7de2cfb12c30840cf3d6",
+      "wholeBodyExact": true
+    },
+    {
+      "bytes": 14950,
+      "gitBlob": "c1d314b5648e06cd0bef6ec013adfe40b3de9013",
+      "path": "docs/validation/20261209-next-pending-share-consumer-integration/verify-own-pending-share-consumer-source-r1.py",
+      "sha256": "4bc82f0819c07c63a891d7108e6f63ba7ef85cd1963a30e1e1de9be7c3bfc40f",
+      "wholeBodyExact": true
+    },
+    {
+      "bytes": 7024,
+      "gitBlob": "6bc6c68e500a4ddd777cee246cb72b6b7de4560c",
+      "path": "docs/validation/20261209-next-pending-share-consumer-integration/complete-pending-share-consumer-public-readback-r1.json",
+      "sha256": "369543885b46e82692764398c3de9e819e5294bede1037d081d047e307efc10b",
+      "wholeBodyExact": true
+    },
+    {
+      "bytes": 5076,
+      "gitBlob": "049c744b8d267f0a03e8e2ba115cfdaf277b82a3",
+      "path": "docs/validation/20261209-next-pending-share-consumer-integration/README.md",
+      "sha256": "346a0b31dc01ad4d5fc4a9a85adb14da788c30d67a49faabbf61898e70951978",
+      "wholeBodyExact": true
+    }
+  ],
+  "allForwardReverseOrdersByteExact": true,
+  "allOtherSourceBytesUnchanged": true,
+  "atUTC": "2026-12-09T05:16:19.070117+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "handoff": {
+    "bytes": 14967,
+    "sha256": "456fae09ba6cd9cbc726821d949e5a6bf23d65811157fa83a6bfdebb0cb5c378"
+  },
+  "independentCompleteSourceAndFinalMerkleDerivation": true,
+  "independentFullIntake": {
+    "bytes": 458781,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-pending-share-source-consumption-r1/complete-fixed-original19-source-and-preimages-r1.private.json",
+    "sha256": "e26943485ac7878f0735a60a5f8f385dd1a5a3036a4feea8c028c3e6b97b304d"
+  },
+  "limits": [
+    "Source review and declared fixture count are not native compilation or runtime acceptance.",
+    "All19 original runtime cases and combined App/SDK/RPC/iPad/iPhone/TestFlight remain NOT_RUN.",
+    "Original source peer CLEAR appears in historical task records; no standalone peer receipt is invented.",
+    "Original Share and Chat producers remain owned. Chat original failure remains HELD and is excluded from this source consumption."
+  ],
+  "orderedParents": [
+    "e9871d219fa77e70d40f2b3bce3b0b1ec1f289ba",
+    "cd60932e2db6b0293111ad7c364348d19387de95"
+  ],
+  "originalConsumerFinal": "cd60932e2db6b0293111ad7c364348d19387de95",
+  "originalConsumerSource": "3a3ca6ca43b9490eb050a5e9c7db3b4821c8399f",
+  "originalProducerFinal": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+  "originalProducerOwnerHeld": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+  "originalRuntimeFixtures": [
+    {
+      "SwiftTestingDeclarations": 0,
+      "XCTestMethods": [
+        "testParticipantCleanupDuringMakeShareableDoesNotReappear",
+        "testRemovedRecordDuringMakeShareableIsNotResurrected",
+        "testParticipantCleanupDuringCurrentInvitePreservesReduction",
+        "testRemovedRecordBeforeNoActiveInviteDoesNotGenerateAnInvite",
+        "testParticipantCleanupDuringWriterResponseRetiresTheReaderBatch",
+        "testOlderCompletionKeepsAReplacementPendingIntent",
+        "testReaderFailureRetainsOnlyUnconfirmedMembersAfterWriterSuccess",
+        "testOrdinarySuccessKeepsOriginalInvitePolicyAndMemberOrder",
+        "testTransientInviteErrorRetainsExactPendingBytesAndDoesNotGenerate",
+        "testConcurrentRetryOfTheSameSpaceDoesNotDuplicateTheOriginalStep",
+        "testOneSpaceAwaitDoesNotBlockAnotherSpace",
+        "testRemovedRecordDuringInviteGenerationDoesNotDispatchMembers",
+        "testWriterFailureDoesNotRemoveAnyUnconfirmedIdentity",
+        "testOriginalCodableSchemaAndFreshDefaultsInstanceArePreserved"
+      ],
+      "path": "AnyTypeTests/Services/PendingShareRetryTests.swift"
+    },
+    {
+      "SwiftTestingDeclarations": 0,
+      "XCTestMethods": [
+        "testProgressUsesCurrentMembersAndKeepsTheOriginalSchema",
+        "testProgressNeverCreatesOrRestoresAnAbsentRecord",
+        "testConfirmedIdentityUsesExactBytesAndPreservesRemainingOrderAndMetadata",
+        "testConcurrentOriginalInstancesPreserveAllSpacesAndKnownProgress",
+        "testIndependentStepAndMemberProgressOnlyRemoveACompletedCurrentRecord"
+      ],
+      "path": "AnyTypeTests/Services/PendingShareStorageTests.swift"
+    }
+  ],
+  "previousRoot": "e9871d219fa77e70d40f2b3bce3b0b1ec1f289ba",
+  "previousTree": "93ee59d1145ca0384edc5e17510ec2c09e2a3033",
+  "qualification": "SOURCE_CONSUMPTION_CLEAR_NATIVE19_AND_COMBINED_APP_NOT_RUN",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "runtime": {
+    "PendingShare19": "NOT_RUN",
+    "SDKRPC": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "combinedApp": "NOT_RUN",
+    "devices": "NOT_RUN"
+  },
+  "schema": "pinkha-root-current-original-source-consumption/7",
+  "semanticReview": [
+    "Original pending-storage read/modify/write remains serialized by the existing-process lock and original persisted schema.",
+    "Original progress applies only to an existing current pending record; retired state is not recreated by late RPC/subscription completion.",
+    "The actor keeps the captured attempt's original identity ordering and writer/reader split while retaining newer pending work.",
+    "Writer/reader RPC calls filter captured identities against the latest pending record using exact UTF-8 bytes; newly queued identities are not silently dispatched by the earlier attempt.",
+    "The original noActiveInvite branch alone permits generation; uncertain/transient failures retain pending work and do not create new invitations.",
+    "Original SpaceShare subscriptions apply confirmed membership through the same shared storage; existing native permissions/navigation are retained.",
+    "Only original PendingShare DI constructor hunk composes with the previously accepted original Media injection. Full forward/reverse composition is byte exact.",
+    "No new SDK acknowledgement, persistence schema, query provider, native owner or alternative editor is introduced."
+  ],
+  "sourceBodies": [
+    {
+      "after": "a543a35b5e355a3ed75834386283bf397475bb9e",
+      "before": null,
+      "bytes": 25475,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": null,
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "a543a35b5e355a3ed75834386283bf397475bb9e",
+      "path": "AnyTypeTests/Services/PendingShareRetryTests.swift",
+      "sha256": "97ad640fee4f8280be65df0e6f8e63e3db413871875864b8a52104da7a645309",
+      "type": "blob"
+    },
+    {
+      "after": "2dba45eb9336b82e46c514ff726b9626b0b1ca95",
+      "before": null,
+      "bytes": 8073,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": null,
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "2dba45eb9336b82e46c514ff726b9626b0b1ca95",
+      "path": "AnyTypeTests/Services/PendingShareStorageTests.swift",
+      "sha256": "05fe537a2a730c5ec60a4d0a962812837765e7862c08013faab46d37b4ec28d3",
+      "type": "blob"
+    },
+    {
+      "after": "6b4b2eeecacc69fa0b5bc868d8f6a143add11300",
+      "before": "722c1cd4ba09d034505f079e7d82e08957b8998c",
+      "bytes": 17588,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": "722c1cd4ba09d034505f079e7d82e08957b8998c",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "6b4b2eeecacc69fa0b5bc868d8f6a143add11300",
+      "path": "Anytype/Sources/PresentationLayer/Modules/SpaceShare/SpaceShareViewModel.swift",
+      "sha256": "d8ab603b42b87fabf95e3c5d5103e9ed6e8ef13cc110cd542a9bc6e6e445f758",
+      "type": "blob"
+    },
+    {
+      "after": "08295611a44016f812f5d872c13a97d3c2a6e068",
+      "before": "17ff276e53375a7026caf3015c4b86ad308afb74",
+      "bytes": 5834,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": "17ff276e53375a7026caf3015c4b86ad308afb74",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "08295611a44016f812f5d872c13a97d3c2a6e068",
+      "path": "Anytype/Sources/ServiceLayer/PendingShare/PendingShareRetryService.swift",
+      "sha256": "8a796270ff14338cd46b03c49e0afe158b805a2d4b288b52c80c2a20997dc05f",
+      "type": "blob"
+    },
+    {
+      "after": "d01593b7b5abb0655fbe068d1470743e8fc8e6b8",
+      "before": "4f5c4685ed56ec86b6d7be36984caaa86878ba54",
+      "bytes": 4008,
+      "consumption": "exact original whole body",
+      "mode": "100644",
+      "originalBase": "4f5c4685ed56ec86b6d7be36984caaa86878ba54",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "d01593b7b5abb0655fbe068d1470743e8fc8e6b8",
+      "path": "Anytype/Sources/ServiceLayer/PendingShare/PendingShareStorage.swift",
+      "sha256": "f48b3b470ea65ecf7689f99af05c614493d5406a719ec2df5c072d06d7c04762",
+      "type": "blob"
+    },
+    {
+      "after": "1ba6d93ffe7cfe49c806af5e57107c1c7fe2a555",
+      "before": "03f22ff1985b288e512f9144b4402929dd08feec",
+      "bytes": 19455,
+      "consumption": "exact original PendingShare factory hunk on current Media body",
+      "mode": "100644",
+      "originalBase": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "originalHead": "9129b3c78c73b60d9135d84ee93003744fa4fd33",
+      "originalPostimage": "af046bbb0406286744aa00b9b2139dc785a9ea07",
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "30c993bc8eb588c47e776cf3d1b98da181451b5a167028706e9779213d5345bc",
+      "type": "blob"
+    }
+  ],
+  "sourcePreservation": {
+    "currentTrackedBodies": 115,
+    "currentTrackedBytes": 1909784,
+    "newlyTrackedOriginalProductBodies": 5,
+    "previousTrackedBodies": 110,
+    "protectedCurrentNavigationClearAndState": [
+      {
+        "blob": "9c986436cba7ea6b7e2e1fc554b27293d90d17fa",
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift"
+      },
+      {
+        "blob": "c54fa3f7e071c1f42ad37db45f2be2e69fe7e33f",
+        "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift"
+      },
+      {
+        "blob": "29b0707164ab5bfdc9949f6ac8fb2d95ce5759a9",
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingDestinationIntent.swift"
+      },
+      {
+        "blob": "da20b587f7af18f83ffa698a82a443642bf5fbe8",
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaHeadingDestinationIntentTests.swift"
+      },
+      {
+        "blob": "d2de1035d08f88241e881ce50b8344e8fe65bf59",
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"
+      },
+      {
+        "blob": "ba49a83e2c00cc006dd185742561d625d18a34c3",
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentLinkOccurrencesView.swift"
+      },
+      {
+        "blob": "10f1136bedd1a9771301a3e6602b929f7c667870",
+        "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentLinkOccurrencesTests.swift"
+      },
+      {
+        "blob": "3c3aaa66177874bf7c36fa573d0f47f9d11795cc",
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentLinkOccurrences.swift"
+      },
+      {
+        "blob": "0a623065e1c2145f7c75a67b67d85a5fccf6f6f4",
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentLinkOccurrencesTests.swift"
+      },
+      {
+        "blob": "8b8172afc9ca799d9b2c5ba97b7f573756478d57",
+        "path": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift"
+      },
+      {
+        "blob": "415d5fb819259e4279ecd944a21f85994c9deb1a",
+        "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift"
+      },
+      {
+        "blob": "ba0043fc7d1dec08c19f3a0f8d1288735ef4616e",
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift"
+      },
+      {
+        "blob": "3f51414d4dc711d1ccf36d279f4cac7ac02ca1be",
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift"
+      },
+      {
+        "blob": "0815c52e38c5bab7dd21f2b3a08faf48fb855274",
+        "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift"
+      },
+      {
+        "blob": "38d397f61f5601e20f41009c0f3b12e9f5a1580b",
+        "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift"
+      },
+      {
+        "blob": "e84799dd06b8285c722629afcb73852d3fcd315f",
+        "path": "AnytypeTests/Services/QuickCaptureDraftActionLifetimeTests.swift"
+      },
+      {
+        "blob": "df2ac04fb493aa5455e5ef415ed02fc4fe79c3eb",
+        "path": "docs/validation/20261209-next-native-quick-capture-actions/README.md"
+      },
+      {
+        "blob": "eb0917d35c7f96a66c99230ce2ab8e4bd669ba30",
+        "path": "docs/validation/20261209-next-native-quick-capture-actions/publication-readback-r1.json"
+      },
+      {
+        "blob": "7a1c5dacbe3874def9d257ece673a512228445e4",
+        "path": "docs/validation/20261209-next-native-quick-capture-actions/source-review-r1.json"
+      },
+      {
+        "blob": "e4ac2c9eac36327b403e1875ff7caac3ffad92fd",
+        "path": "docs/validation/20261209-next-original-product-integration/ROOT_CURRENT_SOURCE_CONSUMPTION_R6.json"
+      },
+      {
+        "blob": "9ccba81c4a86a0dfa1ac1b6c92eb1d111c32ed93",
+        "path": "Anytype/Sources/ServiceLayer/PendingShare/PendingShareState.swift"
+      }
+    ],
+    "unchangedPreviouslyTrackedBodies": 109,
+    "updatedExistingTrackedDI": 1
+  }
+}
