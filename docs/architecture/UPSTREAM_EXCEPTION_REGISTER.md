@@ -1118,3 +1118,33 @@ All 147,488 bytes preceding this append, including prior Type Selector and Templ
 The two new canonical fixtures contain 58 actual test methods: 35 operation cases and 23 subscription cases. They cover suspended original returns, exact payloads, duplicate and reentrant callbacks, permission/identity/Space/eligibility fences, explicit errors and retry, reader cancellation, repeated presentation and provider-document preservation. Fixture doubles are bounded protocol controls, not native acceptance.
 
 All 58 fixtures, Swift parsing/typechecking, mounted UI, Hebrew/RTL appearance, accessibility, native RPC, device, persistence/reopen and TestFlight acceptance remain **NOT_RUN** in this source-only delivery. Original provider open failures have no error-valued publisher here; this consumer neither fabricates an open receipt nor repairs that held producer lifecycle. Publication proof and complete inventories are under `docs/validation/20261209-next-original-layout-picker-workflow-r3/`.
+
+
+## 2026-12-09 — Original Status/Tags consumer workflow and child lifetime
+
+- Authorization: explicit Pinkha execution instruction and exact Root nine-path allocation for task [1221359189976854](https://app.asana.com/0/1219604672449660/1221359189976854), bound to commit `3c4e290d60d0805402ce32e484008fdadff0453e` and tree `e64ab2e544c31f3859b9bb0c5e8e2c294196d693`.
+- Implementer: actual agent e6604d60d24c436c8a635beca4de9641, run chat-5ffd8605bd054ec092acbe84f5f2d7b9, conversation conv-255b921ab603498188a57fe1ea49dfdb.
+- Original upstream comparison: all six preimages exactly match anyproto/anytype-swift at `7f4faf14b1d14274564a182c223d408527ce028f`; no alternate producer, editor or SDK is introduced.
+- Exact production exception:
+  1. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift`
+  2. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListView.swift`
+  3. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorViewModel.swift`
+  4. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorView.swift`
+  5. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsViewModel.swift`
+  6. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsView.swift`
+- Exact new original-target fixture paths:
+  1. `AnytypeTests/SelectPropertyListOperationLifetimeTests.swift`
+  2. `AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift`
+  3. `AnytypeTests/PropertyOptionSettingsOperationLifetimeTests.swift`
+
+The original list, row styles, tag/status colors, selected-options model, PropertiesService methods, native IDs, container, sheets and full-screen delete cover remain in use. The six consumers now reserve one original parent/child mutation synchronously, retain its non-cancelled task through the original method's return and callback, and capture the exact submitted scope, option, text and color. Matching child UUID/configuration, actual onDismiss, native method return and the same visible parent's current read are all required before a create/delete continuation. A requested parent dismissal blocks a further write before actual disappearance.
+
+Search uses the same original method and exact query/key/Space, with per-request and per-invocation guards. Loading, a failed read and a successful empty catalog are separate. A read-only search retry does not reset mutation uncertainty. Original selected-ID emissions reproject current rows, including readonly selections and multi-selection order. Only the consumer's owned Combine subscription is retired; replacement waits for its cleanup and queued old deliveries are fenced.
+
+The existing producers may update selected IDs optimistically and may suppress creation failures into a nil native ID. These contracts are unchanged. A thrown, missing-ID or partial-write outcome remains explicitly unconfirmed and blocks further writes in this same workflow. No guessed rollback, automatic toggle retry, title/color deduplication, duplicate creation or authoritative-recovery claim is added. The exact native ID returned by creation is retained even if its child presentation retires. Neither a new presentation UUID nor a search/publisher refresh proves durable state.
+
+Permissions are the original provided consumer snapshot, checked against the retained original model configuration. No new account authority, BaseDocument binding, native WriteOwner, global cross-window lock, CAS token or revision fence is fabricated. Original native authorization, writer ordering and producer recovery remain with their original owners. Research's independent producer-recovery proposal is not an implemented API consumed by this exception.
+
+Validation: 76 genuine App test methods are added in the three specified files (24 parent operation, 22 search/subscription, 30 child/presentation cases). They use suspended original protocol methods and explicit component lifecycle events. All Swift compilation, App execution, native transport, mounted iPhone/iPad/RTL, persistence and reopened-document acceptance are NOT_RUN here. Source body, forward/reverse and Git integrity checks do not satisfy these runtime gates. Task and parent remain OPEN.
+
+The complete 152,137-byte preceding register prefix (SHA256 f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4), all 26 protected contracts, prior fixtures, project configuration, provider/SDK and original producer files are preserved. Public-safe source provenance and acceptance limits are under `docs/validation/20261209-next-original-status-tag-workflow-r3/`.

@@ -1,54 +1,88 @@
 import SwiftUI
 
 struct SelectPropertyListView: View {
-
     @State var viewModel: SelectPropertyListViewModel
 
-    init(data: SelectPropertyListData, output: (any SelectPropertyListModuleOutput)?) {
-        _viewModel = State(initialValue: SelectPropertyListViewModel(data: data, output: output))
+    init(
+        data: SelectPropertyListData,
+        output: (any SelectPropertyListModuleOutput)?,
+        workflow: SelectPropertyWorkflow? = nil
+    ) {
+        _viewModel = State(initialValue: SelectPropertyListViewModel(
+            data: data, output: output, workflow: workflow
+        ))
     }
-    
+
     var body: some View {
+        let readerID = viewModel.readerID
+        let request = viewModel.searchRequest
         PropertyListContainerView(
             searchText: $viewModel.searchText,
             title: viewModel.configuration.title,
             isEditable: viewModel.configuration.isEditable,
             isEmpty: viewModel.isEmpty,
-            isClearAvailable: viewModel.selectedOptionsIds.isNotEmpty,
-            isCreateAvailable: true,
+            isClearAvailable: viewModel.canClear,
+            isCreateAvailable: viewModel.canMutate,
             listContent: {
+                workflowStatus
                 ForEach(viewModel.options) { option in
                     optionRow(with: option)
                 }
-                .onDelete {
-                    viewModel.onOptionDelete(with: $0)
-                }
+                .onDelete { viewModel.onOptionDelete(with: $0) }
+                .deleteDisabled(!viewModel.canMutate)
             },
-            onCreate: { title in
-                viewModel.onCreate(with: title)
-            },
-            onClear: {
-                viewModel.onClear()
-            }
+            onCreate: { viewModel.onCreate(with: $0) },
+            onClear: { _ = viewModel.onClear() }
         )
-        .disabled(!viewModel.configuration.isEditable)
-        .task {
-            await viewModel.startSelectedOptionsSubscription()
+        .onAppear { viewModel.onAppear() }
+        .onDisappear { viewModel.onDisappear() }
+        .task(id: readerID) {
+            await viewModel.startSelectedOptionsSubscription(readerID: readerID)
         }
-        .task(id: viewModel.searchText) {
-            await viewModel.searchTextChanged()
+        .task(id: request) {
+            await viewModel.searchTextChanged(request: request)
         }
     }
-    
+
+    @ViewBuilder
+    private var workflowStatus: some View {
+        if viewModel.outcomeUnconfirmed {
+            Text(SelectPropertyWorkflowCopy.unconfirmed)
+                .font(.footnote)
+                .foregroundStyle(Color.Text.primary)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .accessibilityIdentifier("property-options-unconfirmed")
+        }
+        if viewModel.isPerformingOperation {
+            ProgressView(SelectPropertyWorkflowCopy.updating)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+                .accessibilityIdentifier("property-options-writing")
+        }
+        if viewModel.isSearching {
+            ProgressView(SelectPropertyWorkflowCopy.loading)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+        }
+        if viewModel.searchFailed {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(SelectPropertyWorkflowCopy.searchFailure)
+                Button(SelectPropertyWorkflowCopy.retrySearch) { viewModel.retrySearch() }
+                    .accessibilityIdentifier("property-options-search-retry")
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+        }
+    }
+
     private func optionRow(with option: SelectPropertyOption) -> some View {
         Button {
-            viewModel.optionSelected(option.id)
+            _ = viewModel.optionSelected(option.id)
         } label: {
             HStack {
                 rowContent(with: option)
-                
                 Spacer()
-                
                 if viewModel.configuration.isEditable {
                     PropertyListSelectionView(
                         selectionMode: viewModel.configuration.selectionMode,
@@ -57,22 +91,22 @@ struct SelectPropertyListView: View {
                 }
             }
         }
+        .disabled(!viewModel.canMutate)
         .frame(height: 52)
         .newDivider()
         .padding(.horizontal, 20)
         .contextMenu {
-            Button(Loc.edit) {
-                viewModel.onOptionEdit(option)
-            }
-            Button(Loc.duplicate) {
-                viewModel.onOptionDuplicate(option)
-            }
-            Button(Loc.delete, role: .destructive) {
-                viewModel.onOptionDelete(option)
+            if viewModel.configuration.isEditable {
+                Button(Loc.edit) { viewModel.onOptionEdit(option) }
+                    .disabled(!viewModel.canMutate)
+                Button(Loc.duplicate) { viewModel.onOptionDuplicate(option) }
+                    .disabled(!viewModel.canMutate)
+                Button(Loc.delete, role: .destructive) { viewModel.onOptionDelete(option) }
+                    .disabled(!viewModel.canMutate)
             }
         }
     }
-    
+
     @ViewBuilder
     private func rowContent(with option: SelectPropertyOption) -> some View {
         switch viewModel.style {

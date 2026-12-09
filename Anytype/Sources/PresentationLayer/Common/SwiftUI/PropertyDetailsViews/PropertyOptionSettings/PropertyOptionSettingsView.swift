@@ -8,11 +8,15 @@ struct PropertyOptionSettingsView: View {
 
     init(
         configuration: PropertyOptionSettingsConfiguration,
-        completion: @escaping (_ optionParams: PropertyOptionParameters) -> Void
+        completion: @escaping (_ optionParams: PropertyOptionParameters) -> Void,
+        workflow: SelectPropertyWorkflow? = nil,
+        childID: UUID? = nil
     ) {
         _model = State(initialValue: PropertyOptionSettingsViewModel(
             configuration: configuration,
-            completion: completion
+            completion: completion,
+            workflow: workflow,
+            childID: childID
         ))
     }
     
@@ -23,6 +27,8 @@ struct PropertyOptionSettingsView: View {
             content
         }
         .background(Color.Background.secondary)
+        .onAppear { model.onAppear() }
+        .onDisappear { model.onDisappear() }
     }
     
     private var content: some View {
@@ -33,6 +39,16 @@ struct PropertyOptionSettingsView: View {
             
             Spacer()
             
+            if model.outcomeUnconfirmed {
+                Text(SelectPropertyWorkflowCopy.unconfirmed)
+                    .font(.footnote)
+                    .padding(.vertical, 10)
+                    .accessibilityIdentifier("property-option-write-unconfirmed")
+            }
+            if model.isSubmitting {
+                ProgressView(SelectPropertyWorkflowCopy.updating)
+                    .padding(.vertical, 10)
+            }
             createButton
             
             Spacer.fixedHeight(10)
@@ -50,6 +66,7 @@ struct PropertyOptionSettingsView: View {
         .focused(.constant(true))
         .frame(height: 48)
         .newDivider()
+        .disabled(model.isSubmitting || model.outcomeUnconfirmed || model.returnedOption != nil)
     }
     
     private var colorBlock: some View {
@@ -74,6 +91,7 @@ struct PropertyOptionSettingsView: View {
                 .fill(color)
         }
         .buttonStyle(.plain)
+        .disabled(model.isSubmitting || model.outcomeUnconfirmed || model.returnedOption != nil)
         .if(color == model.selectedColor, transform: {
             $0.overlay(alignment: .center) {
                 Image(asset: .X24.tick)
@@ -94,10 +112,10 @@ struct PropertyOptionSettingsView: View {
             model.configuration.mode.buttonTitle,
             style: .primaryLarge,
             action: {
-                model.onButtonTap()
+                _ = model.onButtonTap()
             }
         )
-        .disabled(model.text.isEmpty)
+        .disabled(!model.canSubmit)
     }
     
 }
