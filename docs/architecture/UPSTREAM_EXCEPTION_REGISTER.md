@@ -1148,3 +1148,20 @@ Permissions are the original provided consumer snapshot, checked against the ret
 Validation: 76 genuine App test methods are added in the three specified files (24 parent operation, 22 search/subscription, 30 child/presentation cases). They use suspended original protocol methods and explicit component lifecycle events. All Swift compilation, App execution, native transport, mounted iPhone/iPad/RTL, persistence and reopened-document acceptance are NOT_RUN here. Source body, forward/reverse and Git integrity checks do not satisfy these runtime gates. Task and parent remain OPEN.
 
 The complete 152,137-byte preceding register prefix (SHA256 f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4), all 26 protected contracts, prior fixtures, project configuration, provider/SDK and original producer files are preserved. Public-safe source provenance and acceptance limits are under `docs/validation/20261209-next-original-status-tag-workflow-r3/`.
+
+
+## 2026-12-09 — Original Status/Tags reader admission correction R4
+
+- Original author: agent e6604d60d24c436c8a635beca4de9641, run chat-5ffd8605bd054ec092acbe84f5f2d7b9, conversation conv-255b921ab603498188a57fe1ea49dfdb.
+- Positive exact allocation: task [1221359189976854](https://app.asana.com/0/1219604672449660/1221359189976854), Root grant SHA256 `26367277b941deb0f7b8563b6e4458282f179539127f3e55e9c31eb99bde4ac9`, fixed original final `864f002b5379e6fad75b11856c087f4d4c9f5cc3`.
+- Independent original finding: `STATUS-TAG-READER-ADMISSION-01`, peer `b9c159e2cd377a022405312beeb62cf65899310ef6036bbeec19b7c699f43099`. The frozen R3 delivery and its historical verdict remain preserved.
+- Exact production correction: `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift`.
+- Exact regression extension: `AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift`.
+
+Two uncancelled starts sharing one readerID could both await the same retiring owner, then install independent subscriptions. Existing callback identity checks prevented a stale display update but did not close the overwritten subscription. The original consumer now claims a unique start identity before its first suspension, rechecks that identity after the genuine previous-owner completion, and clears it only when still owned. Actual disappearance invalidates a pending admission. Original subscription cancellation, owner-finish waiting, parent/configuration fences, search, retained uncancelled writes and sticky uncertainty remain unchanged.
+
+Three genuine regression methods extend the existing fixture file. They drive the real ViewModel and existing original-protocol publisher/counters, require observation of the actual retired-R0/pending-owner window, check one surviving subscription and complete disappearance drainage without cancelling an orphan to obtain success, and cover queued values, cancelled superseded starts and a replaced parent identity. Task priorities arrange an attempt; they are not accepted as proof that overlap happened. If the required overlap is not observed, the fixture fails. Emergency cancellation runs only after the result for cleanup.
+
+All original 76 methods and assertions remain exact; the three new methods bring the source cohort to 79 genuine App methods. All Swift compilation, XCTest/App execution, mounted UI/RTL/device, native transport and durability gates remain NOT_RUN in this source-only correction. Independent successor peer acceptance is pending. No producer recovery, alternate model, SDK ownership or runtime claim is introduced.
+
+The complete preceding 156,977-byte register body (SHA256 `628adeb3a32d0cd54824a2dfd0e25299caac8e846672b9e1ef2c27729ce3977f`), seven other Status source/fixture bodies, 26 protected contracts and the original 158 shared product bodies remain preserved. Evidence is under `docs/validation/20261209-next-status-tag-reader-admission-r4/`. Task and parent remain OPEN.

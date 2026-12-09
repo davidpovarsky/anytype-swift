@@ -39,6 +39,8 @@ final class SelectPropertyListViewModel {
     @ObservationIgnored
     private var selectionReader: SelectPropertySelectionReader?
     @ObservationIgnored
+    private var selectionReaderStartID: UUID?
+    @ObservationIgnored
     private var activeSearchID: UUID?
     @ObservationIgnored
     private var mutationTask: Task<Void, Never>?
@@ -106,6 +108,7 @@ final class SelectPropertyListViewModel {
 
     func onDisappear() {
         readerID = nil
+        selectionReaderStartID = nil
         hasSelectedSnapshot = false
         hasCurrentSearch = false
         isSearching = false
@@ -117,11 +120,19 @@ final class SelectPropertyListViewModel {
 
     func startSelectedOptionsSubscription(readerID requestedID: UUID?) async {
         guard let requestedID, currentReader(requestedID), !Task.isCancelled else { return }
+        // Claim replacement ownership before awaiting the preceding owner. Two
+        // same-readerID starts must not both install after that owner drains.
+        let startID = UUID()
+        selectionReaderStartID = startID
+        defer {
+            if selectionReaderStartID == startID { selectionReaderStartID = nil }
+        }
         if let previous = selectionReader {
             previous.retire()
             await previous.waitForOwnerFinish()
         }
-        guard currentReader(requestedID), !Task.isCancelled else { return }
+        guard selectionReaderStartID == startID, currentReader(requestedID),
+              !Task.isCancelled else { return }
         let reader = SelectPropertySelectionReader()
         selectionReader = reader
         hasSelectedSnapshot = false

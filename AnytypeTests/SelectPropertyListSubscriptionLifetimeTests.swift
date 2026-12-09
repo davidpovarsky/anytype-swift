@@ -338,4 +338,270 @@ final class SelectPropertyListSubscriptionLifetimeTests: XCTestCase {
             XCTAssertFalse(f.model.canMutate)
         }
     }
+
+    func testOverlappingSameIDReplacementsKeepOneReaderAndDrainWithoutCancellation() async throws {
+        try await withStatusTagReaderOverlapFixture { f in
+            try await f.loadOriginalSource()
+            f.startOverlappingReplacements()
+            try await f.requireObservedOverlap()
+            try await f.waitForCurrentReplacement()
+
+            XCTAssertEqual(f.selected.activeReaders, 1)
+            XCTAssertEqual(f.selected.maximumReaders, 1)
+            XCTAssertTrue(f.finished.contains(f.replacementEntries[0]))
+            XCTAssertFalse(f.finished.contains(f.replacementEntries[1]))
+            XCTAssertFalse(f.wasCancelled("R0"))
+            XCTAssertFalse(f.wasCancelled(f.replacementEntries[0]))
+            XCTAssertFalse(f.wasCancelled(f.replacementEntries[1]))
+            XCTAssertFalse(f.mutationAdmittedDuringOverlap)
+            XCTAssertTrue(f.selected.calls.isEmpty)
+
+            f.selected.publish(["b"])
+            try await waitForStatusTag("current replacement consumes original publisher") {
+                f.model.selectedOptionsIds == ["b"] && f.model.canMutate
+            }
+            // Both calls are synchronous on MainActor. The queued delivery must
+            // encounter a retired reader before it can update the consumer.
+            f.selected.publish(["queued-after-retirement"])
+            f.model.onDisappear()
+            try await f.waitForAllReadersWithoutCancellation()
+            await Task.yield()
+
+            XCTAssertEqual(f.model.selectedOptionsIds, ["b"])
+            XCTAssertFalse(f.model.hasSelectedSnapshot)
+            XCTAssertFalse(f.model.canMutate)
+            XCTAssertFalse(f.workflow.parentReadReady)
+            XCTAssertEqual(f.selected.activeReaders, 0)
+            XCTAssertEqual(f.selected.maximumReaders, 1)
+            XCTAssertTrue(f.allReadersFinished)
+            XCTAssertTrue(f.selected.calls.isEmpty)
+        }
+    }
+
+    func testCancellingSupersededStartDuringRealOverlapCannotRetireCurrentReader() async throws {
+        try await withStatusTagReaderOverlapFixture { f in
+            try await f.loadOriginalSource()
+            f.startOverlappingReplacements {
+                f.cancelFirstReplacement()
+            }
+            try await f.requireObservedOverlap()
+            try await f.waitForCurrentReplacement()
+
+            XCTAssertTrue(f.wasCancelled(f.replacementEntries[0]))
+            XCTAssertFalse(f.wasCancelled(f.replacementEntries[1]))
+            XCTAssertTrue(f.finished.contains(f.replacementEntries[0]))
+            XCTAssertEqual(f.selected.activeReaders, 1)
+            XCTAssertEqual(f.selected.maximumReaders, 1)
+            XCTAssertFalse(f.mutationAdmittedDuringOverlap)
+
+            f.selected.publish(["current-after-cancelled-start"])
+            try await waitForStatusTag("superseded cleanup preserves current readiness") {
+                f.model.selectedOptionsIds == ["current-after-cancelled-start"]
+                    && f.model.hasSelectedSnapshot && f.workflow.parentReadReady
+            }
+            f.model.onDisappear()
+            try await f.waitForAllReadersWithoutCancellation()
+            XCTAssertEqual(f.selected.activeReaders, 0)
+            XCTAssertFalse(f.model.hasSelectedSnapshot)
+            XCTAssertFalse(f.workflow.parentReadReady)
+            XCTAssertTrue(f.selected.calls.isEmpty)
+        }
+    }
+
+    func testParentIdentityChangeDuringRealOverlapRejectsBothCapturedStarts() async throws {
+        try await withStatusTagReaderOverlapFixture { f in
+            try await f.loadOriginalSource()
+            let oldID = try XCTUnwrap(f.model.readerID)
+            f.startOverlappingReplacements {
+                f.model.onDisappear()
+                f.model.onAppear()
+            }
+            try await f.requireObservedOverlap()
+            try await f.waitForAllReadersWithoutCancellation()
+
+            let newID = try XCTUnwrap(f.model.readerID)
+            XCTAssertNotEqual(newID, oldID)
+            XCTAssertEqual(f.selected.activeReaders, 0)
+            XCTAssertEqual(f.selected.maximumReaders, 1)
+            XCTAssertFalse(f.model.hasSelectedSnapshot)
+            XCTAssertFalse(f.model.hasCurrentSearch)
+            XCTAssertFalse(f.model.optionSelected("a"))
+            XCTAssertFalse(f.workflow.parentReadReady)
+            XCTAssertFalse(f.wasCancelled("R0"))
+            XCTAssertFalse(f.wasCancelled(f.replacementEntries[0]))
+            XCTAssertFalse(f.wasCancelled(f.replacementEntries[1]))
+            XCTAssertTrue(f.selected.calls.isEmpty)
+
+            f.selected.publish(["fresh-parent"])
+            f.startFreshCurrentReader()
+            try await waitForStatusTag("fresh identity alone may subscribe") {
+                f.model.selectedOptionsIds == ["fresh-parent"] && f.model.hasSelectedSnapshot
+            }
+            XCTAssertEqual(f.selected.activeReaders, 1)
+            XCTAssertEqual(f.selected.maximumReaders, 1)
+            XCTAssertFalse(f.model.canMutate) // A new original catalog read is still required.
+            f.model.onDisappear()
+            try await f.waitForAllReadersWithoutCancellation()
+            XCTAssertEqual(f.selected.activeReaders, 0)
+            XCTAssertTrue(f.allReadersFinished)
+        }
+    }
+}
+
+
+/// Uses the existing original-protocol publisher/counters and the real VM.
+/// Priority only arranges the attempt: each test must observe R0 cancelled
+/// while its real owner still holds the snapshot, or fail without qualification.
+@MainActor
+private final class StatusTagReaderOverlapFixture {
+    let selected: StatusTagSelectedModel
+    let search: StatusTagSearchService
+    let output: StatusTagOutput
+    let workflow: SelectPropertyWorkflow
+    let model: SelectPropertyListViewModel
+    private(set) var replacementEntries: [String] = []
+    private(set) var finished: Set<String> = []
+    private(set) var observedOverlap = false
+    private(set) var mutationAdmittedDuringOverlap = false
+    private var readers: [String: Task<Void, Never>] = [:]
+    private var capturedReaderID: UUID?
+    private var onSecondEntry: (@MainActor () -> Void)?
+
+    init() {
+        let config = statusTagConfiguration()
+        let selected = StatusTagSelectedModel(config: config, ids: ["a"])
+        let search = StatusTagSearchService()
+        let output = StatusTagOutput()
+        let workflow = SelectPropertyWorkflow(configuration: config)
+        self.selected = selected
+        self.search = search
+        self.output = output
+        self.workflow = workflow
+        model = SelectPropertyListViewModel(
+            style: .tag,
+            configuration: config,
+            relationSelectedOptionsModel: selected,
+            searchService: search,
+            output: output,
+            workflow: workflow
+        )
+    }
+
+    var allReadersFinished: Bool { finished.count == readers.count }
+
+    func wasCancelled(_ label: String) -> Bool {
+        readers[label]?.isCancelled ?? false
+    }
+
+    func loadOriginalSource() async throws {
+        model.onAppear()
+        capturedReaderID = try XCTUnwrap(model.readerID)
+        start("R0", readerID: capturedReaderID, priority: .background)
+        try await waitForStatusTag("R0 original publisher snapshot") {
+            self.model.hasSelectedSnapshot && self.selected.activeReaders == 1
+        }
+        let request = model.searchRequest
+        let task = Task { @MainActor [model] in await model.searchTextChanged(request: request) }
+        _ = try await search.waitForCall(0)
+        try await search.complete(0, options: [statusTagOption("a"), statusTagOption("b")])
+        await task.value
+        XCTAssertTrue(model.canMutate)
+        XCTAssertEqual(selected.activeReaders, 1)
+    }
+
+    func startOverlappingReplacements(onSecondEntry: (@MainActor () -> Void)? = nil) {
+        self.onSecondEntry = onSecondEntry
+        // Enqueue both actual calls before yielding this MainActor turn. No
+        // fabricated reader, finish event or replacement implementation is used.
+        start("A", readerID: capturedReaderID, priority: .userInitiated)
+        start("B", readerID: capturedReaderID, priority: .userInitiated)
+    }
+
+    func startFreshCurrentReader() {
+        start("fresh", readerID: model.readerID, priority: .userInitiated)
+    }
+
+    func cancelFirstReplacement() {
+        guard let first = replacementEntries.first else { return }
+        readers[first]?.cancel()
+    }
+
+    private func start(_ label: String, readerID: UUID?, priority: TaskPriority) {
+        precondition(readers[label] == nil)
+        readers[label] = Task(priority: priority) { @MainActor [self] in
+            if label == "A" || label == "B" {
+                replacementEntries.append(label)
+                if replacementEntries.count == 2 {
+                    // retire() has cancelled the real Combine subscription, but
+                    // R0's owner defer has not cleared its original snapshot.
+                    observedOverlap = selected.activeReaders == 0
+                        && model.hasSelectedSnapshot && !finished.contains("R0")
+                    if observedOverlap {
+                        mutationAdmittedDuringOverlap = model.optionSelected("a")
+                        let action = onSecondEntry
+                        onSecondEntry = nil
+                        action?()
+                    }
+                }
+            }
+            await model.startSelectedOptionsSubscription(readerID: readerID)
+            finished.insert(label)
+        }
+    }
+
+    func requireObservedOverlap() async throws {
+        try await waitForStatusTag("two real replacement entries") {
+            self.replacementEntries.count == 2
+        }
+        XCTAssertTrue(observedOverlap, "The required R0-owner overlap must actually occur.")
+        guard observedOverlap else {
+            throw StatusTagFixtureError.timeout("required real R0-owner overlap was not established")
+        }
+        XCTAssertFalse(mutationAdmittedDuringOverlap)
+        XCTAssertTrue(selected.calls.isEmpty)
+    }
+
+    func waitForCurrentReplacement() async throws {
+        let superseded = try XCTUnwrap(replacementEntries.first)
+        try await waitForStatusTag("superseded start returns and one current reader remains") {
+            self.finished.contains("R0") && self.finished.contains(superseded)
+                && self.selected.activeReaders == 1 && self.model.hasSelectedSnapshot
+        }
+        XCTAssertEqual(selected.maximumReaders, 1)
+        XCTAssertTrue(model.canMutate)
+        XCTAssertTrue(workflow.parentReadReady)
+    }
+
+    func waitForAllReadersWithoutCancellation() async throws {
+        // Success is established before the emergency cleanup below. An
+        // orphaned losing task times out; cleanup cancellation cannot pass it.
+        try await waitForStatusTag("all real reader invocations return without extra cancellation") {
+            self.allReadersFinished
+        }
+        for task in readers.values { await task.value }
+        XCTAssertEqual(selected.activeReaders, 0)
+    }
+
+    func cleanupAfterResult() async {
+        onSecondEntry = nil
+        model.onDisappear()
+        for task in readers.values { task.cancel() }
+        selected.close()
+        await search.close()
+        for task in readers.values { await task.value }
+    }
+}
+
+@MainActor
+private func withStatusTagReaderOverlapFixture(
+    _ body: @MainActor (StatusTagReaderOverlapFixture) async throws -> Void
+) async throws {
+    let fixture = StatusTagReaderOverlapFixture()
+    do {
+        try await body(fixture)
+        await fixture.cleanupAfterResult()
+    } catch {
+        await fixture.cleanupAfterResult()
+        throw error
+    }
 }
