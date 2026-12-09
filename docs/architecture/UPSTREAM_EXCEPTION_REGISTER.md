@@ -1118,3 +1118,18 @@ All 147,488 bytes preceding this append, including prior Type Selector and Templ
 The two new canonical fixtures contain 58 actual test methods: 35 operation cases and 23 subscription cases. They cover suspended original returns, exact payloads, duplicate and reentrant callbacks, permission/identity/Space/eligibility fences, explicit errors and retry, reader cancellation, repeated presentation and provider-document preservation. Fixture doubles are bounded protocol controls, not native acceptance.
 
 All 58 fixtures, Swift parsing/typechecking, mounted UI, Hebrew/RTL appearance, accessibility, native RPC, device, persistence/reopen and TestFlight acceptance remain **NOT_RUN** in this source-only delivery. Original provider open failures have no error-valued publisher here; this consumer neither fabricates an open receipt nor repairs that held producer lifecycle. Publication proof and complete inventories are under `docs/validation/20261209-next-original-layout-picker-workflow-r3/`.
+
+## 2026-12-09 — Original TopicDocuments multiple-source connection evidence
+
+- Original owner: Research agent-30674a23edc04dc3b3771c6d255c64dd / chat-b7578f4c020e43849da5337f9fd906ab.
+- Original parent task: 1221282218947635. Exact implementation child: 1221345790064255.
+- Positive Root grant: EXACT_FOUR_FILE_ORIGINAL_TOPIC_DOCUMENT_OVERLAP_IMPLEMENTATION_GRANT_R1.json, SHA256 ba380e9b80382f54a012310fb6d3b13539e31fd057606985937b25ce0f008f5d.
+- Immutable base: 3c4e290d60d0805402ce32e484008fdadff0453e; isolated branch codex/chatgpt-wave15-next-original-topic-document-overlap-20261209-r1.
+- Fresh official upstream reference: 7f4faf14b1d14274564a182c223d408527ce028f. This is a downstream original Research consumer continuation, with no official upstream implementation edit.
+- Exact production paths: Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift and Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift.
+- New genuine fixtures: Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentOverlapTests.swift and AnytypeTests/PinkhaResearchTopicDocumentOverlapPresentationTests.swift.
+- The existing accepted union now presents observed links across any two or more selected raw-byte provider/reference identities. Repeated captures and editions count once as a source, while every capture, full snapshot, coverage, limitation and original target remains retained.
+- The original query and exact-capture filters affect presentation only. Missing reads remain distinct from accepted empty results. No atomic, complete-corpus, freshness, persistence, performance or unlink claim is added.
+- Original read sequencing, retry/cancellation, full capture validation, all fourteen target fields and fresh authorized open route remain preserved. Workspace, provider, SDK, Editor, Coordinator, original BoardProjection and all other producer ownership stay held.
+- The original twenty TopicDocuments/filter methods, including the accepted UTF8 RHS repair, are unchanged. New Core16 and App16 are source fixtures only; Swift, Native, mounted App, RTL, device and performance gates are NOT_RUN.
+- The existing register prefix is preserved byte-for-byte. No change to Root's frozen source432/Core471 controls or another isolated product branch is made.
