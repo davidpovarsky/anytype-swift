@@ -109,3 +109,91 @@ No Swift parse/typecheck, App build, XCTest/Swift Testing execution, simulator/d
 A positive original ACK is not a rollback/cancellation guarantee. The consumer adds no native atomicity, compare-and-swap, forced RPC cancellation or bounded completion time. Dismissal must still await an admitted original operation.
 
 The original `createdObjectOwner`/source-binding producer gap remains held by its original owners. The existing banner remains its original data-only contract. Original content/sync subscriptions are deliberately byte-identical and require their separately coordinated lifetime continuation. Earlier dialog outside-tap behavior and complete device/offline/SDK acceptance are not established by this Send change.
+
+## R2: replacement busy ownership and all admitted Send handles
+
+R1 was withheld from standalone Root intake after independent source review.
+Its full source, 26 test method bodies, publication receipts and normal history
+remain retained. This R2 section qualifies and supersedes R1's completion
+boundary; no R1 or R2 App/native execution is claimed.
+
+### Corrected description of the R1 source behavior
+
+The original `openDraft`, `setupDraft` and `resetDraftState`
+do not release `isProcessing`. The immediately reachable R1 source
+defect is therefore a successfully replaced editor remaining busy until the
+old Send RPC completes. Root's initial review described an already-admitted
+newer Clear/Send while that old RPC was pending and assumed reset released the
+busy flag. That exact sequence was neither executed nor established as
+reachable in frozen R1. This qualification is preserved rather than silently
+treating that assumption as runtime evidence.
+
+Correct replacement retirement lets the new source admit real actions. R2
+also closes the associated old-completion and latest-handle hazards at that
+newly available boundary. The new fixtures use original callbacks throughout;
+none assigns `model.isProcessing`.
+
+### Source change
+
+The existing `beginDraftOperation` hook retires only the active
+Send-owned busy state before advancing generation. It checks the active Send
+operation and its recorded generation, leaves a published coordinator's
+original terminal behavior intact, and cancels every owned unfinished Send.
+It does not make `openDraft` a new busy operation or modify the
+original Clear/space bodies.
+
+Every admitted Send now keeps its own task handle in the coordinator until
+that Send consumer finishes. Retirement cancels those handles without
+discarding them. Dismissal snapshots, cancels and awaits all still-owned
+Send handles alongside the existing cleanup/space/Clear drains. It still
+cannot force an original RPC to cancel or promise a bounded completion time.
+
+A Send completion removes only its own handle. Shared busy-state release
+requires the same active operation, the same active Send generation, and the
+same current coordinator generation. Thus a retired completion cannot
+release a successor Clear or Send's flag. The full original source witness
+and current-generation checks for error/success publication remain unchanged.
+A positively acknowledged current Send still publishes once after late
+cancellation; a retired or dismissed Send does not publish into the current
+sheet.
+
+The original no-argument Void entry, positive service acknowledgement,
+recency, analytics, haptic and callback sequence remain in place. The original
+cleanup decision is still captured before retirement or draining.
+Service/storage/helper/provider/SDK/space-owner contracts, the View, and
+subscriptions remain unchanged.
+
+### Ten additive source test methods
+
+The complete 26-method R1 prefix is byte-identical. Ten additional original
+App-target methods cover:
+
+- Immediate replacement availability while the old RPC is still pending.
+- An old Send ACK and an old Send error while a real newer Clear is busy.
+  The Clear is invoked through its existing review and confirmation APIs;
+  its actual controlled ACK/reopen or error completes the newer operation.
+- Two pending Sends drained in both completion orders with ACK/error outcomes.
+- Three pending Sends retained through out-of-order completion.
+- An old ACK/error while a real current Send is busy, including current
+  positive acknowledgement after late cancellation and no duplicate commit.
+
+The fixture's existing service boundary can control Clear only when a new
+case explicitly enables it. Its old unexpected-Clear assertion remains the
+default. All controlled waiters, including Clear, are retired and all owned
+test attempts are drained before the original Factory stack is restored.
+The production service and all six original fixtures remain untouched.
+There are now 36 Send method declarations; this is not an executed-case count.
+
+### Evidence and remaining acceptance
+
+`source-review-r2.json` records all 13 exact R2 forward/inverse
+edits, the cumulative VM inverse to the original integrated source, all
+eight preserved coordinator regions, the 26-method prefix and ten new method
+names. The original 113 + conflict 24 + Clear 28 declarations remain exact.
+
+Source whitespace inspection produced no diagnostics. App compilation,
+Xcode discovery, the new 36 Send methods, the retained original/earlier tests,
+actual SwiftUI dismissal, original RPC/storage/device behavior, SDK and
+TestFlight remain **NOT_RUN**. No local token is native atomicity or an
+object-owner authorization. Subscription lifetime work remains a separate
+read-only proposal until a distinct source assignment.
