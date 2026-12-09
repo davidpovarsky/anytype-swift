@@ -449,7 +449,7 @@ final class PinkhaNativeFootnoteNavigator {
                 }
             }
         } catch {
-            self.error = error
+            recordFailure(error)
         }
     }
 
