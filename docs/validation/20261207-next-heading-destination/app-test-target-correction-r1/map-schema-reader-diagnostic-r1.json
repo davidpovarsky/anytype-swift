@@ -1,0 +1,9 @@
+{
+  "schema": "pinkha-heading-correction-source-reader-diagnostic/1",
+  "operation": "Read immutable301 input-map schema before creating corrected successor",
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_9ef30b84d5b14d9c989ab7244c2894bf/script.py\", line 6, in <module>\n    print(json.dumps({'map':{k:v for k,v in m.items() if k not in ('trackedInputs','packageTrees')},'firstTracked':m['trackedInputs'][:2],'lastTracked':m['trackedInputs'][-5:],'packageTreeCount':len(m['packageTrees'])},ensure_ascii=False))\n                                                                                                                                                                                                   ^^^^^^^^^^^^^^^^^^^^^^\nTypeError: object of type 'int' has no len()",
+  "classification": "GCP source-only preparation premise: packageTrees is an integer count, not a list; no source/control/product mutation or Mac invocation",
+  "correctiveRead": "Use actual scalar packageTrees and retain trackedInputs as the original list",
+  "atUTC": "2026-12-07T13:48:49.504902+00:00"
+}

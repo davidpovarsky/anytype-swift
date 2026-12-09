@@ -1,0 +1,27 @@
+{
+  "failedToolResult": {
+    "content": [
+      {
+        "type": "text",
+        "text": "tool call error: tool call failed for `codex_apps/sentinelx.sentinel_script_run`\n\nCaused by:\n    Mcp error: -32603: Internal error"
+      }
+    ],
+    "isError": true
+  },
+  "actualFourOutputsAbsentAfterFailure": {
+    "ok": true,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_52918ef7d368468b8a87b60766eeaecc/script.py"
+    ],
+    "output": "[{\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentLinkOccurrencesView.swift\", \"exists\": false, \"bytes\": null, \"sha256\": null}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift\", \"exists\": false, \"bytes\": null, \"sha256\": null}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r1/sidebar-original-inverse-r1.json\", \"exists\": false}, {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/document-link-occurrences-preclaim/source-r1/sidebar-original-r1.diff\", \"exists\": false}]",
+    "duration": 0.07,
+    "returncode": 0
+  },
+  "correction": "Bounded separate exact original chunks; no replay of unknown mutation"
+}

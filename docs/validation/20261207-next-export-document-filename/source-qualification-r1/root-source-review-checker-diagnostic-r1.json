@@ -1,0 +1,21 @@
+{
+  "schema": "root-filename-source-review-checker-correction/1",
+  "scope": "GCP source checker only; no product/fixture/native change",
+  "failure": {
+    "ok": false,
+    "interpreter": "python3",
+    "sudo": true,
+    "cwd": null,
+    "cleanup": true,
+    "command": [
+      "sudo",
+      "python3",
+      "/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f05e8773dc1e460aaf5ec975adeb2ce8/script.py"
+    ],
+    "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f05e8773dc1e460aaf5ec975adeb2ce8/script.py\", line 14, in <module>\n    core=x['bodies'][2]['value']['content'];app=x['bodies'][3]['value']['content'];coreMethods=re.findall(r'^    func (test\\\\w+)\\\\(',core,re.M);appMethods=re.findall(r'^    func (test\\\\w+)\\\\(',app,re.M)\n                                                                                               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/__init__.py\", line 217, in findall\n    return _compile(pattern, flags).findall(string)\n           ^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/__init__.py\", line 307, in _compile\n    p = _compiler.compile(pattern, flags)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_compiler.py\", line 745, in compile\n    p = _parser.parse(p, flags)\n        ^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 979, in parse\n    p = _parse_sub(source, state, flags & SRE_FLAG_VERBOSE, 0)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 460, in _parse_sub\n    itemsappend(_parse(source, state, verbose, nested + 1,\n                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/re/_parser.py\", line 864, in _parse\n    raise source.error(\"missing ), unterminated subpattern\",\nre.error: missing ), unterminated subpattern at position 22",
+    "duration": 0.22,
+    "returncode": 1,
+    "hub_request_id": "hreq_66a15924f1184126"
+  },
+  "correction": "Remove the unused overescaped regex on the method-read line. The following explicit source declaration method-name list remains and requires exactly12 Core and2 App methods. Entire public-body/hash/adapter inverse/scope comparisons are retained."
+}

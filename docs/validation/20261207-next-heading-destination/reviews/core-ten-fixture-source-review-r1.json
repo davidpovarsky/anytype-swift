@@ -1,0 +1,95 @@
+{
+  "actions": {
+    "cacheMutations": 0,
+    "gitRefMutations": 0,
+    "macCalls": 0,
+    "nativeRuns": 0,
+    "newProofOnly": true,
+    "sourceEdits": 0
+  },
+  "createdAtUTC": "2026-12-07T11:11:14.488636+00:00",
+  "fixtures": {
+    "coverage": [
+      "All three placements against an explicit nonadjacent heading in another parent, preserving only actual native descendants and excluding following sibling paragraphs.",
+      "Sibling and ancestor targets preserve actual parent paths and sibling order.",
+      "Three exact no-change conditions and valid contrasting orders.",
+      "Self, descendant, document-root, missing-edge and truncated-subtree refusal.",
+      "Root cycle, canonical-equivalence key ambiguity, conflicting native parent, repeated path, wrong preorder and empty native payload refusal.",
+      "Seven path/subtree/target nodes each mutated across native bytes and three optional configuration values; stale request retirement and no reuse.",
+      "Source sibling, target sibling and target child order changes, with independently valid current snapshots.",
+      "UTF-8-distinct equivalent scope strings, object/generation/levels/placement changes and invalid empty scope/levels.",
+      "Success, stale refusal and explicit retirement never rearm the same retained request; a replacement has a separate UUID.",
+      "4096 original-shaped path ancestors plus 4096 descendants, exact counts and deepest-payload invalidation."
+    ],
+    "executed": false,
+    "methodCount": 10,
+    "methodNames": [
+      "testAllThreePlacementsUseAnExplicitNonAdjacentNativeHeading",
+      "testSiblingAndAncestorDestinationsUseTheirActualParentsAndOrder",
+      "testActualAlreadySatisfiedPlacementsRefuseAsNoChange",
+      "testSelfDescendantsDocumentRootAndMissingEdgesAreRejected",
+      "testCyclesAmbiguousKeysAndConflictingNativeParentsAreRejected",
+      "testCompleteNativeAndOptionalConfigurationValuesInvalidateTheRequest",
+      "testNativeSiblingAndTargetChildOrderChangesInvalidateTheRequest",
+      "testScopeGenerationLevelsPlacementAndRawIdentifierSpellingRemainExact",
+      "testSuccessRefusalAndExplicitRetirementNeverRearmTheSameRequest",
+      "testLargeOriginalShapedPathsAndSubtreesAreIterativeAndFullyWitnessed"
+    ],
+    "syntheticNativeDataBoundary": "Pure Core witnesses use deterministic Data; genuine native conversion belongs to separate App fixtures.",
+    "usesOriginalNode": true
+  },
+  "inputs": [
+    {
+      "bytes": 9532,
+      "fullBytesEqual": true,
+      "gitBlob": "29b0707164ab5bfdc9949f6ac8fb2d95ce5759a9",
+      "latestPublicRef": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "latestPublicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/80dcc7332da3e0a46621df15c7461364b70e50e2/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingDestinationIntent.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-heading-destination-core-review-r1/PinkhaHeadingDestinationIntent.swift",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingDestinationIntent.swift",
+      "sha256": "33fad4f833395fdc18dbbb03b861be59b20a600eb1f73b75bd9cc3c9baa0d2af"
+    },
+    {
+      "bytes": 15890,
+      "fullBytesEqual": true,
+      "gitBlob": "da20b587f7af18f83ffa698a82a443642bf5fbe8",
+      "latestPublicRef": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "latestPublicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/80dcc7332da3e0a46621df15c7461364b70e50e2/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaHeadingDestinationIntentTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-heading-destination-core-review-r1/PinkhaHeadingDestinationIntentTests.swift",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaHeadingDestinationIntentTests.swift",
+      "sha256": "ec4ef875f0b330d99551cea59ea9f27a53b7f3cb7bccc02ea5f09a92dc1ab8ec"
+    },
+    {
+      "bytes": 7738,
+      "fullBytesEqual": true,
+      "gitBlob": "e7115f22882dc6ced652198b34d80c4261f938d2",
+      "latestPublicRef": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+      "latestPublicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/80dcc7332da3e0a46621df15c7461364b70e50e2/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingMoveIntent.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-heading-destination-core-review-r1/PinkhaHeadingMoveIntent.swift",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingMoveIntent.swift",
+      "sha256": "a515629fdbda41eb1a605934cdbc3454acf06276f8262666d3d8eeff5857b9ca"
+    }
+  ],
+  "latestPublicRef": "80dcc7332da3e0a46621df15c7461364b70e50e2",
+  "limits": [
+    "No compiler, Swift tests, Mac operation, cache read, SDK or RPC execution occurred in this review.",
+    "No editor ownership, save acknowledgement, Undo, UI or native movement acceptance is inferred.",
+    "Request is a Swift value; the one-use statement applies to the same retained Request value. This review does not claim a process-wide registry preventing arbitrary copies from being consumed independently.",
+    "Exact current document capture and original permission checks remain required at the App boundary."
+  ],
+  "review": {
+    "bounds": "Path, subtree, child, identity and node limits remain finite at 100000. Selected subtree traversal is iterative with an explicit pending bound; no recursive path/subtree walk was introduced.",
+    "originalNodeReuse": "The typealias retains the original native Data, ordered child identifiers, optional background and configuration values, and UTF-8-exact equality; no substitute model, schema or normalization is introduced.",
+    "pathAndGraph": "Each path starts at the byte-exact object ID and follows actual parent child entries. Repeated path keys, inconsistent shared Nodes, canonically equivalent different UTF-8 identities, duplicate children, root/self edges and conflicting witnessed parents are refused. Both paths connect the selected and target nodes to the same root.",
+    "placements": "before/after retain the explicit target; adjacency no-ops are refused only for the same actual parent and already-satisfied order. lastChild refuses only when selected is already the actual target's final child. Moving before/after an ancestor or to a non-final ancestor position remains permitted as a pure command witness.",
+    "requestLifecycle": "Validation constructs the proposed immutable command once. consume requires pending, retires before comparing the entire current Snapshot, and reaches consumed only on exact equality. Failed comparisons, explicit retirement and subsequent calls cannot rearm that retained value.",
+    "scopeBoundary": "headingLevel and targetHeadingLevel are captured witness values in 1...4, while actual native heading classification and write permission remain App responsibilities. proposedCommand is explicitly a permission-check hint, not write authority.",
+    "selectedSubtree": "The explicit LIFO preorder requires every declared selected descendant exactly once, matching original child order, excludes selected ancestors and requires pending to end empty. The target cannot be the selected node or any selected descendant.",
+    "wholeSourceRead": true
+  },
+  "reviewer": "engine_editor",
+  "schema": "pinkha-engine-heading-destination-source-peer-review/1",
+  "scope": "Complete Core implementation, all ten original-Node fixtures and helpers, and unchanged PinkhaHeadingMoveIntent.Node definition; no App/Sidebar review or native acceptance.",
+  "sourceRef": "da48e3e96cf8126c9931f7a450aba6891f6dd361",
+  "verdict": "SOURCE_CLEAR_NOT_EXECUTED"
+}

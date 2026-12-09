@@ -1,0 +1,338 @@
+{
+  "adapter": {
+    "noSnapshotMutation": true,
+    "preserved": [
+      "Initial genuine Task.checkCancellation call",
+      "Original fresh per-export UUID temporary directory",
+      "Original DOCX parts enumeration and cancellation inside the original loop",
+      "Atomic original part writes",
+      "Original zipItem shouldKeepParent:false",
+      "Removal of only original package staging directory before return",
+      "Original PinkhaPDFExport.data(for:snapshot) and atomic final write",
+      "Original catch cleanup and thrown error",
+      "Exact snapshot, title and body passed to original writers"
+    ],
+    "replacements": [
+      [
+        "directory.appendingPathComponent(\"Pinkha.docx\")",
+        "directory.appendingPathComponent(PinkhaDocumentExportFileName.name(for: snapshot.title, format: .docx))"
+      ],
+      [
+        "directory.appendingPathComponent(\"Pinkha.pdf\")",
+        "directory.appendingPathComponent(PinkhaDocumentExportFileName.name(for: snapshot.title, format: .pdf))"
+      ]
+    ],
+    "wholeForwardInverseTwoExpressionsExact": true
+  },
+  "additionalPublicContractIdentities": [
+    {
+      "bytes": 123386,
+      "gitBlob": "1c636e151e16aef70a91733b85b60510562affce",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1"
+    },
+    {
+      "bytes": 54143,
+      "gitBlob": "d86c351c5337f29026d374fa5af28201c7e003d5",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "56408999d01c92061dbaccbc7054bc5d9feaaee2c4eacd140ed9cd5bc69d1cc3"
+    },
+    {
+      "bytes": 166737,
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    },
+    {
+      "bytes": 18660,
+      "gitBlob": "8e79794c16bfcce6b8f0234669112d2103d0e343",
+      "path": "Sources/ZIPFoundation/Archive.swift",
+      "ref": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+      "repository": "weichsel/ZIPFoundation",
+      "sha256": "5200bd56d33478e2be2f05ba8f95caf39980db0bd92ec210ac5fa00144816683"
+    },
+    {
+      "bytes": 6726,
+      "gitBlob": "216ad5c7ca1877aeebd21f25f8d8c3daf9325f96",
+      "path": "Sources/ZIPFoundation/Archive+Reading.swift",
+      "ref": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+      "repository": "weichsel/ZIPFoundation",
+      "sha256": "bcb2bef32eb09193957be7a59b5a605c213ae08a936ee688adb0d095ef8407d7"
+    },
+    {
+      "bytes": 14449,
+      "gitBlob": "300ab80251dac312750d737d75a0c96b9cb7d0ff",
+      "path": "Sources/ZIPFoundation/Entry.swift",
+      "ref": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+      "repository": "weichsel/ZIPFoundation",
+      "sha256": "c649c25a66bda905975ce77385dbde048867e7810a2fe42da3ce5930e642a7b7"
+    },
+    {
+      "bytes": 8848,
+      "gitBlob": "c2a3cebe261098b479dfb3bd3b512f47bad58019",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "65d02f47a757ae8da13fa20f9d4a20a74267be412789dc428ed249489787dc7b"
+    },
+    {
+      "bytes": 21317,
+      "gitBlob": "b81c82cbadcc07d2653a4a95bf3dfe151eabd600",
+      "path": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    }
+  ],
+  "appFixtures": {
+    "casesPerMethod": 8,
+    "docx": [
+      "Uses actual pinned ZIPFoundation Archive(data:accessMode:.read).",
+      "Rejects duplicate file parts and any symbolic-link entry; validates directory prefix membership.",
+      "CRC32 is not skipped; extracted checksum must equal entry.checksum.",
+      "Complete part-name set and every Data byte compare against the original writer for the same immutable snapshot.",
+      "Whole archive retained; independent ZIP metadata is not required to be byte-identical."
+    ],
+    "methodCount": 2,
+    "methods": [
+      "testDOCXTitleNamesPreserveAllPartsAndSeparateExportOwnership",
+      "testPDFTitleNamesPreserveOriginalPagesAndSeparateExportOwnership"
+    ],
+    "neverCallsNewHelper": true,
+    "originalTypeConstruction": true,
+    "ownership": [
+      "Only actual returned original UUID directories under the real temporary root are admitted; duplicate directories and wrong node type fail.",
+      "Repeated and colliding title cases use independent returned URLs and reread every earlier file after all exports.",
+      "The original package staging directory must be absent; only the returned regular output remains.",
+      "Full actual readable output bytes are attached with keepAlways before payload verification. Original writer references/parts and JSON are also retained on their reached paths.",
+      "The synchronous defer removes only directories explicitly admitted by this fixture; it makes no ownership claim over rejected/unreturned paths."
+    ],
+    "pdf": [
+      "Runs the original PinkhaPDFExport a second time for a real reference and attaches both full PDFs.",
+      "Compares native document/page counts, complete page text bytes, media/crop bounds, rotation and expected empty annotations for the short documents.",
+      "Verifies title metadata equals original untrimmed snapshot.title and actual visible marker survives.",
+      "Renders each entire admitted page through CoreGraphics into full RGBA and compares exact Data without crop/tolerance.",
+      "Raw PDF byte equality and metadata differences are recorded, not normalized or discarded; equivalence is limited to these short original-adapter cases."
+    ],
+    "readWholeFixtureAndAllHelpers": true,
+    "realExportAdapterInvoked": true,
+    "totalProposedActualExports": 16
+  },
+  "atUTC": "2026-12-07T15:54:08.548046+00:00",
+  "boundaries": {
+    "baseline": "NOT_RUN; anticipated original generic-name mismatch is source inference only",
+    "candidate": "NOT_RUN",
+    "macActions": 0,
+    "nativeExecution": 0,
+    "notClaims": [
+      "No full App/SDK/ACL or mounted UI qualification",
+      "No new Writer, DOCX, general PDF copy/color/glyph or Word acceptance",
+      "No source/fixture changes requested",
+      "No original producer release, native allocation, cache or shared-ref action"
+    ],
+    "productFilesWritten": 0,
+    "sourceOnly": true,
+    "swiftCompilation": 0
+  },
+  "coreFixtures": {
+    "coverage": [
+      "Ordinary Hebrew niqqud, English, mixed title byte identity",
+      "Leading/trailing trimming and retained internal whitespace",
+      "All three separators plus C0/DEL/C1 and Unicode line/paragraph separator replacements",
+      "Decomposed accents, Hebrew combining marks, variation selectors and emoji ZWJ sequences",
+      "Empty/whitespace/dot-only fallback and allowed literal .notes",
+      "Literal percent escapes and actual controlled final extension",
+      "Exact ASCII240-byte boundaries",
+      "Exact multibyte Hebrew239/240-byte cases",
+      "Combining-sequence and emoji boundaries with234-byte prefix",
+      "Oversized first complete grapheme fallback",
+      "Dot-only truncation fallback",
+      "Repeated deterministic results, unchanged original bytes and intentionally colliding stems"
+    ],
+    "fullBodyRead": true,
+    "methodCount": 12,
+    "methods": [
+      "testPreservesOrdinaryHebrewNiqqudEnglishAndMixedTitleBytes",
+      "testTrimsOnlyEdgesAndKeepsInternalWhitespace",
+      "testReplacesSeparatorsAndControlScalarsWithoutDecoding",
+      "testPreservesDecomposedSequencesVariationSelectorsAndEmojiJoiners",
+      "testUsesOriginalFallbackForEmptyWhitespaceAndDotOnlyStems",
+      "testKeepsLiteralPercentSequencesAndActualFormatExtension",
+      "testBoundsASCIIByCompleteComponentBytesIncludingExtension",
+      "testBoundsMultibyteHebrewWithoutSplittingAScalar",
+      "testDoesNotSplitACombiningSequenceOrEmojiAtTheByteBoundary",
+      "testFallsBackWhenTheFirstCompleteGraphemeCannotFit",
+      "testTruncationCannotProduceAnUnusableDotOnlyPrefix",
+      "testNamingIsDeterministicAndDoesNotMutateTheOriginalTitle"
+    ]
+  },
+  "currentDocsLeaf": "0852e47bc5894c28f8281c649c5c26557c207762",
+  "evidenceCreation": {
+    "absenceCheckedBeforeReview": true,
+    "createOnly": true,
+    "frozenProductFilesOnlyRead": true,
+    "uniquePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-pdf-export-filename-whole-product-source-review-r1.json"
+  },
+  "findings": [],
+  "fullCurrentBytes": 24606,
+  "fullCurrentFiles": [
+    {
+      "bytes": 2109,
+      "fullPublicAndGCPEqual": true,
+      "gcpPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/files/Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+      "gitBlob": "8b8172afc9ca799d9b2c5ba97b7f573756478d57",
+      "path": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+      "ref": "0852e47bc5894c28f8281c649c5c26557c207762",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "5e0f7e03945ebc268579e2276a71dd939cfe83ac3083220c59ede7051a050d5c"
+    },
+    {
+      "bytes": 1841,
+      "fullPublicAndGCPEqual": true,
+      "gcpPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/files/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift",
+      "gitBlob": "ba0043fc7d1dec08c19f3a0f8d1288735ef4616e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift",
+      "ref": "0852e47bc5894c28f8281c649c5c26557c207762",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "25eb6d1a9dbf99e17579dabcdcd96db9285978f3af4ef3a36a56b083f2c67fef"
+    },
+    {
+      "bytes": 6855,
+      "fullPublicAndGCPEqual": true,
+      "gcpPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/files/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift",
+      "gitBlob": "3f51414d4dc711d1ccf36d279f4cac7ac02ca1be",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift",
+      "ref": "0852e47bc5894c28f8281c649c5c26557c207762",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "9c3ff37f85da400e4aff94315c76e1dfe5284d93bb32a9634ecf69ec83221af8"
+    },
+    {
+      "bytes": 13801,
+      "fullPublicAndGCPEqual": true,
+      "gcpPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/export-document-filename-source-r1/files/AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift",
+      "gitBlob": "415d5fb819259e4279ecd944a21f85994c9deb1a",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift",
+      "ref": "0852e47bc5894c28f8281c649c5c26557c207762",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "13850baaa1d2770bef52177c9221914ca6e55a540ab26a1195013e508ae9a29f"
+    }
+  ],
+  "helper": {
+    "controlledFormats": [
+      "docx",
+      "pdf"
+    ],
+    "maximumComponentUTF8Bytes": 240,
+    "noConcreteSourceDefectFound": true,
+    "readWhole": true,
+    "reasoning": [
+      "Only the output filename is derived from immutable title; source title is not reassigned.",
+      "Foundation edge trimming is explicit; internal ordinary whitespace and all other accepted scalar bytes remain.",
+      "Slash, backslash, colon, Unicode control, line separator and paragraph separator become ASCII hyphens; no percent decoding or path interpretation is introduced.",
+      "The length loop admits only complete Swift Character values within the remaining UTF8 budget, includes the controlled suffix in240, and stops at the first nonfitting grapheme.",
+      "Empty, whitespace-only and literal dot-only bounded prefixes fall back to original Pinkha, including an oversized first grapheme.",
+      "Existing title extensions remain literal stem text; the closed Format enum chooses the final actual extension.",
+      "Canonical-equivalent strings are checked as Data(utf8), so the fixtures do not let String equality hide normalization."
+    ],
+    "stemBudgets": {
+      "docx": 235,
+      "pdf": 236
+    }
+  },
+  "leafConfirmedByOriginalWorker": true,
+  "metadataAndInverseInputs": [
+    {
+      "bytes": 109457,
+      "gitBlob": "e456b9997f494184b7314aa1c961facd853fc255",
+      "path": "docs/validation/20261207-next-export-document-filename/original-source-contracts-r1.json",
+      "ref": "0852e47bc5894c28f8281c649c5c26557c207762",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "230f7dfe9946a6b1e6a8736b383d5a58f2d7bcff07bdfa5b9ea3ed88101c4a87"
+    },
+    {
+      "bytes": 6196,
+      "gitBlob": "1b0f72285bcfb9ab27981dd2edb92186a9a61c5a",
+      "path": "docs/validation/20261207-next-export-document-filename/additional-original-source-contracts-r1.json",
+      "ref": "0852e47bc5894c28f8281c649c5c26557c207762",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "774c8d4c38994de4bc2f4ab1add01e48e2a207044c1a09695b66a81742f96a02"
+    },
+    {
+      "bytes": 800,
+      "gitBlob": "ad58ad1c600b134e14f638a2c29e223a441c09b1",
+      "path": "docs/validation/20261207-next-export-document-filename/original-adapter-inverse-r1.json",
+      "ref": "0852e47bc5894c28f8281c649c5c26557c207762",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "75046189c7282d2d5a6d5c9b7df0062346ec1c9c08fa3ae39d7ff224e39e9c91"
+    },
+    {
+      "bytes": 5759,
+      "gitBlob": "46c1d3d47cf84b8bcb5e77c05ee22a4f8f172a7b",
+      "path": "docs/validation/20261207-next-export-document-filename/source-plan-r1.json",
+      "ref": "0852e47bc5894c28f8281c649c5c26557c207762",
+      "repository": "davidpovarsky/anytype-swift",
+      "sha256": "1d9c4c49c72e3dd1aabdc87dcef23b7df325587f6c591cf51c10839f4cac3a84"
+    }
+  ],
+  "originalAdapter": {
+    "bytes": 1997,
+    "gitBlob": "15df34dcd8e7d5fd2a8a499502fd365a9e7bb525",
+    "path": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+    "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+    "repository": "davidpovarsky/anytype-swift",
+    "sha256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8"
+  },
+  "originalContracts": {
+    "docxEntry": "Original public parts(for:) path read; snapshot validation and title/body generation remain original.",
+    "pdfEntry": "Original public data(for:) path and original kCGPDFContextTitle:snapshot.title binding read; no whole-writer requalification.",
+    "snapshot": "Original public let title/blocks and actual initializer signatures matched current83e bytes.",
+    "targetMembership": {
+      "compileLinkRuntimeNotRun": true,
+      "file": "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift",
+      "nativeTarget": "03C5C53F22DFD90C00DD91DE",
+      "newPathNotInOriginalMembershipExceptions": true,
+      "noPBXChange": true,
+      "pathCase": "AnytypeTests",
+      "rootGroup": "3D0DC0E12DFC9BC000E555FD",
+      "synchronizedRootAndTargetAssociationRead": true
+    },
+    "zipFoundation": {
+      "currentRootAppPinFullBytesEqualRetainedOriginal": true,
+      "revision": "02b6abe5f6eef7e3cbd5f247c5cc24e246efcfe0",
+      "signaturesRead": [
+        "Archive.init(data:accessMode:pathEncoding:) throws",
+        "extract(_:bufferSize:skipCRC32:progress:consumer:) throws -> CRC32",
+        "EntryType file/directory/symlink"
+      ],
+      "version": "0.9.19"
+    }
+  },
+  "productCommit": "c4e644ee051470ceaecaa54d88cac51769b54ab5",
+  "publicComparison": {
+    "codePaths": 4,
+    "docsOnlyFollowupPaths": [
+      "docs/validation/20261207-next-export-document-filename/original-source-contracts-r1.json",
+      "docs/validation/20261207-next-export-document-filename/publication-metadata-correction-r1.json"
+    ],
+    "fourCodeBodiesUnchangedByDocsCorrection": true,
+    "productCommitAhead": 1,
+    "productCommitBehind": 0
+  },
+  "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "reviewer": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "allocation": "existing combined source64MiB/256MiB",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "schema": "pinkha-engine-export-document-filename-whole-product-source-review/1",
+  "scope": "Full original and candidate adapter, whole new filename helper, all12 Core methods and complete genuine AnytypeTests2 fixture/helpers. Additional original constructor/writer entry/ZIP API/target membership source checks are bounded to their named contracts; not a rereview of whole writers or the App.",
+  "status": "SOURCE_CLEAR_NO_NATIVE_OR_APP_ACCEPTANCE",
+  "task": "1221241530544072",
+  "verdict": "The exact four-file product/fixture source is clear within this read-only scope; all runtime gates remain separate."
+}

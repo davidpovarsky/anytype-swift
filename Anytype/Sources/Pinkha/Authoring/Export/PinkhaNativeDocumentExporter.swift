@@ -23,12 +23,12 @@ enum PinkhaNativeDocumentExporter {
                     try FileManager.default.createDirectory(at: file.deletingLastPathComponent(), withIntermediateDirectories: true)
                     try data.write(to: file, options: .atomic)
                 }
-                let output = directory.appendingPathComponent("Pinkha.docx")
+                let output = directory.appendingPathComponent(PinkhaDocumentExportFileName.name(for: snapshot.title, format: .docx))
                 try FileManager.default.zipItem(at: package, to: output, shouldKeepParent: false)
                 try FileManager.default.removeItem(at: package)
                 return output
             case .pdf:
-                let output = directory.appendingPathComponent("Pinkha.pdf")
+                let output = directory.appendingPathComponent(PinkhaDocumentExportFileName.name(for: snapshot.title, format: .pdf))
                 try PinkhaPDFExport.data(for: snapshot).write(to: output, options: .atomic)
                 return output
             }
