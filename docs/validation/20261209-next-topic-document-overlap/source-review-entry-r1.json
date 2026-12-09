@@ -1,0 +1,361 @@
+{
+  "schema": "original-topic-document-overlap-source-review-entry/1",
+  "atUTC": "2026-12-09T19:04:25.458550+00:00",
+  "status": "SOURCE_FROZEN_FOR_INDEPENDENT_REVIEW_RUNTIME_NOT_RUN",
+  "author": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "originalParentTask": "1221282218947635",
+    "child": "1221345790064255",
+    "grant": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-topic-document-overlap-allocation-r1/EXACT_FOUR_FILE_ORIGINAL_TOPIC_DOCUMENT_OVERLAP_IMPLEMENTATION_GRANT_R1.json",
+      "bytes": 9454,
+      "sha256": "ba380e9b80382f54a012310fb6d3b13539e31fd057606985937b25ce0f008f5d",
+      "gitBlob": "147703576dcf0eab59a57db8fb58059fc8e55d72"
+    },
+    "claim": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/ACTUAL_EXACT_FOUR_FILE_SOURCE_CLAIM_R1.json",
+      "bytes": 7748,
+      "sha256": "4bbea0384bc486ce088d11ed4c7bf28ea5ad4221de4886533122810030eb2557",
+      "gitBlob": "118b77bd558a65a93c01d1cf6e0207beb41b41ab"
+    }
+  },
+  "product": "d7d445b7bb999ee1354060ca6d02dda95bb560a0",
+  "tree": "24f0578f27532fdae6a273ccc8b2ec6723f77b42",
+  "parent": "3c4e290d60d0805402ce32e484008fdadff0453e",
+  "branch": "codex/chatgpt-wave15-next-original-topic-document-overlap-20261209-r1",
+  "currentFourSwift": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/source-r1/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+      "bytes": 36315,
+      "sha256": "5ba6f02979b0da809ff42dde3bda9d992369c0ed2524ee33baccc4812b3f43f5",
+      "gitBlob": "99cec863d8158de625639ad1709c8a86d9cfad6d",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+      "methods": [],
+      "assertions": 0
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/source-r1/AnytypeTests/PinkhaResearchTopicDocumentOverlapPresentationTests.swift",
+      "bytes": 19439,
+      "sha256": "4391075a80e4e00123c5fab19275ecb4255624553d389c940d70d75d8a797ec8",
+      "gitBlob": "f7be297bfb50fdcce1c9797ba3b5a9955a5d1979",
+      "repositoryPath": "AnytypeTests/PinkhaResearchTopicDocumentOverlapPresentationTests.swift",
+      "methods": [
+        "testActualPresentationStartsWithOriginalUnionAndCapturedSourceChoices",
+        "testConnectionModeRequiresTwoActualDifferentSourceSelections",
+        "testRepeatedEditionsRemainSeparateLabelsWithoutInflatingSelection",
+        "testReplacingReviewRetiresPreviousSelectionModeAndTargets",
+        "testAcceptingSameImmutableReviewDoesNotLoseUserSelection",
+        "testRetirementImmediatelyRejectsEveryPreviousPresentationAction",
+        "testUnknownSourceIdentityCannotBroadenOrReplaceCurrentSelection",
+        "testRemovingThenReselectingSourceRebuildsOnlyCurrentPresentation",
+        "testClearRestoresOriginalUnionModeWithoutChangingAcceptedReview",
+        "testActualQueryAndCaptureFacetNeverNarrowOriginalTargetEvidence",
+        "testUnavailableAndEmptyCaptureEvidenceAreBothExposedByActualPresentation",
+        "testNoReturnedDocumentsKeepsRealSourceChoicesAndCoverageRatherThanInventingMatches",
+        "testTargetForwardingReturnsExactOriginalRecordAndCaptureIncludingUnselectedLinks",
+        "testForeignRowIndexModeAndReviewCannotForwardAnOpenTarget",
+        "testOriginalRetryReviewReplacementClearsOldUISelectionAndOpenTarget",
+        "testHebrewEnglishEditionAndHiddenFullPayloadRemainOriginalConsumerValues"
+      ],
+      "assertions": 147
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/source-r1/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "bytes": 21704,
+      "sha256": "09cd4e18071c15474fd4a85967b4d03d6c8046fff392f146c53d8082543c7132",
+      "gitBlob": "97e7bd05ba5225e08a91a84a7d5af02109eefc96",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "methods": [],
+      "assertions": 0
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/source-r1/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentOverlapTests.swift",
+      "bytes": 23737,
+      "sha256": "3f36b71f78aaf1837832710b641c75c154c3c669fa8f70b763b0759fa5c91505",
+      "gitBlob": "b818cd0a8c6edef3295b18a02860b97bbb5a8e80",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentOverlapTests.swift",
+      "methods": [
+        "testThreeSourcesSeparateAllObservedMatchesFromOtherEvidenceInOriginalOrder",
+        "testRepeatedCaptureEditionsCountOnceAndKeepEveryCaptureOrdinalAndPayload",
+        "testCanonicalIdentityUsesRawProviderAndReferenceUTF8NotStringNormalizationOrCase",
+        "testIdentityEncodingKeepsDelimiterLikeProviderReferencePairsSeparate",
+        "testEveryOriginalTargetFieldAndUnselectedLinkSurvivesWithoutInflatingSourceCount",
+        "testMissingReadAndAcceptedEmptyReadHaveDifferentEvidenceStates",
+        "testPositiveCanonicalEvidenceDoesNotHideUnavailableRepeatedCapture",
+        "testDocumentsWithoutSelectedSourceEvidenceDoNotReplaceFullOriginalUnion",
+        "testUnknownAndInsufficientSourceSelectionsFailClosed",
+        "testByteDistinctObjectIDsAreNotMergedByConnectionPresentation",
+        "testExistingSearchAndExactCaptureFacetRetainFullConnectionWitness",
+        "testAllOriginalCoverageAndLimitationsRemainPerCaptureWithoutUpgrade",
+        "testHiddenUnselectedCaptureStillParticipatesInFullOriginalInputValidation",
+        "testOriginalFreshTargetWitnessRejectsRemovedOrChangedRecordAfterProjection",
+        "testOriginalFailedReadRetryCreatesNewEvidenceWithoutReusingRetiredRequest",
+        "testLargerRepeatedCaptureGroupKeepsExactEvidenceWithoutPerformanceClaim"
+      ],
+      "assertions": 114
+    }
+  ],
+  "originalTwoConsumers": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "bytes": 15867,
+      "sha256": "bf34b19b7c9bfcfaf9d50a101f1513a400d6e06c311ede390ddd870540485fc5",
+      "gitBlob": "cf12663d299d5c8ce8d5685ca7ab00bf2dae70e8"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+      "bytes": 21352,
+      "sha256": "dae64c5088d40d86fa6bdf9a769ba06793851c9654e094aa2352d9b18a40d089",
+      "gitBlob": "12eabc74ea192d510866dabd09c2f5f69445c203"
+    }
+  ],
+  "protectedOriginalBodies": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "methods": []
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "bytes": 59508,
+      "sha256": "c02f5a3df259f4a73a5ef393464d9d5b45bd21ff29d8e3cff4d9a716164a04d6",
+      "gitBlob": "789aaead5ca7f00a0a5630684e15808a4fada94a",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "methods": []
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "bytes": 13716,
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6",
+      "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "methods": []
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRelatedDocumentList.swift",
+      "bytes": 2485,
+      "sha256": "82ac0913919cdc7815f6b3c18fc73dd554368e3ddfa4a7746dff379033ac3bc3",
+      "gitBlob": "ba0ec4a877a481a772f91465e0fade2cdcfa57e9",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRelatedDocumentList.swift",
+      "methods": []
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift",
+      "bytes": 16339,
+      "sha256": "54d12f68264c62a79b5f29d14db3a41e312563605e95aa7a2827290b7ce319b8",
+      "gitBlob": "5677a12df22631ceee95707d6be1c6d5e20ac67c",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift",
+      "methods": []
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSharedDocuments.swift",
+      "bytes": 17063,
+      "sha256": "3efe60bf7828453bc6210c49343286f43140d6141bc31dae5f10069fcaa1fbee",
+      "gitBlob": "eee7f7da288a03d49212467cc178257fa2cd4163",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSharedDocuments.swift",
+      "methods": []
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "bytes": 20514,
+      "sha256": "9d1d2487da3613161020ebb85fcfd23379d1cf845be10f3b792f43256a9564ea",
+      "gitBlob": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "methods": [
+        "testEmptyAndWhitespaceQueriesReturnCompleteOriginalOrderAndTargets",
+        "testEveryTokenMustMatchOriginalTitlePassageOrReferenceWithoutSearchingIDs",
+        "testLocaleAndHebrewDiacriticSearchPreserveByteDistinctObjectIdentities",
+        "testRepeatedReferenceEditionsRemainSeparateCaptureFacets",
+        "testCaptureFacetMatchesOnlyItsOwnRecordsAndUnknownCaptureDoesNotBroadenResults",
+        "testPartialFailuresAndCoverageRemainCompleteWhenVisibleDocumentsAreFiltered",
+        "testMatchingDocumentRetainsAllFourteenTargetFieldsAndNonmatchingLinks",
+        "testHiddenCaptureChangesStillInvalidateTheWholeOriginalInput",
+        "testFilteredTargetStillRequiresFreshOriginalRecordAndRetiredStateRejectsLateResults",
+        "testLargeGroupFilteringKeepsExactOrderedSubsetAndAllCrossCaptureProvenance"
+      ]
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentsTests.swift",
+      "bytes": 20829,
+      "sha256": "4496a207dcfda25d7c556c0510ca5142a2a02698aa9a4960bc7210098f31d59c",
+      "gitBlob": "d73912281e8484110784bbfb59a395961ecec181",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentsTests.swift",
+      "methods": [
+        "testExistingGroupFilterAndSourceOrderAreRetainedWithoutCanonicalTopicInference",
+        "testExactScopeFullCaptureMembershipAndAcceptedGenerationAreBound",
+        "testRepeatedCanonicalReferencesRetainEachCaptureEditionAndQuerySelection",
+        "testUnionPreservesPerSourceCoverageNotesBlocksAndAllOriginalTargetMetadata",
+        "testByteDistinctObjectsAndEveryChangedPublicRecordFieldRemainDistinct",
+        "testForeignScopeReferenceEmptyTargetsAndUnrequestedCaptureAreRejected",
+        "testSequentialFailureAdvancesAndExplicitRetryPreservesOtherOriginalResults",
+        "testCancellationAccessRetirementAndReplacementRejectLatePublicationAndTargets",
+        "testInvalidSourceResultAndAllFailedRemainDistinctFromAnAcceptedEmptyRead",
+        "testLargeOrderedGroupUnionHasNoMissingExtraOrSilentlyLostProvenance"
+      ]
+    }
+  ],
+  "canonicalTarget": {
+    "Core": "PinkhaKitTests / Tests/PinkhaKitTests",
+    "App": "AnytypeTests / 03C5C53F22DFD90C00DD91DE",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "excluded": false,
+    "configurations": [
+      {
+        "path": "Modules/PinkhaKit/Package.swift",
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/original/Modules/PinkhaKit/Package.swift",
+        "bytes": 1374,
+        "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+        "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+        "retainedOriginalSource": {
+          "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-study-comparison-r1/original/Modules/PinkhaKit/Package.swift",
+          "bytes": 1374,
+          "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+          "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae"
+        },
+        "base": "3c4e290d60d0805402ce32e484008fdadff0453e"
+      },
+      {
+        "path": "Anytype.xcodeproj/project.pbxproj",
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/original/Anytype.xcodeproj/project.pbxproj",
+        "bytes": 166737,
+        "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+        "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+        "retainedOriginalSource": {
+          "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-study-comparison-r1/original/Anytype.xcodeproj/project.pbxproj",
+          "bytes": 166737,
+          "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+          "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+        },
+        "base": "3c4e290d60d0805402ce32e484008fdadff0453e"
+      },
+      {
+        "path": "AnytypeTests/AnytypeTests.xctestplan",
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/original/AnytypeTests/AnytypeTests.xctestplan",
+        "bytes": 1173,
+        "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "retainedOriginalSource": {
+          "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-study-comparison-r1/original/AnytypeTests/AnytypeTests.xctestplan",
+          "bytes": 1173,
+          "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+          "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477"
+        },
+        "base": "3c4e290d60d0805402ce32e484008fdadff0453e"
+      },
+      {
+        "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/original/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "bytes": 3715,
+        "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+        "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+        "retainedOriginalSource": {
+          "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-study-comparison-r1/original/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+          "bytes": 3715,
+          "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+          "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+        },
+        "base": "3c4e290d60d0805402ce32e484008fdadff0453e"
+      }
+    ],
+    "scheme": "Anytype",
+    "configuration": "Debug"
+  },
+  "sourceChecks": {
+    "wholeInverse": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/docs/PRODUCTION_TWO_FILE_WHOLE_INVERSE_R1.json",
+      "bytes": 30193,
+      "sha256": "4ba6859d39221d35baa6f8c63baa478dfa6f73f9f7649d1d2dd63018acbd655f",
+      "gitBlob": "2bc75bd65b2df0e0d3e3dc7c8efa946d0d3f9103"
+    },
+    "conservation": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/docs/COMPLETE_ORIGINAL_SOURCE_CONSERVATION_R1.json",
+      "bytes": 28568,
+      "sha256": "91bf3dd66676afebbb779892afeb88c5f79cc2810049833d1651efd2c84bc749",
+      "gitBlob": "bb1d5ab1658e1f8bc3287db2be70b68092b969fe"
+    },
+    "checker": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/docs/check-complete-original-source-r1.py",
+      "bytes": 9843,
+      "sha256": "ac5fff64967ff6d71af63ef8aa90ea1ca8eac2900fb371abcc99a19e2758d394",
+      "gitBlob": "71892276ed48a0fe67f44f4e532d68883d382ad1"
+    },
+    "actualFirstExecution": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/docs/ACTUAL_SOURCE_CHECK_FIRST_EXECUTION_R1.json",
+      "bytes": 2157,
+      "sha256": "2bad02e5b4025910272c2695e3b417349b72115e60143e11a2f9f40ec77949f4",
+      "gitBlob": "ee5527680481d31672dd0b7c772a991b6741c7df"
+    },
+    "fixedPublicProductReadback": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/docs/COMPLETE_FIXED_PRODUCT_PUBLIC_READBACK_R1.json",
+      "bytes": 6896,
+      "sha256": "1247e5102b75617f898f0db29fa4bb49feac3f59c0f6c902c4a52f07cbb0a34a",
+      "gitBlob": "167df08fa1649e8b760e235030e54a260811745c"
+    },
+    "proposedLedger": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/docs/PROPOSED_ORIGINAL160_SOURCE_LEDGER_R1.json",
+      "bytes": 67899,
+      "sha256": "acd55cd66219b326d4a83275664088906a808c60f5671d864f674925c7d180b8",
+      "gitBlob": "50549794b643f9a00c88d93605345630945ed969"
+    },
+    "fullDiff": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/docs/EXACT_TWO_ORIGINAL_CONSUMER_DIFF_R1.patch",
+      "bytes": 28061,
+      "sha256": "88dfa7ad48a2c50947edebbc6cba13ea0595e670d9876fe603cd6798c3155491",
+      "gitBlob": "afaae4b46b78dbaaf011d6e711d76c7eec1f47ce"
+    }
+  },
+  "testCounts": {
+    "originalCoreMethods": 20,
+    "newCoreMethods": 16,
+    "focusedCore": 36,
+    "newAppMethods": 16,
+    "allRuntime": "NOT_RUN"
+  },
+  "semanticReviewFocus": [
+    "Exact raw provider/reference identity independent of Swift String normalization; repeated captures/editions count once but retain all original UUID/ordinal/payloads.",
+    "Full accepted snapshots and all fourteen target fields remain intact; positive, returned-without-record and unavailable observations stay distinct.",
+    "Every selected source can have positive evidence while another repeated capture remains explicitly unavailable; no all-space or atomic claim.",
+    "Search/facet retain every original target, including unselected links, and full hidden input validation.",
+    "Actual view consumes the presentation; review replacement, explicit retry and retirement clear old selection/targets, while exact original fresh-open function remains unchanged.",
+    "Meaningful actual Core/App fixtures and canonical targets; no fake provider/Workspace/Editor authority."
+  ],
+  "protectedProducerBoundaries": [
+    "WorkspaceModel/View",
+    "BoardProjection",
+    "Repository/providers",
+    "SDK",
+    "Editor/Coordinator/019",
+    "separate original SharedDocuments",
+    "all original Root source432/Core471 controls"
+  ],
+  "register": {
+    "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+    "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-overlap-r1/source-r1/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+    "bytes": 154482,
+    "sha256": "afbb0da6407325a884903968a8888bc2fad3e8fef041e55269719af15e8b8c88",
+    "gitBlob": "afac4bf73ffbea9a9bfa1a928152173cbb8ee255",
+    "baseBytes": 152137,
+    "baseSHA256": "f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4",
+    "baseGitBlob": "b0535e686820d38c85bb50ec6fe119a83ce86062",
+    "appendBytes": 2345,
+    "appendSHA256": "f179afdda5a4029e11856a9da868eb4b51c7e2df41fcc6884931cfaa9399b13f",
+    "append": "\n## 2026-12-09 — Original TopicDocuments multiple-source connection evidence\n\n- Original owner: Research agent-30674a23edc04dc3b3771c6d255c64dd / chat-b7578f4c020e43849da5337f9fd906ab.\n- Original parent task: 1221282218947635. Exact implementation child: 1221345790064255.\n- Positive Root grant: EXACT_FOUR_FILE_ORIGINAL_TOPIC_DOCUMENT_OVERLAP_IMPLEMENTATION_GRANT_R1.json, SHA256 ba380e9b80382f54a012310fb6d3b13539e31fd057606985937b25ce0f008f5d.\n- Immutable base: 3c4e290d60d0805402ce32e484008fdadff0453e; isolated branch codex/chatgpt-wave15-next-original-topic-document-overlap-20261209-r1.\n- Fresh official upstream reference: 7f4faf14b1d14274564a182c223d408527ce028f. This is a downstream original Research consumer continuation, with no official upstream implementation edit.\n- Exact production paths: Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift and Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift.\n- New genuine fixtures: Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentOverlapTests.swift and AnytypeTests/PinkhaResearchTopicDocumentOverlapPresentationTests.swift.\n- The existing accepted union now presents observed links across any two or more selected raw-byte provider/reference identities. Repeated captures and editions count once as a source, while every capture, full snapshot, coverage, limitation and original target remains retained.\n- The original query and exact-capture filters affect presentation only. Missing reads remain distinct from accepted empty results. No atomic, complete-corpus, freshness, persistence, performance or unlink claim is added.\n- Original read sequencing, retry/cancellation, full capture validation, all fourteen target fields and fresh authorized open route remain preserved. Workspace, provider, SDK, Editor, Coordinator, original BoardProjection and all other producer ownership stay held.\n- The original twenty TopicDocuments/filter methods, including the accepted UTF8 RHS repair, are unchanged. New Core16 and App16 are source fixtures only; Swift, Native, mounted App, RTL, device and performance gates are NOT_RUN.\n- The existing register prefix is preserved byte-for-byte. No change to Root's frozen source432/Core471 controls or another isolated product branch is made.\n",
+    "byteExactOriginalPrefix": true
+  },
+  "publicationClassification": {
+    "safe": "Own source, source mechanics, target metadata and bounded receipts only.",
+    "excluded": "All raw task, heartbeat, authority and complete connector packets; no encoded private payload."
+  },
+  "acceptanceLimits": [
+    "No Swift parser, compiler, XCTest, Mac, Native reader, mounted App, VoiceOver, RTL device or timing execution.",
+    "Whole-text preservation and inverse checks are not compiler acceptance.",
+    "App fixtures exercise the actual local presentation consumed by the View and original validated DTOs; no fake provider or Editor authority.",
+    "Observed links do not establish corpus completeness, atomic reads, freshness or absence of other links."
+  ]
+}

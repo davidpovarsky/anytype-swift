@@ -1,0 +1,515 @@
+--- original/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift
++++ candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift
+@@ -339,3 +339,136 @@
+         review = try .init(input: input, snapshots: snapshots)
+     }
+ }
++
++
++/// Evidence for documents observed in several original canonical-source reads.
++/// This is a presentation of the accepted union, never an index or a new read.
++public struct PinkhaResearchTopicDocumentOverlap: Sendable {
++    public enum Failure: Error, Equatable, Sendable {
++        case insufficientSources
++        case unknownSource
++    }
++
++    /// Swift String equality may normalize Unicode. The original query identity
++    /// is the complete provider/reference byte pair, independently of editions.
++    public struct SourceID: Hashable, Sendable {
++        private let providerBytes: Data
++        private let referenceBytes: Data
++
++        fileprivate init(_ selection: TorahInspectorSelection) {
++            providerBytes = Data(selection.providerID.utf8)
++            referenceBytes = Data(selection.relationshipRef.utf8)
++        }
++
++        public var stableID: String {
++            providerBytes.base64EncodedString() + ":" + referenceBytes.base64EncodedString()
++        }
++    }
++
++    public struct Capture: Identifiable, Sendable {
++        public let source: PinkhaCollectedSource
++        public let ordinal: Int
++        public var id: UUID { source.id }
++    }
++
++    public struct Source: Identifiable, Sendable {
++        public let id: SourceID
++        public let providerID: String
++        public let reference: String
++        public let captures: [Capture]
++    }
++
++    public enum ObservationState: Equatable, Sendable {
++        case linked
++        case returnedWithoutRecord
++        case unavailable
++    }
++
++    public struct Observation: Identifiable, Sendable {
++        public let capture: Capture
++        public let snapshot: TorahRelatedDocumentsSnapshot?
++        public let targets: [PinkhaResearchTopicDocuments.Target]
++        public var id: UUID { capture.id }
++
++        public var state: ObservationState {
++            if !targets.isEmpty { return .linked }
++            return snapshot == nil ? .unavailable : .returnedWithoutRecord
++        }
++    }
++
++    public struct Evidence: Identifiable, Sendable {
++        public let source: Source
++        public let observations: [Observation]
++        public var id: SourceID { source.id }
++        public var hasObservedLink: Bool { observations.contains { $0.state == .linked } }
++        public var hasUnavailableRead: Bool { observations.contains { $0.state == .unavailable } }
++    }
++
++    public struct Document: Identifiable, Sendable {
++        /// Includes ALL original targets, also from unselected captures.
++        public let original: PinkhaResearchTopicDocuments.Document
++        public let evidence: [Evidence]
++        public var id: String { original.id }
++        public var observedSourceCount: Int { evidence.filter(\.hasObservedLink).count }
++        public var isObservedForEverySelectedSource: Bool {
++            !evidence.isEmpty && evidence.allSatisfy(\.hasObservedLink)
++        }
++        public var hasUnavailableRead: Bool { evidence.contains(where: \.hasUnavailableRead) }
++    }
++
++    public let review: PinkhaResearchTopicDocuments
++    public let selectedSources: [Source]
++    /// Only documents with at least one observed selected-source link are shown.
++    /// Their order and complete original records are inherited from the union.
++    public let documents: [Document]
++
++    public static func sources(in input: PinkhaResearchTopicDocuments.Input) throws -> [Source] {
++        var ordered: [Source] = []
++        var indices: [SourceID: Int] = [:]
++        for (offset, capture) in input.sources.enumerated() {
++            let selection = try input.selection(for: capture.id)
++            let id = SourceID(selection)
++            let value = Capture(source: capture, ordinal: offset + 1)
++            if let index = indices[id] {
++                let previous = ordered[index]
++                ordered[index] = Source(id: previous.id, providerID: previous.providerID,
++                    reference: previous.reference, captures: previous.captures + [value])
++            } else {
++                indices[id] = ordered.count
++                ordered.append(Source(id: id, providerID: selection.providerID,
++                    reference: selection.relationshipRef, captures: [value]))
++            }
++        }
++        return ordered
++    }
++
++    public init(review: PinkhaResearchTopicDocuments, selectedSourceIDs: Set<SourceID>) throws {
++        let sources = try Self.sources(in: review.input)
++        guard selectedSourceIDs.isSubset(of: Set(sources.map(\.id))) else {
++            throw Failure.unknownSource
++        }
++        guard selectedSourceIDs.count >= 2 else { throw Failure.insufficientSources }
++        self.review = review
++        let chosen = sources.filter { selectedSourceIDs.contains($0.id) }
++        selectedSources = chosen
++        documents = review.documents.compactMap { document in
++            let evidence = chosen.map { source in
++                Evidence(source: source, observations: source.captures.map { capture in
++                    Observation(capture: capture, snapshot: review.snapshots[capture.id],
++                        targets: document.targets.filter { $0.sourceID == capture.id })
++                })
++            }
++            guard evidence.contains(where: \.hasObservedLink) else { return nil }
++            return Document(original: document, evidence: evidence)
++        }
++    }
++
++    /// Reuses the original title/passage/reference and exact-capture search.
++    /// A visible row still carries the full review and every original target.
++    public func filteredDocuments(matching query: String, sourceID: UUID? = nil,
++                                  locale: Locale = .current) -> [Document] {
++        let visible = Set(review.filteredDocuments(matching: query, sourceID: sourceID,
++                                                    locale: locale).map(\.id))
++        return documents.filter { visible.contains($0.id) }
++    }
++}
+--- original/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift
++++ candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift
+@@ -15,6 +15,7 @@
+     @State private var isOpening = false
+     @State private var documentQuery = ""
+     @State private var documentSourceID: UUID?
++    @State private var overlap = PinkhaResearchTopicDocumentOverlapPresentation()
+ 
+     private var he: Bool { locale.language.languageCode?.identifier == "he" }
+     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+@@ -74,36 +75,45 @@
+                     if let review = load.review {
+                         let visibleDocuments = review.filteredDocuments(matching: documentQuery,
+                             sourceID: documentSourceID, locale: locale)
++                        let showsConnections = overlap.isCurrent(review.id) && overlap.mode == .connections
++                        let connectionRows = overlap.visibleDocuments(reviewID: review.id, query: documentQuery,
++                            sourceID: documentSourceID, locale: locale)
+                         if !review.documents.isEmpty {
+-                            documentFilters(review, visibleCount: visibleDocuments.count)
++                            documentFilters(review, visibleCount: showsConnections
++                                ? connectionRows.count : visibleDocuments.count)
+                         }
+-                        if review.documents.isEmpty {
+-                            AnytypeText(review.loadedSourceCount == 0
+-                                ? tr("לא התקבלה אף קריאת קשרים. נסה שוב מקור שנכשל.",
+-                                     "No link read succeeded. Retry a failed source.")
+-                                : tr("לא הוחזרו מסמכים בקריאות שהושלמו. אין בכך הוכחה שאין קשרים נוספים.",
+-                                     "Completed reads returned no documents. Additional links may still exist."),
+-                                style: .bodyRegular)
+-                                .foregroundStyle(Color.Text.secondary)
+-                                .accessibilityIdentifier("pinkha-topic-documents-empty")
+-                        } else if visibleDocuments.isEmpty {
+-                            AnytypeText(tr("אין מסמכים מתאימים בסינון הנוכחי. ניתן לנקות את הסינון כדי לראות את כל התוצאות שנקראו.",
+-                                           "No documents match these filters. Clear them to see all results already read."),
+-                                        style: .bodyRegular)
+-                                .foregroundStyle(Color.Text.secondary)
+-                                .accessibilityIdentifier("pinkha-topic-documents-filter-empty")
+-                        }
+-                        ForEach(visibleDocuments) { document in
+-                            Section {
+-                                ForEach(Array(document.targets.enumerated()), id: \.offset) { index, target in
+-                                    Button { open(target, review: review) } label: {
+-                                        targetLabel(target, input: input)
++                        connectionControls(review)
++                        if showsConnections {
++                            connectionResults(review, documents: connectionRows)
++                        } else {
++                            if review.documents.isEmpty {
++                                AnytypeText(review.loadedSourceCount == 0
++                                    ? tr("לא התקבלה אף קריאת קשרים. נסה שוב מקור שנכשל.",
++                                         "No link read succeeded. Retry a failed source.")
++                                    : tr("לא הוחזרו מסמכים בקריאות שהושלמו. אין בכך הוכחה שאין קשרים נוספים.",
++                                         "Completed reads returned no documents. Additional links may still exist."),
++                                    style: .bodyRegular)
++                                    .foregroundStyle(Color.Text.secondary)
++                                    .accessibilityIdentifier("pinkha-topic-documents-empty")
++                            } else if visibleDocuments.isEmpty {
++                                AnytypeText(tr("אין מסמכים מתאימים בסינון הנוכחי. ניתן לנקות את הסינון כדי לראות את כל התוצאות שנקראו.",
++                                               "No documents match these filters. Clear them to see all results already read."),
++                                            style: .bodyRegular)
++                                    .foregroundStyle(Color.Text.secondary)
++                                    .accessibilityIdentifier("pinkha-topic-documents-filter-empty")
++                            }
++                            ForEach(visibleDocuments) { document in
++                                Section {
++                                    ForEach(Array(document.targets.enumerated()), id: \.offset) { index, target in
++                                        Button { open(target, review: review) } label: {
++                                            targetLabel(target, input: input)
++                                        }
++                                        .disabled(isOpening || load.hasPendingReads)
++                                        .accessibilityIdentifier("pinkha-topic-document-\(document.id)-\(index)")
+                                     }
+-                                    .disabled(isOpening || load.hasPendingReads)
+-                                    .accessibilityIdentifier("pinkha-topic-document-\(document.id)-\(index)")
++                                } header: {
++                                    AnytypeText(document.title, style: .caption1Regular)
+                                 }
+-                            } header: {
+-                                AnytypeText(document.title, style: .caption1Regular)
+                             }
+                         }
+                     } else if load.hasPendingReads {
+@@ -121,6 +131,10 @@
+                 ToolbarItem(placement: .cancellationAction) {
+                     Button(tr("סיום", "Done")) { retire(); dismiss() }
+                 }
++            }
++            .onChange(of: load.review?.id) { _, _ in
++                if let review = load.review, contextIsCurrent { overlap.accept(review) }
++                else { overlap.retire() }
+             }
+             .onChange(of: Data(model.groupFilter.utf8)) { _, _ in retire() }
+             .onChange(of: model.sourceSnapshotID) { _, _ in retire() }
+@@ -134,6 +148,169 @@
+             .onDisappear { retire() }
+             .accessibilityIdentifier("pinkha-topic-documents")
+         }
++    }
++
++    @ViewBuilder
++    private func connectionControls(_ review: PinkhaResearchTopicDocuments) -> some View {
++        Section {
++            Picker(tr("תצוגת מסמכים", "Document view"), selection: Binding(
++                get: { overlap.mode },
++                set: { _ = overlap.setMode($0, reviewID: review.id) })) {
++                Text(tr("כל המסמכים", "All documents"))
++                    .tag(PinkhaResearchTopicDocumentOverlapPresentation.Mode.allDocuments)
++                Text(tr("קשרים בין מקורות", "Source connections"))
++                    .tag(PinkhaResearchTopicDocumentOverlapPresentation.Mode.connections)
++            }
++            .pickerStyle(.segmented)
++            .accessibilityIdentifier("pinkha-topic-connections-mode")
++            if overlap.mode == .connections {
++                ForEach(overlap.sources) { source in
++                    Toggle(isOn: Binding(
++                        get: { overlap.selectedSourceIDs.contains(source.id) },
++                        set: { _ = overlap.setSelected($0, sourceID: source.id, reviewID: review.id) })) {
++                        VStack(alignment: .leading, spacing: 4) {
++                            AnytypeText(source.reference + " · " + source.providerID, style: .bodyRegular)
++                            ForEach(source.captures) { capture in
++                                AnytypeText("\(capture.ordinal). " + sourceTitle(capture.source),
++                                            style: .caption1Regular)
++                                    .foregroundStyle(Color.Text.secondary)
++                            }
++                        }
++                    }
++                    .accessibilityIdentifier("pinkha-topic-connections-source-\(source.id.stableID)")
++                }
++                AnytypeText(tr("מקורות שונים שנבחרו: ", "Different sources selected: ")
++                    + "\(overlap.selectedSourceIDs.count)/\(overlap.sources.count)", style: .caption1Regular)
++                    .foregroundStyle(Color.Text.secondary)
++                if !overlap.selectedSourceIDs.isEmpty {
++                    Button(tr("ניקוי הבחירה וחזרה לכל המסמכים", "Clear selection and show all documents")) {
++                        _ = overlap.clear(reviewID: review.id)
++                    }
++                    .accessibilityIdentifier("pinkha-topic-connections-clear")
++                }
++            }
++        } header: {
++            AnytypeText(tr("מסמכים הקושרים בין מקורות", "Documents connecting sources"),
++                        style: .caption1Regular)
++        } footer: {
++            if overlap.mode == .connections {
++                AnytypeText(tr(
++                    "בחר לפחות שני מקורות שונים. מהדורות ומופעים חוזרים של אותה הפניה נספרים כמקור אחד, והראיות לכל מופע נשמרות. החיפוש וסינון המופע שמעל חלים גם כאן. הקריאות נפרדות והכיסוי אינו מורחב.",
++                    "Choose at least two different sources. Editions and repeated captures of one reference count as one source, with each capture's evidence retained. The search and capture filter above also apply here. Reads remain separate and coverage is not expanded."),
++                    style: .caption1Regular)
++            }
++        }
++        .disabled(isOpening || load.hasPendingReads || !overlap.isCurrent(review.id))
++    }
++
++    @ViewBuilder
++    private func connectionResults(_ review: PinkhaResearchTopicDocuments,
++                                   documents: [PinkhaResearchTopicDocumentOverlap.Document]) -> some View {
++        if overlap.selectedSourceIDs.count < 2 {
++            AnytypeText(tr(
++                "בחר שני מקורות שונים או יותר כדי לבדוק אילו מסמכים מקשרים ביניהם.",
++                "Choose two or more different sources to review documents connecting them."),
++                style: .bodyRegular)
++                .foregroundStyle(Color.Text.secondary)
++                .accessibilityIdentifier("pinkha-topic-connections-choose")
++        } else if overlap.error != nil {
++            AnytypeText(tr("לא ניתן לאמת את בחירת המקורות. קרא מחדש את מסמכי הקבוצה.",
++                           "The source selection could not be verified. Read the group documents again."),
++                        style: .bodyRegular)
++                .foregroundStyle(Color.Text.secondary)
++                .accessibilityIdentifier("pinkha-topic-connections-error")
++        } else if documents.isEmpty {
++            AnytypeText(tr(
++                "לא הוחזרו ראיות לקשרים התואמים לבחירה ולסינון. קריאות חסרות או כיסוי מוגבל אינם מוכיחים שאין קשרים נוספים.",
++                "No connection evidence matched this selection and filter. Missing reads or limited coverage do not prove that additional links are absent."),
++                style: .bodyRegular)
++                .foregroundStyle(Color.Text.secondary)
++                .accessibilityIdentifier("pinkha-topic-connections-empty")
++        } else {
++            let complete = documents.filter(\.isObservedForEverySelectedSource)
++            let other = documents.filter { !$0.isObservedForEverySelectedSource }
++            if !complete.isEmpty {
++                Section {
++                    AnytypeText(tr("נמצאו קישורים לכל המקורות שנבחרו: ", "Observed for every selected source: ")
++                        + "\(complete.count)", style: .bodyRegular)
++                }
++                ForEach(complete) { document in
++                    connectionDocument(document, review: review)
++                }
++            }
++            if !other.isEmpty {
++                Section {
++                    AnytypeText(tr("ראיות נוספות מהמקורות שנבחרו: ", "Other evidence from selected sources: ")
++                        + "\(other.count)", style: .bodyRegular)
++                    AnytypeText(tr(
++                        "לכל מקור מוצג אם הוחזר קישור, לא הוחזרה רשומה, או שהקריאה לא הושלמה. אין כאן קביעה שהמסמך אינו מקושר.",
++                        "Each source shows a returned link, no returned record, or an unavailable read. This does not establish that the document is unlinked."),
++                        style: .caption1Regular)
++                        .foregroundStyle(Color.Text.secondary)
++                }
++                ForEach(other) { document in
++                    connectionDocument(document, review: review)
++                }
++            }
++        }
++    }
++
++    private func connectionDocument(_ document: PinkhaResearchTopicDocumentOverlap.Document,
++                                    review: PinkhaResearchTopicDocuments) -> some View {
++        Section {
++            AnytypeText(tr("מקורות עם קישור שהוחזר: ", "Sources with an observed link: ")
++                + "\(document.observedSourceCount)/\(document.evidence.count)", style: .bodyRegular)
++            ForEach(document.evidence) { evidence in
++                VStack(alignment: .leading, spacing: 8) {
++                    AnytypeText(evidence.source.reference + " · " + evidence.source.providerID,
++                                style: .bodyRegular)
++                    ForEach(evidence.observations) { observation in
++                        VStack(alignment: .leading, spacing: 4) {
++                            AnytypeText("\(observation.capture.ordinal). " + sourceTitle(observation.capture.source),
++                                        style: .caption1Regular)
++                            switch observation.state {
++                            case .linked:
++                                AnytypeText(tr("קישורים שהוחזרו: ", "Returned links: ")
++                                    + "\(observation.targets.count)", style: .caption1Regular)
++                            case .returnedWithoutRecord:
++                                AnytypeText(tr("בקריאה זו לא הוחזרה רשומה למסמך.",
++                                               "This read returned no record for the document."),
++                                            style: .caption1Regular)
++                            case .unavailable:
++                                AnytypeText(tr("אין תוצאה מאושרת מקריאה זו. ראה את מצב המקור למעלה.",
++                                               "This read has no accepted result. See its source status above."),
++                                            style: .caption1Regular)
++                            }
++                            if let snapshot = observation.snapshot {
++                                AnytypeText(coverageText(snapshot.coverage), style: .caption1Regular)
++                                ForEach(Array(snapshot.limitations.enumerated()), id: \.offset) { _, limitation in
++                                    AnytypeText(limitationText(limitation), style: .caption1Regular)
++                                }
++                            }
++                        }
++                        .foregroundStyle(Color.Text.secondary)
++                        .accessibilityElement(children: .combine)
++                    }
++                }
++            }
++            AnytypeText(tr("כל הקישורים המקוריים של המסמך", "All original links for this document"),
++                        style: .caption1Regular)
++                .foregroundStyle(Color.Text.secondary)
++            ForEach(Array(document.original.targets.enumerated()), id: \.offset) { index, target in
++                Button {
++                    guard let original = overlap.target(documentID: document.id, index: index,
++                                                        reviewID: review.id) else { return }
++                    open(original, review: review)
++                } label: {
++                    targetLabel(target, input: review.input)
++                }
++                .disabled(isOpening || load.hasPendingReads)
++                .accessibilityIdentifier("pinkha-topic-connection-target-\(document.id)-\(index)")
++            }
++        } header: {
++            AnytypeText(document.original.title, style: .caption1Regular)
++        }
++        .accessibilityIdentifier("pinkha-topic-connection-\(document.id)")
+     }
+ 
+     @ViewBuilder
+@@ -245,6 +422,7 @@
+         do {
+             try model.validateTopicDocumentsSnapshot(input)
+             guard load.retry(sourceID) else { return }
++            overlap.retire()
+             readQueuedSources()
+         } catch { retire(error: error) }
+     }
+@@ -321,6 +499,7 @@
+         isOpening = false
+         documentQuery = ""
+         documentSourceID = nil
++        overlap.retire()
+         load.discard(error: error)
+     }
+ 
+@@ -375,3 +554,96 @@
+             .accessibilityIdentifier("pinkha-topic-documents-error")
+     }
+ }
++
++
++/// Actual local presentation used by the original group-documents view.
++/// Selection grants no read/open authority. The existing host validates and
++/// rereads every target through its unchanged original open path.
++@MainActor
++struct PinkhaResearchTopicDocumentOverlapPresentation {
++    typealias Overlap = PinkhaResearchTopicDocumentOverlap
++
++    enum Mode: String, CaseIterable, Hashable {
++        case allDocuments
++        case connections
++    }
++
++    private(set) var reviewID: UUID?
++    private(set) var mode = Mode.allDocuments
++    private(set) var sources: [Overlap.Source] = []
++    private(set) var selectedSourceIDs = Set<Overlap.SourceID>()
++    private(set) var projection: Overlap?
++    private(set) var error: Error?
++    private var review: PinkhaResearchTopicDocuments?
++
++    init() {}
++
++    mutating func accept(_ review: PinkhaResearchTopicDocuments) {
++        guard reviewID != review.id else { return }
++        retire()
++        do {
++            sources = try Overlap.sources(in: review.input)
++            self.review = review
++            reviewID = review.id
++        } catch { self.error = error }
++    }
++
++    func isCurrent(_ id: UUID) -> Bool { reviewID == id && review != nil }
++
++    @discardableResult
++    mutating func setMode(_ value: Mode, reviewID id: UUID) -> Bool {
++        guard isCurrent(id) else { return false }
++        mode = value
++        return true
++    }
++
++    @discardableResult
++    mutating func setSelected(_ selected: Bool, sourceID: Overlap.SourceID,
++                              reviewID id: UUID) -> Bool {
++        guard isCurrent(id), sources.contains(where: { $0.id == sourceID }), let review else { return false }
++        if selected { selectedSourceIDs.insert(sourceID) }
++        else { selectedSourceIDs.remove(sourceID) }
++        projection = nil
++        error = nil
++        if selectedSourceIDs.count >= 2 {
++            do { projection = try .init(review: review, selectedSourceIDs: selectedSourceIDs) }
++            catch { self.error = error }
++        }
++        return true
++    }
++
++    @discardableResult
++    mutating func clear(reviewID id: UUID) -> Bool {
++        guard isCurrent(id) else { return false }
++        selectedSourceIDs = []
++        projection = nil
++        error = nil
++        mode = .allDocuments
++        return true
++    }
++
++    func visibleDocuments(reviewID id: UUID, query: String, sourceID: UUID?,
++                          locale: Locale) -> [Overlap.Document] {
++        guard isCurrent(id), mode == .connections else { return [] }
++        return projection?.filteredDocuments(matching: query, sourceID: sourceID, locale: locale) ?? []
++    }
++
++    /// Returns the exact stored record/capture pair, never a reconstructed route.
++    /// The caller still uses the original fresh authorized target read.
++    func target(documentID: String, index: Int, reviewID id: UUID) -> PinkhaResearchTopicDocuments.Target? {
++        guard isCurrent(id), mode == .connections,
++              let document = projection?.documents.first(where: { $0.id == documentID }),
++              document.original.targets.indices.contains(index) else { return nil }
++        return document.original.targets[index]
++    }
++
++    mutating func retire() {
++        reviewID = nil
++        review = nil
++        sources = []
++        selectedSourceIDs = []
++        projection = nil
++        error = nil
++        mode = .allDocuments
++    }
++}
