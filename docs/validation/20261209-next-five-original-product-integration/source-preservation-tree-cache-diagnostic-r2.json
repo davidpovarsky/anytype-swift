@@ -1,0 +1,7 @@
+{
+  "duration": 0.55,
+  "interpretation": "Own source intake cache omitted an ancestor tree needed to re-resolve a preserved UI path. Guard stopped before any Git mutation or proof publication. Fetch complete immutable missing Git trees; source and original tests unchanged.",
+  "ok": false,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd161804fcd246f9a3aede9337345e99/verify-five-original-source-integration-r2.py\", line 108, in <module>\n    e=at(root,r['path']);assert e and e['sha']==r['gitBlob'] and e['size']==r['bytes'],r['path']\n      ^^^^^^^^^^^^^^^^^^\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_cd161804fcd246f9a3aede9337345e99/verify-five-original-source-integration-r2.py\", line 35, in at\n    t=trees[sha];e=next((q for q in t['tree'] if q['path']==p),None)\n      ~~~~~^^^^^\nKeyError: '6370f0de4b0fdd16e36109f81f0d70be38721071'",
+  "returncode": 1
+}

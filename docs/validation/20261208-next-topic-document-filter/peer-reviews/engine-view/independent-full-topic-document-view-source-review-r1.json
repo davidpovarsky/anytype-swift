@@ -1,0 +1,53 @@
+{
+  "Mac": 0,
+  "Native": 0,
+  "actionableSourceDefects": [],
+  "atUTC": "2026-12-08T15:25:52.633592+00:00",
+  "byteCount": 21352,
+  "candidate": {
+    "bytes": 21352,
+    "gitBlob": "12eabc74ea192d510866dabd09c2f5f69445c203",
+    "sha256": "dae64c5088d40d86fa6bdf9a769ba06793851c9654e094aa2352d9b18a40d089"
+  },
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_APP_TYPECHECK_AND_MOUNTED_UI_ACCEPTANCE",
+  "findings": [
+    "The complete21352-byte View was read, including all original source-status, task, retry, open, invalidation, error and display helpers. This separate semantic View review extends, rather than retroactively broadens, earlier Core+fixture peer578d4073.",
+    "Both filters are local @State values. The accepted immutable review computes a visible document subset via the existing Core function, with the current locale and exact optional capture UUID; no added model/provider call or Task is introduced.",
+    "The picker tags are UUID? values, including an explicit nil All sources tag. Options come from the complete accepted input and use stable capture IDs plus ordinal labels, so repeated references and editions are not merged by display text.",
+    "Only the outer document collection becomes filtered. Each selected document still renders every original target. Buttons call the same original open(target,review:) with the full unfiltered review/input; filtering does not substitute a narrowed authorization witness.",
+    "Full per-source coverage, failures, limitation labels and retry actions remain outside the filtered document collection. Provider-empty and locally-filtered-empty states remain distinct; the visible/total count denominator uses all accepted documents.",
+    "Clear filters changes only the two local filter values. It neither discards the accepted review nor invokes a provider. Original begin-read, model group/source/loading/saving changes, relevant repository access invalidation, disappearance and dismissal retire the same generation and now also clear local filters.",
+    "New controls are disabled during opening/pending reads. Original target buttons retain their original disabled conditions and complete context, generation, cancellation, full-group snapshot, captured-target and fresh-target validation chain.",
+    "All original model and repository call sites, source-reading loops, cancellation checks and opening actions remain byte-exact. Source acceptance does not imply those external providers or coordinator were executed.",
+    "Document identity remains the original base64 of raw Space/object bytes; capture identity remains UUID and target index/provenance ordering is unchanged. Search locale does not rewrite identity.",
+    "Hebrew/English labels, original leading alignment and accessibility identifiers are present in source. Mounted RTL, dynamic type, keyboard, VoiceOver, iPhone/iPad and SwiftUI typecheck remain NOT_RUN."
+  ],
+  "fullViewRead": true,
+  "limits": [
+    "Core20 remains NOT_RUN, as in producer/prior peer.",
+    "No Swift compiler, Native test, mounted UI, provider query or Mac action was run for this review.",
+    "The new local filtering repeats during body evaluation; this review makes no measured timing or UI performance claim.",
+    "Original Core/full-group authority and original App services remain under their original owners."
+  ],
+  "mechanical": {
+    "bytes": 9998,
+    "gitBlob": "9a6be1e862878da1e5f08b69e3a3ca6e986ee628",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-document-filter-view-source-peer-r1/independent-full-view-mechanical-proof-r1.json",
+    "sha256": "d300e62f5b79ce17092f9bfd29c5448fdf92c36251bbaa5d8a1ef0490a5e87d1"
+  },
+  "original": {
+    "bytes": 17855,
+    "gitBlob": "50301126ed5b4af8ce7e9589fec8ec4e07761998",
+    "sha256": "48fce90e3c986efcd44b88d0afcd77127f88a1172ded95cd3ccce9200c6b52b6"
+  },
+  "originalOwner": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "ownershipTransferred": false,
+  "priorCoreFixturePeerSHA256": "578d407382e1718f612d3f556b3f238191d3fe6322b3a6cb7ede38e9ca97890d",
+  "product": "eb10b88c5617cbd281c58ee28a93caf1ba35ca19",
+  "publication": "Safe review/mechanical/README may be published unchanged by original Research producer. Private fresh task/HB/ownership intake stays GCP-only.",
+  "reviewer": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "reviewerRun": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha.engine.independent-full-topic-document-view-source-review/1",
+  "sourceEdits": 0,
+  "task": "1221282218947635"
+}

@@ -1,0 +1,147 @@
+{
+  "AppTypecheck": "NOT_RUN",
+  "MountedUI": "NOT_RUN",
+  "Native": 0,
+  "allOriginalModelCallSitesUnchanged": true,
+  "allTenOriginalFunctionSectionsUnchanged": [
+    {
+      "bytes": 1584,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "e3c44a483bf56a6b89f3a5e06d8bb368ac8979c0",
+      "name": "sourceStatus",
+      "sha256": "a1566988e9fe72e35962286e8f37e8a0f30b0290b4192e2c3e59298b8f7e9529"
+    },
+    {
+      "bytes": 1191,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "eedd63df77744f3fb3f4159d01094c128969b0de",
+      "name": "targetLabel",
+      "sha256": "99eb2c289eb5224f7349169859807e8b191f599f916f355943737775459a28d2"
+    },
+    {
+      "bytes": 203,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "346c31f1e6939870a7c6370ca3c021ceb377f77f",
+      "name": "beginRead",
+      "sha256": "9e37715a13c1b412176e8b34a970b42ff263e8c691a0a6f97f5d89f6f34a52f1"
+    },
+    {
+      "bytes": 334,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "f9abd339c9033e6c6cffc62ce786f4c18f08beb0",
+      "name": "retry",
+      "sha256": "459a51fb7610ec6b4e6492e9f66c14391cf74fbf8a1184093a0ca09940b0cee4"
+    },
+    {
+      "bytes": 1808,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "a20a05f705a311666470adab17694ee699558a7f",
+      "name": "readQueuedSources",
+      "sha256": "b27f02a4a699ce2107c2a1670e5dd63cf305298113e35d4daae47116c677c9c7"
+    },
+    {
+      "bytes": 1378,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "2bf90577c6003bf1c0e65e5a27309e176f948ad5",
+      "name": "open",
+      "sha256": "e2c1aad1b3c13956a6690835fcb79e843c5762428c98f36a41d76eaca81d4f41"
+    },
+    {
+      "bytes": 291,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "d347997641d84d0f851a041ecc2300d54a178c63",
+      "name": "sourceTitle",
+      "sha256": "c8ae6bf70e0164c599f62db775fb9476276d637912e9081d02d1bc761eed9d73"
+    },
+    {
+      "bytes": 604,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "d6cd9d79e1ce2a4b42cbabd82a9392165e3aa416",
+      "name": "coverageText",
+      "sha256": "91fce0adfc3cca0d811c8d843a05744b213a48ca51f77abebc4feb706844cfdd"
+    },
+    {
+      "bytes": 737,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "7edf8a0dc002c536b2ae5962d13c636e21efb964",
+      "name": "limitationText",
+      "sha256": "9204ddef2ee907ccce15958f69617721e6570d256fd47630f7894ad0016079b3"
+    },
+    {
+      "bytes": 1712,
+      "completeOriginalSectionIdentical": true,
+      "gitBlob": "66c7529310e0a51cc5161c198238e0ed392dcd26",
+      "name": "errorRow",
+      "sha256": "639ea8862b8a9f0f5657a17ea883d6cbe0d33c137e949cc3f8f2ec4c17921381"
+    }
+  ],
+  "atUTC": "2026-12-08T15:25:52.632318+00:00",
+  "candidate": {
+    "bytes": 21352,
+    "gitBlob": "12eabc74ea192d510866dabd09c2f5f69445c203",
+    "sha256": "dae64c5088d40d86fa6bdf9a769ba06793851c9654e094aa2352d9b18a40d089"
+  },
+  "completePublicBodyBytes": 67823,
+  "filterOnlyAffectsOuterDocumentsAndRetainsAllTargets": true,
+  "fiveWholeForwardReverseSteps": [
+    {
+      "after": "    @State private var isOpening = false\n    @State private var documentQuery = \"\"\n    @State private var documentSourceID: UUID?\n",
+      "before": "    @State private var isOpening = false\n",
+      "childSHA256": "2b7598824a5909a5a4df16e895425e2b9f82bfe8d4c0ec2057a32960c3c4f426",
+      "index": 572,
+      "parentSHA256": "48fce90e3c986efcd44b88d0afcd77127f88a1172ded95cd3ccce9200c6b52b6"
+    },
+    {
+      "after": "                    if let review = load.review {\n                        let visibleDocuments = review.filteredDocuments(matching: documentQuery,\n                            sourceID: documentSourceID, locale: locale)\n                        if !review.documents.isEmpty {\n                            documentFilters(review, visibleCount: visibleDocuments.count)\n                        }\n                        if review.documents.isEmpty {",
+      "before": "                    if let review = load.review {\n                        if review.documents.isEmpty {",
+      "childSHA256": "49d3d411f850e9695e79497dbc818211446b5176676f473cb5d32a4e6d698c40",
+      "index": 4221,
+      "parentSHA256": "2b7598824a5909a5a4df16e895425e2b9f82bfe8d4c0ec2057a32960c3c4f426"
+    },
+    {
+      "after": "                                .accessibilityIdentifier(\"pinkha-topic-documents-empty\")\n                        } else if visibleDocuments.isEmpty {\n                            AnytypeText(tr(\"אין מסמכים מתאימים בסינון הנוכחי. ניתן לנקות את הסינון כדי לראות את כל התוצאות שנקראו.\",\n                                           \"No documents match these filters. Clear them to see all results already read.\"),\n                                        style: .bodyRegular)\n                                .foregroundStyle(Color.Text.secondary)\n                                .accessibilityIdentifier(\"pinkha-topic-documents-filter-empty\")\n                        }\n                        ForEach(visibleDocuments) { document in",
+      "before": "                                .accessibilityIdentifier(\"pinkha-topic-documents-empty\")\n                        }\n                        ForEach(review.documents) { document in",
+      "childSHA256": "3dc7baa737c088035d8c13bb13c4ebfd3deba7a73c95d5c75769f83c628365d8",
+      "index": 5253,
+      "parentSHA256": "49d3d411f850e9695e79497dbc818211446b5176676f473cb5d32a4e6d698c40"
+    },
+    {
+      "after": "    @ViewBuilder\n    private func documentFilters(_ review: PinkhaResearchTopicDocuments,\n                                 visibleCount: Int) -> some View {\n        Section {\n            TextField(tr(\"חיפוש בכותרות, בקטעים ובהפניות\", \"Search titles, passages and references\"),\n                      text: $documentQuery)\n                .textInputAutocapitalization(.never)\n                .autocorrectionDisabled()\n                .submitLabel(.search)\n                .accessibilityIdentifier(\"pinkha-topic-documents-search\")\n            Picker(tr(\"מקור שנאסף\", \"Collected source\"), selection: $documentSourceID) {\n                Text(tr(\"כל המקורות\", \"All sources\")).tag(UUID?.none)\n                ForEach(Array(review.input.sources.enumerated()), id: \\.element.id) { index, source in\n                    Text(\"\\(index + 1). \" + sourceTitle(source)).tag(Optional(source.id))\n                }\n            }\n            .accessibilityIdentifier(\"pinkha-topic-documents-source-filter\")\n            HStack {\n                AnytypeText(tr(\"מסמכים מוצגים: \", \"Documents shown: \")\n                    + \"\\(visibleCount)/\\(review.documents.count)\", style: .caption1Regular)\n                    .foregroundStyle(Color.Text.secondary)\n                    .accessibilityIdentifier(\"pinkha-topic-documents-filter-count\")\n                Spacer()\n                if !documentQuery.isEmpty || documentSourceID != nil {\n                    Button(tr(\"ניקוי הסינון\", \"Clear filters\")) {\n                        documentQuery = \"\"\n                        documentSourceID = nil\n                    }\n                    .accessibilityIdentifier(\"pinkha-topic-documents-clear-filters\")\n                }\n            }\n        } header: {\n            AnytypeText(tr(\"סינון המסמכים שנקראו\", \"Filter the documents read\"),\n                        style: .caption1Regular)\n        } footer: {\n            AnytypeText(tr(\n                \"בחירת מקור מחפשת בקישורים של אותו מופע. כל הקישורים של כל מסמך מתאים נשארים מוצגים.\",\n                \"Choosing a source searches that capture's links. All links for each matching document remain visible.\"),\n                style: .caption1Regular)\n        }\n        .disabled(isOpening || load.hasPendingReads)\n    }\n\n    @ViewBuilder\n    private func sourceStatus",
+      "before": "    @ViewBuilder\n    private func sourceStatus",
+      "childSHA256": "026efc50a85239e4eddf8a0ea378c73432803384973aa4b885980447ce1b31bc",
+      "index": 8349,
+      "parentSHA256": "3dc7baa737c088035d8c13bb13c4ebfd3deba7a73c95d5c75769f83c628365d8"
+    },
+    {
+      "after": "        isOpening = false\n        documentQuery = \"\"\n        documentSourceID = nil\n        load.discard(error: error)\n",
+      "before": "        isOpening = false\n        load.discard(error: error)\n",
+      "childSHA256": "dae64c5088d40d86fa6bdf9a769ba06793851c9654e094aa2352d9b18a40d089",
+      "index": 17157,
+      "parentSHA256": "026efc50a85239e4eddf8a0ea378c73432803384973aa4b885980447ce1b31bc"
+    }
+  ],
+  "fixedCandidateRef": "eb10b88c5617cbd281c58ee28a93caf1ba35ca19",
+  "freshBranchRef": "d941ec54a801887e45e885b90d6b3b39764a0b5b",
+  "fullContextValidationPropertyUnchanged": true,
+  "fullPublicResponsePacket": {
+    "bytes": 71417,
+    "gitBlob": "a8ca260c4d54882823203570a40cb0b39a227639",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-document-filter-view-source-peer-r1/complete-independent-public-source-responses-r1.json",
+    "sha256": "c425cff44ad88f90e12b8a44ef5b1bde66ab3c55a7770706a4cf1928b10e3c09"
+  },
+  "localCapturePickerExactOptionalUUIDTags": true,
+  "oneLineTrUnchanged": {
+    "bytes": 93,
+    "gitBlob": "1677f04b90131b1d3a893712bcd8423d56db8702",
+    "sha256": "7bd8d9e6c015fcea387eac9bd7307e0ce7bc06ed5a9997a16ba52e1caa6abce0"
+  },
+  "original": {
+    "bytes": 17855,
+    "gitBlob": "50301126ed5b4af8ce7e9589fec8ec4e07761998",
+    "sha256": "48fce90e3c986efcd44b88d0afcd77127f88a1172ded95cd3ccce9200c6b52b6"
+  },
+  "publicBodies": 4,
+  "retireChangeOnlyTwoLocalFilterResets": true,
+  "schema": "pinkha.engine.independent-full-topic-document-view-source-mechanical/1",
+  "wholeOriginalInvalidationHandlersUnchanged": true
+}

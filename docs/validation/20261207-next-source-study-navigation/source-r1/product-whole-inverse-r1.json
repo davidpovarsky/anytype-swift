@@ -1,0 +1,129 @@
+{
+  "schema": "pinkha.source-study-navigation-whole-inverse/1",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "files": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "parent": {
+        "bytes": 7839,
+        "sha256": "2a33c57e2e805b2c32a3fb49493909ec48e21f9a89d5eac9d809397e9a1936d0",
+        "gitBlob": "d9323d40e2193ecb26ae1f2a60c9a4ca11f28084"
+      },
+      "child": {
+        "bytes": 10462,
+        "sha256": "c0b2f6a09cf86127f9362c076635f28f265b98518d50dc6d53b5b5981d26029f",
+        "gitBlob": "fffa64ca99065bc43f6f7a85bb12960cce265a0e"
+      },
+      "operations": [
+        {
+          "ordinal": 1,
+          "before": "    public let savedSourceIDs: [UUID]\n",
+          "after": "    public let savedSourceIDs: [UUID]\n    private let savedIndices: [UUID: Int]\n",
+          "parentSHA256": "2a33c57e2e805b2c32a3fb49493909ec48e21f9a89d5eac9d809397e9a1936d0",
+          "childSHA256": "22b57ff06679dc424f42a0986487a2f778e00411b3816600b8698841c0abdf9e"
+        },
+        {
+          "ordinal": 2,
+          "before": "        savedSourceIDs = saved\n",
+          "after": "        savedSourceIDs = saved\n        savedIndices = Dictionary(uniqueKeysWithValues: saved.enumerated().map { ($0.element, $0.offset) })\n",
+          "parentSHA256": "22b57ff06679dc424f42a0986487a2f778e00411b3816600b8698841c0abdf9e",
+          "childSHA256": "06cc5c51ae69068e2aa1610ba5880f0f2c20eaae85df98f1c47330ba1bc33526"
+        },
+        {
+          "ordinal": 3,
+          "before": "    public func source(at index: Int) throws -> PinkhaCollectedSource {\n",
+          "after": "    /// Capture UUIDs are identity; saved positions are only navigation offsets.\n    /// Built once with this immutable input, so each native index row is O(1).\n    public func savedIndex(for sourceID: UUID) -> Int? {\n        savedIndices[sourceID]\n    }\n\n    public func source(at index: Int) throws -> PinkhaCollectedSource {\n",
+          "parentSHA256": "06cc5c51ae69068e2aa1610ba5880f0f2c20eaae85df98f1c47330ba1bc33526",
+          "childSHA256": "cca50d73c60dc47458b9befce88587203b1263ceeb4879444c8fb01396ee05c9"
+        },
+        {
+          "ordinal": 4,
+          "before": "    public private(set) var study: PinkhaResearchSourceStudy?\n",
+          "after": "    /// One current index over the retained full group. Returning from it requests\n    /// a fresh read of the origin capture; it never restores an old card.\n    public struct IndexPresentation: Identifiable, Sendable {\n        public let id = UUID()\n        public let originSourceID: UUID\n        public let originIndex: Int\n        fileprivate let generation: UUID\n    }\n\n    public private(set) var study: PinkhaResearchSourceStudy?\n",
+          "parentSHA256": "cca50d73c60dc47458b9befce88587203b1263ceeb4879444c8fb01396ee05c9",
+          "childSHA256": "d4c4e45f9e0bfdc250c5b7cbcba237fa28622156ebcac194f77b08398bdcb71a"
+        },
+        {
+          "ordinal": 5,
+          "before": "    public private(set) var presentation: Presentation?\n",
+          "after": "    public private(set) var presentation: Presentation?\n    public private(set) var indexPresentation: IndexPresentation?\n",
+          "parentSHA256": "d4c4e45f9e0bfdc250c5b7cbcba237fa28622156ebcac194f77b08398bdcb71a",
+          "childSHA256": "c06f725a9548b43ce9315c2d285a2b4cf901748c67aa1fea6b76e4922b5f0c97"
+        },
+        {
+          "ordinal": 6,
+          "before": "    public var canRetry: Bool { study != nil && active == nil && presentation == nil }\n",
+          "after": "    public var canRetry: Bool {\n        study != nil && active == nil && presentation == nil && indexPresentation == nil\n    }\n",
+          "parentSHA256": "c06f725a9548b43ce9315c2d285a2b4cf901748c67aa1fea6b76e4922b5f0c97",
+          "childSHA256": "348df8f793c4ad19587da48d1f30e433e74b996f1e1cd9afaf1e79b2ff364687"
+        },
+        {
+          "ordinal": 7,
+          "before": "    @discardableResult\n    public mutating func complete(_ request: Request,\n",
+          "after": "    public func isCurrent(indexID: UUID) -> Bool {\n        guard let indexPresentation else { return false }\n        return active == nil && presentation == nil && study != nil\n            && indexPresentation.id == indexID && indexPresentation.generation == generation\n    }\n\n    /// Retire every old card/request before the host displays the native index.\n    /// The study and origin remain available without retaining text authority.\n    @discardableResult\n    public mutating func beginIndex(from presentationID: UUID) -> IndexPresentation? {\n        guard let presentation,\n              isCurrent(presentationID: presentationID, sourceID: presentation.source.id) else { return nil }\n        generation = UUID()\n        active = nil\n        self.presentation = nil\n        error = nil\n        targetIndex = presentation.index\n        let index = IndexPresentation(originSourceID: presentation.source.id,\n            originIndex: presentation.index, generation: generation)\n        indexPresentation = index\n        return index\n    }\n\n    /// Consume the current index before any awaited original authorized read.\n    /// Foreign and link-only UUIDs cannot acquire a saved-text request.\n    public mutating func select(sourceID: UUID, from indexID: UUID) -> Request? {\n        guard isCurrent(indexID: indexID), let index = study?.savedIndex(for: sourceID) else { return nil }\n        return request(index: index)\n    }\n\n    public mutating func returnFromIndex(_ indexID: UUID) -> Request? {\n        guard isCurrent(indexID: indexID), let indexPresentation else { return nil }\n        return select(sourceID: indexPresentation.originSourceID, from: indexID)\n    }\n\n    @discardableResult\n    public mutating func complete(_ request: Request,\n",
+          "parentSHA256": "348df8f793c4ad19587da48d1f30e433e74b996f1e1cd9afaf1e79b2ff364687",
+          "childSHA256": "e1f9fa6d2a8325315c4dc4315ec1e886db3a6f09b86a8d9baaa818e9a63857fc"
+        },
+        {
+          "ordinal": 8,
+          "before": "        presentation = nil\n        study = nil\n",
+          "after": "        presentation = nil\n        indexPresentation = nil\n        study = nil\n",
+          "parentSHA256": "e1f9fa6d2a8325315c4dc4315ec1e886db3a6f09b86a8d9baaa818e9a63857fc",
+          "childSHA256": "23687f27043c2d1c4fc5a9444b0ffba81120e72c6780f9b4dda3232528b75983"
+        },
+        {
+          "ordinal": 9,
+          "before": "    private mutating func request(index: Int) -> Request {\n        presentation = nil\n",
+          "after": "    private mutating func request(index: Int) -> Request {\n        presentation = nil\n        indexPresentation = nil\n",
+          "parentSHA256": "23687f27043c2d1c4fc5a9444b0ffba81120e72c6780f9b4dda3232528b75983",
+          "childSHA256": "c0b2f6a09cf86127f9362c076635f28f265b98518d50dc6d53b5b5981d26029f"
+        }
+      ],
+      "fullForwardAndReverse": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "parent": {
+        "bytes": 12539,
+        "sha256": "728519eba6b81f65624c00d61e2f84c5e9a9167a3482a5bbefbd72b7b3616449",
+        "gitBlob": "ffbf1b033f09c7efd7fedee716d0b60a82b6139a"
+      },
+      "child": {
+        "bytes": 19169,
+        "sha256": "b27f0155c7d285f582e710586e6b4c9ec701a3620d9184102c4c6d48ec87d630",
+        "gitBlob": "15dc38363659ba3b5120eb30a540fdd68a942abd"
+      },
+      "operations": [
+        {
+          "ordinal": 1,
+          "before": "    func retry(whileCurrent: @escaping @MainActor () -> Bool) {\n",
+          "after": "    func isCurrent(_ index: PinkhaResearchSourceStudyState.IndexPresentation,\n                   whileCurrent: @MainActor () -> Bool) -> Bool {\n        guard !isClosed, whileCurrent(), state.isCurrent(indexID: index.id),\n              let input = state.study?.input else { return false }\n        return (try? model.validateTopicDocumentsSnapshot(input)) != nil\n    }\n\n    func showIndex(from presentation: PinkhaResearchSourceStudyState.Presentation,\n                   whileCurrent: @MainActor () -> Bool) {\n        guard isCurrent(presentation, whileCurrent: whileCurrent),\n              state.beginIndex(from: presentation.id) != nil else { return }\n        // Old card/reader callbacks have already lost authority synchronously.\n        cancelLoad()\n    }\n\n    func select(sourceID: UUID, from index: PinkhaResearchSourceStudyState.IndexPresentation,\n                whileCurrent: @escaping @MainActor () -> Bool) {\n        guard isCurrent(index, whileCurrent: whileCurrent),\n              let request = state.select(sourceID: sourceID, from: index.id) else { return }\n        read(request, whileCurrent: whileCurrent)\n    }\n\n    func returnFromIndex(_ index: PinkhaResearchSourceStudyState.IndexPresentation,\n                         whileCurrent: @escaping @MainActor () -> Bool) {\n        guard isCurrent(index, whileCurrent: whileCurrent),\n              let request = state.returnFromIndex(index.id) else { return }\n        // Returning to the origin uses the same original authorized read.\n        read(request, whileCurrent: whileCurrent)\n    }\n\n    func retry(whileCurrent: @escaping @MainActor () -> Bool) {\n",
+          "parentSHA256": "728519eba6b81f65624c00d61e2f84c5e9a9167a3482a5bbefbd72b7b3616449",
+          "childSHA256": "b977d6508a3e80069accc8ce009ef13bec77790b1518aac3f21ede3e9b0f06a7"
+        },
+        {
+          "ordinal": 2,
+          "before": "            if let presentation = session.state.presentation,\n",
+          "after": "            if let index = session.state.indexPresentation,\n               session.isCurrent(index, whileCurrent: isCurrent) {\n                captureIndex(index)\n            } else if let presentation = session.state.presentation,\n",
+          "parentSHA256": "b977d6508a3e80069accc8ce009ef13bec77790b1518aac3f21ede3e9b0f06a7",
+          "childSHA256": "80731502ba7faaae66239a50dcf01a2b7fb5658e956a95fe9be63c1969e9785f"
+        },
+        {
+          "ordinal": 3,
+          "before": "    private func controls(_ presentation: PinkhaResearchSourceStudyState.Presentation) -> some View {\n",
+          "after": "    private func captureIndex(_ index: PinkhaResearchSourceStudyState.IndexPresentation) -> some View {\n        NavigationStack {\n            ScrollViewReader { proxy in\n                List {\n                    if let study = session.state.study {\n                        Section {\n                            Text(tr(\"\\(study.savedCount) קטעים שמורים מתוך \\(study.totalCount) מקורות. בחירה תבדוק מחדש את הקבוצה ואת הרשאת הקריאה.\",\n                                    \"\\(study.savedCount) saved excerpts among \\(study.totalCount) sources. Selecting one checks the group and read access again.\"))\n                                .foregroundStyle(Color.Text.secondary)\n                        }\n                        Section {\n                            // The original order and UUIDs include link-only rows.\n                            // Lookup and label work are bounded per visible row.\n                            ForEach(study.input.sources) { source in\n                                let position = study.savedIndex(for: source.id)\n                                Button {\n                                    session.select(sourceID: source.id, from: index, whileCurrent: isCurrent)\n                                } label: {\n                                    indexRow(source, savedIndex: position,\n                                             isOrigin: source.id == index.originSourceID)\n                                }\n                                .disabled(position == nil)\n                                .accessibilityIdentifier(position == nil\n                                    ? \"pinkha-source-study-link-only-\\(source.id.uuidString)\"\n                                    : \"pinkha-source-study-select-\\(source.id.uuidString)\")\n                            }\n                        } header: {\n                            Text(tr(\"המקורות לפי סדר האיסוף\", \"Sources in collected order\"))\n                        }\n                    }\n                }\n                .listStyle(.insetGrouped)\n                .onAppear {\n                    if session.state.isCurrent(indexID: index.id) {\n                        proxy.scrollTo(index.originSourceID, anchor: .center)\n                    }\n                }\n            }\n            .navigationTitle(tr(\"בחירת קטע שמור\", \"Choose a saved excerpt\"))\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbar {\n                ToolbarItem(placement: .cancellationAction) {\n                    Button(tr(\"חזרה לקטע\", \"Return to excerpt\")) {\n                        session.returnFromIndex(index, whileCurrent: isCurrent)\n                    }\n                    .accessibilityIdentifier(\"pinkha-source-study-index-return\")\n                }\n                ToolbarItem(placement: .confirmationAction) {\n                    Button(tr(\"סגירה\", \"Close\")) {\n                        session.retire()\n                        dismiss()\n                    }\n                }\n            }\n        }\n        .accessibilityIdentifier(\"pinkha-source-study-index\")\n    }\n\n    private func indexRow(_ source: PinkhaCollectedSource, savedIndex: Int?, isOrigin: Bool) -> some View {\n        VStack(alignment: .leading, spacing: 6) {\n            HStack(alignment: .firstTextBaseline) {\n                AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)\n                    .fixedSize(horizontal: false, vertical: true)\n                if isOrigin {\n                    Image(systemName: \"bookmark.fill\")\n                        .accessibilityLabel(tr(\"הקטע הנוכחי\", \"Current excerpt\"))\n                }\n            }\n            if let savedIndex {\n                Text(tr(\"קטע שמור \\(savedIndex + 1)\", \"Saved excerpt \\(savedIndex + 1)\"))\n                    .font(.caption)\n                Text(source.excerpt?.versionTitle\n                    ?? tr(\"שם המהדורה לא נשמר\", \"Edition title not recorded\"))\n                    .font(.caption)\n            } else {\n                Text(tr(\"קישור ללא טקסט שמור — זמין ברשימת המקורות\",\n                        \"Link without saved text — available in the source list\"))\n                    .font(.caption)\n            }\n            Text(source.collectedAt,\n                 format: Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale))\n                .font(.caption)\n        }\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .accessibilityElement(children: .combine)\n    }\n\n    private func controls(_ presentation: PinkhaResearchSourceStudyState.Presentation) -> some View {\n",
+          "parentSHA256": "80731502ba7faaae66239a50dcf01a2b7fb5658e956a95fe9be63c1969e9785f",
+          "childSHA256": "605476bc61e483b634d7db65df572d7c28f285664c4da5f2233e8a446066fa31"
+        },
+        {
+          "ordinal": 4,
+          "before": "                .accessibilityIdentifier(\"pinkha-source-study-position\")\n",
+          "after": "                .accessibilityIdentifier(\"pinkha-source-study-position\")\n            Button(tr(\"בחירת קטע מהקבוצה\", \"Choose an excerpt from the group\"), systemImage: \"list.bullet\") {\n                session.showIndex(from: presentation, whileCurrent: isCurrent)\n            }\n            .accessibilityIdentifier(\"pinkha-source-study-show-index\")\n",
+          "parentSHA256": "605476bc61e483b634d7db65df572d7c28f285664c4da5f2233e8a446066fa31",
+          "childSHA256": "b27f0155c7d285f582e710586e6b4c9ec701a3620d9184102c4c6d48ec87d630"
+        }
+      ],
+      "fullForwardAndReverse": true
+    }
+  ]
+}

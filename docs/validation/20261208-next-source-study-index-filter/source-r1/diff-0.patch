@@ -1,0 +1,18 @@
+--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift
++++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift
+@@ -32,6 +32,15 @@
+     /// Built once with this immutable input, so each native index row is O(1).
+     public func savedIndex(for sourceID: UUID) -> Int? {
+         savedIndices[sourceID]
++    }
++
++    /// A transient view over this exact collected group. Reuse the board's
++    /// original text/label matching; results never become a new read snapshot.
++    /// UUIDs, stored bytes, link-only rows and native collection order survive.
++    public func indexSources(matching query: String) -> [PinkhaCollectedSource] {
++        guard query.contains(where: { !$0.isWhitespace }) else { return input.sources }
++        return PinkhaResearchBoardProjection(spaceID: input.spaceID,
++            sources: input.sources, questions: [], related: nil, query: query).sources
+     }
+ 
+     public func source(at index: Int) throws -> PinkhaCollectedSource {

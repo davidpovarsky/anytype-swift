@@ -144,6 +144,35 @@ public struct PinkhaResearchTopicDocuments: Sendable {
         }
     }
 
+    /// Filters this accepted review for presentation without changing its read
+    /// authority, coverage, captures or target records. Search tokens may match
+    /// different original fields; every token must match an eligible link.
+    /// A capture facet limits matching to that exact UUID, while each returned
+    /// document keeps all of its original links, including other captures.
+    public func filteredDocuments(matching query: String, sourceID: UUID? = nil,
+                                  locale: Locale = .current) -> [Document] {
+        if let sourceID, input.source(for: sourceID) == nil { return [] }
+        let terms = query.split(whereSeparator: \.isWhitespace).map(String.init)
+        if terms.isEmpty && sourceID == nil { return documents }
+        return documents.filter { document in
+            if let sourceID, !document.targets.contains(where: { $0.sourceID == sourceID }) {
+                return false
+            }
+            return terms.allSatisfy { term in
+                document.targets.contains { target in
+                    if let sourceID, target.sourceID != sourceID { return false }
+                    let record = target.record
+                    return record.title.range(of: term, options: [.caseInsensitive, .diacriticInsensitive],
+                                              locale: locale) != nil
+                        || record.snippet?.range(of: term, options: [.caseInsensitive, .diacriticInsensitive],
+                                                 locale: locale) != nil
+                        || record.sourceReference.range(of: term, options: [.caseInsensitive, .diacriticInsensitive],
+                                                        locale: locale) != nil
+                }
+            }
+        }
+    }
+
     public static func validate(_ snapshot: TorahRelatedDocumentsSnapshot,
                                 input: Input, sourceID: UUID) throws {
         let reference = try input.selection(for: sourceID).relationshipRef

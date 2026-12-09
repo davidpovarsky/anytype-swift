@@ -1,0 +1,381 @@
+{
+  "atUTC": "2026-12-07T21:28:23.867553+00:00",
+  "directGitCompare": {
+    "commits": [
+      "e1d56f2a1474cb486e1acd475670470fe6b7be5a"
+    ],
+    "files": [
+      {
+        "additions": 3,
+        "blob_url": "https://github.com/davidpovarsky/anytype-swift/blob/e1d56f2a1474cb486e1acd475670470fe6b7be5a/Modules%2FAnytypeCore%2FAnytypeCore%2FUtils%2FAtomicStorage.swift",
+        "changes": 4,
+        "contents_url": "https://api.github.com/repos/davidpovarsky/anytype-swift/contents/Modules%2FAnytypeCore%2FAnytypeCore%2FUtils%2FAtomicStorage.swift?ref=e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+        "deletions": 1,
+        "filename": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+        "patch": "@@ -19,8 +19,10 @@ public final class AtomicStorage<T>: @unchecked Sendable {\n         }\n         set {\n             lock.lock()\n-            defer { lock.unlock() }\n+            let previousValue = storage\n             storage = newValue\n+            lock.unlock()\n+            withExtendedLifetime(previousValue) {}\n         }\n     }\n     ",
+        "raw_url": "https://github.com/davidpovarsky/anytype-swift/raw/e1d56f2a1474cb486e1acd475670470fe6b7be5a/Modules%2FAnytypeCore%2FAnytypeCore%2FUtils%2FAtomicStorage.swift",
+        "sha": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+        "status": "modified"
+      }
+    ],
+    "onlyOriginalSetterChanged": true,
+    "totalCommits": 1
+  },
+  "externalPrimarySources": [
+    {
+      "finding": "The API preserves its argument through execution of the body; this establishes a lower bound, not an arbitrary global destruction deadline.",
+      "url": "https://docs.swift.org/latest/documentation/swift/withextendedlifetime%28_%3A_%3A%29-4mmpv/"
+    },
+    {
+      "finding": "The compiler's lexical lifetime model constrains motion of lifetime ends across deinit barriers, including synchronization. This current source documentation is context, not proof of the installed compiler's generated code.",
+      "url": "https://github.com/swiftlang/swift/blob/main/docs/SIL/Ownership.md"
+    },
+    {
+      "finding": "The original standard-library helper implements the required lower-bound lifetime extension. No helper substitution or production test seam was used.",
+      "url": "https://github.com/swiftlang/swift/blob/main/stdlib/public/core/LifetimeManager.swift"
+    }
+  ],
+  "findings": [],
+  "fixture": {
+    "bytes": 27334,
+    "fullBodyAndAllHelpersRead": true,
+    "gitBlob": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+    "identicalPublicBaselineAndCandidate": true,
+    "lifecycleAssessment": [
+      "Each genuine ASRProbe.deinit calls an immutable onRelease closure. Helpers are separate @inline(never) call scopes, so installation/getter temporaries are not intentionally carried over as hidden external owners across the tested setter.",
+      "ASRWorkers enters its DispatchGroup before registering and starting each real Foundation Thread. A deinit-created reader enters the same group while the originating operation is still counted. All known release callbacks are synchronous in those owned operations.",
+      "observe records deinit entry, the reader's actual thread id/body entry, return data and return event. The destructor waits at most2seconds for entry and2seconds for return, then stores immutable booleans before its callback ends. A late reader or later group drain cannot rewrite either result.",
+      "The reader never recursively acquires the unfair lock on the destructor's own thread. Tests assert positive ids and different actual reader/destructor identities. Witness NSLock protects only event/snapshot collections and is not held during a storage read or a semaphore wait.",
+      "drain uses one15second deadline for group completion plus all registered Thread.isFinished observations. The callback return signal and group leave alone do not qualify Thread completion. Completed Thread handles are released outside the observation lock.",
+      "On unresolved drain, the original storage, workers, witness and logs are retained in the failure registry and the test returns before a later potentially blocking storage read or clear. The concurrency and access permits are released even on their entry-failure routes.",
+      "finish records actual membership and immutable timeout assertions before allowing further work. Its Boolean only controls safe continuation after complete Thread drain/membership; it never erases a preceding XCTest failure if the reader returned after deinit's timeout.",
+      "Exact per-id releases/reads and event order prevent a loop break or a callback signal from being counted as closure. The same-origin thread/order checks are fixture observations, not a claim that all arbitrary ARC destruction everywhere always occurs on that same thread."
+    ],
+    "lifetimeContractBoundary": "withExtendedLifetime specifies a lower lifetime bound through its body. The fixture additionally observes deinit.exit before operation.return in these specific isolated scopes. That ordering is a source-designed native witness to measure, not a universal upper-lifetime API guarantee or a presumed native PASS. The original source-level operation-return event takes the witness NSLock; Swift's documented lexical deinit barriers include synchronization, which supports the intended observation but does not replace actual toolchain execution.",
+    "lineCount": 631,
+    "methodAssessment": [
+      {
+        "method": "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+        "witness": "Two distinct replacements, first fully drained before second; exact old ids1/2 and exact observed new values2/3, no inferred pass from eventual unlock."
+      },
+      {
+        "method": "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+        "witness": "Nil removes the last optional reference; the real destructor's distinct-thread original getter must observe the actual empty value."
+      },
+      {
+        "method": "testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+        "witness": "Nonoptional reference replacement exercises the same original generic setter and requires actual reentry/identity/order."
+      },
+      {
+        "method": "testReferenceInsideAValueIsReleasedAfterUnlock",
+        "witness": "Value envelope owns the last reference; actual callback uses unchanged access, and verifies both stored tag and object id."
+      },
+      {
+        "method": "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+        "witness": "All3 actual old array elements must each observe ordered[5,4]. Membership is exact; no element-deinitialization order is invented."
+      },
+      {
+        "method": "testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt",
+        "witness": "A genuine getter snapshot intentionally retains old id1 across the setter; only its later owned clear causes the recorded destructor. Setter and clear Threads are independently drained before further reads."
+      },
+      {
+        "method": "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+        "witness": "Same-instance assignment leaves the object alive; later removal supplies the actual destruction/reentry witness."
+      },
+      {
+        "method": "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+        "witness": "The reader Thread calls the same original getter, setter and getter, observes[2,3], and must leave the real stored3. No copied storage or same-thread unfair-lock recursion."
+      },
+      {
+        "method": "testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter",
+        "witness": "Held original access writes14/returns7 while a contending setter later installs99; its100ms nonreturn interval is explicitly bounded scheduling evidence. The permit is released on entry failure, logs/failures are retained, and unresolved Threads prevent later storage access."
+      },
+      {
+        "method": "testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference",
+        "witness": "Exactly4 entered real Threads each make12 writes, for48 created probes and96 get/access observations. Exact distinct thread ids, worker membership, whole tag/id coherence and all48 final releases are asserted after full drain and final clear; this is not256 Tasks or a weak callback-only completion claim."
+      }
+    ],
+    "methodCount": 10,
+    "methods": [
+      "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+      "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+      "testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+      "testReferenceInsideAValueIsReleasedAfterUnlock",
+      "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+      "testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt",
+      "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+      "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+      "testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter",
+      "testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference"
+    ],
+    "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946"
+  },
+  "freshOwnerObservations": {
+    "asana": {
+      "completed": false,
+      "gid": "1221258535194862",
+      "modifiedAt": "2026-12-07T21:08:26.789Z",
+      "name": "[NEXT][AnytypeCore] AtomicStorage \u2014 \u05e9\u05d7\u05e8\u05d5\u05e8 \u05d4\u05e2\u05e8\u05da \u05d4\u05de\u05d5\u05d7\u05dc\u05e3 \u05dc\u05d0\u05d7\u05e8 \u05d4\u05e0\u05e2\u05d9\u05dc\u05d4 \u05d4\u05de\u05e7\u05d5\u05e8\u05d9\u05ea",
+      "sourcePreparationNative0": true
+    },
+    "canonicalHeartbeat": {
+      "bytes": 724,
+      "exists": true,
+      "path": "/var/lib/project-heartbeat/sessions/7853a1da0910baa288f733d9bac9188b--chat-63658821a11f4f64b8e22df46a7427eb.json",
+      "record": {
+        "agent_id": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+        "agent_kind": "chatgpt",
+        "at": 1796677710,
+        "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb",
+        "conversation_title": "PINKHA-NEXT-COMPLETION-PRO",
+        "evidence": "Task1221258535194862; complete original AnytypeCore/Logger/AppTarget inputs/pins/deps; reviewed Dictionary lifecycle only. Candidate needs actual baseline disposition. No Mac/compiler/Core40 changes.",
+        "first_at": 1796504366,
+        "project": "Anytype / Pinkha",
+        "project_id": "7853a1da0910baa288f733d9bac9188b",
+        "run": "chat-63658821a11f4f64b8e22df46a7427eb",
+        "stage": "Atomic10 original Native acceptance SOURCE preparation grantc4b59f27; baseline523cfc/candidatee1d56; source160MiB/256MiB; Native0/UNBOUND",
+        "state": "working"
+      },
+      "sha256": "94e0e5388b2ffae69810b27e238bb807bf93bb57028efeb87d04ee57c13ec1cb"
+    }
+  },
+  "limits": {
+    "AppHangClaim": false,
+    "MacActions": 0,
+    "Swift6Acceptance": "NOT_RUN",
+    "SwiftGrammarOrCompile": "NOT_RUN",
+    "ThreadCompletionBoundary": "actual future DispatchGroup + isFinished witness only; no pthread_join or unseen task join asserted",
+    "baselineNative10": "NOT_RUN",
+    "candidateNative10": "NOT_RUN",
+    "hiddenTaskOrThreadJoinClaim": false,
+    "otherOwnerRelease": false,
+    "performanceClaim": false,
+    "physicalBytesFreed": 0,
+    "producerControllerExecutions": 0,
+    "productWrites": 0,
+    "sourceOnly": true,
+    "toolchainGeneratedCodeInspected": false
+  },
+  "mechanicalProductInverse": {
+    "candidate": {
+      "bytes": 781,
+      "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+      "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee"
+    },
+    "nativeExecuted": false,
+    "operations": [
+      {
+        "count": 1,
+        "new": "        set {\n            lock.lock()\n            let previousValue = storage\n            storage = newValue\n            lock.unlock()\n            withExtendedLifetime(previousValue) {}\n        }",
+        "old": "        set {\n            lock.lock()\n            defer { lock.unlock() }\n            storage = newValue\n        }"
+      }
+    ],
+    "original": {
+      "bytes": 700,
+      "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+      "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+    },
+    "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+    "schema": "pinkha-atomic-storage-product-whole-inverse/1",
+    "unchangedPrefixGetterAndSuffixAccess": true,
+    "wholeForwardAndReverseExact": true
+  },
+  "productReasoning": [
+    "The original setter installs the new T under its original OSAllocatedUnfairLock. Releasing the last stored old reference during that assignment can invoke its destructor while this same original lock remains held; this is source analysis, not an observed application hang or baseline result.",
+    "The candidate copies the exact old T into previousValue inside the same critical section, assigns the same newValue while locked, unlocks that same lock, and calls withExtendedLifetime(previousValue) after unlock. The explicit last-use lower bound therefore protects the old value across unlock. The setter is synchronous/nonthrowing; no await, throwing exit, alternate storage or lock is introduced.",
+    "Full one-block forward and reverse comparison restores all700 original bytes from781 candidate bytes. Getter/init/access and imports/public API remain byte-exact. Original Atomic wrapper, AtomicPublishedStorage and Package.swift match base, baseline and candidate.",
+    "Holding an additional T may add retain/copy/destruction cost that depends on the actual generic value. Reference/CoW backing storage remains alive until after unlock; this is not a universal constant-cost, throughput, memory or performance result. Installed-state mutation remains serialized, while old destruction and a reentrant replacement can occur after unlock.",
+    "This source change deliberately does not broaden the generic access closure contract or fix separate Atomic wrapper/AtomicPublishedStorage paths. The original dynamic AnytypeCore target, iOS17/Swift6 manifest and original module/test layout are unchanged."
+  ],
+  "publicReadback": {
+    "allFullPublicAndTwoPhysicalBytesEqual": true,
+    "bytes": 64304,
+    "rows": [
+      {
+        "bytes": 700,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/AtomicStorage.original.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+        "profile": "base",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/83eac610282470663ef9ae493070ee4576f07d49/Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+        "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+        "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+      },
+      {
+        "bytes": 982,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/Package.swift",
+        "path": "Modules/AnytypeCore/Package.swift",
+        "profile": "base",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/83eac610282470663ef9ae493070ee4576f07d49/Modules/AnytypeCore/Package.swift",
+        "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+        "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a"
+      },
+      {
+        "bytes": 559,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "1cbb9af221a38d4e528b60a5fae9f09b8f2605ed",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/Atomic.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+        "profile": "base",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/83eac610282470663ef9ae493070ee4576f07d49/Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+        "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+        "sha256": "433580d852b84e26cdfb80f9da5055169a8ac665ef5196922f813053e4be7063"
+      },
+      {
+        "bytes": 944,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/AtomicPublishedStorage.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+        "profile": "base",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/83eac610282470663ef9ae493070ee4576f07d49/Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+        "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+        "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a"
+      },
+      {
+        "bytes": 700,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/AtomicStorage.original.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+        "profile": "baseline",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/523cfc1622fa9b7ea749fb4b95b0f8f6d614e771/Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+        "ref": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+        "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+      },
+      {
+        "bytes": 27334,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/AtomicStorageReleaseTests.swift",
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+        "profile": "baseline",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/523cfc1622fa9b7ea749fb4b95b0f8f6d614e771/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+        "ref": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+        "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946"
+      },
+      {
+        "bytes": 982,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/Package.swift",
+        "path": "Modules/AnytypeCore/Package.swift",
+        "profile": "baseline",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/523cfc1622fa9b7ea749fb4b95b0f8f6d614e771/Modules/AnytypeCore/Package.swift",
+        "ref": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+        "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a"
+      },
+      {
+        "bytes": 559,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "1cbb9af221a38d4e528b60a5fae9f09b8f2605ed",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/Atomic.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+        "profile": "baseline",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/523cfc1622fa9b7ea749fb4b95b0f8f6d614e771/Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+        "ref": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+        "sha256": "433580d852b84e26cdfb80f9da5055169a8ac665ef5196922f813053e4be7063"
+      },
+      {
+        "bytes": 944,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/AtomicPublishedStorage.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+        "profile": "baseline",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/523cfc1622fa9b7ea749fb4b95b0f8f6d614e771/Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+        "ref": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+        "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a"
+      },
+      {
+        "bytes": 781,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/AtomicStorage.candidate.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+        "profile": "candidate",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/e1d56f2a1474cb486e1acd475670470fe6b7be5a/Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+        "ref": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+        "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee"
+      },
+      {
+        "bytes": 27334,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/AtomicStorageReleaseTests.swift",
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+        "profile": "candidate",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/e1d56f2a1474cb486e1acd475670470fe6b7be5a/Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+        "ref": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+        "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946"
+      },
+      {
+        "bytes": 982,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "e304520a477f243bb9515e6db0ea1a84868a5dcf",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/Package.swift",
+        "path": "Modules/AnytypeCore/Package.swift",
+        "profile": "candidate",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/e1d56f2a1474cb486e1acd475670470fe6b7be5a/Modules/AnytypeCore/Package.swift",
+        "ref": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+        "sha256": "13bc9940e00ef48de2a7de92054afefb9467ec1a375e68896aa26d140673273a"
+      },
+      {
+        "bytes": 559,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "1cbb9af221a38d4e528b60a5fae9f09b8f2605ed",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/Atomic.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+        "profile": "candidate",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/e1d56f2a1474cb486e1acd475670470fe6b7be5a/Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+        "ref": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+        "sha256": "433580d852b84e26cdfb80f9da5055169a8ac665ef5196922f813053e4be7063"
+      },
+      {
+        "bytes": 944,
+        "fullPublicAndBothPhysicalBytesEqual": true,
+        "gitBlob": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+        "local": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/inputs/AtomicPublishedStorage.swift",
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+        "profile": "candidate",
+        "publicURL": "https://raw.githubusercontent.com/davidpovarsky/anytype-swift/e1d56f2a1474cb486e1acd475670470fe6b7be5a/Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+        "ref": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+        "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a"
+      }
+    ],
+    "sourceCount": 14
+  },
+  "reviewer": {
+    "agent": "agent-3f0aa566e5f5467cb3a39b8f30884658",
+    "allocation": {
+      "diskMiB": 64,
+      "memoryMiB": 256,
+      "native": 0
+    },
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "role": "Independent source peer; no product ownership takeover"
+  },
+  "schema": "pinkha-engine-atomic-storage-original-product-and-ten-fixture-source-peer/1",
+  "scope": {
+    "Core40NotChanged": true,
+    "base": "83eac610282470663ef9ae493070ee4576f07d49",
+    "baseline": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+    "candidate": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+    "evidenceOnlyLeaf": "1fc057bb277abf2407b67381cb6fd8366366444d",
+    "ownerAgent": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+    "reviewedPaths": [
+      "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+      "Modules/AnytypeCore/Package.swift",
+      "Modules/AnytypeCore/AnytypeCore/Utils/Atomic.swift",
+      "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift"
+    ],
+    "rootSourceGrantSHA256": "65ec2f5408df6680816029f7ac52bbc096c74ddbf495b19bacb1330e86761cdc",
+    "task": "1221258535194862"
+  },
+  "sourceReceiptCreation": "New uniquely named Engine evidence file only, checked absent before creation. All PDF product/fixture/controls and all Core40 sources remain untouched.",
+  "verdict": "SOURCE_CLEAR_NO_NATIVE_ACCEPTANCE"
+}

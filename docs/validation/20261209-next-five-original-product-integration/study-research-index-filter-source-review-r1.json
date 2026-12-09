@@ -1,0 +1,196 @@
+{
+  "AppGrammarTypecheckMountedRTLDevice": "NOT_RUN",
+  "HeadingSeparateActual": "7b4a actualCore10PASS; terminal read source remains separately uninvoked until Root grant",
+  "Native": "NOT_RUN",
+  "addedNavigationFixtureMethods": [
+    "testIndexSearchMatchesOriginalLabelsEditionAndAllWordsAcrossFields",
+    "testIndexSearchKeepsHebrewUnicodeAndDistinctCaptureBytes",
+    "testIndexSearchNeverSearchesOpaqueProviderPayloadOrProvenanceIDs",
+    "testClearingOrWhitespaceSearchRestoresRowsWithoutChangingIndexAuthority",
+    "testFilteredLinkAndOtherTopicCannotAcquireSavedReadAuthority",
+    "testFilteredSelectionStillRejectsChangesToHiddenMembersAndGeneration",
+    "testLargeFilteredIndexKeepsOriginalPositionAndUnfilteredNextPreviousOrder"
+  ],
+  "atUTC": "2026-12-08T09:21:56.374059+00:00",
+  "completeProductInverseChecks": [
+    {
+      "candidate": {
+        "bytes": 11032,
+        "gitBlob": "d20b587acac3e37220611e8c7732385f116fe83d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-index-filter-preclaim/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+        "sha256": "0fe8475ef3a2d5e12218fa7da3fd2f5f5d1e55c721f5b5910ddfc237536b0395"
+      },
+      "fullPublicMatchesGCP": true,
+      "operations": 1,
+      "original": {
+        "bytes": 10462,
+        "gitBlob": "fffa64ca99065bc43f6f7a85bb12960cce265a0e",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-index-filter-preclaim/source-r1/original/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+        "sha256": "c0b2f6a09cf86127f9362c076635f28f265b98518d50dc6d53b5b5981d26029f"
+      },
+      "repoPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "wholeForwardAndReverse": true
+    },
+    {
+      "candidate": {
+        "bytes": 21088,
+        "gitBlob": "47d0a9c138b778fbfafca4c34295551eba398386",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-index-filter-preclaim/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+        "sha256": "a1261a56918d300f1b4e24964ead4e2558cc43bb24511fecc2d61b809583b6aa"
+      },
+      "fullPublicMatchesGCP": true,
+      "operations": 5,
+      "original": {
+        "bytes": 19169,
+        "gitBlob": "15dc38363659ba3b5120eb30a540fdd68a942abd",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-index-filter-preclaim/source-r1/original/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+        "sha256": "b27f0155c7d285f582e710586e6b4c9ec701a3620d9184102c4c6d48ec87d630"
+      },
+      "repoPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "wholeForwardAndReverse": true
+    },
+    {
+      "candidate": {
+        "bytes": 31817,
+        "gitBlob": "9b7c5ede3f0bf3da8de841af1d096b5e525bee2d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-index-filter-preclaim/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyNavigationTests.swift",
+        "sha256": "0ce02d516342b940111cf3bef3cf1315a410c57fc2644bd182e403d34e71dfc8"
+      },
+      "fullPublicMatchesGCP": true,
+      "operations": 1,
+      "original": {
+        "bytes": 23423,
+        "gitBlob": "2ffa3a7524a87d1697937961d4e723e596d0adbd",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-index-filter-preclaim/source-r1/original/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyNavigationTests.swift",
+        "sha256": "d598f1e2a438977e5556eddf01a2f392748896f57a7c49e67909a88d32f5c568"
+      },
+      "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyNavigationTests.swift",
+      "wholeForwardAndReverse": true
+    }
+  ],
+  "currentResearchHeldMiB": [
+    2624,
+    2304
+  ],
+  "findings": [
+    {
+      "area": "Original matching semantics",
+      "reason": "indexSources delegates to the actual existing BoardProjection. Whitespace-only input returns the exact full ordered array. Nonempty input splits on Character.isWhitespace; all terms must match at least one allowed field of the same capture using the original Foundation case/diacritic-insensitive search. Fields are original Hebrew/English display labels, canonical reference, provider ID, edition display title, licence, group and saved text. Opaque provider payload/custom metadata/installation and edition identity are not searched.",
+      "verdict": "SOURCE_CLEAR"
+    },
+    {
+      "area": "Capture identity and payload",
+      "reason": "The returned array contains the original value objects in native collection order, including matching link-only rows and distinct captures of the same reference/edition. No normalization, sorting, deduplication, ID generation, provider call or snapshot mutation is added. The immutable saved UUID-to-index dictionary and full input remain exact.",
+      "verdict": "SOURCE_CLEAR"
+    },
+    {
+      "area": "Full hidden input and stale authority",
+      "reason": "Filtering never replaces state.study or its Input. Both selection and return retain the unchanged index token and original UUID route; request() consumes the selector synchronously. The unchanged session uses original snapshot/owner validation and an awaited original authorized group read, followed by complete full-input equality. Hidden saved/link rows, order, payload and sourceSnapshotID still participate. No visible-only authority check is introduced.",
+      "verdict": "SOURCE_CLEAR"
+    },
+    {
+      "area": "Native UI behavior",
+      "reason": "Existing NavigationStack/List/ScrollViewReader retained. Native searchable is bound only to local State. The search count is sources.count of study.totalCount, with an explicit zero-result row and clear control. Query resets when indexPresentation.id changes. Original source UUID IDs, disabled link-only buttons, global saved position labels, origin marker, return/close and per-index isCurrent route remain. Hebrew/English strings and original leading alignment/layout direction are retained. No mounted/RTL/device observation claimed.",
+      "verdict": "SOURCE_CLEAR"
+    },
+    {
+      "area": "Fixture meaning",
+      "reason": "Seven real model/state tests cover cross-field all-word matching, case/Hebrew/Unicode preserving exact encoded captures, opaque-field exclusion, whitespace/clear with retained origin, link-only/foreign-topic refusal, hidden members and generation invalidation, and a 4096-row filtered last-capture jump followed by unfiltered previous navigation. The full original ten tests/helpers and suspended-task release/join logic are byte-exact via the one insertion inverse.",
+      "verdict": "SOURCE_CLEAR"
+    },
+    {
+      "area": "Swift source compile review",
+      "reason": "New API types and original BoardProjection initializer match. Local let sources is used inside the existing ViewBuilder branch; UUID? is Equatable for the existing two-argument onChange pattern. ForEach retains Identifiable original elements and search result selection uses original method signatures. No new actor/task boundary is added. Compiler/typecheck/Core17/App/mounted runtime have not been run.",
+      "verdict": "NO_CONCRETE_SOURCE_ERROR_FOUND"
+    },
+    {
+      "area": "Performance scope",
+      "reason": "Empty query returns the immutable input array; nonempty query performs the original linear scan and matching per update while native List remains lazy for rows. This is not a new corpus index and no measured search latency or runtime performance acceptance is claimed.",
+      "verdict": "QUALIFIED_SOURCE_ONLY"
+    }
+  ],
+  "fullPublicBodies": [
+    {
+      "bytes": 11032,
+      "completePublicBodyRead": true,
+      "gitBlob": "d20b587acac3e37220611e8c7732385f116fe83d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "ref": "993f00c343dd4336cc7f0c693007935e65a7687c",
+      "sha256": "0fe8475ef3a2d5e12218fa7da3fd2f5f5d1e55c721f5b5910ddfc237536b0395"
+    },
+    {
+      "bytes": 21088,
+      "completePublicBodyRead": true,
+      "gitBlob": "47d0a9c138b778fbfafca4c34295551eba398386",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "ref": "993f00c343dd4336cc7f0c693007935e65a7687c",
+      "sha256": "a1261a56918d300f1b4e24964ead4e2558cc43bb24511fecc2d61b809583b6aa"
+    },
+    {
+      "bytes": 31817,
+      "completePublicBodyRead": true,
+      "gitBlob": "9b7c5ede3f0bf3da8de841af1d096b5e525bee2d",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyNavigationTests.swift",
+      "ref": "993f00c343dd4336cc7f0c693007935e65a7687c",
+      "sha256": "0ce02d516342b940111cf3bef3cf1315a410c57fc2644bd182e403d34e71dfc8"
+    },
+    {
+      "bytes": 13716,
+      "completePublicBodyRead": true,
+      "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "ref": "993f00c343dd4336cc7f0c693007935e65a7687c",
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6"
+    },
+    {
+      "bytes": 14078,
+      "completePublicBodyRead": true,
+      "gitBlob": "5c49e0831ec1e19daa4c70ca0a367fc6aefca81d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "ref": "993f00c343dd4336cc7f0c693007935e65a7687c",
+      "sha256": "a4077e48bf28d8c7f3a047211f29fc0135c3d68a63e177b8170db853ca6ea066"
+    }
+  ],
+  "inverse": {
+    "bytes": 23168,
+    "gitBlob": "be9405257261ea513054bbf36b1b2aa8387d1f43",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-index-filter-preclaim/source-r1/product-whole-inverse-r1.json",
+    "sha256": "efc315e7458ef0925c5cdec00db21e0069cd95397410ca25f18a8d239f4ec3ae"
+  },
+  "manifest": {
+    "bytes": 5058,
+    "gitBlob": "1aec6a3b28cbd754d6a51a3a5f2c8bfe31dea569",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/source-study-index-filter-preclaim/source-r1/SOURCE_MANIFEST.json",
+    "sha256": "39b9b0e54f39dda0e9af48b936bab4058c029416cdfc798d03299cd3be5465be"
+  },
+  "noMacSSHCompilerProviderCalls": true,
+  "noProductWrites": true,
+  "oldNavigationFixtureMethods": [
+    "testImmutableLookupPreservesEveryCaptureOrderEditionAndLinkOnlyRow",
+    "testDirectSelectionReachesDistantCaptureAndPreservesOriginalReaderRules",
+    "testOnlyOriginalSavedUUIDCanConsumeAnIndex",
+    "testOpeningAndConsumingIndexRetiresAllPriorPresentationCallbacks",
+    "testReturnFromIndexRetainsOriginAndRequiresFreshRead",
+    "testSelectionRejectsChangedCompleteGroupPayloadScopeAndGeneration",
+    "testSelectionFailureRetryCancellationAndAccessRetirementKeepExactTarget",
+    "testHeldOriginalReaderCannotOpenAfterIndexRetiresCard",
+    "testHeldDirectSelectionCannotPublishAfterReplacementOrCancellation",
+    "testLargeGroupIndexesEveryOriginalUUIDAndSelectsLastWithoutWalkingCards"
+  ],
+  "originalAppSessionWholePrefixBytesExact": true,
+  "originalCoreStateWholeBytesExact": true,
+  "originalTenFixturesAndHelpersRetainedByFullSingleInsertionInverse": true,
+  "ref": "993f00c343dd4336cc7f0c693007935e65a7687c",
+  "reviewer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "role": "Read-only peer; Root remains sole writer",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab"
+  },
+  "schema": "pinkha-research-independent-source-study-filter-review/1",
+  "separateGCPMiB": [
+    256,
+    512
+  ],
+  "task": "1221272861220473",
+  "verdict": "SOURCE_CLEAR_NO_ACTIONABLE_DEFECT"
+}

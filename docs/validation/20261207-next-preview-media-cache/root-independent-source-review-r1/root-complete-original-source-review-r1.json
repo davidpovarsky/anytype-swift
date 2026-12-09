@@ -1,0 +1,124 @@
+{
+  "AppAccepted": false,
+  "atUTC": "2026-12-07T22:57:58.655942+00:00",
+  "candidate": "fe4415e9b073688206410ad0dc71d3014992d95b",
+  "conclusions": [
+    "Original FileDetails.fileDirectoryName substitutes immutable object ID when name is empty; original PreviewRemoteItem lookup already uses that key. Exactly three producer path expressions now agree with original lookup. Naming/display policy remains original and untouched.",
+    "File persistence extraction remains a synchronous throwing method in the same original class and same existing Task/do/catch execution order: directory creation, atomic complete Data write, then original output callback. Network downloader, ContentUrlBuilder and errors unchanged.",
+    "Image handler retains original data preference, PNG fallback, preview/original directory split, global queue weak-self capture, Task cancellation storage and callback. No renderer, alternate cache, network or persistence shim added.",
+    "Actual-file fixtures invoke genuine handlers/model/path/lookup; byte readback during output callback precedes publication. Canonical regular-file throwing guard occurs before sole original previewRemoteItem construction, so a failing original-path baseline cannot initiate a downloader during reopen.",
+    "Async fixtures retain handler/output across await; completion means final original write and sink Data read are done, not worker join. Timeout/cancellation retains unresolved handlers/scope/paths. Ordinary cleanup deletes only generated UUID-owned original/file-ID and preview/ID roots verified absent before use.",
+    "All10 methods include empty name with/without extension, named Hebrew/Unicode/suffix controls, distinct IDs and rewrites, original write error without callback, provided image bytes vs differently sized UIImage, original PNG fallback, preview vs original isolation and original cached reopen."
+  ],
+  "conversationId": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "exactThreeFilenameInversesRestoreBaselineAndOriginalImage": true,
+  "extractionBaseline": "c0e2c3e3c67d314027d484f9fa147b0c080bb754",
+  "extractionIsExplicitNonPristineBaseline": true,
+  "fixtureFullBytesIdenticalAtBaselineAndCandidate": true,
+  "fullExtractionInverseRestoresPristineBytes": true,
+  "fullSourceBodies": {
+    "baselineFileHandler": {
+      "bytes": 1358,
+      "gitBlob": "058cb9fe295c027f9afb640385859b7b41d65153",
+      "sha256": "8f1af7fda641ba6843ae28a5e29a8ed9cbf05679bdba6f84884af21e23210c92",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/c0e2c3e3c67d314027d484f9fa147b0c080bb754/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift"
+    },
+    "baselineFixture": {
+      "bytes": 18943,
+      "gitBlob": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869",
+      "sha256": "28614334b74055c03e1078a057a35b95934de2a755206dbddbd7eb2e953fb865",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/c0e2c3e3c67d314027d484f9fa147b0c080bb754/AnytypeTests/PreviewMediaCachePathTests.swift"
+    },
+    "fileDetails": {
+      "bytes": 1984,
+      "gitBlob": "98a8cc24ef30147875684c460909f106c3480eef",
+      "sha256": "859894415411a334c144479e1610884824dd09c3cd0f00aafbffedfc6ad31556",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/83eac610282470663ef9ae493070ee4576f07d49/Modules/Services/Sources/Models/Details/FileDetails.swift"
+    },
+    "fileDetailsExtensions": {
+      "bytes": 5218,
+      "gitBlob": "4b6edb9d389205addb2fae02cd4dcfab4444a7c8",
+      "sha256": "0acf1d57f0bb68e14010d0b1198e738e7236aa5fb713b3069e34e5fa772fd8fa",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/83eac610282470663ef9ae493070ee4576f07d49/Anytype/Sources/Models/Extensions/ObjectDetailsExtensions.swift"
+    },
+    "fileHandler": {
+      "bytes": 1367,
+      "gitBlob": "a5af2d1ac44bc4ce1f2b9fee13fa1803b718e95f",
+      "sha256": "423224acd1f0718e47c06975b90423c7b8f79611474d12d8ffda03a8a3a5b15b",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/fe4415e9b073688206410ad0dc71d3014992d95b/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift"
+    },
+    "imageHandler": {
+      "bytes": 2210,
+      "gitBlob": "53de80311bb3a99aceae5582279e98251d8d8727",
+      "sha256": "9211cc7dd5f75107316701cccfb7bbd6f8e278981a9f9cf396c0340067b14efa",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/fe4415e9b073688206410ad0dc71d3014992d95b/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift"
+    },
+    "paths": {
+      "bytes": 608,
+      "gitBlob": "9cee5c96e81708e151bb948e4eee52037ac4250f",
+      "sha256": "929a9bd0a1a977d2e03c072fa3d15ec0d168054b4a0b5b952099e8fcb1e19fb2",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/83eac610282470663ef9ae493070ee4576f07d49/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/BlockFile%2BPaths.swift"
+    },
+    "previewProtocol": {
+      "bytes": 232,
+      "gitBlob": "f40792c441fcfa0d2d697dbf95ea0449c7d39650",
+      "sha256": "154c68e9e7519aea26ecf3d0c7a00f88752fc66cf9043b36a5f42de663cdb3fa",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/83eac610282470663ef9ae493070ee4576f07d49/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/PreviewMediaHandlingProtocol.swift"
+    },
+    "previewRemote": {
+      "bytes": 1643,
+      "gitBlob": "c92e640dc9143bf20a6d860ad91c3257bb3ac00f",
+      "sha256": "7378b21ad9577e870e8b574c3129b9206860c0cbc707067dbf6a349bea08c7ae",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/83eac610282470663ef9ae493070ee4576f07d49/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/PreviewRemoteItem.swift"
+    },
+    "previewTests": {
+      "bytes": 18943,
+      "gitBlob": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869",
+      "sha256": "28614334b74055c03e1078a057a35b95934de2a755206dbddbd7eb2e953fb865",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/fe4415e9b073688206410ad0dc71d3014992d95b/AnytypeTests/PreviewMediaCachePathTests.swift"
+    },
+    "pristineFile": {
+      "bytes": 1298,
+      "gitBlob": "385c50541bcd22ba58bbefc91c44355ee71b2a28",
+      "sha256": "9f679f796b9ab8ce809c921ec1422464d9447978aa6c2ee3d568950128199222",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/83eac610282470663ef9ae493070ee4576f07d49/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift"
+    },
+    "pristineImage": {
+      "bytes": 2192,
+      "gitBlob": "7306865e0f3eb17a50e8730f5973bb4bf593a8f7",
+      "sha256": "5b62414ea1adee199f2709240a50b69a98c380144fe044d00374b3a69a46dad3",
+      "url": "https://github.com/davidpovarsky/anytype-swift/blob/83eac610282470663ef9ae493070ee4576f07d49/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift"
+    }
+  },
+  "intake": {
+    "bytes": 63967,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-media-cache-preclaim-r1/root-independent-source-review-r1/full-original-github-source-intake-r1.json",
+    "sha256": "93c1677d9e631499bb907464345e2393f0857726c911836ec5ff8a2d5f2807c9"
+  },
+  "limits": [
+    "No Swift compiler, grammar, App XCTest, downloader execution, mounted UI or device test was run in this review.",
+    "Original whole App target and dependencies are required; do not replace UIKit/Services models or original handlers with a stand-alone mock package.",
+    "Runtime baseline may throw or trigger original image assertion; record actual outcome and complete custody rather than substituting a predicted test count.",
+    "This review is scoped to the three allocated consumer/test paths. Existing original PDFKit/color/copy/image-export owners and gates remain open and unchanged."
+  ],
+  "methodCount": 10,
+  "methods": [
+    "testUnnamedFileWithExtensionPersistsAtCanonicalPathAndReopens",
+    "testUnnamedFileWithoutExtensionUsesObjectIDAndReopens",
+    "testNamedFileSuffixAndUnicodeControlsPreserveOriginalNames",
+    "testDistinctUnnamedObjectsAndSameObjectRewriteKeepPayloadsSeparate",
+    "testFileWriteFailureThrowsWithoutPublishingAnUnwrittenURL",
+    "testUnnamedImagePreservesProvidedOriginalDataAndReopens",
+    "testUnnamedImageWithoutExtensionUsesCanonicalOriginalComponent",
+    "testNamedImageSuffixAndUnicodeControlsPreserveOriginalNames",
+    "testImageWithoutProvidedDataKeepsOriginalPNGFallback",
+    "testPreviewRemainsSeparateUntilOriginalImageIsActuallyWritten"
+  ],
+  "nativeInvocations": 0,
+  "physicalDeletionPerformed": false,
+  "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha-root-independent-original-preview-source-review/1",
+  "status": "SOURCE_CLEAR_ORIGINAL_APP_ACCEPTANCE_NOT_RUN",
+  "task": "1221261451578634"
+}

@@ -1,0 +1,110 @@
+{
+  "MacActions": 0,
+  "NativeInvocations": 0,
+  "actionableSourceDefects": [],
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_CORE_AND_APP_ACCEPTANCE",
+  "evidence": {
+    "Native": false,
+    "bodies": 11,
+    "bytes": 154989,
+    "intake": {
+      "bytes": 10088,
+      "gitBlob": "2b1e01cbd1248871c22ea3e0914001c3d243eb77",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-document-filter-source-peer-r1/private-fresh-original-owner-intake-r1.json",
+      "sha256": "19d008f6700f28a79ec677900148f7a102f4d39441b4e139e797a490bd8751a3"
+    },
+    "inverseOperations": 6,
+    "mechanical": {
+      "bytes": 19363,
+      "gitBlob": "edfe25dca35649328d90a5e1f878ba2433253304",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-document-filter-source-peer-r1/independent-whole-source-mechanical-review-r1.json",
+      "sha256": "1846f40630506929bf4153cf9b21b4c68cbbbe77c0f62ac4a5dacd2c113ce911"
+    },
+    "newMethods": 10,
+    "oldMethods": 10,
+    "originalLoadStateBytes": 4429,
+    "packet": {
+      "bytes": 164858,
+      "gitBlob": "8cde2fc1d453676bbb6e1d46cb8d2d460bc9f51c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-document-filter-source-peer-r1/independent-complete-public-response-packet-r1.json",
+      "sha256": "49d1a91bbd358de000f027ee919d0cee4a573371e0b3e54238da5177b14915de"
+    }
+  },
+  "findings": [
+    {
+      "finding": "The sole Core insertion splits Unicode whitespace into terms, preserves the complete documents array for empty/no-facet input, and ANDs terms over eligible original title/snippet/reference fields. Different terms may match different eligible links; this is the documented document-level behavior. Object, record and block identifiers are not searched. No new provider call or index is introduced.",
+      "topic": "Local query semantics"
+    },
+    {
+      "finding": "Unknown capture UUID returns an empty result, rather than broadening access. Every matching term is restricted to that exact capture when a facet is supplied. A returned document remains the original value with all targets, including unmatched targets from other captures. Repeated references, provider identities and editions are not merged into a canonical source.",
+      "topic": "Exact capture facet"
+    },
+    {
+      "finding": "The filter neither rewrites nor resorts documents. Existing Data-backed object IDs, complete fourteen-field record identity, raw optional strings, Date bits, kind, block metadata, canUnlink flags, original order and target ordering are untouched. Locale/case/diacritic matching is confined to presentation text; it does not normalize identity.",
+      "topic": "Complete identity and provenance"
+    },
+    {
+      "finding": "The original Input and all4429 bytes of the original load-state suffix are unchanged. Filtered-out captures remain in the accepted input/snapshots and still participate in full witness validation. Existing coverage, per-source failures and accepted-empty distinctions remain. Filtering does not provide authority to open: validatedTarget and fresh original record revalidation remain in the unchanged open/read/retry path.",
+      "topic": "Whole input and authorization"
+    },
+    {
+      "finding": "All10 new genuine Core methods were read in full. They directly assert whitespace/AND behavior, absence of ID search, Hebrew/Latin diacritics and byte-distinct IDs, repeated editions/captures, unknown/failure facets, all14 target fields and nonmatching links, full hidden-input invalidation, fresh target checks and retirement. The helper compares complete original values and raw string bytes, rather than reimplementing filtering.",
+      "topic": "Fixture quality"
+    },
+    {
+      "finding": "The64-capture case retains8192 unique targets over4160 documents from16384 raw records. The selected capture31 range1984..<2112 with modulus7==3 contains19 expected objects, each retaining cross-capture provenance. These expected cardinalities were independently checked arithmetically only; the Swift fixture was not executed.",
+      "topic": "Large finite case"
+    },
+    {
+      "finding": "Filtering scans accepted documents and eligible targets for each query term, with Foundation substring matching costs. It adds no asymptotic speedup claim, benchmark, cache completeness claim or asynchronous cancellation promise. Query token matching may scan all accepted links; actual large-document/UI responsiveness and locale behavior require the original Native/App route.",
+      "topic": "Complexity and limits"
+    }
+  ],
+  "originalTests": {
+    "executed": 0,
+    "new": 10,
+    "status": "NOT_RUN",
+    "totalProspective": 20,
+    "unchanged": 10
+  },
+  "owner": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "task": "1221282218947635"
+  },
+  "producerSourceEdited": false,
+  "publication": {
+    "base": "83eac610282470663ef9ae493070ee4576f07d49",
+    "currentReadbackLeaf": "370f5b7c8531d29eda4337c798144da149c27bd3",
+    "docs": "aa452c13c718813dd36bf4b99c0c52b508c5e582",
+    "product": "eb10b88c5617cbd281c58ee28a93caf1ba35ca19"
+  },
+  "remainingAcceptance": [
+    "Execute the original20 Core methods in the original target without weakening assertions.",
+    "Perform original App grammar/typecheck and mounted filter/count/empty/reset behavior acceptance, including Hebrew/RTL and accessibility.",
+    "Do not infer performance, coverage completeness or authorization from filtering or this source-only peer."
+  ],
+  "resources": {
+    "EngineSourceDiskMiB": 64,
+    "EngineSourceMemoryMiB": 256,
+    "NativeDiskMiB": 0,
+    "NativeMemoryMiB": 0
+  },
+  "retainedChecker": {
+    "bytes": 6618,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-document-filter-source-peer-r1/verify-original-topic-document-filter-source-peer-r2.py",
+    "sha256": "b40d73cfe5d9ec2a7abc9b799f402594e6c54c12ffc6ff3940f926d2374b4d13"
+  },
+  "reviewer": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308"
+  },
+  "reviewerDiagnostic": "The initial mechanical checker assumed the unchanged load-state suffix exceeded5000 characters. The actual complete suffix is4429 characters and byte-identical. The diagnostic and failed checker are retained; only that reviewer assumption was corrected, with no product/source/control edit.",
+  "schema": "original-topic-document-filter-independent-source-peer-v1",
+  "scope": {
+    "excluded": "No Native, Swift compiler, App grammar/typecheck, mounted UI, RTL/VoiceOver/device or performance measurement. Full App interaction acceptance remains separate.",
+    "mechanical": "All11 independently fetched full Git bodies, producer8 body/local comparison, both1+5 whole inverse chains, original load state and App read/retry/open functions.",
+    "semantic": "Complete original/current Core and new10 genuine fixture bodies; original10 whole-body conservation and contract context."
+  }
+}
