@@ -1118,3 +1118,34 @@ All 147,488 bytes preceding this append, including prior Type Selector and Templ
 The two new canonical fixtures contain 58 actual test methods: 35 operation cases and 23 subscription cases. They cover suspended original returns, exact payloads, duplicate and reentrant callbacks, permission/identity/Space/eligibility fences, explicit errors and retry, reader cancellation, repeated presentation and provider-document preservation. Fixture doubles are bounded protocol controls, not native acceptance.
 
 All 58 fixtures, Swift parsing/typechecking, mounted UI, Hebrew/RTL appearance, accessibility, native RPC, device, persistence/reopen and TestFlight acceptance remain **NOT_RUN** in this source-only delivery. Original provider open failures have no error-valued publisher here; this consumer neither fabricates an open receipt nor repairs that held producer lifecycle. Publication proof and complete inventories are under `docs/validation/20261209-next-original-layout-picker-workflow-r3/`.
+
+
+## Original collected-group shared-question study — 2026-12-09
+
+Task: 1221344209978995; original parent 1221287165818597. This is the authorized
+Research consumer continuation from 3c4e290d60d0805402ce32e484008fdadff0453e.
+
+The two original TopicQuestions consumers now let the user choose two or more
+distinct raw-byte provider/reference identities, inspect the retained captures
+and exact link scopes, and study only the questions with observed links to all
+selected sources. Repeated editions count once for selection; their full UUIDs,
+ordinals, payloads and per-capture unavailable-link counts remain preserved.
+
+The original complete Input, canonical record witness, batching, fresh authorized
+reread, once-only action and QuestionStudy session/acknowledgement/dismissal
+protocols are unchanged. An absent observed link is not a negative relationship
+proof, and the captured Study membership is not a live subscription to links.
+Workspace, providers, SourceQuestions, BoardProjection, SDK and editor/Coordinator
+producers are not changed by this isolated continuation.
+
+Exact product paths:
+- Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift
+- Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift
+- Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionOverlapTests.swift
+- AnytypeTests/PinkhaResearchTopicQuestionOverlapPresentationTests.swift
+
+All 40 existing TopicQuestions/filter/study/batching methods remain byte-exact.
+The 16 new Core and 16 new App methods exercise the real projection and the
+presentation consumed by the live View. No Swift, App, Native, mounted UI, RTL,
+device, timing or memory acceptance has been executed for this feature.
+Full source/inverse/target evidence: docs/validation/20261209-next-topic-question-overlap/.
