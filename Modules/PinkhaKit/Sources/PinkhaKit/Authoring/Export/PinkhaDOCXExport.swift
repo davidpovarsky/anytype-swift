@@ -788,7 +788,15 @@ public enum PinkhaDOCXExport {
             if styles.contains(.strikethrough) { properties += "<w:strike/>" }
             if let textColor { properties += "<w:color w:val=\"\(textColor.hexRGB)\"/>" }
             if styles.contains(.underline) { properties += "<w:u w:val=\"single\"/>" }
-            if TorahAssociationDisplayFormatter.containsHebrew(text) { properties += "<w:rtl/><w:lang w:bidi=\"he-IL\"/>" }
+            if TorahAssociationDisplayFormatter.containsHebrew(text) {
+                // OOXML 17.3.2.30 excludes strong LTR text from this run
+                // override. Keep native boundaries and let Unicode bidi resolve
+                // mixed text; retain the original complex-script formatting.
+                if text.range(of: #"\p{Bidi_Class=L}"#, options: .regularExpression) == nil {
+                    properties += "<w:rtl/>"
+                }
+                properties += "<w:lang w:bidi=\"he-IL\"/>"
+            }
             let pieces = try text.components(separatedBy: "\n").map { line in
                 try line.components(separatedBy: "\t").map { "<w:t xml:space=\"preserve\">\(try xml($0))</w:t>" }.joined(separator: "<w:tab/>")
             }.joined(separator: "<w:br/>")
