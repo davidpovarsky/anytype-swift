@@ -12,6 +12,17 @@ struct QuickCaptureCreatedBanner: Equatable, Sendable {
     let typeName: String
 }
 
+// A dialog action belongs to the draft that was reviewed, even if SwiftUI keeps
+// its action closure after the coordinator has opened a different draft.
+struct QuickCaptureSpaceSwitchConfirmation {
+    let target: SpaceView
+    fileprivate let id: UUID
+    fileprivate let sourceObjectId: String
+    fileprivate let sourceSpaceId: String
+    fileprivate let sourceDocument: ObjectIdentifier
+    fileprivate let generation: Int
+}
+
 @MainActor
 @Observable
 final class QuickCaptureCoordinatorViewModel {
@@ -45,6 +56,7 @@ final class QuickCaptureCoordinatorViewModel {
     var showSpacePicker = false
     var showClearDraftConfirmation = false
     var pendingSpaceSwitch: SpaceView?
+    private(set) var pendingSpaceSwitchConfirmation: QuickCaptureSpaceSwitchConfirmation?
     var toastBarData: ToastBarData?
     var syncStatusData: SyncStatusData?
     var syncStatusSpaceId: StringIdentifiable?
@@ -66,6 +78,12 @@ final class QuickCaptureCoordinatorViewModel {
     // never land on top of the draft the user is looking at now
     @ObservationIgnored
     private var draftGeneration = 0
+    @ObservationIgnored
+    private var hasDismissed = false
+    @ObservationIgnored
+    private var spaceConflictTask: Task<Void, Never>?
+    @ObservationIgnored
+    private var spaceConflictOperationId: UUID?
 
     @ObservationIgnored
     lazy var pageNavigation = PageNavigation(
@@ -84,7 +102,7 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     var isInteractionLocked: Bool {
-        isProcessing || hasPublished || pendingSpaceSwitch != nil || editorData == nil
+        hasDismissed || isProcessing || hasPublished || pendingSpaceSwitch != nil || editorData == nil
     }
 
     var hasDraftsInOtherSpaces: Bool {
@@ -129,7 +147,7 @@ final class QuickCaptureCoordinatorViewModel {
     // MARK: - Lifecycle
 
     func onAppear() async {
-        guard editorData.isNil, !isProcessing else { return }
+        guard !hasDismissed, editorData.isNil, !isProcessing else { return }
         isProcessing = true
         draftLoadFailed = false
         defer { isProcessing = false }
@@ -171,10 +189,18 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     func onDismiss() async {
+        // Preserve the original cleanup decision before draining a pending
+        // conflict. Its completion must not turn a busy dismissal into cleanup.
+        let canCleanUp = !hasDismissed && !hasPublished && !isProcessing && !hasTypedThisSession
+        hasDismissed = true
+        _ = beginDraftOperation()
         inputObserver.stopObserving()
-        if !hasPublished, !isProcessing, !hasTypedThisSession, let document {
+        if canCleanUp, let document {
             scheduleEmptyDraftCleanup(document: document)
         }
+        let conflictTask = spaceConflictTask
+        conflictTask?.cancel()
+        await conflictTask?.value
         for task in cleanupTasks.values { await task.value }
     }
 
@@ -284,27 +310,33 @@ final class QuickCaptureCoordinatorViewModel {
         guard !isInteractionLocked else { return }
         showSpacePicker = false
         guard let currentSpaceId = spaceView?.targetSpaceId, selected.targetSpaceId != currentSpaceId else { return }
+        let generation = beginDraftOperation()
         isProcessing = true
         finishEditing()
         Task {
             defer { isProcessing = false }
+            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
             do {
                 if QuickCaptureSpaceSwitch.action(hasContent: isNotEmpty, hasLocalEdits: hasTypedThisSession, targetHasContent: false) == .openTarget {
                     await openDraft(spaceId: selected.targetSpaceId)
                     return
                 }
                 let targetHoldsDraft = try await quickCaptureService.hasDraftWithContent(spaceId: selected.targetSpaceId)
+                guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
                 switch QuickCaptureSpaceSwitch.action(hasContent: isNotEmpty, hasLocalEdits: hasTypedThisSession, targetHasContent: targetHoldsDraft) {
                 case .openTarget: await openDraft(spaceId: selected.targetSpaceId)
                 case .move: await moveDraft(to: selected)
-                case .confirm: pendingSpaceSwitch = selected
+                case .confirm: presentSpaceSwitch(selected, generation: generation)
                 }
             } catch {
+                guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
                 toastBarData = ToastBarData(Loc.QuickCapture.operationFailed, type: .failure)
             }
         }
     }
 
+    // Keep the original direct-call API. Its source is captured at entry; the UI
+    // uses the reviewed confirmation overloads below to capture it even earlier.
     func onKeepBothDrafts(_ selected: SpaceView) async {
         await resolveSpaceConflict(selected: selected, discardCurrent: false)
     }
@@ -313,27 +345,139 @@ final class QuickCaptureCoordinatorViewModel {
         await resolveSpaceConflict(selected: selected, discardCurrent: true)
     }
 
+    @discardableResult
+    func onKeepBothDrafts(_ confirmation: QuickCaptureSpaceSwitchConfirmation) -> Task<Void, Never>? {
+        admitSpaceConflict(confirmation, discardCurrent: false, requiresPendingConfirmation: true)
+    }
+
+    @discardableResult
+    func onDiscardCurrentDraft(_ confirmation: QuickCaptureSpaceSwitchConfirmation) -> Task<Void, Never>? {
+        admitSpaceConflict(confirmation, discardCurrent: true, requiresPendingConfirmation: true)
+    }
+
     private func resolveSpaceConflict(selected: SpaceView, discardCurrent: Bool) async {
-        guard !isProcessing, !hasPublished, let document else { return }
-        pendingSpaceSwitch = nil
+        guard let confirmation = makeSpaceSwitchConfirmation(selected),
+              let task = admitSpaceConflict(confirmation, discardCurrent: discardCurrent, requiresPendingConfirmation: false) else { return }
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
+    private func admitSpaceConflict(
+        _ confirmation: QuickCaptureSpaceSwitchConfirmation,
+        discardCurrent: Bool,
+        requiresPendingConfirmation: Bool
+    ) -> Task<Void, Never>? {
+        guard !Task.isCancelled, !isProcessing, !hasPublished,
+              isCurrentDraftOperation(confirmation.generation),
+              matchesSource(confirmation),
+              !confirmation.target.targetSpaceId.utf8.elementsEqual(confirmation.sourceSpaceId.utf8),
+              !requiresPendingConfirmation || pendingSpaceSwitchConfirmation?.id == confirmation.id else { return nil }
+
+        // Claim and consume the review synchronously, before creating a task.
+        // A second tap or retained action cannot enter the service a second time.
+        let generation = beginDraftOperation()
+        let operationId = UUID()
+        spaceConflictOperationId = operationId
         isProcessing = true
         finishEditing()
-        defer { isProcessing = false }
-        do {
-            // Resolve the destination before giving up anything in the current space.
-            await cleanupTasks[selected.targetSpaceId]?.value
-            let target = try await quickCaptureService.obtainDraft(spaceId: selected.targetSpaceId)
-            if discardCurrent {
-                try await quickCaptureService.clearDraft(objectId: document.objectId, spaceId: document.spaceId)
+        let task = Task {
+            await resolveSpaceConflict(
+                confirmation,
+                discardCurrent: discardCurrent,
+                generation: generation,
+                operationId: operationId
+            )
+        }
+        spaceConflictTask = task
+        return task
+    }
+
+    private func resolveSpaceConflict(
+        _ confirmation: QuickCaptureSpaceSwitchConfirmation,
+        discardCurrent: Bool,
+        generation: Int,
+        operationId: UUID
+    ) async {
+        defer {
+            if spaceConflictOperationId == operationId {
+                spaceConflictOperationId = nil
+                spaceConflictTask = nil
+                isProcessing = false
             }
-            setupDraft(details: target, spaceId: selected.targetSpaceId)
+        }
+        func isCurrentSource() -> Bool {
+            spaceConflictOperationId == operationId &&
+                isCurrentDraftOperation(generation) && matchesSource(confirmation)
+        }
+        do {
+            guard isCurrentSource(), !Task.isCancelled else { return }
+            // Resolve the destination before giving up anything in the reviewed
+            // source. Recheck after each suspension, before service admission.
+            await cleanupTasks[confirmation.target.targetSpaceId]?.value
+            guard isCurrentSource(), !Task.isCancelled else { return }
+            let target = try await quickCaptureService.obtainDraft(spaceId: confirmation.target.targetSpaceId)
+            guard isCurrentSource(), !Task.isCancelled else { return }
+            if discardCurrent {
+                try await quickCaptureService.clearDraft(
+                    objectId: confirmation.sourceObjectId,
+                    spaceId: confirmation.sourceSpaceId
+                )
+                // A positive original deletion ACK remains true if cancellation
+                // arrived during that RPC. Do not leave a current editor on the
+                // deleted source; a dismissed/replaced coordinator still retires.
+                guard isCurrentSource() else { return }
+            }
+            setupDraft(details: target, spaceId: confirmation.target.targetSpaceId)
         } catch {
+            guard isCurrentSource(), !Task.isCancelled, !(error is CancellationError) else { return }
             toastBarData = ToastBarData(Loc.QuickCapture.operationFailed, type: .failure)
         }
     }
 
+    func onSpaceSwitchPresentationDismissed() {
+        // SwiftUI also sets this binding to false when an action is selected.
+        // Keep its immutable review until the synchronous action or explicit
+        // cancel handles it; a new draft operation/dismissal retires it as well.
+        pendingSpaceSwitch = nil
+    }
+
+    func onCancelSpaceSwitch(_ confirmation: QuickCaptureSpaceSwitchConfirmation) {
+        guard pendingSpaceSwitchConfirmation?.id == confirmation.id else { return }
+        onCancelSpaceSwitch()
+    }
+
     func onCancelSpaceSwitch() {
         pendingSpaceSwitch = nil
+        pendingSpaceSwitchConfirmation = nil
+    }
+
+    private func presentSpaceSwitch(_ selected: SpaceView, generation: Int) {
+        guard isCurrentDraftOperation(generation),
+              let confirmation = makeSpaceSwitchConfirmation(selected) else { return }
+        pendingSpaceSwitchConfirmation = confirmation
+        pendingSpaceSwitch = selected
+    }
+
+    private func makeSpaceSwitchConfirmation(_ selected: SpaceView) -> QuickCaptureSpaceSwitchConfirmation? {
+        guard !hasDismissed, let document else { return nil }
+        return QuickCaptureSpaceSwitchConfirmation(
+            target: selected,
+            id: UUID(),
+            sourceObjectId: document.objectId,
+            sourceSpaceId: document.spaceId,
+            sourceDocument: ObjectIdentifier(document),
+            generation: draftGeneration
+        )
+    }
+
+    private func matchesSource(_ confirmation: QuickCaptureSpaceSwitchConfirmation) -> Bool {
+        guard let document else { return false }
+        return ObjectIdentifier(document) == confirmation.sourceDocument &&
+            document.objectId.utf8.elementsEqual(confirmation.sourceObjectId.utf8) &&
+            document.spaceId.utf8.elementsEqual(confirmation.sourceSpaceId.utf8)
     }
 
     // MARK: - Private
@@ -350,6 +494,7 @@ final class QuickCaptureCoordinatorViewModel {
         let generation = beginDraftOperation()
         do {
             await cleanupTasks[selected.targetSpaceId]?.value
+            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
             let details = try await quickCaptureService.moveDraft(
                 objectId: document.objectId,
                 from: currentSpaceId,
@@ -358,9 +503,10 @@ final class QuickCaptureCoordinatorViewModel {
             guard isCurrentDraftOperation(generation) else { return }
             setupDraft(details: details, spaceId: selected.targetSpaceId)
         } catch QuickCaptureError.targetHasContent {
-            pendingSpaceSwitch = selected
+            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
+            presentSpaceSwitch(selected, generation: generation)
         } catch {
-            guard isCurrentDraftOperation(generation) else { return }
+            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
             // The source draft is untouched on failure - the user stays on their text
             toastBarData = ToastBarData(Loc.QuickCapture.moveFailed, type: .failure)
         }
@@ -406,12 +552,14 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     private func beginDraftOperation() -> Int {
+        onCancelSpaceSwitch()
+        spaceConflictTask?.cancel()
         draftGeneration += 1
         return draftGeneration
     }
 
     private func isCurrentDraftOperation(_ generation: Int) -> Bool {
-        draftGeneration == generation
+        !hasDismissed && draftGeneration == generation
     }
 
     // Emptiness comes from what is actually written, not from the editorDeleteEmpty
@@ -445,13 +593,15 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     func openDraft(spaceId: String) async {
+        guard !hasDismissed, !Task.isCancelled else { return }
         let generation = beginDraftOperation()
         // Name the destination while it loads instead of showing an empty chip
         if editorData == nil { spaceView = findSpaceView(spaceId: spaceId) }
         do {
             await cleanupTasks[spaceId]?.value
+            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
             let details = try await quickCaptureService.obtainDraft(spaceId: spaceId)
-            guard isCurrentDraftOperation(generation) else { return }
+            guard isCurrentDraftOperation(generation), !Task.isCancelled else { return }
             let previousDocument = document
             let canCleanUpPrevious = !hasTypedThisSession
             setupDraft(details: details, spaceId: spaceId)
@@ -459,7 +609,7 @@ final class QuickCaptureCoordinatorViewModel {
                 scheduleEmptyDraftCleanup(document: previousDocument)
             }
         } catch {
-            guard isCurrentDraftOperation(generation) else { return }
+            guard isCurrentDraftOperation(generation), !Task.isCancelled, !(error is CancellationError) else { return }
             toastBarData = ToastBarData(error.localizedDescription, type: .failure)
             draftLoadFailed = editorData == nil
         }

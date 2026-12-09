@@ -1,0 +1,97 @@
+{
+  "schema": "pinkha.original-quickcapture-test-placement/2",
+  "atUTC": "2026-12-09T03:56:04.396764+00:00",
+  "sourceOnly": true,
+  "initialProductCommit": "881e13ddb303e6c9cc508cb83554875c2440e7a1",
+  "initialEvidenceHead": "aa0cbe353a82925a8d5a68896fc22b36791e2e16",
+  "fixturePlacementCommit": "04937f6582c1fdeda0130587a0cd58cbfd5f8496",
+  "change": "MOVE_ONLY_NEW_FIXTURE_BODY_IDENTICAL",
+  "oldPath": "AnyTypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+  "canonicalPath": "AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+  "fixture": {
+    "bytes": 36458,
+    "sha256": "c963f709aeaeab0038a015303dafeb15552cfa93535302bd9d8fb7938eb4d5c7",
+    "gitBlob": "67458350c413f754e9752e949a30329640bd67ac",
+    "testMethods": 24,
+    "bodyAndAssertionsUnchanged": true
+  },
+  "gitDelta": {
+    "status": "renamed",
+    "additions": 0,
+    "deletions": 0,
+    "otherFilesChanged": false
+  },
+  "testTrees": {
+    "upper": {
+      "beforeTree": "2a3d54a1315a77b1137edea19e36ebe52d83acdf",
+      "afterTree": "f6714b934e9343e8527892a292a065ea2637e4eb",
+      "beforeBlobs": 169,
+      "afterBlobs": 168,
+      "onlyExpectedPathDelta": true
+    },
+    "lower": {
+      "beforeTree": "a7be68f2f436e9f5a3eed5ba15cae844b2cb66a9",
+      "afterTree": "8b27be12fd4316292352e492b509c7fc02e9a00e",
+      "beforeBlobs": 39,
+      "afterBlobs": 40,
+      "onlyExpectedPathDelta": true
+    }
+  },
+  "originalSixFixtureBodiesUnchanged": true,
+  "productionUnchanged": true,
+  "projectAndPlan": [
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "unchangedFromOriginalCurrentRootAndBase": true
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "unchangedFromOriginalCurrentRootAndBase": true
+    }
+  ],
+  "metadataRead": {
+    "candidateRef": "aa0cbe353a82925a8d5a68896fc22b36791e2e16",
+    "rootCurrentFixedRef": "0ce1a9bacaf0a19616f0a7258af13c2085bd6a70",
+    "completePBXObjects": 404,
+    "completeMetadataBodies": 12,
+    "completeTrees": 4
+  },
+  "originalTarget": {
+    "id": "03C5C53F22DFD90C00DD91DE",
+    "name": "AnytypeTests",
+    "host": "$(BUILT_PRODUCTS_DIR)/Anytype.app/Anytype",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "synchronizedPath": "AnytypeTests",
+    "newFixtureExcluded": false,
+    "explicitTestCaseFilters": false,
+    "sourceMembership": "MATCHES_ORIGINAL_SYNCHRONIZED_GROUP",
+    "runtimeDiscovery": "NOT_RUN"
+  },
+  "FactoryVisibility": {
+    "originalUnconditionalReexport": "@_exported import Factory",
+    "source": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+    "sourceBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+    "originalAppSourcesMembership": true,
+    "testProduct": "3DF266E02BE9382F0038249A",
+    "testFrameworkBuildFile": "3DF266E12BE9382F0038249A",
+    "speculativeImportAdded": false
+  },
+  "dismissalQualification": "onDismiss retires its generation then awaits the owned conflict task, including an already admitted original RPC. Cancellation is a signal, not forced native cancellation, rollback, bounded completion or service atomicity.",
+  "outsideTapQualification": "Presentation binding false alone does not distinguish an iPad outside-tap from action-driven dismissal. No outside-tap semantics claimed.",
+  "qualification": {
+    "Native": 0,
+    "SwiftParse": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "originalAppBuild": "NOT_RUN",
+    "new24Cases": "NOT_RUN",
+    "originalSixRegression": "NOT_RUN",
+    "deviceUI": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  }
+}
