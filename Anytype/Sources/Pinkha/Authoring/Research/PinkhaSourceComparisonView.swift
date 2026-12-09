@@ -1,4 +1,5 @@
 import SwiftUI
+import Observation
 import PinkhaKit
 import TorahInspectorCore
 
@@ -27,6 +28,9 @@ struct PinkhaSourceComparisonView: View {
     @State private var choosingPane: ChoosingPane?
     @State private var showsTextDifferences = false
     @State private var differencePresentation = PinkhaSourceComparisonDifferences.Presentation()
+    @State private var differenceReview = PinkhaSourceComparisonDifferenceReviewPresentation()
+    @State private var showsDifferenceReviewMatches = false
+    @State private var showsDifferenceReviewText = true
     @State private var insertion = PinkhaSourceComparisonInsertion()
     @State private var passage = PinkhaSourceComparisonPassage.Presentation()
     @State private var leftPassageGeneration = UUID()
@@ -136,6 +140,22 @@ struct PinkhaSourceComparisonView: View {
         return differencePresentation.result(for: pair)
     }
 
+    private var differenceReviewContext: PinkhaSourceComparisonDifferenceReviewPresentation.Context {
+        .init(pair: differencePair, left: leftDocument, right: rightDocument,
+              isEnabled: showsTextDifferences,
+              isLoading: leftPane.isLoading || rightPane.isLoading,
+              hasError: leftPane.error != nil || rightPane.error != nil,
+              insertionInFlight: anyInsertionInFlight)
+    }
+
+    private var activeDifferenceReview: Differences.Review? {
+        guard differenceReviewContext.permitsReview, let pair = differencePair,
+              let current = differencePresentation.review(for: pair),
+              current.comparison.isAvailable, differenceReview.id != nil,
+              differenceReview.review?.id == current.id else { return nil }
+        return differenceReview.review
+    }
+
     private var findContext: Find.Context {
         .init(left: leftRequestID.input, right: rightRequestID.input,
               leftRetry: leftRetryGeneration, rightRetry: rightRetryGeneration,
@@ -221,6 +241,7 @@ struct PinkhaSourceComparisonView: View {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(tr("סגירה", "Close")) {
                         guard !anyInsertionInFlight else { return }
+                        differenceReview.retire()
                         dismiss()
                     }
                     .disabled(anyInsertionInFlight)
@@ -262,16 +283,20 @@ struct PinkhaSourceComparisonView: View {
                 retireAlignment()
                 insertion.retire()
                 passage.retire()
+                differenceReview.retire()
                 differencePresentation.invalidate()
                 leftPane.invalidate()
                 rightPane.invalidate()
             }
             .onChange(of: showsFind) { _, enabled in if !enabled { retireFind() } }
             .onChange(of: findQuery) { _, _ in retireFind() }
-            .onChange(of: locale.identifier) { _, _ in retireFind() }
+            .onChange(of: locale.identifier) { _, value in
+                retireFind()
+                if let id = differenceReview.id { differenceReview.setLocale(value, presentationID: id) }
+            }
             .onChange(of: anyInsertionInFlight) { _, active in
-                if active { retireFind(); retireAlignment() }
-                else { refreshAlignment() }
+                if active { retireFind(); retireAlignment(); differenceReview.retire() }
+                else { refreshAlignment(); refreshDifferenceReview() }
             }
             .onChange(of: showsAlignment) { _, enabled in if enabled { refreshAlignment() } }
             .onChange(of: currentPassageScope) { _, scope in
@@ -280,7 +305,8 @@ struct PinkhaSourceComparisonView: View {
                 passage.invalidate(scope: scope)
             }
             .onChange(of: showsTextDifferences) { _, enabled in
-                if enabled { refreshDifferences() }
+                if enabled { refreshDifferences(); refreshDifferenceReview() }
+                else { differenceReview.retire() }
             }
             .onChange(of: hasAlignedSegments) { _, aligned in
                 if !aligned { synchronizesScroll = false }
@@ -842,8 +868,7 @@ struct PinkhaSourceComparisonView: View {
                         Text(tr("הקטעים שהשתנו מסומנים בקו תחתי.", "Changed passages are underlined."))
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-comparison-differences-legend")
-                        Button(tr("ההבדל הבא", "Next difference"), action: jumpToNextDifference)
-                            .accessibilityIdentifier("pinkha-comparison-next-difference")
+                        differenceReviewControls
                     }
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
@@ -851,6 +876,218 @@ struct PinkhaSourceComparisonView: View {
         } else {
             Text(tr("ממתין לטעינת שני המקורות כדי להשוות.", "Waiting for both sources before comparing."))
                 .foregroundStyle(Color.Text.secondary)
+        }
+    }
+
+
+    @ViewBuilder
+    private var differenceReviewControls: some View {
+        if let review = activeDifferenceReview, let presentationID = differenceReview.id,
+           let navigation = differenceReview.navigation {
+            VStack(alignment: .leading, spacing: 8) {
+                HStack {
+                    TextField(tr("חיפוש בהבדלים", "Search changed passages"), text: Binding(
+                        get: { differenceReview.id == presentationID ? differenceReview.query : "" },
+                        set: { differenceReview.setQuery($0, presentationID: presentationID,
+                                                         localeIdentifier: locale.identifier) }))
+                        .textFieldStyle(.roundedBorder)
+                        .accessibilityIdentifier("pinkha-difference-review-query")
+                    Button(tr("ניקוי", "Clear")) {
+                        differenceReview.setQuery("", presentationID: presentationID,
+                                                  localeIdentifier: locale.identifier)
+                    }
+                    .disabled(differenceReview.query.isEmpty)
+                    .accessibilityIdentifier("pinkha-difference-review-reset")
+                }
+                Text(tr("\(navigation.rows.count) מתוך \(review.rows.count) קטעים שהשתנו. החיפוש חל על שני הנוסחים ועל ההפניות, רק בקטעים שהשתנו.",
+                        "\(navigation.rows.count) of \(review.rows.count) changed passages. Search covers both texts and references, only in changed passages."))
+                    .font(.caption)
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("pinkha-difference-review-coverage")
+                HStack {
+                    Button(tr("ההבדל הקודם", "Previous difference")) {
+                        moveDifferenceReview(.previous, presentationID: presentationID, navigationID: navigation.id)
+                    }
+                    .accessibilityIdentifier("pinkha-difference-review-previous")
+                    Spacer()
+                    Text(tr("\(navigation.position ?? 0) מתוך \(navigation.rows.count)",
+                            "\(navigation.position ?? 0) of \(navigation.rows.count)"))
+                        .font(.caption)
+                        .accessibilityIdentifier("pinkha-difference-review-position")
+                    Spacer()
+                    Button(tr("ההבדל הבא", "Next difference")) {
+                        moveDifferenceReview(.next, presentationID: presentationID, navigationID: navigation.id)
+                    }
+                    .accessibilityIdentifier("pinkha-comparison-next-difference")
+                }
+                .disabled(navigation.rows.isEmpty)
+                if navigation.rows.isEmpty && !review.rows.isEmpty {
+                    Text(tr("אין קטעים שהשתנו התואמים לחיפוש. אפשר לנקות את החיפוש.",
+                            "No changed passages match this search. Clear the query to see all differences."))
+                        .foregroundStyle(Color.Text.secondary)
+                        .accessibilityIdentifier("pinkha-difference-review-filtered-empty")
+                }
+                DisclosureGroup(tr("בחירת קטע שהשתנה", "Choose a changed passage"),
+                                isExpanded: $showsDifferenceReviewMatches) {
+                    ScrollView {
+                        LazyVStack(alignment: .leading, spacing: 8) {
+                            ForEach(navigation.rows) { row in
+                                Button {
+                                    selectDifferenceReview(row.id, presentationID: presentationID,
+                                                           navigationID: navigation.id)
+                                } label: {
+                                    HStack(alignment: .top, spacing: 8) {
+                                        VStack(alignment: .leading, spacing: 4) {
+                                            Text(he ? row.first.hebrewRef ?? row.first.canonicalRef
+                                                    : row.first.canonicalRef)
+                                            Text(row.first.text).lineLimit(2)
+                                            Text(row.second.text).lineLimit(2)
+                                        }
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                        if navigation.selectedID == row.id {
+                                            Image(systemName: "checkmark").accessibilityHidden(true)
+                                        }
+                                    }
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .accessibilityValue(navigation.selectedID == row.id
+                                                    ? tr("נבחר", "Selected") : "")
+                                .accessibilityIdentifier("pinkha-difference-review-row-\(row.id)")
+                            }
+                        }
+                    }
+                    .frame(maxHeight: 150)
+                }
+                .accessibilityIdentifier("pinkha-difference-review-list")
+                if let selected = navigation.selected {
+                    DisclosureGroup(tr("שני הנוסחים המלאים", "Both complete texts"),
+                                    isExpanded: $showsDifferenceReviewText) {
+                        ScrollView {
+                            VStack(alignment: .leading, spacing: 12) {
+                                differenceReviewText(review: review, row: selected, side: .first,
+                                                     presentationID: presentationID, navigationID: navigation.id)
+                                Divider()
+                                differenceReviewText(review: review, row: selected, side: .second,
+                                                     presentationID: presentationID, navigationID: navigation.id)
+                            }
+                        }
+                        .frame(maxHeight: 220)
+                    }
+                    .accessibilityIdentifier("pinkha-difference-review-full-text")
+                }
+            }
+            .disabled(anyInsertionInFlight)
+        } else if let error = differenceReview.error {
+            Text(differenceReviewError(error))
+                .foregroundStyle(Color.Text.secondary)
+                .accessibilityIdentifier("pinkha-difference-review-error")
+        } else if anyInsertionInFlight {
+            Text(tr("סקירת ההבדלים תתחדש לאחר סיום הפעולה הנוכחית.",
+                    "Difference review resumes after the current operation finishes."))
+                .foregroundStyle(Color.Text.secondary)
+        } else if let pair = differencePair, differencePresentation.reviewError(for: pair) != nil {
+            Text(tr("לא ניתן לאמת את מלוא הטקסטים לסקירה. אפשר לטעון את המקורות מחדש.",
+                    "The complete texts could not be validated for review. You can reload the sources."))
+                .foregroundStyle(Color.Text.secondary)
+                .accessibilityIdentifier("pinkha-difference-review-unavailable")
+        }
+    }
+
+    private func differenceReviewText(review: Differences.Review, row: Differences.Review.Row,
+                                      side: Differences.Review.Side, presentationID: UUID,
+                                      navigationID: UUID) -> some View {
+        let document = review.document(for: side)
+        let segment = row.segment(for: side)
+        let first = side == .first
+        return VStack(alignment: .leading, spacing: 6) {
+            Text(first ? tr("נוסח ראשון", "First text") : tr("נוסח שני", "Second text"))
+                .font(.caption).foregroundStyle(Color.Text.secondary)
+            Text(he ? document.version.versionTitleInHebrew ?? document.version.versionTitle
+                    : document.version.versionTitle)
+                .font(.caption)
+            Text(document.providerID).font(.caption).foregroundStyle(Color.Text.secondary)
+            if let license = document.version.license, !license.isEmpty {
+                Text(license).font(.caption).foregroundStyle(Color.Text.secondary)
+            }
+            comparisonText(segment.text, changes: row.changes, firstPane: first)
+                .textSelection(.enabled)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .environment(\.layoutDirection, document.version.direction == "rtl" ? .rightToLeft : .leftToRight)
+                .accessibilityIdentifier("pinkha-difference-review-\(side.rawValue)-text")
+            Button(first ? tr("פתיחת הקטע הראשון במקור", "Open first original passage")
+                         : tr("פתיחת הקטע השני במקור", "Open second original passage")) {
+                openDifferenceReview(row.id, side: side, presentationID: presentationID, navigationID: navigationID)
+            }
+            .accessibilityIdentifier("pinkha-difference-review-\(side.rawValue)-open")
+        }
+    }
+
+    private func refreshDifferenceReview() {
+        let context = differenceReviewContext
+        let review = context.pair.flatMap { differencePresentation.review(for: $0) }
+        differenceReview.install(review, context: context, localeIdentifier: locale.identifier)
+    }
+
+    private func selectDifferenceReview(_ rowID: String, presentationID: UUID, navigationID: UUID) {
+        guard activeDifferenceReview != nil else {
+            differenceReview.retire(presentationID: presentationID)
+            return
+        }
+        do {
+            let row = try differenceReview.select(rowID, presentationID: presentationID,
+                                                  navigationID: navigationID, context: differenceReviewContext)
+            leftVisibleSegment = row.first.id
+            rightVisibleSegment = row.second.id
+        } catch {
+            // The actual presentation owns errors only for its matching identity.
+        }
+    }
+
+    private func moveDifferenceReview(_ direction: Differences.Review.Direction,
+                                      presentationID: UUID, navigationID: UUID) {
+        guard activeDifferenceReview != nil else {
+            differenceReview.retire(presentationID: presentationID)
+            return
+        }
+        do {
+            if let row = try differenceReview.move(direction, presentationID: presentationID,
+                                                   navigationID: navigationID, context: differenceReviewContext) {
+                leftVisibleSegment = row.first.id
+                rightVisibleSegment = row.second.id
+            }
+        } catch {
+            // A stale callback must not publish an error into its successor.
+        }
+    }
+
+    private func openDifferenceReview(_ rowID: String, side: Differences.Review.Side,
+                                     presentationID: UUID, navigationID: UUID) {
+        guard activeDifferenceReview != nil else {
+            differenceReview.retire(presentationID: presentationID)
+            return
+        }
+        let context = differenceReviewContext
+        do {
+            let row = try differenceReview.consumeReader(rowID, presentationID: presentationID,
+                                                         navigationID: navigationID, context: context)
+            if side == .first, let document = context.left {
+                open(document: document, pane: leftPane, source: left, segmentRef: row.first.canonicalRef)
+            } else if side == .second, let document = context.right {
+                open(document: document, pane: rightPane, source: right, segmentRef: row.second.canonicalRef)
+            }
+        } catch {
+            // Current validation failures are already retained by the presentation.
+        }
+    }
+
+    private func differenceReviewError(_ failure: Differences.Review.Failure) -> String {
+        switch failure {
+        case .changedPresentation, .changedPair, .changedDocument, .missingRow:
+            tr("המקורות או הסקירה השתנו. יש לפתוח מחדש את סקירת ההבדלים לפני ניווט.",
+               "The sources or review changed. Reopen difference review before navigating.")
+        case .invalidDocumentPayload:
+            tr("לא ניתן לאמת את מלוא הטקסטים לסקירה.", "The complete texts could not be validated for review.")
         }
     }
 
@@ -880,6 +1117,7 @@ struct PinkhaSourceComparisonView: View {
               let request = differencePresentation.request(for: pair),
               request.pair == pair, differencePresentation.result(for: pair) == nil else { return }
         differencePresentation.complete(request, left: leftDocument, right: rightDocument)
+        refreshDifferenceReview()
     }
 
     private func jumpToNextDifference() {
@@ -1082,6 +1320,7 @@ struct PinkhaSourceComparisonView: View {
 
     private func loadLeft() async {
         guard !Task.isCancelled else { return }
+        differenceReview.retire()
         leftPassageGeneration = UUID()
         passage.invalidate(side: .first)
         retireFind()
@@ -1103,6 +1342,7 @@ struct PinkhaSourceComparisonView: View {
 
     private func loadRight() async {
         guard !Task.isCancelled else { return }
+        differenceReview.retire()
         rightPassageGeneration = UUID()
         passage.invalidate(side: .second)
         retireFind()
@@ -1137,5 +1377,119 @@ struct PinkhaSourceComparisonView: View {
             openSource(selection)
             dismiss()
         } catch { navigationError = error }
+    }
+}
+
+/// Owns only the transient difference-review UI. The caller supplies the real
+/// pane context at admission and every action; no provider or write is invoked.
+@MainActor
+@Observable
+final class PinkhaSourceComparisonDifferenceReviewPresentation {
+    typealias Review = PinkhaSourceComparisonDifferences.Review
+    typealias Pair = PinkhaSourceComparisonDifferences.Pair
+
+    struct Context {
+        let pair: Pair?
+        let left: TorahTextDocument?
+        let right: TorahTextDocument?
+        var isEnabled = true
+        var isLoading = false
+        var hasError = false
+        var insertionInFlight = false
+
+        var permitsReview: Bool {
+            isEnabled && !isLoading && !hasError && !insertionInFlight
+                && pair != nil && left != nil && right != nil
+        }
+    }
+
+    private(set) var id: UUID?
+    private(set) var review: Review?
+    private(set) var navigation: Review.Navigation?
+    private(set) var query = ""
+    private(set) var error: Review.Failure?
+
+    func install(_ review: Review?, context: Context, localeIdentifier: String) {
+        guard context.permitsReview, let review, review.comparison.isAvailable,
+              let pair = context.pair else { retire(); return }
+        do {
+            try review.validate(pair: pair, left: context.left, right: context.right)
+        } catch {
+            retire(error: (error as? Review.Failure) ?? .invalidDocumentPayload)
+            return
+        }
+        if self.review?.id == review.id, id != nil {
+            if navigation?.localeIdentifier != localeIdentifier {
+                navigation = .init(review: review, query: query, localeIdentifier: localeIdentifier,
+                                   selectedID: navigation?.selectedID)
+            }
+            return
+        }
+        // Reopening even the same cached Core review gets a new UI identity.
+        id = UUID()
+        self.review = review
+        query = ""
+        navigation = .init(review: review, query: "", localeIdentifier: localeIdentifier)
+        error = nil
+    }
+
+    func setQuery(_ query: String, presentationID: UUID, localeIdentifier: String) {
+        guard id == presentationID, let review else { return }
+        self.query = query
+        navigation = .init(review: review, query: query, localeIdentifier: localeIdentifier,
+                           selectedID: navigation?.selectedID)
+    }
+
+    func setLocale(_ localeIdentifier: String, presentationID: UUID) {
+        guard id == presentationID, navigation?.localeIdentifier != localeIdentifier else { return }
+        setQuery(query, presentationID: presentationID, localeIdentifier: localeIdentifier)
+    }
+
+    @discardableResult
+    func select(_ rowID: String, presentationID: UUID, navigationID: UUID,
+                context: Context) throws -> Review.Row {
+        guard id == presentationID, let review, var navigation,
+              navigation.id == navigationID else { throw Review.Failure.changedPresentation }
+        do {
+            guard context.permitsReview else { throw Review.Failure.changedPresentation }
+            guard let pair = context.pair else { throw Review.Failure.changedPair }
+            let row = try review.validatedRow(rowID, pair: pair, left: context.left, right: context.right)
+            guard navigation.select(rowID) else { throw Review.Failure.missingRow }
+            self.navigation = navigation
+            return row
+        } catch {
+            let failure = (error as? Review.Failure) ?? .invalidDocumentPayload
+            retire(presentationID: presentationID, error: failure)
+            throw failure
+        }
+    }
+
+    @discardableResult
+    func move(_ direction: Review.Direction, presentationID: UUID, navigationID: UUID,
+              context: Context) throws -> Review.Row? {
+        guard id == presentationID, let navigation,
+              navigation.id == navigationID else { throw Review.Failure.changedPresentation }
+        guard let row = navigation.moving(direction) else { return nil }
+        return try select(row.id, presentationID: presentationID, navigationID: navigationID, context: context)
+    }
+
+    /// Consumes the current UI before the View enters its unchanged original
+    /// reader callback. A second invocation cannot reuse this admission.
+    func consumeReader(_ rowID: String, presentationID: UUID, navigationID: UUID,
+                       context: Context) throws -> Review.Row {
+        let row = try select(rowID, presentationID: presentationID, navigationID: navigationID, context: context)
+        retire(presentationID: presentationID)
+        return row
+    }
+
+    /// A delayed cleanup from an old presentation cannot retire a replacement.
+    /// This never cancels or clears an original admitted insertion operation.
+    func retire(presentationID: UUID? = nil, error: Review.Failure? = nil) {
+        if let presentationID, id != presentationID { return }
+        id = nil
+        review = nil
+        navigation = nil
+        query = ""
+        self.error = error
     }
 }

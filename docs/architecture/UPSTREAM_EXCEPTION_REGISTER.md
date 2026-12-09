@@ -1263,3 +1263,16 @@ The 16 new Core and 16 new App methods exercise the real projection and the
 presentation consumed by the live View. No Swift, App, Native, mounted UI, RTL,
 device, timing or memory acceptance has been executed for this feature.
 Full source/inverse/target evidence: docs/validation/20261209-next-topic-question-overlap/.
+
+
+## Original IDEA09 difference review — Research continuation (2026-12-09)
+
+- Original author: agent-30674a23edc04dc3b3771c6d255c64dd / chat-b7578f4c020e43849da5337f9fd906ab. Own OPEN task1221353915594972 under original1221180249548307.
+- Positive exact Root grant46db6a5ff02de0526cceaf612a3c62135d1e9fafab5afd6453c0bf173833acb3; canonicalmsg-5b9761264f27445a9818cabe55ab0f35. This is the original positively transferred consumer continuation, not release of another producer.
+- Base b0ec8276ad8103c1b53b7a50d2012dc0b55d65f6 / tree654594c2519372c8dd52e0b52583aa5d266c4115. Official anyproto/anytype-swift develop was read as7f4faf14b1d14274564a182c223d408527ce028f.
+- Existing downstream consumers: Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonDifferences.swift and Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift.
+- New genuine fixtures: Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonDifferenceReviewTests.swift and AnytypeTests/PinkhaSourceComparisonDifferenceReviewPresentationTests.swift.
+- Adds actual accepted-difference review, direct choice, Previous/Next, query over both changed texts and references, complete paired text, and the unchanged original reader route. Current Pair plus complete original DTO witnesses and presentation/filter generations protect each explicit action.
+- Preserves the original difference admission and exact text-run algorithm, original14 Core methods, current Study543ce lineage, Pane/Find/Alignment/model/reader/insertion/renderer/provider/SDK ownership, and all four target configuration bodies. No producer or upstream source change.
+- Own normal branch: codex/chatgpt-wave15-next-original-source-difference-review-20261209-r1. Evidence: docs/validation/20261209-next-source-difference-review/.
+- Source-only proof: whole6+14 inverses; new16 Core and16 App methods. All Swift/Core/App/Native/provider/mounted/RTL/device/performance outcomes remain NOT_RUN. No retry, persistence or permission guarantee is introduced.
