@@ -16,6 +16,7 @@ struct ObjectTypeTemplatePickerView: View {
     var body: some View {
         content
             .task {
+                guard !Task.isCancelled else { return }
                 model.onAppear()
                 await model.setupSubscriptions()
             }

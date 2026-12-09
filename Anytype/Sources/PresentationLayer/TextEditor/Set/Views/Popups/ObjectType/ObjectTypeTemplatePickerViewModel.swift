@@ -157,8 +157,10 @@ final class ObjectTypeTemplatePickerViewModel: ObservableObject {
     }
 
     func setupSubscriptions() async {
-        guard let presentation, isCurrent(presentation) else { return }
-        guard !Task.isCancelled else {
+        // A task cancelled before entry has not acquired a presentation or read lifetime.
+        guard !Task.isCancelled else { return }
+        guard let presentation else { return }
+        guard isCurrent(presentation) else {
             retirePresentation(presentation)
             return
         }

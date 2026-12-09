@@ -294,4 +294,47 @@ final class ObjectTypeTemplateSubscriptionLifetimeTests: XCTestCase {
             XCTAssertNotNil(f.model.operationFailure)
         }
     }
+
+    func testAlreadyClosedDocumentCannotKeepAnUnstartedReadPresentationLoading() async throws {
+        try await withTemplateWorkflowFixture { f in
+            f.document.setOpened(false)
+            f.model.onAppear()
+            let read = f.startRead()
+            try await f.waitForAttempt(read)
+            XCTAssertNil(f.model.presentationID)
+            XCTAssertFalse(f.model.isLoadingTemplates)
+            XCTAssertTrue(f.model.templates.isEmpty)
+            let starts = await f.subscription.startCount
+            let stops = await f.subscription.stopCount
+            XCTAssertEqual(starts, 0)
+            XCTAssertEqual(stops, 0)
+        }
+    }
+
+    func testCancellationBeforeSetupEntryCannotRetireTheReplacementPresentation() async throws {
+        try await withTemplateWorkflowFixture { f in
+            try await f.load()
+            f.model.onDisappear()
+            f.model.onAppear()
+            let current = try XCTUnwrap(f.model.presentationID)
+            // MainActor has not yielded: this setup task has not entered or acquired a read.
+            let cancelled = f.startRead()
+            f.cancelRead(1)
+            try await f.waitForAttempt(cancelled)
+            XCTAssertEqual(f.model.presentationID, current)
+            XCTAssertTrue(f.model.isLoadingTemplates)
+
+            _ = f.startRead()
+            _ = try await f.waitForStart(1)
+            await f.subscription.publish(1, rows: [f.template("current-after-cancel")])
+            try await f.waitUntil("current presentation after unentered cancellation") {
+                f.model.templates.first?.id == "template-current-after-cancel"
+            }
+            XCTAssertEqual(f.model.presentationID, current)
+            let starts = await f.subscription.startCount
+            let maximum = await f.subscription.maximumActiveCount
+            XCTAssertEqual(starts, 2)
+            XCTAssertEqual(maximum, 1)
+        }
+    }
 }
