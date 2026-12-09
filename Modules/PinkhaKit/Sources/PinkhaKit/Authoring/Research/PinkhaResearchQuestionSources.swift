@@ -76,12 +76,30 @@ public struct PinkhaResearchQuestionSources: Sendable {
         }
     }
 
+    /// The question generation and complete original record set remain bound to
+    /// the existing citation review. The target contains original ordinals, not
+    /// a deduplicated reference or the order in which the user selected rows.
+    public struct CitationSelection: Sendable {
+        public let questionInput: Input
+        public let citationInput: PinkhaResearchCitationReview.Input
+        public let target: PinkhaResearchCitationReview.Target
+
+        fileprivate init(questionInput: Input, citationInput: PinkhaResearchCitationReview.Input,
+                         ordinals: [Int]) {
+            self.questionInput = questionInput
+            self.citationInput = citationInput
+            target = .rows(ordinals)
+        }
+    }
+
     public let input: Input
     public let rows: [Row]
     public let unavailableRecordCount: Int
+    private let originalRecords: [TorahStoredAssociationRecord]
 
     public init(input: Input, records: [TorahStoredAssociationRecord]) {
         self.input = input
+        originalRecords = records
         let question = input.question
         let scoped = records.filter {
             $0.spaceId.utf8.elementsEqual(question.spaceID.utf8)
@@ -117,6 +135,45 @@ public struct PinkhaResearchQuestionSources: Sendable {
         }
         self.rows = rows
         unavailableRecordCount = unavailable
+    }
+
+    /// Reuse the original full-record citation witness, including records that
+    /// are unrelated to this question or unavailable in its visible projection.
+    public func citationInput(scope: PinkhaResearchCitationReview.Scope) throws
+        -> PinkhaResearchCitationReview.Input {
+        guard scope.spaceID.utf8.elementsEqual(input.question.spaceID.utf8),
+              scope.objectID.utf8.elementsEqual(input.question.objectID.utf8) else {
+            throw PinkhaResearchCitationReview.Failure.invalidScope
+        }
+        return try .init(scope: scope, records: originalRecords)
+    }
+
+    /// Only the original eligible question-linked rows can become a Copy target.
+    /// Their exact storage target and raw item ID select original occurrences.
+    public func citationSelection(for selectedIDs: Set<Row.ID>,
+                                  scope: PinkhaResearchCitationReview.Scope) throws -> CitationSelection {
+        try Task.checkCancellation()
+        guard !selectedIDs.isEmpty, selectedIDs.isSubset(of: Set(rows.map(\.id))) else {
+            throw PinkhaResearchError.missingItem
+        }
+        let current = try citationInput(scope: scope)
+        let ordinals = originalRecords.enumerated().compactMap { ordinal, record in
+            selectedIDs.contains(Row.ID(record)) ? ordinal : nil
+        }
+        guard ordinals.count == selectedIDs.count else { throw PinkhaResearchError.missingItem }
+        return CitationSelection(questionInput: input, citationInput: current, ordinals: ordinals)
+    }
+
+    /// Call after the original authorized question/source reread. Both accepted
+    /// generations, the full question, hidden records and original order matter.
+    public func validateCitationSelection(_ expected: CitationSelection,
+                                         scope: PinkhaResearchCitationReview.Scope) throws
+        -> PinkhaResearchCitationReview.Input {
+        try Task.checkCancellation()
+        guard input == expected.questionInput else { throw PinkhaResearchError.writeConflict }
+        let current = try citationInput(scope: scope)
+        guard current.matches(expected.citationInput) else { throw PinkhaResearchError.writeConflict }
+        return current
     }
 
     /// Call on a fresh, authorized projection before navigation. A retained
