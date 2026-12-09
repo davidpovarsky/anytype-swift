@@ -1,0 +1,18 @@
+{
+  "correction": "Select w:bottom only inside original paragraph-border w:pBdr nodes; keep the real table assertions and every other fixture byte.",
+  "evidenceKind": "Independent source analysis; Swift/Native not executed",
+  "finding": "A document-wide w:bottom query includes unchanged table border and table-cell margin nodes as well as the intended divider paragraph border. The unchanged table-plus-divider source has three such names, so the expected count1 is wrong independent of the product fix.",
+  "method": "testQuotesDoNotChangeNeighbouringNativeContentAndPackageProvenance",
+  "originalFixture": {
+    "bytes": 31758,
+    "gitBlob": "7fa9d4000ff2ae960f9e413dee0797249839d624",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-quote-fidelity-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXQuotePresentationTests.swift",
+    "sha256": "edce69b1bc628cfb3810153a7f9983fed2db8b313192168ceb8029d4a0aa9393"
+  },
+  "originalHistoryPreserved": true,
+  "originalProduct": "372beef3dee5e5182d7cb73cd30a4ae737168dd2",
+  "originalReadbackLeaf": "12725b236ca8bd95294830e9f4c32a568e0644e1",
+  "producerCorrectionRequested": false,
+  "reviewer": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "schema": "original-quote-fixture-source-finding/1"
+}

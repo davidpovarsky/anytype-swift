@@ -1,0 +1,47 @@
+{
+  "after": {
+    "bytes": 31795,
+    "gitBlob": "dfeb22c3d1848f4bb442747da7c4395c55d6cb21",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-quote-fidelity-preclaim-r1/source-r2-paragraph-border/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXQuotePresentationTests.swift",
+    "sha256": "1d965f0cf1af83bfb53a98086c42679c770059b4dd973e990525150d72dc00e8"
+  },
+  "before": {
+    "bytes": 31758,
+    "gitBlob": "7fa9d4000ff2ae960f9e413dee0797249839d624",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-quote-fidelity-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXQuotePresentationTests.swift",
+    "sha256": "edce69b1bc628cfb3810153a7f9983fed2db8b313192168ceb8029d4a0aa9393"
+  },
+  "identicalBaselineCandidate": true,
+  "operations": [
+    {
+      "after": "XCTAssertEqual(document.descendants(\"w:pBdr\").flatMap { $0.descendants(\"w:bottom\") }.count, 1)",
+      "before": "XCTAssertEqual(document.descendants(\"w:bottom\").count, 1)",
+      "count": 1
+    }
+  ],
+  "originalProductInverse": {
+    "bytes": 37000,
+    "gitBlob": "aae339111fccb2046dfcb7224366100ac62799e3",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-quote-fidelity-preclaim-r1/source-r1/docs/product-whole-inverse-r1.json",
+    "sha256": "1c1b22d991c69d477533395b068794d8735bc14875385762e262ff6b5f1f9387"
+  },
+  "productWriterByteExact": {
+    "bytes": 57265,
+    "gitBlob": "6967ad7e6a89c8983ced270f2049a6a004bc1855",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-original-quote-fidelity-preclaim-r1/source-r2-paragraph-border/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+    "sha256": "d4197e8e7014b43eb849266e80b7db481327a09536f99ee64140e5c329000b55"
+  },
+  "schema": "original-quote-fixture-whole-inverse/2",
+  "sourceOnly": true,
+  "unchangedEightMethods": [
+    "testQuoteStyleDoesNotInventItalicWhileExplicitRunsRemainItalic",
+    "testPhysicalQuoteBorderFollowsOriginalResolvedParagraphDirection",
+    "testNativeAccentAndTwoPointBarPreserveInheritedAndNestedIndents",
+    "testRichQuotedContentRetainsExactStylesColorsLinksAndUTF16Boundaries",
+    "testQuotedFootnoteBodiesRetainRealMarkersOrderAndFullOriginalContent",
+    "testQuotesDoNotChangeNeighbouringNativeContentAndPackageProvenance",
+    "testQuoteLineBreaksTabsControlsAndCombiningTextAreExact",
+    "testLongQuotedDocumentPreservesEveryOccurrenceAndBoundary"
+  ],
+  "wholeForwardAndReverseExact": true
+}
