@@ -92,6 +92,21 @@ public struct PinkhaResearchQuestionSources: Sendable {
         }
     }
 
+    /// An exact pair of eligible question-linked occurrences. The original
+    /// citation witness retains every record, including the unselected rows.
+    public struct ComparisonSelection: Sendable {
+        public let citationSelection: CitationSelection
+        public let firstOrdinal: Int
+        public let secondOrdinal: Int
+        public var questionInput: Input { citationSelection.questionInput }
+
+        fileprivate init(citationSelection: CitationSelection, first: Int, second: Int) {
+            self.citationSelection = citationSelection
+            firstOrdinal = first
+            secondOrdinal = second
+        }
+    }
+
     public let input: Input
     public let rows: [Row]
     public let unavailableRecordCount: Int
@@ -174,6 +189,47 @@ public struct PinkhaResearchQuestionSources: Sendable {
         let current = try citationInput(scope: scope)
         guard current.matches(expected.citationInput) else { throw PinkhaResearchError.writeConflict }
         return current
+    }
+
+    /// Reuse the eligible row identities and original occurrence order. A pair
+    /// is two occurrences, including when both refer to the same canonical text.
+    public func comparisonSelection(for selectedIDs: Set<Row.ID>,
+                                    scope: PinkhaDocumentReferenceComparison.Scope) throws -> ComparisonSelection {
+        let selected = try citationSelection(for: selectedIDs, scope: scope)
+        guard case .rows(let ordinals) = selected.target, ordinals.count == 2 else {
+            throw PinkhaDocumentReferenceComparison.Failure.chooseTwo
+        }
+        return ComparisonSelection(citationSelection: selected, first: ordinals[0], second: ordinals[1])
+    }
+
+    /// Both question and source generations and the complete hidden payload are
+    /// checked again after the original authorized question/source read.
+    public func validateComparisonSelection(_ expected: ComparisonSelection,
+                                            scope: PinkhaDocumentReferenceComparison.Scope) throws
+        -> PinkhaDocumentReferenceComparison.Input {
+        try validateCitationSelection(expected.citationSelection, scope: scope)
+    }
+
+    /// Admit a freshly checked question pair through the existing comparison
+    /// state machine. It supplies the original transient carriers and one-use
+    /// dismissal/reader lifecycle; this adapter creates no source or repository.
+    public func comparisonPresentation(for expected: ComparisonSelection,
+                                       scope: PinkhaDocumentReferenceComparison.Scope) throws
+        -> PinkhaDocumentReferenceComparison.Presentation {
+        let current = try validateComparisonSelection(expected, scope: scope)
+        var state = PinkhaDocumentReferenceComparison.Presentation()
+        let read = try state.beginRead(scope: scope)
+        guard try state.completeRead(current, for: read, currentScope: scope),
+              let review = state.review else {
+            throw PinkhaDocumentReferenceComparison.Failure.unavailable
+        }
+        try state.choose(.first, rowID: expected.firstOrdinal, reviewID: review.id, currentScope: scope)
+        try state.choose(.second, rowID: expected.secondOrdinal, reviewID: review.id, currentScope: scope)
+        let compare = try state.beginCompare(reviewID: review.id, currentScope: scope)
+        guard try state.completeCompare(compare, current: current, currentScope: scope) else {
+            throw PinkhaDocumentReferenceComparison.Failure.unavailable
+        }
+        return state
     }
 
     /// Call on a fresh, authorized projection before navigation. A retained
