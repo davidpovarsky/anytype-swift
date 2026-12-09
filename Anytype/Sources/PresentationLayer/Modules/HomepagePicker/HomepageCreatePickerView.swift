@@ -7,8 +7,14 @@ struct HomepageCreatePickerView: View {
     @State private var contentHeight: CGFloat = 455
     @Environment(\.dismiss) private var dismiss
 
-    init(spaceId: String, onFinish: @escaping (HomepagePickerResult) async throws -> Void) {
-        _model = State(initialValue: HomepageCreatePickerViewModel(spaceId: spaceId, onFinish: onFinish))
+    init(
+        spaceId: String,
+        workflow: HomepageCreatePickerWorkflow? = nil,
+        onFinish: @escaping (HomepagePickerResult) async throws -> Void
+    ) {
+        _model = State(initialValue: HomepageCreatePickerViewModel(
+            spaceId: spaceId, workflow: workflow, onFinish: onFinish
+        ))
     }
 
     var body: some View {
@@ -19,8 +25,10 @@ struct HomepageCreatePickerView: View {
         .presentationDetents([.height(contentHeight)])
         .presentationDragIndicator(.hidden)
         .presentationBackground(Color.Background.secondary)
+        .onAppear { model.presentationDidAppear() }
+        .onDisappear { model.presentationDidDisappear() }
         .onChange(of: model.dismiss) {
-            dismiss()
+            if model.dismiss { dismiss() }
         }
     }
 
@@ -30,7 +38,21 @@ struct HomepageCreatePickerView: View {
         VStack(spacing: 28) {
             titleSection
             optionsSection
+                .disabled(!model.canSubmit)
+            if let notice = model.noticeText {
+                AnytypeText(notice, style: .previewTitle2Regular)
+                    .foregroundStyle(Color.Text.primary)
+                    .multilineTextAlignment(.leading)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("homepage.operation.notice")
+            }
             buttons
+            if model.canClose {
+                StandardButton(Loc.close, style: .secondaryLarge) {
+                    model.closeWithoutChangingHomepage()
+                }
+                .accessibilityIdentifier("homepage.operation.close")
+            }
         }
         .padding(.top, 28)
         .padding(.horizontal, 16)
@@ -82,6 +104,7 @@ struct HomepageCreatePickerView: View {
                 }
             }
         }
+        .disabled(!model.canSubmit)
     }
 }
 

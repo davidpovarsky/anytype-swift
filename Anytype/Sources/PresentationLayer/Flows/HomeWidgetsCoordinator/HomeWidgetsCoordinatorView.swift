@@ -45,13 +45,16 @@ private struct HomeWidgetsCoordinatorInternalView: View {
     @Environment(\.dismiss) private var dismiss
 
     let context: WidgetScreenContext
+    private let info: AccountInfo
 
     init(info: AccountInfo, context: WidgetScreenContext) {
         self._model = State(wrappedValue: HomeWidgetsCoordinatorViewModel(info: info))
         self.context = context
+        self.info = info
     }
 
     var body: some View {
+        let homepagePresentationID = model.homepagePresentationID
         HomeWidgetsView(
             info: model.spaceInfo,
             context: context,
@@ -59,7 +62,10 @@ private struct HomeWidgetsCoordinatorInternalView: View {
         )
             .onAppear {
                 model.pageNavigation = pageNavigation
+                model.homepageParentDidAppear(info: info)
             }
+            .onDisappear { model.homepageParentDidDisappear() }
+            .onChange(of: info) { model.homepageParentContextChanged(info: info) }
             .onChange(of: model.shouldDismissOverlay) {
                 if model.shouldDismissOverlay {
                     dismiss()
@@ -105,11 +111,25 @@ private struct HomeWidgetsCoordinatorInternalView: View {
                         : nil
                 )
             }
-            .sheet(isPresented: $model.showHomepagePicker) {
-                HomepageCreatePickerView(spaceId: model.spaceInfo.accountSpaceId) { result in
-                    model.onHomepagePickerFinished(result: result)
+            .sheet(
+                isPresented: Binding(
+                    get: { model.isHomepagePickerPresented(id: homepagePresentationID) },
+                    set: { model.homepagePickerBindingChanged($0, id: homepagePresentationID) }
+                ),
+                onDismiss: {
+                    if let id = homepagePresentationID { model.homepagePickerDidDismiss(id: id) }
                 }
-                .interactiveDismissDisabled(true)
+            ) {
+                if let id = homepagePresentationID {
+                    HomepageCreatePickerView(
+                        spaceId: model.spaceInfo.accountSpaceId,
+                        workflow: model.homepageWorkflow(id: id)
+                    ) { result in
+                        try model.stageHomepagePickerResult(result, id: id)
+                    }
+                    .onAppear { model.homepagePickerDidAppear(id: id) }
+                    .interactiveDismissDisabled(true)
+                }
             }
             .overlay {
                 if model.showHomepagePicker {

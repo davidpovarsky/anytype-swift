@@ -1,0 +1,338 @@
+{
+  "schema": "pinkha.independent-original-home-semantic-source-review/3",
+  "disposition": "SOURCE_CLEAR_PENDING_NATIVE_ACCEPTANCE",
+  "reviewer": {
+    "agent": "agent-0db136745c644c7385a477fb533ca4a9",
+    "run": "chat-cafe66b7766647a3a98bc61fd1bfee0d",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "exactGrant": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-source158-mac1-runtime-binding-r1/EXACT_INDEPENDENT_ORIGINAL_HOME_FROZEN_SIX_FILE_PEER_GRANT_R3.json",
+    "bytes": 11046,
+    "sha256": "1f0a1fd3548dcd971c5051a898c020c022bacb5f26f48f079958f0060c752b91"
+  },
+  "frozen": {
+    "baseCommit": "3c4e290d60d0805402ce32e484008fdadff0453e",
+    "sourceCommit": "6c0f25c0cdad32625f1b99a57cf30b72a266baef",
+    "sourceTree": "488bfdf028b286ca0b2d88cbed0b7da46ad2b150",
+    "finalCommit": "0acb4156b57cf6e18ef3bc72d88417d2003bcb61",
+    "finalTree": "570fabb177de8e1cdaa2da2f704eaaa965da315a",
+    "branch": "codex/chatgpt-wave15-next-original-homepage-creation-workflow-20261209-r3",
+    "author": "agent-e6604d60d24c436c8a635beca4de9641",
+    "task": "1221368026935587",
+    "allSixConsumedTogether": true
+  },
+  "scope": "Independent source semantics and complete source/canonical identity verification of the original four Home consumers and two genuine App fixtures. No original producer, provider, SDK, editor, model, project, fixture or runtime mutation.",
+  "concreteBlockers": [],
+  "findings": [
+    {
+      "id": "HOME-01",
+      "topic": "Original reachable consumer path",
+      "result": "CLEAR",
+      "evidence": [
+        "HomeWidgetsCoordinatorView: SpaceLoadingContainerView → HomeWidgetsCoordinatorInternalView",
+        "HomeWidgetsCoordinatorInternalView.body: original HomepageCreatePickerView plus captured homepagePresentationID",
+        "HomepagePickerService.createHomepage and original service registrations"
+      ],
+      "reason": "The actual existing Home route supplies current AccountInfo, an original HomepageCreatePickerView, its typed original result, and the parent's UI correspondence workflow. The original service is still the default; injected optional services remain per-instance fixture seams. No new Home engine or producer was substituted. This proves the retained concrete route, not an exhaustive sole-caller census."
+    },
+    {
+      "id": "HOME-02",
+      "topic": "Synchronous operation admission",
+      "result": "CLEAR",
+      "evidence": [
+        "HomepageCreatePickerViewModel.start",
+        "HomepageCreatePickerViewModel.canSubmit",
+        "HomeWidgetsCoordinatorViewModel.canAdmitHomepageOperation and admitHomepageOperation"
+      ],
+      "reason": "An already-cancelled caller fails before claiming state. Idle/visible/unretired/nonempty-Space and actual parent admission are checked before any suspension. The child records running phase and freezes Action/selectedOption before starting the original await. The parent marks the one same-coordinator mutation attempt synchronously. Concurrent Create/Not now or repeated entries cannot dispatch another original call."
+    },
+    {
+      "id": "HOME-03",
+      "topic": "Admitted original service lifetime",
+      "result": "CLEAR",
+      "evidence": [
+        "HomepageCreatePickerViewModel.start: retained Task with MainActor/self and operation handle",
+        "HomepageCreatePickerViewModel.presentationDidDisappear",
+        "Original Invocation.invoke and withUncancellableHandler"
+      ],
+      "reason": "The operation uses an inherited-context Task, not a detached task. No child disappearance, permission retirement, close action or cancelled outer waiter cancels that admitted task. Its captured service and self remain until the original service returns or throws; operation is cleared in its own defer. This preserves task-local native context and does not convert cancellation of a UI await into proof that native work stopped."
+    },
+    {
+      "id": "HOME-04",
+      "topic": "Partial create and uncertainty",
+      "result": "CLEAR_WITH_ORIGINAL_PRODUCER_RECOVERY_OPEN",
+      "evidence": [
+        "HomepagePickerService.createHomepage: objectCreate followed by setHomepage",
+        "HomepageCreatePickerViewModel.start catch",
+        "HomeWidgetsCoordinatorViewModel.homepageMutationAttempted and homepageOutcomeUncertain"
+      ],
+      "reason": "The unchanged two-step producer can create an object and then throw without returning its identity. Every throw from the admitted original service, including CancellationError, becomes visible uncertainty and calls didSettle(nil). The consumer does not retry create, write Widgets as a fallback, fabricate an ID, roll back, query an unprovided recovery API or treat cached empty state as authoritative. The attempted barrier survives same-coordinator child closure/reappearance. Cross-session or newly constructed-coordinator recovery remains an original producer gap."
+    },
+    {
+      "id": "HOME-05",
+      "topic": "Known result versus UI publication",
+      "result": "CLEAR",
+      "evidence": [
+        "HomepageCreatePickerViewModel.actualResult and start",
+        "HomepageCreatePickerViewModel.isQualified",
+        "HomeWidgetsCoordinatorViewModel.stageHomepagePickerResult and homepageResultsMatch"
+      ],
+      "reason": "The actual original typed return is retained and reported as settled before validating UI continuation. Empty object IDs, wrong raw Space, or Widgets returned for Create cannot navigate. A thrown completion preserves the known result and does not permit recreation. Parent staging requires settled state and equality to its exact known typed result, with explicit UTF-8 checks for object and Space identifiers. A callback cannot relabel the returned object."
+    },
+    {
+      "id": "HOME-06",
+      "topic": "Current original Space/authentication eligibility",
+      "result": "CLEAR",
+      "evidence": [
+        "HomeWidgetsCoordinatorViewModel.receiveHomepageState",
+        "isCurrentHomepageSpace and currentHomepageContextMatches",
+        "HomepageIdentity.matches",
+        "Original ParticipantSpacesStorage, SpacePermissions and ApplicationStateService"
+      ],
+      "reason": "The full original snapshot delivers removal as well as updates. The same original first matching Space record is used; eligibility retains original owner/canSetHomepage, exclusion of one-to-one Spaces and raw .empty homepage, never displayValue's Widgets fallback. Current getters are checked at button admission and publication in addition to async delivery. Captured raw Space, participant record/identity/Space, permission and status cannot be reassigned by stale callbacks. Logout after observed home and a different AccountInfo permanently retire this coordinator's continuation. These checks are UI correspondence, not a minted account/native write lease."
+    },
+    {
+      "id": "HOME-07",
+      "topic": "Reader replacement and actual ownership drain",
+      "result": "CLEAR",
+      "evidence": [
+        "HomeWidgetsCoordinatorViewModel.startSpaceViewTask",
+        "finishHomepageReader",
+        "HomeWidgetsHomepagePresentationLifetimeTests reader replacement cases"
+      ],
+      "reason": "Every admissible start reserves a unique start ID before awaiting the previous owned task. Only that previous task is cancelled and awaited; after drainage, the latest uncancelled reservation can install. Older finish paths cannot clear the reserved replacement or hide its presentation. The cancellation handler captures its own retained task, so an old outer caller cannot cancel a newer reader. No original provider start/stop or admitted mutation is cancelled. Actual Combine/mounted lifetime acceptance remains unrun."
+    },
+    {
+      "id": "HOME-08",
+      "topic": "Actual sheet identity and dismissal",
+      "result": "CLEAR",
+      "evidence": [
+        "HomeWidgetsCoordinatorInternalView.body: Binding and onDismiss capture",
+        "homepagePickerBindingChanged",
+        "homepagePickerDidDismiss and retireHomepagePresentation"
+      ],
+      "reason": "The real sheet content and dismissal closure capture the same presentation UUID. Boolean false retires or requests dismissal but is not treated as actual dismissal. The record remains until matching onDismiss, blocking replacement during departure; mismatched older callbacks cannot clear a new record. Actual child appearance is required before admission, and interactive dismissal remains disabled on the existing sheet."
+    },
+    {
+      "id": "HOME-09",
+      "topic": "Visible parent and once-only original navigation",
+      "result": "CLEAR",
+      "evidence": [
+        "homepageParentDidAppear and homepageParentDidDisappear",
+        "continueHomepageAfterDismissal",
+        "onHomepagePickerFinished"
+      ],
+      "reason": "Known staged results remain pending until matching actual dismissal and real parent visibility. Either event order is handled; a missing PageNavigation retains the pending result until a later actual appearance. Current Space/authentication is rechecked immediately before continuation. The pending record is consumed before calling the byte-identical original navigation function, preserving its existing feature-flag route and preventing duplicate navigation."
+    },
+    {
+      "id": "HOME-10",
+      "topic": "Unrelated original behavior and dependency integrity",
+      "result": "CLEAR",
+      "evidence": [
+        "Complete seven forward/reverse chains",
+        "Original39 contract hashes",
+        "Exact original onHomepagePickerFinished and complete startPendingShareRetryTask-to-end suffix",
+        "Original parent other-sheet region and overlay"
+      ],
+      "reason": "The original pending-share path, widget/search/editing callbacks, Space loading owner, unrelated sheets, settings picker, PageNavigation, feature-flag behavior, service/protocol/DI/generated source, project and all prior158 identities are preserved. The new workflow declaration and all four consumers must be integrated together with both new canonical fixtures."
+    },
+    {
+      "id": "HOME-11",
+      "topic": "Genuine fixture coverage",
+      "result": "SOURCE_COVERAGE_CLEAR_RUNTIME_NOT_RUN",
+      "evidence": [
+        "HomepageCreateOperationLifetimeTests:33 methods",
+        "HomeWidgetsHomepagePresentationLifetimeTests:40 methods"
+      ],
+      "reason": "The fixtures exercise the actual production VMs and original protocols, not copied implementations. Controlled original-service continuations cover one-call admission, immutable choice, task-local inheritance, outer cancellation, actual returned values, uncertain failures and no retry. Parent cases cover full-snapshot removal, raw identities, role/auth changes, exact dismissal and parent ordering, pending navigation, stale callbacks and overlapping reader drainage. The integrated parent-child case retains a real child VM's original protocol await across permission retirement. Provider counters and post-drain subscriber counts are asserted before emergency cleanup. Pure presentation cases explicitly inject typed callbacks and do not pretend to mount SwiftUI."
+    },
+    {
+      "id": "HOME-12",
+      "topic": "User-visible failure behavior",
+      "result": "SOURCE_CLEAR_LAYOUT_PENDING",
+      "evidence": [
+        "HomepageCreatePickerView: notices, disabled actions, close action and actual lifecycle hooks",
+        "HomepageCreatePickerViewModel.noticeText"
+      ],
+      "reason": "The existing picker displays Hebrew/English context, uncertainty, unexpected-return and unavailable-continuation notices. Close after uncertainty does not emit fake .later or perform another mutation. Original title/options/buttons remain, actions are disabled after admission, and notice height participates in the existing measured detent. Mounted layout, RTL, accessibility behavior and device-specific event ordering require actual App acceptance."
+    }
+  ],
+  "semanticTraces": [
+    {
+      "name": "Two reader replacements",
+      "trace": [
+        "R0 owns one reader.",
+        "R1 reserves ID1, cancels R0 and awaits R0.",
+        "R2 reserves ID2, awaits the same retired R0.",
+        "R0's finish sees the changed start ID and cannot clear or retire ID2.",
+        "R1 fails its ID fence and returns; R2 installs one owned reader.",
+        "Each outer cancellation targets only its captured retained reader."
+      ]
+    },
+    {
+      "name": "Partial create then close/reopen in same coordinator",
+      "trace": [
+        "Parent marks mutation attempted before service admission.",
+        "Original create may have created an object when setHomepage throws.",
+        "Child records uncertainty and parent records uncertain settlement; no known object ID is invented.",
+        "Close retires the actual UUID and waits for matching onDismiss.",
+        "A later appearance or cached empty snapshot cannot clear mutationAttempted or admit another create."
+      ]
+    },
+    {
+      "name": "Known success, actual dismissal and parent order",
+      "trace": [
+        "Child retains actual typed return and settles original callback.",
+        "Current parent validates the same exact result and stages it without navigating.",
+        "False binding alone cannot consume it.",
+        "Matching onDismiss and actual visible parent are both necessary, in either order.",
+        "Current context is rechecked, pending record is consumed, then the unchanged original navigation body runs once."
+      ]
+    }
+  ],
+  "acceptance": {
+    "sourceSemantic": "CLEAR",
+    "sourceMechanical": "PASS_SOURCE_ONLY",
+    "App73": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mountedSwiftUI": "NOT_RUN",
+    "HebrewRTL": "NOT_RUN",
+    "iPadIPhone": "NOT_RUN",
+    "persistenceColdReopen": "NOT_RUN",
+    "originalCrossSessionRecovery": "OPEN",
+    "notPartOfFrozenCore471Acceptance": true
+  },
+  "remainingAcceptance": [
+    "Compile and execute all 73 genuine App fixture methods on the original AnytypeTests target with the original project/scheme and configuration.",
+    "Exercise the actual mounted Home sheet on iPhone and iPad: parent remains visible versus disappears, task cancellation versus replacement, both onDismiss/onAppear orders, Space or permission changes and logout while the original call is pending.",
+    "Verify Hebrew/RTL notices, dynamic detent height, close action and focus/accessibility on the actual UI.",
+    "Obtain original producer-authorized partial-create/outcome or idempotent recovery before claiming cross-session retry or cold-reopen recovery. The consumer source does not implement that absent contract.",
+    "Preserve all original native/account/provider admissions and real service behavior; source-only callback and continuation fixtures do not prove physical native drainage or persistence."
+  ],
+  "publicationQualification": {
+    "basis": "Independently recomputed canonical tree framing, full leaf modes/blob coupling and complete retained original fetched-body equality; fresh independent GETs for current branch ref and both exact commits.",
+    "retainedOriginalCompleteBodyCount": 13,
+    "retainedOriginalCompleteBodyBytes": 456479,
+    "completeCanonicalTrees": 27,
+    "sourceChangedLeaves": 7,
+    "docsOnlyAddedLeaves": 6,
+    "freshHTTPSourceBodyFetchesByPeer": 0,
+    "freshGitMetadataGETsByPeer": 3,
+    "freshRef": "0acb4156b57cf6e18ef3bc72d88417d2003bcb61",
+    "actualDataAreNotRawHTTPWire": true,
+    "retainedPacket": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-homepage-creation-workflow-r3/proof/COMPLETE_FINAL_HOME_GIT_BODY_TREE_READBACK_R3.private.json",
+      "bytes": 1959361,
+      "sha256": "1fabe539894cc8bc5800984500a296db8eff7937f4f995c0a250ab0f0def127f"
+    },
+    "freshPrivateMetadata": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-homepage-workflow-peer-r3/private/ACTUAL_FRESH_HOME_REF_AND_TWO_COMMITS_R3.private.json",
+      "bytes": 8684,
+      "sha256": "41631e857599a73f0ba0a28608b68aec3c3efecc5f73a99594af76c2109eba98"
+    }
+  },
+  "ownDiagnostic": {
+    "firstPureCheckerExit": 1,
+    "reason": "Own checker incorrectly assumed individual production filenames in PBX references. Actual original project includes Anytype/Sources as a synchronized root group.",
+    "correction": "Only the own checker membership model was corrected to original group3D69B4E82CAEA9CB003F5A91 and original Anytype target0303ECFA22D8EDAA005C552B. Both new tests retain the original synchronized AnytypeTests group and are absent from its membership exceptions.",
+    "originalSourceOrFixturesOrProjectChanged": false,
+    "correctedPureCheckerExit": 0,
+    "correctedDurationSeconds": 0.40039700095076114,
+    "failedReceiptSHA256": "c8dbfefefc601588624be4427757460da0b9cdac246d4fc6a299ca563edb65e2",
+    "correctionSHA256": "837295e1dc14124a51885011a4409f49077076b3433209c4a1aa9a74590e32f7",
+    "correctedReceiptSHA256": "4b7886193a8c95bc33bd0d4b4d5ce0cdf59e6808d81b4f2d839792f53aa93e3a",
+    "firstLargeIntakeOutput": "One initial mixed tool response was truncated before JSON decoding; no result was inferred. Exact full remote bodies were subsequently consumed through bounded per-file outputs and complete local hash reconstruction."
+  },
+  "runtimeActions": {
+    "Mac": 0,
+    "Swift": 0,
+    "Native": 0,
+    "AppFixturesExecuted": 0,
+    "OriginalCheckerReplay": 0,
+    "SourceEdits": 0,
+    "FixtureEdits": 0,
+    "GitWrites": 0,
+    "AsanaWrites": 0
+  },
+  "preservationAndHandoff": [
+    "No source correction is requested; original author retains exact6c0f/0acb source, branch and task ownership.",
+    "Root may integrate the four original consumers, two genuine fixtures and only the exact 3953-byte Home register appendix normally after its own current preimage/ownership check.",
+    "Do not replace the current Root register or any other author's appendix with this branch's older register base.",
+    "Keep original 158 and all later Root source/evidence, source432/Core471 controls and historical failures unchanged.",
+    "Source clearance is not App, Native, mounted-UI, persistence or full-product completion."
+  ],
+  "atUTC": "2026-12-09T21:09:17.167145+00:00",
+  "mechanicalProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-homepage-workflow-peer-r3/COMPLETE_INDEPENDENT_HOME_SOURCE_MECHANICAL_PEER_R3.json",
+    "bytes": 222110,
+    "sha256": "63102cb664d5ae04d3184825ad7ef280bbf30c79b9a03809acb17592e8089afe"
+  },
+  "exactSixSources": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomepagePicker/HomepageCreatePickerViewModel.swift",
+      "body": {
+        "bytes": 8349,
+        "sha256": "43f96190b6d78e11b816b816ac40505e9df3bc416fdb0fbf1e3a5ec434e9b57a",
+        "gitBlob": "5900a66e66e982e3550e331ad5d72c66cb0e5547"
+      }
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomepagePicker/HomepageCreatePickerView.swift",
+      "body": {
+        "bytes": 3730,
+        "sha256": "a13181b829143d2a2c2fe2ab65b3d557ae0aa83cd69b40738c16486329374c15",
+        "gitBlob": "5dc36fc506964373222b42ef1e174e0bdf9c49ac"
+      }
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/HomeWidgetsCoordinator/HomeWidgetsCoordinatorViewModel.swift",
+      "body": {
+        "bytes": 20584,
+        "sha256": "c0f1e2a65b853d73e797696c79c40e23391331c7fec2cbb79b1716c24e215724",
+        "gitBlob": "2fa5491b2abc3994be45e9800566b6e1e7055471"
+      }
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/HomeWidgetsCoordinator/HomeWidgetsCoordinatorView.swift",
+      "body": {
+        "bytes": 5196,
+        "sha256": "4c7d90e5904b3fc6aa80fdd874762131310e105538787af20b78b8399d87b658",
+        "gitBlob": "3a87a94f7861ac88acacc242e3f1bd20e2a5fa57"
+      }
+    },
+    {
+      "path": "AnytypeTests/HomepageCreateOperationLifetimeTests.swift",
+      "body": {
+        "bytes": 27861,
+        "sha256": "d40c76cbb0d09bc6a687ad5ee29386607ba6bd64df6aec8ce7c288da6ea8b406",
+        "gitBlob": "3749f0317eecf3e12ce85f6657b48fefd4c0295c"
+      }
+    },
+    {
+      "path": "AnytypeTests/HomeWidgetsHomepagePresentationLifetimeTests.swift",
+      "body": {
+        "bytes": 34164,
+        "sha256": "87196f9d391a44abb216b77e1bb7e69c6acb5b90c4d46ad301117c2315a8628d",
+        "gitBlob": "40ec218ea8aad6602de6931a6ac604d0ad9ba1db"
+      }
+    }
+  ],
+  "genuineFixtureCounts": [
+    {
+      "path": "AnytypeTests/HomepageCreateOperationLifetimeTests.swift",
+      "class": "HomepageCreateOperationLifetimeTests",
+      "methodCount": 33,
+      "wholeFileXCTAssertCalls": 151,
+      "wholeFileXCTUnwrapCalls": 0
+    },
+    {
+      "path": "AnytypeTests/HomeWidgetsHomepagePresentationLifetimeTests.swift",
+      "class": "HomeWidgetsHomepagePresentationLifetimeTests",
+      "methodCount": 40,
+      "wholeFileXCTAssertCalls": 121,
+      "wholeFileXCTUnwrapCalls": 2
+    }
+  ]
+}
