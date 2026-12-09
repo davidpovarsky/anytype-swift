@@ -1,0 +1,8 @@
+{
+  "atUTC": "2026-12-09T00:04:05.147637+00:00",
+  "elapsedSeconds": 0.2998648789944127,
+  "exitCode": 1,
+  "scope": "GCP-only read-only source comparison; no Mac or Native commands",
+  "stderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-core112-original-source-peer-r1/verify-complete-original-core112-source-r1.py\", line 63, in <module>\n    of,nf=functions(old),functions(new);assert set(of)==set(nf)\n          ^^^^^^^^^^^^^^\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-core112-original-source-peer-r1/verify-complete-original-core112-source-r1.py\", line 21, in functions\n    for n in ast.walk(ast.parse(text)):\n                      ^^^^^^^^^^^^^^^\n  File \"/usr/lib/python3.12/ast.py\", line 52, in parse\n    return compile(source, filename, mode, flags,\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<unknown>\", line 1\n    if r['status']=='ADMITTED':\nIndentationError: unexpected indent\n",
+  "stdout": ""
+}
