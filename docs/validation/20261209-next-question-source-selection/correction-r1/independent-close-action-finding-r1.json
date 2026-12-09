@@ -1,0 +1,6 @@
+{
+  "reporter": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "source": "Independent source review of frozen product5840c208 / Viewbc1b",
+  "statement": "Close only dismissed; pending copy was retired in onDisappear, leaving a possible interval for the suspended original reread to resume before disappearance. No observed App/device failure is asserted.",
+  "correction": "Retire the copy operation and original citation presentation synchronously before the existing dismiss call, as the original CitationReview Done action does."
+}
