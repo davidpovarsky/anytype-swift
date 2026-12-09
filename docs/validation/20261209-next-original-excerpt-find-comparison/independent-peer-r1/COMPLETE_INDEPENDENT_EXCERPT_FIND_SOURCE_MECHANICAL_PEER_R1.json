@@ -1,0 +1,908 @@
+{
+  "schema": "independent-original-excerpt-find-complete-mechanical-peer-r1",
+  "atUTC": "2026-12-09T23:26:30.195027+00:00",
+  "reviewer": {
+    "agent": "agent-0db136745c644c7385a477fb533ca4a9",
+    "run": "chat-cafe66b7766647a3a98bc61fd1bfee0d"
+  },
+  "sourceCommit": "e4c561beab94db9a69c2b56c0d721509f95684ae",
+  "parentCommit": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+  "wholeForwardAndReverseChains": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+        "bytes": 13518,
+        "sha256": "b39744ae9d36d4a88f2aa68677e055aff613b006708a24b71a1dfd46ace30a63",
+        "gitBlob": "1e792f66e22e84ef2c256ee1f945f3e5c450f199"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-r1/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+        "bytes": 24391,
+        "sha256": "16e8c9cb61a38dabe4dc2aa104dd91dcf74ada630cbf60ce675579a0ceb4d8da",
+        "gitBlob": "f05555cc0bcf69d07f5400f9ecb0c5c17d193bd6"
+      },
+      "forwardAndReverseWholeBytes": true,
+      "operations": [
+        {
+          "index": 0,
+          "operation": "replace-one",
+          "beforeBytes": 13518,
+          "beforeSHA256": "b39744ae9d36d4a88f2aa68677e055aff613b006708a24b71a1dfd46ace30a63",
+          "afterBytes": 14043,
+          "afterSHA256": "b2f708fff6dd238f059ad1d024d5e13fb47c710d731858e4b1b7aad63b99115b",
+          "exactEdit": {
+            "before": "    public struct Presentation: Identifiable, Sendable {\n",
+            "after": "    /// The exact retained occurrence whose review was retired for navigation.\n    /// A complete Context prevents a new result with reused UUIDs from adopting it.\n    public struct NavigationOrigin: Equatable, Sendable {\n        public let id = UUID()\n        public let index: Int\n        public let matchID: PinkhaResearchExcerptFind.MatchID\n        public let sourceIndex: Int\n        public let range: NSRange\n        public let context: PinkhaResearchExcerptFind.Context\n        fileprivate let generation: UUID\n    }\n\n    public struct Presentation: Identifiable, Sendable {\n"
+          }
+        },
+        {
+          "index": 1,
+          "operation": "replace-one",
+          "beforeBytes": 14043,
+          "beforeSHA256": "b2f708fff6dd238f059ad1d024d5e13fb47c710d731858e4b1b7aad63b99115b",
+          "afterBytes": 14095,
+          "afterSHA256": "86771ee96bcb68d7f3cc1bcd3214694574949efd7555a2cc5f58365406d2323e",
+          "exactEdit": {
+            "before": "    private var activeRead: ReadRequest?\n",
+            "after": "    private var activeRead: ReadRequest?\n    private var navigationOrigin: NavigationOrigin?\n"
+          }
+        },
+        {
+          "index": 2,
+          "operation": "replace-one",
+          "beforeBytes": 14095,
+          "beforeSHA256": "86771ee96bcb68d7f3cc1bcd3214694574949efd7555a2cc5f58365406d2323e",
+          "afterBytes": 17005,
+          "afterSHA256": "19fad7a8e1f07dc2e924e19be4b3d536ded30cdf29b86c80b03c83c07c26f3c1",
+          "exactEdit": {
+            "before": "    public mutating func move(_ direction: Direction, from presentationID: UUID,\n",
+            "after": "    /// Replacing the review with the result navigator retires its reader hooks\n    /// synchronously. The complete original result remains the navigation witness.\n    public mutating func beginNavigation(from presentationID: UUID,\n                                          current: PinkhaResearchExcerptFind.Context) throws -> NavigationOrigin? {\n        guard let presentation, let result,\n              isCurrent(presentationID: presentationID, sourceID: presentation.source.id) else { return nil }\n        do { try result.validate(current) }\n        catch { discard(error: error); throw error }\n        let origin = NavigationOrigin(index: presentation.index, matchID: presentation.match.id,\n            sourceIndex: presentation.match.sourceIndex, range: presentation.match.range,\n            context: result.context, generation: generation)\n        self.presentation = nil\n        navigationOrigin = origin\n        error = nil\n        return origin\n    }\n\n    public func isCurrent(navigationID: UUID) -> Bool {\n        guard let origin = navigationOrigin else { return false }\n        return origin.id == navigationID && origin.generation == generation\n            && result != nil && presentation == nil && !isLoading\n    }\n\n    /// The App has just completed the original full-group read. No new worker\n    /// result or normalized query is substituted for this exact search witness.\n    @discardableResult\n    public mutating func resume(_ origin: NavigationOrigin,\n                                selecting matchID: PinkhaResearchExcerptFind.MatchID,\n                                current: PinkhaResearchExcerptFind.Context) throws -> Bool {\n        guard navigationOrigin == origin, isCurrent(navigationID: origin.id), let result else { return false }\n        do {\n            try result.validate(origin.context)\n            try result.validate(current)\n            guard let index = result.matches.firstIndex(where: { $0.id == matchID }) else {\n                throw PinkhaResearchExcerptFind.Failure.invalidPosition\n            }\n            presentation = try makePresentation(result, index: index)\n            navigationOrigin = nil\n            error = nil\n            return true\n        } catch {\n            discard(error: error)\n            throw error\n        }\n    }\n\n    /// Consume this suspended parent before the original reader callback.\n    @discardableResult\n    public mutating func consumeNavigation(_ origin: NavigationOrigin,\n                                           current: PinkhaResearchExcerptFind.Context) throws -> Bool {\n        guard navigationOrigin == origin, isCurrent(navigationID: origin.id), let result else { return false }\n        discard()\n        do {\n            try result.validate(origin.context)\n            try result.validate(current)\n            return true\n        } catch {\n            self.error = error\n            throw error\n        }\n    }\n\n    public mutating func move(_ direction: Direction, from presentationID: UUID,\n"
+          }
+        },
+        {
+          "index": 3,
+          "operation": "replace-one",
+          "beforeBytes": 17005,
+          "beforeSHA256": "19fad7a8e1f07dc2e924e19be4b3d536ded30cdf29b86c80b03c83c07c26f3c1",
+          "afterBytes": 17036,
+          "afterSHA256": "3c89856abcfdd838f0f6bf14af44a09375637294e5b1c40bc5ac99af057cbb21",
+          "exactEdit": {
+            "before": "        activeRead = nil\n        context = nil\n",
+            "after": "        activeRead = nil\n        navigationOrigin = nil\n        context = nil\n"
+          }
+        },
+        {
+          "index": 4,
+          "operation": "append",
+          "beforeBytes": 17036,
+          "beforeSHA256": "3c89856abcfdd838f0f6bf14af44a09375637294e5b1c40bc5ac99af057cbb21",
+          "afterBytes": 24391,
+          "afterSHA256": "16e8c9cb61a38dabe4dc2aa104dd91dcf74ada630cbf60ce675579a0ceb4d8da",
+          "exactEdit": {
+            "before": "",
+            "after": "\n/// Navigation over the actual bounded saved-excerpt result. Its comparison\n/// contains complete captures; saved-text ranges never become provider positions.\npublic struct PinkhaResearchExcerptFindNavigationState {\n    public typealias Find = PinkhaResearchExcerptFind\n    public typealias Origin = PinkhaResearchExcerptFindState.NavigationOrigin\n\n    public enum Action: Equatable, Sendable {\n        case select(Find.MatchID)\n        case compare(Find.MatchID)\n        case returnToOrigin\n        case openReader\n    }\n\n    public struct Request: Equatable, Sendable {\n        public let id = UUID()\n        public let action: Action\n        fileprivate let generation: UUID\n    }\n\n    public struct Pair: Identifiable, Sendable {\n        public let id = UUID()\n        public let originMatchID: Find.MatchID\n        public let partnerMatchID: Find.MatchID\n        public let sources: [PinkhaCollectedSource]\n    }\n\n    public let result: Find\n    public let origin: Origin\n    public private(set) var pair: Pair?\n    public private(set) var isPresented = false\n    public private(set) var isRetired = false\n    public private(set) var error: Error?\n    private var generation = UUID()\n    private var active: Request?\n    private var readerIntent: (pairID: UUID, selection: TorahInspectorSelection)?\n\n    public var isLoading: Bool { active != nil }\n    public var canChoose: Bool { !isRetired && active == nil && pair == nil }\n    public var canReturn: Bool { !isRetired && pair == nil }\n    public var presentedPair: Pair? { isPresented && !isRetired ? pair : nil }\n\n    public init(result: Find, origin: Origin) throws {\n        try result.validate(origin.context)\n        let match = try result.match(at: origin.index)\n        guard match.id == origin.matchID, match.sourceIndex == origin.sourceIndex,\n              match.range == origin.range else { throw Find.Failure.changedPresentation }\n        self.result = result\n        self.origin = origin\n    }\n\n    public func canCompare(_ matchID: Find.MatchID) -> Bool {\n        matchID.sourceID != origin.matchID.sourceID && index(of: matchID) != nil\n    }\n\n    public func isCurrent(_ request: Request) -> Bool {\n        !isRetired && active == request && request.generation == generation\n    }\n\n    public func isCurrent(pairID: UUID) -> Bool {\n        !isRetired && active == nil && pair?.id == pairID\n    }\n\n    public mutating func beginSelection(_ matchID: Find.MatchID) -> Request? {\n        guard canChoose, index(of: matchID) != nil else { return nil }\n        return request(.select(matchID))\n    }\n\n    public mutating func beginCompare(_ matchID: Find.MatchID) -> Request? {\n        guard canChoose, canCompare(matchID) else { return nil }\n        return request(.compare(matchID))\n    }\n\n    @discardableResult\n    public mutating func completeCompare(_ request: Request, current: Find.Context) throws -> Bool {\n        guard isCurrent(request), case let .compare(matchID) = request.action else { return false }\n        do {\n            try result.validate(current)\n            guard let partnerIndex = index(of: matchID), canCompare(matchID) else {\n                throw Find.Failure.invalidPosition\n            }\n            let first = try result.source(at: origin.index)\n            let second = try result.source(at: partnerIndex)\n            guard first.id != second.id else { throw Find.Failure.changedPresentation }\n            pair = Pair(originMatchID: origin.matchID, partnerMatchID: matchID, sources: [first, second])\n            active = nil\n            isPresented = true\n            error = nil\n            return true\n        } catch {\n            retire(error: error)\n            throw error\n        }\n    }\n\n    /// Both direct selection and ordinary return retire their one-use request\n    /// before a failed complete-context comparison can be observed by the App.\n    public mutating func completeSelection(_ request: Request, current: Find.Context) throws -> Find.MatchID? {\n        guard isCurrent(request) else { return nil }\n        let selected: Find.MatchID\n        switch request.action {\n        case let .select(matchID): selected = matchID\n        case .returnToOrigin: selected = origin.matchID\n        case .compare, .openReader: return nil\n        }\n        retire()\n        do {\n            try result.validate(current)\n            guard index(of: selected) != nil else { throw Find.Failure.invalidPosition }\n            return selected\n        } catch {\n            self.error = error\n            throw error\n        }\n    }\n\n    /// The unchanged renderer owns the actual document/segment read. Preserve\n    /// its exact selection rather than deriving one from the saved-text range.\n    @discardableResult\n    public mutating func recordReader(_ selection: TorahInspectorSelection, pairID: UUID) -> Bool {\n        guard isPresented, isCurrent(pairID: pairID), readerIntent == nil else { return false }\n        readerIntent = (pairID, selection)\n        return true\n    }\n\n    public mutating func hide(_ pairID: UUID) {\n        guard isCurrent(pairID: pairID) else { return }\n        isPresented = false\n    }\n\n    /// Binding nil alone does not authorize navigation. Only the actual matching\n    /// child dismissal admits the original return or the retained reader intent.\n    public mutating func didDismiss(_ pairID: UUID) -> Request? {\n        guard isCurrent(pairID: pairID) else { return nil }\n        let action: Action = readerIntent?.pairID == pairID ? .openReader : .returnToOrigin\n        pair = nil\n        isPresented = false\n        return request(action, preservingReader: action == .openReader)\n    }\n\n    public mutating func beginReturn() -> Request? {\n        guard canReturn else { return nil }\n        return request(.returnToOrigin)\n    }\n\n    public mutating func consumeReader(_ request: Request, current: Find.Context) throws -> TorahInspectorSelection? {\n        guard isCurrent(request), request.action == .openReader, let intent = readerIntent else { return nil }\n        retire()\n        do {\n            try result.validate(current)\n            return intent.selection\n        } catch {\n            self.error = error\n            throw error\n        }\n    }\n\n    @discardableResult\n    public mutating func fail(_ failure: Error, for request: Request) -> Bool {\n        guard isCurrent(request) else { return false }\n        if failure is CancellationError || failure is TorahRelatedDocumentsAccessError {\n            retire(error: failure)\n        } else {\n            active = nil\n            pair = nil\n            isPresented = false\n            readerIntent = nil\n            error = failure\n        }\n        return true\n    }\n\n    public mutating func retire(error: Error? = nil) {\n        generation = UUID()\n        active = nil\n        pair = nil\n        isPresented = false\n        readerIntent = nil\n        isRetired = true\n        self.error = error\n    }\n\n    private func index(of matchID: Find.MatchID) -> Int? {\n        result.matches.firstIndex { $0.id == matchID }\n    }\n\n    private mutating func request(_ action: Action, preservingReader: Bool = false) -> Request {\n        generation = UUID()\n        if !preservingReader { readerIntent = nil }\n        error = nil\n        let request = Request(action: action, generation: generation)\n        active = request\n        return request\n    }\n}\n",
+            "operation": "append"
+          }
+        }
+      ]
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+        "bytes": 18484,
+        "sha256": "7872b418cc5c3b2673038ce3cfbe84d22319e0e100397bac97732852148128b2",
+        "gitBlob": "c57ee75943308991e8221b8bb879cc4eed0a8f65"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-r1/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+        "bytes": 37998,
+        "sha256": "c1c46a2d40c0fe993cf991edd373828e51c98f94a7ded4ee26838d4bac6339dd",
+        "gitBlob": "4fad650fb82e362061f3a1a5fe110ee102675a4e"
+      },
+      "forwardAndReverseWholeBytes": true,
+      "operations": [
+        {
+          "index": 0,
+          "operation": "replace-one",
+          "beforeBytes": 18484,
+          "beforeSHA256": "7872b418cc5c3b2673038ce3cfbe84d22319e0e100397bac97732852148128b2",
+          "afterBytes": 18561,
+          "afterSHA256": "da1ebcec85ffa1c07dedc54a124b6b96c69a95c1b4f9caf50ac0fe1cf7e90888",
+          "exactEdit": {
+            "before": "    private(set) var isClosed = false\n",
+            "after": "    private(set) var isClosed = false\n    private(set) var navigation: PinkhaResearchExcerptFindNavigationSession?\n"
+          }
+        },
+        {
+          "index": 1,
+          "operation": "replace-one",
+          "beforeBytes": 18561,
+          "beforeSHA256": "da1ebcec85ffa1c07dedc54a124b6b96c69a95c1b4f9caf50ac0fe1cf7e90888",
+          "afterBytes": 18592,
+          "afterSHA256": "52887d7815083886b8e1a01b24577c260e9ed46ad74440b775116f284474d13e",
+          "exactEdit": {
+            "before": "            let request = state.begin(context)\n",
+            "after": "            retireNavigation()\n            let request = state.begin(context)\n"
+          }
+        },
+        {
+          "index": 2,
+          "operation": "replace-one",
+          "beforeBytes": 18592,
+          "beforeSHA256": "52887d7815083886b8e1a01b24577c260e9ed46ad74440b775116f284474d13e",
+          "afterBytes": 22366,
+          "afterSHA256": "f4924af796f026c1aac753acb712d946a9db85da426cd84ebf9910ed76501230",
+          "exactEdit": {
+            "before": "    func move(_ direction: PinkhaResearchExcerptFindState.Direction,\n",
+            "after": "    func showMatches(from presentation: PinkhaResearchExcerptFindState.Presentation,\n                     whileCurrent: @escaping @MainActor () -> Bool) {\n        guard !Task.isCancelled, isCurrent(presentation, whileCurrent: whileCurrent) else { return }\n        do {\n            guard let result = state.result,\n                  let origin = try state.beginNavigation(from: presentation.id, current: currentContext()) else { return }\n            cancelWork()\n            navigation = try PinkhaResearchExcerptFindNavigationSession(result: result, origin: origin,\n                boundary: .init(\n                    isCurrent: { [weak self] in\n                        self?.isCurrentNavigation(origin, whileCurrent: whileCurrent) == true\n                    },\n                    validateSnapshot: { [weak self] input in\n                        guard let self else { throw CancellationError() }\n                        try self.model.validateTopicDocumentsSnapshot(input)\n                    },\n                    read: { [weak self] input in\n                        guard let self else { throw CancellationError() }\n                        try await self.model.validateTopicDocumentsRead(input)\n                    },\n                    currentContext: { [weak self] in\n                        guard let self else { throw CancellationError() }\n                        return try self.currentContext()\n                    },\n                    restore: { [weak self] current, matchID in\n                        guard let self, self.isCurrentNavigation(origin, whileCurrent: whileCurrent) else {\n                            throw CancellationError()\n                        }\n                        do {\n                            guard try self.state.resume(origin, selecting: matchID, current: current) else {\n                                throw CancellationError()\n                            }\n                            self.navigation = nil\n                        } catch {\n                            self.invalidate(error)\n                            throw error\n                        }\n                    },\n                    open: { [weak self] current, selection in\n                        guard let self, self.isCurrentNavigation(origin, whileCurrent: whileCurrent) else {\n                            throw CancellationError()\n                        }\n                        do {\n                            guard try self.state.consumeNavigation(origin, current: current) else {\n                                throw CancellationError()\n                            }\n                            self.isClosed = true\n                            self.navigation = nil\n                            self.cancelWork()\n                            self.model.openSource(selection)\n                        } catch {\n                            self.invalidate(error)\n                            throw error\n                        }\n                    },\n                    invalidate: { [weak self] error in\n                        guard let self, self.state.isCurrent(navigationID: origin.id) else { return }\n                        self.invalidate(error)\n                    }))\n        } catch { invalidate(error) }\n    }\n\n    private func isCurrentNavigation(_ origin: PinkhaResearchExcerptFindState.NavigationOrigin,\n                                     whileCurrent: @MainActor () -> Bool) -> Bool {\n        !isClosed && whileCurrent() && state.isCurrent(navigationID: origin.id)\n            && origin.context.query.utf8.elementsEqual(query.utf8)\n            && origin.context.localeIdentifier.utf8.elementsEqual(localeIdentifier.utf8)\n    }\n\n    private func retireNavigation() {\n        navigation?.retire()\n        navigation = nil\n    }\n\n    func move(_ direction: PinkhaResearchExcerptFindState.Direction,\n"
+          }
+        },
+        {
+          "index": 3,
+          "operation": "replace-one",
+          "beforeBytes": 22366,
+          "beforeSHA256": "f4924af796f026c1aac753acb712d946a9db85da426cd84ebf9910ed76501230",
+          "afterBytes": 22393,
+          "afterSHA256": "a78db8ff240193297d81b464ce7037bd2ecf8aafc303baff48dc7e82a00806c5",
+          "exactEdit": {
+            "before": "        state.discard(error: error)\n        cancelWork()\n",
+            "after": "        retireNavigation()\n        state.discard(error: error)\n        cancelWork()\n"
+          }
+        },
+        {
+          "index": 4,
+          "operation": "replace-one",
+          "beforeBytes": 22393,
+          "beforeSHA256": "a78db8ff240193297d81b464ce7037bd2ecf8aafc303baff48dc7e82a00806c5",
+          "afterBytes": 22420,
+          "afterSHA256": "dcc9768c2be74d9551976b1397c57ae4f7de7d00bbc1e0ac9c063ce34d812736",
+          "exactEdit": {
+            "before": "        if let presentationID, state.presentation?.id != presentationID { return }\n        state.discard()\n",
+            "after": "        if let presentationID, state.presentation?.id != presentationID { return }\n        retireNavigation()\n        state.discard()\n"
+          }
+        },
+        {
+          "index": 5,
+          "operation": "replace-one",
+          "beforeBytes": 22420,
+          "beforeSHA256": "dcc9768c2be74d9551976b1397c57ae4f7de7d00bbc1e0ac9c063ce34d812736",
+          "afterBytes": 28524,
+          "afterSHA256": "fbe9ce41c9415dd298a3ad6e86dcd3b2116e5675b5340be1e580a95f702b7788",
+          "exactEdit": {
+            "before": "struct PinkhaResearchExcerptFindView: View {\n",
+            "after": "/// The production result navigator supplies the unchanged native group read and\n/// original parent restore/open operations through this single tested boundary.\n@MainActor\nstruct PinkhaResearchExcerptFindNavigationBoundary {\n    let isCurrent: @MainActor () -> Bool\n    let validateSnapshot: @MainActor (PinkhaResearchExcerptFind.Input) throws -> Void\n    let read: @MainActor (PinkhaResearchExcerptFind.Input) async throws -> Void\n    let currentContext: @MainActor () throws -> PinkhaResearchExcerptFind.Context\n    let restore: @MainActor (PinkhaResearchExcerptFind.Context, PinkhaResearchExcerptFind.MatchID) throws -> Void\n    let open: @MainActor (PinkhaResearchExcerptFind.Context, TorahInspectorSelection) throws -> Void\n    let invalidate: @MainActor (Error) -> Void\n}\n\n@MainActor\n@Observable\nfinal class PinkhaResearchExcerptFindNavigationSession: Identifiable {\n    typealias State = PinkhaResearchExcerptFindNavigationState\n    let id: UUID\n    private(set) var state: State\n    private let boundary: PinkhaResearchExcerptFindNavigationBoundary\n    private var operation = UUID()\n    private var task: Task<Void, Never>?\n\n    init(result: PinkhaResearchExcerptFind,\n         origin: PinkhaResearchExcerptFindState.NavigationOrigin,\n         boundary: PinkhaResearchExcerptFindNavigationBoundary) throws {\n        id = origin.id\n        state = try State(result: result, origin: origin)\n        self.boundary = boundary\n    }\n\n    var isLive: Bool {\n        !state.isRetired && boundary.isCurrent()\n            && (try? boundary.validateSnapshot(state.result.context.input)) != nil\n    }\n\n    @discardableResult\n    func select(_ matchID: PinkhaResearchExcerptFind.MatchID) -> Task<Void, Never>? {\n        guard !Task.isCancelled, checkAdmission(), let request = state.beginSelection(matchID) else { return nil }\n        return perform(request)\n    }\n\n    @discardableResult\n    func compare(_ matchID: PinkhaResearchExcerptFind.MatchID) -> Task<Void, Never>? {\n        guard !Task.isCancelled, checkAdmission(), let request = state.beginCompare(matchID) else { return nil }\n        return perform(request)\n    }\n\n    @discardableResult\n    func returnToOccurrence() -> Task<Void, Never>? {\n        guard !Task.isCancelled, checkAdmission(), let request = state.beginReturn() else { return nil }\n        return perform(request)\n    }\n\n    func recordReader(_ selection: TorahInspectorSelection, childID: UUID) {\n        guard !Task.isCancelled, checkAdmission() else { return }\n        _ = state.recordReader(selection, pairID: childID)\n    }\n\n    func hideChild(_ childID: UUID) { state.hide(childID) }\n\n    @discardableResult\n    func childDidDismiss(_ childID: UUID) -> Task<Void, Never>? {\n        guard !Task.isCancelled, checkAdmission(), let request = state.didDismiss(childID) else { return nil }\n        return perform(request)\n    }\n\n    func retire(error: Error? = nil) {\n        cancelTask()\n        state.retire(error: error)\n    }\n\n    private func checkAdmission() -> Bool {\n        guard !state.isRetired else { return false }\n        guard boundary.isCurrent() else { retire(); return false }\n        do {\n            try boundary.validateSnapshot(state.result.context.input)\n            try state.result.validate(boundary.currentContext())\n            return true\n        } catch {\n            retire(error: error)\n            boundary.invalidate(error)\n            return false\n        }\n    }\n\n    @discardableResult\n    private func perform(_ request: State.Request) -> Task<Void, Never> {\n        cancelTask()\n        operation = request.id\n        let input = state.result.context.input\n        let pending = Task { @MainActor [weak self] in\n            guard let self else { return }\n            defer { if operation == request.id { task = nil } }\n            do {\n                try Task.checkCancellation()\n                guard boundary.isCurrent(), state.isCurrent(request) else { throw CancellationError() }\n                try boundary.validateSnapshot(input)\n                try state.result.validate(boundary.currentContext())\n                try await boundary.read(input)\n                try Task.checkCancellation()\n                guard operation == request.id, boundary.isCurrent(), state.isCurrent(request) else {\n                    throw CancellationError()\n                }\n                try boundary.validateSnapshot(input)\n                let current = try boundary.currentContext()\n                // No suspension after complete witness validation and before the\n                // original parent restore or its consumed-once reader callback.\n                switch request.action {\n                case .compare:\n                    _ = try state.completeCompare(request, current: current)\n                case .select, .returnToOrigin:\n                    if let matchID = try state.completeSelection(request, current: current) {\n                        try boundary.restore(current, matchID)\n                    }\n                case .openReader:\n                    if let selection = try state.consumeReader(request, current: current) {\n                        try boundary.open(current, selection)\n                    }\n                }\n            } catch {\n                guard operation == request.id else { return }\n                guard boundary.isCurrent() else { retire(); return }\n                if state.isRetired {\n                    boundary.invalidate(error)\n                    return\n                }\n                do {\n                    try boundary.validateSnapshot(input)\n                    try state.result.validate(boundary.currentContext())\n                } catch {\n                    retire(error: error)\n                    boundary.invalidate(error)\n                    return\n                }\n                _ = state.fail(error, for: request)\n                if state.isRetired { boundary.invalidate(error) }\n            }\n        }\n        task = pending\n        return pending\n    }\n\n    private func cancelTask() {\n        operation = UUID()\n        task?.cancel()\n        task = nil\n    }\n}\n\nstruct PinkhaResearchExcerptFindView: View {\n"
+          }
+        },
+        {
+          "index": 6,
+          "operation": "replace-one",
+          "beforeBytes": 28524,
+          "beforeSHA256": "fbe9ce41c9415dd298a3ad6e86dcd3b2116e5675b5340be1e580a95f702b7788",
+          "afterBytes": 28826,
+          "afterSHA256": "b830886410820bc4049fccd7933c4fdf37fb6151f9bf42b4e7e5b4296bc4f828",
+          "exactEdit": {
+            "before": "        ZStack {\n            if let presentation = session.state.presentation,\n",
+            "after": "        ZStack {\n            if let navigation = session.navigation {\n                PinkhaResearchExcerptFindNavigator(session: navigation,\n                    repository: session.model.inspectorRepository,\n                    closeFind: { session.retire(); dismiss() })\n                    .id(navigation.id)\n            } else if let presentation = session.state.presentation,\n"
+          }
+        },
+        {
+          "index": 7,
+          "operation": "replace-one",
+          "beforeBytes": 28826,
+          "beforeSHA256": "b830886410820bc4049fccd7933c4fdf37fb6151f9bf42b4e7e5b4296bc4f828",
+          "afterBytes": 29119,
+          "afterSHA256": "ac49257ddc35fce14adfbb5985b3d6da655f7cf0e32f10102b74390c12e4a376",
+          "exactEdit": {
+            "before": "            HStack {\n                Button(tr(\"הקודם\", \"Previous\"), systemImage: \"chevron.backward\") {\n",
+            "after": "            Button(tr(\"כל המופעים והשוואה\", \"All occurrences and comparison\"), systemImage: \"list.bullet\") {\n                session.showMatches(from: presentation, whileCurrent: isCurrent)\n            }\n            .accessibilityIdentifier(\"pinkha-excerpt-find-show-results\")\n            HStack {\n                Button(tr(\"הקודם\", \"Previous\"), systemImage: \"chevron.backward\") {\n"
+          }
+        },
+        {
+          "index": 8,
+          "operation": "append",
+          "beforeBytes": 29119,
+          "beforeSHA256": "ac49257ddc35fce14adfbb5985b3d6da655f7cf0e32f10102b74390c12e4a376",
+          "afterBytes": 37998,
+          "afterSHA256": "c1c46a2d40c0fe993cf991edd373828e51c98f94a7ded4ee26838d4bac6339dd",
+          "exactEdit": {
+            "before": "",
+            "after": "\n\n/// The original ExcerptFind sheet owns the result navigator. Only the unchanged\n/// comparison renderer is a child sheet, with an actual matching dismissal ID.\nprivate struct PinkhaResearchExcerptFindNavigator: View {\n    let session: PinkhaResearchExcerptFindNavigationSession\n    let repository: TorahInspectorRepository\n    let closeFind: @MainActor () -> Void\n    @Environment(\\.locale) private var locale\n    @State private var displayedChildID: UUID?\n\n    private var he: Bool { locale.language.languageCode?.identifier == \"he\" }\n    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }\n\n    var body: some View {\n        NavigationStack {\n            List {\n                Section {\n                    Text(tr(\"חזרה למופע \\(session.state.origin.index + 1) מתוך \\(session.state.result.matches.count)\",\n                            \"Return to occurrence \\(session.state.origin.index + 1) of \\(session.state.result.matches.count)\"))\n                        .accessibilityIdentifier(\"pinkha-excerpt-find-origin\")\n                    Text(session.state.result.context.query)\n                        .textSelection(.enabled)\n                        .accessibilityIdentifier(\"pinkha-excerpt-find-retained-query\")\n                    Text(tr(\"בחר מופע לקריאה, או השווה את הלכידה המקורית ללכידה אחרת שבה נמצא הביטוי. החזרה תבדוק מחדש את הקבוצה ואת הרשאת הקריאה.\",\n                            \"Choose an occurrence to read, or compare the original capture with another capture containing the phrase. Returning checks the group and read access again.\"))\n                        .foregroundStyle(Color.Text.secondary)\n                }\n                if let error = session.state.error {\n                    Section {\n                        AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .bodyRegular)\n                            .accessibilityIdentifier(\"pinkha-excerpt-find-navigation-error\")\n                        Text(tr(\"הכרטיס הישן אינו מורשה. בחירה או חזרה ינסו רק בדיקת קריאה חדשה.\",\n                                \"The old card is not authorized. Choosing or returning performs only a fresh read check.\"))\n                            .foregroundStyle(Color.Text.secondary)\n                    }\n                }\n                if session.state.isLoading {\n                    ProgressView(tr(\"בודק את קבוצת המקורות…\", \"Checking the collected group…\"))\n                        .accessibilityIdentifier(\"pinkha-excerpt-find-navigation-loading\")\n                }\n                Section {\n                    ForEach(session.state.result.matches) { match in\n                        if let source = session.state.result.context.input.source(for: match.id.sourceID) {\n                            VStack(alignment: .leading, spacing: 8) {\n                                HStack(alignment: .firstTextBaseline) {\n                                    AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)\n                                        .fixedSize(horizontal: false, vertical: true)\n                                    if match.id == session.state.origin.matchID {\n                                        Image(systemName: \"bookmark.fill\")\n                                            .accessibilityLabel(tr(\"המופע המקורי\", \"Origin occurrence\"))\n                                    }\n                                }\n                                Text(tr(\"מקור \\(match.sourceIndex + 1), מופע \\(match.id.occurrence + 1)\",\n                                        \"Source \\(match.sourceIndex + 1), occurrence \\(match.id.occurrence + 1)\"))\n                                    .font(.caption)\n                                Text(source.excerpt?.versionTitle\n                                    ?? tr(\"שם המהדורה לא נשמר\", \"Edition title not recorded\"))\n                                    .font(.caption)\n                                snippet(match.snippet)\n                                    .fixedSize(horizontal: false, vertical: true)\n                                    .textSelection(.enabled)\n                                HStack {\n                                    Button(tr(\"פתיחת המופע\", \"Open occurrence\")) { session.select(match.id) }\n                                        .disabled(!session.isLive || !session.state.canChoose)\n                                        .accessibilityIdentifier(\"pinkha-excerpt-find-select-\\(match.id.sourceID.uuidString)-\\(match.id.occurrence)\")\n                                    Spacer()\n                                    if session.state.canCompare(match.id) {\n                                        Button(tr(\"השוואה למקור\", \"Compare with origin\"),\n                                               systemImage: \"rectangle.split.2x1\") { session.compare(match.id) }\n                                            .disabled(!session.isLive || !session.state.canChoose)\n                                            .accessibilityIdentifier(\"pinkha-excerpt-find-compare-\\(match.id.sourceID.uuidString)-\\(match.id.occurrence)\")\n                                    } else {\n                                        Text(tr(\"אותה לכידה\", \"Same capture\"))\n                                            .font(.caption)\n                                            .foregroundStyle(Color.Text.secondary)\n                                    }\n                                }\n                                .buttonStyle(.borderless)\n                            }\n                            .padding(.vertical, 4)\n                        }\n                    }\n                } header: {\n                    Text(tr(\"המופעים לפי סדר האיסוף\", \"Occurrences in collected order\"))\n                } footer: {\n                    VStack(alignment: .leading, spacing: 4) {\n                        if session.state.result.isTruncated {\n                            Text(tr(\"מוצגים \\(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים; נמצאו נוספים. צמצם את החיפוש.\",\n                                    \"Showing the first \\(PinkhaResearchExcerptFind.maximumMatches) occurrences; further matches exist. Refine the search.\"))\n                        }\n                        Text(tr(\"ההשוואה מציגה את הלכידות המלאות. טווח המופע מתייחס לטקסט השמור בלבד. כל הקבוצה, לרבות מקורות ללא התאמה או ללא טקסט, משתתפת בבדיקת הקריאה.\",\n                                \"Comparison uses complete captures. Occurrence ranges refer only to saved text. The full group, including nonmatching sources and links without text, participates in the read check.\"))\n                    }\n                }\n            }\n            .listStyle(.insetGrouped)\n            .navigationTitle(tr(\"תוצאות והשוואה\", \"Results and comparison\"))\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbar {\n                ToolbarItem(placement: .cancellationAction) {\n                    Button(tr(\"חזרה למופע\", \"Return to occurrence\")) { session.returnToOccurrence() }\n                        .disabled(!session.isLive || !session.state.canReturn)\n                        .accessibilityIdentifier(\"pinkha-excerpt-find-return\")\n                }\n                ToolbarItem(placement: .confirmationAction) {\n                    Button(tr(\"סגירה\", \"Close\"), action: closeFind)\n                        .accessibilityIdentifier(\"pinkha-excerpt-find-navigation-close\")\n                }\n            }\n        }\n        .sheet(item: Binding(\n            get: { session.state.presentedPair },\n            set: { value in\n                if value == nil, let pair = session.state.pair { session.hideChild(pair.id) }\n            }), onDismiss: {\n                guard let childID = displayedChildID else { return }\n                displayedChildID = nil\n                session.childDidDismiss(childID)\n            }) { pair in\n                PinkhaSourceComparisonView(sources: pair.sources, repository: repository,\n                    openSource: { session.recordReader($0, childID: pair.id) })\n                    .id(pair.id)\n                    .onAppear { displayedChildID = pair.id }\n            }\n        .accessibilityIdentifier(\"pinkha-excerpt-find-navigator\")\n    }\n\n    private func snippet(_ value: PinkhaResearchExcerptFind.Snippet) -> Text {\n        Text((value.omittedBefore ? \"…\" : \"\") + value.before)\n            + Text(value.matched).bold()\n            + Text(value.after + (value.omittedAfter ? \"…\" : \"\"))\n    }\n}\n",
+            "operation": "append"
+          }
+        }
+      ]
+    }
+  ],
+  "operationCounts": [
+    5,
+    9
+  ],
+  "originalWorker": {
+    "bytes": 6015,
+    "sha256": "c17d262ff9abc069b29cef0c6538b2b972ed17285275cbf79dd0e41dfd74cda0",
+    "boundary": "/// Per-search and per-occurrence authority.",
+    "preservation": "The entire original search value, Context, match/source/review methods, maximum4096, find and snippet are protected byte-exact.",
+    "completePrefixExact": true,
+    "maximumMatches": 4096
+  },
+  "protectedOriginals": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift",
+      "bytes": 27949,
+      "sha256": "9b2d654ab7ad201e7ad78d15c47109e2794ee12ae007a67ac95be493906b5ee7",
+      "gitBlob": "c926ce63bcbc7241bde325fba5b62f19c4fd2064",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "bytes": 21704,
+      "sha256": "09cd4e18071c15474fd4a85967b4d03d6c8046fff392f146c53d8082543c7132",
+      "gitBlob": "97e7bd05ba5225e08a91a84a7d5af02109eefc96",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaCollectedSourceReview.swift",
+      "bytes": 5831,
+      "sha256": "5442635e8ba3480004f449d4b1fa066505f8832b802e3b29201663ac090c71f6",
+      "gitBlob": "de8471cf878ebff56a3cc5ff717ee30e811ea85e",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaCollectedSourceReview.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaCollectedSourceReview.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+      "bytes": 12750,
+      "sha256": "a99a18608efffefcb90c0c43e1e6327eac214f006821579ff5c74c51943b2149",
+      "gitBlob": "06505ad55e494b45d73a9619750e10a98cd081e3",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "bytes": 83584,
+      "sha256": "c73d538bbc32aea809ff71d28c82faddb608000e23f0dd47e2cfa56e6ffd8d91",
+      "gitBlob": "cf56f2174e460e31879ee935edd4f57f39939622",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "bytes": 59508,
+      "sha256": "c02f5a3df259f4a73a5ef393464d9d5b45bd21ff29d8e3cff4d9a716164a04d6",
+      "gitBlob": "789aaead5ca7f00a0a5630684e15808a4fada94a",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "bytes": 13716,
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6",
+      "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "bytes": 20573,
+      "sha256": "b6bd155447980a54d2bccf98624d81147d89fd7ab0d3644da67b2761fb9ac866",
+      "gitBlob": "f90b9c7e57d1696b26ac10fb60a81c7ef3910856",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "bytes": 38394,
+      "sha256": "040ab7e3869866dcb3e411c0ef8e16cf09713b7066acd21cf2b5c30db220f050",
+      "gitBlob": "2868c7b8b8d8da008faba90640bd9da8ca9c9b49",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPane.swift",
+      "bytes": 4760,
+      "sha256": "99f14464bd5e10ecfe8ad7445abc694b769256f157d65a7431a047c4349a66f3",
+      "gitBlob": "fbb2c90950db0c9df49d1306452809f37ccb010d",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPane.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPane.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonChoice.swift",
+      "bytes": 2405,
+      "sha256": "5725714a4ae943e691e016dad8b19202d7b1e0fc2e48313bc4795a6da9cb5e67",
+      "gitBlob": "641e92452b224580c38d243830ffdcadf2caaeee",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonChoice.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonChoice.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+      "repositoryPath": "Modules/PinkhaKit/Package.swift",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Package.swift",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype.xcodeproj/project.pbxproj",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "repositoryPath": "AnytypeTests/AnytypeTests.xctestplan",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/AnytypeTests/AnytypeTests.xctestplan",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+      "repositoryPath": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "completeOriginalExact": true,
+      "scope": "whole body protected"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 178710,
+      "sha256": "dd07183497be8e1f875821b2b1e920c5a5521109bd142561829dc8215d7bdab0",
+      "gitBlob": "657f3876414667fce5ad6207b594ee31b6b924a9",
+      "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+      "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "completeOriginalExact": true,
+      "scope": "prefix-only preserved in appended register"
+    }
+  ],
+  "originalTenMethodBodies": [
+    {
+      "name": "testEveryOccurrencePreservesOriginalCaptureOrderDuplicatesEditionsAndReview",
+      "bytes": 2280,
+      "sha256": "0c67989f973143cc322407b099a6f1cc9de4c230bbb1b1c6f415a7955250b9b0",
+      "XCTAssert": 15,
+      "XCTUnwrap": 1,
+      "XCTFail": 0
+    },
+    {
+      "name": "testUnicodeUTF16LiteralPhraseCaseAndDiacriticsUseUnmodifiedText",
+      "bytes": 2207,
+      "sha256": "64c31df82c75af92fe2a3dab31e0514656e4cd72e3941147245d6c15d9173f69",
+      "XCTAssert": 11,
+      "XCTUnwrap": 2,
+      "XCTFail": 0
+    },
+    {
+      "name": "testLinkOnlyEmptySavedAndLegacyEditionDoNotInventSearchTextOrReaderAuthority",
+      "bytes": 2088,
+      "sha256": "cb12a44db12a837976ac71cb5240cd1e792ea3e7aee64326da67bc844e38f0b8",
+      "XCTAssert": 19,
+      "XCTUnwrap": 1,
+      "XCTFail": 0
+    },
+    {
+      "name": "testFullGroupWitnessQueryLocaleScopeAndGenerationInvalidateRetainedResults",
+      "bytes": 4085,
+      "sha256": "373ba84e2ae973784a2c636022652c54149e29bc37703e80269cb319998e7171",
+      "XCTAssert": 10,
+      "XCTUnwrap": 0,
+      "XCTFail": 0
+    },
+    {
+      "name": "testPreviousNextRefreshRetireEvenAnotherOccurrenceInTheSameCaptureBeforeRead",
+      "bytes": 2605,
+      "sha256": "35f895a4b35623ba919bb6769271e0d4a6e2d5b0402735139f1f8ad01541e9d5",
+      "XCTAssert": 25,
+      "XCTUnwrap": 8,
+      "XCTFail": 0
+    },
+    {
+      "name": "testReaderHandoffConsumesOnceAndRejectsChangedGroupQueryOrSelectedCapture",
+      "bytes": 2450,
+      "sha256": "e2c581847d4e3953ee88810b31f5a38d3e3af5984443113e8c99a800de227cea",
+      "XCTAssert": 15,
+      "XCTUnwrap": 3,
+      "XCTFail": 0
+    },
+    {
+      "name": "testFailuresCancellationAndLateCompletionsCannotReplaceNewSearch",
+      "bytes": 1641,
+      "sha256": "8e8676874d2b8cbdda766f8ad063287d55f8d528308953cd7bc6d03f4f1f50f6",
+      "XCTAssert": 15,
+      "XCTUnwrap": 2,
+      "XCTFail": 0
+    },
+    {
+      "name": "testHeldSearchCannotPublishAfterReplacementOrActualTaskCancellation",
+      "bytes": 1410,
+      "sha256": "3fdf22fd577a790f59adc90b2ad48758af8e73a60acaae763183b8747e4cb93e",
+      "XCTAssert": 5,
+      "XCTUnwrap": 0,
+      "XCTFail": 0
+    },
+    {
+      "name": "testHeldReaderCannotOpenAfterNextQueryReplacementCloseOrCancellation",
+      "bytes": 2213,
+      "sha256": "119dd9acacf16214872658dacc7dfba38bfed76253c1921451adc3f2f0d264d3",
+      "XCTAssert": 9,
+      "XCTUnwrap": 1,
+      "XCTFail": 0
+    },
+    {
+      "name": "testBoundedResultsReportOnlyObservedExtraHitAndKeepLongPreviewBounded",
+      "bytes": 2048,
+      "sha256": "eed461e63ff7c3d220ab90cc96984bfb45df797c19343b9862d39d5b41a051ab",
+      "XCTAssert": 18,
+      "XCTUnwrap": 2,
+      "XCTFail": 0
+    }
+  ],
+  "originalWholeFixtureExact": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift",
+    "bytes": 27949,
+    "sha256": "9b2d654ab7ad201e7ad78d15c47109e2794ee12ae007a67ac95be493906b5ee7",
+    "gitBlob": "c926ce63bcbc7241bde325fba5b62f19c4fd2064",
+    "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift",
+    "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2"
+  },
+  "newFixtures": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+      "bytes": 25410,
+      "sha256": "ca26e0f862adc65a9a66896c39b6666575ac30673c0a72f8bd942a80aa123d67",
+      "gitBlob": "bda39b95041cd632cb2ec35248c6809ca537eef2",
+      "methods": [
+        {
+          "name": "testDirectSelectionUsesActualOccurrenceAndRetiresOriginalCardBeforeRead",
+          "bytes": 1866,
+          "sha256": "b80d8d0f8edbb37d68990c12cdc3266e071ff5246c07bfc35b312473ccc0f84f",
+          "XCTAssert": 14,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        {
+          "name": "testReturningFromNonFirstUnicodeOccurrenceKeepsRawQueryRangeAndOriginalIndex",
+          "bytes": 1385,
+          "sha256": "23db63831ed5769fa12b362b05d16f9ffbc4efdbf045cef5d7ad959c1f65d724",
+          "XCTAssert": 11,
+          "XCTUnwrap": 4,
+          "XCTFail": 0
+        },
+        {
+          "name": "testSameCaptureCannotBePairedButDuplicateReferencesAndEditionsRemainDistinct",
+          "bytes": 1380,
+          "sha256": "79f62a78d6a4d80c30d69d94453947dae21517d5ca12e37730313e2fcbaed11b",
+          "XCTAssert": 12,
+          "XCTUnwrap": 2,
+          "XCTFail": 0
+        },
+        {
+          "name": "testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition",
+          "bytes": 1359,
+          "sha256": "e10d9060a1c817ce50d28b082fb884728f17e566980ae217d5f2faabd1ad8d9d",
+          "XCTAssert": 10,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        {
+          "name": "testRawQueryAndLocaleChangesConsumeSelectionAuthority",
+          "bytes": 1324,
+          "sha256": "b758bbfdef860b25a2ba597d2f4fd8356ca7119c219ca5f9161505dcdcc528e1",
+          "XCTAssert": 7,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testNonmatchingLinkOnlyAndSavedEmptyMembersRemainFullWitnesses",
+          "bytes": 1030,
+          "sha256": "c609ca3767c56f2a6bf0ce5f9fe02906ecfed23495c85c67b7f33c2deb37196d",
+          "XCTAssert": 5,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testNavigationOriginCannotBeAdoptedByChangedResultWithReusedCaptureIDs",
+          "bytes": 693,
+          "sha256": "c7f43dec888814e8791f2391669c81b2ad109a5252dde9281d3a4e424357c5e8",
+          "XCTAssert": 3,
+          "XCTUnwrap": 0,
+          "XCTFail": 0
+        },
+        {
+          "name": "testReplacementSearchRejectsOldSuspensionAndCannotBeRetiredByOldCallbacks",
+          "bytes": 1094,
+          "sha256": "8e82839ab44f445d80c2fefc6b1cb486e57f2f79ccd6dbb1c7b0bf2f3b24e808",
+          "XCTAssert": 6,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        {
+          "name": "testInvalidOccurrenceCannotAdmitAnActionAndFailedParentResumeCannotReplay",
+          "bytes": 759,
+          "sha256": "920fe04092ee494668c5656725a2128363d6e21cb1b695120da8a65b5c5c75ee",
+          "XCTAssert": 7,
+          "XCTUnwrap": 0,
+          "XCTFail": 0
+        },
+        {
+          "name": "testHideDoesNotReturnAndActualMatchingDismissalRestoresExactOrigin",
+          "bytes": 1325,
+          "sha256": "36c96b2ce6e69bea89d688d6aacfe45886d84598f38d5ae691493c5ebaab74c9",
+          "XCTAssert": 11,
+          "XCTUnwrap": 4,
+          "XCTFail": 0
+        },
+        {
+          "name": "testRendererSelectionIsRetainedExactlyAndConsumedOnceAfterActualDismissal",
+          "bytes": 1722,
+          "sha256": "827387c85806f8d7f289fae6dc0c9360ace84cc90f667ca4266ae8e31ae70fac",
+          "XCTAssert": 13,
+          "XCTUnwrap": 4,
+          "XCTFail": 0
+        },
+        {
+          "name": "testWrongRepeatedAndPostHideReaderCallbacksHaveNoAuthority",
+          "bytes": 1133,
+          "sha256": "0a365c6ef089c4f59d8c417b8edf71e8f5ccda83eb513dd28b0b54509e4d74db",
+          "XCTAssert": 9,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        {
+          "name": "testReadFailureIsHonestAndCancellationOrAccessFailureRetiresNavigation",
+          "bytes": 1611,
+          "sha256": "6356843a4f79acf2557deedad299c4ce728c0dc3f1c6d62a59d8cb16feda74c7",
+          "XCTAssert": 13,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        {
+          "name": "testExplicitReturnSupersedesPendingCompareAndOldFailureCannotClearIt",
+          "bytes": 886,
+          "sha256": "086f1c30654882d91aa8efd157b20f9b288232f4992899ce8eec62d2e870520e",
+          "XCTAssert": 7,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        {
+          "name": "testSnapshotScopeOrderAndPayloadChangesRejectReaderAndReturnEvenAfterPairRead",
+          "bytes": 1636,
+          "sha256": "d7850dc905e7975ffc486a3beee0b79668f74e39fcddd1c12ddd23715283a17d",
+          "XCTAssert": 7,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        {
+          "name": "testBoundedOriginalResultNeverOffersAnUnreturnedCaptureAndLastRealOccurrenceCanBeSelected",
+          "bytes": 1187,
+          "sha256": "ffd3e5f5a609f483e7d9723f7013d359f1468e7925b87718883a9d47041fe7ee",
+          "XCTAssert": 8,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        }
+      ],
+      "methodCount": 16,
+      "wholeFileAssertionCounts": {
+        "XCTAssert": 146,
+        "XCTUnwrap": 47,
+        "XCTFail": 0
+      },
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+      "bytes": 27803,
+      "sha256": "11d942c79afdbb4023e10c6dfe905596db6ea42042003e520a4644b49bf5622e",
+      "gitBlob": "14dd155edc52d36a3c592821a541241434e98f2b",
+      "methods": [
+        {
+          "name": "testDirectSelectionReadsCompleteGroupAndRestoresTheActualParentOccurrence",
+          "bytes": 953,
+          "sha256": "1dfccc754d92ea8afbaf838e7c288bdd5a2427ad617c7bc72a62924aea2df282",
+          "XCTAssert": 9,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testSuspendedSelectionCannotPublishBeforeActualReadReturn",
+          "bytes": 966,
+          "sha256": "24b6c0a271ec75349b5499be555abf9efbdda269a91cf31af271240102ba6360",
+          "XCTAssert": 9,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testLateSuccessOrErrorCannotReplaceOrInvalidateANewSearchPresentation",
+          "bytes": 1410,
+          "sha256": "459818c7123117dc4494e4395fdd8958117a1d3dce271724b35a20bd374d61cd",
+          "XCTAssert": 9,
+          "XCTUnwrap": 2,
+          "XCTFail": 0
+        },
+        {
+          "name": "testExplicitReturnSupersedesSuspendedComparisonWithoutPublishingItsLatePair",
+          "bytes": 1376,
+          "sha256": "d1d50a70d15a6c8107e5ca447310811c62f19e491003de25c1aa713393d6b61b",
+          "XCTAssert": 9,
+          "XCTUnwrap": 2,
+          "XCTFail": 1
+        },
+        {
+          "name": "testActualTaskCancellationWhileReadIsSuspendedCannotRestoreOrOpen",
+          "bytes": 811,
+          "sha256": "a20608ad0d9f1d4630fee49c5a193917d6f0f4f4ad17f6c3e7f175dd2f4ce071",
+          "XCTAssert": 7,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testCallerCanceledBeforeAdmissionDoesNotRetireTheCurrentNavigation",
+          "bytes": 873,
+          "sha256": "a91499af80ebd6221739296c20005b3dd5b11c3eb0aa4144a73406044223cdd6",
+          "XCTAssert": 10,
+          "XCTUnwrap": 0,
+          "XCTFail": 0
+        },
+        {
+          "name": "testCloseRetiresPresentationBeforeSuspendedReadCompletes",
+          "bytes": 839,
+          "sha256": "0bcd2e9482a4b811159df7691381b55bc2934aac377e51709fbb71c6842d1d29",
+          "XCTAssert": 6,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testRawQueryOrLocaleChangeDuringReadRejectsTheRetainedOccurrence",
+          "bytes": 1202,
+          "sha256": "9b323b64c70fd4d0f5976ec7093dbc6bd57065de0136382e18d06197d20d59b1",
+          "XCTAssert": 6,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testHiddenNonmatchingAndLinkOnlyMemberChangeInvalidatesComparisonAfterRead",
+          "bytes": 1219,
+          "sha256": "544dad58237872a84f51d5d8e449bc1431937b9648edd26e169f49e7b7637add",
+          "XCTAssert": 7,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testOrdinaryReadFailureHasNoAutomaticRetryAndExplicitReturnReadsAgain",
+          "bytes": 1063,
+          "sha256": "f2988681adb55d6b9c64d83fac33e974f30b663e7ae231ac8b790ad67748d933",
+          "XCTAssert": 11,
+          "XCTUnwrap": 2,
+          "XCTFail": 0
+        },
+        {
+          "name": "testOwnerReplacementDuringReadCannotPublishOrInvalidateTheNewOwner",
+          "bytes": 783,
+          "sha256": "a1c5151b7264876537e19e6b6e7979ec468ce97571197b463b38fe23ef5b8f22",
+          "XCTAssert": 6,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testAccessDenialBeforeAdmissionAndAfterReadClearsAuthority",
+          "bytes": 1262,
+          "sha256": "d11794bc81c96def63e525d0687cb66b9a7e9178e7abc60d0b0e976a2f9b37b2",
+          "XCTAssert": 11,
+          "XCTUnwrap": 1,
+          "XCTFail": 0
+        },
+        {
+          "name": "testRendererSelectionWaitsForActualDismissalAndFreshReadThenOpensOnce",
+          "bytes": 2241,
+          "sha256": "ebf95c5cf0c4960c9f87406cdd36f348b92e491091b8ce4f45cca9fd7af00ce0",
+          "XCTAssert": 21,
+          "XCTUnwrap": 4,
+          "XCTFail": 0
+        },
+        {
+          "name": "testOrdinaryDismissalReturnsExactNonFirstOccurrenceAndRawQueryAfterFreshRead",
+          "bytes": 1297,
+          "sha256": "202d59dfddbf8ec41b6bad1ebc968896afb1f71602b32e740be82b3cc38d30e4",
+          "XCTAssert": 10,
+          "XCTUnwrap": 5,
+          "XCTFail": 0
+        },
+        {
+          "name": "testWrongAndDuplicateDismissalsCannotRetireAReplacementNavigator",
+          "bytes": 1131,
+          "sha256": "a89c7e024aca8f304c18403d6db825a70a4daa4cf806a984f34671082655839e",
+          "XCTAssert": 10,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        {
+          "name": "testFailedPostDismissalReaderCheckDropsIntentAndExplicitReturnCannotOpenIt",
+          "bytes": 1233,
+          "sha256": "f1fddecf9428678fad534169491656b2c813d7c219c3df5d23491a06c77235cd",
+          "XCTAssert": 9,
+          "XCTUnwrap": 4,
+          "XCTFail": 0
+        }
+      ],
+      "methodCount": 16,
+      "wholeFileAssertionCounts": {
+        "XCTAssert": 150,
+        "XCTUnwrap": 36,
+        "XCTFail": 2
+      },
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "newTotals": {
+    "methods": 32,
+    "XCTAssert": 296,
+    "XCTUnwrap": 83,
+    "XCTFail": 2
+  },
+  "register": {
+    "prefix": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 178710,
+      "sha256": "dd07183497be8e1f875821b2b1e920c5a5521109bd142561829dc8215d7bdab0",
+      "gitBlob": "657f3876414667fce5ad6207b594ee31b6b924a9"
+    },
+    "appendBytes": 2676,
+    "appendSHA256": "8fc752b8cc8258b4e67e5fda7db4722b56d1a6e305828b535fef8ef416090634",
+    "final": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-r1/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 181386,
+      "sha256": "991ba6d31ef1b525ceb42fb8addc21d467f9219118eeeb4e44a0f51f9063d51f",
+      "gitBlob": "2d1124d74596ba5daf130c8cc460d238e774b1a5"
+    },
+    "wholePrefixAndAppendExact": true
+  },
+  "targetMembership": {
+    "originalConfigurationBodies": [
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Modules/PinkhaKit/Package.swift",
+        "bytes": 1374,
+        "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+        "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+        "repositoryPath": "Modules/PinkhaKit/Package.swift",
+        "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+        "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Modules/PinkhaKit/Package.swift",
+        "completeOriginalExact": true,
+        "scope": "whole body protected"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype.xcodeproj/project.pbxproj",
+        "bytes": 166737,
+        "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+        "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+        "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+        "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+        "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype.xcodeproj/project.pbxproj",
+        "completeOriginalExact": true,
+        "scope": "whole body protected"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/AnytypeTests/AnytypeTests.xctestplan",
+        "bytes": 1173,
+        "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "repositoryPath": "AnytypeTests/AnytypeTests.xctestplan",
+        "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+        "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/AnytypeTests/AnytypeTests.xctestplan",
+        "completeOriginalExact": true,
+        "scope": "whole body protected"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r27/excerpt-find-comparison-preclaim-r1/preimages/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "bytes": 3715,
+        "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+        "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+        "repositoryPath": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "ref": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+        "ownCompleteCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/inputs/protected/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "completeOriginalExact": true,
+        "scope": "whole body protected"
+      }
+    ],
+    "Core": "Original PinkhaKitTests target",
+    "AppTarget": "03C5C53F22DFD90C00DD91DE",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "exactOriginalExceptionSet": "\t\t3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tAnytypeTests.xctestplan,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift,\n\t\t\t\tHelpers/VersionCompareTests.swift,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = 03C5C53F22DFD90C00DD91DE /* AnytypeTests */;\n\t\t};",
+    "newFixtureNotExcluded": true,
+    "configsChanged": false
+  },
+  "blocker": {
+    "id": "EXCERPT-FIND-FIXTURE-ARGUMENT-ORDER-001",
+    "severity": "source compilation blocker",
+    "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+    "line": 157,
+    "helperSignatureLines": [
+      23,
+      24
+    ],
+    "actualCall": "let second = try source(1, text: \"prefix needle suffix\", edition: \"edition-B\")",
+    "helperParameterOrder": [
+      "index",
+      "id",
+      "saved",
+      "edition",
+      "text",
+      "group"
+    ],
+    "requiredCall": "let second = try source(1, edition: \"edition-B\", text: \"prefix needle suffix\")",
+    "observedAt": "complete frozen source inspection only; no Swift invoked",
+    "originalSourceStatus": "SOURCE_BLOCKED",
+    "repairOwner": "original Research author"
+  },
+  "methodology": "Complete byte/hash/inverse and lexical fixture-method checks. Not a Swift AST/compiler/run result.",
+  "runtime": {
+    "Swift": "NOT_RUN",
+    "Core": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mounted": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "device": "NOT_RUN"
+  },
+  "executionSeconds": 0.039106
+}

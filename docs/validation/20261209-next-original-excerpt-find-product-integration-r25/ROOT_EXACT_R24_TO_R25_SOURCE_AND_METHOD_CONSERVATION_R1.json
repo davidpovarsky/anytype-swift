@@ -1,0 +1,390 @@
+{
+  "schema": "pinkha.root-r24-to-r25-original-excerpt-find-conservation/1",
+  "atUTC": "2026-12-09T23:45:47.294048+00:00",
+  "baseCommit": "acbd98be4bdd93dc5ec69800ac7a9dcd009df084",
+  "exactFourCurrentSources": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+      "bytes": 24391,
+      "sha256": "16e8c9cb61a38dabe4dc2aa104dd91dcf74ada630cbf60ce675579a0ceb4d8da",
+      "gitBlob": "f05555cc0bcf69d07f5400f9ecb0c5c17d193bd6",
+      "mode": "100644",
+      "sourceRef": "bb7b28c400c380b7b8a837a94925ec56a3f53b7a",
+      "sourceRole": "excerpt-find-comparison",
+      "change": "exact original corrected author postimage"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+      "bytes": 37998,
+      "sha256": "c1c46a2d40c0fe993cf991edd373828e51c98f94a7ded4ee26838d4bac6339dd",
+      "gitBlob": "4fad650fb82e362061f3a1a5fe110ee102675a4e",
+      "mode": "100644",
+      "sourceRef": "bb7b28c400c380b7b8a837a94925ec56a3f53b7a",
+      "sourceRole": "excerpt-find-comparison",
+      "change": "exact original corrected author postimage"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+      "bytes": 25410,
+      "sha256": "6866749c4738d2e704dd98b0014fe762f01fb8122b4932aa1ed6cf13071420fc",
+      "gitBlob": "f3c5d51af5c3612d0ee938ccea0348c054c8a329",
+      "mode": "100644",
+      "sourceRef": "bb7b28c400c380b7b8a837a94925ec56a3f53b7a",
+      "sourceRole": "excerpt-find-comparison",
+      "change": "exact original corrected author postimage"
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+      "bytes": 27803,
+      "sha256": "11d942c79afdbb4023e10c6dfe905596db6ea42042003e520a4644b49bf5622e",
+      "gitBlob": "14dd155edc52d36a3c592821a541241434e98f2b",
+      "mode": "100644",
+      "sourceRef": "bb7b28c400c380b7b8a837a94925ec56a3f53b7a",
+      "sourceRole": "excerpt-find-comparison",
+      "change": "exact original corrected author postimage"
+    }
+  ],
+  "exactTwoOriginalReplacements": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+      "before": {
+        "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+        "bytes": 13518,
+        "sha256": "b39744ae9d36d4a88f2aa68677e055aff613b006708a24b71a1dfd46ace30a63",
+        "gitBlob": "1e792f66e22e84ef2c256ee1f945f3e5c450f199"
+      },
+      "after": {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+        "bytes": 24391,
+        "sha256": "16e8c9cb61a38dabe4dc2aa104dd91dcf74ada630cbf60ce675579a0ceb4d8da",
+        "gitBlob": "f05555cc0bcf69d07f5400f9ecb0c5c17d193bd6",
+        "mode": "100644",
+        "sourceRef": "bb7b28c400c380b7b8a837a94925ec56a3f53b7a",
+        "sourceRole": "excerpt-find-comparison",
+        "change": "exact original corrected author postimage"
+      },
+      "originalSourceBase": "7fd48689cea98b1c14ec583ab281c23a964d7eb2"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+      "before": {
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+        "bytes": 18484,
+        "sha256": "7872b418cc5c3b2673038ce3cfbe84d22319e0e100397bac97732852148128b2",
+        "gitBlob": "c57ee75943308991e8221b8bb879cc4eed0a8f65"
+      },
+      "after": {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+        "bytes": 37998,
+        "sha256": "c1c46a2d40c0fe993cf991edd373828e51c98f94a7ded4ee26838d4bac6339dd",
+        "gitBlob": "4fad650fb82e362061f3a1a5fe110ee102675a4e",
+        "mode": "100644",
+        "sourceRef": "bb7b28c400c380b7b8a837a94925ec56a3f53b7a",
+        "sourceRole": "excerpt-find-comparison",
+        "change": "exact original corrected author postimage"
+      },
+      "originalSourceBase": "7fd48689cea98b1c14ec583ab281c23a964d7eb2"
+    }
+  ],
+  "exactTwoNewFixtures": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+      "className": "PinkhaResearchExcerptFindComparisonTests",
+      "methodNames": [
+        "testDirectSelectionUsesActualOccurrenceAndRetiresOriginalCardBeforeRead",
+        "testReturningFromNonFirstUnicodeOccurrenceKeepsRawQueryRangeAndOriginalIndex",
+        "testSameCaptureCannotBePairedButDuplicateReferencesAndEditionsRemainDistinct",
+        "testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition",
+        "testRawQueryAndLocaleChangesConsumeSelectionAuthority",
+        "testNonmatchingLinkOnlyAndSavedEmptyMembersRemainFullWitnesses",
+        "testNavigationOriginCannotBeAdoptedByChangedResultWithReusedCaptureIDs",
+        "testReplacementSearchRejectsOldSuspensionAndCannotBeRetiredByOldCallbacks",
+        "testInvalidOccurrenceCannotAdmitAnActionAndFailedParentResumeCannotReplay",
+        "testHideDoesNotReturnAndActualMatchingDismissalRestoresExactOrigin",
+        "testRendererSelectionIsRetainedExactlyAndConsumedOnceAfterActualDismissal",
+        "testWrongRepeatedAndPostHideReaderCallbacksHaveNoAuthority",
+        "testReadFailureIsHonestAndCancellationOrAccessFailureRetiresNavigation",
+        "testExplicitReturnSupersedesPendingCompareAndOldFailureCannotClearIt",
+        "testSnapshotScopeOrderAndPayloadChangesRejectReaderAndReturnEvenAfterPairRead",
+        "testBoundedOriginalResultNeverOffersAnUnreturnedCaptureAndLastRealOccurrenceCanBeSelected"
+      ],
+      "qualifiedMethodNames": [
+        "PinkhaResearchExcerptFindComparisonTests.testDirectSelectionUsesActualOccurrenceAndRetiresOriginalCardBeforeRead",
+        "PinkhaResearchExcerptFindComparisonTests.testReturningFromNonFirstUnicodeOccurrenceKeepsRawQueryRangeAndOriginalIndex",
+        "PinkhaResearchExcerptFindComparisonTests.testSameCaptureCannotBePairedButDuplicateReferencesAndEditionsRemainDistinct",
+        "PinkhaResearchExcerptFindComparisonTests.testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition",
+        "PinkhaResearchExcerptFindComparisonTests.testRawQueryAndLocaleChangesConsumeSelectionAuthority",
+        "PinkhaResearchExcerptFindComparisonTests.testNonmatchingLinkOnlyAndSavedEmptyMembersRemainFullWitnesses",
+        "PinkhaResearchExcerptFindComparisonTests.testNavigationOriginCannotBeAdoptedByChangedResultWithReusedCaptureIDs",
+        "PinkhaResearchExcerptFindComparisonTests.testReplacementSearchRejectsOldSuspensionAndCannotBeRetiredByOldCallbacks",
+        "PinkhaResearchExcerptFindComparisonTests.testInvalidOccurrenceCannotAdmitAnActionAndFailedParentResumeCannotReplay",
+        "PinkhaResearchExcerptFindComparisonTests.testHideDoesNotReturnAndActualMatchingDismissalRestoresExactOrigin",
+        "PinkhaResearchExcerptFindComparisonTests.testRendererSelectionIsRetainedExactlyAndConsumedOnceAfterActualDismissal",
+        "PinkhaResearchExcerptFindComparisonTests.testWrongRepeatedAndPostHideReaderCallbacksHaveNoAuthority",
+        "PinkhaResearchExcerptFindComparisonTests.testReadFailureIsHonestAndCancellationOrAccessFailureRetiresNavigation",
+        "PinkhaResearchExcerptFindComparisonTests.testExplicitReturnSupersedesPendingCompareAndOldFailureCannotClearIt",
+        "PinkhaResearchExcerptFindComparisonTests.testSnapshotScopeOrderAndPayloadChangesRejectReaderAndReturnEvenAfterPairRead",
+        "PinkhaResearchExcerptFindComparisonTests.testBoundedOriginalResultNeverOffersAnUnreturnedCaptureAndLastRealOccurrenceCanBeSelected"
+      ],
+      "methodCount": 16,
+      "lane": "Core",
+      "bytes": 25410,
+      "sha256": "6866749c4738d2e704dd98b0014fe762f01fb8122b4932aa1ed6cf13071420fc",
+      "gitBlob": "f3c5d51af5c3612d0ee938ccea0348c054c8a329",
+      "originalAuthorLeaf": "bb7b28c400c380b7b8a837a94925ec56a3f53b7a",
+      "sourceRole": "excerpt-find-comparison",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+      "className": "PinkhaResearchExcerptFindComparisonPresentationTests",
+      "methodNames": [
+        "testDirectSelectionReadsCompleteGroupAndRestoresTheActualParentOccurrence",
+        "testSuspendedSelectionCannotPublishBeforeActualReadReturn",
+        "testLateSuccessOrErrorCannotReplaceOrInvalidateANewSearchPresentation",
+        "testExplicitReturnSupersedesSuspendedComparisonWithoutPublishingItsLatePair",
+        "testActualTaskCancellationWhileReadIsSuspendedCannotRestoreOrOpen",
+        "testCallerCanceledBeforeAdmissionDoesNotRetireTheCurrentNavigation",
+        "testCloseRetiresPresentationBeforeSuspendedReadCompletes",
+        "testRawQueryOrLocaleChangeDuringReadRejectsTheRetainedOccurrence",
+        "testHiddenNonmatchingAndLinkOnlyMemberChangeInvalidatesComparisonAfterRead",
+        "testOrdinaryReadFailureHasNoAutomaticRetryAndExplicitReturnReadsAgain",
+        "testOwnerReplacementDuringReadCannotPublishOrInvalidateTheNewOwner",
+        "testAccessDenialBeforeAdmissionAndAfterReadClearsAuthority",
+        "testRendererSelectionWaitsForActualDismissalAndFreshReadThenOpensOnce",
+        "testOrdinaryDismissalReturnsExactNonFirstOccurrenceAndRawQueryAfterFreshRead",
+        "testWrongAndDuplicateDismissalsCannotRetireAReplacementNavigator",
+        "testFailedPostDismissalReaderCheckDropsIntentAndExplicitReturnCannotOpenIt"
+      ],
+      "qualifiedMethodNames": [
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testDirectSelectionReadsCompleteGroupAndRestoresTheActualParentOccurrence",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testSuspendedSelectionCannotPublishBeforeActualReadReturn",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testLateSuccessOrErrorCannotReplaceOrInvalidateANewSearchPresentation",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testExplicitReturnSupersedesSuspendedComparisonWithoutPublishingItsLatePair",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testActualTaskCancellationWhileReadIsSuspendedCannotRestoreOrOpen",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testCallerCanceledBeforeAdmissionDoesNotRetireTheCurrentNavigation",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testCloseRetiresPresentationBeforeSuspendedReadCompletes",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testRawQueryOrLocaleChangeDuringReadRejectsTheRetainedOccurrence",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testHiddenNonmatchingAndLinkOnlyMemberChangeInvalidatesComparisonAfterRead",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testOrdinaryReadFailureHasNoAutomaticRetryAndExplicitReturnReadsAgain",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testOwnerReplacementDuringReadCannotPublishOrInvalidateTheNewOwner",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testAccessDenialBeforeAdmissionAndAfterReadClearsAuthority",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testRendererSelectionWaitsForActualDismissalAndFreshReadThenOpensOnce",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testOrdinaryDismissalReturnsExactNonFirstOccurrenceAndRawQueryAfterFreshRead",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testWrongAndDuplicateDismissalsCannotRetireAReplacementNavigator",
+        "PinkhaResearchExcerptFindComparisonPresentationTests.testFailedPostDismissalReaderCheckDropsIntentAndExplicitReturnCannotOpenIt"
+      ],
+      "methodCount": 16,
+      "lane": "App",
+      "bytes": 27803,
+      "sha256": "11d942c79afdbb4023e10c6dfe905596db6ea42042003e520a4644b49bf5622e",
+      "gitBlob": "14dd155edc52d36a3c592821a541241434e98f2b",
+      "originalAuthorLeaf": "bb7b28c400c380b7b8a837a94925ec56a3f53b7a",
+      "sourceRole": "excerpt-find-comparison",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "full16ProtectedOriginalBodies": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift",
+      "bytes": 27949,
+      "sha256": "9b2d654ab7ad201e7ad78d15c47109e2794ee12ae007a67ac95be493906b5ee7",
+      "gitBlob": "c926ce63bcbc7241bde325fba5b62f19c4fd2064"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "bytes": 21704,
+      "sha256": "09cd4e18071c15474fd4a85967b4d03d6c8046fff392f146c53d8082543c7132",
+      "gitBlob": "97e7bd05ba5225e08a91a84a7d5af02109eefc96"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaCollectedSourceReview.swift",
+      "bytes": 5831,
+      "sha256": "5442635e8ba3480004f449d4b1fa066505f8832b802e3b29201663ac090c71f6",
+      "gitBlob": "de8471cf878ebff56a3cc5ff717ee30e811ea85e"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+      "bytes": 12750,
+      "sha256": "a99a18608efffefcb90c0c43e1e6327eac214f006821579ff5c74c51943b2149",
+      "gitBlob": "06505ad55e494b45d73a9619750e10a98cd081e3"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "bytes": 83584,
+      "sha256": "c73d538bbc32aea809ff71d28c82faddb608000e23f0dd47e2cfa56e6ffd8d91",
+      "gitBlob": "cf56f2174e460e31879ee935edd4f57f39939622"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "bytes": 59508,
+      "sha256": "c02f5a3df259f4a73a5ef393464d9d5b45bd21ff29d8e3cff4d9a716164a04d6",
+      "gitBlob": "789aaead5ca7f00a0a5630684e15808a4fada94a"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "bytes": 13716,
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6",
+      "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "bytes": 20573,
+      "sha256": "b6bd155447980a54d2bccf98624d81147d89fd7ab0d3644da67b2761fb9ac866",
+      "gitBlob": "f90b9c7e57d1696b26ac10fb60a81c7ef3910856"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "bytes": 38394,
+      "sha256": "040ab7e3869866dcb3e411c0ef8e16cf09713b7066acd21cf2b5c30db220f050",
+      "gitBlob": "2868c7b8b8d8da008faba90640bd9da8ca9c9b49"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPane.swift",
+      "bytes": 4760,
+      "sha256": "99f14464bd5e10ecfe8ad7445abc694b769256f157d65a7431a047c4349a66f3",
+      "gitBlob": "fbb2c90950db0c9df49d1306452809f37ccb010d"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonChoice.swift",
+      "bytes": 2405,
+      "sha256": "5725714a4ae943e691e016dad8b19202d7b1e0fc2e48313bc4795a6da9cb5e67",
+      "gitBlob": "641e92452b224580c38d243830ffdcadf2caaeee"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae"
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "repositoryPath": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477"
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+    }
+  ],
+  "seventeenthProtectedInput": "Entire178710byte original register prefix; current186883R24prefix preserved plus exact2676appendix. Register is not claimed to be whole-file unchanged.",
+  "all196PriorTrackedBodiesExact": true,
+  "all468OtherPriorSelectedBindingsExact": true,
+  "all196PriorTrackedPathsRetained": true,
+  "all469PriorSelectedPathsRetained": true,
+  "same14SeparateAcceptanceBodies": [
+    "AnytypeTests/Services/QuickCaptureClearBusyLifetimeTests.swift",
+    "AnytypeTests/Services/QuickCaptureDiscoveryLifetimeTests.swift",
+    "AnytypeTests/Services/QuickCaptureSpaceActionLifetimeTests.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+    "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+    "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift"
+  ],
+  "all549PriorCoreMethodIDsExact": true,
+  "all551PriorAppMethodIDsExact": true,
+  "currentCoreMethodCount": 565,
+  "currentAppMethodCount": 567,
+  "newCore16": [
+    "PinkhaResearchExcerptFindComparisonTests.testDirectSelectionUsesActualOccurrenceAndRetiresOriginalCardBeforeRead",
+    "PinkhaResearchExcerptFindComparisonTests.testReturningFromNonFirstUnicodeOccurrenceKeepsRawQueryRangeAndOriginalIndex",
+    "PinkhaResearchExcerptFindComparisonTests.testSameCaptureCannotBePairedButDuplicateReferencesAndEditionsRemainDistinct",
+    "PinkhaResearchExcerptFindComparisonTests.testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition",
+    "PinkhaResearchExcerptFindComparisonTests.testRawQueryAndLocaleChangesConsumeSelectionAuthority",
+    "PinkhaResearchExcerptFindComparisonTests.testNonmatchingLinkOnlyAndSavedEmptyMembersRemainFullWitnesses",
+    "PinkhaResearchExcerptFindComparisonTests.testNavigationOriginCannotBeAdoptedByChangedResultWithReusedCaptureIDs",
+    "PinkhaResearchExcerptFindComparisonTests.testReplacementSearchRejectsOldSuspensionAndCannotBeRetiredByOldCallbacks",
+    "PinkhaResearchExcerptFindComparisonTests.testInvalidOccurrenceCannotAdmitAnActionAndFailedParentResumeCannotReplay",
+    "PinkhaResearchExcerptFindComparisonTests.testHideDoesNotReturnAndActualMatchingDismissalRestoresExactOrigin",
+    "PinkhaResearchExcerptFindComparisonTests.testRendererSelectionIsRetainedExactlyAndConsumedOnceAfterActualDismissal",
+    "PinkhaResearchExcerptFindComparisonTests.testWrongRepeatedAndPostHideReaderCallbacksHaveNoAuthority",
+    "PinkhaResearchExcerptFindComparisonTests.testReadFailureIsHonestAndCancellationOrAccessFailureRetiresNavigation",
+    "PinkhaResearchExcerptFindComparisonTests.testExplicitReturnSupersedesPendingCompareAndOldFailureCannotClearIt",
+    "PinkhaResearchExcerptFindComparisonTests.testSnapshotScopeOrderAndPayloadChangesRejectReaderAndReturnEvenAfterPairRead",
+    "PinkhaResearchExcerptFindComparisonTests.testBoundedOriginalResultNeverOffersAnUnreturnedCaptureAndLastRealOccurrenceCanBeSelected"
+  ],
+  "newApp16": [
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testDirectSelectionReadsCompleteGroupAndRestoresTheActualParentOccurrence",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testSuspendedSelectionCannotPublishBeforeActualReadReturn",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testLateSuccessOrErrorCannotReplaceOrInvalidateANewSearchPresentation",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testExplicitReturnSupersedesSuspendedComparisonWithoutPublishingItsLatePair",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testActualTaskCancellationWhileReadIsSuspendedCannotRestoreOrOpen",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testCallerCanceledBeforeAdmissionDoesNotRetireTheCurrentNavigation",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testCloseRetiresPresentationBeforeSuspendedReadCompletes",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testRawQueryOrLocaleChangeDuringReadRejectsTheRetainedOccurrence",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testHiddenNonmatchingAndLinkOnlyMemberChangeInvalidatesComparisonAfterRead",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testOrdinaryReadFailureHasNoAutomaticRetryAndExplicitReturnReadsAgain",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testOwnerReplacementDuringReadCannotPublishOrInvalidateTheNewOwner",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testAccessDenialBeforeAdmissionAndAfterReadClearsAuthority",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testRendererSelectionWaitsForActualDismissalAndFreshReadThenOpensOnce",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testOrdinaryDismissalReturnsExactNonFirstOccurrenceAndRawQueryAfterFreshRead",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testWrongAndDuplicateDismissalsCannotRetireAReplacementNavigator",
+    "PinkhaResearchExcerptFindComparisonPresentationTests.testFailedPostDismissalReaderCheckDropsIntentAndExplicitReturnCannotOpenIt"
+  ],
+  "oldCoreWorker6015Preserved": {
+    "bytes": 6015,
+    "sha256": "c17d262ff9abc069b29cef0c6538b2b972ed17285275cbf79dd0e41dfd74cda0",
+    "gitBlob": "78dd17bad3efa2d79ac5ea5b6aa40556f88d1731"
+  },
+  "fullCurrentRegisterPrefixAndOwnAppendix": {
+    "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+    "bytes": 189559,
+    "sha256": "1671f405b67a2551e68c78c32b9cbf471c113112bae32826981a43b548b495ca",
+    "gitBlob": "a436317099f717908eed4ecc954b71a49fd7cdba",
+    "mode": "100644",
+    "prefixBytes": 186883,
+    "prefixSHA256": "1fe0bf4c78c740bc40452044c8e121490d4524e358b6f3e1c4cf8d11acb2ea34",
+    "appendixBytes": 2676,
+    "appendixSHA256": "8fc752b8cc8258b4e67e5fda7db4722b56d1a6e305828b535fef8ef416090634",
+    "originalAuthorPrefixBytes": 178710,
+    "originalAuthorPrefixSHA256": "dd07183497be8e1f875821b2b1e920c5a5521109bd142561829dc8215d7bdab0",
+    "originalAuthorFullRegister": {
+      "bytes": 181386,
+      "sha256": "991ba6d31ef1b525ceb42fb8addc21d467f9219118eeeb4e44a0f51f9063d51f",
+      "gitBlob": "2d1124d74596ba5daf130c8cc460d238e774b1a5"
+    },
+    "qualification": "The full current R24 prefix is preserved; only the exact original ExcerptFind2676byte appendix is added once. All earlier original appendices remain exact."
+  },
+  "wholeOriginalForwardInverse": {
+    "bytes": 98070,
+    "sha256": "367733ca566b28a9d2943030874a4221867e20dafa984d4fdfcbab530c54f505",
+    "gitBlob": "c1ca8610daeb323a7df5e0e8a83b00bf0cbc706d"
+  },
+  "wholeNarrowFixtureCorrectionInverse": {
+    "bytes": 55309,
+    "sha256": "63b7b22b8c6ed274154634cd8c6c7716787a8f488c98075a7167619fa2b1b800",
+    "gitBlob": "21583ac8d4155dc3d0f344e8e6c3df00813254fc"
+  },
+  "sourceSemanticPeer": {
+    "bytes": 23944,
+    "sha256": "719d08a2c7a8e996b0a316d28546e4023d097450ef77665c1feecb282188c8bd",
+    "gitBlob": "908c07c914c4a6333decc7366424a83f31a9f016"
+  },
+  "blockedHistory": [
+    "e4c561beab94db9a69c2b56c0d721509f95684ae",
+    "0391e25af128179174b4e2b0391e2b5ae9ba99c8"
+  ],
+  "runtime": "ALL_NOT_RUN"
+}

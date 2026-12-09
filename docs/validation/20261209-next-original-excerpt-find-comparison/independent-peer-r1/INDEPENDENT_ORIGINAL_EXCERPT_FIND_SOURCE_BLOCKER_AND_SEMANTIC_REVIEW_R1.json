@@ -1,0 +1,206 @@
+{
+  "schema": "independent-original-excerpt-find-semantic-source-peer-r1",
+  "status": "SOURCE_BLOCKED",
+  "sourceCommit": "e4c561beab94db9a69c2b56c0d721509f95684ae",
+  "sourceTree": "08c8f7ccd794420d7cf03bc899a50208eaefbd02",
+  "parentCommit": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+  "reviewer": {
+    "agent": "agent-0db136745c644c7385a477fb533ca4a9",
+    "run": "chat-cafe66b7766647a3a98bc61fd1bfee0d",
+    "role": "Independent source/semantic peer; original Research author remains sole writer"
+  },
+  "scope": "Full frozen Core/View/new Core fixture/new App fixture; two full original consumers; 17 complete protected original bodies including register prefix; original target configurations and actual fixed publication.",
+  "finding": {
+    "id": "EXCERPT-FIND-FIXTURE-ARGUMENT-ORDER-001",
+    "severity": "Source compilation blocker",
+    "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+    "bodySHA256": "ca26e0f862adc65a9a66896c39b6666575ac30673c0a72f8bd942a80aa123d67",
+    "helperSignatureLines": [
+      23,
+      24
+    ],
+    "callLine": 157,
+    "test": "testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition",
+    "helperOrder": "source(_ index:, id:, saved:, edition:, text:, group:)",
+    "actual": "source(1, text: \"prefix needle suffix\", edition: \"edition-B\")",
+    "required": "source(1, edition: \"edition-B\", text: \"prefix needle suffix\")",
+    "reasoning": "The Swift call reverses two labeled parameters relative to the declared helper. Argument labels do not authorize reordering. The fixture must be repaired by its original author without altering tests or product behavior.",
+    "observedBy": "Complete source inspection. No compiler invoked or runtime reproduction claimed.",
+    "historicalDisposition": "Initial e4c and its unchanged-source docs descendant0391 remain SOURCE_BLOCKED; a later exact correction needs separate disposition."
+  },
+  "flowReview": [
+    {
+      "scope": "Original search worker",
+      "source": "Core prefix6015 bytes SHA c17d262ff9abc069b29cef0c6538b2b972ed17285275cbf79dd0e41dfd74cda0",
+      "conclusion": "Whole original worker/context/match/source/review/snippet bytes remain exact. The cap is4096 actual returned matches; truncation requires observing another real hit. New navigation never offers an occurrence not in this bounded original result.",
+      "checks": [
+        "UTF16 ranges continue to refer to unmodified saved text",
+        "Raw UTF8 query and locale remain part of Context even though the original search needle trims whitespace",
+        "No provider text or source location is synthesized",
+        "Links without retained excerpts and saved-empty captures remain in full group identity without invented matches"
+      ]
+    },
+    {
+      "scope": "Full canonical group identity",
+      "source": "Original TopicDocuments.Input09cd4e18, WorkspaceModel1c5c8e76, collected-source models8672c03f",
+      "conclusion": "The full ordered captured group, UUIDs, exact space/object/group strings, snapshot generation and sorted full Encodable payloads remain the action witness. All captures, including nonmatching and link-only members, remain in every original read validation.",
+      "checks": [
+        "Input rejects duplicate capture UUIDs",
+        "Source identity is never display title or canonical reference alone",
+        "Duplicate references or editions with distinct capture UUIDs remain distinct",
+        "Unknown association fields, provider raw payload, edition, license and retained context are preserved"
+      ]
+    },
+    {
+      "scope": "Opening navigator from original occurrence",
+      "source": "Parent.beginNavigation and Session.showMatches",
+      "conclusion": "A current original review presentation is synchronously retired before navigation. NavigationOrigin preserves exact result context, matchID/sourceIndex/range/index and parent generation. Stale cards cannot hand off to the reader while navigation is active.",
+      "checks": [
+        "Cancelled caller is rejected before changing ownership",
+        "Origin/result full context equality rejects reused capture IDs with changed payload",
+        "Parent generation rejects an old navigator after a replacement search",
+        "Retiring an old card's scoped onDisappear does not retire the replacement navigator"
+      ]
+    },
+    {
+      "scope": "Direct result selection and return",
+      "source": "NavigationSession.perform; NavigationState.completeSelection; Parent.resume",
+      "conclusion": "The actual production session validates current owner, complete snapshot and context, awaits the original model.validateTopicDocumentsRead(fullInput), repeats current/cancellation/operation/snapshot/context checks, then restores the original exact MatchID synchronously. There is no suspension between final validation and the restore boundary.",
+      "checks": [
+        "Original model read calls original native repository.sources inside readNative",
+        "Both accepted UI sources and fresh native sources are compared with full ordered payloads",
+        "Raw query/locale, exact occurrence/range and source ordinal survive return",
+        "Selection completion retires its own request before parent publication; replay cannot reopen it"
+      ]
+    },
+    {
+      "scope": "Comparison body and original renderer",
+      "source": "NavigationState.completeCompare; actual Navigator sheet; original c73d538b renderer and99f14464 Pane",
+      "conclusion": "Only another captured UUID found in the real result can be compared. Pair.sources contains the two complete original PinkhaCollectedSource values. The unchanged renderer receives these originals with the same repository and default disabled insertion hooks.",
+      "checks": [
+        "Same capture's second occurrence cannot become a second capture",
+        "Same canonical reference with distinct capture/edition can be compared",
+        "Snippet and saved-text offsets never become provider positions",
+        "Current c73d renderer validates pane/input/document/source before calling its original readingSelection and dismissing itself",
+        "No Pane/cache/provider/SDK/workspace implementation was replaced"
+      ]
+    },
+    {
+      "scope": "Real child dismissal and one-use reader",
+      "source": "Navigator.sheet binding/onDismiss and NavigationState readerIntent",
+      "conclusion": "Binding nil hides the matching child but retains pair authority until actual matching onDismiss. displayedChildID is captured by the presented pair. Only that child can produce dismissal work; duplicate/wrong/retired callbacks are rejected. A reader intent retains the renderer's exact selection and requires a fresh complete original group read after dismissal before the original parent consumes navigation and calls model.openSource.",
+      "checks": [
+        "First matching visible reader intent wins; later duplicate or post-hide callbacks cannot replace it",
+        "Ordinary dismissal restores the exact original occurrence after a new read",
+        "A failed reader recheck drops the intent; an explicit return cannot later open it",
+        "Parent consumes before the synchronous original reader callback",
+        "Actual SwiftUI mounted lifecycle remains untested; source-level identity flow only"
+      ]
+    },
+    {
+      "scope": "Task replacement, cancellation and failures",
+      "source": "NavigationSession owned task/operation and original parent boundaries",
+      "conclusion": "The retained read task is scoped by request UUID and parent identity. Explicit return may supersede a pending compare with no installed child. The old task is canceled and fenced; no physical native read drainage is inferred. A late old success/error cannot restore, invalidate or replace a new search owner.",
+      "checks": [
+        "Pre-admission cancellation leaves current navigation intact",
+        "Cancellation/access failure retires current authority and clears parent through a matching guarded closure",
+        "Ordinary read failure is visible, clears pair/intent and permits only a new explicit read action",
+        "Close, query/locale change, source snapshot/load/save/access invalidation retire stale navigation",
+        "Cleanup clears only its own operation; old callbacks cannot clear a later task"
+      ]
+    },
+    {
+      "scope": "Actual View correspondence",
+      "source": "ExcerptFindView full746-line body c1c46a2d",
+      "conclusion": "The existing ExcerptFind sheet hosts the navigator, uses the original review View when restored, and keeps search controls in the original stable host. Real match rows pass the actual bounded MatchID; comparison uses the unchanged child renderer. The actual model supplies production boundaries, while fixtures use the same production session through controlled read closures.",
+      "checks": [
+        "Model native ownership remains required at snapshot admission",
+        "View permission notification checks actual repository identity",
+        "Full parent onDisappear retires the session; mounted behavior remains a Native acceptance gate",
+        "Hebrew/English labels and layout source are present; no RTL/device success claim"
+      ]
+    }
+  ],
+  "fixturesReview": {
+    "originalCoreMethods": 10,
+    "newCoreMethods": 16,
+    "newAppMethods": 16,
+    "assertionCalls": 296,
+    "unwrapCalls": 83,
+    "failureCalls": 2,
+    "methodology": "All fixture bodies read in full. Names/counts and complete method body hashes checked lexically; no Swift AST/compiler/runtime claim.",
+    "genuineCoreCoverage": [
+      "Actual original search/state/navigation values; no substitute product engine",
+      "Unicode and non-first occurrence/range preservation",
+      "Duplicate references/editions and full original payload comparison",
+      "Hidden/link-only/saved-empty witness changes",
+      "Replacement generation, exact child dismissal and one-use reader",
+      "Current owner/permission/raw query/locale failure and cap4096"
+    ],
+    "genuineAppCoverage": [
+      "Actual production NavigationSession and NavigationBoundary consumed by View",
+      "Held reads prove no publication before return at source assertion level",
+      "Late success/error and explicit return over suspended compare",
+      "Actual Task cancellation and pre-admission canceled caller",
+      "Snapshot/read access denial and owner replacement",
+      "Real session hide vs matching dismissal and reader open only after second full read"
+    ],
+    "harnessLimits": "Controlled native-read closures and explicit dismissal invocations do not mount SwiftUI, call real native storage/provider or prove physical native process drainage. Held test tasks are explicitly completed/cancelled and joined by fixture code; runtime not executed.",
+    "status": "All32 new and10 original methods NOT_RUN; initial frozen Core fixture contains the stated compilation blocker."
+  },
+  "conservation": {
+    "inverseOperationCounts": [
+      5,
+      9
+    ],
+    "workerBytes": 6015,
+    "cap": 4096,
+    "protectedOriginalInputs": 17,
+    "protectedWholeBodies": 16,
+    "protectedRegisterPrefixBytes": 178710,
+    "registerAppendBytes": 2676,
+    "registerTotalBytes": 181386,
+    "productionFiles": 2,
+    "newFixtures": 2,
+    "totalSwiftBytes": 115602,
+    "originalTargetConfigurationChanges": 0
+  },
+  "proofRefs": {
+    "mechanical": {
+      "path": "safe/COMPLETE_INDEPENDENT_EXCERPT_FIND_SOURCE_MECHANICAL_PEER_R1.json",
+      "bytes": 76389,
+      "sha256": "0be3f7d65fc0b9b3024f6c0f83f96c096c807a861f8163dd191cc04ed46f332b"
+    },
+    "publication": {
+      "path": "safe/COMPLETE_INDEPENDENT_EXCERPT_FIND_PRODUCT_PUBLICATION_PEER_R1.json",
+      "bytes": 21344,
+      "sha256": "0c245a7a5411d2dc6f0e125dd29be3ff96715b478ccf487e68cb9c1e716739fd"
+    }
+  },
+  "independentMethodologyLimitations": [
+    "Complete original and postimage bytes and all two forward/reverse chains were checked; this is not a Swift AST equality claim.",
+    "Fresh immutable commit metadata and full retained connector response bodies/tree vectors were used. No duplicate fresh HTTP source-body fetch was claimed.",
+    "Reviewer diagnostics were preserved: descriptor path field, scheme->testplan indirection, inline PBX nested object shape, canonicalAfter entries field. Only reviewer parsing was corrected; original product/tests/guards remained unchanged.",
+    "A functions orchestration syntax error occurred before tool invocation while constructing the publication-only checker; it made no remote mutation.",
+    "Mechanical checks completed and sealed before a reviewer publication-schema diagnostic; the remaining publication-only checker then exited0. These are source/evidence checks, never product tests."
+  ],
+  "remainingAcceptance": [
+    "Compile original PinkhaKit Core fixture on authorized Apple route after the narrow source fix",
+    "Run original16 new Core and all10 retained original methods without assertion changes",
+    "Compile/run original16 App production-session fixtures under original synchronized AnytypeTests target",
+    "Mounted sheet dismissal/return/close/keyboard/query/RTL/iPad/iPhone behavior",
+    "Real native ownership/read/provider/storage/large-document performance acceptance"
+  ],
+  "execution": {
+    "Mac": 0,
+    "SSH": 0,
+    "Swift": 0,
+    "Core": 0,
+    "App": 0,
+    "Native": 0,
+    "GitWrites": 0,
+    "AsanaWrites": 0,
+    "productWrites": 0
+  },
+  "atUTC": "2026-12-09T23:30:36.656607+00:00"
+}

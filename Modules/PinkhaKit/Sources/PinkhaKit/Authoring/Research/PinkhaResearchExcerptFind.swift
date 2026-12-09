@@ -160,6 +160,18 @@ public struct PinkhaResearchExcerptFindState {
         fileprivate let generation: UUID
     }
 
+    /// The exact retained occurrence whose review was retired for navigation.
+    /// A complete Context prevents a new result with reused UUIDs from adopting it.
+    public struct NavigationOrigin: Equatable, Sendable {
+        public let id = UUID()
+        public let index: Int
+        public let matchID: PinkhaResearchExcerptFind.MatchID
+        public let sourceIndex: Int
+        public let range: NSRange
+        public let context: PinkhaResearchExcerptFind.Context
+        fileprivate let generation: UUID
+    }
+
     public struct Presentation: Identifiable, Sendable {
         public let id = UUID()
         public let source: PinkhaCollectedSource
@@ -181,6 +193,7 @@ public struct PinkhaResearchExcerptFindState {
     private var generation = UUID()
     private var activeSearch: SearchRequest?
     private var activeRead: ReadRequest?
+    private var navigationOrigin: NavigationOrigin?
 
     public init() {}
 
@@ -246,6 +259,68 @@ public struct PinkhaResearchExcerptFindState {
         }
     }
 
+    /// Replacing the review with the result navigator retires its reader hooks
+    /// synchronously. The complete original result remains the navigation witness.
+    public mutating func beginNavigation(from presentationID: UUID,
+                                          current: PinkhaResearchExcerptFind.Context) throws -> NavigationOrigin? {
+        guard let presentation, let result,
+              isCurrent(presentationID: presentationID, sourceID: presentation.source.id) else { return nil }
+        do { try result.validate(current) }
+        catch { discard(error: error); throw error }
+        let origin = NavigationOrigin(index: presentation.index, matchID: presentation.match.id,
+            sourceIndex: presentation.match.sourceIndex, range: presentation.match.range,
+            context: result.context, generation: generation)
+        self.presentation = nil
+        navigationOrigin = origin
+        error = nil
+        return origin
+    }
+
+    public func isCurrent(navigationID: UUID) -> Bool {
+        guard let origin = navigationOrigin else { return false }
+        return origin.id == navigationID && origin.generation == generation
+            && result != nil && presentation == nil && !isLoading
+    }
+
+    /// The App has just completed the original full-group read. No new worker
+    /// result or normalized query is substituted for this exact search witness.
+    @discardableResult
+    public mutating func resume(_ origin: NavigationOrigin,
+                                selecting matchID: PinkhaResearchExcerptFind.MatchID,
+                                current: PinkhaResearchExcerptFind.Context) throws -> Bool {
+        guard navigationOrigin == origin, isCurrent(navigationID: origin.id), let result else { return false }
+        do {
+            try result.validate(origin.context)
+            try result.validate(current)
+            guard let index = result.matches.firstIndex(where: { $0.id == matchID }) else {
+                throw PinkhaResearchExcerptFind.Failure.invalidPosition
+            }
+            presentation = try makePresentation(result, index: index)
+            navigationOrigin = nil
+            error = nil
+            return true
+        } catch {
+            discard(error: error)
+            throw error
+        }
+    }
+
+    /// Consume this suspended parent before the original reader callback.
+    @discardableResult
+    public mutating func consumeNavigation(_ origin: NavigationOrigin,
+                                           current: PinkhaResearchExcerptFind.Context) throws -> Bool {
+        guard navigationOrigin == origin, isCurrent(navigationID: origin.id), let result else { return false }
+        discard()
+        do {
+            try result.validate(origin.context)
+            try result.validate(current)
+            return true
+        } catch {
+            self.error = error
+            throw error
+        }
+    }
+
     public mutating func move(_ direction: Direction, from presentationID: UUID,
                               current: PinkhaResearchExcerptFind.Context) throws -> ReadRequest? {
         guard let presentation, presentation.id == presentationID, let result,
@@ -303,6 +378,7 @@ public struct PinkhaResearchExcerptFindState {
         generation = UUID()
         activeSearch = nil
         activeRead = nil
+        navigationOrigin = nil
         context = nil
         result = nil
         presentation = nil
@@ -322,5 +398,200 @@ public struct PinkhaResearchExcerptFindState {
         try Presentation(source: result.source(at: index), input: result.reviewInput(at: index),
             match: result.match(at: index), index: index, matchCount: result.matches.count,
             isTruncated: result.isTruncated, generation: generation)
+    }
+}
+
+/// Navigation over the actual bounded saved-excerpt result. Its comparison
+/// contains complete captures; saved-text ranges never become provider positions.
+public struct PinkhaResearchExcerptFindNavigationState {
+    public typealias Find = PinkhaResearchExcerptFind
+    public typealias Origin = PinkhaResearchExcerptFindState.NavigationOrigin
+
+    public enum Action: Equatable, Sendable {
+        case select(Find.MatchID)
+        case compare(Find.MatchID)
+        case returnToOrigin
+        case openReader
+    }
+
+    public struct Request: Equatable, Sendable {
+        public let id = UUID()
+        public let action: Action
+        fileprivate let generation: UUID
+    }
+
+    public struct Pair: Identifiable, Sendable {
+        public let id = UUID()
+        public let originMatchID: Find.MatchID
+        public let partnerMatchID: Find.MatchID
+        public let sources: [PinkhaCollectedSource]
+    }
+
+    public let result: Find
+    public let origin: Origin
+    public private(set) var pair: Pair?
+    public private(set) var isPresented = false
+    public private(set) var isRetired = false
+    public private(set) var error: Error?
+    private var generation = UUID()
+    private var active: Request?
+    private var readerIntent: (pairID: UUID, selection: TorahInspectorSelection)?
+
+    public var isLoading: Bool { active != nil }
+    public var canChoose: Bool { !isRetired && active == nil && pair == nil }
+    public var canReturn: Bool { !isRetired && pair == nil }
+    public var presentedPair: Pair? { isPresented && !isRetired ? pair : nil }
+
+    public init(result: Find, origin: Origin) throws {
+        try result.validate(origin.context)
+        let match = try result.match(at: origin.index)
+        guard match.id == origin.matchID, match.sourceIndex == origin.sourceIndex,
+              match.range == origin.range else { throw Find.Failure.changedPresentation }
+        self.result = result
+        self.origin = origin
+    }
+
+    public func canCompare(_ matchID: Find.MatchID) -> Bool {
+        matchID.sourceID != origin.matchID.sourceID && index(of: matchID) != nil
+    }
+
+    public func isCurrent(_ request: Request) -> Bool {
+        !isRetired && active == request && request.generation == generation
+    }
+
+    public func isCurrent(pairID: UUID) -> Bool {
+        !isRetired && active == nil && pair?.id == pairID
+    }
+
+    public mutating func beginSelection(_ matchID: Find.MatchID) -> Request? {
+        guard canChoose, index(of: matchID) != nil else { return nil }
+        return request(.select(matchID))
+    }
+
+    public mutating func beginCompare(_ matchID: Find.MatchID) -> Request? {
+        guard canChoose, canCompare(matchID) else { return nil }
+        return request(.compare(matchID))
+    }
+
+    @discardableResult
+    public mutating func completeCompare(_ request: Request, current: Find.Context) throws -> Bool {
+        guard isCurrent(request), case let .compare(matchID) = request.action else { return false }
+        do {
+            try result.validate(current)
+            guard let partnerIndex = index(of: matchID), canCompare(matchID) else {
+                throw Find.Failure.invalidPosition
+            }
+            let first = try result.source(at: origin.index)
+            let second = try result.source(at: partnerIndex)
+            guard first.id != second.id else { throw Find.Failure.changedPresentation }
+            pair = Pair(originMatchID: origin.matchID, partnerMatchID: matchID, sources: [first, second])
+            active = nil
+            isPresented = true
+            error = nil
+            return true
+        } catch {
+            retire(error: error)
+            throw error
+        }
+    }
+
+    /// Both direct selection and ordinary return retire their one-use request
+    /// before a failed complete-context comparison can be observed by the App.
+    public mutating func completeSelection(_ request: Request, current: Find.Context) throws -> Find.MatchID? {
+        guard isCurrent(request) else { return nil }
+        let selected: Find.MatchID
+        switch request.action {
+        case let .select(matchID): selected = matchID
+        case .returnToOrigin: selected = origin.matchID
+        case .compare, .openReader: return nil
+        }
+        retire()
+        do {
+            try result.validate(current)
+            guard index(of: selected) != nil else { throw Find.Failure.invalidPosition }
+            return selected
+        } catch {
+            self.error = error
+            throw error
+        }
+    }
+
+    /// The unchanged renderer owns the actual document/segment read. Preserve
+    /// its exact selection rather than deriving one from the saved-text range.
+    @discardableResult
+    public mutating func recordReader(_ selection: TorahInspectorSelection, pairID: UUID) -> Bool {
+        guard isPresented, isCurrent(pairID: pairID), readerIntent == nil else { return false }
+        readerIntent = (pairID, selection)
+        return true
+    }
+
+    public mutating func hide(_ pairID: UUID) {
+        guard isCurrent(pairID: pairID) else { return }
+        isPresented = false
+    }
+
+    /// Binding nil alone does not authorize navigation. Only the actual matching
+    /// child dismissal admits the original return or the retained reader intent.
+    public mutating func didDismiss(_ pairID: UUID) -> Request? {
+        guard isCurrent(pairID: pairID) else { return nil }
+        let action: Action = readerIntent?.pairID == pairID ? .openReader : .returnToOrigin
+        pair = nil
+        isPresented = false
+        return request(action, preservingReader: action == .openReader)
+    }
+
+    public mutating func beginReturn() -> Request? {
+        guard canReturn else { return nil }
+        return request(.returnToOrigin)
+    }
+
+    public mutating func consumeReader(_ request: Request, current: Find.Context) throws -> TorahInspectorSelection? {
+        guard isCurrent(request), request.action == .openReader, let intent = readerIntent else { return nil }
+        retire()
+        do {
+            try result.validate(current)
+            return intent.selection
+        } catch {
+            self.error = error
+            throw error
+        }
+    }
+
+    @discardableResult
+    public mutating func fail(_ failure: Error, for request: Request) -> Bool {
+        guard isCurrent(request) else { return false }
+        if failure is CancellationError || failure is TorahRelatedDocumentsAccessError {
+            retire(error: failure)
+        } else {
+            active = nil
+            pair = nil
+            isPresented = false
+            readerIntent = nil
+            error = failure
+        }
+        return true
+    }
+
+    public mutating func retire(error: Error? = nil) {
+        generation = UUID()
+        active = nil
+        pair = nil
+        isPresented = false
+        readerIntent = nil
+        isRetired = true
+        self.error = error
+    }
+
+    private func index(of matchID: Find.MatchID) -> Int? {
+        result.matches.firstIndex { $0.id == matchID }
+    }
+
+    private mutating func request(_ action: Action, preservingReader: Bool = false) -> Request {
+        generation = UUID()
+        if !preservingReader { readerIntent = nil }
+        error = nil
+        let request = Request(action: action, generation: generation)
+        active = request
+        return request
     }
 }

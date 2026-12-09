@@ -1,0 +1,506 @@
+{
+  "schema": "independent-original-excerpt-find-exact-correction-peer-r2",
+  "atUTC": "2026-12-09T23:31:33.366857+00:00",
+  "status": "SOURCE_CLEAR_PENDING_NATIVE_ACCEPTANCE",
+  "reviewer": {
+    "agent": "agent-0db136745c644c7385a477fb533ca4a9",
+    "run": "chat-cafe66b7766647a3a98bc61fd1bfee0d"
+  },
+  "actualCorrectedProduct": {
+    "commit": "433f643cb4faae136715cdba4b56ab93e83e38e9",
+    "tree": "20add0b62991841b5d230db1def2e3370362a079",
+    "parents": [
+      "0391e25af128179174b4e2b0391e2b5ae9ba99c8"
+    ]
+  },
+  "historicalBlockedProducts": [
+    "e4c561beab94db9a69c2b56c0d721509f95684ae",
+    "0391e25af128179174b4e2b0391e2b5ae9ba99c8"
+  ],
+  "resolvedFinding": "EXCERPT-FIND-FIXTURE-ARGUMENT-ORDER-001",
+  "completePriorSemanticReview": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/safe/INDEPENDENT_ORIGINAL_EXCERPT_FIND_SOURCE_BLOCKER_AND_SEMANTIC_REVIEW_R1.json",
+    "bytes": 13580,
+    "sha256": "6912af9f6e1e62013d9554ef515e6796b4a9053db56e1a05287109c6cd8949dd",
+    "gitBlob": "ea38afac409557320e47a1f5615233b00c9bd895"
+  },
+  "reviewDisposition": "All original production semantics reviewed in the linked complete peer remain exact. The only source blocker was corrected by the original author in one labeled-argument ordering change. No other source defect was identified in the complete four-body review. This is not compiler or runtime acceptance.",
+  "wholeCorrection": {
+    "before": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-r1/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+      "bytes": 25410,
+      "sha256": "ca26e0f862adc65a9a66896c39b6666575ac30673c0a72f8bd942a80aa123d67",
+      "gitBlob": "bda39b95041cd632cb2ec35248c6809ca537eef2"
+    },
+    "after": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-correction-r1/source/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+      "bytes": 25410,
+      "sha256": "6866749c4738d2e704dd98b0014fe762f01fb8122b4932aa1ed6cf13071420fc",
+      "gitBlob": "f3c5d51af5c3612d0ee938ccea0348c054c8a329"
+    },
+    "exactOneOperation": {
+      "before": "source(1, text: \"prefix needle suffix\", edition: \"edition-B\")",
+      "after": "source(1, edition: \"edition-B\", text: \"prefix needle suffix\")",
+      "expectedOccurrences": 1
+    },
+    "wholeForwardAndReverseByteExact": true,
+    "completeOriginalInverse": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-correction-r1/COMPLETE_WHOLE_FIXTURE_ARGUMENT_ORDER_INVERSE_R1.json",
+      "bytes": 55309,
+      "sha256": "63b7b22b8c6ed274154634cd8c6c7716787a8f488c98075a7167619fa2b1b800",
+      "gitBlob": "21583ac8d4155dc3d0f344e8e6c3df00813254fc"
+    },
+    "methodChanged": [
+      {
+        "before": {
+          "name": "testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition",
+          "bytes": 1359,
+          "sha256": "e10d9060a1c817ce50d28b082fb884728f17e566980ae217d5f2faabd1ad8d9d",
+          "XCTAssert": 10,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        },
+        "after": {
+          "name": "testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition",
+          "bytes": 1359,
+          "sha256": "5d2433208bc31e8814d5d580e3180e4ec7d28e7dbeccae5e7f43beeb279c8d27",
+          "XCTAssert": 10,
+          "XCTUnwrap": 3,
+          "XCTFail": 0
+        }
+      }
+    ],
+    "other31NewMethodsWholeByteExact": true,
+    "all32NewMethodNamesAndAllAssertionCallsUnchanged": true,
+    "allOriginal10MethodsWholeFileExact": true,
+    "helperSignatureUnchanged": true
+  },
+  "currentFourBodies": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-r1/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+      "bytes": 24391,
+      "sha256": "16e8c9cb61a38dabe4dc2aa104dd91dcf74ada630cbf60ce675579a0ceb4d8da",
+      "gitBlob": "f05555cc0bcf69d07f5400f9ecb0c5c17d193bd6",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+      "completeOwnCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/correction-r1/inputs/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+      "changedOnlyArgumentOrder": false
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-r1/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+      "bytes": 37998,
+      "sha256": "c1c46a2d40c0fe993cf991edd373828e51c98f94a7ded4ee26838d4bac6339dd",
+      "gitBlob": "4fad650fb82e362061f3a1a5fe110ee102675a4e",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+      "completeOwnCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/correction-r1/inputs/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+      "changedOnlyArgumentOrder": false
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-correction-r1/source/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+      "bytes": 25410,
+      "sha256": "6866749c4738d2e704dd98b0014fe762f01fb8122b4932aa1ed6cf13071420fc",
+      "gitBlob": "f3c5d51af5c3612d0ee938ccea0348c054c8a329",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+      "completeOwnCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/correction-r1/inputs/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+      "changedOnlyArgumentOrder": true
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-excerpt-find-comparison-r1/source-r1/AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+      "bytes": 27803,
+      "sha256": "11d942c79afdbb4023e10c6dfe905596db6ea42042003e520a4644b49bf5622e",
+      "gitBlob": "14dd155edc52d36a3c592821a541241434e98f2b",
+      "repositoryPath": "AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+      "completeOwnCopy": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/correction-r1/inputs/AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+      "changedOnlyArgumentOrder": false
+    }
+  ],
+  "currentFourBytes": 115602,
+  "protectedOriginals": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift",
+      "bytes": 27949,
+      "sha256": "9b2d654ab7ad201e7ad78d15c47109e2794ee12ae007a67ac95be493906b5ee7",
+      "gitBlob": "c926ce63bcbc7241bde325fba5b62f19c4fd2064",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "bytes": 21704,
+      "sha256": "09cd4e18071c15474fd4a85967b4d03d6c8046fff392f146c53d8082543c7132",
+      "gitBlob": "97e7bd05ba5225e08a91a84a7d5af02109eefc96",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaCollectedSourceReview.swift",
+      "bytes": 5831,
+      "sha256": "5442635e8ba3480004f449d4b1fa066505f8832b802e3b29201663ac090c71f6",
+      "gitBlob": "de8471cf878ebff56a3cc5ff717ee30e811ea85e",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+      "bytes": 12750,
+      "sha256": "a99a18608efffefcb90c0c43e1e6327eac214f006821579ff5c74c51943b2149",
+      "gitBlob": "06505ad55e494b45d73a9619750e10a98cd081e3",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "bytes": 83584,
+      "sha256": "c73d538bbc32aea809ff71d28c82faddb608000e23f0dd47e2cfa56e6ffd8d91",
+      "gitBlob": "cf56f2174e460e31879ee935edd4f57f39939622",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "bytes": 59508,
+      "sha256": "c02f5a3df259f4a73a5ef393464d9d5b45bd21ff29d8e3cff4d9a716164a04d6",
+      "gitBlob": "789aaead5ca7f00a0a5630684e15808a4fada94a",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "bytes": 13716,
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6",
+      "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "bytes": 20573,
+      "sha256": "b6bd155447980a54d2bccf98624d81147d89fd7ab0d3644da67b2761fb9ac866",
+      "gitBlob": "f90b9c7e57d1696b26ac10fb60a81c7ef3910856",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "bytes": 38394,
+      "sha256": "040ab7e3869866dcb3e411c0ef8e16cf09713b7066acd21cf2b5c30db220f050",
+      "gitBlob": "2868c7b8b8d8da008faba90640bd9da8ca9c9b49",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPane.swift",
+      "bytes": 4760,
+      "sha256": "99f14464bd5e10ecfe8ad7445abc694b769256f157d65a7431a047c4349a66f3",
+      "gitBlob": "fbb2c90950db0c9df49d1306452809f37ccb010d",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonChoice.swift",
+      "bytes": 2405,
+      "sha256": "5725714a4ae943e691e016dad8b19202d7b1e0fc2e48313bc4795a6da9cb5e67",
+      "gitBlob": "641e92452b224580c38d243830ffdcadf2caaeee",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+      "wholeOriginalInputRetained": true
+    },
+    {
+      "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 178710,
+      "sha256": "dd07183497be8e1f875821b2b1e920c5a5521109bd142561829dc8215d7bdab0",
+      "gitBlob": "657f3876414667fce5ad6207b594ee31b6b924a9",
+      "wholeOriginalInputRetained": true
+    }
+  ],
+  "protectedRegisterRule": "The original178710-byte register prefix remains exact, and the2676-byte author appendix remains unchanged;17 originals includes this prefix contract.",
+  "counts": {
+    "newCore": 16,
+    "newApp": 16,
+    "oldCore": 10,
+    "newXCTAssert": 296,
+    "newXCTUnwrap": 83,
+    "newXCTFail": 2,
+    "runtime": "ALL_NOT_RUN"
+  },
+  "currentTargetMembership": {
+    "Core": "Existing PinkhaKitTests path Tests/PinkhaKitTests; no new config",
+    "App": "03C5C53F22DFD90C00DD91DE",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "exceptionSet": "\t\t3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tAnytypeTests.xctestplan,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift,\n\t\t\t\tHelpers/VersionCompareTests.swift,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = 03C5C53F22DFD90C00DD91DE /* AnytypeTests */;\n\t\t};",
+    "newAppNotExcluded": true,
+    "originalPlanAndScheme": true,
+    "configurationChanges": 0
+  },
+  "configurationChanges": 0,
+  "actualPublication": {
+    "completeBodies": [
+      {
+        "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift",
+        "bytes": 24391,
+        "sha256": "16e8c9cb61a38dabe4dc2aa104dd91dcf74ada630cbf60ce675579a0ceb4d8da",
+        "gitBlob": "f05555cc0bcf69d07f5400f9ecb0c5c17d193bd6",
+        "fullRetainedConnectorContentExact": true
+      },
+      {
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift",
+        "bytes": 37998,
+        "sha256": "c1c46a2d40c0fe993cf991edd373828e51c98f94a7ded4ee26838d4bac6339dd",
+        "gitBlob": "4fad650fb82e362061f3a1a5fe110ee102675a4e",
+        "fullRetainedConnectorContentExact": true
+      },
+      {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+        "bytes": 25410,
+        "sha256": "6866749c4738d2e704dd98b0014fe762f01fb8122b4932aa1ed6cf13071420fc",
+        "gitBlob": "f3c5d51af5c3612d0ee938ccea0348c054c8a329",
+        "fullRetainedConnectorContentExact": true
+      },
+      {
+        "repositoryPath": "AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+        "bytes": 27803,
+        "sha256": "11d942c79afdbb4023e10c6dfe905596db6ea42042003e520a4644b49bf5622e",
+        "gitBlob": "14dd155edc52d36a3c592821a541241434e98f2b",
+        "fullRetainedConnectorContentExact": true
+      }
+    ],
+    "completeBodyBytes": 115602,
+    "canonicalTrees": [
+      {
+        "prefix": "",
+        "before": "2e284262bd44ddc45e8a92cb62a17a29632846b7",
+        "after": "20add0b62991841b5d230db1def2e3370362a079",
+        "entries": 43,
+        "wholeCanonicalHashExact": true,
+        "onlyExpectedChanges": [
+          {
+            "path": "Modules",
+            "before": {
+              "path": "Modules",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "a73bc53738d47a21b29f9864bc4e9689a95edccf"
+            },
+            "after": {
+              "path": "Modules",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d609b8db029ec73c34920fd4198221a85aeb8b40"
+            }
+          }
+        ]
+      },
+      {
+        "prefix": "Modules",
+        "before": "a73bc53738d47a21b29f9864bc4e9689a95edccf",
+        "after": "d609b8db029ec73c34920fd4198221a85aeb8b40",
+        "entries": 34,
+        "wholeCanonicalHashExact": true,
+        "onlyExpectedChanges": [
+          {
+            "path": "Modules/PinkhaKit",
+            "before": {
+              "path": "PinkhaKit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "1bd69fa8187a7f91cee5fb6e8380895c29424de9"
+            },
+            "after": {
+              "path": "PinkhaKit",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "b1e1a40dd7984a7f323714eb6ad656d07eb9780a"
+            }
+          }
+        ]
+      },
+      {
+        "prefix": "Modules/PinkhaKit",
+        "before": "1bd69fa8187a7f91cee5fb6e8380895c29424de9",
+        "after": "b1e1a40dd7984a7f323714eb6ad656d07eb9780a",
+        "entries": 8,
+        "wholeCanonicalHashExact": true,
+        "onlyExpectedChanges": [
+          {
+            "path": "Modules/PinkhaKit/Tests",
+            "before": {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "633bbba9905550560ded1475d2e9a3ecd02099d4"
+            },
+            "after": {
+              "path": "Tests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "08647ff56f0338f971d55771524224cab806f875"
+            }
+          }
+        ]
+      },
+      {
+        "prefix": "Modules/PinkhaKit/Tests",
+        "before": "633bbba9905550560ded1475d2e9a3ecd02099d4",
+        "after": "08647ff56f0338f971d55771524224cab806f875",
+        "entries": 2,
+        "wholeCanonicalHashExact": true,
+        "onlyExpectedChanges": [
+          {
+            "path": "Modules/PinkhaKit/Tests/PinkhaKitTests",
+            "before": {
+              "path": "PinkhaKitTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "d96667b2c6c64680ae3cf0b4845a2ef503187b9d"
+            },
+            "after": {
+              "path": "PinkhaKitTests",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "9ec48b88820bfde65d5c7df3e8aac1e9738779c4"
+            }
+          }
+        ]
+      },
+      {
+        "prefix": "Modules/PinkhaKit/Tests/PinkhaKitTests",
+        "before": "d96667b2c6c64680ae3cf0b4845a2ef503187b9d",
+        "after": "9ec48b88820bfde65d5c7df3e8aac1e9738779c4",
+        "entries": 18,
+        "wholeCanonicalHashExact": true,
+        "onlyExpectedChanges": [
+          {
+            "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring",
+            "before": {
+              "path": "Authoring",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "83121c59b81cef25f51d04b81a2a02504009101a"
+            },
+            "after": {
+              "path": "Authoring",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "5de07d95b93bbd9c00c34e0ff5f908ac697d1300"
+            }
+          }
+        ]
+      },
+      {
+        "prefix": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring",
+        "before": "83121c59b81cef25f51d04b81a2a02504009101a",
+        "after": "5de07d95b93bbd9c00c34e0ff5f908ac697d1300",
+        "entries": 59,
+        "wholeCanonicalHashExact": true,
+        "onlyExpectedChanges": [
+          {
+            "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research",
+            "before": {
+              "path": "Research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "52d5ec48feab5dd41c1184d11414aac053d5a7d5"
+            },
+            "after": {
+              "path": "Research",
+              "mode": "040000",
+              "type": "tree",
+              "sha": "455d16b634e76827dce00de098d3377237445dcf"
+            }
+          }
+        ]
+      },
+      {
+        "prefix": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research",
+        "before": "52d5ec48feab5dd41c1184d11414aac053d5a7d5",
+        "after": "455d16b634e76827dce00de098d3377237445dcf",
+        "entries": 55,
+        "wholeCanonicalHashExact": true,
+        "onlyExpectedChanges": [
+          {
+            "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+            "before": {
+              "path": "PinkhaResearchExcerptFindComparisonTests.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "bda39b95041cd632cb2ec35248c6809ca537eef2"
+            },
+            "after": {
+              "path": "PinkhaResearchExcerptFindComparisonTests.swift",
+              "mode": "100644",
+              "type": "blob",
+              "sha": "f3c5d51af5c3612d0ee938ccea0348c054c8a329"
+            }
+          }
+        ]
+      }
+    ],
+    "treeCount": 7,
+    "treeEntries": 219,
+    "onlyChangedLeaf": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift",
+    "freshCommit": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/correction-r1/private/FRESH_FRESH_GIT_READ_R1.private.json",
+      "bytes": 3212,
+      "sha256": "d4163127f45607c9e9c6ded96b9d209c0e74f5add7eba8cf5a1be7c47443e45b",
+      "gitBlob": "3df388fa465d51fc7bde215ebaecbbfdc718ce90"
+    },
+    "freshParent": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/correction-r1/private/FRESH_PARENT_GIT_READ_R1.private.json",
+      "bytes": 3242,
+      "sha256": "b73025449e435c779445d853db83c300f5b97119aa81b3846e128bac0de1b8ed",
+      "gitBlob": "d7da935de910ae61b0638f7f842081ad95676cd6"
+    },
+    "freshDocsTree": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-excerpt-find-comparison-peer-r1/correction-r1/private/FRESH_DOCS_GIT_READ_R1.private.json",
+      "bytes": 11196,
+      "sha256": "063ad8bfc159a6b9026ea7b530d1d6848fd0c460391edaafeb2eb6911e03b704",
+      "gitBlob": "b113c1e9623ad68fa676bc06a9e1434a0da29f95"
+    },
+    "sourceParentTransitiveConservation": "0391 is sole e4c child; all root source entries are identical, only docs differs. Fresh complete docs tree retains exact original architecture subtree. All7 fixture ancestors are compared whole, with one exact leaf delta into433f.",
+    "readMethod": "Fresh immutable commit/parent/docs-tree metadata plus independently hashed complete retained connector bodies and all7 actual corrected canonical vectors; no fresh HTTP fixture-body fetch claimed."
+  },
+  "semanticReassessment": [
+    "Corrected invocation passes edition before text as required by the unchanged helper; exact supplied values unchanged.",
+    "No original expected value, assertion, method name, source identity, renderer, reader, native model, cap, configuration or action guard changed.",
+    "Genuine App fixtures still exercise actual production NavigationSession/Boundary; controlled reads and explicit dismissal calls are not mounted/native acceptance.",
+    "Original e4c/0391 source-blocked records stay immutable and are not relabeled as compiled or passed."
+  ],
+  "execution": {
+    "Swift": "NOT_RUN",
+    "Core": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mounted": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "device": "NOT_RUN",
+    "Mac": 0,
+    "SSH": 0,
+    "GitWrites": 0,
+    "AsanaWrites": 0,
+    "productWrites": 0
+  },
+  "checkerScope": "This executed only Python byte/hash/tree and source-inventory checks in owned GCP evidence. No original controller or test was run.",
+  "checkerSeconds": 0.065788
+}
