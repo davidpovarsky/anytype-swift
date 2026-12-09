@@ -1,0 +1,34 @@
+--- a/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift
++++ b/Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift
+@@ -20,18 +20,22 @@
+                 guard let url = ContentUrlBuilder.fileUrl(fileId: fileDetails.id) else { return }
+                 // Ignore network error
+                 guard let data = try? await fileDownloader.downloadData(url: url) else { return }
+-                let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)
+-
+-                try FileManager.default.createDirectory(
+-                    at: path.deletingLastPathComponent(),
+-                    withIntermediateDirectories: true
+-                )
+-
+-                try data.write(to: path, options: [.atomic])
+-                output?.onUpdate(path: path)
++                try updatePreviewItemURL(with: data)
+             } catch {
+                 anytypeAssertionFailure("Failed to write file into temporary directory", info: ["error": error.localizedDescription])
+             }
+         }
+     }
++
++    func updatePreviewItemURL(with data: Data) throws {
++        let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)
++
++        try FileManager.default.createDirectory(
++            at: path.deletingLastPathComponent(),
++            withIntermediateDirectories: true
++        )
++
++        try data.write(to: path, options: [.atomic])
++        output?.onUpdate(path: path)
++    }
+ }

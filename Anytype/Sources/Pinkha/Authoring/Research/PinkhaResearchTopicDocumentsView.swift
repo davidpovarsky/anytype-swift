@@ -13,6 +13,8 @@ struct PinkhaResearchTopicDocumentsView: View {
     @State private var task: Task<Void, Never>?
     @State private var generation = UUID()
     @State private var isOpening = false
+    @State private var documentQuery = ""
+    @State private var documentSourceID: UUID?
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
@@ -70,6 +72,11 @@ struct PinkhaResearchTopicDocumentsView: View {
                         AnytypeText(tr("כיסוי לכל מקור", "Coverage for each source"), style: .caption1Regular)
                     }
                     if let review = load.review {
+                        let visibleDocuments = review.filteredDocuments(matching: documentQuery,
+                            sourceID: documentSourceID, locale: locale)
+                        if !review.documents.isEmpty {
+                            documentFilters(review, visibleCount: visibleDocuments.count)
+                        }
                         if review.documents.isEmpty {
                             AnytypeText(review.loadedSourceCount == 0
                                 ? tr("לא התקבלה אף קריאת קשרים. נסה שוב מקור שנכשל.",
@@ -79,8 +86,14 @@ struct PinkhaResearchTopicDocumentsView: View {
                                 style: .bodyRegular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-topic-documents-empty")
+                        } else if visibleDocuments.isEmpty {
+                            AnytypeText(tr("אין מסמכים מתאימים בסינון הנוכחי. ניתן לנקות את הסינון כדי לראות את כל התוצאות שנקראו.",
+                                           "No documents match these filters. Clear them to see all results already read."),
+                                        style: .bodyRegular)
+                                .foregroundStyle(Color.Text.secondary)
+                                .accessibilityIdentifier("pinkha-topic-documents-filter-empty")
                         }
-                        ForEach(review.documents) { document in
+                        ForEach(visibleDocuments) { document in
                             Section {
                                 ForEach(Array(document.targets.enumerated()), id: \.offset) { index, target in
                                     Button { open(target, review: review) } label: {
@@ -121,6 +134,49 @@ struct PinkhaResearchTopicDocumentsView: View {
             .onDisappear { retire() }
             .accessibilityIdentifier("pinkha-topic-documents")
         }
+    }
+
+    @ViewBuilder
+    private func documentFilters(_ review: PinkhaResearchTopicDocuments,
+                                 visibleCount: Int) -> some View {
+        Section {
+            TextField(tr("חיפוש בכותרות, בקטעים ובהפניות", "Search titles, passages and references"),
+                      text: $documentQuery)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .accessibilityIdentifier("pinkha-topic-documents-search")
+            Picker(tr("מקור שנאסף", "Collected source"), selection: $documentSourceID) {
+                Text(tr("כל המקורות", "All sources")).tag(UUID?.none)
+                ForEach(Array(review.input.sources.enumerated()), id: \.element.id) { index, source in
+                    Text("\(index + 1). " + sourceTitle(source)).tag(Optional(source.id))
+                }
+            }
+            .accessibilityIdentifier("pinkha-topic-documents-source-filter")
+            HStack {
+                AnytypeText(tr("מסמכים מוצגים: ", "Documents shown: ")
+                    + "\(visibleCount)/\(review.documents.count)", style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("pinkha-topic-documents-filter-count")
+                Spacer()
+                if !documentQuery.isEmpty || documentSourceID != nil {
+                    Button(tr("ניקוי הסינון", "Clear filters")) {
+                        documentQuery = ""
+                        documentSourceID = nil
+                    }
+                    .accessibilityIdentifier("pinkha-topic-documents-clear-filters")
+                }
+            }
+        } header: {
+            AnytypeText(tr("סינון המסמכים שנקראו", "Filter the documents read"),
+                        style: .caption1Regular)
+        } footer: {
+            AnytypeText(tr(
+                "בחירת מקור מחפשת בקישורים של אותו מופע. כל הקישורים של כל מסמך מתאים נשארים מוצגים.",
+                "Choosing a source searches that capture's links. All links for each matching document remain visible."),
+                style: .caption1Regular)
+        }
+        .disabled(isOpening || load.hasPendingReads)
     }
 
     @ViewBuilder
@@ -263,6 +319,8 @@ struct PinkhaResearchTopicDocumentsView: View {
         task?.cancel()
         task = nil
         isOpening = false
+        documentQuery = ""
+        documentSourceID = nil
         load.discard(error: error)
     }
 

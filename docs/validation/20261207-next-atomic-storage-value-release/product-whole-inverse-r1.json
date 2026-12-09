@@ -1,0 +1,24 @@
+{
+  "candidate": {
+    "bytes": 781,
+    "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+    "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee"
+  },
+  "nativeExecuted": false,
+  "operations": [
+    {
+      "count": 1,
+      "new": "        set {\n            lock.lock()\n            let previousValue = storage\n            storage = newValue\n            lock.unlock()\n            withExtendedLifetime(previousValue) {}\n        }",
+      "old": "        set {\n            lock.lock()\n            defer { lock.unlock() }\n            storage = newValue\n        }"
+    }
+  ],
+  "original": {
+    "bytes": 700,
+    "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+    "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+  },
+  "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+  "schema": "pinkha-atomic-storage-product-whole-inverse/1",
+  "unchangedPrefixGetterAndSuffixAccess": true,
+  "wholeForwardAndReverseExact": true
+}

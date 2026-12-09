@@ -1,0 +1,70 @@
+{
+  "actualNativeMethods": 0,
+  "allOtherServicesDIBytesRecovered": true,
+  "baselineOriginalServiceRecovered": true,
+  "baselineProduct": "6dc4618149173c2068979b3d4df074dfe52c69d6",
+  "candidateProduct": "5eb221c9cf0d44c39294e042bc791846e66454bf",
+  "fixtureBytesIdenticalForBothSources": true,
+  "fixtureMethods": [
+    "testOriginalImageFilteringDeduplicatesAndRepeatedUpdateDoesNotScheduleAgain",
+    "testLateOldScheduleSuccessIsCancelledWithoutCancellingNewDesiredImage",
+    "testLateOldScheduleFailureCannotCancelNewDesiredImage",
+    "testCancelAllAccountsForARealScheduleThatCompletesAfterItsAdmission",
+    "testSameIDBecomingDesiredDuringCancelAllIsRescheduledAfterOriginalCancel",
+    "testSameIDReplacementDuringUpdateCancellationKeepsLatestDesiredSet",
+    "testSupersededQueuedUpdateDoesNotDispatchItsStaleDesiredImage",
+    "testPersistentScheduleErrorIsFiniteAndLaterExplicitUpdateCanRetry",
+    "testOriginalCancellationErrorBookkeepingAllowsSubsequentExplicitSchedule",
+    "testIndependentOriginalServiceInstancesDoNotShareAnOperationPermit",
+    "testAlreadyCancelledCurrentCallerReachesOriginalProtocolInItsOwnTaskContext",
+    "testCancelledQueuedCurrentCallerDoesNotLeakPermitOrLoseCancellationContext",
+    "testCancelledStaleQueuedCallerRetiresWithoutBlockingLatestUpdate",
+    "testManyExplicitUpdatesDrainAndPreserveLastActualDesiredImage"
+  ],
+  "protocolByteExact": true,
+  "schema": "pinkha-media-source-inverse/1",
+  "sourceFiles": [
+    {
+      "bytes": 1429,
+      "gitBlob": "6dc4618149173c2068979b3d4df074dfe52c69d6",
+      "path": "Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift",
+      "sha256": "2d94bbeb685798966e08bfbc7ab655d7845efb5a456649dd2d4c7739cbd5b39b"
+    },
+    {
+      "bytes": 19236,
+      "gitBlob": "03f22ff1985b288e512f9144b4402929dd08feec",
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "e71081867e4b8adc7756283f44547dba24cb99d38f68c6ab98afc8fa729fd423"
+    },
+    {
+      "bytes": 32042,
+      "gitBlob": "1b456e44fc110d1d66edf99f8ed631c950c3998b",
+      "path": "AnyTypeTests/Services/MediaCacheHeatingServiceTests.swift",
+      "sha256": "a5564ff85cc5d79902644cac197e8c31fe4157643145b9e5a68e0ed46fc1d288"
+    },
+    {
+      "bytes": 6751,
+      "gitBlob": "fb0d5c77b24740eed47cddafa71f07ae7b710ac9",
+      "path": "docs/validation/20261206-next-media-cache-heating/README.md",
+      "sha256": "f96a2c4adc889f4c58f8240569f9e5bbabe3f90a2058541508331a73d99f4db4"
+    },
+    {
+      "bytes": 1778,
+      "gitBlob": "7357ff0f2cb6364e581168ba09c3545b9cf1a2b0",
+      "path": "docs/validation/20261206-next-media-cache-heating/admission-witness.md",
+      "sha256": "a58b95c4931525bb9ec08ceb17f229fd8b34e1a2bbabed85935ca35d47ba9a24"
+    },
+    {
+      "bytes": 3312,
+      "gitBlob": "85f7ee51d5b0e3e28db50c694dcddf95347178c9",
+      "path": "docs/validation/20261206-next-media-cache-heating/original-contracts.json",
+      "sha256": "c58750d0de48eaebbdadb912be2103fa9ed1265b914b170679da16123bb62c28"
+    },
+    {
+      "bytes": 2825,
+      "gitBlob": "beb4dcef6b327cfb71c676cf2de79943365abf82",
+      "path": "docs/validation/20261206-next-media-cache-heating/ownership-and-allocation.json",
+      "sha256": "dfea4cae8c3e951f61577e2ee27a83fb018771e68f419d9b0099bc1465f1575b"
+    }
+  ]
+}

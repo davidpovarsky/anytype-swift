@@ -1,0 +1,261 @@
+{
+  "allFullBytesAndGitBlobsMatch": true,
+  "appTests": "NOT_RUN",
+  "atUTC": "2026-12-07T22:16:49.484516+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baseComparison": {
+    "ahead": 2,
+    "behind": 0,
+    "commits": [
+      {
+        "parents": [
+          "83eac610282470663ef9ae493070ee4576f07d49"
+        ],
+        "sha": "c0e2c3e3c67d314027d484f9fa147b0c080bb754"
+      },
+      {
+        "parents": [
+          "c0e2c3e3c67d314027d484f9fa147b0c080bb754"
+        ],
+        "sha": "fe4415e9b073688206410ad0dc71d3014992d95b"
+      }
+    ],
+    "files": [
+      {
+        "filename": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift",
+        "sha": "a5af2d1ac44bc4ce1f2b9fee13fa1803b718e95f",
+        "status": "modified"
+      },
+      {
+        "filename": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift",
+        "sha": "53de80311bb3a99aceae5582279e98251d8d8727",
+        "status": "modified"
+      },
+      {
+        "filename": "AnytypeTests/PreviewMediaCachePathTests.swift",
+        "sha": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/README.md",
+        "sha": "0fc1a7cb91c3aeb3c4b2ea94bac097c98d16fd77",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/baseline-to-candidate.diff",
+        "sha": "4451d1fc85c1b1a441742486bef9f2fe9c911fe2",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/original-inputs-r1.json",
+        "sha": "0e6b0760b2271c350516c707eef8eace3cc8e6ce",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/original-to-candidate.diff",
+        "sha": "927d65a36901c2aaf49cb68f3ce3dd53c3f17df7",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/original-to-extraction-baseline.diff",
+        "sha": "a01bddc270f4180257209cbfdfc945ccf14d25d9",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/product-whole-inverse-r1.json",
+        "sha": "78a623b09449ae9e415ecdec59326dbe02c738ae",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/root-source-allocation-r1.json",
+        "sha": "87ea84a7f66a45c102b00a8edca22c0d3a57e5a9",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/source-freeze-r1.json",
+        "sha": "2e31b570d5367b7d8139930b18b3bf2b4a0edc58",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/source-plan-r1.json",
+        "sha": "84cef81dd9f069eead7ba503d15318c1b2123589",
+        "status": "added"
+      },
+      {
+        "filename": "docs/validation/20261207-next-preview-media-cache/source-preparation-diagnostic-r1.json",
+        "sha": "aa1cebe7f062c43f4731773410dc8f68fe8d3057",
+        "status": "added"
+      }
+    ]
+  },
+  "branch": {
+    "node_id": "REF_kwDOTOG_cdoAQXJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtbmV4dC1wcmV2aWV3LW1lZGlhLWNhY2hlLTIwMjYxMjA3",
+    "object": {
+      "sha": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/fe4415e9b073688206410ad0dc71d3014992d95b"
+    },
+    "ref": "refs/heads/codex/chatgpt-wave15-next-preview-media-cache-20261207",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-next-preview-media-cache-20261207"
+  },
+  "directCandidate": "fe4415e9b073688206410ad0dc71d3014992d95b",
+  "directCandidateComparison": {
+    "ahead": 1,
+    "behind": 0,
+    "files": [
+      {
+        "additions": 1,
+        "deletions": 1,
+        "filename": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift",
+        "patch": "@@ -28,7 +28,7 @@ final class FilePreviewMediaHandler: PreviewMediaHandlingProtocol, @unchecked Se\n     }\n \n     func updatePreviewItemURL(with data: Data) throws {\n-        let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)\n+        let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName)\n \n         try FileManager.default.createDirectory(\n             at: path.deletingLastPathComponent(),",
+        "sha": "a5af2d1ac44bc4ce1f2b9fee13fa1803b718e95f",
+        "status": "modified"
+      },
+      {
+        "additions": 2,
+        "deletions": 2,
+        "filename": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift",
+        "patch": "@@ -47,8 +47,8 @@ final class ImagePreviewMediaHandler: PreviewMediaHandlingProtocol, @unchecked S\n             guard let self else { return }\n             do {\n                 let path = isPreview ?\n-                FileManager.previewPath(objectId: fileDetails.id, fileName: fileDetails.fileName) :\n-                FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)\n+                FileManager.previewPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName) :\n+                FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileDirectoryName)\n \n                 try FileManager.default.createDirectory(\n                     at: path.deletingLastPathComponent(),",
+        "sha": "53de80311bb3a99aceae5582279e98251d8d8727",
+        "status": "modified"
+      }
+    ]
+  },
+  "extractionBaseline": "c0e2c3e3c67d314027d484f9fa147b0c080bb754",
+  "files": [
+    {
+      "bytes": 2423,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "0fc1a7cb91c3aeb3c4b2ea94bac097c98d16fd77",
+      "path": "docs/validation/20261207-next-preview-media-cache/README.md",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "fe7e355cbed02c5cd0177366cad2241b6de77334258fbd8fe5347d55d570e1dd"
+    },
+    {
+      "bytes": 8040,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "87ea84a7f66a45c102b00a8edca22c0d3a57e5a9",
+      "path": "docs/validation/20261207-next-preview-media-cache/root-source-allocation-r1.json",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "e7ec6eea7215ccd79c0ffce7d4d01aa565017118500701ee41fa18a536f465af"
+    },
+    {
+      "bytes": 9325,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "0e6b0760b2271c350516c707eef8eace3cc8e6ce",
+      "path": "docs/validation/20261207-next-preview-media-cache/original-inputs-r1.json",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "b1c673ef142cddc637d45c77796fbeffd795431dca36c74b81e0260f8244fe34"
+    },
+    {
+      "bytes": 3391,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "78a623b09449ae9e415ecdec59326dbe02c738ae",
+      "path": "docs/validation/20261207-next-preview-media-cache/product-whole-inverse-r1.json",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "0c51a5ada7d532dcba687976b38578cad19862951ea1c7b8218be30312b9e328"
+    },
+    {
+      "bytes": 2479,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "927d65a36901c2aaf49cb68f3ce3dd53c3f17df7",
+      "path": "docs/validation/20261207-next-preview-media-cache/original-to-candidate.diff",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "54c7f1c413b1e124ee6395faddd59504fe927bebf234e4c90200642ae2be1cad"
+    },
+    {
+      "bytes": 1577,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "a01bddc270f4180257209cbfdfc945ccf14d25d9",
+      "path": "docs/validation/20261207-next-preview-media-cache/original-to-extraction-baseline.diff",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "1598af97db99ea633a0a99ef0ab7e3670b09e00b4a1ab52ce5a1e8a21ca1f154"
+    },
+    {
+      "bytes": 1527,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "4451d1fc85c1b1a441742486bef9f2fe9c911fe2",
+      "path": "docs/validation/20261207-next-preview-media-cache/baseline-to-candidate.diff",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "9974a8e24dfc1e84dad20649cb0818de5be3995171793ad1429567701cff2075"
+    },
+    {
+      "bytes": 5575,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "84cef81dd9f069eead7ba503d15318c1b2123589",
+      "path": "docs/validation/20261207-next-preview-media-cache/source-plan-r1.json",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "ed747cba660c7b63e084ba22b362b621fd68cba790e8cd92bee026724551c336"
+    },
+    {
+      "bytes": 4719,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "2e31b570d5367b7d8139930b18b3bf2b4a0edc58",
+      "path": "docs/validation/20261207-next-preview-media-cache/source-freeze-r1.json",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "c85f84eca867ed82b1da8b8ca2457601c2cd07c8668c98443771494b370df859"
+    },
+    {
+      "bytes": 500,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "aa1cebe7f062c43f4731773410dc8f68fe8d3057",
+      "path": "docs/validation/20261207-next-preview-media-cache/source-preparation-diagnostic-r1.json",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "a44ff6d8ce6b755fa2fd217be30b4f316a99524d96ec9a6c6ee501b9990de26b"
+    },
+    {
+      "bytes": 1367,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "a5af2d1ac44bc4ce1f2b9fee13fa1803b718e95f",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "423224acd1f0718e47c06975b90423c7b8f79611474d12d8ffda03a8a3a5b15b"
+    },
+    {
+      "bytes": 2210,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "53de80311bb3a99aceae5582279e98251d8d8727",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "9211cc7dd5f75107316701cccfb7bbd6f8e278981a9f9cf396c0340067b14efa"
+    },
+    {
+      "bytes": 18943,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869",
+      "path": "AnytypeTests/PreviewMediaCachePathTests.swift",
+      "ref": "fe4415e9b073688206410ad0dc71d3014992d95b",
+      "sha256": "28614334b74055c03e1078a057a35b95934de2a755206dbddbd7eb2e953fb865"
+    },
+    {
+      "bytes": 1358,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "058cb9fe295c027f9afb640385859b7b41d65153",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift",
+      "ref": "c0e2c3e3c67d314027d484f9fa147b0c080bb754",
+      "sha256": "8f1af7fda641ba6843ae28a5e29a8ed9cbf05679bdba6f84884af21e23210c92"
+    },
+    {
+      "bytes": 18943,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869",
+      "path": "AnytypeTests/PreviewMediaCachePathTests.swift",
+      "ref": "c0e2c3e3c67d314027d484f9fa147b0c080bb754",
+      "sha256": "28614334b74055c03e1078a057a35b95934de2a755206dbddbd7eb2e953fb865"
+    },
+    {
+      "bytes": 2192,
+      "fullBodyHashAndBlobMatch": true,
+      "gitBlob": "7306865e0f3eb17a50e8730f5973bb4bf593a8f7",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift",
+      "ref": "c0e2c3e3c67d314027d484f9fa147b0c080bb754",
+      "sha256": "5b62414ea1adee199f2709240a50b69a98c380144fe044d00374b3a69a46dad3"
+    }
+  ],
+  "fixtureIdentical": true,
+  "grammar": "NOT_RUN",
+  "native": "NOT_RUN",
+  "readbackCount": 16,
+  "schema": "original-preview-cache-public-full-readback/1",
+  "totalReadbackBytes": 84569
+}

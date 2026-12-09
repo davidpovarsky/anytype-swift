@@ -1,0 +1,53 @@
+{
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "candidateFilenameOperations": [
+    {
+      "after": "fileName: fileDetails.fileDirectoryName",
+      "afterSHA256": "423224acd1f0718e47c06975b90423c7b8f79611474d12d8ffda03a8a3a5b15b",
+      "before": "fileName: fileDetails.fileName",
+      "beforeSHA256": "8f1af7fda641ba6843ae28a5e29a8ed9cbf05679bdba6f84884af21e23210c92",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift",
+      "position": 1071
+    },
+    {
+      "after": "fileName: fileDetails.fileDirectoryName",
+      "afterSHA256": "e0bdf9355f62c03e891f6570686d671e9baf4290fddb314236c88ec407a4a94c",
+      "before": "fileName: fileDetails.fileName",
+      "beforeSHA256": "5b62414ea1adee199f2709240a50b69a98c380144fe044d00374b3a69a46dad3",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift",
+      "position": 1604
+    },
+    {
+      "after": "fileName: fileDetails.fileDirectoryName",
+      "afterSHA256": "9211cc7dd5f75107316701cccfb7bbd6f8e278981a9f9cf396c0340067b14efa",
+      "before": "fileName: fileDetails.fileName",
+      "beforeSHA256": "e0bdf9355f62c03e891f6570686d671e9baf4290fddb314236c88ec407a4a94c",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift",
+      "position": 1714
+    }
+  ],
+  "extractionBaselineIsPristine": false,
+  "extractionOperations": [
+    {
+      "after": "                try updatePreviewItemURL(with: data)",
+      "afterSHA256": "e9155b3c37826bce5bd74efe01318b2e2810b6b758285dbd9676028d940b9602",
+      "before": "                let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)\n\n                try FileManager.default.createDirectory(\n                    at: path.deletingLastPathComponent(),\n                    withIntermediateDirectories: true\n                )\n\n                try data.write(to: path, options: [.atomic])\n                output?.onUpdate(path: path)",
+      "beforeSHA256": "9f679f796b9ab8ce809c921ec1422464d9447978aa6c2ee3d568950128199222",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift",
+      "position": 705
+    },
+    {
+      "after": "\n    func updatePreviewItemURL(with data: Data) throws {\n        let path = FileManager.originalPath(objectId: fileDetails.id, fileName: fileDetails.fileName)\n\n        try FileManager.default.createDirectory(\n            at: path.deletingLastPathComponent(),\n            withIntermediateDirectories: true\n        )\n\n        try data.write(to: path, options: [.atomic])\n        output?.onUpdate(path: path)\n    }\n",
+      "afterSHA256": "8f1af7fda641ba6843ae28a5e29a8ed9cbf05679bdba6f84884af21e23210c92",
+      "before": "",
+      "beforeSHA256": "e9155b3c37826bce5bd74efe01318b2e2810b6b758285dbd9676028d940b9602",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift",
+      "position": 944
+    }
+  ],
+  "fixtureIdenticalBaselineCandidate": true,
+  "native": false,
+  "samePersistenceStatementsIgnoringIndentationOnly": true,
+  "schema": "original-preview-cache-product-inverse/1",
+  "wholeForwardAndReverseVerified": true
+}

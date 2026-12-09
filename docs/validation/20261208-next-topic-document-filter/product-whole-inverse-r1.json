@@ -1,0 +1,114 @@
+{
+  "allOriginalLoadStateBytesUnchanged": true,
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "files": [
+    {
+      "candidate": {
+        "bytes": 15867,
+        "gitBlob": "cf12663d299d5c8ce8d5685ca7ab00bf2dae70e8",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-document-filter-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+        "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+        "sha256": "bf34b19b7c9bfcfaf9d50a101f1513a400d6e06c311ede390ddd870540485fc5"
+      },
+      "operations": [
+        {
+          "after": "    /// Filters this accepted review for presentation without changing its read\n    /// authority, coverage, captures or target records. Search tokens may match\n    /// different original fields; every token must match an eligible link.\n    /// A capture facet limits matching to that exact UUID, while each returned\n    /// document keeps all of its original links, including other captures.\n    public func filteredDocuments(matching query: String, sourceID: UUID? = nil,\n                                  locale: Locale = .current) -> [Document] {\n        if let sourceID, input.source(for: sourceID) == nil { return [] }\n        let terms = query.split(whereSeparator: \\.isWhitespace).map(String.init)\n        if terms.isEmpty && sourceID == nil { return documents }\n        return documents.filter { document in\n            if let sourceID, !document.targets.contains(where: { $0.sourceID == sourceID }) {\n                return false\n            }\n            return terms.allSatisfy { term in\n                document.targets.contains { target in\n                    if let sourceID, target.sourceID != sourceID { return false }\n                    let record = target.record\n                    return record.title.range(of: term, options: [.caseInsensitive, .diacriticInsensitive],\n                                              locale: locale) != nil\n                        || record.snippet?.range(of: term, options: [.caseInsensitive, .diacriticInsensitive],\n                                                 locale: locale) != nil\n                        || record.sourceReference.range(of: term, options: [.caseInsensitive, .diacriticInsensitive],\n                                                        locale: locale) != nil\n                }\n            }\n        }\n    }\n\n    public static func validate(_ snapshot: TorahRelatedDocumentsSnapshot,\n",
+          "before": "    public static func validate(_ snapshot: TorahRelatedDocumentsSnapshot,\n",
+          "childSHA256": "bf34b19b7c9bfcfaf9d50a101f1513a400d6e06c311ede390ddd870540485fc5",
+          "parentSHA256": "a4077e48bf28d8c7f3a047211f29fc0135c3d68a63e177b8170db853ca6ea066"
+        }
+      ],
+      "original": {
+        "bytes": 14078,
+        "gitBlob": "5c49e0831ec1e19daa4c70ca0a367fc6aefca81d",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-document-filter-preclaim-r1/originals/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+        "sha256": "a4077e48bf28d8c7f3a047211f29fc0135c3d68a63e177b8170db853ca6ea066"
+      },
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "wholeForwardAndReverseExact": true
+    },
+    {
+      "candidate": {
+        "bytes": 21352,
+        "gitBlob": "12eabc74ea192d510866dabd09c2f5f69445c203",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-document-filter-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+        "sha256": "dae64c5088d40d86fa6bdf9a769ba06793851c9654e094aa2352d9b18a40d089"
+      },
+      "operations": [
+        {
+          "after": "    @State private var isOpening = false\n    @State private var documentQuery = \"\"\n    @State private var documentSourceID: UUID?\n",
+          "before": "    @State private var isOpening = false\n",
+          "childSHA256": "2b7598824a5909a5a4df16e895425e2b9f82bfe8d4c0ec2057a32960c3c4f426",
+          "parentSHA256": "48fce90e3c986efcd44b88d0afcd77127f88a1172ded95cd3ccce9200c6b52b6"
+        },
+        {
+          "after": "                    if let review = load.review {\n                        let visibleDocuments = review.filteredDocuments(matching: documentQuery,\n                            sourceID: documentSourceID, locale: locale)\n                        if !review.documents.isEmpty {\n                            documentFilters(review, visibleCount: visibleDocuments.count)\n                        }\n                        if review.documents.isEmpty {",
+          "before": "                    if let review = load.review {\n                        if review.documents.isEmpty {",
+          "childSHA256": "49d3d411f850e9695e79497dbc818211446b5176676f473cb5d32a4e6d698c40",
+          "parentSHA256": "2b7598824a5909a5a4df16e895425e2b9f82bfe8d4c0ec2057a32960c3c4f426"
+        },
+        {
+          "after": "                                .accessibilityIdentifier(\"pinkha-topic-documents-empty\")\n                        } else if visibleDocuments.isEmpty {\n                            AnytypeText(tr(\"אין מסמכים מתאימים בסינון הנוכחי. ניתן לנקות את הסינון כדי לראות את כל התוצאות שנקראו.\",\n                                           \"No documents match these filters. Clear them to see all results already read.\"),\n                                        style: .bodyRegular)\n                                .foregroundStyle(Color.Text.secondary)\n                                .accessibilityIdentifier(\"pinkha-topic-documents-filter-empty\")\n                        }\n                        ForEach(visibleDocuments) { document in",
+          "before": "                                .accessibilityIdentifier(\"pinkha-topic-documents-empty\")\n                        }\n                        ForEach(review.documents) { document in",
+          "childSHA256": "3dc7baa737c088035d8c13bb13c4ebfd3deba7a73c95d5c75769f83c628365d8",
+          "parentSHA256": "49d3d411f850e9695e79497dbc818211446b5176676f473cb5d32a4e6d698c40"
+        },
+        {
+          "after": "    @ViewBuilder\n    private func documentFilters(_ review: PinkhaResearchTopicDocuments,\n                                 visibleCount: Int) -> some View {\n        Section {\n            TextField(tr(\"חיפוש בכותרות, בקטעים ובהפניות\", \"Search titles, passages and references\"),\n                      text: $documentQuery)\n                .textInputAutocapitalization(.never)\n                .autocorrectionDisabled()\n                .submitLabel(.search)\n                .accessibilityIdentifier(\"pinkha-topic-documents-search\")\n            Picker(tr(\"מקור שנאסף\", \"Collected source\"), selection: $documentSourceID) {\n                Text(tr(\"כל המקורות\", \"All sources\")).tag(UUID?.none)\n                ForEach(Array(review.input.sources.enumerated()), id: \\.element.id) { index, source in\n                    Text(\"\\(index + 1). \" + sourceTitle(source)).tag(Optional(source.id))\n                }\n            }\n            .accessibilityIdentifier(\"pinkha-topic-documents-source-filter\")\n            HStack {\n                AnytypeText(tr(\"מסמכים מוצגים: \", \"Documents shown: \")\n                    + \"\\(visibleCount)/\\(review.documents.count)\", style: .caption1Regular)\n                    .foregroundStyle(Color.Text.secondary)\n                    .accessibilityIdentifier(\"pinkha-topic-documents-filter-count\")\n                Spacer()\n                if !documentQuery.isEmpty || documentSourceID != nil {\n                    Button(tr(\"ניקוי הסינון\", \"Clear filters\")) {\n                        documentQuery = \"\"\n                        documentSourceID = nil\n                    }\n                    .accessibilityIdentifier(\"pinkha-topic-documents-clear-filters\")\n                }\n            }\n        } header: {\n            AnytypeText(tr(\"סינון המסמכים שנקראו\", \"Filter the documents read\"),\n                        style: .caption1Regular)\n        } footer: {\n            AnytypeText(tr(\n                \"בחירת מקור מחפשת בקישורים של אותו מופע. כל הקישורים של כל מסמך מתאים נשארים מוצגים.\",\n                \"Choosing a source searches that capture's links. All links for each matching document remain visible.\"),\n                style: .caption1Regular)\n        }\n        .disabled(isOpening || load.hasPendingReads)\n    }\n\n    @ViewBuilder\n    private func sourceStatus",
+          "before": "    @ViewBuilder\n    private func sourceStatus",
+          "childSHA256": "026efc50a85239e4eddf8a0ea378c73432803384973aa4b885980447ce1b31bc",
+          "parentSHA256": "3dc7baa737c088035d8c13bb13c4ebfd3deba7a73c95d5c75769f83c628365d8"
+        },
+        {
+          "after": "        isOpening = false\n        documentQuery = \"\"\n        documentSourceID = nil\n        load.discard(error: error)\n",
+          "before": "        isOpening = false\n        load.discard(error: error)\n",
+          "childSHA256": "dae64c5088d40d86fa6bdf9a769ba06793851c9654e094aa2352d9b18a40d089",
+          "parentSHA256": "026efc50a85239e4eddf8a0ea378c73432803384973aa4b885980447ce1b31bc"
+        }
+      ],
+      "original": {
+        "bytes": 17855,
+        "gitBlob": "50301126ed5b4af8ce7e9589fec8ec4e07761998",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-document-filter-preclaim-r1/originals/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+        "sha256": "48fce90e3c986efcd44b88d0afcd77127f88a1172ded95cd3ccce9200c6b52b6"
+      },
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+      "wholeForwardAndReverseExact": true
+    }
+  ],
+  "nativeExecuted": false,
+  "newFixture": {
+    "bytes": 20509,
+    "gitBlob": "64275d680224628a26706e1fc471b0c4af3db8f9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-document-filter-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+    "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+    "sha256": "dea44384afc8d2f166e430351fe25ea5c238a742725027688a873d429b15ad01"
+  },
+  "newTests": [
+    "testEmptyAndWhitespaceQueriesReturnCompleteOriginalOrderAndTargets",
+    "testEveryTokenMustMatchOriginalTitlePassageOrReferenceWithoutSearchingIDs",
+    "testLocaleAndHebrewDiacriticSearchPreserveByteDistinctObjectIdentities",
+    "testRepeatedReferenceEditionsRemainSeparateCaptureFacets",
+    "testCaptureFacetMatchesOnlyItsOwnRecordsAndUnknownCaptureDoesNotBroadenResults",
+    "testPartialFailuresAndCoverageRemainCompleteWhenVisibleDocumentsAreFiltered",
+    "testMatchingDocumentRetainsAllFourteenTargetFieldsAndNonmatchingLinks",
+    "testHiddenCaptureChangesStillInvalidateTheWholeOriginalInput",
+    "testFilteredTargetStillRequiresFreshOriginalRecordAndRetiredStateRejectsLateResults",
+    "testLargeGroupFilteringKeepsExactOrderedSubsetAndAllCrossCaptureProvenance"
+  ],
+  "onlyExistingActionBodyChange": "retire additionally clears local query and source facet; original cancellation/generation/discard statements unchanged",
+  "originalAppReadRetryOpenBodies": {
+    "beginRead": "9e37715a13c1b412176e8b34a970b42ff263e8c691a0a6f97f5d89f6f34a52f1",
+    "open": "e2c1aad1b3c13956a6690835fcb79e843c5762428c98f36a41d76eaca81d4f41",
+    "readQueuedSources": "b27f02a4a699ce2107c2a1670e5dd63cf305298113e35d4daae47116c677c9c7",
+    "retry": "459a51fb7610ec6b4e6492e9f66c14391cf74fbf8a1184093a0ca09940b0cee4"
+  },
+  "originalTenFixture": {
+    "bytes": 20829,
+    "gitBlob": "d73912281e8484110784bbfb59a395961ecec181",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/topic-document-filter-preclaim-r1/originals/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentsTests.swift",
+    "sha256": "4496a207dcfda25d7c556c0510ca5142a2a02698aa9a4960bc7210098f31d59c"
+  },
+  "schema": "pinkha-topic-document-filter-product-inverse/1"
+}

@@ -15,6 +15,7 @@ public struct PinkhaResearchSourceStudy: Sendable {
 
     public let input: Input
     public let savedSourceIDs: [UUID]
+    private let savedIndices: [UUID: Int]
     public var totalCount: Int { input.sources.count }
     public var savedCount: Int { savedSourceIDs.count }
     public var linkOnlyCount: Int { totalCount - savedCount }
@@ -24,6 +25,22 @@ public struct PinkhaResearchSourceStudy: Sendable {
         guard !saved.isEmpty else { throw Failure.noSavedExcerpts }
         self.input = input
         savedSourceIDs = saved
+        savedIndices = Dictionary(uniqueKeysWithValues: saved.enumerated().map { ($0.element, $0.offset) })
+    }
+
+    /// Capture UUIDs are identity; saved positions are only navigation offsets.
+    /// Built once with this immutable input, so each native index row is O(1).
+    public func savedIndex(for sourceID: UUID) -> Int? {
+        savedIndices[sourceID]
+    }
+
+    /// A transient view over this exact collected group. Reuse the board's
+    /// original text/label matching; results never become a new read snapshot.
+    /// UUIDs, stored bytes, link-only rows and native collection order survive.
+    public func indexSources(matching query: String) -> [PinkhaCollectedSource] {
+        guard query.contains(where: { !$0.isWhitespace }) else { return input.sources }
+        return PinkhaResearchBoardProjection(spaceID: input.spaceID,
+            sources: input.sources, questions: [], related: nil, query: query).sources
     }
 
     public func source(at index: Int) throws -> PinkhaCollectedSource {
@@ -71,14 +88,26 @@ public struct PinkhaResearchSourceStudyState {
         public var canMoveNext: Bool { index + 1 < savedCount }
     }
 
+    /// One current index over the retained full group. Returning from it requests
+    /// a fresh read of the origin capture; it never restores an old card.
+    public struct IndexPresentation: Identifiable, Sendable {
+        public let id = UUID()
+        public let originSourceID: UUID
+        public let originIndex: Int
+        fileprivate let generation: UUID
+    }
+
     public private(set) var study: PinkhaResearchSourceStudy?
     public private(set) var presentation: Presentation?
+    public private(set) var indexPresentation: IndexPresentation?
     public private(set) var error: Error?
     private var generation = UUID()
     private var active: Request?
     private var targetIndex: Int?
     public var isLoading: Bool { active != nil }
-    public var canRetry: Bool { study != nil && active == nil && presentation == nil }
+    public var canRetry: Bool {
+        study != nil && active == nil && presentation == nil && indexPresentation == nil
+    }
 
     public init() {}
 
@@ -99,6 +128,41 @@ public struct PinkhaResearchSourceStudyState {
         guard let presentation else { return false }
         return active == nil && study != nil && presentation.id == presentationID
             && presentation.source.id == sourceID && presentation.generation == generation
+    }
+
+    public func isCurrent(indexID: UUID) -> Bool {
+        guard let indexPresentation else { return false }
+        return active == nil && presentation == nil && study != nil
+            && indexPresentation.id == indexID && indexPresentation.generation == generation
+    }
+
+    /// Retire every old card/request before the host displays the native index.
+    /// The study and origin remain available without retaining text authority.
+    @discardableResult
+    public mutating func beginIndex(from presentationID: UUID) -> IndexPresentation? {
+        guard let presentation,
+              isCurrent(presentationID: presentationID, sourceID: presentation.source.id) else { return nil }
+        generation = UUID()
+        active = nil
+        self.presentation = nil
+        error = nil
+        targetIndex = presentation.index
+        let index = IndexPresentation(originSourceID: presentation.source.id,
+            originIndex: presentation.index, generation: generation)
+        indexPresentation = index
+        return index
+    }
+
+    /// Consume the current index before any awaited original authorized read.
+    /// Foreign and link-only UUIDs cannot acquire a saved-text request.
+    public mutating func select(sourceID: UUID, from indexID: UUID) -> Request? {
+        guard isCurrent(indexID: indexID), let index = study?.savedIndex(for: sourceID) else { return nil }
+        return request(index: index)
+    }
+
+    public mutating func returnFromIndex(_ indexID: UUID) -> Request? {
+        guard isCurrent(indexID: indexID), let indexPresentation else { return nil }
+        return select(sourceID: indexPresentation.originSourceID, from: indexID)
     }
 
     @discardableResult
@@ -183,6 +247,7 @@ public struct PinkhaResearchSourceStudyState {
         generation = UUID()
         active = nil
         presentation = nil
+        indexPresentation = nil
         study = nil
         targetIndex = nil
         self.error = error
@@ -190,6 +255,7 @@ public struct PinkhaResearchSourceStudyState {
 
     private mutating func request(index: Int) -> Request {
         presentation = nil
+        indexPresentation = nil
         error = nil
         targetIndex = index
         let request = Request(index: index, generation: generation)

@@ -1,0 +1,99 @@
+{
+  "actualVerification": {
+    "AppTests": 0,
+    "MacActions": 0,
+    "NativeMethods": 0,
+    "SwiftCommands": 0,
+    "XcodeCommands": 0,
+    "fullFixedPublicBodies": 4,
+    "performanceClaims": false,
+    "productAcceptance": false,
+    "sourceOnly": true
+  },
+  "atUTC": "2026-12-08T01:34:44.056185+00:00",
+  "baseline": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+  "candidate": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+  "completePublicIntake": {
+    "bytes": 60152,
+    "gitBlob": "6dc3174c972c53dd448de1799879c52fcac17896",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/atomic-storage-release-preclaim/source-r1/root-complete-fixed-git-product-inputs-r1.json",
+    "sha256": "61a5754a253bed293d9e599017a0fbe987b912a5463f9895bd96aa3e08ade052"
+  },
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "currentOriginalNativeRun": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "currentOriginalProductAndNativeOwner": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "exactOriginal69PackageConsumerMapMatched": true,
+  "existingIndependentPeer": "Asana records original Engine product review826d4a3e. Preserve/reuse its actual full artifact; this Root verdict is based on independent full fixed Git source reading and complete byte inverse, not an unverified peer summary.",
+  "findings": [
+    "The original setter assigns storage while holding OSAllocatedUnfairLock. Releasing its last prior reference there can execute a destructor under that same lock; a synchronous destructor waiting for a distinct worker to read/write/access this exact storage cannot finish before that worker can acquire the lock.",
+    "Candidate retains the previous whole T while locked, installs the new whole value under the same original lock, unlocks, then extends previousValue lifetime across that unlock. This changes only the original setter; no alternate storage, recursive lock, copied implementation or testing seam is introduced.",
+    "Whole inverse restores every original700 bytes. Getter, initializer, lock field, public generic API, @unchecked Sendable and access closure remain byte-exact. This review does not claim that arbitrary deinitialization inside a caller's access closure is repaired; that original contract is intentionally unchanged.",
+    "All ten fixture methods and their complete helpers were read. Real destructor callbacks start distinct recorded native Thread identities, enter/read actual original AtomicStorage API, record immutable before-deinit-completion outcomes, then drain both DispatchGroup and Thread.isFinished. A later drain cannot erase an earlier actual timeout or failure.",
+    "Probe install/read helpers are non-inlined; external snapshot and same-instance controls distinguish valid retained ownership from setter release. Array tests require all destroyed references to observe new ordered state without assuming element destruction order.",
+    "The nested replacement test uses another actual original setter and asserts its resulting stored value. Access serialization uses original inout access and a bounded non-return observation, expressly limited to observed schedules.",
+    "Concurrent original setter/getter/access control runs four distinct workers and checks96 reads plus exactly48 actual releases after complete drain and finalclear. Its result will be a finite observed control, not proof of every possible interleaving.",
+    "All waits are bounded; incomplete workers/contexts are retained and fail rather than causing subsequent reads or clearing under unknown work. Actual witnesses are keepAlways XCTest attachments and full errors remain observable.",
+    "Baseline and candidate use exactly identical27334B/ten-method original-target fixture; actual baseline result must be retained, including compile failure, crash, timeout, skipped or unstarted cases. Expected behavioral reasoning is not an actual baseline outcome."
+  ],
+  "fullBodyIdentities": [
+    {
+      "bytes": 700,
+      "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "ref": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+      "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+    },
+    {
+      "bytes": 781,
+      "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "ref": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+      "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee"
+    },
+    {
+      "bytes": 27334,
+      "gitBlob": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+      "ref": "523cfc1622fa9b7ea749fb4b95b0f8f6d614e771",
+      "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946"
+    },
+    {
+      "bytes": 27334,
+      "gitBlob": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+      "ref": "e1d56f2a1474cb486e1acd475670470fe6b7be5a",
+      "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946"
+    }
+  ],
+  "methods": [
+    "testSequentialSettersReleaseEachReplacedReferenceAfterUnlock",
+    "testNilSetterReleasesTheLastOptionalReferenceAfterUnlock",
+    "testNonoptionalReferenceSetterPermitsReentryDuringDeinit",
+    "testReferenceInsideAValueIsReleasedAfterUnlock",
+    "testEveryReferenceInAReplacedArrayCanObserveTheNewOrderedValue",
+    "testGetterSnapshotKeepsTheOldReferenceAliveUntilItsOwnerReleasesIt",
+    "testAssigningTheSameInstanceDoesNotReleaseItBeforeLaterRemoval",
+    "testDeinitCanCompleteAnotherOriginalSetterBeforeTheFirstSetterReturns",
+    "testOriginalAccessKeepsItsMutationAndReturnValueSerializedWithTheSetter",
+    "testConcurrentOriginalSetGetAndAccessKeepWholeValuesAndReleaseEveryReference"
+  ],
+  "originalAuthor": "agent-ebb7b5e133444fe2b05edab1e3730b6d",
+  "qualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+  "requirementsBeforeNative": [
+    "Exact current Root source-review binding and complete immutable source publication",
+    "Fresh original ownership/current source and peer-budget binding and canonical Mac admission",
+    "Separate sole baseline allocation, complete actual10-method result/closure/custody and explicit Root qualification",
+    "Candidate may run only after accepted complete actual baseline disposition and distinct actual Root grant",
+    "Original widerApp/device/engine acceptance remains open"
+  ],
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha-root-atomic-whole-product-source-review/1",
+  "status": "SOURCE_CLEAR_NOT_NATIVE",
+  "task": "1221258535194862",
+  "wholeProductInverse": {
+    "allOutsideSetterBytesUnchanged": true,
+    "candidateBlock": "        set {\n            lock.lock()\n            let previousValue = storage\n            storage = newValue\n            lock.unlock()\n            withExtendedLifetime(previousValue) {}\n        }",
+    "entireOriginalRecovered": true,
+    "originalBlock": "        set {\n            lock.lock()\n            defer { lock.unlock() }\n            storage = newValue\n        }"
+  }
+}
