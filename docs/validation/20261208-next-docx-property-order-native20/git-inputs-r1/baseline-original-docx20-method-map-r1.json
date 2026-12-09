@@ -1,0 +1,75 @@
+{
+  "AppWordPDFDevice": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "baselineAndCandidateUseIdenticalFixtures": true,
+  "baselineOutcome": "NOT_RUN; preserve actual named failures and all original gates, do not invent a PASS requirement or expected failure count",
+  "candidateOutcome": "NOT_RUN; original exact20 counters and zero-failure suite plus all custody/lifecycle gates required",
+  "count": 20,
+  "expectedBaselinePass": null,
+  "fixtures": [
+    {
+      "bytes": 20254,
+      "className": "PinkhaDOCXCalloutExportTests",
+      "gitBlob": "a6f7012834afbc49e7e46375f9db224d0c72db20",
+      "methods": [
+        "PinkhaDOCXCalloutExportTests.testAlreadyCancelledExportDoesNotReturnPartialCalloutParts",
+        "PinkhaDOCXCalloutExportTests.testCalloutMetadataCannotDisguiseAnotherNativeBlockKind",
+        "PinkhaDOCXCalloutExportTests.testCalloutOptInPreservesOriginalColorRangeAndUnsupportedContentGates",
+        "PinkhaDOCXCalloutExportTests.testCalloutsInOriginalTableCellsAndFootnotesKeepCanonicalPlacement",
+        "PinkhaDOCXCalloutExportTests.testEachExporterMustOptInWithoutChangingNavigationOrFootnoteValidation",
+        "PinkhaDOCXCalloutExportTests.testLongOriginalDocumentKeepsEveryCalloutAndOrdinaryBlockInOrder",
+        "PinkhaDOCXCalloutExportTests.testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji",
+        "PinkhaDOCXCalloutExportTests.testNoCalloutKeepsOriginalDocumentAndProvenanceBytes",
+        "PinkhaDOCXCalloutExportTests.testOriginalUnicodeLinksColorsAndOffsetsSurviveTheSeparateIconRun",
+        "PinkhaDOCXCalloutExportTests.testResolvedOriginalEmojiContractDoesNotInventAUnicodeEmojiValidator"
+      ],
+      "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXCalloutExportTests.swift",
+      "sha256": "df2142dc7090c5fadab40a7fe1d3fd94e273cbc3602cd1eda70535dcb2e17057"
+    },
+    {
+      "bytes": 28638,
+      "className": "PinkhaDOCXPropertyOrderingTests",
+      "gitBlob": "29238fddb48e4d3f353cee69f6fab5d2e725e8c6",
+      "methods": [
+        "PinkhaDOCXPropertyOrderingTests.testCombinedHebrewFormattingKeepsUnicodeTabsLineBreaksAndExactRGB",
+        "PinkhaDOCXPropertyOrderingTests.testEveryNativeHeadingLevelPlacesOutlineAfterBidiIndentationAndAlignment",
+        "PinkhaDOCXPropertyOrderingTests.testEveryOriginalInlineTraitCombinationRetainsPresenceColorAndCompleteText",
+        "PinkhaDOCXPropertyOrderingTests.testExistingNonheadingCalloutListsAndCheckboxKeepTheirOriginalProperties",
+        "PinkhaDOCXPropertyOrderingTests.testExplicitHeadingAlignmentRemainsIndependentOfBaseDirection",
+        "PinkhaDOCXPropertyOrderingTests.testInvalidOriginalHeadingLevelsStillRefuseTheWholeExport",
+        "PinkhaDOCXPropertyOrderingTests.testNativeTableCellsRetainOriginalGeometryHeaderAndFormattedContent",
+        "PinkhaDOCXPropertyOrderingTests.testOverlappingOriginalMarksKeepRunBoundariesHyperlinksAndColorPrecedence",
+        "PinkhaDOCXPropertyOrderingTests.testRealFootnoteHeadingAndReferenceKeepOriginalNumbersContentAndColor",
+        "PinkhaDOCXPropertyOrderingTests.testSectionPropertiesKeepOriginalPageAndFootnoteValuesInSchemaOrder"
+      ],
+      "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXPropertyOrderingTests.swift",
+      "sha256": "0008f8233db24db17f72eb2d829dd7eb6f34f5308f662100ed34c236cfd1e7c0"
+    }
+  ],
+  "methods": [
+    "PinkhaDOCXCalloutExportTests.testAlreadyCancelledExportDoesNotReturnPartialCalloutParts",
+    "PinkhaDOCXCalloutExportTests.testCalloutMetadataCannotDisguiseAnotherNativeBlockKind",
+    "PinkhaDOCXCalloutExportTests.testCalloutOptInPreservesOriginalColorRangeAndUnsupportedContentGates",
+    "PinkhaDOCXCalloutExportTests.testCalloutsInOriginalTableCellsAndFootnotesKeepCanonicalPlacement",
+    "PinkhaDOCXCalloutExportTests.testEachExporterMustOptInWithoutChangingNavigationOrFootnoteValidation",
+    "PinkhaDOCXCalloutExportTests.testLongOriginalDocumentKeepsEveryCalloutAndOrdinaryBlockInOrder",
+    "PinkhaDOCXCalloutExportTests.testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji",
+    "PinkhaDOCXCalloutExportTests.testNoCalloutKeepsOriginalDocumentAndProvenanceBytes",
+    "PinkhaDOCXCalloutExportTests.testOriginalUnicodeLinksColorsAndOffsetsSurviveTheSeparateIconRun",
+    "PinkhaDOCXCalloutExportTests.testResolvedOriginalEmojiContractDoesNotInventAUnicodeEmojiValidator",
+    "PinkhaDOCXPropertyOrderingTests.testCombinedHebrewFormattingKeepsUnicodeTabsLineBreaksAndExactRGB",
+    "PinkhaDOCXPropertyOrderingTests.testEveryNativeHeadingLevelPlacesOutlineAfterBidiIndentationAndAlignment",
+    "PinkhaDOCXPropertyOrderingTests.testEveryOriginalInlineTraitCombinationRetainsPresenceColorAndCompleteText",
+    "PinkhaDOCXPropertyOrderingTests.testExistingNonheadingCalloutListsAndCheckboxKeepTheirOriginalProperties",
+    "PinkhaDOCXPropertyOrderingTests.testExplicitHeadingAlignmentRemainsIndependentOfBaseDirection",
+    "PinkhaDOCXPropertyOrderingTests.testInvalidOriginalHeadingLevelsStillRefuseTheWholeExport",
+    "PinkhaDOCXPropertyOrderingTests.testNativeTableCellsRetainOriginalGeometryHeaderAndFormattedContent",
+    "PinkhaDOCXPropertyOrderingTests.testOverlappingOriginalMarksKeepRunBoundariesHyperlinksAndColorPrecedence",
+    "PinkhaDOCXPropertyOrderingTests.testRealFootnoteHeadingAndReferenceKeepOriginalNumbersContentAndColor",
+    "PinkhaDOCXPropertyOrderingTests.testSectionPropertiesKeepOriginalPageAndFootnoteValuesInSchemaOrder"
+  ],
+  "phase": "baseline",
+  "schema": "pinkha-original-docx20-method-map/1",
+  "source": "49030cddaa025a06b8bdab859d8b47a6a1a24708",
+  "testSourceUnchanged": true
+}
