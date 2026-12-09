@@ -1,0 +1,247 @@
+{
+  "schema": "independent-original-topic-document-overlap-semantic-source-peer/1",
+  "status": "SOURCE_CLEAR_PENDING_NATIVE_ACCEPTANCE",
+  "reviewer": {
+    "agent": "agent-0db136745c644c7385a477fb533ca4a9",
+    "run": "chat-cafe66b7766647a3a98bc61fd1bfee0d",
+    "role": "Independent source peer, not product author or runtime operator"
+  },
+  "originalAuthor": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "task": "1221345790064255"
+  },
+  "authorization": {
+    "grant": "EXACT_ORIGINAL_TOPIC_DOCUMENT_OVERLAP_SOURCE_PEER_GRANT_R1.json",
+    "bytes": 12187,
+    "sha256": "61ca09449c322c823b42230d9424e53a52600e160176f61429e2653f83fb7a5b",
+    "scope": "Read-only independent semantic review and own safe evidence only; original writer retains correction ownership."
+  },
+  "fixed": {
+    "base": "3c4e290d60d0805402ce32e484008fdadff0453e",
+    "product": "d7d445b7bb999ee1354060ca6d02dda95bb560a0",
+    "productTree": "24f0578f27532fdae6a273ccc8b2ec6723f77b42",
+    "docs": "13485816f47bb954ad0a0dc6feeb160f1b5ece86",
+    "final": "35f939d91a80db08776df528094b2fc890c64383",
+    "finalTree": "e41c04a45aa5e0b176762c6b6304448165c1c8d7"
+  },
+  "conclusion": {
+    "sourceBlockers": [],
+    "producerCorrectionRequested": false,
+    "sourceDisposition": "The four frozen Swift bodies are source-clear for the exact original consumer scope. The new evidence projection and actual View preserve original read/open authority and full witnesses. Native, App and device acceptance remains pending.",
+    "scopeLimit": "This finding applies only to these immutable four bodies and inherited protected contracts. It is not a current-candidate integration, compiler, XCTest, Native, mounted-view, runtime-resource, distribution or TestFlight approval."
+  },
+  "wholeSourceReview": {
+    "fourSwiftBodies": 4,
+    "bytes": 101195,
+    "readInFull": true,
+    "productionBodies": 2,
+    "newFixtureBodies": 2,
+    "oldCoreMethodsRetained": 20,
+    "newCoreMethods": 16,
+    "newAppMethods": 16,
+    "focusedCoreMethods": 36,
+    "newCoreXCTAssertCalls": 103,
+    "newCoreXCTUnwrapCalls": 11,
+    "newAppXCTAssertCalls": 133,
+    "newAppXCTUnwrapCalls": 14,
+    "authorAssertionFields": "The original 114 Core /147 App counts include XCTUnwrap. This review distinguishes 236 XCTAssert calls and25 XCTUnwrap calls across both files; no assertion or count was altered."
+  },
+  "findings": [
+    {
+      "id": "IDENTITY",
+      "disposition": "SOURCE_CLEAR",
+      "symbols": [
+        "PinkhaResearchTopicDocumentOverlap.SourceID",
+        "PinkhaResearchTopicDocumentOverlap.sources(in:)"
+      ],
+      "reason": "SourceID stores providerID and relationshipRef as separate Data(utf8) values. Equality and hashing therefore preserve byte-distinct composed/decomposed Unicode and case. stableID base64-encodes each component with a delimiter outside the base64 alphabet. Capture grouping preserves first-source order, each full collected-source value, original UUID and 1-based group ordinal.",
+      "meaningfulFixtures": [
+        "testCanonicalIdentityUsesRawProviderAndReferenceUTF8NotStringNormalizationOrCase",
+        "testIdentityEncodingKeepsDelimiterLikeProviderReferencePairsSeparate",
+        "testRepeatedCaptureEditionsCountOnceAndKeepEveryCaptureOrdinalAndPayload"
+      ],
+      "limits": "Original resolver identity is consumed; no replacement canonical source or provider contract is introduced."
+    },
+    {
+      "id": "EVIDENCE",
+      "disposition": "SOURCE_CLEAR",
+      "symbols": [
+        "PinkhaResearchTopicDocumentOverlap.init(review:selectedSourceIDs:)",
+        "Observation.state",
+        "Evidence.hasObservedLink",
+        "Document.isObservedForEverySelectedSource"
+      ],
+      "reason": "Selection must be a subset of actual original source identities and contain at least two distinct identities. Each selected identity contains every capture observation. A returned target, an accepted snapshot without that record, and no accepted snapshot remain linked, returnedWithoutRecord and unavailable. A canonical source counts once even when several captures return links. A positive link in one capture does not suppress an unavailable sibling capture.",
+      "meaningfulFixtures": [
+        "testThreeSourcesSeparateAllObservedMatchesFromOtherEvidenceInOriginalOrder",
+        "testMissingReadAndAcceptedEmptyReadHaveDifferentEvidenceStates",
+        "testPositiveCanonicalEvidenceDoesNotHideUnavailableRepeatedCapture",
+        "testUnknownAndInsufficientSourceSelectionsFailClosed"
+      ],
+      "limits": "Observed-for-every-selected-source means positive evidence from each separately read identity. It does not establish an atomic snapshot, completeness, index freshness, absence of other relationships or a canonical topic."
+    },
+    {
+      "id": "FULL_WITNESSES",
+      "disposition": "SOURCE_CLEAR",
+      "symbols": [
+        "PinkhaResearchTopicDocumentOverlap.Document.original",
+        "Observation.snapshot",
+        "PinkhaResearchTopicDocuments.RecordIdentity"
+      ],
+      "reason": "The overlap stores the complete accepted original review. Each row retains its original document and all targets, including unselected links. Each observation retains the complete original snapshot and its coverage/limitations. The original fourteen-field record identity and byte-distinct object grouping are retained byte-for-byte; there is no route or DTO reconstruction.",
+      "meaningfulFixtures": [
+        "testEveryOriginalTargetFieldAndUnselectedLinkSurvivesWithoutInflatingSourceCount",
+        "testByteDistinctObjectIDsAreNotMergedByConnectionPresentation",
+        "testAllOriginalCoverageAndLimitationsRemainPerCaptureWithoutUpgrade",
+        "testDocumentsWithoutSelectedSourceEvidenceDoNotReplaceFullOriginalUnion"
+      ],
+      "limits": "Only identical record duplicates within a capture collapse under the unchanged original union; cross-capture and distinct note/block/document witnesses remain."
+    },
+    {
+      "id": "SEARCH",
+      "disposition": "SOURCE_CLEAR",
+      "symbols": [
+        "PinkhaResearchTopicDocumentOverlap.filteredDocuments(matching:sourceID:locale:)",
+        "PinkhaResearchTopicDocuments.filteredDocuments(matching:sourceID:locale:)"
+      ],
+      "reason": "The new projection delegates title/passage/reference matching and exact capture UUID filtering to the original accepted review. Its visible ID subset is intersected with already computed overlap rows; original records, snapshots, selected-source evidence and full group input are not narrowed. Unknown capture UUIDs return no rows.",
+      "meaningfulFixtures": [
+        "testExistingSearchAndExactCaptureFacetRetainFullConnectionWitness",
+        "testActualQueryAndCaptureFacetNeverNarrowOriginalTargetEvidence",
+        "testHiddenUnselectedCaptureStillParticipatesInFullOriginalInputValidation"
+      ],
+      "limits": "Filtering is transient presentation. Search can match original unselected links retained on a selected document; it does not authorize another read or change source selection."
+    },
+    {
+      "id": "ACTUAL_VIEW",
+      "disposition": "SOURCE_CLEAR",
+      "symbols": [
+        "PinkhaResearchTopicDocumentsView.body",
+        "connectionControls(_:)",
+        "connectionResults(_:documents:)",
+        "connectionDocument(_:review:)"
+      ],
+      "reason": "The existing original sheet actually creates and consumes the new @State presentation. It exposes source selection with full capture/edition labels, original union mode, selected-source connection groups, all-target buttons and per-capture state/coverage/limitations. All-observed and other evidence sections remain explicitly distinguished. The empty result text does not turn missing or limited reads into an absence claim.",
+      "meaningfulFixtures": [
+        "testActualPresentationStartsWithOriginalUnionAndCapturedSourceChoices",
+        "testConnectionModeRequiresTwoActualDifferentSourceSelections",
+        "testRepeatedEditionsRemainSeparateLabelsWithoutInflatingSelection",
+        "testNoReturnedDocumentsKeepsRealSourceChoicesAndCoverageRatherThanInventingMatches",
+        "testHebrewEnglishEditionAndHiddenFullPayloadRemainOriginalConsumerValues"
+      ],
+      "limits": "App fixtures exercise the exact production presentation consumed by this View. No mounted SwiftUI, layout, RTL, accessibility, device or performance execution occurred."
+    },
+    {
+      "id": "LIFETIME",
+      "disposition": "SOURCE_CLEAR",
+      "symbols": [
+        "PinkhaResearchTopicDocumentOverlapPresentation.accept(_:)",
+        "setMode(_:reviewID:)",
+        "setSelected(_:sourceID:reviewID:)",
+        "clear(reviewID:)",
+        "retire()",
+        "PinkhaResearchTopicDocumentsView.retry(_:)",
+        "PinkhaResearchTopicDocumentsView.retire(error:)"
+      ],
+      "reason": "An accepted review UUID fences every mutation and forwarded target. Replacing the review clears the old selection, projection, error and mode; accepting the same immutable UUID preserves user selection. Retry explicitly retires the old presentation, and host retirement also clears it. Group bytes, accepted source generation, loading/saving, original access invalidation and disappearance continue to retire the original host. New code creates no additional Task or provider read.",
+      "meaningfulFixtures": [
+        "testReplacingReviewRetiresPreviousSelectionModeAndTargets",
+        "testAcceptingSameImmutableReviewDoesNotLoseUserSelection",
+        "testRetirementImmediatelyRejectsEveryPreviousPresentationAction",
+        "testUnknownSourceIdentityCannotBroadenOrReplaceCurrentSelection",
+        "testRemovingThenReselectingSourceRebuildsOnlyCurrentPresentation",
+        "testClearRestoresOriginalUnionModeWithoutChangingAcceptedReview",
+        "testOriginalRetryReviewReplacementClearsOldUISelectionAndOpenTarget"
+      ],
+      "limits": "The presentation is not runtime authorization and does not claim native-task physical drainage. Original read ownership/lifecycle remains with the protected Workspace and native owner."
+    },
+    {
+      "id": "ORIGINAL_OPEN",
+      "disposition": "SOURCE_CLEAR",
+      "symbols": [
+        "PinkhaResearchTopicDocumentOverlapPresentation.target(documentID:index:reviewID:)",
+        "PinkhaResearchTopicDocumentsView.open(_:review:)",
+        "PinkhaResearchWorkspaceModel.topicDocumentForOpening(_:sourceID:input:)",
+        "PinkhaResearchWorkspaceModel.topicDocumentsSnapshot(_:sourceID:)"
+      ],
+      "reason": "Target forwarding requires the current review, connection mode, an existing projected document and an in-range index; it returns the exact stored original record/capture pair. The new button calls the byte-identical original open function. That path validates the accepted record, obtains the original newly authorized forceRefresh read, validates complete current captures before and after the read, rechecks cancellation/generation/current review, and only then hands the full original target to the existing Coordinator-owned route.",
+      "meaningfulFixtures": [
+        "testTargetForwardingReturnsExactOriginalRecordAndCaptureIncludingUnselectedLinks",
+        "testForeignRowIndexModeAndReviewCannotForwardAnOpenTarget",
+        "testOriginalFreshTargetWitnessRejectsRemovedOrChangedRecordAfterProjection",
+        "testOriginalFailedReadRetryCreatesNewEvidenceWithoutReusingRetiredRequest"
+      ],
+      "limits": "No provider, Repository, BoardProjection, Workspace, SDK, Editor or Coordinator implementation was edited. This source review does not claim an actual UI open or Native test."
+    },
+    {
+      "id": "GENUINE_FIXTURES",
+      "disposition": "SOURCE_CLEAR",
+      "symbols": [
+        "PinkhaResearchTopicDocumentOverlapTests",
+        "PinkhaResearchTopicDocumentOverlapPresentationTests"
+      ],
+      "reason": "Sixteen Core methods construct actual accepted original inputs/snapshots and call the real new projection plus unchanged load/validation methods. Sixteen App methods exercise the exact production presentation type, including stale review, unknown source, invalid index, mode, retry and retirement cases. Helpers create original DTO values; they are not replacement engines, providers or fake access authorities. All20 original TopicDocuments/filtering methods, including accepted UTF8 repair, remain byte-exact in actual immutable product-tree bindings.",
+      "limits": "The larger repeated-capture fixture verifies exact evidence counts only. It is neither a benchmark nor large-document performance acceptance. All32 new methods and focused Core36/App16 remain NOT_RUN."
+    }
+  ],
+  "preservation": {
+    "wholeForwardReverseChains": [
+      1,
+      8
+    ],
+    "fullOriginalCorePrefixByteExact": true,
+    "originalNamedCoreFunctions": 21,
+    "originalNamedViewFunctions": 13,
+    "unchangedOriginalViewFunctions": 11,
+    "explicitChangedOriginalViewFunctions": [
+      "retry: adds overlap.retire() only",
+      "retire: adds overlap.retire() only"
+    ],
+    "originalTaskDeclarations": 2,
+    "newTaskDeclarations": 0,
+    "protectedBodies": 8,
+    "configurationBodies": 4,
+    "originalRegisterPrefixBytes": 152137,
+    "ownRegisterAppendBytes": 2345
+  },
+  "mechanicalProof": {
+    "file": "COMPLETE_ORIGINAL_TOPIC_OVERLAP_MECHANICAL_PEER_R1.json",
+    "bytes": 42785,
+    "sha256": "344872d6e32a79b0e840ce00599d7bb738e6171b10ff971dad38e428b51d42d9",
+    "verification": "Own Python byte/text/JSON verification completed naturally with exit0 in0.25s.27 full local inputs1,295,444B checked and reread; both whole inverses, original functions,20 old methods,32 new declarations, original5 public body contents and19 retained canonical tree objects independently checked from existing original receipts.",
+    "diagnostics": "Two own verifier diagnostics were retained privately: original View and appended Presentation both have retire(), requiring original-type scope; author assertions count includes XCTUnwrap. Only the own verifier was corrected. Original source, fixtures, publication and guards were unchanged. No author checker or original controller was rerun."
+  },
+  "targets": {
+    "Core": "PinkhaKitTests / Tests/PinkhaKitTests",
+    "App": "AnytypeTests /03C5C53F22DFD90C00DD91DE",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "newAppFileExcluded": false,
+    "scheme": "Anytype",
+    "testPlan": "AnytypeTests/AnytypeTests.xctestplan",
+    "configurationChanges": false
+  },
+  "acceptance": {
+    "source": "SOURCE_CLEAR_PENDING_NATIVE_ACCEPTANCE",
+    "SwiftParser": "NOT_RUN",
+    "SwiftCompiler": "NOT_RUN",
+    "Core36": "NOT_RUN",
+    "App16": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mountedApp": "NOT_RUN",
+    "device": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "VoiceOver": "NOT_RUN",
+    "performance": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "sharedCandidateIntegration": "NOT_PERFORMED_BY_PEER",
+    "frozenCore471": "Unchanged; this donor is not included in the already frozen3c4/source432/Core471 runtime cohort."
+  },
+  "handoff": {
+    "originalProductAndFinalRemainFrozen": true,
+    "originalAuthorRetainsCorrectionOwnership": true,
+    "RootRetainsCandidateAndRuntimeOwnership": true,
+    "safeDocsMayBePublishedUnchangedOnlyUnderRootOriginalAssignment": true,
+    "privateAuthorityOrRawConnectorBodiesIncluded": false
+  },
+  "atUTC": "2026-12-09T19:23:08.531460+00:00"
+}
