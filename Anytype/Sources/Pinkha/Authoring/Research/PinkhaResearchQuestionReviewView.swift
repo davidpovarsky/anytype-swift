@@ -128,7 +128,7 @@ struct PinkhaResearchQuestionReviewView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) { dismiss() }
+                    Button(tr("סגירה", "Close")) { retireSourceCitations(); dismiss() }
                         .disabled(removal.isInFlight)
                 }
             }
