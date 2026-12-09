@@ -1,0 +1,1064 @@
+{
+  "schema": "original-quickcapture-subscription-source-review-r1",
+  "base": "3eac84405ea606fd954d73f16019ec344b9777e3",
+  "baseTree": "ef7b13a3d3d7bfb1c8190fcb88b2917b5fc276fe",
+  "branch": "codex/chatgpt-next-native-quickcapture-subscriptions-e2a8983c-20261209",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "sourceFiles": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+      "bytes": 46396,
+      "sha256": "b0bd2d72fa3b08b712e51324131bda88a1ec2c6fb85724ada8c0dc65f245d8eb",
+      "gitBlob": "c299bac756196169b9956c8ae154925a1e61f996"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+      "bytes": 8980,
+      "sha256": "2bf12f51d1fab03a1d1dd2707427d911b1207d9d6bdcddd9ecc1a86d304f0eee",
+      "gitBlob": "bd223a1facf1fd824a61da34abb455bb98cf1877"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSubscriptionLifetimeTests.swift",
+      "bytes": 59473,
+      "sha256": "c8498c02d091d58ad1f1de384dfd2dbc1269b1c7cd8af2d24ca4e02fdab3e036",
+      "gitBlob": "3af3ad6f104df4dece4959889e312b9ff1a88fa6"
+    }
+  ],
+  "completeForwardInverseEdits": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+      "before": {
+        "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+        "bytes": 40576,
+        "sha256": "8332be9050b39c576d3386b6216d7400b6404b7cd1b9b24016041041a28d8eef",
+        "gitBlob": "4303e1a0ffa404b8e95e56f717b5127f85ce2faf"
+      },
+      "after": {
+        "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+        "bytes": 46396,
+        "sha256": "b0bd2d72fa3b08b712e51324131bda88a1ec2c6fb85724ada8c0dc65f245d8eb",
+        "gitBlob": "c299bac756196169b9956c8ae154925a1e61f996"
+      },
+      "completeForwardAndInverse": true,
+      "edits": [
+        {
+          "label": "addFrozenObservationSource",
+          "old": "@MainActor\n@Observable\nfinal class QuickCaptureCoordinatorViewModel {",
+          "new": "// This local observation identity conveys no document write authority. It is\n// frozen when the View request key is created, before a queued task can run.\nprivate struct QuickCaptureDraftSubscriptionSource: Sendable {\n    let requestKey: UUID\n    let objectId: String\n    let spaceId: String\n    let document: ObjectIdentifier\n    let generation: Int\n}\n\n@MainActor\n@Observable\nfinal class QuickCaptureCoordinatorViewModel {"
+        },
+        {
+          "label": "addObservedRequestKey",
+          "old": "    var syncStatusData: SyncStatusData?\n    var syncStatusSpaceId: StringIdentifiable?",
+          "new": "    var syncStatusData: SyncStatusData?\n    private(set) var draftSubscriptionKey: UUID?\n    var syncStatusSpaceId: StringIdentifiable?"
+        },
+        {
+          "label": "addSeparateObserverOwnership",
+          "old": "    private var sendOperationGeneration: Int?\n\n    @ObservationIgnored\n    lazy var pageNavigation",
+          "new": "    private var sendOperationGeneration: Int?\n    @ObservationIgnored\n    private var draftSubscriptionSource: QuickCaptureDraftSubscriptionSource?\n    @ObservationIgnored\n    private var draftSubscriptionTasks = [UUID: Task<Void, Never>]()\n    @ObservationIgnored\n    private var draftSubscriptionOperationId: UUID?\n\n    @ObservationIgnored\n    lazy var pageNavigation"
+        },
+        {
+          "label": "ownOriginalPairAndCallerCancellation",
+          "old": "    func subscribeOnDraft() async {\n        guard let document else { return }\n        async let contentSub: () = subscribeOnContent(document: document)\n        async let syncSub: () = subscribeOnSyncStatus(document: document)\n        _ = await (contentSub, syncSub)\n    }\n",
+          "new": "    // Preserve the original direct entry. The View passes its already captured\n    // key through the overload, so an obsolete task cannot bind a newer source.\n    func subscribeOnDraft() async {\n        let requestKey = draftSubscriptionKey\n        await subscribeOnDraft(requestKey: requestKey)\n    }\n\n    func subscribeOnDraft(requestKey: UUID?) async {\n        guard !Task.isCancelled, let requestKey,\n              let source = draftSubscriptionSource, source.requestKey == requestKey,\n              matchesDraftSubscriptionSource(source), let document else { return }\n\n        cancelDraftSubscriptionTasks()\n        let operationId = UUID()\n        draftSubscriptionOperationId = operationId\n        let task = Task {\n            await observeDraft(document: document, source: source, operationId: operationId)\n        }\n        draftSubscriptionTasks[operationId] = task\n        // Capture this pair, never a mutable \"current\" handle. Cancelling an\n        // older View task cannot cancel the replacement's observation.\n        await withTaskCancellationHandler {\n            await task.value\n        } onCancel: {\n            task.cancel()\n        }\n    }\n\n    private func observeDraft(\n        document: any BaseDocumentProtocol,\n        source: QuickCaptureDraftSubscriptionSource,\n        operationId: UUID\n    ) async {\n        defer {\n            draftSubscriptionTasks.removeValue(forKey: operationId)\n            if draftSubscriptionOperationId == operationId {\n                draftSubscriptionOperationId = nil\n            }\n        }\n        guard isCurrentDraftSubscription(source, operationId: operationId) else { return }\n        await withTaskGroup(of: Void.self) { group in\n            group.addTask {\n                await self.subscribeOnContent(document: document, source: source, operationId: operationId)\n            }\n            group.addTask {\n                await self.subscribeOnSyncStatus(document: document, source: source, operationId: operationId)\n            }\n            // A finished or rejected stream must not leave its sibling waiting.\n            // Structured completion still waits for both original consumers.\n            _ = await group.next()\n            group.cancelAll()\n            await group.waitForAll()\n        }\n    }\n"
+        },
+        {
+          "label": "snapshotAllOwnedObserverHandles",
+          "old": "        let sendingTasks = Array(sendTasks.values)\n        conflictTask?.cancel()",
+          "new": "        let sendingTasks = Array(sendTasks.values)\n        let observingTasks = Array(draftSubscriptionTasks.values)\n        conflictTask?.cancel()"
+        },
+        {
+          "label": "cancelOwnedObserversAtDismissal",
+          "old": "        for task in sendingTasks { task.cancel() }\n        await conflictTask?.value",
+          "new": "        for task in sendingTasks { task.cancel() }\n        for task in observingTasks { task.cancel() }\n        await conflictTask?.value"
+        },
+        {
+          "label": "drainOwnedObserversAtDismissal",
+          "old": "        for task in sendingTasks { await task.value }\n        for task in cleanupTasks.values { await task.value }",
+          "new": "        for task in sendingTasks { await task.value }\n        for task in observingTasks { await task.value }\n        for task in cleanupTasks.values { await task.value }"
+        },
+        {
+          "label": "retireObserversAfterOriginalPositiveAck",
+          "old": "        hasPublished = true\n        spaceRecencyStorage.markInteraction(spaceId: source.spaceId)",
+          "new": "        hasPublished = true\n        retireDraftSubscriptions()\n        spaceRecencyStorage.markInteraction(spaceId: source.spaceId)"
+        },
+        {
+          "label": "refreshObservationForCurrentOperationGeneration",
+          "old": "        draftGeneration += 1\n        return draftGeneration",
+          "new": "        draftGeneration += 1\n        refreshDraftSubscriptions()\n        return draftGeneration"
+        },
+        {
+          "label": "freezeValidateAndRetireOriginalObservation",
+          "old": "    // Emptiness comes from what is actually written, not from the editorDeleteEmpty\n    // flag: that flag is one-way and any details write clears it\n    private func subscribeOnContent(document: any BaseDocumentProtocol) async {\n        for await _ in document.syncPublisher.values {\n            guard self.document?.objectId == document.objectId, !Task.isCancelled else { return }\n            isNotEmpty = hasContent(document: document)\n            updateCurrentDraftIndicator()\n        }\n    }\n",
+          "new": "    private func refreshDraftSubscriptions() {\n        retireDraftSubscriptions()\n        // A pending or failed action can leave this original editor visible.\n        // Busy state must not silence its live content and sync status.\n        guard !hasDismissed, !hasPublished, let document, let editorData, let spaceView,\n              document.objectId.utf8.elementsEqual(editorData.objectId.utf8),\n              document.spaceId.utf8.elementsEqual(editorData.spaceId.utf8),\n              document.spaceId.utf8.elementsEqual(spaceView.targetSpaceId.utf8) else { return }\n        let key = UUID()\n        draftSubscriptionSource = QuickCaptureDraftSubscriptionSource(\n            requestKey: key,\n            objectId: document.objectId,\n            spaceId: document.spaceId,\n            document: ObjectIdentifier(document),\n            generation: draftGeneration\n        )\n        draftSubscriptionKey = key\n    }\n\n    private func retireDraftSubscriptions() {\n        draftSubscriptionKey = nil\n        draftSubscriptionSource = nil\n        cancelDraftSubscriptionTasks()\n    }\n\n    private func cancelDraftSubscriptionTasks() {\n        draftSubscriptionOperationId = nil\n        // Keep retired handles until their actual pair completion. A replacement\n        // must not lose the coordinator's ownership of an unfinished observer.\n        for task in draftSubscriptionTasks.values { task.cancel() }\n    }\n\n    private func matchesDraftSubscriptionSource(_ source: QuickCaptureDraftSubscriptionSource) -> Bool {\n        guard !hasDismissed, !hasPublished, draftGeneration == source.generation,\n              draftSubscriptionKey == source.requestKey,\n              let document, let editorData, let spaceView else { return false }\n        return ObjectIdentifier(document) == source.document &&\n            document.objectId.utf8.elementsEqual(source.objectId.utf8) &&\n            document.spaceId.utf8.elementsEqual(source.spaceId.utf8) &&\n            editorData.objectId.utf8.elementsEqual(source.objectId.utf8) &&\n            editorData.spaceId.utf8.elementsEqual(source.spaceId.utf8) &&\n            spaceView.targetSpaceId.utf8.elementsEqual(source.spaceId.utf8)\n    }\n\n    private func isCurrentDraftSubscription(\n        _ source: QuickCaptureDraftSubscriptionSource,\n        operationId: UUID\n    ) -> Bool {\n        !Task.isCancelled && draftSubscriptionOperationId == operationId &&\n            matchesDraftSubscriptionSource(source)\n    }\n\n    // Emptiness comes from what is actually written, not from the editorDeleteEmpty\n    // flag: that flag is one-way and any details write clears it\n    private func subscribeOnContent(\n        document: any BaseDocumentProtocol,\n        source: QuickCaptureDraftSubscriptionSource,\n        operationId: UUID\n    ) async {\n        guard isCurrentDraftSubscription(source, operationId: operationId) else { return }\n        for await _ in document.syncPublisher.values {\n            guard isCurrentDraftSubscription(source, operationId: operationId) else { return }\n            isNotEmpty = hasContent(document: document)\n            updateCurrentDraftIndicator()\n        }\n    }\n"
+        },
+        {
+          "label": "qualifyOriginalSyncConsumer",
+          "old": "    private func subscribeOnSyncStatus(document: any BaseDocumentProtocol) async {\n        for await _ in document.subscibeFor(update: [.syncStatus]).values {\n            guard self.document?.objectId == document.objectId, !Task.isCancelled else { return }\n            guard let status = document.syncStatus else { continue }\n",
+          "new": "    private func subscribeOnSyncStatus(\n        document: any BaseDocumentProtocol,\n        source: QuickCaptureDraftSubscriptionSource,\n        operationId: UUID\n    ) async {\n        guard isCurrentDraftSubscription(source, operationId: operationId) else { return }\n        for await _ in document.subscibeFor(update: [.syncStatus]).values {\n            guard isCurrentDraftSubscription(source, operationId: operationId) else { return }\n            guard let status = document.syncStatus else { continue }\n"
+        },
+        {
+          "label": "publishKeyAfterOriginalSetup",
+          "old": "            headerHint: ObjectHeaderExpectedLayout(details: details)\n        )\n    }\n\n    private func scheduleEmptyDraftCleanup",
+          "new": "            headerHint: ObjectHeaderExpectedLayout(details: details)\n        )\n        refreshDraftSubscriptions()\n    }\n\n    private func scheduleEmptyDraftCleanup"
+        },
+        {
+          "label": "retireBeforeOriginalReset",
+          "old": "    private func resetDraftState() {\n        inputObserver.stopObserving()",
+          "new": "    private func resetDraftState() {\n        retireDraftSubscriptions()\n        inputObserver.stopObserving()"
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+      "before": {
+        "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+        "bytes": 8900,
+        "sha256": "4e9ab0e9bf55357bcfec469922d652eee31def5148bdfd54201bb272181ef856",
+        "gitBlob": "0815c52e38c5bab7dd21f2b3a08faf48fb855274"
+      },
+      "after": {
+        "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+        "bytes": 8980,
+        "sha256": "2bf12f51d1fab03a1d1dd2707427d911b1207d9d6bdcddd9ecc1a86d304f0eee",
+        "gitBlob": "bd223a1facf1fd824a61da34abb455bb98cf1877"
+      },
+      "completeForwardAndInverse": true,
+      "edits": [
+        {
+          "label": "freezeOriginalViewRequestKey",
+          "old": "    var body: some View {\n        content",
+          "new": "    var body: some View {\n        let subscriptionKey = model.draftSubscriptionKey\n        return content"
+        },
+        {
+          "label": "bindViewTaskToFrozenRequest",
+          "old": "            .task(id: model.editorData?.objectId) {\n                await model.subscribeOnDraft()\n            }",
+          "new": "            .task(id: subscriptionKey) {\n                await model.subscribeOnDraft(requestKey: subscriptionKey)\n            }"
+        }
+      ]
+    }
+  ],
+  "protectedOriginalBodies": [
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSendLifetimeTests.swift",
+      "bytes": 54708,
+      "sha256": "7f0024e7a3ecf23d38afd7681bc20d55e7bfb80eb1a04ca852e91f0d00642879",
+      "gitBlob": "cf9c365112f964e999056f342be5c68c3ec5bb56"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift",
+      "bytes": 20871,
+      "sha256": "24f410455e225c36c4e8de2fce03ecb21220c67a6f9d8fea77bf6eb568790a5b",
+      "gitBlob": "2f8738d8856c579f5656dfadacf34cc9250651fe"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraft.swift",
+      "bytes": 20908,
+      "sha256": "fa3439886758884570c0fa7d06e6d756165e97b1182d43a802bd0794955c52e9",
+      "gitBlob": "b6f925f868ac1e2bb2de7b00de70baba6db2a3dd"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraftStorage.swift",
+      "bytes": 3018,
+      "sha256": "0e9946084a677831cd98d6fa3eae95f5de6b72a9603fbc1258eb8febf68dbbdc",
+      "gitBlob": "06556689551e3e63f0c038dfbbbc99e85e19d99a"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftStorageTests.swift",
+      "bytes": 10632,
+      "sha256": "e1088acac8fac56e63c1a02d7724b98d197a3ddc8e714eb9c03554c50c3ca1d9",
+      "gitBlob": "aa1de501063a8d6a7f5ef6629449c04ce2ba9c5b"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+      "bytes": 8311,
+      "sha256": "efa0c2c15cad55c3be40fd08629ecd628c6a3ff323b89b907302f80f0f504d50",
+      "gitBlob": "a664ad23fd82f7215b387699caedd396887635e0"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+      "bytes": 2713,
+      "sha256": "c2a391c5591e2d84d4df678c332c9c21680da28a80a508981f9c61193633457c",
+      "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+      "bytes": 5294,
+      "sha256": "002b3a8ee0a79a0836f2dc728ef6e0991c8854f5586e35166f1b4633712c7c29",
+      "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift",
+      "bytes": 18419,
+      "sha256": "d2ee99e38f23df03c4c096ec7cbd337ad4ba7840a00c30924e2c201adfa0b456",
+      "gitBlob": "28bfbb7ad4963e004129c1295186da121f203022"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+      "bytes": 44359,
+      "sha256": "e91246cddc1e75f23baa0c8ddbff89f4b434983ae02886e13a842702604272b9",
+      "gitBlob": "a33326c129be0d9ea8cad0b8c7ac14274150498b"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+      "bytes": 36458,
+      "sha256": "c963f709aeaeab0038a015303dafeb15552cfa93535302bd9d8fb7938eb4d5c7",
+      "gitBlob": "67458350c413f754e9752e949a30329640bd67ac"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureDraftActionLifetimeTests.swift",
+      "bytes": 39046,
+      "sha256": "2bef3021d82269d6bfdbd55376c2b8584006de14bd5e4a0c2a8af683165070de",
+      "gitBlob": "e84799dd06b8285c722629afcb73852d3fcd315f"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477"
+    },
+    {
+      "path": "Anytype/Sources/Analytics/AnytypeAnalytics/AnytypeAnalytics.swift",
+      "bytes": 6121,
+      "sha256": "f3d647f5fec33a8d656ae8705868b464cb904916cd60c833a44c9f07225e5a91",
+      "gitBlob": "a2c74fb3fdc11788bd078f48091e43c1a55c7da9"
+    },
+    {
+      "path": "Anytype/Sources/Analytics/AnytypeAnalytics/AnytypeAnalytics+Events.swift",
+      "bytes": 60680,
+      "sha256": "e3806d8dadb732a1e9def76bd5fe35d4afbcead20049577999117002e141cb36",
+      "gitBlob": "0e647f82bbbadab9475dcb95abdd5b383d774915"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppConfigurators/Configurators/AnalyticsConfigurator.swift",
+      "bytes": 1898,
+      "sha256": "23bc0c56e113e4d81950cbf04b0a86790990bde0ff7581080c7a56c1600b4179",
+      "gitBlob": "9089be610711cf88b9904b20e3c7df2baee2bf32"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppConfigurators/AppConfigurator.swift",
+      "bytes": 745,
+      "sha256": "6505f1efe268ca9c68b0c9e753ecb22d83b97bf7951b737721810412ab86c3cc",
+      "gitBlob": "17b3133094cc79c285c29d898b2e322bd27bfe1b"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppDelegate.swift",
+      "bytes": 6887,
+      "sha256": "a89b45dae21995084e9fa6a9bfa02f87c1d960bc9988ad8fe4f3a1513a38f84d",
+      "gitBlob": "ebb6c943e24ac57b9f62f30e94d58db8586fff9d"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol.swift",
+      "bytes": 960,
+      "sha256": "c41dd53747e0f8245aac0c173e0738cbcb8419f717a8f73ae05a6f11479f3b10",
+      "gitBlob": "ebd88df90a7355661c1adaa92000853df0410f9f"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocument.swift",
+      "bytes": 21360,
+      "sha256": "104434695ee96b9b3f956930684dd59493ae958d09b77f48bd601106e6a266b3",
+      "gitBlob": "7ba871812e4e02277a980401789d5467f749ac4f"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Account/AccountManager.swift",
+      "bytes": 1291,
+      "sha256": "954494a8c39f3c913dccb824a4064fdc1199ea46b0afbd9c54fd35f7105b224b",
+      "gitBlob": "8b5d3d362f2c73b248b8b5b68e6ecda9a62f09e2"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Subscriptions/OpenedDocumentsProvider.swift",
+      "bytes": 1645,
+      "sha256": "750daf124050d987c6773827c0aa6dc0f829f47b3215dc5d312a757bbb9d8a2b",
+      "gitBlob": "0462c6c0a8408c775b99991776edaaa5b625fabc"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/DocumentsProvider/DocumentsProvider.swift",
+      "bytes": 4805,
+      "sha256": "7d776c62831f27f56c85e74f3bbf25a2adf80e376c7bac27d5a424010dd34246",
+      "gitBlob": "c2084935888ac6d0a46f508be1ea6ddfd42663dd"
+    },
+    {
+      "path": "AnytypeTests/Markdown/Mocks/MockBaseDocument.swift",
+      "bytes": 3314,
+      "sha256": "75fd381db7b276bbfaec20f00a359ddd21f2525f2cf3c69faa08647fbb6a743a",
+      "gitBlob": "54b20af353ebedc6dc3b6a0e8f271c1b686a8af5"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/NavigationBar/SyncStatus/SyncStatusData.swift",
+      "bytes": 1428,
+      "sha256": "9c5b93965e181f651e4d9ab56bb1e125933f1efe46b16411561b1dfbe94e9345",
+      "gitBlob": "507c45234219b02c1a2c327c712cbcd0af6c1152"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountData.swift",
+      "bytes": 603,
+      "sha256": "cc30fb617864d35f82b07d220aa3f35f9804cd2d5e3d042fd7faffd019cc933b",
+      "gitBlob": "bcab335b6a9bef338df5d6a30291ae53f730628d"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountInfo.swift",
+      "bytes": 2767,
+      "sha256": "062b04e94232d70587a364a86369ccd9cc53736670177ee1fb0d5fc15985d6cd",
+      "gitBlob": "404e08f19fd7b4b6dfe1b2912ec6fd0823f8aafa"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountStatus.swift",
+      "bytes": 1074,
+      "sha256": "0b85558d5bcf88ef59c7f5462eee8a9100c9e6290bf356446ef30d18344f2d8d",
+      "gitBlob": "d9a7782ef1f102f43d719fba9df2d91f048cc668"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountConfiguration.swift",
+      "bytes": 1016,
+      "sha256": "0e080e3628005d394041141b06fb56acf66c4ce0a22afb9e9153f2056c3d845a",
+      "gitBlob": "bfe6c6dfbd4e6ab536ca642b7b4529173fc86cb1"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+      "bytes": 5994,
+      "sha256": "ca5d2957f2b3d6a691670d20e25cce1b5c2c663f7a4210f3c913fcd00332c082",
+      "gitBlob": "9b1cdc6356067353a8a5ab0c6079aeb79adab0e0"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+      "bytes": 2450,
+      "sha256": "da98aa3e52834bb8716233d11ee79a5f2c2ea9dbf4d6fd7e7edec6943c1b887d",
+      "gitBlob": "4678f4569647d7f07b82fb98635676519bb9f5a9"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+      "bytes": 1988,
+      "sha256": "e831c211f172ccf9f6f79d59db569ef7ce38d73486209a95134d684b9d53c2bb",
+      "gitBlob": "28b6281e2541f1d7ad6ecde321997562dc59a14a"
+    },
+    {
+      "path": "Anytype/Sources/PreviewMocks/Mocks/Models/ParticipantSpaceViewDataMock.swift",
+      "bytes": 438,
+      "sha256": "70f7bd54686473dc3990c6793538d163cea48c61404f124d3666b349598f1cfa",
+      "gitBlob": "c37cf244dd5ced09bcca7260cc0e9fbf1022ba49"
+    },
+    {
+      "path": "Anytype/Sources/PreviewMocks/Mocks/Models/SpaceViewMock.swift",
+      "bytes": 1384,
+      "sha256": "d4b14b0bd77dd98d2fa2269507cf8c2a67f732e8aa8e145eb0a4fdc9f1512dc1",
+      "gitBlob": "f49b05b99a54f216801d1f93f6f75955cda4a449"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/SpaceStorage/Models/SpaceView.swift",
+      "bytes": 8436,
+      "sha256": "3e0eb5c308f1577f9ac0361025c93dc711acee3bae4ec538a3430c7bc10707c9",
+      "gitBlob": "c8e826322240520f1df6812a33f886ee1db0a58d"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Space/SpaceAliases.swift",
+      "bytes": 438,
+      "sha256": "6028032d83fbeb2f2c7195a79ef3dcb287dc6477fb0ec6508bd52af336ed2464",
+      "gitBlob": "46b97c846d6dd059bcb8bbd6f16618f1b3aefd0f"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Space/SpaceAccessType.swift",
+      "bytes": 668,
+      "sha256": "ad7f5f39a27351c4962ed4ef3271ca1bebbe31e5689f598b1fd1d27c5923b6b7",
+      "gitBlob": "b521513485504e960858f2223cf153d84261b8c5"
+    }
+  ],
+  "preservedCoordinatorRegions": [
+    {
+      "label": "originalAppear",
+      "bytes": 488,
+      "sha256": "9c56f6f3a61656a4872a0457895ed453e78f32d3f26c5e0377a95e9a8544d017",
+      "completeBodyRetained": true
+    },
+    {
+      "label": "originalDiscovery",
+      "bytes": 865,
+      "sha256": "2c5d813052621f6cc960710028997e3455a6e908b1ce32acecc70b00e87b4e0e",
+      "completeBodyRetained": true
+    },
+    {
+      "label": "originalClearFlow",
+      "bytes": 6909,
+      "sha256": "08966040824984f293cf60625ef27c4d760b4b48e3d95a8df97b9c4a976174e3",
+      "completeBodyRetained": true
+    },
+    {
+      "label": "originalSpaceSelectionAndConfirmation",
+      "bytes": 8214,
+      "sha256": "d3593ebf5673874f3546fa6ccc38bcea72f021b01176e0e132f378c9ed7793f4",
+      "completeBodyRetained": true
+    },
+    {
+      "label": "originalOpen",
+      "bytes": 1265,
+      "sha256": "3a6021eb832263694221aac0d54c870eea11e44da1bd5458adbcedbe024693d4",
+      "completeBodyRetained": true
+    },
+    {
+      "label": "originalContentCalculation",
+      "bytes": 387,
+      "sha256": "fe93e8e1d19c377d0b80b344edf66082f017c42ae5c021a63d96032bd51d2505",
+      "completeBodyRetained": true
+    },
+    {
+      "label": "originalSendRetirement",
+      "bytes": 708,
+      "sha256": "0a0fb4feeea7036929e0fb6ddd405bb0fb3f858647a7f73c51276731075da541",
+      "completeBodyRetained": true
+    }
+  ],
+  "sendRegion": "Complete corrected Send region preserved except exactly one observer-retirement call after positive hasPublished; full original body recovered after removing that call.",
+  "originalServiceCallInventoryUnchanged": {
+    "discoverDrafts": 1,
+    "commitDraft": 1,
+    "clearDraft": 2,
+    "obtainDraft": 3,
+    "hasDraftWithContent": 1,
+    "lastCaptureSpaceId": 1,
+    "moveDraft": 1,
+    "deleteDraftIfEmpty": 1
+  },
+  "originalEditorIdentityUnchanged": true,
+  "frozenViewRequestKey": true,
+  "existingFixtureInventory": [
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSendLifetimeTests.swift",
+      "gitBlob": "cf9c365112f964e999056f342be5c68c3ec5bb56",
+      "xctestDeclarations": 36,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftStorageTests.swift",
+      "gitBlob": "aa1de501063a8d6a7f5ef6629449c04ce2ba9c5b",
+      "xctestDeclarations": 12,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+      "gitBlob": "a664ad23fd82f7215b387699caedd396887635e0",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 19,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+      "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 4,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+      "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 7,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift",
+      "gitBlob": "28bfbb7ad4963e004129c1295186da121f203022",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 30,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+      "gitBlob": "a33326c129be0d9ea8cad0b8c7ac14274150498b",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 41,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+      "gitBlob": "67458350c413f754e9752e949a30329640bd67ac",
+      "xctestDeclarations": 24,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureDraftActionLifetimeTests.swift",
+      "gitBlob": "e84799dd06b8285c722629afcb73852d3fcd315f",
+      "xctestDeclarations": 28,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    }
+  ],
+  "newFixtureCases": [
+    {
+      "name": "testOriginalOpenedDocumentRefinesContentAndPublishesInitialSyncStatus",
+      "bodyBytes": 853,
+      "sha256": "2c783551936a973b9c4b14aa452d5106a115f557b2cfb0591a52fe3295b87728",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testUnopenedDocumentDoesNotFabricateInitialContentOrStatus",
+      "bodyBytes": 675,
+      "sha256": "21d8a772f8f1edfdbdf7707fd50ed707de0cc4541464eb51c7570ec467fd7f7d",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalGeneralUpdateAfterOpeningFeedsBothConsumers",
+      "bodyBytes": 776,
+      "sha256": "4435bc9d1f5c3fa8f61c81ce2637ee22250a319e62e90ed0f248978ae8f0b7bb",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testLiveOriginalContentUpdatesTheDraftIndicatorWithoutDeletingIt",
+      "bodyBytes": 1137,
+      "sha256": "de6f27a6b0cdb861f4144d4d044d3d8184a6bdb894fcbb95c4bbf024272634f1",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testLiveSyncStatusUsesTheOriginalAccountNetworkValue",
+      "bodyBytes": 735,
+      "sha256": "6c8dec9daeaf95dd05d819585f8b0c830656a7f4db7eab1cff0f1a73aed43110",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalNilSyncStatusPreservesThePreviousDisplayValue",
+      "bodyBytes": 598,
+      "sha256": "e92137d5813987a559da1882a2ef854988db0d8d307df3257cacd07e56a93694",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testObservationDoesNotCommitMoveClearOrCloseTheOriginalDocument",
+      "bodyBytes": 1049,
+      "sha256": "17ea77a3d719e5490e6b66103ed7a56981de5059434cf131766beec374c285ed",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDifferentObjectReplacementRetiresOldStreamsBeforeCurrentPublication",
+      "bodyBytes": 988,
+      "sha256": "3295da01b9188e2baf81fe71540ed8ae62819bd8d71c9749b733c37350656db1",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testSameObjectIdWithNewDocumentInstanceCreatesANewObservationKey",
+      "bodyBytes": 1064,
+      "sha256": "4160d35c7ab411a30ac4268ab7849b7d5c19d84b27e7df7622e91c8f8d25cc72",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testSameObjectIdInAnotherSpaceRetiresTheOriginalSpaceObservation",
+      "bodyBytes": 905,
+      "sha256": "0533ddaf4bb45ca57cb45bbd51cfc838a6bc6ecad4b87333edd7cbfce0360204",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCanonicalEquivalentObjectBytesCannotReuseAFrozenRequest",
+      "bodyBytes": 782,
+      "sha256": "0c4ed25d71780e0dc93d399aa66d892afe7bf9c8e05ca40922f099be94f7f020",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCanonicalEquivalentSpaceBytesCannotReuseAFrozenRequest",
+      "bodyBytes": 760,
+      "sha256": "ea05ba3700143f4997e3d7a897099e162a63da3bb1fbbfed602fe3803f8a0cfa",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testMissingCurrentEditorRejectsTheCapturedRequestBeforeSubscription",
+      "bodyBytes": 568,
+      "sha256": "ad68ac1c7df7067fac18a4296483cdedb67eda432618d6d850c1174083cfbfc5",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testSelectedSpaceMismatchRejectsTheCapturedRequestBeforeSubscription",
+      "bodyBytes": 595,
+      "sha256": "70cc4effd72efea58c15e9dba0ad45ab0f8a97aa6763d7c23531d4e54f9082d5",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testQueuedOldViewKeyCannotAttachToTheNewCurrentDocument",
+      "bodyBytes": 846,
+      "sha256": "da5cfe2ea2da658e27d6f5d659a15800b2653a29735fa6cada76fe0610d8d1e5",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testSecondCallerRetiresThePreviousPairWithoutChangingTheSourceKey",
+      "bodyBytes": 809,
+      "sha256": "7702ef2a9a132b72db6005365ba8690da0ec4659ee11ebaf36bf2c1ab8ef0c52",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCancellingRetiredCallerLeavesTheCurrentPairLive",
+      "bodyBytes": 809,
+      "sha256": "ab0239a9ed4a4fcca9fd86bc637f61bb722e390dbbb699a3e0efa8d5054ac393",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testContentStreamCompletionCancelsAndDrainsItsStatusSibling",
+      "bodyBytes": 697,
+      "sha256": "589648f28557a38fd4cd6f70be49ae6f4ebf13e184513d9843ccc68c4ca21520",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testStatusStreamCompletionCancelsAndDrainsItsContentSibling",
+      "bodyBytes": 696,
+      "sha256": "c9172a8eec7ee41d842f5f3522e4d723a9d171be757113929c6b91672e8ffb3e",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCancellingBeforeAnyOriginalEmissionRetiresBothConsumers",
+      "bodyBytes": 622,
+      "sha256": "0a7241b7a10a61ff122603229239d882380c80b1f70f07694fd2e6e916348bd9",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testAlreadyCancelledCallerCannotCreateEitherConsumer",
+      "bodyBytes": 489,
+      "sha256": "104ecb54017b3556a74cbc1dfdf3f868143cdc611dc2db2ea69387a2b3f691c2",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalRetiresEveryAdmittedPairAndRejectsLaterRequests",
+      "bodyBytes": 1305,
+      "sha256": "63a80ff3d6ad1d41cf1b8fb78794b4e33b525c003b4b2730ac1c3603d2c1827b",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testPendingAndFailedSendKeepsTheRefreshedCurrentSourceObserved",
+      "bodyBytes": 1444,
+      "sha256": "f5fa5771feafb528603b5e87a8f2450ad9a6831c8367bff34f6b077dc036adeb",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testLateCancelledSendFailureDoesNotCancelCurrentObservation",
+      "bodyBytes": 893,
+      "sha256": "17a07c0a4cd7ca90bf69a65f7b0cdac070f222e1257f346bfd751ce67c264c40",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalPositiveAckRetiresObservationBeforeCreatedCallbackEvenAfterLateCancellation",
+      "bodyBytes": 1465,
+      "sha256": "972d580cc4a74e6251c63835d6a6a009445a249a597cf8cafdb4723fdc734cb4",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testFailedClearBeforeAckKeepsTheOriginalCurrentSourceObserved",
+      "bodyBytes": 900,
+      "sha256": "c934fa75acdd13bab403c31969b5c7b055381e4e387fa7e01c7d2ffe5d86dd9a",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testAcknowledgedClearRetiresDeletedSourceAndObservesTheFreshReopen",
+      "bodyBytes": 1620,
+      "sha256": "5d38e9b942067f5f9619f8d527ac9f55a1525346f9e9263659ff623c54547406",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testClearReopenFailureAndOriginalRetryCreateTheCorrectObservationKey",
+      "bodyBytes": 1646,
+      "sha256": "62816cbd70516fda72d799b954e87b18fc5e54c0198dc5530c8cbf18fa61202c",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testFailedPublicOpenKeepsObservationOfTheStillVisibleSource",
+      "bodyBytes": 1410,
+      "sha256": "fb30fd6882700f7129451a2273cd8eb9cf5e06fcb30663b53f5df01736a42630",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testFailedOriginalSpaceInspectionKeepsCurrentObservationLive",
+      "bodyBytes": 960,
+      "sha256": "03ca417b87402ee53c7998258b8ff1d36be3265d2bad746eff932f41ab66c767",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testFailedOriginalMoveKeepsTheSourceObservedAfterItsNewGeneration",
+      "bodyBytes": 1299,
+      "sha256": "2a53f155de17e90d9c286e5af9ba49502db245aaaed6cfff557195614b44afa8",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testHiddenAndRejectedClearReviewDoesNotRetireLiveObservation",
+      "bodyBytes": 1115,
+      "sha256": "fb08ec86d9af11859104f552457cd6c908201b7f7e863ecbf2736e09702f5c85",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testReusedOriginalDocumentStillGetsANewGenerationKeyWithoutChangingEditorId",
+      "bodyBytes": 1174,
+      "sha256": "70d162b1a915329c3ec0e417da4dffe5415281954a1a9c5f1dfd4cefd655a965",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testLiveSourceMismatchRejectsPublicationAndDrainsTheOtherConsumer",
+      "bodyBytes": 810,
+      "sha256": "9972144ad47c95f694776d8890fffde8d11b3f3f2435f61fbcbda8493e7100c8",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "declarations": {
+    "retained": 201,
+    "newXCTest": 34,
+    "total": 235,
+    "executed": 0
+  },
+  "fixtureOriginalContractDecisions": [
+    "Original MockBaseDocument is privately subclassed; original production/shared mock bodies preserved.",
+    "Original opened-state emissions and original Combine subscription/demand/cancellation/completion form the controlled stream boundary.",
+    "Original participant-space metadata is available before original setup; no private request/generation/busy/publication state writes.",
+    "Actual Anytype_Model_Account.asModel conversion supplies isolated AccountData; no native write lifetime or object owner is fabricated.",
+    "All acknowledgements are controlled original service-protocol fixture events, not native durability proof."
+  ],
+  "membership": {
+    "classification": "SOURCE_ONLY_NATIVE_DISCOVERY_NOT_RUN",
+    "canonicalRoot": "AnytypeTests",
+    "originalUpperRoot": "AnyTypeTests",
+    "projectBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+    "planBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+    "schemeBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "originalTarget": "03C5C53F22DFD90C00DD91DE",
+    "plan": {
+      "configurations": [
+        {
+          "id": "14B34261-A3BB-4378-9585-3DCE9A9A7023",
+          "name": "Configuration 1",
+          "options": {}
+        }
+      ],
+      "defaultOptions": {
+        "codeCoverage": false,
+        "language": "en",
+        "region": "GB",
+        "targetForVariableExpansion": {
+          "containerPath": "container:Anytype.xcodeproj",
+          "identifier": "0303ECFA22D8EDAA005C552B",
+          "name": "Anytype"
+        }
+      },
+      "testTargets": [
+        {
+          "target": {
+            "containerPath": "container:",
+            "identifier": "ProtobufMessagesTests",
+            "name": "ProtobufMessagesTests"
+          }
+        },
+        {
+          "target": {
+            "containerPath": "container:Modules/DeepLinks",
+            "identifier": "DeepLinksTests",
+            "name": "DeepLinksTests"
+          }
+        },
+        {
+          "target": {
+            "containerPath": "container:Modules/AnytypeCore",
+            "identifier": "AnytypeCoreTests",
+            "name": "AnytypeCoreTests"
+          }
+        },
+        {
+          "target": {
+            "containerPath": "container:Anytype.xcodeproj",
+            "identifier": "03C5C53F22DFD90C00DD91DE",
+            "name": "AnytypeTests"
+          }
+        }
+      ],
+      "version": 1
+    },
+    "schemeTestPlanReferences": [
+      {
+        "reference": "container:AnytypeTests/AnytypeTests.xctestplan",
+        "default": "YES"
+      }
+    ],
+    "baseRootTrees": [
+      {
+        "path": "AnyTypeTests",
+        "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea",
+        "recursiveEntries": 202
+      },
+      {
+        "path": "AnytypeTests",
+        "sha": "d280c0b0610bb71f329791a14caea47d7018bec2",
+        "recursiveEntries": 54
+      }
+    ],
+    "completeTestSubtreeHashes": [
+      {
+        "root": "AnyTypeTests",
+        "path": "",
+        "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea",
+        "directEntries": 16
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Chat",
+        "sha": "5d3e5e718f94eeb32c907fa7638e25d095b0b9b0",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ChatActivity",
+        "sha": "29970e74800deb31d026d21509495b30c5d1013e",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Discussion",
+        "sha": "db5775e357e1c93fbec565141b67639a16fe8810",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Emoji",
+        "sha": "a7bd196a75cbd26bb9c84f427f799a3004d77854",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Extensions",
+        "sha": "aa8eeb2ba58cfcd6403de90feec20813518677af",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Formatters",
+        "sha": "d71be3c87eec752a8d9bca6d0ee6fd3cc6d5aa25",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Helpers",
+        "sha": "e32fb6b964229c0039b2d225ae8a327af059d545",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Helpers/TypePropertiesMoveHandler",
+        "sha": "815c6266a45c60aec394bb7fdafd1114ed3ecf39",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Home",
+        "sha": "a59fc9480201da46f535eea7379719f4704082da",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Kanban",
+        "sha": "7b3be4cb0349c78a9dd7ce92d68a3853a9a84d5e",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Markdown",
+        "sha": "c36193a2a2122303e91d6fc5529351c2e9b96faf",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Markdown/Mocks",
+        "sha": "09d9cf3d09b0c262c2cd5c276cccb4174ae2292e",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pagination",
+        "sha": "9a35265a12d434fe9c74ca66d6387cff9d4d9812",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pinkha",
+        "sha": "01559f8d32bf0613ef12eec096f6ddfc17a9dc16",
+        "directEntries": 71
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pinkha/Authoring",
+        "sha": "1b07e3185dc47f409c6fbf55771bc6a2284ccd83",
+        "directEntries": 10
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer",
+        "sha": "5ca43531b235cbf02f5b4d8c9297c18759cbb124",
+        "directEntries": 6
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/EditorPage",
+        "sha": "abeb7c1a371742b3a9195c88155424774eab5d43",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/HomeWidgets",
+        "sha": "28a9a838ceb1280714502867d6f23742763d3aac",
+        "directEntries": 7
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/Membership",
+        "sha": "62b620347ef321c4343cf599349e82fd8df59e47",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/SpaceHub",
+        "sha": "7f285e3e20539e0df39bcf392520967e0c94ab0b",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/SpaceNotificationsSettings",
+        "sha": "87ecddee7eddd6391984d4958fce79ac590984e2",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/UnifiedSearch",
+        "sha": "6074fb47d575d469e1e938efd83c5fd19ab0af24",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer",
+        "sha": "2766b8c792a1d76f5b64c6b21b06a281da3ba86d",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/Badge",
+        "sha": "e1dc76f7fd83d727bda46f9c59115354d22c251f",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/BlockIdGenerator",
+        "sha": "902f9ce2d9a6cc836ca9c3fad548975e629c94b4",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/LocalDiscovery",
+        "sha": "6ab68ab436cc44cd01720e764d6414ffcbd46e60",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/ObjectsUnread",
+        "sha": "8480c020aa87d57f68b9793111edb228c441a653",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/SessionCreatedBlocks",
+        "sha": "dbb41fa0dfa75aa3804237b783fd47591e7d6c01",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Services",
+        "sha": "3899e2c536376fba2cd9e7be92087738c7e57ad3",
+        "directEntries": 31
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Services/Mocks",
+        "sha": "9df5e1a70490caff58a0220a598885747315c7d0",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Text",
+        "sha": "838e9290d7540d903fa535e32231f5819d241520",
+        "directEntries": 1
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "",
+        "sha": "d280c0b0610bb71f329791a14caea47d7018bec2",
+        "directEntries": 16
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "AttributedStringParser",
+        "sha": "c6a7f69e28035b72893bc9838d496cc2c3871641",
+        "directEntries": 1
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "ManagedOriginalEditor",
+        "sha": "b79c3468fcf737e3ea30adfb3bfb5a72a81871dd",
+        "directEntries": 7
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Markdown",
+        "sha": "58a49e2334504b5cb088842283facbe42ea7f94c",
+        "directEntries": 3
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Markdown/Mocks",
+        "sha": "22bcfd7c56dfe66f1411d36726897d860a54f67b",
+        "directEntries": 8
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Pinkha",
+        "sha": "4e978b1f4e28d80fe1f2a433e3803115ab3b162b",
+        "directEntries": 2
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Pinkha/Authoring",
+        "sha": "a41239346dc3ea862bcafdf14c472ca4d9a0175d",
+        "directEntries": 3
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Services",
+        "sha": "8c9341a9885568cf24e33d4f527004228d3ced81",
+        "directEntries": 13
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "TextBlockApplyMarkup",
+        "sha": "e23b4a6cc9972b68cb1a4f13a6fe0caf75470b7a",
+        "directEntries": 1
+      }
+    ],
+    "existingASCIICompatibleCasefoldCollisions": 0,
+    "newFixtureAbsentFromBase": true
+  },
+  "validation": {
+    "sourceBodyAndInverseChecks": "PASS",
+    "whitespace": "No diagnostics",
+    "SwiftGrammar": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "originalAppCompile": "NOT_RUN",
+    "newFixtureExecution": "NOT_RUN",
+    "retainedFixtureExecution": "NOT_RUN",
+    "mountedSwiftUI": "NOT_RUN",
+    "iPhoneIPad": "NOT_RUN",
+    "nativeSDKDataOffline": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  },
+  "limits": [
+    "Transient observation identity gives no canonical account/object/SDK write authority.",
+    "Cancellation remains cooperative; onDismiss awaits actual observer completion without a forced deadline.",
+    "Original discoverDrafts and Clear/space busy-lifetime follow-ups are unchanged and remain separate work.",
+    "No original parent product acceptance is closed by this source delivery."
+  ]
+}
