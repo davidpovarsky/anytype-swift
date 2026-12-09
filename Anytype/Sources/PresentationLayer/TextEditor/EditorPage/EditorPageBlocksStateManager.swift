@@ -96,6 +96,8 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     weak var viewInput: (any EditorPageViewInput)?
 
     private var cancellables = [AnyCancellable]()
+    private var pinkhaQuestionMenuGeneration = UUID()
+    private let pinkhaQuestionRouteUsesPreparedServices: Bool
 
     init(
         document: some BaseDocumentProtocol,
@@ -109,6 +111,7 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
         torahSession: TorahEditorSession?,
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
+        self.pinkhaQuestionRouteUsesPreparedServices = serviceDependencies != nil
         self.blockService = serviceDependencies?.blockService ?? Container.shared.blockService()
         self.onUnsupportedAction = serviceDependencies?.presentation.onUnsupportedAction
         self.hostInteraction = serviceDependencies?.hostInteraction
@@ -264,6 +267,7 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     private func setupEditingHandlers() {
         $editingState.sink { [weak self] state in
             guard let self else { return }
+            if case .selecting = state {} else { pinkhaQuestionMenuGeneration = UUID() }
             switch state {
             case .selecting(let blocks, _):
                 blocksSelectionOverlayViewModel?.state = .editorMenu(selectedBlocksCount: blocks.count)
@@ -296,6 +300,8 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
     }
 
     private func updateSelectionBarActions(selectedBlocks: [BlockInformation]) {
+        let questionMenuGeneration = UUID()
+        pinkhaQuestionMenuGeneration = questionMenuGeneration
         let availableItems = selectedBlocks
             .blocksOptionItems(document: document)
             .filter { item in
@@ -317,7 +323,23 @@ final class EditorPageBlocksStateManager: EditorPageBlocksStateManagerProtocol {
             }
         }
 
-        blocksOptionViewModel?.items = horizontalItems
+        var items = horizontalItems
+        // Only the stock original editor admits this downstream consumer. The
+        // existing managed host, rich-command and restriction paths stay intact.
+        if hostInteraction == nil, let editor = viewInput as? EditorPageController,
+           let questionItem = PinkhaNativeBlockQuestions.option(
+                from: editor, document: document,
+                usesPreparedServices: pinkhaQuestionRouteUsesPreparedServices,
+                selectedBlocks: selectedBlocks,
+                generation: questionMenuGeneration,
+                currentSelection: { [weak self] in
+                    guard let self, self.pinkhaQuestionMenuGeneration == questionMenuGeneration,
+                          case .selecting(let blocks, _) = self.editingState else { return nil }
+                    return blocks
+                }) {
+            items.append(questionItem)
+        }
+        blocksOptionViewModel?.items = items
     }
 
     func startMoving() {

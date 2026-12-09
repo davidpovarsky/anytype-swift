@@ -115,12 +115,15 @@ final class PinkhaAuthoringController: ObservableObject {
     private let windowID: String
     private let excerpt: SelectedExcerpt?
     private let blockIDAtEntry: String?
+    private let explicitBlockSelection: PinkhaNativeBlockQuestions.CapturedBlock?
     private let associations = AnytypeTorahAssociationRepository()
     private var navigationTask: Task<Void, Never>?
     private var navigationGeneration: UInt64 = 0
     private var dismissalHandoffGeneration: UInt64?
 
-    init(editor: EditorPageController, windowID: String) {
+    init(editor: EditorPageController, windowID: String,
+         explicitBlockSelection: PinkhaNativeBlockQuestions.CapturedBlock? = nil) {
+        self.explicitBlockSelection = explicitBlockSelection
         self.editor = editor
         self.windowID = windowID
         let model = editor.viewModel!
@@ -131,8 +134,10 @@ final class PinkhaAuthoringController: ObservableObject {
         accountStorage = Container.shared.basicUserInfoStorage()
         accountID = accountStorage.usersId
         metadata = AnytypePinkhaResearchMetadataStore(document: model.document, writeOwner: nativeOwner)
-        let input = editor.firstResponderView as? UITextView
-        let blockID = input.flatMap { Self.blockID(input: $0, editor: editor) }
+        // A block-menu entry never borrows a later cursor or fabricates a text anchor.
+        let input = explicitBlockSelection == nil ? editor.firstResponderView as? UITextView : nil
+        let blockID = explicitBlockSelection?.scope.blockID
+            ?? input.flatMap { Self.blockID(input: $0, editor: editor) }
             ?? editor.collectionView.indexPathsForSelectedItems?.first.flatMap {
                 guard let item = editor.dataSource.itemIdentifier(for: $0),
                       case .block(let block) = item else { return nil }
@@ -180,12 +185,17 @@ final class PinkhaAuthoringController: ObservableObject {
     deinit { navigationTask?.cancel() }
 
     var selectedBlockID: String? {
+        if let explicitBlockSelection, !explicitBlockSelection.isCurrent { return nil }
         guard (try? authorizeRead()) != nil, let blockIDAtEntry,
               document.infoContainer.get(id: blockIDAtEntry) != nil else { return nil }
         return blockIDAtEntry
     }
 
-    var canEdit: Bool { (try? authorizeWrite()) != nil }
+    var canEdit: Bool {
+        PinkhaNativeBlockQuestions.admitsEdit(
+            explicitCaptureIsCurrent: explicitBlockSelection.map { $0.isCurrent },
+            originalAuthorization: (try? authorizeWrite()) != nil)
+    }
 
     func authorizeRead() throws {
         try Task.checkCancellation()
