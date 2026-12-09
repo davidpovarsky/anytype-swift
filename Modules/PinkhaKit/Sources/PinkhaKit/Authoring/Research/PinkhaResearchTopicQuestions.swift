@@ -367,3 +367,129 @@ public struct PinkhaResearchTopicQuestionsState {
         self.error = error
     }
 }
+
+
+/// A local shared-question view over an already accepted, complete group read.
+/// It never reads the provider or narrows the original authority. Canonical
+/// sources count once; each captured edition and match remains a full witness.
+public struct PinkhaResearchTopicQuestionOverlap: Sendable {
+    public struct SourceID: Hashable, Sendable {
+        public let providerBytes: Data
+        public let referenceBytes: Data
+
+        public init(providerID: String, canonicalRef: String) {
+            providerBytes = Data(providerID.utf8)
+            referenceBytes = Data(canonicalRef.utf8)
+        }
+
+        public var stableID: String {
+            providerBytes.base64EncodedString() + ":" + referenceBytes.base64EncodedString()
+        }
+    }
+
+    public struct Capture: Identifiable, Sendable {
+        public var id: UUID { source.id }
+        public let source: PinkhaCollectedSource
+        /// The zero-based ordinal in the complete original group.
+        public let ordinal: Int
+        public let coverage: PinkhaResearchTopicQuestions.Coverage?
+    }
+
+    public struct Source: Identifiable, Sendable {
+        public let id: SourceID
+        public let captures: [Capture]
+    }
+
+    public struct Evidence: Identifiable, Sendable {
+        public var id: SourceID { source.id }
+        public let source: Source
+        /// Original matches, including every repeated capture's exact scopes.
+        public let matches: [PinkhaResearchTopicQuestions.Match]
+        public var isObserved: Bool { !matches.isEmpty }
+        public var hasUnavailableCoverage: Bool {
+            source.captures.contains { $0.coverage == nil || ($0.coverage?.unavailableRecordCount ?? 0) > 0 }
+        }
+    }
+
+    public struct Question: Identifiable, Sendable {
+        public var id: UUID { original.id }
+        public let original: PinkhaResearchTopicQuestions.Row
+        public let evidence: [Evidence]
+        public var observedSourceCount: Int { evidence.filter(\.isObserved).count }
+        public var isObservedForEverySelectedSource: Bool { evidence.allSatisfy(\.isObserved) }
+    }
+
+    public let original: PinkhaResearchTopicQuestions
+    public let selectedSources: [Source]
+    /// Questions observed for at least one selected source, in original order.
+    /// A missing observation is not proof that a relationship does not exist.
+    public let questions: [Question]
+
+    public static func sources(in original: PinkhaResearchTopicQuestions) -> [Source] {
+        var order: [SourceID] = []
+        var captures: [SourceID: [Capture]] = [:]
+        for (ordinal, source) in original.input.sources.enumerated() {
+            let key = SourceID(providerID: source.association.providerID,
+                               canonicalRef: source.association.canonicalKey)
+            if captures[key] == nil { order.append(key) }
+            captures[key, default: []].append(Capture(source: source, ordinal: ordinal,
+                coverage: original.coverage.first { $0.sourceID == source.id && $0.sourceOrdinal == ordinal }))
+        }
+        return order.map { Source(id: $0, captures: captures[$0] ?? []) }
+    }
+
+    public init(original: PinkhaResearchTopicQuestions, selectedSourceIDs: Set<SourceID>) throws {
+        try Task.checkCancellation()
+        let choices = Self.sources(in: original)
+        guard selectedSourceIDs.count >= 2,
+              selectedSourceIDs.isSubset(of: Set(choices.map(\.id))) else {
+            throw PinkhaResearchError.invalidSource
+        }
+        let selected = choices.filter { selectedSourceIDs.contains($0.id) }
+        self.original = original
+        selectedSources = selected
+        var questions: [Question] = []
+        for row in original.rows {
+            try Task.checkCancellation()
+            let evidence = selected.map { source in
+                let captureIDs = Set(source.captures.map(\.id))
+                return Evidence(source: source, matches: row.matches.filter { captureIDs.contains($0.sourceID) })
+            }
+            if evidence.contains(where: \.isObserved) {
+                questions.append(Question(original: row, evidence: evidence))
+            }
+        }
+        self.questions = questions
+    }
+
+    public var sharedQuestions: [Question] {
+        questions.filter(\.isObservedForEverySelectedSource)
+    }
+
+    /// All normal query/kind/open semantics come from the original projection.
+    /// Returned rows retain unselected matches and the entire hidden witness.
+    public func filteredRows(query: String = "", questionKind: PinkhaQuestionKind? = nil,
+                             includesResolved: Bool = true) -> [PinkhaResearchTopicQuestions.Row] {
+        let sharedIDs = Set(sharedQuestions.map(\.id))
+        return original.filteredRows(query: query, questionKind: questionKind,
+            includesResolved: includesResolved).filter { sharedIDs.contains($0.id) }
+    }
+
+    public func evidence(for questionID: UUID) -> [Evidence] {
+        questions.first { $0.id == questionID }?.evidence ?? []
+    }
+
+    /// The original fresh authorized read, complete record comparison and
+    /// once-only action still admit the existing QuestionStudy session.
+    public func prepareStudy(query: String = "", questionKind: PinkhaQuestionKind? = nil,
+                             includesResolved: Bool = true,
+                             startingAt questionID: UUID? = nil) throws -> PinkhaResearchTopicQuestions.StudyRequest {
+        try Task.checkCancellation()
+        let rows = filteredRows(query: query, questionKind: questionKind, includesResolved: includesResolved)
+        guard let first = rows.first else { throw PinkhaResearchError.missingItem }
+        let start = questionID ?? first.id
+        guard rows.contains(where: { $0.id == start }) else { throw PinkhaResearchError.missingItem }
+        return .init(input: original.input, questionIDs: rows.map(\.id), startingQuestionID: start,
+                     allRows: original.rows, coverage: original.coverage)
+    }
+}

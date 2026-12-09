@@ -1118,3 +1118,148 @@ All 147,488 bytes preceding this append, including prior Type Selector and Templ
 The two new canonical fixtures contain 58 actual test methods: 35 operation cases and 23 subscription cases. They cover suspended original returns, exact payloads, duplicate and reentrant callbacks, permission/identity/Space/eligibility fences, explicit errors and retry, reader cancellation, repeated presentation and provider-document preservation. Fixture doubles are bounded protocol controls, not native acceptance.
 
 All 58 fixtures, Swift parsing/typechecking, mounted UI, Hebrew/RTL appearance, accessibility, native RPC, device, persistence/reopen and TestFlight acceptance remain **NOT_RUN** in this source-only delivery. Original provider open failures have no error-valued publisher here; this consumer neither fabricates an open receipt nor repairs that held producer lifecycle. Publication proof and complete inventories are under `docs/validation/20261209-next-original-layout-picker-workflow-r3/`.
+
+
+## 2026-12-09 — Original Status/Tags consumer workflow and child lifetime
+
+- Authorization: explicit Pinkha execution instruction and exact Root nine-path allocation for task [1221359189976854](https://app.asana.com/0/1219604672449660/1221359189976854), bound to commit `3c4e290d60d0805402ce32e484008fdadff0453e` and tree `e64ab2e544c31f3859b9bb0c5e8e2c294196d693`.
+- Implementer: actual agent e6604d60d24c436c8a635beca4de9641, run chat-5ffd8605bd054ec092acbe84f5f2d7b9, conversation conv-255b921ab603498188a57fe1ea49dfdb.
+- Original upstream comparison: all six preimages exactly match anyproto/anytype-swift at `7f4faf14b1d14274564a182c223d408527ce028f`; no alternate producer, editor or SDK is introduced.
+- Exact production exception:
+  1. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift`
+  2. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListView.swift`
+  3. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorViewModel.swift`
+  4. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorView.swift`
+  5. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsViewModel.swift`
+  6. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsView.swift`
+- Exact new original-target fixture paths:
+  1. `AnytypeTests/SelectPropertyListOperationLifetimeTests.swift`
+  2. `AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift`
+  3. `AnytypeTests/PropertyOptionSettingsOperationLifetimeTests.swift`
+
+The original list, row styles, tag/status colors, selected-options model, PropertiesService methods, native IDs, container, sheets and full-screen delete cover remain in use. The six consumers now reserve one original parent/child mutation synchronously, retain its non-cancelled task through the original method's return and callback, and capture the exact submitted scope, option, text and color. Matching child UUID/configuration, actual onDismiss, native method return and the same visible parent's current read are all required before a create/delete continuation. A requested parent dismissal blocks a further write before actual disappearance.
+
+Search uses the same original method and exact query/key/Space, with per-request and per-invocation guards. Loading, a failed read and a successful empty catalog are separate. A read-only search retry does not reset mutation uncertainty. Original selected-ID emissions reproject current rows, including readonly selections and multi-selection order. Only the consumer's owned Combine subscription is retired; replacement waits for its cleanup and queued old deliveries are fenced.
+
+The existing producers may update selected IDs optimistically and may suppress creation failures into a nil native ID. These contracts are unchanged. A thrown, missing-ID or partial-write outcome remains explicitly unconfirmed and blocks further writes in this same workflow. No guessed rollback, automatic toggle retry, title/color deduplication, duplicate creation or authoritative-recovery claim is added. The exact native ID returned by creation is retained even if its child presentation retires. Neither a new presentation UUID nor a search/publisher refresh proves durable state.
+
+Permissions are the original provided consumer snapshot, checked against the retained original model configuration. No new account authority, BaseDocument binding, native WriteOwner, global cross-window lock, CAS token or revision fence is fabricated. Original native authorization, writer ordering and producer recovery remain with their original owners. Research's independent producer-recovery proposal is not an implemented API consumed by this exception.
+
+Validation: 76 genuine App test methods are added in the three specified files (24 parent operation, 22 search/subscription, 30 child/presentation cases). They use suspended original protocol methods and explicit component lifecycle events. All Swift compilation, App execution, native transport, mounted iPhone/iPad/RTL, persistence and reopened-document acceptance are NOT_RUN here. Source body, forward/reverse and Git integrity checks do not satisfy these runtime gates. Task and parent remain OPEN.
+
+The complete 152,137-byte preceding register prefix (SHA256 f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4), all 26 protected contracts, prior fixtures, project configuration, provider/SDK and original producer files are preserved. Public-safe source provenance and acceptance limits are under `docs/validation/20261209-next-original-status-tag-workflow-r3/`.
+
+
+## 2026-12-09 — Original Status/Tags reader admission correction R4
+
+- Original author: agent e6604d60d24c436c8a635beca4de9641, run chat-5ffd8605bd054ec092acbe84f5f2d7b9, conversation conv-255b921ab603498188a57fe1ea49dfdb.
+- Positive exact allocation: task [1221359189976854](https://app.asana.com/0/1219604672449660/1221359189976854), Root grant SHA256 `26367277b941deb0f7b8563b6e4458282f179539127f3e55e9c31eb99bde4ac9`, fixed original final `864f002b5379e6fad75b11856c087f4d4c9f5cc3`.
+- Independent original finding: `STATUS-TAG-READER-ADMISSION-01`, peer `b9c159e2cd377a022405312beeb62cf65899310ef6036bbeec19b7c699f43099`. The frozen R3 delivery and its historical verdict remain preserved.
+- Exact production correction: `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift`.
+- Exact regression extension: `AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift`.
+
+Two uncancelled starts sharing one readerID could both await the same retiring owner, then install independent subscriptions. Existing callback identity checks prevented a stale display update but did not close the overwritten subscription. The original consumer now claims a unique start identity before its first suspension, rechecks that identity after the genuine previous-owner completion, and clears it only when still owned. Actual disappearance invalidates a pending admission. Original subscription cancellation, owner-finish waiting, parent/configuration fences, search, retained uncancelled writes and sticky uncertainty remain unchanged.
+
+Three genuine regression methods extend the existing fixture file. They drive the real ViewModel and existing original-protocol publisher/counters, require observation of the actual retired-R0/pending-owner window, check one surviving subscription and complete disappearance drainage without cancelling an orphan to obtain success, and cover queued values, cancelled superseded starts and a replaced parent identity. Task priorities arrange an attempt; they are not accepted as proof that overlap happened. If the required overlap is not observed, the fixture fails. Emergency cancellation runs only after the result for cleanup.
+
+All original 76 methods and assertions remain exact; the three new methods bring the source cohort to 79 genuine App methods. All Swift compilation, XCTest/App execution, mounted UI/RTL/device, native transport and durability gates remain NOT_RUN in this source-only correction. Independent successor peer acceptance is pending. No producer recovery, alternate model, SDK ownership or runtime claim is introduced.
+
+The complete preceding 156,977-byte register body (SHA256 `628adeb3a32d0cd54824a2dfd0e25299caac8e846672b9e1ef2c27729ce3977f`), seven other Status source/fixture bodies, 26 protected contracts and the original 158 shared product bodies remain preserved. Evidence is under `docs/validation/20261209-next-status-tag-reader-admission-r4/`. Task and parent remain OPEN.
+
+
+## Original saved-source Study comparison and return — 2026-12-09
+
+- Consumer child: 1221363406064673 under original Study 1221205778055067; IDEA09 1219882510891343 and IDEA01 1219881052325191.
+- Exact four-file source grant: 36043c207c438f810fdace9fa71a975f6002dcf62947554830c36bf6ec157bdc; canonical msg-7a5b40c9810e45b3aa61d8263969ad99.
+- Original writer: agent-30674a23edc04dc3b3771c6d255c64dd. Root explicitly returns its two held Study consumers to this original Research writer for this successor.
+- Immutable integration preimage: 3c4e290d60d0805402ce32e484008fdadff0453e, tree e64ab2e544c31f3859b9bb0c5e8e2c294196d693.
+- Isolated branch: codex/chatgpt-wave15-next-original-study-comparison-20261209-r1.
+
+### Exact original consumer changes
+
+This exception extends only the original PinkhaResearchSourceStudy.swift and PinkhaResearchSourceStudyView.swift, and adds PinkhaResearchSourceStudyComparisonTests.swift under the original PinkhaKitTests/Authoring/Research directory and AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift. No existing fixture, provider, Workspace, renderer, Coordinator, editor, SDK or persistent format changes.
+
+A current saved card can choose another collected capture. The old card loses authority synchronously. Choices keep original UUIDs, order, repetitions, full capture payloads, editions and link-only records. Search affects the visible list only; the complete original group remains the read witness. The two original captures are passed unchanged to PinkhaSourceComparisonView with its existing read-only defaults.
+
+The Study owns the child comparison through its actual matching dismissal. Ordinary dismissal performs a fresh original authorized group read, validates the complete current Input and creates a new card for the recorded origin UUID/index. A nil presentation binding alone does not authorize return. Failed reads leave an explicit error and an explicit fresh Return action; a previous card is not revived.
+
+The unchanged renderer alone validates its actual pane/document/segment and supplies its exact reader selection. The consumer retains that selection with the current child identity. Only matching dismissal, a new full-group read, cancellation/generation fences and the final existing Workspace/parent admission can consume it once and call the original openSource closure. Parent close/replacement, denied reads and changed hidden input suppress late completion or error. Cancellation fences publication and does not claim physical provider drain. No automatic reader or mutation retry is added.
+
+Production read/navigation injection is confined to this new transient consumer boundary and is wired to original Workspace checks. The App fixtures use the same actual comparison consumer with controlled reads and Core state; they construct no production Editor owner or replacement provider.
+
+### Preservation, fixtures and limits
+
+The complete 152,137-byte original register prefix (SHA256 f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4) remains exact. All 27 original Study/Navigation fixture bodies and all original full-group, raw UTF8, native owner, captured edition and reader contracts remain unchanged.
+
+There are 16 genuine new Core methods and 16 genuine new App consumer methods. They cover complete pair payloads, hidden/link-only witnesses, raw UTF8 differences, same-reference editions/repeats, missing edition refusal, actual matching dismissal, suspended reads, cancellation, replacement, explicit failed return and one-use reader handoff. Held fixture reads are released and returned Tasks are joined. Larger fixture size is not a measured performance claim.
+
+The focused successor has 43 Core methods (27 retained +16 new) and 16 new App methods; Swift parsing/typechecking, Native, mounted sheets, VoiceOver/RTL, device and performance acceptance are NOT_RUN. Canonical Package/PBX/test-plan/scheme files are unchanged. Root's frozen Source432/Core471 and source158 acceptance are separate historical inputs and are not changed by this branch.
+
+Complete inverse, protected-input hashes, source inventories and immutable readback are under docs/validation/20261209-next-source-study-comparison/. Rollback must reverse only these exact two original consumer deltas and remove the two new fixture leaves after fresh ownership/hash checks; preserve every prior register byte and any later append. No schema migration or stored-data repair is involved.
+
+## 2026-12-09 — Original TopicDocuments multiple-source connection evidence
+
+- Original owner: Research agent-30674a23edc04dc3b3771c6d255c64dd / chat-b7578f4c020e43849da5337f9fd906ab.
+- Original parent task: 1221282218947635. Exact implementation child: 1221345790064255.
+- Positive Root grant: EXACT_FOUR_FILE_ORIGINAL_TOPIC_DOCUMENT_OVERLAP_IMPLEMENTATION_GRANT_R1.json, SHA256 ba380e9b80382f54a012310fb6d3b13539e31fd057606985937b25ce0f008f5d.
+- Immutable base: 3c4e290d60d0805402ce32e484008fdadff0453e; isolated branch codex/chatgpt-wave15-next-original-topic-document-overlap-20261209-r1.
+- Fresh official upstream reference: 7f4faf14b1d14274564a182c223d408527ce028f. This is a downstream original Research consumer continuation, with no official upstream implementation edit.
+- Exact production paths: Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift and Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift.
+- New genuine fixtures: Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentOverlapTests.swift and AnytypeTests/PinkhaResearchTopicDocumentOverlapPresentationTests.swift.
+- The existing accepted union now presents observed links across any two or more selected raw-byte provider/reference identities. Repeated captures and editions count once as a source, while every capture, full snapshot, coverage, limitation and original target remains retained.
+- The original query and exact-capture filters affect presentation only. Missing reads remain distinct from accepted empty results. No atomic, complete-corpus, freshness, persistence, performance or unlink claim is added.
+- Original read sequencing, retry/cancellation, full capture validation, all fourteen target fields and fresh authorized open route remain preserved. Workspace, provider, SDK, Editor, Coordinator, original BoardProjection and all other producer ownership stay held.
+- The original twenty TopicDocuments/filter methods, including the accepted UTF8 RHS repair, are unchanged. New Core16 and App16 are source fixtures only; Swift, Native, mounted App, RTL, device and performance gates are NOT_RUN.
+- The existing register prefix is preserved byte-for-byte. No change to Root's frozen source432/Core471 controls or another isolated product branch is made.
+
+## 2026-12-09 — Original Date property calendar consumer lifetime (e660 R3)
+
+- Owner: agent-e6604d60d24c436c8a635beca4de9641, run chat-5ffd8605bd054ec092acbe84f5f2d7b9, conversation conv-255b921ab603498188a57fe1ea49dfdb.
+- Exact implementation task: 1221363436529727, under original Editor MASTER 1221014094580415; task remains OPEN.
+- Positive allocation: original Calendar six-file grant SHA256 341ad0ffcec21dfea59339b85df627ebe8aab779b8823b0fb13e894df2d18365, allocated 2026-12-09 18:56:48 UTC. This is an explicit downstream consumer allocation, not an inferred release of original producer ownership.
+- Source base: 3c4e290d60d0805402ce32e484008fdadff0453e. The four original Calendar consumer bodies were also read in official anyproto/anytype-swift develop at 7f4faf14b1d14274564a182c223d408527ce028f and matched byte for byte before this exception.
+- Exact original paths: PropertyCalendarView.swift, PropertyCalendarViewModel.swift, Coordinator/PropertyCalendarCoordinatorView.swift and Coordinator/PropertyCalendarCoordinatorViewModel.swift under Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Date/.
+- New genuine fixtures: AnytypeTests/PropertyCalendarOperationLifetimeTests.swift and AnytypeTests/PropertyCalendarPresentationLifetimeTests.swift. The existing original AnytypeTests target is retained; no project or dependency change.
+
+Why the exception is needed: the original date consumer launched an unretained throwing mutation, allowed another operation before completion, dismissed clear immediately, and had no visible uncertainty handling. Its date child used an unqualified sheet binding without an exact held cover lifetime.
+
+This exception reserves a single original PropertiesService request synchronously, captures its exact object/property/Space/date context, and retains its uncancelled Task until the actual async return. It preserves the original trimTime/epoch-number selection and numeric-zero clear payload. The original task-local invocation, services, data store, event handling and native permissions are unchanged. An analytics metadata lookup failure after the service return is not reported as a native-write failure.
+
+The displayed draft, incoming optional date and last completed API request are distinct. A thrown mutation leaves an explicit unconfirmed outcome and blocks further writes in that workflow. No speculative rollback, automatic replay, authoritative reload, CAS, disk flush, sync acknowledgement or durable-save assertion is introduced. Appearance and the original date screen cannot reset uncertainty.
+
+The original CalendarView and DateCoordinatorView remain the actual rendered components. The CalendarView's retained state is realigned with an explicit consumer identity after a denied callback; callbacks from replaced original calendar instances are fenced. The date child keeps its actual identity after the binding becomes nil and releases the cover only on matching onDismiss. If the parent actually disappeared, a real matching parent appearance is required. Readonly date navigation is not conditioned on edit permission. A replaced object/Space/property/editability context retires the old consumer, without inventing a native or editor owner.
+
+All 30 protected original contracts and the additional PropertyDetailsStorageProtocol body remain unchanged, as do all 158 prior delivered source bodies and every existing project/SDK/provider/fixture entry outside this exception. Original creation/catalog/cache/native/image and DateCoordinator providers retain their ownership.
+
+Source proof, whole forward/reverse changes, fixture inventory and immutable publication readbacks are recorded under docs/validation/20261209-next-original-calendar-property-workflow-r3/. All 54 newly written App methods, Swift compilation, Native, mounted Calendar/sheet behavior, Hebrew/RTL rendering, iPad/iPhone and persistence/reopen acceptance are NOT_RUN in this GCP-only delivery. Original acceptance owners must execute those gates before product completion is claimed.
+
+
+## Original collected-group shared-question study — 2026-12-09
+
+Task: 1221344209978995; original parent 1221287165818597. This is the authorized
+Research consumer continuation from 3c4e290d60d0805402ce32e484008fdadff0453e.
+
+The two original TopicQuestions consumers now let the user choose two or more
+distinct raw-byte provider/reference identities, inspect the retained captures
+and exact link scopes, and study only the questions with observed links to all
+selected sources. Repeated editions count once for selection; their full UUIDs,
+ordinals, payloads and per-capture unavailable-link counts remain preserved.
+
+The original complete Input, canonical record witness, batching, fresh authorized
+reread, once-only action and QuestionStudy session/acknowledgement/dismissal
+protocols are unchanged. An absent observed link is not a negative relationship
+proof, and the captured Study membership is not a live subscription to links.
+Workspace, providers, SourceQuestions, BoardProjection, SDK and editor/Coordinator
+producers are not changed by this isolated continuation.
+
+Exact product paths:
+- Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift
+- Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift
+- Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionOverlapTests.swift
+- AnytypeTests/PinkhaResearchTopicQuestionOverlapPresentationTests.swift
+
+All 40 existing TopicQuestions/filter/study/batching methods remain byte-exact.
+The 16 new Core and 16 new App methods exercise the real projection and the
+presentation consumed by the live View. No Swift, App, Native, mounted UI, RTL,
+device, timing or memory acceptance has been executed for this feature.
+Full source/inverse/target evidence: docs/validation/20261209-next-topic-question-overlap/.

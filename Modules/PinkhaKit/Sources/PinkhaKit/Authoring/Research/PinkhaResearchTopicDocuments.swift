@@ -339,3 +339,136 @@ public struct PinkhaResearchTopicDocumentsLoadState {
         review = try .init(input: input, snapshots: snapshots)
     }
 }
+
+
+/// Evidence for documents observed in several original canonical-source reads.
+/// This is a presentation of the accepted union, never an index or a new read.
+public struct PinkhaResearchTopicDocumentOverlap: Sendable {
+    public enum Failure: Error, Equatable, Sendable {
+        case insufficientSources
+        case unknownSource
+    }
+
+    /// Swift String equality may normalize Unicode. The original query identity
+    /// is the complete provider/reference byte pair, independently of editions.
+    public struct SourceID: Hashable, Sendable {
+        private let providerBytes: Data
+        private let referenceBytes: Data
+
+        fileprivate init(_ selection: TorahInspectorSelection) {
+            providerBytes = Data(selection.providerID.utf8)
+            referenceBytes = Data(selection.relationshipRef.utf8)
+        }
+
+        public var stableID: String {
+            providerBytes.base64EncodedString() + ":" + referenceBytes.base64EncodedString()
+        }
+    }
+
+    public struct Capture: Identifiable, Sendable {
+        public let source: PinkhaCollectedSource
+        public let ordinal: Int
+        public var id: UUID { source.id }
+    }
+
+    public struct Source: Identifiable, Sendable {
+        public let id: SourceID
+        public let providerID: String
+        public let reference: String
+        public let captures: [Capture]
+    }
+
+    public enum ObservationState: Equatable, Sendable {
+        case linked
+        case returnedWithoutRecord
+        case unavailable
+    }
+
+    public struct Observation: Identifiable, Sendable {
+        public let capture: Capture
+        public let snapshot: TorahRelatedDocumentsSnapshot?
+        public let targets: [PinkhaResearchTopicDocuments.Target]
+        public var id: UUID { capture.id }
+
+        public var state: ObservationState {
+            if !targets.isEmpty { return .linked }
+            return snapshot == nil ? .unavailable : .returnedWithoutRecord
+        }
+    }
+
+    public struct Evidence: Identifiable, Sendable {
+        public let source: Source
+        public let observations: [Observation]
+        public var id: SourceID { source.id }
+        public var hasObservedLink: Bool { observations.contains { $0.state == .linked } }
+        public var hasUnavailableRead: Bool { observations.contains { $0.state == .unavailable } }
+    }
+
+    public struct Document: Identifiable, Sendable {
+        /// Includes ALL original targets, also from unselected captures.
+        public let original: PinkhaResearchTopicDocuments.Document
+        public let evidence: [Evidence]
+        public var id: String { original.id }
+        public var observedSourceCount: Int { evidence.filter(\.hasObservedLink).count }
+        public var isObservedForEverySelectedSource: Bool {
+            !evidence.isEmpty && evidence.allSatisfy(\.hasObservedLink)
+        }
+        public var hasUnavailableRead: Bool { evidence.contains(where: \.hasUnavailableRead) }
+    }
+
+    public let review: PinkhaResearchTopicDocuments
+    public let selectedSources: [Source]
+    /// Only documents with at least one observed selected-source link are shown.
+    /// Their order and complete original records are inherited from the union.
+    public let documents: [Document]
+
+    public static func sources(in input: PinkhaResearchTopicDocuments.Input) throws -> [Source] {
+        var ordered: [Source] = []
+        var indices: [SourceID: Int] = [:]
+        for (offset, capture) in input.sources.enumerated() {
+            let selection = try input.selection(for: capture.id)
+            let id = SourceID(selection)
+            let value = Capture(source: capture, ordinal: offset + 1)
+            if let index = indices[id] {
+                let previous = ordered[index]
+                ordered[index] = Source(id: previous.id, providerID: previous.providerID,
+                    reference: previous.reference, captures: previous.captures + [value])
+            } else {
+                indices[id] = ordered.count
+                ordered.append(Source(id: id, providerID: selection.providerID,
+                    reference: selection.relationshipRef, captures: [value]))
+            }
+        }
+        return ordered
+    }
+
+    public init(review: PinkhaResearchTopicDocuments, selectedSourceIDs: Set<SourceID>) throws {
+        let sources = try Self.sources(in: review.input)
+        guard selectedSourceIDs.isSubset(of: Set(sources.map(\.id))) else {
+            throw Failure.unknownSource
+        }
+        guard selectedSourceIDs.count >= 2 else { throw Failure.insufficientSources }
+        self.review = review
+        let chosen = sources.filter { selectedSourceIDs.contains($0.id) }
+        selectedSources = chosen
+        documents = review.documents.compactMap { document in
+            let evidence = chosen.map { source in
+                Evidence(source: source, observations: source.captures.map { capture in
+                    Observation(capture: capture, snapshot: review.snapshots[capture.id],
+                        targets: document.targets.filter { $0.sourceID == capture.id })
+                })
+            }
+            guard evidence.contains(where: \.hasObservedLink) else { return nil }
+            return Document(original: document, evidence: evidence)
+        }
+    }
+
+    /// Reuses the original title/passage/reference and exact-capture search.
+    /// A visible row still carries the full review and every original target.
+    public func filteredDocuments(matching query: String, sourceID: UUID? = nil,
+                                  locale: Locale = .current) -> [Document] {
+        let visible = Set(review.filteredDocuments(matching: query, sourceID: sourceID,
+                                                    locale: locale).map(\.id))
+        return documents.filter { visible.contains($0.id) }
+    }
+}
