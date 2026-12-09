@@ -1,0 +1,76 @@
+{
+  "schema": "pinkha-export-filename-source-freeze/1",
+  "atUTC": "2026-12-07T15:39:16.015860+00:00",
+  "qualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+  "task": "1221241530544072",
+  "sourceGrantSHA256": "53d68ff76a22376e2f4abb12a93e60f2b6c8dcc49c9949eea7354a3d3abfc9d8",
+  "codeFiles": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+      "bytes": 2109,
+      "sha256": "5e0f7e03945ebc268579e2276a71dd939cfe83ac3083220c59ede7051a050d5c",
+      "gitBlob": "8b8172afc9ca799d9b2c5ba97b7f573756478d57"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift",
+      "bytes": 13801,
+      "sha256": "13850baaa1d2770bef52177c9221914ca6e55a540ab26a1195013e508ae9a29f",
+      "gitBlob": "415d5fb819259e4279ecd944a21f85994c9deb1a"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift",
+      "bytes": 1841,
+      "sha256": "25eb6d1a9dbf99e17579dabcdcd96db9285978f3af4ef3a36a56b083f2c67fef",
+      "gitBlob": "ba0043fc7d1dec08c19f3a0f8d1288735ef4616e"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift",
+      "bytes": 6855,
+      "sha256": "9c3ff37f85da400e4aff94315c76e1dfe5284d93bb32a9634ecf69ec83221af8",
+      "gitBlob": "3f51414d4dc711d1ccf36d279f4cac7ac02ca1be"
+    }
+  ],
+  "coreMethods": 12,
+  "nativeMethods": 2,
+  "nativeCasesPerMethod": 8,
+  "originalPackageInputs": 298,
+  "candidatePackageInputs": 300,
+  "wholeAdapterInverse": {
+    "schema": "pinkha-original-adapter-whole-inverse/1",
+    "qualifiedRoot": "83eac610282470663ef9ae493070ee4576f07d49",
+    "originalBytes": 1997,
+    "originalSHA256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8",
+    "candidateBytes": 2109,
+    "candidateSHA256": "5e0f7e03945ebc268579e2276a71dd939cfe83ac3083220c59ede7051a050d5c",
+    "operations": [
+      {
+        "old": "\"Pinkha.docx\"",
+        "new": "PinkhaDocumentExportFileName.name(for: snapshot.title, format: .docx)",
+        "occurrences": 1
+      },
+      {
+        "old": "\"Pinkha.pdf\"",
+        "new": "PinkhaDocumentExportFileName.name(for: snapshot.title, format: .pdf)",
+        "occurrences": 1
+      }
+    ],
+    "forwardWholeEqual": true,
+    "inverseWholeEqual": true,
+    "allOtherOriginalBytesUnchanged": true,
+    "native": "NOT_RUN"
+  },
+  "runtime": "NOT_RUN",
+  "typecheck": "NOT_RUN",
+  "nativeStage": "UNBOUND",
+  "upstreamChanges": false,
+  "rootSharedRefMutation": false,
+  "originalOwnersReleased": false,
+  "notAcceptanceFor": [
+    "punctuation2FAIL20",
+    "copy804",
+    "color69",
+    "fullApp",
+    "Word",
+    "device"
+  ]
+}

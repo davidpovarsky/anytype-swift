@@ -1,0 +1,234 @@
+--- 80dcc/Sidebar.swift
++++ DocumentLinkOccurrences/Sidebar.swift
+@@ -51,6 +51,18 @@
+     @Published private(set) var tasks: [PinkhaNativeSidebarItems.TaskItem] = []
+     @Published private(set) var attachments: [PinkhaNativeSidebarItems.AttachmentItem] = []
+     @Published private(set) var links: [PinkhaNativeSidebarItems.LinkItem] = []
++    @Published private(set) var linkOccurrencesReview: LinkOccurrencesReview?
++
++    @MainActor
++    final class LinkOccurrencesReview {
++        var value: PinkhaDocumentLinkOccurrences.Review
++        let context: PinkhaNativeBlockNavigation.Context
++
++        init(value: PinkhaDocumentLinkOccurrences.Review, context: PinkhaNativeBlockNavigation.Context) {
++            self.value = value; self.context = context
++        }
++    }
++
+     @Published private(set) var searchState = PinkhaDocumentSearchState()
+     @Published private(set) var searchFailure: String?
+     @Published private(set) var sourceLocations = PinkhaDocumentSourceLocations.LoadState()
+@@ -58,9 +70,20 @@
+     @Published private(set) var outlineQuery = ""
+     @Published private(set) var outlineFilter = PinkhaDocumentOutlineFilter(outline: nil, query: "")
+     @Published private(set) var filteredOutlineScrollAnchorID: String?
+-    @Published var state: PinkhaSidebarState { didSet { if state != oldValue { persist() } } }
++    @Published var state: PinkhaSidebarState {
++        willSet {
++            if newValue.page != state.page || newValue.documentFacet != state.documentFacet {
++                cancelLinkOccurrencesReview()
++            }
++        }
++        didSet { if state != oldValue { persist() } }
++    }
+ 
+     private let document: any BaseDocumentProtocol
++    private let linkOccurrencesAccountID: String
++    private let linkOccurrencesWindowID: String
++    private let linkOccurrencesSessionID = UUID()
++    private var linkOccurrencesGeneration = UUID()
+     private let preferences: UserDefaults
+     private let preferenceKey: String?
+     private let jump: (String) -> Void
+@@ -94,6 +117,8 @@
+          makeSearchContext: (@MainActor () throws -> PinkhaNativeBlockNavigation.Context)? = nil,
+          changeChapter: ((String, Bool) -> Void)? = nil, jump: @escaping (String) -> Void) {
+         self.document = document
++        self.linkOccurrencesAccountID = accountID
++        self.linkOccurrencesWindowID = windowID
+         self.preferences = preferences
+         self.jump = jump
+         self.isCurrent = isCurrent
+@@ -215,6 +240,121 @@
+         let request = try PinkhaNativeLinkedDocument.Request(item: item, context: context)
+         error = nil
+         return request
++    }
++
++    var supportsLinkOccurrencesReview: Bool {
++        observing && isCurrent() && document.isOpened && makeSearchContext != nil
++    }
++
++    func cancelLinkOccurrencesReview() {
++        // Rotate before any replacement/departure can publish new authority.
++        linkOccurrencesGeneration = UUID()
++        linkOccurrencesReview?.value.retire()
++        if linkOccurrencesReview != nil { linkOccurrencesReview = nil }
++    }
++
++    func beginLinkOccurrencesReview() {
++        cancelLinkOccurrencesReview()
++        let generation = linkOccurrencesGeneration
++        do {
++            guard supportsLinkOccurrencesReview, let makeSearchContext else {
++                throw PinkhaNativeLinkedDocument.Failure.unavailable
++            }
++            let context = try makeSearchContext()
++            let current = try currentLinkOccurrences(in: context)
++            let projection = try PinkhaDocumentLinkOccurrences.Projection(input: current.input)
++            _ = try context.validate()
++            guard generation == linkOccurrencesGeneration else { throw PinkhaNativeLinkedDocument.Failure.changed }
++            linkOccurrencesReview = .init(value: .init(projection: projection), context: context)
++            error = nil
++        } catch {
++            guard generation == linkOccurrencesGeneration else { return }
++            self.error = PinkhaAuthoringMessages.message(for: error)
++        }
++    }
++
++    func performLinkOccurrenceAction(_ action: PinkhaDocumentLinkOccurrences.Action,
++                                     openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?) {
++        guard let review = linkOccurrencesReview, review.value.isCurrent(action) else { return }
++        let generation = linkOccurrencesGeneration
++        var currentItems: [PinkhaNativeSidebarItems.LinkItem] = []
++        var currentTraversal: PinkhaNativeBlockTraversal?
++        do {
++            // The retained value consumes the action BEFORE the original
++            // Context and complete current native snapshot are read.
++            let effect = try review.value.perform(action, current: {
++                guard self.linkOccurrencesReview === review,
++                      generation == self.linkOccurrencesGeneration else {
++                    throw PinkhaNativeLinkedDocument.Failure.changed
++                }
++                let current = try self.currentLinkOccurrences(in: review.context)
++                currentItems = current.items; currentTraversal = current.traversal
++                return current.input
++            })
++            guard linkOccurrencesReview === review, generation == linkOccurrencesGeneration,
++                  observing, isCurrent(), state.page == .document, state.documentFacet == .links else {
++                throw PinkhaNativeLinkedDocument.Failure.changed
++            }
++            _ = try review.context.validate()
++            switch effect {
++            case .selectionChanged:
++                error = nil
++            case .reveal(let occurrence):
++                let item = try PinkhaNativeDocumentLinkOccurrences.originalItem(occurrence,
++                    in: currentItems, context: review.value.projection.input.context)
++                guard orderedBlockIDs.contains(where: { $0.utf8.elementsEqual(item.id.utf8) }),
++                      let currentTraversal else { throw PinkhaNativeLinkedDocument.Failure.changed }
++                try review.context.validate(path: currentTraversal.path(to: item.id).map(\.id))
++                // Preserve the original canNavigate decision and jump handoff.
++                navigate(item.id)
++            case .open(let occurrence):
++                guard let openLinkedDocument else { throw PinkhaNativeLinkedDocument.Failure.unavailable }
++                let item = try PinkhaNativeDocumentLinkOccurrences.originalItem(occurrence,
++                    in: currentItems, context: review.value.projection.input.context)
++                let request = try prepareLinkedDocument(item)
++                _ = try review.context.validate()
++                guard linkOccurrencesReview === review, generation == linkOccurrencesGeneration else {
++                    throw PinkhaNativeLinkedDocument.Failure.changed
++                }
++                // The existing Request owns dismissal-time/native-route checks.
++                // There is no await between final validation and this handoff.
++                openLinkedDocument(request)
++            }
++            if linkOccurrencesReview === review, generation == linkOccurrencesGeneration {
++                // Publish the new cursor/action revision; never restore a
++                // review that the original navigation has already dismissed.
++                linkOccurrencesReview = review
++            }
++        } catch {
++            guard linkOccurrencesReview === review, generation == linkOccurrencesGeneration else { return }
++            cancelLinkOccurrencesReview()
++            self.error = PinkhaAuthoringMessages.message(for: error)
++        }
++    }
++
++    private func currentLinkOccurrences(in context: PinkhaNativeBlockNavigation.Context)
++        throws -> (input: PinkhaDocumentLinkOccurrences.Input,
++                   items: [PinkhaNativeSidebarItems.LinkItem], traversal: PinkhaNativeBlockTraversal) {
++        guard observing, isCurrent(), document.isOpened,
++              state.page == .document, state.documentFacet == .links,
++              context.document === document else { throw PinkhaNativeLinkedDocument.Failure.changed }
++        _ = try context.validate()
++        let traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,
++            container: document.infoContainer)
++        // One original projection per explicit review/action, never a tree
++        // scan per displayed row or an additional document subscription.
++        let items = PinkhaNativeSidebarItems(blocks: traversal.orderedBlocks, linkLabel: { link in
++            guard let details = document.detailsStorage.get(id: link.targetBlockID) else { return nil }
++            let state = BlockLinkState(details: details, blockLink: link)
++            return .init(title: state.titleText, archived: state.archived, deleted: state.deleted)
++        }, fileName: { _ in nil }).links
++        let scope = PinkhaDocumentLinkOccurrences.Context(
++            accountID: linkOccurrencesAccountID, spaceID: document.spaceId, objectID: document.objectId,
++            windowID: linkOccurrencesWindowID, sessionID: linkOccurrencesSessionID,
++            generation: linkOccurrencesGeneration)
++        let input = PinkhaNativeDocumentLinkOccurrences.input(context: scope, items: items)
++        _ = try context.validate()
++        return (input, items, traversal)
+     }
+ 
+     func prepareAttachmentPreview(_ item: PinkhaNativeSidebarItems.AttachmentItem)
+@@ -850,6 +990,7 @@
+     }
+ 
+     func invalidate() {
++        cancelLinkOccurrencesReview()
+         cancelSourceLocations()
+         cancelDocumentSearch(clearQuery: true)
+         observing = false
+@@ -869,6 +1010,7 @@
+     }
+ 
+     private func rebuild() {
++        cancelLinkOccurrencesReview()
+         // Retire this review even when a close/replacement notification can no
+         // longer rebuild an editable document.
+         cancelHeadingDestinationReview()
+@@ -1020,7 +1162,7 @@
+                 .pickerStyle(.segmented)
+                 .accessibilityIdentifier("pinkha.authoring.sidebar.page")
+                 if let close {
+-                    Button { model.cancelHeadingDestinationReview(); close() } label: {
++                    Button { model.cancelLinkOccurrencesReview(); model.cancelHeadingDestinationReview(); close() } label: {
+                         Image(systemName: "xmark").frame(width: 44, height: 44)
+                     }
+                         .buttonStyle(.plain)
+@@ -1069,6 +1211,7 @@
+         }
+         .onDisappear {
+             keyboardFocusedID = nil
++            model.cancelLinkOccurrencesReview()
+             model.cancelDocumentSearch()
+             model.cancelHeadingMoveReview()
+             model.cancelHeadingParagraphReview()
+@@ -1617,7 +1760,25 @@
+     private var links: some View {
+         VStack(spacing: 0) {
+             backlinksEntry
+-            inDocumentLinks
++            if let review = model.linkOccurrencesReview {
++                PinkhaDocumentLinkOccurrencesView(review: review.value,
++                    canOpenTarget: openLinkedDocument != nil,
++                    perform: { model.performLinkOccurrenceAction($0, openLinkedDocument: openLinkedDocument) },
++                    close: { model.cancelLinkOccurrencesReview() })
++            } else {
++                Button { model.beginLinkOccurrencesReview() } label: {
++                    Label(text("קישורים לפי מסמך יעד", "Links by destination"), systemImage: "square.stack")
++                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
++                        .padding(.horizontal, 16)
++                }
++                .buttonStyle(.plain)
++                .disabled(model.links.isEmpty || !model.supportsLinkOccurrencesReview)
++                .accessibilityHint(text("עיון בכל מופעי הקישורים שנטענו במסמך הנוכחי, לפי יעד",
++                                        "Review all loaded link occurrences in this document, grouped by destination"))
++                .accessibilityIdentifier("pinkha.authoring.links.destinations.begin")
++                Divider()
++                inDocumentLinks
++            }
+         }
+     }
+ 

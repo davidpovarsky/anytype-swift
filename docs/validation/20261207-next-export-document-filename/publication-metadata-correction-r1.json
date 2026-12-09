@@ -1,0 +1,80 @@
+{
+  "schema": "pinkha-filename-publication-metadata-correction/1",
+  "atUTC": "2026-12-07T15:46:49.850445+00:00",
+  "status": "NORMAL_DOCS_ONLY_SUCCESSOR",
+  "originalContractSHA256": "230f7dfe9946a6b1e6a8736b383d5a58f2d7bcff07bdfa5b9ea3ed88101c4a87",
+  "originalContractBytes": 109457,
+  "priorPublicContractSHA256": "83b7771a8d25e0ed643a8285b065ef4ddfdabdc6d2b9991a50852d945605d5c3",
+  "priorPublicContractBytes": 108825,
+  "allSixFullOriginalSourceBodiesEqual": true,
+  "checks": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift",
+      "fullContentEqual": true,
+      "priorBytesField": "ABSENT",
+      "priorSHA256Field": "ABSENT",
+      "actualBytes": 1997,
+      "actualSHA256": "1fccffb1bcbd7f7667868656168903b846591317b68174616ebbaf026f63b9b8"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+      "fullContentEqual": true,
+      "priorBytesField": "ABSENT",
+      "priorSHA256Field": "ABSENT",
+      "actualBytes": 35308,
+      "actualSHA256": "ee0137deafa72f95970a4228f080899fd0841e3ffd0deb9a663ff6c1b7572b65"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "fullContentEqual": true,
+      "priorBytesField": "ABSENT",
+      "priorSHA256Field": "ABSENT",
+      "actualBytes": 49075,
+      "actualSHA256": "840d1187b1e47598b8d3dc67234a77f593d2cf150b79caee7a6a6c106b382fe9"
+    },
+    {
+      "path": "AGENTS.md",
+      "fullContentEqual": true,
+      "priorBytesField": "ABSENT",
+      "priorSHA256Field": "ABSENT",
+      "actualBytes": 8646,
+      "actualSHA256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142"
+    },
+    {
+      "path": "Modules/AnytypeCore/AnytypeCore/Extensions/StringExtension.swift",
+      "fullContentEqual": true,
+      "priorBytesField": "ABSENT",
+      "priorSHA256Field": "ABSENT",
+      "actualBytes": 1061,
+      "actualSHA256": "cc7b5f9e062c85d234064584eef2540668d511f83c42bc367ea1bc0bb33beb17"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "fullContentEqual": true,
+      "priorBytesField": "ABSENT",
+      "priorSHA256Field": "ABSENT",
+      "actualBytes": 8848,
+      "actualSHA256": "65d02f47a757ae8da13fa20f9d4a20a74267be412789dc428ed249489787dc7b"
+    }
+  ],
+  "correction": "Use exact already-frozen GCP contract with actual bytes/SHA fields rather than the earlier in-memory object lacking those fields. No production, fixture, allocation, or runtime change.",
+  "allOther19PublicFilesFullReadbackMatch": true,
+  "nativeStatus": "NOT_RUN",
+  "priorPublic": "c4e644ee051470ceaecaa54d88cac51769b54ab5",
+  "priorGitBlob": "e3fcdcc78f57d979998ab48bd57f1e937bb82b8c",
+  "actualGitBlob": "e456b9997f494184b7314aa1c961facd853fc255",
+  "bulkReadTruncation": {
+    "response_truncated": true,
+    "original_bytes": 410542,
+    "delivered_bytes": 124830,
+    "continuation_available": false,
+    "execution_status": "completed"
+  },
+  "smallReadInfrastructureError": "MCP internal error on read-only source-freeze read; subsequent bounded read succeeded",
+  "preparationFailure": {
+    "scope": "GCP-only metadata diagnostic; before output-file creation",
+    "error": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_c8c22c95224f4244b502804d5b0bf383/script.py\", line 5, in <module>\n    assert y['bytes'] is None and y['sha256'] is None\n           ~^^^^^^^^^\nKeyError: 'bytes'",
+    "correction": "The earlier source object omits bytes/SHA keys; .get represents absence as null. Check key absence explicitly, not subscription. All six source bodies remain equal."
+  },
+  "native": 0
+}
