@@ -1,0 +1,39 @@
+{
+  "schema": "pinkha-source-r3-reviewer-author-only-correction/1",
+  "atUTC": "2026-12-09T03:11:55.348778+00:00",
+  "originalAuthor": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/core112-source-stage-r3-template/source-author/author-original-core112-source-stage-and-terminal-r3.py",
+    "bytes": 27656,
+    "sha256": "8755b3191c7ce762ae7ebcb645be63db7fcb789cf60065b430c142aa50b92910",
+    "gitBlob": "8615ec0b25b63014083528354ed8b6d2ccea6e3b"
+  },
+  "correctedAuthor": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/core112-source-stage-r3-template/source-author/author-original-core112-source-stage-and-terminal-r3-corrected.py",
+    "bytes": 27699,
+    "sha256": "25cc26ccdc068238d79d5e30148efdbe4a8ff384704ca7f5bbb5e85c728998d7",
+    "gitBlob": "9ce7ec240b049a8c59aeb00b738825294f4845df"
+  },
+  "singleReplacement": {
+    "old": "  ast.parse(self.text)\n",
+    "new": "  if not self.path.name.endswith(\"-body.py\"):ast.parse(self.text)\n",
+    "occurrences": 1,
+    "wholeForwardEqual": true,
+    "wholeInverseEqual": true
+  },
+  "originalActualFailure": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/core112-source-stage-r3-template/source-author/actual-original-core112-r3-author-execution-r1.json",
+    "bytes": 1453,
+    "sha256": "a128e5914f4b4333c6ab0a4db6d7f0bbb7074db87afd5da1b7a22ef4979cce28",
+    "gitBlob": "229f94ed79b924f177048c5ff3e3f7f4f6eaa2ec"
+  },
+  "correctedActualSuccess": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/core112-source-stage-r3-template/source-author/actual-original-core112-r3-author-execution-r2.json",
+    "bytes": 3906,
+    "sha256": "7a9c7727be891aba6a293d28930b9912e11374b2d5cf80782afee6ab3e914038",
+    "gitBlob": "70b9c3249c86aea711b573cb5e3c02d7629214ab"
+  },
+  "reason": "The original source body is an indented fragment, not a standalone Python module. Original R2 author already uses parse=False for this exact fragment. Full enclosing stage still parses, complete body remains byte exact, and whole inverse covers every byte.",
+  "candidateDirectoryAbsentAtFirstFailure": true,
+  "noOriginalControllerOrNativeExecuted": true,
+  "noOriginalSourceOrTestOrGuardChanged": true
+}
