@@ -97,9 +97,20 @@ public struct PinkhaResearchSourceStudyState {
         fileprivate let generation: UUID
     }
 
+
+    /// A child comparison retains its exact origin without keeping the old card
+    /// alive. Only its matching, freshly validated return can create a new card.
+    public struct ComparisonOrigin: Identifiable, Sendable {
+        public let id = UUID()
+        public let sourceID: UUID
+        public let index: Int
+        fileprivate let generation: UUID
+    }
+
     public private(set) var study: PinkhaResearchSourceStudy?
     public private(set) var presentation: Presentation?
     public private(set) var indexPresentation: IndexPresentation?
+    public private(set) var comparisonOrigin: ComparisonOrigin?
     public private(set) var error: Error?
     private var generation = UUID()
     private var active: Request?
@@ -107,6 +118,7 @@ public struct PinkhaResearchSourceStudyState {
     public var isLoading: Bool { active != nil }
     public var canRetry: Bool {
         study != nil && active == nil && presentation == nil && indexPresentation == nil
+            && comparisonOrigin == nil
     }
 
     public init() {}
@@ -134,6 +146,54 @@ public struct PinkhaResearchSourceStudyState {
         guard let indexPresentation else { return false }
         return active == nil && presentation == nil && study != nil
             && indexPresentation.id == indexID && indexPresentation.generation == generation
+    }
+
+
+    public func isCurrent(comparisonID: UUID) -> Bool {
+        guard let comparisonOrigin else { return false }
+        return active == nil && presentation == nil && indexPresentation == nil && study != nil
+            && comparisonOrigin.id == comparisonID && comparisonOrigin.generation == generation
+    }
+
+    @discardableResult
+    public mutating func beginComparison(from presentationID: UUID) -> ComparisonOrigin? {
+        guard let presentation,
+              isCurrent(presentationID: presentationID, sourceID: presentation.source.id) else { return nil }
+        generation = UUID()
+        active = nil
+        self.presentation = nil
+        indexPresentation = nil
+        error = nil
+        targetIndex = presentation.index
+        let origin = ComparisonOrigin(sourceID: presentation.source.id,
+            index: presentation.index, generation: generation)
+        comparisonOrigin = origin
+        return origin
+    }
+
+    /// Called after the child consumer's original authorized full-group read.
+    /// The existing completion path creates a fresh presentation for this UUID.
+    @discardableResult
+    public mutating func completeComparisonReturn(_ originID: UUID,
+                                                  current: PinkhaResearchSourceStudy.Input) throws -> Bool {
+        guard isCurrent(comparisonID: originID), let comparisonOrigin,
+              study?.savedIndex(for: comparisonOrigin.sourceID) == comparisonOrigin.index else { return false }
+        let request = request(index: comparisonOrigin.index)
+        return try complete(request, current: current)
+    }
+
+    @discardableResult
+    public mutating func consumeComparisonReader(_ originID: UUID,
+                                                 current: PinkhaResearchSourceStudy.Input) throws -> Bool {
+        guard isCurrent(comparisonID: originID), let study else { return false }
+        discard()
+        do {
+            try study.validate(current)
+            return true
+        } catch {
+            self.error = error
+            throw error
+        }
     }
 
     /// Retire every old card/request before the host displays the native index.
@@ -248,6 +308,7 @@ public struct PinkhaResearchSourceStudyState {
         active = nil
         presentation = nil
         indexPresentation = nil
+        comparisonOrigin = nil
         study = nil
         targetIndex = nil
         self.error = error
@@ -256,9 +317,193 @@ public struct PinkhaResearchSourceStudyState {
     private mutating func request(index: Int) -> Request {
         presentation = nil
         indexPresentation = nil
+        comparisonOrigin = nil
         error = nil
         targetIndex = index
         let request = Request(index: index, generation: generation)
+        active = request
+        return request
+    }
+}
+
+/// One comparison child of an existing saved-source study. This value retains
+/// the complete accepted group; display filtering cannot narrow its witness.
+/// It neither reads a provider nor opens a reader.
+public struct PinkhaResearchSourceStudyComparisonState {
+    public typealias Study = PinkhaResearchSourceStudy
+    public typealias Origin = PinkhaResearchSourceStudyState.ComparisonOrigin
+
+    public enum Action: Equatable, Sendable {
+        case compare(UUID)
+        case returnToOrigin
+        case openReader
+    }
+
+    public struct Request: Equatable, Sendable {
+        public let id = UUID()
+        public let action: Action
+        fileprivate let generation: UUID
+    }
+
+    public struct Pair: Identifiable, Sendable {
+        public let id = UUID()
+        public let originSourceID: UUID
+        public let partnerSourceID: UUID
+        public let sources: [PinkhaCollectedSource]
+    }
+
+    public let study: Study
+    public let origin: Origin
+    public private(set) var pair: Pair?
+    public private(set) var isPresented = false
+    public private(set) var isRetired = false
+    public private(set) var error: Error?
+    private var generation = UUID()
+    private var active: Request?
+    private var readerIntent: (pairID: UUID, selection: TorahInspectorSelection)?
+
+    public var isLoading: Bool { active != nil }
+    public var canChoose: Bool { !isRetired && active == nil && pair == nil }
+    public var canReturn: Bool { !isRetired && pair == nil }
+    public var presentedPair: Pair? { isPresented && !isRetired ? pair : nil }
+    public var originSource: PinkhaCollectedSource? { study.input.source(for: origin.sourceID) }
+
+    public init(study: Study, origin: Origin) throws {
+        guard study.savedIndex(for: origin.sourceID) == origin.index,
+              try study.source(at: origin.index).id == origin.sourceID else {
+            throw Study.Failure.changedPresentation
+        }
+        self.study = study
+        self.origin = origin
+    }
+
+    /// Original UUIDs, original collected order and full capture values survive.
+    /// Link-only captures are valid partners; the original renderer owns loading.
+    public func candidates(matching query: String) -> [PinkhaCollectedSource] {
+        study.indexSources(matching: query).filter { $0.id != origin.sourceID }
+    }
+
+    public func isCurrent(_ request: Request) -> Bool {
+        !isRetired && active == request && request.generation == generation
+    }
+
+    public func isCurrent(pairID: UUID) -> Bool {
+        !isRetired && active == nil && pair?.id == pairID
+    }
+
+    public mutating func beginCompare(partnerID: UUID) -> Request? {
+        guard canChoose, partnerID != origin.sourceID,
+              study.input.source(for: partnerID) != nil else { return nil }
+        return request(.compare(partnerID))
+    }
+
+    @discardableResult
+    public mutating func completeCompare(_ request: Request, current: Study.Input) throws -> Bool {
+        guard isCurrent(request), case let .compare(partnerID) = request.action else { return false }
+        do {
+            try study.validate(current)
+            guard let first = originSource, let second = study.input.source(for: partnerID),
+                  first.id != second.id else { throw Study.Failure.changedPresentation }
+            pair = Pair(originSourceID: first.id, partnerSourceID: second.id, sources: [first, second])
+            active = nil
+            isPresented = true
+            error = nil
+            return true
+        } catch {
+            retire(error: error)
+            throw error
+        }
+    }
+
+    /// The unchanged renderer has validated its actual pane/document/segment.
+    /// Preserve its exact returned selection, rather than deriving a new range
+    /// or edition from a title. Only this current child can record an intent.
+    @discardableResult
+    public mutating func recordReader(_ selection: TorahInspectorSelection, pairID: UUID) -> Bool {
+        guard isPresented, isCurrent(pairID: pairID), readerIntent == nil else { return false }
+        readerIntent = (pairID, selection)
+        return true
+    }
+
+    public mutating func hide(_ pairID: UUID) {
+        guard isCurrent(pairID: pairID) else { return }
+        isPresented = false
+    }
+
+    /// A nil sheet binding is not dismissal. Only the matching actual callback
+    /// consumes this child and starts its one authorized return or reader read.
+    public mutating func didDismiss(_ pairID: UUID) -> Request? {
+        guard isCurrent(pairID: pairID) else { return nil }
+        let action: Action = readerIntent?.pairID == pairID ? .openReader : .returnToOrigin
+        pair = nil
+        isPresented = false
+        return request(action, preservingReader: action == .openReader)
+    }
+
+    /// Choosing Return can retire a pending pair read. It cannot bypass an
+    /// actually presented child or revive the card that opened the chooser.
+    public mutating func beginReturn() -> Request? {
+        guard canReturn else { return nil }
+        return request(.returnToOrigin)
+    }
+
+    @discardableResult
+    public mutating func completeReturn(_ request: Request, current: Study.Input) throws -> Bool {
+        guard isCurrent(request), request.action == .returnToOrigin else { return false }
+        retire()
+        do {
+            try study.validate(current)
+            return true
+        } catch {
+            self.error = error
+            throw error
+        }
+    }
+
+    public mutating func consumeReader(_ request: Request, current: Study.Input) throws
+        -> TorahInspectorSelection? {
+        guard isCurrent(request), request.action == .openReader,
+              let intent = readerIntent else { return nil }
+        retire()
+        do {
+            try study.validate(current)
+            return intent.selection
+        } catch {
+            self.error = error
+            throw error
+        }
+    }
+
+    @discardableResult
+    public mutating func fail(_ failure: Error, for request: Request) -> Bool {
+        guard isCurrent(request) else { return false }
+        if failure is CancellationError || failure is TorahRelatedDocumentsAccessError {
+            retire(error: failure)
+        } else {
+            active = nil
+            pair = nil
+            isPresented = false
+            readerIntent = nil
+            error = failure
+        }
+        return true
+    }
+
+    public mutating func retire(error: Error? = nil) {
+        generation = UUID()
+        active = nil
+        pair = nil
+        isPresented = false
+        readerIntent = nil
+        isRetired = true
+        self.error = error
+    }
+
+    private mutating func request(_ action: Action, preservingReader: Bool = false) -> Request {
+        generation = UUID()
+        if !preservingReader { readerIntent = nil }
+        error = nil
+        let request = Request(action: action, generation: generation)
         active = request
         return request
     }

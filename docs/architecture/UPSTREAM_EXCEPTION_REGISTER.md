@@ -1118,3 +1118,34 @@ All 147,488 bytes preceding this append, including prior Type Selector and Templ
 The two new canonical fixtures contain 58 actual test methods: 35 operation cases and 23 subscription cases. They cover suspended original returns, exact payloads, duplicate and reentrant callbacks, permission/identity/Space/eligibility fences, explicit errors and retry, reader cancellation, repeated presentation and provider-document preservation. Fixture doubles are bounded protocol controls, not native acceptance.
 
 All 58 fixtures, Swift parsing/typechecking, mounted UI, Hebrew/RTL appearance, accessibility, native RPC, device, persistence/reopen and TestFlight acceptance remain **NOT_RUN** in this source-only delivery. Original provider open failures have no error-valued publisher here; this consumer neither fabricates an open receipt nor repairs that held producer lifecycle. Publication proof and complete inventories are under `docs/validation/20261209-next-original-layout-picker-workflow-r3/`.
+
+
+## Original saved-source Study comparison and return — 2026-12-09
+
+- Consumer child: 1221363406064673 under original Study 1221205778055067; IDEA09 1219882510891343 and IDEA01 1219881052325191.
+- Exact four-file source grant: 36043c207c438f810fdace9fa71a975f6002dcf62947554830c36bf6ec157bdc; canonical msg-7a5b40c9810e45b3aa61d8263969ad99.
+- Original writer: agent-30674a23edc04dc3b3771c6d255c64dd. Root explicitly returns its two held Study consumers to this original Research writer for this successor.
+- Immutable integration preimage: 3c4e290d60d0805402ce32e484008fdadff0453e, tree e64ab2e544c31f3859b9bb0c5e8e2c294196d693.
+- Isolated branch: codex/chatgpt-wave15-next-original-study-comparison-20261209-r1.
+
+### Exact original consumer changes
+
+This exception extends only the original PinkhaResearchSourceStudy.swift and PinkhaResearchSourceStudyView.swift, and adds PinkhaResearchSourceStudyComparisonTests.swift under the original PinkhaKitTests/Authoring/Research directory and AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift. No existing fixture, provider, Workspace, renderer, Coordinator, editor, SDK or persistent format changes.
+
+A current saved card can choose another collected capture. The old card loses authority synchronously. Choices keep original UUIDs, order, repetitions, full capture payloads, editions and link-only records. Search affects the visible list only; the complete original group remains the read witness. The two original captures are passed unchanged to PinkhaSourceComparisonView with its existing read-only defaults.
+
+The Study owns the child comparison through its actual matching dismissal. Ordinary dismissal performs a fresh original authorized group read, validates the complete current Input and creates a new card for the recorded origin UUID/index. A nil presentation binding alone does not authorize return. Failed reads leave an explicit error and an explicit fresh Return action; a previous card is not revived.
+
+The unchanged renderer alone validates its actual pane/document/segment and supplies its exact reader selection. The consumer retains that selection with the current child identity. Only matching dismissal, a new full-group read, cancellation/generation fences and the final existing Workspace/parent admission can consume it once and call the original openSource closure. Parent close/replacement, denied reads and changed hidden input suppress late completion or error. Cancellation fences publication and does not claim physical provider drain. No automatic reader or mutation retry is added.
+
+Production read/navigation injection is confined to this new transient consumer boundary and is wired to original Workspace checks. The App fixtures use the same actual comparison consumer with controlled reads and Core state; they construct no production Editor owner or replacement provider.
+
+### Preservation, fixtures and limits
+
+The complete 152,137-byte original register prefix (SHA256 f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4) remains exact. All 27 original Study/Navigation fixture bodies and all original full-group, raw UTF8, native owner, captured edition and reader contracts remain unchanged.
+
+There are 16 genuine new Core methods and 16 genuine new App consumer methods. They cover complete pair payloads, hidden/link-only witnesses, raw UTF8 differences, same-reference editions/repeats, missing edition refusal, actual matching dismissal, suspended reads, cancellation, replacement, explicit failed return and one-use reader handoff. Held fixture reads are released and returned Tasks are joined. Larger fixture size is not a measured performance claim.
+
+The focused successor has 43 Core methods (27 retained +16 new) and 16 new App methods; Swift parsing/typechecking, Native, mounted sheets, VoiceOver/RTL, device and performance acceptance are NOT_RUN. Canonical Package/PBX/test-plan/scheme files are unchanged. Root's frozen Source432/Core471 and source158 acceptance are separate historical inputs and are not changed by this branch.
+
+Complete inverse, protected-input hashes, source inventories and immutable readback are under docs/validation/20261209-next-source-study-comparison/. Rollback must reverse only these exact two original consumer deltas and remove the two new fixture leaves after fresh ownership/hash checks; preserve every prior register byte and any later append. No schema migration or stored-data repair is involved.
