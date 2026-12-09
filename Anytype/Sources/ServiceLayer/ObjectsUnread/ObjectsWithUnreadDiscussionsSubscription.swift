@@ -11,9 +11,9 @@ protocol ObjectsWithUnreadDiscussionsSubscriptionProtocol: AnyObject, Sendable {
 
 actor ObjectsWithUnreadDiscussionsSubscription: ObjectsWithUnreadDiscussionsSubscriptionProtocol {
 
-    private let subscriptionBuilder: any ObjectsWithUnreadDiscussionsSubscriptionBuilderProtocol = ObjectsWithUnreadDiscussionsSubscriptionBuilder()
-    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol = Container.shared.subscriptionStorageProvider()
-    private let participantsStorage: any ParticipantsStorageProtocol = Container.shared.participantsStorage()
+    private let subscriptionBuilder: any ObjectsWithUnreadDiscussionsSubscriptionBuilderProtocol
+    private let subscriptionStorageProvider: (any SubscriptionStorageProviderProtocol)?
+    private let participantsStorage: any ParticipantsStorageProtocol
     private let storage: any SubscriptionStorageProtocol
 
     private let unreadBySpaceStream = AsyncToManyStream<[String: SpaceDiscussionsUnreadInfo]>()
@@ -25,7 +25,27 @@ actor ObjectsWithUnreadDiscussionsSubscription: ObjectsWithUnreadDiscussionsSubs
     private var subscriptionStarted = false
 
     init() {
-        self.storage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionBuilder.subscriptionId)
+        let builder = ObjectsWithUnreadDiscussionsSubscriptionBuilder()
+        let provider = Container.shared.subscriptionStorageProvider()
+        let participants = Container.shared.participantsStorage()
+        self.init(
+            subscriptionBuilder: builder,
+            subscriptionStorage: provider.createSubscriptionStorage(subId: builder.subscriptionId),
+            participantsStorage: participants,
+            subscriptionStorageProvider: provider
+        )
+    }
+
+    init(
+        subscriptionBuilder: any ObjectsWithUnreadDiscussionsSubscriptionBuilderProtocol,
+        subscriptionStorage: any SubscriptionStorageProtocol,
+        participantsStorage: any ParticipantsStorageProtocol,
+        subscriptionStorageProvider: (any SubscriptionStorageProviderProtocol)? = nil
+    ) {
+        self.subscriptionBuilder = subscriptionBuilder
+        self.subscriptionStorageProvider = subscriptionStorageProvider
+        self.participantsStorage = participantsStorage
+        self.storage = subscriptionStorage
     }
 
     var unreadBySpaceSequence: AnyAsyncSequence<[String: SpaceDiscussionsUnreadInfo]> {
