@@ -126,16 +126,16 @@ struct QuickCaptureCoordinatorView: View {
             Loc.QuickCapture.switchDraftTitle(model.pendingSpaceSwitch?.title ?? ""),
             isPresented: spaceSwitchConfirmation,
             titleVisibility: .visible,
-            presenting: model.pendingSpaceSwitch
-        ) { selected in
+            presenting: model.pendingSpaceSwitchConfirmation
+        ) { confirmation in
             Button(Loc.QuickCapture.keepBoth) {
-                Task { await model.onKeepBothDrafts(selected) }
+                model.onKeepBothDrafts(confirmation)
             }
             Button(Loc.QuickCapture.discardMyDraft, role: .destructive) {
-                Task { await model.onDiscardCurrentDraft(selected) }
+                model.onDiscardCurrentDraft(confirmation)
             }
             Button(Loc.cancel, role: .cancel) {
-                model.onCancelSpaceSwitch()
+                model.onCancelSpaceSwitch(confirmation)
             }
         } message: { _ in
             Text(Loc.QuickCapture.switchDraftMessage)
@@ -145,7 +145,7 @@ struct QuickCaptureCoordinatorView: View {
     private var spaceSwitchConfirmation: Binding<Bool> {
         Binding(
             get: { model.pendingSpaceSwitch != nil },
-            set: { if !$0 { model.onCancelSpaceSwitch() } }
+            set: { if !$0 { model.onSpaceSwitchPresentationDismissed() } }
         )
     }
 
