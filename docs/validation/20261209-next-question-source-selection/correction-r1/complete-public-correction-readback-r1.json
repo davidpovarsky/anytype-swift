@@ -1,0 +1,103 @@
+{
+  "app": "NOT_RUN",
+  "branch": "codex/chatgpt-wave15-next-question-source-selection-20261209",
+  "classification": "PUBLIC_SAFE_OWN_SOURCE_AND_HASH_REFERENCES",
+  "clipboardRTLDevice": "NOT_RUN",
+  "continuity": {
+    "coreAndFixtureByteExact": true,
+    "forwardAndReverseWholeViewExact": true,
+    "normalOneFileProductChild": true,
+    "onlyFiveDocsAddedByFixedCommit": true,
+    "onlyOneCloseActionLineChanged": true,
+    "protected14BodiesPreservedByCompleteOneFileDiff": true
+  },
+  "createdUTC": "2026-12-09T01:24:35.323543+00:00",
+  "files": [
+    {
+      "bytes": 11127,
+      "exactFullBody": true,
+      "gitBlob": "33ea2aed00602850fd180d093951f2a3c8c20584",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "sha256": "234b2e3e736e1f8157d43a4b76578fdca84fe300137f11cde726a3ae1fc8ffcd"
+    },
+    {
+      "bytes": 35193,
+      "exactFullBody": true,
+      "gitBlob": "8a5459d44a54998c0396c97df777557480992b7d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "sha256": "25728c5904fcc7984effe93a84cbe15d317a1fc168693495bf9300f662c11b0b"
+    },
+    {
+      "bytes": 24009,
+      "exactFullBody": true,
+      "gitBlob": "34d997a91e5d4b1a7a673b8472126a48129f001c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift",
+      "sha256": "7a8b58bf03ca019a2f6efa9d825657cdc6e7add7dac1fe39a387e179ca78de2b"
+    },
+    {
+      "bytes": 15802,
+      "exactFullBody": true,
+      "gitBlob": "e07fc811d7770740bf8bd18168e5f979b4dc5be5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/source-review-entry-r2.json",
+      "repositoryPath": "docs/validation/20261209-next-question-source-selection/correction-r1/source-review-entry-r2.json",
+      "sha256": "3df940473a328cc1996d14f2d2b8a82f14af00ebd626c272a04f946d15b54cbd"
+    },
+    {
+      "bytes": 1501,
+      "exactFullBody": true,
+      "gitBlob": "4d645f493d6a727e0be9d759458b8ec8f7937a38",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/complete-close-action-correction-inverse-r1.json",
+      "repositoryPath": "docs/validation/20261209-next-question-source-selection/correction-r1/complete-close-action-correction-inverse-r1.json",
+      "sha256": "ef9cfab59d84ad2f61821b02b1227192bba82b1eba48e225502494147237a87d"
+    },
+    {
+      "bytes": 533,
+      "exactFullBody": true,
+      "gitBlob": "2f0ce0f18175bd9845677b5b441a4cf2f199dfaf",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/independent-close-action-finding-r1.json",
+      "repositoryPath": "docs/validation/20261209-next-question-source-selection/correction-r1/independent-close-action-finding-r1.json",
+      "sha256": "f8b0c756adef424c22fbc983e491a5b802a7596cf290450037ef9605cb01fe21"
+    },
+    {
+      "bytes": 988,
+      "exactFullBody": true,
+      "gitBlob": "2ba698d17ac7dc123f30cbf70611d22857f4355e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/README.md",
+      "repositoryPath": "docs/validation/20261209-next-question-source-selection/correction-r1/README.md",
+      "sha256": "d3e18391a1881b82fae96fe8499e41bdd6055e14b6c7889eb24eb7959b30d3c5"
+    },
+    {
+      "bytes": 2312,
+      "exactFullBody": true,
+      "gitBlob": "738ce1c460ec36f249512b9090e36e8c9f73971c",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/correction-author-outcome-r1.json",
+      "repositoryPath": "docs/validation/20261209-next-question-source-selection/correction-r1/correction-author-outcome-r1.json",
+      "sha256": "51747c7ea51860325f8bcf06af0ff6c0378f7354190ffcfda240a43784ac28e8"
+    }
+  ],
+  "finding": "Synchronous Close action now retires the pending copy before dismiss; R1 source-only race evidence retained. No observed device failure claimed.",
+  "fixedCommit": "a949d9dc3238542e24c0a2b9c18ac8d6486159d8",
+  "fixedTree": "fc285d81a096b9de154e9db84765c21a0af429de",
+  "fullBodies": 8,
+  "independentPeer": "PENDING_CORRECTION_RECHECK",
+  "native": "NOT_RUN",
+  "originalLeafPreserved": "ad29ac2b1c9865c82af581ae6ab2b195ed818062",
+  "priorFullOriginalReadback": {
+    "bytes": 14702,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/complete-full-public-source-readback-r1.json",
+    "sha256": "0db52cbd8847757bad673dbcb2473e8062498d8fbb8edb33052e3f43cd2e32a3"
+  },
+  "privateOriginalResponses": {
+    "bytes": 283726,
+    "gitBlob": "0b13ac65b86417e9dc8e7598f325ed52e9ffb1b9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/publication-r1/complete-fixed-git-response-bodies-r1.private.json",
+    "sha256": "5e495b497aba4777cd2952ab4e489ea279415b25f8a2da67b169c5cee45f3ed9"
+  },
+  "productCorrectionCommit": "db485932724f8ed3d724f91b7c260116c5e293a6",
+  "schema": "question-source-selection.complete-public-correction-readback.r1",
+  "swift": "NOT_RUN",
+  "totalBytes": 91465
+}
