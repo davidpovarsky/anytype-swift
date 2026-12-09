@@ -14,6 +14,7 @@ final class PinkhaResearchExcerptFindSession: Identifiable {
     private(set) var localeIdentifier: String
     private(set) var state = PinkhaResearchExcerptFindState()
     private(set) var isClosed = false
+    private(set) var navigation: PinkhaResearchExcerptFindNavigationSession?
     private let input: PinkhaResearchExcerptFind.Input
     private var workTask: Task<Void, Never>?
     private var workID: UUID?
@@ -46,6 +47,7 @@ final class PinkhaResearchExcerptFindSession: Identifiable {
         do {
             let context = try currentContext()
             guard context.input == input else { throw PinkhaResearchExcerptFind.Failure.changedInput }
+            retireNavigation()
             let request = state.begin(context)
             cancelWork()
             workID = request.id
@@ -103,6 +105,80 @@ final class PinkhaResearchExcerptFindSession: Identifiable {
         }
     }
 
+    func showMatches(from presentation: PinkhaResearchExcerptFindState.Presentation,
+                     whileCurrent: @escaping @MainActor () -> Bool) {
+        guard !Task.isCancelled, isCurrent(presentation, whileCurrent: whileCurrent) else { return }
+        do {
+            guard let result = state.result,
+                  let origin = try state.beginNavigation(from: presentation.id, current: currentContext()) else { return }
+            cancelWork()
+            navigation = try PinkhaResearchExcerptFindNavigationSession(result: result, origin: origin,
+                boundary: .init(
+                    isCurrent: { [weak self] in
+                        self?.isCurrentNavigation(origin, whileCurrent: whileCurrent) == true
+                    },
+                    validateSnapshot: { [weak self] input in
+                        guard let self else { throw CancellationError() }
+                        try self.model.validateTopicDocumentsSnapshot(input)
+                    },
+                    read: { [weak self] input in
+                        guard let self else { throw CancellationError() }
+                        try await self.model.validateTopicDocumentsRead(input)
+                    },
+                    currentContext: { [weak self] in
+                        guard let self else { throw CancellationError() }
+                        return try self.currentContext()
+                    },
+                    restore: { [weak self] current, matchID in
+                        guard let self, self.isCurrentNavigation(origin, whileCurrent: whileCurrent) else {
+                            throw CancellationError()
+                        }
+                        do {
+                            guard try self.state.resume(origin, selecting: matchID, current: current) else {
+                                throw CancellationError()
+                            }
+                            self.navigation = nil
+                        } catch {
+                            self.invalidate(error)
+                            throw error
+                        }
+                    },
+                    open: { [weak self] current, selection in
+                        guard let self, self.isCurrentNavigation(origin, whileCurrent: whileCurrent) else {
+                            throw CancellationError()
+                        }
+                        do {
+                            guard try self.state.consumeNavigation(origin, current: current) else {
+                                throw CancellationError()
+                            }
+                            self.isClosed = true
+                            self.navigation = nil
+                            self.cancelWork()
+                            self.model.openSource(selection)
+                        } catch {
+                            self.invalidate(error)
+                            throw error
+                        }
+                    },
+                    invalidate: { [weak self] error in
+                        guard let self, self.state.isCurrent(navigationID: origin.id) else { return }
+                        self.invalidate(error)
+                    }))
+        } catch { invalidate(error) }
+    }
+
+    private func isCurrentNavigation(_ origin: PinkhaResearchExcerptFindState.NavigationOrigin,
+                                     whileCurrent: @MainActor () -> Bool) -> Bool {
+        !isClosed && whileCurrent() && state.isCurrent(navigationID: origin.id)
+            && origin.context.query.utf8.elementsEqual(query.utf8)
+            && origin.context.localeIdentifier.utf8.elementsEqual(localeIdentifier.utf8)
+    }
+
+    private func retireNavigation() {
+        navigation?.retire()
+        navigation = nil
+    }
+
     func move(_ direction: PinkhaResearchExcerptFindState.Direction,
               from presentation: PinkhaResearchExcerptFindState.Presentation,
               whileCurrent: @escaping @MainActor () -> Bool) {
@@ -150,6 +226,7 @@ final class PinkhaResearchExcerptFindSession: Identifiable {
 
     func invalidate(_ error: Error? = nil) {
         guard !isClosed else { return }
+        retireNavigation()
         state.discard(error: error)
         cancelWork()
     }
@@ -158,6 +235,7 @@ final class PinkhaResearchExcerptFindSession: Identifiable {
     /// cannot close its replacement. Sheet dismissal passes nil.
     func retire(presentationID: UUID? = nil) {
         if let presentationID, state.presentation?.id != presentationID { return }
+        retireNavigation()
         state.discard()
         isClosed = true
         cancelWork()
@@ -201,6 +279,156 @@ final class PinkhaResearchExcerptFindSession: Identifiable {
     }
 }
 
+/// The production result navigator supplies the unchanged native group read and
+/// original parent restore/open operations through this single tested boundary.
+@MainActor
+struct PinkhaResearchExcerptFindNavigationBoundary {
+    let isCurrent: @MainActor () -> Bool
+    let validateSnapshot: @MainActor (PinkhaResearchExcerptFind.Input) throws -> Void
+    let read: @MainActor (PinkhaResearchExcerptFind.Input) async throws -> Void
+    let currentContext: @MainActor () throws -> PinkhaResearchExcerptFind.Context
+    let restore: @MainActor (PinkhaResearchExcerptFind.Context, PinkhaResearchExcerptFind.MatchID) throws -> Void
+    let open: @MainActor (PinkhaResearchExcerptFind.Context, TorahInspectorSelection) throws -> Void
+    let invalidate: @MainActor (Error) -> Void
+}
+
+@MainActor
+@Observable
+final class PinkhaResearchExcerptFindNavigationSession: Identifiable {
+    typealias State = PinkhaResearchExcerptFindNavigationState
+    let id: UUID
+    private(set) var state: State
+    private let boundary: PinkhaResearchExcerptFindNavigationBoundary
+    private var operation = UUID()
+    private var task: Task<Void, Never>?
+
+    init(result: PinkhaResearchExcerptFind,
+         origin: PinkhaResearchExcerptFindState.NavigationOrigin,
+         boundary: PinkhaResearchExcerptFindNavigationBoundary) throws {
+        id = origin.id
+        state = try State(result: result, origin: origin)
+        self.boundary = boundary
+    }
+
+    var isLive: Bool {
+        !state.isRetired && boundary.isCurrent()
+            && (try? boundary.validateSnapshot(state.result.context.input)) != nil
+    }
+
+    @discardableResult
+    func select(_ matchID: PinkhaResearchExcerptFind.MatchID) -> Task<Void, Never>? {
+        guard !Task.isCancelled, checkAdmission(), let request = state.beginSelection(matchID) else { return nil }
+        return perform(request)
+    }
+
+    @discardableResult
+    func compare(_ matchID: PinkhaResearchExcerptFind.MatchID) -> Task<Void, Never>? {
+        guard !Task.isCancelled, checkAdmission(), let request = state.beginCompare(matchID) else { return nil }
+        return perform(request)
+    }
+
+    @discardableResult
+    func returnToOccurrence() -> Task<Void, Never>? {
+        guard !Task.isCancelled, checkAdmission(), let request = state.beginReturn() else { return nil }
+        return perform(request)
+    }
+
+    func recordReader(_ selection: TorahInspectorSelection, childID: UUID) {
+        guard !Task.isCancelled, checkAdmission() else { return }
+        _ = state.recordReader(selection, pairID: childID)
+    }
+
+    func hideChild(_ childID: UUID) { state.hide(childID) }
+
+    @discardableResult
+    func childDidDismiss(_ childID: UUID) -> Task<Void, Never>? {
+        guard !Task.isCancelled, checkAdmission(), let request = state.didDismiss(childID) else { return nil }
+        return perform(request)
+    }
+
+    func retire(error: Error? = nil) {
+        cancelTask()
+        state.retire(error: error)
+    }
+
+    private func checkAdmission() -> Bool {
+        guard !state.isRetired else { return false }
+        guard boundary.isCurrent() else { retire(); return false }
+        do {
+            try boundary.validateSnapshot(state.result.context.input)
+            try state.result.validate(boundary.currentContext())
+            return true
+        } catch {
+            retire(error: error)
+            boundary.invalidate(error)
+            return false
+        }
+    }
+
+    @discardableResult
+    private func perform(_ request: State.Request) -> Task<Void, Never> {
+        cancelTask()
+        operation = request.id
+        let input = state.result.context.input
+        let pending = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { if operation == request.id { task = nil } }
+            do {
+                try Task.checkCancellation()
+                guard boundary.isCurrent(), state.isCurrent(request) else { throw CancellationError() }
+                try boundary.validateSnapshot(input)
+                try state.result.validate(boundary.currentContext())
+                try await boundary.read(input)
+                try Task.checkCancellation()
+                guard operation == request.id, boundary.isCurrent(), state.isCurrent(request) else {
+                    throw CancellationError()
+                }
+                try boundary.validateSnapshot(input)
+                let current = try boundary.currentContext()
+                // No suspension after complete witness validation and before the
+                // original parent restore or its consumed-once reader callback.
+                switch request.action {
+                case .compare:
+                    _ = try state.completeCompare(request, current: current)
+                case .select, .returnToOrigin:
+                    if let matchID = try state.completeSelection(request, current: current) {
+                        try boundary.restore(current, matchID)
+                    }
+                case .openReader:
+                    if let selection = try state.consumeReader(request, current: current) {
+                        try boundary.open(current, selection)
+                    }
+                }
+            } catch {
+                guard operation == request.id else { return }
+                guard boundary.isCurrent() else { retire(); return }
+                if state.isRetired {
+                    boundary.invalidate(error)
+                    return
+                }
+                do {
+                    try boundary.validateSnapshot(input)
+                    try state.result.validate(boundary.currentContext())
+                } catch {
+                    retire(error: error)
+                    boundary.invalidate(error)
+                    return
+                }
+                _ = state.fail(error, for: request)
+                if state.isRetired { boundary.invalidate(error) }
+            }
+        }
+        task = pending
+        return pending
+    }
+
+    private func cancelTask() {
+        operation = UUID()
+        task?.cancel()
+        task = nil
+    }
+}
+
 struct PinkhaResearchExcerptFindView: View {
     let session: PinkhaResearchExcerptFindSession
     let isCurrent: @MainActor () -> Bool
@@ -212,7 +440,12 @@ struct PinkhaResearchExcerptFindView: View {
 
     var body: some View {
         ZStack {
-            if let presentation = session.state.presentation,
+            if let navigation = session.navigation {
+                PinkhaResearchExcerptFindNavigator(session: navigation,
+                    repository: session.model.inspectorRepository,
+                    closeFind: { session.retire(); dismiss() })
+                    .id(navigation.id)
+            } else if let presentation = session.state.presentation,
                session.isCurrent(presentation, whileCurrent: isCurrent) {
                 PinkhaCollectedSourceReviewView(model: session.model, source: presentation.source,
                     presentation: .init(
@@ -318,6 +551,10 @@ struct PinkhaResearchExcerptFindView: View {
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("pinkha-excerpt-find-context")
+            Button(tr("כל המופעים והשוואה", "All occurrences and comparison"), systemImage: "list.bullet") {
+                session.showMatches(from: presentation, whileCurrent: isCurrent)
+            }
+            .accessibilityIdentifier("pinkha-excerpt-find-show-results")
             HStack {
                 Button(tr("הקודם", "Previous"), systemImage: "chevron.backward") {
                     session.move(.previous, from: presentation, whileCurrent: isCurrent)
@@ -371,5 +608,139 @@ struct PinkhaResearchExcerptFindView: View {
             }
         }
         return PinkhaResearchErrorText.message(error, hebrew: he)
+    }
+}
+
+
+/// The original ExcerptFind sheet owns the result navigator. Only the unchanged
+/// comparison renderer is a child sheet, with an actual matching dismissal ID.
+private struct PinkhaResearchExcerptFindNavigator: View {
+    let session: PinkhaResearchExcerptFindNavigationSession
+    let repository: TorahInspectorRepository
+    let closeFind: @MainActor () -> Void
+    @Environment(\.locale) private var locale
+    @State private var displayedChildID: UUID?
+
+    private var he: Bool { locale.language.languageCode?.identifier == "he" }
+    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    Text(tr("חזרה למופע \(session.state.origin.index + 1) מתוך \(session.state.result.matches.count)",
+                            "Return to occurrence \(session.state.origin.index + 1) of \(session.state.result.matches.count)"))
+                        .accessibilityIdentifier("pinkha-excerpt-find-origin")
+                    Text(session.state.result.context.query)
+                        .textSelection(.enabled)
+                        .accessibilityIdentifier("pinkha-excerpt-find-retained-query")
+                    Text(tr("בחר מופע לקריאה, או השווה את הלכידה המקורית ללכידה אחרת שבה נמצא הביטוי. החזרה תבדוק מחדש את הקבוצה ואת הרשאת הקריאה.",
+                            "Choose an occurrence to read, or compare the original capture with another capture containing the phrase. Returning checks the group and read access again."))
+                        .foregroundStyle(Color.Text.secondary)
+                }
+                if let error = session.state.error {
+                    Section {
+                        AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .bodyRegular)
+                            .accessibilityIdentifier("pinkha-excerpt-find-navigation-error")
+                        Text(tr("הכרטיס הישן אינו מורשה. בחירה או חזרה ינסו רק בדיקת קריאה חדשה.",
+                                "The old card is not authorized. Choosing or returning performs only a fresh read check."))
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                }
+                if session.state.isLoading {
+                    ProgressView(tr("בודק את קבוצת המקורות…", "Checking the collected group…"))
+                        .accessibilityIdentifier("pinkha-excerpt-find-navigation-loading")
+                }
+                Section {
+                    ForEach(session.state.result.matches) { match in
+                        if let source = session.state.result.context.input.source(for: match.id.sourceID) {
+                            VStack(alignment: .leading, spacing: 8) {
+                                HStack(alignment: .firstTextBaseline) {
+                                    AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)
+                                        .fixedSize(horizontal: false, vertical: true)
+                                    if match.id == session.state.origin.matchID {
+                                        Image(systemName: "bookmark.fill")
+                                            .accessibilityLabel(tr("המופע המקורי", "Origin occurrence"))
+                                    }
+                                }
+                                Text(tr("מקור \(match.sourceIndex + 1), מופע \(match.id.occurrence + 1)",
+                                        "Source \(match.sourceIndex + 1), occurrence \(match.id.occurrence + 1)"))
+                                    .font(.caption)
+                                Text(source.excerpt?.versionTitle
+                                    ?? tr("שם המהדורה לא נשמר", "Edition title not recorded"))
+                                    .font(.caption)
+                                snippet(match.snippet)
+                                    .fixedSize(horizontal: false, vertical: true)
+                                    .textSelection(.enabled)
+                                HStack {
+                                    Button(tr("פתיחת המופע", "Open occurrence")) { session.select(match.id) }
+                                        .disabled(!session.isLive || !session.state.canChoose)
+                                        .accessibilityIdentifier("pinkha-excerpt-find-select-\(match.id.sourceID.uuidString)-\(match.id.occurrence)")
+                                    Spacer()
+                                    if session.state.canCompare(match.id) {
+                                        Button(tr("השוואה למקור", "Compare with origin"),
+                                               systemImage: "rectangle.split.2x1") { session.compare(match.id) }
+                                            .disabled(!session.isLive || !session.state.canChoose)
+                                            .accessibilityIdentifier("pinkha-excerpt-find-compare-\(match.id.sourceID.uuidString)-\(match.id.occurrence)")
+                                    } else {
+                                        Text(tr("אותה לכידה", "Same capture"))
+                                            .font(.caption)
+                                            .foregroundStyle(Color.Text.secondary)
+                                    }
+                                }
+                                .buttonStyle(.borderless)
+                            }
+                            .padding(.vertical, 4)
+                        }
+                    }
+                } header: {
+                    Text(tr("המופעים לפי סדר האיסוף", "Occurrences in collected order"))
+                } footer: {
+                    VStack(alignment: .leading, spacing: 4) {
+                        if session.state.result.isTruncated {
+                            Text(tr("מוצגים \(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים; נמצאו נוספים. צמצם את החיפוש.",
+                                    "Showing the first \(PinkhaResearchExcerptFind.maximumMatches) occurrences; further matches exist. Refine the search."))
+                        }
+                        Text(tr("ההשוואה מציגה את הלכידות המלאות. טווח המופע מתייחס לטקסט השמור בלבד. כל הקבוצה, לרבות מקורות ללא התאמה או ללא טקסט, משתתפת בבדיקת הקריאה.",
+                                "Comparison uses complete captures. Occurrence ranges refer only to saved text. The full group, including nonmatching sources and links without text, participates in the read check."))
+                    }
+                }
+            }
+            .listStyle(.insetGrouped)
+            .navigationTitle(tr("תוצאות והשוואה", "Results and comparison"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("חזרה למופע", "Return to occurrence")) { session.returnToOccurrence() }
+                        .disabled(!session.isLive || !session.state.canReturn)
+                        .accessibilityIdentifier("pinkha-excerpt-find-return")
+                }
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(tr("סגירה", "Close"), action: closeFind)
+                        .accessibilityIdentifier("pinkha-excerpt-find-navigation-close")
+                }
+            }
+        }
+        .sheet(item: Binding(
+            get: { session.state.presentedPair },
+            set: { value in
+                if value == nil, let pair = session.state.pair { session.hideChild(pair.id) }
+            }), onDismiss: {
+                guard let childID = displayedChildID else { return }
+                displayedChildID = nil
+                session.childDidDismiss(childID)
+            }) { pair in
+                PinkhaSourceComparisonView(sources: pair.sources, repository: repository,
+                    openSource: { session.recordReader($0, childID: pair.id) })
+                    .id(pair.id)
+                    .onAppear { displayedChildID = pair.id }
+            }
+        .accessibilityIdentifier("pinkha-excerpt-find-navigator")
+    }
+
+    private func snippet(_ value: PinkhaResearchExcerptFind.Snippet) -> Text {
+        Text((value.omittedBefore ? "…" : "") + value.before)
+            + Text(value.matched).bold()
+            + Text(value.after + (value.omittedAfter ? "…" : ""))
     }
 }
