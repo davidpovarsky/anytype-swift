@@ -1,0 +1,323 @@
+{
+  "schema": "question-linked-source-comparison-whole-inverse-r1",
+  "sourceBase": "c1bede951fbec2242350fef895c8dd2d8dafcc10",
+  "chains": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-comparison-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+        "bytes": 11127,
+        "sha256": "234b2e3e736e1f8157d43a4b76578fdca84fe300137f11cde726a3ae1fc8ffcd",
+        "gitBlob": "33ea2aed00602850fd180d093951f2a3c8c20584"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-comparison-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+        "bytes": 14317,
+        "sha256": "4ace494b4dbfd217d1a0b161ef4619c084943e97bdadff4bda959d74e44c025d",
+        "gitBlob": "2e77051c527958b3fe6644a33bbeef6049a15890"
+      },
+      "operations": [
+        {
+          "before": "    public let input: Input\n    public let rows: [Row]",
+          "after": "    /// An exact pair of eligible question-linked occurrences. The original\n    /// citation witness retains every record, including the unselected rows.\n    public struct ComparisonSelection: Sendable {\n        public let citationSelection: CitationSelection\n        public let firstOrdinal: Int\n        public let secondOrdinal: Int\n        public var questionInput: Input { citationSelection.questionInput }\n\n        fileprivate init(citationSelection: CitationSelection, first: Int, second: Int) {\n            self.citationSelection = citationSelection\n            firstOrdinal = first\n            secondOrdinal = second\n        }\n    }\n\n    public let input: Input\n    public let rows: [Row]",
+          "count": 1
+        },
+        {
+          "before": "    /// Call on a fresh, authorized projection before navigation. A retained",
+          "after": "    /// Reuse the eligible row identities and original occurrence order. A pair\n    /// is two occurrences, including when both refer to the same canonical text.\n    public func comparisonSelection(for selectedIDs: Set<Row.ID>,\n                                    scope: PinkhaDocumentReferenceComparison.Scope) throws -> ComparisonSelection {\n        let selected = try citationSelection(for: selectedIDs, scope: scope)\n        guard case .rows(let ordinals) = selected.target, ordinals.count == 2 else {\n            throw PinkhaDocumentReferenceComparison.Failure.chooseTwo\n        }\n        return ComparisonSelection(citationSelection: selected, first: ordinals[0], second: ordinals[1])\n    }\n\n    /// Both question and source generations and the complete hidden payload are\n    /// checked again after the original authorized question/source read.\n    public func validateComparisonSelection(_ expected: ComparisonSelection,\n                                            scope: PinkhaDocumentReferenceComparison.Scope) throws\n        -> PinkhaDocumentReferenceComparison.Input {\n        try validateCitationSelection(expected.citationSelection, scope: scope)\n    }\n\n    /// Admit a freshly checked question pair through the existing comparison\n    /// state machine. It supplies the original transient carriers and one-use\n    /// dismissal/reader lifecycle; this adapter creates no source or repository.\n    public func comparisonPresentation(for expected: ComparisonSelection,\n                                       scope: PinkhaDocumentReferenceComparison.Scope) throws\n        -> PinkhaDocumentReferenceComparison.Presentation {\n        let current = try validateComparisonSelection(expected, scope: scope)\n        var state = PinkhaDocumentReferenceComparison.Presentation()\n        let read = try state.beginRead(scope: scope)\n        guard try state.completeRead(current, for: read, currentScope: scope),\n              let review = state.review else {\n            throw PinkhaDocumentReferenceComparison.Failure.unavailable\n        }\n        try state.choose(.first, rowID: expected.firstOrdinal, reviewID: review.id, currentScope: scope)\n        try state.choose(.second, rowID: expected.secondOrdinal, reviewID: review.id, currentScope: scope)\n        let compare = try state.beginCompare(reviewID: review.id, currentScope: scope)\n        guard try state.completeCompare(compare, current: current, currentScope: scope) else {\n            throw PinkhaDocumentReferenceComparison.Failure.unavailable\n        }\n        return state\n    }\n\n    /// Call on a fresh, authorized projection before navigation. A retained",
+          "count": 1
+        }
+      ],
+      "fullForwardEqual": true,
+      "fullReverseEqual": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-comparison-preclaim-r1/source-r1/baseline/Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift",
+        "bytes": 23747,
+        "sha256": "b041c75bf7274edb1f5b111913e82645bf23b389d3a20cc3948ef4c656585bd0",
+        "gitBlob": "e25325f7ce0546c936acbc94ff243c856392e9b5"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-comparison-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift",
+        "bytes": 26786,
+        "sha256": "7cf8c9a588c7cfbe943f94bf8b6c2e08fd5ac761de711b0821c24c9d9af1a254",
+        "gitBlob": "cb27d62397e1de44c96855fa296574c053bc3951"
+      },
+      "operations": [
+        {
+          "before": "    private var operation = UUID()\n\n    init(model: PinkhaResearchWorkspaceModel) { self.model = model }",
+          "after": "    private var operation = UUID()\n    private let questionSelection: PinkhaResearchQuestionSources.ComparisonSelection?\n\n    init(model: PinkhaResearchWorkspaceModel) {\n        self.model = model\n        questionSelection = nil\n    }\n\n    init(model: PinkhaResearchWorkspaceModel,\n         questionSelection: PinkhaResearchQuestionSources.ComparisonSelection,\n         current: PinkhaResearchQuestionSources) throws {\n        self.model = model\n        self.questionSelection = questionSelection\n        try model.validateQuestionSourcesInput(questionSelection.questionInput)\n        state = try current.comparisonPresentation(for: questionSelection, scope: model.citationReviewScope())\n    }\n\n    var isQuestionBound: Bool { questionSelection != nil }\n    var questionInput: PinkhaResearchQuestionSources.Input? { questionSelection?.questionInput }",
+          "count": 1
+        },
+        {
+          "before": "    var currentScope: Comparison.Scope? { try? model.citationReviewScope() }",
+          "after": "    var currentScope: Comparison.Scope? {\n        if let questionSelection,\n           (try? model.validateQuestionSourcesInput(questionSelection.questionInput)) == nil { return nil }\n        return try? model.citationReviewScope()\n    }",
+          "count": 1
+        },
+        {
+          "before": "    func read() {\n        cancelTask()",
+          "after": "    func read() {\n        guard questionSelection == nil else { return }\n        cancelTask()",
+          "count": 1
+        },
+        {
+          "before": "    func choose(_ side: Comparison.Side, rowID: Int, reviewID: UUID) {\n        do {",
+          "after": "    func choose(_ side: Comparison.Side, rowID: Int, reviewID: UUID) {\n        guard questionSelection == nil else { return }\n        do {",
+          "count": 1
+        },
+        {
+          "before": "    func compare(reviewID: UUID) {\n        do {",
+          "after": "    func compare(reviewID: UUID) {\n        guard questionSelection == nil else { return }\n        do {",
+          "count": 1
+        },
+        {
+          "before": "        do {\n            // The unchanged comparison validates its current pane/full DTO and",
+          "after": "        do {\n            if let questionSelection {\n                try model.validateQuestionSourcesInput(questionSelection.questionInput)\n            }\n            // The unchanged comparison validates its current pane/full DTO and",
+          "count": 1
+        },
+        {
+          "before": "                    let current = try await model.documentReferenceComparisonInput(request.scope)\n                    try Task.checkCancellation()\n                    guard operation == token else { return }\n                    // Re-read the actual Workspace presenter after the suspension.",
+          "after": "                    let current = try await currentReaderInput(request.scope)\n                    try Task.checkCancellation()\n                    guard operation == token else { return }\n                    // Re-read the actual original presenter after the suspension.",
+          "count": 1
+        },
+        {
+          "before": "    func scopeDidChange() {\n",
+          "after": "    private func currentReaderInput(_ scope: Comparison.Scope) async throws -> Comparison.Input {\n        guard let questionSelection else {\n            return try await model.documentReferenceComparisonInput(scope)\n        }\n        guard questionSelection.citationSelection.citationInput.scope == scope else {\n            throw Comparison.Failure.changed\n        }\n        try model.validateQuestionSourcesInput(questionSelection.questionInput)\n        let current = try await model.questionSources(for: questionSelection.questionInput)\n        try Task.checkCancellation()\n        try model.validateQuestionSourcesInput(questionSelection.questionInput)\n        return try current.validateComparisonSelection(questionSelection, scope: model.citationReviewScope())\n    }\n\n    func scopeDidChange() {\n",
+          "count": 1
+        },
+        {
+          "before": "                    .id(pair.id)\n            } else {\n                NavigationStack {",
+          "after": "                    .id(pair.id)\n            } else if session.isQuestionBound {\n                questionComparisonUnavailable\n            } else {\n                NavigationStack {",
+          "count": 1
+        },
+        {
+          "before": "    private func filterTitle(_ filter: Comparison.LocationFilter) -> String {\n",
+          "after": "    private var questionComparisonUnavailable: some View {\n        NavigationStack {\n            List {\n                AnytypeText(tr(\"לא ניתן להמשיך בהשוואת הזוג מתוך הקושיה. סגור את ההשוואה ורענן את המקורות לפני בחירה נוספת.\",\n                               \"This question's selected pair is no longer available. Close comparison and refresh the sources before selecting again.\"),\n                            style: .bodyRegular)\n                    .accessibilityIdentifier(\"pinkha-question-comparison-unavailable\")\n            }\n            .navigationTitle(tr(\"השוואת מקורות הקושיה\", \"Compare question sources\"))\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbar {\n                ToolbarItem(placement: .cancellationAction) {\n                    Button(tr(\"סיום\", \"Done\")) { session.retire(); dismiss() }\n                }\n            }\n        }\n    }\n\n    private func filterTitle(_ filter: Comparison.LocationFilter) -> String {\n",
+          "count": 1
+        }
+      ],
+      "fullForwardEqual": true,
+      "fullReverseEqual": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-comparison-preclaim-r1/source-r1/baseline/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+        "bytes": 35193,
+        "sha256": "25728c5904fcc7984effe93a84cbe15d317a1fc168693495bf9300f662c11b0b",
+        "gitBlob": "8a5459d44a54998c0396c97df777557480992b7d"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-comparison-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+        "bytes": 42268,
+        "sha256": "eff9288d225de823f74b92a7a442535c201955f72e06c43466b1ebd7fc5fa244",
+        "gitBlob": "b4d76fa01a9d8b05ae617de19d5b43aa10f84a6f"
+      },
+      "operations": [
+        {
+          "before": "    @State private var sourceCopyTask: Task<Void, Never>?\n",
+          "after": "    @State private var sourceCopyTask: Task<Void, Never>?\n    @State private var sourceComparison: PinkhaDocumentReferenceComparisonSession?\n    @State private var sourceComparisonID: UUID?\n    @State private var sourceComparisonTask: Task<Void, Never>?\n    @State private var sourceComparisonError: Error?\n",
+          "count": 1
+        },
+        {
+          "before": "    private var sourceCopyControlsBlocked: Bool {\n        studyInteractionBlocked || sourceNavigationID != nil || sourceCopyID != nil",
+          "after": "    private var sourceComparisonActive: Bool {\n        sourceComparisonID != nil || sourceComparison?.state.isClosed == false\n    }\n\n    private var sourceCopyControlsBlocked: Bool {\n        studyInteractionBlocked || sourceNavigationID != nil || sourceCopyID != nil || sourceComparisonActive",
+          "count": 1
+        },
+        {
+          "before": "    var body: some View {\n        NavigationStack {",
+          "after": "    var body: some View {\n        let comparisonSession = sourceComparison\n        let comparisonID = comparisonSession?.id\n        NavigationStack {",
+          "count": 1
+        },
+        {
+          "before": "        .interactiveDismissDisabled(removal.isInFlight)\n        .presentationDetents([.medium, .large])",
+          "after": "        .sheet(item: Binding(\n            get: { sourceComparison?.presentation },\n            set: { value in\n                if value == nil, let session = comparisonSession, let id = comparisonID,\n                   sourceComparison === session {\n                    session.hide(id)\n                }\n            }), onDismiss: {\n                guard let session = comparisonSession, let id = comparisonID,\n                      sourceComparison === session else { return }\n                session.didDismiss(id) { admitsSourceComparisonReader(session) }\n            }) { session in\n                PinkhaDocumentReferenceComparisonView(session: session)\n                    .presentationDetents([.large])\n            }\n        .interactiveDismissDisabled(removal.isInFlight)\n        .presentationDetents([.medium, .large])",
+          "count": 1
+        },
+        {
+          "before": "        .onChange(of: sourceCitationStyle) { _, _ in reformatSourceCitations() }",
+          "after": "        .onChange(of: question.id) { _, _ in retireSourceCitations() }\n        .onChange(of: study?.isCurrent) { _, current in if current == false { retireSourceCitations() } }\n        .onChange(of: study?.isBusy) { _, busy in if busy == true { retireSourceCitations() } }\n        .onChange(of: sourceCitationStyle) { _, _ in reformatSourceCitations() }",
+          "count": 1
+        },
+        {
+          "before": "guard !studyInteractionBlocked, sourceCopyID == nil, removal.canBegin",
+          "after": "guard !studyInteractionBlocked, sourceCopyID == nil, !sourceComparisonActive, removal.canBegin",
+          "count": 1
+        },
+        {
+          "before": "guard !studyInteractionBlocked, sourceCopyID == nil, removal.confirm(request)",
+          "after": "guard !studyInteractionBlocked, sourceCopyID == nil, !sourceComparisonActive, removal.confirm(request)",
+          "count": 1
+        },
+        {
+          "before": "guard !studyInteractionBlocked, model.canEdit(),\n                              !model.isSaving",
+          "after": "guard !studyInteractionBlocked, !sourceComparisonActive, model.canEdit(),\n                              !model.isSaving",
+          "count": 1
+        },
+        {
+          "before": "                    .disabled(studyInteractionBlocked || sourceCopyID != nil || !removal.canBegin || !model.canEdit() || model.isSaving || model.isLoading)",
+          "after": "                    .disabled(studyInteractionBlocked || sourceCopyID != nil || sourceComparisonActive || !removal.canBegin || !model.canEdit() || model.isSaving || model.isLoading)",
+          "count": 1
+        },
+        {
+          "before": "            .disabled(removal.isInFlight || removal.phase == .confirming || sourceNavigationID != nil || sourceCopyID != nil)",
+          "after": "            .disabled(removal.isInFlight || removal.phase == .confirming || sourceNavigationID != nil || sourceCopyID != nil || sourceComparisonActive)",
+          "count": 1
+        },
+        {
+          "before": "                    .disabled(studyInteractionBlocked || sourceNavigationID != nil || sourceCopyID != nil || removal.isInFlight || removal.phase == .confirming)",
+          "after": "                    .disabled(studyInteractionBlocked || sourceNavigationID != nil || sourceCopyID != nil || sourceComparisonActive || removal.isInFlight || removal.phase == .confirming)",
+          "count": 1
+        },
+        {
+          "before": "                    .disabled(studyInteractionBlocked || removal.isInFlight || sourceNavigationID != nil || sourceCopyID != nil)",
+          "after": "                    .disabled(studyInteractionBlocked || removal.isInFlight || sourceNavigationID != nil || sourceCopyID != nil || sourceComparisonActive)",
+          "count": 1
+        },
+        {
+          "before": "                    .disabled(studyInteractionBlocked || model.isLoading || removal.isInFlight || sourceCopyID != nil)",
+          "after": "                    .disabled(studyInteractionBlocked || model.isLoading || removal.isInFlight || sourceCopyID != nil || sourceComparisonActive)",
+          "count": 1
+        },
+        {
+          "before": "Toggle(tr(\"בחירה להעתקה\", \"Select for copying\"), isOn: Binding(",
+          "after": "Toggle(tr(\"בחירה להעתקה או להשוואה\", \"Select for copying or comparison\"), isOn: Binding(",
+          "count": 1
+        },
+        {
+          "before": "            .accessibilityIdentifier(\"pinkha-question-source-copy-selected\")\n        } else {",
+          "after": "            .accessibilityIdentifier(\"pinkha-question-source-copy-selected\")\n            Button(tr(\"השוואת שני המקורות שנבחרו\", \"Compare the two selected sources\"),\n                   systemImage: \"rectangle.split.2x1\") {\n                compareSelectedSources(reviewID: review.id)\n            }\n            .disabled(sourceCopyControlsBlocked || selected != 2)\n            .accessibilityIdentifier(\"pinkha-question-source-compare-selected\")\n            AnytypeText(tr(\"להשוואה יש לבחור בדיוק שני מופעים. הם יוצגו בסדר המקורות, גם אם שניהם מפנים לאותו מקום.\",\n                           \"Select exactly two occurrences to compare. They appear in source order, even when both refer to the same passage.\"),\n                        style: .caption1Regular)\n                .foregroundStyle(Color.Text.secondary)\n        } else {",
+          "count": 1
+        },
+        {
+          "before": "            AnytypeText(tr(\"רענן את המקורות כדי לבחור מראי מקום להעתקה.\",\n                           \"Refresh the sources to select references for copying.\"),",
+          "after": "            AnytypeText(tr(\"רענן את המקורות כדי לבחור מראי מקום להעתקה או להשוואה.\",\n                           \"Refresh the sources to select references for copying or comparison.\"),",
+          "count": 1
+        },
+        {
+          "before": "        AnytypeText(tr(\"ההעתקה כוללת רק את הבחירה, בסדר המקורות המוצג ובפורמט שנבחר.\",",
+          "after": "        if sourceComparisonID != nil {\n            ProgressView(tr(\"מאמת את זוג המקורות…\", \"Checking the selected pair…\"))\n                .accessibilityIdentifier(\"pinkha-question-source-comparison-checking\")\n            Button(tr(\"ביטול ההשוואה\", \"Cancel comparison\")) { retireSourceComparison() }\n                .accessibilityIdentifier(\"pinkha-question-source-comparison-cancel\")\n        }\n        if sourceComparisonError != nil {\n            AnytypeText(tr(\"לא ניתן לפתוח את ההשוואה. רענן את המקורות ובחר את הזוג מחדש.\",\n                           \"Comparison could not open. Refresh the sources and select the pair again.\"),\n                        style: .caption1Regular)\n                .foregroundStyle(Color.Text.secondary)\n                .accessibilityIdentifier(\"pinkha-question-source-comparison-error\")\n        }\n        AnytypeText(tr(\"ההעתקה כוללת רק את הבחירה, בסדר המקורות המוצג ובפורמט שנבחר.\",",
+          "count": 1
+        },
+        {
+          "before": "    private func setSourceSelected(_ selected: Bool, row: PinkhaResearchQuestionSources.Row,",
+          "after": "    private func compareSelectedSources(reviewID: UUID) {\n        guard !sourceCopyControlsBlocked, let projection = activeSources,\n              let review = activeSourceCitationReview, review.id == reviewID,\n              sourceSelectionReviewID == reviewID else { return }\n        do {\n            let selectedIDs = selectedSourceIDs\n            let selection = try projection.comparisonSelection(for: selectedIDs, scope: model.citationReviewScope())\n            guard review.input.matches(selection.citationSelection.citationInput) else {\n                throw PinkhaDocumentReferenceComparison.Failure.changed\n            }\n            retireSourceComparison()\n            let operation = UUID()\n            sourceComparisonID = operation\n            sourceComparisonTask = Task { @MainActor in\n                defer {\n                    if sourceComparisonID == operation {\n                        sourceComparisonID = nil\n                        sourceComparisonTask = nil\n                    }\n                }\n                do {\n                    let fresh = try await model.questionSources(for: selection.questionInput)\n                    try Task.checkCancellation()\n                    guard sourceComparisonID == operation else { return }\n                    guard !studyInteractionBlocked, sourceNavigationID == nil, sourceCopyID == nil,\n                          !removal.isInFlight, removal.phase != .confirming,\n                          !model.isLoading, !model.isSaving,\n                          activeSources?.input == selection.questionInput,\n                          activeSourceCitationReview?.id == reviewID,\n                          sourceSelectionReviewID == reviewID, selectedSourceIDs == selectedIDs else {\n                        throw PinkhaDocumentReferenceComparison.Failure.changed\n                    }\n                    try model.validateQuestionSourcesInput(selection.questionInput)\n                    // No suspension follows the fresh complete witness and owner\n                    // checks before installing the original comparison session.\n                    sourceComparison = try PinkhaDocumentReferenceComparisonSession(\n                        model: model, questionSelection: selection, current: fresh)\n                } catch {\n                    guard sourceComparisonID == operation else { return }\n                    sourceComparisonError = error is CancellationError ? nil : error\n                }\n            }\n        } catch { sourceComparisonError = error }\n    }\n\n    private func admitsSourceComparisonReader(_ session: PinkhaDocumentReferenceComparisonSession) -> Bool {\n        guard sourceComparison === session, sourceComparisonID == nil,\n              sourceNavigationID == nil, sourceCopyID == nil,\n              !studyInteractionBlocked, !removal.isInFlight, removal.phase != .confirming,\n              !model.isLoading, !model.isSaving,\n              let input = session.questionInput, activeSources?.input == input,\n              (try? model.validateQuestionSourcesInput(input)) != nil else { return false }\n        return true\n    }\n\n    private func retireSourceComparison() {\n        sourceComparisonID = nil\n        sourceComparisonTask?.cancel()\n        sourceComparisonTask = nil\n        sourceComparison?.retire()\n        sourceComparison = nil\n        sourceComparisonError = nil\n    }\n\n    private func setSourceSelected(_ selected: Bool, row: PinkhaResearchQuestionSources.Row,",
+          "count": 1
+        },
+        {
+          "before": "    private func reformatSourceCitations() {\n        guard sourceCopyID == nil",
+          "after": "    private func reformatSourceCitations() {\n        guard !sourceComparisonActive else { retireSourceCitations(); return }\n        guard sourceCopyID == nil",
+          "count": 1
+        },
+        {
+          "before": "                    guard !studyInteractionBlocked, sourceNavigationID == nil,\n                          !removal.isInFlight",
+          "after": "                    guard !studyInteractionBlocked, !sourceComparisonActive, sourceNavigationID == nil,\n                          !removal.isInFlight",
+          "count": 1
+        },
+        {
+          "before": "    private func retireSourceCitations(error: Error? = nil) {\n        sourceCopyID = nil",
+          "after": "    private func retireSourceCitations(error: Error? = nil) {\n        retireSourceComparison()\n        sourceCopyID = nil",
+          "count": 1
+        },
+        {
+          "before": "guard !studyInteractionBlocked, sourceNavigationID == nil, sourceCopyID == nil, !removal.isInFlight",
+          "after": "guard !studyInteractionBlocked, sourceNavigationID == nil, sourceCopyID == nil, !sourceComparisonActive, !removal.isInFlight",
+          "count": 1
+        },
+        {
+          "before": "                guard !studyInteractionBlocked, sourceNavigationID == navigationID, sourceLoad.input == input,",
+          "after": "                guard !studyInteractionBlocked, !sourceComparisonActive, sourceNavigationID == navigationID, sourceLoad.input == input,",
+          "count": 1
+        }
+      ],
+      "fullForwardEqual": true,
+      "fullReverseEqual": true
+    }
+  ],
+  "newFixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-comparison-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceComparisonTests.swift",
+    "bytes": 25488,
+    "sha256": "db584354296b1e9a56d223399c13894c922b7af0b1b68c2e9ed4c37cbe1c2464",
+    "gitBlob": "c4f8078e51f6fece990867ba43b64849ab93c949",
+    "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceComparisonTests.swift",
+    "mode": "100644",
+    "methods": [
+      "testPairUsesOriginalQuestionOccurrenceOrderAndFullRecords",
+      "testPairRequiresExactlyTwoEligibleQuestionOccurrences",
+      "testSameReferenceTargetsRetainEditionQuotationAndOriginalProvenance",
+      "testHiddenRecordsAndOriginalOrdinalChangesInvalidateComparison",
+      "testFullQuestionAndBothGenerationsRemainRequired",
+      "testRawUnicodeScopeAndOccurrenceIDsCannotAliasThePair",
+      "testOriginalReaderRequiresRealDismissalFreshQuestionWitnessAndOneUse",
+      "testHeldReaderCannotOpenAfterOriginalPresentationRetirementOrReplacement",
+      "testCancellationCannotPrepareOrReauthorizeQuestionComparison",
+      "testLargeMixedQuestionPairRetainsEveryUnselectedOriginalWitness"
+    ]
+  },
+  "protectedRegions": [
+    {
+      "name": "originalCompleteQuestionInput",
+      "bytes": 1878,
+      "sha256": "ac06418335884c16b426bfa338f6fbc5068de4cdf5654d13314e384b938689a6",
+      "unchanged": true
+    },
+    {
+      "name": "originalEligibleRowIdentityPayloadAndScope",
+      "bytes": 1199,
+      "sha256": "80d76bd2a587c6ab445015e659973d5d1ad8742ef4b7c5683a59847f487a2a95",
+      "unchanged": true
+    },
+    {
+      "name": "originalCitationSelectionCarrier",
+      "bytes": 752,
+      "sha256": "8acb5dcc9e19647734d5d63a7a7c91fab2af3274fe81805a29be43fbdc5fbf86",
+      "unchanged": true
+    },
+    {
+      "name": "originalProjectionEligibilityAndCompleteCitationWitness",
+      "bytes": 4296,
+      "sha256": "a22536f3e68ecfbc3bec18134d1c4c1f693fd9bb3a94b38cedc08d2483bf93ed",
+      "unchanged": true
+    },
+    {
+      "name": "originalSingleSourceNavigationAndLoadLifetime",
+      "bytes": 2744,
+      "sha256": "dd7002efebb82a9ae951d06ebc4606c157c236395434fb3090f9cb1b056aeff7",
+      "unchanged": true
+    },
+    {
+      "name": "originalComparisonLifecycleRetirement",
+      "bytes": 546,
+      "sha256": "a2b1231dbb12dcc8f22b0a33a3bcd0f305424bbef239bda1a3933056180aba85",
+      "unchanged": true
+    },
+    {
+      "name": "originalDocumentChooserAndViewLifecycle",
+      "bytes": 11784,
+      "sha256": "e53e7064ad104d14abeb8706617ed10a72121378ebad05f33e070d8410a196d4",
+      "unchanged": true
+    },
+    {
+      "name": "originalDocumentChooserDisplayAndActionHelpers",
+      "bytes": 4322,
+      "sha256": "09c4b0b4ecc83be3c70560d42f70b5634eb38dad2140b91a76b8f605c48b826c",
+      "unchanged": true
+    },
+    {
+      "name": "originalQuestionReloadAndRetry",
+      "bytes": 1241,
+      "sha256": "df3604bf61c408533fc2c7de3b546cf92069686e6ea3fb892cb6b6e5f0c4830f",
+      "unchanged": true
+    },
+    {
+      "name": "originalQuestionAccessAndNavigationRetirement",
+      "bytes": 764,
+      "sha256": "72a2bd2eb55b5c2b57d94cea3bf926f44826b6c846c42b14155c353cd5fc73e7",
+      "unchanged": true
+    }
+  ],
+  "status": "SOURCE_ONLY",
+  "native": "NOT_RUN",
+  "app": "NOT_RUN"
+}
