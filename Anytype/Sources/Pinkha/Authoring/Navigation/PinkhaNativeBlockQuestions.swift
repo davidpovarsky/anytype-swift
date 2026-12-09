@@ -283,7 +283,7 @@ enum PinkhaNativeBlockQuestions {
             guard let host, let editor, let session, host.presentingViewController != nil,
                   !host.isBeingDismissed,
                   host.viewIfLoaded?.window === editor.viewIfLoaded?.window else { return false }
-            return host.presentedViewController == nil || session.presentation.child != nil
+            return host.presentedViewController == nil || session.hasManagedChildPresentation
         }
         host.modalPresentationStyle = .pageSheet
         if let sheet = host.sheetPresentationController {
