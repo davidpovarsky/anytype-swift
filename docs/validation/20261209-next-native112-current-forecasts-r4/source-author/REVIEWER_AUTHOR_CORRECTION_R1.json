@@ -1,0 +1,40 @@
+{
+  "schema": "pinkha-native112-source-author-only-correction/1",
+  "atUTC": "2026-12-09T03:37:06.020338+00:00",
+  "originalAuthor": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/native112-current-forecast-r4-template/source-author/author-original-native112-current-forecasts-r4.py",
+    "bytes": 13054,
+    "sha256": "e42b36cf89bc1e999a981c58df5dd0a053a48b40fa47f8e77fbd41ecb1ee9f0b",
+    "gitBlob": "2b93f97069914ba8553de04543f01f1ae5b0da36"
+  },
+  "correctedAuthor": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/native112-current-forecast-r4-template/source-author/author-original-native112-current-forecasts-r4-corrected.py",
+    "bytes": 13122,
+    "sha256": "6131195ab221e4c24f22f7440c5543e65cfc476ec4e8a99b6beeb8c4a6833bff",
+    "gitBlob": "5cdb41ca9e698f2c2419a35f22384a4d79e1bf85"
+  },
+  "oneReplacement": {
+    "old": "old_tree.body[changed_ast[0]] is node",
+    "new": "ast.dump(old_tree.body[changed_ast[0]],include_attributes=False)==ast.dump(node,include_attributes=False)",
+    "occurrences": 1,
+    "wholeForwardEqual": true,
+    "wholeInverseEqual": true
+  },
+  "reason": "Independent AST parses return distinct object instances. Complete structural dump equality identifies the same single changed announced assignment. All34 full functions and every other AST/text comparison stay exact.",
+  "originalFailure": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/native112-current-forecast-r4-template/source-author/actual-original-native112-current-forecasts-r4.json",
+    "bytes": 989,
+    "sha256": "69bbf4069883b0c33533c237af003f544f30dffd82237d8c2507886d157e3925",
+    "gitBlob": "ca02857aee526772066612a120e02c295cce8562"
+  },
+  "correctedSuccess": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/native112-current-forecast-r4-template/source-author/actual-original-native112-current-forecasts-r4-corrected.json",
+    "bytes": 2184,
+    "sha256": "ef6f8833aec23c984014170315a8f7cc108418ac12b0a4653673f07b97e349df",
+    "gitBlob": "89247cae8ad478703427f8c394ce052443a3aca0"
+  },
+  "candidateDirectoryAbsentAtFirstFailure": true,
+  "originalControllerExecutions": 0,
+  "MacCommands": 0,
+  "NativeInvocations": 0
+}
