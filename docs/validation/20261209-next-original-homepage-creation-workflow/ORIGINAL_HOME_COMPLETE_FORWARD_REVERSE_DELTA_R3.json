@@ -1,0 +1,1577 @@
+{
+  "schema": "pinkha.original-home-whole-inverse/3",
+  "base": "3c4e290d60d0805402ce32e484008fdadff0453e",
+  "files": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomepagePicker/HomepageCreatePickerViewModel.swift",
+      "before": {
+        "bytes": 1240,
+        "sha256": "bd8f5e1dc18e889f0d2f20c7647940dfb1e70285a37b32a954838c7a227965d7",
+        "gitBlob": "badbdb9baad8ffbbd33b50c01caeb364f05d2ca9"
+      },
+      "after": {
+        "bytes": 8349,
+        "sha256": "43f96190b6d78e11b816b816ac40505e9df3bc416fdb0fbf1e3a5ec434e9b57a",
+        "gitBlob": "5900a66e66e982e3550e331ad5d72c66cb0e5547"
+      },
+      "beforeExisted": true,
+      "operations": [
+        {
+          "tag": "equal",
+          "oldRange": [
+            0,
+            2
+          ],
+          "newRange": [
+            0,
+            2
+          ],
+          "old": {
+            "bytes": 34,
+            "sha256": "9b88395bb2cc7f5553abf9cecf10611bcfff1bcd1f119dca00e51e259df38950",
+            "gitBlob": "2d2a000f74822b5cb70af4bba44f0f6398075e0a"
+          },
+          "new": {
+            "bytes": 34,
+            "sha256": "9b88395bb2cc7f5553abf9cecf10611bcfff1bcd1f119dca00e51e259df38950",
+            "gitBlob": "2d2a000f74822b5cb70af4bba44f0f6398075e0a"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            2,
+            2
+          ],
+          "newRange": [
+            2,
+            14
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 456,
+            "sha256": "5aead0c2f66e9cc843541108f3ff64b57ddf40c058e9865728f69ac652929a82",
+            "gitBlob": "c0004db104fcfa50c8ca256e94483adddea14565"
+          },
+          "oldText": "",
+          "newText": "\n/// The existing Home coordinator supplies UI correspondence only. This is not\n/// a native account lease, write owner, recovery service, or storage receipt.\n@MainActor\nstruct HomepageCreatePickerWorkflow {\n    let canAdmit: () -> Bool\n    let admit: () -> Bool\n    let canPublish: () -> Bool\n    /// nil means that an admitted service call threw. Creation may have happened.\n    let didSettle: (HomepagePickerResult?) -> Void\n    let close: () -> Void\n}\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            2,
+            10
+          ],
+          "newRange": [
+            14,
+            22
+          ],
+          "old": {
+            "bytes": 202,
+            "sha256": "2370f2c92ad0f6c7df8c5b86f8d4c5355622884461d9edaa6c31b10162d59331",
+            "gitBlob": "196e39c78d9aee5a73d76adeb173ffba2c596df3"
+          },
+          "new": {
+            "bytes": 202,
+            "sha256": "2370f2c92ad0f6c7df8c5b86f8d4c5355622884461d9edaa6c31b10162d59331",
+            "gitBlob": "196e39c78d9aee5a73d76adeb173ffba2c596df3"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            10,
+            10
+          ],
+          "newRange": [
+            22,
+            46
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 472,
+            "sha256": "17f4fa343c7bd5e18a0c1de339d21a85e4e33265950e4cc0f1c1253b5527e690",
+            "gitBlob": "8915c849756e1ea7e60151c6c6365b56fcd84a03"
+          },
+          "oldText": "",
+          "newText": "    enum Phase: Equatable {\n        case idle\n        case running\n        case returned\n        case uncertain\n    }\n\n    enum Notice: Equatable {\n        case contextChanged\n        case uncertain\n        case unexpectedResult\n        case completionUnavailable\n    }\n\n    private enum Action {\n        case create(HomepagePickerOption)\n        case widgets\n    }\n\n    private enum WorkflowError: Error {\n        case contextChanged\n        case unexpectedResult\n    }\n\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            10,
+            12
+          ],
+          "newRange": [
+            46,
+            48
+          ],
+          "old": {
+            "bytes": 86,
+            "sha256": "2a86e60db3104a21b9f6f4d4a143fa56f0fb2ff66271dad83420e0d3e1db81fb",
+            "gitBlob": "c5c551b4ce4305e08b6a684eef6e8fabc3416c86"
+          },
+          "new": {
+            "bytes": 86,
+            "sha256": "2a86e60db3104a21b9f6f4d4a143fa56f0fb2ff66271dad83420e0d3e1db81fb",
+            "gitBlob": "c5c551b4ce4305e08b6a684eef6e8fabc3416c86"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            12,
+            12
+          ],
+          "newRange": [
+            48,
+            53
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 234,
+            "sha256": "f15140f7fcda0794a41b1f08d047d032234d8b0b317c5d6090154fbf0e940f71",
+            "gitBlob": "e26bfba46b5a3e002c8a4a8406068974cc8d169c"
+          },
+          "oldText": "",
+          "newText": "    private(set) var phase: Phase = .idle\n    private(set) var notice: Notice?\n    private(set) var actualResult: HomepagePickerResult?\n    private(set) var admittedOption: HomepagePickerOption?\n    private(set) var isVisible = false\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            12,
+            19
+          ],
+          "newRange": [
+            53,
+            60
+          ],
+          "old": {
+            "bytes": 200,
+            "sha256": "06ed0eb2dc949e2cfd45741fb73c229e8c87e901875c68642b65fc2bc5e71bf8",
+            "gitBlob": "8f71dcd9f398d2c61eb8bdc44916c752304c7564"
+          },
+          "new": {
+            "bytes": 200,
+            "sha256": "06ed0eb2dc949e2cfd45741fb73c229e8c87e901875c68642b65fc2bc5e71bf8",
+            "gitBlob": "8f71dcd9f398d2c61eb8bdc44916c752304c7564"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            19,
+            19
+          ],
+          "newRange": [
+            60,
+            68
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 312,
+            "sha256": "0ae0e91b06e753fccbbd499a11fa330a9c2e3b3b655d54f5fe8e88f4bca45d29",
+            "gitBlob": "b4e747bab66bba34ea6adf165368c52810dc0615"
+          },
+          "oldText": "",
+          "newText": "    @ObservationIgnored\n    private let workflow: HomepageCreatePickerWorkflow?\n    @ObservationIgnored\n    private let serviceOverride: (any HomepagePickerServiceProtocol)?\n    @ObservationIgnored\n    private var operation: Task<Void, Error>?\n    @ObservationIgnored\n    private var presentationRetired = false\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            19,
+            20
+          ],
+          "newRange": [
+            68,
+            69
+          ],
+          "old": {
+            "bytes": 1,
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+            "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+          },
+          "new": {
+            "bytes": 1,
+            "sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+            "gitBlob": "8b137891791fe96927ad78e64b0aad7bded08bdc"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            20,
+            21
+          ],
+          "newRange": [
+            69,
+            75
+          ],
+          "old": {
+            "bytes": 93,
+            "sha256": "3d91e2f97dbf8804e1e7064dd57dec1b6498845cad259ce16ca0a1f005b4c9a0",
+            "gitBlob": "7a337543346981594653856b4ed97ecba3786d58"
+          },
+          "new": {
+            "bytes": 231,
+            "sha256": "9bd74f8726aaffbe0607be28a95cc0c2dde1119232706528f0733ef1bbc78496",
+            "gitBlob": "6a910621e494daab0a3bb9d6a7a432a782ef4535"
+          },
+          "oldText": "    init(spaceId: String, onFinish: @escaping (HomepagePickerResult) async throws -> Void) {\n",
+          "newText": "    init(\n        spaceId: String,\n        service: (any HomepagePickerServiceProtocol)? = nil,\n        workflow: HomepageCreatePickerWorkflow? = nil,\n        onFinish: @escaping (HomepagePickerResult) async throws -> Void\n    ) {\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            21,
+            22
+          ],
+          "newRange": [
+            75,
+            76
+          ],
+          "old": {
+            "bytes": 31,
+            "sha256": "e14b6a3a8b365672c183c4dc46f157dd50554f1fc0f2d9c522d4fe59ffdf169c",
+            "gitBlob": "f4ae7e8fafc01f523695180275396166c37718f7"
+          },
+          "new": {
+            "bytes": 31,
+            "sha256": "e14b6a3a8b365672c183c4dc46f157dd50554f1fc0f2d9c522d4fe59ffdf169c",
+            "gitBlob": "f4ae7e8fafc01f523695180275396166c37718f7"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            22,
+            22
+          ],
+          "newRange": [
+            76,
+            78
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 72,
+            "sha256": "bdaea66782efe7de04ec8eaf8dc49b6e63574d9adf99d2efd1b291a3e2c28f5d",
+            "gitBlob": "b2ee5ac5c4ad97d0f622af2f97f5e72356388c9c"
+          },
+          "oldText": "",
+          "newText": "        self.serviceOverride = service\n        self.workflow = workflow\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            22,
+            25
+          ],
+          "newRange": [
+            78,
+            81
+          ],
+          "old": {
+            "bytes": 40,
+            "sha256": "b7383abaa00053d87de026712111a87b11222a5207e2c22f4653eb0d8ca14e34",
+            "gitBlob": "b3a14488d4d8e398448bfd4c5273f12073f6faa1"
+          },
+          "new": {
+            "bytes": 40,
+            "sha256": "b7383abaa00053d87de026712111a87b11222a5207e2c22f4653eb0d8ca14e34",
+            "gitBlob": "b3a14488d4d8e398448bfd4c5273f12073f6faa1"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            25,
+            32
+          ],
+          "newRange": [
+            81,
+            128
+          ],
+          "old": {
+            "bytes": 332,
+            "sha256": "f2c0d879f597e68480e50d15552652af2d1da0297ac67db5ba01815e8f78e66a",
+            "gitBlob": "92cefbd0da29fcf1076cc353044b39b80ec123bd"
+          },
+          "new": {
+            "bytes": 2708,
+            "sha256": "983b37875fad2d66c212b1b5d95e37bc37c21dc2d6298fce915c9c9f49e748ae",
+            "gitBlob": "56c6456b29e08cfed0b012c06732f6c12e69cdec"
+          },
+          "oldText": "    func onCreate() async throws {\n        AnytypeAnalytics.instance().logCreateHomePage(type: selectedOption.analyticsType)\n        let homepageValue = try await homepagePickerService.createHomepage(\n            spaceId: spaceId,\n            option: selectedOption\n        )\n        try await onFinish(.homepageSet(homepageValue))\n",
+          "newText": "    var isWorking: Bool { phase == .running }\n\n    var canSubmit: Bool {\n        phase == .idle && isVisible && !presentationRetired && !spaceId.isEmpty\n            && (workflow?.canAdmit() ?? true)\n    }\n\n    var canClose: Bool { !isWorking && notice != nil }\n\n    var noticeText: String? {\n        guard let notice else { return nil }\n        let hebrew = Locale.preferredLanguages.first?.hasPrefix(\"he\") == true\n        switch notice {\n        case .contextChanged:\n            return hebrew\n                ? \"המרחב או ההרשאה השתנו. אפשר לסגור את החלון בלי ליצור דף בית.\"\n                : \"The space or permission changed. You can close this window without creating a homepage.\"\n        case .uncertain:\n            return hebrew\n                ? \"לא התקבלה תוצאה מלאה. ייתכן שהאובייקט כבר נוצר או שדף הבית השתנה. הבחירה נשמרת כאן; יצירה נוספת אינה זמינה כדי למנוע כפילות. סגירה אינה מבטלת את הפעולה.\"\n                : \"The operation did not return a complete result. The object may already exist or the homepage may have changed. Your choice stays here; another creation is unavailable to avoid duplicates. Closing does not undo the operation.\"\n        case .unexpectedResult:\n            return hebrew\n                ? \"השירות החזיר תוצאה שאי אפשר לפתוח בבטחה במרחב הזה. לא ניצור אובייקט נוסף. אפשר לסגור את החלון.\"\n                : \"The service returned a result that cannot be opened safely in this space. No additional object will be created. You can close this window.\"\n        case .completionUnavailable:\n            return hebrew\n                ? \"השירות סיים את הפעולה, אך אי אפשר להמשיך למסך מהחלון הזה. התוצאה נשמרת כאן ולא ניצור שוב. אפשר לסגור את החלון.\"\n                : \"The service returned a result, but this window cannot continue to the destination. The result is retained here and creation will not be repeated. You can close this window.\"\n        }\n    }\n\n    func presentationDidAppear() {\n        guard !presentationRetired else { return }\n        isVisible = true\n    }\n\n    func presentationDidDisappear() {\n        isVisible = false\n        presentationRetired = true\n        // Do not cancel an admitted native service call. Caller cancellation is\n        // not a native drain acknowledgement in the original Invocation API.\n    }\n\n    func closeWithoutChangingHomepage() {\n        guard canClose else { return }\n        workflow?.close()\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            32,
+            35
+          ],
+          "newRange": [
+            128,
+            131
+          ],
+          "old": {
+            "bytes": 30,
+            "sha256": "242acf52858763c1855cc450c451a7b218717a892d7ba64ede66a7b419ae4fc7",
+            "gitBlob": "f3db428cc89d7faf5c449a5dbf938b3a014b7061"
+          },
+          "new": {
+            "bytes": 30,
+            "sha256": "242acf52858763c1855cc450c451a7b218717a892d7ba64ede66a7b419ae4fc7",
+            "gitBlob": "f3db428cc89d7faf5c449a5dbf938b3a014b7061"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            35,
+            35
+          ],
+          "newRange": [
+            131,
+            135
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 91,
+            "sha256": "4c8f4c01756a5f20556652b43986282c6f985cdebb2620d6f3647f271fab3ad6",
+            "gitBlob": "1c16a755337e3435574f1bc07e0f11705ebd6af8"
+          },
+          "oldText": "",
+          "newText": "    func onCreate() async throws {\n        try await start(.create(selectedOption))\n    }\n\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            35,
+            36
+          ],
+          "newRange": [
+            135,
+            136
+          ],
+          "old": {
+            "bytes": 35,
+            "sha256": "72202a8089c045fb9ac3ff7c9820c3e06ac8de61cc0adbf4049c94d856fb4631",
+            "gitBlob": "fc4b5d6802d7a5bb29ee9526ab5aaada4ddc6005"
+          },
+          "new": {
+            "bytes": 35,
+            "sha256": "72202a8089c045fb9ac3ff7c9820c3e06ac8de61cc0adbf4049c94d856fb4631",
+            "gitBlob": "fc4b5d6802d7a5bb29ee9526ab5aaada4ddc6005"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            36,
+            39
+          ],
+          "newRange": [
+            136,
+            217
+          ],
+          "old": {
+            "bytes": 148,
+            "sha256": "82c46d3b89cfad9d19d631a3baed87b4bf4ee89defdb18aaa471d17889a51040",
+            "gitBlob": "e1b92273357d00c640a370adcd078c643fadb3c3"
+          },
+          "new": {
+            "bytes": 3106,
+            "sha256": "fa756ab886210aec6b2ee3f2c0aa0bccac025d0d3bcb55685c52f038da63062d",
+            "gitBlob": "3fec9b18630bfc4459708424d2858c0a26c58f4b"
+          },
+          "oldText": "        try await homepagePickerService.setHomepage(spaceId: spaceId, homepage: .widgets)\n        try await onFinish(.later)\n        dismiss = true\n",
+          "newText": "        try await start(.widgets)\n    }\n\n    private func start(_ action: Action) async throws {\n        // A cancelled waiter must not claim or retire somebody else's operation.\n        try Task.checkCancellation()\n        guard phase == .idle else { return }\n        guard canSubmit, workflow?.admit() ?? true else {\n            notice = .contextChanged\n            throw WorkflowError.contextChanged\n        }\n\n        // Admission and the frozen option precede the first suspension.\n        phase = .running\n        notice = nil\n        if case .create(let option) = action {\n            admittedOption = option\n            AnytypeAnalytics.instance().logCreateHomePage(type: option.analyticsType)\n        }\n        let service = serviceOverride ?? homepagePickerService\n\n        // Inherits the actual caller's TaskLocals. Never detached and never\n        // cancelled by disappearance, dismissal, role loss, or a cancelled waiter.\n        let retained = Task { @MainActor [self] in\n            defer { operation = nil }\n            let result: HomepagePickerResult\n            do {\n                switch action {\n                case .create(let option):\n                    let value = try await service.createHomepage(spaceId: spaceId, option: option)\n                    result = .homepageSet(value)\n                case .widgets:\n                    try await service.setHomepage(spaceId: spaceId, homepage: .widgets)\n                    result = .later\n                }\n            } catch {\n                phase = .uncertain\n                notice = .uncertain\n                workflow?.didSettle(nil)\n                throw error\n            }\n\n            // Preserve the original typed return even when its UI has retired.\n            // A return is not a claim of durability or a cross-session recovery.\n            actualResult = result\n            phase = .returned\n            workflow?.didSettle(result)\n            guard isQualified(result, for: action) else {\n                notice = .unexpectedResult\n                throw WorkflowError.unexpectedResult\n            }\n            guard isVisible, !presentationRetired, workflow?.canPublish() ?? true else {\n                notice = .completionUnavailable\n                return\n            }\n\n            do {\n                try await onFinish(result)\n            } catch {\n                notice = .completionUnavailable\n                throw error\n            }\n            guard isVisible, !presentationRetired, workflow?.canPublish() ?? true else {\n                notice = .completionUnavailable\n                return\n            }\n            dismiss = true\n        }\n        operation = retained\n        try await retained.value\n    }\n\n    private func isQualified(_ result: HomepagePickerResult, for action: Action) -> Bool {\n        switch (action, result) {\n        case (.widgets, .later):\n            return true\n        case (.create, .homepageSet(.object(let details))):\n            return !details.id.isEmpty && details.spaceId.utf8.elementsEqual(spaceId.utf8)\n        default:\n            return false\n        }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            39,
+            41
+          ],
+          "newRange": [
+            217,
+            219
+          ],
+          "old": {
+            "bytes": 8,
+            "sha256": "3794d02a8121944d176d265e9bb9cc59f6ab890bcadf8aefdebdbbb4f2ea8444",
+            "gitBlob": "03bc1bdaf25062f9c6ce63683bbd65998e80093c"
+          },
+          "new": {
+            "bytes": 8,
+            "sha256": "3794d02a8121944d176d265e9bb9cc59f6ab890bcadf8aefdebdbbb4f2ea8444",
+            "gitBlob": "03bc1bdaf25062f9c6ce63683bbd65998e80093c"
+          }
+        }
+      ],
+      "fullForwardAndInversePass": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Modules/HomepagePicker/HomepageCreatePickerView.swift",
+      "before": {
+        "bytes": 2764,
+        "sha256": "238f2768d0f92534f65f79b6dba51131b2fc6196047e5df98a2313ecddc102d5",
+        "gitBlob": "304ba87359e2fdf946687f44d8d2675c38195ec4"
+      },
+      "after": {
+        "bytes": 3730,
+        "sha256": "a13181b829143d2a2c2fe2ab65b3d557ae0aa83cd69b40738c16486329374c15",
+        "gitBlob": "5dc36fc506964373222b42ef1e174e0bdf9c49ac"
+      },
+      "beforeExisted": true,
+      "operations": [
+        {
+          "tag": "equal",
+          "oldRange": [
+            0,
+            9
+          ],
+          "newRange": [
+            0,
+            9
+          ],
+          "old": {
+            "bytes": 235,
+            "sha256": "6ad981bc96b11cc68ff1364c3e54927f08f1f06212e9c523043899b9440c2392",
+            "gitBlob": "60aec7e43b06d2649659a9867b72c67ab9e1d3b3"
+          },
+          "new": {
+            "bytes": 235,
+            "sha256": "6ad981bc96b11cc68ff1364c3e54927f08f1f06212e9c523043899b9440c2392",
+            "gitBlob": "60aec7e43b06d2649659a9867b72c67ab9e1d3b3"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            9,
+            11
+          ],
+          "newRange": [
+            9,
+            17
+          ],
+          "old": {
+            "bytes": 199,
+            "sha256": "08282b4d80ddd8f6e51e0e59719b22d7830e4b9f5fed879de3a8984f9f2a496e",
+            "gitBlob": "fd833d571589129166c72fccf868ce524d1d1f56"
+          },
+          "new": {
+            "bytes": 318,
+            "sha256": "9832fa2648f5af991d4aa72cf08ff460bdb7d7cec489dde387fad38cce0f03fe",
+            "gitBlob": "3e82d5b0e50b3928cadc3a6a6f6d50c2c40cdca3"
+          },
+          "oldText": "    init(spaceId: String, onFinish: @escaping (HomepagePickerResult) async throws -> Void) {\n        _model = State(initialValue: HomepageCreatePickerViewModel(spaceId: spaceId, onFinish: onFinish))\n",
+          "newText": "    init(\n        spaceId: String,\n        workflow: HomepageCreatePickerWorkflow? = nil,\n        onFinish: @escaping (HomepagePickerResult) async throws -> Void\n    ) {\n        _model = State(initialValue: HomepageCreatePickerViewModel(\n            spaceId: spaceId, workflow: workflow, onFinish: onFinish\n        ))\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            11,
+            21
+          ],
+          "newRange": [
+            17,
+            27
+          ],
+          "old": {
+            "bytes": 286,
+            "sha256": "3b7320a53ec227e799601d00f47b1f594a0775dbc1cc3547a3ae4d8c473b957f",
+            "gitBlob": "8d2a57a96ecbc0a80240cd716a8e903d34bf408d"
+          },
+          "new": {
+            "bytes": 286,
+            "sha256": "3b7320a53ec227e799601d00f47b1f594a0775dbc1cc3547a3ae4d8c473b957f",
+            "gitBlob": "8d2a57a96ecbc0a80240cd716a8e903d34bf408d"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            21,
+            21
+          ],
+          "newRange": [
+            27,
+            29
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 110,
+            "sha256": "cd04cf353a3b8f3dc294fd07183786912913c53a7deaf6b32e3c1773a9359a9c",
+            "gitBlob": "43d13b96e93cd1c546f8a9b2ebd8160b96143b2d"
+          },
+          "oldText": "",
+          "newText": "        .onAppear { model.presentationDidAppear() }\n        .onDisappear { model.presentationDidDisappear() }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            21,
+            22
+          ],
+          "newRange": [
+            29,
+            30
+          ],
+          "old": {
+            "bytes": 39,
+            "sha256": "03de26ef8715f7edb6318a51da477d30f17bc65de8a2fd9c7a8ed19acacc37ed",
+            "gitBlob": "72955c393699ff80e6533babe8ec4b21feec00ca"
+          },
+          "new": {
+            "bytes": 39,
+            "sha256": "03de26ef8715f7edb6318a51da477d30f17bc65de8a2fd9c7a8ed19acacc37ed",
+            "gitBlob": "72955c393699ff80e6533babe8ec4b21feec00ca"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            22,
+            23
+          ],
+          "newRange": [
+            30,
+            31
+          ],
+          "old": {
+            "bytes": 22,
+            "sha256": "64b21ce8989ba26a35e00dcbabb1d3fb38e10ab64b842ec82e6683c2b47c93da",
+            "gitBlob": "fdcfd1158c51f1f4921e4c49ec13e57f938c55eb"
+          },
+          "new": {
+            "bytes": 43,
+            "sha256": "aadbc77ad376bf133912fe9cf064fb7e2449e048a5c0a04bd834200aa597880f",
+            "gitBlob": "75d95d70590f4c9d52460df1ca4b36a1eb2dae74"
+          },
+          "oldText": "            dismiss()\n",
+          "newText": "            if model.dismiss { dismiss() }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            23,
+            32
+          ],
+          "newRange": [
+            31,
+            40
+          ],
+          "old": {
+            "bytes": 165,
+            "sha256": "24ad225ae9e479b314f1b9160c0e1381d312539f7051056a1be1589a471ea0f2",
+            "gitBlob": "a2903fb8723ca23840ad6510ff2256d658245220"
+          },
+          "new": {
+            "bytes": 165,
+            "sha256": "24ad225ae9e479b314f1b9160c0e1381d312539f7051056a1be1589a471ea0f2",
+            "gitBlob": "a2903fb8723ca23840ad6510ff2256d658245220"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            32,
+            32
+          ],
+          "newRange": [
+            40,
+            48
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 422,
+            "sha256": "2f9c47c6a71d6709687466d0367f9d0bf8d94f0a025f57a875625423a6c4bf88",
+            "gitBlob": "fa92a692aa0c644c86b492b7774e2239b8bd93c1"
+          },
+          "oldText": "",
+          "newText": "                .disabled(!model.canSubmit)\n            if let notice = model.noticeText {\n                AnytypeText(notice, style: .previewTitle2Regular)\n                    .foregroundStyle(Color.Text.primary)\n                    .multilineTextAlignment(.leading)\n                    .fixedSize(horizontal: false, vertical: true)\n                    .accessibilityIdentifier(\"homepage.operation.notice\")\n            }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            32,
+            33
+          ],
+          "newRange": [
+            48,
+            49
+          ],
+          "old": {
+            "bytes": 20,
+            "sha256": "5842daf81081b48533cc87374999ebf6105a13ac241ce6533526723561b71dca",
+            "gitBlob": "9b099c0176a312b1ad6e4b9bd33ff82ccaf5df05"
+          },
+          "new": {
+            "bytes": 20,
+            "sha256": "5842daf81081b48533cc87374999ebf6105a13ac241ce6533526723561b71dca",
+            "gitBlob": "9b099c0176a312b1ad6e4b9bd33ff82ccaf5df05"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            33,
+            33
+          ],
+          "newRange": [
+            49,
+            55
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 258,
+            "sha256": "27cd4ebe69945525b30a38d540fc3b8b155ce0172c1f6f7361ec7816a8301f5e",
+            "gitBlob": "04cfe81571817c4ba4628f45fe747d3d780d2e52"
+          },
+          "oldText": "",
+          "newText": "            if model.canClose {\n                StandardButton(Loc.close, style: .secondaryLarge) {\n                    model.closeWithoutChangingHomepage()\n                }\n                .accessibilityIdentifier(\"homepage.operation.close\")\n            }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            33,
+            84
+          ],
+          "newRange": [
+            55,
+            106
+          ],
+          "old": {
+            "bytes": 1681,
+            "sha256": "544e630fcc5e862fcbfe7f460f414433299e43c9bfb8ac6889322f9ab408afed",
+            "gitBlob": "e82cfe66bc97e88a54300df87db780dd6a894f6f"
+          },
+          "new": {
+            "bytes": 1681,
+            "sha256": "544e630fcc5e862fcbfe7f460f414433299e43c9bfb8ac6889322f9ab408afed",
+            "gitBlob": "e82cfe66bc97e88a54300df87db780dd6a894f6f"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            84,
+            84
+          ],
+          "newRange": [
+            106,
+            107
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 36,
+            "sha256": "101f5da4629d5061aa9f29102a5235b2d077d185491f5a9219a2f3cde36090e0",
+            "gitBlob": "ca60ac63e942d86bd02649065aaa0be77a2cb356"
+          },
+          "oldText": "",
+          "newText": "        .disabled(!model.canSubmit)\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            84,
+            92
+          ],
+          "newRange": [
+            107,
+            115
+          ],
+          "old": {
+            "bytes": 117,
+            "sha256": "7d939acaf283cf2817066b46a1309cf171831bb1fb9a67e3db8f856a53e58b48",
+            "gitBlob": "a3d57df67807a0b03484234cc6efbb6c9f619540"
+          },
+          "new": {
+            "bytes": 117,
+            "sha256": "7d939acaf283cf2817066b46a1309cf171831bb1fb9a67e3db8f856a53e58b48",
+            "gitBlob": "a3d57df67807a0b03484234cc6efbb6c9f619540"
+          }
+        }
+      ],
+      "fullForwardAndInversePass": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/HomeWidgetsCoordinator/HomeWidgetsCoordinatorViewModel.swift",
+      "before": {
+        "bytes": 6943,
+        "sha256": "dd63777a9ef229cd0a11f2ed4712436767ef25037bc4d0ae5e0568eb60c93a31",
+        "gitBlob": "17a391775919d4bcd486a98094519de7317632e0"
+      },
+      "after": {
+        "bytes": 20584,
+        "sha256": "c0f1e2a65b853d73e797696c79c40e23391331c7fec2cbb79b1716c24e215724",
+        "gitBlob": "2fa5491b2abc3994be45e9800566b6e1e7055471"
+      },
+      "beforeExisted": true,
+      "operations": [
+        {
+          "tag": "equal",
+          "oldRange": [
+            0,
+            22
+          ],
+          "newRange": [
+            0,
+            22
+          ],
+          "old": {
+            "bytes": 695,
+            "sha256": "08c79051a32a08e019d237070f0333dc69c4533d6236adb540246b72aa8ed61f",
+            "gitBlob": "66bdc074521be7380f2c6ce2704bfbf09081e3ca"
+          },
+          "new": {
+            "bytes": 695,
+            "sha256": "08c79051a32a08e019d237070f0333dc69c4533d6236adb540246b72aa8ed61f",
+            "gitBlob": "66bdc074521be7380f2c6ce2704bfbf09081e3ca"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            22,
+            22
+          ],
+          "newRange": [
+            22,
+            88
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 2724,
+            "sha256": "d0e7e458e8ecf11d34baa84ee716a9b2425804612262438c0fd901d3c6447982",
+            "gitBlob": "12d2ecb00cb5f4e26685707f7ff5f660e302e5ac"
+          },
+          "oldText": "",
+          "newText": "    private(set) var homepageMutationAttempted = false\n    private(set) var homepageOutcomeUncertain = false\n    private(set) var homepageParentVisible = false\n\n    private struct HomepageIdentity {\n        let spaceViewID: String\n        let spaceID: String\n        let participantID: String\n        let participantIdentity: String\n        let participantSpaceID: String\n        let permission: ParticipantPermissions\n        let status: ParticipantStatus\n\n        init?(_ value: ParticipantSpaceViewData) {\n            guard let participant = value.participant else { return nil }\n            spaceViewID = value.spaceView.id\n            spaceID = value.spaceView.targetSpaceId\n            participantID = participant.id\n            participantIdentity = participant.identity\n            participantSpaceID = participant.spaceId\n            permission = participant.permission\n            status = participant.status\n        }\n\n        func matches(_ value: ParticipantSpaceViewData) -> Bool {\n            guard let participant = value.participant else { return false }\n            return spaceViewID.utf8.elementsEqual(value.spaceView.id.utf8)\n                && spaceID.utf8.elementsEqual(value.spaceView.targetSpaceId.utf8)\n                && participantID.utf8.elementsEqual(participant.id.utf8)\n                && participantIdentity.utf8.elementsEqual(participant.identity.utf8)\n                && participantSpaceID.utf8.elementsEqual(participant.spaceId.utf8)\n                && permission == participant.permission && status == participant.status\n        }\n    }\n\n    private struct HomepagePresentation {\n        let id: UUID\n        let identity: HomepageIdentity\n        var appeared = false\n        var dismissed = false\n        var retired = false\n        var admitted = false\n        var settled = false\n        var knownResult: HomepagePickerResult?\n        var pendingResult: HomepagePickerResult?\n    }\n\n    private enum HomepagePresentationError: Error {\n        case stale\n        case invalidResult\n    }\n\n    private struct HomepageReader {\n        let id: UUID\n        let task: Task<Void, Never>\n    }\n\n    private var homepagePresentation: HomepagePresentation?\n    @ObservationIgnored private var homepageReader: HomepageReader?\n    @ObservationIgnored private var homepageReaderStartID: UUID?\n    @ObservationIgnored private var homepageContextRetired = false\n    @ObservationIgnored private var homepageHasObservedHome = false\n    @ObservationIgnored private let homepageStorageOverride: (any ParticipantSpacesStorageProtocol)?\n    @ObservationIgnored private let homepageStateOverride: (any ApplicationStateServiceProtocol)?\n\n    var homepagePresentationID: UUID? { homepagePresentation?.id }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            22,
+            36
+          ],
+          "newRange": [
+            88,
+            102
+          ],
+          "old": {
+            "bytes": 764,
+            "sha256": "351373f72280eb1c35d8127c83c325f05c52c801daa64bd9d906531f17783dd1",
+            "gitBlob": "10b27e0912c2116e6327ba0cfa1c8bb42ff9ccbc"
+          },
+          "new": {
+            "bytes": 764,
+            "sha256": "351373f72280eb1c35d8127c83c325f05c52c801daa64bd9d906531f17783dd1",
+            "gitBlob": "10b27e0912c2116e6327ba0cfa1c8bb42ff9ccbc"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            36,
+            37
+          ],
+          "newRange": [
+            102,
+            107
+          ],
+          "old": {
+            "bytes": 30,
+            "sha256": "0afb522aec07a84fb8620eda0092f882ced8ab3ac87f5334a09a916e36040c3c",
+            "gitBlob": "43c748000695ecc5e1b1130c173293214b6b4ecb"
+          },
+          "new": {
+            "bytes": 185,
+            "sha256": "dbc91567eb8626369111e4a889adc76df56c92b695edba1a3eba30c39338c4c2",
+            "gitBlob": "1a0afda5f8ff176dd90c4f9087ad143f8dadc3f2"
+          },
+          "oldText": "    init(info: AccountInfo) {\n",
+          "newText": "    init(\n        info: AccountInfo,\n        homepageStorage: (any ParticipantSpacesStorageProtocol)? = nil,\n        homepageState: (any ApplicationStateServiceProtocol)? = nil\n    ) {\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            37,
+            38
+          ],
+          "newRange": [
+            107,
+            108
+          ],
+          "old": {
+            "bytes": 30,
+            "sha256": "801aec936f02bf9a2a6d2c1de461c7848fb2d04c0c83aab837ecec9aafb7f581",
+            "gitBlob": "532bf1254d27f8d468652e87b6fd7df6bf96bdd3"
+          },
+          "new": {
+            "bytes": 30,
+            "sha256": "801aec936f02bf9a2a6d2c1de461c7848fb2d04c0c83aab837ecec9aafb7f581",
+            "gitBlob": "532bf1254d27f8d468652e87b6fd7df6bf96bdd3"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            38,
+            38
+          ],
+          "newRange": [
+            108,
+            150
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 1501,
+            "sha256": "96c35cdb54bcfd9c4b037fd1977156a5a2ad8c0bad7d26b4a942e802e659ab5f",
+            "gitBlob": "97870b35645381a4e632b59e8b98e85c6a8092be"
+          },
+          "oldText": "",
+          "newText": "        self.homepageStorageOverride = homepageStorage\n        self.homepageStateOverride = homepageState\n    }\n\n    deinit {\n        // Only this coordinator's UI reader is cancelled, never a provider or write.\n        homepageReader?.task.cancel()\n    }\n\n    private var homepageStorage: any ParticipantSpacesStorageProtocol {\n        homepageStorageOverride ?? participantSpacesStorage\n    }\n\n    private var homepageState: any ApplicationStateServiceProtocol {\n        homepageStateOverride ?? applicationStateService\n    }\n\n    func homepageParentDidAppear(info: AccountInfo) {\n        homepageParentContextChanged(info: info)\n        guard !homepageContextRetired else { return }\n        homepageParentVisible = true\n        if homepageReader != nil {\n            receiveHomepageState(\n                spaces: homepageStorage.allParticipantSpaces, applicationState: homepageState.state\n            )\n        }\n        continueHomepageAfterDismissal()\n    }\n\n    func homepageParentDidDisappear() {\n        homepageParentVisible = false\n        // The actual owned sheet may cover this view. Only its matching\n        // onDismiss, followed by a real parent appearance when needed, can resume.\n    }\n\n    func homepageParentContextChanged(info: AccountInfo) {\n        guard info == spaceInfo,\n              info.accountSpaceId.utf8.elementsEqual(spaceInfo.accountSpaceId.utf8) else {\n            homepageContextRetired = true\n            retireHomepagePresentation()\n            return\n        }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            38,
+            41
+          ],
+          "newRange": [
+            150,
+            153
+          ],
+          "old": {
+            "bytes": 45,
+            "sha256": "ba011e0386085532f9b0038e665bdc4f138a5ab0a0332176117437638481a84b",
+            "gitBlob": "dfb9c2309bcd916a25a7a7d71a01c0b675f2e9db"
+          },
+          "new": {
+            "bytes": 45,
+            "sha256": "ba011e0386085532f9b0038e665bdc4f138a5ab0a0332176117437638481a84b",
+            "gitBlob": "dfb9c2309bcd916a25a7a7d71a01c0b675f2e9db"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            41,
+            52
+          ],
+          "newRange": [
+            153,
+            165
+          ],
+          "old": {
+            "bytes": 663,
+            "sha256": "55dad03246fa6a6eec3a5b93d8502bce42421795ca23da4fcc4b88a2eb3e6bae",
+            "gitBlob": "d834f13996e0d43a6aeaa43843f3591f9338ae76"
+          },
+          "new": {
+            "bytes": 579,
+            "sha256": "27cef2702940c038c03fe7292a13c1de150c1a579149e900df505ccea5324e3a",
+            "gitBlob": "8e9a96137cfd922e033fb8090369da65c0652262"
+          },
+          "oldText": "        let spaceId = spaceInfo.accountSpaceId\n        // The sheet belongs to this authenticated view task, including when a\n        // retained Space publication arrives during the original logout route.\n        defer { showHomepagePicker = false }\n        let updates = participantSpacesStorage.participantSpaceViewPublisher(spaceId: spaceId)\n            .combineLatest(applicationStateService.statePublisher)\n        for await (participantSpaceView, applicationState) in updates.values {\n            guard !Task.isCancelled else { return }\n            guard applicationState == .home else {\n                showHomepagePicker = false\n                continue\n",
+          "newText": "        guard !Task.isCancelled, !homepageContextRetired else { return }\n        // Reserve before draining: two replacement callers cannot both install.\n        let startID = UUID()\n        homepageReaderStartID = startID\n        let previous = homepageReader\n        previous?.task.cancel()\n        await previous?.task.value\n        guard !Task.isCancelled, homepageReaderStartID == startID,\n              !homepageContextRetired else {\n            if homepageReaderStartID == startID {\n                homepageReaderStartID = nil\n                retireHomepagePresentation()\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            52,
+            53
+          ],
+          "newRange": [
+            165,
+            166
+          ],
+          "old": {
+            "bytes": 14,
+            "sha256": "5522c42cd19c6d03d808c452720552825b7ea1c5b491b218511cac7415cf9d9b",
+            "gitBlob": "0d643f1a8b0b6c7a86c3d2246b480ffc6dc35efc"
+          },
+          "new": {
+            "bytes": 14,
+            "sha256": "5522c42cd19c6d03d808c452720552825b7ea1c5b491b218511cac7415cf9d9b",
+            "gitBlob": "0d643f1a8b0b6c7a86c3d2246b480ffc6dc35efc"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            53,
+            59
+          ],
+          "newRange": [
+            166,
+            179
+          ],
+          "old": {
+            "bytes": 417,
+            "sha256": "39c4b56f9a8af00feabc3bd222971eff4dde298284534b48d4ab49df0a988b60",
+            "gitBlob": "49ecce2f39ad99cca7fc2312b766d3a0b5b714e8"
+          },
+          "new": {
+            "bytes": 696,
+            "sha256": "a6101fc8e0dbdb8daf2374d1115f3efcfb37d843220050c5ae5dcbe3653875f0",
+            "gitBlob": "919a3e35ec503965df0e8516ee88be0b5126dac7"
+          },
+          "oldText": "            let spaceView = participantSpaceView.spaceView\n            let homepageNotSet = spaceView.homepage == .empty\n            let canSetHomepage = participantSpaceView.canSetHomepage\n            // 1-on-1 spaces have their homepage set by middleware; never prompt the picker.\n            if homepageNotSet, canSetHomepage, !spaceView.isOneToOne, !showHomepagePicker {\n                showHomepagePicker = true\n",
+          "newText": "            return\n        }\n\n        let storage = homepageStorage\n        let state = homepageState\n        let retained = Task { @MainActor [weak self] in\n            // Unlike compactMap(participantSpaceView), the full original\n            // snapshot also delivers removal of this Space.\n            let updates = storage.allParticipantSpacesPublisher.combineLatest(state.statePublisher)\n            for await (spaces, applicationState) in updates.values {\n                guard !Task.isCancelled else { break }\n                guard let self, self.homepageReaderStartID == startID else { break }\n                self.receiveHomepageState(spaces: spaces, applicationState: applicationState)\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            59,
+            60
+          ],
+          "newRange": [
+            179,
+            180
+          ],
+          "old": {
+            "bytes": 14,
+            "sha256": "5522c42cd19c6d03d808c452720552825b7ea1c5b491b218511cac7415cf9d9b",
+            "gitBlob": "0d643f1a8b0b6c7a86c3d2246b480ffc6dc35efc"
+          },
+          "new": {
+            "bytes": 14,
+            "sha256": "5522c42cd19c6d03d808c452720552825b7ea1c5b491b218511cac7415cf9d9b",
+            "gitBlob": "0d643f1a8b0b6c7a86c3d2246b480ffc6dc35efc"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            60,
+            60
+          ],
+          "newRange": [
+            180,
+            181
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 52,
+            "sha256": "9088648254f1c6fcb2cd8d43d4f6c35688e6d368fbf256f27b83e57835cd5c57",
+            "gitBlob": "ef97b40081516b5909c49960ef1991e301b435e8"
+          },
+          "oldText": "",
+          "newText": "            self?.finishHomepageReader(id: startID)\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            60,
+            61
+          ],
+          "newRange": [
+            181,
+            182
+          ],
+          "old": {
+            "bytes": 10,
+            "sha256": "e6b04491469722e8363a94e4044538e013a2a217e36b1e568ba60acb7b4c8f2e",
+            "gitBlob": "53731287668cc4bf706566db6bcaa32bf2f051c0"
+          },
+          "new": {
+            "bytes": 10,
+            "sha256": "e6b04491469722e8363a94e4044538e013a2a217e36b1e568ba60acb7b4c8f2e",
+            "gitBlob": "53731287668cc4bf706566db6bcaa32bf2f051c0"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            61,
+            61
+          ],
+          "newRange": [
+            182,
+            382
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 9014,
+            "sha256": "d3af42001c4d242f586758a87ca12d366f19860a5c434dd1bba05a7511a21ab5",
+            "gitBlob": "9ac864a2ba66f17c2511088c1b2549e6c52c747c"
+          },
+          "oldText": "",
+          "newText": "        homepageReader = HomepageReader(id: startID, task: retained)\n        await withTaskCancellationHandler {\n            await retained.value\n        } onCancel: {\n            retained.cancel()\n        }\n    }\n\n    private func finishHomepageReader(id: UUID) {\n        guard homepageReader?.id == id else { return }\n        homepageReader = nil\n        // An older reader's defer must never clear a reserved replacement.\n        guard homepageReaderStartID == id else { return }\n        homepageReaderStartID = nil\n        retireHomepagePresentation()\n    }\n\n    private func receiveHomepageState(\n        spaces: [ParticipantSpaceViewData],\n        applicationState: ApplicationState\n    ) {\n        guard !homepageContextRetired else { return }\n        guard applicationState == .home else {\n            if homepageHasObservedHome { homepageContextRetired = true }\n            retireHomepagePresentation()\n            return\n        }\n        homepageHasObservedHome = true\n        let current = spaces.first { $0.spaceView.targetSpaceId == spaceInfo.accountSpaceId }\n        guard let current, isCurrentHomepageSpace(current) else {\n            retireHomepagePresentation()\n            return\n        }\n\n        if let presentation = homepagePresentation {\n            guard !presentation.retired, presentation.identity.matches(current) else {\n                retireHomepagePresentation()\n                return\n            }\n            // A successful original write can publish the new raw homepage\n            // before it returns. Do not misclassify that as an unrelated failure.\n            if !presentation.admitted && current.spaceView.homepage != .empty {\n                retireHomepagePresentation()\n            }\n            return\n        }\n\n        guard homepageParentVisible, !homepageMutationAttempted,\n              current.spaceView.homepage == .empty,\n              let identity = HomepageIdentity(current) else { return }\n        homepagePresentation = HomepagePresentation(id: UUID(), identity: identity)\n        showHomepagePicker = true\n    }\n\n    private func isCurrentHomepageSpace(_ value: ParticipantSpaceViewData) -> Bool {\n        value.spaceView.targetSpaceId.utf8.elementsEqual(spaceInfo.accountSpaceId.utf8)\n            && value.participant?.spaceId.utf8.elementsEqual(spaceInfo.accountSpaceId.utf8) == true\n            && value.canSetHomepage && !value.spaceView.isOneToOne\n    }\n\n    private func currentHomepageContextMatches(_ presentation: HomepagePresentation) -> Bool {\n        guard !homepageContextRetired, homepageState.state == .home,\n              let current = homepageStorage.participantSpaceView(spaceId: spaceInfo.accountSpaceId),\n              isCurrentHomepageSpace(current) else { return false }\n        return presentation.identity.matches(current)\n    }\n\n    private func canAdmitHomepageOperation(id: UUID) -> Bool {\n        guard let presentation = homepagePresentation, presentation.id == id,\n              presentation.appeared, !presentation.dismissed, !presentation.retired,\n              !presentation.admitted, !homepageMutationAttempted, showHomepagePicker,\n              currentHomepageContextMatches(presentation),\n              let current = homepageStorage.participantSpaceView(spaceId: spaceInfo.accountSpaceId)\n        else { return false }\n        return current.spaceView.homepage == .empty\n    }\n\n    private func admitHomepageOperation(id: UUID) -> Bool {\n        guard canAdmitHomepageOperation(id: id) else { return false }\n        homepageMutationAttempted = true\n        homepagePresentation?.admitted = true\n        return true\n    }\n\n    private func canPublishHomepageResult(id: UUID) -> Bool {\n        guard let presentation = homepagePresentation, presentation.id == id,\n              presentation.admitted, !presentation.retired, !presentation.dismissed else { return false }\n        return currentHomepageContextMatches(presentation)\n    }\n\n    func homepageWorkflow(id: UUID) -> HomepageCreatePickerWorkflow {\n        HomepageCreatePickerWorkflow(\n            canAdmit: { [weak self] in self?.canAdmitHomepageOperation(id: id) ?? false },\n            admit: { [weak self] in self?.admitHomepageOperation(id: id) ?? false },\n            canPublish: { [weak self] in self?.canPublishHomepageResult(id: id) ?? false },\n            didSettle: { [weak self] result in\n                guard let self, self.homepagePresentation?.id == id else { return }\n                self.homepagePresentation?.settled = true\n                self.homepagePresentation?.knownResult = result\n                if result == nil { self.homepageOutcomeUncertain = true }\n            },\n            close: { [weak self] in self?.closeHomepageWithoutAnotherWrite(id: id) }\n        )\n    }\n\n    func homepagePickerDidAppear(id: UUID) {\n        guard let presentation = homepagePresentation, presentation.id == id,\n              !presentation.retired, currentHomepageContextMatches(presentation) else {\n            if homepagePresentation?.id == id { retireHomepagePresentation() }\n            return\n        }\n        homepagePresentation?.appeared = true\n    }\n\n    func isHomepagePickerPresented(id: UUID?) -> Bool {\n        id != nil && homepagePresentation?.id == id && showHomepagePicker\n    }\n\n    func homepagePickerBindingChanged(_ presented: Bool, id: UUID?) {\n        guard let id, homepagePresentation?.id == id else { return }\n        guard !presented else { return } // Only the actual eligibility reader opens it.\n        showHomepagePicker = false\n        if homepagePresentation?.pendingResult == nil {\n            // Binding retirement is not physical dismissal, and cannot authorize\n            // a late completion to navigate from a departing child.\n            homepagePresentation?.retired = true\n        }\n    }\n\n    func stageHomepagePickerResult(_ result: HomepagePickerResult, id: UUID) throws {\n        guard canPublishHomepageResult(id: id),\n              homepagePresentation?.settled == true else { throw HomepagePresentationError.stale }\n        switch result {\n        case .later:\n            break\n        case .homepageSet(.object(let details)):\n            guard !details.id.isEmpty,\n                  details.spaceId.utf8.elementsEqual(spaceInfo.accountSpaceId.utf8)\n            else { throw HomepagePresentationError.invalidResult }\n        case .homepageSet(.widgets):\n            throw HomepagePresentationError.invalidResult\n        }\n        guard let known = homepagePresentation?.knownResult,\n              homepageResultsMatch(known, result) else { throw HomepagePresentationError.invalidResult }\n        guard homepagePresentation?.pendingResult == nil else { return }\n        homepagePresentation?.pendingResult = known\n        showHomepagePicker = false\n        // No navigation until this exact sheet actually dismisses.\n    }\n\n    private func homepageResultsMatch(_ lhs: HomepagePickerResult, _ rhs: HomepagePickerResult) -> Bool {\n        switch (lhs, rhs) {\n        case (.later, .later):\n            return true\n        case (.homepageSet(.object(let a)), .homepageSet(.object(let b))):\n            return a == b && a.id.utf8.elementsEqual(b.id.utf8)\n                && a.spaceId.utf8.elementsEqual(b.spaceId.utf8)\n        default:\n            return false\n        }\n    }\n\n    private func closeHomepageWithoutAnotherWrite(id: UUID) {\n        guard let presentation = homepagePresentation, presentation.id == id,\n              !presentation.admitted || presentation.settled else { return }\n        retireHomepagePresentation()\n    }\n\n    func homepagePickerDidDismiss(id: UUID) {\n        guard homepagePresentation?.id == id else { return }\n        showHomepagePicker = false\n        homepagePresentation?.dismissed = true\n        if homepagePresentation?.retired == true || homepagePresentation?.pendingResult == nil {\n            homepagePresentation = nil\n            return\n        }\n        continueHomepageAfterDismissal()\n    }\n\n    private func retireHomepagePresentation() {\n        showHomepagePicker = false\n        homepagePresentation?.retired = true\n        homepagePresentation?.pendingResult = nil\n        if homepagePresentation?.dismissed == true { homepagePresentation = nil }\n        // Retain the identity until matching onDismiss. Never cancel a mutation\n        // or clear the same-coordinator attempted/uncertain barrier on UI reopen.\n    }\n\n    private func continueHomepageAfterDismissal() {\n        guard let presentation = homepagePresentation,\n              presentation.dismissed, !presentation.retired,\n              homepageParentVisible, let result = presentation.pendingResult else { return }\n        guard currentHomepageContextMatches(presentation) else {\n            retireHomepagePresentation()\n            return\n        }\n        if case .homepageSet = result, pageNavigation == nil { return }\n        homepagePresentation = nil\n        // Consume once before invoking the unchanged original navigation body.\n        onHomepagePickerFinished(result: result)\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            61,
+            190
+          ],
+          "newRange": [
+            382,
+            511
+          ],
+          "old": {
+            "bytes": 4261,
+            "sha256": "d1e608c9cf9555ca0857c2ecc922e09b8c62147d350659378450901c570b66e8",
+            "gitBlob": "3b08808cc9c713055b348690ec76f9e3178c529f"
+          },
+          "new": {
+            "bytes": 4261,
+            "sha256": "d1e608c9cf9555ca0857c2ecc922e09b8c62147d350659378450901c570b66e8",
+            "gitBlob": "3b08808cc9c713055b348690ec76f9e3178c529f"
+          }
+        }
+      ],
+      "fullForwardAndInversePass": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/HomeWidgetsCoordinator/HomeWidgetsCoordinatorView.swift",
+      "before": {
+        "bytes": 4227,
+        "sha256": "42cbb785f8c322b257cd123f22e64e67d772c202690ad3398083b450849cfcc9",
+        "gitBlob": "28577e0f12ec88b345b38914e2cdf98d0133228a"
+      },
+      "after": {
+        "bytes": 5196,
+        "sha256": "4c7d90e5904b3fc6aa80fdd874762131310e105538787af20b78b8399d87b658",
+        "gitBlob": "3a87a94f7861ac88acacc242e3f1bd20e2a5fa57"
+      },
+      "beforeExisted": true,
+      "operations": [
+        {
+          "tag": "equal",
+          "oldRange": [
+            0,
+            47
+          ],
+          "newRange": [
+            0,
+            47
+          ],
+          "old": {
+            "bytes": 1143,
+            "sha256": "4c9569fbef2e5eb5585f8e8ed61de2abe18c8fac7006060e99cc1a8b29b9596f",
+            "gitBlob": "8005ed2efcfa8167ea2e01463b7bee892cd063a3"
+          },
+          "new": {
+            "bytes": 1143,
+            "sha256": "4c9569fbef2e5eb5585f8e8ed61de2abe18c8fac7006060e99cc1a8b29b9596f",
+            "gitBlob": "8005ed2efcfa8167ea2e01463b7bee892cd063a3"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            47,
+            47
+          ],
+          "newRange": [
+            47,
+            48
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 34,
+            "sha256": "cd53a70a727a77e31817b13dc7d61d56968cbb78219745dc3343867fdb8feb8d",
+            "gitBlob": "0479881315e1cfedbac9b04d818db4b2c8acc419"
+          },
+          "oldText": "",
+          "newText": "    private let info: AccountInfo\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            47,
+            51
+          ],
+          "newRange": [
+            48,
+            52
+          ],
+          "old": {
+            "bytes": 179,
+            "sha256": "e5456a0f5f2016abca4673ced97901337be194dc91779ac710f77f436585d9b6",
+            "gitBlob": "8ed5ed79ca3d499b93dcfcbc4027b366f05e7dfd"
+          },
+          "new": {
+            "bytes": 179,
+            "sha256": "e5456a0f5f2016abca4673ced97901337be194dc91779ac710f77f436585d9b6",
+            "gitBlob": "8ed5ed79ca3d499b93dcfcbc4027b366f05e7dfd"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            51,
+            51
+          ],
+          "newRange": [
+            52,
+            53
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 25,
+            "sha256": "32ba64ea8443e22126f1125a54414eacd57c30005ccdf31d9cd6653f013fe4f4",
+            "gitBlob": "0df8283c410e74185742990650913ded83b7f278"
+          },
+          "oldText": "",
+          "newText": "        self.info = info\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            51,
+            54
+          ],
+          "newRange": [
+            53,
+            56
+          ],
+          "old": {
+            "bytes": 33,
+            "sha256": "8b9dbc1f049a2048eaa66e795c493893b86d3cd295133a984034f63932683065",
+            "gitBlob": "5bb8064f6cc0d1a934112e714c52bafdfe530afe"
+          },
+          "new": {
+            "bytes": 33,
+            "sha256": "8b9dbc1f049a2048eaa66e795c493893b86d3cd295133a984034f63932683065",
+            "gitBlob": "5bb8064f6cc0d1a934112e714c52bafdfe530afe"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            54,
+            54
+          ],
+          "newRange": [
+            56,
+            57
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 66,
+            "sha256": "46df0f323b0aedf46cc48f3eec5fc03b81e57fd007be4fbb98bc1309c5612d09",
+            "gitBlob": "c0b49a461af1b3bb78bc237a7667027b3ce725d5"
+          },
+          "oldText": "",
+          "newText": "        let homepagePresentationID = model.homepagePresentationID\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            54,
+            61
+          ],
+          "newRange": [
+            57,
+            64
+          ],
+          "old": {
+            "bytes": 204,
+            "sha256": "794d34f5dfb2659487feaa059c87d4e623d185dbae55d8a5b574b9a1daf99cef",
+            "gitBlob": "aed4a6200846540c1dc755b0d590a3303802b758"
+          },
+          "new": {
+            "bytes": 204,
+            "sha256": "794d34f5dfb2659487feaa059c87d4e623d185dbae55d8a5b574b9a1daf99cef",
+            "gitBlob": "aed4a6200846540c1dc755b0d590a3303802b758"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            61,
+            61
+          ],
+          "newRange": [
+            64,
+            65
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 58,
+            "sha256": "77198a7e4e3a08479f466ebd2585eac3fb9953f66748709a6e12511115cc6ebf",
+            "gitBlob": "97e497974576227913c457d8ac5bdf45f92bdd2e"
+          },
+          "oldText": "",
+          "newText": "                model.homepageParentDidAppear(info: info)\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            61,
+            62
+          ],
+          "newRange": [
+            65,
+            66
+          ],
+          "old": {
+            "bytes": 14,
+            "sha256": "5522c42cd19c6d03d808c452720552825b7ea1c5b491b218511cac7415cf9d9b",
+            "gitBlob": "0d643f1a8b0b6c7a86c3d2246b480ffc6dc35efc"
+          },
+          "new": {
+            "bytes": 14,
+            "sha256": "5522c42cd19c6d03d808c452720552825b7ea1c5b491b218511cac7415cf9d9b",
+            "gitBlob": "0d643f1a8b0b6c7a86c3d2246b480ffc6dc35efc"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            62,
+            62
+          ],
+          "newRange": [
+            66,
+            68
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 147,
+            "sha256": "3a0ca8204446adfe7f32afd1b921700cc78fbd2e8f7e9d295725e5f498f06ffd",
+            "gitBlob": "9e5c86701de8290b3b331801b743e663056800f5"
+          },
+          "oldText": "",
+          "newText": "            .onDisappear { model.homepageParentDidDisappear() }\n            .onChange(of: info) { model.homepageParentContextChanged(info: info) }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            62,
+            107
+          ],
+          "newRange": [
+            68,
+            113
+          ],
+          "old": {
+            "bytes": 1907,
+            "sha256": "c6d27682bcf308f8f55fc9334a4537f98e43cf06e607f95674f2d04fdd9be81f",
+            "gitBlob": "833bd355d0bf72da20b6986898e05d50bb2d3f7c"
+          },
+          "new": {
+            "bytes": 1907,
+            "sha256": "c6d27682bcf308f8f55fc9334a4537f98e43cf06e607f95674f2d04fdd9be81f",
+            "gitBlob": "833bd355d0bf72da20b6986898e05d50bb2d3f7c"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            107,
+            110
+          ],
+          "newRange": [
+            113,
+            120
+          ],
+          "old": {
+            "bytes": 222,
+            "sha256": "dddc1b539d23bf5de0d4ed606af792297b6bc7a6b55ba141fe94498848daa3f7",
+            "gitBlob": "f5a39b2283ff33d85d950f816f0bc074b0a57911"
+          },
+          "new": {
+            "bytes": 390,
+            "sha256": "801a3a7808013b176426012699cacf5dfc235e396cdae2179128f247645a6b9a",
+            "gitBlob": "2b6ea5c1aa9ce5aa33e7a7ec4010e77e49bd53a0"
+          },
+          "oldText": "            .sheet(isPresented: $model.showHomepagePicker) {\n                HomepageCreatePickerView(spaceId: model.spaceInfo.accountSpaceId) { result in\n                    model.onHomepagePickerFinished(result: result)\n",
+          "newText": "            .sheet(\n                isPresented: Binding(\n                    get: { model.isHomepagePickerPresented(id: homepagePresentationID) },\n                    set: { model.homepagePickerBindingChanged($0, id: homepagePresentationID) }\n                ),\n                onDismiss: {\n                    if let id = homepagePresentationID { model.homepagePickerDidDismiss(id: id) }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            110,
+            111
+          ],
+          "newRange": [
+            120,
+            121
+          ],
+          "old": {
+            "bytes": 18,
+            "sha256": "0c6479cc230440fd41e8224218679698559d2893bd67b4380afab811b38a55aa",
+            "gitBlob": "c1a8f72cfee104d3ba7bad1b783cff823d3967a2"
+          },
+          "new": {
+            "bytes": 18,
+            "sha256": "0c6479cc230440fd41e8224218679698559d2893bd67b4380afab811b38a55aa",
+            "gitBlob": "c1a8f72cfee104d3ba7bad1b783cff823d3967a2"
+          }
+        },
+        {
+          "tag": "replace",
+          "oldRange": [
+            111,
+            112
+          ],
+          "newRange": [
+            121,
+            132
+          ],
+          "old": {
+            "bytes": 50,
+            "sha256": "d17234110e72101e7cecd902d6a881ee56c68331e8cce041caf61433a06b5bef",
+            "gitBlob": "7ca44faa8c46b4eb0d750b0317fb077ca3b1210a"
+          },
+          "new": {
+            "bytes": 521,
+            "sha256": "7d60990a547e5e86661fa1174f595681b717236141112452ea7a07e913a336ef",
+            "gitBlob": "575caebffa57955e3471b50a7d20bf4283cf7433"
+          },
+          "oldText": "                .interactiveDismissDisabled(true)\n",
+          "newText": "            ) {\n                if let id = homepagePresentationID {\n                    HomepageCreatePickerView(\n                        spaceId: model.spaceInfo.accountSpaceId,\n                        workflow: model.homepageWorkflow(id: id)\n                    ) { result in\n                        try model.stageHomepagePickerResult(result, id: id)\n                    }\n                    .onAppear { model.homepagePickerDidAppear(id: id) }\n                    .interactiveDismissDisabled(true)\n                }\n"
+        },
+        {
+          "tag": "equal",
+          "oldRange": [
+            112,
+            126
+          ],
+          "newRange": [
+            132,
+            146
+          ],
+          "old": {
+            "bytes": 457,
+            "sha256": "7be693aa8027976b9771d67c5eaca97b3b599ff1866f0f331ad6f1e815f60a79",
+            "gitBlob": "08ad2216b4c7c5b4a57fe2e6243d7f4bad11a9ef"
+          },
+          "new": {
+            "bytes": 457,
+            "sha256": "7be693aa8027976b9771d67c5eaca97b3b599ff1866f0f331ad6f1e815f60a79",
+            "gitBlob": "08ad2216b4c7c5b4a57fe2e6243d7f4bad11a9ef"
+          }
+        }
+      ],
+      "fullForwardAndInversePass": true
+    },
+    {
+      "path": "AnytypeTests/HomepageCreateOperationLifetimeTests.swift",
+      "before": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "bytes": 27861,
+        "sha256": "d40c76cbb0d09bc6a687ad5ee29386607ba6bd64df6aec8ce7c288da6ea8b406",
+        "gitBlob": "3749f0317eecf3e12ce85f6657b48fefd4c0295c"
+      },
+      "beforeExisted": false,
+      "operations": [
+        {
+          "tag": "insert",
+          "oldRange": [
+            0,
+            0
+          ],
+          "newRange": [
+            0,
+            649
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 27861,
+            "sha256": "d40c76cbb0d09bc6a687ad5ee29386607ba6bd64df6aec8ce7c288da6ea8b406",
+            "gitBlob": "3749f0317eecf3e12ce85f6657b48fefd4c0295c"
+          },
+          "oldText": "",
+          "newText": "import XCTest\nimport Foundation\nimport Services\nimport SwiftProtobuf\n@testable import Anytype\n\n@MainActor\nfinal class HomepageCreateOperationLifetimeTests: XCTestCase {\n\n    func testOriginalThreeChoicesAndDefaultAreRetained() {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        XCTAssertEqual(model.options, [.object(.chat), .object(.page), .object(.collection)])\n        XCTAssertEqual(model.selectedOption, .object(.chat))\n        XCTAssertEqual(model.phase, .idle)\n        XCTAssertNil(model.actualResult)\n        XCTAssertFalse(model.dismiss)\n        XCTAssertTrue(service.calls.isEmpty)\n    }\n\n    func testChatUsesOriginalCreateAndExactSpace() async throws {\n        try await checkOriginalChoice(.object(.chat))\n    }\n\n    func testPageUsesOriginalCreateAndExactSpace() async throws {\n        try await checkOriginalChoice(.object(.page))\n    }\n\n    func testCollectionUsesOriginalCreateAndExactSpace() async throws {\n        try await checkOriginalChoice(.object(.collection))\n    }\n\n    func testNotNowUsesOriginalWidgetsWithoutCreatingObject() async throws {\n        let service = HomepageCreationServiceProbe()\n        var results = 0\n        let model = makeModel(service) { result in\n            guard case .later = result else { return XCTFail(\"Expected original .later\") }\n            results += 1\n        }\n        let task = Task { try await model.onNotNow() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertEqual(service.calls.map(\\.kind), [\"widgets\"])\n        XCTAssertEqual(service.calls.map(\\.space), [\"space-A\"])\n        XCTAssertNil(model.admittedOption)\n        XCTAssertTrue(service.finishWidgets())\n        try await task.value\n        XCTAssertEqual(results, 1)\n        XCTAssertEqual(model.phase, .returned)\n        XCTAssertTrue(model.dismiss)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testNoMutationBeforeActualPickerAppearance() async {\n        let service = HomepageCreationServiceProbe()\n        let model = HomepageCreatePickerViewModel(spaceId: \"space-A\", service: service) { _ in\n            XCTFail(\"Unpresented picker cannot finish\")\n        }\n        await expectFailure { try await model.onCreate() }\n        XCTAssertEqual(model.notice, .contextChanged)\n        XCTAssertFalse(model.canSubmit)\n        XCTAssertTrue(service.calls.isEmpty)\n    }\n\n    func testEmptySpaceCannotAdmit() async {\n        let service = HomepageCreationServiceProbe()\n        let model = HomepageCreatePickerViewModel(spaceId: \"\", service: service) { _ in\n            XCTFail(\"Empty Space cannot finish\")\n        }\n        model.presentationDidAppear()\n        await expectFailure { try await model.onCreate() }\n        XCTAssertTrue(service.calls.isEmpty)\n        XCTAssertEqual(model.phase, .idle)\n    }\n\n    func testAlreadyCancelledEntryDoesNotClaimWorkflow() async {\n        let service = HomepageCreationServiceProbe()\n        var admissions = 0\n        let workflow = workflow(admit: { admissions += 1; return true })\n        let model = makeModel(service, workflow: workflow)\n        let task = Task { try await model.onCreate() }\n        task.cancel()\n        await expectFailure { try await task.value }\n        XCTAssertEqual(admissions, 0)\n        XCTAssertTrue(service.calls.isEmpty)\n        XCTAssertEqual(model.phase, .idle)\n        XCTAssertNil(model.notice)\n    }\n\n    func testCancelledSecondEntryCannotRetireCurrentOperation() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let first = Task { try await model.onCreate() }\n        defer { service.failAll(); first.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        let second = Task { try await model.onNotNow() }\n        second.cancel()\n        await expectFailure { try await second.value }\n        XCTAssertEqual(model.phase, .running)\n        XCTAssertEqual(service.calls.count, 1)\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await first.value\n        XCTAssertEqual(service.activeCount, 0)\n        XCTAssertTrue(model.dismiss)\n    }\n\n    func testOverlappingCreatesHaveOnlyOneOriginalServiceCall() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let first = Task { try await model.onCreate() }\n        defer { service.failAll(); first.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        try await model.onCreate()\n        XCTAssertEqual(service.calls.count, 1)\n        XCTAssertEqual(service.activeCount, 1)\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await first.value\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testCreateBlocksNotNowUntilAndAfterReturn() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        try await model.onNotNow()\n        XCTAssertEqual(service.calls.map(\\.kind), [\"create\"])\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        try await model.onNotNow()\n        XCTAssertEqual(service.calls.map(\\.kind), [\"create\"])\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testNotNowBlocksCreateWhileOriginalSetIsPending() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let task = Task { try await model.onNotNow() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        try await model.onCreate()\n        XCTAssertEqual(service.calls.map(\\.kind), [\"widgets\"])\n        XCTAssertTrue(service.finishWidgets())\n        try await task.value\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testOptionIsFrozenBeforeSuspension() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        model.selectedOption = .object(.collection)\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        model.selectedOption = .object(.page)\n        XCTAssertEqual(service.calls.first?.option, \"collection\")\n        XCTAssertEqual(model.admittedOption, .object(.collection))\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testRetainedOperationInheritsActualCallerTaskLocal() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let task = Task {\n            try await HomepageCreationTestContext.$value.withValue(\"actual-caller-context\") {\n                try await model.onCreate()\n            }\n        }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertEqual(service.calls.first?.context, \"actual-caller-context\")\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testCancellingAwaitingCallerDoesNotCancelAdmittedService() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        task.cancel()\n        XCTAssertEqual(service.activeCount, 1)\n        XCTAssertEqual(model.phase, .running)\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        XCTAssertEqual(service.cancellationAtReturn, [false])\n        XCTAssertEqual(service.activeCount, 0)\n        XCTAssertEqual(model.phase, .returned)\n    }\n\n    func testRetirementRetainsReturnButSuppressesFinishAndDismiss() async throws {\n        let service = HomepageCreationServiceProbe()\n        var finishes = 0\n        var settlement: HomepagePickerResult?\n        let model = makeModel(service, workflow: workflow(settle: { settlement = $0 })) { _ in finishes += 1 }\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        model.presentationDidDisappear()\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        XCTAssertEqual(finishes, 0)\n        XCTAssertNotNil(model.actualResult)\n        XCTAssertNotNil(settlement)\n        XCTAssertEqual(model.notice, .completionUnavailable)\n        XCTAssertFalse(model.dismiss)\n        XCTAssertEqual(service.cancellationAtReturn, [false])\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testWorkflowCanRejectWithoutOriginalMutation() async {\n        let service = HomepageCreationServiceProbe()\n        var admissions = 0\n        let model = makeModel(service, workflow: workflow(\n            canAdmit: { false },\n            admit: { admissions += 1; return true }\n        ))\n        await expectFailure { try await model.onCreate() }\n        XCTAssertEqual(admissions, 0)\n        XCTAssertTrue(service.calls.isEmpty)\n        XCTAssertEqual(model.notice, .contextChanged)\n    }\n\n    func testFinalSynchronousAdmissionCanRejectChangedContext() async {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service, workflow: workflow(admit: { false }))\n        await expectFailure { try await model.onCreate() }\n        XCTAssertEqual(model.phase, .idle)\n        XCTAssertTrue(service.calls.isEmpty)\n        XCTAssertNil(model.admittedOption)\n    }\n\n    func testOriginalThrownCreateRemainsUncertainAndRetainsDraft() async {\n        let service = HomepageCreationServiceProbe()\n        var uncertainSettlements = 0\n        let model = makeModel(service, workflow: workflow(settle: {\n            if $0 == nil { uncertainSettlements += 1 }\n        }))\n        model.selectedOption = .object(.page)\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.failCreate(HomepageCreationProbeError.failed))\n        await expectFailure { try await task.value }\n        XCTAssertEqual(model.phase, .uncertain)\n        XCTAssertEqual(model.notice, .uncertain)\n        XCTAssertEqual(model.selectedOption, .object(.page))\n        XCTAssertEqual(uncertainSettlements, 1)\n        XCTAssertNil(model.actualResult)\n        XCTAssertFalse(model.canSubmit)\n        XCTAssertTrue(model.canClose)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testCancellationErrorFromServiceIsNotRollbackOrDrainProof() async {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.failCreate(CancellationError()))\n        await expectFailure { try await task.value }\n        XCTAssertEqual(model.phase, .uncertain)\n        XCTAssertEqual(model.notice, .uncertain)\n        XCTAssertFalse(model.dismiss)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testUncertainCreateCannotRetryOrWriteWidgets() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.failCreate(HomepageCreationProbeError.failed))\n        await expectFailure { try await task.value }\n        try await model.onCreate()\n        try await model.onNotNow()\n        XCTAssertEqual(service.calls.map(\\.kind), [\"create\"])\n        XCTAssertEqual(model.phase, .uncertain)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testUncertainWidgetsCannotCreateOrRetryWidgets() async throws {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        let task = Task { try await model.onNotNow() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.failWidgets())\n        await expectFailure { try await task.value }\n        try await model.onCreate()\n        try await model.onNotNow()\n        XCTAssertEqual(service.calls.map(\\.kind), [\"widgets\"])\n        XCTAssertEqual(model.phase, .uncertain)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testUncertaintyCloseDoesNotSendFakeLaterOrAnotherWrite() async {\n        let service = HomepageCreationServiceProbe()\n        var closes = 0\n        var finishes = 0\n        let model = makeModel(service, workflow: workflow(close: { closes += 1 })) { _ in finishes += 1 }\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.failCreate(HomepageCreationProbeError.failed))\n        await expectFailure { try await task.value }\n        model.closeWithoutChangingHomepage()\n        XCTAssertEqual(closes, 1)\n        XCTAssertEqual(finishes, 0)\n        XCTAssertTrue(model.dismiss)\n        XCTAssertEqual(service.calls.map(\\.kind), [\"create\"])\n        XCTAssertEqual(model.phase, .uncertain)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testCloseCannotCancelPendingService() async throws {\n        let service = HomepageCreationServiceProbe()\n        var closes = 0\n        let model = makeModel(service, workflow: workflow(close: { closes += 1 }))\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        model.closeWithoutChangingHomepage()\n        XCTAssertEqual(closes, 0)\n        XCTAssertFalse(model.dismiss)\n        XCTAssertEqual(service.activeCount, 1)\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        XCTAssertEqual(service.cancellationAtReturn, [false])\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testKnownReturnSurvivesThrowingCompletionWithoutRecreation() async throws {\n        let service = HomepageCreationServiceProbe()\n        var finishes = 0\n        let model = makeModel(service) { _ in\n            finishes += 1\n            throw HomepageCreationProbeError.failed\n        }\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        await expectFailure { try await task.value }\n        XCTAssertNotNil(model.actualResult)\n        XCTAssertEqual(model.phase, .returned)\n        XCTAssertEqual(model.notice, .completionUnavailable)\n        try await model.onCreate()\n        try await model.onNotNow()\n        XCTAssertEqual(service.calls.count, 1)\n        XCTAssertEqual(finishes, 1)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testWrongSpaceReturnIsRetainedWithoutNavigation() async {\n        await checkRejectedReturn(.object(details: details(space: \"space-B\")))\n    }\n\n    func testEmptyObjectIDReturnIsRetainedWithoutNavigation() async {\n        await checkRejectedReturn(.object(details: details(id: \"\")))\n    }\n\n    func testWidgetsReturnFromObjectCreationIsNotObjectSuccess() async {\n        await checkRejectedReturn(.widgets)\n    }\n\n    func testRawSpaceIdentityIsNotUnicodeNormalizedForPublication() async {\n        let service = HomepageCreationServiceProbe()\n        var finishes = 0\n        let model = HomepageCreatePickerViewModel(spaceId: \"s-e\\u{301}\", service: service) { _ in finishes += 1 }\n        model.presentationDidAppear()\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.finishCreate(.object(details: details(space: \"s-\\u{e9}\"))))\n        await expectFailure { try await task.value }\n        XCTAssertEqual(finishes, 0)\n        XCTAssertEqual(model.notice, .unexpectedResult)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testCurrentWorkflowLossSuppressesPublicationAfterKnownReturn() async throws {\n        let service = HomepageCreationServiceProbe()\n        var current = true\n        var finishes = 0\n        let model = makeModel(service, workflow: workflow(canPublish: { current })) { _ in finishes += 1 }\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        current = false\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        XCTAssertEqual(finishes, 0)\n        XCTAssertNotNil(model.actualResult)\n        XCTAssertFalse(model.dismiss)\n        XCTAssertEqual(model.notice, .completionUnavailable)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testRetiredPickerCannotReappearAndStartAnotherMutation() async {\n        let service = HomepageCreationServiceProbe()\n        let model = makeModel(service)\n        model.presentationDidDisappear()\n        model.presentationDidAppear()\n        XCTAssertFalse(model.isVisible)\n        await expectFailure { try await model.onCreate() }\n        XCTAssertTrue(service.calls.isEmpty)\n    }\n\n    func testSettlementPrecedesOriginalCompletionAndCompletionIsOnce() async throws {\n        let service = HomepageCreationServiceProbe()\n        var events: [String] = []\n        let model = makeModel(service, workflow: workflow(settle: { result in\n            XCTAssertNotNil(result)\n            events.append(\"original-return\")\n        })) { _ in events.append(\"completion\") }\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(events.isEmpty)\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        try await model.onCreate()\n        XCTAssertEqual(events, [\"original-return\", \"completion\"])\n        XCTAssertTrue(model.dismiss)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    func testRetirementDuringCompletionDoesNotDismissReplacement() async throws {\n        let service = HomepageCreationServiceProbe()\n        var completionEntered = false\n        var resumeCompletion: CheckedContinuation<Void, Never>?\n        let model = makeModel(service) { _ in\n            completionEntered = true\n            await withCheckedContinuation { resumeCompletion = $0 }\n        }\n        let task = Task { try await model.onCreate() }\n        defer { resumeCompletion?.resume(); resumeCompletion = nil; service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        guard await waitFor({ completionEntered }) else { return }\n        XCTAssertNotNil(model.actualResult)\n        model.presentationDidDisappear()\n        let continuation = resumeCompletion\n        resumeCompletion = nil\n        continuation?.resume()\n        try await task.value\n        XCTAssertFalse(model.dismiss)\n        XCTAssertEqual(model.notice, .completionUnavailable)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    // These fixtures use the actual production VM and original service protocol.\n    // Continuations control responses only; no replacement producer is installed.\n    private func makeModel(\n        _ service: HomepageCreationServiceProbe,\n        workflow: HomepageCreatePickerWorkflow? = nil,\n        finish: @escaping (HomepagePickerResult) async throws -> Void = { _ in }\n    ) -> HomepageCreatePickerViewModel {\n        let model = HomepageCreatePickerViewModel(\n            spaceId: \"space-A\", service: service, workflow: workflow, onFinish: finish\n        )\n        model.presentationDidAppear()\n        return model\n    }\n\n    private func workflow(\n        canAdmit: @escaping () -> Bool = { true },\n        admit: @escaping () -> Bool = { true },\n        canPublish: @escaping () -> Bool = { true },\n        settle: @escaping (HomepagePickerResult?) -> Void = { _ in },\n        close: @escaping () -> Void = {}\n    ) -> HomepageCreatePickerWorkflow {\n        HomepageCreatePickerWorkflow(\n            canAdmit: canAdmit, admit: admit, canPublish: canPublish, didSettle: settle, close: close\n        )\n    }\n\n    private func details(id: String = \"created-home\", space: String = \"space-A\") -> ObjectDetails {\n        ObjectDetails(id: id, values: [\"spaceId\": Google_Protobuf_Value(stringValue: space)])\n    }\n\n    private func checkOriginalChoice(_ option: HomepagePickerOption) async throws {\n        let service = HomepageCreationServiceProbe()\n        var actual: HomepagePickerResult?\n        let model = makeModel(service) { actual = $0 }\n        model.selectedOption = option\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertEqual(service.calls.first?.kind, \"create\")\n        XCTAssertEqual(service.calls.first?.space, \"space-A\")\n        XCTAssertEqual(service.calls.first?.option, option.id)\n        XCTAssertEqual(model.phase, .running)\n        XCTAssertFalse(model.canSubmit)\n        XCTAssertTrue(service.finishCreate(.object(details: details())))\n        try await task.value\n        guard case .homepageSet(.object(let returned)) = actual else {\n            return XCTFail(\"Actual original typed result missing\")\n        }\n        XCTAssertEqual(returned.id, \"created-home\")\n        XCTAssertEqual(returned.spaceId, \"space-A\")\n        XCTAssertTrue(model.dismiss)\n        XCTAssertEqual(service.calls.count, 1)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    private func checkRejectedReturn(_ value: HomepageValue) async {\n        let service = HomepageCreationServiceProbe()\n        var finishes = 0\n        let model = makeModel(service) { _ in finishes += 1 }\n        let task = Task { try await model.onCreate() }\n        defer { service.failAll(); task.cancel() }\n        guard await waitFor({ service.calls.count == 1 }) else { return }\n        XCTAssertTrue(service.finishCreate(value))\n        await expectFailure { try await task.value }\n        XCTAssertEqual(finishes, 0)\n        XCTAssertNotNil(model.actualResult)\n        XCTAssertEqual(model.phase, .returned)\n        XCTAssertEqual(model.notice, .unexpectedResult)\n        XCTAssertFalse(model.dismiss)\n        XCTAssertFalse(model.canSubmit)\n        XCTAssertEqual(service.activeCount, 0)\n    }\n\n    private func expectFailure(\n        file: StaticString = #filePath, line: UInt = #line,\n        _ body: () async throws -> Void\n    ) async {\n        do { try await body(); XCTFail(\"Expected failure\", file: file, line: line) }\n        catch {}\n    }\n\n    @discardableResult\n    private func waitFor(\n        file: StaticString = #filePath, line: UInt = #line,\n        _ condition: () -> Bool\n    ) async -> Bool {\n        for _ in 0..<5_000 {\n            if condition() { return true }\n            await Task.yield()\n        }\n        XCTFail(\"Controlled boundary was not reached\", file: file, line: line)\n        return false\n    }\n}\n\nprivate enum HomepageCreationProbeError: Error { case failed }\nprivate enum HomepageCreationTestContext {\n    @TaskLocal static var value: String?\n}\n\nprivate final class HomepageCreationServiceProbe: HomepagePickerServiceProtocol, @unchecked Sendable {\n    struct Call {\n        let kind: String\n        let space: String\n        let option: String?\n        let context: String?\n    }\n    private let lock = NSLock()\n    private var recorded: [Call] = []\n    private var creates: [CheckedContinuation<HomepageValue, Error>] = []\n    private var widgets: [CheckedContinuation<Void, Error>] = []\n    private var returnedCancellation: [Bool] = []\n\n    var calls: [Call] { locked { recorded } }\n    var activeCount: Int { locked { creates.count + widgets.count } }\n    var cancellationAtReturn: [Bool] { locked { returnedCancellation } }\n\n    func createHomepage(spaceId: String, option: HomepagePickerOption) async throws -> HomepageValue {\n        do {\n            let result: HomepageValue = try await withCheckedThrowingContinuation { continuation in\n                locked {\n                    recorded.append(Call(kind: \"create\", space: spaceId, option: option.id,\n                                         context: HomepageCreationTestContext.value))\n                    creates.append(continuation)\n                }\n            }\n            locked { returnedCancellation.append(Task.isCancelled) }\n            return result\n        } catch {\n            locked { returnedCancellation.append(Task.isCancelled) }\n            throw error\n        }\n    }\n\n    func setHomepage(spaceId: String, homepage: SpaceHomepage) async throws {\n        XCTAssertEqual(homepage, .widgets)\n        do {\n            try await withCheckedThrowingContinuation { (continuation: CheckedContinuation<Void, Error>) in\n                locked {\n                    recorded.append(Call(kind: \"widgets\", space: spaceId, option: nil,\n                                         context: HomepageCreationTestContext.value))\n                    widgets.append(continuation)\n                }\n            }\n            locked { returnedCancellation.append(Task.isCancelled) }\n        } catch {\n            locked { returnedCancellation.append(Task.isCancelled) }\n            throw error\n        }\n    }\n\n    @discardableResult\n    func finishCreate(_ value: HomepageValue) -> Bool {\n        let continuation = locked { creates.isEmpty ? nil : creates.removeFirst() }\n        continuation?.resume(returning: value)\n        return continuation != nil\n    }\n\n    @discardableResult\n    func failCreate(_ error: Error) -> Bool {\n        let continuation = locked { creates.isEmpty ? nil : creates.removeFirst() }\n        continuation?.resume(throwing: error)\n        return continuation != nil\n    }\n\n    @discardableResult\n    func finishWidgets() -> Bool {\n        let continuation = locked { widgets.isEmpty ? nil : widgets.removeFirst() }\n        continuation?.resume()\n        return continuation != nil\n    }\n\n    @discardableResult\n    func failWidgets() -> Bool {\n        let continuation = locked { widgets.isEmpty ? nil : widgets.removeFirst() }\n        continuation?.resume(throwing: HomepageCreationProbeError.failed)\n        return continuation != nil\n    }\n\n    func failAll() {\n        while failCreate(HomepageCreationProbeError.failed) {}\n        while failWidgets() {}\n    }\n\n    private func locked<T>(_ body: () -> T) -> T {\n        lock.lock()\n        defer { lock.unlock() }\n        return body()\n    }\n}\n"
+        }
+      ],
+      "fullForwardAndInversePass": true
+    },
+    {
+      "path": "AnytypeTests/HomeWidgetsHomepagePresentationLifetimeTests.swift",
+      "before": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+      },
+      "after": {
+        "bytes": 34164,
+        "sha256": "87196f9d391a44abb216b77e1bb7e69c6acb5b90c4d46ad301117c2315a8628d",
+        "gitBlob": "40ec218ea8aad6602de6931a6ac604d0ad9ba1db"
+      },
+      "beforeExisted": false,
+      "operations": [
+        {
+          "tag": "insert",
+          "oldRange": [
+            0,
+            0
+          ],
+          "newRange": [
+            0,
+            850
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 34164,
+            "sha256": "87196f9d391a44abb216b77e1bb7e69c6acb5b90c4d46ad301117c2315a8628d",
+            "gitBlob": "40ec218ea8aad6602de6931a6ac604d0ad9ba1db"
+          },
+          "oldText": "",
+          "newText": "import XCTest\nimport Foundation\nimport Combine\nimport Services\nimport SwiftProtobuf\n@testable import Anytype\n\n@MainActor\nfinal class HomeWidgetsHomepagePresentationLifetimeTests: XCTestCase {\n\n    func testOriginalOwnerAndRawEmptyHomepagePresentThePicker() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        XCTAssertTrue(h.model.showHomepagePicker)\n        XCTAssertTrue(h.model.homepageWorkflow(id: id).canAdmit())\n        XCTAssertFalse(h.model.homepageMutationAttempted)\n        await stopped(h)\n    }\n\n    func testMissingSpaceDoesNotPresent() async {\n        await checkNoPrompt(records: [])\n    }\n\n    func testNonOwnerDoesNotPresent() async {\n        await checkNoPrompt(records: [HomeHomepageHarness.record(permission: .reader)])\n    }\n\n    func testOneToOneSpaceDoesNotPresent() async {\n        await checkNoPrompt(records: [HomeHomepageHarness.record(oneToOne: true)])\n    }\n\n    func testOriginalNonemptyHomepageValuesDoNotPrompt() async {\n        for homepage in [SpaceHomepage.widgets, .graph, .object(objectId: \"existing\")] {\n            await checkNoPrompt(records: [HomeHomepageHarness.record(homepage: homepage)])\n        }\n    }\n\n    func testInitialAuthenticationStateDoesNotPresent() async {\n        await checkNoPrompt(records: [HomeHomepageHarness.record()], state: .auth)\n    }\n\n    func testReaderBeforeParentAppearanceWaitsForRealAppearance() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start(appear: false)\n        guard await subscribed(h) else { return }\n        XCTAssertNil(h.model.homepagePresentationID)\n        h.model.homepageParentDidAppear(info: h.info)\n        let id = try await ready(h)\n        XCTAssertTrue(h.model.isHomepagePickerPresented(id: id))\n        await stopped(h)\n    }\n\n    func testBindingWithoutActualChildAppearanceCannotAdmit() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        guard await waitFor({ h.model.homepagePresentationID != nil }) else { return }\n        let id = try XCTUnwrap(h.model.homepagePresentationID)\n        let workflow = h.model.homepageWorkflow(id: id)\n        XCTAssertFalse(workflow.canAdmit())\n        XCTAssertFalse(workflow.admit())\n        h.model.homepagePickerDidAppear(id: id)\n        XCTAssertTrue(workflow.canAdmit())\n        await stopped(h)\n    }\n\n    func testFullOriginalSnapshotRemovalRetiresButHoldsDismissingIdentity() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.spaces.send([])\n        guard await waitFor({ !h.model.showHomepagePicker }) else { return }\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).canAdmit())\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertEqual(h.navigationCount, 0)\n        await stopped(h)\n    }\n\n    func testCurrentPermissionIsCheckedBeforeAnotherButtonAdmission() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.spaces.send([HomeHomepageHarness.record(permission: .reader)])\n        // Synchronous original snapshot check, without waiting for the UI reader.\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).canAdmit())\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).admit())\n        XCTAssertFalse(h.model.homepageMutationAttempted)\n        await stopped(h)\n    }\n\n    func testParticipantIdentityReplacementCannotRelabelCapturedPresentation() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.spaces.send([HomeHomepageHarness.record(identity: \"another-owner\")])\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).canAdmit())\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).admit())\n        await stopped(h)\n    }\n\n    func testParticipantRecordReplacementCannotRelabelCapturedPresentation() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.spaces.send([HomeHomepageHarness.record(participantID: \"replacement-record\")])\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).admit())\n        await stopped(h)\n    }\n\n    func testParticipantRawSpaceMustCorrespondToOriginalSpace() async {\n        await checkNoPrompt(records: [\n            HomeHomepageHarness.record(participantSpace: \"other-space\")\n        ])\n    }\n\n    func testCanonicalEquivalentButDifferentRawSpaceCannotAdmit() async {\n        let decomposed = \"space-e\\u{301}\"\n        let composed = \"space-\\u{e9}\"\n        let h = HomeHomepageHarness(\n            records: [HomeHomepageHarness.record(space: composed, participantSpace: composed)],\n            space: decomposed\n        )\n        defer { h.emergencyStop() }\n        h.start()\n        guard await subscribed(h) else { return }\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertFalse(h.model.homepageMutationAttempted)\n        await stopped(h)\n    }\n\n    func testOriginalFirstMatchingSpaceIsPreserved() async {\n        await checkNoPrompt(records: [\n            HomeHomepageHarness.record(permission: .reader),\n            HomeHomepageHarness.record(permission: .owner, participantID: \"later-owner\")\n        ])\n    }\n\n    func testNonemptyHomepageBeforeAdmissionRetiresTheInitialPicker() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.spaces.send([HomeHomepageHarness.record(homepage: .widgets)])\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).canAdmit())\n        guard await waitFor({ !h.model.showHomepagePicker }) else { return }\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        await stopped(h)\n    }\n\n    func testNativeHomepageEchoAfterAdmissionDoesNotDiscardActualResult() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        let workflow = h.model.homepageWorkflow(id: id)\n        XCTAssertTrue(workflow.admit())\n        h.spaces.send([HomeHomepageHarness.record(homepage: .object(objectId: \"created-home\"))])\n        XCTAssertTrue(workflow.canPublish())\n        let result = HomeHomepageHarness.result()\n        workflow.didSettle(result)\n        try h.model.stageHomepagePickerResult(result, id: id)\n        XCTAssertEqual(h.navigationCount, 0)\n        h.model.homepagePickerDidDismiss(id: id)\n        assertOriginalNavigation(h)\n        await stopped(h)\n    }\n\n    func testFalseBindingDoesNotSubstituteForMatchingDismissal() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        try stage(h, id: id)\n        h.model.homepagePickerBindingChanged(false, id: id)\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        XCTAssertEqual(h.navigationCount, 0)\n        h.model.homepagePickerDidDismiss(id: id)\n        assertOriginalNavigation(h)\n        XCTAssertNil(h.model.homepagePresentationID)\n        await stopped(h)\n    }\n\n    func testMatchingDismissalNavigatesOnceWhenParentStayedVisible() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        try stage(h, id: id)\n        h.model.homepagePickerDidDismiss(id: id)\n        h.model.homepagePickerDidDismiss(id: id)\n        h.model.homepageParentDidAppear(info: h.info)\n        assertOriginalNavigation(h)\n        await stopped(h)\n    }\n\n    func testDismissalBeforeRealParentAppearanceKeepsResultPending() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.model.homepageParentDidDisappear()\n        try stage(h, id: id)\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        h.model.homepageParentDidAppear(info: h.info)\n        assertOriginalNavigation(h)\n        XCTAssertNil(h.model.homepagePresentationID)\n        await stopped(h)\n    }\n\n    func testRealParentAppearanceBeforeDismissalIsInsufficient() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.model.homepageParentDidDisappear()\n        try stage(h, id: id)\n        h.model.homepageParentDidAppear(info: h.info)\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        h.model.homepagePickerDidDismiss(id: id)\n        assertOriginalNavigation(h)\n        await stopped(h)\n    }\n\n    func testUnmatchedDismissalCannotConsumeCurrentResult() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        try stage(h, id: id)\n        h.model.homepagePickerDidDismiss(id: UUID())\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        h.model.homepagePickerDidDismiss(id: id)\n        assertOriginalNavigation(h)\n        await stopped(h)\n    }\n\n    func testDismissingIdentityBlocksReplacementAndOldCallbackCannotClearNewOne() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let oldID = try await ready(h)\n        h.spaces.send([HomeHomepageHarness.record(permission: .reader)])\n        guard await waitFor({ !h.model.showHomepagePicker }) else { return }\n        h.spaces.send([HomeHomepageHarness.record()])\n        h.model.homepageParentDidAppear(info: h.info)\n        XCTAssertEqual(h.model.homepagePresentationID, oldID)\n        XCTAssertFalse(h.model.showHomepagePicker)\n        h.model.homepagePickerDidDismiss(id: oldID)\n        h.model.homepageParentDidAppear(info: h.info)\n        let newID = try await ready(h)\n        XCTAssertNotEqual(oldID, newID)\n        h.model.homepagePickerBindingChanged(false, id: oldID)\n        h.model.homepagePickerDidDismiss(id: oldID)\n        XCTAssertEqual(h.model.homepagePresentationID, newID)\n        XCTAssertTrue(h.model.showHomepagePicker)\n        XCTAssertFalse(h.model.homepageWorkflow(id: oldID).admit())\n        await stopped(h)\n    }\n\n    func testActualKnownResultCannotBeRelabeledByCallbackArgument() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        let workflow = h.model.homepageWorkflow(id: id)\n        XCTAssertTrue(workflow.admit())\n        workflow.didSettle(HomeHomepageHarness.result(id: \"actual-return\"))\n        XCTAssertThrowsError(try h.model.stageHomepagePickerResult(\n            HomeHomepageHarness.result(id: \"different-object\"), id: id\n        ))\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertEqual(h.navigationCount, 0)\n        await stopped(h)\n    }\n\n    func testWrongSpaceReturnCannotStageNavigation() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        let workflow = h.model.homepageWorkflow(id: id)\n        XCTAssertTrue(workflow.admit())\n        let result = HomeHomepageHarness.result(space: \"other-space\")\n        workflow.didSettle(result)\n        XCTAssertThrowsError(try h.model.stageHomepagePickerResult(result, id: id))\n        XCTAssertEqual(h.navigationCount, 0)\n        await stopped(h)\n    }\n\n    func testNoResultCanStageBeforeOriginalServiceSettlement() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        XCTAssertTrue(h.model.homepageWorkflow(id: id).admit())\n        XCTAssertThrowsError(try h.model.stageHomepagePickerResult(HomeHomepageHarness.result(), id: id))\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertTrue(h.model.showHomepagePicker)\n        await stopped(h)\n    }\n\n    func testOriginalNotNowDismissesWithoutObjectNavigation() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        let workflow = h.model.homepageWorkflow(id: id)\n        XCTAssertTrue(workflow.admit())\n        workflow.didSettle(.later)\n        try h.model.stageHomepagePickerResult(.later, id: id)\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertTrue(h.model.homepageMutationAttempted)\n        await stopped(h)\n    }\n\n    func testUncertainCloseAndSameCoordinatorReopenDoNotAuthorizeAnotherWrite() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        let workflow = h.model.homepageWorkflow(id: id)\n        XCTAssertTrue(workflow.admit())\n        workflow.didSettle(nil)\n        workflow.close()\n        XCTAssertFalse(h.model.showHomepagePicker)\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        h.model.homepagePickerDidDismiss(id: id)\n        h.model.homepageParentDidDisappear()\n        h.model.homepageParentDidAppear(info: h.info)\n        h.spaces.send([HomeHomepageHarness.record()])\n        XCTAssertTrue(h.model.homepageMutationAttempted)\n        XCTAssertTrue(h.model.homepageOutcomeUncertain)\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertFalse(workflow.admit())\n        XCTAssertEqual(h.navigationCount, 0)\n        await stopped(h)\n    }\n\n    func testKnownSuccessDoesNotRepromptFromLaggingEmptySnapshot() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        try stage(h, id: id)\n        h.model.homepagePickerDidDismiss(id: id)\n        h.model.homepageParentDidAppear(info: h.info)\n        h.spaces.send([HomeHomepageHarness.record()])\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertFalse(h.model.showHomepagePicker)\n        XCTAssertTrue(h.model.homepageMutationAttempted)\n        XCTAssertFalse(h.model.homepageOutcomeUncertain)\n        assertOriginalNavigation(h)\n        await stopped(h)\n    }\n\n    func testLogoutAndReturnHomeDoNotReviveTheOldPresentation() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.state.state = .auth\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).admit())\n        guard await waitFor({ !h.model.showHomepagePicker }) else { return }\n        h.model.homepagePickerDidDismiss(id: id)\n        h.state.state = .home\n        h.model.homepageParentDidAppear(info: h.info)\n        h.spaces.send([HomeHomepageHarness.record()])\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertFalse(h.model.showHomepagePicker)\n        XCTAssertEqual(h.navigationCount, 0)\n        await stopped(h)\n    }\n\n    func testIncomingDifferentAccountInfoRetiresContinuationPermanently() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        try stage(h, id: id)\n        h.model.homepageParentContextChanged(info: HomeHomepageHarness.info(space: \"other-space\"))\n        h.model.homepagePickerDidDismiss(id: id)\n        h.model.homepageParentDidAppear(info: h.info)\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertNil(h.model.homepagePresentationID)\n        await stopped(h)\n    }\n\n    func testMissingPageNavigationKeepsKnownPendingResultUntilActualAppearance() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        try stage(h, id: id)\n        h.model.pageNavigation = nil\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        h.installNavigation()\n        h.model.homepageParentDidAppear(info: h.info)\n        assertOriginalNavigation(h)\n        await stopped(h)\n    }\n\n    func testActualChildRetainsOriginalWriteAcrossPermissionRetirement() async throws {\n        let h = HomeHomepageHarness()\n        let service = HomepageParentServiceProbe()\n        defer { service.failIfPending(); h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        let child = HomepageCreatePickerViewModel(\n            spaceId: \"space-A\", service: service, workflow: h.model.homepageWorkflow(id: id)\n        ) { result in try h.model.stageHomepagePickerResult(result, id: id) }\n        child.presentationDidAppear()\n        let operation = Task { try await child.onCreate() }\n        defer { operation.cancel() }\n        guard await waitFor({ service.pending }) else { return }\n        h.spaces.send([HomeHomepageHarness.record(permission: .reader)])\n        guard await waitFor({ !h.model.showHomepagePicker }) else { return }\n        child.presentationDidDisappear()\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertTrue(service.pending)\n        XCTAssertTrue(service.finish())\n        try await operation.value\n        XCTAssertFalse(service.pending)\n        XCTAssertEqual(service.cancellationAtReturn, false)\n        XCTAssertNotNil(child.actualResult)\n        XCTAssertEqual(child.notice, .completionUnavailable)\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertTrue(h.model.homepageMutationAttempted)\n        await stopped(h)\n    }\n\n    func testOldReaderRetirementCannotHideReplacementPresentation() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.start(appear: false)\n        guard await waitFor({ h.returnedReaders >= 1 && h.spaces.active == 1 }) else { return }\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        XCTAssertTrue(h.model.showHomepagePicker)\n        XCTAssertEqual(h.spaces.maximumActive, 1)\n        await stopped(h)\n    }\n\n    func testTwoOverlappingReaderReplacementsLeaveOneSubscriberAndAllCallsDrain() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.start(appear: false)\n        h.start(appear: false)\n        guard await waitFor({ h.startedReaders == 3 && h.returnedReaders >= 2 && h.spaces.active == 1 }) else { return }\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        XCTAssertTrue(h.model.showHomepagePicker)\n        XCTAssertEqual(h.spaces.maximumActive, 1)\n        XCTAssertEqual(h.state.active, 1)\n        await stopped(h)\n        XCTAssertEqual(h.returnedReaders, 3)\n    }\n\n    func testCancelledNewReaderEntryCannotStealAnExistingReader() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        let cancelled = Task { await h.model.startSpaceViewTask() }\n        cancelled.cancel()\n        await cancelled.value\n        XCTAssertEqual(h.spaces.active, 1)\n        XCTAssertEqual(h.model.homepagePresentationID, id)\n        XCTAssertTrue(h.model.showHomepagePicker)\n        await stopped(h)\n    }\n\n    func testCancellingOlderOuterCallCannotCancelTheReplacementReader() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        let original = h.start()\n        _ = try await ready(h)\n        h.start(appear: false)\n        guard await waitFor({ h.returnedReaders >= 1 && h.spaces.active == 1 }) else { return }\n        original.cancel()\n        h.spaces.send([])\n        guard await waitFor({ !h.model.showHomepagePicker }) else { return }\n        XCTAssertEqual(h.spaces.active, 1)\n        XCTAssertEqual(h.spaces.maximumActive, 1)\n        await stopped(h)\n    }\n\n    func testUnexpectedActualDismissalWithoutResultRetiresItsRecord() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertFalse(h.model.showHomepagePicker)\n        XCTAssertFalse(h.model.homepageWorkflow(id: id).admit())\n        XCTAssertEqual(h.navigationCount, 0)\n        await stopped(h)\n    }\n\n    func testPermissionLossAfterStagingButBeforeDismissalBlocksNavigation() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        try stage(h, id: id)\n        h.spaces.send([HomeHomepageHarness.record(permission: .reader)])\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertTrue(h.model.homepageMutationAttempted)\n        await stopped(h)\n    }\n\n    func testLogoutAfterStagingButBeforeActualDismissalBlocksNavigation() async throws {\n        let h = HomeHomepageHarness()\n        defer { h.emergencyStop() }\n        h.start()\n        let id = try await ready(h)\n        try stage(h, id: id)\n        h.state.state = .auth\n        h.model.homepagePickerDidDismiss(id: id)\n        XCTAssertEqual(h.navigationCount, 0)\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertTrue(h.model.homepageMutationAttempted)\n        await stopped(h)\n    }\n\n    // Pure presentation cases call the real consumer callbacks with original\n    // typed returns; the integrated case above also exercises the actual child VM.\n    private func stage(_ h: HomeHomepageHarness, id: UUID) throws {\n        let workflow = h.model.homepageWorkflow(id: id)\n        XCTAssertTrue(workflow.admit())\n        let result = HomeHomepageHarness.result()\n        workflow.didSettle(result)\n        try h.model.stageHomepagePickerResult(result, id: id)\n    }\n\n    private func assertOriginalNavigation(\n        _ h: HomeHomepageHarness, file: StaticString = #filePath, line: UInt = #line\n    ) {\n        XCTAssertEqual(h.navigationCount, 1, file: file, line: line)\n        if FeatureFlags.fixChannelHomeBackNavigation {\n            XCTAssertEqual(h.replacements.map(\\.0), [\"space-A\"], file: file, line: line)\n            XCTAssertTrue(h.opens.isEmpty, file: file, line: line)\n        } else {\n            XCTAssertEqual(h.opens.map(\\.spaceId), [\"space-A\"], file: file, line: line)\n            XCTAssertEqual(h.opens.compactMap(\\.objectId), [\"created-home\"], file: file, line: line)\n            XCTAssertTrue(h.replacements.isEmpty, file: file, line: line)\n        }\n    }\n\n    private func checkNoPrompt(\n        records: [ParticipantSpaceViewData], state: ApplicationState = .home\n    ) async {\n        let h = HomeHomepageHarness(records: records, state: state)\n        defer { h.emergencyStop() }\n        h.start()\n        guard await subscribed(h) else { return }\n        // Explicit appearance consumes the same current original snapshots.\n        h.model.homepageParentDidAppear(info: h.info)\n        XCTAssertNil(h.model.homepagePresentationID)\n        XCTAssertFalse(h.model.showHomepagePicker)\n        XCTAssertFalse(h.model.homepageMutationAttempted)\n        await stopped(h)\n    }\n\n    private func ready(_ h: HomeHomepageHarness) async throws -> UUID {\n        guard await waitFor({ h.model.homepagePresentationID != nil && h.spaces.active == 1 }) else {\n            throw HomepageParentFixtureError.boundaryNotReached\n        }\n        let id = try XCTUnwrap(h.model.homepagePresentationID)\n        h.model.homepagePickerDidAppear(id: id)\n        return id\n    }\n\n    private func subscribed(_ h: HomeHomepageHarness) async -> Bool {\n        await waitFor({ h.spaces.active == 1 && h.state.active == 1 })\n    }\n\n    private func stopped(_ h: HomeHomepageHarness) async {\n        await h.stopReaders()\n        // Assert actual lifetime closure before emergency fixture cleanup.\n        XCTAssertEqual(h.returnedReaders, h.startedReaders)\n        XCTAssertEqual(h.spaces.active, 0)\n        XCTAssertEqual(h.state.active, 0)\n        XCTAssertEqual(h.spaces.providerStarts, 0)\n        XCTAssertEqual(h.spaces.providerStops, 0)\n    }\n\n    @discardableResult\n    private func waitFor(\n        file: StaticString = #filePath, line: UInt = #line,\n        _ condition: () -> Bool\n    ) async -> Bool {\n        for _ in 0..<5_000 {\n            if condition() { return true }\n            await Task.yield()\n        }\n        XCTFail(\"Controlled original boundary was not reached\", file: file, line: line)\n        return false\n    }\n}\n\nprivate enum HomepageParentFixtureError: Error { case boundaryNotReached, failed }\n\n@MainActor\nprivate final class HomeHomepageHarness {\n    let info: AccountInfo\n    let spaces: HomepageSpaceSnapshotProbe\n    let state: HomepageApplicationStateProbe\n    let model: HomeWidgetsCoordinatorViewModel\n    var opens: [ScreenData] = []\n    var replacements: [(String, AnyHashable)] = []\n    var startedReaders = 0\n    var returnedReaders = 0\n    private var readers: [Task<Void, Never>] = []\n\n    var navigationCount: Int { opens.count + replacements.count }\n\n    init(\n        records: [ParticipantSpaceViewData]? = nil,\n        state: ApplicationState = .home, space: String = \"space-A\"\n    ) {\n        info = Self.info(space: space)\n        spaces = HomepageSpaceSnapshotProbe(records ?? [Self.record()])\n        self.state = HomepageApplicationStateProbe(state)\n        model = HomeWidgetsCoordinatorViewModel(\n            info: info, homepageStorage: spaces, homepageState: self.state\n        )\n        installNavigation()\n    }\n\n    func installNavigation() {\n        model.pageNavigation = PageNavigation(\n            open: { [weak self] in self?.opens.append($0) },\n            pushHome: {}, pop: {}, popToFirstInSpace: {}, replace: { _ in },\n            replaceHome: { [weak self] in self?.replacements.append(($0, $1)) }\n        )\n    }\n\n    @discardableResult\n    func start(appear: Bool = true) -> Task<Void, Never> {\n        if appear { model.homepageParentDidAppear(info: info) }\n        let task = Task { @MainActor [self] in\n            startedReaders += 1\n            await model.startSpaceViewTask()\n            returnedReaders += 1\n        }\n        readers.append(task)\n        return task\n    }\n\n    func stopReaders() async {\n        for task in readers { task.cancel() }\n        for task in readers { await task.value }\n    }\n\n    func emergencyStop() {\n        readers.forEach { $0.cancel() }\n        spaces.finish()\n        state.finish()\n    }\n\n    static func info(space: String = \"space-A\") -> AccountInfo {\n        AccountInfo(\n            homeObjectID: \"home\", archiveObjectID: \"archive\", profileObjectID: \"profile\",\n            gatewayURL: \"\", accountSpaceId: space, spaceViewId: \"space-view\", widgetsId: \"widgets\",\n            analyticsId: \"analytics\", deviceId: \"device\", networkId: \"network\",\n            techSpaceId: \"tech\", ethereumAddress: \"\", spaceChatId: \"\", metadataKey: \"metadata\"\n        )\n    }\n\n    static func record(\n        space: String = \"space-A\", participantSpace: String? = nil,\n        permission: ParticipantPermissions = .owner, identity: String = \"identity\",\n        participantID: String = \"participant\", oneToOne: Bool = false,\n        homepage: SpaceHomepage = .empty\n    ) -> ParticipantSpaceViewData {\n        let spaceView = SpaceView(details: ObjectDetails(id: \"space-view\", values: [\n            \"targetSpaceId\": Google_Protobuf_Value(stringValue: space),\n            \"homepage\": Google_Protobuf_Value(stringValue: homepage.rawValue),\n            \"spaceType\": Google_Protobuf_Value(numberValue: Double(\n                (oneToOne ? SpaceType.oneToOne : SpaceType.regular).rawValue\n            )),\n            \"spaceLocalStatus\": Google_Protobuf_Value(numberValue: Double(SpaceStatus.ok.rawValue))\n        ]))\n        let participant = Participant(\n            id: participantID, localName: \"\", globalName: \"\", icon: nil,\n            status: ParticipantStatus(rawValue: 0) ?? .UNRECOGNIZED(0),\n            permission: permission, identity: identity, identityProfileLink: \"\",\n            spaceId: participantSpace ?? space, type: \"\"\n        )\n        return ParticipantSpaceViewData(\n            spaceView: spaceView, participant: participant,\n            permissions: SpacePermissions(spaceView: spaceView, participant: participant, isLocalMode: false)\n        )\n    }\n\n    static func result(id: String = \"created-home\", space: String = \"space-A\") -> HomepagePickerResult {\n        .homepageSet(.object(details: ObjectDetails(id: id, values: [\n            \"spaceId\": Google_Protobuf_Value(stringValue: space),\n            \"layout\": Google_Protobuf_Value(numberValue: Double(DetailsLayout.basic.rawValue)),\n            \"resolvedLayout\": Google_Protobuf_Value(numberValue: Double(DetailsLayout.basic.rawValue))\n        ])))\n    }\n}\n\nprivate final class HomepageSubscriptionProbe: @unchecked Sendable {\n    private let lock = NSLock()\n    private var ids: Set<UUID> = []\n    private var maximum = 0\n\n    var active: Int { locked { ids.count } }\n    var maximumActive: Int { locked { maximum } }\n\n    func begin(_ id: UUID) {\n        locked {\n            ids.insert(id)\n            maximum = max(maximum, ids.count)\n        }\n    }\n\n    func end(_ id: UUID) { locked { _ = ids.remove(id) } }\n\n    private func locked<T>(_ body: () -> T) -> T {\n        lock.lock()\n        defer { lock.unlock() }\n        return body()\n    }\n}\n\nprivate final class HomepageSpaceSnapshotProbe: ParticipantSpacesStorageProtocol, @unchecked Sendable {\n    private let subject: CurrentValueSubject<[ParticipantSpaceViewData], Never>\n    private let subscriptions = HomepageSubscriptionProbe()\n    private let lock = NSLock()\n    private var starts = 0\n    private var stops = 0\n\n    init(_ records: [ParticipantSpaceViewData]) { subject = CurrentValueSubject(records) }\n\n    var allParticipantSpaces: [ParticipantSpaceViewData] { subject.value }\n    var allParticipantSpacesPublisher: AnyPublisher<[ParticipantSpaceViewData], Never> {\n        Deferred { [self] in\n            let id = UUID()\n            return subject.handleEvents(\n                receiveSubscription: { [subscriptions] _ in subscriptions.begin(id) },\n                receiveCompletion: { [subscriptions] _ in subscriptions.end(id) },\n                receiveCancel: { [subscriptions] in subscriptions.end(id) }\n            )\n        }.eraseToAnyPublisher()\n    }\n    var spaceSharingInfo: SpaceSharingInfo? { nil }\n    var active: Int { subscriptions.active }\n    var maximumActive: Int { subscriptions.maximumActive }\n    var providerStarts: Int { locked { starts } }\n    var providerStops: Int { locked { stops } }\n    func startSubscription() async { locked { starts += 1 } }\n    func stopSubscription() async { locked { stops += 1 } }\n    func send(_ records: [ParticipantSpaceViewData]) { subject.send(records) }\n    func finish() { subject.send(completion: .finished) }\n\n    private func locked<T>(_ body: () -> T) -> T {\n        lock.lock()\n        defer { lock.unlock() }\n        return body()\n    }\n}\n\nprivate final class HomepageApplicationStateProbe: ApplicationStateServiceProtocol {\n    private let subject: CurrentValueSubject<ApplicationState, Never>\n    private let subscriptions = HomepageSubscriptionProbe()\n\n    init(_ state: ApplicationState) { subject = CurrentValueSubject(state) }\n\n    var state: ApplicationState {\n        get { subject.value }\n        set { subject.send(newValue) }\n    }\n    var statePublisher: AnyPublisher<ApplicationState, Never> {\n        Deferred { [self] in\n            let id = UUID()\n            return subject.handleEvents(\n                receiveSubscription: { [subscriptions] _ in subscriptions.begin(id) },\n                receiveCompletion: { [subscriptions] _ in subscriptions.end(id) },\n                receiveCancel: { [subscriptions] in subscriptions.end(id) }\n            )\n        }.eraseToAnyPublisher()\n    }\n    var active: Int { subscriptions.active }\n    func finish() { subject.send(completion: .finished) }\n}\n\nprivate final class HomepageParentServiceProbe: HomepagePickerServiceProtocol, @unchecked Sendable {\n    private let lock = NSLock()\n    private var continuation: CheckedContinuation<HomepageValue, Error>?\n    private var returnedCancellation: Bool?\n    var pending: Bool { locked { continuation != nil } }\n    var cancellationAtReturn: Bool? { locked { returnedCancellation } }\n\n    func createHomepage(spaceId: String, option: HomepagePickerOption) async throws -> HomepageValue {\n        let result: HomepageValue = try await withCheckedThrowingContinuation { current in\n            locked { continuation = current }\n        }\n        locked { returnedCancellation = Task.isCancelled }\n        return result\n    }\n\n    func setHomepage(spaceId: String, homepage: SpaceHomepage) async throws {\n        XCTFail(\"Integrated original Create must not write Widgets\")\n        throw HomepageParentFixtureError.failed\n    }\n\n    func finish() -> Bool {\n        let current = locked { let old = continuation; continuation = nil; return old }\n        current?.resume(returning: .object(details: ObjectDetails(id: \"created-home\", values: [\n            \"spaceId\": Google_Protobuf_Value(stringValue: \"space-A\")\n        ])))\n        return current != nil\n    }\n\n    func failIfPending() {\n        let current = locked { let old = continuation; continuation = nil; return old }\n        current?.resume(throwing: HomepageParentFixtureError.failed)\n    }\n\n    private func locked<T>(_ body: () -> T) -> T {\n        lock.lock()\n        defer { lock.unlock() }\n        return body()\n    }\n}\n"
+        }
+      ],
+      "fullForwardAndInversePass": true
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "before": {
+        "bytes": 152137,
+        "sha256": "f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4",
+        "gitBlob": "b0535e686820d38c85bb50ec6fe119a83ce86062"
+      },
+      "after": {
+        "bytes": 156090,
+        "sha256": "e0470b4a53edfe6a0dd58624598b497ca1fa44063abf8452fe22d162a4b4964a",
+        "gitBlob": "1fb19b3bcd4984828b8976f1dbdbf6ef2dac9b1b"
+      },
+      "beforeExisted": true,
+      "operations": [
+        {
+          "tag": "equal",
+          "oldRange": [
+            0,
+            1120
+          ],
+          "newRange": [
+            0,
+            1120
+          ],
+          "old": {
+            "bytes": 152137,
+            "sha256": "f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4",
+            "gitBlob": "b0535e686820d38c85bb50ec6fe119a83ce86062"
+          },
+          "new": {
+            "bytes": 152137,
+            "sha256": "f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4",
+            "gitBlob": "b0535e686820d38c85bb50ec6fe119a83ce86062"
+          }
+        },
+        {
+          "tag": "insert",
+          "oldRange": [
+            1120,
+            1120
+          ],
+          "newRange": [
+            1120,
+            1136
+          ],
+          "old": {
+            "bytes": 0,
+            "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+            "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391"
+          },
+          "new": {
+            "bytes": 3953,
+            "sha256": "00dd7739cd9698d3c72d634713220965128e1c254334b9ae5d7148099d0575c3",
+            "gitBlob": "7de636ee2c78af05cf722551692c68518c49e775"
+          },
+          "oldText": "",
+          "newText": "\n\n## PINKHA-NEXT e660 — original Home creation workflow R3 (2026-12-09)\n\n- Exact consumer allocation: Root grant 14b36b4e29496fc656c038a083cf0fbf5b607496b185b7e458786a2f40d39b05; implementation task 1221368026935587 under original UI MASTER 1221014094580415.\n- Actual author: agent-e6604d60d24c436c8a635beca4de9641; run chat-5ffd8605bd054ec092acbe84f5f2d7b9; conversation conv-255b921ab603498188a57fe1ea49dfdb.\n- Fixed original source: 3c4e290d60d0805402ce32e484008fdadff0453e / e64ab2e544c31f3859b9bb0c5e8e2c294196d693. The complete preceding 152,137-byte register body is retained unchanged.\n- Scope: only HomepageCreatePickerViewModel.swift, HomepageCreatePickerView.swift, HomeWidgetsCoordinatorViewModel.swift and HomeWidgetsCoordinatorView.swift; two NEW canonical AnytypeTests fixtures. The existing Home, Space-loading owner, controls, service protocols, native implementation, authentication, original PageNavigation body and unrelated coordinator outputs remain original.\n- Original defect addressed: caller/UI lifetimes do not by themselves represent the admitted create-object plus set-homepage operation. A post-creation failure can expose no created ID; a late result can outlive the particular sheet, account/Space observation or parent visibility.\n- Original child now admits once before suspension, captures the chosen original option and Space, retains an inherited-context original service task without UI cancellation, records its typed return separately from publication, and preserves the original AsyncStandardButtonGroup/spinner/error toast. Post-admission throws remain visibly uncertain and block another create or set-Widgets. Closing that notice only closes the UI; it never fabricates .later, rollback, a created ID or native recovery.\n- Original parent now owns the actual creation-sheet identity through matching onDismiss. Real parent visibility and current original participant/state correspondence are required before the unchanged navigation body runs once. The original full participant snapshot observes removal; a unique reader-start token is reserved before the prior owned UI reader drains, preventing overlapping replacements from orphaning a subscription. Original providers and admitted writes are never cancelled by that reader.\n- The initial original gates are preserved: .home, original canSetHomepage/owner permission, non-one-to-one Space and raw empty homepage. The same live coordinator retains the attempted/uncertain barrier through simple child dismissal or reappearance. Original real callbacks replace neither the native owner nor SDK admission.\n- The producer's createHomepage API may create an object before setHomepage fails and return no ID. No outcome query, idempotence, journal, CAS, rollback or cross-relaunch recovery contract is introduced. Reopening a picker or observing a cached empty homepage does not qualify recovery. That original producer gap remains OPEN.\n- New genuine fixtures: HomepageCreateOperationLifetimeTests.swift (33 methods) and HomeWidgetsHomepagePresentationLifetimeTests.swift (40 methods). They use the actual production view models, original protocol boundaries, finite controlled responses, real callback order and subscription counters. All prior fixtures, Xcode project, synchronized test target and test plans remain unchanged.\n- Acceptance: source and preservation evidence only. All 73 App tests, Swift/Native execution, mounted sheet order, Hebrew/RTL, iPhone/iPad and persistence/cold-reopen acceptance are NOT_RUN. No service return is represented as durable storage acknowledgement. Independent semantic peer and original native product acceptance remain required.\n- Delivery: isolated normal branch codex/chatgpt-wave15-next-original-homepage-creation-workflow-20261209-r3 and docs/validation/20261209-next-original-homepage-creation-workflow/. No shared candidate, original producer branch or historical ownership release is part of this exception.\n"
+        }
+      ],
+      "fullForwardAndInversePass": true
+    }
+  ],
+  "allForwardAndReverseBodiesPass": true,
+  "note": "Equal operations refer to exact immutable source ranges and hashes; changed text is complete. Full original and final bodies were read and reconstructed in both directions. No Swift or App test executed."
+}
