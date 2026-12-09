@@ -1,0 +1,50 @@
+{
+  "actualCheckerFailure": {
+    "actualEvidence": "The integration list preserves the prior 458-method prefix and appends the new 13 methods. The runtime, method map and spec contain the identical 471 class-qualified identities in sorted order. The difference set is empty.",
+    "additionalPreExecutionCheckerAlignments": [
+      "The strict reader variable source is the decoded source-before JSON map; its dispatch source is checked at the explicit dispatch predicate.",
+      "The original 4,174-byte parser is an inline code region, not a Python string literal. The second checker compares that complete region byte-for-byte."
+    ],
+    "assertionsAreReviewerChecks": "Neither execution is a Swift test, Native run, source stage or runtime-control execution.",
+    "correction": "The second checker verifies exact runtime/map/spec ordering, sorted identity equality against the integration list, and exact retention of the prior 458-method prefix. No original source, fixture, map or guard was changed.",
+    "failingAssumption": "The integration acceptance list and the runtime list were required by the first checker to have identical ordering.",
+    "receipt": "ACTUAL_INDEPENDENT_MECHANICAL_CHECK_R1.json",
+    "returncode": 1,
+    "secondExecution": {
+      "durationSeconds": 2.19204231898766,
+      "receipt": "ACTUAL_INDEPENDENT_MECHANICAL_CHECK_R2.json",
+      "returncode": 0
+    }
+  },
+  "atUTC": "2026-12-09T16:17:28.576392+00:00",
+  "inheritedMetadataQualification": {
+    "authorConfirmation": "The original controls author confirmed this interpretation through collaboration while keeping the frozen spec and guards unchanged.",
+    "disposition": "Descriptive ambiguity qualified explicitly; not an executable acceptance relaxation and not a whole-byte preservation promise.",
+    "exactMeaning": "All prior method identities and input paths remain. PinkhaAuthoringSidebar.swift is the one explicitly authored replacement; the other 424 prior input bindings are byte-identical.",
+    "field": "allPrior400And406Preserved",
+    "frozenValue": true
+  },
+  "originalControlsExecuted": false,
+  "originalSourceChanged": false,
+  "readAndOrchestrationDiagnostics": [
+    {
+      "kind": "bounded display truncation",
+      "retainedOriginalsUnchanged": true,
+      "scope": "Three oversized read-only display responses, including the native AST inventory, were truncated by Sentinel. Complete original files and their independently hashed copies were unaffected. Missing display portions were recovered by exact bounded reads; no truncated body was used as a complete source."
+    },
+    {
+      "kind": "reviewer JSON parse",
+      "scope": "Attempts to parse two truncated display responses failed before any file mutation; exact source reads and the later complete checker did not use partial JSON."
+    },
+    {
+      "kind": "read-only MCP transport",
+      "scope": "One parser-locator read returned MCP -32603 Internal error. Its exact bounded read-only successor succeeded. No ambiguous runtime submission or output mutation occurred."
+    },
+    {
+      "kind": "local orchestration syntax",
+      "scope": "A JavaScript authoring expression for the second reviewer checker failed to parse before any nested tool invocation. Corrected orchestration then wrote the new R2 checker once; R1 stayed immutable."
+    }
+  ],
+  "reviewer": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "schema": "pinkha-research-core471-source158-reviewer-diagnostic/1"
+}
