@@ -1,0 +1,216 @@
+{
+  "schema": "original-fixture-compile-repair-r1",
+  "atUTC": "2026-12-09T10:57:43.225586+00:00",
+  "baseCommit": "c1376dd0b09a755fdc4112520f5bb5240039587c",
+  "baseTree": "22e64d7997d04f3167b3ee0528cd30ea7af071fe",
+  "branch": "codex/chatgpt-wave15-next-research-fixture-compile-repair-20261209",
+  "owner": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "tasks": [
+      "1221299975830155",
+      "1221282218947635"
+    ]
+  },
+  "rootAuthority": {
+    "privatePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-core400-native-bound-r1/ROOT_CURRENT_FIX_AND_FOOTNOTE_PEER_AUTHORITY_R1.private.json",
+    "bytes": 840842,
+    "sha256": "a75e8a36661fceccb74678158d11d87ed689e70a2b5038d562e3f3403a743823",
+    "canonicalRequest": "msg-c17f819e2c854cd2ba8aeb7f9d2fdc60"
+  },
+  "ownership": "Fresh original open tasks positively retain Research owner; current Root handoff authorizes exactly these two fixtures; exact-scope canonical heartbeat read found no competing writer. No historical audit repeated.",
+  "files": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "baseline": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+        "bytes": 21197,
+        "sha256": "7f21aa12f26147573798b163bbcf868700172af18316e8fac60bbf8be1fbc4e9",
+        "gitBlob": "45e6f92b66930c58ff4218ed40056f69d9ab9bcd"
+      },
+      "candidate": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+        "bytes": 21209,
+        "sha256": "64721e5459f83b9680ece54e437b9853923c86d36b88acd12fcd1ba86697bd12",
+        "gitBlob": "ba1a9935ea886a0d0d612acce507c23d08e720e5"
+      },
+      "testMethods": [
+        "testResolveChangesOnlyStateAndTimestampAfterFullOriginalValidation",
+        "testReopenRetainsResolutionAnchorAndRawPayloadUntilFreshRead",
+        "testStateActionValidatesEveryHiddenCapturedQuestionAndMissingWitness",
+        "testOnlyCurrentVisibleNonmissingCardCanAdmitStateChange",
+        "testAcknowledgementRetiresCardButPreservesCaptureUntilActualRead",
+        "testFailureBeforeOrDuringWriteRequiresExplicitRefreshAndNeverRetries",
+        "testDismissalAtReadWriteOrRefreshRetiresLateCallbacksWithoutReopening",
+        "testForeignNavigationAndRetiredGenerationTicketsCannotWrite",
+        "testInvalidOrFailedRereadCannotPartiallyPublishOrPermitAnotherWrite",
+        "testRepeatedResolveReopenKeepsLargeCapturedUUIDOrderAndOriginalNavigation"
+      ],
+      "testMethodCount": 10,
+      "assertionCallCount": 183,
+      "assertionCallOrderUnchanged": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "lineChanges": [
+        {
+          "line": 50,
+          "before": "        XCTAssertEqual(try payload(submitted), payload(expected))\n",
+          "after": "        XCTAssertEqual(try payload(submitted), try payload(expected))\n"
+        },
+        {
+          "line": 81,
+          "before": "        XCTAssertEqual(try payload(submitted), payload(expected))\n",
+          "after": "        XCTAssertEqual(try payload(submitted), try payload(expected))\n"
+        },
+        {
+          "line": 89,
+          "before": "        XCTAssertEqual(try payload(value.current.question), payload(submitted))\n",
+          "after": "        XCTAssertEqual(try payload(value.current.question), try payload(submitted))\n"
+        }
+      ]
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "baseline": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+        "bytes": 20509,
+        "sha256": "dea44384afc8d2f166e430351fe25ea5c238a742725027688a873d429b15ad01",
+        "gitBlob": "64275d680224628a26706e1fc471b0c4af3db8f9"
+      },
+      "candidate": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+        "bytes": 20514,
+        "sha256": "9d1d2487da3613161020ebb85fcfd23379d1cf845be10f3b792f43256a9564ea",
+        "gitBlob": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227"
+      },
+      "testMethods": [
+        "testEmptyAndWhitespaceQueriesReturnCompleteOriginalOrderAndTargets",
+        "testEveryTokenMustMatchOriginalTitlePassageOrReferenceWithoutSearchingIDs",
+        "testLocaleAndHebrewDiacriticSearchPreserveByteDistinctObjectIdentities",
+        "testRepeatedReferenceEditionsRemainSeparateCaptureFacets",
+        "testCaptureFacetMatchesOnlyItsOwnRecordsAndUnknownCaptureDoesNotBroadenResults",
+        "testPartialFailuresAndCoverageRemainCompleteWhenVisibleDocumentsAreFiltered",
+        "testMatchingDocumentRetainsAllFourteenTargetFieldsAndNonmatchingLinks",
+        "testHiddenCaptureChangesStillInvalidateTheWholeOriginalInput",
+        "testFilteredTargetStillRequiresFreshOriginalRecordAndRetiredStateRejectsLateResults",
+        "testLargeGroupFilteringKeepsExactOrderedSubsetAndAllCrossCaptureProvenance"
+      ],
+      "testMethodCount": 10,
+      "assertionCallCount": 88,
+      "assertionCallOrderUnchanged": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "lineChanges": [
+        {
+          "line": 222,
+          "before": "        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef) == true)\n",
+          "after": "        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef.utf8) == true)\n"
+        }
+      ]
+    }
+  ],
+  "operations": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "line": 50,
+      "before": "        XCTAssertEqual(try payload(submitted), payload(expected))\n",
+      "after": "        XCTAssertEqual(try payload(submitted), try payload(expected))\n"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "line": 81,
+      "before": "        XCTAssertEqual(try payload(submitted), payload(expected))\n",
+      "after": "        XCTAssertEqual(try payload(submitted), try payload(expected))\n"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "line": 89,
+      "before": "        XCTAssertEqual(try payload(value.current.question), payload(submitted))\n",
+      "after": "        XCTAssertEqual(try payload(value.current.question), try payload(submitted))\n"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "line": 222,
+      "before": "        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef) == true)\n",
+      "after": "        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef.utf8) == true)\n"
+    }
+  ],
+  "diff": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/docs/exact-four-callsite-repair.diff",
+    "bytes": 2468,
+    "sha256": "331446f09aebf875dd4b512e06921077488a3b64d2eba5fe032c8cad96d24297",
+    "gitBlob": "a11f6aa55004173d73284740296c40689ff3dc77"
+  },
+  "originalFailure": {
+    "originalOutcome": "COMPILE_FAILED_BEFORE_METHOD_EXECUTION",
+    "startedMethods": 0,
+    "passedMethods": 0,
+    "nativeAcceptance": false,
+    "exitCode": 1,
+    "fullLog": {
+      "privatePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-core400-native-bound-r1/native-actual-failure-intake-r1/swift-test.log",
+      "bytes": 229470,
+      "sha256": "9feafc10e570cb55219bf19c8474c350ea2d52503b21b675a37a191ba494006e"
+    },
+    "fullReceipt": {
+      "privatePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-core400-native-bound-r1/native-actual-failure-intake-r1/receipt.json",
+      "bytes": 2752475,
+      "sha256": "fadac1ba62b2a094e1ae7e7e320897ddc7fdf18cf71325bb86f9521628fd0754"
+    },
+    "uniqueCompilerDiagnostics": [
+      {
+        "diagnostic": "PinkhaResearchQuestionStudyStateChangeTests.swift:50:48: error: call can throw but is not marked with 'try'",
+        "rawLogLine": 250,
+        "context": [
+          " 48 |         expected.state = .resolved",
+          " 49 |         expected.updatedAt = date",
+          " 50 |         XCTAssertEqual(try payload(submitted), payload(expected))",
+          "    |                                                |- error: call can throw but is not marked with 'try'",
+          "    |                                                |- note: did you mean to use 'try'?"
+        ]
+      },
+      {
+        "diagnostic": "PinkhaResearchQuestionStudyStateChangeTests.swift:81:48: error: call can throw but is not marked with 'try'",
+        "rawLogLine": 261,
+        "context": [
+          " 79 |         expected.state = .open",
+          " 80 |         expected.updatedAt = date",
+          " 81 |         XCTAssertEqual(try payload(submitted), payload(expected))",
+          "    |                                                |- error: call can throw but is not marked with 'try'",
+          "    |                                                |- note: did you mean to use 'try'?"
+        ]
+      },
+      {
+        "diagnostic": "PinkhaResearchQuestionStudyStateChangeTests.swift:89:61: error: call can throw but is not marked with 'try'",
+        "rawLogLine": 272,
+        "context": [
+          " 87 |         XCTAssertTrue(try value.complete(read, questions: [submitted], snapshotID: UUID(),",
+          " 88 |                                          spaceID: \"space\", objectID: \"document\"))",
+          " 89 |         XCTAssertEqual(try payload(value.current.question), payload(submitted))",
+          "    |                                                             |- error: call can throw but is not marked with 'try'",
+          "    |                                                             |- note: did you mean to use 'try'?"
+        ]
+      },
+      {
+        "diagnostic": "PinkhaResearchTopicDocumentFilteringTests.swift:222:86: error: instance method 'elementsEqual' requires the types 'String.UTF8View.Element' (aka 'UInt8') and 'String.Element' (aka 'Character') be equivalent",
+        "rawLogLine": 1009,
+        "context": [
+          "220 |         assertOriginalDocuments(filtered, review.documents)",
+          "221 |         XCTAssertEqual(try review.validatedTarget(other, sourceID: second.id), other)",
+          "222 |         XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef) == true)",
+          "    |                                                                                      `- error: instance method 'elementsEqual' requires the types 'String.UTF8View.Element' (aka 'UInt8') and 'String.Element' (aka 'Character') be equivalent",
+          "223 |     }"
+        ]
+      }
+    ],
+    "appBoundary": "Original 79 App grammar commands exited 0; no App typecheck, methods, mounted UI, device or TestFlight acceptance."
+  },
+  "repair": "Three missing try keywords on the RHS throwing XCTest autoclosures; UTF8 RHS on the original elementsEqual comparison. All other bytes preserved.",
+  "execution": "SOURCE_ONLY_NOT_RUN",
+  "noMacSwiftNative": true,
+  "nativeGrantConsumedNoReplay": true,
+  "methodCountsUnchanged": [
+    10,
+    10
+  ]
+}

@@ -1,0 +1,174 @@
+{
+  "App": "NOT_RUN",
+  "TestFlight": "NOT_RUN",
+  "XCTestCalls": 271,
+  "allPreviousFixturesPreservedExceptExactFourCompilerCallsites": true,
+  "allProductionBodiesUnchanged": true,
+  "atUTC": "2026-12-09T11:06:42.919437+00:00",
+  "authorNormalThreeCommitLineageVerified": true,
+  "base": "c1376dd0b09a755fdc4112520f5bb5240039587c",
+  "baseTree": "22e64d7997d04f3167b3ee0528cd30ea7af071fe",
+  "bothCanonicalTopTreesVerified": true,
+  "completeGitIntake": {
+    "bytes": 214326,
+    "gitBlob": "0b97042c64c4ed9e18a2db130806f7a71b21e0e0",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-research-compile-repair-review-r1/COMPLETE_ROOT_ORIGINAL_REPAIR_GIT_INTAKE_R1.private.json",
+    "sha256": "f7b8bc43249870aaed97f177bb59e1a941cc80cc7c2ddeec781740e738c90c90"
+  },
+  "controlDiagnostic": "Initial Root Python review had unmatched parenthesis at parse time before any filesystem or Git mutation; corrected source proof only, no product/test alteration.",
+  "cumulativeLedger": {
+    "bytes": 37431,
+    "gitBlob": "61271b67581ce2ef884e9a231fc17a120864adf9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-research-compile-repair-review-r1/COMPLETE_CUMULATIVE_ORIGINAL_SOURCE_LEDGER_R18.json",
+    "sha256": "7e34f2fc60ec868bf14bc564b5f575f002ff19c194bb32dead152609b345dcff"
+  },
+  "currentSourceBodies": 132,
+  "currentSourceBytes": 2532704,
+  "exactGitCompareLeafPaths": [
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+    "docs/validation/20261209-next-research-fixture-compile-repair/README.md",
+    "docs/validation/20261209-next-research-fixture-compile-repair/SOURCE_REVIEW_ENTRY_R1.json",
+    "docs/validation/20261209-next-research-fixture-compile-repair/complete-original-four-callsite-repair-proof-r1.json",
+    "docs/validation/20261209-next-research-fixture-compile-repair/exact-four-callsite-repair.diff",
+    "docs/validation/20261209-next-research-fixture-compile-repair/full-fixed-public-readback-r1.json"
+  ],
+  "forcePush": false,
+  "fullBytes": 69554,
+  "fullOriginalForwardInverseChecks": [
+    {
+      "XCTestCalls": 183,
+      "allOtherBytesExact": true,
+      "exactFourLineSubset": [
+        {
+          "line": 50,
+          "new": "        XCTAssertEqual(try payload(submitted), try payload(expected))",
+          "old": "        XCTAssertEqual(try payload(submitted), payload(expected))"
+        },
+        {
+          "line": 81,
+          "new": "        XCTAssertEqual(try payload(submitted), try payload(expected))",
+          "old": "        XCTAssertEqual(try payload(submitted), payload(expected))"
+        },
+        {
+          "line": 89,
+          "new": "        XCTAssertEqual(try payload(value.current.question), try payload(submitted))",
+          "old": "        XCTAssertEqual(try payload(value.current.question), payload(submitted))"
+        }
+      ],
+      "newBlob": "ba1a9935ea886a0d0d612acce507c23d08e720e5",
+      "oldBlob": "45e6f92b66930c58ff4218ed40056f69d9ab9bcd",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "testMethods": [
+        "testResolveChangesOnlyStateAndTimestampAfterFullOriginalValidation",
+        "testReopenRetainsResolutionAnchorAndRawPayloadUntilFreshRead",
+        "testStateActionValidatesEveryHiddenCapturedQuestionAndMissingWitness",
+        "testOnlyCurrentVisibleNonmissingCardCanAdmitStateChange",
+        "testAcknowledgementRetiresCardButPreservesCaptureUntilActualRead",
+        "testFailureBeforeOrDuringWriteRequiresExplicitRefreshAndNeverRetries",
+        "testDismissalAtReadWriteOrRefreshRetiresLateCallbacksWithoutReopening",
+        "testForeignNavigationAndRetiredGenerationTicketsCannotWrite",
+        "testInvalidOrFailedRereadCannotPartiallyPublishOrPermitAnotherWrite",
+        "testRepeatedResolveReopenKeepsLargeCapturedUUIDOrderAndOriginalNavigation"
+      ],
+      "wholeForwardInverseExact": true
+    },
+    {
+      "XCTestCalls": 88,
+      "allOtherBytesExact": true,
+      "exactFourLineSubset": [
+        {
+          "line": 222,
+          "new": "        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef.utf8) == true)",
+          "old": "        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef) == true)"
+        }
+      ],
+      "newBlob": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227",
+      "oldBlob": "64275d680224628a26706e1fc471b0c4af3db8f9",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "testMethods": [
+        "testEmptyAndWhitespaceQueriesReturnCompleteOriginalOrderAndTargets",
+        "testEveryTokenMustMatchOriginalTitlePassageOrReferenceWithoutSearchingIDs",
+        "testLocaleAndHebrewDiacriticSearchPreserveByteDistinctObjectIdentities",
+        "testRepeatedReferenceEditionsRemainSeparateCaptureFacets",
+        "testCaptureFacetMatchesOnlyItsOwnRecordsAndUnknownCaptureDoesNotBroadenResults",
+        "testPartialFailuresAndCoverageRemainCompleteWhenVisibleDocumentsAreFiltered",
+        "testMatchingDocumentRetainsAllFourteenTargetFieldsAndNonmatchingLinks",
+        "testHiddenCaptureChangesStillInvalidateTheWholeOriginalInput",
+        "testFilteredTargetStillRequiresFreshOriginalRecordAndRetiredStateRejectsLateResults",
+        "testLargeGroupFilteringKeepsExactOrderedSubsetAndAllCrossCaptureProvenance"
+      ],
+      "wholeForwardInverseExact": true
+    }
+  ],
+  "fullSevenBodies": [
+    {
+      "bytes": 21209,
+      "gitBlob": "ba1a9935ea886a0d0d612acce507c23d08e720e5",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "sha256": "64721e5459f83b9680ece54e437b9853923c86d36b88acd12fcd1ba86697bd12"
+    },
+    {
+      "bytes": 20514,
+      "gitBlob": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "sha256": "9d1d2487da3613161020ebb85fcfd23379d1cf845be10f3b792f43256a9564ea"
+    },
+    {
+      "bytes": 1240,
+      "gitBlob": "0a76d96c23f33207b646ff81e7933cd57067bff8",
+      "path": "docs/validation/20261209-next-research-fixture-compile-repair/README.md",
+      "sha256": "cdc44a2ffcb884f59d12680c79663739dc520a85483dc98f6383254435393910"
+    },
+    {
+      "bytes": 7091,
+      "gitBlob": "d1b30fabf9f26a6a27c679a51188225cbde6ea4b",
+      "path": "docs/validation/20261209-next-research-fixture-compile-repair/SOURCE_REVIEW_ENTRY_R1.json",
+      "sha256": "3860bb8bd9fa5824ea729ae18021edb7c8f1735bf20f328a2af7ef15829b7139"
+    },
+    {
+      "bytes": 12262,
+      "gitBlob": "db77151caa46ede77f9442e51a89e250d98ba812",
+      "path": "docs/validation/20261209-next-research-fixture-compile-repair/complete-original-four-callsite-repair-proof-r1.json",
+      "sha256": "2caac0cf7fa39cf6b4d4a5213303f90115322d455b690cf13d185a97a5623563"
+    },
+    {
+      "bytes": 2468,
+      "gitBlob": "a11f6aa55004173d73284740296c40689ff3dc77",
+      "path": "docs/validation/20261209-next-research-fixture-compile-repair/exact-four-callsite-repair.diff",
+      "sha256": "331446f09aebf875dd4b512e06921077488a3b64d2eba5fe032c8cad96d24297"
+    },
+    {
+      "bytes": 4770,
+      "gitBlob": "a78df0db38dccd54dfd88c74405ea0bd9965087d",
+      "path": "docs/validation/20261209-next-research-fixture-compile-repair/full-fixed-public-readback-r1.json",
+      "sha256": "4319002ab9d4156872f8de51c20c4a183e7eafcf07d99859032ac311052861e5"
+    }
+  ],
+  "originalAuthor": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "originalFailure": {
+    "exitCode": 1,
+    "independentFailureClosureSHA256": "8cacd206d1aa8ab229eda7e5d8094611f710d12c80f726c8d09d84fd411161e2",
+    "logSHA256": "9feafc10e570cb55219bf19c8474c350ea2d52503b21b675a37a191ba494006e",
+    "nativeAcceptance": false,
+    "originalNativeGrantConsumedNoReplay": true,
+    "passedMethods": 0,
+    "receiptSHA256": "fadac1ba62b2a094e1ae7e7e320897ddc7fdf18cf71325bb86f9521628fd0754",
+    "source": "45c5465f0ff3292ab1e3f5aaab100981d2825133",
+    "startedMethods": 0
+  },
+  "originalFinal": "16a5140a58b16f300ff96c89374d8a57feaf6ab4",
+  "originalFinalTree": "ab0803f1030f07ed56d7025332cda92ecc16ac6e",
+  "originalSourceCommit": "1d1906cc5c12fd2e21a66e980c25cc19ceeabb87",
+  "other41TopEntriesExact": true,
+  "plannedRootCommitParents": [
+    "c1376dd0b09a755fdc4112520f5bb5240039587c",
+    "16a5140a58b16f300ff96c89374d8a57feaf6ab4"
+  ],
+  "postRepairNative": "NOT_RUN",
+  "rootAgent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha-root-current-source-consumption-r18/1",
+  "sourceByteDelta": 17,
+  "sourcePathCount": 2,
+  "testMethods": 20
+}

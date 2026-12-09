@@ -219,7 +219,7 @@ final class PinkhaResearchTopicDocumentFilteringTests: XCTestCase {
         XCTAssertEqual(filtered[0].targets.count, 2)
         assertOriginalDocuments(filtered, review.documents)
         XCTAssertEqual(try review.validatedTarget(other, sourceID: second.id), other)
-        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef) == true)
+        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef.utf8) == true)
     }
 
     func testHiddenCaptureChangesStillInvalidateTheWholeOriginalInput() throws {
