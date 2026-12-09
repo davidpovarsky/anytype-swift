@@ -114,9 +114,11 @@ final class QuickCaptureCoordinatorViewModel {
     @ObservationIgnored
     private var spaceConflictOperationId: UUID?
     @ObservationIgnored
-    private var clearDraftTask: Task<Void, Never>?
+    private var clearDraftTasks = [UUID: Task<Void, Never>]()
     @ObservationIgnored
     private var clearDraftOperationId: UUID?
+    @ObservationIgnored
+    private var clearDraftOperationGeneration: Int?
     @ObservationIgnored
     private var sendTasks = [UUID: Task<Void, Never>]()
     @ObservationIgnored
@@ -292,15 +294,15 @@ final class QuickCaptureCoordinatorViewModel {
             scheduleEmptyDraftCleanup(document: document)
         }
         let conflictTask = spaceConflictTask
-        let clearingTask = clearDraftTask
+        let clearingTasks = Array(clearDraftTasks.values)
         let sendingTasks = Array(sendTasks.values)
         let observingTasks = Array(draftSubscriptionTasks.values)
         conflictTask?.cancel()
-        clearingTask?.cancel()
+        for task in clearingTasks { task.cancel() }
         for task in sendingTasks { task.cancel() }
         for task in observingTasks { task.cancel() }
         await conflictTask?.value
-        await clearingTask?.value
+        for task in clearingTasks { await task.value }
         for task in sendingTasks { await task.value }
         for task in observingTasks { await task.value }
         for task in cleanupTasks.values { await task.value }
@@ -511,12 +513,13 @@ final class QuickCaptureCoordinatorViewModel {
         let generation = beginDraftOperation()
         let operationId = UUID()
         clearDraftOperationId = operationId
+        clearDraftOperationGeneration = generation
         isProcessing = true
         finishEditing()
         let task = Task {
             await clearReviewedDraft(confirmation, generation: generation, operationId: operationId)
         }
-        clearDraftTask = task
+        clearDraftTasks[operationId] = task
         return task
     }
 
@@ -526,11 +529,17 @@ final class QuickCaptureCoordinatorViewModel {
         operationId: UUID
     ) async {
         defer {
+            // The clear may have reopened a fresh document in this generation.
+            // Its busy lease belongs to the operation, not the deleted document.
+            let ownsBusyState = clearDraftOperationId == operationId &&
+                clearDraftOperationGeneration == generation && draftGeneration == generation
+            clearDraftTasks.removeValue(forKey: operationId)
             if clearDraftOperationId == operationId {
                 clearDraftOperationId = nil
-                clearDraftTask = nil
-                isProcessing = false
+                clearDraftOperationGeneration = nil
             }
+            // A retired clear cannot unlock a newer action or a published sheet.
+            if ownsBusyState && !hasPublished { isProcessing = false }
         }
         func isCurrentOperation() -> Bool {
             clearDraftOperationId == operationId && isCurrentDraftOperation(generation) && !hasPublished
@@ -843,11 +852,24 @@ final class QuickCaptureCoordinatorViewModel {
         onCancelSpaceSwitch()
         onCancelClearDraft()
         spaceConflictTask?.cancel()
-        clearDraftTask?.cancel()
+        retireClearDraftOperations()
         retireSendOperations()
         draftGeneration += 1
         refreshDraftSubscriptions()
         return draftGeneration
+    }
+
+    private func retireClearDraftOperations() {
+        // Replacing the draft must not stay busy while a cancelled original
+        // clear/reopen RPC is still finishing. Retire only this clear's lease.
+        if clearDraftOperationId != nil, clearDraftOperationGeneration == draftGeneration, !hasPublished {
+            isProcessing = false
+        }
+        clearDraftOperationId = nil
+        clearDraftOperationGeneration = nil
+        // Actual completion removes each handle; dismissal still owns all of
+        // them even when another clear has been admitted on a replacement.
+        for task in clearDraftTasks.values { task.cancel() }
     }
 
     private func retireSendOperations() {
