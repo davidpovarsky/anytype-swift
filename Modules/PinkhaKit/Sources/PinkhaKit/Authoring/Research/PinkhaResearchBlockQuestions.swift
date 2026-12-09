@@ -45,6 +45,16 @@ public struct PinkhaResearchBlockQuestions: Sendable {
         public var question: PinkhaOpenQuestion { input.question }
     }
 
+    /// Captures the complete block list as well as the displayed cohort. A
+    /// filter cannot hide a changed question from fresh-entry validation.
+    public struct StudyRequest: Sendable {
+        public let scope: Scope
+        public let snapshotID: UUID
+        public let questionIDs: [UUID]
+        public let startingQuestionID: UUID
+        fileprivate let allRows: [Row]
+    }
+
     public let scope: Scope
     public let snapshotID: UUID
     public let rows: [Row]
@@ -70,6 +80,53 @@ public struct PinkhaResearchBlockQuestions: Sendable {
         self.rows = rows
         self.openCount = openCount
         self.resolvedCount = resolvedCount
+    }
+
+    /// Use the board's original search/kind/status behavior without changing
+    /// the board's own filters or the original native question order.
+    public func filteredRows(query: String = "", includesResolved: Bool = true,
+                             kind: PinkhaQuestionKind? = nil) -> [Row] {
+        let board = PinkhaResearchBoardProjection(spaceID: scope.spaceID, sources: [],
+            questions: rows.map(\.question), related: nil, query: query,
+            includesResolved: includesResolved, questionKind: kind)
+        let matchingIDs = Set(board.questions.map(\.id))
+        return rows.filter { matchingIDs.contains($0.id) }
+    }
+
+    public func prepareStudy(query: String = "", includesResolved: Bool = true,
+                             kind: PinkhaQuestionKind? = nil,
+                             startingAt questionID: UUID? = nil) throws -> StudyRequest {
+        let selected = filteredRows(query: query, includesResolved: includesResolved, kind: kind)
+        guard let first = selected.first else { throw PinkhaResearchError.missingItem }
+        let startingID = questionID ?? first.id
+        guard selected.contains(where: { $0.id == startingID }) else {
+            throw PinkhaResearchError.missingItem
+        }
+        return StudyRequest(scope: scope, snapshotID: snapshotID,
+                            questionIDs: selected.map(\.id), startingQuestionID: startingID,
+                            allRows: rows)
+    }
+
+    /// Call on the projection built from the NEW accepted original read. The
+    /// observation UUID is not a native revision or write acknowledgement.
+    /// Compare complete original witnesses in linear order, including hidden
+    /// rows, before supplying the captured UUID cohort to the original Study.
+    public func study(for request: StudyRequest) throws -> PinkhaResearchQuestionStudy {
+        guard scope == request.scope, snapshotID != request.snapshotID,
+              rows.count == request.allRows.count else {
+            throw PinkhaResearchError.missingItem
+        }
+        for (current, expected) in zip(rows, request.allRows) {
+            let originalWitness = try PinkhaResearchQuestionSources.Input(
+                question: current.question, questionSnapshotID: request.snapshotID)
+            guard originalWitness == expected.input else { throw PinkhaResearchError.missingItem }
+        }
+        let selectedIDs = Set(request.questionIDs)
+        let questions = rows.filter { selectedIDs.contains($0.id) }.map(\.question)
+        guard questions.map(\.id) == request.questionIDs else { throw PinkhaResearchError.missingItem }
+        return try PinkhaResearchQuestionStudy(questions: questions, spaceID: scope.spaceID,
+            objectID: scope.objectID, snapshotID: snapshotID,
+            startingAt: request.startingQuestionID)
     }
 
     public func selection(for id: UUID) throws -> PinkhaResearchQuestionSources.Input {
