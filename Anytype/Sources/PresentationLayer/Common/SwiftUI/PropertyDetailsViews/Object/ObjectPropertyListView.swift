@@ -93,16 +93,17 @@ struct ObjectPropertyListView: View {
     }
 
     private var listContent: some View {
-        Group {
+        let snapshot = viewModel.deletionSnapshot
+        return Group {
             workflowStatus
             header
-            ForEach(viewModel.options) { option in
+            ForEach(snapshot.options) { option in
                 optionRow(with: option)
                     .deleteDisabled(option.disableDeletion || !viewModel.canChangeOptions)
             }
             .if(viewModel.configuration.isEditable, transform: {
                 $0.onDelete {
-                    viewModel.onOptionDelete(with: $0)
+                    viewModel.onOptionDelete(with: $0, snapshot: snapshot)
                 }
             })
         }

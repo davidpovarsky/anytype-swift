@@ -414,6 +414,189 @@ final class ObjectPropertyListOperationLifetimeTests: XCTestCase {
         XCTAssertNil(h.model.workflow.confirmationID)
         await h.stopAndAssert()
     }
+
+    func testRetainedDeleteCallbackRejectsReorderedQualifiedRows() async {
+        let h = ObjectRelationHarness()
+        await h.ready()
+        let snapshot = h.model.deletionSnapshot
+        let retainedDelete = { [snapshot] (indices: IndexSet) in
+            h.model.onOptionDelete(with: indices, snapshot: snapshot)
+        }
+        XCTAssertEqual(snapshot.options.map(\.id), ["a", "b"])
+        h.selected.emit(["b", "a"])
+        await objectRelationWait { h.model.selectedOptionsIds == ["b", "a"] }
+        await h.model.searchTextChanged(h.model.searchKey)
+        XCTAssertEqual(h.model.options.map(\.id), ["b", "a"])
+        XCTAssertTrue(h.model.canChangeOptions)
+
+        retainedDelete(IndexSet(integer: 0))
+
+        XCTAssertNotNil(h.model.interactionError)
+        XCTAssertNil(h.model.workflow.confirmationID)
+        XCTAssertFalse(h.model.workflow.isWorking)
+        XCTAssertTrue(h.output.deletions.isEmpty)
+        XCTAssertTrue(h.actions.archiveCalls.isEmpty)
+        XCTAssertTrue(h.actions.duplicateCalls.isEmpty)
+        XCTAssertTrue(h.selected.calls.isEmpty)
+        await h.stopAndAssert()
+    }
+
+    func testRetainedDeleteCallbackRejectsReplacedRowsWithSameSearchKey() async {
+        let h = ObjectRelationHarness()
+        await h.ready()
+        let snapshot = h.model.deletionSnapshot
+        let retainedDelete = { [snapshot] (indices: IndexSet) in
+            h.model.onOptionDelete(with: indices, snapshot: snapshot)
+        }
+        h.search.catalog = [objectRelationOption("c"), h.b]
+        await h.model.searchTextChanged(h.model.searchKey)
+        XCTAssertEqual(h.model.searchKey, snapshot.search)
+        XCTAssertEqual(h.model.options.map(\.id), ["c", "b"])
+        XCTAssertTrue(h.model.canChangeOptions)
+
+        retainedDelete(IndexSet(integer: 0))
+
+        XCTAssertNotNil(h.model.interactionError)
+        XCTAssertNil(h.model.workflow.confirmationID)
+        XCTAssertTrue(h.output.deletions.isEmpty)
+        XCTAssertTrue(h.actions.archiveCalls.isEmpty)
+        XCTAssertTrue(h.selected.calls.isEmpty)
+        await h.stopAndAssert()
+    }
+
+    func testRetainedDeleteCallbackRejectsChangedRowContentWithSameIDsAndSearchKey() async {
+        let h = ObjectRelationHarness()
+        await h.ready()
+        let snapshot = h.model.deletionSnapshot
+        let retainedDelete = { [snapshot] (indices: IndexSet) in
+            h.model.onOptionDelete(with: indices, snapshot: snapshot)
+        }
+        h.search.catalog = [
+            objectRelationOption("a", title: "מקור מעודכן", noDelete: true), h.b
+        ]
+        await h.model.searchTextChanged(h.model.searchKey)
+        XCTAssertEqual(h.model.searchKey, snapshot.search)
+        XCTAssertEqual(h.model.options.map(\.id), snapshot.options.map(\.id))
+        XCTAssertNotEqual(h.model.options, snapshot.options)
+        XCTAssertTrue(h.model.canChangeOptions)
+
+        retainedDelete(IndexSet(integer: 0))
+
+        XCTAssertNotNil(h.model.interactionError)
+        XCTAssertNil(h.model.workflow.confirmationID)
+        XCTAssertTrue(h.output.deletions.isEmpty)
+        XCTAssertTrue(h.actions.archiveCalls.isEmpty)
+        XCTAssertTrue(h.selected.calls.isEmpty)
+        await h.stopAndAssert()
+    }
+
+    func testRetainedDeleteCallbackRejectsChangedQueryEvenWhenRowsAreEqual() async {
+        let h = ObjectRelationHarness()
+        await h.ready()
+        let snapshot = h.model.deletionSnapshot
+        let retainedDelete = { [snapshot] (indices: IndexSet) in
+            h.model.onOptionDelete(with: indices, snapshot: snapshot)
+        }
+        h.model.searchText = "מקור חדש"
+        await h.model.searchTextChanged(h.model.searchKey)
+        XCTAssertNotEqual(h.model.searchKey, snapshot.search)
+        XCTAssertEqual(h.model.options, snapshot.options)
+        XCTAssertTrue(h.model.canChangeOptions)
+
+        retainedDelete(IndexSet(integer: 1))
+
+        XCTAssertNotNil(h.model.interactionError)
+        XCTAssertNil(h.model.workflow.confirmationID)
+        XCTAssertTrue(h.output.deletions.isEmpty)
+        XCTAssertTrue(h.actions.archiveCalls.isEmpty)
+        XCTAssertTrue(h.selected.calls.isEmpty)
+        await h.stopAndAssert()
+    }
+
+    func testRetainedDeleteCallbackRejectsNewPresentationOfEqualRows() async {
+        let h = ObjectRelationHarness()
+        await h.ready()
+        let snapshot = h.model.deletionSnapshot
+        let retainedDelete = { [snapshot] (indices: IndexSet) in
+            h.model.onOptionDelete(with: indices, snapshot: snapshot)
+        }
+        h.model.presentationDidDisappear()
+        await objectRelationWait {
+            h.selected.subscriptions.active == 0 && h.readerReturned == h.readers.count
+        }
+        await h.ready()
+        XCTAssertNotEqual(h.model.searchKey.presentation, snapshot.search.presentation)
+        XCTAssertEqual(h.model.options, snapshot.options)
+        XCTAssertTrue(h.model.canChangeOptions)
+
+        retainedDelete(IndexSet(integer: 0))
+
+        XCTAssertNotNil(h.model.interactionError)
+        XCTAssertNil(h.model.workflow.confirmationID)
+        XCTAssertTrue(h.output.deletions.isEmpty)
+        XCTAssertTrue(h.actions.archiveCalls.isEmpty)
+        XCTAssertTrue(h.selected.calls.isEmpty)
+        await h.stopAndAssert()
+    }
+
+    func testCurrentRenderedDeleteCallbackConfirmsAndArchivesExactlyItsOriginalRow() async {
+        let h = ObjectRelationHarness()
+        await h.ready()
+        let snapshot = h.model.deletionSnapshot
+        let retainedDelete = { [snapshot] (indices: IndexSet) in
+            h.model.onOptionDelete(with: indices, snapshot: snapshot)
+        }
+        XCTAssertEqual(snapshot.options[1], h.b)
+        h.actions.archiveGate.manual = true
+
+        retainedDelete(IndexSet(integer: 1))
+
+        XCTAssertNil(h.model.interactionError)
+        XCTAssertEqual(h.output.deletions.count, 1)
+        XCTAssertTrue(h.actions.archiveCalls.isEmpty)
+        XCTAssertTrue(h.selected.calls.isEmpty)
+        h.output.deletions[0](true)
+        await objectRelationWait { h.actions.archiveGate.active == 1 }
+        XCTAssertEqual(h.actions.archiveCalls.count, 1)
+        XCTAssertEqual(h.actions.archiveCalls[0].ids, ["b"])
+        XCTAssertTrue(h.actions.archiveCalls[0].value)
+        XCTAssertTrue(h.selected.calls.isEmpty)
+        h.actions.archiveGate.release()
+        await objectRelationWait { !h.model.workflow.isWorking }
+        XCTAssertEqual(h.selected.calls, ["unlink:b"])
+        XCTAssertEqual(h.model.workflow.knownArchivedID, "b")
+        XCTAssertTrue(h.model.workflow.originalOperationReturned)
+        XCTAssertEqual(h.model.options.map(\.id), ["a"])
+
+        retainedDelete(IndexSet(integer: 1))
+
+        XCTAssertEqual(h.output.deletions.count, 1)
+        XCTAssertEqual(h.actions.archiveCalls.count, 1)
+        XCTAssertNotNil(h.model.interactionError)
+        await h.stopAndAssert()
+    }
+
+    func testReadonlyRenderedDeleteCallbackKeepsOriginalInspectionAvailable() async {
+        let option = objectRelationOption("a")
+        let h = ObjectRelationHarness(editable: false, preloaded: [option])
+        await h.ready()
+        let snapshot = h.model.deletionSnapshot
+        let retainedDelete = { [snapshot] (indices: IndexSet) in
+            h.model.onOptionDelete(with: indices, snapshot: snapshot)
+        }
+        XCTAssertFalse(snapshot.mayDelete)
+
+        retainedDelete(IndexSet(integer: 0))
+        h.model.onOpenAsObject(option)
+
+        XCTAssertNil(h.model.interactionError)
+        XCTAssertNil(h.model.workflow.confirmationID)
+        XCTAssertTrue(h.output.deletions.isEmpty)
+        XCTAssertTrue(h.actions.archiveCalls.isEmpty)
+        XCTAssertTrue(h.selected.calls.isEmpty)
+        XCTAssertEqual(h.output.opened, [option.objectScreenData])
+        await h.stopAndAssert()
+    }
 }
 
 @MainActor

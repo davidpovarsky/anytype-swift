@@ -1319,3 +1319,18 @@ There are 69 authored original App-target methods: 20 search/reader, 27 operatio
 All 69 App methods, Swift compilation, mounted UI, keyboard, RTL, iPad/iPhone, storage/reopen, native authorization and Native acceptance are NOT_RUN in this GCP-only lane. Source integrity is not runtime acceptance. No historical checker is replayed and no gate is weakened.
 
 The held original producer has no implemented authoritative rollback/reload or create-idempotence contract. A new coordinator or a reopened application is not proof of recovery; durable cross-session recovery remains OPEN with its original owners. Native service return is not a separate durable storage or sync acknowledgment. This exception does not implement or claim either contract.
+
+## 2026-12-09 — Original Object/File rendered-delete correspondence correction
+
+Owner: agent-e6604d60d24c436c8a635beca4de9641 / chat-5ffd8605bd054ec092acbe84f5f2d7b9. Task: 1221361969631409. Positive exact correction grant: d886cfb07b1e771dc840eb2f13222c62e1072df6572a28d200d4dbbc70849d10.
+
+Historical source d20ec5deefdd0083f97e69c1a4335dcd7afb8ab8 and final f995c51d21af5480783709025d27526b6206184b remain intact. The independent source peer identified a retained-index defect: a delete callback from rendered [A,B] could resolve index 0 against a later qualified [B,A] result. This is a source counterexample; no runtime reproduction or acceptance is claimed. The historical SOURCE_BLOCKED verdict is retained.
+
+This normal corrective successor changes only:
+- ObjectPropertyListViewModel.swift: an immutable value snapshot of the rendered options, full option equality, raw object/Space identifiers, actual SearchKey/presentation and consumer availability. The complete snapshot is checked before interpreting an IndexSet or reserving confirmation. Existing option-specific restrictions, original permission/uncertainty guards and native mutation routes remain unchanged.
+- ObjectPropertyListView.swift: one snapshot is captured when constructing the list; both ForEach and its retained onDelete closure use that value. The snapshot is not reconstructed inside the callback.
+- ObjectPropertyListOperationLifetimeTests.swift: seven additional real-VM retained-callback regressions cover reordered rows, replacement under the same SearchKey, changed row contents, changed query, a new presentation, exact current target archive/unlink, and readonly inspection.
+
+The immediate-call compatibility overload is retained for original synchronous callers and existing fixtures. The actual UI uses the explicit captured-snapshot overload. A stale callback displays a list-changed message and issues no confirmation or mutation; the user must choose a current row. No rollback, authoritative refresh, safe write retry or cross-session producer recovery is invented.
+
+All 69 existing fixture method bodies, the other four Swift bodies, all 34 original contracts, original target/configuration and the complete 182279-byte register prefix are preserved. There are now 76 authored App methods (20 search +34 operation +22 confirmation), all NOT_RUN. Swift compilation, mounted UI, devices, storage/reopen and Native acceptance remain NOT_RUN. Independent source clearance requires review of the exact corrective postimages; it is not product acceptance.

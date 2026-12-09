@@ -260,6 +260,16 @@ final class ObjectPropertyListViewModel {
         let mayRead: Bool
     }
 
+    /// Immutable rows and consumer correspondence captured when the actual
+    /// View builds its delete closure. This value grants no native authority.
+    struct DeletionSnapshot: Equatable {
+        let search: SearchKey
+        let options: [ObjectPropertyOption]
+        let rawIDs: [[UInt8]]
+        let rawSpaces: [[[UInt8]]]
+        let mayDelete: Bool
+    }
+
     private enum ConsumerError: LocalizedError {
         case invalidSearch
         case invalidDuplicate
@@ -353,6 +363,20 @@ final class ObjectPropertyListViewModel {
             retryRevision: retryRevision,
             mayRead: isVisible && configurationMatches && workflow.canPublish
                 && !workflow.isWorking && (preloadedReadOnlyOptions != nil || hasSelectionSnapshot)
+        )
+    }
+
+    var deletionSnapshot: DeletionSnapshot {
+        let renderedOptions = options
+        return DeletionSnapshot(
+            search: searchKey,
+            options: renderedOptions,
+            rawIDs: renderedOptions.map { Array($0.id.utf8) },
+            rawSpaces: renderedOptions.map {
+                [Array(($0.screenData?.spaceId ?? "").utf8),
+                 Array(($0.objectScreenData?.spaceId ?? "").utf8)]
+            },
+            mayDelete: canChangeOptions
         )
     }
 
@@ -544,16 +568,33 @@ final class ObjectPropertyListViewModel {
         startMutation(.duplicate, option: option)
     }
 
+    /// Convenience for immediate callers. A retained UI callback must pass the
+    /// snapshot captured with its rendered rows, as the original View does.
     func onOptionDelete(with indexSet: IndexSet) {
+        onOptionDelete(with: indexSet, snapshot: deletionSnapshot)
+    }
+
+    func onOptionDelete(with indexSet: IndexSet, snapshot: DeletionSnapshot) {
         guard !indexSet.isEmpty else { return }
-        guard indexSet.count == 1, let index = indexSet.first, options.indices.contains(index) else {
+        // Validate the complete rendered snapshot before interpreting any index.
+        // A newer successful search cannot authorize an older row callback.
+        guard snapshot == deletionSnapshot else {
+            interactionError = ObjectPropertyListWorkflow.text(
+                "The list has changed. Choose the object again before deleting it.",
+                "הרשימה השתנתה. יש לבחור שוב את האובייקט לפני מחיקתו."
+            )
+            return
+        }
+        guard snapshot.mayDelete else { return }
+        guard indexSet.count == 1, let index = indexSet.first,
+              snapshot.options.indices.contains(index) else {
             interactionError = ObjectPropertyListWorkflow.text(
                 "Choose one object at a time for this confirmation.",
                 "יש לבחור אובייקט אחד בכל פעם לאישור הזה."
             )
             return
         }
-        onOptionDelete(options[index])
+        onOptionDelete(snapshot.options[index])
     }
 
     func onOptionDelete(_ option: ObjectPropertyOption) {
