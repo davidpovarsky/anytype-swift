@@ -14,8 +14,8 @@ protocol CrossSpaceParticipantsStorageProtocol: AnyObject, Sendable {
 
 actor CrossSpaceParticipantsStorage: CrossSpaceParticipantsStorageProtocol {
 
-    private let subscriptionBuilder: any CrossSpaceParticipantsSubscriptionBuilderProtocol = Container.shared.crossSpaceParticipantsSubscriptionBuilder()
-    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol = Container.shared.subscriptionStorageProvider()
+    private let subscriptionBuilder: any CrossSpaceParticipantsSubscriptionBuilderProtocol
+    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol
     private let subscriptionStorage: any SubscriptionStorageProtocol
 
     private let allParticipantsStream = AsyncToManyStream<[Participant]>()
@@ -29,6 +29,17 @@ actor CrossSpaceParticipantsStorage: CrossSpaceParticipantsStorageProtocol {
     }
 
     init() {
+        self.subscriptionBuilder = Container.shared.crossSpaceParticipantsSubscriptionBuilder()
+        self.subscriptionStorageProvider = Container.shared.subscriptionStorageProvider()
+        self.subscriptionStorage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionBuilder.subscriptionId)
+    }
+
+    init(
+        subscriptionBuilder: any CrossSpaceParticipantsSubscriptionBuilderProtocol,
+        subscriptionStorageProvider: any SubscriptionStorageProviderProtocol
+    ) {
+        self.subscriptionBuilder = subscriptionBuilder
+        self.subscriptionStorageProvider = subscriptionStorageProvider
         self.subscriptionStorage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionBuilder.subscriptionId)
     }
 
