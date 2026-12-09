@@ -117,7 +117,7 @@ final class PinkhaDOCXPropertyOrderingTests: XCTestCase {
             let expected = expectations[index]
             let run = try only(paragraph.descendants("w:r"))
             let properties = run.children.filter { $0.name == "w:rPr" }
-            let names = expectedRunProperties(expected.0, colored: expected.1, hebrew: expected.2)
+            let names = expectedRunProperties(expected.0, colored: expected.1, hebrew: expected.2, rtl: false)
             XCTAssertEqual(properties.count, names.isEmpty ? 0 : 1)
             XCTAssertEqual(properties.first?.children.map(\.name) ?? [], names, expected.3)
             XCTAssertEqual(Data(paragraph.visibleText.utf8), Data(expected.3.utf8))
@@ -153,9 +153,9 @@ final class PinkhaDOCXPropertyOrderingTests: XCTestCase {
         let properties = try child("w:rPr", run)
         XCTAssertEqual(properties.children.map(\.name),
                        ["w:rFonts", "w:b", "w:bCs", "w:i", "w:iCs",
-                        "w:strike", "w:color", "w:u", "w:rtl", "w:lang"])
+                        "w:strike", "w:color", "w:u", "w:lang"])
         XCTAssertEqual(try child("w:color", properties).attributes, ["w:val": "112233"])
-        XCTAssertEqual(try child("w:rtl", properties).attributes, [:])
+        XCTAssertTrue(properties.children.filter { $0.name == "w:rtl" }.isEmpty)
         XCTAssertEqual(try child("w:lang", properties).attributes, ["w:bidi": "he-IL"])
         XCTAssertEqual(run.descendants("w:tab").count, 1)
         XCTAssertEqual(run.descendants("w:br").count, 1)
@@ -366,12 +366,12 @@ final class PinkhaDOCXPropertyOrderingTests: XCTestCase {
     }
 
     private func expectedRunProperties(_ styles: PinkhaAuthoringInlineStyle,
-                                       colored: Bool, hebrew: Bool) -> [String] {
+                                       colored: Bool, hebrew: Bool, rtl: Bool) -> [String] {
         let present: [String: Bool] = [
             "w:rFonts": styles.contains(.code), "w:b": styles.contains(.bold),
             "w:bCs": styles.contains(.bold), "w:i": styles.contains(.italic),
             "w:iCs": styles.contains(.italic), "w:strike": styles.contains(.strikethrough),
-            "w:color": colored, "w:u": styles.contains(.underline), "w:rtl": hebrew, "w:lang": hebrew
+            "w:color": colored, "w:u": styles.contains(.underline), "w:rtl": rtl, "w:lang": hebrew
         ]
         return Self.runPropertyOrder.filter { present[$0] == true }
     }
