@@ -1,0 +1,2330 @@
+--- a/Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift
++++ b/Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift
+@@ -10,12 +10,17 @@
+ @MainActor
+ @Observable
+ final class ObjectTypeSearchViewModel {
+-    var state = State.searchResults([])
++    var state = State.loading
+     var searchText = ""
+     var showPasteButton = false
+-    var newTypeInfo: CreateObjectTypeData?
++    var newTypeInfo: CreationPresentation?
+     var toastData: ToastBarData?
+     var participantCanEdit = false
++    private(set) var isInstalling = false
++    private(set) var installingTypeID: String?
++    private(set) var selectionError: String?
++    private(set) var hasCompletedSelection = false
++    private(set) var isVisible = false
+ 
+     @ObservationIgnored
+     let settings: ObjectTypeSearchViewSettings
+@@ -38,8 +43,37 @@
+     @ObservationIgnored
+     private let onSelect: (TypeSelectionResult) -> Void
+     @ObservationIgnored
+-    private var searchTask: Task<(), any Error>?
+-    
++    private var searchTask: Task<Void, Never>?
++    @ObservationIgnored
++    private var installTask: Task<Void, Never>?
++    @ObservationIgnored
++    private var presentationID: UUID?
++    @ObservationIgnored
++    private var searchRequest: SearchRequest?
++    @ObservationIgnored
++    private var pendingInstall: SelectionRequest?
++    @ObservationIgnored
++    private var creation: CreationLifetime?
++
++    private struct SearchRequest {
++        let id = UUID()
++        let presentationID: UUID
++        let text: String
++    }
++
++    private struct SelectionRequest {
++        let id = UUID()
++        let presentationID: UUID
++        let searchID: UUID
++        let sourceType: ObjectType
++    }
++
++    private struct CreationLifetime {
++        let presentation: CreationPresentation
++        var appeared = false
++        var disappeared = false
++    }
++
+     init(
+         spaceId: String,
+         settings: ObjectTypeSearchViewSettings,
+@@ -53,134 +87,353 @@
+     
+     func onAppear() {
+         AnytypeAnalytics.instance().logScreenObjectTypeSearch()
+-        
+-        search(text: searchText)
++        isVisible = true
++        if presentationID == nil {
++            presentationID = UUID()
++            hasCompletedSelection = false
++            selectionError = nil
++            toastData = nil
++        }
++        participantCanEdit = accountParticipantStorage.canEdit(spaceId: spaceId)
++        // The original creation form covers this view. Its actual dismissal,
++        // rather than the parent's intermediate appearance, resumes searching.
++        if creation == nil, !hasCompletedSelection {
++            search(text: searchText)
++        }
+         updatePasteButton()
+     }
+-    
++
++    func onDisappear() {
++        isVisible = false
++        participantCanEdit = false
++        retireSearch()
++        // A requested cover retains only its callback identity. Publication
++        // additionally requires the matching original child to have appeared.
++        if creation == nil {
++            retirePresentation()
++        }
++        // Do not cancel installTask: original Invocation may return caller
++        // cancellation while its admitted native WorkspaceObjectAdd still runs.
++    }
++
+     func subscribeOnParticipant() async {
+-        for await participant in accountParticipantStorage.participantSequence(spaceId: spaceId) {
+-            participantCanEdit = participant.canEdit
+-        }
+-    }
+-    
++        guard let ownerID = presentationID else { return }
++        for await participants in accountParticipantStorage.participantsSequence {
++            guard !Task.isCancelled, isVisible, presentationID == ownerID else { return }
++            // Observe removal as well as a changed participant. This is only
++            // original UI availability, never a new native permission receipt.
++            participantCanEdit = participants.first { $0.spaceId == spaceId }?.canEdit ?? false
++        }
++    }
++
+     func handlePasteboard() async {
++        guard let ownerID = presentationID else { return }
+         for await _ in pasteboardHelper.pasteboardChangePublisher().values {
++            guard !Task.isCancelled, isVisible, presentationID == ownerID else { return }
+             updatePasteButton()
+         }
+     }
+-    
++
+     func updatePasteButton() {
+         withAnimation {
+             showPasteButton = settings.allowPaste && pasteboardHelper.hasSlots
+         }
+     }
+-    
++
+     func search(text: String) {
+-        searchTask?.cancel()
+-        
+-        searchTask = Task {
+-            let spaceType = spaceViewsStorage.spaceView(spaceId: spaceId)?.spaceType
+-            let effectiveShowChat = settings.showChat && spaceType != .oneToOne
+-
+-            let pinnedTypes = settings.showPins ? try await typesService.searchPinnedTypes(text: text, spaceId: spaceId) : []
+-            let listTypes = settings.showLists ? try await typesService.searchListTypes(
+-                text: searchText, includePins: !settings.showPins, spaceId: spaceId
+-            ) : []
+-            let objectTypes = try await typesService.searchObjectTypes(
+-                text: searchText,
+-                includePins: !settings.showPins,
+-                includeLists: false,
+-                includeBookmarks: true,
+-                includeFiles: settings.showFiles,
+-                includeChat: effectiveShowChat,
+-                includeTemplates: settings.showTemplates,
+-                incudeNotForCreation: settings.incudeNotForCreation,
+-                spaceId: spaceId
+-            ).map { ObjectType(details: $0) }
+-            let libraryTypes = text.isNotEmpty ? try await typesService.searchLibraryObjectTypes(
+-                text: text, includeInstalledTypes: false, spaceId: spaceId
+-            ).map { ObjectType(details: $0) } : []
+-            let defaultType = try objectTypeProvider.defaultObjectType(spaceId: spaceId)
+-            
+-            let sectionData: [SectionData] = Array.builder {
+-                if pinnedTypes.isNotEmpty {
+-                    SectionData(
+-                        section: .pins,
+-                        types: buildTypeData(types: pinnedTypes, defaultType: defaultType)
+-                    )
++        guard isVisible, let ownerID = presentationID,
++              creation == nil, !hasCompletedSelection else { return }
++        retireSearch()
++        let request = SearchRequest(presentationID: ownerID, text: text)
++        searchRequest = request
++        state = .loading
++        selectionError = nil
++
++        let service = typesService
++        let provider = objectTypeProvider
++        let settings = settings
++        let spaceID = spaceId
++        let spaceType = spaceViewsStorage.spaceView(spaceId: spaceID)?.spaceType
++        let effectiveShowChat = settings.showChat && spaceType != .oneToOne
++
++        searchTask = Task { [weak self] in
++            guard !Task.isCancelled, self?.isCurrentSearch(request) == true else { return }
++            do {
++                let pinnedTypes = settings.showPins
++                    ? try await service.searchPinnedTypes(text: text, spaceId: spaceID) : []
++                guard !Task.isCancelled, self?.isCurrentSearch(request) == true else { return }
++
++                let listTypes = settings.showLists ? try await service.searchListTypes(
++                    text: text, includePins: !settings.showPins, spaceId: spaceID
++                ) : []
++                guard !Task.isCancelled, self?.isCurrentSearch(request) == true else { return }
++
++                let objectTypes = try await service.searchObjectTypes(
++                    text: text,
++                    includePins: !settings.showPins,
++                    includeLists: false,
++                    includeBookmarks: true,
++                    includeFiles: settings.showFiles,
++                    includeChat: effectiveShowChat,
++                    includeTemplates: settings.showTemplates,
++                    incudeNotForCreation: settings.incudeNotForCreation,
++                    spaceId: spaceID
++                ).map { ObjectType(details: $0) }
++                guard !Task.isCancelled, self?.isCurrentSearch(request) == true else { return }
++
++                let libraryTypes = text.isNotEmpty ? try await service.searchLibraryObjectTypes(
++                    text: text, includeInstalledTypes: false, spaceId: spaceID
++                ).map { ObjectType(details: $0) } : []
++                guard !Task.isCancelled, self?.isCurrentSearch(request) == true else { return }
++
++                let defaultType = try provider.defaultObjectType(spaceId: spaceID)
++                guard !Task.isCancelled, let self, self.isCurrentSearch(request) else { return }
++                let sectionData: [SectionData] = Array.builder {
++                    if pinnedTypes.isNotEmpty {
++                        SectionData(
++                            section: .pins,
++                            types: self.buildTypeData(types: pinnedTypes, defaultType: defaultType),
++                            requestID: request.id
++                        )
++                    }
++                    if listTypes.isNotEmpty {
++                        SectionData(
++                            section: .lists,
++                            types: self.buildTypeData(types: listTypes, defaultType: defaultType),
++                            requestID: request.id
++                        )
++                    }
++                    if objectTypes.isNotEmpty {
++                        SectionData(
++                            section: .objects,
++                            types: self.buildTypeData(types: objectTypes, defaultType: defaultType),
++                            requestID: request.id
++                        )
++                    }
++                    if libraryTypes.isNotEmpty {
++                        SectionData(
++                            section: .library,
++                            types: self.buildTypeData(types: libraryTypes, defaultType: defaultType),
++                            requestID: request.id
++                        )
++                    }
+                 }
+-                if listTypes.isNotEmpty {
+-                    SectionData(
+-                        section: .lists,
+-                        types: buildTypeData(types: listTypes, defaultType: defaultType)
+-                    )
++                self.searchTask = nil
++                withAnimation(.easeOut(duration: 0.2)) {
++                    self.state = sectionData.isNotEmpty
++                        ? .searchResults(sectionData) : .emptyScreen(query: text)
+                 }
+-                if objectTypes.isNotEmpty {
+-                    SectionData(
+-                        section: .objects,
+-                        types: buildTypeData(types: objectTypes, defaultType: defaultType)
+-                    )
+-                }
+-                if libraryTypes.isNotEmpty {
+-                    SectionData(
+-                        section: .library,
+-                        types: buildTypeData(types: libraryTypes, defaultType: defaultType)
+-                    )
+-                }
+-            }
+-            
+-            try Task.checkCancellation()
+-            
+-            withAnimation(.easeOut(duration: 0.2)) {
+-                if sectionData.isNotEmpty {
+-                    state = .searchResults(sectionData)
+-                } else {
+-                    state = .emptyScreen
+-                }
+-            }
+-        }
+-    }
+-    
+-    func didSelectType(_ type: ObjectType, section: SectionType) {
++            } catch {
++                guard !Task.isCancelled, let self, self.isCurrentSearch(request) else { return }
++                self.searchTask = nil
++                // A provider's CancellationError in an uncancelled current
++                // request is a visible failure, not successful empty results.
++                self.state = .failed(query: text, message: error.localizedDescription)
++            }
++        }
++    }
++
++    func retrySearch() {
++        // This retries reads only. An install is never automatically repeated.
++        search(text: searchText)
++    }
++
++    func canSelectType(_ type: ObjectType, section: SectionType, requestID: UUID) -> Bool {
++        guard canBeginSelection, containsCurrent(type, section: section, requestID: requestID) else {
++            return false
++        }
++        // Installed-type navigation and Set query selection are read-only.
++        return section != .library || participantCanEdit
++    }
++
++    func didSelectType(_ type: ObjectType, section: SectionType, requestID: UUID) {
++        guard canBeginSelection, containsCurrent(type, section: section, requestID: requestID),
++              let ownerID = presentationID else { return }
++        if section != .library {
++            hasCompletedSelection = true
++            AnytypeAnalytics.instance().logTypeSearchResult()
++            onSelect(.objectType(type: type))
++            return
++        }
++
++        // Re-read the original participant observation at the actual action.
++        // Native service authorization and inherited dispatch context stay intact.
++        guard accountParticipantStorage.canEdit(spaceId: spaceId) else { return }
++        let request = SelectionRequest(
++            presentationID: ownerID, searchID: requestID, sourceType: type
++        )
++        pendingInstall = request
++        isInstalling = true
++        installingTypeID = type.id
++        selectionError = nil
+         AnytypeAnalytics.instance().logTypeSearchResult()
+-        
+-        Task {
+-            if section == .library {
+-                let newTypeDetails = try await workspaceService.installObject(spaceId: spaceId, objectId: type.id)
+-                let newType = ObjectType(details: newTypeDetails)
+-                
+-                toastData = ToastBarData(Loc.ObjectType.addedToLibrary(type.displayName))
+-                
+-                onSelect(.objectType(type: newType))
+-            } else {
+-                onSelect(.objectType(type: type))
+-            }
+-        }
+-    }
+-    
++
++        let service = workspaceService
++        let spaceID = spaceId
++        installTask = Task { [weak self] in
++            guard !Task.isCancelled, self?.mayEnterInstall(request) == true else {
++                self?.finishInstallWithoutPublication(request)
++                return
++            }
++            do {
++                // Keep this task uncancelled after admission. Retiring a view
++                // suppresses its UI completion while this exact service returns.
++                let details = try await service.installObject(spaceId: spaceID, objectId: type.id)
++                self?.completeInstall(request, details: details)
++            } catch {
++                self?.failInstall(request, error: error)
++            }
++        }
++    }
++
++    var canBeginSelection: Bool {
++        isVisible && presentationID != nil && !hasCompletedSelection
++            && !isInstalling && creation == nil
++    }
++
+     func createObjectFromClipboard() {
+-        Task {
+-            guard pasteboardHelper.hasSlots else {
++        guard canBeginSelection, let ownerID = presentationID else { return }
++        Task { [weak self] in
++            guard let self, self.canBeginSelection, self.presentationID == ownerID else { return }
++            guard self.pasteboardHelper.hasSlots else {
+                 anytypeAssertionFailure("Trying to paste with empty clipboard")
+                 return
+             }
+-            
+-            if !pasteboardHelper.isPasteboardEmpty { // No permission
+-                onSelect(.createFromPasteboard)
+-            }
+-        }
+-        
+-    }
+-    
++
++            if !self.pasteboardHelper.isPasteboardEmpty { // No permission
++                self.hasCompletedSelection = true
++                self.onSelect(.createFromPasteboard)
++            }
++        }
++    }
++
+     func createType(name: String) {
+-        newTypeInfo = CreateObjectTypeData(spaceId: spaceId, name: name, route: .screenObjectTypes)
+-    }
+-
+-    func onCreateTypeSubmit(type: ObjectType) {
++        guard canBeginSelection, let ownerID = presentationID else { return }
++        let presentation = CreationPresentation(
++            ownerID: ownerID,
++            data: CreateObjectTypeData(spaceId: spaceId, name: name, route: .screenObjectTypes)
++        )
++        creation = CreationLifetime(presentation: presentation)
++        newTypeInfo = presentation
++        retireSearch()
++    }
++
++    func creationDidAppear(id: UUID) {
++        guard let current = creation, current.presentation.id == id,
++              !current.disappeared, current.presentation.ownerID == presentationID,
++              newTypeInfo?.id == id else { return }
++        creation?.appeared = true
++    }
++
++    func creationDidDisappear(id: UUID) {
++        guard creation?.presentation.id == id else { return }
++        creation?.disappeared = true
++        // The original form calls dismiss before its synchronous completion.
++        // Its own creation-task guard rejects late writes; keep the matching
++        // callback identity until fullScreenCover's actual onDismiss boundary.
++    }
++
++    func creationDidDismiss() {
++        guard let current = creation else { return }
++        creation = nil
++        newTypeInfo = nil
++        if isVisible, presentationID == current.presentation.ownerID {
++            if !hasCompletedSelection { search(text: searchText) }
++        } else {
++            retirePresentation()
++        }
++    }
++
++    func onCreateTypeSubmit(type: ObjectType, presentationID childID: UUID) {
++        guard let current = creation, current.presentation.id == childID,
++              current.appeared, current.presentation.ownerID == presentationID,
++              !hasCompletedSelection, !isInstalling,
++              !type.id.isEmpty, type.spaceId.utf8.elementsEqual(spaceId.utf8) else { return }
++        hasCompletedSelection = true
+         onSelect(.objectType(type: type))
+     }
+-    
++
++    private func isCurrentSearch(_ request: SearchRequest) -> Bool {
++        isVisible && presentationID == request.presentationID
++            && searchRequest?.id == request.id && creation == nil && !hasCompletedSelection
++            && searchText.utf8.elementsEqual(request.text.utf8)
++    }
++
++    private func containsCurrent(_ type: ObjectType, section: SectionType, requestID: UUID) -> Bool {
++        guard let request = searchRequest, request.id == requestID, isCurrentSearch(request),
++              case .searchResults(let sections) = state else { return false }
++        return sections.contains { data in
++            data.requestID == requestID && data.section == section && data.types.contains {
++                $0.type.id.utf8.elementsEqual(type.id.utf8)
++                    && $0.type.spaceId.utf8.elementsEqual(type.spaceId.utf8)
++                    && $0.type == type
++            }
++        }
++    }
++
++    private func mayEnterInstall(_ request: SelectionRequest) -> Bool {
++        pendingInstall?.id == request.id && isVisible
++            && presentationID == request.presentationID && !hasCompletedSelection
++            && creation == nil
++            && containsCurrent(request.sourceType, section: .library, requestID: request.searchID)
++            && accountParticipantStorage.canEdit(spaceId: spaceId)
++    }
++
++    private func mayPublishInstall(_ request: SelectionRequest) -> Bool {
++        isVisible && presentationID == request.presentationID && !hasCompletedSelection
++            && creation == nil
++            && containsCurrent(request.sourceType, section: .library, requestID: request.searchID)
++    }
++
++    private func finishInstallWithoutPublication(_ request: SelectionRequest) {
++        guard pendingInstall?.id == request.id else { return }
++        pendingInstall = nil
++        installTask = nil
++        isInstalling = false
++        installingTypeID = nil
++    }
++
++    private func completeInstall(_ request: SelectionRequest, details: ObjectDetails) {
++        guard pendingInstall?.id == request.id else { return }
++        let mayPublish = mayPublishInstall(request)
++        finishInstallWithoutPublication(request)
++        guard mayPublish else { return }
++        // Preserve the actual returned object, never rewrite a library source
++        // into a destination object or repair an absent/wrong Space identifier.
++        guard !details.id.isEmpty, details.spaceId.utf8.elementsEqual(spaceId.utf8) else {
++            selectionError = Loc.unknownError
++            return
++        }
++        let newType = ObjectType(details: details)
++        hasCompletedSelection = true
++        toastData = ToastBarData(Loc.ObjectType.addedToLibrary(request.sourceType.displayName))
++        onSelect(.objectType(type: newType))
++    }
++
++    private func failInstall(_ request: SelectionRequest, error: Error) {
++        guard pendingInstall?.id == request.id else { return }
++        let mayPublish = mayPublishInstall(request)
++        finishInstallWithoutPublication(request)
++        guard mayPublish else { return }
++        selectionError = error.localizedDescription
++    }
++
++    private func retireSearch() {
++        searchRequest = nil
++        searchTask?.cancel()
++        searchTask = nil
++    }
++
++    private func retirePresentation() {
++        presentationID = nil
++        retireSearch()
++    }
++
++    deinit {
++        searchTask?.cancel()
++        // Deliberately do not cancel the admitted original installation.
++    }
++
+     func deleteType(_ type: ObjectType) {
+         Task {
+             try await typesService.deleteType(typeId: type.id, spaceId: spaceId)
+--- a/Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift
++++ b/Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift
+@@ -40,28 +40,31 @@
+             header
+             SearchBar(text: $viewModel.searchText, focused: false, placeholder: Loc.search,
+                       textFieldAccessibilityIdentifier: "pinkha-object-type-search-field")
++            selectionStatus
+             content
+             pasteButton
+         }
+         .background(Color.Background.secondary)
+         
+         .snackbar(toastBarData: $viewModel.toastData)
+-        .anytypeSheet(item: $viewModel.newTypeInfo) {
+-            CreateObjectTypeView(data: $0) { type in
+-                viewModel.onCreateTypeSubmit(type: type)
+-            }
++        .anytypeSheet(item: $viewModel.newTypeInfo, onDismiss: {
++            viewModel.creationDidDismiss()
++        }) { presentation in
++            CreateObjectTypeView(data: presentation.data) { type in
++                viewModel.onCreateTypeSubmit(type: type, presentationID: presentation.id)
++            }
++            .onAppear { viewModel.creationDidAppear(id: presentation.id) }
++            .onDisappear { viewModel.creationDidDisappear(id: presentation.id) }
+         }
+         
+         .onChange(of: viewModel.searchText) { viewModel.search(text: $1) }
+         .task {
+             viewModel.onAppear()
+-        }
+-        .task {
+-            await viewModel.subscribeOnParticipant()
+-        }
+-        .task {
+-            await viewModel.handlePasteboard()
+-        }
++            async let participant: Void = viewModel.subscribeOnParticipant()
++            async let pasteboard: Void = viewModel.handlePasteboard()
++            _ = await (participant, pasteboard)
++        }
++        .onDisappear { viewModel.onDisappear() }
+     }
+     
+     @ViewBuilder
+@@ -77,6 +80,7 @@
+                         Image(asset: .X32.plus)
+                             .frame(width: 32, height: 32)
+                     }
++                    .disabled(!viewModel.canBeginSelection)
+                 }
+             }
+         case .navbar:
+@@ -88,6 +92,7 @@
+                         Image(asset: .X32.plus)
+                             .frame(width: 32, height: 32)
+                     }
++                    .disabled(!viewModel.canBeginSelection)
+                     .frame(width: NavigationHeaderConstants.buttonSize, height: NavigationHeaderConstants.buttonSize)
+                     .glassEffectInteractiveIOS26(in: Circle())
+                 }
+@@ -110,23 +115,70 @@
+                     .padding(.horizontal, 20)
+                     .padding(.vertical, 12)
+                 }
+-            }
+-        }
+-    }
+-    
++                .disabled(!viewModel.canBeginSelection)
++            }
++        }
++    }
++    
++    @ViewBuilder
++    private var selectionStatus: some View {
++        if viewModel.isInstalling {
++            HStack(spacing: 8) {
++                ProgressView()
++                AnytypeText(Loc.loadingPleaseWait, style: .caption1Medium)
++                    .foregroundStyle(Color.Text.secondary)
++                Spacer()
++            }
++            .padding(.horizontal, 20)
++            .padding(.vertical, 12)
++            .accessibilityIdentifier("pinkha-object-type-install-progress")
++        }
++        if let error = viewModel.selectionError {
++            VStack(alignment: .leading, spacing: 8) {
++                AnytypeText(error, style: .caption1Medium)
++                    .foregroundStyle(Color.Text.primary)
++                    .multilineTextAlignment(.leading)
++                // Refresh the original read results. This button never repeats
++                // WorkspaceObjectAdd after an ambiguous native failure.
++                Button(Loc.tryAgain) { viewModel.retrySearch() }
++                    .accessibilityIdentifier("pinkha-object-type-refresh-after-failure")
++            }
++            .frame(maxWidth: .infinity, alignment: .leading)
++            .padding(.horizontal, 20)
++            .padding(.vertical, 12)
++            .accessibilityIdentifier("pinkha-object-type-selection-failure")
++        }
++    }
++
+     private var content: some View {
+         Group {
+             switch viewModel.state {
++            case .loading:
++                VStack(spacing: 12) {
++                    ProgressView()
++                    AnytypeText(Loc.loadingPleaseWait, style: .caption1Medium)
++                        .foregroundStyle(Color.Text.secondary)
++                }
++                .frame(maxWidth: .infinity, maxHeight: .infinity)
++                .accessibilityIdentifier("pinkha-object-type-search-loading")
++            case .failed(_, let message):
++                EmptyStateView(
++                    title: Loc.error,
++                    subtitle: message,
++                    style: .error,
++                    buttonData: .init(title: Loc.tryAgain, action: { viewModel.retrySearch() })
++                )
++                .accessibilityIdentifier("pinkha-object-type-search-failure")
+             case .searchResults(let sectionsData):
+                 searchResults(sectionsData: sectionsData)
+-            case .emptyScreen:
++            case .emptyScreen(let query):
+                 EmptyStateView(
+                     title: Loc.nothingFound,
+-                    subtitle: Loc.noTypeFoundText(viewModel.searchText),
++                    subtitle: Loc.noTypeFoundText(query),
+                     style: .plain,
+-                    buttonData: (viewModel.participantCanEdit && viewModel.settings.showPlusButton) ? EmptyStateView.ButtonData(
++                    buttonData: (viewModel.canBeginSelection && viewModel.participantCanEdit && viewModel.settings.showPlusButton) ? EmptyStateView.ButtonData(
+                         title: Loc.createType,
+-                        action: { viewModel.createType(name: viewModel.searchText) }
++                        action: { viewModel.createType(name: query) }
+                     ) : nil
+                 )
+             }
+@@ -138,7 +190,7 @@
+             LazyVStack(spacing: 0) {
+                 ForEach(sectionsData) { sectionData in
+                     Section(header: sectionHeader(sectionData.section)) {
+-                        typesView(section: sectionData.section, data: sectionData.types)
++                        typesView(section: sectionData.section, data: sectionData.types, requestID: sectionData.requestID)
+                     }
+                     .id(sectionData.id)
+                 }
+@@ -158,15 +210,19 @@
+         .padding(.bottom, 8)
+     }
+     
+-    private func typesView(section: SectionType, data: [ObjectTypeData]) -> some View {
++    private func typesView(section: SectionType, data: [ObjectTypeData], requestID: UUID) -> some View {
+         WrappingHStack(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 0) {
+             ForEach(data, id: \.type.id) { typeData in
+                 Button {
+                     UISelectionFeedbackGenerator().selectionChanged()
+-                    viewModel.didSelectType(typeData.type, section: section)
++                    viewModel.didSelectType(typeData.type, section: section, requestID: requestID)
+                 } label: {
+                     HStack(spacing: 8) {
+-                        IconView(object: typeData.type.icon).frame(width: 18, height: 18)
++                        if viewModel.isInstalling && viewModel.installingTypeID == typeData.type.id && section == .library {
++                            ProgressView().frame(width: 18, height: 18).accessibilityHidden(true)
++                        } else {
++                            IconView(object: typeData.type.icon).frame(width: 18, height: 18)
++                        }
+                         
+                         AnytypeText(typeData.type.displayName, style: .uxTitle2Medium)
+                             .foregroundStyle(Color.Text.primary)
+@@ -175,6 +231,7 @@
+                     .padding(.leading, 14)
+                     .padding(.trailing, 16)
+                 }
++                .disabled(!viewModel.canSelectType(typeData.type, section: section, requestID: requestID))
+                 .border(
+                     12,
+                     color: shouldHighlightType(typeData) ? .Control.accent50 : .Shape.primary,
+--- a/Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift
++++ b/Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift
+@@ -1,3 +1,4 @@
++import Foundation
+ import Services
+ 
+ extension ObjectTypeSearchViewModel {
+@@ -29,15 +30,25 @@
+     struct SectionData: Identifiable {
+         let section: SectionType
+         let types: [ObjectTypeData]
++        // Captured by each rendered row; an old row cannot borrow the new
++        // request's identity by reading a mutable ID at the time of its tap.
++        let requestID: UUID
+         
+         var id: SectionType {
+             section
+         }
+     }
+-    
+-    
++
++    struct CreationPresentation: Identifiable {
++        let id = UUID()
++        let ownerID: UUID
++        let data: CreateObjectTypeData
++    }
++
+     enum State {
++        case loading
++        case failed(query: String, message: String)
+         case searchResults([SectionData])
+-        case emptyScreen
++        case emptyScreen(query: String)
+     }
+ }
+--- /dev/null
++++ b/AnytypeTests/ObjectTypeSearchLifetimeTests.swift
+@@ -0,0 +1,975 @@
++import Foundation
++import XCTest
++import Combine
++import Services
++import AsyncTools
++import AnytypeCore
++import ProtobufMessages
++@testable import Anytype
++
++/// Real original selector VM at its existing service boundaries. These fixtures
++/// do not run an alternate App, parser, SDK authorization or native RPC.
++@MainActor
++final class ObjectTypeSearchLifetimeTests: XCTestCase {
++    func testExactHebrewQueryAndSpaceReachEveryOriginalPhaseInOrder() async throws {
++        try await withObjectTypeSelectorFixture(settings: .newObjectCreation) { fixture in
++            let query = "שָׁלוֹם e\u{0301} 👩🏽‍💻 <&>"
++            let attempt = fixture.appear(query: query)
++            try await fixture.finishSearch(
++                attempt, startingAt: 0, query: query,
++                pinned: [fixture.details("pinned")], lists: [fixture.details("list")],
++                objects: [fixture.details("object")],
++                library: [fixture.details("library", spaceID: "original-library")]
++            )
++            let sections = try fixture.sections()
++            XCTAssertEqual(sections.map(\.section), [.pins, .lists, .objects, .library])
++            XCTAssertEqual(sections.map { $0.types[0].type.id },
++                           ["type-pinned", "type-list", "type-object", "type-library"])
++            XCTAssertEqual(Set(sections.map(\.requestID)).count, 1)
++            XCTAssertEqual(fixture.provider.defaultReadSpaces, [fixture.spaceID])
++            let count = await fixture.service.requestCount
++            XCTAssertEqual(count, 4)
++            XCTAssertTrue(fixture.completions.isEmpty)
++        }
++    }
++
++    func testSupersededPinnedReadCannotEnterLaterOriginalPhases() async throws {
++        try await assertSupersededPhase(0)
++    }
++
++    func testSupersededListReadCannotEnterLaterOriginalPhases() async throws {
++        try await assertSupersededPhase(1)
++    }
++
++    func testSupersededObjectReadCannotEnterLibraryOrDefaultLookup() async throws {
++        try await assertSupersededPhase(2)
++    }
++
++    func testSupersededLibraryReadCannotPublishOrReadTheDefaultProvider() async throws {
++        try await assertSupersededPhase(3)
++    }
++
++    func testChangedBoundTextCannotBeBorrowedByAnOlderPendingRequest() async throws {
++        try await withObjectTypeSelectorFixture(settings: .newObjectCreation) { fixture in
++            let attempt = fixture.appear(query: "old")
++            _ = try await fixture.waitForRead(0)
++            // A bound text update may precede SwiftUI's onChange callback.
++            fixture.model().searchText = "חדש e\u{0301}"
++            try await fixture.service.complete(0, with: [fixture.details("old")])
++            try await fixture.waitForAttempt(attempt)
++            let count = await fixture.service.requestCount
++            XCTAssertEqual(count, 1)
++            XCTAssertTrue(fixture.provider.defaultReadSpaces.isEmpty)
++            XCTAssertTrue(fixture.completions.isEmpty)
++        }
++    }
++
++    func testLateFailureCannotReplaceACompletedNewerSearch() async throws {
++        try await assertOldFailureCannotPublish(cancellation: false)
++    }
++
++    func testLateProviderCancellationCannotReplaceACompletedNewerSearch() async throws {
++        try await assertOldFailureCannotPublish(cancellation: true)
++    }
++
++    func testCurrentReadFailureIsVisibleAndOnlyExplicitRetryStartsReads() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            let old = fixture.appear(query: "failed")
++            _ = try await fixture.waitForRead(0)
++            try await fixture.service.fail(0)
++            try await fixture.waitForAttempt(old)
++            guard case .failed(let query, let message) = fixture.model().state else {
++                return XCTFail("A failed original read must not become empty or stale success")
++            }
++            XCTAssertEqual(query, "failed")
++            XCTAssertFalse(message.isEmpty)
++            let failedCount = await fixture.service.requestCount
++            XCTAssertEqual(failedCount, 1)
++            XCTAssertEqual(fixture.model().searchText, "failed")
++
++            fixture.model().searchText = "ניסיון e\u{0301}"
++            let retry = fixture.retry()
++            try await fixture.finishSearch(retry, startingAt: 1, query: "ניסיון e\u{0301}",
++                                           objects: [fixture.details("retry")])
++            XCTAssertEqual(try fixture.row().type, fixture.type("retry"))
++            let count = await fixture.service.requestCount
++            XCTAssertEqual(count, 3)
++        }
++    }
++
++    func testCurrentProviderCancellationIsAnErrorRatherThanSuccessfulEmpty() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            let attempt = fixture.appear(query: "cancel-response")
++            _ = try await fixture.waitForRead(0)
++            try await fixture.service.fail(0, cancellation: true)
++            try await fixture.waitForAttempt(attempt)
++            guard case .failed(let query, let message) = fixture.model().state else {
++                return XCTFail("An uncancelled current request must expose the provider failure")
++            }
++            XCTAssertEqual(query, "cancel-response")
++            XCTAssertFalse(message.isEmpty)
++            XCTAssertTrue(fixture.completions.isEmpty)
++        }
++    }
++
++    func testGenuineEmptyResultUsesItsCapturedQueryAndDoesNotSearchLibraryForEmptyText() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            let attempt = fixture.appear()
++            try await fixture.finishSearch(attempt, startingAt: 0, query: "")
++            guard case .emptyScreen(let query) = fixture.model().state else {
++                return XCTFail("A successful empty read must remain distinct from failure")
++            }
++            XCTAssertEqual(query, "")
++            let count = await fixture.service.requestCount
++            XCTAssertEqual(count, 1)
++            XCTAssertEqual(fixture.provider.defaultReadSpaces, [fixture.spaceID])
++        }
++    }
++
++    func testNewSearchImmediatelyRetiresTheOldRenderedSelection() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            let first = fixture.appear(query: "first")
++            try await fixture.finishSearch(first, startingAt: 0, query: "first",
++                                           objects: [fixture.details("old")])
++            let oldRow = try fixture.row()
++            _ = fixture.search("second")
++            guard case .loading = fixture.model().state else { return XCTFail("Expected real loading") }
++            XCTAssertFalse(fixture.model().canSelectType(oldRow.type, section: oldRow.section,
++                                                        requestID: oldRow.requestID))
++            let rejected = fixture.select(oldRow)
++            try await fixture.waitForAttempt(rejected)
++            XCTAssertTrue(fixture.completions.isEmpty)
++        }
++    }
++
++    func testDefaultProviderFailureIsVisibleAndCannotPublishPartialSections() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            fixture.provider.setDefaultFailure(true)
++            let attempt = fixture.appear(query: "query")
++            try await fixture.finishSearch(attempt, startingAt: 0, query: "query",
++                                           objects: [fixture.details("not-partial")])
++            guard case .failed = fixture.model().state else { return XCTFail("Expected provider failure") }
++            XCTAssertTrue(fixture.completions.isEmpty)
++            fixture.provider.setDefaultFailure(false)
++            let retry = fixture.retry()
++            try await fixture.finishSearch(retry, startingAt: 2, query: "query",
++                                           objects: [fixture.details("actual")])
++            XCTAssertEqual(try fixture.row().type, fixture.type("actual"))
++        }
++    }
++
++    func testOriginalDefaultMarkerAndFullTypePayloadArePreserved() async throws {
++        try await withObjectTypeSelectorFixture(settings: .newObjectCreation) { fixture in
++            let details = fixture.details("default", id: "default-type")
++            let attempt = fixture.appear(query: "default")
++            try await fixture.finishSearch(attempt, startingAt: 0, query: "default",
++                                           pinned: [details], objects: [fixture.details("other")])
++            let sections = try fixture.sections()
++            XCTAssertEqual(sections[0].types[0].type, ObjectType(details: details))
++            XCTAssertTrue(sections[0].types[0].isDefault)
++            XCTAssertFalse(sections[1].types[0].isDefault)
++        }
++    }
++
++    func testAllSevenOriginalSettingsProfilesKeepTheirServiceFlags() async throws {
++        let profiles: [(ObjectTypeSearchViewSettings, Bool, Bool, Bool, Bool, Bool, Bool)] = [
++            (.newObjectCreation, true, true, false, true, false, false),
++            (.quickCaptureObjectCreation, true, false, false, false, false, false),
++            (.queryInSet, false, true, true, true, true, true),
++            (.setByRelationNewObject, false, true, false, false, false, false),
++            (.editorChangeType, false, false, false, false, false, false),
++            (.spaceDefaultObject, false, false, false, false, false, false),
++            (.library, false, true, true, true, true, true)
++        ]
++        for (settings, pins, lists, files, chat, templates, notForCreation) in profiles {
++            try await withObjectTypeSelectorFixture(settings: settings) { fixture in
++                let attempt = fixture.appear(query: "profile")
++                try await fixture.finishSearch(attempt, startingAt: 0, query: "profile")
++                let objectIndex = (pins ? 1 : 0) + (lists ? 1 : 0)
++                let objectResponse = await fixture.service.request(objectIndex)
++                let object = try XCTUnwrap(objectResponse)
++                XCTAssertEqual(object.phase, .objects)
++                XCTAssertEqual(object.includePins, !pins)
++                XCTAssertEqual(object.includeLists, false)
++                XCTAssertEqual(object.includeBookmarks, true)
++                XCTAssertEqual(object.includeFiles, files)
++                XCTAssertEqual(object.includeChat, chat)
++                XCTAssertEqual(object.includeTemplates, templates)
++                XCTAssertEqual(object.includeNotForCreation, notForCreation)
++                let libraryResponse = await fixture.service.request(objectIndex + 1)
++                let library = try XCTUnwrap(libraryResponse)
++                XCTAssertEqual(library.includeInstalledTypes, false)
++            }
++        }
++    }
++
++    func testOneToOneSpaceKeepsTheOriginalChatExclusionFrozenForTheRequest() async throws {
++        try await withObjectTypeSelectorFixture(settings: .queryInSet) { fixture in
++            fixture.spaceViews.setOneToOne(true)
++            let attempt = fixture.appear(query: "chat")
++            _ = try await fixture.waitForRead(0)
++            fixture.spaceViews.setOneToOne(false)
++            try await fixture.service.complete(0, with: [])
++            let objects = try await fixture.waitForRead(1)
++            XCTAssertEqual(objects.includeChat, false)
++            try await fixture.service.complete(1, with: [])
++            _ = try await fixture.waitForRead(2)
++            try await fixture.service.complete(2, with: [])
++            try await fixture.waitForAttempt(attempt)
++        }
++    }
++
++    func testDisappearAndReturnCannotPublishThePriorAppearanceRead() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            let old = fixture.appear(query: "old")
++            _ = try await fixture.waitForRead(0)
++            fixture.model().onDisappear()
++            let current = fixture.appear(query: "current")
++            try await fixture.finishSearch(current, startingAt: 1, query: "current",
++                                           objects: [fixture.details("current")])
++            let row = try fixture.row()
++            try await fixture.service.complete(0, with: [fixture.details("old")])
++            try await fixture.waitForAttempt(old)
++            XCTAssertEqual(try fixture.row().requestID, row.requestID)
++            XCTAssertEqual(try fixture.row().type, row.type)
++            let cancelled = await fixture.service.wasCancelledOnReturn(0)
++            XCTAssertEqual(cancelled, true)
++        }
++    }
++
++    func testIndependentSelectorsDoNotRetireEachOthersPendingReads() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            fixture.addOwner("other")
++            let first = fixture.appear(query: "first")
++            _ = try await fixture.waitForRead(0)
++            let other = fixture.appear(query: "other", owner: "other")
++            try await fixture.finishSearch(other, startingAt: 1, query: "other",
++                                           objects: [fixture.details("other")], owner: "other")
++            try await fixture.service.complete(0, with: [fixture.details("first")])
++            _ = try await fixture.waitForRead(3)
++            try await fixture.service.complete(3, with: [])
++            try await fixture.waitForAttempt(first)
++            XCTAssertEqual(try fixture.row().type, fixture.type("first"))
++            XCTAssertEqual(try fixture.row(owner: "other").type, fixture.type("other"))
++            let firstCancelled = await fixture.service.wasCancelledOnReturn(0)
++            let otherCancelled = await fixture.service.wasCancelledOnReturn(1)
++            XCTAssertEqual(firstCancelled, false)
++            XCTAssertEqual(otherCancelled, false)
++        }
++    }
++
++    func testReleasedOwnerBeforeTaskEntryDoesNotStartReadWork() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            weak var owner = fixture.model()
++            let attempt = fixture.appear(query: "never entered")
++            fixture.release()
++            XCTAssertNil(owner)
++            try await fixture.waitForAttempt(attempt)
++            let count = await fixture.service.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testReleasedOwnerIsNotRetainedAcrossAReadAndRejectsLateCompletion() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            weak var owner = fixture.model()
++            let attempt = fixture.appear(query: "late")
++            _ = try await fixture.waitForRead(0)
++            fixture.release()
++            XCTAssertNil(owner)
++            try await fixture.service.complete(0, with: [fixture.details("late")])
++            try await fixture.waitForAttempt(attempt)
++            let count = await fixture.service.requestCount
++            let cancelled = await fixture.service.wasCancelledOnReturn(0)
++            XCTAssertEqual(count, 1)
++            XCTAssertEqual(cancelled, true)
++            XCTAssertTrue(fixture.completions.isEmpty)
++        }
++    }
++
++    func testParticipantRemovalAndRetiredObserverDoNotLeaveEditableUI() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            _ = fixture.appear(query: "permissions")
++            let observation = fixture.observeParticipants()
++            fixture.participants.removeParticipant()
++            try await fixture.waitUntil("participant removal") { !fixture.model().participantCanEdit }
++            fixture.model().onDisappear()
++            fixture.participants.setEditable(true)
++            try await fixture.waitForAttempt(observation)
++            XCTAssertFalse(fixture.model().participantCanEdit)
++        }
++    }
++
++    private func assertSupersededPhase(_ phaseIndex: Int) async throws {
++        try await withObjectTypeSelectorFixture(settings: .newObjectCreation) { fixture in
++            let old = fixture.appear(query: "old")
++            for index in 0..<phaseIndex {
++                _ = try await fixture.waitForRead(index)
++                try await fixture.service.complete(index, with: [])
++            }
++            _ = try await fixture.waitForRead(phaseIndex)
++            let current = fixture.search("חדש")
++            try await fixture.finishSearch(
++                current, startingAt: phaseIndex + 1, query: "חדש",
++                objects: [fixture.details("current")]
++            )
++            let row = try fixture.row()
++            try await fixture.service.complete(phaseIndex, with: [fixture.details("old")])
++            try await fixture.waitForAttempt(old)
++            XCTAssertEqual(try fixture.row().requestID, row.requestID)
++            XCTAssertEqual(try fixture.row().type, row.type)
++            let count = await fixture.service.requestCount
++            XCTAssertEqual(count, phaseIndex + 5)
++            XCTAssertEqual(fixture.provider.defaultReadSpaces, [fixture.spaceID])
++        }
++    }
++
++    private func assertOldFailureCannotPublish(cancellation: Bool) async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            let old = fixture.appear(query: "old")
++            _ = try await fixture.waitForRead(0)
++            let current = fixture.search("new")
++            try await fixture.finishSearch(current, startingAt: 1, query: "new",
++                                           objects: [fixture.details("new")])
++            let row = try fixture.row()
++            try await fixture.service.fail(0, cancellation: cancellation)
++            try await fixture.waitForAttempt(old)
++            XCTAssertEqual(try fixture.row().requestID, row.requestID)
++            XCTAssertEqual(try fixture.row().type, row.type)
++        }
++    }
++}
++
++// Shared fixture for these two canonical App test files. Only existing original
++// protocols control response order. No writer, native permit, alternate selector
++// or runtime-production success is supplied by this fixture.
++enum ObjectTypeSelectorFixtureError: Error {
++    case timeout(String)
++    case noResults
++    case missingRow
++    case unknownRequest(Int)
++    case originalServiceFailure
++    case unexpectedServiceMethod
++}
++
++private enum ObjectTypeSelectorTaskScope {
++    @TaskLocal static var lifetime: ObjectTypeSelectorTaskLifetime?
++}
++
++private final class ObjectTypeSelectorTaskLifetime: Sendable {
++    private let completion: ObjectTypeSelectorTaskCompletion
++    init(_ completion: ObjectTypeSelectorTaskCompletion) { self.completion = completion }
++    deinit { completion.finish() }
++}
++
++private final class ObjectTypeSelectorTaskCompletion: @unchecked Sendable {
++    private let lock = NSLock()
++    private var finished = false
++    var isFinished: Bool {
++        lock.lock()
++        defer { lock.unlock() }
++        return finished
++    }
++    func finish() {
++        lock.lock()
++        defer { lock.unlock() }
++        finished = true
++    }
++}
++
++@MainActor
++func withObjectTypeSelectorFixture(
++    settings: ObjectTypeSearchViewSettings = .editorChangeType,
++    editable: Bool = true,
++    _ body: @MainActor (ObjectTypeSelectorFixture) async throws -> Void
++) async throws {
++    let fixture = ObjectTypeSelectorFixture(settings: settings, editable: editable)
++    do {
++        try await body(fixture)
++        try await fixture.close()
++    } catch {
++        do { try await fixture.close() }
++        catch { XCTFail("Original selector fixture cleanup failed: \(error)") }
++        throw error
++    }
++}
++
++@MainActor
++final class ObjectTypeSelectorFixture {
++    struct Row {
++        let type: ObjectType
++        let section: ObjectTypeSearchViewModel.SectionType
++        let requestID: UUID
++    }
++    struct Completion {
++        let owner: String
++        let result: TypeSelectionResult
++        var type: ObjectType? {
++            if case .objectType(let type) = result { return type }
++            return nil
++        }
++    }
++
++    let spaceID = "original-type-selector-" + UUID().uuidString
++    let service = ObjectTypeSelectorControlledTypes()
++    let workspace = ObjectTypeSelectorControlledWorkspace()
++    let provider: ObjectTypeSelectorControlledProvider
++    let participants: ObjectTypeSelectorControlledParticipants
++    let spaceViews: ObjectTypeSelectorControlledSpaces
++    let pasteboard = ObjectTypeSelectorControlledPasteboard()
++    var completions: [Completion] = []
++    var onCompletion: ((Completion) -> Void)?
++
++    private var owners: [String: ObjectTypeSearchViewModel] = [:]
++    private var attempts: [ObjectTypeSelectorTaskCompletion] = []
++    private var observations: [Task<Void, Never>] = []
++    private var closed = false
++
++    init(settings: ObjectTypeSearchViewSettings, editable: Bool) {
++        let defaultDetails = ObjectDetails(id: "default-type", values: [
++            BundledPropertyKey.name.rawValue: "Default".protobufValue,
++            BundledPropertyKey.spaceId.rawValue: spaceID.protobufValue
++        ])
++        provider = ObjectTypeSelectorControlledProvider(defaultType: ObjectType(details: defaultDetails))
++        participants = ObjectTypeSelectorControlledParticipants(spaceID: spaceID, editable: editable)
++        spaceViews = ObjectTypeSelectorControlledSpaces(spaceID: spaceID)
++        // Retain the existing Factory registrations and shared cache exactly.
++        Container.shared.manager.push()
++        let service = service, workspace = workspace, provider = provider
++        let participants = participants, spaceViews = spaceViews, pasteboard = pasteboard
++        Container.shared.typesService.register { service }
++        Container.shared.workspaceService.register { workspace }
++        Container.shared.objectTypeProvider.register { provider }
++        Container.shared.participantsStorage.register { participants }
++        Container.shared.spaceViewsStorage.register { spaceViews }
++        Container.shared.pasteboardHelper.register { pasteboard }
++        addOwner("primary", settings: settings)
++    }
++
++    func addOwner(_ name: String, settings: ObjectTypeSearchViewSettings = .editorChangeType) {
++        precondition(owners[name] == nil && !closed)
++        owners[name] = ObjectTypeSearchViewModel(spaceId: spaceID, settings: settings) { [weak self] result in
++            guard let self else { return }
++            let completion = Completion(owner: name, result: result)
++            self.completions.append(completion)
++            self.onCompletion?(completion)
++        }
++    }
++
++    func model(_ owner: String = "primary") -> ObjectTypeSearchViewModel {
++        precondition(!closed)
++        return owners[owner]!
++    }
++
++    func release(_ owner: String = "primary") { owners.removeValue(forKey: owner) }
++
++    @discardableResult
++    func capture(_ action: () -> Void) -> Int {
++        let index = attempts.count
++        let completion = ObjectTypeSelectorTaskCompletion()
++        attempts.append(completion)
++        ObjectTypeSelectorTaskScope.$lifetime.withValue(ObjectTypeSelectorTaskLifetime(completion), operation: action)
++        return index
++    }
++
++    func appear(query: String = "", owner: String = "primary") -> Int {
++        model(owner).searchText = query
++        return capture { model(owner).onAppear() }
++    }
++
++    func search(_ query: String, owner: String = "primary") -> Int {
++        model(owner).searchText = query
++        return capture { model(owner).search(text: query) }
++    }
++
++    func retry(owner: String = "primary") -> Int {
++        capture { model(owner).retrySearch() }
++    }
++
++    func select(_ row: Row, owner: String = "primary") -> Int {
++        capture {
++            model(owner).didSelectType(row.type, section: row.section, requestID: row.requestID)
++        }
++    }
++
++    func observeParticipants(owner: String = "primary") -> Int {
++        let model = model(owner)
++        return capture {
++            observations.append(Task { await model.subscribeOnParticipant() })
++        }
++    }
++
++    func details(_ suffix: String, spaceID suppliedSpace: String? = nil, id: String? = nil) -> ObjectDetails {
++        ObjectDetails(id: id ?? ("type-" + suffix), values: [
++            BundledPropertyKey.name.rawValue: ("סוּג e\u{0301} " + suffix).protobufValue,
++            BundledPropertyKey.pluralName.rawValue: ("סוגים " + suffix).protobufValue,
++            BundledPropertyKey.description.rawValue: ("description <&> " + suffix).protobufValue,
++            BundledPropertyKey.spaceId.rawValue: (suppliedSpace ?? spaceID).protobufValue,
++            BundledPropertyKey.sourceObject.rawValue: ("original-source-" + suffix).protobufValue
++        ])
++    }
++
++    func type(_ suffix: String, spaceID: String? = nil, id: String? = nil) -> ObjectType {
++        ObjectType(details: details(suffix, spaceID: spaceID, id: id))
++    }
++
++    func sections(owner: String = "primary") throws -> [ObjectTypeSearchViewModel.SectionData] {
++        guard case .searchResults(let sections) = model(owner).state else {
++            throw ObjectTypeSelectorFixtureError.noResults
++        }
++        return sections
++    }
++
++    func row(_ section: ObjectTypeSearchViewModel.SectionType = .objects,
++             owner: String = "primary") throws -> Row {
++        guard let data = try sections(owner: owner).first(where: { $0.section == section }),
++              let type = data.types.first?.type else { throw ObjectTypeSelectorFixtureError.missingRow }
++        return Row(type: type, section: section, requestID: data.requestID)
++    }
++
++    func waitForRead(_ index: Int) async throws -> ObjectTypeSelectorControlledTypes.Request {
++        let clock = ContinuousClock()
++        let deadline = clock.now.advanced(by: .seconds(5))
++        while true {
++            if let request = await service.request(index) { return request }
++            guard clock.now < deadline else { throw ObjectTypeSelectorFixtureError.timeout("read \(index)") }
++            try await Task.sleep(for: .milliseconds(5))
++        }
++    }
++
++    func waitForInstall(_ index: Int) async throws -> ObjectTypeSelectorControlledWorkspace.Request {
++        let clock = ContinuousClock()
++        let deadline = clock.now.advanced(by: .seconds(5))
++        while true {
++            if let request = await workspace.request(index) { return request }
++            guard clock.now < deadline else { throw ObjectTypeSelectorFixtureError.timeout("install \(index)") }
++            try await Task.sleep(for: .milliseconds(5))
++        }
++    }
++
++    func waitForAttempt(_ index: Int) async throws {
++        try await waitUntil("attempt \(index)") { self.attempts[index].isFinished }
++    }
++
++    func waitUntil(_ description: String, _ predicate: @MainActor () -> Bool) async throws {
++        let clock = ContinuousClock()
++        let deadline = clock.now.advanced(by: .seconds(5))
++        while !predicate() {
++            guard clock.now < deadline else { throw ObjectTypeSelectorFixtureError.timeout(description) }
++            try await Task.sleep(for: .milliseconds(5))
++        }
++    }
++
++    /// Completes only the exact observed original calls, in their required
++    /// pins/list/object/library order. Every response is explicit fixture data.
++    func finishSearch(
++        _ attempt: Int, startingAt first: Int, query: String,
++        pinned: [ObjectDetails] = [], lists: [ObjectDetails] = [],
++        objects: [ObjectDetails] = [], library: [ObjectDetails] = [],
++        owner: String = "primary"
++    ) async throws {
++        let settings = model(owner).settings
++        var expected: [(ObjectTypeSelectorControlledTypes.Phase, [ObjectDetails])] = []
++        if settings.showPins { expected.append((.pins, pinned)) }
++        if settings.showLists { expected.append((.lists, lists)) }
++        expected.append((.objects, objects))
++        if !query.isEmpty { expected.append((.library, library)) }
++        for (offset, pair) in expected.enumerated() {
++            let request = try await waitForRead(first + offset)
++            XCTAssertEqual(request.phase, pair.0)
++            XCTAssertEqual(Array(request.text.utf8), Array(query.utf8))
++            XCTAssertEqual(Array(request.spaceID.utf8), Array(spaceID.utf8))
++            try await service.complete(first + offset, with: pair.1)
++        }
++        try await waitForAttempt(attempt)
++    }
++
++    func close() async throws {
++        guard !closed else { return }
++        closed = true
++        defer { Container.shared.manager.pop() }
++        onCompletion = nil
++        for observation in observations { observation.cancel() }
++        observations.removeAll()
++        owners.removeAll()
++        participants.finish()
++        await service.retire()
++        await workspace.retire()
++        // These finite inherited-task lifetime waits include late continuations,
++        // even when a test fails before releasing its expected boundary.
++        for index in attempts.indices { try await waitForAttempt(index) }
++    }
++}
++
++actor ObjectTypeSelectorControlledTypes: TypesServiceProtocol {
++    enum Phase: Equatable, Sendable { case pins, lists, objects, library }
++    struct Request: Sendable {
++        let phase: Phase
++        let text: String
++        let spaceID: String
++        var includePins: Bool?
++        var includeLists: Bool?
++        var includeBookmarks: Bool?
++        var includeFiles: Bool?
++        var includeChat: Bool?
++        var includeTemplates: Bool?
++        var includeNotForCreation: Bool?
++        var includeInstalledTypes: Bool?
++    }
++
++    private var requests: [Request] = []
++    private var pending: [Int: CheckedContinuation<[ObjectDetails], Error>] = [:]
++    private var returnedCancelled: [Int: Bool] = [:]
++    private var retired = false
++    var requestCount: Int { requests.count }
++    func request(_ index: Int) -> Request? { requests.indices.contains(index) ? requests[index] : nil }
++    func wasCancelledOnReturn(_ index: Int) -> Bool? { returnedCancelled[index] }
++
++    private func read(_ request: Request) async throws -> [ObjectDetails] {
++        guard !retired else { throw CancellationError() }
++        let index = requests.count
++        requests.append(request)
++        defer { returnedCancelled[index] = Task.isCancelled }
++        return try await withCheckedThrowingContinuation { pending[index] = $0 }
++    }
++
++    func complete(_ index: Int, with details: [ObjectDetails]) throws {
++        guard let continuation = pending.removeValue(forKey: index) else {
++            throw ObjectTypeSelectorFixtureError.unknownRequest(index)
++        }
++        continuation.resume(returning: details)
++    }
++
++    func fail(_ index: Int, cancellation: Bool = false) throws {
++        guard let continuation = pending.removeValue(forKey: index) else {
++            throw ObjectTypeSelectorFixtureError.unknownRequest(index)
++        }
++        if cancellation { continuation.resume(throwing: CancellationError()) }
++        else { continuation.resume(throwing: ObjectTypeSelectorFixtureError.originalServiceFailure) }
++    }
++
++    func retire() {
++        retired = true
++        let continuations = Array(pending.values)
++        pending.removeAll()
++        for continuation in continuations { continuation.resume(throwing: CancellationError()) }
++    }
++
++    func searchPinnedTypes(text: String, spaceId: String) async throws -> [ObjectType] {
++        try await read(Request(phase: .pins, text: text, spaceID: spaceId)).map { ObjectType(details: $0) }
++    }
++    func searchListTypes(text: String, includePins: Bool, spaceId: String) async throws -> [ObjectType] {
++        var request = Request(phase: .lists, text: text, spaceID: spaceId)
++        request.includePins = includePins
++        return try await read(request).map { ObjectType(details: $0) }
++    }
++    func searchObjectTypes(text: String, includePins: Bool, includeLists: Bool, includeBookmarks: Bool,
++                           includeFiles: Bool, includeChat: Bool, includeTemplates: Bool,
++                           incudeNotForCreation: Bool, spaceId: String) async throws -> [ObjectDetails] {
++        var request = Request(phase: .objects, text: text, spaceID: spaceId)
++        request.includePins = includePins
++        request.includeLists = includeLists
++        request.includeBookmarks = includeBookmarks
++        request.includeFiles = includeFiles
++        request.includeChat = includeChat
++        request.includeTemplates = includeTemplates
++        request.includeNotForCreation = incudeNotForCreation
++        return try await read(request)
++    }
++    func searchLibraryObjectTypes(text: String, includeInstalledTypes: Bool,
++                                  spaceId: String) async throws -> [ObjectDetails] {
++        var request = Request(phase: .library, text: text, spaceID: spaceId)
++        request.includeInstalledTypes = includeInstalledTypes
++        return try await read(request)
++    }
++    func createType(name: String, pluralName: String, icon: CustomIcon?,
++                    color: CustomIconColor?, spaceId: String) async throws -> ObjectType {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func deleteType(typeId: String, spaceId: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    nonisolated func addPinedType(_ type: ObjectType, spaceId: String) throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    nonisolated func removePinedType(typeId: String, spaceId: String) throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    nonisolated func getPinnedTypes(spaceId: String) throws -> [ObjectType] {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++}
++
++actor ObjectTypeSelectorControlledWorkspace: WorkspaceServiceProtocol {
++    struct Request: Sendable { let spaceID: String; let objectID: String }
++    private var requests: [Request] = []
++    private var pending: [Int: CheckedContinuation<ObjectDetails, Error>] = [:]
++    private var returnedCancelled: [Int: Bool] = [:]
++    private var retired = false
++    var requestCount: Int { requests.count }
++    func request(_ index: Int) -> Request? { requests.indices.contains(index) ? requests[index] : nil }
++    func wasCancelledOnReturn(_ index: Int) -> Bool? { returnedCancelled[index] }
++
++    func installObject(spaceId: String, objectId: String) async throws -> ObjectDetails {
++        guard !retired else { throw CancellationError() }
++        let index = requests.count
++        requests.append(Request(spaceID: spaceId, objectID: objectId))
++        defer { returnedCancelled[index] = Task.isCancelled }
++        return try await withCheckedThrowingContinuation { pending[index] = $0 }
++    }
++    func complete(_ index: Int, with details: ObjectDetails) throws {
++        guard let continuation = pending.removeValue(forKey: index) else {
++            throw ObjectTypeSelectorFixtureError.unknownRequest(index)
++        }
++        continuation.resume(returning: details)
++    }
++    func fail(_ index: Int, cancellation: Bool = false) throws {
++        guard let continuation = pending.removeValue(forKey: index) else {
++            throw ObjectTypeSelectorFixtureError.unknownRequest(index)
++        }
++        if cancellation { continuation.resume(throwing: CancellationError()) }
++        else { continuation.resume(throwing: ObjectTypeSelectorFixtureError.originalServiceFailure) }
++    }
++    func retire() {
++        retired = true
++        let continuations = Array(pending.values)
++        pending.removeAll()
++        for continuation in continuations { continuation.resume(throwing: CancellationError()) }
++    }
++    func installObjects(spaceId: String, objectIds: [String]) async throws -> [String] {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func createSpace(name: String, iconOption: Int, accessType: SpaceAccessType, useCase: UseCase, withChat: Bool, spaceType: SpaceType) async throws -> WorkspaceCreateResponse {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func createOneToOneSpace(oneToOneIdentity: String, metadataKey: String) async throws -> String {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func workspaceOpen(spaceId: String, withChat: Bool) async throws -> AccountInfo {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func workspaceSetDetails(spaceId: String, details: [WorkspaceSetDetails]) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func workspaceExport(spaceId: String, path: String) async throws -> String {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func deleteSpace(spaceId: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func inviteView(cid: String, key: String) async throws -> SpaceInviteView {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func join(spaceId: String, cid: String, key: String, networkId: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func joinCancel(spaceId: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func generateInvite(spaceId: String, inviteType: InviteType?, permissions: InvitePermissions?, shareWithinSpace: Bool) async throws -> SpaceInvite {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func changeInvite(spaceId: String, permissions: InvitePermissions) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func revokeInvite(spaceId: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func stopSharing(spaceId: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func makeSharable(spaceId: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func getCurrentInvite(spaceId: String) async throws -> SpaceInvite {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func requestApprove(spaceId: String, identity: String, permissions: ParticipantPermissions) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func requestDecline(spaceId: String, identity: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func participantPermissionsChange(spaceId: String, identity: String, permissions: ParticipantPermissions) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func participantRemove(spaceId: String, identity: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func participantsAdd(spaceId: String, identities: [String], permissions: ParticipantPermissions) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func leaveApprove(spaceId: String, identity: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func pushNotificationSetSpaceMode(spaceId: String, mode: SpacePushNotificationsMode) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func pushNotificationResetIds(spaceId: String, chatIds: [String]) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func pushNotificationSetChatMode(spaceId: String, chatIds: [String], mode: SpacePushNotificationsMode) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func setHomepage(spaceId: String, homepage: String) async throws {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++}
++
++final class ObjectTypeSelectorControlledProvider: ObjectTypeProviderProtocol, @unchecked Sendable {
++    private let lock = NSLock()
++    private let defaultType: ObjectType
++    private var failDefault = false
++    private var reads: [String] = []
++    init(defaultType: ObjectType) { self.defaultType = defaultType }
++
++    var syncPublisher: AnyPublisher<Void, Never> { Empty().eraseToAnyPublisher() }
++    var defaultReadSpaces: [String] {
++        lock.lock()
++        defer { lock.unlock() }
++        return reads
++    }
++    func setDefaultFailure(_ value: Bool) {
++        lock.lock()
++        defer { lock.unlock() }
++        failDefault = value
++    }
++    func defaultObjectType(spaceId: String) throws -> ObjectType {
++        lock.lock()
++        defer { lock.unlock() }
++        reads.append(spaceId)
++        if failDefault { throw ObjectTypeSelectorFixtureError.originalServiceFailure }
++        return defaultType
++    }
++    func setDefaultObjectType(type: ObjectType, spaceId: String, route: AnalyticsDefaultObjectTypeChangeRoute) {
++        XCTFail("Unexpected default-type mutation")
++    }
++    func defaultObjectTypePublisher(spaceId: String) -> AnyPublisher<ObjectType, Never> {
++        Just(defaultType).eraseToAnyPublisher()
++    }
++    func objectType(id: String) throws -> ObjectType { throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod }
++    func objectType(recommendedLayout: DetailsLayout, spaceId: String) throws -> ObjectType {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func objectType(uniqueKey: ObjectTypeUniqueKey, spaceId: String) throws -> ObjectType {
++        throw ObjectTypeSelectorFixtureError.unexpectedServiceMethod
++    }
++    func objectTypes(spaceId: String) -> [ObjectType] { [] }
++    func deletedObjectType(id: String) -> ObjectType {
++        XCTFail("Unexpected deleted type lookup")
++        return defaultType
++    }
++    func startSubscription(spaceId: String) async { XCTFail("Unexpected type subscription") }
++    func stopSubscription() async { XCTFail("Unexpected type subscription stop") }
++    func prepareData(spaceId: String) async { XCTFail("Unexpected type preparation") }
++}
++
++final class ObjectTypeSelectorControlledParticipants: ParticipantsStorageProtocol, @unchecked Sendable {
++    private let lock = NSLock()
++    private let stream = AsyncToManyStream<[Participant]>()
++    private let spaceID: String
++    private var values: [Participant] = []
++    init(spaceID: String, editable: Bool) {
++        self.spaceID = spaceID
++        setEditable(editable)
++    }
++    var participants: [Participant] {
++        lock.lock()
++        defer { lock.unlock() }
++        return values
++    }
++    var participantsSequence: AnyAsyncSequence<[Participant]> { stream.eraseToAnyAsyncSequence() }
++    func setEditable(_ editable: Bool) {
++        set([Participant(id: "participant", localName: "Fixture", globalName: "", icon: nil,
++                         status: .active, permission: editable ? .writer : .reader,
++                         identity: "fixture-account", identityProfileLink: "",
++                         spaceId: spaceID, type: "participant")])
++    }
++    func removeParticipant() { set([]) }
++    private func set(_ value: [Participant]) {
++        lock.lock()
++        values = value
++        lock.unlock()
++        stream.send(value)
++    }
++    func finish() { stream.finish() }
++    func startSubscription() async { XCTFail("Unexpected participant producer start") }
++    func stopSubscription() async { XCTFail("Unexpected participant producer stop") }
++}
++
++final class ObjectTypeSelectorControlledSpaces: SpaceViewsStorageProtocol, @unchecked Sendable {
++    private let lock = NSLock()
++    private let spaceID: String
++    private var view: SpaceView
++    init(spaceID: String) {
++        self.spaceID = spaceID
++        view = SpaceView(details: ObjectDetails(id: "space-view", values: [
++            BundledPropertyKey.targetSpaceId.rawValue: spaceID.protobufValue,
++            BundledPropertyKey.spaceType.rawValue: SpaceType.regular.rawValue.protobufValue
++        ]))
++    }
++    func setOneToOne(_ enabled: Bool) {
++        lock.lock()
++        defer { lock.unlock() }
++        view = SpaceView(details: ObjectDetails(id: "space-view", values: [
++            BundledPropertyKey.targetSpaceId.rawValue: spaceID.protobufValue,
++            BundledPropertyKey.spaceType.rawValue: (enabled ? SpaceType.oneToOne : .regular).rawValue.protobufValue
++        ]))
++    }
++    var allSpaceViews: [SpaceView] {
++        lock.lock()
++        defer { lock.unlock() }
++        return [view]
++    }
++    var allSpaceViewsPublisher: AnyPublisher<[SpaceView], Never> { Just(allSpaceViews).eraseToAnyPublisher() }
++    func spaceView(spaceViewId: String) -> SpaceView? { allSpaceViews.first { $0.id == spaceViewId } }
++    func spaceView(spaceId: String) -> SpaceView? { allSpaceViews.first { $0.targetSpaceId == spaceId } }
++    func spaceInfo(spaceId: String) -> AccountInfo? { nil }
++    func addSpaceInfo(spaceId: String, info: AccountInfo) { XCTFail("Unexpected Space producer mutation") }
++    func startSubscription() async { XCTFail("Unexpected Space producer start") }
++    func stopSubscription() async { XCTFail("Unexpected Space producer stop") }
++}
++
++final class ObjectTypeSelectorControlledPasteboard: PasteboardHelperProtocol, @unchecked Sendable {
++    private let lock = NSLock()
++    private var slots = false
++    private var permissionReads = 0
++    func setSlots(_ value: Bool) {
++        lock.lock()
++        defer { lock.unlock() }
++        slots = value
++    }
++    var emptyReadCount: Int {
++        lock.lock()
++        defer { lock.unlock() }
++        return permissionReads
++    }
++    var hasSlots: Bool {
++        lock.lock()
++        defer { lock.unlock() }
++        return slots
++    }
++    var isPasteboardEmpty: Bool {
++        lock.lock()
++        defer { lock.unlock() }
++        permissionReads += 1
++        return !slots
++    }
++    var pasteboardContent: PasteboardContent? { nil }
++    var numberOfItems: Int { hasSlots ? 1 : 0 }
++    var hasValidURL: Bool { false }
++    var hasStrings: Bool { false }
++    func obtainString() -> String? { nil }
++    func obtainAttributedString() -> NSAttributedString? { nil }
++    func obtainUrl() -> AnytypeURL? { nil }
++    func obtainBlocksSlots() -> [String]? { nil }
++    func obtainHTMLSlot() -> String? { nil }
++    func obtainTextSlot() -> String? { nil }
++    func obtainUrlSlot() -> URL? { nil }
++    func obtainFileSlots() -> [NSItemProvider] { [] }
++    func obtainAllItems() -> [[String: Any]] { [] }
++    func setItems(textSlot: String?, htmlSlot: String?, blocksSlots: [String]?) {
++        XCTFail("Unexpected system pasteboard write")
++    }
++    func pasteboardChangePublisher() -> AnyPublisher<Void, Never> { Empty().eraseToAnyPublisher() }
++}
+--- /dev/null
++++ b/AnytypeTests/ObjectTypeSelectionLifetimeTests.swift
+@@ -0,0 +1,532 @@
++import Foundation
++import XCTest
++import Services
++@testable import Anytype
++
++/// Canonical App component fixtures for the original selector, not native
++/// installation acceptance. Controlled service returns do not certify rollback,
++/// account/Space authorization, physical RPC drain or process-wide idempotency.
++@MainActor
++final class ObjectTypeSelectionLifetimeTests: XCTestCase {
++    func testInstalledSelectionRemainsSynchronousAndPreservesTheOriginalType() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let row = try fixture.row()
++            let attempt = fixture.select(row)
++            XCTAssertEqual(fixture.completions.count, 1)
++            XCTAssertEqual(fixture.completions.first?.type, row.type)
++            XCTAssertTrue(fixture.model().hasCompletedSelection)
++            try await fixture.waitForAttempt(attempt)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testInstalledSelectionCanCompleteOnlyOnceBeforeRouting() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let row = try fixture.row()
++            let first = fixture.select(row)
++            let second = fixture.select(row)
++            try await fixture.waitForAttempt(first)
++            try await fixture.waitForAttempt(second)
++            XCTAssertEqual(fixture.completions.count, 1)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testSynchronousSelectionCallbackReentryCannotSelectAgain() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let row = try fixture.row()
++            var reentrant: Int?
++            fixture.onCompletion = { [weak fixture] _ in
++                guard let fixture else { return }
++                reentrant = fixture.select(row)
++            }
++            let first = fixture.select(row)
++            try await fixture.waitForAttempt(first)
++            try await fixture.waitForAttempt(try XCTUnwrap(reentrant))
++            XCTAssertEqual(fixture.completions.count, 1)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testReadOnlyLibraryAndSetQueryCanSelectInstalledTypesWithoutAWriteGate() async throws {
++        for settings in [ObjectTypeSearchViewSettings.library, .queryInSet] {
++            try await withObjectTypeSelectorFixture(settings: settings, editable: false) { fixture in
++                try await load(fixture)
++                let installed = try fixture.row()
++                let library = try fixture.row(.library)
++                XCTAssertFalse(fixture.model().participantCanEdit)
++                XCTAssertTrue(fixture.model().canSelectType(installed.type, section: installed.section,
++                                                            requestID: installed.requestID))
++                XCTAssertFalse(fixture.model().canSelectType(library.type, section: library.section,
++                                                             requestID: library.requestID))
++                let attempt = fixture.select(installed)
++                XCTAssertEqual(fixture.completions.first?.type, installed.type)
++                try await fixture.waitForAttempt(attempt)
++                let count = await fixture.workspace.requestCount
++                XCTAssertEqual(count, 0)
++            }
++        }
++    }
++
++    func testLibrarySelectionWithoutOriginalParticipantEditObservationDoesNotInstall() async throws {
++        try await withObjectTypeSelectorFixture(editable: false) { fixture in
++            try await load(fixture)
++            let attempt = fixture.select(try fixture.row(.library))
++            try await fixture.waitForAttempt(attempt)
++            XCTAssertFalse(fixture.model().isInstalling)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testParticipantRemovalBetweenRenderAndTapIsReadAgainBeforeInstallation() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let row = try fixture.row(.library)
++            XCTAssertTrue(fixture.model().canSelectType(row.type, section: row.section, requestID: row.requestID))
++            fixture.participants.removeParticipant()
++            // The published UI Boolean has not received its observer event yet.
++            XCTAssertTrue(fixture.model().participantCanEdit)
++            let attempt = fixture.select(row)
++            try await fixture.waitForAttempt(attempt)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++            XCTAssertFalse(fixture.model().isInstalling)
++        }
++    }
++
++    func testStaleRowCannotBorrowTheNewSnapshotEvenWhenItsTypeIsStillPresent() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let oldRow = try fixture.row()
++            let read = fixture.search("replacement")
++            try await fixture.finishSearch(read, startingAt: 2, query: "replacement",
++                                           objects: [fixture.details("installed")])
++            let newRow = try fixture.row()
++            XCTAssertEqual(oldRow.type, newRow.type)
++            XCTAssertNotEqual(oldRow.requestID, newRow.requestID)
++            let rejected = fixture.select(oldRow)
++            try await fixture.waitForAttempt(rejected)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            let accepted = fixture.select(newRow)
++            try await fixture.waitForAttempt(accepted)
++            XCTAssertEqual(fixture.completions.first?.type, newRow.type)
++        }
++    }
++
++    func testRowFromAFormerAppearanceCannotSelectInAReturnedLibraryScreen() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let oldRow = try fixture.row()
++            fixture.model().onDisappear()
++            let read = fixture.appear(query: "types")
++            try await fixture.finishSearch(read, startingAt: 2, query: "types",
++                                           objects: [fixture.details("installed")])
++            let rejected = fixture.select(oldRow)
++            try await fixture.waitForAttempt(rejected)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            let accepted = fixture.select(try fixture.row())
++            try await fixture.waitForAttempt(accepted)
++            XCTAssertEqual(fixture.completions.count, 1)
++        }
++    }
++
++    func testLibraryRowCannotBeRelabelledAsAnInstalledSection() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let library = try fixture.row(.library)
++            let forgedSection = ObjectTypeSelectorFixture.Row(
++                type: library.type, section: .objects, requestID: library.requestID
++            )
++            let attempt = fixture.select(forgedSection)
++            try await fixture.waitForAttempt(attempt)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testOriginalInstallReceivesExactSourceAndDestinationAndPublishesItsActualResult() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let library = try fixture.row(.library)
++            let attempt = fixture.select(library)
++            XCTAssertTrue(fixture.model().isInstalling)
++            XCTAssertEqual(fixture.model().installingTypeID, library.type.id)
++            let request = try await fixture.waitForInstall(0)
++            XCTAssertEqual(Array(request.spaceID.utf8), Array(fixture.spaceID.utf8))
++            XCTAssertEqual(Array(request.objectID.utf8), Array(library.type.id.utf8))
++            XCTAssertEqual(library.type.spaceId, "original-library")
++            XCTAssertTrue(fixture.completions.isEmpty)
++
++            let returned = fixture.details("native-result", id: "actual-installed-id")
++            try await fixture.workspace.complete(0, with: returned)
++            try await fixture.waitForAttempt(attempt)
++            XCTAssertEqual(fixture.completions.first?.type, ObjectType(details: returned))
++            XCTAssertFalse(fixture.model().isInstalling)
++            XCTAssertNotNil(fixture.model().toastData)
++            XCTAssertTrue(fixture.model().hasCompletedSelection)
++            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)
++            XCTAssertEqual(cancelled, false)
++        }
++    }
++
++    func testDuplicateInstalledLibraryClipboardAndCreateActionsAreBlockedWhileInstallIsPending() async throws {
++        try await withObjectTypeSelectorFixture(settings: .library) { fixture in
++            try await load(fixture)
++            let library = try fixture.row(.library)
++            let first = fixture.select(library)
++            _ = try await fixture.waitForInstall(0)
++            let same = fixture.select(library)
++            let installed = fixture.select(try fixture.row())
++            fixture.pasteboard.setSlots(true)
++            let paste = fixture.capture { fixture.model().createObjectFromClipboard() }
++            fixture.model().createType(name: "must not start another selection")
++            XCTAssertNil(fixture.model().newTypeInfo)
++            try await fixture.waitForAttempt(same)
++            try await fixture.waitForAttempt(installed)
++            try await fixture.waitForAttempt(paste)
++            XCTAssertEqual(fixture.pasteboard.emptyReadCount, 0)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 1)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            try await fixture.workspace.complete(0, with: fixture.details("only"))
++            try await fixture.waitForAttempt(first)
++            XCTAssertEqual(fixture.completions.count, 1)
++        }
++    }
++
++    func testQueryReplacementSuppressesInstallPublicationWithoutCancellingItsTask() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let first = fixture.select(try fixture.row(.library))
++            _ = try await fixture.waitForInstall(0)
++            let read = fixture.search("new query")
++            try await fixture.finishSearch(read, startingAt: 2, query: "new query",
++                                           objects: [fixture.details("new")],
++                                           library: [fixture.details("new-library", spaceID: "original-library")])
++            XCTAssertTrue(fixture.model().isInstalling)
++            let rejected = fixture.select(try fixture.row(.library))
++            try await fixture.waitForAttempt(rejected)
++            try await fixture.workspace.complete(0, with: fixture.details("old-result"))
++            try await fixture.waitForAttempt(first)
++            XCTAssertFalse(fixture.model().isInstalling)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            XCTAssertNil(fixture.model().toastData)
++            let count = await fixture.workspace.requestCount
++            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)
++            XCTAssertEqual(count, 1)
++            XCTAssertEqual(cancelled, false)
++        }
++    }
++
++    func testDisappearAndReappearKeepTheOldInstallBusyUntilItsOriginalReturn() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let old = fixture.select(try fixture.row(.library))
++            _ = try await fixture.waitForInstall(0)
++            fixture.model().onDisappear()
++            XCTAssertTrue(fixture.model().isInstalling)
++            let read = fixture.appear(query: "returned")
++            try await fixture.finishSearch(read, startingAt: 2, query: "returned",
++                                           library: [fixture.details("current-source", spaceID: "original-library")])
++            let currentRow = try fixture.row(.library)
++            let duplicate = fixture.select(currentRow)
++            try await fixture.waitForAttempt(duplicate)
++            let pendingCount = await fixture.workspace.requestCount
++            XCTAssertEqual(pendingCount, 1)
++            XCTAssertTrue(fixture.model().isInstalling)
++
++            try await fixture.workspace.complete(0, with: fixture.details("old-result"))
++            try await fixture.waitForAttempt(old)
++            XCTAssertFalse(fixture.model().isInstalling)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            XCTAssertNil(fixture.model().toastData)
++            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)
++            XCTAssertEqual(cancelled, false)
++
++            let current = fixture.select(currentRow)
++            _ = try await fixture.waitForInstall(1)
++            try await fixture.workspace.complete(1, with: fixture.details("current-result"))
++            try await fixture.waitForAttempt(current)
++            XCTAssertEqual(fixture.completions.compactMap(\.type), [fixture.type("current-result")])
++        }
++    }
++
++    func testLateInstallFailureCannotPublishIntoANewAppearance() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let old = fixture.select(try fixture.row(.library))
++            _ = try await fixture.waitForInstall(0)
++            fixture.model().onDisappear()
++            let current = fixture.appear(query: "returned")
++            try await fixture.finishSearch(current, startingAt: 2, query: "returned",
++                                           objects: [fixture.details("current")])
++            try await fixture.workspace.fail(0)
++            try await fixture.waitForAttempt(old)
++            XCTAssertNil(fixture.model().selectionError)
++            XCTAssertNil(fixture.model().toastData)
++            XCTAssertFalse(fixture.model().isInstalling)
++            XCTAssertEqual(try fixture.row().type, fixture.type("current"))
++        }
++    }
++
++    func testReleasedOwnerDoesNotCancelAnAdmittedOriginalInstallOrReceiveLateSuccess() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            weak var owner = fixture.model()
++            let attempt = fixture.select(try fixture.row(.library))
++            _ = try await fixture.waitForInstall(0)
++            fixture.release()
++            XCTAssertNil(owner)
++            try await fixture.workspace.complete(0, with: fixture.details("late"))
++            try await fixture.waitForAttempt(attempt)
++            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)
++            XCTAssertEqual(cancelled, false)
++            XCTAssertTrue(fixture.completions.isEmpty)
++        }
++    }
++
++    func testReleasedOwnerBeforeInstallTaskEntryDoesNotDispatch() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            weak var owner = fixture.model()
++            let attempt = fixture.select(try fixture.row(.library))
++            fixture.release()
++            XCTAssertNil(owner)
++            try await fixture.waitForAttempt(attempt)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testDisappearanceBeforeInstallTaskEntryRetiresTheReservationWithoutDispatch() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let attempt = fixture.select(try fixture.row(.library))
++            fixture.model().onDisappear()
++            try await fixture.waitForAttempt(attempt)
++            XCTAssertFalse(fixture.model().isInstalling)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testQueryReplacementBeforeInstallTaskEntryDoesNotDispatchAStaleSelection() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let attempt = fixture.select(try fixture.row(.library))
++            _ = fixture.search("replacement before admission")
++            try await fixture.waitForAttempt(attempt)
++            XCTAssertFalse(fixture.model().isInstalling)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testOriginalInstallFailureStaysVisibleAndRetryButtonOnlyRefreshesReads() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let old = fixture.select(try fixture.row(.library))
++            _ = try await fixture.waitForInstall(0)
++            try await fixture.workspace.fail(0)
++            try await fixture.waitForAttempt(old)
++            XCTAssertNotNil(fixture.model().selectionError)
++            XCTAssertFalse(fixture.model().isInstalling)
++            XCTAssertFalse(fixture.model().hasCompletedSelection)
++            XCTAssertEqual(fixture.model().searchText, "types")
++            let failedCount = await fixture.workspace.requestCount
++            XCTAssertEqual(failedCount, 1)
++
++            let read = fixture.retry()
++            try await fixture.finishSearch(read, startingAt: 2, query: "types",
++                                           library: [fixture.details("refreshed-source", spaceID: "original-library")])
++            let afterRead = await fixture.workspace.requestCount
++            XCTAssertEqual(afterRead, 1)
++            XCTAssertNil(fixture.model().selectionError)
++            let explicitSelection = fixture.select(try fixture.row(.library))
++            _ = try await fixture.waitForInstall(1)
++            try await fixture.workspace.complete(1, with: fixture.details("explicit-result"))
++            try await fixture.waitForAttempt(explicitSelection)
++            XCTAssertEqual(fixture.completions.compactMap(\.type), [fixture.type("explicit-result")])
++        }
++    }
++
++    func testServiceCancellationIsVisibleWithoutAnAutomaticInstallRetry() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let attempt = fixture.select(try fixture.row(.library))
++            _ = try await fixture.waitForInstall(0)
++            try await fixture.workspace.fail(0, cancellation: true)
++            try await fixture.waitForAttempt(attempt)
++            XCTAssertNotNil(fixture.model().selectionError)
++            XCTAssertFalse(fixture.model().isInstalling)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            let count = await fixture.workspace.requestCount
++            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)
++            XCTAssertEqual(count, 1)
++            XCTAssertEqual(cancelled, false)
++        }
++    }
++
++    func testWrongDestinationSpaceIsNotRewrittenOrSelected() async throws {
++        try await assertInvalidInstalledDetails(space: "different-space", id: "returned")
++    }
++
++    func testEmptyReturnedObjectIDDoesNotBecomeTheLibrarySourceID() async throws {
++        try await assertInvalidInstalledDetails(space: nil, id: "")
++    }
++
++    func testInstallCompletionCallbackReentryCannotStartAnotherOriginalInstall() async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let row = try fixture.row(.library)
++            var reentrant: Int?
++            fixture.onCompletion = { [weak fixture] _ in
++                guard let fixture else { return }
++                reentrant = fixture.select(row)
++            }
++            let first = fixture.select(row)
++            _ = try await fixture.waitForInstall(0)
++            try await fixture.workspace.complete(0, with: fixture.details("first"))
++            try await fixture.waitForAttempt(first)
++            try await fixture.waitForAttempt(try XCTUnwrap(reentrant))
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 1)
++            XCTAssertEqual(fixture.completions.count, 1)
++        }
++    }
++
++    func testOriginalCreateCoverHasItsOwnMountedIdentityAndOneCompletion() async throws {
++        try await withObjectTypeSelectorFixture(settings: .library) { fixture in
++            try await load(fixture)
++            fixture.model().createType(name: "טיוטה e\u{0301}")
++            let child = try XCTUnwrap(fixture.model().newTypeInfo)
++            XCTAssertEqual(child.data.spaceId, fixture.spaceID)
++            XCTAssertEqual(Array(child.data.name.utf8), Array("טיוטה e\u{0301}".utf8))
++            fixture.model().onDisappear()
++            fixture.model().onCreateTypeSubmit(type: fixture.type("too-early"), presentationID: child.id)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            fixture.model().creationDidAppear(id: UUID())
++            fixture.model().onCreateTypeSubmit(type: fixture.type("wrong-child"), presentationID: child.id)
++            XCTAssertTrue(fixture.completions.isEmpty)
++
++            fixture.model().creationDidAppear(id: child.id)
++            fixture.model().onCreateTypeSubmit(type: fixture.type("created"), presentationID: child.id)
++            fixture.model().onCreateTypeSubmit(type: fixture.type("duplicate"), presentationID: child.id)
++            XCTAssertEqual(fixture.completions.compactMap(\.type), [fixture.type("created")])
++            fixture.model().creationDidDisappear(id: child.id)
++            fixture.model().creationDidDismiss()
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    func testRequestedButNeverMountedCreateCoverCannotPublishAType() async throws {
++        try await withObjectTypeSelectorFixture(settings: .library) { fixture in
++            try await load(fixture)
++            fixture.model().createType(name: "not mounted")
++            let child = try XCTUnwrap(fixture.model().newTypeInfo)
++            fixture.model().onDisappear()
++            fixture.model().onCreateTypeSubmit(type: fixture.type("not accepted"), presentationID: child.id)
++            fixture.model().creationDidDismiss()
++            XCTAssertTrue(fixture.completions.isEmpty)
++        }
++    }
++
++    func testDismissedCreateCoverCannotDeliverIntoReturnedSelectorOrANewChild() async throws {
++        try await withObjectTypeSelectorFixture(settings: .library) { fixture in
++            try await load(fixture)
++            fixture.model().createType(name: "first")
++            let first = try XCTUnwrap(fixture.model().newTypeInfo)
++            fixture.model().onDisappear()
++            fixture.model().creationDidAppear(id: first.id)
++            fixture.model().creationDidDisappear(id: first.id)
++            fixture.model().newTypeInfo = nil
++            fixture.model().creationDidDismiss()
++            let read = fixture.appear(query: "returned")
++            try await fixture.finishSearch(read, startingAt: 3, query: "returned",
++                                           objects: [fixture.details("current")])
++            fixture.model().onCreateTypeSubmit(type: fixture.type("old"), presentationID: first.id)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            XCTAssertTrue(fixture.model().canBeginSelection)
++
++            fixture.model().createType(name: "second")
++            let second = try XCTUnwrap(fixture.model().newTypeInfo)
++            XCTAssertNotEqual(first.id, second.id)
++            fixture.model().onDisappear()
++            fixture.model().creationDidAppear(id: second.id)
++            fixture.model().onCreateTypeSubmit(type: fixture.type("wrong"), presentationID: first.id)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            fixture.model().onCreateTypeSubmit(type: fixture.type("second"), presentationID: second.id)
++            XCTAssertEqual(fixture.completions.compactMap(\.type), [fixture.type("second")])
++        }
++    }
++
++    func testOriginalCreationCompletionKeepsItsSynchronousDismissalHandoffUntilOnDismiss() async throws {
++        try await withObjectTypeSelectorFixture(settings: .library) { fixture in
++            try await load(fixture)
++            fixture.model().createType(name: "handoff")
++            let child = try XCTUnwrap(fixture.model().newTypeInfo)
++            fixture.model().onDisappear()
++            fixture.model().creationDidAppear(id: child.id)
++            // The unchanged producer calls dismiss and then its completion in
++            // one MainActor turn. A cover-disappearance notification alone is
++            // not the completed fullScreenCover onDismiss acknowledgement.
++            fixture.model().creationDidDisappear(id: child.id)
++            fixture.model().onCreateTypeSubmit(type: fixture.type("created"), presentationID: child.id)
++            fixture.model().creationDidDismiss()
++            XCTAssertEqual(fixture.completions.compactMap(\.type), [fixture.type("created")])
++            fixture.model().onCreateTypeSubmit(type: fixture.type("late"), presentationID: child.id)
++            XCTAssertEqual(fixture.completions.count, 1)
++        }
++    }
++
++    func testOriginalClipboardCallbackCompletesOnceWithoutInstallingAType() async throws {
++        try await withObjectTypeSelectorFixture(settings: .quickCaptureObjectCreation) { fixture in
++            fixture.pasteboard.setSlots(true)
++            try await load(fixture)
++            let first = fixture.capture { fixture.model().createObjectFromClipboard() }
++            let duplicate = fixture.capture { fixture.model().createObjectFromClipboard() }
++            try await fixture.waitForAttempt(first)
++            try await fixture.waitForAttempt(duplicate)
++            XCTAssertEqual(fixture.completions.count, 1)
++            guard case .createFromPasteboard = fixture.completions[0].result else {
++                return XCTFail("Original clipboard result must remain unchanged")
++            }
++            XCTAssertEqual(fixture.pasteboard.emptyReadCount, 1)
++            let count = await fixture.workspace.requestCount
++            XCTAssertEqual(count, 0)
++        }
++    }
++
++    private func load(_ fixture: ObjectTypeSelectorFixture) async throws {
++        let read = fixture.appear(query: "types")
++        try await fixture.finishSearch(
++            read, startingAt: 0, query: "types",
++            objects: [fixture.details("installed")],
++            library: [fixture.details("library", spaceID: "original-library")]
++        )
++    }
++
++    private func assertInvalidInstalledDetails(space: String?, id: String) async throws {
++        try await withObjectTypeSelectorFixture { fixture in
++            try await load(fixture)
++            let attempt = fixture.select(try fixture.row(.library))
++            _ = try await fixture.waitForInstall(0)
++            try await fixture.workspace.complete(0, with: fixture.details("invalid", spaceID: space, id: id))
++            try await fixture.waitForAttempt(attempt)
++            XCTAssertTrue(fixture.completions.isEmpty)
++            XCTAssertNotNil(fixture.model().selectionError)
++            XCTAssertNil(fixture.model().toastData)
++            XCTAssertFalse(fixture.model().isInstalling)
++        }
++    }
++}
+--- a/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md
++++ b/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md
+@@ -988,3 +988,78 @@
+ Native component R1 and R2 failures remain retained. The current geometry correction is still under the explicitly scoped UIKit run; no complete App, native feed, source ownership, VoiceOver, screenshot or physical-device acceptance is established by this source checkpoint.
+ 
+ The paired shared intake additionally binds the current original Controller eb3a5ca0 with exactly one reversible line (cb3a75b5). Lifecycle child a41db713 clears the weak feed and rotates binding identity on native detach; a new current-host binding is required. The actual R3 native placement receipt now records 2 methods/8 cases PASS on unchanged production6c808/test874195; historical R1/R2 failures remain. Native feed/cell/App/VoiceOver/physical acceptance is still NOT_RUN. Current166 rows become167: five existing rows receive only the declared renderer/controller/formatter changes, every other161 row is retained exactly, and the original layout-manager row is appended.
++
++## 2026-12-09 — NEXT original Object Type selector search and selection lifetime
++
++Current owner mandate: the user explicitly requested actual completion of the
++original UIKit/Anytype Object Types, Hebrew/RTL and error/navigation behavior,
++with isolated publication and existing producer ownership preserved. Root's
++bounded delegation to agent-e6604d60d24c436c8a635beca4de9641 is recorded in
++grant SHA256
++985e66e6e67612b49cb111b930fd5c83f48a387d8f690af6946b5364712f7232
++at 2026-12-09T10:34:11Z, task1221316900880314 under1221014094580415.
++This is the current execution mandate, not a fabricated additional per-hunk
++human approval. All prior register entries remain byte-for-byte intact.
++
++Official anyproto/anytype-swift develop was independently read at
++7f4faf14b1d14274564a182c223d408527ce028f. The isolated candidate starts at
++c1376dd0b09a755fdc4112520f5bb5240039587c. Its three immediate preimages are:
++
++| Original path | Exact preimage Git blob |
++| --- | --- |
++| Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift | 4c9f0b3fd8a14cc033a45c4a17045e1315f9d31f |
++| Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift | 409f4db8240ba6dbccca6fd2f2c80670e9df180c |
++| Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift | 2629d31ea264108222a68528c686f9d99a34a63c |
++
++The original VM used mutable searchText after suspension, unretained throwing
++tasks and no visible read failure. Its original row installation had no
++same-instance pending reservation or retired-presentation completion fence.
++These private tasks and private rendered state cannot be corrected by an outer
++wrapper without duplicating the original selector. The bounded change repairs
++that original component directly. It does not introduce another selector,
++catalog, provider, SDK writer, renderer or persistence model.
++
++Declared changes: capture one query/Space/settings snapshot; fence each original
++read phase and publish complete results/loading/error/empty; expose explicit
++read retry; capture each rendered result's request ID; keep installed selection
++synchronous and once-only; reserve one original library installation before its
++task; suppress stale publication while keeping the admitted task uncancelled;
++validate the actual returned destination Space/object ID; preserve the original
++creation form through its matching mounted cover and actual dismissal; retain
++the original Loc, design, seven settings profiles and accessibility IDs.
++Initializer/callers, service methods, default/pin/delete implementations and
++buildTypeData remain original. Only narrowly required clipboard/creation
++selection guards accompany the pending operation.
++
++Construction correction SHA256
++d41733457a5031100ee2de4ebf66ff62ac617dff81ce6f272aa3fb663924515f
++is binding: the actual library and Set-query callers provide no editor owner,
++source binding or account/document generation. None is manufactured. Read-only
++installed selection has no edit gate. The unchanged original service and any
++inherited legitimate InvocationDispatchContext remain authoritative. UI
++participant observations are availability only. View cancellation is not
++native rollback or physical RPC drain; no cross-instance idempotency or absent
++write is claimed. The read retry button never repeats WorkspaceObjectAdd.
++
++Exactly two new canonical AnytypeTests files contain49 declared methods:
++ObjectTypeSearchLifetimeTests.swift (21) and
++ObjectTypeSelectionLifetimeTests.swift (28). They control the original service
++protocol responses around the real original VM, with finite inherited-task
++completion/cleanup; they supply no writer or native acceptance receipt.
++All49, original creation15, Swift grammar/typecheck, full App, mounted cover,
++Hebrew/RTL device interaction and native install acceptance are NOT_RUN in this
++GCP source-only allocation. Original source provenance and full forward/inverse,
++tree/body publication evidence are under
++docs/validation/20261209-next-original-type-selector-r3/.
++
++All four original creation files and15 fixtures, all other existing fixtures,
++providers, WorkspaceService, original account/Space producers, SDK/Heart/
++Protobuf, callers, QuickCapture/History and Authoring Coordinator remain
++byte-exact and ownership-held. This entry grants no producer release.
++
++Rollback: first compare the latest shared hashes and other owners' later
++changes. Reverse only the recorded three product-file hunks to the exact
++preimages above; remove only the two newly introduced fixture files and this
++one appended register entry when they have no later edits. Preserve every prior
++register character, every other source/evidence path and all original persisted
++data. No schema or dependency change is involved.
