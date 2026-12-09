@@ -31,6 +31,15 @@ struct QuickCaptureClearDraftConfirmation {
     fileprivate let generation: Int
 }
 
+private struct QuickCaptureSendSource {
+    let objectId: String
+    let spaceId: String
+    let document: ObjectIdentifier
+    let spaceName: String
+    let typeName: String
+    let analyticsType: AnalyticsObjectType
+}
+
 @MainActor
 @Observable
 final class QuickCaptureCoordinatorViewModel {
@@ -97,6 +106,12 @@ final class QuickCaptureCoordinatorViewModel {
     private var clearDraftTask: Task<Void, Never>?
     @ObservationIgnored
     private var clearDraftOperationId: UUID?
+    @ObservationIgnored
+    private var sendTasks = [UUID: Task<Void, Never>]()
+    @ObservationIgnored
+    private var sendOperationId: UUID?
+    @ObservationIgnored
+    private var sendOperationGeneration: Int?
 
     @ObservationIgnored
     lazy var pageNavigation = PageNavigation(
@@ -202,8 +217,8 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     func onDismiss() async {
-        // Preserve the original cleanup decision before draining a pending
-        // conflict. Its completion must not turn a busy dismissal into cleanup.
+        // Preserve the original cleanup decision before draining an owned
+        // operation. Its completion must not turn a busy dismissal into cleanup.
         let canCleanUp = !hasDismissed && !hasPublished && !isProcessing && !hasTypedThisSession
         hasDismissed = true
         _ = beginDraftOperation()
@@ -213,10 +228,13 @@ final class QuickCaptureCoordinatorViewModel {
         }
         let conflictTask = spaceConflictTask
         let clearingTask = clearDraftTask
+        let sendingTasks = Array(sendTasks.values)
         conflictTask?.cancel()
         clearingTask?.cancel()
+        for task in sendingTasks { task.cancel() }
         await conflictTask?.value
         await clearingTask?.value
+        for task in sendingTasks { await task.value }
         for task in cleanupTasks.values { await task.value }
     }
 
@@ -260,38 +278,95 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     func onTapSend() {
-        guard !isInteractionLocked, isNotEmpty, let spaceView, let document else { return }
+        guard !Task.isCancelled, !isInteractionLocked, isNotEmpty,
+              let spaceView, let document, let editorData,
+              document.objectId.utf8.elementsEqual(editorData.objectId.utf8),
+              document.spaceId.utf8.elementsEqual(editorData.spaceId.utf8),
+              document.spaceId.utf8.elementsEqual(spaceView.targetSpaceId.utf8) else { return }
+
+        let source = QuickCaptureSendSource(
+            objectId: document.objectId,
+            spaceId: document.spaceId,
+            document: ObjectIdentifier(document),
+            spaceName: spaceView.title,
+            typeName: document.details?.objectType.displayName ?? Loc.PasteMenu.object,
+            analyticsType: document.details?.analyticsType ?? .custom
+        )
+        // The original Void entry still admits one action synchronously. Retire
+        // retained dialog reviews before scheduling its owned service consumer.
+        let generation = beginDraftOperation()
+        let operationId = UUID()
+        sendOperationId = operationId
+        sendOperationGeneration = generation
         isProcessing = true
         finishEditing()
-        let spaceId = spaceView.targetSpaceId
-        let objectId = document.objectId
-        let analyticsType = document.details?.analyticsType ?? .custom
-        let spaceName = spaceView.title
-        let typeName = document.details?.objectType.displayName ?? Loc.PasteMenu.object
-        Task {
-            do {
-                try await quickCaptureService.commitDraft(objectId: objectId, spaceId: spaceId)
-            } catch {
-                isProcessing = false
-                toastBarData = ToastBarData(error.localizedDescription, type: .failure)
-                return
-            }
-            hasPublished = true
-            spaceRecencyStorage.markInteraction(spaceId: spaceId)
-            AnytypeAnalytics.instance().logCreateObject(
-                objectType: analyticsType,
-                spaceId: spaceId,
-                route: .quickCapture
-            )
-            UINotificationFeedbackGenerator().notificationOccurred(.success)
-            onCreated(QuickCaptureCreatedBanner(
-                objectId: objectId,
-                spaceId: spaceId,
-                spaceName: spaceName,
-                typeName: typeName
-            ))
-            dismiss?()
+        let task = Task {
+            await sendDraft(source, generation: generation, operationId: operationId)
         }
+        sendTasks[operationId] = task
+    }
+
+    private func matchesSendSource(_ source: QuickCaptureSendSource) -> Bool {
+        guard let document, let editorData, let spaceView else { return false }
+        return ObjectIdentifier(document) == source.document &&
+            document.objectId.utf8.elementsEqual(source.objectId.utf8) &&
+            document.spaceId.utf8.elementsEqual(source.spaceId.utf8) &&
+            editorData.objectId.utf8.elementsEqual(source.objectId.utf8) &&
+            editorData.spaceId.utf8.elementsEqual(source.spaceId.utf8) &&
+            spaceView.targetSpaceId.utf8.elementsEqual(source.spaceId.utf8)
+    }
+
+    private func sendDraft(
+        _ source: QuickCaptureSendSource,
+        generation: Int,
+        operationId: UUID
+    ) async {
+        defer {
+            // A retired RPC still owns its handle until it actually completes,
+            // but it no longer owns the current editor's shared busy state.
+            let ownsBusyState = sendOperationId == operationId &&
+                sendOperationGeneration == generation && draftGeneration == generation
+            sendTasks.removeValue(forKey: operationId)
+            if sendOperationId == operationId {
+                sendOperationId = nil
+                sendOperationGeneration = nil
+            }
+            // Successful publication keeps the original busy/dismiss behavior.
+            if ownsBusyState && !hasPublished { isProcessing = false }
+        }
+        func isCurrentSource() -> Bool {
+            sendOperationId == operationId && isCurrentDraftOperation(generation) &&
+                !hasPublished && matchesSendSource(source)
+        }
+
+        do {
+            guard isCurrentSource(), !Task.isCancelled else { return }
+            try await quickCaptureService.commitDraft(objectId: source.objectId, spaceId: source.spaceId)
+        } catch {
+            guard isCurrentSource(), !Task.isCancelled, !(error is CancellationError) else { return }
+            // No positive original publication ACK reached this consumer.
+            toastBarData = ToastBarData(error.localizedDescription, type: .failure)
+            return
+        }
+
+        // Original commit ACK and pointer retirement survive late cancellation.
+        // Only the still-current source may publish its banner or close a sheet.
+        guard isCurrentSource() else { return }
+        hasPublished = true
+        spaceRecencyStorage.markInteraction(spaceId: source.spaceId)
+        AnytypeAnalytics.instance().logCreateObject(
+            objectType: source.analyticsType,
+            spaceId: source.spaceId,
+            route: .quickCapture
+        )
+        UINotificationFeedbackGenerator().notificationOccurred(.success)
+        onCreated(QuickCaptureCreatedBanner(
+            objectId: source.objectId,
+            spaceId: source.spaceId,
+            spaceName: source.spaceName,
+            typeName: source.typeName
+        ))
+        dismiss?()
     }
 
     func onTapClearDraft() {
@@ -700,8 +775,23 @@ final class QuickCaptureCoordinatorViewModel {
         onCancelClearDraft()
         spaceConflictTask?.cancel()
         clearDraftTask?.cancel()
+        retireSendOperations()
         draftGeneration += 1
         return draftGeneration
+    }
+
+    private func retireSendOperations() {
+        // A public draft replacement must not stay busy until an old native RPC
+        // cooperates with cancellation. Release only this Send's current lease
+        // before the successor advances generation or claims its own busy flag.
+        if sendOperationId != nil, sendOperationGeneration == draftGeneration, !hasPublished {
+            isProcessing = false
+        }
+        sendOperationId = nil
+        sendOperationGeneration = nil
+        // Keep every unfinished handle, including previously retired sends.
+        // Actual completion removes only its entry; dismissal drains them all.
+        for task in sendTasks.values { task.cancel() }
     }
 
     private func isCurrentDraftOperation(_ generation: Int) -> Bool {

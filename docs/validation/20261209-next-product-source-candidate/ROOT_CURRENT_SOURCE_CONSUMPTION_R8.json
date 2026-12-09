@@ -1,0 +1,138 @@
+{
+  "schema": "pinkha-root-original-source-consumption-r8",
+  "atUTC": "2026-12-09T06:06:31.944580+00:00",
+  "qualification": "SOURCE_ONLY_NATIVE_NOT_RUN",
+  "base": "74b8b6408cb16acb4217342b1e325fb5e5a75323",
+  "baseTree": "d3487f22699d9ed726cc26cd62e59d6689d13573",
+  "source": "453019a70eeca20362660a20b1670760f1b50288",
+  "sourceTree": "b8d3bb948f53dedb2234966bfa64c6b9de956260",
+  "sourceProduct": "dfcebb1bed4b48c1db0f6771ac89021fd86c0c3d",
+  "originalAuthor": "agent-e2a8983ce38a48c29f0de285776e3d45",
+  "rootReviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "task": "1221308743508434",
+  "taskState": "OPEN",
+  "consumedPaths": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+      "bytes": 40576,
+      "sha256": "8332be9050b39c576d3386b6216d7400b6404b7cd1b9b24016041041a28d8eef",
+      "gitBlob": "4303e1a0ffa404b8e95e56f717b5127f85ce2faf"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSendLifetimeTests.swift",
+      "bytes": 54708,
+      "sha256": "7f0024e7a3ecf23d38afd7681bc20d55e7bfb80eb1a04ca852e91f0d00642879",
+      "gitBlob": "cf9c365112f964e999056f342be5c68c3ec5bb56"
+    },
+    {
+      "path": "docs/validation/20261209-next-native-quick-capture-send/README.md",
+      "bytes": 15178,
+      "sha256": "2c7e4575ad63f41c52599c67b939f737efa78099da584a964ba8bc4cd8121aa1",
+      "gitBlob": "f5e89ac0959b6285597d710fb24173fcac063f54"
+    },
+    {
+      "path": "docs/validation/20261209-next-native-quick-capture-send/source-review-r1.json",
+      "bytes": 13573,
+      "sha256": "e6310db8a9aa8e1cc225e786d90b8a65843bb31b58ee66bf6a9e472a00e95f38",
+      "gitBlob": "2a6bc860e504dcbb72cd41203215a567706737b4"
+    },
+    {
+      "path": "docs/validation/20261209-next-native-quick-capture-send/publication-readback-r1.json",
+      "bytes": 5547,
+      "sha256": "2f54b4020aa99451ccc66ded706fb8cf97a8a8c03b71653929b40c9766a8e751",
+      "gitBlob": "1081c4e3c2664ac865f2641dba04e9f8f8fb8fb4"
+    },
+    {
+      "path": "docs/validation/20261209-next-native-quick-capture-send/source-review-r2.json",
+      "bytes": 39937,
+      "sha256": "7d75e2ec081b84e2a944e43d308cb18e1893f181965c71a584d7cac8e42d2669",
+      "gitBlob": "ce4baf506a57fa966db3b3f45deee89366aeb61b"
+    },
+    {
+      "path": "docs/validation/20261209-next-native-quick-capture-send/publication-readback-r2.json",
+      "bytes": 10410,
+      "sha256": "f53350f78fd3ee95aa442723905dd2918d6f613276455e377292539929c81f07",
+      "gitBlob": "68298dbda61599de7bc57609502b12b853605d2a"
+    }
+  ],
+  "independentCompletePublishedBodies": 7,
+  "independentCompletePublishedBytes": 179929,
+  "exactR2InverseEdits": 13,
+  "cumulativeVMInverseEdits": 13,
+  "R2VMInverseEqualsOriginalR1": true,
+  "R2FixtureInverseEqualsOriginalR1": true,
+  "cumulativeVMInverseEqualsCurrentRootBase": true,
+  "currentRootBaseVM": {
+    "bytes": 36374,
+    "sha256": "eb171eda6da59f9469f5158254c220190c7480c74e52f56eb6ca80629db09ab5",
+    "gitBlob": "38d397f61f5601e20f41009c0f3b12e9f5a1580b"
+  },
+  "retained26CompleteMethodPrefix": {
+    "unchanged": true,
+    "bytes": 23592,
+    "sha256": "c4577339efb1d4b31f14e24f5b8450eec3a8e84fcb12ccbabc793197d2ca8d9f",
+    "gitBlob": "795cc753170b7fddf06dc0df2448f42e5d62feb3",
+    "methodNames": [
+      "testOriginalVoidEntryPublishesExactCapturedSourceOnce",
+      "testSynchronousAdmissionRejectsBothQueuedAndPostAckDuplicates",
+      "testPublishedStatePrecedesReentrantOriginalCreatedCallback",
+      "testCurrentPositiveAckSurvivesLateCancellationWithoutRecommit",
+      "testCurrentFailureKeepsDraftAndExplicitRetryCommitsOnceSuccessfully",
+      "testCancellationErrorWithoutPositiveAckDoesNotPublishOrToast",
+      "testFailureReturnedToCancelledCurrentTaskDoesNotPublishStaleError",
+      "testPreCancelledCallerCannotAdmitSend",
+      "testMissingEditorCannotAdmitSend",
+      "testSelectedSpaceMismatchCannotAdmitSend",
+      "testCanonicalEquivalentObjectBytesCannotAdmitAnotherSource",
+      "testCanonicalEquivalentSpaceBytesCannotAdmitAnotherSource",
+      "testSourceChangedAfterAdmissionCannotEnterCommitService",
+      "testSelectedSpaceChangedAfterAdmissionCannotEnterCommitService",
+      "testEditorRetiredAfterAdmissionCannotEnterCommitService",
+      "testPositiveAckAfterReplacementCannotPublishOrCloseTheCurrentSource",
+      "testSameIdsAndReusedDocumentCannotReviveAnOlderSendGeneration",
+      "testLateFailureCannotWriteAnErrorIntoAReplacementDraft",
+      "testDismissalDrainsAdmittedSendWithoutEmittingALateCreatedCallback",
+      "testDismissalDrainsAdmittedFailureWithoutPublishingItsError",
+      "testDismissedCoordinatorCannotAcceptANewSend",
+      "testFailedSendThenDismissKeepsTheOriginalEditedDraft",
+      "testImmediateDismissNeverPublishesRegardlessOfTaskEntryOrdering",
+      "testPendingCommitRetainsItsOriginalDisplayMetadata",
+      "testSendRetiresAHiddenOriginalClearReview",
+      "testUnloadedDocumentMetadataKeepsTheOriginalBannerFallback"
+    ]
+  },
+  "sendCaseDeclarations": 36,
+  "priorCaseDeclarations": 165,
+  "allQuickCaptureCaseDeclarations": 201,
+  "priorTrackedSource": {
+    "bodies": 115,
+    "bytes": 1909784
+  },
+  "currentTrackedSource": {
+    "bodies": 116,
+    "bytes": 1968694
+  },
+  "preservation": "Create Git tree from exact current Root base tree and only these seven explicit blob paths plus this Root proof. All unlisted paths are inherited from the base tree. Current VM whole-body inverse equals the base body. No claim that a fresh 115-path full Merkle walk was completed in this review.",
+  "semanticReview": [
+    "Original R1 plus complete R2 VM and fixture diffs were read by Root.",
+    "Source replacement retires the current Send-owned busy state at the existing generation boundary.",
+    "Every unfinished admitted Send retains its own handle until completion; dismissal drains all owned handles.",
+    "Late completion can clear busy only for the current operation and matching generation.",
+    "Original service positive ACK consumption and original Clear/space service bodies retained.",
+    "All prior26 Send test bodies remain byte-identical;10 additive callback-based cases. No test assigns production isProcessing."
+  ],
+  "reachabilityCorrection": "Original R1 setup/open/reset did not release isProcessing. Immediate R1 replacement remains busy until old Send finishes; the oldSend/newClear overlap becomes reachable after R2 releases the Send-owned busy lease. No runtime failure was executed or claimed.",
+  "runtime": {
+    "SwiftGrammar": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "Device": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  },
+  "held": [
+    "Original producers/services/storage/SDK/provider ownership unchanged",
+    "No source/native dispatch or Mac resource grant",
+    "Broader product and acceptance tasks remain OPEN"
+  ],
+  "next": "Publish expected-ref/no-force Root merge preserving the original source parent, independently fetch all seven published bodies/ref/commit/tree, then assign original subscription consumer work against the resulting actual HEAD."
+}
