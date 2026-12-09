@@ -1,0 +1,230 @@
+{
+  "schema": "research-independent-original-layout-semantic-source-review/1",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_APP58_AND_MOUNTED_UI_ACCEPTANCE",
+  "actionableSourceFindings": [],
+  "product": {
+    "repository": "davidpovarsky/anytype-swift",
+    "task": "1221324691405697",
+    "taskCompleted": false,
+    "branch": "codex/chatgpt-wave15-next-original-layout-picker-workflow-20261209-r3",
+    "base": "371e34edfcc7fb66072a44a0444850750700f5f2",
+    "baseTree": "084301062bd97251682b6dfa0f1abe4c8a35b09e",
+    "retainedInitialSource": "0c6f51954b9e4f7b30483ed30b2833b7c87a3f28",
+    "correctedSource": "73c6b2c81d08206fbab8c97c01dff870a9e42fc0",
+    "correctedSourceTree": "22fefa191e610e7b59fb316cf3eff0b8b3edef7b",
+    "finalDocsLeaf": "354c818f71dee0d8ad983a462e68a3d23475e679",
+    "finalTree": "c72d71ad2b50ba7eb74cb374fab46c17c96fe105",
+    "author": "agent-e6604d60d24c436c8a635beca4de9641",
+    "sourceOwnership": "Original author remains sole product writer. No product, fixture, provider, control, Git reference or author-task change was made by this review."
+  },
+  "reviewer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "scope": "Independent full original source/fixture/contract review on GCP only",
+    "budget": "Existing source 64 MiB disk / 256 MiB RAM; Mac0, Swift0, Native0"
+  },
+  "authority": {
+    "originalFourFileGrant": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-layout-picker-four-path-allocation-r1/EXACT_ORIGINAL_LAYOUT_FOUR_SWIFT_SOURCE_GRANT_R1.json",
+      "bytes": 14425,
+      "sha256": "a1ea14a4f4cb4d464c10aecf1636b178d88efe73c9f92013c615ebdd3d779052"
+    },
+    "exactPeerClaim": {
+      "path": "EXACT_ORIGINAL_SOURCE_PEER_CLAIM_R1.json",
+      "bytes": 1241,
+      "sha256": "9fd14ffc0ed75108a9f990a3f7d36a3a71507842bb0162091d017e99cd3fb634"
+    },
+    "privateFreshAuthority": {
+      "path": "private/FRESH_EXACT_ORIGINAL_LAYOUT_PEER_AUTHORITY_R1.private.json",
+      "bytes": 45118,
+      "sha256": "7ad526ccda51e34d77261a0c90ffff78b89a6cde744704b4b12e3aaec0a61e14"
+    },
+    "checks": "Fresh exact Layout/Outline tasks, Root/author refs, canonical heartbeat, GCP process/namespace and original grant were read before claim. Final author leaf/ref and task were read again; task remained OPEN at modified_at 2026-12-09T15:16:07.180Z. No ownership release inferred from silence or absence."
+  },
+  "fullSemanticRead": {
+    "currentSwiftFiles": 4,
+    "currentSwiftBytes": 75362,
+    "operationMethods": 35,
+    "subscriptionMethods": 23,
+    "totalAppMethods": 58,
+    "originalConsumerPreimages": 2,
+    "originalConsumerBytes": 3549,
+    "originalContracts": 18,
+    "originalContractBytes": 132661,
+    "completeFixedGitBodies": 37,
+    "completeFixedGitBytes": 784215,
+    "actualRead": "Complete bodies, original calls and permissions, provider/service boundaries, and every fixture helper/cleanup body were read. No previous Outline, Template or Native acceptance was transferred."
+  },
+  "semanticConclusions": [
+    {
+      "subject": "Original reachable type flow",
+      "result": "CLEAR",
+      "evidence": [
+        "SetFullHeader type-header button",
+        "EditorSetViewModel.onObjectTypeLayoutTap",
+        "EditorSetCoordinatorViewModel layoutPickerData",
+        "EditorSetCoordinatorView original sheet"
+      ],
+      "reasoning": "The actual type-header entry retains its original models and Coordinator, reaching the existing .type sheet. No object-mode presenter, Editor authority, Binding bridge, provider clone or replacement renderer is added. All 18 original contracts remain byte-identical."
+    },
+    {
+      "subject": "Reservation through actual service return",
+      "result": "CLEAR",
+      "evidence": [
+        "didSelectLayout",
+        "completeMutation",
+        "failMutation",
+        "finishMutation"
+      ],
+      "reasoning": "The pending request and busy state are stored synchronously before deferred task entry and remain held through the actual original await and callbacks. Only the matching request clears them. Disappearance and reader cancellation do not cancel or clear an admitted request. Rapid and reentrant writes cannot enter while this model-local reservation is held; this is not global CAS or exactly-once."
+    },
+    {
+      "subject": "Actual identity, Space, permission and payload",
+      "result": "CLEAR",
+      "evidence": [
+        "ownsPresentation",
+        "liveDetails",
+        "availability",
+        "mayEdit",
+        "DetailsServiceProtocol",
+        "DetailsService",
+        "ObjectActionsService"
+      ],
+      "reasoning": "Admission, deferred entry and completion revalidate the captured document, requested/returned IDs, details identity, Space, opened handling mode, layout eligibility and live permission. Type mode retains the exact recommendedLayout bundled detail and canEditDetails; retained object mode keeps setLayout and canChangeLayout. No account token or alternate service is fabricated."
+    },
+    {
+      "subject": "Cancellation and replacement",
+      "result": "CLEAR",
+      "evidence": [
+        "startDocumentSubscription",
+        "ReadLifetime",
+        "retirePresentation",
+        "refreshFromDocument"
+      ],
+      "reasoning": "Cancellation before entry returns before acquiring the lazy provider or retiring a current presentation. Lock-protected retirement/continuation registration avoids a lost wakeup. Old cancellation, disappearance and queued publisher callbacks must match the captured presentation/observation. Cleanup cancels only this consumer observation and never closes the provider document."
+    },
+    {
+      "subject": "Stale completion and callback reentrancy",
+      "result": "CLEAR",
+      "evidence": [
+        "completeMutation matching request guard and deferred finish",
+        "mayEdit checks around feedback",
+        "failMutation matching/live guard",
+        "operation fixtures for reentrant callbacks"
+      ],
+      "reasoning": "Retired results cannot publish failure, haptic feedback or dismissal into replacement UI. Original successful service analytics is retained. UI authority is checked around callbacks, and reservation remains held until callbacks finish, preventing synchronous reentrant writes."
+    },
+    {
+      "subject": "Selection, errors and explicit retry",
+      "result": "CLEAR",
+      "evidence": [
+        "ObjectLayoutPicker isSelected binding",
+        "refreshFromDocument",
+        "operationFailure",
+        "retryOperation",
+        "matching Close before dismiss"
+      ],
+      "reasoning": "Selection derives from the original document. The corrected hasLiveDetails gate hides default/invalid selection while preserving live read-only selection. Matching success dismisses only after actual return. Failure exposes the original error; only explicit retry with current presentation and fresh permission can write again. No optimistic success or automatic retry is introduced."
+    },
+    {
+      "subject": "Genuine fixtures and finite cleanup",
+      "result": "CLEAR_SOURCE_ONLY",
+      "evidence": [
+        "35 ObjectLayoutPickerOperationLifetimeTests",
+        "23 ObjectLayoutPickerSubscriptionLifetimeTests",
+        "withLayoutWorkflowFixture",
+        "controlled DetailsService actor",
+        "LayoutWorkflowTaskScope"
+      ],
+      "reasoning": "Fixtures exercise the actual consumer using original protocols and suspended actual method returns. Cases cover payloads, duplicate/reentrant operations, permission and identity changes, original errors, explicit retry, observation replacement and cancellation. Cleanup releases continuations, cancels reads and uses finite waits for actual operation completion and zero subscriptions. No fixture or Native RPC was executed."
+    },
+    {
+      "subject": "Canonical target and source preservation",
+      "result": "CLEAR_SOURCE_ONLY",
+      "evidence": [
+        "full project.pbxproj",
+        "full AnytypeTests.xctestplan",
+        "full Anytype.xcscheme",
+        "complete source and docs Git comparisons"
+      ],
+      "reasoning": "Both fixtures map to original AnytypeTests target 03C5C53F22DFD90C00DD91DE and synchronized group 3D0DC0E12DFC9BC000E555FD and are not exclusions. The original plan/scheme remain unchanged. Source changes are confined to four granted Swift paths plus the exact 4649-byte register append, followed by seven docs. All 151 prior tracked source paths remain outside that changed set."
+    }
+  ],
+  "resolvedPriorFinding": {
+    "foundBy": "Root before final peer",
+    "retainedCheckpoint": "0c6f51954b9e4f7b30483ed30b2833b7c87a3f28",
+    "correctedAt": "73c6b2c81d08206fbab8c97c01dff870a9e42fc0",
+    "originalBinding": "isSelected: layout == viewModel.selectedLayout",
+    "correctedBinding": "isSelected: viewModel.hasLiveDetails && layout == viewModel.selectedLayout",
+    "verification": "Full 5007-byte checkpoint and 5035-byte corrected View differ by this one binding; full forward and reverse both exact. Other source/fixtures remained frozen."
+  },
+  "preservedLimits": [
+    "Original lazy provider opening has no error-valued publisher. No guaranteed open-error UI, new open receipt or provider-open retry is claimed.",
+    "Original handling-document cache is keyed by object ID. The consumer checks returned Space and fails closed; provider keying is unchanged.",
+    "An original close need not emit a sync event. Admission/completion recheck live state, but immediate visual invalidation without a publisher event is not claimed.",
+    "No account-wide atomicity, global CAS, cross-instance exactly-once, rollback, durable-save, multi-client or relaunch guarantee is inferred.",
+    "The .object API is retained compatibility coverage; no new live .object presenter or runtime acceptance is introduced.",
+    "Busy state may remain while the original service is suspended. Cancellation is not treated as service drain.",
+    "Target membership is source configuration evidence. Actual compiler discovery and App/mounted/accessibility execution remain unqualified."
+  ],
+  "execution": {
+    "App58": "NOT_RUN",
+    "SwiftParse": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "NativeRPC": "NOT_RUN",
+    "MountedSwiftUI": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "Accessibility": "NOT_RUN",
+    "Device": "NOT_RUN",
+    "PersistenceReopen": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  },
+  "publication": {
+    "safeFiles": [
+      "independent-original-layout-source-review-r1.json",
+      "whole-original-layout-source-and-fixture-mechanical-review-r1.json",
+      "check-complete-original-layout-source-r1.py",
+      "actual-independent-source-checker-first-execution-r1.json",
+      "COMPLETE_FIXED_FINAL_DOCS_READBACK_R1.json",
+      "REVIEW.md"
+    ],
+    "excluded": "All private authority, task, heartbeat/process, raw connector-response and reviewer transport packets.",
+    "instructions": "Exact six safe files may be published unchanged through an ordinary docs successor. This review grants no runtime or source mutation authority."
+  },
+  "atUTC": "2026-12-09T15:26:33.054114+00:00",
+  "mechanicalEvidence": {
+    "name": "whole-original-layout-source-and-fixture-mechanical-review-r1.json",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-layout-source-peer-r1/whole-original-layout-source-and-fixture-mechanical-review-r1.json",
+    "bytes": 32259,
+    "sha256": "b4ce67ebfd9568e1aa824fd198b2f38ecca26a8bb85f357cc2c106ee3d62253c"
+  },
+  "firstCheckerExecution": {
+    "name": "actual-independent-source-checker-first-execution-r1.json",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-layout-source-peer-r1/actual-independent-source-checker-first-execution-r1.json",
+    "bytes": 949,
+    "sha256": "419f45f65d9d98f9ebc4adc76b813458012dd094fcd77d346695d3f153f4d966",
+    "exitCode": 0,
+    "durationSeconds": 0.1717439329950139,
+    "checkerSHA256": "8464a14a58fab481c842629cebd8f94626c5a094a2720edde6ca601eaecd527a"
+  },
+  "independentFinalReadback": {
+    "name": "COMPLETE_FIXED_FINAL_DOCS_READBACK_R1.json",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-layout-source-peer-r1/COMPLETE_FIXED_FINAL_DOCS_READBACK_R1.json",
+    "bytes": 4340,
+    "sha256": "0fe56ebbf189bd3f8555625a10e4c95a3a3b82f38a731ac4d8f3267682f004d0"
+  },
+  "wholeInverseSummary": {
+    "chains": 2,
+    "allOperationCounts": [
+      23,
+      23
+    ],
+    "changedOperations": [
+      11,
+      11
+    ],
+    "separateCorrectionOperations": 1,
+    "completeForwardAndReverse": true
+  },
+  "authorFourFrozenBodiesReverifiedBeforeVerdict": true
+}

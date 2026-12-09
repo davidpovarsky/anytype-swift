@@ -1084,3 +1084,37 @@ Validation for this delivery is source/body/ancestry verification only. All 32 o
 Rollback must reverse only the recorded consumer deltas and remove these two exact new fixture leaves after checking current ownership and file hashes. Preserve all earlier register bytes and every other author's subsequent append, including the separate original Type-selector entry from ae7e. There is no persisted-schema migration.
 
 Follow-up within this same scoped exception (R2, after checkpoint e21100): setup now rejects a task already cancelled before entry without retiring a presentation it never owned. A live task presented with an already closed or mismatched document retires that matching consumer presentation instead of leaving a loading state. The view's structured task also checks cancellation before calling onAppear. Current VM postimage is `a6e469c67eb24207d80c0a6bd6272ea9301766a6`; current View postimage is `cdaf90f631ba952047871cf13f44a2274955f823`. Two additional canonical subscription methods cover these entry boundaries. All 32 original operation and 16 earlier subscription method bodies remain exact; the current total is 32 + 18 = 50 App methods, all NOT_RUN. Every R1 register byte and published R1 evidence remains retained. Exact R2 deltas and final acceptance status are in the same validation directory.
+
+
+## Original Type Layout picker workflow — 2026-12-09
+
+- Consumer task: 1221324691405697, under original editor task 1221014094580415.
+- Exact source allocation: a1ea14a4f4cb4d464c10aecf1636b178d88efe73c9f92013c615ebdd3d779052.
+- Immutable upstream integration base: 371e34edfcc7fb66072a44a0444850750700f5f2.
+- Isolated branch: codex/chatgpt-wave15-next-original-layout-picker-workflow-20261209-r3.
+- Source owner: agent-e6604d60d24c436c8a635beca4de9641. Original provider, editor, Coordinator, service, SDK and historical producer ownership stays unchanged.
+
+### Narrow original consumer exception
+
+The existing reachable Set type header opens the original `ObjectLayoutPicker(mode: .type)` through `EditorSetViewModel`, `LayoutPickerData` and `EditorSetCoordinatorView`. Those original callers remain byte-exact. This exception changes only:
+
+1. `Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPickerViewModel.swift`.
+2. `Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPicker.swift`.
+3. New canonical `AnytypeTests/ObjectLayoutPickerOperationLifetimeTests.swift`.
+4. New canonical `AnytypeTests/ObjectLayoutPickerSubscriptionLifetimeTests.swift`.
+
+The original lazy OpenedDocumentsProvider and original DetailsService protocols remain the production dependencies. Internal constructor injection lets component fixtures exercise these same protocol boundaries; it does not add a product provider, writer, editor or renderer. The existing provider's object-ID cache and asynchronous open behavior are retained. A returned document with a different actual Space cannot qualify this consumer. No account owner or document Binding is invented.
+
+A selection synchronously reserves this consumer's single mutation until the real original async service returns and its completion callbacks finish. The type payload remains exactly one `recommendedLayout(layout.rawValue)` bundled detail for the captured original object ID. Admission, deferred service entry and UI completion validate the matching presentation, actual document identity, object/Space/details identity, opened handling mode, type/layout eligibility and live `canEditDetails`. The unchanged existing `.object` API retains its original `setLayout` route and `canChangeLayout`; this change adds no object-mode presenter.
+
+Disappearing or cancelling a reader retires that matching observation but does not cancel an admitted mutation or close the provider-owned document. An old result cannot dismiss, haptically affect or display an error in a replacement presentation. Original successful service analytics are retained. A matching successful return dismisses the original sheet; a matching failure displays the original error and offers explicit retry after live revalidation. Selection stays authoritative to original document details, with no optimistic document mutation, automatic retry, rollback or post-relaunch guarantee.
+
+The original sync publisher refreshes both details and permission-only changes. Read-only selection remains visible. Original four editor layouts, rows, icons and titles remain. Added pending, unavailable, read-only, failure, retry and Close states use native app styles, Hebrew/English strings, inherited layout direction and accessibility identifiers.
+
+### Preservation and acceptance
+
+All 147,488 bytes preceding this append, including prior Type Selector and Template exceptions, are preserved. The 151-source cumulative base ledger and the 18 original construction/provider/service/permission contracts remain unchanged. No project, test target, package, dependency, SDK, storage, Heart, editor, Coordinator or existing fixture changes are authorized.
+
+The two new canonical fixtures contain 58 actual test methods: 35 operation cases and 23 subscription cases. They cover suspended original returns, exact payloads, duplicate and reentrant callbacks, permission/identity/Space/eligibility fences, explicit errors and retry, reader cancellation, repeated presentation and provider-document preservation. Fixture doubles are bounded protocol controls, not native acceptance.
+
+All 58 fixtures, Swift parsing/typechecking, mounted UI, Hebrew/RTL appearance, accessibility, native RPC, device, persistence/reopen and TestFlight acceptance remain **NOT_RUN** in this source-only delivery. Original provider open failures have no error-valued publisher here; this consumer neither fabricates an open receipt nor repairs that held producer lifecycle. Publication proof and complete inventories are under `docs/validation/20261209-next-original-layout-picker-workflow-r3/`.

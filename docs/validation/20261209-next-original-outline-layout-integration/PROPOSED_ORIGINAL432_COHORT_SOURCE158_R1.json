@@ -1,0 +1,3532 @@
+{
+  "schema": "proposed-current-original432-cohort-source158/1",
+  "status": "DATA_ONLY_ACTUAL_MERGED_HEAD_UNBOUND",
+  "atUTC": "2026-12-09T15:41:34.307530+00:00",
+  "base": "371e34edfcc7fb66072a44a0444850750700f5f2",
+  "donors": [
+    "f83e58daf080d1be028d36b46c3014dff7026a39",
+    "354c818f71dee0d8ad983a462e68a3d23475e679"
+  ],
+  "actualMergedCommit": "UNBOUND_ROOT_ACTUAL_NORMAL_MERGE_REQUIRED",
+  "actualMergedTree": "UNBOUND_ROOT_ACTUAL_NORMAL_MERGE_REQUIRED",
+  "priorFrozen425Unmodified": true,
+  "prior425ExactExceptPlannedSidebarReplacement": true,
+  "totalInputs": 432,
+  "sourceBytes": 6202104,
+  "packageInputs": 333,
+  "appGrammarInputs": 99,
+  "selectedCoreMethods": 471,
+  "coreClasses": 40,
+  "trackedInputs": [
+    {
+      "bytes": 32042,
+      "mode": "100644",
+      "oid": "1b456e44fc110d1d66edf99f8ed631c950c3998b",
+      "path": "AnyTypeTests/Services/MediaCacheHeatingServiceTests.swift"
+    },
+    {
+      "bytes": 25475,
+      "mode": "100644",
+      "oid": "a543a35b5e355a3ed75834386283bf397475bb9e",
+      "path": "AnyTypeTests/Services/PendingShareRetryTests.swift"
+    },
+    {
+      "bytes": 8073,
+      "mode": "100644",
+      "oid": "2dba45eb9336b82e46c514ff726b9626b0b1ca95",
+      "path": "AnyTypeTests/Services/PendingShareStorageTests.swift"
+    },
+    {
+      "bytes": 2109,
+      "mode": "100644",
+      "oid": "8b8172afc9ca799d9b2c5ba97b7f573756478d57",
+      "path": "Anytype/Sources/Pinkha/Authoring/Export/PinkhaNativeDocumentExporter.swift"
+    },
+    {
+      "bytes": 18599,
+      "mode": "100644",
+      "oid": "d6680be18dbe0778e2619d40b7ff7aaf42cd20be",
+      "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaFootnoteNavigatorView.swift"
+    },
+    {
+      "bytes": 22091,
+      "mode": "100644",
+      "oid": "7c3596f2bcd3d62f05ad4bcbdeaca90563060f5a",
+      "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigator.swift"
+    },
+    {
+      "bytes": 49737,
+      "mode": "100644",
+      "oid": "706f0b2404dd0c3a36aabcc8425e3a1ce0f97f7a",
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "mode": "100644",
+      "oid": "f6ecae1fef68b4ce9a96b006c9811ed2f9583aa2",
+      "bytes": 125204
+    },
+    {
+      "bytes": 14316,
+      "mode": "100644",
+      "oid": "ba49a83e2c00cc006dd185742561d625d18a34c3",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentLinkOccurrencesView.swift"
+    },
+    {
+      "bytes": 15500,
+      "mode": "100644",
+      "oid": "2b31ccc8d03d40b7563b00372767167026479d5c",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockQuestions.swift"
+    },
+    {
+      "bytes": 12590,
+      "mode": "100644",
+      "oid": "9c986436cba7ea6b7e2e1fc554b27293d90d17fa",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeHeadingDestination.swift"
+    },
+    {
+      "bytes": 26786,
+      "mode": "100644",
+      "oid": "cb27d62397e1de44c96855fa296574c053bc3951",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift"
+    },
+    {
+      "bytes": 32496,
+      "mode": "100644",
+      "oid": "cc47c5a4b8e6e538992ac7ced4d5b3ca1fded2bf",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchBlockQuestionsView.swift"
+    },
+    {
+      "bytes": 17897,
+      "mode": "100644",
+      "oid": "86df15fb523adb6bc22c837d219b9e0f692d363c",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift"
+    },
+    {
+      "bytes": 8715,
+      "mode": "100644",
+      "oid": "97757a32900d3524f98e7da69949cb96b9542837",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchEditors.swift"
+    },
+    {
+      "bytes": 42268,
+      "mode": "100644",
+      "oid": "b4d76fa01a9d8b05ae617de19d5b43aa10f84a6f",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift"
+    },
+    {
+      "bytes": 17086,
+      "mode": "100644",
+      "oid": "a77873b898095a43cd6aac5a4c098f0148d38bc5",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift"
+    },
+    {
+      "bytes": 19942,
+      "mode": "100644",
+      "oid": "6dab2e3347e4a87ad4ff8d47e243969256c41a34",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSharedDocumentsView.swift"
+    },
+    {
+      "bytes": 20329,
+      "mode": "100644",
+      "oid": "2df7dc0773421b6149465c37d01bc2e61bca33b7",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceQuestionsView.swift"
+    },
+    {
+      "bytes": 21088,
+      "mode": "100644",
+      "oid": "47d0a9c138b778fbfafca4c34295551eba398386",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift"
+    },
+    {
+      "bytes": 21352,
+      "mode": "100644",
+      "oid": "12eabc74ea192d510866dabd09c2f5f69445c203",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift"
+    },
+    {
+      "bytes": 24493,
+      "mode": "100644",
+      "oid": "e43fa0cc8afe2323b1c627f4313d2eb8b667d9c6",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift"
+    },
+    {
+      "bytes": 56972,
+      "mode": "100644",
+      "oid": "0c4d83549f4db0432ab093e869edcc64b929d086",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift"
+    },
+    {
+      "bytes": 59508,
+      "mode": "100644",
+      "oid": "789aaead5ca7f00a0a5630684e15808a4fada94a",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"
+    },
+    {
+      "bytes": 24057,
+      "mode": "100644",
+      "oid": "131edaf4b330ae354e9dba24bedd3274fff880f3",
+      "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaNativeRevisionController.swift"
+    },
+    {
+      "bytes": 41761,
+      "mode": "100644",
+      "oid": "9ab13739ba1e31b74868b15a251b64b04fce9e2c",
+      "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaRevisionHistoryView.swift"
+    },
+    {
+      "bytes": 1367,
+      "mode": "100644",
+      "oid": "a5af2d1ac44bc4ce1f2b9fee13fa1803b718e95f",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/FilePreviewMediaHandler.swift"
+    },
+    {
+      "bytes": 2210,
+      "mode": "100644",
+      "oid": "53de80311bb3a99aceae5582279e98251d8d8727",
+      "path": "Anytype/Sources/PresentationLayer/Common/UIKit/ImageViewer/ImageViewer/Handlers/ImagePreviewMediaHandler.swift"
+    },
+    {
+      "bytes": 8980,
+      "mode": "100644",
+      "oid": "bd223a1facf1fd824a61da34abb455bb98cf1877",
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift"
+    },
+    {
+      "bytes": 55399,
+      "mode": "100644",
+      "oid": "304ef78992582a6fb1cfaaba2ac99699bb8e7e9c",
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift"
+    },
+    {
+      "bytes": 992,
+      "mode": "100644",
+      "oid": "e2d02ef976cd5101ea5395013a5e7c461d7d182d",
+      "path": "Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeView.swift"
+    },
+    {
+      "bytes": 2948,
+      "mode": "100644",
+      "oid": "05b7c67b1e76953e7eb339d1e107cee8666cf52c",
+      "path": "Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeViewModel.swift"
+    },
+    {
+      "bytes": 17588,
+      "mode": "100644",
+      "oid": "6b4b2eeecacc69fa0b5bc868d8f6a143add11300",
+      "path": "Anytype/Sources/PresentationLayer/Modules/SpaceShare/SpaceShareViewModel.swift"
+    },
+    {
+      "bytes": 3641,
+      "mode": "100644",
+      "oid": "0433f25667ac38243efe8194eaa01c5ccb2528e9",
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoView.swift"
+    },
+    {
+      "bytes": 1916,
+      "mode": "100644",
+      "oid": "bec4920a9d25f71cdd96e2c99c549893cd248758",
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift"
+    },
+    {
+      "bytes": 12149,
+      "mode": "100644",
+      "oid": "a04c13e9e4fdb90950d1c6ad3306d5dd2825766a",
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift"
+    },
+    {
+      "bytes": 1276,
+      "mode": "100644",
+      "oid": "958fa8a1f0ba41ed7522d4dd62654f3f5e0a0a02",
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift"
+    },
+    {
+      "bytes": 19076,
+      "mode": "100644",
+      "oid": "82ac0aa6cd71864eb7a198b82ed79356410980fe",
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift"
+    },
+    {
+      "bytes": 3721,
+      "mode": "100644",
+      "oid": "206bdadd5a2dbedcd1353d1c6fc8526a243bcd7c",
+      "path": "Anytype/Sources/PresentationLayer/SpaceSettings/HomePage/HomepageSettingsPickerViewModel.swift"
+    },
+    {
+      "bytes": 6362,
+      "mode": "100644",
+      "oid": "6848844ca755e5033e19a80214d97db25d822af9",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/File/Audio/Audioplayer/AnytypeAudioPlayer.swift"
+    },
+    {
+      "bytes": 3536,
+      "mode": "100644",
+      "oid": "115701ae02c580c27273acf6af32ef3381f1e3ed",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableBlockView.swift"
+    },
+    {
+      "bytes": 3761,
+      "mode": "100644",
+      "oid": "1e2821f531749b0cee2214414b9afecabf3a2be5",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/TableOfContents/TableOfContentsContentProvider.swift"
+    },
+    {
+      "bytes": 3586,
+      "mode": "100644",
+      "oid": "7d713274a6f0d4e8f0f6683d6516815f2d7e03ea",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Stylers/TextBlockLeadingView.swift"
+    },
+    {
+      "bytes": 26559,
+      "mode": "100644",
+      "oid": "f623029d9d2228320b0f56b69ef01b97f121314e",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift"
+    },
+    {
+      "bytes": 30862,
+      "mode": "100644",
+      "oid": "cd29ce67e92e4885a7f1c8910c95e76b5fcdc376",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorPageBlocksStateManager.swift"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPicker.swift",
+      "mode": "100644",
+      "oid": "cc7ac4dbed4703db5643f2d0da4176e24d9483d5",
+      "bytes": 5035
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPickerViewModel.swift",
+      "mode": "100644",
+      "oid": "d7484dfb0580b971eaadaee8b9ab268ca6604fd1",
+      "bytes": 14234
+    },
+    {
+      "bytes": 6319,
+      "mode": "100644",
+      "oid": "cdaf90f631ba952047871cf13f44a2274955f823",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerView.swift"
+    },
+    {
+      "bytes": 24208,
+      "mode": "100644",
+      "oid": "a6e469c67eb24207d80c0a6bd6272ea9301766a6",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerViewModel.swift"
+    },
+    {
+      "bytes": 5584,
+      "mode": "100644",
+      "oid": "f4b2011b0314372a8f49717748657193c524c8b9",
+      "path": "Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift"
+    },
+    {
+      "bytes": 5380,
+      "mode": "100644",
+      "oid": "ee6a82ee8f625186a5c97cbec43191ecd5cd109d",
+      "path": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift"
+    },
+    {
+      "bytes": 2697,
+      "mode": "100644",
+      "oid": "c230e1d5c8100ce23e41ba09cd0f99d27912b146",
+      "path": "Anytype/Sources/ServiceLayer/FileLimitsStorage/FileLimitsStorage.swift"
+    },
+    {
+      "bytes": 2971,
+      "mode": "100644",
+      "oid": "5eb221c9cf0d44c39294e042bc791846e66454bf",
+      "path": "Anytype/Sources/ServiceLayer/MediaCacheHeating/MediaCacheHeatingService.swift"
+    },
+    {
+      "bytes": 6724,
+      "mode": "100644",
+      "oid": "b0d5de6e4d3658643cdf0d77845ff71aca903890",
+      "path": "Anytype/Sources/ServiceLayer/ObjectsUnread/ObjectsWithUnreadDiscussionsSubscription.swift"
+    },
+    {
+      "bytes": 4179,
+      "mode": "100644",
+      "oid": "b2fb670c03f7a9eb333f3906d6f28dd28edffac9",
+      "path": "Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift"
+    },
+    {
+      "bytes": 5994,
+      "mode": "100644",
+      "oid": "9b1cdc6356067353a8a5ab0c6079aeb79adab0e0",
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift"
+    },
+    {
+      "bytes": 5834,
+      "mode": "100644",
+      "oid": "08295611a44016f812f5d872c13a97d3c2a6e068",
+      "path": "Anytype/Sources/ServiceLayer/PendingShare/PendingShareRetryService.swift"
+    },
+    {
+      "bytes": 4008,
+      "mode": "100644",
+      "oid": "d01593b7b5abb0655fbe068d1470743e8fc8e6b8",
+      "path": "Anytype/Sources/ServiceLayer/PendingShare/PendingShareStorage.swift"
+    },
+    {
+      "bytes": 3897,
+      "mode": "100644",
+      "oid": "7bbe7cac0c20e5d326303d910aac8f3d0394e6da",
+      "path": "Anytype/Sources/ServiceLayer/ProfileStorage/ProfileStorage.swift"
+    },
+    {
+      "bytes": 4626,
+      "mode": "100644",
+      "oid": "a858d36fc03fa64117d034b6edc0a0a564339e4a",
+      "path": "Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift"
+    },
+    {
+      "bytes": 19455,
+      "mode": "100644",
+      "oid": "1ba6d93ffe7cfe49c806af5e57107c1c7fe2a555",
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift"
+    },
+    {
+      "bytes": 4171,
+      "mode": "100644",
+      "oid": "d5e7fdf0cb3b70110c92d92033ff8f0976814124",
+      "path": "Anytype/Sources/ServiceLayer/Subscriptions/Tree/TreeSubscriptionManager.swift"
+    },
+    {
+      "bytes": 4934,
+      "mode": "100644",
+      "oid": "9a1bdb1c622a75f649affb7486015ea3b190d862",
+      "path": "Anytype/Sources/ServiceLayer/SyncStatus/SyncStatusStorage.swift"
+    },
+    {
+      "bytes": 14526,
+      "mode": "100644",
+      "oid": "5cae9da751e500815eda4c6e9677630e2b63b910",
+      "path": "AnytypeTests/AnytypeAudioPlayerNotificationOwnershipTests.swift"
+    },
+    {
+      "bytes": 18129,
+      "mode": "100644",
+      "oid": "9b41dc97a4d571dda489258010b0a09e90c89b8f",
+      "path": "AnytypeTests/HomepageSettingsPickerSearchLifetimeTests.swift"
+    },
+    {
+      "path": "AnytypeTests/ObjectLayoutPickerOperationLifetimeTests.swift",
+      "mode": "100644",
+      "oid": "8add9afe30c5e0d438fd494df1b1fe1898ac7070",
+      "bytes": 41029
+    },
+    {
+      "path": "AnytypeTests/ObjectLayoutPickerSubscriptionLifetimeTests.swift",
+      "mode": "100644",
+      "oid": "cccba59b0169d114053062571d6d1f90f8afcc84",
+      "bytes": 15064
+    },
+    {
+      "bytes": 24108,
+      "mode": "100644",
+      "oid": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5",
+      "path": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift"
+    },
+    {
+      "bytes": 46002,
+      "mode": "100644",
+      "oid": "8fcd14acd6196adc172dcc0ca1095ad25e0b946d",
+      "path": "AnytypeTests/ObjectTypeSearchLifetimeTests.swift"
+    },
+    {
+      "bytes": 27322,
+      "mode": "100644",
+      "oid": "d108e386870eb55cbd308ff7ea92da9593ca7193",
+      "path": "AnytypeTests/ObjectTypeSelectionLifetimeTests.swift"
+    },
+    {
+      "bytes": 45264,
+      "mode": "100644",
+      "oid": "d644205f6a3f4c09007faae2ef3735f4b957678c",
+      "path": "AnytypeTests/ObjectTypeTemplateOperationLifetimeTests.swift"
+    },
+    {
+      "bytes": 15687,
+      "mode": "100644",
+      "oid": "5a37dcfa0e2d7243a4f6711d0c8c8d48ee8f41d0",
+      "path": "AnytypeTests/ObjectTypeTemplateSubscriptionLifetimeTests.swift"
+    },
+    {
+      "bytes": 14085,
+      "mode": "100644",
+      "oid": "0ff7682226177486f51f345971bde0e51f4d1666",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaBlockQuestionStudyPresentationTests.swift"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentOutlineFocusTests.swift",
+      "mode": "100644",
+      "oid": "42254e37b8eb970b2bb9fd08ec6c47f46c511471",
+      "bytes": 18456
+    },
+    {
+      "bytes": 15950,
+      "mode": "100644",
+      "oid": "268b8f6f53c6418ba6f5f299c19e092eb385664c",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaFootnoteNavigatorPresentationTests.swift"
+    },
+    {
+      "bytes": 18331,
+      "mode": "100644",
+      "oid": "d4cb756870ec1b5fd53796816b8ee6a42d410ec7",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeBlockQuestionsTests.swift"
+    },
+    {
+      "bytes": 13801,
+      "mode": "100644",
+      "oid": "415d5fb819259e4279ecd944a21f85994c9deb1a",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentExportFileNameTests.swift"
+    },
+    {
+      "bytes": 12840,
+      "mode": "100644",
+      "oid": "10f1136bedd1a9771301a3e6602b929f7c667870",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeDocumentLinkOccurrencesTests.swift"
+    },
+    {
+      "bytes": 16168,
+      "mode": "100644",
+      "oid": "c54fa3f7e071c1f42ad37db45f2be2e69fe7e33f",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeHeadingDestinationTests.swift"
+    },
+    {
+      "bytes": 13854,
+      "mode": "100644",
+      "oid": "319af1ad67166dc069f4bc178bbfe7733b1f902a",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeRevisionNameRemovalTests.swift"
+    },
+    {
+      "bytes": 27205,
+      "mode": "100644",
+      "oid": "91f8638d302cd2027fa32a06b5ed02f65ffc46ae",
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeTextColorCrossFormatTests.swift"
+    },
+    {
+      "bytes": 18943,
+      "mode": "100644",
+      "oid": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869",
+      "path": "AnytypeTests/PreviewMediaCachePathTests.swift"
+    },
+    {
+      "bytes": 25800,
+      "mode": "100644",
+      "oid": "faedfdfd33e008cf0d79c2de637ea3b6e01dedc8",
+      "path": "AnytypeTests/Services/CrossSpaceParticipantsStorageLifecycleTests.swift"
+    },
+    {
+      "bytes": 26635,
+      "mode": "100644",
+      "oid": "b50ff2ef147c83d89027d214a4a7afd580eb2a7b",
+      "path": "AnytypeTests/Services/CrossSpaceTypesStorageLifecycleTests.swift"
+    },
+    {
+      "bytes": 11516,
+      "mode": "100644",
+      "oid": "597f355347ac5d0147f644dafdd2b6a58f3c42f4",
+      "path": "AnytypeTests/Services/FileLimitsStorageEventsTests.swift"
+    },
+    {
+      "bytes": 32587,
+      "mode": "100644",
+      "oid": "8e5e8c4d27e8666945d240a05ca6dcfdc8e82d81",
+      "path": "AnytypeTests/Services/ObjectsWithUnreadDiscussionsSubscriptionLifecycleTests.swift"
+    },
+    {
+      "bytes": 23171,
+      "mode": "100644",
+      "oid": "b431222e7440aa46d55fc5770b49ce8deeb7eafa",
+      "path": "AnytypeTests/Services/P2PStatusStorageLifecycleTests.swift"
+    },
+    {
+      "bytes": 28655,
+      "mode": "100644",
+      "oid": "c734a4a0702c37a9134ec0143a028fe4f480e4d2",
+      "path": "AnytypeTests/Services/ParticipantSpacesStorageLifecycleTests.swift"
+    },
+    {
+      "bytes": 21124,
+      "mode": "100644",
+      "oid": "e060ac469b9b0b8b6dad6c77ef6eeff988617153",
+      "path": "AnytypeTests/Services/ProfileStorageLifecycleTests.swift"
+    },
+    {
+      "bytes": 9404,
+      "mode": "100644",
+      "oid": "6a3de2c028cdf3b0833bcd64bd2feff446cb29d3",
+      "path": "AnytypeTests/Services/PropertyDetailsStorageSnapshotTests.swift"
+    },
+    {
+      "bytes": 39046,
+      "mode": "100644",
+      "oid": "e84799dd06b8285c722629afcb73852d3fcd315f",
+      "path": "AnytypeTests/Services/QuickCaptureDraftActionLifetimeTests.swift"
+    },
+    {
+      "bytes": 54708,
+      "mode": "100644",
+      "oid": "cf9c365112f964e999056f342be5c68c3ec5bb56",
+      "path": "AnytypeTests/Services/QuickCaptureSendLifetimeTests.swift"
+    },
+    {
+      "bytes": 36458,
+      "mode": "100644",
+      "oid": "67458350c413f754e9752e949a30329640bd67ac",
+      "path": "AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift"
+    },
+    {
+      "bytes": 59473,
+      "mode": "100644",
+      "oid": "3af3ad6f104df4dece4959889e312b9ff1a88fa6",
+      "path": "AnytypeTests/Services/QuickCaptureSubscriptionLifetimeTests.swift"
+    },
+    {
+      "bytes": 22913,
+      "mode": "100644",
+      "oid": "96d1935129b3d9d57fbb8b6656ab03505996bb7d",
+      "path": "AnytypeTests/Services/SyncStatusStorageLifecycleTests.swift"
+    },
+    {
+      "bytes": 19456,
+      "mode": "100644",
+      "oid": "680712b7f5bb2507ad67d1943ad55b01af644618",
+      "path": "AnytypeTests/Services/TreeSubscriptionManagerRecoveryTests.swift"
+    },
+    {
+      "bytes": 15408,
+      "mode": "100644",
+      "oid": "8fb05a06e91f888127598983df8a4faae376ad84",
+      "path": "AnytypeTests/SimpleTableSubscriptionLifetimeTests.swift"
+    },
+    {
+      "bytes": 20268,
+      "mode": "100644",
+      "oid": "de349618fb016cc4e078967017e880855a168ce8",
+      "path": "AnytypeTests/TableOfContentsContentProviderTests.swift"
+    },
+    {
+      "bytes": 17420,
+      "mode": "100644",
+      "oid": "c3d2da11d1ba81a2039685de3a03a77c18ce400c",
+      "path": "AnytypeTests/TextBlockLeadingActionLifetimeTests.swift"
+    },
+    {
+      "bytes": 380,
+      "mode": "100644",
+      "oid": "2af49c1bc998201a451e057efa908d499ed561e7",
+      "path": "Modules/PinkhaKit/Package.resolved"
+    },
+    {
+      "bytes": 1374,
+      "mode": "100644",
+      "oid": "17e64253dcb65f8f231f565511424edc6c2785ae",
+      "path": "Modules/PinkhaKit/Package.swift"
+    },
+    {
+      "bytes": 12458,
+      "mode": "100644",
+      "oid": "cfbda01780126ed563cd763376a16b5f31186775",
+      "path": "Modules/PinkhaKit/SEFARIA_SEARCH_20261202.md"
+    },
+    {
+      "bytes": 2156,
+      "mode": "100644",
+      "oid": "0fc38ca2613136506ac0f37d95363475be414e33",
+      "path": "Modules/PinkhaKit/SEFARIA_SEARCH_SOURCE_INVENTORY.json"
+    },
+    {
+      "bytes": 2813,
+      "mode": "100644",
+      "oid": "28122d91f6069e6bf5a8debaaccdcb3a391069ee",
+      "path": "Modules/PinkhaKit/SHARED_SEARCH_ADOPTION.md"
+    },
+    {
+      "bytes": 3208,
+      "mode": "100644",
+      "oid": "ce53fcfc112d14dc1937555e6bb09728c64bc1f4",
+      "path": "Modules/PinkhaKit/SHARED_TORAH.md"
+    },
+    {
+      "bytes": 7173,
+      "mode": "100644",
+      "oid": "148c4692fc9878931b5e8be813b152791029528a",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringImage.swift"
+    },
+    {
+      "bytes": 4286,
+      "mode": "100644",
+      "oid": "2b25b2d101e4396258093c797aa13556543f4591",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTable.swift"
+    },
+    {
+      "bytes": 664,
+      "mode": "100644",
+      "oid": "c248412b036813d686c63a032156c3eed8f35f74",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaAuthoringTextColor.swift"
+    },
+    {
+      "bytes": 57265,
+      "mode": "100644",
+      "oid": "6967ad7e6a89c8983ced270f2049a6a004bc1855",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift"
+    },
+    {
+      "bytes": 1841,
+      "mode": "100644",
+      "oid": "ba0043fc7d1dec08c19f3a0f8d1288735ef4616e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportFileName.swift"
+    },
+    {
+      "bytes": 2305,
+      "mode": "100644",
+      "oid": "187179b38bd62668e1261f0c403e3c3ab26e5a92",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportPresentation.swift"
+    },
+    {
+      "bytes": 11225,
+      "mode": "100644",
+      "oid": "22f6a76da19fa0858ebf76799516ebe0ed4b873b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift"
+    },
+    {
+      "bytes": 123386,
+      "mode": "100644",
+      "oid": "1c636e151e16aef70a91733b85b60510562affce",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFExport.swift"
+    },
+    {
+      "bytes": 89361,
+      "mode": "100644",
+      "oid": "dbe0957bcd2299e9f8d8f0bbf96a12e78b191d9a",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaPDFLegacyStructure.swift"
+    },
+    {
+      "bytes": 2842,
+      "mode": "100644",
+      "oid": "82a6ef3278b0ca55c0640a54e19fe70520c03904",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteDisplayV1.swift"
+    },
+    {
+      "bytes": 1819,
+      "mode": "100644",
+      "oid": "8828c79820749efca9c523fe549499824c58c072",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteDraft.swift"
+    },
+    {
+      "bytes": 13484,
+      "mode": "100644",
+      "oid": "4c9be0c682af3ebe47f5078b1aba4893f63baecc",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteNavigator.swift"
+    },
+    {
+      "bytes": 5318,
+      "mode": "100644",
+      "oid": "1e2a69bba5fb46b4cda806f34c786b7a383cdbe9",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnotes.swift"
+    },
+    {
+      "bytes": 10219,
+      "mode": "100644",
+      "oid": "3c3aaa66177874bf7c36fa573d0f47f9d11795cc",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentLinkOccurrences.swift"
+    },
+    {
+      "bytes": 8338,
+      "mode": "100644",
+      "oid": "c7ace694eea3e7b845f945b91e27761a15a47c39",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift"
+    },
+    {
+      "bytes": 2227,
+      "mode": "100644",
+      "oid": "c74918bbddf0cfbb6498e30a8ef9e1b9ec7c44a8",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutlineFilter.swift"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutlineFocus.swift",
+      "mode": "100644",
+      "oid": "8a588c885d7b9081d5e9cdb2df263d7de2801759",
+      "bytes": 7701
+    },
+    {
+      "bytes": 5241,
+      "mode": "100644",
+      "oid": "15785e37c3f0167d15300ff7104c0c67a454c42a",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSearchState.swift"
+    },
+    {
+      "bytes": 13356,
+      "mode": "100644",
+      "oid": "addc0e72a683735e46c49860675c0c3ac29512c7",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift"
+    },
+    {
+      "bytes": 9532,
+      "mode": "100644",
+      "oid": "29b0707164ab5bfdc9949f6ac8fb2d95ce5759a9",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingDestinationIntent.swift"
+    },
+    {
+      "bytes": 7729,
+      "mode": "100644",
+      "oid": "5f23eeb73bb8d2f79dbf8af3c04b4d6fdc0d2496",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingHierarchyIntent.swift"
+    },
+    {
+      "bytes": 7738,
+      "mode": "100644",
+      "oid": "e7115f22882dc6ced652198b34d80c4261f938d2",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingMoveIntent.swift"
+    },
+    {
+      "bytes": 4016,
+      "mode": "100644",
+      "oid": "14c4d3125a7e4c26723c30655c7b2b117b95eae4",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingParagraphInsertion.swift"
+    },
+    {
+      "bytes": 3650,
+      "mode": "100644",
+      "oid": "d94853054551e789ca104190d8a3c8cf74e20d50",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaHeadingStyleIntent.swift"
+    },
+    {
+      "bytes": 2447,
+      "mode": "100644",
+      "oid": "95070e20c3b21453aebe7a7d8bf34754f708c897",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarAssociationSelection.swift"
+    },
+    {
+      "bytes": 3176,
+      "mode": "100644",
+      "oid": "03de388f81a0e083186340832b6ad68bc62920e0",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaSidebarItemNavigation.swift"
+    },
+    {
+      "bytes": 1167,
+      "mode": "100644",
+      "oid": "92f0e6cd812a6ec772a71598324511da395d7a6e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaTableCellVisibility.swift"
+    },
+    {
+      "bytes": 2696,
+      "mode": "100644",
+      "oid": "77b083de55ab33bf5e3c6073fa3038545ab1a218",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaTaskCompletionIntent.swift"
+    },
+    {
+      "bytes": 1667,
+      "mode": "100644",
+      "oid": "b4161e640642f4d6b3f958074628cd7c1dbfe594",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/QuickCapture/PinkhaQuickIdeaRegistration.swift"
+    },
+    {
+      "bytes": 6291,
+      "mode": "100644",
+      "oid": "ff98486a7d937acf5d7b41dcb6c5a3e8d54ed022",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/ReferenceRecognition/PinkhaReferenceCandidateReview.swift"
+    },
+    {
+      "bytes": 1986,
+      "mode": "100644",
+      "oid": "3a791a1b1dcd8cf2f39704a8da77678f64231be8",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/ReferenceRecognition/PinkhaReferenceInteraction.swift"
+    },
+    {
+      "bytes": 14584,
+      "mode": "100644",
+      "oid": "e1d712f8c34c72cb1350e3889d7924429ff1783e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/ReferenceRecognition/PinkhaReferenceRecognition.swift"
+    },
+    {
+      "bytes": 5831,
+      "mode": "100644",
+      "oid": "de8471cf878ebff56a3cc5ff717ee30e811ea85e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaCollectedSourceReview.swift"
+    },
+    {
+      "bytes": 13766,
+      "mode": "100644",
+      "oid": "305f3bb3980238506db9a81532bba8c1c682be2b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaDocumentReferenceComparison.swift"
+    },
+    {
+      "bytes": 7983,
+      "mode": "100644",
+      "oid": "4e8f9bd3c845fd189c67ca64ddb3ce74f47f2eb5",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchBlockQuestions.swift"
+    },
+    {
+      "bytes": 12044,
+      "mode": "100644",
+      "oid": "82c84ab9c53dcfd17ba9093e9030910b033581cd",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift"
+    },
+    {
+      "bytes": 13518,
+      "mode": "100644",
+      "oid": "1e792f66e22e84ef2c256ee1f945f3e5c450f199",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift"
+    },
+    {
+      "bytes": 1163,
+      "mode": "100644",
+      "oid": "a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchMetadataStore.swift"
+    },
+    {
+      "bytes": 13716,
+      "mode": "100644",
+      "oid": "2c2b362d3dfc5f09e260b347157290c27bb0921e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift"
+    },
+    {
+      "bytes": 4131,
+      "mode": "100644",
+      "oid": "6433529974d7fd851099667401435d724f815b95",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionRemoval.swift"
+    },
+    {
+      "bytes": 14317,
+      "mode": "100644",
+      "oid": "2e77051c527958b3fe6644a33bbeef6049a15890",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift"
+    },
+    {
+      "bytes": 19459,
+      "mode": "100644",
+      "oid": "ba6a7149d705bf9aafc5c4d860582385e585618b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift"
+    },
+    {
+      "bytes": 10247,
+      "mode": "100644",
+      "oid": "80e70567d81775d4aec4d747d5e68a2b61cadf1e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionTopics.swift"
+    },
+    {
+      "bytes": 2485,
+      "mode": "100644",
+      "oid": "ba0ec4a877a481a772f91465e0fade2cdcfa57e9",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRelatedDocumentList.swift"
+    },
+    {
+      "bytes": 3653,
+      "mode": "100644",
+      "oid": "5eff884e406d9fbb687daa2c883eb7830399abe4",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRelatedLoadState.swift"
+    },
+    {
+      "bytes": 16339,
+      "mode": "100644",
+      "oid": "5677a12df22631ceee95707d6be1c6d5e20ac67c",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift"
+    },
+    {
+      "bytes": 17063,
+      "mode": "100644",
+      "oid": "eee7f7da288a03d49212467cc178257fa2cd4163",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSharedDocuments.swift"
+    },
+    {
+      "bytes": 12523,
+      "mode": "100644",
+      "oid": "0a0034549a44e14a133cfd7bdc75d73b287c209a",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceDrop.swift"
+    },
+    {
+      "bytes": 19513,
+      "mode": "100644",
+      "oid": "2fb2545959ff0c27dc481e0e7020dda0ec81510d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift"
+    },
+    {
+      "bytes": 11032,
+      "mode": "100644",
+      "oid": "d20b587acac3e37220611e8c7732385f116fe83d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift"
+    },
+    {
+      "bytes": 15867,
+      "mode": "100644",
+      "oid": "cf12663d299d5c8ce8d5685ca7ab00bf2dae70e8",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift"
+    },
+    {
+      "bytes": 18450,
+      "mode": "100644",
+      "oid": "ee7b1160eb892318da93a90cb014f82c4eea1d7f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift"
+    },
+    {
+      "bytes": 12143,
+      "mode": "100644",
+      "oid": "b4e81658fff0f8e087aa25a505113bdbe1797789",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonAlignment.swift"
+    },
+    {
+      "bytes": 2405,
+      "mode": "100644",
+      "oid": "641e92452b224580c38d243830ffdcadf2caaeee",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonChoice.swift"
+    },
+    {
+      "bytes": 9493,
+      "mode": "100644",
+      "oid": "f1f7518b4aa309e5c366de606c4eaae60056a638",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonDifferences.swift"
+    },
+    {
+      "bytes": 10267,
+      "mode": "100644",
+      "oid": "339c12a137a7276c79c7680eb69c5281f41c031f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonFind.swift"
+    },
+    {
+      "bytes": 3871,
+      "mode": "100644",
+      "oid": "45d73271f1d757c9cdfc6d4b80136c9a189ce250",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonInsertion.swift"
+    },
+    {
+      "bytes": 4760,
+      "mode": "100644",
+      "oid": "fbb2c90950db0c9df49d1306452809f37ccb010d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPane.swift"
+    },
+    {
+      "bytes": 10398,
+      "mode": "100644",
+      "oid": "a42d8c342eb893b51b31a91c9c9777497c3c2c72",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPassage.swift"
+    },
+    {
+      "bytes": 7072,
+      "mode": "100644",
+      "oid": "79e15610b775c7c05d9609377c8d85f7536439a7",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonTextDifferences.swift"
+    },
+    {
+      "bytes": 7871,
+      "mode": "100644",
+      "oid": "eb73a2340086833c2fb0d3354fc100dcb8f5ba4a",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift"
+    },
+    {
+      "bytes": 2176,
+      "mode": "100644",
+      "oid": "7384db087f43f5ba195bb127b208c7f40dce708f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionChangeReview.swift"
+    },
+    {
+      "bytes": 3581,
+      "mode": "100644",
+      "oid": "110b590837d3931ae9124ff3759c07576c5c7c77",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionComparisonPresentation.swift"
+    },
+    {
+      "bytes": 5033,
+      "mode": "100644",
+      "oid": "43d1de7cc8a260b071640fa165b37b0cc9dd063f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionHistoryPage.swift"
+    },
+    {
+      "bytes": 9508,
+      "mode": "100644",
+      "oid": "d72ba5169564d7b531269a96c568e48ee524f52f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionNameRemovalPresentation.swift"
+    },
+    {
+      "bytes": 4434,
+      "mode": "100644",
+      "oid": "95e22d4e3acb8933ac37e9094779e4b5e05ba4fd",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionNamingPresentation.swift"
+    },
+    {
+      "bytes": 5248,
+      "mode": "100644",
+      "oid": "d28998342266d6e536fc16a5ef40e9cb3659bea9",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionRestorePresentation.swift"
+    },
+    {
+      "bytes": 8386,
+      "mode": "100644",
+      "oid": "3cc33287817400a7e8983ac6eaf0ab4279876756",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/TorahAssociationDisplayFormatter.swift"
+    },
+    {
+      "bytes": 1427,
+      "mode": "100644",
+      "oid": "1ca4faffc857b38b4550dbc87f45109f93067795",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaBootstrapOperations.swift"
+    },
+    {
+      "bytes": 4878,
+      "mode": "100644",
+      "oid": "c2e0b92df6fe5912c7e0452a1d866fd58942e676",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaBootstrapProtocols.swift"
+    },
+    {
+      "bytes": 794,
+      "mode": "100644",
+      "oid": "4d4fa64acffc9eda20f21272f63a6ab48bd82a5a",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaSchemaMigrator.swift"
+    },
+    {
+      "bytes": 14820,
+      "mode": "100644",
+      "oid": "9e275ff2a06c9ae8ad38728322021c9d20178ec2",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Bootstrap/PinkhaSpaceBootstrapEngine.swift"
+    },
+    {
+      "bytes": 308,
+      "mode": "100644",
+      "oid": "41733085a76c45b3ff916c047e1839cdf96184eb",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Domain/PinkhaRuntime.swift"
+    },
+    {
+      "bytes": 5325,
+      "mode": "100644",
+      "oid": "de9029680430ebb7687cd56f14aedfecd8817a19",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticAnchorUI.swift"
+    },
+    {
+      "bytes": 16737,
+      "mode": "100644",
+      "oid": "94f8ef8bbd6a3738cf75ad215635901edc148b2d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticTextAnchor.swift"
+    },
+    {
+      "bytes": 2766,
+      "mode": "100644",
+      "oid": "807e773ea603d491e3de74d34eade73ad87b583b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticTypingContinuation.swift"
+    },
+    {
+      "bytes": 3371,
+      "mode": "100644",
+      "oid": "bb55f7eb2997f7c4a1cdc8196bd51703aef0c418",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSerialTextEditQueue.swift"
+    },
+    {
+      "bytes": 1016,
+      "mode": "100644",
+      "oid": "0ec54dca421d293675ccef47f33d6d013e90f271",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaTextInputRenderPolicy.swift"
+    },
+    {
+      "bytes": 7070,
+      "mode": "100644",
+      "oid": "a568fdc5aeeffda4a43d51d157c3fc2b047b83de",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/Resources/PinkhaSemanticAnchors.xcstrings"
+    },
+    {
+      "bytes": 3339,
+      "mode": "100644",
+      "oid": "16e01dc11697203ff99949e59370d8af3539ac8d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyBuilder.swift"
+    },
+    {
+      "bytes": 1653,
+      "mode": "100644",
+      "oid": "10e07df6b2fa7ab539429f950c4a130b826f84cb",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyCodec.swift"
+    },
+    {
+      "bytes": 1431,
+      "mode": "100644",
+      "oid": "7d91c17ae2bb5fb2439cf8747690681c4345b909",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyKeyBuilder.swift"
+    },
+    {
+      "bytes": 5447,
+      "mode": "100644",
+      "oid": "cb66f68729acd953f5428a4cb336ae93a1a787d7",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyModels.swift"
+    },
+    {
+      "bytes": 1804,
+      "mode": "100644",
+      "oid": "99a98540c359719078c01b8af080f701c68f2b9f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyMutationValidator.swift"
+    },
+    {
+      "bytes": 6164,
+      "mode": "100644",
+      "oid": "66d7d2048abfd644dbbf11055bb78e76824332ce",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyOrdering.swift"
+    },
+    {
+      "bytes": 11842,
+      "mode": "100644",
+      "oid": "e8ca2185eba2d2d9b669fb7d079955695302bb21",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Hierarchy/PinkhaHierarchyReconciler.swift"
+    },
+    {
+      "bytes": 4607,
+      "mode": "100644",
+      "oid": "a941ce82f1985d4923db8ae0451912706bee4c1f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/PinkhaDocumentTransferPicker.swift"
+    },
+    {
+      "bytes": 1712,
+      "mode": "100644",
+      "oid": "56dc75c1ea23375f100d70209d7c0d97dce50913",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaNavigationDirectionPolicy.swift"
+    },
+    {
+      "bytes": 1122,
+      "mode": "100644",
+      "oid": "740cc5ce014f66c798fc76c63e2b80dad9bb8912",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaTextDirectionMarker.swift"
+    },
+    {
+      "bytes": 3268,
+      "mode": "100644",
+      "oid": "2afd860b5918fcf2a62bfcd4ada7db1fdf864abc",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/RTL/PinkhaWritingDirectionPolicy.swift"
+    },
+    {
+      "bytes": 1555,
+      "mode": "100644",
+      "oid": "83e42de4bf880d13ce20a841410681c6e6fa0f8d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Schema/PinkhaSchemaRoles.swift"
+    },
+    {
+      "bytes": 12178,
+      "mode": "100644",
+      "oid": "d42050a84d5f232d05493c3f1787390c094db0fc",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Schema/PinkhaSpaceManifest.swift"
+    },
+    {
+      "bytes": 8708,
+      "mode": "100644",
+      "oid": "41f91fdc0f6ede07385def1c61b29b9c77ca64c3",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Schema/TorahNativePropertySchema.swift"
+    },
+    {
+      "bytes": 7148,
+      "mode": "100644",
+      "oid": "260f8fadcf7083c128aeb5bc315781cb80ec68ce",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Storage/PinkhaPrivateDirectoryMigration.swift"
+    },
+    {
+      "bytes": 6158,
+      "mode": "100644",
+      "oid": "783a7b7592d13cd52590b9b8108db2b070ac3881",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/AnytypeTorahWorkspace.swift"
+    },
+    {
+      "bytes": 3917,
+      "mode": "100644",
+      "oid": "94627f95b4891d90a0ff9a99adccb96b963bddc9",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Hierarchy/SefariaHierarchyProvider.swift"
+    },
+    {
+      "bytes": 6198,
+      "mode": "100644",
+      "oid": "eee8efd9f21c8cf11ba3cb5399cba61389cb6f92",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Hierarchy/TorahSourceHierarchy.swift"
+    },
+    {
+      "bytes": 10355,
+      "mode": "100644",
+      "oid": "645198610a8acc30f2fababe7062f10db2b0fa3f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaClient.swift"
+    },
+    {
+      "bytes": 6259,
+      "mode": "100644",
+      "oid": "524b2892f717cfbcd9a679caef1b17f4afec22b8",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaDisplayText.swift"
+    },
+    {
+      "bytes": 5253,
+      "mode": "100644",
+      "oid": "7b5e0c61fbe7ea964db316cc147b08ac4cf0f99f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaJSONText.swift"
+    },
+    {
+      "bytes": 3767,
+      "mode": "100644",
+      "oid": "ab7d808ee6a1d8410148e8334583bbcb68214dc3",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaLexicalProvider.swift"
+    },
+    {
+      "bytes": 4673,
+      "mode": "100644",
+      "oid": "b96e245bdcb1231ffb1cd8ca55fe24cb83996bc6",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaReferenceProvider.swift"
+    },
+    {
+      "bytes": 4763,
+      "mode": "100644",
+      "oid": "a98e7c5244c35d2e1bf51739eb48f3a7845312ee",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaRelationshipProvider.swift"
+    },
+    {
+      "bytes": 17943,
+      "mode": "100644",
+      "oid": "7ec329aacfeee0ace5e070b382e8baff5a53f229",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaSearchProvider.swift"
+    },
+    {
+      "bytes": 13564,
+      "mode": "100644",
+      "oid": "1f9c93f6e2b348d241fabeb1222678760091459f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTextProvider.swift"
+    },
+    {
+      "bytes": 7678,
+      "mode": "100644",
+      "oid": "6d5c610804747b4ad61acdde0b03794a2f9fc0ae",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/SefariaTopicProvider.swift"
+    },
+    {
+      "bytes": 1599,
+      "mode": "100644",
+      "oid": "6014694433fe21c76543ca2e41798a310c235e35",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/TorahHTTPTransport.swift"
+    },
+    {
+      "bytes": 924,
+      "mode": "100644",
+      "oid": "c4e4695ee333020556347033f78fc1386bc75ec4",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/Providers/TorahTopicCache.swift"
+    },
+    {
+      "bytes": 4513,
+      "mode": "100644",
+      "oid": "449b1434dc91c2d6df8b0262d8cdce94fd4ff2f3",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5BlockReachability.swift"
+    },
+    {
+      "bytes": 3358,
+      "mode": "100644",
+      "oid": "38ac736abe3cf347f45f8f2006c901cee0a26c86",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5ExpandedRelatedDocumentsQuery.swift"
+    },
+    {
+      "bytes": 6757,
+      "mode": "100644",
+      "oid": "2ecb7d21082035e2639672110d95c9ce775ab269",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5ExpandedRelatedTargets.swift"
+    },
+    {
+      "bytes": 2365,
+      "mode": "100644",
+      "oid": "01c595f26e10cbcbacab18e7b8a8038f12976a52",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NativeRelatedLookupCapability.swift"
+    },
+    {
+      "bytes": 1996,
+      "mode": "100644",
+      "oid": "33974736a19869537b6ac7d8528133a86a1bb6d8",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NoteCreationFlow.swift"
+    },
+    {
+      "bytes": 5743,
+      "mode": "100644",
+      "oid": "ca524d6e31c3aaf4f67215bf880cdb21c4974ecd",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5SpaceRelatedDocumentsQuery.swift"
+    },
+    {
+      "bytes": 5165,
+      "mode": "100644",
+      "oid": "0b8eed85ecb18b2c3745c9eb3153042939cf526e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationIdentity.swift"
+    },
+    {
+      "bytes": 2161,
+      "mode": "100644",
+      "oid": "f66f113ec783f2209d35a5aa12331dd48375dc35",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationInspectorSelection.swift"
+    },
+    {
+      "bytes": 15128,
+      "mode": "100644",
+      "oid": "e9bcec8e147ccd196d6d585bc5d1198b7d023078",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationModels.swift"
+    },
+    {
+      "bytes": 6237,
+      "mode": "100644",
+      "oid": "dda50e00278ed024f7c30416c8beae36d705d723",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationPayloadCodec.swift"
+    },
+    {
+      "bytes": 2445,
+      "mode": "100644",
+      "oid": "47e0b1b6b1274d70f8106f8f2d4589ce05ae65c4",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationRepository.swift"
+    },
+    {
+      "bytes": 9728,
+      "mode": "100644",
+      "oid": "c63665796d822b3eb0196e2572a500973fb3def8",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAuthorizedOperationRead.swift"
+    },
+    {
+      "bytes": 8403,
+      "mode": "100644",
+      "oid": "fbbd77cb935c64fff73e096575a0d0393ef6d49d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahCanonicalAssociations.swift"
+    },
+    {
+      "bytes": 1180,
+      "mode": "100644",
+      "oid": "647244e7997fa0078d2ab5f71173eb385a96b9ff",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahDerivedQueryProjection.swift"
+    },
+    {
+      "bytes": 3949,
+      "mode": "100644",
+      "oid": "69999176cedd86968830acf09f2ea7fb16108c7e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahDocumentPropertyProjection.swift"
+    },
+    {
+      "bytes": 13104,
+      "mode": "100644",
+      "oid": "234fc1177dc42d932b66a9a12eb2cd4499df071b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahImmutableAssociationPolicy.swift"
+    },
+    {
+      "bytes": 1538,
+      "mode": "100644",
+      "oid": "f6aa02c2013823c5c82a85e3317377dd456b6523",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahInspectorRepositoryFactory.swift"
+    },
+    {
+      "bytes": 8831,
+      "mode": "100644",
+      "oid": "09b54e1b86cf6432dda8611f15de8843675f3753",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahLegacyAssociationCutoverPlan.swift"
+    },
+    {
+      "bytes": 12232,
+      "mode": "100644",
+      "oid": "f0791de5f3d2c1d1ff2e75d293511b540d281ded",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift"
+    },
+    {
+      "bytes": 4278,
+      "mode": "100644",
+      "oid": "e5b9f9bfea5a3a8d4d7c98d000d64e8b2e7e81ef",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderModels.swift"
+    },
+    {
+      "bytes": 838,
+      "mode": "100644",
+      "oid": "6311b85653353be1f14cf27a185eaf356348467e",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderProtocols.swift"
+    },
+    {
+      "bytes": 4278,
+      "mode": "100644",
+      "oid": "809bfbbc07ca6e2ef51fd5c84b48fad85e37a02f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahProviderRegistry.swift"
+    },
+    {
+      "bytes": 1592,
+      "mode": "100644",
+      "oid": "225b606f1656cffc1f60c1f039674ae01b584c2b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahReferenceUtil.swift"
+    },
+    {
+      "bytes": 3789,
+      "mode": "100644",
+      "oid": "f85e966ca65a4142a0433201cc6bcf54f8c1fb32",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahSemanticAnchorAssociation.swift"
+    },
+    {
+      "bytes": 7503,
+      "mode": "100644",
+      "oid": "6ace388840165cf0c522d2465a2b3baad7cc107f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahSourceJSONGuard.swift"
+    },
+    {
+      "bytes": 4948,
+      "mode": "100644",
+      "oid": "ad765f15d8bd3f8ecac129491c733d3c9240b0e0",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahSpaceNotesProjection.swift"
+    },
+    {
+      "bytes": 6289,
+      "mode": "100644",
+      "oid": "9fb255fb7b68dd0cb553d1cbe7eef7418a88e4c0",
+      "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSefariaRegistration.swift"
+    },
+    {
+      "bytes": 4774,
+      "mode": "100644",
+      "oid": "91a4e81d35a20d075de7895c4a05ae0cd23623ed",
+      "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedCorpusProvider.swift"
+    },
+    {
+      "bytes": 2973,
+      "mode": "100644",
+      "oid": "4a59e7394b634d06cadefad4bb70a373ceb095c3",
+      "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedSourceVerifier.swift"
+    },
+    {
+      "bytes": 10901,
+      "mode": "100644",
+      "oid": "ae2e1e34373b1ee0225d1b1c0a0b5a1dd39fde6a",
+      "path": "Modules/PinkhaKit/Sources/PinkhaSharedTorah/PinkhaSharedTorahService.swift"
+    },
+    {
+      "bytes": 545,
+      "mode": "100644",
+      "oid": "88b240c9dc56ea61030b1d69b5be94256a6e1f7c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaBavliRange20261204.json"
+    },
+    {
+      "bytes": 570,
+      "mode": "100644",
+      "oid": "eea099fd147f75421229c2cca5983f54e4cab94b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaGenesisRange20261204.json"
+    },
+    {
+      "bytes": 582,
+      "mode": "100644",
+      "oid": "43d9cd3c00af2100ff9cde768e38c134371339f0",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaLineRange20261204.json"
+    },
+    {
+      "bytes": 919,
+      "mode": "100644",
+      "oid": "711809a6b35b2690b37836aab23d9b7d499b0ee8",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaMishnehTorah20261204.json"
+    },
+    {
+      "bytes": 517,
+      "mode": "100644",
+      "oid": "395e5046bdf72eaa1ac68d5d31142b5818e0dd51",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaFormatterSefariaSameDafRange20261204.json"
+    },
+    {
+      "bytes": 104387,
+      "mode": "100644",
+      "oid": "a3399221283f939f40ad29db4c2711af6d63af6e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSefariaGenesis126Miqra20261204.json"
+    },
+    {
+      "bytes": 100641,
+      "mode": "100644",
+      "oid": "906862301103ec747142d406df8b15a2784f7b2e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSefariaGenesis126Taamei20261204.json"
+    },
+    {
+      "bytes": 6467,
+      "mode": "100644",
+      "oid": "f39807e74c4e888f6897944d15e31bf0ce99adc2",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentOutlineFilterTests.swift"
+    },
+    {
+      "bytes": 13715,
+      "mode": "100644",
+      "oid": "409be7e5b74e3db2e38d9297cc1680d55dbeda0f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift"
+    },
+    {
+      "bytes": 15371,
+      "mode": "100644",
+      "oid": "22c676311e5155811079765557f419895d7e2d7c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingHierarchyIntentTests.swift"
+    },
+    {
+      "bytes": 13090,
+      "mode": "100644",
+      "oid": "adbcbda47bfd38fa7ac7f9d2609512c3640f142f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingMoveIntentTests.swift"
+    },
+    {
+      "bytes": 10428,
+      "mode": "100644",
+      "oid": "439287e486832df4b2482ab4458b4b790c7d7cd8",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingParagraphInsertionTests.swift"
+    },
+    {
+      "bytes": 9610,
+      "mode": "100644",
+      "oid": "86b351e81e8e309d32542496c4eaa1bfbb621d8f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaHeadingStyleIntentTests.swift"
+    },
+    {
+      "bytes": 74511,
+      "mode": "100644",
+      "oid": "45ccc5bf30729b9cab624d2923fed6f90693d341",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift"
+    },
+    {
+      "bytes": 9219,
+      "mode": "100644",
+      "oid": "cb025d3c120f5b2c5de33ca231e4f167ec9d79f4",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringTableTests.swift"
+    },
+    {
+      "bytes": 5075,
+      "mode": "100644",
+      "oid": "eb2c93e64096403854a5b57659fa120da2fc8497",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaCheckboxExportSnapshotTests.swift"
+    },
+    {
+      "bytes": 20254,
+      "mode": "100644",
+      "oid": "a6f7012834afbc49e7e46375f9db224d0c72db20",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXCalloutExportTests.swift"
+    },
+    {
+      "bytes": 25260,
+      "mode": "100644",
+      "oid": "8f66890c114e7c1e2c04fd73dfae84456a651841",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXImageResourceReuseTests.swift"
+    },
+    {
+      "bytes": 26238,
+      "mode": "100644",
+      "oid": "75875870aac35d6cce02ebd5f30f370d3ca8d3e8",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXMixedDirectionTests.swift"
+    },
+    {
+      "bytes": 28659,
+      "mode": "100644",
+      "oid": "5cbf8361f06f7785a808c3cb4e40a668f88c589b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXPropertyOrderingTests.swift"
+    },
+    {
+      "bytes": 31795,
+      "mode": "100644",
+      "oid": "dfeb22c3d1848f4bb442747da7c4395c55d6cb21",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXQuotePresentationTests.swift"
+    },
+    {
+      "bytes": 9800,
+      "mode": "100644",
+      "oid": "2ad23178ab683b3bec16afb3c537863c65782509",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXReferenceIndexTests.swift"
+    },
+    {
+      "bytes": 16962,
+      "mode": "100644",
+      "oid": "0ae781f96b88d7019fa46fe2812a88f3b4a1af0e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXTextColorTests.swift"
+    },
+    {
+      "bytes": 6855,
+      "mode": "100644",
+      "oid": "3f51414d4dc711d1ccf36d279f4cac7ac02ca1be",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift"
+    },
+    {
+      "bytes": 4921,
+      "mode": "100644",
+      "oid": "a4cb2cc4bd88943db831a7b758a87d041b256cbf",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportPresentationTests.swift"
+    },
+    {
+      "bytes": 16360,
+      "mode": "100644",
+      "oid": "0a623065e1c2145f7c75a67b67d85a5fccf6f6f4",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentLinkOccurrencesTests.swift"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentOutlineFocusTests.swift",
+      "mode": "100644",
+      "oid": "8dd86110c807a03ee7fa8bb387e0e8a626373717",
+      "bytes": 15782
+    },
+    {
+      "bytes": 2621,
+      "mode": "100644",
+      "oid": "de37ed6aafbd8d036396c38e7aa7006c84952c9d",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentOutlineTests.swift"
+    },
+    {
+      "bytes": 7178,
+      "mode": "100644",
+      "oid": "d33be69960a2a9bd38fa5339252ec01322243a32",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSearchStateTests.swift"
+    },
+    {
+      "bytes": 3060,
+      "mode": "100644",
+      "oid": "78f7e04dc0460ee189e9f259e961175afa59d806",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaExportIndentationTests.swift"
+    },
+    {
+      "bytes": 5468,
+      "mode": "100644",
+      "oid": "6dba3c08e277a6af1c2abd88cf49d969fc7acb8a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDisplayV1Tests.swift"
+    },
+    {
+      "bytes": 4834,
+      "mode": "100644",
+      "oid": "7583f658d397a5609601f4a2c50c8915bc9947b9",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDraftTests.swift"
+    },
+    {
+      "bytes": 22694,
+      "mode": "100644",
+      "oid": "bb1b1ce685e3b1d6e90451d2af375aa3171f922d",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteNavigatorTests.swift"
+    },
+    {
+      "bytes": 15890,
+      "mode": "100644",
+      "oid": "da20b587f7af18f83ffa698a82a443642bf5fbe8",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaHeadingDestinationIntentTests.swift"
+    },
+    {
+      "bytes": 13697,
+      "mode": "100644",
+      "oid": "97c2818a371bdc009e90e3810c0bc6ef76c34d1d",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaImageDOCXExportTests.swift"
+    },
+    {
+      "bytes": 32411,
+      "mode": "100644",
+      "oid": "29ef9759cd9a374332a3d24ada028d753ad57631",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaImageOrientationExportTests.swift"
+    },
+    {
+      "bytes": 8702,
+      "mode": "100644",
+      "oid": "b43e71d84b475a2a44ce25dc0dee06af77349699",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFEmptyTableTests.swift"
+    },
+    {
+      "bytes": 13053,
+      "mode": "100644",
+      "oid": "477ef4825e703f7531ba284a56a1d7b994754f7b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFFootnoteReferenceIndexTests.swift"
+    },
+    {
+      "bytes": 23952,
+      "mode": "100644",
+      "oid": "fe0eb0ba809117f793edb2bc239f1fb2b52b01e0",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFImageExportTests.swift"
+    },
+    {
+      "bytes": 21408,
+      "mode": "100644",
+      "oid": "c7d39777cc6b8697e82bdc3710c3aa97c051834f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFInlineConstructionTests.swift"
+    },
+    {
+      "bytes": 33458,
+      "mode": "100644",
+      "oid": "8d9192a3a6939924a06f61aed684c4a698bbe6d2",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLargeTableRowTests.swift"
+    },
+    {
+      "bytes": 10416,
+      "mode": "100644",
+      "oid": "ef6179423d78220a8f690d580ec8f8e00a8be460",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyActualTextTests.swift"
+    },
+    {
+      "bytes": 12113,
+      "mode": "100644",
+      "oid": "4b7ee2ec952115842dba6e3457f833b78f97915b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyStructureTests.swift"
+    },
+    {
+      "bytes": 23125,
+      "mode": "100644",
+      "oid": "b3df1957a27f8e0ffcec2ed30fec32d8ce367a2e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyTableTests.swift"
+    },
+    {
+      "bytes": 25305,
+      "mode": "100644",
+      "oid": "4f1ce569b370c490dbd7f84d01cc09d8dbaf496e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFLegacyTableWitnessTests.swift"
+    },
+    {
+      "bytes": 10571,
+      "mode": "100644",
+      "oid": "f0b39828a6b87863887c8e4892ceab2cbc54b11c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlineLeadingLineTests.swift"
+    },
+    {
+      "bytes": 6305,
+      "mode": "100644",
+      "oid": "8cd5c17fb541df1748d1094dfff1f6c6ac057b48",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlineNavigationTests.swift"
+    },
+    {
+      "bytes": 13384,
+      "mode": "100644",
+      "oid": "1df0ad4de218c92a0817c8d779bea75ee2ae00c9",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlinePrecisionProbeTests.swift"
+    },
+    {
+      "bytes": 26510,
+      "mode": "100644",
+      "oid": "1515e5d40d2714eb83e8192d7c73c2b3dfb42dba",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFOutlineWitnessTests.swift"
+    },
+    {
+      "bytes": 22453,
+      "mode": "100644",
+      "oid": "2937a2163b99a0abfd6c939c6b4574a2f598117e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableExportTests.swift"
+    },
+    {
+      "bytes": 27886,
+      "mode": "100644",
+      "oid": "c47064dab5cbd1c9c8c8a4e77c899dc15ccd13f4",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaPDFTableStructureTests.swift"
+    },
+    {
+      "bytes": 6715,
+      "mode": "100644",
+      "oid": "acb76be614b06b2bc7194caf056d095eed5660dd",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaQuickIdeaRegistrationTests.swift"
+    },
+    {
+      "bytes": 10617,
+      "mode": "100644",
+      "oid": "99e4ad9b23cfbc2bca672e3854a6d00142bc6e57",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaReferenceCandidateReviewTests.swift"
+    },
+    {
+      "bytes": 3168,
+      "mode": "100644",
+      "oid": "843b1f9173cf7afa8b37d5e992b67bf3ae231f11",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaReferenceInteractionTests.swift"
+    },
+    {
+      "bytes": 18663,
+      "mode": "100644",
+      "oid": "08f0e0c79d2d12bcfcb5c6f5db93e2eaa7e27fd2",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaReferenceRecognitionTests.swift"
+    },
+    {
+      "bytes": 17667,
+      "mode": "100644",
+      "oid": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift"
+    },
+    {
+      "bytes": 8768,
+      "mode": "100644",
+      "oid": "ec666f603ce31af12d5e041d4afcd61421ea7e56",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionChangeReviewTests.swift"
+    },
+    {
+      "bytes": 8769,
+      "mode": "100644",
+      "oid": "9b1479f271cdea13eb7be43cd873cbba02830721",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionComparisonPresentationTests.swift"
+    },
+    {
+      "bytes": 9980,
+      "mode": "100644",
+      "oid": "1d0a19493e9cf449319b1502e97f25c977f12cdc",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionHistoryPageTests.swift"
+    },
+    {
+      "bytes": 31470,
+      "mode": "100644",
+      "oid": "eacfa57ad68345685f20930708508e4ea343701b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNameRemovalPresentationTests.swift"
+    },
+    {
+      "bytes": 7485,
+      "mode": "100644",
+      "oid": "25f6ed59e188bde4c6b46c8db445636969642943",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNamingPresentationTests.swift"
+    },
+    {
+      "bytes": 8558,
+      "mode": "100644",
+      "oid": "f3a5a69e9b4dc55d08a25343116b025b8e25cf22",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionRestorePresentationTests.swift"
+    },
+    {
+      "bytes": 8102,
+      "mode": "100644",
+      "oid": "eaa485384c35ab2335028b48d8a4b67513a97127",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarAssociationSelectionTests.swift"
+    },
+    {
+      "bytes": 4052,
+      "mode": "100644",
+      "oid": "cfa2f447c45ce9c89f24e0cda3416cc0793ce2dd",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarFacetScrollTests.swift"
+    },
+    {
+      "bytes": 2496,
+      "mode": "100644",
+      "oid": "3f6687d2e0d9085e79bb4d6d3451598b85a45edc",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarItemNavigationTests.swift"
+    },
+    {
+      "bytes": 5363,
+      "mode": "100644",
+      "oid": "92ad1c7a9137394db64a25aff167238c12d6bec6",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarLinkStateTests.swift"
+    },
+    {
+      "bytes": 4250,
+      "mode": "100644",
+      "oid": "9256fbc9b47149524209a07be88ac267ee249604",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaSidebarPreferencesTests.swift"
+    },
+    {
+      "bytes": 4009,
+      "mode": "100644",
+      "oid": "8bcef9e9363f4c24704df6f3e6c8f2f83ffec92b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaTableCellVisibilityTests.swift"
+    },
+    {
+      "bytes": 5380,
+      "mode": "100644",
+      "oid": "51ff8bb8a684d46efabf59f1239d4204c9d798b0",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaTaskCompletionIntentTests.swift"
+    },
+    {
+      "bytes": 15134,
+      "mode": "100644",
+      "oid": "8c9c8376538fa91349fd11efc5c61ead16051cab",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaCollectedSourceReviewTests.swift"
+    },
+    {
+      "bytes": 4126,
+      "mode": "100644",
+      "oid": "35ecb14db43fcf68d2d914ef63cd935afd458924",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaCollectedSourceTitleTests.swift"
+    },
+    {
+      "bytes": 16486,
+      "mode": "100644",
+      "oid": "8eac483d37eb0a8bb65fcfec82a5b08d6d3ba26a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaDocumentReferenceComparisonSelectionTests.swift"
+    },
+    {
+      "bytes": 22348,
+      "mode": "100644",
+      "oid": "506933880d79e70b4e0dbd30722829d240c48ceb",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaDocumentReferenceComparisonTests.swift"
+    },
+    {
+      "bytes": 5912,
+      "mode": "100644",
+      "oid": "903b4a0ad9d8486c3f371d52b216351d3eb91408",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaQuestionKindFilterTests.swift"
+    },
+    {
+      "bytes": 16865,
+      "mode": "100644",
+      "oid": "e84518395f219f0077c31e0795aba99de0959b09",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBasketReadPerformanceTests.swift"
+    },
+    {
+      "bytes": 6178,
+      "mode": "100644",
+      "oid": "40d8419417d4b0f7ecfc53aa111d109fe68be35c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBasketSourceIdentityTests.swift"
+    },
+    {
+      "bytes": 13682,
+      "mode": "100644",
+      "oid": "26ebb611ac35b57d09635a80cbffdf665ca9f111",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBlockQuestionStudyTests.swift"
+    },
+    {
+      "bytes": 13664,
+      "mode": "100644",
+      "oid": "92212ef920a10b62c329f4c4539da067d9697cd8",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBlockQuestionsTests.swift"
+    },
+    {
+      "bytes": 10429,
+      "mode": "100644",
+      "oid": "63d37858f3eb86a852382d99e82f5de8ee242a76",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBoardProjectionTests.swift"
+    },
+    {
+      "bytes": 18135,
+      "mode": "100644",
+      "oid": "0c4100d4c15a53d8d90033a65b7a61f662b32ab7",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift"
+    },
+    {
+      "bytes": 20070,
+      "mode": "100644",
+      "oid": "b1361a41d36d8d683336207994d9ee06160f520a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift"
+    },
+    {
+      "bytes": 27949,
+      "mode": "100644",
+      "oid": "c926ce63bcbc7241bde325fba5b62f19c4fd2064",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindTests.swift"
+    },
+    {
+      "bytes": 10034,
+      "mode": "100644",
+      "oid": "07557c5cd42c79531d81400c2f089e99f6a7f118",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionRemovalTests.swift"
+    },
+    {
+      "bytes": 25488,
+      "mode": "100644",
+      "oid": "c4f8078e51f6fece990867ba43b64849ab93c949",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceComparisonTests.swift"
+    },
+    {
+      "bytes": 24009,
+      "mode": "100644",
+      "oid": "34d997a91e5d4b1a7a673b8472126a48129f001c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift"
+    },
+    {
+      "bytes": 14802,
+      "mode": "100644",
+      "oid": "8dc74813b508481e3fc5ec7cf002475e96d3443c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourcesTests.swift"
+    },
+    {
+      "bytes": 16218,
+      "mode": "100644",
+      "oid": "bf52c1b884dd0893b554277bc83e41535a9713f0",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyNavigationTests.swift"
+    },
+    {
+      "bytes": 19200,
+      "mode": "100644",
+      "oid": "2f02f4bac3913972de9acb083d65eb0b0c26b29c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyRemovalContinuationTests.swift"
+    },
+    {
+      "bytes": 21209,
+      "mode": "100644",
+      "oid": "ba1a9935ea886a0d0d612acce507c23d08e720e5",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift"
+    },
+    {
+      "bytes": 16474,
+      "mode": "100644",
+      "oid": "05b9ff89b44b82839dedc00e50667bc4e1ff7b04",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyTests.swift"
+    },
+    {
+      "bytes": 15700,
+      "mode": "100644",
+      "oid": "8590cd832dec6b19f318d7848e8fa29687267cea",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionTopicsTests.swift"
+    },
+    {
+      "bytes": 7686,
+      "mode": "100644",
+      "oid": "b5a98a0150915a6c678617b63e0d4297a793aa13",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRelatedDocumentListTests.swift"
+    },
+    {
+      "bytes": 8440,
+      "mode": "100644",
+      "oid": "678f0e7d961c4603240f0b0a23db16b2b01743cd",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRelatedLoadStateTests.swift"
+    },
+    {
+      "bytes": 15743,
+      "mode": "100644",
+      "oid": "2ca9b655c3648cddc78534de4c9f94efcbe2f2d8",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRelativeSourceMoveTests.swift"
+    },
+    {
+      "bytes": 59221,
+      "mode": "100644",
+      "oid": "5a28acb4e1c3278113698682fd5e33186b3edf5e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchRepositoryTests.swift"
+    },
+    {
+      "bytes": 21467,
+      "mode": "100644",
+      "oid": "1c695ac598f257282391857112e38064cd87e124",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsRetryTests.swift"
+    },
+    {
+      "bytes": 15586,
+      "mode": "100644",
+      "oid": "c947a0db2ea938ce8612874df538528f2690671c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsTests.swift"
+    },
+    {
+      "bytes": 21957,
+      "mode": "100644",
+      "oid": "26c73a70508536b78be54e242d41f3b179b5008b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceDropTests.swift"
+    },
+    {
+      "bytes": 19838,
+      "mode": "100644",
+      "oid": "27ef28b43e82d811d53bee4d9822c0a109e30c50",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionFilteringTests.swift"
+    },
+    {
+      "bytes": 12823,
+      "mode": "100644",
+      "oid": "7ebe850879f7a04256cd5f6d5d5d59bc9b2a51de",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionPresentationTests.swift"
+    },
+    {
+      "bytes": 22999,
+      "mode": "100644",
+      "oid": "e48840e5e3127b19432aa333c05c10a0b250e14e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionStudyTests.swift"
+    },
+    {
+      "bytes": 19429,
+      "mode": "100644",
+      "oid": "eed07327685408c51713ca374b95702f591b7184",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionsTests.swift"
+    },
+    {
+      "bytes": 31817,
+      "mode": "100644",
+      "oid": "9b7c5ede3f0bf3da8de841af1d096b5e525bee2d",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyNavigationTests.swift"
+    },
+    {
+      "bytes": 22916,
+      "mode": "100644",
+      "oid": "967c83e14512776a7e56fd85939cc330985947b0",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift"
+    },
+    {
+      "bytes": 20514,
+      "mode": "100644",
+      "oid": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift"
+    },
+    {
+      "bytes": 20829,
+      "mode": "100644",
+      "oid": "d73912281e8484110784bbfb59a395961ecec181",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentsTests.swift"
+    },
+    {
+      "bytes": 22215,
+      "mode": "100644",
+      "oid": "a068ff448b9850bd8f5c277aa31d76122cc6babb",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionFilteringTests.swift"
+    },
+    {
+      "bytes": 27242,
+      "mode": "100644",
+      "oid": "9e23ea2cbcefb29902008b4427592454f475a23d",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionStudyTests.swift"
+    },
+    {
+      "bytes": 30665,
+      "mode": "100644",
+      "oid": "fd000c3d35592498b3067cf13c4eaa18cbdb36da",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift"
+    },
+    {
+      "bytes": 27095,
+      "mode": "100644",
+      "oid": "1ada13a2ca6ee5c29a060673edfc64f284b05ff6",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift"
+    },
+    {
+      "bytes": 46339,
+      "mode": "100644",
+      "oid": "3c4b4fa34c3d0c1059cd7f0cc47ca4c13bf3a624",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonAlignmentTests.swift"
+    },
+    {
+      "bytes": 6491,
+      "mode": "100644",
+      "oid": "3cbe64bcb670f00e7acc5d31fb849cc2c4562f70",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonChoiceTests.swift"
+    },
+    {
+      "bytes": 16860,
+      "mode": "100644",
+      "oid": "40af06d59aac2c622d1687c080d476cb11c4efb8",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonDifferencesTests.swift"
+    },
+    {
+      "bytes": 19725,
+      "mode": "100644",
+      "oid": "378f6af478af84e6a7f272efac8feeac517952db",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonFindTests.swift"
+    },
+    {
+      "bytes": 10359,
+      "mode": "100644",
+      "oid": "44ac9823e3cbcd97e98fa20402336f023e35ba54",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonIdentityTests.swift"
+    },
+    {
+      "bytes": 12278,
+      "mode": "100644",
+      "oid": "a1c494f876262dfee3521a95901f5df3a375df81",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonInsertionTests.swift"
+    },
+    {
+      "bytes": 11199,
+      "mode": "100644",
+      "oid": "6b79ee7358951030c1cac7b4a67b070e0a913b2d",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonPaneTests.swift"
+    },
+    {
+      "bytes": 20097,
+      "mode": "100644",
+      "oid": "e1d0cdb4aaa34d762f7b44a542b5407745e91cc5",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonPassageTests.swift"
+    },
+    {
+      "bytes": 11668,
+      "mode": "100644",
+      "oid": "031134de4c0472e6afece180dd6323753e7a3291",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonTextDifferencesTests.swift"
+    },
+    {
+      "bytes": 11052,
+      "mode": "100644",
+      "oid": "5d6e2e22e6c1fdfa7b3909cc563721ef080690bd",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSemanticTextAnchorTests.swift"
+    },
+    {
+      "bytes": 4250,
+      "mode": "100644",
+      "oid": "6d7d039715f4655c4c234a426093432178a0339f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSemanticTypingContinuationTests.swift"
+    },
+    {
+      "bytes": 9281,
+      "mode": "100644",
+      "oid": "bdcd2377071c7af3f9629e6295639f9e3cb48671",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaSerialTextEditQueueTests.swift"
+    },
+    {
+      "bytes": 2189,
+      "mode": "100644",
+      "oid": "3215cb1249559f29342fd791f104410ca9722dd1",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Editor/PinkhaTextInputRenderPolicyTests.swift"
+    },
+    {
+      "bytes": 4563,
+      "mode": "100644",
+      "oid": "72fab8a5a05f6dde916c0db07c9affc90c337f4f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyCodecTests.swift"
+    },
+    {
+      "bytes": 21818,
+      "mode": "100644",
+      "oid": "54dc982dc84f1c4aa3d9617e52bbedcbcb4ae945",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyReconciliationTests.swift"
+    },
+    {
+      "bytes": 24535,
+      "mode": "100644",
+      "oid": "beb34e851b2423ba4c8d57f133459b210df0911b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Hierarchy/PinkhaHierarchyTests.swift"
+    },
+    {
+      "bytes": 4648,
+      "mode": "100644",
+      "oid": "c24e4753e3ccc20d86929ad69f4b522001458a0e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapOperationsTests.swift"
+    },
+    {
+      "bytes": 5343,
+      "mode": "100644",
+      "oid": "5f32075e50679890f27dadce5310c7940f8ec495",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaBootstrapRecoveryTests.swift"
+    },
+    {
+      "bytes": 58902,
+      "mode": "100644",
+      "oid": "2f576bfc5ac3a0a57b21679f2ba508311ecbf851",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift"
+    },
+    {
+      "bytes": 30976,
+      "mode": "100644",
+      "oid": "709c4cf743089f44792bb1ca53247172c17a6be2",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFFootnoteReservationTests.swift"
+    },
+    {
+      "bytes": 55185,
+      "mode": "100644",
+      "oid": "243ef17d8396ec5014ace8fade43c56bba0a9cf1",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongBodyParagraphTests.swift"
+    },
+    {
+      "bytes": 25479,
+      "mode": "100644",
+      "oid": "e7bfc1980f568ad3d377e4a4b1500eb8db057d00",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongNumberedRootFootnoteTests.swift"
+    },
+    {
+      "bytes": 95893,
+      "mode": "100644",
+      "oid": "2143fd85614c5bd80f7cba736dd588e33fa9805f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledFootnoteTests.swift"
+    },
+    {
+      "bytes": 96030,
+      "mode": "100644",
+      "oid": "dbeeb619f690db1a09e46b53ec66bb70b65fc999",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFLongStyledParagraphTests.swift"
+    },
+    {
+      "bytes": 66641,
+      "mode": "100644",
+      "oid": "b564c84b22174676e4d57c9fbf208409382edfb4",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFNumberedRootContextTests.swift"
+    },
+    {
+      "bytes": 7569,
+      "mode": "100644",
+      "oid": "02dd7bd6f17d636249764629d8fdd7c63422a42f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPrivateDirectoryMigrationTests.swift"
+    },
+    {
+      "bytes": 38520,
+      "mode": "100644",
+      "oid": "9cefaf69365eae4ceee656c1d54871be1080c4d4",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaSpaceBootstrapEngineTests.swift"
+    },
+    {
+      "bytes": 5147,
+      "mode": "100644",
+      "oid": "86e390f74d319588cdb45d9fcc33432ff228e656",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaSpaceManifestTests.swift"
+    },
+    {
+      "bytes": 3141,
+      "mode": "100644",
+      "oid": "1a374950b119a48c23a010515933a83d8bd5403f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaNavigationDirectionPolicyTests.swift"
+    },
+    {
+      "bytes": 1344,
+      "mode": "100644",
+      "oid": "7400c395c2a810fc6c0c60a9f584c1ed65b27a45",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaTextDirectionMarkerTests.swift"
+    },
+    {
+      "bytes": 7597,
+      "mode": "100644",
+      "oid": "905f8b838f199f1ae9993f1a26f06286c9206624",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/RTL/PinkhaWritingDirectionPolicyTests.swift"
+    },
+    {
+      "bytes": 13187,
+      "mode": "100644",
+      "oid": "c34dacce1f4a217c7cd114190d04f60caba66c1a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringFindRefsPublic20261203.json"
+    },
+    {
+      "bytes": 57503,
+      "mode": "100644",
+      "oid": "77d646f25901604c2945596b9e30ea2a2e94dd8b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringLegacyTagsPublic20261203.pdf"
+    },
+    {
+      "bytes": 1063,
+      "mode": "100644",
+      "oid": "3c3ec6a39b9729dd1068c2c16808257fe848ae16",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringPDFFixtures.md"
+    },
+    {
+      "bytes": 57310,
+      "mode": "100644",
+      "oid": "e563d58390e9d41a5336e52ed7f78453af3b1f43",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/PinkhaAuthoringStructuredTagsPublic20261204.pdf"
+    },
+    {
+      "bytes": 28661,
+      "mode": "100644",
+      "oid": "f6a72e9a5d16c67365c47cf04df642c3ca1bd2b7",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/derived-query-golden.json"
+    },
+    {
+      "bytes": 608,
+      "mode": "100644",
+      "oid": "86c0300e7fae96e4da41e8a15bf6878ecbdb0cd1",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/lexicon.json"
+    },
+    {
+      "bytes": 1661,
+      "mode": "100644",
+      "oid": "1fb9570e3c39133a5f9f4817296b60d0ce427337",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/links.json"
+    },
+    {
+      "bytes": 280,
+      "mode": "100644",
+      "oid": "20261cc926c9508d6d226e362792176eaf17a679",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/reference-name.json"
+    },
+    {
+      "bytes": 483,
+      "mode": "100644",
+      "oid": "d2cca022eb886cda56c5cf2533fbf3db65556bd2",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/reference-resolved.json"
+    },
+    {
+      "bytes": 343,
+      "mode": "100644",
+      "oid": "6f329f9fd2a138c3a2dd5df3d2a0b34cd26cf8e2",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/reference-rosh-hashanah.json"
+    },
+    {
+      "bytes": 492,
+      "mode": "100644",
+      "oid": "2651a768af136f8a333f0ba60b64bdbf73fad355",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/text-section.json"
+    },
+    {
+      "bytes": 1188,
+      "mode": "100644",
+      "oid": "d9d7d475ec109ce1cabdcadf74df8d8291d1d2a5",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/toc.json"
+    },
+    {
+      "bytes": 110,
+      "mode": "100644",
+      "oid": "7c6b7bb95824569bbc69e96955f7ac35adc8bcc1",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/topic-name-en.json"
+    },
+    {
+      "bytes": 114,
+      "mode": "100644",
+      "oid": "96148e94a02370a135e6816d65f738560fa6278a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/topic-name-he.json"
+    },
+    {
+      "bytes": 316,
+      "mode": "100644",
+      "oid": "c1b7eccb05231a38c1062609b18c2e748e42180c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/topic-resolved.json"
+    },
+    {
+      "bytes": 294,
+      "mode": "100644",
+      "oid": "b42979d5213b56ca4354741674cdeab5c2977d26",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Fixtures/topics.json"
+    },
+    {
+      "bytes": 6085,
+      "mode": "100644",
+      "oid": "b1c97db21ad1edf2dd46f70a84e78e51bded36a9",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaHierarchyTests.swift"
+    },
+    {
+      "bytes": 5507,
+      "mode": "100644",
+      "oid": "4a5fde87dab8e93589edb02bdecf20258b7d5490",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaReferenceProviderTests.swift"
+    },
+    {
+      "bytes": 4374,
+      "mode": "100644",
+      "oid": "f43bad3bb760d601abf30481a4e3356019c3910e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaRelationshipProviderTests.swift"
+    },
+    {
+      "bytes": 17248,
+      "mode": "100644",
+      "oid": "8409106221541902aeca44df65f65793afb5e806",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaSearchProviderTests.swift"
+    },
+    {
+      "bytes": 15542,
+      "mode": "100644",
+      "oid": "f995a05ed67552c1dd860003d4e4abaea43f3204",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaTextProviderTests.swift"
+    },
+    {
+      "bytes": 9332,
+      "mode": "100644",
+      "oid": "097d5a320402b2e9b09f9d660e58433ed22edbfc",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/SefariaTopicLexicalProviderTests.swift"
+    },
+    {
+      "bytes": 3329,
+      "mode": "100644",
+      "oid": "19729913221fdccfd3ecd7e6df455c1c1a92e32b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationConcurrencyProbeTests.swift"
+    },
+    {
+      "bytes": 4906,
+      "mode": "100644",
+      "oid": "78e186b2aa2bde5a8bad74bb286f94737bb9b267",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationIdentityTests.swift"
+    },
+    {
+      "bytes": 6711,
+      "mode": "100644",
+      "oid": "b3567a3e9fe1f6877d7ecdbfd81cd1440871ec1e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahAssociationPayloadCodecTests.swift"
+    },
+    {
+      "bytes": 4396,
+      "mode": "100644",
+      "oid": "1a67efe1d27eca081535c5cd5fba3ade616dc12c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahCanonicalAssociationsTests.swift"
+    },
+    {
+      "bytes": 13443,
+      "mode": "100644",
+      "oid": "446fd63a30c1052b6b796fe9474d6ce46430cf79",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahImmutableAssociationPolicyTests.swift"
+    },
+    {
+      "bytes": 2958,
+      "mode": "100644",
+      "oid": "a22ef9659ebe339a3c8cb8b0e21f28a19d443ca1",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/Storage/TorahSourceJSONGuardTests.swift"
+    },
+    {
+      "bytes": 4108,
+      "mode": "100644",
+      "oid": "82c38c86974e54587f79687d3733df91db7450b2",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5BlockReachabilityTests.swift"
+    },
+    {
+      "bytes": 8585,
+      "mode": "100644",
+      "oid": "5b6dc3f54f1037a41c44457b2d1e6b7177cf07ec",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5ExpandedRelatedDocumentsQueryTests.swift"
+    },
+    {
+      "bytes": 13817,
+      "mode": "100644",
+      "oid": "d589005623fb8d2070c6578f16d70a90dfdb452e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5ExpandedRelatedTargetsTests.swift"
+    },
+    {
+      "bytes": 2095,
+      "mode": "100644",
+      "oid": "7864653c1fe8898b1bfeb3cd29801f4a7f7ae7f2",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NativeRelatedLookupCapabilityTests.swift"
+    },
+    {
+      "bytes": 7441,
+      "mode": "100644",
+      "oid": "58740dd9efe06e2391e431a1fdca90779e8d2a8c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5NoteCreationFlowTests.swift"
+    },
+    {
+      "bytes": 6998,
+      "mode": "100644",
+      "oid": "91193c25b870c95b5ad6b2f8088f9263c6883084",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/T5SpaceRelatedDocumentsQueryTests.swift"
+    },
+    {
+      "bytes": 5679,
+      "mode": "100644",
+      "oid": "e2830f425d9855803d7e0370382fad3cdc47763a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahAssociationInspectorSelectionTests.swift"
+    },
+    {
+      "bytes": 4960,
+      "mode": "100644",
+      "oid": "15d2dc5491868a416a05d7cbf78c6044b426bba0",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahAuthorizedOperationReadTests.swift"
+    },
+    {
+      "bytes": 2724,
+      "mode": "100644",
+      "oid": "bd1cfda626cd51029db96c55de1f7f3eb7ed6961",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahDerivedQueryProjectionTests.swift"
+    },
+    {
+      "bytes": 10954,
+      "mode": "100644",
+      "oid": "e4c847a84c7573e804fc436f049fa6f08007641f",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahDocumentPropertyProjectionTests.swift"
+    },
+    {
+      "bytes": 7064,
+      "mode": "100644",
+      "oid": "6601b44eeb5ed0e3a776c59ef648265f298ad32a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahHTTPTransportTests.swift"
+    },
+    {
+      "bytes": 8794,
+      "mode": "100644",
+      "oid": "aa2d730628734cc4b75b323a934dd86f6e60e647",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahInspectorRepositoryBridgeTests.swift"
+    },
+    {
+      "bytes": 5477,
+      "mode": "100644",
+      "oid": "d8992bef56e2101e341ed1764260cf32eee133e4",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNativeSchemaProvisionerTests.swift"
+    },
+    {
+      "bytes": 11786,
+      "mode": "100644",
+      "oid": "0bffe3aa17e0304c87f9a448758ebe7cf1297481",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahNoteSourceIdentityTests.swift"
+    },
+    {
+      "bytes": 4244,
+      "mode": "100644",
+      "oid": "ea4fb556a5dd61b38b15251600c2492484195c13",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSemanticAnchorAssociationTests.swift"
+    },
+    {
+      "bytes": 7707,
+      "mode": "100644",
+      "oid": "df82da0679f16795944a5f2c4686a3c12fff4c17",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahSpaceNotesProjectionTests.swift"
+    },
+    {
+      "bytes": 4926,
+      "mode": "100644",
+      "oid": "fdbc15cfc0b461999c80ac2a94d2b293e74f4ed1",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Torah/TorahTestSupport.swift"
+    },
+    {
+      "bytes": 10975,
+      "mode": "100644",
+      "oid": "db679f1e9fecd20d04291e3d5ff32f4191b4c495",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/TorahLegacyAssociationCutoverPlanTests.swift"
+    },
+    {
+      "bytes": 8900,
+      "mode": "100644",
+      "oid": "632cdb49c01ce4d1b8abbb6adc1f71e94a98a3c6",
+      "path": "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SefariaSharedSearchRegistrationTests.swift"
+    },
+    {
+      "bytes": 4301,
+      "mode": "100644",
+      "oid": "44e6226485e1415822c2e567b9480853448325dd",
+      "path": "Modules/PinkhaKit/Tests/PinkhaSharedTorahTests/SharedSourceCompositionTests.swift"
+    }
+  ],
+  "catalog": [
+    {
+      "bytes": 16474,
+      "className": "PinkhaResearchQuestionStudyTests",
+      "gitBlob": "05b9ff89b44b82839dedc00e50667bc4e1ff7b04",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testActionUsesOriginalFullPayloadAndRejectsEveryRetargetedField",
+        "testCapturesOnlyOriginalFilteredOrderAndKeepsWholeHebrewText",
+        "testClosingVisibleRefreshRetiresLateOutcomesButHiddenEditorRefreshSurvives",
+        "testDeletedQuestionRetainsTextButCannotOpenOrEditAndMayBeReconciledAgain",
+        "testDocumentScopeAndAmbiguousCapturedIDsCannotAlias",
+        "testEditorDismissalRefreshesActualValuesWithoutAssumingSaveOrChangingMembership",
+        "testFailedAndAmbiguousRefreshPreservesLastTextAndRejectsReusedEpoch",
+        "testLongWorkingSetNavigatesEveryCapturedQuestionWithoutAddingOrReordering",
+        "testNavigationRejectsLateCompletionsAndInteractiveCloseCancelsPendingEdit",
+        "testOriginalEditorRequiresRealMatchingDismissalAndSecondReadAdmission"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyTests.swift",
+      "sha256": "44e09b61e5647fff004989ba683952c876626aa4a882770b5de9f2c7e44305df"
+    },
+    {
+      "bytes": 16218,
+      "className": "PinkhaResearchQuestionStudyNavigationTests",
+      "gitBlob": "bf52c1b884dd0893b554277bc83e41535a9713f0",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testDirectSelectionUsesCapturedUUIDAndOriginalFilteredOrder",
+        "testDirectSelectionValidatesEveryHiddenCapturedPayloadAndDuplicate",
+        "testIdenticalLabelsAndUnicodePayloadsKeepDistinctOriginalIDs",
+        "testIndexTicketIsConsumedBeforeReadAndCannotAffectReplacement",
+        "testInteractiveCloseRetiresIndexAndPendingReadWithoutLateSelection",
+        "testLargeCapturedGroupHasDirectStableLookupWithoutDeduplicationOrReordering",
+        "testRefreshKeepsLookupAndMissingRowsButRetiresOldIndexEpoch",
+        "testReturnToOriginUsesSameFreshValidationAndRetainsOuterContext",
+        "testSelectedQuestionStillUsesOriginalDismissalEditorAndRefreshRoute",
+        "testUnknownUUIDCannotBypassIndexOrConsumeValidTicket"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyNavigationTests.swift",
+      "sha256": "ad14374e578d7787e3052f4f4bcc7b58d54d9fef9798b71fbe4b6178c501e0a6"
+    },
+    {
+      "bytes": 19200,
+      "className": "PinkhaResearchQuestionStudyRemovalContinuationTests",
+      "gitBlob": "2f02f4bac3913972de9acb083d65eb0b0c26b29c",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testAcknowledgedRemovalKeepsVisibleCapturedSetUntilAuthorizedRefresh",
+        "testCancellationAfterOriginalAcknowledgementStillContinuesExactlyOnce",
+        "testClosingDuringRemovalRefreshRetiresLateSuccessAndFailure",
+        "testContinuationRejectsDifferentEntryPayloadSnapshotCardAndMissingRow",
+        "testFailedRereadKeepsContextAndRequiresExplicitRefreshBeforeActions",
+        "testInvalidHiddenRowsScopeAndSnapshotCannotPartiallyPublishRefresh",
+        "testOldCardAndDuplicateAcknowledgementCannotStartAnotherRefresh",
+        "testRefreshAcceptsActualRecreatedPayloadWithoutAssumingAbsenceOrAdvancing",
+        "testSuccessiveRemovalsPreserveLargeCapturedOrderAndOriginalNavigation",
+        "testUnconfirmedFailedAndPreDispatchCancelledRemovalDoNotContinue"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyRemovalContinuationTests.swift",
+      "sha256": "e7306b92f1bb07c6c74eaf1e76030d0ddfdd2452f5f5bf6b5cf4c5d9c04c8dc5"
+    },
+    {
+      "bytes": 21209,
+      "className": "PinkhaResearchQuestionStudyStateChangeTests",
+      "gitBlob": "ba1a9935ea886a0d0d612acce507c23d08e720e5",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testAcknowledgementRetiresCardButPreservesCaptureUntilActualRead",
+        "testDismissalAtReadWriteOrRefreshRetiresLateCallbacksWithoutReopening",
+        "testFailureBeforeOrDuringWriteRequiresExplicitRefreshAndNeverRetries",
+        "testForeignNavigationAndRetiredGenerationTicketsCannotWrite",
+        "testInvalidOrFailedRereadCannotPartiallyPublishOrPermitAnotherWrite",
+        "testOnlyCurrentVisibleNonmissingCardCanAdmitStateChange",
+        "testReopenRetainsResolutionAnchorAndRawPayloadUntilFreshRead",
+        "testRepeatedResolveReopenKeepsLargeCapturedUUIDOrderAndOriginalNavigation",
+        "testResolveChangesOnlyStateAndTimestampAfterFullOriginalValidation",
+        "testStateActionValidatesEveryHiddenCapturedQuestionAndMissingWitness"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "sha256": "64721e5459f83b9680ece54e437b9853923c86d36b88acd12fcd1ba86697bd12"
+    },
+    {
+      "bytes": 19429,
+      "className": "PinkhaResearchSourceQuestionsTests",
+      "gitBlob": "eed07327685408c51713ca374b95702f591b7184",
+      "group": "original112",
+      "methodCount": 7,
+      "methods": [
+        "testActionTimeResolutionRejectsUnlinkedRetargetedChangedAndRetiredRows",
+        "testInputRequiresExactCaptureWholeQuestionSnapshotAndScopeWithoutFetchingLegacyEdition",
+        "testLoadLifetimeDistinguishesEmptyFailureCancellationAndRetiredCompletions",
+        "testMalformedFutureAndAmbiguousRecordsCannotProduceFalseMembership",
+        "testOnlyByteExactProviderReferenceAndNativeTargetCanIncludeAQuestion",
+        "testOriginalCanonicalMembershipPreservesOrderDeduplicatesQuestionsAndExplainsScopes",
+        "testTwoThousandQuestionsAndRepeatedSourceLinksHaveNoMissingOrExtraCanonicalMatches"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionsTests.swift",
+      "sha256": "a15b80074244261632f3cbfa2c42e7e67955500f8e67855209aa297808ec6d7f"
+    },
+    {
+      "bytes": 12823,
+      "className": "PinkhaResearchSourceQuestionPresentationTests",
+      "gitBlob": "7ebe850879f7a04256cd5f6d5d5d59bc9b2a51de",
+      "group": "original112",
+      "methodCount": 5,
+      "methods": [
+        "testFullActionWitnessStillRejectsQuestionEditsAndChangedOrdering",
+        "testFullActionWitnessStillRejectsRemovedRecapturedRegroupedOrRetargetedSources",
+        "testPresentationRequiresAcceptedGenerationAndByteExactSpaceAndObject",
+        "testRetiredAndReplacedSnapshotsCannotPresentPreviouslyAcceptedRows",
+        "testTwoThousandQuestionPresentationCostKeepsOriginalFullActionValidation"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionPresentationTests.swift",
+      "sha256": "211e32361d8d3925da5bd900bac56f576dd755d98082985796d2a6cc157c61fa"
+    },
+    {
+      "bytes": 30665,
+      "className": "PinkhaResearchTopicQuestionsBatchingTests",
+      "gitBlob": "fd000c3d35592498b3067cf13c4eaa18cbdb36da",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testAllKindsAndReferencesStillParticipateInStorageCollisionRefusal",
+        "testCanonicallyEquivalentUTF8KeysRemainDistinctAcrossInterleavedCaptures",
+        "testCompleteOrderedRecordWitnessRejectsHiddenChangesDespiteEqualRows",
+        "testFiniteOriginalConstructionMeasurementsWithExactSemanticChecks",
+        "testInterleavedRepeatedReferencesKeepEveryCaptureEditionOrdinalAndScope",
+        "testLargeMixedGroupRetainsCompleteResultsAndJoinsCancelledConstruction",
+        "testMalformedFutureAndUnknownPayloadsKeepPerCapturePartialResults",
+        "testNonFirstRepeatedCaptureFullWitnessStillRetiresActions",
+        "testPreparationCannotEscapeItsQuestionsTargetOrSnapshotGeneration",
+        "testStandaloneReorderingRemainsHarmlessWhileTopicAuthorityBindsFullOrder"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift",
+      "sha256": "760271540d85ba0970afd8660bf02e27dd629ee27bd5bbb9c4b1b5c65f35a0f2"
+    },
+    {
+      "bytes": 19838,
+      "className": "PinkhaResearchSourceQuestionFilteringTests",
+      "gitBlob": "27ef28b43e82d811d53bee4d9822c0a109e30c50",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testDefaultAndWhitespaceFiltersPreserveOriginalOrderScopesAndEdition",
+        "testEveryKindCombinesWithOpenStateAndResolutionSearchWithoutChangingRows",
+        "testFilteredRowsCannotSurviveRecaptureEditionOrGenerationReplacement",
+        "testFilteringDoesNotHideFullUnavailableCountsOrTurnFilterEmptyIntoSourceEmpty",
+        "testHiddenCanonicalLinkChangesStillInvalidateTheFilteredRowWitness",
+        "testHiddenQuestionChangesStillInvalidateTheFullInputAndFilteredAction",
+        "testIdenticalLookingQuestionsKeepTheirUUIDsAndOriginalOrder",
+        "testLargeOriginalSnapshotFiltersWithoutMissingDuplicateOrReorderedUUIDs",
+        "testSearchCannotCreateMembershipFromAnUnlinkedQuestionOrSourceLabel",
+        "testSearchUsesOriginalAndTermsAcrossTextResolutionCaseAndDiacritics"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionFilteringTests.swift",
+      "sha256": "53cce9648cd0b0c4d235a08894802d3f4473cf0a3dbb0f63a8f4020785526e4b"
+    },
+    {
+      "bytes": 22999,
+      "className": "PinkhaResearchSourceQuestionStudyTests",
+      "gitBlob": "e48840e5e3127b19432aa333c05c10a0b250e14e",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testCompleteHiddenCanonicalWitnessAndUnavailableCountRemainEntryAuthority",
+        "testEmptyOrNonDisplayedStartingQuestionCannotOpenAWorkingSet",
+        "testEntryUsesOriginalLocalTextKindAndResolvedFilters",
+        "testHiddenQuestionAndAcceptedGenerationChangesRejectEntry",
+        "testLargeSourceWorkingSetKeepsFilteredIDsOrderAndExplicitStart",
+        "testRecaptureEditionAndSourcePayloadChangesRejectEntry",
+        "testSourceWorkingSetKeepsCapturedMembershipThroughStateChangeAndRemovalRefresh",
+        "testSourceWorkingSetUsesOriginalDirectSelectionAndEditorDismissalRoute",
+        "testStudyEntryCapturesFilteredUUIDOrderAndOriginalEditionWithoutChangingRecords",
+        "testSupplierOrderingAndIdenticalQuestionTextKeepOriginalCaptureIdentity"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionStudyTests.swift",
+      "sha256": "01041daaf37b7bd7c0a932b0cd29c9f8e3af2d9df3c8d023c1a1bb547cee3dab"
+    },
+    {
+      "bytes": 27095,
+      "className": "PinkhaResearchTopicQuestionsTests",
+      "gitBlob": "1ada13a2ca6ee5c29a060673edfc64f284b05ff6",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testActionRequiresFreshCompleteProofConsumesOnceAndRejectsLateFailure",
+        "testCompleteCaptureQuestionMembershipAndBothGenerationsRetireRetainedInput",
+        "testFullCanonicalRecordOrderUnknownShadowAndDateBitsCannotRetargetAnAction",
+        "testHeldOriginalReadCannotOpenAfterRetirementOrReplacement",
+        "testMalformedAndAmbiguousLinksRemainPerCapturePartialCoverageWithoutFalseFallback",
+        "testOriginalDocumentBlockAndSemanticResolversPreserveQuestionOrderAndScope",
+        "testOriginalGroupRuleAndOrderedRepeatedEditionsRetainEveryCaptureProvenance",
+        "testReadLifetimeSeparatesEmptyFailureCancellationAndReplacementResults",
+        "testSixtyFourCapturesAnd8192MatchesPreserveOrderAndRealCancellation",
+        "testUnicodeScopeAndCanonicalIdentityRemainByteExactWhileGroupUsesOriginalRule"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift",
+      "sha256": "8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a"
+    },
+    {
+      "bytes": 22215,
+      "className": "PinkhaResearchTopicQuestionFilteringTests",
+      "gitBlob": "a068ff448b9850bd8f5c277aa31d76122cc6babb",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testAllFourFiltersIntersectAndKeepTheOriginalQuestionOrder",
+        "testCaptureUUIDFacetKeepsRepeatedEditionsAndRejectsUnknownCapture",
+        "testDefaultFiltersKeepOriginalRowsAndAllCaptureProvenance",
+        "testEveryKindAndOpenOnlyComposeWithoutChangingQuestionPayloads",
+        "testFilteredRowActionsKeepFreshReadSingleUseAndRetirement",
+        "testHiddenCanonicalRecordBytesOrderAndDatesStillInvalidateActions",
+        "testHiddenQuestionAndUnselectedCaptureChangesRetireFilteredRows",
+        "testLargeGroupFilterRetainsOriginalOrderAndEveryCaptureWitness",
+        "testNoMatchesAndPartialCoverageDoNotHideOriginalUnavailableLinks",
+        "testTextSearchUsesOriginalANDWhitespaceCaseAndDiacriticRules"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionFilteringTests.swift",
+      "sha256": "d6ddd129ec31c94b8334e7c19eb619b35d060c9a55c15d61596ac7b113e4485b"
+    },
+    {
+      "bytes": 27242,
+      "className": "PinkhaResearchTopicQuestionStudyTests",
+      "gitBlob": "9e23ea2cbcefb29902008b4427592454f475a23d",
+      "group": "original112",
+      "methodCount": 10,
+      "methods": [
+        "testEmptySelectionAndNonDisplayedStartCannotAdmitStudy",
+        "testEntryUsesAllOriginalLocalFiltersAndUnicodeQuestionIdentity",
+        "testFullOrderedCanonicalRecordsAndPartialCoverageSurviveCaptureFacet",
+        "testGroupEntryUsesOriginalIndexAndActualEditorDismissalProtocol",
+        "testGroupStudyKeepsOriginalQuestionOrderAndRepeatedCaptureEditions",
+        "testGroupWorkingSetKeepsMembershipThroughOriginalStateAndRemovalRefresh",
+        "testHiddenQuestionPayloadAndOrderCannotBeNarrowedByVisibleSelection",
+        "testLargeGroupStudyRetainsFilteredOrderAllCaptureWitnessesAndExplicitStart",
+        "testOriginalActionLifetimeRejectsLateEntryAndCancelledConstruction",
+        "testUnselectedCapturePayloadOrderMembershipAndBothGenerationsRemainAuthority"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionStudyTests.swift",
+      "sha256": "85255dc6ca085d523d50a80a7f4512e3580389b3e5585b63bd64c646cdf09b36"
+    },
+    {
+      "bytes": 20254,
+      "className": "PinkhaDOCXCalloutExportTests",
+      "gitBlob": "a6f7012834afbc49e7e46375f9db224d0c72db20",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "testAlreadyCancelledExportDoesNotReturnPartialCalloutParts",
+        "testCalloutMetadataCannotDisguiseAnotherNativeBlockKind",
+        "testCalloutOptInPreservesOriginalColorRangeAndUnsupportedContentGates",
+        "testCalloutsInOriginalTableCellsAndFootnotesKeepCanonicalPlacement",
+        "testEachExporterMustOptInWithoutChangingNavigationOrFootnoteValidation",
+        "testLongOriginalDocumentKeepsEveryCalloutAndOrdinaryBlockInOrder",
+        "testNativeImageIconIDIsExplicitlyRefusedAndNeverReplacedByAnEmoji",
+        "testNoCalloutKeepsOriginalDocumentAndProvenanceBytes",
+        "testOriginalUnicodeLinksColorsAndOffsetsSurviveTheSeparateIconRun",
+        "testResolvedOriginalEmojiContractDoesNotInventAUnicodeEmojiValidator"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXCalloutExportTests.swift",
+      "sha256": "df2142dc7090c5fadab40a7fe1d3fd94e273cbc3602cd1eda70535dcb2e17057"
+    },
+    {
+      "bytes": 25260,
+      "className": "PinkhaDOCXImageResourceReuseTests",
+      "gitBlob": "8f66890c114e7c1e2c04fd73dfae84456a651841",
+      "group": "current196",
+      "methodCount": 9,
+      "methods": [
+        "testByteDistinctNativeIdentitiesAndNamesNeverCollapseUnderUnicodeEquality",
+        "testLongOriginalDocumentRetainsEveryBlockWithOneExactImagePayload",
+        "testRepeatedMediaPreservesOriginalCalloutTableColorLinksAndFootnoteContent",
+        "testRepeatedOrientedImageSharesExactNativeDisplayAcrossBodyAndRealFootnote",
+        "testRepeatedUprightNativeImagesReuseMediaButKeepEveryOccurrence",
+        "testReuseLivesOnlyInsideOneOriginalExport",
+        "testSameIdentityWithDifferentNativeOrientationsRetainsBothOriginalResources",
+        "testSameNativeIdentityWithDifferentProviderBytesOrDimensionsStaysSeparate",
+        "testSharedMediaKeepsPerOccurrenceDrawingIDsFallbackNamesAndGeometry"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXImageResourceReuseTests.swift",
+      "sha256": "bc95cd231e2e7ff56c66957c583435fa3ba87312d50ac15a231ef1d77d45c483"
+    },
+    {
+      "bytes": 26238,
+      "className": "PinkhaDOCXMixedDirectionTests",
+      "gitBlob": "75875870aac35d6cce02ebd5f30f370d3ca8d3e8",
+      "group": "current196",
+      "methodCount": 9,
+      "methods": [
+        "testExplicitBidiControlsTabsCRLFAndCombiningScalarsArePreserved",
+        "testHebrewWeakNeutralAndNonHebrewRunsRetainOriginalBehavior",
+        "testLongMixedDocumentKeepsAllTextAndEveryUnchangedNontextPart",
+        "testMixedRichCodeKeepsFontsComplexScriptTraitsAndExactRGB",
+        "testOriginalCitationLabelAndCompleteCanonicalPayloadRemainIntact",
+        "testOriginalUTF16StyleLinkAndColorBoundariesStayExact",
+        "testRealFootnoteKeepsCapturedOffsetMarkerAndCompleteOriginalContent",
+        "testStrongLTRScriptsInHebrewRunsKeepExactTextAndParagraphDirection",
+        "testTitleTableAndCalloutKeepOriginalDirectionGeometryAndBlockOrder"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXMixedDirectionTests.swift",
+      "sha256": "f3dc7a5d1ee809d820701160193641b7c37de82c2e014508dcc45285f4522972"
+    },
+    {
+      "bytes": 28659,
+      "className": "PinkhaDOCXPropertyOrderingTests",
+      "gitBlob": "5cbf8361f06f7785a808c3cb4e40a668f88c589b",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "testCombinedHebrewFormattingKeepsUnicodeTabsLineBreaksAndExactRGB",
+        "testEveryNativeHeadingLevelPlacesOutlineAfterBidiIndentationAndAlignment",
+        "testEveryOriginalInlineTraitCombinationRetainsPresenceColorAndCompleteText",
+        "testExistingNonheadingCalloutListsAndCheckboxKeepTheirOriginalProperties",
+        "testExplicitHeadingAlignmentRemainsIndependentOfBaseDirection",
+        "testInvalidOriginalHeadingLevelsStillRefuseTheWholeExport",
+        "testNativeTableCellsRetainOriginalGeometryHeaderAndFormattedContent",
+        "testOverlappingOriginalMarksKeepRunBoundariesHyperlinksAndColorPrecedence",
+        "testRealFootnoteHeadingAndReferenceKeepOriginalNumbersContentAndColor",
+        "testSectionPropertiesKeepOriginalPageAndFootnoteValuesInSchemaOrder"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXPropertyOrderingTests.swift",
+      "sha256": "effd2b1050919369c2ba79c5e56e2fcda1a1157ba4f2cfac7c5a3f5dcb79d8b7"
+    },
+    {
+      "bytes": 31795,
+      "className": "PinkhaDOCXQuotePresentationTests",
+      "gitBlob": "dfeb22c3d1848f4bb442747da7c4395c55d6cb21",
+      "group": "current196",
+      "methodCount": 8,
+      "methods": [
+        "testLongQuotedDocumentPreservesEveryOccurrenceAndBoundary",
+        "testNativeAccentAndTwoPointBarPreserveInheritedAndNestedIndents",
+        "testPhysicalQuoteBorderFollowsOriginalResolvedParagraphDirection",
+        "testQuoteLineBreaksTabsControlsAndCombiningTextAreExact",
+        "testQuoteStyleDoesNotInventItalicWhileExplicitRunsRemainItalic",
+        "testQuotedFootnoteBodiesRetainRealMarkersOrderAndFullOriginalContent",
+        "testQuotesDoNotChangeNeighbouringNativeContentAndPackageProvenance",
+        "testRichQuotedContentRetainsExactStylesColorsLinksAndUTF16Boundaries"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXQuotePresentationTests.swift",
+      "sha256": "1d965f0cf1af83bfb53a98086c42679c770059b4dd973e990525150d72dc00e8"
+    },
+    {
+      "bytes": 6855,
+      "className": "PinkhaDocumentExportFileNameTests",
+      "gitBlob": "3f51414d4dc711d1ccf36d279f4cac7ac02ca1be",
+      "group": "current196",
+      "methodCount": 12,
+      "methods": [
+        "testBoundsASCIIByCompleteComponentBytesIncludingExtension",
+        "testBoundsMultibyteHebrewWithoutSplittingAScalar",
+        "testDoesNotSplitACombiningSequenceOrEmojiAtTheByteBoundary",
+        "testFallsBackWhenTheFirstCompleteGraphemeCannotFit",
+        "testKeepsLiteralPercentSequencesAndActualFormatExtension",
+        "testNamingIsDeterministicAndDoesNotMutateTheOriginalTitle",
+        "testPreservesDecomposedSequencesVariationSelectorsAndEmojiJoiners",
+        "testPreservesOrdinaryHebrewNiqqudEnglishAndMixedTitleBytes",
+        "testReplacesSeparatorsAndControlScalarsWithoutDecoding",
+        "testTrimsOnlyEdgesAndKeepsInternalWhitespace",
+        "testTruncationCannotProduceAnUnusableDotOnlyPrefix",
+        "testUsesOriginalFallbackForEmptyWhitespaceAndDotOnlyStems"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentExportFileNameTests.swift",
+      "sha256": "9c3ff37f85da400e4aff94315c76e1dfe5284d93bb32a9634ecf69ec83221af8"
+    },
+    {
+      "bytes": 16360,
+      "className": "PinkhaDocumentLinkOccurrencesTests",
+      "gitBlob": "0a623065e1c2145f7c75a67b67d85a5fccf6f6f4",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "testEachSourceAndPresentationIdentityInvalidatesTheRetainedAction",
+        "testEmptyUnavailableArchivedDeletedAndUntitledOccurrencesRemainExplicit",
+        "testFailedOriginalReadAndExplicitRetirementCannotReviveARequest",
+        "testFullCurrentSnapshotRejectsChangesOutsideSelectedOccurrence",
+        "testInvalidScopeAndAmbiguousOriginalRowIdentitiesAreRefused",
+        "testLargeLoadedSnapshotKeepsAllGroupsAndOccurrencesWithoutTruncation",
+        "testOpaqueTargetIdentityUsesBytesRatherThanLabelsOrUnicodeEquivalence",
+        "testPreviousNextNeverWrapOrSkipUnavailableOccurrences",
+        "testRepeatedTargetsKeepFirstDestinationOrderAndEveryOriginalOccurrence",
+        "testSameOccurrenceActionsAreOnceOnlyAndSelectionRetiresOtherButtons"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentLinkOccurrencesTests.swift",
+      "sha256": "8a720b7ad5ae81ff9c5e79e05c05cfb6851025479ecf1ba0429a786ed1a9d9de"
+    },
+    {
+      "bytes": 15890,
+      "className": "PinkhaHeadingDestinationIntentTests",
+      "gitBlob": "da20b587f7af18f83ffa698a82a443642bf5fbe8",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "testActualAlreadySatisfiedPlacementsRefuseAsNoChange",
+        "testAllThreePlacementsUseAnExplicitNonAdjacentNativeHeading",
+        "testCompleteNativeAndOptionalConfigurationValuesInvalidateTheRequest",
+        "testCyclesAmbiguousKeysAndConflictingNativeParentsAreRejected",
+        "testLargeOriginalShapedPathsAndSubtreesAreIterativeAndFullyWitnessed",
+        "testNativeSiblingAndTargetChildOrderChangesInvalidateTheRequest",
+        "testScopeGenerationLevelsPlacementAndRawIdentifierSpellingRemainExact",
+        "testSelfDescendantsDocumentRootAndMissingEdgesAreRejected",
+        "testSiblingAndAncestorDestinationsUseTheirActualParentsAndOrder",
+        "testSuccessRefusalAndExplicitRetirementNeverRearmTheSameRequest"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaHeadingDestinationIntentTests.swift",
+      "sha256": "ec4ef875f0b330d99551cea59ea9f27a53b7f3cb7bccc02ea5f09a92dc1ab8ec"
+    },
+    {
+      "bytes": 17667,
+      "className": "PinkhaRevisionBookmarksTests",
+      "gitBlob": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "group": "current196",
+      "methodCount": 15,
+      "methods": [
+        "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites",
+        "testConcurrentMetadataMutationIsNotOverwritten",
+        "testDuplicateNativeBlockIDsAreRejected",
+        "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove",
+        "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite",
+        "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes",
+        "testMergeRejectsUnreadableMetadataBudgetWithoutMutation",
+        "testNativeRevisionNamesSurviveStoreRecreation",
+        "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames",
+        "testRevisionComparisonDetectsByteDistinctCanonicalText",
+        "testRevisionComparisonPreservesEmptyAndMovedNativeChanges",
+        "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval",
+        "testSaveRejectsUnreadableMetadataBudgetWithoutMutation",
+        "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove",
+        "testUnknownMetadataRemainsUntouched"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f"
+    },
+    {
+      "bytes": 16486,
+      "className": "PinkhaDocumentReferenceComparisonSelectionTests",
+      "gitBlob": "8eac483d37eb0a8bb65fcfec82a5b08d6d3ba26a",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "test4096OccurrencesKeepOriginalOrderAndFullValidationAfterNarrowFiltering",
+        "testAllQueryTermsMatchAcrossDisplayedFieldsWithoutChangingOrder",
+        "testDuplicateReferencesAndUnicodeEditionAliasesKeepSeparateOccurrenceIdentity",
+        "testEmptyAndWhitespaceFiltersPreserveOriginalOrdinalsFullInputAndCarriers",
+        "testEveryLocationFacetRetainsMalformedOccurrencesAndOriginalOrdinalGaps",
+        "testHiddenFirstAndSecondChoicesRemainBoundToTheCompleteOriginalReview",
+        "testHiddenUnrelatedPayloadAndUnknownWitnessChangesStillRejectCompare",
+        "testLocaleUsesOriginalFormatterAndUnicodeFoldingOnlyForMatching",
+        "testRetainedFilteredRowsCannotBypassReplacementScopeOrCancellation",
+        "testSearchDoesNotHideMalformedRowsOrMakeThemSelectable"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaDocumentReferenceComparisonSelectionTests.swift",
+      "sha256": "fbd4cd27b560f2607c79ea502d6920c1027efbd5a1f0d6dcab5433b81a74302d"
+    },
+    {
+      "bytes": 13664,
+      "className": "PinkhaResearchBlockQuestionsTests",
+      "gitBlob": "92212ef920a10b62c329f4c4539da067d9697cd8",
+      "group": "current196",
+      "methodCount": 20,
+      "methods": [
+        "testAllOriginalKindsStatesAnchorResolutionAndTimesSurviveProjection",
+        "testAnEmptyOriginalReadIsAnAcceptedEmptyProjection",
+        "testCanonicalEquivalentBlockIDsAreNotCombined",
+        "testCanonicalEquivalentTextAndResolutionCannotPassTheFullWitness",
+        "testDeletedQuestionDoesNotSelectAnotherQuestionOrRestoreAnOrphan",
+        "testDuplicateIdentityOnDifferentBlocksCannotSelectTheFirstOccurrence",
+        "testDuplicateOriginalQuestionIdentityFailsEvenWhenPayloadsMatch",
+        "testEmptyAndRootScopesCannotBeSelectedAsAChildBlock",
+        "testEveryChangedPayloadFieldRejectsTheOldReviewedValue",
+        "testForeignDocumentReadFailsEvenForTheSameBlockID",
+        "testForeignSpaceReadFailsInsteadOfPublishingPartialCounts",
+        "testFreshForeignOrDuplicateReadCannotValidateAnOtherwiseUnchangedQuestion",
+        "testFreshIdenticalRepositoryReadCanValidateTheReviewedValueWithoutInventingARevision",
+        "testLongOriginalQuestionReadKeepsExactOrderAndIndependentBlockCounts",
+        "testOriginalStructuralRebindingRejectsTheOldBlockAndAppearsUnderTheNewBlock",
+        "testProjectionPreservesOriginalReadOrderAndOnlyTheExactSelectedBlock",
+        "testQuestionsOnOtherNativeBlocksDoNotBecomeSelectedRows",
+        "testScopeEqualityAndHashingRetainExactUTF8ForEachIdentity",
+        "testSelectionFromAnotherAcceptedSnapshotDoesNotBorrowThisGeneration",
+        "testSelectionUsesTheExistingOriginalFullPayloadWitness"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBlockQuestionsTests.swift",
+      "sha256": "cae86950d14bb3c5408490e9e53a694698881071ab318c9cd289080000a4f146"
+    },
+    {
+      "bytes": 20070,
+      "className": "PinkhaResearchCitationSelectionTests",
+      "gitBlob": "b1361a41d36d8d683336207994d9ee06160f520a",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "testEmptyDuplicateUnknownAndNonReferenceSelectionsCannotBeginCopy",
+        "testEveryHiddenPublicFieldUnknownShadowAndExactDateBitRemainsAuthoritative",
+        "testLargeOriginalGroupSelectionPreservesEveryOccurrenceAndHiddenWitness",
+        "testRepeatedIdentitiesLocationsAndEditionsRemainSeparateSelectedOccurrences",
+        "testSelectedCopiesPreserveAllAndOneBehaviorWithoutRequiringUnselectedLabels",
+        "testSelectedCopyFailureCancellationAndFeedbackRemainSingleUse",
+        "testSelectedCopyReusesEveryOriginalStyleLocaleAndExactUnicodeLabel",
+        "testSelectedOrdinalsFollowOriginalReviewOrderInsteadOfTapOrder",
+        "testSelectionRequestsStayBoundToReviewScopeLocaleStyleAndGeneration",
+        "testUnselectedAndOtherKindRecordsStillInvalidateTheFullCopyWitness"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "sha256": "24aa77ec8a04d8536cf79354fb4a44045540a75900c0065b205dc6db56825498"
+    },
+    {
+      "bytes": 24009,
+      "className": "PinkhaResearchQuestionSourceSelectionTests",
+      "gitBlob": "34d997a91e5d4b1a7a673b8472126a48129f001c",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "testAllOriginalFormatsLocalesAndExactUnicodeLabelsArePreserved",
+        "testBothGenerationsAndFullQuestionRetireTheSelection",
+        "testCancellationAndSingleUseClipboardFeedbackStayOriginal",
+        "testEveryHiddenRecordAndOriginalOrderRemainsInCopyWitness",
+        "testLargeQuestionSourceSelectionPreservesAllRecordsWithoutDeduplication",
+        "testOnlyEligibleExactQuestionRowsCanBecomeCopyTargets",
+        "testPendingOriginalReadCannotCompleteCopyAfterPresentationRetirement",
+        "testRawUnicodeScopeAndIdentityCannotAliasASelection",
+        "testSelectedEditionRoleAndUnknownPayloadCannotChangeDuringCopy",
+        "testSelectedQuestionOccurrencesReuseOriginalCitationOrdinalsAndOrder"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift",
+      "sha256": "7a8b58bf03ca019a2f6efa9d825657cdc6e7add7dac1fe39a387e179ca78de2b"
+    },
+    {
+      "bytes": 21467,
+      "className": "PinkhaResearchSharedDocumentsRetryTests",
+      "gitBlob": "1c695ac598f257282391857112e38064cd87e124",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "testCancellationAccessLossAndNewFullReadRetireEveryRetryToken",
+        "testEmptySuccessfulSnapshotIsRetainedAndNeverTreatedAsFailure",
+        "testMalformedRetryResultsCannotPublishOrReplaceTheOtherSide",
+        "testOnlyFailedTerminalSideCanRetryAndOldFullReadCannotCompleteIt",
+        "testOrdinaryFailureAllowsNewRetryButOldRetryCannotReplaceOrCancelIt",
+        "testRetryFirstRetainsSecondSnapshotAndItsCoverageIndependently",
+        "testRetryRequiresExactPairScopeGenerationAndCompleteCapturePayloads",
+        "testRetrySecondRetainsCompleteFirstSnapshotAndBuildsOriginalIntersection",
+        "testRetrySuccessStillRequiresBothFreshLinksAndFullCaptureWitnessForOpening",
+        "testTwoFailedSidesRetrySequentiallyWithoutPublishingPartialIntersection"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsRetryTests.swift",
+      "sha256": "a19cf94901c43c78e563c27195573d272adc38b4b06e204ffdac9eacaba7b861"
+    },
+    {
+      "bytes": 31817,
+      "className": "PinkhaResearchSourceStudyNavigationTests",
+      "gitBlob": "9b7c5ede3f0bf3da8de841af1d096b5e525bee2d",
+      "group": "current196",
+      "methodCount": 17,
+      "methods": [
+        "testClearingOrWhitespaceSearchRestoresRowsWithoutChangingIndexAuthority",
+        "testDirectSelectionReachesDistantCaptureAndPreservesOriginalReaderRules",
+        "testFilteredLinkAndOtherTopicCannotAcquireSavedReadAuthority",
+        "testFilteredSelectionStillRejectsChangesToHiddenMembersAndGeneration",
+        "testHeldDirectSelectionCannotPublishAfterReplacementOrCancellation",
+        "testHeldOriginalReaderCannotOpenAfterIndexRetiresCard",
+        "testImmutableLookupPreservesEveryCaptureOrderEditionAndLinkOnlyRow",
+        "testIndexSearchKeepsHebrewUnicodeAndDistinctCaptureBytes",
+        "testIndexSearchMatchesOriginalLabelsEditionAndAllWordsAcrossFields",
+        "testIndexSearchNeverSearchesOpaqueProviderPayloadOrProvenanceIDs",
+        "testLargeFilteredIndexKeepsOriginalPositionAndUnfilteredNextPreviousOrder",
+        "testLargeGroupIndexesEveryOriginalUUIDAndSelectsLastWithoutWalkingCards",
+        "testOnlyOriginalSavedUUIDCanConsumeAnIndex",
+        "testOpeningAndConsumingIndexRetiresAllPriorPresentationCallbacks",
+        "testReturnFromIndexRetainsOriginAndRequiresFreshRead",
+        "testSelectionFailureRetryCancellationAndAccessRetirementKeepExactTarget",
+        "testSelectionRejectsChangedCompleteGroupPayloadScopeAndGeneration"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyNavigationTests.swift",
+      "sha256": "0ce02d516342b940111cf3bef3cf1315a410c57fc2644bd182e403d34e71dfc8"
+    },
+    {
+      "bytes": 20514,
+      "className": "PinkhaResearchTopicDocumentFilteringTests",
+      "gitBlob": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227",
+      "group": "current196",
+      "methodCount": 10,
+      "methods": [
+        "testCaptureFacetMatchesOnlyItsOwnRecordsAndUnknownCaptureDoesNotBroadenResults",
+        "testEmptyAndWhitespaceQueriesReturnCompleteOriginalOrderAndTargets",
+        "testEveryTokenMustMatchOriginalTitlePassageOrReferenceWithoutSearchingIDs",
+        "testFilteredTargetStillRequiresFreshOriginalRecordAndRetiredStateRejectsLateResults",
+        "testHiddenCaptureChangesStillInvalidateTheWholeOriginalInput",
+        "testLargeGroupFilteringKeepsExactOrderedSubsetAndAllCrossCaptureProvenance",
+        "testLocaleAndHebrewDiacriticSearchPreserveByteDistinctObjectIdentities",
+        "testMatchingDocumentRetainsAllFourteenTargetFieldsAndNonmatchingLinks",
+        "testPartialFailuresAndCoverageRemainCompleteWhenVisibleDocumentsAreFiltered",
+        "testRepeatedReferenceEditionsRemainSeparateCaptureFacets"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "sha256": "9d1d2487da3613161020ebb85fcfd23379d1cf845be10f3b792f43256a9564ea"
+    },
+    {
+      "bytes": 13682,
+      "className": "PinkhaResearchBlockQuestionStudyTests",
+      "gitBlob": "26ebb611ac35b57d09635a80cbffdf665ca9f111",
+      "group": "current196",
+      "methodCount": 16,
+      "methods": [
+        "testByteExactScopeCannotBeReplacedByEquivalentUnicodeOrAnotherDocument",
+        "testCanonicallyEquivalentPayloadCannotPassFullOriginalWitness",
+        "testCompleteFreshDocumentReadStillRejectsForeignDuplicateAndMalformedRows",
+        "testEmptyResultAndHiddenOrUnknownStartingIdentityCannotLaunch",
+        "testEqualTextRetainsDistinctQuestionIdentitiesAndRequestedStart",
+        "testFullHiddenQuestionPayloadIsPartOfLaunchAuthority",
+        "testInsertionRemovalReplacementAndReorderingCannotBorrowOldCohort",
+        "testKindAndStateIntersectWithoutMutatingOriginalQuestions",
+        "testLargeBlockCohortPreservesCompleteOrderWithoutATimingClaim",
+        "testLocalFiltersKeepNativeOrderAcrossOpenAndResolvedQuestions",
+        "testOriginalNavigationUsesAdmittedFullQuestionsAndNoNewReaderState",
+        "testOriginalSearchMatchesTermsAcrossHebrewQuestionAndResolution",
+        "testOriginalStudyKeepsCapturedMembershipOnRefreshAndMarksMissingRows",
+        "testSameObservationCannotMasqueradeAsFreshOriginalRead",
+        "testStructuralRebindingBeforeLaunchCannotOpenTheOldBlockCohort",
+        "testUnrelatedBlockChangesDoNotChangeTheCapturedBlockWorkingSet"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchBlockQuestionStudyTests.swift",
+      "sha256": "854da0488abdcac9d06be35030d61ccf2c4a1be2465f955f8c39f71a12c096c1"
+    },
+    {
+      "bytes": 22348,
+      "className": "PinkhaDocumentReferenceComparisonTests",
+      "gitBlob": "506933880d79e70b4e0dbd30722829d240c48ceb",
+      "group": "relatedBaseline92",
+      "methodCount": 11,
+      "methods": [
+        "testCompareCancellationScopeInvalidationAndFailureRejectRetainedPairRequests",
+        "testEveryOriginalPayloadFieldOrderAndUnselectedRecordAreRereadBeforeCompare",
+        "testExactUTF8ScopeAndRecordAliasesCannotAuthorizeComparisonOrReader",
+        "testExplicitTwoOccurrenceChoiceKeepsDirectionAndRefusesSameOrOldReview",
+        "testHeldReaderReadCannotOpenAfterAnotherWorkspacePresentationReplacesIt",
+        "testMalformedSourceAndSemanticMetadataStayVisibleAndCannotBeSelected",
+        "testOrderedDuplicateOccurrencesKeepEveryOriginalRecordAndTransientCarrier",
+        "testOriginalExactEditionResolverIsUsedAndDisplayTitleNeverBecomesIdentity",
+        "testReadReplacementFailureCancelAndGenerationRetireLatePublication",
+        "testReaderNeedsActualMatchingDismissalFreshAllRecordsAndConsumesOnlyOnce",
+        "testRetiredReaderAnd4096OrderedOccurrencesCannotReopenOrSilentlyDeduplicate"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaDocumentReferenceComparisonTests.swift",
+      "sha256": "85a030afe9fc4f473e17d2f2b9e1aad4157b181d7b47c4fb0e79286a08230fc4"
+    },
+    {
+      "bytes": 18135,
+      "className": "PinkhaResearchCitationReviewTests",
+      "gitBlob": "0c4100d4c15a53d8d90033a65b7a61f662b32ab7",
+      "group": "relatedBaseline92",
+      "methodCount": 10,
+      "methods": [
+        "testCanonicalEquivalentPayloadAndChangedScopeLocaleOrStyleCannotAuthorizeCopy",
+        "testCopyFailureRetirementAndReformatInvalidateCapturedActionsAndFeedback",
+        "testCopyOneAndDisplayedListPreserveExactHebrewRTLAndUnicodeBytes",
+        "testEmptyReadBlankLabelsAndUnknownRowsDoNotPretendCopySuccess",
+        "testEveryPublicRecordFieldAndOrderAreRecheckedBeforeCopy",
+        "testExactScopeAndForeignRecordsAreRefusedBeforePublication",
+        "testLargeOrderedReviewKeepsEveryOriginalOccurrenceWithoutDeduplication",
+        "testLoadReplacementCancellationFailureAndLateCompletionCannotReviveAReview",
+        "testOriginalFormatterAllStylesLocaleAndCustomLabelAreReused",
+        "testRepeatedReferencesKeepOriginalOrderLocationEditionAndInvalidAnchorProvenance"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift",
+      "sha256": "c4009dbf8a80a65ec543081da11ad68d23982a00e35ff4fcee4977e3c6e0d00a"
+    },
+    {
+      "bytes": 14802,
+      "className": "PinkhaResearchQuestionSourcesTests",
+      "gitBlob": "8dc74813b508481e3fc5ec7cf002475e96d3443c",
+      "group": "relatedBaseline92",
+      "methodCount": 7,
+      "methods": [
+        "testActionTimeSelectionRejectsDeletedChangedOrRetargetedOriginalRecord",
+        "testFailureCancellationAndAccessRetirementRejectLateRows",
+        "testInputRequiresUniqueExactQuestionAndAcceptedSnapshotGeneration",
+        "testLoadStateRequiresCurrentRequestAndDistinguishesAcceptedEmptyRead",
+        "testMalformedFutureAndAmbiguousRecordsAreUnavailableWithoutFallback",
+        "testOnlyByteExactScopeAndOriginalSemanticAnchorCanMatchQuestion",
+        "testOriginalCanonicalRecordsKeepOrderScopeQuoteAndExactEdition"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourcesTests.swift",
+      "sha256": "073b1eedf89994e370ff99741dab789620e0cc688ca23042ebfbd38c1ca57a8c"
+    },
+    {
+      "bytes": 15586,
+      "className": "PinkhaResearchSharedDocumentsTests",
+      "gitBlob": "c947a0db2ea938ce8612874df538528f2690671c",
+      "group": "relatedBaseline92",
+      "methodCount": 8,
+      "methods": [
+        "testCanonicalIntersectionPreservesBothOriginalTargetsAndAllFields",
+        "testCapturePairRequiresDistinctCanonicalSourcesAndExactScope",
+        "testExactObjectAndRecordBytesDoNotMergeDifferentTargets",
+        "testForeignSpaceWrongSourceAndMissingNativeTargetsAreRejected",
+        "testOpeningRequiresTheOriginalRecordInFreshSharedEvidence",
+        "testPartialFailureCancellationRetirementAndLateResultsStaySeparate",
+        "testReloadedCapturesMustMatchTheirCompleteRecordedPayload",
+        "testThousandsOfReturnedTargetsHaveNoMissingExtraOrDuplicateSharedObjects"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsTests.swift",
+      "sha256": "a5c69d7778baea11af0a226c7d41c86960f8064dbd7f927f717d106fd591c736"
+    },
+    {
+      "bytes": 22916,
+      "className": "PinkhaResearchSourceStudyTests",
+      "gitBlob": "967c83e14512776a7e56fd85939cc330985947b0",
+      "group": "relatedBaseline92",
+      "methodCount": 10,
+      "methods": [
+        "testCompletePayloadAndLinkOnlyMembershipAreRequiredForEveryGroupRead",
+        "testExactUTF8ScopeGroupAndGenerationCannotAuthorizeRetainedPresentation",
+        "testFailureRetryCancellationAndAccessRetirementDoNotResurrectOldCards",
+        "testHeldOriginalInputReadCannotPublishAfterReplacementOrTaskCancellation",
+        "testHeldReaderReadCannotOpenAfterNextOrCloseEvenWithIdenticalReturnedInput",
+        "testLargeOriginalGroupPreservesEveryOccurrenceWithoutChangingSavedText",
+        "testNoSavedTextIsInventedAndOriginalLegacyReaderRefusalRemainsIntact",
+        "testOriginalOrderRepeatedReferencesEditionsAndLinkOnlyCoverageSurviveReopening",
+        "testPreviousNextRefreshAndRequestTokensRetireAuthorityBeforeAwaitedWork",
+        "testReaderHandoffConsumesOnceAndRequiresBothFullGroupAndSelectedInput"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift",
+      "sha256": "2f8f794cbec57653e9fd60fbf2e617154536f5c877f5d532a60b88e52aafc8b8"
+    },
+    {
+      "bytes": 20829,
+      "className": "PinkhaResearchTopicDocumentsTests",
+      "gitBlob": "d73912281e8484110784bbfb59a395961ecec181",
+      "group": "relatedBaseline92",
+      "methodCount": 10,
+      "methods": [
+        "testByteDistinctObjectsAndEveryChangedPublicRecordFieldRemainDistinct",
+        "testCancellationAccessRetirementAndReplacementRejectLatePublicationAndTargets",
+        "testExactScopeFullCaptureMembershipAndAcceptedGenerationAreBound",
+        "testExistingGroupFilterAndSourceOrderAreRetainedWithoutCanonicalTopicInference",
+        "testForeignScopeReferenceEmptyTargetsAndUnrequestedCaptureAreRejected",
+        "testInvalidSourceResultAndAllFailedRemainDistinctFromAnAcceptedEmptyRead",
+        "testLargeOrderedGroupUnionHasNoMissingExtraOrSilentlyLostProvenance",
+        "testRepeatedCanonicalReferencesRetainEachCaptureEditionAndQuerySelection",
+        "testSequentialFailureAdvancesAndExplicitRetryPreservesOtherOriginalResults",
+        "testUnionPreservesPerSourceCoverageNotesBlocksAndAllOriginalTargetMetadata"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentsTests.swift",
+      "sha256": "4496a207dcfda25d7c556c0510ca5142a2a02698aa9a4960bc7210098f31d59c"
+    },
+    {
+      "bytes": 16962,
+      "className": "PinkhaDOCXTextColorTests",
+      "gitBlob": "0ae781f96b88d7019fa46fe2812a88f3b4a1af0e",
+      "group": "relatedBaseline92",
+      "methodCount": 6,
+      "methods": [
+        "testColorCapabilityDoesNotBypassRangeStructureLinkOrOtherFormatRefusals",
+        "testColorlessControlKeepsOriginalTextTablesNotesAndPackageParts",
+        "testFootnoteReferenceColorComesFromStartOfFinalOriginalFragment",
+        "testHebrewEmojiFootnotesAndOriginalTableCellsRetainTextColorAndIdentities",
+        "testLastOriginalColorMarkWinsAndEarlierColorResumesWithoutLosingLinksOrTraits",
+        "testThousandsOfNestedColorsRemainCorrectAtEveryForwardAndReverseBoundary"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXTextColorTests.swift",
+      "sha256": "4e9aa525374f9b12dcfb64d5cecdb2f8d646053f93c867a790522e42eca0ca1b"
+    },
+    {
+      "bytes": 74511,
+      "className": "PinkhaAuthoringExportTests",
+      "gitBlob": "45ccc5bf30729b9cab624d2923fed6f90693d341",
+      "group": "relatedBaseline92",
+      "methodCount": 30,
+      "methods": [
+        "testActualPDFHasSelectableHebrewNikudNotesAndMultiplePages",
+        "testCancelledProjectionExitsBeforeResolvingAnchors",
+        "testCanonicalFormattingIgnoresDisplayOverridesWithoutMutatingSource",
+        "testDOCXContainsRealFootnotesRichRunsRTLAndCanonicalAttribution",
+        "testDOCXXMLPreservesLegalTextWhitespaceAndBidiControls",
+        "testDOCXXMLPreservesSourceAttributeWhitespaceExactly",
+        "testDOCXXMLRejectsUnrepresentableSourceContent",
+        "testExplicitLeftAlignmentRemainsIndependentFromHebrewDirection",
+        "testForeignMarkersAndMissingBodiesNeverReattachByText",
+        "testFormatterActualDOCXPartsRetainProviderIdentityAndFormattedRange",
+        "testFormatterKeepsUnverifiedMetadataAndUserOverridesUnchanged",
+        "testFormatterPreservesCanonicalIdentityAndVerifiedLabels",
+        "testFormatterUsesActualProviderAddressFixturesAcrossLocalesAndStyles",
+        "testGeneratedPDFStructureAcceptsActualResolvedOriginalHierarchy",
+        "testGeneratedPDFStructureRejectsActualDanglingLegacyReferences",
+        "testNativeNoteDescendantsStayInFootnote",
+        "testNativeSplitMergeAndAmbiguityUseSameMarker",
+        "testNavigationRestrictionNeverAllowsPartialExportOrForeignAnchor",
+        "testOrdinarySourceAnchorInsideNoteIsNotTreatedAsNestedFootnote",
+        "testPDFCheckboxFootnoteOffsetsSurviveLongBodyAndContinuedNotes",
+        "testPDFCheckboxStateDirectionAndRichLinksPreserveOriginalText",
+        "testPDFContinuesActualFootnoteParagraphsAcrossPages",
+        "testPDFFootnoteLinksResolveAcrossContinuedPagesWithoutChangingSource",
+        "testPDFKeepsHeadingWithFollowingNativeParagraph",
+        "testPDFNativeIndentationKeepsOriginalHierarchyInBothDirections",
+        "testPDFNativeIndentationNormalizesLongFootnoteSubtreesAndRejectsUnusableWidth",
+        "testPDFWrappedNativeListLinesKeepTheirContentColumn",
+        "testRenumberAfterMoveDeleteAndNativeUndo",
+        "testSingleLongPDFParagraphNeverFallsBackToUnshapedHebrew",
+        "testThousandNativeBlocksAndHundredFootnotesRemainOrdered"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift",
+      "sha256": "53ec7a2cef3be75fe8751fdce8462f9cbc8e7d3fa772dc89982ff6bea2327004"
+    },
+    {
+      "bytes": 22694,
+      "className": "PinkhaFootnoteNavigatorTests",
+      "gitBlob": "bb1b1ce685e3b1d6e90451d2af375aa3171f922d",
+      "group": "actualRoot1c5OriginalAdditional58",
+      "methodCount": 30,
+      "methods": [
+        "testOriginalDocumentOrderAndNumberingSurviveSearch",
+        "testSplitReferenceRetainsEveryOriginalFragmentAndUTF16Range",
+        "testFullBodyDescendantsAndFormattingRemainOriginal",
+        "testOriginalTableAndAllCellTextRemainInTheBody",
+        "testDisplaySearchMatchesNiqqudCaseAndEmojiWithoutChangingBytes",
+        "testDistinctEqualTextNotesKeepSeparateCanonicalIdentities",
+        "testMissingReferenceRetainsBodyWithoutInventedOrdinalOrReferenceAction",
+        "testAmbiguousReferenceIsOriginalIssueNotAnOrdinal",
+        "testEmptyBodyRemainsAnOriginalEmptyNoteIssue",
+        "testNestedReferenceIsPreservedAsOriginalIssue",
+        "testStatusFiltersRetainOriginalIssuesAndOrder",
+        "testUnmarkedDescendantCannotBecomeBodyNavigationTarget",
+        "testEveryExplicitBodyOfSameNoteRemainsIndividuallyAddressable",
+        "testHiddenRowCannotPrepareNavigation",
+        "testFreshEqualOriginalSnapshotAcceptsFullRequest",
+        "testWrongSpaceOrObjectCannotValidateRequest",
+        "testCanonicallyEquivalentSpaceAndObjectStayByteDistinct",
+        "testCanonicallyEquivalentBodyIDCannotReuseRequest",
+        "testCanonicallyEquivalentBodyTextCannotReuseRequest",
+        "testCanonicallyEquivalentReferenceTextCannotReuseRequest",
+        "testUnrelatedSourceEditAlsoRetiresWholeSnapshotRequest",
+        "testBodyFormattingAndChildOrderArePartOfTheRequestWitness",
+        "testRenumberingPreservesOnlyTheSameSelectedAnchor",
+        "testFilteringOrDeletionClearsSelectionWithoutSelectingAnotherNote",
+        "testUndoShapedReturnDoesNotReviveADeletedSelection",
+        "testPreviousNextUseVisibleOrderAndNeverWrap",
+        "testNavigationSnapshotDoesNotWaiveOriginalExportRestrictions",
+        "testOriginalForeignAnchorAndDuplicateBlockRefusalsRemainInForce",
+        "testOriginalBodyCycleAndConflictingOwnerRefusalsRemainInForce",
+        "testLargeFlatOriginalProjectionRetainsTheFinalNoteWithoutTimingClaim"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteNavigatorTests.swift",
+      "sha256": "7a476b20fe537b0ba0cc687483d6002ac2d92543ef0d55d1eea93552d78a3983"
+    },
+    {
+      "bytes": 31470,
+      "className": "PinkhaRevisionNameRemovalPresentationTests",
+      "gitBlob": "eacfa57ad68345685f20930708508e4ea343701b",
+      "group": "actualRoot1c5OriginalAdditional58",
+      "methodCount": 28,
+      "methods": [
+        "testReviewCapturesTheCompleteOpaqueBookmarkAndSource",
+        "testReviewRejectsEmptyIdentityRevisionNameAndSource",
+        "testMissingRowOrChangedRevisionNameDateCannotBecomeConsent",
+        "testCanonicallyEqualButByteDistinctIDsAreNotTheReviewedRow",
+        "testCanonicallyEqualButByteDistinctRevisionAndNameAreRejected",
+        "testDuplicateExactAndCanonicalIDsAreAmbiguousEvenWhenSelectedRowExists",
+        "testScopeRequiresActualControllerPresentationHistoryAndSourceBytes",
+        "testCancelBeforeConfirmCannotEnterTheOriginalOperation",
+        "testLateOldDialogDismissalCannotCancelNewReview",
+        "testConfirmSynchronouslyAdmitsOnceAndIgnoresItsLateDialogSetter",
+        "testEntryMarkerIsOnceOnlyAndAcknowledgementRequiresActualEntry",
+        "testFailureBeforeOriginalEntryRequiresFreshListAndDoesNotClaimMutation",
+        "testFailureAfterOriginalEntryRemainsUnconfirmedWithoutAutomaticRetry",
+        "testActualOwnedTaskCancellationDoesNotEraseAnObservedNormalAcknowledgement",
+        "testAcknowledgementSurvivesFailedRefreshAndOnlyReadRetryIsAvailable",
+        "testRefreshRejectsForeignSourceWithoutReplacingTheReadRequest",
+        "testFreshPresenceDoesNotReverseEarlierAcknowledgementOrResubmitRemoval",
+        "testUnconfirmedOutcomeRemainsUnconfirmedAfterFreshAbsence",
+        "testRetirementKeepsUnfinishedRemovalUntilActualCompletionWithoutPublishing",
+        "testRetiredFailureReleasesOnlyItsOwnRequestAndCannotCompleteReplacement",
+        "testLateReadCannotPublishToReplacementPresentation",
+        "testOldRefreshCompletionCannotClearANewerRefreshFailure",
+        "testOriginalStoreAt256RequiresExplicitRemovalAndKeepsEveryOtherCompleteEntry",
+        "testRemovingOneOfTwoNamesForTheSameNativeRevisionKeepsTheOtherAcrossReopen",
+        "testUnknownMetadataIsPreservedAndMissingMetadataIsNotCreatedByRemoval",
+        "testOriginalCASConflictPreservesInterveningNamesAndRequiresReadOnlyRefresh",
+        "testMetadataWriteThenThrowIsUnconfirmedEvenWhenFreshReadFindsTheNameAbsent",
+        "testMissingSelectedIDDoesNotRemoveAnotherBookmarkInTheOriginalStore"
+      ],
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNameRemovalPresentationTests.swift",
+      "sha256": "b51f05839a26c317e2e065f03e3938bbe4a7075218c16765ef4db154fc12a202"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentOutlineFocusTests.swift",
+      "bytes": 15782,
+      "sha256": "c01ddab61cbee684299606e69c57cad664f52e4877abad04184d0f44d206fda2",
+      "gitBlob": "8dd86110c807a03ee7fa8bb387e0e8a626373717",
+      "className": "PinkhaDocumentOutlineFocusTests",
+      "methods": [
+        "testSkippedLevelsAndMultipleRootsRetainOriginalRowsAndRelativeIndentation",
+        "testNestedFocusMovesToActualAncestorsThenReturnsToFullOutline",
+        "testFocusIgnoresCollapsedOutsideAncestorsWithoutChangingFullPreferences",
+        "testOriginalTitleMatcherIsScopedAndKeepsOnlyCurrentBranchAncestors",
+        "testOpaqueUTF8IDsRejectCanonicalAliasesAndPreserveTheOriginalBytes",
+        "testOriginalOutlineStillRejectsMalformedAndDuplicateNativeHeadings",
+        "testBranchCollapseRetiresHiddenScrollButNeverAcceptsOutsideOrNilAnchors",
+        "testReplacedFocusAndQueryRefuseEveryLatePresentationAction",
+        "testRemovedOrDemotedHeadingFallsBackWithoutInventingAReplacementFocus",
+        "testRenameAndReparentUseTheCurrentOriginalPathAndBranchMembers",
+        "testQueryIdentityUsesRawBytesAndFilteringDoesNotChangeBranchDisclosure",
+        "testPresentationRetirementAndInvalidationRejectOldCallbacks",
+        "testLargeOutlineKeepsOnlyTheSelectedOriginalContiguousBranchWithoutRecursion"
+      ],
+      "methodCount": 13,
+      "group": "original-outline-focus"
+    }
+  ],
+  "historicalContractCount": 26,
+  "old151TrackedOutsideSelected425": 14,
+  "allRuntime": "NOT_RUN",
+  "resourceGrant": null,
+  "NativeControllerAuthored": false
+}

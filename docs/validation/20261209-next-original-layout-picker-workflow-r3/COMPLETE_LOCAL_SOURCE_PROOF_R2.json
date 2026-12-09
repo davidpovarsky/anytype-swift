@@ -1,0 +1,722 @@
+{
+  "schema": "pinkha-original-layout-local-source-proof/1",
+  "atUTC": "2026-12-09T15:03:19.055137+00:00",
+  "base": "371e34edfcc7fb66072a44a0444850750700f5f2",
+  "baseTree": "084301062bd97251682b6dfa0f1abe4c8a35b09e",
+  "branch": "codex/chatgpt-wave15-next-original-layout-picker-workflow-20261209-r3",
+  "task": "1221324691405697",
+  "sourceOwner": "agent-e6604d60d24c436c8a635beca4de9641",
+  "grantSHA256": "a1ea14a4f4cb4d464c10aecf1636b178d88efe73c9f92013c615ebdd3d779052",
+  "sourceFiles": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPickerViewModel.swift",
+      "bytes": 14234,
+      "sha256": "25f22350fd63ee0246c3a0d3ffc3a1b84e28cb8638f7bd8b3b9ec4498e8062f1",
+      "gitBlob": "d7484dfb0580b971eaadaee8b9ab268ca6604fd1"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPicker.swift",
+      "bytes": 5035,
+      "sha256": "9d57ccaf869a062f0ffafc23dd9ef0669702ddabee6f8615949617870d81675e",
+      "gitBlob": "cc7ac4dbed4703db5643f2d0da4176e24d9483d5"
+    },
+    {
+      "path": "AnytypeTests/ObjectLayoutPickerOperationLifetimeTests.swift",
+      "bytes": 41029,
+      "sha256": "68aad090623109977a8ee6619b7ae5dd703f0595ed06d8929df2156eab27ea7e",
+      "gitBlob": "8add9afe30c5e0d438fd494df1b1fe1898ac7070"
+    },
+    {
+      "path": "AnytypeTests/ObjectLayoutPickerSubscriptionLifetimeTests.swift",
+      "bytes": 15064,
+      "sha256": "023aacd4a37c712ad9f13557bf65e79a13a8c23c22a933d5386b2ac6b8b79c41",
+      "gitBlob": "cccba59b0169d114053062571d6d1f90f8afcc84"
+    }
+  ],
+  "sourceBytes": 75362,
+  "fixtureInventory": [
+    {
+      "path": "AnytypeTests/ObjectLayoutPickerOperationLifetimeTests.swift",
+      "bytes": 41029,
+      "sha256": "68aad090623109977a8ee6619b7ae5dd703f0595ed06d8929df2156eab27ea7e",
+      "gitBlob": "8add9afe30c5e0d438fd494df1b1fe1898ac7070",
+      "methods": [
+        "testTypeChangeWaitsForExactOriginalPayloadReturnBeforeFeedbackAndDismissal",
+        "testRapidRepeatedTapsReserveOnlyOneOriginalMutationSynchronously",
+        "testLiveOriginalSelectionRemainsAuthoritativeDuringAndAfterPendingWrite",
+        "testReadOnlyTypeStillDisplaysSelectionAndRejectsMutation",
+        "testPermissionRevokedBeforeDeferredTaskEntryPreventsOriginalWrite",
+        "testPermissionRevokedDuringNativeCallSuppressesUICompletion",
+        "testDisappearanceBeforeTaskEntryPreventsTheOriginalWrite",
+        "testDisappearanceKeepsAdmittedMutationUntilItsUncancelledOriginalReturn",
+        "testReplacementPresentationCannotWriteUntilOldReturnAndCannotReceiveOldSuccess",
+        "testOldFailureCannotAppearInReplacementPresentation",
+        "testOriginalErrorIsVisibleWithoutAutomaticRetryOrOptimisticSelection",
+        "testExplicitRetryUsesSameOriginalLayoutAndWaitsForSecondActualReturn",
+        "testExplicitRetryRevalidatesPermissionBeforeAnotherOriginalWrite",
+        "testOldRetryCallbackCannotWriteIntoAReplacementPresentation",
+        "testDismissedFailureHasNoRetryIntent",
+        "testWrongActualObjectIdentityRejectsWrite",
+        "testWrongProviderSpaceFailsClosedWithoutReplacingProvider",
+        "testForeignDetailsIdentifierRejectsWrite",
+        "testForeignDetailsSpaceRejectsWrite",
+        "testDocumentClosureBeforeDeferredEntryPreventsWrite",
+        "testNonHandlingOriginalDocumentCannotAdmitWrite",
+        "testRequestedNonEditorLayoutCannotReachTheOriginalService",
+        "testLostObjectTypeEligibilityBeforeQueuedEntryPreventsWrite",
+        "testLostRecommendedEditorLayoutBeforeQueuedEntryPreventsWrite",
+        "testMissingLiveDetailsCannotAdmitWrite",
+        "testChangedDocumentIdentityDuringNativeCallSuppressesFeedbackAndDismissal",
+        "testChangedDetailsSpaceDuringNativeFailureCannotPublishError",
+        "testOriginalTypeUsesCanEditDetailsWithoutAnObjectLayoutPermission",
+        "testExistingObjectAPIPreservesSetLayoutAndItsOwnPermissionWithoutANewPresenter",
+        "testExistingObjectAPICannotSubstituteCanEditDetailsForCanChangeLayout",
+        "testAnalyticsCallbackCannotAdmitReentrantWriteOrReviveRetiredUI",
+        "testHapticCallbackRetirementPreventsStaleDismissalAndKeepsReservation",
+        "testDismissalCallbackCannotAdmitAnotherWriteBeforeCompletionDrains",
+        "testOriginalServiceCancellationErrorDoesNotBecomeSyntheticSuccess",
+        "testFreshDifferentChoiceClearsOldFailureAndUsesOnlyNewIntent"
+      ],
+      "methodCount": 35,
+      "result": "NOT_RUN",
+      "scope": "original App component protocol fixture"
+    },
+    {
+      "path": "AnytypeTests/ObjectLayoutPickerSubscriptionLifetimeTests.swift",
+      "bytes": 15064,
+      "sha256": "023aacd4a37c712ad9f13557bf65e79a13a8c23c22a933d5386b2ac6b8b79c41",
+      "gitBlob": "cccba59b0169d114053062571d6d1f90f8afcc84",
+      "methods": [
+        "testInitialOriginalTypeDetailsSelectTheirActualRecommendedLayout",
+        "testAllFourOriginalEditorLayoutsRemainAuthoritativeWithoutAdditionalValues",
+        "testPermissionOnlySyncRefreshesReadOnlyStateAndRestoration",
+        "testOriginalDetailsPublisherUpdatesSelectionWithoutAWrite",
+        "testCancelledBeforeEntryAcquiresNeitherProviderNorObservation",
+        "testRepeatedSetupRetiresPriorObservationBeforeAcquiringItsReplacement",
+        "testOldCancellationCannotRetireTheNewPresentationOrSubscription",
+        "testOldDisappearCallbackCannotRetireCurrentPresentation",
+        "testOldCloseCallbackCannotCloseCurrentPresentation",
+        "testMatchingCloseRetiresOnlyTheConsumerAndNeverClosesProviderDocument",
+        "testMatchingTaskCancellationRetiresConsumerWithoutClosingTheDocument",
+        "testWrongReturnedSpaceNeverBecomesAnEditableProjection",
+        "testOriginalDelayedOpenUpdatesTheSameDocumentWithoutConsumerOpeningOrReplacingIt",
+        "testClosureWithoutPublisherEventStillBlocksLiveAdmission",
+        "testOriginalVersionModeCannotProjectAnEditableLayout",
+        "testForeignDetailsAreNotProjectedAsQualifiedOriginalSelection",
+        "testReadOnlyPermissionRefreshStillAllowsOriginalSelectionUpdates",
+        "testReappearanceReusesOriginalLazyProviderAndCreatesOnlyOneCurrentObservation",
+        "testCancellingReaderDoesNotCancelAnAlreadyAdmittedOriginalMutation",
+        "testPublisherCompletionDoesNotCancelOrManufactureNativeMutationCompletion",
+        "testOnlyMatchingDisappearanceClearsCurrentFailureAndRetryIntent",
+        "testNilPresentationCallbacksCannotCloseOrWriteIntoCurrentPresentation",
+        "testChangedActualSpaceSyncInvalidatesAnAlreadyVisibleEditableProjection"
+      ],
+      "methodCount": 23,
+      "result": "NOT_RUN",
+      "scope": "original App component protocol fixture"
+    }
+  ],
+  "fixtureMethodCount": 58,
+  "completeForwardInverse": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPickerViewModel.swift",
+      "before": {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPickerViewModel.swift",
+        "bytes": 2284,
+        "sha256": "f4d04fde7a101f59ff469c63a43a7a9ff6c9d476b1c6475c3ac464db7f21f75f",
+        "gitBlob": "046be6e51dfd3cbab28421532ac8220cf6a60704"
+      },
+      "after": {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPickerViewModel.swift",
+        "bytes": 14234,
+        "sha256": "25f22350fd63ee0246c3a0d3ffc3a1b84e28cb8638f7bd8b3b9ec4498e8062f1",
+        "gitBlob": "d7484dfb0580b971eaadaee8b9ab268ca6604fd1"
+      },
+      "forwardExact": true,
+      "inverseExact": true,
+      "operations": [
+        {
+          "kind": "equal",
+          "oldStart": 0,
+          "oldEnd": 3,
+          "newStart": 0,
+          "newEnd": 3,
+          "old": "import Foundation\nimport Services\nimport SwiftUI\n",
+          "new": "import Foundation\nimport Services\nimport SwiftUI\n"
+        },
+        {
+          "kind": "insert",
+          "oldStart": 3,
+          "oldEnd": 3,
+          "newStart": 3,
+          "newEnd": 6,
+          "old": "",
+          "new": "import UIKit\nimport AnytypeCore\n@preconcurrency import Combine\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 3,
+          "oldEnd": 4,
+          "newStart": 6,
+          "newEnd": 7,
+          "old": "\n",
+          "new": "\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 4,
+          "oldEnd": 5,
+          "newStart": 7,
+          "newEnd": 8,
+          "old": "enum ObjectLayoutPickerMode {\n",
+          "new": "enum ObjectLayoutPickerMode: Equatable, Sendable {\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 5,
+          "oldEnd": 12,
+          "newStart": 8,
+          "newEnd": 15,
+          "old": "    case type\n    case object\n}\n\n@MainActor\n@Observable\nfinal class ObjectLayoutPickerViewModel {\n",
+          "new": "    case type\n    case object\n}\n\n@MainActor\n@Observable\nfinal class ObjectLayoutPickerViewModel {\n"
+        },
+        {
+          "kind": "insert",
+          "oldStart": 12,
+          "oldEnd": 12,
+          "newStart": 15,
+          "newEnd": 20,
+          "old": "",
+          "new": "    enum EditingAvailability: Equatable {\n        case unavailable\n        case readOnly\n        case editable\n    }\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 12,
+          "oldEnd": 13,
+          "newStart": 20,
+          "newEnd": 21,
+          "old": "\n",
+          "new": "\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 13,
+          "oldEnd": 14,
+          "newStart": 21,
+          "newEnd": 25,
+          "old": "    // MARK: - Private variables\n",
+          "new": "    struct OperationFailure: Identifiable {\n        let id = UUID()\n        let message: String\n    }\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 14,
+          "oldEnd": 15,
+          "newStart": 25,
+          "newEnd": 26,
+          "old": "\n",
+          "new": "\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 15,
+          "oldEnd": 19,
+          "newStart": 26,
+          "newEnd": 32,
+          "old": "    @ObservationIgnored @Injected(\\.detailsService)\n    private var detailsService: any DetailsServiceProtocol\n    @ObservationIgnored @Injected(\\.openedDocumentProvider)\n    private var openDocumentsProvider: any OpenedDocumentsProviderProtocol\n",
+          "new": "    private(set) var selectedLayout: DetailsLayout = .basic\n    private(set) var presentationID: UUID?\n    private(set) var hasLiveDetails = false\n    private(set) var editingAvailability: EditingAvailability = .unavailable\n    private(set) var isPerformingOperation = false\n    private(set) var operationFailure: OperationFailure?\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 19,
+          "oldEnd": 20,
+          "newStart": 32,
+          "newEnd": 33,
+          "old": "\n",
+          "new": "\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 20,
+          "oldEnd": 28,
+          "newStart": 33,
+          "newEnd": 51,
+          "old": "    @ObservationIgnored\n    private let mode: ObjectLayoutPickerMode\n    @ObservationIgnored\n    private let objectId: String\n    @ObservationIgnored\n    private let spaceId: String\n    @ObservationIgnored\n    private let analyticsType: AnalyticsObjectType\n",
+          "new": "    var canSelectLayout: Bool {\n        guard !isPerformingOperation, let presentation else { return false }\n        return mayEdit(in: presentation)\n    }\n\n    var canRetryOperation: Bool {\n        guard operationFailure != nil, let failedLayout, canSelectLayout else { return false }\n        return DetailsLayout.editorLayouts.contains(failedLayout)\n    }\n\n    @ObservationIgnored private let mode: ObjectLayoutPickerMode\n    @ObservationIgnored private let objectId: String\n    @ObservationIgnored private let spaceId: String\n    @ObservationIgnored private let analyticsType: AnalyticsObjectType\n    @ObservationIgnored private let detailsService: any DetailsServiceProtocol\n    @ObservationIgnored private let openDocumentsProvider: any OpenedDocumentsProviderProtocol\n    @ObservationIgnored private let recordSuccessfulChange: @MainActor (ObjectLayoutPickerMode, DetailsLayout) -> Void\n    @ObservationIgnored private let selectionFeedback: @MainActor () -> Void\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 28,
+          "oldEnd": 34,
+          "newStart": 51,
+          "newEnd": 57,
+          "old": "\n    @ObservationIgnored\n    private lazy var document: any BaseDocumentProtocol = {\n        openDocumentsProvider.document(objectId: objectId, spaceId: spaceId)\n    }()\n\n",
+          "new": "\n    @ObservationIgnored\n    private lazy var document: any BaseDocumentProtocol = {\n        openDocumentsProvider.document(objectId: objectId, spaceId: spaceId)\n    }()\n\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 34,
+          "oldEnd": 39,
+          "newStart": 57,
+          "newEnd": 112,
+          "old": "    var selectedLayout: DetailsLayout = .basic\n    \n    // MARK: - Initializer\n    \n    init(mode: ObjectLayoutPickerMode, objectId: String, spaceId: String, analyticsType: AnalyticsObjectType) {\n",
+          "new": "    @ObservationIgnored private var presentation: Presentation?\n    @ObservationIgnored private var observationID: UUID?\n    @ObservationIgnored private var observation: AnyCancellable?\n    @ObservationIgnored private var pendingMutation: Mutation?\n    @ObservationIgnored private var mutationTask: Task<Void, Never>?\n    @ObservationIgnored private var failedLayout: DetailsLayout?\n\n    private struct Presentation: Sendable {\n        let id = UUID()\n        let documentIdentity: ObjectIdentifier\n        let objectID: String\n        let spaceID: String\n        let lifetime = ObjectLayoutPickerReadLifetime()\n    }\n\n    private struct Mutation {\n        let id = UUID()\n        let presentation: Presentation\n        let layout: DetailsLayout\n        let onSuccess: @MainActor () -> Void\n    }\n\n    convenience init(mode: ObjectLayoutPickerMode, objectId: String, spaceId: String, analyticsType: AnalyticsObjectType) {\n        self.init(\n            mode: mode,\n            objectId: objectId,\n            spaceId: spaceId,\n            analyticsType: analyticsType,\n            detailsService: Container.shared.detailsService(),\n            openDocumentsProvider: Container.shared.openedDocumentProvider(),\n            recordSuccessfulChange: { mode, layout in\n                switch mode {\n                case .type:\n                    AnytypeAnalytics.instance().logChangeRecommendedLayout(objectType: analyticsType, layout: layout)\n                case .object:\n                    AnytypeAnalytics.instance().logLayoutChange(layout)\n                }\n            },\n            selectionFeedback: {\n                UISelectionFeedbackGenerator().selectionChanged()\n            }\n        )\n    }\n\n    // Production and component fixtures use the same original service and provider protocols.\n    init(\n        mode: ObjectLayoutPickerMode,\n        objectId: String,\n        spaceId: String,\n        analyticsType: AnalyticsObjectType,\n        detailsService: any DetailsServiceProtocol,\n        openDocumentsProvider: any OpenedDocumentsProviderProtocol,\n        recordSuccessfulChange: @escaping @MainActor (ObjectLayoutPickerMode, DetailsLayout) -> Void,\n        selectionFeedback: @escaping @MainActor () -> Void\n    ) {\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 39,
+          "oldEnd": 43,
+          "newStart": 112,
+          "newEnd": 116,
+          "old": "        self.mode = mode\n        self.objectId = objectId\n        self.spaceId = spaceId\n        self.analyticsType = analyticsType\n",
+          "new": "        self.mode = mode\n        self.objectId = objectId\n        self.spaceId = spaceId\n        self.analyticsType = analyticsType\n"
+        },
+        {
+          "kind": "insert",
+          "oldStart": 43,
+          "oldEnd": 43,
+          "newStart": 116,
+          "newEnd": 120,
+          "old": "",
+          "new": "        self.detailsService = detailsService\n        self.openDocumentsProvider = openDocumentsProvider\n        self.recordSuccessfulChange = recordSuccessfulChange\n        self.selectionFeedback = selectionFeedback\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 43,
+          "oldEnd": 44,
+          "newStart": 120,
+          "newEnd": 121,
+          "old": "    }\n",
+          "new": "    }\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 44,
+          "oldEnd": 56,
+          "newStart": 121,
+          "newEnd": 154,
+          "old": "    \n    func didSelectLayout(_ layout: DetailsLayout) {\n        Task { @MainActor in\n            switch mode {\n            case .type:\n                try await detailsService.updateBundledDetails(objectId: objectId, bundledDetails: [\n                    .recommendedLayout(layout.rawValue)\n                ])\n                AnytypeAnalytics.instance().logChangeRecommendedLayout(objectType: analyticsType, layout: layout)\n            case .object:\n                try await detailsService.setLayout(objectId: objectId, detailsLayout: layout)\n                AnytypeAnalytics.instance().logLayoutChange(layout)\n",
+          "new": "\n    deinit {\n        presentation?.lifetime.retire()\n        // An admitted mutation keeps its original service return; it is never cancelled here.\n    }\n\n    // MARK: - One matching original document observation\n\n    func startDocumentSubscription() async {\n        // A cancelled SwiftUI task has not acquired the lazy original provider or a presentation.\n        guard !Task.isCancelled else { return }\n        if let previous = presentation {\n            retirePresentation(previous)\n        }\n        let next = Presentation(\n            documentIdentity: ObjectIdentifier(document),\n            objectID: objectId,\n            spaceID: spaceId\n        )\n        presentation = next\n        presentationID = next.id\n        operationFailure = nil\n        failedLayout = nil\n        observationID = next.id\n        refreshFromDocument(in: next)\n\n        observation = document.syncPublisher\n            .receive(on: DispatchQueue.main)\n            .sink { [weak self, next] _ in\n                guard !next.lifetime.isRetired else { return }\n                Task { @MainActor [weak self] in\n                    self?.refreshFromDocument(in: next)\n                }\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 56,
+          "oldEnd": 57,
+          "newStart": 154,
+          "newEnd": 155,
+          "old": "            }\n",
+          "new": "            }\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 57,
+          "oldEnd": 58,
+          "newStart": 155,
+          "newEnd": 230,
+          "old": "            UISelectionFeedbackGenerator().selectionChanged()\n",
+          "new": "\n        await withTaskCancellationHandler {\n            await next.lifetime.waitUntilRetired()\n        } onCancel: { [weak self, next] in\n            // Close the gate synchronously, before a queued MainActor delivery can publish.\n            next.lifetime.retire()\n            Task { @MainActor [weak self] in\n                self?.retirePresentation(next)\n            }\n        }\n        retirePresentation(next)\n    }\n\n    func onDisappear(presentationID: UUID?) {\n        guard let current = currentPresentation(matching: presentationID) else { return }\n        retirePresentation(current)\n    }\n\n    @discardableResult\n    func close(presentationID: UUID?) -> Bool {\n        guard let current = currentPresentation(matching: presentationID) else { return false }\n        retirePresentation(current)\n        return true\n    }\n\n    private func retirePresentation(_ retired: Presentation) {\n        retired.lifetime.retire()\n        if observationID == retired.id {\n            // This is the original publisher subscription, not the provider-owned document.\n            observation?.cancel()\n            observation = nil\n            observationID = nil\n        }\n        guard presentation?.id == retired.id else { return }\n        presentation = nil\n        presentationID = nil\n        hasLiveDetails = false\n        editingAvailability = .unavailable\n        operationFailure = nil\n        failedLayout = nil\n        // Keep any pending mutation reserved until its original async service returns.\n    }\n\n    private func ownsPresentation(_ candidate: Presentation) -> Bool {\n        presentation?.id == candidate.id\n            && !candidate.lifetime.isRetired\n            && ObjectIdentifier(document) == candidate.documentIdentity\n            && document.objectId == candidate.objectID\n            && document.spaceId == candidate.spaceID\n            && document.mode.isHandling\n    }\n\n    private func currentPresentation(matching id: UUID?) -> Presentation? {\n        guard let id, let current = presentation, current.id == id,\n              !current.lifetime.isRetired else { return nil }\n        return current\n    }\n\n    private func liveDetails(in candidate: Presentation) -> ObjectDetails? {\n        guard ownsPresentation(candidate), document.isOpened,\n              let details = document.details,\n              details.id == candidate.objectID,\n              details.spaceId == candidate.spaceID else { return nil }\n        return details\n    }\n\n    private func availability(in candidate: Presentation) -> EditingAvailability {\n        guard let details = liveDetails(in: candidate) else { return .unavailable }\n        switch mode {\n        case .type:\n            guard details.isObjectType, details.recommendedLayoutValue.isEditorLayout else { return .unavailable }\n            return document.permissions.canEditDetails ? .editable : .readOnly\n        case .object:\n            guard details.resolvedLayoutValue.isEditorLayout else { return .unavailable }\n            return document.permissions.canChangeLayout ? .editable : .readOnly\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 58,
+          "oldEnd": 60,
+          "newStart": 230,
+          "newEnd": 232,
+          "old": "        }\n    }\n",
+          "new": "        }\n    }\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 60,
+          "oldEnd": 68,
+          "newStart": 232,
+          "newEnd": 379,
+          "old": "    \n    func startDocumentSubscription() async {\n        for await details in document.detailsPublisher.values {\n            switch mode {\n            case .type:\n                selectedLayout = details.recommendedLayoutValue ?? .basic\n            case .object:\n                selectedLayout = details.resolvedLayoutValue\n",
+          "new": "\n    private func mayEdit(in candidate: Presentation) -> Bool {\n        availability(in: candidate) == .editable\n    }\n\n    private func refreshFromDocument(in candidate: Presentation) {\n        guard observationID == candidate.id, presentation?.id == candidate.id,\n              !candidate.lifetime.isRetired else { return }\n        guard let details = liveDetails(in: candidate) else {\n            hasLiveDetails = false\n            editingAvailability = .unavailable\n            return\n        }\n        hasLiveDetails = true\n        switch mode {\n        case .type:\n            selectedLayout = details.recommendedLayoutValue ?? .basic\n        case .object:\n            selectedLayout = details.resolvedLayoutValue\n        }\n        editingAvailability = availability(in: candidate)\n    }\n\n    // MARK: - Original native mutation, reserved through return and callbacks\n\n    func didSelectLayout(_ layout: DetailsLayout) {\n        didSelectLayout(layout, presentationID: presentationID, onSuccess: {})\n    }\n\n    @discardableResult\n    func didSelectLayout(\n        _ layout: DetailsLayout,\n        presentationID: UUID?,\n        onSuccess: @escaping @MainActor () -> Void\n    ) -> Bool {\n        guard let current = currentPresentation(matching: presentationID) else { return false }\n        guard !isPerformingOperation, pendingMutation == nil,\n              DetailsLayout.editorLayouts.contains(layout), mayEdit(in: current) else {\n            refreshFromDocument(in: current)\n            return false\n        }\n        let request = Mutation(presentation: current, layout: layout, onSuccess: onSuccess)\n        pendingMutation = request\n        isPerformingOperation = true\n        operationFailure = nil\n        failedLayout = nil\n        mutationTask = Task { @MainActor [weak self] in\n            guard let self else { return }\n            guard pendingMutation?.id == request.id, mayEdit(in: request.presentation) else {\n                finishMutation(request)\n                return\n            }\n            do {\n                switch mode {\n                case .type:\n                    try await detailsService.updateBundledDetails(\n                        objectId: request.presentation.objectID,\n                        bundledDetails: [.recommendedLayout(request.layout.rawValue)]\n                    )\n                case .object:\n                    try await detailsService.setLayout(\n                        objectId: request.presentation.objectID,\n                        detailsLayout: request.layout\n                    )\n                }\n                completeMutation(request)\n            } catch {\n                failMutation(request, error: error)\n            }\n        }\n        return true\n    }\n\n    @discardableResult\n    func retryOperation(presentationID: UUID?, onSuccess: @escaping @MainActor () -> Void) -> Bool {\n        guard operationFailure != nil, let failedLayout else { return false }\n        return didSelectLayout(failedLayout, presentationID: presentationID, onSuccess: onSuccess)\n    }\n\n    func dismissOperationFailure(presentationID: UUID?) {\n        guard currentPresentation(matching: presentationID) != nil else { return }\n        operationFailure = nil\n        failedLayout = nil\n    }\n\n    private func completeMutation(_ request: Mutation) {\n        guard pendingMutation?.id == request.id else { return }\n        defer { finishMutation(request) }\n        // Preserve original analytics for a successful original service return.\n        recordSuccessfulChange(mode, request.layout)\n        guard mayEdit(in: request.presentation) else { return }\n        selectionFeedback()\n        // Feedback/output callbacks can synchronously retire or replace the presentation.\n        guard mayEdit(in: request.presentation) else { return }\n        request.onSuccess()\n    }\n\n    private func failMutation(_ request: Mutation, error: Error) {\n        guard pendingMutation?.id == request.id else { return }\n        defer { finishMutation(request) }\n        guard mayEdit(in: request.presentation) else { return }\n        failedLayout = request.layout\n        operationFailure = OperationFailure(message: error.localizedDescription)\n    }\n\n    private func finishMutation(_ request: Mutation) {\n        guard pendingMutation?.id == request.id else { return }\n        pendingMutation = nil\n        mutationTask = nil\n        isPerformingOperation = false\n    }\n}\n\n// Cancelling a reader closes its gate immediately without cancelling a native mutation.\nprivate final class ObjectLayoutPickerReadLifetime: @unchecked Sendable {\n    private let lock = NSLock()\n    private var retired = false\n    private var waiters: [CheckedContinuation<Void, Never>] = []\n\n    var isRetired: Bool {\n        lock.lock()\n        defer { lock.unlock() }\n        return retired\n    }\n\n    func retire() {\n        lock.lock()\n        guard !retired else {\n            lock.unlock()\n            return\n        }\n        retired = true\n        let pending = waiters\n        waiters.removeAll()\n        lock.unlock()\n        pending.forEach { $0.resume() }\n    }\n\n    func waitUntilRetired() async {\n        await withCheckedContinuation { continuation in\n            lock.lock()\n            if retired {\n                lock.unlock()\n                continuation.resume()\n            } else {\n                waiters.append(continuation)\n                lock.unlock()\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 68,
+          "oldEnd": 72,
+          "newStart": 379,
+          "newEnd": 383,
+          "old": "            }\n        }\n    }\n}\n",
+          "new": "            }\n        }\n    }\n}\n"
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPicker.swift",
+      "before": {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPicker.swift",
+        "bytes": 1265,
+        "sha256": "a0922ed456a813aa9a4231a1e1ba0ae84af25202e4d17c3c924265bbef509772",
+        "gitBlob": "84536ab6f9ebda87a74ec7141e4579015adf2657"
+      },
+      "after": {
+        "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutPicker.swift",
+        "bytes": 5035,
+        "sha256": "9d57ccaf869a062f0ffafc23dd9ef0669702ddabee6f8615949617870d81675e",
+        "gitBlob": "cc7ac4dbed4703db5643f2d0da4176e24d9483d5"
+      },
+      "forwardExact": true,
+      "inverseExact": true,
+      "operations": [
+        {
+          "kind": "equal",
+          "oldStart": 0,
+          "oldEnd": 4,
+          "newStart": 0,
+          "newEnd": 4,
+          "old": "import SwiftUI\nimport Services\n\nstruct ObjectLayoutPicker: View {\n",
+          "new": "import SwiftUI\nimport Services\n\nstruct ObjectLayoutPicker: View {\n"
+        },
+        {
+          "kind": "delete",
+          "oldStart": 4,
+          "oldEnd": 5,
+          "newStart": 4,
+          "newEnd": 4,
+          "old": "\n",
+          "new": ""
+        },
+        {
+          "kind": "equal",
+          "oldStart": 5,
+          "oldEnd": 7,
+          "newStart": 4,
+          "newEnd": 6,
+          "old": "    @State private var viewModel: ObjectLayoutPickerViewModel\n    @Environment(\\.dismiss) private var dismiss\n",
+          "new": "    @State private var viewModel: ObjectLayoutPickerViewModel\n    @Environment(\\.dismiss) private var dismiss\n"
+        },
+        {
+          "kind": "insert",
+          "oldStart": 7,
+          "oldEnd": 7,
+          "newStart": 6,
+          "newEnd": 7,
+          "old": "",
+          "new": "    @Environment(\\.locale) private var locale\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 7,
+          "oldEnd": 11,
+          "newStart": 7,
+          "newEnd": 11,
+          "old": "\n    init(mode: ObjectLayoutPickerMode, objectId: String, spaceId: String, analyticsType: AnalyticsObjectType) {\n        _viewModel = State(initialValue: ObjectLayoutPickerViewModel(mode: mode, objectId: objectId, spaceId: spaceId, analyticsType: analyticsType))\n    }\n",
+          "new": "\n    init(mode: ObjectLayoutPickerMode, objectId: String, spaceId: String, analyticsType: AnalyticsObjectType) {\n        _viewModel = State(initialValue: ObjectLayoutPickerViewModel(mode: mode, objectId: objectId, spaceId: spaceId, analyticsType: analyticsType))\n    }\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 11,
+          "oldEnd": 12,
+          "newStart": 11,
+          "newEnd": 15,
+          "old": "    \n",
+          "new": "\n    private var hebrew: Bool { locale.language.languageCode?.identifier == \"he\" }\n    private func tr(_ he: String, _ en: String) -> String { hebrew ? he : en }\n\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 12,
+          "oldEnd": 13,
+          "newStart": 15,
+          "newEnd": 16,
+          "old": "    var body: some View {\n",
+          "new": "    var body: some View {\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 13,
+          "oldEnd": 14,
+          "newStart": 16,
+          "newEnd": 18,
+          "old": "        VStack(spacing: 0) {\n",
+          "new": "        let presentationID = viewModel.presentationID\n        return VStack(spacing: 0) {\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 14,
+          "oldEnd": 16,
+          "newStart": 18,
+          "newEnd": 20,
+          "old": "            DragIndicator()\n            TitleView(title: Loc.chooseLayoutType)\n",
+          "new": "            DragIndicator()\n            TitleView(title: Loc.chooseLayoutType)\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 16,
+          "oldEnd": 17,
+          "newStart": 20,
+          "newEnd": 29,
+          "old": "            layoutList\n",
+          "new": "            operationStatus(presentationID: presentationID)\n            layoutList(presentationID: presentationID)\n            Button(tr(\"סגירה\", \"Close\")) {\n                if viewModel.close(presentationID: presentationID) {\n                    dismiss()\n                }\n            }\n            .padding(.vertical, 12)\n            .accessibilityIdentifier(\"original-type-layout-close\")\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 17,
+          "oldEnd": 21,
+          "newStart": 29,
+          "newEnd": 33,
+          "old": "        }\n        .task {\n            await viewModel.startDocumentSubscription()\n        }\n",
+          "new": "        }\n        .task {\n            await viewModel.startDocumentSubscription()\n        }\n"
+        },
+        {
+          "kind": "insert",
+          "oldStart": 21,
+          "oldEnd": 21,
+          "newStart": 33,
+          "newEnd": 36,
+          "old": "",
+          "new": "        .onDisappear {\n            viewModel.onDisappear(presentationID: presentationID)\n        }\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 21,
+          "oldEnd": 24,
+          "newStart": 36,
+          "newEnd": 39,
+          "old": "        .background(Color.Background.secondary)\n        .fitPresentationDetents()\n    }\n",
+          "new": "        .background(Color.Background.secondary)\n        .fitPresentationDetents()\n    }\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 24,
+          "oldEnd": 26,
+          "newStart": 39,
+          "newEnd": 41,
+          "old": "    \n    private var layoutList: some View {\n",
+          "new": "\n    private func layoutList(presentationID: UUID?) -> some View {\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 26,
+          "oldEnd": 30,
+          "newStart": 41,
+          "newEnd": 45,
+          "old": "        VStack(spacing: 0) {\n            ForEach(DetailsLayout.editorLayouts, id: \\.self) { layout in\n                ObjectLayoutRow(\n                    layout: layout,\n",
+          "new": "        VStack(spacing: 0) {\n            ForEach(DetailsLayout.editorLayouts, id: \\.self) { layout in\n                ObjectLayoutRow(\n                    layout: layout,\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 30,
+          "oldEnd": 31,
+          "newStart": 45,
+          "newEnd": 46,
+          "old": "                    isSelected: layout == viewModel.selectedLayout,\n",
+          "new": "                    isSelected: viewModel.hasLiveDetails && layout == viewModel.selectedLayout,\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 31,
+          "oldEnd": 32,
+          "newStart": 46,
+          "newEnd": 47,
+          "old": "                    onTap: {\n",
+          "new": "                    onTap: {\n"
+        },
+        {
+          "kind": "replace",
+          "oldStart": 32,
+          "oldEnd": 34,
+          "newStart": 47,
+          "newEnd": 50,
+          "old": "                        viewModel.didSelectLayout(layout)\n                        dismiss()\n",
+          "new": "                        viewModel.didSelectLayout(layout, presentationID: presentationID) {\n                            dismiss()\n                        }\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 34,
+          "oldEnd": 36,
+          "newStart": 50,
+          "newEnd": 52,
+          "old": "                    }\n                )\n",
+          "new": "                    }\n                )\n"
+        },
+        {
+          "kind": "insert",
+          "oldStart": 36,
+          "oldEnd": 36,
+          "newStart": 52,
+          "newEnd": 54,
+          "old": "",
+          "new": "                .disabled(!viewModel.canSelectLayout)\n                .accessibilityIdentifier(\"original-type-layout-option-\\(layout.rawValue)\")\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 36,
+          "oldEnd": 39,
+          "newStart": 54,
+          "newEnd": 57,
+          "old": "            }\n        }\n    }\n",
+          "new": "            }\n        }\n    }\n"
+        },
+        {
+          "kind": "insert",
+          "oldStart": 39,
+          "oldEnd": 39,
+          "newStart": 57,
+          "newEnd": 115,
+          "old": "",
+          "new": "\n    @ViewBuilder\n    private func operationStatus(presentationID: UUID?) -> some View {\n        if viewModel.isPerformingOperation {\n            ProgressView(tr(\"שומר פריסה…\", \"Saving layout…\"))\n                .padding(.horizontal, 16)\n                .padding(.vertical, 8)\n                .accessibilityIdentifier(\"original-type-layout-progress\")\n        } else if viewModel.editingAvailability == .readOnly {\n            AnytypeText(\n                tr(\"אפשר לצפות בפריסה, אך אין הרשאת שינוי.\", \"You can view the layout, but changes are not permitted.\"),\n                style: .caption1Regular\n            )\n            .foregroundStyle(Color.Text.secondary)\n            .padding(.horizontal, 16)\n            .padding(.vertical, 8)\n            .accessibilityIdentifier(\"original-type-layout-readonly\")\n        } else if viewModel.editingAvailability == .unavailable {\n            AnytypeText(\n                tr(\"לא ניתן לשנות את הפריסה כרגע.\", \"The layout cannot be changed right now.\"),\n                style: .caption1Regular\n            )\n            .foregroundStyle(Color.Text.secondary)\n            .padding(.horizontal, 16)\n            .padding(.vertical, 8)\n            .accessibilityIdentifier(\"original-type-layout-unavailable\")\n        }\n\n        if let failure = viewModel.operationFailure {\n            VStack(alignment: .leading, spacing: 8) {\n                AnytypeText(\n                    tr(\"שמירת הפריסה לא אושרה\", \"The layout change could not be confirmed\"),\n                    style: .bodyRegular\n                )\n                AnytypeText(failure.message, style: .caption1Regular)\n                    .foregroundStyle(Color.Text.secondary)\n                HStack {\n                    if viewModel.canRetryOperation {\n                        Button(tr(\"ניסיון נוסף\", \"Try again\")) {\n                            viewModel.retryOperation(presentationID: presentationID) {\n                                dismiss()\n                            }\n                        }\n                        .accessibilityIdentifier(\"original-type-layout-retry\")\n                    }\n                    Button(tr(\"סגירת ההודעה\", \"Dismiss message\")) {\n                        viewModel.dismissOperationFailure(presentationID: presentationID)\n                    }\n                    .accessibilityIdentifier(\"original-type-layout-dismiss-error\")\n                }\n            }\n            .frame(maxWidth: .infinity, alignment: .leading)\n            .padding(.horizontal, 16)\n            .padding(.vertical, 8)\n            .accessibilityElement(children: .contain)\n            .accessibilityIdentifier(\"original-type-layout-error\")\n        }\n    }\n"
+        },
+        {
+          "kind": "equal",
+          "oldStart": 39,
+          "oldEnd": 40,
+          "newStart": 115,
+          "newEnd": 116,
+          "old": "}\n",
+          "new": "}\n"
+        }
+      ]
+    }
+  ],
+  "protectedOriginalContracts": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/EditorSetFlow/EditorSetCoordinatorView.swift",
+      "bytes": 2631,
+      "sha256": "e622e90e5b90eef3a63c24dac8f19333b85f1675699bfd035d405bf939587619",
+      "gitBlob": "318743daefdbf509d854c36001a4db875f5a65e4"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/EditorSetFlow/EditorSetCoordinatorViewModel.swift",
+      "bytes": 11642,
+      "sha256": "2e46e6f46ff5d79e4faf205909c04f0d47fd7709dac1d3b66f49d1b1a62433a9",
+      "gitBlob": "be0c18591cce77125149349dd6c138eafa86b43c"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/EditorSetViewModel.swift",
+      "bytes": 47089,
+      "sha256": "97c757de1726242a9ce649c5892d89087af6fad2563d81881f938c516faae347",
+      "gitBlob": "44109c2a78da59c34febfe594b8fd94c1908c222"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Header/SetFullHeader.swift",
+      "bytes": 7516,
+      "sha256": "f23430acb2f39366e183fc1d620dab45c17075e2b9262c6bbb2b2638220036e0",
+      "gitBlob": "da6eec2e160cee87b3d0f16eeaa4b5031a7a4669"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol.swift",
+      "bytes": 960,
+      "sha256": "c41dd53747e0f8245aac0c173e0738cbcb8419f717a8f73ae05a6f11479f3b10",
+      "gitBlob": "ebd88df90a7355661c1adaa92000853df0410f9f"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocument.swift",
+      "bytes": 21360,
+      "sha256": "104434695ee96b9b3f956930684dd59493ae958d09b77f48bd601106e6a266b3",
+      "gitBlob": "7ba871812e4e02277a980401789d5467f749ac4f"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol+Sync.swift",
+      "bytes": 3951,
+      "sha256": "40047a890f0ef35cb91abea72f47ea842455a07242e44067de1393c5eb710ef3",
+      "gitBlob": "c23b0ac5748a1029e507c4565decbcef8d46fb34"
+    },
+    {
+      "path": "Anytype/Sources/Models/ObjectPermissions/ObjectPermissions.swift",
+      "bytes": 4902,
+      "sha256": "3e696ada8ddc0a2d175f6f238d06bf5e3d97c492ae6c10ad5f512fbc8e615968",
+      "gitBlob": "f0f97d0b362b927e3652aadf47e15b0adde5bff2"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Subscriptions/OpenedDocumentsProvider.swift",
+      "bytes": 1645,
+      "sha256": "750daf124050d987c6773827c0aa6dc0f829f47b3215dc5d312a757bbb9d8a2b",
+      "gitBlob": "0462c6c0a8408c775b99991776edaaa5b625fabc"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/DocumentsProvider/DocumentsProvider.swift",
+      "bytes": 4805,
+      "sha256": "7d776c62831f27f56c85e74f3bbf25a2adf80e376c7bac27d5a424010dd34246",
+      "gitBlob": "c2084935888ac6d0a46f508be1ea6ddfd42663dd"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Object/Details/DetailsService.swift",
+      "bytes": 1721,
+      "sha256": "87ef00c22d97e80db425cf980d682532760ee963cf5e1162c2467d113f92d3cd",
+      "gitBlob": "e2f48a16447b75c1dc9a9ba0951d5e43739ec405"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Object/Details/DetailsServiceProtocol.swift",
+      "bytes": 853,
+      "sha256": "02a5b1651a98a7645329a235a6b29c9588bcd06bc8a8d42750e5b103b9eb2bf6",
+      "gitBlob": "3232b87f71e076fdb99023bd2682ec7e77484a1b"
+    },
+    {
+      "path": "Modules/Services/Sources/Services/ObjectActions/ObjectActionsService.swift",
+      "bytes": 9706,
+      "sha256": "892d9e23b11abddf1b14026801538c4b24f4dfc953d65a6af38b1c26d909212f",
+      "gitBlob": "7cd6726e2cb5efd0f0432bc01164f19e6e3fee0e"
+    },
+    {
+      "path": "Modules/Services/Sources/Services/ObjectActions/ObjectActionsServiceProtocol.swift",
+      "bytes": 3830,
+      "sha256": "b54a01ca82bb7a59e9939bdc39e80f8e941d38404f7fa35fe36860b23421bb65",
+      "gitBlob": "2d70454e9a376630fae93616ac4cbb45fce4cdce"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/DetailsLayout+Metadata.swift",
+      "bytes": 2245,
+      "sha256": "a256faa9400bbdf496d2b6dfdccc74fd042398e7b5a0f6d25d2513d9a3bdeb80",
+      "gitBlob": "2209b8f92ea653e791ba15e44ef810b93cec3f8c"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/Settings/Layout/ObjectLayoutRow.swift",
+      "bytes": 1968,
+      "sha256": "e24c0ab2c1a1ba4d8dcd428eb90b12ef66e8e4a54a42b0691567caf2ec2912d7",
+      "gitBlob": "4beaa99db298676b7e414dbf08174bc10808c8ce"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Details/Entities/DetailsLayout.swift",
+      "bytes": 140,
+      "sha256": "70b08657f65cef657c0c55531e16b5cd6a8840b42876e390e3d7e3f5898ac725",
+      "gitBlob": "369f86cf96f07b19cd32c237da62505c964b58dd"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Extensions/DetailsLayoutExtension.swift",
+      "bytes": 5697,
+      "sha256": "4058f813601f8d9c41f228f83294e689619dce7e73f9fe0aabf62533945a0647",
+      "gitBlob": "385f41536f9d998fd79fdb94bcb042ce0884f828"
+    }
+  ],
+  "protectedContractCount": 18,
+  "appendOnlyRegister": {
+    "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+    "bytes": 152137,
+    "sha256": "f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4",
+    "gitBlob": "b0535e686820d38c85bb50ec6fe119a83ce86062",
+    "prefixBytes": 147488,
+    "prefixSHA256": "da317c844d41542a00c73d0791eebcf80e7fb3015d4b26cab0c4b889f1604026",
+    "appendBytes": 4649,
+    "appendSHA256": "6f459d5f970d7e6028bc31d18a4b49ccaa40553d0d4a9f6bea352a3ae94b744a",
+    "prefixPreserved": true
+  },
+  "priorSourceLedger": {
+    "path": "ACTUAL_ORIGINAL151_SOURCE_LEDGER_R1.json",
+    "bytes": 43333,
+    "sha256": "a5812d2c80efa5a9edf87d35db4fd540707c00ea2f19e083f1b825df7f25d0b7",
+    "trackedBodies": 151,
+    "trackedBytes": 2943475,
+    "overlappingSourcePaths": [],
+    "structuralGitPreservation": "PENDING_COMPLETE_PUBLIC_TREE_READBACK"
+  },
+  "allSourceWritesWithinExactGrant": true,
+  "execution": {
+    "SwiftParse": "NOT_RUN",
+    "SwiftCompiler": "NOT_RUN",
+    "App58": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "MountedUI": "NOT_RUN",
+    "RTLAndAccessibility": "NOT_RUN",
+    "Device": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  },
+  "limits": [
+    "Original OpenedDocumentsProvider opens asynchronously and does not expose an error-valued publisher. This consumer will not invent an open receipt, cancel that original opening task, force document.close, or repair its held provider lifecycle.",
+    "No global CAS, cross-instance exactly-once, multi-client persistence or post-relaunch result is asserted. Admission only coordinates this real consumer instance.",
+    "No project/test target, Package/SDK/Heart/storage/provider/editor/Coordinator or existing fixture body changes. All151 already tracked source bodies and18 protected contracts stay exact.",
+    "No Mac, Swift parse/compiler, Native, original checker replay or forecast writes in this allocation."
+  ]
+}
