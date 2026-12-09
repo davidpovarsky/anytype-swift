@@ -1,0 +1,189 @@
+{
+  "schema": "pinkha.original-quickcapture-confirmation.source/1",
+  "atUTC": "2026-12-09T03:34:07.927011+00:00",
+  "baseCommit": "53496cef8035465f2a4f356e70eb814acf97e6df",
+  "state": "SOURCE_IMPLEMENTED_APP_ACCEPTANCE_PENDING",
+  "sourceOnly": true,
+  "production": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+      "original": {
+        "bytes": 22394,
+        "sha256": "f0895d4936bd06eca1abb5d6c98b21616f4caf477f126161dc3fa2f1ae7d77ff",
+        "gitBlob": "9f41f608bc05957209aa8a91526422849bab63c6"
+      },
+      "candidate": {
+        "bytes": 29617,
+        "sha256": "998e7217a0b0e0e06f18fe680e3e104778fd0923954fc822c15c16affdceaa6e",
+        "gitBlob": "ce595ee0112afdfb808e463ad9027f3b106751dd"
+      },
+      "reverseWholeFileExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+      "original": {
+        "bytes": 8465,
+        "sha256": "185ce78ff2b66abebd660bf594c2805d89487a430d6527af6fa7411e1468e45a",
+        "gitBlob": "753771b878c3b65dd7a4ec39a568e47dc89e3870"
+      },
+      "candidate": {
+        "bytes": 8486,
+        "sha256": "cbd3405d6836caf9317b6ed89f8f6e9ce20e832d5379dc7f8b5b964cf88a25a5",
+        "gitBlob": "6b2c7e91a9e348e9f8881f073618b7abd3052135"
+      },
+      "reverseWholeFileExact": true
+    }
+  ],
+  "reversibleEditCount": 15,
+  "sourceWhitespaceChecks": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+      "command": "git diff --no-index --check (owned original/candidate files)",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "expectedExitForDifferentFiles": 1,
+      "whitespaceDiagnosticsAbsent": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+      "command": "git diff --no-index --check (owned original/candidate files)",
+      "returncode": 1,
+      "stdout": "",
+      "stderr": "",
+      "expectedExitForDifferentFiles": 1,
+      "whitespaceDiagnosticsAbsent": true
+    }
+  ],
+  "newFixture": {
+    "path": "AnyTypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+    "bytes": 36458,
+    "sha256": "c963f709aeaeab0038a015303dafeb15552cfa93535302bd9d8fb7938eb4d5c7",
+    "gitBlob": "67458350c413f754e9752e949a30329640bd67ac",
+    "testCount": 24,
+    "methods": [
+      "testReviewedKeepBothOpensTargetWithoutClearingSource",
+      "testReviewedDiscardResolvesTargetThenClearsExactSourceBytes",
+      "testReviewIsConsumedSynchronouslyAndCannotBeReplayedAfterCompletion",
+      "testExplicitCancelRetiresItsReviewedAction",
+      "testPresentationBindingCanCloseBeforeOrAfterTheSelectedAction",
+      "testRetainedCancelCannotRetireANewerConfirmation",
+      "testReopeningSameDraftInstanceAndIdsRetiresTheOldReview",
+      "testDismissedCoordinatorRejectsRetainedReviewAndDirectAction",
+      "testOpaqueSourceIdentityUsesExactBytesAtAdmission",
+      "testReplacementDuringTargetAwaitPreservesBothDraftsAndNewEditor",
+      "testOpaqueSourceSpaceIdentityIsRecheckedAfterTargetAwait",
+      "testDismissalDuringTargetAwaitCancelsBeforeClearAndDrains",
+      "testCancellationWhileTargetReturnsCannotDispatchClear",
+      "testPrecancelledDirectActionNeverObtainsOrClearsTarget",
+      "testTargetFailureRetainsSourceAndAllowsAnExplicitNewReview",
+      "testClearFailureLeavesTheSourceEditorAndReportsFailure",
+      "testPositiveClearAcknowledgementSurvivesLateCancellation",
+      "testPositiveClearAcknowledgementDoesNotResurrectDismissedEditor",
+      "testLateContentInspectionCannotPresentForReplacementDraft",
+      "testLateMoveConflictCannotPresentForReplacementDraft",
+      "testLegacyKeepBothAPIStillWorksWithoutADialog",
+      "testLegacyDiscardCannotDiscardItsOwnDestination",
+      "testLegacyDiscardCapturesSourceBeforeAwaitingItsDestination",
+      "testPendingOpenCannotPublishAfterCoordinatorDismissal"
+    ],
+    "runtime": "NOT_RUN",
+    "requiresNewConsumerAPI": true
+  },
+  "protectedExistingFixtures": [
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftStorageTests.swift",
+      "bytes": 10632,
+      "sha256": "e1088acac8fac56e63c1a02d7724b98d197a3ddc8e714eb9c03554c50c3ca1d9",
+      "gitBlob": "aa1de501063a8d6a7f5ef6629449c04ce2ba9c5b",
+      "originalMethods": 12,
+      "exactOnNewBase": true,
+      "edited": false
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+      "bytes": 8311,
+      "sha256": "efa0c2c15cad55c3be40fd08629ecd628c6a3ff323b89b907302f80f0f504d50",
+      "gitBlob": "a664ad23fd82f7215b387699caedd396887635e0",
+      "originalMethods": 19,
+      "exactOnNewBase": true,
+      "edited": false
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+      "bytes": 2713,
+      "sha256": "c2a391c5591e2d84d4df678c332c9c21680da28a80a508981f9c61193633457c",
+      "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43",
+      "originalMethods": 4,
+      "exactOnNewBase": true,
+      "edited": false
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+      "bytes": 5294,
+      "sha256": "002b3a8ee0a79a0836f2dc728ef6e0991c8854f5586e35166f1b4633712c7c29",
+      "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77",
+      "originalMethods": 7,
+      "exactOnNewBase": true,
+      "edited": false
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift",
+      "bytes": 18419,
+      "sha256": "d2ee99e38f23df03c4c096ec7cbd337ad4ba7840a00c30924e2c201adfa0b456",
+      "gitBlob": "28bfbb7ad4963e004129c1295186da121f203022",
+      "originalMethods": 30,
+      "exactOnNewBase": true,
+      "edited": false
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+      "bytes": 44359,
+      "sha256": "e91246cddc1e75f23baa0c8ddbff89f4b434983ae02886e13a842702604272b9",
+      "gitBlob": "a33326c129be0d9ea8cad0b8c7ac14274150498b",
+      "originalMethods": 41,
+      "exactOnNewBase": true,
+      "edited": false
+    }
+  ],
+  "protectedOriginalServiceSources": [
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift",
+      "bytes": 20871,
+      "sha256": "24f410455e225c36c4e8de2fce03ecb21220c67a6f9d8fea77bf6eb568790a5b",
+      "gitBlob": "2f8738d8856c579f5656dfadacf34cc9250651fe",
+      "edited": false
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraft.swift",
+      "bytes": 20908,
+      "sha256": "fa3439886758884570c0fa7d06e6d756165e97b1182d43a802bd0794955c52e9",
+      "gitBlob": "b6f925f868ac1e2bb2de7b00de70baba6db2a3dd",
+      "edited": false
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraftStorage.swift",
+      "bytes": 3018,
+      "sha256": "0e9946084a677831cd98d6fa3eae95f5de6b72a9603fbc1258eb8febf68dbbdc",
+      "gitBlob": "06556689551e3e63f0c038dfbbbc99e85e19d99a",
+      "edited": false
+    }
+  ],
+  "otherOwnersReleased": false,
+  "serviceAtomicityChanged": false,
+  "nativeDemand": 0,
+  "qualification": {
+    "SwiftParse": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "originalAppBuild": "NOT_RUN",
+    "existingQuickCaptureRegression": "NOT_RUN",
+    "new24ComponentCases": "NOT_RUN",
+    "nativeRPC": "NOT_RUN",
+    "CSQLite": "NOT_RUN",
+    "deviceUI": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  },
+  "sourceCommit": "881e13ddb303e6c9cc508cb83554875c2440e7a1",
+  "sourceBranch": "codex/chatgpt-next-native-quickcapture-confirmation-e2a8983c-20261209",
+  "sourceCommitBoundAtUTC": "2026-12-09T03:36:14.836726+00:00"
+}
