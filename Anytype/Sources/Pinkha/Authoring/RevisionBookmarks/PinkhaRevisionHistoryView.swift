@@ -33,19 +33,22 @@ struct PinkhaRevisionHistoryView: View {
     @State private var comparison = PinkhaRevisionComparisonPresentation()
     @State private var comparisonTask: Task<Void, Never>?
     @State private var comparisonMessage: String?
+    @State private var editionNameRemovalPresentationID = UUID()
 
     init(model: PinkhaNativeRevisionController) { _model = State(initialValue: model) }
 
     var body: some View {
+        let removalReview = model.editionNameRemoval.review
         NavigationStack {
             List {
                 if let message { Section { Text(message).foregroundStyle(.secondary) } }
                 restoreStatus
+                editionNameRemovalStatus
                 Section(title("מהדורות", "Editions")) {
                     Button(title("שמור מהדורה נוכחית", "Name current edition")) {
                         presentNaming(.current)
                     }
-                    .disabled(model.busy)
+                    .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
                     .accessibilityIdentifier("pinkha.history.nameCurrent")
                     ForEach(model.editions) { edition in
                         HStack {
@@ -57,10 +60,11 @@ struct PinkhaRevisionHistoryView: View {
                                     Text(edition.createdAt, style: .date).font(.caption).foregroundStyle(.secondary)
                                 }
                             }
-                            .disabled(restoration.isRestoring)
+                            .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)
                             Spacer()
                             Button(title("שחזר", "Restore")) { prepareRestore(edition.nativeRevisionID) }
-                                .disabled(model.busy)
+                                .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
+                            editionNameRemovalControl(edition)
                         }
                     }
                 }
@@ -113,7 +117,7 @@ struct PinkhaRevisionHistoryView: View {
                             Button { previewRevision = PinkhaRevisionPreview(revisionID: revision.id) } label: {
                                 Text(revision.date, format: .dateTime.year().month().day().hour().minute())
                             }
-                            .disabled(restoration.isRestoring)
+                            .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)
                             Spacer()
                             Menu {
                                 Button(title("תן שם למהדורה", "Name edition")) {
@@ -121,7 +125,7 @@ struct PinkhaRevisionHistoryView: View {
                                 }
                                 Button(title("שחזר", "Restore")) { prepareRestore(revision.id) }
                             } label: { Image(systemName: "ellipsis.circle") }
-                            .disabled(model.busy)
+                            .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
                         }
                     }
                     if model.canLoadOlderHistory {
@@ -138,15 +142,16 @@ struct PinkhaRevisionHistoryView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
                     Button(title("סגור", "Close")) {
-                        guard !naming.isSubmitting, !restoration.isRestoring else { return }
+                        guard !naming.isSubmitting, !restoration.isRestoring,
+                              !model.isEditionNameRemovalActive else { return }
                         dismiss()
-                    }.disabled(naming.isSubmitting || restoration.isRestoring)
+                    }.disabled(naming.isSubmitting || restoration.isRestoring || model.isEditionNameRemovalActive)
                 }
                 ToolbarItem(placement: .primaryAction) {
                     Button {
                         run { try await model.refresh(preservingSelection: [previous, current]) }
                     } label: { Image(systemName: "arrow.clockwise") }
-                        .disabled(model.busy)
+                        .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
                 }
             }
             .sheet(isPresented: namingIsPresented) { namingForm }
@@ -160,6 +165,21 @@ struct PinkhaRevisionHistoryView: View {
                 if let plan = restoration.plan {
                     Text(restoreConfirmationText(plan))
                 }
+            }
+            .confirmationDialog(title("להסיר את שם המהדורה?", "Remove this edition name?"),
+                                isPresented: editionNameRemovalIsPresented(removalReview),
+                                titleVisibility: .visible) {
+                if let removalReview {
+                    Button(title("הסר את השם", "Remove name"), role: .destructive) {
+                        removeEditionName(removalReview)
+                    }
+                    Button(title("ביטול", "Cancel"), role: .cancel) {
+                        model.cancelEditionNameRemovalConfirmation(
+                            removalReview, presentationID: editionNameRemovalPresentationID)
+                    }
+                }
+            } message: {
+                if let removalReview { Text(editionNameRemovalConfirmationText(removalReview)) }
             }
             .sheet(item: $previewRevision) { revision in
                 NavigationStack {
@@ -175,8 +195,15 @@ struct PinkhaRevisionHistoryView: View {
                 }
             }
         }
-        .interactiveDismissDisabled(naming.isSubmitting || restoration.isRestoring)
+        .interactiveDismissDisabled(naming.isSubmitting || restoration.isRestoring || model.isEditionNameRemovalActive)
+        .onAppear {
+            model.enterEditionNameRemovalPresentation(editionNameRemovalPresentationID)
+        }
+        .onChange(of: model.editionNameRemovalHistoryGeneration) { _, _ in
+            model.retireEditionNameRemovalIfHistoryChanged(editionNameRemovalPresentationID)
+        }
         .onDisappear {
+            model.leaveEditionNameRemovalPresentation(editionNameRemovalPresentationID)
             retireComparison()
             retireRestorePreparation()
         }
@@ -190,6 +217,153 @@ struct PinkhaRevisionHistoryView: View {
                 current = model.versions.first?.id ?? ""
                 previous = model.versions.dropFirst().first?.id ?? ""
             } catch { message = errorMessage(error) }
+        }
+    }
+
+    private func editionNameRemovalControl(_ edition: PinkhaRevisionBookmark) -> some View {
+        Menu {
+            Button(title("הסרת שם המהדורה", "Remove edition name"), role: .destructive) {
+                prepareEditionNameRemoval(edition)
+            }
+        } label: {
+            Image(systemName: "bookmark.slash")
+        }
+        .disabled(!model.canPrepareEditionNameRemoval)
+        .accessibilityLabel(title("הסרת שם המהדורה: ", "Remove edition name: ") + edition.name)
+        .accessibilityIdentifier("pinkha.history.removeName.\(edition.id)")
+    }
+
+    private func prepareEditionNameRemoval(_ edition: PinkhaRevisionBookmark) {
+        do {
+            try model.prepareEditionNameRemoval(edition, presentationID: editionNameRemovalPresentationID)
+            message = nil
+        } catch { message = editionNameRemovalError(error) }
+    }
+
+    private func editionNameRemovalIsPresented(
+        _ capturedReview: PinkhaRevisionNameRemovalPresentation.Review?
+    ) -> Binding<Bool> {
+        Binding(get: {
+            model.editionNameRemoval.isConfirmationPresented
+                && model.editionNameRemoval.review == capturedReview
+        }, set: { presented in
+            guard !presented, let capturedReview else { return }
+            // A late setter from an older dialog cannot cancel a newer review
+            // or the operation synchronously admitted by the Confirm action.
+            model.cancelEditionNameRemovalConfirmation(
+                capturedReview, presentationID: editionNameRemovalPresentationID)
+        })
+    }
+
+    private func removeEditionName(_ review: PinkhaRevisionNameRemovalPresentation.Review) {
+        do {
+            try model.removeEditionName(review, presentationID: editionNameRemovalPresentationID)
+            message = nil
+        } catch { message = editionNameRemovalError(error) }
+    }
+
+    private func refreshEditionNames(_ review: PinkhaRevisionNameRemovalPresentation.Review) {
+        do {
+            try model.refreshEditionNamesAfterRemoval(
+                review, presentationID: editionNameRemovalPresentationID)
+            message = nil
+        } catch { message = editionNameRemovalError(error) }
+    }
+
+    private func editionNameRemovalConfirmationText(
+        _ review: PinkhaRevisionNameRemovalPresentation.Review
+    ) -> String {
+        let bookmark = review.bookmark
+        let date = bookmark.createdAt.formatted(
+            Date.FormatStyle(date: .numeric, time: .shortened).locale(locale))
+        return title("שם המהדורה: ", "Edition name: ") + bookmark.name
+            + "\n" + title("תאריך השם: ", "Name date: ") + date
+            + "\n" + title("מזהה המהדורה המקורית: ", "Native revision ID: ") + bookmark.nativeRevisionID
+            + "\n\n" + title("יוסר רק השם שנבחר. המהדורה עצמה נשמרת בהיסטוריה המקורית.",
+                             "Only the selected name will be removed. The revision itself remains in native history.")
+    }
+
+    @ViewBuilder
+    private var editionNameRemovalStatus: some View {
+        if let review = model.editionNameRemoval.review,
+           model.isEditionNameRemovalActive || model.editionNameRemoval.outcome != nil {
+            Section(title("הסרת שם מהדורה", "Edition name removal")) {
+                Text(review.bookmark.name).textSelection(.enabled)
+                    .accessibilityIdentifier("pinkha.history.removeName.selected")
+                Text(title("מזהה המהדורה המקורית: ", "Native revision ID: ")
+                     + review.bookmark.nativeRevisionID)
+                    .font(.caption).textSelection(.enabled)
+                if model.editionNameRemoval.isRemoving {
+                    ProgressView(title("מסיר את השם שנבחר…", "Removing the selected name…"))
+                        .accessibilityIdentifier("pinkha.history.removeName.active")
+                }
+                if let outcome = model.editionNameRemoval.outcome {
+                    switch outcome {
+                    case .acknowledged:
+                        Text(title("התקבל אישור להסרת השם. המהדורה המקורית נשמרת בהיסטוריה.",
+                                   "Removal of the name was acknowledged. The native revision remains in history."))
+                            .accessibilityIdentifier("pinkha.history.removeName.acknowledged")
+                    case .notStarted:
+                        Text(title("פעולת הסרת השם לא התחילה. רענן את רשימת השמות לפני בחירה נוספת.",
+                                   "The name removal did not start. Refresh the names list before choosing again."))
+                            .accessibilityIdentifier("pinkha.history.removeName.notStarted")
+                    case .unconfirmed:
+                        Text(title("לא התקבל אישור להסרת השם. ייתכן שהשם כבר הוסר. רענן את הרשימה לפני פעולה נוספת.",
+                                   "Removal of the name was not confirmed. The name may already have been removed. Refresh the list before another action."))
+                            .accessibilityIdentifier("pinkha.history.removeName.unconfirmed")
+                    }
+                }
+                if model.editionNameRemoval.isRefreshing {
+                    ProgressView(title("מרענן את רשימת השמות…", "Refreshing the names list…"))
+                        .accessibilityIdentifier("pinkha.history.removeName.refreshing")
+                } else if model.editionNameRemoval.requiresRefresh {
+                    Text(title("הרשימה המוצגת עדיין לא אומתה לאחר הפעולה. הרענון קורא את הרשימה בלבד.",
+                               "The displayed list has not yet been verified after this action. Refresh only reads the list."))
+                        .font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("pinkha.history.removeName.refreshRequired")
+                }
+                if model.editionNameRemoval.selectedNameIsPresentAfterRefresh == true {
+                    Text(title("השם מופיע כעת ברשימה העדכנית. פעולה מקורית אחרת עשויה לשמור אותו שוב; לא תבוצע הסרה נוספת באופן אוטומטי.",
+                               "The name is present in the current list. Another original operation may have saved it again; no further removal is automatic."))
+                        .font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("pinkha.history.removeName.presentAfterRefresh")
+                }
+                if let error = model.editionNameRemovalFailure {
+                    Text(editionNameRemovalError(error)).font(.caption).foregroundStyle(.secondary)
+                        .accessibilityIdentifier("pinkha.history.removeName.error")
+                }
+                if model.editionNameRemoval.canRefresh {
+                    Button(title("רענון רשימת השמות", "Refresh names list")) {
+                        refreshEditionNames(review)
+                    }
+                    .disabled(model.busy)
+                    .accessibilityIdentifier("pinkha.history.removeName.refresh")
+                }
+            }
+        }
+    }
+
+    private func editionNameRemovalError(_ error: Error) -> String {
+        if let failure = error as? PinkhaNativeRevisionController.EditionNameRemovalFailure {
+            switch failure {
+            case .changedReview:
+                return title("השם או הקשר המסמך השתנו. רענן את רשימת המהדורות ובחר שוב.",
+                             "The name or document context changed. Refresh the editions list and choose again.")
+            case .refreshRequired:
+                return title("יש לרענן את רשימת השמות לפני פעולה נוספת.",
+                             "Refresh the names list before another action.")
+            }
+        }
+        switch error as? PinkhaRevisionError {
+        case .permissionDenied:
+            return title("אין כעת הרשאה לשנות את שמות המהדורות במסמך.",
+                         "This document does not currently permit changing edition names.")
+        case .unsupportedMetadata:
+            return title("לא ניתן לעדכן בבטחה את רשימת השמות בפורמט הקיים.",
+                         "The existing names format cannot be safely updated.")
+        default:
+            return title("בדיקת רשימת השמות לא הושלמה. נסה לרענן אותה או לפתוח שוב את ההיסטוריה.",
+                         "The names list could not be verified. Refresh it or reopen history.")
         }
     }
 
