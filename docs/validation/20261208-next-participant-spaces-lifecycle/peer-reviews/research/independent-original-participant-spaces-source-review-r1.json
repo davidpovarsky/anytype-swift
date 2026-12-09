@@ -1,0 +1,115 @@
+{
+  "schema": "independent-original-participant-spaces-source-review/1",
+  "atUTC": "2026-12-08T23:56:52.474296+00:00",
+  "status": "SOURCE_CLEAR_PENDING_ORIGINAL_APP15_AND_MOUNTED_ACCOUNT_LIFECYCLE_ACCEPTANCE",
+  "actionableSourceDefects": [],
+  "requestedProducerChanges": [],
+  "sourceOwner": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "task": "1221303302810006"
+  },
+  "reviewer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "sourceMiB": [
+      64,
+      256
+    ],
+    "GCPMiB": [
+      256,
+      512
+    ],
+    "Native": 0
+  },
+  "product": "a63d62360ba9c7dd2e5eb8ae05e37d14fab61318",
+  "base": "1c9bc4b3d3e64b0c39a9957e4b9e4a618e8fa4db",
+  "docs": "055f6d7d2242f41447e61c7432469a2598073859",
+  "leaf": "353f63a616982bf843187a5e4f868419daba96ab",
+  "findings": [
+    {
+      "area": "Original consumer and protocol",
+      "conclusion": "The original ParticipantSpacesStorage becomes an actor; no provider, account service, RPC, SDK, permission producer or replacement storage is introduced. The complete protocol and every extension publisher/lookup stay byte-identical.",
+      "evidence": "Whole 12-operation forward/reverse reconstruction; exact 1,682-byte prefix; original two-file product scope."
+    },
+    {
+      "area": "Generation and task ownership",
+      "conclusion": "An already cancelled or repeated start cannot replace the task handle. Each admitted start installs one generation and clears this consumer's own snapshot. Detached work retains the original providers but only weakly references the actor. Updates check both cancellation and the captured generation before publishing.",
+      "evidence": "Complete startSubscription/updateData/deinit bodies; original four factories and combineLatest expression; real original-type fixtures for duplicate start, cancelled entry and weak lifetime."
+    },
+    {
+      "area": "Stop and late replacement",
+      "conclusion": "Stop retires the generation, detaches the exact retained task and clears the published value before awaiting its cancellation. There is no post-await state mutation. A replacement admitted while the old task drains cannot be cleared by that old stop or finishSubscription, whose generation must still match.",
+      "evidence": "Complete actor lifecycle source; all original scalar mapping retained. Source reasoning covers the reentrant await boundary; no runtime schedule proof is claimed."
+    },
+    {
+      "area": "Original mapping, filters and sharing",
+      "conclusion": "Space order and first-participant selection, including missing participants and duplicates, remain exact. Local-mode permissions and the original profile limit/shared-space count computation are unchanged. The original active/joining/loading distinctions and per-space lookup publishers retain their full implementations.",
+      "evidence": "Four complete protected body comparisons; full SpaceView/Participant/ParticipantSpaceViewData/SpacePermissions/SpaceSharingInfo contracts; new fixtures exercise genuine values."
+    },
+    {
+      "area": "Original provider and Login boundaries",
+      "conclusion": "The full original Login startup drain and ordered provider start/stop remain unchanged. The accepted Profile lineage and all four original default factories are retained. This consumer does not claim that two independent provider caches form an atomic account or authorization snapshot.",
+      "evidence": "Full LoginStateService, ParticipantsStorage, SpaceViewsStorage, ProfileStorage, ServerConfigurationStorage and ServicesDI bodies fetched at fixed refs and read."
+    },
+    {
+      "area": "Cancellation and upstream completion",
+      "conclusion": "The pinned original AsyncAlgorithms implementation resumes a cancelled downstream next and cancels its upstream task/continuations. The new stop joins only its retained downstream task. Neither this source nor the fixtures prove that every internal upstream child or provider has completed before stop returns.",
+      "evidence": "Full original AsyncCombineLatest2Sequence, CombineLatestStorage and CombineLatestStateMachine at pinned4c3ea81; AsyncTools erasure and stream contracts."
+    },
+    {
+      "area": "Genuine fixture and compile boundaries",
+      "conclusion": "All 15 new XCTest methods exercise the actual consumer with its original protocols and models. They cover initial state, order/duplicates, absent participants, permissions, lookup, stop clearing, sharing count, repeated start, restart, no initial emission, late old upstream yield, cancelled entry, untouched provider lifecycles, filter distinctions and weak deinit. No obvious new signature/type mismatch was found against the complete retained contracts. Actual Swift/App compilation and all fixtures remain NOT_RUN.",
+      "evidence": "Complete28,655-byte fixture; exact original model initializers/protocol signatures; finite expectation windows and explicit source finishing. Negative windows do not prove every schedule."
+    }
+  ],
+  "counts": {
+    "sourceInverseOperations": 12,
+    "fullProtectedBodies": 4,
+    "fixedGitRecords": 29,
+    "fixedGitBytes": 288902,
+    "stableOriginalFiles": 32,
+    "stableOriginalBytes": 312232,
+    "newGenuineFixtureMethods": 15
+  },
+  "proofs": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-participant-spaces-original-source-peer-r1/independent-complete-original-source-mechanical-review-r1.json",
+      "bytes": 39260,
+      "sha256": "c3d0bd41ade7144abb47c136cc8864540fb984af0e2e58a79e819896975fbca7",
+      "gitBlob": "b057ae57e375bb6dbde0307d71d0fcd2c09f2f98"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-participant-spaces-original-source-peer-r1/verify-complete-original-participant-spaces-source-r1.py",
+      "bytes": 5874,
+      "sha256": "45c425ad77790b847bd68e0e4c5977e2b3327e165853a8243d47aaa8073d6052",
+      "gitBlob": "938d1bdbfa3c5bc652937e453af5a6297a773d7b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-participant-spaces-original-source-peer-r1/actual-first-source-checker-execution-r1.json",
+      "bytes": 1065,
+      "sha256": "f18a9e3fe4b2a9a2b4f92aebea906f0123d84991066e5e6df8c747b978f003fc",
+      "gitBlob": "3f30bac66104504d5e6f694f61c4107e3aecebc9"
+    }
+  ],
+  "scopeLimits": {
+    "App15": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mounted": "NOT_RUN",
+    "device": "NOT_RUN",
+    "performance": "NOT_MEASURED",
+    "providerIntegration": "NOT_RUN",
+    "crossAccountAtomicityClaimed": false,
+    "allUpstreamTasksJoinedClaimed": false,
+    "runtimeSuiteRerun": false,
+    "productEdits": false,
+    "MacActions": false,
+    "sourceOwnershipTransferred": false,
+    "physicalOrResourceRelease": false
+  },
+  "currentRootRoleSHA256": "3a7e0cc00d515a39fff3a116dd54394b3f1f6b44db607bdcf36e3d2c710f3781",
+  "classification": "Semantic/mechanical/checker/execution/README are safe own-source evidence. Fresh full task/authority and full provider-response packet remain private.",
+  "rootCore112PreparationRemainsRootOwned": true,
+  "readRepresentationNote": "One combined display of source and fixture exceeded the model output budget; the complete original fixture was then displayed alone. Full retained tool bytes and Git comparisons were never truncated or substituted."
+}
