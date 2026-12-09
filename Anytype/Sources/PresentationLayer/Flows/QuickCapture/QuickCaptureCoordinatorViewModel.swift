@@ -107,9 +107,11 @@ final class QuickCaptureCoordinatorViewModel {
     @ObservationIgnored
     private var clearDraftOperationId: UUID?
     @ObservationIgnored
-    private var sendTask: Task<Void, Never>?
+    private var sendTasks = [UUID: Task<Void, Never>]()
     @ObservationIgnored
     private var sendOperationId: UUID?
+    @ObservationIgnored
+    private var sendOperationGeneration: Int?
 
     @ObservationIgnored
     lazy var pageNavigation = PageNavigation(
@@ -226,13 +228,13 @@ final class QuickCaptureCoordinatorViewModel {
         }
         let conflictTask = spaceConflictTask
         let clearingTask = clearDraftTask
-        let sendingTask = sendTask
+        let sendingTasks = Array(sendTasks.values)
         conflictTask?.cancel()
         clearingTask?.cancel()
-        sendingTask?.cancel()
+        for task in sendingTasks { task.cancel() }
         await conflictTask?.value
         await clearingTask?.value
-        await sendingTask?.value
+        for task in sendingTasks { await task.value }
         for task in cleanupTasks.values { await task.value }
     }
 
@@ -295,12 +297,13 @@ final class QuickCaptureCoordinatorViewModel {
         let generation = beginDraftOperation()
         let operationId = UUID()
         sendOperationId = operationId
+        sendOperationGeneration = generation
         isProcessing = true
         finishEditing()
         let task = Task {
             await sendDraft(source, generation: generation, operationId: operationId)
         }
-        sendTask = task
+        sendTasks[operationId] = task
     }
 
     private func matchesSendSource(_ source: QuickCaptureSendSource) -> Bool {
@@ -319,13 +322,17 @@ final class QuickCaptureCoordinatorViewModel {
         operationId: UUID
     ) async {
         defer {
+            // A retired RPC still owns its handle until it actually completes,
+            // but it no longer owns the current editor's shared busy state.
+            let ownsBusyState = sendOperationId == operationId &&
+                sendOperationGeneration == generation && draftGeneration == generation
+            sendTasks.removeValue(forKey: operationId)
             if sendOperationId == operationId {
                 sendOperationId = nil
-                sendTask = nil
-                // Successful publication keeps the original busy/dismiss
-                // behavior. A failed/retired attempt releases only its own flag.
-                if !hasPublished { isProcessing = false }
+                sendOperationGeneration = nil
             }
+            // Successful publication keeps the original busy/dismiss behavior.
+            if ownsBusyState && !hasPublished { isProcessing = false }
         }
         func isCurrentSource() -> Bool {
             sendOperationId == operationId && isCurrentDraftOperation(generation) &&
@@ -768,9 +775,23 @@ final class QuickCaptureCoordinatorViewModel {
         onCancelClearDraft()
         spaceConflictTask?.cancel()
         clearDraftTask?.cancel()
-        sendTask?.cancel()
+        retireSendOperations()
         draftGeneration += 1
         return draftGeneration
+    }
+
+    private func retireSendOperations() {
+        // A public draft replacement must not stay busy until an old native RPC
+        // cooperates with cancellation. Release only this Send's current lease
+        // before the successor advances generation or claims its own busy flag.
+        if sendOperationId != nil, sendOperationGeneration == draftGeneration, !hasPublished {
+            isProcessing = false
+        }
+        sendOperationId = nil
+        sendOperationGeneration = nil
+        // Keep every unfinished handle, including previously retired sends.
+        // Actual completion removes only its entry; dismissal drains them all.
+        for task in sendTasks.values { task.cancel() }
     }
 
     private func isCurrentDraftOperation(_ generation: Int) -> Bool {

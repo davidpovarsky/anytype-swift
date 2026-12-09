@@ -468,6 +468,309 @@ final class QuickCaptureSendLifetimeTests: XCTestCase {
         }
     }
 
+    func testReplacementReleasesOnlyTheRetiredSendBusyLeaseBeforeItsRpcFinishes() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let sending = fixture.send()
+            let request = try await fixture.waitForRequest(.commit)
+            XCTAssertTrue(fixture.model.isProcessing)
+
+            try await fixture.open("replacement")
+            // R1 leaves this successfully replaced editor busy until the old
+            // RPC returns. Replacement itself must retire that Send lease.
+            XCTAssertFalse(fixture.model.isProcessing)
+            XCTAssertFalse(fixture.model.isInteractionLocked)
+            XCTAssertFalse(fixture.isFinished(sending))
+            XCTAssertEqual(fixture.model.editorData?.objectId, "draft-replacement")
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 1)
+
+            try fixture.service.completeCommit(request.index)
+            try await fixture.waitForAttempt(sending)
+            XCTAssertFalse(fixture.model.isProcessing)
+            XCTAssertFalse(fixture.model.hasPublished)
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-source"])
+        }
+    }
+
+    func testRetiredSendAckCannotUnlockANewerOriginalClearOperation() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let sending = fixture.send()
+            let oldCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("replacement")
+            let clearing = try fixture.clear()
+            let currentClear = try await fixture.waitForRequest(.clear)
+            XCTAssertTrue(fixture.model.isProcessing)
+            XCTAssertFalse(fixture.isFinished(clearing))
+
+            try fixture.service.completeCommit(oldCommit.index)
+            try await fixture.waitForAttempt(sending)
+            XCTAssertTrue(fixture.model.isProcessing)
+            XCTAssertTrue(fixture.model.isInteractionLocked)
+            XCTAssertFalse(fixture.isFinished(clearing))
+            XCTAssertFalse(fixture.model.hasPublished)
+            XCTAssertNil(fixture.model.toastBarData)
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertEqual(fixture.model.editorData?.objectId, "draft-replacement")
+
+            let rejected = fixture.send()
+            try await fixture.waitForAttempt(rejected)
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 1)
+            try fixture.service.completeClear(currentClear.index)
+            let reopening = try await fixture.waitForRequest(.obtain, after: currentClear.index)
+            XCTAssertTrue(fixture.model.isProcessing)
+            try fixture.service.completeObtain(reopening.index, objectId: "replacement-after-clear")
+            try await fixture.waitForAttempt(clearing)
+            XCTAssertFalse(fixture.model.isProcessing)
+            XCTAssertEqual(fixture.model.editorData?.objectId, "replacement-after-clear")
+            XCTAssertEqual(fixture.service.clearedIds, ["draft-replacement"])
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-source"])
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+        }
+    }
+
+    func testRetiredSendErrorCannotUnlockOrWriteIntoANewerOriginalClearOperation() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let sending = fixture.send()
+            let oldCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("replacement")
+            let clearing = try fixture.clear()
+            let currentClear = try await fixture.waitForRequest(.clear)
+
+            try fixture.service.failCommit(oldCommit.index)
+            try await fixture.waitForAttempt(sending)
+            XCTAssertTrue(fixture.model.isProcessing)
+            XCTAssertTrue(fixture.model.isInteractionLocked)
+            XCTAssertFalse(fixture.isFinished(clearing))
+            XCTAssertNil(fixture.model.toastBarData)
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertTrue(fixture.service.acknowledgedIds.isEmpty)
+            XCTAssertEqual(fixture.model.editorData?.objectId, "draft-replacement")
+
+            // Only this real current Clear completion may release its busy flag
+            // and publish its own original failure UI.
+            try fixture.service.failClear(currentClear.index)
+            try await fixture.waitForAttempt(clearing)
+            XCTAssertFalse(fixture.model.isProcessing)
+            XCTAssertNotNil(fixture.model.toastBarData)
+            XCTAssertEqual(fixture.model.editorData?.objectId, "draft-replacement")
+            XCTAssertTrue(fixture.service.clearedIds.isEmpty)
+            XCTAssertEqual(fixture.service.requests(of: .clear).count, 1)
+        }
+    }
+
+    func testDismissalWaitsForRetiredSendAckAfterTheNewestSendAck() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let older = fixture.send()
+            let oldCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("replacement")
+            let newer = fixture.send()
+            let newCommit = try await fixture.waitForRequest(.commit, after: oldCommit.index)
+            let dismissal = fixture.dismiss()
+            try await fixture.waitUntil { fixture.dismissalEntered && !fixture.model.isProcessing }
+
+            try fixture.service.completeCommit(newCommit.index)
+            try await fixture.waitForAttempt(newer)
+            XCTAssertFalse(fixture.isFinished(older))
+            XCTAssertFalse(fixture.isFinished(dismissal))
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertEqual(fixture.service.pendingCount, 1)
+
+            try fixture.service.completeCommit(oldCommit.index)
+            try await fixture.waitForAttempt(older)
+            try await fixture.waitForAttempt(dismissal)
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-replacement", "draft-source"])
+            XCTAssertEqual(fixture.service.cancelledOnReturn[oldCommit.index], true)
+            XCTAssertEqual(fixture.service.cancelledOnReturn[newCommit.index], true)
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertTrue(fixture.recency.markedSpaces.isEmpty)
+            XCTAssertNil(fixture.model.toastBarData)
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 2)
+            XCTAssertTrue(fixture.service.requests(of: .cleanup).isEmpty)
+        }
+    }
+
+    func testDismissalWaitsForRetiredSendErrorAfterTheNewestSendAck() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let older = fixture.send()
+            let oldCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("replacement")
+            let newer = fixture.send()
+            let newCommit = try await fixture.waitForRequest(.commit, after: oldCommit.index)
+            let dismissal = fixture.dismiss()
+            try await fixture.waitUntil { fixture.dismissalEntered && !fixture.model.isProcessing }
+
+            try fixture.service.completeCommit(newCommit.index)
+            try await fixture.waitForAttempt(newer)
+            XCTAssertFalse(fixture.isFinished(dismissal))
+            XCTAssertFalse(fixture.isFinished(older))
+            try fixture.service.failCommit(oldCommit.index)
+            try await fixture.waitForAttempt(older)
+            try await fixture.waitForAttempt(dismissal)
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-replacement"])
+            XCTAssertNil(fixture.model.toastBarData)
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertTrue(fixture.recency.markedSpaces.isEmpty)
+            XCTAssertEqual(fixture.service.pendingCount, 0)
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 2)
+        }
+    }
+
+    func testDismissalWaitsForNewestSendAckAfterTheRetiredSendError() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let older = fixture.send()
+            let oldCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("replacement")
+            let newer = fixture.send()
+            let newCommit = try await fixture.waitForRequest(.commit, after: oldCommit.index)
+            let dismissal = fixture.dismiss()
+            try await fixture.waitUntil { fixture.dismissalEntered && !fixture.model.isProcessing }
+
+            try fixture.service.failCommit(oldCommit.index)
+            try await fixture.waitForAttempt(older)
+            XCTAssertFalse(fixture.isFinished(newer))
+            XCTAssertFalse(fixture.isFinished(dismissal))
+            XCTAssertNil(fixture.model.toastBarData)
+            try fixture.service.completeCommit(newCommit.index)
+            try await fixture.waitForAttempt(newer)
+            try await fixture.waitForAttempt(dismissal)
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-replacement"])
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertTrue(fixture.recency.markedSpaces.isEmpty)
+            XCTAssertEqual(fixture.service.pendingCount, 0)
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 2)
+        }
+    }
+
+    func testDismissalWaitsForNewestSendErrorAfterTheRetiredSendAck() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let older = fixture.send()
+            let oldCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("replacement")
+            let newer = fixture.send()
+            let newCommit = try await fixture.waitForRequest(.commit, after: oldCommit.index)
+            let dismissal = fixture.dismiss()
+            try await fixture.waitUntil { fixture.dismissalEntered && !fixture.model.isProcessing }
+
+            try fixture.service.completeCommit(oldCommit.index)
+            try await fixture.waitForAttempt(older)
+            XCTAssertFalse(fixture.isFinished(newer))
+            XCTAssertFalse(fixture.isFinished(dismissal))
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            try fixture.service.failCommit(newCommit.index)
+            try await fixture.waitForAttempt(newer)
+            try await fixture.waitForAttempt(dismissal)
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-source"])
+            XCTAssertNil(fixture.model.toastBarData)
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertTrue(fixture.recency.markedSpaces.isEmpty)
+            XCTAssertEqual(fixture.service.pendingCount, 0)
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 2)
+        }
+    }
+
+    func testDismissalRetainsAllThreeAdmittedSendHandlesUntilActualCompletion() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let first = fixture.send()
+            let firstCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("middle")
+            let middle = fixture.send()
+            let middleCommit = try await fixture.waitForRequest(.commit, after: firstCommit.index)
+            try await fixture.open("latest")
+            let latest = fixture.send()
+            let latestCommit = try await fixture.waitForRequest(.commit, after: middleCommit.index)
+            let dismissal = fixture.dismiss()
+            try await fixture.waitUntil { fixture.dismissalEntered && !fixture.model.isProcessing }
+
+            try fixture.service.completeCommit(middleCommit.index)
+            try await fixture.waitForAttempt(middle)
+            XCTAssertFalse(fixture.isFinished(dismissal))
+            XCTAssertEqual(fixture.service.pendingCount, 2)
+            try fixture.service.failCommit(firstCommit.index)
+            try await fixture.waitForAttempt(first)
+            XCTAssertFalse(fixture.isFinished(dismissal))
+            XCTAssertFalse(fixture.isFinished(latest))
+            XCTAssertEqual(fixture.service.pendingCount, 1)
+            try fixture.service.completeCommit(latestCommit.index)
+            try await fixture.waitForAttempt(latest)
+            try await fixture.waitForAttempt(dismissal)
+
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-middle", "draft-latest"])
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 3)
+            XCTAssertEqual(fixture.service.pendingCount, 0)
+            XCTAssertNil(fixture.model.toastBarData)
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertTrue(fixture.recency.markedSpaces.isEmpty)
+            XCTAssertTrue(fixture.service.requests(of: .cleanup).isEmpty)
+        }
+    }
+
+    func testRetiredSendAckCannotReleaseOrPublishOverTheNewCurrentSend() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let older = fixture.send()
+            let oldCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("replacement")
+            let newer = fixture.send()
+            let newCommit = try await fixture.waitForRequest(.commit, after: oldCommit.index)
+
+            try fixture.service.completeCommit(oldCommit.index)
+            try await fixture.waitForAttempt(older)
+            XCTAssertTrue(fixture.model.isProcessing)
+            XCTAssertFalse(fixture.model.hasPublished)
+            XCTAssertFalse(fixture.isFinished(newer))
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+            XCTAssertTrue(fixture.recency.markedSpaces.isEmpty)
+            let duplicate = fixture.send()
+            try await fixture.waitForAttempt(duplicate)
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 2)
+
+            try fixture.service.completeCommit(newCommit.index, cancelBeforeReturn: true)
+            try await fixture.waitForAttempt(newer)
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-source", "draft-replacement"])
+            XCTAssertEqual(fixture.service.cancelledOnReturn[newCommit.index], true)
+            XCTAssertEqual(fixture.publication.banners.map(\.objectId), ["draft-replacement"])
+            XCTAssertEqual(fixture.recency.markedSpaces, ["replacement"])
+            XCTAssertTrue(fixture.model.hasPublished)
+            XCTAssertTrue(fixture.model.isProcessing)
+        }
+    }
+
+    func testRetiredSendErrorCannotReleaseOrToastOverTheNewCurrentSend() async throws {
+        try await withFixture { fixture in
+            try await fixture.open("source")
+            let older = fixture.send()
+            let oldCommit = try await fixture.waitForRequest(.commit)
+            try await fixture.open("replacement")
+            let newer = fixture.send()
+            let newCommit = try await fixture.waitForRequest(.commit, after: oldCommit.index)
+
+            try fixture.service.failCommit(oldCommit.index)
+            try await fixture.waitForAttempt(older)
+            XCTAssertTrue(fixture.model.isProcessing)
+            XCTAssertFalse(fixture.model.hasPublished)
+            XCTAssertNil(fixture.model.toastBarData)
+            XCTAssertFalse(fixture.isFinished(newer))
+            XCTAssertTrue(fixture.publication.banners.isEmpty)
+
+            try fixture.service.completeCommit(newCommit.index)
+            try await fixture.waitForAttempt(newer)
+            XCTAssertEqual(fixture.service.acknowledgedIds, ["draft-replacement"])
+            XCTAssertEqual(fixture.publication.banners.map(\.objectId), ["draft-replacement"])
+            XCTAssertEqual(fixture.recency.markedSpaces, ["replacement"])
+            XCTAssertTrue(fixture.model.hasPublished)
+            XCTAssertTrue(fixture.model.isProcessing)
+            XCTAssertEqual(fixture.service.requests(of: .commit).count, 2)
+        }
+    }
+
     private func withFixture(
         _ body: @MainActor (CaptureSendFixture) async throws -> Void
     ) async throws {
@@ -590,8 +893,19 @@ private final class CaptureSendFixture {
         return index
     }
 
+    func clear() throws -> Int {
+        service.allowControlledClear = true
+        model.onTapClearDraft()
+        let review = try XCTUnwrap(model.pendingClearDraftConfirmation)
+        let task = try XCTUnwrap(model.onConfirmClearDraft(review))
+        return track(task)
+    }
+
     func run(_ body: @escaping @MainActor () async -> Void) -> Int {
-        let task = Task { await body() }
+        track(Task { await body() })
+    }
+
+    private func track(_ task: Task<Void, Never>) -> Int {
         let completion = CaptureSendCompletion()
         let index = attempts.count
         attempts.append(Attempt(task: task, completion: completion))
@@ -664,10 +978,13 @@ private final class CaptureSendService: QuickCaptureServiceProtocol {
     }
 
     private(set) var acknowledgedIds: [String] = []
+    private(set) var clearedIds: [String] = []
     private(set) var cancelledOnReturn: [Int: Bool] = [:]
+    var allowControlledClear = false
     private var recordedRequests: [Request] = []
     private var obtainWaiters: [Int: CheckedContinuation<ObjectDetails, Error>] = [:]
     private var commitWaiters: [Int: CheckedContinuation<Void, Error>] = [:]
+    private var clearWaiters: [Int: CheckedContinuation<Void, Error>] = [:]
     private var cancelOnReturn = Set<Int>()
     private var retired = false
 
@@ -711,9 +1028,13 @@ private final class CaptureSendService: QuickCaptureServiceProtocol {
     }
 
     func clearDraft(objectId: String, spaceId: String) async throws {
-        _ = try record(.clear, spaceId: spaceId, objectId: objectId)
-        XCTFail("Send must not clear a draft through the separate clear service")
-        throw CaptureSendFixtureError.unexpectedServiceMethod
+        let index = try record(.clear, spaceId: spaceId, objectId: objectId)
+        guard allowControlledClear else {
+            XCTFail("Send must not clear a draft through the separate clear service")
+            throw CaptureSendFixtureError.unexpectedServiceMethod
+        }
+        try await withCheckedThrowingContinuation { clearWaiters[index] = $0 }
+        clearedIds.append(objectId)
     }
 
     func deleteDraftIfEmpty(objectId: String, spaceId: String) async throws -> Bool {
@@ -758,16 +1079,33 @@ private final class CaptureSendService: QuickCaptureServiceProtocol {
         waiter.resume(throwing: error)
     }
 
-    var pendingCount: Int { obtainWaiters.count + commitWaiters.count }
+    func completeClear(_ index: Int) throws {
+        guard let waiter = clearWaiters.removeValue(forKey: index) else {
+            throw CaptureSendFixtureError.unknownOrCompletedRequest(index)
+        }
+        waiter.resume()
+    }
+
+    func failClear(_ index: Int) throws {
+        guard let waiter = clearWaiters.removeValue(forKey: index) else {
+            throw CaptureSendFixtureError.unknownOrCompletedRequest(index)
+        }
+        waiter.resume(throwing: CaptureSendFixtureError.originalServiceFailure)
+    }
+
+    var pendingCount: Int { obtainWaiters.count + commitWaiters.count + clearWaiters.count }
 
     func retire() {
         retired = true
         let obtains = Array(obtainWaiters.values)
         let commits = Array(commitWaiters.values)
+        let clears = Array(clearWaiters.values)
         obtainWaiters.removeAll()
         commitWaiters.removeAll()
+        clearWaiters.removeAll()
         for waiter in obtains { waiter.resume(throwing: CancellationError()) }
         for waiter in commits { waiter.resume(throwing: CancellationError()) }
+        for waiter in clears { waiter.resume(throwing: CancellationError()) }
     }
 }
 
