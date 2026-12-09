@@ -1,3 +1,4 @@
+import Foundation
 import Services
 
 extension ObjectTypeSearchViewModel {
@@ -29,15 +30,25 @@ extension ObjectTypeSearchViewModel {
     struct SectionData: Identifiable {
         let section: SectionType
         let types: [ObjectTypeData]
+        // Captured by each rendered row; an old row cannot borrow the new
+        // request's identity by reading a mutable ID at the time of its tap.
+        let requestID: UUID
         
         var id: SectionType {
             section
         }
     }
-    
-    
+
+    struct CreationPresentation: Identifiable {
+        let id = UUID()
+        let ownerID: UUID
+        let data: CreateObjectTypeData
+    }
+
     enum State {
+        case loading
+        case failed(query: String, message: String)
         case searchResults([SectionData])
-        case emptyScreen
+        case emptyScreen(query: String)
     }
 }

@@ -40,28 +40,31 @@ struct ObjectTypeSearchView: View {
             header
             SearchBar(text: $viewModel.searchText, focused: false, placeholder: Loc.search,
                       textFieldAccessibilityIdentifier: "pinkha-object-type-search-field")
+            selectionStatus
             content
             pasteButton
         }
         .background(Color.Background.secondary)
         
         .snackbar(toastBarData: $viewModel.toastData)
-        .anytypeSheet(item: $viewModel.newTypeInfo) {
-            CreateObjectTypeView(data: $0) { type in
-                viewModel.onCreateTypeSubmit(type: type)
+        .anytypeSheet(item: $viewModel.newTypeInfo, onDismiss: {
+            viewModel.creationDidDismiss()
+        }) { presentation in
+            CreateObjectTypeView(data: presentation.data) { type in
+                viewModel.onCreateTypeSubmit(type: type, presentationID: presentation.id)
             }
+            .onAppear { viewModel.creationDidAppear(id: presentation.id) }
+            .onDisappear { viewModel.creationDidDisappear(id: presentation.id) }
         }
         
         .onChange(of: viewModel.searchText) { viewModel.search(text: $1) }
         .task {
             viewModel.onAppear()
+            async let participant: Void = viewModel.subscribeOnParticipant()
+            async let pasteboard: Void = viewModel.handlePasteboard()
+            _ = await (participant, pasteboard)
         }
-        .task {
-            await viewModel.subscribeOnParticipant()
-        }
-        .task {
-            await viewModel.handlePasteboard()
-        }
+        .onDisappear { viewModel.onDisappear() }
     }
     
     @ViewBuilder
@@ -77,6 +80,7 @@ struct ObjectTypeSearchView: View {
                         Image(asset: .X32.plus)
                             .frame(width: 32, height: 32)
                     }
+                    .disabled(!viewModel.canBeginSelection)
                 }
             }
         case .navbar:
@@ -88,6 +92,7 @@ struct ObjectTypeSearchView: View {
                         Image(asset: .X32.plus)
                             .frame(width: 32, height: 32)
                     }
+                    .disabled(!viewModel.canBeginSelection)
                     .frame(width: NavigationHeaderConstants.buttonSize, height: NavigationHeaderConstants.buttonSize)
                     .glassEffectInteractiveIOS26(in: Circle())
                 }
@@ -110,23 +115,70 @@ struct ObjectTypeSearchView: View {
                     .padding(.horizontal, 20)
                     .padding(.vertical, 12)
                 }
+                .disabled(!viewModel.canBeginSelection)
             }
         }
     }
     
+    @ViewBuilder
+    private var selectionStatus: some View {
+        if viewModel.isInstalling {
+            HStack(spacing: 8) {
+                ProgressView()
+                AnytypeText(Loc.loadingPleaseWait, style: .caption1Medium)
+                    .foregroundStyle(Color.Text.secondary)
+                Spacer()
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .accessibilityIdentifier("pinkha-object-type-install-progress")
+        }
+        if let error = viewModel.selectionError {
+            VStack(alignment: .leading, spacing: 8) {
+                AnytypeText(error, style: .caption1Medium)
+                    .foregroundStyle(Color.Text.primary)
+                    .multilineTextAlignment(.leading)
+                // Refresh the original read results. This button never repeats
+                // WorkspaceObjectAdd after an ambiguous native failure.
+                Button(Loc.tryAgain) { viewModel.retrySearch() }
+                    .accessibilityIdentifier("pinkha-object-type-refresh-after-failure")
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .accessibilityIdentifier("pinkha-object-type-selection-failure")
+        }
+    }
+
     private var content: some View {
         Group {
             switch viewModel.state {
+            case .loading:
+                VStack(spacing: 12) {
+                    ProgressView()
+                    AnytypeText(Loc.loadingPleaseWait, style: .caption1Medium)
+                        .foregroundStyle(Color.Text.secondary)
+                }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .accessibilityIdentifier("pinkha-object-type-search-loading")
+            case .failed(_, let message):
+                EmptyStateView(
+                    title: Loc.error,
+                    subtitle: message,
+                    style: .error,
+                    buttonData: .init(title: Loc.tryAgain, action: { viewModel.retrySearch() })
+                )
+                .accessibilityIdentifier("pinkha-object-type-search-failure")
             case .searchResults(let sectionsData):
                 searchResults(sectionsData: sectionsData)
-            case .emptyScreen:
+            case .emptyScreen(let query):
                 EmptyStateView(
                     title: Loc.nothingFound,
-                    subtitle: Loc.noTypeFoundText(viewModel.searchText),
+                    subtitle: Loc.noTypeFoundText(query),
                     style: .plain,
-                    buttonData: (viewModel.participantCanEdit && viewModel.settings.showPlusButton) ? EmptyStateView.ButtonData(
+                    buttonData: (viewModel.canBeginSelection && viewModel.participantCanEdit && viewModel.settings.showPlusButton) ? EmptyStateView.ButtonData(
                         title: Loc.createType,
-                        action: { viewModel.createType(name: viewModel.searchText) }
+                        action: { viewModel.createType(name: query) }
                     ) : nil
                 )
             }
@@ -138,7 +190,7 @@ struct ObjectTypeSearchView: View {
             LazyVStack(spacing: 0) {
                 ForEach(sectionsData) { sectionData in
                     Section(header: sectionHeader(sectionData.section)) {
-                        typesView(section: sectionData.section, data: sectionData.types)
+                        typesView(section: sectionData.section, data: sectionData.types, requestID: sectionData.requestID)
                     }
                     .id(sectionData.id)
                 }
@@ -158,15 +210,19 @@ struct ObjectTypeSearchView: View {
         .padding(.bottom, 8)
     }
     
-    private func typesView(section: SectionType, data: [ObjectTypeData]) -> some View {
+    private func typesView(section: SectionType, data: [ObjectTypeData], requestID: UUID) -> some View {
         WrappingHStack(alignment: .leading, horizontalSpacing: 8, verticalSpacing: 0) {
             ForEach(data, id: \.type.id) { typeData in
                 Button {
                     UISelectionFeedbackGenerator().selectionChanged()
-                    viewModel.didSelectType(typeData.type, section: section)
+                    viewModel.didSelectType(typeData.type, section: section, requestID: requestID)
                 } label: {
                     HStack(spacing: 8) {
-                        IconView(object: typeData.type.icon).frame(width: 18, height: 18)
+                        if viewModel.isInstalling && viewModel.installingTypeID == typeData.type.id && section == .library {
+                            ProgressView().frame(width: 18, height: 18).accessibilityHidden(true)
+                        } else {
+                            IconView(object: typeData.type.icon).frame(width: 18, height: 18)
+                        }
                         
                         AnytypeText(typeData.type.displayName, style: .uxTitle2Medium)
                             .foregroundStyle(Color.Text.primary)
@@ -175,6 +231,7 @@ struct ObjectTypeSearchView: View {
                     .padding(.leading, 14)
                     .padding(.trailing, 16)
                 }
+                .disabled(!viewModel.canSelectType(typeData.type, section: section, requestID: requestID))
                 .border(
                     12,
                     color: shouldHighlightType(typeData) ? .Control.accent50 : .Shape.primary,
