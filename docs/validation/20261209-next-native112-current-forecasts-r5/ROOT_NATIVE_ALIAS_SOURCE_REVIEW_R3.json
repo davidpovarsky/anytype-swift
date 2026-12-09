@@ -1,0 +1,94 @@
+{
+  "MacCommands": 0,
+  "NativeInvocations": 0,
+  "SwiftCommands": 0,
+  "allOtherASTExact": true,
+  "atUTC": "2026-12-09T03:00:35.433277+00:00",
+  "branch": "codex/chatgpt-wave15-next-native-accounting-resource-r3-20261209",
+  "completeUnchangedFunctionCount": 34,
+  "fixedLeaf": "82d549093821835b371db9d649204ae7aa62cf77",
+  "originalController": {
+    "bytes": 142748,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-research-study-original-core112-preparation-r1/source-correction-r1/native/run-research-study-core112-mac1-cold-r1.py",
+    "sha256": "c022d08af5e20a6486c4c51131e6c5b8b2f6e07f26a409decb8f876c611de761"
+  },
+  "originalGrants": "UNBOUND; no authorization to execute from this source review",
+  "originalSourceAndProducerBranchesUnchanged": true,
+  "preservedReviewerFailure": "First producer evidence-script assertion expected35 functions; actual34 led to a source-only pre-write stop. Both original failure and correction are public and retained. Not a Native or product test outcome.",
+  "producer": "agent-0db136745c644c7385a477fb533ca4a9",
+  "proposedController": {
+    "bytes": 142769,
+    "gitBlob": "dc79d1579ab32d4edcef848f90e07fcb1c46ad17",
+    "path": "proposal/run-research-study-core112-mac1-cold-memory-alias-r3.py",
+    "sha256": "1596ceef6a721635fd11d537629f260565bb912fe2e4cd6738c2ae76296e8a1c",
+    "wholeOriginalEqual": true
+  },
+  "pureAccountingTests": {
+    "cases": 6,
+    "disposition": "REUSED_ORIGINAL_PRODUCER_ACTUAL_OFFLINE_CHECKS",
+    "newRootReplay": false,
+    "originalEvidenceSHA256": "0b883b265f7653e0c5fe49e0e82dee7b617ac0ef25906f470e018f05311d52f2"
+  },
+  "resourceDataLimit": "Core18/Study27 budget rows are sampled observations, not a continuous peak bound. Bookmark used a different smaller package. Original2560MiB/2048MiB retained.",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "schema": "pinkha-root-native112-additive-ram-alias-source-review/1",
+  "source112PackageAndTestsUnchanged": true,
+  "sourceCodeDecision": "Adding estimate_ram_bytes makes the existing numeric max-alias calculation retain known live lease RAM instead of silently treating that alias as zero. Numeric validation stays exact: nonnegative Python int only, excluding bool. No OS reserve, source/Native cap, process guard, lifecycle, test selector, source body, dependency or signing input changes.",
+  "task": "1221303401646437",
+  "unchangedOriginalLimits": {
+    "OSDiskBytes": 4294967296,
+    "OSMemoryBytes": 1610612736,
+    "activeAllocatedAndLogicalDiskBytes": 2147483648,
+    "nativeDiskBytes": 2684354560,
+    "nativeMemoryBytes": 2147483648,
+    "phaseSeconds": 1200,
+    "resolveSeconds": 180,
+    "testSeconds": 600
+  },
+  "verdict": "SOURCE_CLEAR_PENDING_FRESH_ORIGINAL_SOURCE_AND_NATIVE_BINDINGS",
+  "wholePublicBodyReadback": [
+    {
+      "bytes": 142769,
+      "gitBlob": "dc79d1579ab32d4edcef848f90e07fcb1c46ad17",
+      "path": "proposal/run-research-study-core112-mac1-cold-memory-alias-r3.py",
+      "sha256": "1596ceef6a721635fd11d537629f260565bb912fe2e4cd6738c2ae76296e8a1c",
+      "wholeOriginalEqual": true
+    },
+    {
+      "bytes": 8484,
+      "gitBlob": "09262ad93a32941afa5338dffe85b4636ae56ccd",
+      "path": "proposal/SOURCE_PROPOSAL.json",
+      "sha256": "c8a2f1d6258f19e2a88c7de3d708a2e20246ae458ee575ce95b58c40a46a6f28",
+      "wholeOriginalEqual": true
+    },
+    {
+      "bytes": 14287,
+      "gitBlob": "8c57c7fc1f86ec60a9a18d50fe6df2083faedd4c",
+      "path": "COMPLETE_RESOURCE_EVIDENCE.json",
+      "sha256": "526df0b231a2d94d1a602302387ac63873896a6edb9c1737934d6398c1e16c82",
+      "wholeOriginalEqual": true
+    },
+    {
+      "bytes": 1415,
+      "gitBlob": "55d1c4e132c6482c790036bec6c6ff851df285b5",
+      "path": "actual-corrected-offline-evidence-and-proposal-execution-r2.json",
+      "sha256": "0b883b265f7653e0c5fe49e0e82dee7b617ac0ef25906f470e018f05311d52f2",
+      "wholeOriginalEqual": true
+    },
+    {
+      "bytes": 4719,
+      "gitBlob": "b8db8523bdbb31a1a3e11005d213ae85ad0f8257",
+      "path": "PUBLICATION_READBACK.json",
+      "sha256": "af7151efffc1a63706437bb7aa286ff382a0341264f95d8b998e35014c7325d9",
+      "wholeOriginalEqual": true
+    }
+  ],
+  "wholePublicBytes": 171674,
+  "wholeReplacement": {
+    "forwardExact": true,
+    "inverseExact": true,
+    "new": "memoryKeys=[\"estimate_incremental_memory_bytes\",\"estimatedMemoryBytes\",\"estimated_memory_bytes\",\"estimate_memory_bytes\",\"memoryBudgetBytes\",\"memory_bytes\",\"ram_bytes\",\"estimate_ram_bytes\"]",
+    "occurrences": 1,
+    "old": "memoryKeys=[\"estimate_incremental_memory_bytes\",\"estimatedMemoryBytes\",\"estimated_memory_bytes\",\"estimate_memory_bytes\",\"memoryBudgetBytes\",\"memory_bytes\",\"ram_bytes\"]"
+  }
+}
