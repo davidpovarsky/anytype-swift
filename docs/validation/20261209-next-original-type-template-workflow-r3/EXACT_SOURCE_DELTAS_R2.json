@@ -1,0 +1,110 @@
+{
+  "changes": [
+    {
+      "after": {
+        "bytes": 24208,
+        "gitBlob": "a6e469c67eb24207d80c0a6bd6272ea9301766a6",
+        "sha256": "ed51f0a975772097c19bb7d4335c4a086cad9050ed0a183723b1f4f64840c4a7"
+      },
+      "before": {
+        "bytes": 24088,
+        "gitBlob": "d72385df5126a8f52e7ee2448f28f6ba8c928f8b",
+        "sha256": "3ea71ed40a1d220ac9248a72bc511c8e631d1b7c34c779ab3ce5b54b8b74a33e"
+      },
+      "forwardExact": true,
+      "inverseExact": true,
+      "operations": [
+        {
+          "newEnd": 163,
+          "newStart": 159,
+          "newText": "        // A task cancelled before entry has not acquired a presentation or read lifetime.\n        guard !Task.isCancelled else { return }\n        guard let presentation else { return }\n        guard isCurrent(presentation) else {\n",
+          "oldEnd": 161,
+          "oldStart": 159,
+          "oldText": "        guard let presentation, isCurrent(presentation) else { return }\n        guard !Task.isCancelled else {\n",
+          "operation": "replace"
+        }
+      ],
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerViewModel.swift"
+    },
+    {
+      "after": {
+        "bytes": 6319,
+        "gitBlob": "cdaf90f631ba952047871cf13f44a2274955f823",
+        "sha256": "72b2e9b06796549084d367da33c96abd2a966c8ed2a47745ab28992bb2a85317"
+      },
+      "before": {
+        "bytes": 6263,
+        "gitBlob": "6ce9759845db9d67a44c3f34676a1f6f48612395",
+        "sha256": "f5d7734f720b315e4d63d1f7cadc3da1330850062a53577e9dfa941cd0399d57"
+      },
+      "forwardExact": true,
+      "inverseExact": true,
+      "operations": [
+        {
+          "newEnd": 19,
+          "newStart": 18,
+          "newText": "                guard !Task.isCancelled else { return }\n",
+          "oldEnd": 18,
+          "oldStart": 18,
+          "oldText": "",
+          "operation": "insert"
+        }
+      ],
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerView.swift"
+    },
+    {
+      "after": {
+        "bytes": 15687,
+        "gitBlob": "5a37dcfa0e2d7243a4f6711d0c8c8d48ee8f41d0",
+        "sha256": "23d6f09ee0b332ae6ae0eff14745a85f2586cf7d0880829b63cff4ca394caf92"
+      },
+      "before": {
+        "bytes": 13764,
+        "gitBlob": "6ea9532bf11e18f3a65db2018225fe6234ec9984",
+        "sha256": "c11afe4694b61984b752454e0575efa808a3a48c65dadb7a76a2d68f74078214"
+      },
+      "forwardExact": true,
+      "inverseExact": true,
+      "operations": [
+        {
+          "newEnd": 339,
+          "newStart": 296,
+          "newText": "\n    func testAlreadyClosedDocumentCannotKeepAnUnstartedReadPresentationLoading() async throws {\n        try await withTemplateWorkflowFixture { f in\n            f.document.setOpened(false)\n            f.model.onAppear()\n            let read = f.startRead()\n            try await f.waitForAttempt(read)\n            XCTAssertNil(f.model.presentationID)\n            XCTAssertFalse(f.model.isLoadingTemplates)\n            XCTAssertTrue(f.model.templates.isEmpty)\n            let starts = await f.subscription.startCount\n            let stops = await f.subscription.stopCount\n            XCTAssertEqual(starts, 0)\n            XCTAssertEqual(stops, 0)\n        }\n    }\n\n    func testCancellationBeforeSetupEntryCannotRetireTheReplacementPresentation() async throws {\n        try await withTemplateWorkflowFixture { f in\n            try await f.load()\n            f.model.onDisappear()\n            f.model.onAppear()\n            let current = try XCTUnwrap(f.model.presentationID)\n            // MainActor has not yielded: this setup task has not entered or acquired a read.\n            let cancelled = f.startRead()\n            f.cancelRead(1)\n            try await f.waitForAttempt(cancelled)\n            XCTAssertEqual(f.model.presentationID, current)\n            XCTAssertTrue(f.model.isLoadingTemplates)\n\n            _ = f.startRead()\n            _ = try await f.waitForStart(1)\n            await f.subscription.publish(1, rows: [f.template(\"current-after-cancel\")])\n            try await f.waitUntil(\"current presentation after unentered cancellation\") {\n                f.model.templates.first?.id == \"template-current-after-cancel\"\n            }\n            XCTAssertEqual(f.model.presentationID, current)\n            let starts = await f.subscription.startCount\n            let maximum = await f.subscription.maximumActiveCount\n            XCTAssertEqual(starts, 2)\n            XCTAssertEqual(maximum, 1)\n        }\n    }\n",
+          "oldEnd": 296,
+          "oldStart": 296,
+          "oldText": "",
+          "operation": "insert"
+        }
+      ],
+      "path": "AnytypeTests/ObjectTypeTemplateSubscriptionLifetimeTests.swift"
+    },
+    {
+      "after": {
+        "bytes": 142740,
+        "gitBlob": "fdd8e3eb8bc1029f5b2f121a54172db6c94920d8",
+        "sha256": "636e08d30dd50c9338616cadc744118f046af279703908ec0edd9d117a76a964"
+      },
+      "before": {
+        "bytes": 141830,
+        "gitBlob": "ddfef739c7d3269be67e8776b4656d77e27bf643",
+        "sha256": "ef947030a3cfaca08db4c7202a41d1660131a96990d23369cc60f4692f7bf644"
+      },
+      "forwardExact": true,
+      "inverseExact": true,
+      "operations": [
+        {
+          "newEnd": 1011,
+          "newStart": 1009,
+          "newText": "\nFollow-up within this same scoped exception (R2, after checkpoint e21100): setup now rejects a task already cancelled before entry without retiring a presentation it never owned. A live task presented with an already closed or mismatched document retires that matching consumer presentation instead of leaving a loading state. The view's structured task also checks cancellation before calling onAppear. Current VM postimage is `a6e469c67eb24207d80c0a6bd6272ea9301766a6`; current View postimage is `cdaf90f631ba952047871cf13f44a2274955f823`. Two additional canonical subscription methods cover these entry boundaries. All 32 original operation and 16 earlier subscription method bodies remain exact; the current total is 32 + 18 = 50 App methods, all NOT_RUN. Every R1 register byte and published R1 evidence remains retained. Exact R2 deltas and final acceptance status are in the same validation directory.\n",
+          "oldEnd": 1009,
+          "oldStart": 1009,
+          "oldText": "",
+          "operation": "insert"
+        }
+      ],
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md"
+    }
+  ],
+  "from": "e21100dc9851f5c1d921fe8bb554c4dcc8124ddb",
+  "schema": "pinkha.original-template.exact-entry-boundary-deltas.r2"
+}
