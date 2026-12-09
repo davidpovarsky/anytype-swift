@@ -1,0 +1,168 @@
+{
+  "schema": "pinkha-original-edition-name-removal-fixture-inventory/1",
+  "base": "c1376dd0b09a755fdc4112520f5bb5240039587c",
+  "product": "b3fb21989378ad1cd4522623e665e3649da98388",
+  "qualification": "SOURCE_ONLY",
+  "runtime": "NOT_RUN",
+  "newFixtures": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNameRemovalPresentationTests.swift",
+      "methods": [
+        "testReviewCapturesTheCompleteOpaqueBookmarkAndSource",
+        "testReviewRejectsEmptyIdentityRevisionNameAndSource",
+        "testMissingRowOrChangedRevisionNameDateCannotBecomeConsent",
+        "testCanonicallyEqualButByteDistinctIDsAreNotTheReviewedRow",
+        "testCanonicallyEqualButByteDistinctRevisionAndNameAreRejected",
+        "testDuplicateExactAndCanonicalIDsAreAmbiguousEvenWhenSelectedRowExists",
+        "testScopeRequiresActualControllerPresentationHistoryAndSourceBytes",
+        "testCancelBeforeConfirmCannotEnterTheOriginalOperation",
+        "testLateOldDialogDismissalCannotCancelNewReview",
+        "testConfirmSynchronouslyAdmitsOnceAndIgnoresItsLateDialogSetter",
+        "testEntryMarkerIsOnceOnlyAndAcknowledgementRequiresActualEntry",
+        "testFailureBeforeOriginalEntryRequiresFreshListAndDoesNotClaimMutation",
+        "testFailureAfterOriginalEntryRemainsUnconfirmedWithoutAutomaticRetry",
+        "testActualOwnedTaskCancellationDoesNotEraseAnObservedNormalAcknowledgement",
+        "testAcknowledgementSurvivesFailedRefreshAndOnlyReadRetryIsAvailable",
+        "testRefreshRejectsForeignSourceWithoutReplacingTheReadRequest",
+        "testFreshPresenceDoesNotReverseEarlierAcknowledgementOrResubmitRemoval",
+        "testUnconfirmedOutcomeRemainsUnconfirmedAfterFreshAbsence",
+        "testRetirementKeepsUnfinishedRemovalUntilActualCompletionWithoutPublishing",
+        "testRetiredFailureReleasesOnlyItsOwnRequestAndCannotCompleteReplacement",
+        "testLateReadCannotPublishToReplacementPresentation",
+        "testOldRefreshCompletionCannotClearANewerRefreshFailure",
+        "testOriginalStoreAt256RequiresExplicitRemovalAndKeepsEveryOtherCompleteEntry",
+        "testRemovingOneOfTwoNamesForTheSameNativeRevisionKeepsTheOtherAcrossReopen",
+        "testUnknownMetadataIsPreservedAndMissingMetadataIsNotCreatedByRemoval",
+        "testOriginalCASConflictPreservesInterveningNamesAndRequiresReadOnlyRefresh",
+        "testMetadataWriteThenThrowIsUnconfirmedEvenWhenFreshReadFindsTheNameAbsent",
+        "testMissingSelectedIDDoesNotRemoveAnotherBookmarkInTheOriginalStore"
+      ],
+      "methodCount": 28,
+      "assertionCallCount": 253,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeRevisionNameRemovalTests.swift",
+      "methods": [
+        "testMissingNativeOwnerRefusesPreparationBeforeAnyMetadataAccess",
+        "testActualBareOwnerCannotManufactureTheRequiredOriginalChildBinding",
+        "testExistingHostEditingPermissionRemainsRequiredBeforeChildAdmission",
+        "testRetiredOriginalOwnerIsNotRevivedByReopeningTheConsumer",
+        "testActualOriginalOwnerRejectsByteChangedDocumentAndSpaceBeforeRemoval",
+        "testAnUnregisteredOrReplacedPresentationCannotPrepareOrCloseTheCurrentOne",
+        "testAStandaloneCoreReviewDoesNotGrantControllerRemovalOrRefreshAuthority",
+        "testConsumerDepartureAndRejectedEntryNeverClearAnOriginalBusyOperation",
+        "testCancelledActualTaskCannotPrepareAReviewOrTouchMetadata"
+      ],
+      "methodCount": 9,
+      "assertionCallCount": 74,
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "protectedOriginalFixtures": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+      "bytes": 17667,
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f",
+      "gitBlob": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "originalTestMethods": [
+        "testNativeRevisionNamesSurviveStoreRecreation",
+        "testUnknownMetadataRemainsUntouched",
+        "testConcurrentMetadataMutationIsNotOverwritten",
+        "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames",
+        "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites",
+        "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval",
+        "testDuplicateNativeBlockIDsAreRejected",
+        "testSaveRejectsUnreadableMetadataBudgetWithoutMutation",
+        "testMergeRejectsUnreadableMetadataBudgetWithoutMutation",
+        "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove",
+        "testRevisionComparisonDetectsByteDistinctCanonicalText",
+        "testRevisionComparisonPreservesEmptyAndMovedNativeChanges",
+        "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite",
+        "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes",
+        "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionChangeReviewTests.swift",
+      "bytes": 8768,
+      "sha256": "cf43cbffe71c6513058988c7b93d66e8ea44dcdc0d782c6f044d5afa19259aec",
+      "gitBlob": "ec666f603ce31af12d5e041d4afcd61421ea7e56",
+      "originalTestMethods": [
+        "testEachSideUsesAcknowledgedRevisionAndOriginalBlock",
+        "testAddedAndRemovedBlocksExposeOnlyExistingSide",
+        "testMovedAndEmptyTextBlocksRemainReviewable",
+        "testUnknownOrAmbiguousBlockHasNoPreviewTarget",
+        "testChangingPairCannotOpenPreviousResult",
+        "testCancelledFailedAndLateResultsCannotAuthorizePreview",
+        "testPreviewTargetPreservesExactRevisionAndBlockBytes"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionComparisonPresentationTests.swift",
+      "bytes": 8769,
+      "sha256": "529aac3ff36d87dcc253c59ebebf6cb0bdaa6bda609868b3ad976cf08a44e498",
+      "gitBlob": "9b1479f271cdea13eb7be43cd873cbba02830721",
+      "originalTestMethods": [
+        "testChangingPairHidesAndRetiresAcceptedOriginalText",
+        "testLateCompletionCannotReplaceANewerSelectedPair",
+        "testFailureCancellationAndLateErrorCannotRetainOrReplaceRows",
+        "testAcceptedEmptyComparisonIsDistinctFromNeverComparedAndDuplicateAdmission",
+        "testPairPreservesExactNativeIDBytesAndComparisonDirection"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionHistoryPageTests.swift",
+      "bytes": 9980,
+      "sha256": "b7faff487b6b6269be2eea2cc54eac6e72339a1a01b81b6f4820152241ee867b",
+      "gitBlob": "1d0a19493e9cf449319b1502e97f25c977f12cdc",
+      "originalTestMethods": [
+        "testFirstPageKeepsNativeOrderAndDeduplicatesExactRevisionIDs",
+        "testOlderPageExtendsThreeHundredNativeRowsWithoutLosingOverlapOrSelection",
+        "testEmptyAndNonprogressPagesEndPagingAndKeepAcceptedRows",
+        "testPageThatLoopsToAnAcceptedCursorCannotCauseRepeatedLoads",
+        "testInvalidPagePreservesAcceptedRowsAndCursorForRetry",
+        "testStaleCursorResponseAfterRefreshDoesNotAlterTheNewPage",
+        "testAllNamedEditionsRemainSelectableWithoutFabricatingNativeDates",
+        "testSelectedOlderRevisionKeepsItsRealDateAcrossRefreshAndReturnsToLoadedPages",
+        "testDistinctIDBytesRemainSeparateInPagesCursorsNamesAndSelections"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNamingPresentationTests.swift",
+      "bytes": 7485,
+      "sha256": "00d1729d2695c108db22fa48da27115f6c944282cac64b8c07f676f1cfc13f72",
+      "gitBlob": "25f6ed59e188bde4c6b46c8db445636969642943",
+      "originalTestMethods": [
+        "testCurrentAndNativeTargetsKeepExactIdentityAndNeverReplaceAnExistingDraft",
+        "testHeldFailureRetainsExactTargetAndUserTextWithoutAnotherSubmission",
+        "testReturnedOriginalAcknowledgementCompletesOnceDespiteLaterCancellation",
+        "testOriginalTrimAndCharacterLimitDoNotRewriteTheCapturedName",
+        "testOldResultsCannotDiscardAnotherDraftOrSettleAnExplicitNewAttempt"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionRestorePresentationTests.swift",
+      "bytes": 8558,
+      "sha256": "e8f786c9796aa9385bf3cf04d6314a70e3167e690a184919e7a3f0188af4ed00",
+      "gitBlob": "f3a5a69e9b4dc55d08a25343116b025b8e25cf22",
+      "originalTestMethods": [
+        "testPreparedPlanKeepsExactNativeIDsAndRejectsAnotherTarget",
+        "testRetiredPreparationCannotShowAnObsoleteConfirmation",
+        "testActiveRequestFreezesConsentAndCannotBeDismissedOrDuplicated",
+        "testHeldOriginalFailureAndCancellationKeepAnUnconfirmedExactPlan",
+        "testActualAcknowledgementSurvivesAnAlreadyCancelledConsumerTask",
+        "testPreCallFailureIsNotStartedAndOldCompletionCannotSettleANewAttempt"
+      ]
+    }
+  ],
+  "originalMethodCount": 47,
+  "newCoreMethodCount": 28,
+  "newAppMethodCount": 9,
+  "newAssertionCallCount": 327,
+  "boundaries": [
+    "Core fixtures exercise the actual used transient state and the unchanged original BookmarkStore through its existing metadata protocol.",
+    "App fixtures exercise the actual original controller/owner's rejection paths only; no successful original writer, source binding, account, global service override or RPC permit is manufactured.",
+    "These are source declarations, not passing test results. Swift grammar/typechecking, package/App execution and mounted UI acceptance have not run."
+  ]
+}

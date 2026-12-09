@@ -1,0 +1,1508 @@
+{
+  "schema": "pinkha.footnote-synchronous-source-public-proof.r1",
+  "sourceCommit": "59310446f5806dea24cef47aa70750da5e93a98c",
+  "sourceTree": "0f034c1bcbc1e31ffc17ea70d65e608d56fe6f48",
+  "parentSHAs": [
+    "c1c41bf83514aaefa6a60e06bff841a3eef60c89"
+  ],
+  "ref": {
+    "ref": "refs/heads/codex/chatgpt-wave15-next-footnote-stale-context-repair-20261209-r3",
+    "node_id": "REF_kwDOTOG_cdoATnJlZnMvaGVhZHMvY29kZXgvY2hhdGdwdC13YXZlMTUtbmV4dC1mb290bm90ZS1zdGFsZS1jb250ZXh0LXJlcGFpci0yMDI2MTIwOS1yMw",
+    "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/refs/heads/codex/chatgpt-wave15-next-footnote-stale-context-repair-20261209-r3",
+    "object": {
+      "sha": "59310446f5806dea24cef47aa70750da5e93a98c",
+      "type": "commit",
+      "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/commits/59310446f5806dea24cef47aa70750da5e93a98c"
+    }
+  },
+  "completeSourceCorrection": {
+    "schema": "pinkha.footnote-exact-synchronous-correction.r1",
+    "atUTC": "2026-12-09T11:27:47.851972+00:00",
+    "grantSHA256": "819a0d059997b5b7861ac28afa52fd54f0230d281a7ba81381c9c991a594dc93",
+    "task": "1221314470114906",
+    "base": "c1c41bf83514aaefa6a60e06bff841a3eef60c89",
+    "sourcePath": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigator.swift",
+    "preimage": {
+      "bytes": 22089,
+      "sha256": "ccd5560524ff4dc98bc3b56a999ac6849f89a5b62b03130a50b3b787c9952878",
+      "gitBlob": "4fb90b4470babe43fbf511a29e6f67ad42efe1ed"
+    },
+    "postimage": {
+      "bytes": 22091,
+      "sha256": "7e44b37b4b89fee3545356c93e97a1f9d0e705810c022d4c09d2910caf8c5053",
+      "gitBlob": "7c3596f2bcd3d62f05ad4bcbdeaca90563060f5a"
+    },
+    "completePreimage": "import Foundation\nimport Observation\nimport Combine\nimport UIKit\nimport PinkhaKit\n\n/// Actual transient state used by the session below. It owns no native writer,\n/// permission or navigation generation; the original controller owns those.\nstruct PinkhaFootnoteNavigatorPresentation: Sendable {\n    struct Action: Sendable, Equatable {\n        let sessionID: UUID\n        let id: UUID\n        let request: PinkhaFootnoteNavigator.Request\n    }\n\n    let id: UUID\n    private(set) var readID: UUID?\n    private(set) var snapshotID: UUID?\n    private(set) var action: Action?\n    private(set) var handoff: Action?\n    private(set) var isFresh = false\n    private(set) var isRetired = false\n\n    init(id: UUID = UUID()) { self.id = id }\n\n    mutating func beginRead(id: UUID = UUID()) -> UUID? {\n        guard !isRetired else { return nil }\n        readID = id\n        isFresh = false\n        action = nil\n        handoff = nil\n        return id\n    }\n\n    func acceptsRead(_ id: UUID) -> Bool { !isRetired && readID == id }\n\n    @discardableResult\n    mutating func finishRead(_ id: UUID, snapshotID: UUID) -> Bool {\n        guard acceptsRead(id) else { return false }\n        readID = nil\n        self.snapshotID = snapshotID\n        isFresh = true\n        return true\n    }\n\n    @discardableResult\n    mutating func failRead(_ id: UUID) -> Bool {\n        guard acceptsRead(id) else { return false }\n        readID = nil\n        isFresh = false\n        return true\n    }\n\n    /// A query/selection change cancels only navigation. A same-document read\n    /// remains useful and will apply the latest query when it completes.\n    mutating func selectionChanged() {\n        guard !isRetired else { return }\n        action = nil\n        handoff = nil\n    }\n\n    mutating func sourceChanged() {\n        guard !isRetired else { return }\n        readID = nil\n        action = nil\n        handoff = nil\n        isFresh = false\n    }\n\n    mutating func beginAction(_ request: PinkhaFootnoteNavigator.Request,\n                              id: UUID = UUID()) -> Action? {\n        guard !isRetired, isFresh, readID == nil, action == nil,\n              snapshotID == request.snapshotID else { return nil }\n        handoff = nil\n        let action = Action(sessionID: self.id, id: id, request: request)\n        self.action = action\n        return action\n    }\n\n    func acceptsAction(_ value: Action) -> Bool {\n        !isRetired && isFresh && readID == nil && value.sessionID == id\n            && action == value && snapshotID == value.request.snapshotID\n    }\n\n    @discardableResult\n    mutating func handOff(_ value: Action) -> Bool {\n        guard acceptsAction(value) else { return false }\n        action = nil\n        handoff = value\n        return true\n    }\n\n    /// Accepted native work may outlive its own sheet, but never an explicit\n    /// Close, a replacement request or another session's dismissal callback.\n    func acceptsHandoff(_ value: Action) -> Bool {\n        value.sessionID == id && handoff == value\n    }\n\n    @discardableResult\n    mutating func failAction(_ value: Action) -> Bool {\n        guard value.sessionID == id, action == value || handoff == value else { return false }\n        action = nil\n        handoff = nil\n        return true\n    }\n\n    @discardableResult\n    mutating func disappear(sessionID: UUID) -> Bool {\n        guard sessionID == id, !isRetired else { return false }\n        readID = nil\n        action = nil\n        isRetired = true\n        return true\n    }\n\n    mutating func close() {\n        readID = nil\n        action = nil\n        handoff = nil\n        isFresh = false\n        isRetired = true\n    }\n}\n\n@Observable\n@MainActor\nfileprivate final class PinkhaFootnoteNavigatorLifetime {\n    var presentation: PinkhaFootnoteNavigatorPresentation\n    init(id: UUID) { presentation = .init(id: id) }\n}\n\n/// Read-only original native consumer. The required body handoff closure is\n/// supplied by the ORIGINAL authoring host once its owner wires the entry.\n/// There is intentionally no default/no-op bridge or alternate presenter.\n@Observable\n@MainActor\nfinal class PinkhaNativeFootnoteNavigator {\n    typealias Core = PinkhaFootnoteNavigator\n    typealias Action = PinkhaFootnoteNavigatorPresentation.Action\n\n    let controller: PinkhaAuthoringController\n    private(set) var navigator: Core?\n    private(set) var visibleRows: [Core.Row] = []\n    private(set) var selection = Core.Selection()\n    private(set) var query = \"\"\n    private(set) var status: Core.Status = .all\n    private(set) var error: Error?\n    private var locale = Locale.current\n    private let lifetime: PinkhaFootnoteNavigatorLifetime\n    @ObservationIgnored private let originalContext: PinkhaNativeBlockNavigation.Context\n    @ObservationIgnored private let navigateBody: @MainActor (BodyNavigation) throws -> Void\n    @ObservationIgnored private var presentationIsCurrent: (@MainActor () -> Bool)?\n    @ObservationIgnored private weak var editor: EditorPageController?\n    @ObservationIgnored private var source: PinkhaNativeFootnoteSourceFence?\n    @ObservationIgnored private var subscription: AnyCancellable?\n    @ObservationIgnored private var readTask: Task<Void, Never>?\n    @ObservationIgnored private var actionTask: Task<Void, Never>?\n    @ObservationIgnored private var didStart = false\n\n    var id: UUID { lifetime.presentation.id }\n    var isRetired: Bool { lifetime.presentation.isRetired }\n    var isLoading: Bool { lifetime.presentation.readID != nil }\n    var isPreparingNavigation: Bool { lifetime.presentation.action != nil }\n    var isStale: Bool { navigator != nil && !lifetime.presentation.isFresh }\n    var canFilter: Bool { !isRetired && navigator != nil }\n    var canNavigate: Bool {\n        !isRetired && lifetime.presentation.isFresh && !isLoading && !isPreparingNavigation\n    }\n    var selectedRow: Core.Row? {\n        guard let anchor = selection.anchor else { return nil }\n        return visibleRows.first { $0.anchor == anchor }\n    }\n    var position: Int? { selection.position(in: visibleRows) }\n\n    init(id: UUID = UUID(), controller: PinkhaAuthoringController, editor: EditorPageController,\n         presentationIsCurrent: @escaping @MainActor () -> Bool,\n         navigateBody: @escaping @MainActor (BodyNavigation) throws -> Void) throws {\n        try controller.authorizeRead()\n        guard let owner = controller.nativeOwner,\n              editor.viewModel?.pinkhaOriginalWriteOwner === owner else {\n            throw PinkhaNativeBlockNavigationError.staleContext\n        }\n        try owner.validateDocument(controller.document)\n        let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly)\n        guard context.document === controller.document else {\n            throw PinkhaNativeBlockNavigationError.staleContext\n        }\n        originalContext = context\n        lifetime = PinkhaFootnoteNavigatorLifetime(id: id)\n        self.controller = controller\n        self.editor = editor\n        self.navigateBody = navigateBody\n        self.presentationIsCurrent = presentationIsCurrent\n        subscription = controller.document.syncPublisher.sink { [weak self] _ in\n            Task { @MainActor [weak self] in self?.originalSourceDidPublish() }\n        }\n    }\n\n    deinit {\n        readTask?.cancel()\n        actionTask?.cancel()\n        subscription?.cancel()\n    }\n\n    func start(locale: Locale) {\n        guard !didStart, !isRetired else { return }\n        didStart = true\n        self.locale = locale\n        refresh()\n    }\n\n    func localeDidChange(_ locale: Locale) {\n        guard !isRetired, !self.locale.identifier.utf8.elementsEqual(locale.identifier.utf8) else { return }\n        self.locale = locale\n        applyFilters()\n        refresh()\n    }\n\n    func setQuery(_ value: String) {\n        guard canFilter, !query.utf8.elementsEqual(value.utf8) else { return }\n        cancelOwnNavigation()\n        query = value\n        lifetime.presentation.selectionChanged()\n        applyFilters()\n    }\n\n    func setStatus(_ value: Core.Status) {\n        guard canFilter, status != value else { return }\n        cancelOwnNavigation()\n        status = value\n        lifetime.presentation.selectionChanged()\n        applyFilters()\n    }\n\n    func select(_ anchor: PinkhaSemanticTextAnchor?) {\n        guard canFilter, selection.anchor != anchor else { return }\n        guard selection.select(anchor, in: visibleRows) else { return }\n        cancelOwnNavigation()\n        lifetime.presentation.selectionChanged()\n    }\n\n    func move(_ direction: Core.Direction) {\n        guard canFilter, selection.canMove(direction, in: visibleRows) else { return }\n        cancelOwnNavigation()\n        lifetime.presentation.selectionChanged()\n        _ = selection.move(direction, in: visibleRows)\n    }\n\n    func refresh() {\n        guard !isRetired else { return }\n        cancelOwnNavigation()\n        readTask?.cancel()\n        guard let readID = lifetime.presentation.beginRead() else { return }\n        error = nil\n        readTask = Task { @MainActor [weak self] in\n            guard let self else { return }\n            do {\n                let prepared = try await readOriginal()\n                guard lifetime.presentation.acceptsRead(readID) else { return }\n                try validate()\n                guard lifetime.presentation.finishRead(readID, snapshotID: prepared.navigator.id) else { return }\n                navigator = prepared.navigator\n                source = prepared.source\n                readTask = nil\n                // Keep the latest query even if it changed while the read ran.\n                applyFilters()\n            } catch {\n                guard lifetime.presentation.failRead(readID) else { return }\n                readTask = nil\n                if !Task.isCancelled { recordFailure(error) }\n                // Old rows stay visible with isStale=true unless the actual\n                // document/account/owner/presentation has retired.\n            }\n        }\n    }\n\n    func openBody(_ blockID: String? = nil) { open(.body, bodyBlockID: blockID) }\n    func openReference() { open(.reference) }\n\n    func close() {\n        guard !isRetired else { return }\n        controller.cancelPendingNavigation()\n        lifetime.presentation.close()\n        stopPreparation()\n    }\n\n    func presentationDidDisappear(sessionID: UUID) {\n        guard lifetime.presentation.disappear(sessionID: sessionID) else { return }\n        stopPreparation()\n        // Preserve the original controller's intentional-dismissal exception.\n        // Merely hiding a sheet does not make a prepared action acceptable.\n        controller.presentationDidDisappear()\n    }\n\n    private func applyFilters() {\n        visibleRows = navigator?.filteredRows(query: query, status: status, locale: locale) ?? []\n        selection.reconcile(in: visibleRows)\n    }\n\n    private func validate() throws {\n        try Task.checkCancellation()\n        guard !isRetired, presentationIsCurrent?() == true, let editor, try originalContext.validate() === editor,\n              originalContext.document === controller.document,\n              let owner = controller.nativeOwner,\n              editor.viewModel?.pinkhaOriginalWriteOwner === owner else {\n            throw PinkhaNativeBlockNavigationError.staleContext\n        }\n        try owner.validateDocument(controller.document)\n        try controller.authorizeRead()\n    }\n\n    private func originalSourceDidPublish() {\n        guard !isRetired, navigator != nil, let source else { return }\n        do {\n            try validate()\n            try source.validate(in: controller.document)\n        } catch {\n            cancelOwnNavigation()\n            readTask?.cancel()\n            readTask = nil\n            recordFailure(error)\n        }\n    }\n\n    /// Only an actual original-context check may retain an old display. A\n    /// different document/account/owner must not keep its text on this route.\n    private func recordFailure(_ error: Error) {\n        if presentationIsCurrent?() != true || (try? originalContext.validate()) == nil {\n            lifetime.presentation.close()\n            stopPreparation()\n            navigator = nil\n            source = nil\n            visibleRows = []\n            selection = .init()\n            controller.presentationDidDisappear()\n        } else {\n            lifetime.presentation.sourceChanged()\n        }\n        self.error = error\n    }\n\n    func originalNavigationReportedFailure() {\n        guard !isRetired, lifetime.presentation.handoff != nil, controller.message != nil else { return }\n        cancelOwnNavigation()\n        lifetime.presentation.sourceChanged()\n    }\n\n    private func cancelOwnNavigation() {\n        actionTask?.cancel()\n        actionTask = nil\n        if lifetime.presentation.handoff != nil { controller.cancelPendingNavigation() }\n        lifetime.presentation.selectionChanged()\n    }\n\n    private func stopPreparation() {\n        readTask?.cancel(); readTask = nil\n        actionTask?.cancel(); actionTask = nil\n        subscription?.cancel(); subscription = nil\n        // Release the original host predicate on retirement; a SwiftUI Binding\n        // captured by that predicate must not retain this dismissed session.\n        presentationIsCurrent = nil\n    }\n\n    private struct Prepared {\n        let navigator: Core\n        let source: PinkhaNativeFootnoteSourceFence\n        let context: PinkhaNativeBlockNavigation.Context\n    }\n\n    private func readOriginal() async throws -> Prepared {\n        try validate()\n        guard let editor else { throw PinkhaNativeBlockNavigationError.staleContext }\n        let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .unchanged)\n        let source = try PinkhaNativeFootnoteSourceFence(document: controller.document)\n        let snapshot = try await controller.snapshot(locale: locale, forNavigation: true)\n        try validate()\n        try context.validate()\n        try source.validate(in: controller.document)\n        try PinkhaNativeFootnoteSourceFence.validateProjection(snapshot, in: controller.document)\n        // One original projection per read. No second resolver or UI-thread\n        // traversal is substituted for its canonical semantics.\n        let work = Task.detached(priority: .userInitiated) {\n            try Task.checkCancellation()\n            let value = try Core(snapshot: snapshot)\n            try Task.checkCancellation()\n            return value\n        }\n        let navigator = try await withTaskCancellationHandler {\n            try await work.value\n        } onCancel: {\n            work.cancel()\n        }\n        try validate()\n        try context.validate()\n        try source.validate(in: controller.document)\n        return .init(navigator: navigator, source: source, context: context)\n    }\n\n    private func open(_ destination: Core.Destination, bodyBlockID: String? = nil) {\n        guard canNavigate, let navigator, let row = selectedRow else { return }\n        cancelOwnNavigation()\n        do {\n            try validate()\n            let request = try navigator.request(anchor: row.anchor, destination: destination,\n                bodyBlockID: bodyBlockID, query: query, status: status, locale: locale)\n            guard let action = lifetime.presentation.beginAction(request) else { return }\n            error = nil\n            actionTask = Task { @MainActor [weak self] in\n                guard let self else { return }\n                do {\n                    let prepared = try await readOriginal()\n                    guard lifetime.presentation.acceptsAction(action),\n                          selection.anchor == request.anchor,\n                          visibleRows.contains(where: { $0.anchor == request.anchor }) else { return }\n                    let freshRow = try prepared.navigator.validate(request)\n                    try validate()\n                    try prepared.context.validate()\n                    try prepared.source.validate(in: controller.document)\n                    _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: request.anchor,\n                        bodyBlockID: request.bodyBlockID, in: controller.document)\n                    switch request.destination {\n                    case .reference:\n                        guard freshRow.issue == nil, !freshRow.fragments.isEmpty,\n                              lifetime.presentation.handOff(action) else { return }\n                        actionTask = nil\n                        // The ORIGINAL controller resolves again and owns its\n                        // cancellation, real dismissal and native range reveal.\n                        controller.navigateReference(request.anchor, bodyBlockID: request.bodyBlockID)\n                    case .body:\n                        guard let editor else { throw PinkhaNativeBlockNavigationError.staleContext }\n                        let retained = try PinkhaNativeBlockNavigation.Context(editor: editor,\n                            presentation: .documentOnly)\n                        let witness = try prepared.source.witness(for: [request.bodyBlockID],\n                            in: controller.document)\n                        let handoff = BodyNavigation(action: action, lifetime: lifetime,\n                            controller: controller, accepted: prepared.context, retained: retained,\n                            completeSource: prepared.source, witness: witness)\n                        guard lifetime.presentation.handOff(action) else { return }\n                        try handoff.validateBeforeDismissal()\n                        try navigateBody(handoff)\n                        actionTask = nil\n                    }\n                } catch {\n                    let hadHandoff = lifetime.presentation.acceptsHandoff(action)\n                    guard lifetime.presentation.failAction(action), !isRetired else { return }\n                    actionTask = nil\n                    if hadHandoff { controller.cancelPendingNavigation() }\n                    if !Task.isCancelled { recordFailure(error) }\n                }\n            }\n        } catch {\n            self.error = error\n        }\n    }\n\n    /// Fully prepared original-body work, retained by the original controller's\n    /// navigationTask after its REAL dismissal completion. A caller must supply\n    /// its existing generation check. There is no alternate navigation task,\n    /// presenter, timed \"dismissal\" assumption or successful default closure.\n    @MainActor\n    final class BodyNavigation {\n        let action: Action\n        private let lifetime: PinkhaFootnoteNavigatorLifetime\n        private let controller: PinkhaAuthoringController\n        private let accepted: PinkhaNativeBlockNavigation.Context\n        private let retained: PinkhaNativeBlockNavigation.Context\n        private let completeSource: PinkhaNativeFootnoteSourceFence\n        private let witness: PinkhaNativeFootnoteSourceFence\n        private var didBeginReveal = false\n\n        fileprivate init(action: Action, lifetime: PinkhaFootnoteNavigatorLifetime,\n                         controller: PinkhaAuthoringController,\n                         accepted: PinkhaNativeBlockNavigation.Context,\n                         retained: PinkhaNativeBlockNavigation.Context,\n                         completeSource: PinkhaNativeFootnoteSourceFence,\n                         witness: PinkhaNativeFootnoteSourceFence) {\n            self.action = action; self.lifetime = lifetime; self.controller = controller\n            self.accepted = accepted; self.retained = retained\n            self.completeSource = completeSource; self.witness = witness\n        }\n\n        func validateBeforeDismissal() throws {\n            try requireHandoff()\n            try accepted.validate()\n            try retained.validate()\n            try controller.authorizeRead()\n            try completeSource.validate(in: controller.document)\n            _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: action.request.anchor,\n                bodyBlockID: action.request.bodyBlockID, in: controller.document)\n        }\n\n        func revealAfterActualDismissal(\n            validateOriginalGeneration: @escaping @MainActor () throws -> Void\n        ) async throws {\n            guard !didBeginReveal else { throw CancellationError() }\n            didBeginReveal = true\n            try requireHandoff()\n            try validateOriginalGeneration()\n            let editor = try retained.validate()\n            // documentOnly retained identity never admits the reveal. The real\n            // UIKit chain must now independently prove that the editor is free.\n            let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered)\n            try controller.authorizeRead()\n            try completeSource.validate(in: controller.document)\n            try await PinkhaNativeBlockNavigation.reveal(blockID: action.request.bodyBlockID, from: editor) {\n                try self.requireHandoff()\n                try validateOriginalGeneration()\n                try context.validate()\n                try self.retained.validate()\n                try self.controller.authorizeRead()\n                try self.witness.validate(in: self.controller.document)\n                _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: self.action.request.anchor,\n                    bodyBlockID: self.action.request.bodyBlockID, in: self.controller.document)\n            }\n            try requireHandoff()\n            try validateOriginalGeneration()\n            try context.validate()\n            try completeSource.validate(in: controller.document)\n            _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: action.request.anchor,\n                bodyBlockID: action.request.bodyBlockID, in: controller.document)\n        }\n\n        private func requireHandoff() throws {\n            try Task.checkCancellation()\n            guard lifetime.presentation.acceptsHandoff(action) else { throw CancellationError() }\n        }\n    }\n}\n",
+    "completePostimage": "import Foundation\nimport Observation\nimport Combine\nimport UIKit\nimport PinkhaKit\n\n/// Actual transient state used by the session below. It owns no native writer,\n/// permission or navigation generation; the original controller owns those.\nstruct PinkhaFootnoteNavigatorPresentation: Sendable {\n    struct Action: Sendable, Equatable {\n        let sessionID: UUID\n        let id: UUID\n        let request: PinkhaFootnoteNavigator.Request\n    }\n\n    let id: UUID\n    private(set) var readID: UUID?\n    private(set) var snapshotID: UUID?\n    private(set) var action: Action?\n    private(set) var handoff: Action?\n    private(set) var isFresh = false\n    private(set) var isRetired = false\n\n    init(id: UUID = UUID()) { self.id = id }\n\n    mutating func beginRead(id: UUID = UUID()) -> UUID? {\n        guard !isRetired else { return nil }\n        readID = id\n        isFresh = false\n        action = nil\n        handoff = nil\n        return id\n    }\n\n    func acceptsRead(_ id: UUID) -> Bool { !isRetired && readID == id }\n\n    @discardableResult\n    mutating func finishRead(_ id: UUID, snapshotID: UUID) -> Bool {\n        guard acceptsRead(id) else { return false }\n        readID = nil\n        self.snapshotID = snapshotID\n        isFresh = true\n        return true\n    }\n\n    @discardableResult\n    mutating func failRead(_ id: UUID) -> Bool {\n        guard acceptsRead(id) else { return false }\n        readID = nil\n        isFresh = false\n        return true\n    }\n\n    /// A query/selection change cancels only navigation. A same-document read\n    /// remains useful and will apply the latest query when it completes.\n    mutating func selectionChanged() {\n        guard !isRetired else { return }\n        action = nil\n        handoff = nil\n    }\n\n    mutating func sourceChanged() {\n        guard !isRetired else { return }\n        readID = nil\n        action = nil\n        handoff = nil\n        isFresh = false\n    }\n\n    mutating func beginAction(_ request: PinkhaFootnoteNavigator.Request,\n                              id: UUID = UUID()) -> Action? {\n        guard !isRetired, isFresh, readID == nil, action == nil,\n              snapshotID == request.snapshotID else { return nil }\n        handoff = nil\n        let action = Action(sessionID: self.id, id: id, request: request)\n        self.action = action\n        return action\n    }\n\n    func acceptsAction(_ value: Action) -> Bool {\n        !isRetired && isFresh && readID == nil && value.sessionID == id\n            && action == value && snapshotID == value.request.snapshotID\n    }\n\n    @discardableResult\n    mutating func handOff(_ value: Action) -> Bool {\n        guard acceptsAction(value) else { return false }\n        action = nil\n        handoff = value\n        return true\n    }\n\n    /// Accepted native work may outlive its own sheet, but never an explicit\n    /// Close, a replacement request or another session's dismissal callback.\n    func acceptsHandoff(_ value: Action) -> Bool {\n        value.sessionID == id && handoff == value\n    }\n\n    @discardableResult\n    mutating func failAction(_ value: Action) -> Bool {\n        guard value.sessionID == id, action == value || handoff == value else { return false }\n        action = nil\n        handoff = nil\n        return true\n    }\n\n    @discardableResult\n    mutating func disappear(sessionID: UUID) -> Bool {\n        guard sessionID == id, !isRetired else { return false }\n        readID = nil\n        action = nil\n        isRetired = true\n        return true\n    }\n\n    mutating func close() {\n        readID = nil\n        action = nil\n        handoff = nil\n        isFresh = false\n        isRetired = true\n    }\n}\n\n@Observable\n@MainActor\nfileprivate final class PinkhaFootnoteNavigatorLifetime {\n    var presentation: PinkhaFootnoteNavigatorPresentation\n    init(id: UUID) { presentation = .init(id: id) }\n}\n\n/// Read-only original native consumer. The required body handoff closure is\n/// supplied by the ORIGINAL authoring host once its owner wires the entry.\n/// There is intentionally no default/no-op bridge or alternate presenter.\n@Observable\n@MainActor\nfinal class PinkhaNativeFootnoteNavigator {\n    typealias Core = PinkhaFootnoteNavigator\n    typealias Action = PinkhaFootnoteNavigatorPresentation.Action\n\n    let controller: PinkhaAuthoringController\n    private(set) var navigator: Core?\n    private(set) var visibleRows: [Core.Row] = []\n    private(set) var selection = Core.Selection()\n    private(set) var query = \"\"\n    private(set) var status: Core.Status = .all\n    private(set) var error: Error?\n    private var locale = Locale.current\n    private let lifetime: PinkhaFootnoteNavigatorLifetime\n    @ObservationIgnored private let originalContext: PinkhaNativeBlockNavigation.Context\n    @ObservationIgnored private let navigateBody: @MainActor (BodyNavigation) throws -> Void\n    @ObservationIgnored private var presentationIsCurrent: (@MainActor () -> Bool)?\n    @ObservationIgnored private weak var editor: EditorPageController?\n    @ObservationIgnored private var source: PinkhaNativeFootnoteSourceFence?\n    @ObservationIgnored private var subscription: AnyCancellable?\n    @ObservationIgnored private var readTask: Task<Void, Never>?\n    @ObservationIgnored private var actionTask: Task<Void, Never>?\n    @ObservationIgnored private var didStart = false\n\n    var id: UUID { lifetime.presentation.id }\n    var isRetired: Bool { lifetime.presentation.isRetired }\n    var isLoading: Bool { lifetime.presentation.readID != nil }\n    var isPreparingNavigation: Bool { lifetime.presentation.action != nil }\n    var isStale: Bool { navigator != nil && !lifetime.presentation.isFresh }\n    var canFilter: Bool { !isRetired && navigator != nil }\n    var canNavigate: Bool {\n        !isRetired && lifetime.presentation.isFresh && !isLoading && !isPreparingNavigation\n    }\n    var selectedRow: Core.Row? {\n        guard let anchor = selection.anchor else { return nil }\n        return visibleRows.first { $0.anchor == anchor }\n    }\n    var position: Int? { selection.position(in: visibleRows) }\n\n    init(id: UUID = UUID(), controller: PinkhaAuthoringController, editor: EditorPageController,\n         presentationIsCurrent: @escaping @MainActor () -> Bool,\n         navigateBody: @escaping @MainActor (BodyNavigation) throws -> Void) throws {\n        try controller.authorizeRead()\n        guard let owner = controller.nativeOwner,\n              editor.viewModel?.pinkhaOriginalWriteOwner === owner else {\n            throw PinkhaNativeBlockNavigationError.staleContext\n        }\n        try owner.validateDocument(controller.document)\n        let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly)\n        guard context.document === controller.document else {\n            throw PinkhaNativeBlockNavigationError.staleContext\n        }\n        originalContext = context\n        lifetime = PinkhaFootnoteNavigatorLifetime(id: id)\n        self.controller = controller\n        self.editor = editor\n        self.navigateBody = navigateBody\n        self.presentationIsCurrent = presentationIsCurrent\n        subscription = controller.document.syncPublisher.sink { [weak self] _ in\n            Task { @MainActor [weak self] in self?.originalSourceDidPublish() }\n        }\n    }\n\n    deinit {\n        readTask?.cancel()\n        actionTask?.cancel()\n        subscription?.cancel()\n    }\n\n    func start(locale: Locale) {\n        guard !didStart, !isRetired else { return }\n        didStart = true\n        self.locale = locale\n        refresh()\n    }\n\n    func localeDidChange(_ locale: Locale) {\n        guard !isRetired, !self.locale.identifier.utf8.elementsEqual(locale.identifier.utf8) else { return }\n        self.locale = locale\n        applyFilters()\n        refresh()\n    }\n\n    func setQuery(_ value: String) {\n        guard canFilter, !query.utf8.elementsEqual(value.utf8) else { return }\n        cancelOwnNavigation()\n        query = value\n        lifetime.presentation.selectionChanged()\n        applyFilters()\n    }\n\n    func setStatus(_ value: Core.Status) {\n        guard canFilter, status != value else { return }\n        cancelOwnNavigation()\n        status = value\n        lifetime.presentation.selectionChanged()\n        applyFilters()\n    }\n\n    func select(_ anchor: PinkhaSemanticTextAnchor?) {\n        guard canFilter, selection.anchor != anchor else { return }\n        guard selection.select(anchor, in: visibleRows) else { return }\n        cancelOwnNavigation()\n        lifetime.presentation.selectionChanged()\n    }\n\n    func move(_ direction: Core.Direction) {\n        guard canFilter, selection.canMove(direction, in: visibleRows) else { return }\n        cancelOwnNavigation()\n        lifetime.presentation.selectionChanged()\n        _ = selection.move(direction, in: visibleRows)\n    }\n\n    func refresh() {\n        guard !isRetired else { return }\n        cancelOwnNavigation()\n        readTask?.cancel()\n        guard let readID = lifetime.presentation.beginRead() else { return }\n        error = nil\n        readTask = Task { @MainActor [weak self] in\n            guard let self else { return }\n            do {\n                let prepared = try await readOriginal()\n                guard lifetime.presentation.acceptsRead(readID) else { return }\n                try validate()\n                guard lifetime.presentation.finishRead(readID, snapshotID: prepared.navigator.id) else { return }\n                navigator = prepared.navigator\n                source = prepared.source\n                readTask = nil\n                // Keep the latest query even if it changed while the read ran.\n                applyFilters()\n            } catch {\n                guard lifetime.presentation.failRead(readID) else { return }\n                readTask = nil\n                if !Task.isCancelled { recordFailure(error) }\n                // Old rows stay visible with isStale=true unless the actual\n                // document/account/owner/presentation has retired.\n            }\n        }\n    }\n\n    func openBody(_ blockID: String? = nil) { open(.body, bodyBlockID: blockID) }\n    func openReference() { open(.reference) }\n\n    func close() {\n        guard !isRetired else { return }\n        controller.cancelPendingNavigation()\n        lifetime.presentation.close()\n        stopPreparation()\n    }\n\n    func presentationDidDisappear(sessionID: UUID) {\n        guard lifetime.presentation.disappear(sessionID: sessionID) else { return }\n        stopPreparation()\n        // Preserve the original controller's intentional-dismissal exception.\n        // Merely hiding a sheet does not make a prepared action acceptable.\n        controller.presentationDidDisappear()\n    }\n\n    private func applyFilters() {\n        visibleRows = navigator?.filteredRows(query: query, status: status, locale: locale) ?? []\n        selection.reconcile(in: visibleRows)\n    }\n\n    private func validate() throws {\n        try Task.checkCancellation()\n        guard !isRetired, presentationIsCurrent?() == true, let editor, try originalContext.validate() === editor,\n              originalContext.document === controller.document,\n              let owner = controller.nativeOwner,\n              editor.viewModel?.pinkhaOriginalWriteOwner === owner else {\n            throw PinkhaNativeBlockNavigationError.staleContext\n        }\n        try owner.validateDocument(controller.document)\n        try controller.authorizeRead()\n    }\n\n    private func originalSourceDidPublish() {\n        guard !isRetired, navigator != nil, let source else { return }\n        do {\n            try validate()\n            try source.validate(in: controller.document)\n        } catch {\n            cancelOwnNavigation()\n            readTask?.cancel()\n            readTask = nil\n            recordFailure(error)\n        }\n    }\n\n    /// Only an actual original-context check may retain an old display. A\n    /// different document/account/owner must not keep its text on this route.\n    private func recordFailure(_ error: Error) {\n        if presentationIsCurrent?() != true || (try? originalContext.validate()) == nil {\n            lifetime.presentation.close()\n            stopPreparation()\n            navigator = nil\n            source = nil\n            visibleRows = []\n            selection = .init()\n            controller.presentationDidDisappear()\n        } else {\n            lifetime.presentation.sourceChanged()\n        }\n        self.error = error\n    }\n\n    func originalNavigationReportedFailure() {\n        guard !isRetired, lifetime.presentation.handoff != nil, controller.message != nil else { return }\n        cancelOwnNavigation()\n        lifetime.presentation.sourceChanged()\n    }\n\n    private func cancelOwnNavigation() {\n        actionTask?.cancel()\n        actionTask = nil\n        if lifetime.presentation.handoff != nil { controller.cancelPendingNavigation() }\n        lifetime.presentation.selectionChanged()\n    }\n\n    private func stopPreparation() {\n        readTask?.cancel(); readTask = nil\n        actionTask?.cancel(); actionTask = nil\n        subscription?.cancel(); subscription = nil\n        // Release the original host predicate on retirement; a SwiftUI Binding\n        // captured by that predicate must not retain this dismissed session.\n        presentationIsCurrent = nil\n    }\n\n    private struct Prepared {\n        let navigator: Core\n        let source: PinkhaNativeFootnoteSourceFence\n        let context: PinkhaNativeBlockNavigation.Context\n    }\n\n    private func readOriginal() async throws -> Prepared {\n        try validate()\n        guard let editor else { throw PinkhaNativeBlockNavigationError.staleContext }\n        let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .unchanged)\n        let source = try PinkhaNativeFootnoteSourceFence(document: controller.document)\n        let snapshot = try await controller.snapshot(locale: locale, forNavigation: true)\n        try validate()\n        try context.validate()\n        try source.validate(in: controller.document)\n        try PinkhaNativeFootnoteSourceFence.validateProjection(snapshot, in: controller.document)\n        // One original projection per read. No second resolver or UI-thread\n        // traversal is substituted for its canonical semantics.\n        let work = Task.detached(priority: .userInitiated) {\n            try Task.checkCancellation()\n            let value = try Core(snapshot: snapshot)\n            try Task.checkCancellation()\n            return value\n        }\n        let navigator = try await withTaskCancellationHandler {\n            try await work.value\n        } onCancel: {\n            work.cancel()\n        }\n        try validate()\n        try context.validate()\n        try source.validate(in: controller.document)\n        return .init(navigator: navigator, source: source, context: context)\n    }\n\n    private func open(_ destination: Core.Destination, bodyBlockID: String? = nil) {\n        guard canNavigate, let navigator, let row = selectedRow else { return }\n        cancelOwnNavigation()\n        do {\n            try validate()\n            let request = try navigator.request(anchor: row.anchor, destination: destination,\n                bodyBlockID: bodyBlockID, query: query, status: status, locale: locale)\n            guard let action = lifetime.presentation.beginAction(request) else { return }\n            error = nil\n            actionTask = Task { @MainActor [weak self] in\n                guard let self else { return }\n                do {\n                    let prepared = try await readOriginal()\n                    guard lifetime.presentation.acceptsAction(action),\n                          selection.anchor == request.anchor,\n                          visibleRows.contains(where: { $0.anchor == request.anchor }) else { return }\n                    let freshRow = try prepared.navigator.validate(request)\n                    try validate()\n                    try prepared.context.validate()\n                    try prepared.source.validate(in: controller.document)\n                    _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: request.anchor,\n                        bodyBlockID: request.bodyBlockID, in: controller.document)\n                    switch request.destination {\n                    case .reference:\n                        guard freshRow.issue == nil, !freshRow.fragments.isEmpty,\n                              lifetime.presentation.handOff(action) else { return }\n                        actionTask = nil\n                        // The ORIGINAL controller resolves again and owns its\n                        // cancellation, real dismissal and native range reveal.\n                        controller.navigateReference(request.anchor, bodyBlockID: request.bodyBlockID)\n                    case .body:\n                        guard let editor else { throw PinkhaNativeBlockNavigationError.staleContext }\n                        let retained = try PinkhaNativeBlockNavigation.Context(editor: editor,\n                            presentation: .documentOnly)\n                        let witness = try prepared.source.witness(for: [request.bodyBlockID],\n                            in: controller.document)\n                        let handoff = BodyNavigation(action: action, lifetime: lifetime,\n                            controller: controller, accepted: prepared.context, retained: retained,\n                            completeSource: prepared.source, witness: witness)\n                        guard lifetime.presentation.handOff(action) else { return }\n                        try handoff.validateBeforeDismissal()\n                        try navigateBody(handoff)\n                        actionTask = nil\n                    }\n                } catch {\n                    let hadHandoff = lifetime.presentation.acceptsHandoff(action)\n                    guard lifetime.presentation.failAction(action), !isRetired else { return }\n                    actionTask = nil\n                    if hadHandoff { controller.cancelPendingNavigation() }\n                    if !Task.isCancelled { recordFailure(error) }\n                }\n            }\n        } catch {\n            recordFailure(error)\n        }\n    }\n\n    /// Fully prepared original-body work, retained by the original controller's\n    /// navigationTask after its REAL dismissal completion. A caller must supply\n    /// its existing generation check. There is no alternate navigation task,\n    /// presenter, timed \"dismissal\" assumption or successful default closure.\n    @MainActor\n    final class BodyNavigation {\n        let action: Action\n        private let lifetime: PinkhaFootnoteNavigatorLifetime\n        private let controller: PinkhaAuthoringController\n        private let accepted: PinkhaNativeBlockNavigation.Context\n        private let retained: PinkhaNativeBlockNavigation.Context\n        private let completeSource: PinkhaNativeFootnoteSourceFence\n        private let witness: PinkhaNativeFootnoteSourceFence\n        private var didBeginReveal = false\n\n        fileprivate init(action: Action, lifetime: PinkhaFootnoteNavigatorLifetime,\n                         controller: PinkhaAuthoringController,\n                         accepted: PinkhaNativeBlockNavigation.Context,\n                         retained: PinkhaNativeBlockNavigation.Context,\n                         completeSource: PinkhaNativeFootnoteSourceFence,\n                         witness: PinkhaNativeFootnoteSourceFence) {\n            self.action = action; self.lifetime = lifetime; self.controller = controller\n            self.accepted = accepted; self.retained = retained\n            self.completeSource = completeSource; self.witness = witness\n        }\n\n        func validateBeforeDismissal() throws {\n            try requireHandoff()\n            try accepted.validate()\n            try retained.validate()\n            try controller.authorizeRead()\n            try completeSource.validate(in: controller.document)\n            _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: action.request.anchor,\n                bodyBlockID: action.request.bodyBlockID, in: controller.document)\n        }\n\n        func revealAfterActualDismissal(\n            validateOriginalGeneration: @escaping @MainActor () throws -> Void\n        ) async throws {\n            guard !didBeginReveal else { throw CancellationError() }\n            didBeginReveal = true\n            try requireHandoff()\n            try validateOriginalGeneration()\n            let editor = try retained.validate()\n            // documentOnly retained identity never admits the reveal. The real\n            // UIKit chain must now independently prove that the editor is free.\n            let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered)\n            try controller.authorizeRead()\n            try completeSource.validate(in: controller.document)\n            try await PinkhaNativeBlockNavigation.reveal(blockID: action.request.bodyBlockID, from: editor) {\n                try self.requireHandoff()\n                try validateOriginalGeneration()\n                try context.validate()\n                try self.retained.validate()\n                try self.controller.authorizeRead()\n                try self.witness.validate(in: self.controller.document)\n                _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: self.action.request.anchor,\n                    bodyBlockID: self.action.request.bodyBlockID, in: self.controller.document)\n            }\n            try requireHandoff()\n            try validateOriginalGeneration()\n            try context.validate()\n            try completeSource.validate(in: controller.document)\n            _ = try PinkhaNativeFootnoteSourceFence.validateBody(anchor: action.request.anchor,\n                bodyBlockID: action.request.bodyBlockID, in: controller.document)\n        }\n\n        private func requireHandoff() throws {\n            try Task.checkCancellation()\n            guard lifetime.presentation.acceptsHandoff(action) else { throw CancellationError() }\n        }\n    }\n}\n",
+    "fullDiff": "--- a/Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigator.swift\n+++ b/Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigator.swift\n@@ -449,7 +449,7 @@\n                 }\n             }\n         } catch {\n-            self.error = error\n+            recordFailure(error)\n         }\n     }\n \n",
+    "wholeBodyInverseExact": true,
+    "changedLines": 1,
+    "otherFourSourceBodiesUnchanged": true,
+    "all58FixtureBodiesUnchanged": true,
+    "original13ContractsAndSemanticTextAndCoordinatorUnchanged": true,
+    "Coordinator019": "HELD_NOT_WIRED",
+    "App": "NOT_RUN",
+    "Core": "NOT_RUN",
+    "Native": "NOT_RUN"
+  },
+  "completeSourceTreeAndInverse": {
+    "schema": "pinkha.footnote-single-source-complete-tree-inverse.r1",
+    "base": "c1c41bf83514aaefa6a60e06bff841a3eef60c89",
+    "baseTree": "798f22e8ddfa7b7c1134c80f921a046d3cd3b790",
+    "completeBaseTrees": {
+      "": {
+        "sha": "798f22e8ddfa7b7c1134c80f921a046d3cd3b790",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/798f22e8ddfa7b7c1134c80f921a046d3cd3b790",
+        "tree": [
+          {
+            "path": ".agents",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "34522331153c6aa261482a8502f32466c7b076ac",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/34522331153c6aa261482a8502f32466c7b076ac"
+          },
+          {
+            "path": ".claude",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dd8d21c36c93b4b975b3186c8dd5ae4bcee7d4fa",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/dd8d21c36c93b4b975b3186c8dd5ae4bcee7d4fa"
+          },
+          {
+            "path": ".codex",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9bfebb3d7f618c75f73f4aca4b3fb43fe7f6957",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/e9bfebb3d7f618c75f73f4aca4b3fb43fe7f6957"
+          },
+          {
+            "path": ".editorconfig",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a9ee6a3196e9556b1d7efcade8b36dd3661d575c",
+            "size": 1187,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/a9ee6a3196e9556b1d7efcade8b36dd3661d575c"
+          },
+          {
+            "path": ".gitattributes",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40c9c4e228c33c5211fdbbdd756840036a469178",
+            "size": 119,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/40c9c4e228c33c5211fdbbdd756840036a469178"
+          },
+          {
+            "path": ".githooks",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0dcd900530e3621b2934eab01701216152e170a2",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/0dcd900530e3621b2934eab01701216152e170a2"
+          },
+          {
+            "path": ".github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1b0fb70896fc1e08c4abeabe7f5dd20570ba2460",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/1b0fb70896fc1e08c4abeabe7f5dd20570ba2460"
+          },
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b42273a6489ec16850bbf8e80dccbf4c9a1a59c7",
+            "size": 1896,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/b42273a6489ec16850bbf8e80dccbf4c9a1a59c7"
+          },
+          {
+            "path": ".mcp.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2aec98619ddc4e2e1abb8d08e96c9119387039bd",
+            "size": 375,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/2aec98619ddc4e2e1abb8d08e96c9119387039bd"
+          },
+          {
+            "path": ".pre-commit-config.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "43f091d046b577462316e3e63318a2824c787cb0",
+            "size": 105,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/43f091d046b577462316e3e63318a2824c787cb0"
+          },
+          {
+            "path": "AGENTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+            "size": 8646,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7"
+          },
+          {
+            "path": "AnyTypeTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/a18fa30d4934f9390475f0d02a61ff0750452dea"
+          },
+          {
+            "path": "Anytype.xcodeproj",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8c585af539536619217468b60623555e64c7c951",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/8c585af539536619217468b60623555e64c7c951"
+          },
+          {
+            "path": "Anytype",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3d1c31d5ca47bc27d38e0a4135190fc1d539b932",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/3d1c31d5ca47bc27d38e0a4135190fc1d539b932"
+          },
+          {
+            "path": "AnytypeNotificationServiceExtension",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b02a5eefeef3d728e3b277942fe0f902bdc5ff24",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/b02a5eefeef3d728e3b277942fe0f902bdc5ff24"
+          },
+          {
+            "path": "AnytypeShareExtension",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4e87b1677928ef6f9da4b5eef784cac5bff80496",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/4e87b1677928ef6f9da4b5eef784cac5bff80496"
+          },
+          {
+            "path": "AnytypeTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7fce3c7a9bf333d5084a5c7d70af60fd068e61a1",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/7fce3c7a9bf333d5084a5c7d70af60fd068e61a1"
+          },
+          {
+            "path": "AnytypeWidget",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1108084a01a1bb3127a40c9f8a148ccfaf97f48c",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/1108084a01a1bb3127a40c9f8a148ccfaf97f48c"
+          },
+          {
+            "path": "CLAUDE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8c60d6d172fdc79de9c585aafccf3070c0dcc30a",
+            "size": 10752,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/8c60d6d172fdc79de9c585aafccf3070c0dcc30a"
+          },
+          {
+            "path": "Config",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f9374e74fdc00b881691f462fa80c394a657b200",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/f9374e74fdc00b881691f462fa80c394a657b200"
+          },
+          {
+            "path": "Dependencies",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "10f82c1c2bf622ecf0a93f2bdc1332da0385f874",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/10f82c1c2bf622ecf0a93f2bdc1332da0385f874"
+          },
+          {
+            "path": "Distribution",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f5c1c8cf91690251977a9e027c5f61d268549d97",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/f5c1c8cf91690251977a9e027c5f61d268549d97"
+          },
+          {
+            "path": "Docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f7e85ec3286d8c4c3f1679f39f4a719c498b090f",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/f7e85ec3286d8c4c3f1679f39f4a719c498b090f"
+          },
+          {
+            "path": "GEMINI.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "987e5c34247948596d7f6a8562e1eaf192f072ee",
+            "size": 1622,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/987e5c34247948596d7f6a8562e1eaf192f072ee"
+          },
+          {
+            "path": "Gemfile",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f7b52e98e6c3ea21c6501cf9cc2b0f972d10d6fe",
+            "size": 437,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/f7b52e98e6c3ea21c6501cf9cc2b0f972d10d6fe"
+          },
+          {
+            "path": "Gemfile.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6745e355b4d7b805c1587d429acfc8ff0fd4ed8b",
+            "size": 7298,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/6745e355b4d7b805c1587d429acfc8ff0fd4ed8b"
+          },
+          {
+            "path": "LICENSE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1781d06251cf12f23221899f9b32e41b4de8107d",
+            "size": 2576,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/1781d06251cf12f23221899f9b32e41b4de8107d"
+          },
+          {
+            "path": "Libraryfile",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "03640a96b799d0516fae337baf2ac31e7eafc6f0",
+            "size": 42,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/03640a96b799d0516fae337baf2ac31e7eafc6f0"
+          },
+          {
+            "path": "Makefile",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ea18aa0ecb23116d8c8ede71a64f69e0ecdd3d51",
+            "size": 2376,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/ea18aa0ecb23116d8c8ede71a64f69e0ecdd3d51"
+          },
+          {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cd3e5d6bf43dd69cd7b59f31eed584e107f725b7",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/cd3e5d6bf43dd69cd7b59f31eed584e107f725b7"
+          },
+          {
+            "path": "Modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "31bc781d3a1fc63512be66a8f710e42d050a7dce",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/31bc781d3a1fc63512be66a8f710e42d050a7dce"
+          },
+          {
+            "path": "NativeApp",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ce1e7bf995a7d1039e1add27138b0dff0db7f9d2",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/ce1e7bf995a7d1039e1add27138b0dff0db7f9d2"
+          },
+          {
+            "path": "PROJECT_BOARD.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08",
+            "size": 1330,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08"
+          },
+          {
+            "path": "PinkhaStage1Acceptance",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b983b86ced3e4441cb510b4c9e70614c86ee96b",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/5b983b86ced3e4441cb510b4c9e70614c86ee96b"
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "693f65f7535762f2ffa3221aab1a94d0ab4c81a2",
+            "size": 4446,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/693f65f7535762f2ffa3221aab1a94d0ab4c81a2"
+          },
+          {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "37fde5ac7e90e5bb82b247bf835911b85477830b",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/37fde5ac7e90e5bb82b247bf835911b85477830b"
+          },
+          {
+            "path": "TASTE_INVARIANTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "484b06ef4564c6700e08005704d59fa571c4f43d",
+            "size": 6563,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/484b06ef4564c6700e08005704d59fa571c4f43d"
+          },
+          {
+            "path": "Tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1f6b40ff2cc3492592a930d384ecb76d1f897c03",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/1f6b40ff2cc3492592a930d384ecb76d1f897c03"
+          },
+          {
+            "path": "crowdin.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b82b969212916893c4d2eb88cd279e8e80845173",
+            "size": 547,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/b82b969212916893c4d2eb88cd279e8e80845173"
+          },
+          {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "05a204efdbfc1dc636d18a9f70d05c5b2cd1f1d9",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/05a204efdbfc1dc636d18a9f70d05c5b2cd1f1d9"
+          },
+          {
+            "path": "fastlane",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "de0c2c64325c0f72afa4deb85c0c13b90fda9b63",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/de0c2c64325c0f72afa4deb85c0c13b90fda9b63"
+          },
+          {
+            "path": "scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "954edd75a33852bf59442c8745e30d4f06e5349b",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/954edd75a33852bf59442c8745e30d4f06e5349b"
+          },
+          {
+            "path": "source-carriers",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6fe8f61e05d9027e84fedea0c5dbfba66d404604",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/6fe8f61e05d9027e84fedea0c5dbfba66d404604"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype": {
+        "sha": "3d1c31d5ca47bc27d38e0a4135190fc1d539b932",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/3d1c31d5ca47bc27d38e0a4135190fc1d539b932",
+        "tree": [
+          {
+            "path": "Anytype.entitlements",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "92b15ccbea71d0c1e7636ea83ba4ff2d92ec6135",
+            "size": 747,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/92b15ccbea71d0c1e7636ea83ba4ff2d92ec6135"
+          },
+          {
+            "path": "AnytypeDebug.entitlements",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a2e430b2fbc4fc40f63dbc256fe79560e370fae5",
+            "size": 751,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/a2e430b2fbc4fc40f63dbc256fe79560e370fae5"
+          },
+          {
+            "path": "Resources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0827010674c089cfe9846e592e1d801e9d3f7a9b",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/0827010674c089cfe9846e592e1d801e9d3f7a9b"
+          },
+          {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5a629c5dd55bac61adb676693f810c47c0df956c",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/5a629c5dd55bac61adb676693f810c47c0df956c"
+          },
+          {
+            "path": "Supporting files",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9756f479f7b869e75bf79aa7730308ac308b0fe7",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/9756f479f7b869e75bf79aa7730308ac308b0fe7"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype/Sources": {
+        "sha": "5a629c5dd55bac61adb676693f810c47c0df956c",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/5a629c5dd55bac61adb676693f810c47c0df956c",
+        "tree": [
+          {
+            "path": "Analytics",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "903d15ab9ec29cbe9f8a491a365ad542baac7672",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/903d15ab9ec29cbe9f8a491a365ad542baac7672"
+          },
+          {
+            "path": "ApplicationLayer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "300035fd35bd4bac2aafadc741e4110fac4c08e1",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/300035fd35bd4bac2aafadc741e4110fac4c08e1"
+          },
+          {
+            "path": "CoreLayer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d0eb1d25fd24da0e79f78635d68ee5c96fc9105c",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/d0eb1d25fd24da0e79f78635d68ee5c96fc9105c"
+          },
+          {
+            "path": "Design system",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b833114b9047ce86ad0f257de92258bdf245cfd",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/5b833114b9047ce86ad0f257de92258bdf245cfd"
+          },
+          {
+            "path": "DesignSystem",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "52d676defeaf8267f10d22dcd7c8ba421ab3171a",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/52d676defeaf8267f10d22dcd7c8ba421ab3171a"
+          },
+          {
+            "path": "FrameworkExtensions",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13a02bcf4bf021dbf75f375e0788b87d6d739146",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/13a02bcf4bf021dbf75f375e0788b87d6d739146"
+          },
+          {
+            "path": "Helpers",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ecac105beda235238fd6c4d6b4109d04f0b3c127",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/ecac105beda235238fd6c4d6b4109d04f0b3c127"
+          },
+          {
+            "path": "IOS_DEVELOPMENT_GUIDE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "886a24c10652fcf154b3ce42bf9840e5a28b337b",
+            "size": 22729,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/886a24c10652fcf154b3ce42bf9840e5a28b337b"
+          },
+          {
+            "path": "Models",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5be309f745cfc46b5874a489d87c19c202cc0f60",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/5be309f745cfc46b5874a489d87c19c202cc0f60"
+          },
+          {
+            "path": "OBJECT_CREATION_GUIDE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2467598a1e02884548e27ea88e9eb5da0e3b1cf0",
+            "size": 6190,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/2467598a1e02884548e27ea88e9eb5da0e3b1cf0"
+          },
+          {
+            "path": "Pinkha",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "be12e7766cd2302ed43f4aa64993555f30549b40",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/be12e7766cd2302ed43f4aa64993555f30549b40"
+          },
+          {
+            "path": "PresentationLayer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eb73b4aed8413e867140ae145384b45147ff52f8",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/eb73b4aed8413e867140ae145384b45147ff52f8"
+          },
+          {
+            "path": "PreviewMocks",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1220d3c64a9fb3fc93e730e6fa9364b68c99fbc4",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/1220d3c64a9fb3fc93e730e6fa9364b68c99fbc4"
+          },
+          {
+            "path": "ServiceLayer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1ce7e6150bf6751cddcc51e99adf85f0d8334fef",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/1ce7e6150bf6751cddcc51e99adf85f0d8334fef"
+          },
+          {
+            "path": "Shared",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3c89ca601a50a17b996e44d2205325fc74eaa977",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/3c89ca601a50a17b996e44d2205325fc74eaa977"
+          },
+          {
+            "path": "Utilities",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d6fb9c4bb5b4c67439c33a4348f8983c786cc0c3",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/d6fb9c4bb5b4c67439c33a4348f8983c786cc0c3"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype/Sources/Pinkha": {
+        "sha": "be12e7766cd2302ed43f4aa64993555f30549b40",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/be12e7766cd2302ed43f4aa64993555f30549b40",
+        "tree": [
+          {
+            "path": "AI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0c105be4c8667505f4748c8ac4e9f5cc6ebcdc1b",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/0c105be4c8667505f4748c8ac4e9f5cc6ebcdc1b"
+          },
+          {
+            "path": "Authoring",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b22424360d0882b09892bf64327c59aa263abbc0",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/b22424360d0882b09892bf64327c59aa263abbc0"
+          },
+          {
+            "path": "Bootstrap",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c1c1538e7af62a361cdbe52172e1693f53ae6f8a",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/c1c1538e7af62a361cdbe52172e1693f53ae6f8a"
+          },
+          {
+            "path": "Diagnostics",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6f3c3a19150c2993b1f30cd8f2aed57c2948ff12",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/6f3c3a19150c2993b1f30cd8f2aed57c2948ff12"
+          },
+          {
+            "path": "Editor",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0c1330b99761da5bde9df4464044be227af15d6e",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/0c1330b99761da5bde9df4464044be227af15d6e"
+          },
+          {
+            "path": "Hierarchy",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d58adb7f2c53e8b79b81342c5f966b16e5392ed8",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/d58adb7f2c53e8b79b81342c5f966b16e5392ed8"
+          },
+          {
+            "path": "Migration",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1992d63f9ae605713f8779736a62c8b88a282fe3",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/1992d63f9ae605713f8779736a62c8b88a282fe3"
+          },
+          {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "12bf9ef870f33d863d5b7defd7ea530d473d304b",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/12bf9ef870f33d863d5b7defd7ea530d473d304b"
+          },
+          {
+            "path": "RTL",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "35433da25c4faa1b226147fca563a6a5560da64b",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/35433da25c4faa1b226147fca563a6a5560da64b"
+          },
+          {
+            "path": "Sharing",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e85e006009dd338daf93dccdb5e326085461d2f1",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/e85e006009dd338daf93dccdb5e326085461d2f1"
+          },
+          {
+            "path": "Torah",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9af5bf717981b32f1434e27bb5240b3478696f8d",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/9af5bf717981b32f1434e27bb5240b3478696f8d"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype/Sources/Pinkha/Authoring": {
+        "sha": "b22424360d0882b09892bf64327c59aa263abbc0",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/b22424360d0882b09892bf64327c59aa263abbc0",
+        "tree": [
+          {
+            "path": "Export",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3bef06287fdc7244353e19dc97098d15f507d66c",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/3bef06287fdc7244353e19dc97098d15f507d66c"
+          },
+          {
+            "path": "Footnotes",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "904e803b5c0217a0c14909cc99e9d083ca07bfa1",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/904e803b5c0217a0c14909cc99e9d083ca07bfa1"
+          },
+          {
+            "path": "Native",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2f75514ee9ed1c411f8dd58934f0bae6be726ec4",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/2f75514ee9ed1c411f8dd58934f0bae6be726ec4"
+          },
+          {
+            "path": "Navigation",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "99d2e91e0eee9163db13918f5bcafea1b1d70a48",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/99d2e91e0eee9163db13918f5bcafea1b1d70a48"
+          },
+          {
+            "path": "QuickCapture",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f27aa12b478496b1f9f313685fa33c659261d801",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/f27aa12b478496b1f9f313685fa33c659261d801"
+          },
+          {
+            "path": "ReferenceRecognition",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f0983a4ba4719ab5c984aaa376403df2162c4bb9",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/f0983a4ba4719ab5c984aaa376403df2162c4bb9"
+          },
+          {
+            "path": "Research",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "624f7df4c4446d2875da73874551ac17d841a86d",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/624f7df4c4446d2875da73874551ac17d841a86d"
+          },
+          {
+            "path": "RevisionBookmarks",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ffd3d640e3775284683ef2c879b3124f6551be1",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/8ffd3d640e3775284683ef2c879b3124f6551be1"
+          },
+          {
+            "path": "Storage",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1db17b77a9b007a12be50cf30fee55e4039e1c17",
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/1db17b77a9b007a12be50cf30fee55e4039e1c17"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype/Sources/Pinkha/Authoring/Footnotes": {
+        "sha": "904e803b5c0217a0c14909cc99e9d083ca07bfa1",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/trees/904e803b5c0217a0c14909cc99e9d083ca07bfa1",
+        "tree": [
+          {
+            "path": "PinkhaFootnoteNavigatorView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d6680be18dbe0778e2619d40b7ff7aaf42cd20be",
+            "size": 18599,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/d6680be18dbe0778e2619d40b7ff7aaf42cd20be"
+          },
+          {
+            "path": "PinkhaNativeFootnoteDisplayFeed.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f2da4699478b3ab14d4ed539c850ad2ce50cfd5d",
+            "size": 9725,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/f2da4699478b3ab14d4ed539c850ad2ce50cfd5d"
+          },
+          {
+            "path": "PinkhaNativeFootnoteNavigation.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ebeb3cc473cf064f80a72a0d3864eef0726dc858",
+            "size": 9314,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/ebeb3cc473cf064f80a72a0d3864eef0726dc858"
+          },
+          {
+            "path": "PinkhaNativeFootnoteNavigator.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4fb90b4470babe43fbf511a29e6f67ad42efe1ed",
+            "size": 22089,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/4fb90b4470babe43fbf511a29e6f67ad42efe1ed"
+          },
+          {
+            "path": "PinkhaNativeFootnoteSourceFence.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9e5678311cc24bfeb57c915f921e00e1adeb9450",
+            "size": 9036,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/9e5678311cc24bfeb57c915f921e00e1adeb9450"
+          },
+          {
+            "path": "PinkhaNativeFootnotes.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b706ac0dbeb296c05b3bb0326246e3f01e0c438a",
+            "size": 24664,
+            "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/b706ac0dbeb296c05b3bb0326246e3f01e0c438a"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "completeDerivedTrees": {
+      "Anytype/Sources/Pinkha/Authoring/Footnotes": {
+        "sha": "b3a05698b40dc8e20d05aefb4c1d7e5cf5d859ce",
+        "tree": [
+          {
+            "path": "PinkhaFootnoteNavigatorView.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "d6680be18dbe0778e2619d40b7ff7aaf42cd20be"
+          },
+          {
+            "path": "PinkhaNativeFootnoteDisplayFeed.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f2da4699478b3ab14d4ed539c850ad2ce50cfd5d"
+          },
+          {
+            "path": "PinkhaNativeFootnoteNavigation.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ebeb3cc473cf064f80a72a0d3864eef0726dc858"
+          },
+          {
+            "path": "PinkhaNativeFootnoteNavigator.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "7c3596f2bcd3d62f05ad4bcbdeaca90563060f5a"
+          },
+          {
+            "path": "PinkhaNativeFootnoteSourceFence.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "9e5678311cc24bfeb57c915f921e00e1adeb9450"
+          },
+          {
+            "path": "PinkhaNativeFootnotes.swift",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b706ac0dbeb296c05b3bb0326246e3f01e0c438a"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype/Sources/Pinkha/Authoring": {
+        "sha": "19daa44c58cab19c8d2a14c0b3e2ccad48440390",
+        "tree": [
+          {
+            "path": "Export",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3bef06287fdc7244353e19dc97098d15f507d66c"
+          },
+          {
+            "path": "Footnotes",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b3a05698b40dc8e20d05aefb4c1d7e5cf5d859ce"
+          },
+          {
+            "path": "Native",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "2f75514ee9ed1c411f8dd58934f0bae6be726ec4"
+          },
+          {
+            "path": "Navigation",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "99d2e91e0eee9163db13918f5bcafea1b1d70a48"
+          },
+          {
+            "path": "QuickCapture",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f27aa12b478496b1f9f313685fa33c659261d801"
+          },
+          {
+            "path": "ReferenceRecognition",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f0983a4ba4719ab5c984aaa376403df2162c4bb9"
+          },
+          {
+            "path": "Research",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "624f7df4c4446d2875da73874551ac17d841a86d"
+          },
+          {
+            "path": "RevisionBookmarks",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8ffd3d640e3775284683ef2c879b3124f6551be1"
+          },
+          {
+            "path": "Storage",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1db17b77a9b007a12be50cf30fee55e4039e1c17"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype/Sources/Pinkha": {
+        "sha": "683119e19999e6988620fff4f9d7d51e486f9191",
+        "tree": [
+          {
+            "path": "AI",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0c105be4c8667505f4748c8ac4e9f5cc6ebcdc1b"
+          },
+          {
+            "path": "Authoring",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "19daa44c58cab19c8d2a14c0b3e2ccad48440390"
+          },
+          {
+            "path": "Bootstrap",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "c1c1538e7af62a361cdbe52172e1693f53ae6f8a"
+          },
+          {
+            "path": "Diagnostics",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6f3c3a19150c2993b1f30cd8f2aed57c2948ff12"
+          },
+          {
+            "path": "Editor",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0c1330b99761da5bde9df4464044be227af15d6e"
+          },
+          {
+            "path": "Hierarchy",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d58adb7f2c53e8b79b81342c5f966b16e5392ed8"
+          },
+          {
+            "path": "Migration",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1992d63f9ae605713f8779736a62c8b88a282fe3"
+          },
+          {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "12bf9ef870f33d863d5b7defd7ea530d473d304b"
+          },
+          {
+            "path": "RTL",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "35433da25c4faa1b226147fca563a6a5560da64b"
+          },
+          {
+            "path": "Sharing",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e85e006009dd338daf93dccdb5e326085461d2f1"
+          },
+          {
+            "path": "Torah",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9af5bf717981b32f1434e27bb5240b3478696f8d"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype/Sources": {
+        "sha": "87246f86e76483a22b6f08f0b48f117ad52062a7",
+        "tree": [
+          {
+            "path": "Analytics",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "903d15ab9ec29cbe9f8a491a365ad542baac7672"
+          },
+          {
+            "path": "ApplicationLayer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "300035fd35bd4bac2aafadc741e4110fac4c08e1"
+          },
+          {
+            "path": "CoreLayer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d0eb1d25fd24da0e79f78635d68ee5c96fc9105c"
+          },
+          {
+            "path": "Design system",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b833114b9047ce86ad0f257de92258bdf245cfd"
+          },
+          {
+            "path": "DesignSystem",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "52d676defeaf8267f10d22dcd7c8ba421ab3171a"
+          },
+          {
+            "path": "FrameworkExtensions",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "13a02bcf4bf021dbf75f375e0788b87d6d739146"
+          },
+          {
+            "path": "Helpers",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ecac105beda235238fd6c4d6b4109d04f0b3c127"
+          },
+          {
+            "path": "IOS_DEVELOPMENT_GUIDE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "886a24c10652fcf154b3ce42bf9840e5a28b337b"
+          },
+          {
+            "path": "Models",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5be309f745cfc46b5874a489d87c19c202cc0f60"
+          },
+          {
+            "path": "OBJECT_CREATION_GUIDE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2467598a1e02884548e27ea88e9eb5da0e3b1cf0"
+          },
+          {
+            "path": "Pinkha",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "683119e19999e6988620fff4f9d7d51e486f9191"
+          },
+          {
+            "path": "PresentationLayer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "eb73b4aed8413e867140ae145384b45147ff52f8"
+          },
+          {
+            "path": "PreviewMocks",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1220d3c64a9fb3fc93e730e6fa9364b68c99fbc4"
+          },
+          {
+            "path": "ServiceLayer",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1ce7e6150bf6751cddcc51e99adf85f0d8334fef"
+          },
+          {
+            "path": "Shared",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "3c89ca601a50a17b996e44d2205325fc74eaa977"
+          },
+          {
+            "path": "Utilities",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "d6fb9c4bb5b4c67439c33a4348f8983c786cc0c3"
+          }
+        ],
+        "truncated": false
+      },
+      "Anytype": {
+        "sha": "cb77994d0070eaf898d755b393950f36b90f66a5",
+        "tree": [
+          {
+            "path": "Anytype.entitlements",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "92b15ccbea71d0c1e7636ea83ba4ff2d92ec6135"
+          },
+          {
+            "path": "AnytypeDebug.entitlements",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a2e430b2fbc4fc40f63dbc256fe79560e370fae5"
+          },
+          {
+            "path": "Resources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0827010674c089cfe9846e592e1d801e9d3f7a9b"
+          },
+          {
+            "path": "Sources",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "87246f86e76483a22b6f08f0b48f117ad52062a7"
+          },
+          {
+            "path": "Supporting files",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "9756f479f7b869e75bf79aa7730308ac308b0fe7"
+          }
+        ],
+        "truncated": false
+      },
+      "": {
+        "sha": "0f034c1bcbc1e31ffc17ea70d65e608d56fe6f48",
+        "tree": [
+          {
+            "path": ".agents",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "34522331153c6aa261482a8502f32466c7b076ac"
+          },
+          {
+            "path": ".claude",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "dd8d21c36c93b4b975b3186c8dd5ae4bcee7d4fa"
+          },
+          {
+            "path": ".codex",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "e9bfebb3d7f618c75f73f4aca4b3fb43fe7f6957"
+          },
+          {
+            "path": ".editorconfig",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "a9ee6a3196e9556b1d7efcade8b36dd3661d575c"
+          },
+          {
+            "path": ".gitattributes",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "40c9c4e228c33c5211fdbbdd756840036a469178"
+          },
+          {
+            "path": ".githooks",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "0dcd900530e3621b2934eab01701216152e170a2"
+          },
+          {
+            "path": ".github",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1b0fb70896fc1e08c4abeabe7f5dd20570ba2460"
+          },
+          {
+            "path": ".gitignore",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b42273a6489ec16850bbf8e80dccbf4c9a1a59c7"
+          },
+          {
+            "path": ".mcp.json",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "2aec98619ddc4e2e1abb8d08e96c9119387039bd"
+          },
+          {
+            "path": ".pre-commit-config.yaml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "43f091d046b577462316e3e63318a2824c787cb0"
+          },
+          {
+            "path": "AGENTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7"
+          },
+          {
+            "path": "AnyTypeTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea"
+          },
+          {
+            "path": "Anytype.xcodeproj",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "8c585af539536619217468b60623555e64c7c951"
+          },
+          {
+            "path": "Anytype",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cb77994d0070eaf898d755b393950f36b90f66a5"
+          },
+          {
+            "path": "AnytypeNotificationServiceExtension",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "b02a5eefeef3d728e3b277942fe0f902bdc5ff24"
+          },
+          {
+            "path": "AnytypeShareExtension",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "4e87b1677928ef6f9da4b5eef784cac5bff80496"
+          },
+          {
+            "path": "AnytypeTests",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "7fce3c7a9bf333d5084a5c7d70af60fd068e61a1"
+          },
+          {
+            "path": "AnytypeWidget",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1108084a01a1bb3127a40c9f8a148ccfaf97f48c"
+          },
+          {
+            "path": "CLAUDE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "8c60d6d172fdc79de9c585aafccf3070c0dcc30a"
+          },
+          {
+            "path": "Config",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f9374e74fdc00b881691f462fa80c394a657b200"
+          },
+          {
+            "path": "Dependencies",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "10f82c1c2bf622ecf0a93f2bdc1332da0385f874"
+          },
+          {
+            "path": "Distribution",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f5c1c8cf91690251977a9e027c5f61d268549d97"
+          },
+          {
+            "path": "Docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "f7e85ec3286d8c4c3f1679f39f4a719c498b090f"
+          },
+          {
+            "path": "GEMINI.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "987e5c34247948596d7f6a8562e1eaf192f072ee"
+          },
+          {
+            "path": "Gemfile",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "f7b52e98e6c3ea21c6501cf9cc2b0f972d10d6fe"
+          },
+          {
+            "path": "Gemfile.lock",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "6745e355b4d7b805c1587d429acfc8ff0fd4ed8b"
+          },
+          {
+            "path": "LICENSE.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "1781d06251cf12f23221899f9b32e41b4de8107d"
+          },
+          {
+            "path": "Libraryfile",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "03640a96b799d0516fae337baf2ac31e7eafc6f0"
+          },
+          {
+            "path": "Makefile",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "ea18aa0ecb23116d8c8ede71a64f69e0ecdd3d51"
+          },
+          {
+            "path": "MiniApps",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "cd3e5d6bf43dd69cd7b59f31eed584e107f725b7"
+          },
+          {
+            "path": "Modules",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "31bc781d3a1fc63512be66a8f710e42d050a7dce"
+          },
+          {
+            "path": "NativeApp",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "ce1e7bf995a7d1039e1add27138b0dff0db7f9d2"
+          },
+          {
+            "path": "PROJECT_BOARD.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08"
+          },
+          {
+            "path": "PinkhaStage1Acceptance",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "5b983b86ced3e4441cb510b4c9e70614c86ee96b"
+          },
+          {
+            "path": "README.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "693f65f7535762f2ffa3221aab1a94d0ab4c81a2"
+          },
+          {
+            "path": "Scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "37fde5ac7e90e5bb82b247bf835911b85477830b"
+          },
+          {
+            "path": "TASTE_INVARIANTS.md",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "484b06ef4564c6700e08005704d59fa571c4f43d"
+          },
+          {
+            "path": "Tools",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "1f6b40ff2cc3492592a930d384ecb76d1f897c03"
+          },
+          {
+            "path": "crowdin.yml",
+            "mode": "100644",
+            "type": "blob",
+            "sha": "b82b969212916893c4d2eb88cd279e8e80845173"
+          },
+          {
+            "path": "docs",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "05a204efdbfc1dc636d18a9f70d05c5b2cd1f1d9"
+          },
+          {
+            "path": "fastlane",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "de0c2c64325c0f72afa4deb85c0c13b90fda9b63"
+          },
+          {
+            "path": "scripts",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "954edd75a33852bf59442c8745e30d4f06e5349b"
+          },
+          {
+            "path": "source-carriers",
+            "mode": "040000",
+            "type": "tree",
+            "sha": "6fe8f61e05d9027e84fedea0c5dbfba66d404604"
+          }
+        ],
+        "truncated": false
+      }
+    },
+    "candidateTree": "0f034c1bcbc1e31ffc17ea70d65e608d56fe6f48",
+    "onlyChangedSource": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigator.swift",
+    "preimageBlob": "4fb90b4470babe43fbf511a29e6f67ad42efe1ed",
+    "postimageBlob": "7c3596f2bcd3d62f05ad4bcbdeaca90563060f5a",
+    "allOtherRepositoryLeavesUnchanged": true,
+    "allCanonicalBaseAndInverseHashesExact": true,
+    "all58Fixtures": [
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteNavigatorTests.swift",
+        "bytes": 22694,
+        "gitBlob": "bb1b1ce685e3b1d6e90451d2af375aa3171f922d",
+        "sha256": "7a476b20fe537b0ba0cc687483d6002ac2d92543ef0d55d1eea93552d78a3983",
+        "declaredMethods": [
+          "testOriginalDocumentOrderAndNumberingSurviveSearch",
+          "testSplitReferenceRetainsEveryOriginalFragmentAndUTF16Range",
+          "testFullBodyDescendantsAndFormattingRemainOriginal",
+          "testOriginalTableAndAllCellTextRemainInTheBody",
+          "testDisplaySearchMatchesNiqqudCaseAndEmojiWithoutChangingBytes",
+          "testDistinctEqualTextNotesKeepSeparateCanonicalIdentities",
+          "testMissingReferenceRetainsBodyWithoutInventedOrdinalOrReferenceAction",
+          "testAmbiguousReferenceIsOriginalIssueNotAnOrdinal",
+          "testEmptyBodyRemainsAnOriginalEmptyNoteIssue",
+          "testNestedReferenceIsPreservedAsOriginalIssue",
+          "testStatusFiltersRetainOriginalIssuesAndOrder",
+          "testUnmarkedDescendantCannotBecomeBodyNavigationTarget",
+          "testEveryExplicitBodyOfSameNoteRemainsIndividuallyAddressable",
+          "testHiddenRowCannotPrepareNavigation",
+          "testFreshEqualOriginalSnapshotAcceptsFullRequest",
+          "testWrongSpaceOrObjectCannotValidateRequest",
+          "testCanonicallyEquivalentSpaceAndObjectStayByteDistinct",
+          "testCanonicallyEquivalentBodyIDCannotReuseRequest",
+          "testCanonicallyEquivalentBodyTextCannotReuseRequest",
+          "testCanonicallyEquivalentReferenceTextCannotReuseRequest",
+          "testUnrelatedSourceEditAlsoRetiresWholeSnapshotRequest",
+          "testBodyFormattingAndChildOrderArePartOfTheRequestWitness",
+          "testRenumberingPreservesOnlyTheSameSelectedAnchor",
+          "testFilteringOrDeletionClearsSelectionWithoutSelectingAnotherNote",
+          "testUndoShapedReturnDoesNotReviveADeletedSelection",
+          "testPreviousNextUseVisibleOrderAndNeverWrap",
+          "testNavigationSnapshotDoesNotWaiveOriginalExportRestrictions",
+          "testOriginalForeignAnchorAndDuplicateBlockRefusalsRemainInForce",
+          "testOriginalBodyCycleAndConflictingOwnerRefusalsRemainInForce",
+          "testLargeFlatOriginalProjectionRetainsTheFinalNoteWithoutTimingClaim"
+        ],
+        "count": 30,
+        "changed": false,
+        "executed": 0,
+        "status": "NOT_RUN"
+      },
+      {
+        "path": "AnytypeTests/Pinkha/Authoring/PinkhaFootnoteNavigatorPresentationTests.swift",
+        "bytes": 15950,
+        "gitBlob": "268b8f6f53c6418ba6f5f299c19e092eb385664c",
+        "sha256": "16d2bb14c55372e9093482a1dd67a026f9f57386f5e2066bc01389445549c86e",
+        "declaredMethods": [
+          "testNoActionBeforeAnActualCurrentReadCompletes",
+          "testSupersededReadCannotReplaceTheCurrentSnapshot",
+          "testOldReadFailureCannotInvalidateANewerSuccessfulRead",
+          "testFailedRefreshRetainsOldIdentityButDisablesNavigation",
+          "testQueryChangeDoesNotCancelAnInFlightSameDocumentRead",
+          "testLatestQueryCanReconcileSelectionAfterARead",
+          "testSelectionChangeRetiresPreparedButUnhandedNavigation",
+          "testSelectionChangeInvalidatesAnEarlierAcceptedHandoff",
+          "testRefreshRetiresUnhandedActionAndRequiresAnotherRead",
+          "testRefreshRetiresAnAcceptedHandoff",
+          "testOriginalSourcePublicationRetiresReadAndAction",
+          "testOriginalSourcePublicationRetiresAcceptedHandoff",
+          "testDuplicateTapCannotCreateASecondPreparingAction",
+          "testDifferentSessionCannotClaimOrFailAnAction",
+          "testSameActionIDDoesNotSubstituteAnotherBody",
+          "testSameActionIDDoesNotSubstituteReferenceForBody",
+          "testOnlyTheMatchingAcceptedHandoffSurvivesItsOwnDisappearance",
+          "testAHiddenOrDisappearingViewCannotUpgradeAnUnhandedAction",
+          "testWrongSessionDisappearanceCannotRetireTheCurrentOne",
+          "testDuplicateDisappearanceCannotCreateNewAuthority",
+          "testExplicitCloseRetiresEvenAnAcceptedHandoff",
+          "testClosePreventsDelayedReadCompletionAndFailureFromRevivingSession",
+          "testLateFailureFromOldActionCannotRetireANewerOne",
+          "testMatchingActionFailureReleasesOnlyItsOwnSlot",
+          "testAnOldSnapshotRequestCannotReviveAfterAnEqualNewRead",
+          "testIssueBodyUsesActualCanonicalInputWhileReferenceRemainsRefused",
+          "testFullRequestEqualityKeepsCanonicallyEquivalentOriginalBodyBytesDistinct",
+          "testAFailedSourcePreparationRequiresANewReadBeforeRetry"
+        ],
+        "count": 28,
+        "changed": false,
+        "executed": 0,
+        "status": "NOT_RUN"
+      }
+    ],
+    "original13Contracts": [
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+        "gitBlob": "706f0b2404dd0c3a36aabcc8425e3a1ce0f97f7a",
+        "bytes": 49737
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnotes.swift",
+        "gitBlob": "b706ac0dbeb296c05b3bb0326246e3f01e0c438a",
+        "bytes": 24664
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteNavigation.swift",
+        "gitBlob": "ebeb3cc473cf064f80a72a0d3864eef0726dc858",
+        "bytes": 9314
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Footnotes/PinkhaNativeFootnoteSourceFence.swift",
+        "gitBlob": "9e5678311cc24bfeb57c915f921e00e1adeb9450",
+        "bytes": 9036
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+        "gitBlob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+        "bytes": 19111
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeLinkedDocument.swift",
+        "gitBlob": "5422cea90d366c8ddfd26e1d9f4a17570b222182",
+        "bytes": 5907
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift",
+        "gitBlob": "6f6f9e913444a24cc1a891b023c0c2c04c2f97a2",
+        "bytes": 35308
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnotes.swift",
+        "gitBlob": "1e2a69bba5fb46b4cda806f34c786b7a383cdbe9",
+        "bytes": 5318
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteDisplayV1.swift",
+        "gitBlob": "82a6ef3278b0ca55c0640a54e19fe70520c03904",
+        "bytes": 2842
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnoteDraft.swift",
+        "gitBlob": "8828c79820749efca9c523fe549499824c58c072",
+        "bytes": 1819
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+        "gitBlob": "22f6a76da19fa0858ebf76799516ebe0ed4b873b",
+        "bytes": 11225
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDisplayV1Tests.swift",
+        "gitBlob": "6dba3c08e277a6af1c2abd88cf49d969fc7acb8a",
+        "bytes": 5468
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDraftTests.swift",
+        "gitBlob": "7583f658d397a5609601f4a2c50c8915bc9947b9",
+        "bytes": 4834
+      }
+    ],
+    "additionalSemanticText": {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Editor/PinkhaSemanticTextAnchor.swift",
+      "gitBlob": "94f8ef8bbd6a3738cf75ad215635901edc148b2d",
+      "bytes": 16737
+    },
+    "originalCoordinator019": "HELD_NOT_WIRED",
+    "Core": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN"
+  },
+  "actualPublicBodyAndAllSixCompleteTreesExact": true,
+  "fullPrivateReadback": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/footnote-navigator-original-consumer-r3/synchronous-failure-correction-r1/COMPLETE_SOURCE_PUBLICATION_READBACK_R1.private.json",
+    "bytes": 57221,
+    "sha256": "eb437a8e1d907f26bb2bc2f18c59bec5b539e240da4c177a7d794816e7ba1ca8"
+  },
+  "Core": "NOT_RUN",
+  "App": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "Coordinator019": "HELD_NOT_WIRED"
+}

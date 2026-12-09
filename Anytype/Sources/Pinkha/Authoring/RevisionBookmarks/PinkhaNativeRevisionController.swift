@@ -24,7 +24,13 @@ final class PinkhaNativeRevisionController {
     private(set) var isLoadingOlderHistory = false
     var editions: [PinkhaRevisionBookmark] = []
     var changes: [PinkhaRevisionTextChange] = []
-    var busy = false
+    private var originalOperationBusy = false
+    /// Existing callers still own only their original busy flag. This consumer's
+    /// separate lease cannot clear a newer original operation's busy state.
+    var busy: Bool {
+        get { originalOperationBusy || editionNameRemovalBusyID != nil }
+        set { originalOperationBusy = newValue }
+    }
     private(set) var recoveryRevisionID: String?
 
     let objectID: String
@@ -43,6 +49,252 @@ final class PinkhaNativeRevisionController {
         self.objectID = objectID; self.spaceID = spaceID; self.canEdit = canEdit
         self.nativeOwner = nativeOwner
         self.bookmarks = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: objectID)
+    }
+
+
+    enum EditionNameRemovalFailure: Error {
+        case changedReview, refreshRequired
+    }
+
+    private struct EditionNameRemovalAuthority {
+        let reviewID: UUID
+        let ownerID: ObjectIdentifier
+        let source: EditorDocumentWriteSourceBinding
+    }
+
+    private(set) var editionNameRemoval = PinkhaRevisionNameRemovalPresentation()
+    private(set) var editionNameRemovalFailure: Error?
+    @ObservationIgnored private let editionNameRemovalControllerID = UUID()
+    private var editionNameRemovalPresentationID: UUID?
+    private var editionNameRemovalBusyID: UUID?
+    @ObservationIgnored private var editionNameRemovalAuthority: EditionNameRemovalAuthority?
+    @ObservationIgnored private var editionNameRemovalTasks: [UUID: Task<Void, Never>] = [:]
+
+    var editionNameRemovalHistoryGeneration: UUID { historyGeneration }
+    var isEditionNameRemovalActive: Bool { editionNameRemovalBusyID != nil }
+
+    var canPrepareEditionNameRemoval: Bool {
+        guard !busy, !editionNameRemoval.requiresRefresh,
+              editionNameRemovalPresentationID != nil, canEdit(), let nativeOwner else { return false }
+        do {
+            let source = try nativeOwner.childSourceBinding()
+            try source.validate()
+            return true
+        } catch { return false }
+    }
+
+    func enterEditionNameRemovalPresentation(_ presentationID: UUID) {
+        guard editionNameRemovalPresentationID != presentationID else { return }
+        retireEditionNameRemovalPresentation()
+        editionNameRemovalPresentationID = presentationID
+    }
+
+    func leaveEditionNameRemovalPresentation(_ presentationID: UUID) {
+        guard editionNameRemovalPresentationID == presentationID else { return }
+        editionNameRemovalPresentationID = nil
+        retireEditionNameRemovalPresentation()
+    }
+
+    func retireEditionNameRemovalIfHistoryChanged(_ presentationID: UUID) {
+        guard editionNameRemovalPresentationID == presentationID,
+              let review = editionNameRemoval.review,
+              review.scope.historyGeneration != historyGeneration else { return }
+        retireEditionNameRemovalPresentation()
+    }
+
+    func prepareEditionNameRemoval(_ bookmark: PinkhaRevisionBookmark,
+                                   presentationID: UUID) throws {
+        guard !busy, editionNameRemovalPresentationID == presentationID else {
+            throw EditionNameRemovalFailure.changedReview
+        }
+        guard !editionNameRemoval.requiresRefresh else {
+            throw EditionNameRemovalFailure.refreshRequired
+        }
+        try requireEditing()
+        let owner = try requiredNativeOwner()
+        // Borrow the real original source/account generations and parent
+        // retirement. This does not construct a writer or a new source binding.
+        let source = try owner.childSourceBinding()
+        try source.validate()
+        let scope = editionNameRemovalScope(presentationID)
+        guard let review = editionNameRemoval.present(bookmark, scope: scope,
+                                                       displayedBookmarks: editions) else {
+            throw EditionNameRemovalFailure.changedReview
+        }
+        editionNameRemovalAuthority = .init(
+            reviewID: review.id, ownerID: ObjectIdentifier(owner), source: source)
+        editionNameRemovalFailure = nil
+    }
+
+    func cancelEditionNameRemovalConfirmation(
+        _ review: PinkhaRevisionNameRemovalPresentation.Review, presentationID: UUID
+    ) {
+        guard editionNameRemovalPresentationID == presentationID,
+              editionNameRemoval.cancelConfirmation(review) else { return }
+        editionNameRemovalAuthority = nil
+        editionNameRemovalFailure = nil
+    }
+
+    /// Exact review admission and the owned busy lease are synchronous, before
+    /// creating a Task. A late native dialog-dismiss callback cannot undo this.
+    func removeEditionName(_ review: PinkhaRevisionNameRemovalPresentation.Review,
+                           presentationID: UUID) throws {
+        guard !busy, editionNameRemovalTasks.isEmpty,
+              editionNameRemovalPresentationID == presentationID,
+              let authority = editionNameRemovalAuthority else {
+            throw EditionNameRemovalFailure.changedReview
+        }
+        try validateEditionNameRemoval(review, authority: authority, writing: true)
+        guard PinkhaRevisionNameRemovalPresentation.containsExactBookmark(
+            review.bookmark, in: editions),
+              let request = editionNameRemoval.begin(review) else {
+            throw EditionNameRemovalFailure.changedReview
+        }
+        editionNameRemovalBusyID = request.id
+        editionNameRemovalFailure = nil
+        let task = Task { @MainActor [self] in
+            await performEditionNameRemoval(request, authority: authority)
+        }
+        editionNameRemovalTasks[request.id] = task
+    }
+
+    /// A retry after an uncertain write or failed post-ACK read only lists the
+    /// original names. It never dispatches remove, setVersion or another save.
+    func refreshEditionNamesAfterRemoval(
+        _ review: PinkhaRevisionNameRemovalPresentation.Review, presentationID: UUID
+    ) throws {
+        guard !busy, editionNameRemovalTasks.isEmpty,
+              editionNameRemovalPresentationID == presentationID,
+              let authority = editionNameRemovalAuthority else {
+            throw EditionNameRemovalFailure.changedReview
+        }
+        try validateEditionNameRemoval(review, authority: authority, writing: false)
+        guard let request = editionNameRemoval.beginRefresh(
+            review, scope: editionNameRemovalScope(presentationID)) else {
+            throw EditionNameRemovalFailure.changedReview
+        }
+        editionNameRemovalBusyID = request.id
+        editionNameRemovalFailure = nil
+        let task = Task { @MainActor [self] in
+            defer { finishEditionNameRemovalTask(request.id) }
+            await performEditionNameRefresh(request, authority: authority)
+        }
+        editionNameRemovalTasks[request.id] = task
+    }
+
+    private func editionNameRemovalScope(_ presentationID: UUID)
+        -> PinkhaRevisionNameRemovalPresentation.Scope {
+        .init(controllerID: editionNameRemovalControllerID, presentationID: presentationID,
+              historyGeneration: historyGeneration, objectID: objectID, spaceID: spaceID)
+    }
+
+    /// Consumer identity checks intentionally do not reinterpret Task
+    /// cancellation as loss of a positive original acknowledgement.
+    private func editionNameRemovalScopeIsCurrent(
+        _ scope: PinkhaRevisionNameRemovalPresentation.Scope
+    ) -> Bool {
+        guard let presentationID = editionNameRemovalPresentationID else { return false }
+        return scope == editionNameRemovalScope(presentationID)
+    }
+
+    private func validateEditionNameRemoval(
+        _ review: PinkhaRevisionNameRemovalPresentation.Review,
+        authority: EditionNameRemovalAuthority, writing: Bool
+    ) throws {
+        guard editionNameRemovalScopeIsCurrent(review.scope),
+              editionNameRemoval.review == review,
+              authority.reviewID == review.id,
+              editionNameRemovalAuthority?.reviewID == review.id else {
+            throw EditionNameRemovalFailure.changedReview
+        }
+        if writing { try requireEditing() }
+        let owner = try requiredNativeOwner()
+        guard ObjectIdentifier(owner) == authority.ownerID else {
+            throw EditionNameRemovalFailure.changedReview
+        }
+        try authority.source.validate()
+    }
+
+    private func performEditionNameRemoval(
+        _ request: PinkhaRevisionNameRemovalPresentation.Request,
+        authority: EditionNameRemovalAuthority
+    ) async {
+        defer { finishEditionNameRemovalTask(request.id) }
+        do {
+            try validateEditionNameRemoval(request.review, authority: authority, writing: true)
+            guard editionNameRemoval.isCurrent(request) else {
+                throw EditionNameRemovalFailure.changedReview
+            }
+            let fresh = try await bookmarks.list()
+            try validateEditionNameRemoval(request.review, authority: authority, writing: true)
+            guard editionNameRemoval.isCurrent(request),
+                  PinkhaRevisionNameRemovalPresentation.containsExactBookmark(
+                    request.review.bookmark, in: fresh),
+                  editionNameRemoval.markOriginalOperationStarted(request) else {
+                throw EditionNameRemovalFailure.changedReview
+            }
+            // The original store accepts id only, then rereads/CASes internally.
+            // This consumer witness does not make that API atomic across clients
+            // or change its existing String-ID comparison contract.
+            try await bookmarks.remove(id: request.review.bookmark.id)
+        } catch {
+            if !editionNameRemovalScopeIsCurrent(request.review.scope) {
+                editionNameRemoval.retire()
+            }
+            if editionNameRemoval.fail(request) { editionNameRemovalFailure = error }
+            return
+        }
+
+        // Observe actual normal return before any later cancellation/read check.
+        // An original completedWithoutOwnership throw took the failure path.
+        if !editionNameRemovalScopeIsCurrent(request.review.scope) {
+            editionNameRemoval.retire()
+        }
+        guard editionNameRemoval.acknowledge(request) else { return }
+        editionNameRemovalFailure = nil
+        guard let refresh = editionNameRemoval.beginRefresh(
+            request.review, scope: request.review.scope) else { return }
+        await performEditionNameRefresh(refresh, authority: authority)
+    }
+
+    private func performEditionNameRefresh(
+        _ request: PinkhaRevisionNameRemovalPresentation.RefreshRequest,
+        authority: EditionNameRemovalAuthority
+    ) async {
+        do {
+            try validateEditionNameRemoval(request.review, authority: authority, writing: false)
+            guard editionNameRemoval.isCurrent(request) else {
+                throw EditionNameRemovalFailure.changedReview
+            }
+            let fresh = try await bookmarks.list()
+            try validateEditionNameRemoval(request.review, authority: authority, writing: false)
+            guard editionNameRemoval.isCurrent(request),
+                  editionNameRemoval.completeRefresh(request, bookmarks: fresh) else {
+                throw EditionNameRemovalFailure.changedReview
+            }
+            // Only this actual, current original read replaces the displayed list.
+            editions = fresh
+            editionNameRemovalFailure = nil
+        } catch {
+            if !editionNameRemovalScopeIsCurrent(request.review.scope) {
+                editionNameRemoval.retire()
+            }
+            if editionNameRemoval.failRefresh(request) { editionNameRemovalFailure = error }
+        }
+    }
+
+    private func retireEditionNameRemovalPresentation() {
+        editionNameRemoval.retire()
+        editionNameRemovalAuthority = nil
+        editionNameRemovalFailure = nil
+        // Cancellation is cooperative. Keep every actual unfinished own handle;
+        // the normal task finalizer alone releases its busy lease and retention.
+        for task in editionNameRemovalTasks.values { task.cancel() }
+    }
+
+    private func finishEditionNameRemovalTask(_ id: UUID) {
+        editionNameRemovalTasks.removeValue(forKey: id)
+        if editionNameRemovalBusyID == id { editionNameRemovalBusyID = nil }
     }
 
     func refresh(preservingSelection selectedIDs: [String] = []) async throws {

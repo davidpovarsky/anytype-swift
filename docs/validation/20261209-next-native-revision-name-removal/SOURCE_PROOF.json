@@ -1,0 +1,464 @@
+{
+  "schema": "pinkha-original-edition-name-removal-public-source-proof/1",
+  "base": {
+    "commit": "c1376dd0b09a755fdc4112520f5bb5240039587c",
+    "tree": "22e64d7997d04f3167b3ee0528cd30ea7af071fe"
+  },
+  "product": {
+    "commit": "b3fb21989378ad1cd4522623e665e3649da98388",
+    "tree": "9a05462d6adbfea43b74c77e74e45ba64a26f4f7",
+    "parents": [
+      "c1376dd0b09a755fdc4112520f5bb5240039587c"
+    ]
+  },
+  "qualification": "SOURCE_ONLY",
+  "runtime": "NOT_RUN: no Swift execution, parser, compiler, package/App tests, Mac actions or device acceptance",
+  "exactProducts": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaNativeRevisionController.swift",
+      "bytes": 24057,
+      "sha256": "686c5ba263756facf183f6bfa6627e20b99e66a07928c103f3f4b1455d475542",
+      "gitBlob": "131edaf4b330ae354e9dba24bedd3274fff880f3",
+      "preimage": "d4d9b8493279c5f58f607c1894bf5224d4919a07"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaRevisionHistoryView.swift",
+      "bytes": 41761,
+      "sha256": "97eb2fd9d04d6538d819abdc592746032064dc60216e41bec44f3843fce502df",
+      "gitBlob": "9ab13739ba1e31b74868b15a251b64b04fce9e2c",
+      "preimage": "e051cf26fdbd59514eaae825791836579a5876e6"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionNameRemovalPresentation.swift",
+      "bytes": 9508,
+      "sha256": "614b2af421296168d901e8d45b79cc4ffe8122c9e7bbc44852a1cdfa26328c45",
+      "gitBlob": "d72ba5169564d7b531269a96c568e48ee524f52f",
+      "preimage": null
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNameRemovalPresentationTests.swift",
+      "bytes": 31470,
+      "sha256": "b51f05839a26c317e2e065f03e3938bbe4a7075218c16765ef4db154fc12a202",
+      "gitBlob": "eacfa57ad68345685f20930708508e4ea343701b",
+      "preimage": null
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeRevisionNameRemovalTests.swift",
+      "bytes": 13854,
+      "sha256": "fc8a3c003890d36042ae3f9005a7afc3aed9369c9b1ada978067ed7dee07f2f2",
+      "gitBlob": "319af1ad67166dc069f4bc178bbfe7733b1f902a",
+      "preimage": null
+    }
+  ],
+  "exactForwardInverse": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaNativeRevisionController.swift",
+      "preimage": {
+        "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaNativeRevisionController.swift",
+        "bytes": 12181,
+        "sha256": "dddb6599238cdbceae5a58b4912198006c828462a73d4bf55383b03ea4fbc764",
+        "gitBlob": "d4d9b8493279c5f58f607c1894bf5224d4919a07"
+      },
+      "postimage": {
+        "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaNativeRevisionController.swift",
+        "bytes": 24057,
+        "sha256": "686c5ba263756facf183f6bfa6627e20b99e66a07928c103f3f4b1455d475542",
+        "gitBlob": "131edaf4b330ae354e9dba24bedd3274fff880f3",
+        "preimage": "d4d9b8493279c5f58f607c1894bf5224d4919a07"
+      },
+      "edits": [
+        {
+          "before": "    var busy = false\n",
+          "after": "    private var originalOperationBusy = false\n    /// Existing callers still own only their original busy flag. This consumer's\n    /// separate lease cannot clear a newer original operation's busy state.\n    var busy: Bool {\n        get { originalOperationBusy || editionNameRemovalBusyID != nil }\n        set { originalOperationBusy = newValue }\n    }\n"
+        },
+        {
+          "before": "    func refresh(preservingSelection selectedIDs: [String] = []) async throws {\n",
+          "after": "\n    enum EditionNameRemovalFailure: Error {\n        case changedReview, refreshRequired\n    }\n\n    private struct EditionNameRemovalAuthority {\n        let reviewID: UUID\n        let ownerID: ObjectIdentifier\n        let source: EditorDocumentWriteSourceBinding\n    }\n\n    private(set) var editionNameRemoval = PinkhaRevisionNameRemovalPresentation()\n    private(set) var editionNameRemovalFailure: Error?\n    @ObservationIgnored private let editionNameRemovalControllerID = UUID()\n    private var editionNameRemovalPresentationID: UUID?\n    private var editionNameRemovalBusyID: UUID?\n    @ObservationIgnored private var editionNameRemovalAuthority: EditionNameRemovalAuthority?\n    @ObservationIgnored private var editionNameRemovalTasks: [UUID: Task<Void, Never>] = [:]\n\n    var editionNameRemovalHistoryGeneration: UUID { historyGeneration }\n    var isEditionNameRemovalActive: Bool { editionNameRemovalBusyID != nil }\n\n    var canPrepareEditionNameRemoval: Bool {\n        guard !busy, !editionNameRemoval.requiresRefresh,\n              editionNameRemovalPresentationID != nil, canEdit(), let nativeOwner else { return false }\n        do {\n            let source = try nativeOwner.childSourceBinding()\n            try source.validate()\n            return true\n        } catch { return false }\n    }\n\n    func enterEditionNameRemovalPresentation(_ presentationID: UUID) {\n        guard editionNameRemovalPresentationID != presentationID else { return }\n        retireEditionNameRemovalPresentation()\n        editionNameRemovalPresentationID = presentationID\n    }\n\n    func leaveEditionNameRemovalPresentation(_ presentationID: UUID) {\n        guard editionNameRemovalPresentationID == presentationID else { return }\n        editionNameRemovalPresentationID = nil\n        retireEditionNameRemovalPresentation()\n    }\n\n    func retireEditionNameRemovalIfHistoryChanged(_ presentationID: UUID) {\n        guard editionNameRemovalPresentationID == presentationID,\n              let review = editionNameRemoval.review,\n              review.scope.historyGeneration != historyGeneration else { return }\n        retireEditionNameRemovalPresentation()\n    }\n\n    func prepareEditionNameRemoval(_ bookmark: PinkhaRevisionBookmark,\n                                   presentationID: UUID) throws {\n        guard !busy, editionNameRemovalPresentationID == presentationID else {\n            throw EditionNameRemovalFailure.changedReview\n        }\n        guard !editionNameRemoval.requiresRefresh else {\n            throw EditionNameRemovalFailure.refreshRequired\n        }\n        try requireEditing()\n        let owner = try requiredNativeOwner()\n        // Borrow the real original source/account generations and parent\n        // retirement. This does not construct a writer or a new source binding.\n        let source = try owner.childSourceBinding()\n        try source.validate()\n        let scope = editionNameRemovalScope(presentationID)\n        guard let review = editionNameRemoval.present(bookmark, scope: scope,\n                                                       displayedBookmarks: editions) else {\n            throw EditionNameRemovalFailure.changedReview\n        }\n        editionNameRemovalAuthority = .init(\n            reviewID: review.id, ownerID: ObjectIdentifier(owner), source: source)\n        editionNameRemovalFailure = nil\n    }\n\n    func cancelEditionNameRemovalConfirmation(\n        _ review: PinkhaRevisionNameRemovalPresentation.Review, presentationID: UUID\n    ) {\n        guard editionNameRemovalPresentationID == presentationID,\n              editionNameRemoval.cancelConfirmation(review) else { return }\n        editionNameRemovalAuthority = nil\n        editionNameRemovalFailure = nil\n    }\n\n    /// Exact review admission and the owned busy lease are synchronous, before\n    /// creating a Task. A late native dialog-dismiss callback cannot undo this.\n    func removeEditionName(_ review: PinkhaRevisionNameRemovalPresentation.Review,\n                           presentationID: UUID) throws {\n        guard !busy, editionNameRemovalTasks.isEmpty,\n              editionNameRemovalPresentationID == presentationID,\n              let authority = editionNameRemovalAuthority else {\n            throw EditionNameRemovalFailure.changedReview\n        }\n        try validateEditionNameRemoval(review, authority: authority, writing: true)\n        guard PinkhaRevisionNameRemovalPresentation.containsExactBookmark(\n            review.bookmark, in: editions),\n              let request = editionNameRemoval.begin(review) else {\n            throw EditionNameRemovalFailure.changedReview\n        }\n        editionNameRemovalBusyID = request.id\n        editionNameRemovalFailure = nil\n        let task = Task { @MainActor [self] in\n            await performEditionNameRemoval(request, authority: authority)\n        }\n        editionNameRemovalTasks[request.id] = task\n    }\n\n    /// A retry after an uncertain write or failed post-ACK read only lists the\n    /// original names. It never dispatches remove, setVersion or another save.\n    func refreshEditionNamesAfterRemoval(\n        _ review: PinkhaRevisionNameRemovalPresentation.Review, presentationID: UUID\n    ) throws {\n        guard !busy, editionNameRemovalTasks.isEmpty,\n              editionNameRemovalPresentationID == presentationID,\n              let authority = editionNameRemovalAuthority else {\n            throw EditionNameRemovalFailure.changedReview\n        }\n        try validateEditionNameRemoval(review, authority: authority, writing: false)\n        guard let request = editionNameRemoval.beginRefresh(\n            review, scope: editionNameRemovalScope(presentationID)) else {\n            throw EditionNameRemovalFailure.changedReview\n        }\n        editionNameRemovalBusyID = request.id\n        editionNameRemovalFailure = nil\n        let task = Task { @MainActor [self] in\n            defer { finishEditionNameRemovalTask(request.id) }\n            await performEditionNameRefresh(request, authority: authority)\n        }\n        editionNameRemovalTasks[request.id] = task\n    }\n\n    private func editionNameRemovalScope(_ presentationID: UUID)\n        -> PinkhaRevisionNameRemovalPresentation.Scope {\n        .init(controllerID: editionNameRemovalControllerID, presentationID: presentationID,\n              historyGeneration: historyGeneration, objectID: objectID, spaceID: spaceID)\n    }\n\n    /// Consumer identity checks intentionally do not reinterpret Task\n    /// cancellation as loss of a positive original acknowledgement.\n    private func editionNameRemovalScopeIsCurrent(\n        _ scope: PinkhaRevisionNameRemovalPresentation.Scope\n    ) -> Bool {\n        guard let presentationID = editionNameRemovalPresentationID else { return false }\n        return scope == editionNameRemovalScope(presentationID)\n    }\n\n    private func validateEditionNameRemoval(\n        _ review: PinkhaRevisionNameRemovalPresentation.Review,\n        authority: EditionNameRemovalAuthority, writing: Bool\n    ) throws {\n        guard editionNameRemovalScopeIsCurrent(review.scope),\n              editionNameRemoval.review == review,\n              authority.reviewID == review.id,\n              editionNameRemovalAuthority?.reviewID == review.id else {\n            throw EditionNameRemovalFailure.changedReview\n        }\n        if writing { try requireEditing() }\n        let owner = try requiredNativeOwner()\n        guard ObjectIdentifier(owner) == authority.ownerID else {\n            throw EditionNameRemovalFailure.changedReview\n        }\n        try authority.source.validate()\n    }\n\n    private func performEditionNameRemoval(\n        _ request: PinkhaRevisionNameRemovalPresentation.Request,\n        authority: EditionNameRemovalAuthority\n    ) async {\n        defer { finishEditionNameRemovalTask(request.id) }\n        do {\n            try validateEditionNameRemoval(request.review, authority: authority, writing: true)\n            guard editionNameRemoval.isCurrent(request) else {\n                throw EditionNameRemovalFailure.changedReview\n            }\n            let fresh = try await bookmarks.list()\n            try validateEditionNameRemoval(request.review, authority: authority, writing: true)\n            guard editionNameRemoval.isCurrent(request),\n                  PinkhaRevisionNameRemovalPresentation.containsExactBookmark(\n                    request.review.bookmark, in: fresh),\n                  editionNameRemoval.markOriginalOperationStarted(request) else {\n                throw EditionNameRemovalFailure.changedReview\n            }\n            // The original store accepts id only, then rereads/CASes internally.\n            // This consumer witness does not make that API atomic across clients\n            // or change its existing String-ID comparison contract.\n            try await bookmarks.remove(id: request.review.bookmark.id)\n        } catch {\n            if !editionNameRemovalScopeIsCurrent(request.review.scope) {\n                editionNameRemoval.retire()\n            }\n            if editionNameRemoval.fail(request) { editionNameRemovalFailure = error }\n            return\n        }\n\n        // Observe actual normal return before any later cancellation/read check.\n        // An original completedWithoutOwnership throw took the failure path.\n        if !editionNameRemovalScopeIsCurrent(request.review.scope) {\n            editionNameRemoval.retire()\n        }\n        guard editionNameRemoval.acknowledge(request) else { return }\n        editionNameRemovalFailure = nil\n        guard let refresh = editionNameRemoval.beginRefresh(\n            request.review, scope: request.review.scope) else { return }\n        await performEditionNameRefresh(refresh, authority: authority)\n    }\n\n    private func performEditionNameRefresh(\n        _ request: PinkhaRevisionNameRemovalPresentation.RefreshRequest,\n        authority: EditionNameRemovalAuthority\n    ) async {\n        do {\n            try validateEditionNameRemoval(request.review, authority: authority, writing: false)\n            guard editionNameRemoval.isCurrent(request) else {\n                throw EditionNameRemovalFailure.changedReview\n            }\n            let fresh = try await bookmarks.list()\n            try validateEditionNameRemoval(request.review, authority: authority, writing: false)\n            guard editionNameRemoval.isCurrent(request),\n                  editionNameRemoval.completeRefresh(request, bookmarks: fresh) else {\n                throw EditionNameRemovalFailure.changedReview\n            }\n            // Only this actual, current original read replaces the displayed list.\n            editions = fresh\n            editionNameRemovalFailure = nil\n        } catch {\n            if !editionNameRemovalScopeIsCurrent(request.review.scope) {\n                editionNameRemoval.retire()\n            }\n            if editionNameRemoval.failRefresh(request) { editionNameRemovalFailure = error }\n        }\n    }\n\n    private func retireEditionNameRemovalPresentation() {\n        editionNameRemoval.retire()\n        editionNameRemovalAuthority = nil\n        editionNameRemovalFailure = nil\n        // Cancellation is cooperative. Keep every actual unfinished own handle;\n        // the normal task finalizer alone releases its busy lease and retention.\n        for task in editionNameRemovalTasks.values { task.cancel() }\n    }\n\n    private func finishEditionNameRemovalTask(_ id: UUID) {\n        editionNameRemovalTasks.removeValue(forKey: id)\n        if editionNameRemovalBusyID == id { editionNameRemovalBusyID = nil }\n    }\n\n    func refresh(preservingSelection selectedIDs: [String] = []) async throws {\n"
+        }
+      ],
+      "forwardExact": true,
+      "inverseExact": true,
+      "originalMethodTailExact": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaRevisionHistoryView.swift",
+      "preimage": {
+        "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaRevisionHistoryView.swift",
+        "bytes": 30838,
+        "sha256": "773cd48107bfff8fe35780f5418cd6c9e9c7c3de2813fd7ebde40dc0e587ae45",
+        "gitBlob": "e051cf26fdbd59514eaae825791836579a5876e6"
+      },
+      "postimage": {
+        "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaRevisionHistoryView.swift",
+        "bytes": 41761,
+        "sha256": "97eb2fd9d04d6538d819abdc592746032064dc60216e41bec44f3843fce502df",
+        "gitBlob": "9ab13739ba1e31b74868b15a251b64b04fce9e2c",
+        "preimage": "e051cf26fdbd59514eaae825791836579a5876e6"
+      },
+      "edits": [
+        {
+          "before": "    @State private var comparisonMessage: String?\n",
+          "after": "    @State private var comparisonMessage: String?\n    @State private var editionNameRemovalPresentationID = UUID()\n"
+        },
+        {
+          "before": "    var body: some View {\n        NavigationStack {",
+          "after": "    var body: some View {\n        let removalReview = model.editionNameRemoval.review\n        NavigationStack {"
+        },
+        {
+          "before": "                restoreStatus\n                Section",
+          "after": "                restoreStatus\n                editionNameRemovalStatus\n                Section"
+        },
+        {
+          "before": "                    .disabled(model.busy)\n                    .accessibilityIdentifier(\"pinkha.history.nameCurrent\")",
+          "after": "                    .disabled(model.busy || model.editionNameRemoval.requiresRefresh)\n                    .accessibilityIdentifier(\"pinkha.history.nameCurrent\")"
+        },
+        {
+          "before": "                            .disabled(restoration.isRestoring)\n                            Spacer()\n                            Button(title(\"שחזר\", \"Restore\")) { prepareRestore(edition.nativeRevisionID) }\n                                .disabled(model.busy)",
+          "after": "                            .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)\n                            Spacer()\n                            Button(title(\"שחזר\", \"Restore\")) { prepareRestore(edition.nativeRevisionID) }\n                                .disabled(model.busy || model.editionNameRemoval.requiresRefresh)\n                            editionNameRemovalControl(edition)"
+        },
+        {
+          "before": "                            .disabled(restoration.isRestoring)\n                            Spacer()\n                            Menu {",
+          "after": "                            .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)\n                            Spacer()\n                            Menu {"
+        },
+        {
+          "before": "                            } label: { Image(systemName: \"ellipsis.circle\") }\n                            .disabled(model.busy)",
+          "after": "                            } label: { Image(systemName: \"ellipsis.circle\") }\n                            .disabled(model.busy || model.editionNameRemoval.requiresRefresh)"
+        },
+        {
+          "before": "                        guard !naming.isSubmitting, !restoration.isRestoring else { return }\n                        dismiss()\n                    }.disabled(naming.isSubmitting || restoration.isRestoring)",
+          "after": "                        guard !naming.isSubmitting, !restoration.isRestoring,\n                              !model.isEditionNameRemovalActive else { return }\n                        dismiss()\n                    }.disabled(naming.isSubmitting || restoration.isRestoring || model.isEditionNameRemovalActive)"
+        },
+        {
+          "before": "                    } label: { Image(systemName: \"arrow.clockwise\") }\n                        .disabled(model.busy)",
+          "after": "                    } label: { Image(systemName: \"arrow.clockwise\") }\n                        .disabled(model.busy || model.editionNameRemoval.requiresRefresh)"
+        },
+        {
+          "before": "            .sheet(item: $previewRevision) { revision in",
+          "after": "            .confirmationDialog(title(\"להסיר את שם המהדורה?\", \"Remove this edition name?\"),\n                                isPresented: editionNameRemovalIsPresented(removalReview),\n                                titleVisibility: .visible) {\n                if let removalReview {\n                    Button(title(\"הסר את השם\", \"Remove name\"), role: .destructive) {\n                        removeEditionName(removalReview)\n                    }\n                    Button(title(\"ביטול\", \"Cancel\"), role: .cancel) {\n                        model.cancelEditionNameRemovalConfirmation(\n                            removalReview, presentationID: editionNameRemovalPresentationID)\n                    }\n                }\n            } message: {\n                if let removalReview { Text(editionNameRemovalConfirmationText(removalReview)) }\n            }\n            .sheet(item: $previewRevision) { revision in"
+        },
+        {
+          "before": "        .interactiveDismissDisabled(naming.isSubmitting || restoration.isRestoring)\n        .onDisappear {\n            retireComparison()",
+          "after": "        .interactiveDismissDisabled(naming.isSubmitting || restoration.isRestoring || model.isEditionNameRemovalActive)\n        .onAppear {\n            model.enterEditionNameRemovalPresentation(editionNameRemovalPresentationID)\n        }\n        .onChange(of: model.editionNameRemovalHistoryGeneration) { _, _ in\n            model.retireEditionNameRemovalIfHistoryChanged(editionNameRemovalPresentationID)\n        }\n        .onDisappear {\n            model.leaveEditionNameRemovalPresentation(editionNameRemovalPresentationID)\n            retireComparison()"
+        },
+        {
+          "before": "    private func previewComparedBlock(",
+          "after": "    private func editionNameRemovalControl(_ edition: PinkhaRevisionBookmark) -> some View {\n        Menu {\n            Button(title(\"הסרת שם המהדורה\", \"Remove edition name\"), role: .destructive) {\n                prepareEditionNameRemoval(edition)\n            }\n        } label: {\n            Image(systemName: \"bookmark.slash\")\n        }\n        .disabled(!model.canPrepareEditionNameRemoval)\n        .accessibilityLabel(title(\"הסרת שם המהדורה: \", \"Remove edition name: \") + edition.name)\n        .accessibilityIdentifier(\"pinkha.history.removeName.\\(edition.id)\")\n    }\n\n    private func prepareEditionNameRemoval(_ edition: PinkhaRevisionBookmark) {\n        do {\n            try model.prepareEditionNameRemoval(edition, presentationID: editionNameRemovalPresentationID)\n            message = nil\n        } catch { message = editionNameRemovalError(error) }\n    }\n\n    private func editionNameRemovalIsPresented(\n        _ capturedReview: PinkhaRevisionNameRemovalPresentation.Review?\n    ) -> Binding<Bool> {\n        Binding(get: {\n            model.editionNameRemoval.isConfirmationPresented\n                && model.editionNameRemoval.review == capturedReview\n        }, set: { presented in\n            guard !presented, let capturedReview else { return }\n            // A late setter from an older dialog cannot cancel a newer review\n            // or the operation synchronously admitted by the Confirm action.\n            model.cancelEditionNameRemovalConfirmation(\n                capturedReview, presentationID: editionNameRemovalPresentationID)\n        })\n    }\n\n    private func removeEditionName(_ review: PinkhaRevisionNameRemovalPresentation.Review) {\n        do {\n            try model.removeEditionName(review, presentationID: editionNameRemovalPresentationID)\n            message = nil\n        } catch { message = editionNameRemovalError(error) }\n    }\n\n    private func refreshEditionNames(_ review: PinkhaRevisionNameRemovalPresentation.Review) {\n        do {\n            try model.refreshEditionNamesAfterRemoval(\n                review, presentationID: editionNameRemovalPresentationID)\n            message = nil\n        } catch { message = editionNameRemovalError(error) }\n    }\n\n    private func editionNameRemovalConfirmationText(\n        _ review: PinkhaRevisionNameRemovalPresentation.Review\n    ) -> String {\n        let bookmark = review.bookmark\n        let date = bookmark.createdAt.formatted(\n            Date.FormatStyle(date: .numeric, time: .shortened).locale(locale))\n        return title(\"שם המהדורה: \", \"Edition name: \") + bookmark.name\n            + \"\\n\" + title(\"תאריך השם: \", \"Name date: \") + date\n            + \"\\n\" + title(\"מזהה המהדורה המקורית: \", \"Native revision ID: \") + bookmark.nativeRevisionID\n            + \"\\n\\n\" + title(\"יוסר רק השם שנבחר. המהדורה עצמה נשמרת בהיסטוריה המקורית.\",\n                             \"Only the selected name will be removed. The revision itself remains in native history.\")\n    }\n\n    @ViewBuilder\n    private var editionNameRemovalStatus: some View {\n        if let review = model.editionNameRemoval.review,\n           model.isEditionNameRemovalActive || model.editionNameRemoval.outcome != nil {\n            Section(title(\"הסרת שם מהדורה\", \"Edition name removal\")) {\n                Text(review.bookmark.name).textSelection(.enabled)\n                    .accessibilityIdentifier(\"pinkha.history.removeName.selected\")\n                Text(title(\"מזהה המהדורה המקורית: \", \"Native revision ID: \")\n                     + review.bookmark.nativeRevisionID)\n                    .font(.caption).textSelection(.enabled)\n                if model.editionNameRemoval.isRemoving {\n                    ProgressView(title(\"מסיר את השם שנבחר…\", \"Removing the selected name…\"))\n                        .accessibilityIdentifier(\"pinkha.history.removeName.active\")\n                }\n                if let outcome = model.editionNameRemoval.outcome {\n                    switch outcome {\n                    case .acknowledged:\n                        Text(title(\"התקבל אישור להסרת השם. המהדורה המקורית נשמרת בהיסטוריה.\",\n                                   \"Removal of the name was acknowledged. The native revision remains in history.\"))\n                            .accessibilityIdentifier(\"pinkha.history.removeName.acknowledged\")\n                    case .notStarted:\n                        Text(title(\"פעולת הסרת השם לא התחילה. רענן את רשימת השמות לפני בחירה נוספת.\",\n                                   \"The name removal did not start. Refresh the names list before choosing again.\"))\n                            .accessibilityIdentifier(\"pinkha.history.removeName.notStarted\")\n                    case .unconfirmed:\n                        Text(title(\"לא התקבל אישור להסרת השם. ייתכן שהשם כבר הוסר. רענן את הרשימה לפני פעולה נוספת.\",\n                                   \"Removal of the name was not confirmed. The name may already have been removed. Refresh the list before another action.\"))\n                            .accessibilityIdentifier(\"pinkha.history.removeName.unconfirmed\")\n                    }\n                }\n                if model.editionNameRemoval.isRefreshing {\n                    ProgressView(title(\"מרענן את רשימת השמות…\", \"Refreshing the names list…\"))\n                        .accessibilityIdentifier(\"pinkha.history.removeName.refreshing\")\n                } else if model.editionNameRemoval.requiresRefresh {\n                    Text(title(\"הרשימה המוצגת עדיין לא אומתה לאחר הפעולה. הרענון קורא את הרשימה בלבד.\",\n                               \"The displayed list has not yet been verified after this action. Refresh only reads the list.\"))\n                        .font(.caption).foregroundStyle(.secondary)\n                        .accessibilityIdentifier(\"pinkha.history.removeName.refreshRequired\")\n                }\n                if model.editionNameRemoval.selectedNameIsPresentAfterRefresh == true {\n                    Text(title(\"השם מופיע כעת ברשימה העדכנית. פעולה מקורית אחרת עשויה לשמור אותו שוב; לא תבוצע הסרה נוספת באופן אוטומטי.\",\n                               \"The name is present in the current list. Another original operation may have saved it again; no further removal is automatic.\"))\n                        .font(.caption).foregroundStyle(.secondary)\n                        .accessibilityIdentifier(\"pinkha.history.removeName.presentAfterRefresh\")\n                }\n                if let error = model.editionNameRemovalFailure {\n                    Text(editionNameRemovalError(error)).font(.caption).foregroundStyle(.secondary)\n                        .accessibilityIdentifier(\"pinkha.history.removeName.error\")\n                }\n                if model.editionNameRemoval.canRefresh {\n                    Button(title(\"רענון רשימת השמות\", \"Refresh names list\")) {\n                        refreshEditionNames(review)\n                    }\n                    .disabled(model.busy)\n                    .accessibilityIdentifier(\"pinkha.history.removeName.refresh\")\n                }\n            }\n        }\n    }\n\n    private func editionNameRemovalError(_ error: Error) -> String {\n        if let failure = error as? PinkhaNativeRevisionController.EditionNameRemovalFailure {\n            switch failure {\n            case .changedReview:\n                return title(\"השם או הקשר המסמך השתנו. רענן את רשימת המהדורות ובחר שוב.\",\n                             \"The name or document context changed. Refresh the editions list and choose again.\")\n            case .refreshRequired:\n                return title(\"יש לרענן את רשימת השמות לפני פעולה נוספת.\",\n                             \"Refresh the names list before another action.\")\n            }\n        }\n        switch error as? PinkhaRevisionError {\n        case .permissionDenied:\n            return title(\"אין כעת הרשאה לשנות את שמות המהדורות במסמך.\",\n                         \"This document does not currently permit changing edition names.\")\n        case .unsupportedMetadata:\n            return title(\"לא ניתן לעדכן בבטחה את רשימת השמות בפורמט הקיים.\",\n                         \"The existing names format cannot be safely updated.\")\n        default:\n            return title(\"בדיקת רשימת השמות לא הושלמה. נסה לרענן אותה או לפתוח שוב את ההיסטוריה.\",\n                         \"The names list could not be verified. Refresh it or reopen history.\")\n        }\n    }\n\n    private func previewComparedBlock("
+        }
+      ],
+      "forwardExact": true,
+      "inverseExact": true,
+      "originalMethodTailExact": true
+    }
+  ],
+  "protectedOriginalBodies": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift",
+      "bytes": 7871,
+      "sha256": "27ba502bde5d76166e6dc18008f78fad03c859c8b3ffd0f3955b20865860b299",
+      "gitBlob": "eb73a2340086833c2fb0d3354fc100dcb8f5ba4a"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Storage/AnytypePinkhaResearchMetadataStore.swift",
+      "bytes": 9460,
+      "sha256": "8adae0af9a2d1b68f4fec1af5ed80bb1b6dd8c0331cf3ac663ec31237d4e4b6d",
+      "gitBlob": "fd0bf8637e52d530157889d5e3acbe5e37aa5c45"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "bytes": 49737,
+      "sha256": "1024fa3f9040c95028e6c5521abb6634357e646870775b2ea11d3b87e02e6d59",
+      "gitBlob": "706f0b2404dd0c3a36aabcc8425e3a1ce0f97f7a"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Page/EditorDocumentWriteOwner.swift",
+      "bytes": 50759,
+      "sha256": "bf619f8e022c99d6f7f5f8e374b7213989639502801d36b754dcd95aedae9873",
+      "gitBlob": "719b02f1ce8e24d672ab448a592286f97ce78559"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+      "bytes": 17667,
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f",
+      "gitBlob": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "originalTestMethods": [
+        "testNativeRevisionNamesSurviveStoreRecreation",
+        "testUnknownMetadataRemainsUntouched",
+        "testConcurrentMetadataMutationIsNotOverwritten",
+        "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames",
+        "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites",
+        "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval",
+        "testDuplicateNativeBlockIDsAreRejected",
+        "testSaveRejectsUnreadableMetadataBudgetWithoutMutation",
+        "testMergeRejectsUnreadableMetadataBudgetWithoutMutation",
+        "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove",
+        "testRevisionComparisonDetectsByteDistinctCanonicalText",
+        "testRevisionComparisonPreservesEmptyAndMovedNativeChanges",
+        "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite",
+        "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes",
+        "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionChangeReviewTests.swift",
+      "bytes": 8768,
+      "sha256": "cf43cbffe71c6513058988c7b93d66e8ea44dcdc0d782c6f044d5afa19259aec",
+      "gitBlob": "ec666f603ce31af12d5e041d4afcd61421ea7e56",
+      "originalTestMethods": [
+        "testEachSideUsesAcknowledgedRevisionAndOriginalBlock",
+        "testAddedAndRemovedBlocksExposeOnlyExistingSide",
+        "testMovedAndEmptyTextBlocksRemainReviewable",
+        "testUnknownOrAmbiguousBlockHasNoPreviewTarget",
+        "testChangingPairCannotOpenPreviousResult",
+        "testCancelledFailedAndLateResultsCannotAuthorizePreview",
+        "testPreviewTargetPreservesExactRevisionAndBlockBytes"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionComparisonPresentationTests.swift",
+      "bytes": 8769,
+      "sha256": "529aac3ff36d87dcc253c59ebebf6cb0bdaa6bda609868b3ad976cf08a44e498",
+      "gitBlob": "9b1479f271cdea13eb7be43cd873cbba02830721",
+      "originalTestMethods": [
+        "testChangingPairHidesAndRetiresAcceptedOriginalText",
+        "testLateCompletionCannotReplaceANewerSelectedPair",
+        "testFailureCancellationAndLateErrorCannotRetainOrReplaceRows",
+        "testAcceptedEmptyComparisonIsDistinctFromNeverComparedAndDuplicateAdmission",
+        "testPairPreservesExactNativeIDBytesAndComparisonDirection"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionHistoryPageTests.swift",
+      "bytes": 9980,
+      "sha256": "b7faff487b6b6269be2eea2cc54eac6e72339a1a01b81b6f4820152241ee867b",
+      "gitBlob": "1d0a19493e9cf449319b1502e97f25c977f12cdc",
+      "originalTestMethods": [
+        "testFirstPageKeepsNativeOrderAndDeduplicatesExactRevisionIDs",
+        "testOlderPageExtendsThreeHundredNativeRowsWithoutLosingOverlapOrSelection",
+        "testEmptyAndNonprogressPagesEndPagingAndKeepAcceptedRows",
+        "testPageThatLoopsToAnAcceptedCursorCannotCauseRepeatedLoads",
+        "testInvalidPagePreservesAcceptedRowsAndCursorForRetry",
+        "testStaleCursorResponseAfterRefreshDoesNotAlterTheNewPage",
+        "testAllNamedEditionsRemainSelectableWithoutFabricatingNativeDates",
+        "testSelectedOlderRevisionKeepsItsRealDateAcrossRefreshAndReturnsToLoadedPages",
+        "testDistinctIDBytesRemainSeparateInPagesCursorsNamesAndSelections"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNamingPresentationTests.swift",
+      "bytes": 7485,
+      "sha256": "00d1729d2695c108db22fa48da27115f6c944282cac64b8c07f676f1cfc13f72",
+      "gitBlob": "25f6ed59e188bde4c6b46c8db445636969642943",
+      "originalTestMethods": [
+        "testCurrentAndNativeTargetsKeepExactIdentityAndNeverReplaceAnExistingDraft",
+        "testHeldFailureRetainsExactTargetAndUserTextWithoutAnotherSubmission",
+        "testReturnedOriginalAcknowledgementCompletesOnceDespiteLaterCancellation",
+        "testOriginalTrimAndCharacterLimitDoNotRewriteTheCapturedName",
+        "testOldResultsCannotDiscardAnotherDraftOrSettleAnExplicitNewAttempt"
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionRestorePresentationTests.swift",
+      "bytes": 8558,
+      "sha256": "e8f786c9796aa9385bf3cf04d6314a70e3167e690a184919e7a3f0188af4ed00",
+      "gitBlob": "f3a5a69e9b4dc55d08a25343116b025b8e25cf22",
+      "originalTestMethods": [
+        "testPreparedPlanKeepsExactNativeIDsAndRejectsAnotherTarget",
+        "testRetiredPreparationCannotShowAnObsoleteConfirmation",
+        "testActiveRequestFreezesConsentAndCannotBeDismissedOrDuplicated",
+        "testHeldOriginalFailureAndCancellationKeepAnUnconfirmedExactPlan",
+        "testActualAcknowledgementSurvivesAnAlreadyCancelledConsumerTask",
+        "testPreCallFailureIsNotStartedAndOldCompletionCannotSettleANewAttempt"
+      ]
+    }
+  ],
+  "membership": {
+    "qualification": "SOURCE_ONLY",
+    "AppTarget": "AnytypeTests",
+    "AppSynchronizedRoot": "AnytypeTests",
+    "projectBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+    "packageBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+    "packageSourcePath": "Sources/PinkhaKit",
+    "packageTestPath": "Tests/PinkhaKitTests",
+    "projectPlanChanged": false,
+    "testPlanBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+    "testPlanIncludesOriginalAppTarget": true,
+    "testPlanSelectsOrSkipsSpecificCases": false
+  },
+  "treeQualification": {
+    "base": "22e64d7997d04f3167b3ee0528cd30ea7af071fe",
+    "after": "9a05462d6adbfea43b74c77e74e45ba64a26f4f7",
+    "comparisons": [
+      {
+        "path": "",
+        "before": "22e64d7997d04f3167b3ee0528cd30ea7af071fe",
+        "after": "9a05462d6adbfea43b74c77e74e45ba64a26f4f7"
+      },
+      {
+        "path": "Anytype",
+        "before": "b520e54b8afb77102fb1aeefad72ca4893bcca10",
+        "after": "49231624f7b26f85eb2e7ac9b6813182b661ae59"
+      },
+      {
+        "path": "AnytypeTests",
+        "before": "91ece5219656a8b2e90de1e3671de12c3ec79b14",
+        "after": "713a1088c2fea593e60b50c92962bd9fc2f3c858"
+      },
+      {
+        "path": "Modules",
+        "before": "1bad8b2fb972eb54916d3e79cf81b5ccf5e5e643",
+        "after": "c47f5c280c3c462ad70d7cc8f34594bd6934b875"
+      },
+      {
+        "path": "Anytype/Sources",
+        "before": "c910c4b9c91e570c5cf273dce01a0df1f62a18e6",
+        "after": "6ba3ed237d73ece4699171543541ba0b7e11a104"
+      },
+      {
+        "path": "AnytypeTests/Pinkha",
+        "before": "ba380c29184fcec50a07e3e201c78926dede683a",
+        "after": "a96e4a189bed43dbd7f90af9b950ed7a8d763d6e"
+      },
+      {
+        "path": "Modules/PinkhaKit",
+        "before": "0f714be83f89314b16d4655621d4143ae972ee51",
+        "after": "232a2ce5a49ac9a3059fdc63c816786a24ae83b4"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha",
+        "before": "c31b795e110acaa50273219d7dc65ce9e3dfcba1",
+        "after": "6991d77c0bb67da19aa039ae1dcde39bd492cbd6"
+      },
+      {
+        "path": "AnytypeTests/Pinkha/Authoring",
+        "before": "7445de2b3db8eb54ebf3b323961aed135414c2cb",
+        "after": "47520ea2dc84ae4038b79c5e22d8946338e72eb3"
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources",
+        "before": "20764e58dc39a24f741b54941882b8b6f46c5708",
+        "after": "2b42e7fb85e1054ca3bb9415c23b9f4457682312"
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests",
+        "before": "e894147e6331989702f3faa8642d60ea20e94360",
+        "after": "46f463a089ba10286d044e482416a673c1ca3d3b"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring",
+        "before": "6e98f9e251b78106afed5d40a457d8023f6d7bde",
+        "after": "029c249ee421a75ba170259b3cd783d638d1ae64"
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit",
+        "before": "d957ad63cdcdc224f7d21564f0184c179fc005af",
+        "after": "ddb4f6795695a380944a3104d68bcd769da41f06"
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests",
+        "before": "11625520d84cbc532d5d79b2461b84c163d333a4",
+        "after": "330867991eacd2b4b84dd89a9af6c9516ee5e18a"
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks",
+        "before": "8ffd3d640e3775284683ef2c879b3124f6551be1",
+        "after": "242f9acb3f103c3ce74e15a9a80bcb8637843a66"
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring",
+        "before": "db4d297e781d0ff0b13990b5fa957f4545d0777a",
+        "after": "6527312eacc4ddb8b6b20ff3cf637dd5edd80a29"
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring",
+        "before": "168287e05d9ea9da0ef55e0cbfcc53f45601b281",
+        "after": "be78aab9eff0d7bbc083b04f329057a732767adc"
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks",
+        "before": "34758f6561d96b8c163f40159fbe41d87954ed6c",
+        "after": "842d72a43b5cffb1813c38549c85af0d25db9fed"
+      }
+    ],
+    "leaves": [
+      {
+        "path": "AnytypeTests/Pinkha/Authoring/PinkhaNativeRevisionNameRemovalTests.swift",
+        "before": null,
+        "after": {
+          "path": "PinkhaNativeRevisionNameRemovalTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "319af1ad67166dc069f4bc178bbfe7733b1f902a",
+          "size": 13854,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/319af1ad67166dc069f4bc178bbfe7733b1f902a"
+        }
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaNativeRevisionController.swift",
+        "before": {
+          "path": "PinkhaNativeRevisionController.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4d9b8493279c5f58f607c1894bf5224d4919a07",
+          "size": 12181,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/d4d9b8493279c5f58f607c1894bf5224d4919a07"
+        },
+        "after": {
+          "path": "PinkhaNativeRevisionController.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "131edaf4b330ae354e9dba24bedd3274fff880f3",
+          "size": 24057,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/131edaf4b330ae354e9dba24bedd3274fff880f3"
+        }
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/RevisionBookmarks/PinkhaRevisionHistoryView.swift",
+        "before": {
+          "path": "PinkhaRevisionHistoryView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e051cf26fdbd59514eaae825791836579a5876e6",
+          "size": 30838,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/e051cf26fdbd59514eaae825791836579a5876e6"
+        },
+        "after": {
+          "path": "PinkhaRevisionHistoryView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9ab13739ba1e31b74868b15a251b64b04fce9e2c",
+          "size": 41761,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/9ab13739ba1e31b74868b15a251b64b04fce9e2c"
+        }
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionNameRemovalPresentationTests.swift",
+        "before": null,
+        "after": {
+          "path": "PinkhaRevisionNameRemovalPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "eacfa57ad68345685f20930708508e4ea343701b",
+          "size": 31470,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/eacfa57ad68345685f20930708508e4ea343701b"
+        }
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionNameRemovalPresentation.swift",
+        "before": null,
+        "after": {
+          "path": "PinkhaRevisionNameRemovalPresentation.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d72ba5169564d7b531269a96c568e48ee524f52f",
+          "size": 9508,
+          "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/git/blobs/d72ba5169564d7b531269a96c568e48ee524f52f"
+        }
+      }
+    ],
+    "treeCount": 36,
+    "allOtherSubtreesUnchanged": true,
+    "canonicalTreeHashes": "Verified in the private publication receipt; no Swift execution"
+  },
+  "originalFixtureMethods": 47,
+  "newFixtureMethods": 37
+}

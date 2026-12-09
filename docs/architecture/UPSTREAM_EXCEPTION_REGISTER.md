@@ -988,3 +988,78 @@ Exact protected/current/upstream preimages, new blob/SHA256 values and reversibl
 Native component R1 and R2 failures remain retained. The current geometry correction is still under the explicitly scoped UIKit run; no complete App, native feed, source ownership, VoiceOver, screenshot or physical-device acceptance is established by this source checkpoint.
 
 The paired shared intake additionally binds the current original Controller eb3a5ca0 with exactly one reversible line (cb3a75b5). Lifecycle child a41db713 clears the weak feed and rotates binding identity on native detach; a new current-host binding is required. The actual R3 native placement receipt now records 2 methods/8 cases PASS on unchanged production6c808/test874195; historical R1/R2 failures remain. Native feed/cell/App/VoiceOver/physical acceptance is still NOT_RUN. Current166 rows become167: five existing rows receive only the declared renderer/controller/formatter changes, every other161 row is retained exactly, and the original layout-manager row is appended.
+
+## 2026-12-09 — NEXT original Object Type selector search and selection lifetime
+
+Current owner mandate: the user explicitly requested actual completion of the
+original UIKit/Anytype Object Types, Hebrew/RTL and error/navigation behavior,
+with isolated publication and existing producer ownership preserved. Root's
+bounded delegation to agent-e6604d60d24c436c8a635beca4de9641 is recorded in
+grant SHA256
+985e66e6e67612b49cb111b930fd5c83f48a387d8f690af6946b5364712f7232
+at 2026-12-09T10:34:11Z, task1221316900880314 under1221014094580415.
+This is the current execution mandate, not a fabricated additional per-hunk
+human approval. All prior register entries remain byte-for-byte intact.
+
+Official anyproto/anytype-swift develop was independently read at
+7f4faf14b1d14274564a182c223d408527ce028f. The isolated candidate starts at
+c1376dd0b09a755fdc4112520f5bb5240039587c. Its three immediate preimages are:
+
+| Original path | Exact preimage Git blob |
+| --- | --- |
+| Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift | 4c9f0b3fd8a14cc033a45c4a17045e1315f9d31f |
+| Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift | 409f4db8240ba6dbccca6fd2f2c80670e9df180c |
+| Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift | 2629d31ea264108222a68528c686f9d99a34a63c |
+
+The original VM used mutable searchText after suspension, unretained throwing
+tasks and no visible read failure. Its original row installation had no
+same-instance pending reservation or retired-presentation completion fence.
+These private tasks and private rendered state cannot be corrected by an outer
+wrapper without duplicating the original selector. The bounded change repairs
+that original component directly. It does not introduce another selector,
+catalog, provider, SDK writer, renderer or persistence model.
+
+Declared changes: capture one query/Space/settings snapshot; fence each original
+read phase and publish complete results/loading/error/empty; expose explicit
+read retry; capture each rendered result's request ID; keep installed selection
+synchronous and once-only; reserve one original library installation before its
+task; suppress stale publication while keeping the admitted task uncancelled;
+validate the actual returned destination Space/object ID; preserve the original
+creation form through its matching mounted cover and actual dismissal; retain
+the original Loc, design, seven settings profiles and accessibility IDs.
+Initializer/callers, service methods, default/pin/delete implementations and
+buildTypeData remain original. Only narrowly required clipboard/creation
+selection guards accompany the pending operation.
+
+Construction correction SHA256
+d41733457a5031100ee2de4ebf66ff62ac617dff81ce6f272aa3fb663924515f
+is binding: the actual library and Set-query callers provide no editor owner,
+source binding or account/document generation. None is manufactured. Read-only
+installed selection has no edit gate. The unchanged original service and any
+inherited legitimate InvocationDispatchContext remain authoritative. UI
+participant observations are availability only. View cancellation is not
+native rollback or physical RPC drain; no cross-instance idempotency or absent
+write is claimed. The read retry button never repeats WorkspaceObjectAdd.
+
+Exactly two new canonical AnytypeTests files contain49 declared methods:
+ObjectTypeSearchLifetimeTests.swift (21) and
+ObjectTypeSelectionLifetimeTests.swift (28). They control the original service
+protocol responses around the real original VM, with finite inherited-task
+completion/cleanup; they supply no writer or native acceptance receipt.
+All49, original creation15, Swift grammar/typecheck, full App, mounted cover,
+Hebrew/RTL device interaction and native install acceptance are NOT_RUN in this
+GCP source-only allocation. Original source provenance and full forward/inverse,
+tree/body publication evidence are under
+docs/validation/20261209-next-original-type-selector-r3/.
+
+All four original creation files and15 fixtures, all other existing fixtures,
+providers, WorkspaceService, original account/Space producers, SDK/Heart/
+Protobuf, callers, QuickCapture/History and Authoring Coordinator remain
+byte-exact and ownership-held. This entry grants no producer release.
+
+Rollback: first compare the latest shared hashes and other owners' later
+changes. Reverse only the recorded three product-file hunks to the exact
+preimages above; remove only the two newly introduced fixture files and this
+one appended register entry when they have no later edits. Preserve every prior
+register character, every other source/evidence path and all original persisted
+data. No schema or dependency change is involved.
