@@ -1,0 +1,17 @@
+{
+  "corrected": {
+    "bytes": 12142,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-docx20-original-control-source-peer-r1/review-original-docx20-complete-source-r2.py",
+    "sha256": "35e936267a9f0e662a8c60e5bca8cbcf45a441d325fbb61a35322470218c9092"
+  },
+  "new": " nodes=[n for n in ast.walk(tree) if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))]\n assert len({n.name for n in nodes})==len(nodes), \"Duplicate function name requires qualified mapping\"\n return {n.name:\"\".join(lines[n.lineno-1:n.end_lineno]) for n in nodes}",
+  "old": " return {n.name:\"\".join(lines[n.lineno-1:n.end_lineno]) for n in tree.body if isinstance(n,(ast.FunctionDef,ast.AsyncFunctionDef))}",
+  "original": {
+    "bytes": 12008,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-docx20-original-control-source-peer-r1/review-original-docx20-complete-source-r1.py",
+    "sha256": "9a06656d78a182acf093ea767133bfb7c319ffea2b6bf3642634e52af8702ad4"
+  },
+  "reason": "The reviewer must examine conditional and nested original function definitions too: source stage5top/8recursive and native34top/35recursive including original bundle_manifest. R1 stopped on the missing recursive function before any source success; all original bytes and assertions retained. R2 strengthens full-body coverage, no product or controller change.",
+  "retainedFailure": "actual-independent-original-docx20-source-review-r1.json",
+  "reverseExact": true
+}
