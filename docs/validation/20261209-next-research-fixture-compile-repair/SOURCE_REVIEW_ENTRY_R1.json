@@ -1,0 +1,124 @@
+{
+  "schema": "original-repair-source-entry-r1",
+  "atUTC": "2026-12-09T10:57:43.225586+00:00",
+  "baseCommit": "c1376dd0b09a755fdc4112520f5bb5240039587c",
+  "baseTree": "22e64d7997d04f3167b3ee0528cd30ea7af071fe",
+  "branch": "codex/chatgpt-wave15-next-research-fixture-compile-repair-20261209",
+  "docsPrefix": "docs/validation/20261209-next-research-fixture-compile-repair",
+  "completeFiles": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "baseline": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+        "bytes": 21197,
+        "sha256": "7f21aa12f26147573798b163bbcf868700172af18316e8fac60bbf8be1fbc4e9",
+        "gitBlob": "45e6f92b66930c58ff4218ed40056f69d9ab9bcd"
+      },
+      "candidate": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+        "bytes": 21209,
+        "sha256": "64721e5459f83b9680ece54e437b9853923c86d36b88acd12fcd1ba86697bd12",
+        "gitBlob": "ba1a9935ea886a0d0d612acce507c23d08e720e5"
+      },
+      "testMethods": [
+        "testResolveChangesOnlyStateAndTimestampAfterFullOriginalValidation",
+        "testReopenRetainsResolutionAnchorAndRawPayloadUntilFreshRead",
+        "testStateActionValidatesEveryHiddenCapturedQuestionAndMissingWitness",
+        "testOnlyCurrentVisibleNonmissingCardCanAdmitStateChange",
+        "testAcknowledgementRetiresCardButPreservesCaptureUntilActualRead",
+        "testFailureBeforeOrDuringWriteRequiresExplicitRefreshAndNeverRetries",
+        "testDismissalAtReadWriteOrRefreshRetiresLateCallbacksWithoutReopening",
+        "testForeignNavigationAndRetiredGenerationTicketsCannotWrite",
+        "testInvalidOrFailedRereadCannotPartiallyPublishOrPermitAnotherWrite",
+        "testRepeatedResolveReopenKeepsLargeCapturedUUIDOrderAndOriginalNavigation"
+      ],
+      "testMethodCount": 10,
+      "assertionCallCount": 183,
+      "assertionCallOrderUnchanged": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "lineChanges": [
+        {
+          "line": 50,
+          "before": "        XCTAssertEqual(try payload(submitted), payload(expected))\n",
+          "after": "        XCTAssertEqual(try payload(submitted), try payload(expected))\n"
+        },
+        {
+          "line": 81,
+          "before": "        XCTAssertEqual(try payload(submitted), payload(expected))\n",
+          "after": "        XCTAssertEqual(try payload(submitted), try payload(expected))\n"
+        },
+        {
+          "line": 89,
+          "before": "        XCTAssertEqual(try payload(value.current.question), payload(submitted))\n",
+          "after": "        XCTAssertEqual(try payload(value.current.question), try payload(submitted))\n"
+        }
+      ]
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "baseline": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+        "bytes": 20509,
+        "sha256": "dea44384afc8d2f166e430351fe25ea5c238a742725027688a873d429b15ad01",
+        "gitBlob": "64275d680224628a26706e1fc471b0c4af3db8f9"
+      },
+      "candidate": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+        "bytes": 20514,
+        "sha256": "9d1d2487da3613161020ebb85fcfd23379d1cf845be10f3b792f43256a9564ea",
+        "gitBlob": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227"
+      },
+      "testMethods": [
+        "testEmptyAndWhitespaceQueriesReturnCompleteOriginalOrderAndTargets",
+        "testEveryTokenMustMatchOriginalTitlePassageOrReferenceWithoutSearchingIDs",
+        "testLocaleAndHebrewDiacriticSearchPreserveByteDistinctObjectIdentities",
+        "testRepeatedReferenceEditionsRemainSeparateCaptureFacets",
+        "testCaptureFacetMatchesOnlyItsOwnRecordsAndUnknownCaptureDoesNotBroadenResults",
+        "testPartialFailuresAndCoverageRemainCompleteWhenVisibleDocumentsAreFiltered",
+        "testMatchingDocumentRetainsAllFourteenTargetFieldsAndNonmatchingLinks",
+        "testHiddenCaptureChangesStillInvalidateTheWholeOriginalInput",
+        "testFilteredTargetStillRequiresFreshOriginalRecordAndRetiredStateRejectsLateResults",
+        "testLargeGroupFilteringKeepsExactOrderedSubsetAndAllCrossCaptureProvenance"
+      ],
+      "testMethodCount": 10,
+      "assertionCallCount": 88,
+      "assertionCallOrderUnchanged": true,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "lineChanges": [
+        {
+          "line": 222,
+          "before": "        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef) == true)\n",
+          "after": "        XCTAssertTrue(review.snapshots[second.id]?.documents[0].sourceReference.utf8.elementsEqual(secondRef.utf8) == true)\n"
+        }
+      ]
+    }
+  ],
+  "exactDiff": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/docs/exact-four-callsite-repair.diff",
+    "bytes": 2468,
+    "sha256": "331446f09aebf875dd4b512e06921077488a3b64d2eba5fe032c8cad96d24297",
+    "gitBlob": "a11f6aa55004173d73284740296c40689ff3dc77"
+  },
+  "proof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/docs/complete-original-four-callsite-repair-proof-r1.json",
+    "bytes": 12262,
+    "sha256": "2caac0cf7fa39cf6b4d4a5213303f90115322d455b690cf13d185a97a5623563",
+    "gitBlob": "db77151caa46ede77f9442e51a89e250d98ba812"
+  },
+  "README": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-fixture-compile-repair-r1/docs/README.md",
+    "bytes": 1240,
+    "sha256": "cdc44a2ffcb884f59d12680c79663739dc520a85483dc98f6383254435393910",
+    "gitBlob": "0a76d96c23f33207b646ff81e7933cd57067bff8"
+  },
+  "execution": "SOURCE_ONLY_NOT_RUN",
+  "authority": {
+    "privatePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-core400-native-bound-r1/ROOT_CURRENT_FIX_AND_FOOTNOTE_PEER_AUTHORITY_R1.private.json",
+    "bytes": 840842,
+    "sha256": "a75e8a36661fceccb74678158d11d87ed689e70a2b5038d562e3f3403a743823",
+    "canonicalRequest": "msg-c17f819e2c854cd2ba8aeb7f9d2fdc60"
+  },
+  "publicationPlan": "Two-file product commit with direct parent c137; normal safe docs child; full fixed Git body/blob readback; receipt-only child."
+}
