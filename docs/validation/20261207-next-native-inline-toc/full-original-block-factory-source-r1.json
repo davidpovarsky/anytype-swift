@@ -1,0 +1,21 @@
+{
+  "repository": "davidpovarsky/anytype-swift",
+  "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+  "qualification": "Original BlockInformation.empty factory used by the actual fixture; SOURCE_ONLY_NOT_COMPILED",
+  "files": [
+    {
+      "path": "Modules/Services/Sources/Models/Block/BlockInformation/BlockInformation+Creation.swift",
+      "gitBlob": "a54494dc8b4af4bdba9c79b9ef94745f105c90c5",
+      "content": "public extension BlockInformation {\n    \n    static var emptyText: BlockInformation {\n        empty(content: .text(.empty(contentType: .text)))\n    }\n    \n    static func empty(\n        id: String = \"\", content: BlockContent\n    ) -> BlockInformation {\n        BlockInformation(\n            id: id,\n            content: content,\n            backgroundColor: nil,\n            horizontalAlignment: .left,\n            childrenIds: [],\n            configurationData: BlockInformationMetadata(backgroundColor: .default),\n            fields: [:]\n        )\n    }\n    \n    static func emptyLink(targetId: String) -> BlockInformation {\n        let content: BlockContent = .link(\n            .init(\n                targetBlockID: targetId,\n                appearance: .init(iconSize: .small, cardStyle: .card, description: .none, relations: [])\n            )\n        )\n\n        return BlockInformation.empty(content: content)\n    }\n    \n    static func bookmark(targetId: String) -> BlockInformation {\n        let content: BlockContent = .bookmark(.empty(targetObjectID: targetId))\n        return BlockInformation.empty(content: content)\n    }\n    \n    static func file(fileDetails: FileDetails) -> BlockInformation {\n        let content = BlockContent.file(\n            BlockFile(\n                metadata: FileMetadata(\n                    targetObjectId: fileDetails.id\n                ),\n                contentType: fileDetails.fileContentType,\n                state: .done\n            )\n        )\n        return BlockInformation.empty(content: content)\n    }\n}\n",
+      "bytes": 1557,
+      "sha256": "f73474bc597cc51b852d9d0795ff5b1c1f45eca9efc916f2a1650814f0ee5072"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Common/LayoutAlignment.swift",
+      "gitBlob": "e2678e116d7955b5febe6a6ceca473c11a1fe8f4",
+      "content": "import ProtobufMessages\n\npublic typealias LayoutAlignment = Anytype_Model_Block.Align\n\nextension LayoutAlignment: @retroactive Codable {}\n",
+      "bytes": 138,
+      "sha256": "ae03ca88644838c0cf45bd9dd6be63e38f015932ab421e4a574baefe4fefa8b3"
+    }
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "schema": "pinkha.original-inline-toc-original-app-acceptance-handoff/1",
+  "atUTC": "2026-12-08T01:09:55.312914+00:00",
+  "task": "1221263943046499",
+  "owner": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "status": "SOURCE_REVIEW_ACCEPTED_ORIGINAL_APP_ADMISSION_REQUIRED",
+  "source": {
+    "qualifiedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+    "sameFixtureBaseline": "5e46e7b9d243d5a91b282bbbadcb3f379a04feaa",
+    "candidate": "d4b33cde06f576468acc6274f926888af21102a0",
+    "rootReviewPublishedAt": "7294667aa9d298cbc3ba1b6b4b2fc50c8c081f73",
+    "provider": {
+      "bytes": 3761,
+      "sha256": "d41919fd795e130c8713a03fadfaa43f1dc9811ce1e0f646b9954771db52bcee",
+      "gitBlob": "1e2821f531749b0cee2214414b9afecabf3a2be5",
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/TableOfContents/TableOfContentsContentProvider.swift",
+      "ref": "7294667aa9d298cbc3ba1b6b4b2fc50c8c081f73",
+      "completeBodyReadAndVerified": true
+    },
+    "identicalFixture": {
+      "bytes": 20268,
+      "sha256": "307ad34b0403189fd5ed4972cdf209742d41139543a592c94b11cb854eeb7653",
+      "gitBlob": "de349618fb016cc4e078967017e880855a168ce8",
+      "path": "AnytypeTests/TableOfContentsContentProviderTests.swift",
+      "ref": "7294667aa9d298cbc3ba1b6b4b2fc50c8c081f73",
+      "completeBodyReadAndVerified": true
+    },
+    "rootReview": {
+      "bytes": 3758,
+      "sha256": "404cdbef2da58c0b6464a252dbeb16fb92d207b604a69732ce8e61f87833e91b",
+      "gitBlob": "761e353d8a9eb4138e57150ba5b26363c5e849d4",
+      "path": "docs/validation/20261207-next-native-inline-toc/root-whole-original-toc-source-review-r1.json",
+      "ref": "7294667aa9d298cbc3ba1b6b4b2fc50c8c081f73",
+      "completeBodyReadAndVerified": true
+    },
+    "sameFourOriginalFunctions": [
+      "init",
+      "updateContent",
+      "buildTableOfContents",
+      "setupSubsriptionFor"
+    ]
+  },
+  "originalHost": {
+    "project": {
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "ref": "7294667aa9d298cbc3ba1b6b4b2fc50c8c081f73",
+      "completeBodyReadAndVerified": true
+    },
+    "scheme": {
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "ref": "7294667aa9d298cbc3ba1b6b4b2fc50c8c081f73",
+      "completeBodyReadAndVerified": true
+    },
+    "testPlan": {
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "ref": "7294667aa9d298cbc3ba1b6b4b2fc50c8c081f73",
+      "completeBodyReadAndVerified": true
+    },
+    "target": "AnytypeTests",
+    "targetID": "03C5C53F22DFD90C00DD91DE",
+    "fileSystemSynchronizedGroupID": "3D0DC0E12DFC9BC000E555FD",
+    "fixtureExcludedFromProject": false,
+    "projectModificationNeededForSourceMembership": false,
+    "configuration": "Debug",
+    "TEST_HOST": "$(BUILT_PRODUCTS_DIR)/Anytype.app/Anytype",
+    "BUNDLE_LOADER": "$(TEST_HOST)",
+    "targetDeployment": "27.0",
+    "targetFamilies": "1,2",
+    "supportsMacCatalyst": false,
+    "supportsMacDesignedForIPhoneIPad": false,
+    "sourceMembershipIsNotExecutedDiscovery": true
+  },
+  "fixture": {
+    "suite": "TableOfContentsContentProviderTests",
+    "framework": "Swift Testing, actual original AnytypeTests target",
+    "methods": [
+      "initialHeadingHierarchyAndIDs",
+      "generalRefreshPromotesSameIDParagraph",
+      "generalRefreshDemotesSameIDHeading",
+      "generalRefreshRelevelsFollowingHeadings",
+      "generalRefreshRemovesLastHeading",
+      "blockStyleChangesRemainObservable",
+      "childIDChangesRemainObservable",
+      "paragraphEditPreservesHeadingIdentity",
+      "mixedBlockBatchRetainsHeadingChanges",
+      "headingTextBlockUpdateRemainsObservable",
+      "unhandledTitleKeepsOriginalHeadingItem",
+      "longDocumentParagraphBurstPreservesSubscriptions",
+      "firstGeneralRefreshLoadsAnEmptyDocument",
+      "providerReleaseCancelsAllSubscriptions"
+    ],
+    "count": 14,
+    "serialized": true,
+    "MainActor": true,
+    "asynchronousDelivery": "Original receiveOnMain publisher path; two explicit main-queue continuation turns in the identical source fixture. Real scheduling and concurrency behavior still require original App compilation/execution.",
+    "originalMechanisms": [
+      "Original TableOfContentsContentProvider",
+      "Real InfoContainer",
+      "Original BlockInformation.empty and BlockText.plain factories",
+      "Original BaseDocumentProtocol publisher extensions"
+    ],
+    "fixtureBoundary": "Protocol event fixture drives the original provider; it does not establish end-to-end BaseDocument/engine acceptance.",
+    "expectedRegressionDemonstration": "Baseline should expose same-ID general-refresh and paragraph rebuild regressions. This is an expected result to measure, not an observed baseline failure.",
+    "nativeTestDiscovery": "NOT_RUN"
+  },
+  "acceptanceWork": [
+    "Admit the exact original full Anytype.app/AnytypeTests host under the current original App/build owners, with fresh source, dependency, SDK, CSQLite, signing/destination and resource ownership evidence.",
+    "Compile and discover the exact unchanged 14-case Swift Testing suite on the original host; retain typecheck and concurrency diagnostics, including actual asynchronous main delivery.",
+    "Execute baseline and candidate with this identical fixture and preserve all per-case outcomes, result bundles, command/source identities, resource bounds and complete lifecycle/custody evidence.",
+    "Exercise original live editor behavior for same-ID general changes, heading promotion/demotion/relevel, structural changes, Hebrew/niqqud/emoji titles, long-document ordinary edits, teardown and existing TOC navigation on iPhone/iPad through the authorized product acceptance lane."
+  ],
+  "protectedOwnerLocators": {
+    "historicalOwnerIntakeAsOfUTC": "2026-12-07T23:50:58.495882+00:00",
+    "originalAppRoot": "agent-cd94bd3acbaf4889a458f07da79997df",
+    "currentAppConsumerLocator": "agent-1e6cf9e5800d440fa61c3f297217391d",
+    "originalUIOwnerTask": "1221173583807954",
+    "requiresFreshExplicitOwnerHandoff": true,
+    "thisWorkCreatesNoAppHandoffOrOwnerRelease": true
+  },
+  "priorRouteEvidence": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/preview-original-app-acceptance-intake-r1/original-app-route-and-owner-blocker-r1.json",
+    "bytes": 12276,
+    "sha256": "31dff64c9276a43ec997a12fec80c1330e0ff15a68a2d66dc80687245bbb23c0",
+    "boundary": "Historical original-host/SDK/CSQLite and protected-owner locators only; old capacity, build failure and absent heartbeat do not authorize a current run or describe a fresh TOC execution."
+  },
+  "evidence": {
+    "fixedPublicIntake": {
+      "bytes": 232027,
+      "sha256": "584607d8ef1472bc073b5986679e476883c726364ded3c19ad3acf6966a3da4e",
+      "gitBlob": "b7e9c6f5743a22d7b9100b37f284b506cb9a712e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-inline-toc-preclaim-r1/root-review-publication-r1/complete-fixed-public-app-admission-intake-r1.json"
+    },
+    "wholePublicReadback": {
+      "bytes": 3356,
+      "sha256": "6315b7d6a8876e2f276a03a80b411f289861334f2430606af5c9d7fcb564e144",
+      "gitBlob": "da276a346309febfc5a4c8c21687df47fb1e18ee",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-inline-toc-preclaim-r1/root-review-publication-r1/root-review-complete-public-readback-r1.json"
+    }
+  },
+  "actual": {
+    "SwiftParse": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "baseline14": "NOT_RUN",
+    "candidate14": "NOT_RUN",
+    "fullApp": "NOT_RUN",
+    "iPad": "NOT_RUN",
+    "iPhone": "NOT_RUN",
+    "CSQLite": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "NativeAuthorization": false,
+    "compilerInvocations": 0,
+    "MacActions": 0,
+    "alternativeHostCreated": false,
+    "newFullAppWrapperCreated": false,
+    "originalProducersChanged": false,
+    "taskComplete": false
+  }
+}

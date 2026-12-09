@@ -25,6 +25,7 @@ final class SimpleTableBlockView: UIView, BlockContentView {
     }
 
     func update(with configuration: SimpleTableBlockContentConfiguration) {
+        cancellables.removeAll()
         viewModel = nil
         spreadsheetLayout.invalidateEverything()
         modelsSubscriptions.removeAll()

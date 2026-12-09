@@ -29,8 +29,8 @@ final class TextBlockLeadingView: UIView {
         onNumberedMarkerLayout?()
     }
     
-    func update(blockId: String, style: TextBlockLeadingStyle) {
-        guard currentBockId != blockId || currentStyle != style else { return }
+    func update(blockId: String, style: TextBlockLeadingStyle, forceActionRefresh: Bool = false) {
+        guard forceActionRefresh || currentBockId != blockId || currentStyle != style else { return }
         
         removeAllSubviews()
         isHidden = false

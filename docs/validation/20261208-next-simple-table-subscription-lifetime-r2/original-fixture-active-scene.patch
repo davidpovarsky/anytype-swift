@@ -1,0 +1,111 @@
+--- r1/AnytypeTests/SimpleTableSubscriptionLifetimeTests.swift
++++ r2/AnytypeTests/SimpleTableSubscriptionLifetimeTests.swift
+@@ -9,7 +9,7 @@
+ @MainActor
+ final class SimpleTableSubscriptionLifetimeTests: XCTestCase {
+     func testRebindingRetiresPreviousEditingAndLockPublications() async throws {
+-        let fixture = TableSubscriptionLifetimeFixture()
++        let fixture = try TableSubscriptionLifetimeFixture()
+         defer { fixture.close() }
+ 
+         let previous = try await fixture.bind(table: "a")
+@@ -35,7 +35,7 @@
+     }
+ 
+     func testRebindingRetiresPreviousCellSelectionPublications() async throws {
+-        let fixture = TableSubscriptionLifetimeFixture()
++        let fixture = try TableSubscriptionLifetimeFixture()
+         defer { fixture.close() }
+ 
+         let previous = try await fixture.bind(table: "a")
+@@ -61,7 +61,7 @@
+     }
+ 
+     func testSameTableReconfigurationRetiresItsPreviousOwner() async throws {
+-        let fixture = TableSubscriptionLifetimeFixture()
++        let fixture = try TableSubscriptionLifetimeFixture()
+         defer { fixture.close() }
+ 
+         let first = try await fixture.bind(table: "a")
+@@ -86,7 +86,7 @@
+     }
+ 
+     func testRepeatedOwnerChangesAndReturningTableKeepCurrentOwnership() async throws {
+-        let fixture = TableSubscriptionLifetimeFixture()
++        let fixture = try TableSubscriptionLifetimeFixture()
+         defer { fixture.close() }
+ 
+         var retired: [SimpleTableStateManager] = []
+@@ -117,7 +117,7 @@
+     }
+ 
+     func testCurrentOwnerKeepsOriginalRowColumnAndCellSelectionAfterReuse() async throws {
+-        let fixture = TableSubscriptionLifetimeFixture()
++        let fixture = try TableSubscriptionLifetimeFixture()
+         defer { fixture.close() }
+ 
+         _ = try await fixture.bind(table: "a")
+@@ -155,12 +155,20 @@
+     private let document: MockBaseDocument
+     private let builder: SimpleTableDependenciesBuilder
+     private let originalModels: [BlockInformation]
+-
+-    init() {
++    private weak var previousKeyWindow: UIWindow?
++    private var closed = false
++
++    init() throws {
++        let scene = try XCTUnwrap(
++            UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }
++                .first { $0.activationState == .foregroundActive },
++            "The existing Anytype.app test host must provide a real active UIWindowScene"
++        )
++        previousKeyWindow = scene.windows.first { $0.isKeyWindow }
+         let controller = UIViewController()
+         controller.loadViewIfNeeded()
+-        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 768, height: 1024))
+-        let view = SimpleTableBlockView(frame: CGRect(x: 20, y: 40, width: 680, height: 520))
++        let window = UIWindow(windowScene: scene)
++        let view = SimpleTableBlockView(frame: .zero)
+         let container = InfoContainer()
+         let models = Self.models(table: "a") + Self.models(table: "b")
+         models.forEach { container.add($0) }
+@@ -194,9 +202,15 @@
+         self.builder = builder
+         self.originalModels = models
+ 
++        window.frame = scene.coordinateSpace.bounds
+         window.rootViewController = controller
++        window.makeKeyAndVisible()
++        view.frame = CGRect(
++            x: 20, y: 40,
++            width: max(1, min(680, window.bounds.width - 40)),
++            height: max(1, min(520, window.bounds.height - 80)))
+         controller.view.addSubview(view)
+-        window.isHidden = false
++        XCTAssertTrue(window.windowScene === scene)
+         window.layoutIfNeeded()
+         controller.view.layoutIfNeeded()
+     }
+@@ -223,6 +237,7 @@
+                view.dataSource.indexPath(for: lastCellID) == lastPath,
+                collection.cellForItem(at: lastPath) != nil {
+                 XCTAssertTrue(view.window === window)
++                XCTAssertEqual(window.windowScene?.activationState, .foregroundActive)
+                 return state
+             }
+             try await Task.sleep(nanoseconds: 10_000_000)
+@@ -257,9 +272,13 @@
+     }
+ 
+     func close() {
++        guard !closed else { return }
++        closed = true
++        window.endEditing(true)
+         view.removeFromSuperview()
+         window.isHidden = true
+         window.rootViewController = nil
++        previousKeyWindow?.makeKeyAndVisible()
+     }
+ 
+     private func descendant<T: UIView>(_ type: T.Type, in view: UIView) -> T? {

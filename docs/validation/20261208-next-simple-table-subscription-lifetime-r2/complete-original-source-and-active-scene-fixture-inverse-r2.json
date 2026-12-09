@@ -1,0 +1,261 @@
+{
+  "schema": "pinkha.original-simple-table-active-scene-source-correction/2",
+  "atUTC": "2026-12-08T11:33:09.197322+00:00",
+  "task": "1221276204164635",
+  "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "sharedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "sourcePath": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableBlockView.swift",
+  "baseline": {
+    "bytes": 3503,
+    "sha256": "276abcf5af5d2fc3630ab01784e9a232fefab60f9e68780f0938c99f6b1d8912",
+    "gitBlob": "9c49e6f5de68e046e804dd9ff55ec9bc6bc764b4"
+  },
+  "candidate": {
+    "bytes": 3536,
+    "sha256": "a8092f9ff3963a5ca0a5b4822a283ee5d7924f2d40ce403e32e57a041a0a14dd",
+    "gitBlob": "115701ae02c580c27273acf6af32ef3381f1e3ed"
+  },
+  "soleOriginalProductOperation": {
+    "before": "    func update(with configuration: SimpleTableBlockContentConfiguration) {\n        viewModel = nil\n",
+    "after": "    func update(with configuration: SimpleTableBlockContentConfiguration) {\n        cancellables.removeAll()\n        viewModel = nil\n"
+  },
+  "wholeProductForwardAndReverse": true,
+  "candidateProductUnchangedFromR1": true,
+  "fourOtherOriginalMethodsUnchanged": [
+    {
+      "declaration": "override init(frame: CGRect) {",
+      "bytes": 98,
+      "sha256": "d79339720659c8231c826c53af3caa12c5c0a95ec9169d0d3db63c7bfb48a18e",
+      "gitBlob": "6dcb16099c4228fff960665a321213dbbfe5f886"
+    },
+    {
+      "declaration": "required init?(coder: NSCoder) {",
+      "bytes": 101,
+      "sha256": "e41b4ccd40a805b173cb425144d8a06da1d18aaf8d3855132dc9ef1270cd3e48",
+      "gitBlob": "98f46e090271d6e9b4a153f2fd65d999e2015dd0"
+    },
+    {
+      "declaration": "private func setupHandlers() {",
+      "bytes": 1370,
+      "sha256": "68f1f1a092fef7dfc3c79cafe0a2968f95aa2fc12664a0b23d3cbe4bd63326ec",
+      "gitBlob": "9f17def4f141b4cb03666dd1feb2fcaa071133ed"
+    },
+    {
+      "declaration": "private func setupSubview() {",
+      "bytes": 337,
+      "sha256": "0d32282ea3bae1e340326a18d69cda4bcbc314994c54df00437cc67455fd54ef",
+      "gitBlob": "5fa3bc2c7548e6f6a9f13876dbdcba6907034744"
+    }
+  ],
+  "fixturePath": "AnytypeTests/SimpleTableSubscriptionLifetimeTests.swift",
+  "priorUnexecutedFixture": {
+    "bytes": 14502,
+    "sha256": "a157193b510bd088e830582dfacabecf8603177f1d392a6f248395ecca87eb7e",
+    "gitBlob": "b1e66fbfc2d52651ba4801a39747493ab689c73f"
+  },
+  "fixtureBaselineAndCandidateIdentical": {
+    "bytes": 15408,
+    "sha256": "6c79439eb1097088b57a2ac726bbb77c39245da91ee9c9b1b82c9a4abe14759a",
+    "gitBlob": "8fb05a06e91f888127598983df8a4faae376ad84"
+  },
+  "fixtureCorrectionOperations": [
+    {
+      "label": "Require the real existing scene through throwing fixture initialization",
+      "before": "let fixture = TableSubscriptionLifetimeFixture()",
+      "after": "let fixture = try TableSubscriptionLifetimeFixture()",
+      "count": 5
+    },
+    {
+      "label": "Preserve the existing active host key window across the fixture",
+      "before": "    private let originalModels: [BlockInformation]\n\n    init() {\n",
+      "after": "    private let originalModels: [BlockInformation]\n    private weak var previousKeyWindow: UIWindow?\n    private var closed = false\n\n    init() throws {\n        let scene = try XCTUnwrap(\n            UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }\n                .first { $0.activationState == .foregroundActive },\n            \"The existing Anytype.app test host must provide a real active UIWindowScene\"\n        )\n        previousKeyWindow = scene.windows.first { $0.isKeyWindow }\n",
+      "count": 1
+    },
+    {
+      "label": "Construct the fixture window in the real foreground host scene",
+      "before": "        let window = UIWindow(frame: CGRect(x: 0, y: 0, width: 768, height: 1024))\n        let view = SimpleTableBlockView(frame: CGRect(x: 20, y: 40, width: 680, height: 520))\n",
+      "after": "        let window = UIWindow(windowScene: scene)\n        let view = SimpleTableBlockView(frame: .zero)\n",
+      "count": 1
+    },
+    {
+      "label": "Use the original accepted scene mounting and real visible window geometry",
+      "before": "        window.rootViewController = controller\n        controller.view.addSubview(view)\n        window.isHidden = false\n",
+      "after": "        window.frame = scene.coordinateSpace.bounds\n        window.rootViewController = controller\n        window.makeKeyAndVisible()\n        view.frame = CGRect(\n            x: 20, y: 40,\n            width: max(1, min(680, window.bounds.width - 40)),\n            height: max(1, min(520, window.bounds.height - 80)))\n        controller.view.addSubview(view)\n        XCTAssertTrue(window.windowScene === scene)\n",
+      "count": 1
+    },
+    {
+      "label": "Require mounted cells to remain in the real active App scene",
+      "before": "                XCTAssertTrue(view.window === window)\n                return state\n",
+      "after": "                XCTAssertTrue(view.window === window)\n                XCTAssertEqual(window.windowScene?.activationState, .foregroundActive)\n                return state\n",
+      "count": 1
+    },
+    {
+      "label": "Restore the original host key window through the accepted close lifecycle",
+      "before": "    func close() {\n        view.removeFromSuperview()\n        window.isHidden = true\n        window.rootViewController = nil\n    }\n",
+      "after": "    func close() {\n        guard !closed else { return }\n        closed = true\n        window.endEditing(true)\n        view.removeFromSuperview()\n        window.isHidden = true\n        window.rootViewController = nil\n        previousKeyWindow?.makeKeyAndVisible()\n    }\n",
+      "count": 1
+    }
+  ],
+  "wholeFixtureForwardAndReverse": true,
+  "actualFixtureMethods": [
+    "testRebindingRetiresPreviousEditingAndLockPublications",
+    "testRebindingRetiresPreviousCellSelectionPublications",
+    "testSameTableReconfigurationRetiresItsPreviousOwner",
+    "testRepeatedOwnerChangesAndReturningTableKeepCurrentOwnership",
+    "testCurrentOwnerKeepsOriginalRowColumnAndCellSelectionAfterReuse"
+  ],
+  "allFiveFixtureTestLogicUnchangedApartFromThrowingConstruction": true,
+  "acceptedOriginalLeadingFixture": {
+    "bytes": 17420,
+    "sha256": "0c7f2c588dc90e914151ac32e32770d71255f0d37e0b223e9896e1a97212d321",
+    "gitBlob": "c3d2da11d1ba81a2039685de3a03a77c18ce400c"
+  },
+  "leadingActiveSceneSelectionWholeBlockIdentical": true,
+  "protectedOriginalInputs": [
+    {
+      "path": "AnyTypeTests/Pinkha/PinkhaNativeTableCellRevealTests.swift",
+      "bytes": 4451,
+      "sha256": "67979d04411d11faeba5c8ceb94b267c287a66056240abf237b2917e32a5808b",
+      "gitBlob": "f4ac3d0602fc897752b4ae8f320bc1863af06940"
+    },
+    {
+      "path": "AnyTypeTests/Pinkha/SimpleTableTextPersistenceTests.swift",
+      "bytes": 22822,
+      "sha256": "21bc18b894e25d6bb2ccff0ad0ec62f161fe1bf2abbdcf8f7f9473f124feb0dc",
+      "gitBlob": "1194548d59415dc9446e0760dd00d546bbf23490"
+    },
+    {
+      "path": "Anytype/Sources/Models/ObjectPermissions/ObjectPermissions.swift",
+      "bytes": 4902,
+      "sha256": "3e696ada8ddc0a2d175f6f238d06bf5e3d97c492ae6c10ad5f512fbc8e615968",
+      "gitBlob": "f0f97d0b362b927e3652aadf47e15b0adde5bff2"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/AccessoryView/AccessoryViewStateManager.swift",
+      "bytes": 21346,
+      "sha256": "23720191f6ba486cb13e987cd64ee7eda73019a01ddd2a373aa6eb54f921577a",
+      "gitBlob": "2014a089ca0bf1111c82dbb7269fabe51bb51677"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableCellsBuilder.swift",
+      "bytes": 12095,
+      "sha256": "e433629aa752f95dd0d184f719734143f29fa0bb3ca46b813b5b9f03a52a58a0",
+      "gitBlob": "9e27d25ffd3826caf66345360945b7e1a2102f54"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableStateManager.swift",
+      "bytes": 11589,
+      "sha256": "68c83b6f5435a10040a9bee065264e714965d5cda5fcceeed99da98111e422b1",
+      "gitBlob": "d0f5b4a9cce3cea367a79925630d1abfd92b8053"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/Block/SimpleTableViewModel.swift",
+      "bytes": 3440,
+      "sha256": "c856c54cf9550da62d5eab4857bf34e2489bdb1a17d052534e86942977784f21",
+      "gitBlob": "edc6b1ed561780f312a2bba41ef24140b2300d14"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/SimpleTableBlockContentConfiguration.swift",
+      "bytes": 679,
+      "sha256": "e07908f7204663abe0fb4c7453b0091783905384824c3aecceae4b431716fe82",
+      "gitBlob": "83ab453a0bd9821b633863b3a4a0bb9e0d8cd936"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/SimpleTable/SimpleTableDependenciesBuilder.swift",
+      "bytes": 4721,
+      "sha256": "15ea12a8c6048a0972ac27bf4d4f3d3b73f0dd764d0d7bec3a792c265760680e",
+      "gitBlob": "9f9c2f46fc41ad5db2daaec498fcdbde00359bb5"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/CompositionalBlock/DynamicCollectionLayoutView.swift",
+      "bytes": 4051,
+      "sha256": "738f845cd1fb496e2595bfee38809bb28e5504b84a26caaccc2981e02667bed3",
+      "gitBlob": "6b3d29954d1e0a144187432fa6b79812a06e1d4e"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/CompositionalBlock/DynamicCollectionView.swift",
+      "bytes": 934,
+      "sha256": "ae88cff04362d0dea646e7bc40e18ab2d11fa5b553223a06bf6e2b198f09a5df",
+      "gitBlob": "366162ee9a7d0a900e7ef25596cd8787c5f3c157"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/CompositionalBlock/GenericCollectionViewCell.swift",
+      "bytes": 685,
+      "sha256": "482a2091c9803d66f98b9d1747a1e9c1e9c46bc5b99726f2dbece27494555ad2",
+      "gitBlob": "70a6d8b57fc995f32f06ee624ace9b77817bb9fb"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/CompositionalBlock/SpreadsheetDataSource.swift",
+      "bytes": 11291,
+      "sha256": "fd372de4e42d6b0b790c383214fadedfc918fd5fd4adbaf0e25c3a07cdf3ced8",
+      "gitBlob": "729b10d65a4ecfdd5ce774b866b866ccbdcf7afd"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/CompositionalBlock/SpreadsheetLayout.swift",
+      "bytes": 6193,
+      "sha256": "8287cf271c65dfe1732d69884170ab46edacaa01a227b9230be85afaaecc46d5",
+      "gitBlob": "afa964586fcc67a9fce39a550b48a218a6c5a1f5"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/EditorCollectionView.swift",
+      "bytes": 4542,
+      "sha256": "52a2effe37a5cff07fbc9c277013b327e172aaa9ac6e24a89aaf7a41cf107985",
+      "gitBlob": "aaa5e75f959dcd8990859f23c9d2ec6c79932551"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Models/FocusSubjectsHolder.swift",
+      "bytes": 1008,
+      "sha256": "73d8a81817f30e20049df424377a9be798c17c1ac4fa8b082c88b135921f0084",
+      "gitBlob": "ea0184b840bf6843f49212d40cf64e03da24472e"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Utils/Markdown/MarkdownListener.swift",
+      "bytes": 1266,
+      "sha256": "b18855e33b98eb3102a7d600c12c4273932f2dbdd91e1fb574bfcc64c182a702",
+      "gitBlob": "53f9ef5a27af3ceaec4f05c3223e744946ed1076"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Routing/Editor/EditorRouter.swift",
+      "bytes": 21215,
+      "sha256": "c9dd597c36d9226d8a39c3b752c870e6d58ae350b147e72b79dac899df2f910d",
+      "gitBlob": "6e240e8378dca67c064d8dfec2a682a612938c54"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "path": "AnytypeTests/Markdown/Mocks/BlockActionHandlerMock.swift",
+      "bytes": 6802,
+      "sha256": "77c4826cbbeccdb0314be434323c9a2d4ce2b93c44e330fc724d28e161f29f52",
+      "gitBlob": "81b63414fa4f60278ab5fe9c244e583c16fee133"
+    },
+    {
+      "path": "AnytypeTests/Markdown/Mocks/MockBaseDocument.swift",
+      "bytes": 3314,
+      "sha256": "75fd381db7b276bbfaec20f00a359ddd21f2525f2cf3c69faa08647fbb6a743a",
+      "gitBlob": "54b20af353ebedc6dc3b6a0e8f271c1b686a8af5"
+    }
+  ],
+  "protectedOriginalBytes": 314083,
+  "sourceFinding": "Root source review identified that an unattached UIWindow(frame:) did not establish the real original App scene. This correction requires an existing active UIWindowScene, restores the previous key window, and fails without skips if the actual host/cells are absent.",
+  "oldSourceHistory": {
+    "baseline": "89016aee190f083583ba5abf6671bb69ca490444",
+    "candidate": "ca5580a5abf42894ba9008a0287207d662467835",
+    "docs": "29221c6dba0ae7deb573e7f797c003d0e741e415",
+    "state": "PRESERVED_UNEXECUTED_SOURCE_NOT_AN_ACTUAL_TEST_FAILURE",
+    "inverseSHA256": "c969a725ec4a9e2aa99b4e8a36cea3ba9ee1d1657daa5c677526ef1d170a6bba"
+  },
+  "swiftCompiler": "NOT_RUN",
+  "App": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "sourceMiB": [
+    160,
+    256
+  ],
+  "newNativeAllocation": false,
+  "classification": "Original code, own fixture/proof and private ownership evidence hash references only; no foreign raw lease bodies."
+}

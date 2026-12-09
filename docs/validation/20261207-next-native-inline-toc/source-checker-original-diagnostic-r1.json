@@ -1,0 +1,9 @@
+{
+  "status": "STATIC_CHECKER_ASSERTION_NOT_PRODUCT_COMPILER_FAILURE",
+  "returncode": 1,
+  "output": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_f340d88d01ae453bb01c91ebe99cfb84/script.py\", line 33, in <module>\n    assert len(names)==14 and len(set(names))==14\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError",
+  "reason": "The first method-name expression also counted the fixture protocol's open/update/close lifecycle witnesses. Restrict method enumeration to the actual test-suite body. Product source and all 14 test bodies remain unchanged.",
+  "sourceCandidateSHA256": "d41919fd795e130c8713a03fadfaa43f1dc9811ce1e0f646b9954771db52bcee",
+  "sameFixtureSHA256": "307ad34b0403189fd5ed4972cdf209742d41139543a592c94b11cb854eeb7653",
+  "testsExecuted": 0
+}
