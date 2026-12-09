@@ -1,0 +1,191 @@
+{
+  "schema": "pinkha.exact-original-source-difference-review-implementation-grant/1",
+  "atUTC": "2026-12-09T21:10:35.858125+00:00",
+  "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+  "grantor": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "author": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "authorRun": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "immutableBase": {
+    "commit": "b0ec8276ad8103c1b53b7a50d2012dc0b55d65f6",
+    "tree": "654594c2519372c8dd52e0b52583aa5d266c4115",
+    "soleParent": "3c4e290d60d0805402ce32e484008fdadff0453e"
+  },
+  "proposal": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r26/source-difference-review-preclaim-r1/EXACT_FOUR_FILE_ORIGINAL_SOURCE_DIFFERENCE_REVIEW_PROPOSAL_R1.json",
+    "bytes": 20431,
+    "sha256": "6d2da2037dafa9c0a4e3699dab8f0681aa0d87e0772bd5f4e01b1bf3bb34956f"
+  },
+  "completeInputProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r26/source-difference-review-preclaim-r1/COMPLETE_EXACT_ORIGINAL_PREIMAGE_AND_TARGET_PROOF_R1.json",
+    "bytes": 16495,
+    "sha256": "778ed8cef75b107843bb7b4e967f46370022590ee8d8a6f1eaff6b06e5b271ec"
+  },
+  "authority": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-source158-mac1-runtime-binding-r1/ACTUAL_IDEA09_FOUR_FILE_SOURCE_ALLOCATION_AUTHORITY_R1.private.json",
+    "bytes": 32271,
+    "sha256": "41e6496c17ab848fb47543ca32cacbe9b134b538642bc5756b94c536699f46ee"
+  },
+  "exactScope": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonDifferences.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonDifferenceReviewTests.swift",
+    "AnytypeTests/PinkhaSourceComparisonDifferenceReviewPresentationTests.swift"
+  ],
+  "branch": "codex/chatgpt-wave15-next-original-source-difference-review-20261209-r1",
+  "ownNamespace": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-difference-review-r1",
+  "docsPrefix": "docs/validation/20261209-next-source-difference-review/",
+  "register": {
+    "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+    "completeImmutablePrefix": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-original-product-integration-r21/source-r21/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 172701,
+      "sha256": "76003342ed5906b9056a5b8789c5d9b0454acabea3fbf466ace5d43c7faea3ff"
+    },
+    "onlyOwnAppendPermitted": true
+  },
+  "newOwnAsanaChild": {
+    "allowed": true,
+    "parent": "1221180249548307",
+    "project": "1219604672449660",
+    "state": "OPEN until actual original runtime/product acceptance; only own task updates"
+  },
+  "implementationRequired": {
+    "core": [
+      "Extend the original PinkhaSourceComparisonDifferences consumer with a transient review value and navigation/filter projection. Reuse the existing accepted differences and cached exact text runs; do not author a second diff algorithm or broaden compatibility.",
+      "Capture the original Pair, a presentation generation, and full original left/right TorahTextDocument witnesses when the current original Presentation accepts its documents. Use exact UTF8/Data identities. Full DTO witnesses retain unchanged/hidden passages and all version, license, source-context and raw-provider metadata; nil and empty remain distinct.",
+      "Rows correspond exactly to changedSegmentReferences in original loaded order and contain both original segments. Filtering is local to changed rows and searches both original texts plus canonical/Hebrew references using existing Foundation case/diacritic behavior; it does not normalize identity or change the accepted comparison.",
+      "Provide direct selection and Previous/Next within visible changed rows, with an explicit position and total changed/visible/loaded counts. Retain the current selection when still visible; otherwise select the first visible row. Distinguish accepted zero differences, query-empty results and unavailable comparison.",
+      "Before any navigation/open action, require the current review/pair/generation plus full freshly supplied original pane DTOs. A retained row or render snapshot is data, not authority. Changed hidden text or metadata invalidates the action.",
+      "Keep expensive diff construction/witness creation at acceptance and filter projection at query changes; do not recompute the full diff or serialize both documents per row/body/scroll event. Explicit actions perform full validation."
+    ],
+    "app": [
+      "Put an actual MainActor observable review presentation in the existing comparison View file and consume it from differenceStatus and action handlers; genuine App fixtures exercise that same class, without a copied state machine or test-only hook.",
+      "Expose a changed-passage list, Previous/Next, position, query/reset and full paired text preview with original edition/language/coverage disclosure. Existing underline rendering stays exact; clipped list snippets do not replace full original text.",
+      "Direct/previous/next actions set the existing canonical left/right scroll bindings only after current full validation. Opening the first or second selected passage calls the unchanged original open(document:pane:source:segmentRef:) and existing openSource callback, preserving the latest Study child/reader handoff.",
+      "Retire only the matching current review on source/pair/retry/document replacement, missing/error/loading panes, disabling differences, insertion admission, explicit close and disappearance. A captured old callback cannot retire a newer presentation. Do not clear or cancel an admitted insertion as if it had drained.",
+      "Disable new review actions during existing insertion/passage work. Do not change provider reads, pane load identity, original insertion receipt/operation lifetime, source picker, original Find or Alignment semantics.",
+      "Preserve full body regions for original transferSource, transferControls, insertCollectedExcerpt, passageScope/validation/write route, load guards, repository use, reader resolution, original adaptive layout and source/version/license labels."
+    ],
+    "compatibility": [
+      "The existing Differences initializer admission remains exact: original provider/book/canonical range/profile/generation, explicit actual-language handling, ordered unique canonical segment IDs with SwiftUI collision rejection, nonempty actual text.",
+      "Unspecified-language literal mode stays visibly unspecified. Different known actual languages, incompatible ranges, ambiguous segments and missing text remain unavailable, never empty successful results.",
+      "PinkhaSourceComparisonTextDifferences remains byte-exact, including conservative token alignment, raw UTF8/grapheme preservation and bounded original algorithm.",
+      "All other producer/model/Pane/Repository/Workspace/renderer/SDK/Coordinator/editor contracts remain unmodified; no new provider request, persistence, retention permission, index, canonical identity, retry or writer."
+    ]
+  },
+  "meaningfulFixtures": {
+    "proposedCounts": {
+      "newCore": 16,
+      "newApp": 16,
+      "written": 0,
+      "executed": 0
+    },
+    "corePlan": [
+      "Original Miqra/Taamei complete receipts yield the same admitted changed passage and exact original text runs, versions and licenses.",
+      "Accepted identical text yields zero differences, distinct from unavailable and filtered-empty.",
+      "Original provider/book/range/profile/generation mismatch remains unavailable.",
+      "Known different language rejects; retained-excerpt unknown-language mode remains explicit.",
+      "Duplicate/canonically colliding/reordered segment targets and missing text retain original admission refusal.",
+      "Original changed-row order, previous/next wrapping and initial positions are deterministic.",
+      "Direct choice uses exact canonical bytes and rejects unknown or stale IDs.",
+      "Query searches both original changed texts and original refs, preserving niqqud/Unicode identity.",
+      "Matching text in an unchanged passage does not create a changed-row result.",
+      "Filtering retains selected rows when visible and has deterministic fallback/reset behavior.",
+      "Changing a hidden unchanged segment invalidates the full-document witness.",
+      "Changing hidden raw-provider/version/license/source-context payload invalidates the witness even with the same pair.",
+      "Nil versus empty optional payloads remain distinct where the actual original DTO encodes them distinctly.",
+      "Same capture UUID with changed input, retry or presentation generation rejects old navigation.",
+      "Retained read-only row snapshots cannot authorize a changed or retired review.",
+      "Long/repeated/RTL/grapheme text retains every original byte and canonical target, without a timing claim."
+    ],
+    "appPlan": [
+      "Actual presentation installs only a current accepted pair and exposes exact counts/initial selection.",
+      "Actual direct choice prepares both original canonical scroll targets.",
+      "Previous/Next follow the visible changed rows and exact position.",
+      "Query changes preserve an eligible current choice and recompute the visible list.",
+      "Filtered-empty/reset behavior remains distinct from zero differences and unavailable.",
+      "A same-UUID input replacement retires the old review before actions.",
+      "An explicit left/right retry retires old authority even for the same source.",
+      "Changed whole DTO/hidden payload refuses an old rendered action.",
+      "Missing/loading/error pane state cannot expose a prior successful review.",
+      "Turning differences off retires review authority; reopening admits a fresh presentation.",
+      "Existing insertion/passage admission disables and retires review without cancelling the write.",
+      "Explicit close retires synchronously; disappearance cleanup is idempotent.",
+      "Old presentation cleanup cannot retire a replacement.",
+      "First-pane reader selection uses the original model context and exact segment.",
+      "Second-pane reader selection preserves the original edition/source and is consumed once by review presentation.",
+      "Stale direct/reader closures after replacement or retirement cannot publish selection or navigation."
+    ],
+    "originalFixtureConservation": {
+      "count": 14,
+      "files": [
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r26/source-difference-review-preclaim-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonDifferencesTests.swift",
+          "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonDifferencesTests.swift",
+          "ref": "3c4e290d60d0805402ce32e484008fdadff0453e",
+          "bytes": 16860,
+          "sha256": "ad95670d3cd8268e486fde4716bcb22a8eb9278304bdfc745f7d075b5ac6e809",
+          "gitBlob": "40af06d59aac2c622d1687c080d476cb11c4efb8"
+        },
+        {
+          "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r26/source-difference-review-preclaim-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonTextDifferencesTests.swift",
+          "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaSourceComparisonTextDifferencesTests.swift",
+          "ref": "3c4e290d60d0805402ce32e484008fdadff0453e",
+          "bytes": 11668,
+          "sha256": "a164771c3d9e083391876e9971ce4e93c7d7d957bb2aac3a1cff690f49f26744",
+          "gitBlob": "031134de4c0472e6afece180dd6323753e7a3291"
+        }
+      ],
+      "methodBodiesUnchanged": true,
+      "otherOriginalTestsUntouched": true
+    },
+    "providerReceipts": [
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r26/source-difference-review-preclaim-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSefariaGenesis126Miqra20261204.json",
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSefariaGenesis126Miqra20261204.json",
+        "bytes": 104387,
+        "sha256": "d07583ab8517328501ec6c1fd25b62983634139f21bc7fc80cbcece875e39114",
+        "gitBlob": "a3399221283f939f40ad29db4c2711af6d63af6e",
+        "ref": "3c4e290d60d0805402ce32e484008fdadff0453e"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-project-rescan-r26/source-difference-review-preclaim-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSefariaGenesis126Taamei20261204.json",
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Fixtures/PinkhaSefariaGenesis126Taamei20261204.json",
+        "bytes": 100641,
+        "sha256": "f2e55bcd5c8e67a71d3c8cecf2fb532ff420ab6ef3ccb99aad805522b78d8a1f",
+        "gitBlob": "906862301103ec747142d406df8b15a2784f7b2e",
+        "ref": "3c4e290d60d0805402ce32e484008fdadff0453e"
+      }
+    ],
+    "targetPolicy": "Core uses the original full PinkhaKitTests target and immutable actual receipt resources. App fixtures use unchanged canonical AnytypeTests synchronized membership, scheme/plan. No Package/PBX/plan/scheme edits; no XCTest execution under this source preclaim.",
+    "boundaries": "Proposed genuine fixture scenarios are not written or run. Native/Swift/App/mounted/RTL/device/provider/clipboard/performance acceptance remains NOT_RUN."
+  },
+  "protected": {
+    "allOriginal14MethodBodies": true,
+    "originalDiffAlgorithmAndAdmission": true,
+    "currentOriginalStudy543ceAnd4b190": true,
+    "allProviderPaneInsertionRendererFindAlignmentNavigation": true,
+    "all19InputBodiesOutsideExactTwoWritable": true,
+    "PBXPackageSchemePlan": true,
+    "allOtherR21SourceAndMaps": true
+  },
+  "executionLimits": {
+    "existingGCPDiskMiB": 64,
+    "existingGCPRAMMiB": 256,
+    "Mac1": 0,
+    "Mac2": 0,
+    "SwiftNativeBuildTestsAllowedHere": false,
+    "sourceOnly": true
+  },
+  "publication": "Implement real original product behavior and actual Core/App fixtures; publish exact four Swift and only own register appendix/sanitized docs on fresh isolated branch from b0ec. Normal expected-ref updates force:false. Complete whole-body/Gitblob/canonical-tree readback and whole inverse edits. No shared candidate advance or original-author producer write.",
+  "ownershipBoundary": "Prior positive same-author continuation persists; no release inferred from silence. Query171581 is pending. If affirmative active or queued same-file conflict appears, stop this exact scope and report Root; do not overwrite, broaden ownership, duplicate implementations or request blanket producer transfer.",
+  "acceptance": "All new fixture/native/App/RTL/mounted/iPad/iPhone outcomes remain NOT_RUN until separately actually run on authorized Mac. No local helper or source review substitutes for product acceptance.",
+  "requiredHandoff": [
+    "actual commits/tree/sole parent and complete tuple",
+    "complete four-file forward/reverse body proof",
+    "all original14 fixtures and protected original bodies retained",
+    "actual new method inventory and genuine scenarios",
+    "source and product risks, no false runtime/durability claim",
+    "ownAsana/HB/canonical complete handoff, then next major unowned requirement"
+  ]
+}
