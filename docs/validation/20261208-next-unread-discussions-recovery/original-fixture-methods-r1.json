@@ -1,0 +1,89 @@
+{
+  "schema": "original-unread-fifteen-fixtures-r1",
+  "baselineAndCandidateIdentical": true,
+  "fixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-unread-discussions-recovery-preclaim-r1/source-r1/candidate/AnytypeTests/Services/ObjectsWithUnreadDiscussionsSubscriptionLifecycleTests.swift",
+    "bytes": 32587,
+    "sha256": "6ebb4a9df8f5a5f73bd285a1b0e0478630c086693950945acd1bf092b64b994e",
+    "gitBlob": "8e5e8c4d27e8666945d240a05ca6dcfdc8e82d81"
+  },
+  "methods": [
+    {
+      "name": "testInitialSnapshotAndLateSubscriberRemainEmpty",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testInitialEmptyParticipantsKeepOriginalNoRPCBehavior",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testFailedRegistrationRetriesUnchangedParticipantIDs",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testRepeatedRegistrationFailuresRemainRetryable",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testChangedParticipantSetRetriesAfterRegistrationFailure",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testAcknowledgedEqualIDSetsKeepOriginalRPCAndBuilderContract",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testParticipantChangesReaggregateOriginalRecordsCountsAndOrder",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testStopClearsSnapshotAndRejectsActualLateStorageEvent",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testStopDrainsSuspendedRegistrationBeforeUnsubscribe",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testSameParticipantsRestartWithFreshOriginalRecordsAfterStop",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testRestartWaitsForSuspendedStopAndRejectsRetiredEvents",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testFailedStopBlocksReplacementUntilExplicitSuccessfulStopRetry",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testDuplicateStartRetainsOnlyOneOwnedParticipantConsumer",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testDuplicateStopJoinsOneOriginalUnsubscribe",
+      "status": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalCancellationErrorLeavesTheSameParticipantSetRetryable",
+      "status": "NOT_RUN"
+    }
+  ],
+  "realOriginalBoundaries": [
+    "SubscriptionStorage",
+    "SubscriptionTogglerProtocol",
+    "ParticipantsStorageProtocol",
+    "AsyncStream<Participant>",
+    "EventBunchSubscribtion",
+    "ObjectDetailsStorage",
+    "original builder and aggregator"
+  ],
+  "fixtureOnlyBounds": {
+    "expectationSeconds": 2,
+    "heldRPCWatchdogSeconds": 5,
+    "negativeOverlapObservationSeconds": 0.05
+  },
+  "productionTimeoutsChanged": false,
+  "performanceClaim": false,
+  "universalSchedulingProof": false
+}
