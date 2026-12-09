@@ -1,0 +1,12 @@
+import pathlib,hashlib,json,os,datetime,stat
+D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/native-capacity-evidence-r3/current-core-original-native-successor-r1/current-core400-repair-successor-r1/materializer-proposal-r1')
+expected={'materialize-current-core400-r18-native-controls-r1.py': (1583193, 'dccb07e4d30bc558e557a5821c00abc0e95d536bef4e68eb1d4c8b0d3bb8fbf9'), 'launch-materialize-current-core400-r18-controls-r1.py': (5671, '1a77437b143786beb575c88cfdd1261e0cabc4a224a68dd04eea2264d255727e'), 'root-one-current-core400-r18-control-materialization-allocation-r1.json': ('UNBOUND_STAGE_GRANT_BYTES', 'UNBOUND_ORIGINAL_CURRENT_CORE400_R18_CONTROL_MATERIALIZATION_GRANT_R1'), 'root-one-research-study-core112-native-allocation-r1.json': ('UNBOUND_NATIVE_GRANT_BYTES', 'UNBOUND_ORIGINAL_CURRENT_CORE400_R18_NATIVE_GRANT_R1'), 'full-safe-control-public-readback-r1.json': ('UNBOUND_PUBLIC_READBACK_BYTES', 'UNBOUND_PUBLIC_READBACK_SHA256'), 'exclusive-source-stage-intent-r1.json': ('UNBOUND_MATERIALIZER_INTENT_BYTES', 'UNBOUND_MATERIALIZER_INTENT_SHA256')}
+for name,(size,digest) in expected.items():
+ p=D/name;s=p.lstat();b=p.read_bytes()
+ assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and len(b)==s.st_size==size and hashlib.sha256(b).hexdigest()==digest
+for name in ['native-control-materialization-r1-transport.json', 'native-control-materialization-r1-stdout.bin', 'native-control-materialization-r1-stderr.bin', 'source-stage-invocation-r1.json']:
+ assert not os.path.lexists(D/name),name
+if os.getpgrp()!=os.getpid():os.setsid()
+record={'schema':'pinkha-current-core400-r18-one-authorized-control-stage-invocation/1','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'grantSHA256':expected['root-one-current-core400-r18-control-materialization-allocation-r1.json'][1],'intentSHA256':expected['exclusive-source-stage-intent-r1.json'][1],'count':1,'nativeInvocations':0,'retry':False,'sourceBudget':{'diskMiB':64,'ramMiB':256},'sourceOutcome':'PENDING_ACTUAL_RESULT','publicCommit':'UNBOUND_CURRENT_CORE400_R18_MATERIALIZER_PUBLIC_COMMIT','publicReadbackSHA256':expected['full-safe-control-public-readback-r1.json'][1]}
+with (D/'source-stage-invocation-r1.json').open('x') as f:json.dump(record,f,indent=2,sort_keys=True);f.write('\n')
+os.execv('/usr/bin/python3',['/usr/bin/python3',str(D/'launch-materialize-current-core400-r18-controls-r1.py')])
