@@ -1,0 +1,1118 @@
+{
+  "schema": "original-quickcapture-discovery-source-review-r1",
+  "base": "7c868ad69e23304f6116c1df867c4f9b095c7fc4",
+  "baseTree": "9ab0356c8f55a176740ac26b4e2828eef2187875",
+  "branch": "codex/chatgpt-next-native-quickcapture-discovery-lifetime-e2a8983c-20261209",
+  "status": "SOURCE_ONLY_NOT_RUN",
+  "sourceFiles": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorViewModel.swift",
+      "bytes": 49722,
+      "sha256": "e1e39b13ba9de3ed37cb0f0cb0430359ebce983168f914a3fd8394389e4e75e4",
+      "gitBlob": "64c66da66f42a894726e691faf9b9881f2355247"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureDiscoveryLifetimeTests.swift",
+      "bytes": 63844,
+      "sha256": "410d889156899a75beeb8e0ef6dd736ae13ad77ab529f3e4bba58ee25635dc57",
+      "gitBlob": "bebf0b1fd76e7ac9852ff855f5caf1667e4e77ad"
+    }
+  ],
+  "completeForwardInverseEdits": [
+    {
+      "label": "separate sheet-wide transient ownership",
+      "old": "    @ObservationIgnored\n    private var draftSubscriptionOperationId: UUID?\n",
+      "new": "    @ObservationIgnored\n    private var draftSubscriptionOperationId: UUID?\n    @ObservationIgnored\n    private var draftDiscoveryTasks = [UUID: Task<Void, Never>]()\n    @ObservationIgnored\n    private var draftDiscoveryOperationId: UUID?\n",
+      "oldSHA256": "20779959635ded59d6c38d5ff0a101e24a663840340d3861b9db0a5b391ff990",
+      "newSHA256": "444a81c06d8c0c75c3fb949009f0531af6933fa26983935751cf3078ab43b84d"
+    },
+    {
+      "label": "owned original discovery consumer",
+      "old": "    func discoverDrafts() async {\n        // This task never selects the opening space or delays the local-pointer lookup.\n        while !Task.isCancelled {\n            do {\n                let discovery = try await quickCaptureService.discoverDrafts()\n                guard !Task.isCancelled else { return }\n                if discovery.isComplete {\n                    draftSpaceIds = discovery.spaceIdsWithContent\n                } else {\n                    draftSpaceIds.formUnion(discovery.spaceIdsWithContent)\n                }\n                updateCurrentDraftIndicator()\n            } catch is CancellationError {\n                return\n            } catch {\n                // Existing indicators survive unavailable stores; absence isn't evidence.\n            }\n            do { try await Task.sleep(for: .seconds(3)) } catch { return }\n        }\n    }",
+      "new": "    func discoverDrafts() async {\n        guard !Task.isCancelled, !hasDismissed, !hasPublished else { return }\n        retireDraftDiscovery()\n        let operationId = UUID()\n        draftDiscoveryOperationId = operationId\n        let task = Task {\n            await runDraftDiscovery(operationId: operationId)\n        }\n        draftDiscoveryTasks[operationId] = task\n        // Cancel this caller's observer only. An obsolete View task must not\n        // cancel a later sheet-wide discovery admitted by the same coordinator.\n        await withTaskCancellationHandler {\n            await task.value\n        } onCancel: {\n            task.cancel()\n        }\n    }\n\n    private func runDraftDiscovery(operationId: UUID) async {\n        defer {\n            draftDiscoveryTasks.removeValue(forKey: operationId)\n            if draftDiscoveryOperationId == operationId {\n                draftDiscoveryOperationId = nil\n            }\n        }\n        // This observer belongs to the sheet, not a particular draft generation.\n        // Opening, clearing or moving a draft must not restart its search.\n        while isCurrentDraftDiscovery(operationId) {\n            do {\n                let discovery = try await quickCaptureService.discoverDrafts()\n                guard isCurrentDraftDiscovery(operationId) else { return }\n                if discovery.isComplete {\n                    draftSpaceIds = discovery.spaceIdsWithContent\n                } else {\n                    draftSpaceIds.formUnion(discovery.spaceIdsWithContent)\n                }\n                updateCurrentDraftIndicator()\n            } catch is CancellationError {\n                return\n            } catch {\n                // Existing indicators survive unavailable stores; absence isn't evidence.\n            }\n            guard isCurrentDraftDiscovery(operationId) else { return }\n            do { try await Task.sleep(for: .seconds(3)) } catch { return }\n        }\n    }\n\n    private func isCurrentDraftDiscovery(_ operationId: UUID) -> Bool {\n        !Task.isCancelled && !hasDismissed && !hasPublished &&\n            draftDiscoveryOperationId == operationId\n    }\n\n    private func retireDraftDiscovery() {\n        draftDiscoveryOperationId = nil\n        // Keep every unfinished handle until its actual completion. Dismissal\n        // must also drain searches that were superseded by another caller.\n        for task in draftDiscoveryTasks.values { task.cancel() }\n    }",
+      "oldSHA256": "2bdd18e151d10ce54a4a7dfe38b18d205e5802abd3e8b4cd9ae83bfdc88a96da",
+      "newSHA256": "c48b7a50200b46c4aca12d2b5d4805636b0ed48dfecd27708da6b51a38b20715"
+    },
+    {
+      "label": "retire discovery at actual dismissal",
+      "old": "        hasDismissed = true\n        _ = beginDraftOperation()\n",
+      "new": "        hasDismissed = true\n        retireDraftDiscovery()\n        _ = beginDraftOperation()\n",
+      "oldSHA256": "c46b99ab734085415af47a8f6043870aee647d3d69c2c06f35d8af4b2c84e394",
+      "newSHA256": "60ab269b32134f85a67d329464dc85c56c6dbb470ba2e82458313a93631601bd"
+    },
+    {
+      "label": "capture every unfinished discovery handle",
+      "old": "        let observingTasks = Array(draftSubscriptionTasks.values)\n",
+      "new": "        let observingTasks = Array(draftSubscriptionTasks.values)\n        let discoveringTasks = Array(draftDiscoveryTasks.values)\n",
+      "oldSHA256": "76ed4fd96c34d80bd7daee174941022e37fbc78a7b8765ac0fbd669615ae96f1",
+      "newSHA256": "862e2f00eea4a4b7c5abd45d975dc6f6765688b71d9bcc89be1be9367a734c51"
+    },
+    {
+      "label": "await every retained discovery",
+      "old": "        for task in observingTasks { await task.value }\n",
+      "new": "        for task in observingTasks { await task.value }\n        for task in discoveringTasks { await task.value }\n",
+      "oldSHA256": "e03aba2d7cd76095fa6a7253b43ce56054f87144ddaf8109d55033b6a190120c",
+      "newSHA256": "cbd17b85e19b991c00aa6be2cf3882206f36e6d2ba665c35390d41998f028d44"
+    },
+    {
+      "label": "retire discovery before current positive publication callback",
+      "old": "        hasPublished = true\n        retireDraftSubscriptions()\n",
+      "new": "        hasPublished = true\n        retireDraftSubscriptions()\n        retireDraftDiscovery()\n",
+      "oldSHA256": "0fd725a159d533b9c813e9c92e0995a6682b7ff70ea3909cb887c322f41dad2e",
+      "newSHA256": "90f2dbd31c6e66b858a66469f0ed03da0e520172758a40ea6d095cb6c7514b35"
+    }
+  ],
+  "protectedOriginalBodies": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+      "bytes": 8980,
+      "sha256": "2bf12f51d1fab03a1d1dd2707427d911b1207d9d6bdcddd9ecc1a86d304f0eee",
+      "gitBlob": "bd223a1facf1fd824a61da34abb455bb98cf1877"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSubscriptionLifetimeTests.swift",
+      "bytes": 59473,
+      "sha256": "c8498c02d091d58ad1f1de384dfd2dbc1269b1c7cd8af2d24ca4e02fdab3e036",
+      "gitBlob": "3af3ad6f104df4dece4959889e312b9ff1a88fa6"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSendLifetimeTests.swift",
+      "bytes": 54708,
+      "sha256": "7f0024e7a3ecf23d38afd7681bc20d55e7bfb80eb1a04ca852e91f0d00642879",
+      "gitBlob": "cf9c365112f964e999056f342be5c68c3ec5bb56"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureService.swift",
+      "bytes": 20871,
+      "sha256": "24f410455e225c36c4e8de2fce03ecb21220c67a6f9d8fea77bf6eb568790a5b",
+      "gitBlob": "2f8738d8856c579f5656dfadacf34cc9250651fe"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraft.swift",
+      "bytes": 20908,
+      "sha256": "fa3439886758884570c0fa7d06e6d756165e97b1182d43a802bd0794955c52e9",
+      "gitBlob": "b6f925f868ac1e2bb2de7b00de70baba6db2a3dd"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraftStorage.swift",
+      "bytes": 3018,
+      "sha256": "0e9946084a677831cd98d6fa3eae95f5de6b72a9603fbc1258eb8febf68dbbdc",
+      "gitBlob": "06556689551e3e63f0c038dfbbbc99e85e19d99a"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftStorageTests.swift",
+      "bytes": 10632,
+      "sha256": "e1088acac8fac56e63c1a02d7724b98d197a3ddc8e714eb9c03554c50c3ca1d9",
+      "gitBlob": "aa1de501063a8d6a7f5ef6629449c04ce2ba9c5b"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+      "bytes": 8311,
+      "sha256": "efa0c2c15cad55c3be40fd08629ecd628c6a3ff323b89b907302f80f0f504d50",
+      "gitBlob": "a664ad23fd82f7215b387699caedd396887635e0"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+      "bytes": 2713,
+      "sha256": "c2a391c5591e2d84d4df678c332c9c21680da28a80a508981f9c61193633457c",
+      "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+      "bytes": 5294,
+      "sha256": "002b3a8ee0a79a0836f2dc728ef6e0991c8854f5586e35166f1b4633712c7c29",
+      "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift",
+      "bytes": 18419,
+      "sha256": "d2ee99e38f23df03c4c096ec7cbd337ad4ba7840a00c30924e2c201adfa0b456",
+      "gitBlob": "28bfbb7ad4963e004129c1295186da121f203022"
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+      "bytes": 44359,
+      "sha256": "e91246cddc1e75f23baa0c8ddbff89f4b434983ae02886e13a842702604272b9",
+      "gitBlob": "a33326c129be0d9ea8cad0b8c7ac14274150498b"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+      "bytes": 36458,
+      "sha256": "c963f709aeaeab0038a015303dafeb15552cfa93535302bd9d8fb7938eb4d5c7",
+      "gitBlob": "67458350c413f754e9752e949a30329640bd67ac"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureDraftActionLifetimeTests.swift",
+      "bytes": 39046,
+      "sha256": "2bef3021d82269d6bfdbd55376c2b8584006de14bd5e4a0c2a8af683165070de",
+      "gitBlob": "e84799dd06b8285c722629afcb73852d3fcd315f"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477"
+    },
+    {
+      "path": "Anytype/Sources/Analytics/AnytypeAnalytics/AnytypeAnalytics.swift",
+      "bytes": 6121,
+      "sha256": "f3d647f5fec33a8d656ae8705868b464cb904916cd60c833a44c9f07225e5a91",
+      "gitBlob": "a2c74fb3fdc11788bd078f48091e43c1a55c7da9"
+    },
+    {
+      "path": "Anytype/Sources/Analytics/AnytypeAnalytics/AnytypeAnalytics+Events.swift",
+      "bytes": 60680,
+      "sha256": "e3806d8dadb732a1e9def76bd5fe35d4afbcead20049577999117002e141cb36",
+      "gitBlob": "0e647f82bbbadab9475dcb95abdd5b383d774915"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppConfigurators/Configurators/AnalyticsConfigurator.swift",
+      "bytes": 1898,
+      "sha256": "23bc0c56e113e4d81950cbf04b0a86790990bde0ff7581080c7a56c1600b4179",
+      "gitBlob": "9089be610711cf88b9904b20e3c7df2baee2bf32"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppConfigurators/AppConfigurator.swift",
+      "bytes": 745,
+      "sha256": "6505f1efe268ca9c68b0c9e753ecb22d83b97bf7951b737721810412ab86c3cc",
+      "gitBlob": "17b3133094cc79c285c29d898b2e322bd27bfe1b"
+    },
+    {
+      "path": "Anytype/Sources/ApplicationLayer/AppDelegate.swift",
+      "bytes": 6887,
+      "sha256": "a89b45dae21995084e9fa6a9bfa02f87c1d960bc9988ad8fe4f3a1513a38f84d",
+      "gitBlob": "ebb6c943e24ac57b9f62f30e94d58db8586fff9d"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol.swift",
+      "bytes": 960,
+      "sha256": "c41dd53747e0f8245aac0c173e0738cbcb8419f717a8f73ae05a6f11479f3b10",
+      "gitBlob": "ebd88df90a7355661c1adaa92000853df0410f9f"
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocument.swift",
+      "bytes": 21360,
+      "sha256": "104434695ee96b9b3f956930684dd59493ae958d09b77f48bd601106e6a266b3",
+      "gitBlob": "7ba871812e4e02277a980401789d5467f749ac4f"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Account/AccountManager.swift",
+      "bytes": 1291,
+      "sha256": "954494a8c39f3c913dccb824a4064fdc1199ea46b0afbd9c54fd35f7105b224b",
+      "gitBlob": "8b5d3d362f2c73b248b8b5b68e6ecda9a62f09e2"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Subscriptions/OpenedDocumentsProvider.swift",
+      "bytes": 1645,
+      "sha256": "750daf124050d987c6773827c0aa6dc0f829f47b3215dc5d312a757bbb9d8a2b",
+      "gitBlob": "0462c6c0a8408c775b99991776edaaa5b625fabc"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/DocumentsProvider/DocumentsProvider.swift",
+      "bytes": 4805,
+      "sha256": "7d776c62831f27f56c85e74f3bbf25a2adf80e376c7bac27d5a424010dd34246",
+      "gitBlob": "c2084935888ac6d0a46f508be1ea6ddfd42663dd"
+    },
+    {
+      "path": "AnytypeTests/Markdown/Mocks/MockBaseDocument.swift",
+      "bytes": 3314,
+      "sha256": "75fd381db7b276bbfaec20f00a359ddd21f2525f2cf3c69faa08647fbb6a743a",
+      "gitBlob": "54b20af353ebedc6dc3b6a0e8f271c1b686a8af5"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/EditorPage/Views/NavigationBar/SyncStatus/SyncStatusData.swift",
+      "bytes": 1428,
+      "sha256": "9c5b93965e181f651e4d9ab56bb1e125933f1efe46b16411561b1dfbe94e9345",
+      "gitBlob": "507c45234219b02c1a2c327c712cbcd0af6c1152"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountData.swift",
+      "bytes": 603,
+      "sha256": "cc30fb617864d35f82b07d220aa3f35f9804cd2d5e3d042fd7faffd019cc933b",
+      "gitBlob": "bcab335b6a9bef338df5d6a30291ae53f730628d"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountInfo.swift",
+      "bytes": 2767,
+      "sha256": "062b04e94232d70587a364a86369ccd9cc53736670177ee1fb0d5fc15985d6cd",
+      "gitBlob": "404e08f19fd7b4b6dfe1b2912ec6fd0823f8aafa"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountStatus.swift",
+      "bytes": 1074,
+      "sha256": "0b85558d5bcf88ef59c7f5462eee8a9100c9e6290bf356446ef30d18344f2d8d",
+      "gitBlob": "d9a7782ef1f102f43d719fba9df2d91f048cc668"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Account/AccountConfiguration.swift",
+      "bytes": 1016,
+      "sha256": "0e080e3628005d394041141b06fb56acf66c4ce0a22afb9e9153f2056c3d845a",
+      "gitBlob": "bfe6c6dfbd4e6ab536ca642b7b4529173fc86cb1"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+      "bytes": 5994,
+      "sha256": "ca5d2957f2b3d6a691670d20e25cce1b5c2c663f7a4210f3c913fcd00332c082",
+      "gitBlob": "9b1cdc6356067353a8a5ab0c6079aeb79adab0e0"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+      "bytes": 2450,
+      "sha256": "da98aa3e52834bb8716233d11ee79a5f2c2ea9dbf4d6fd7e7edec6943c1b887d",
+      "gitBlob": "4678f4569647d7f07b82fb98635676519bb9f5a9"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+      "bytes": 1988,
+      "sha256": "e831c211f172ccf9f6f79d59db569ef7ce38d73486209a95134d684b9d53c2bb",
+      "gitBlob": "28b6281e2541f1d7ad6ecde321997562dc59a14a"
+    },
+    {
+      "path": "Anytype/Sources/PreviewMocks/Mocks/Models/ParticipantSpaceViewDataMock.swift",
+      "bytes": 438,
+      "sha256": "70f7bd54686473dc3990c6793538d163cea48c61404f124d3666b349598f1cfa",
+      "gitBlob": "c37cf244dd5ced09bcca7260cc0e9fbf1022ba49"
+    },
+    {
+      "path": "Anytype/Sources/PreviewMocks/Mocks/Models/SpaceViewMock.swift",
+      "bytes": 1384,
+      "sha256": "d4b14b0bd77dd98d2fa2269507cf8c2a67f732e8aa8e145eb0a4fdc9f1512dc1",
+      "gitBlob": "f49b05b99a54f216801d1f93f6f75955cda4a449"
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/SpaceStorage/Models/SpaceView.swift",
+      "bytes": 8436,
+      "sha256": "3e0eb5c308f1577f9ac0361025c93dc711acee3bae4ec538a3430c7bc10707c9",
+      "gitBlob": "c8e826322240520f1df6812a33f886ee1db0a58d"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Space/SpaceAliases.swift",
+      "bytes": 438,
+      "sha256": "6028032d83fbeb2f2c7195a79ef3dcb287dc6477fb0ec6508bd52af336ed2464",
+      "gitBlob": "46b97c846d6dd059bcb8bbd6f16618f1b3aefd0f"
+    },
+    {
+      "path": "Modules/Services/Sources/Models/Space/SpaceAccessType.swift",
+      "bytes": 668,
+      "sha256": "ad7f5f39a27351c4962ed4ef3271ca1bebbe31e5689f598b1fd1d27c5923b6b7",
+      "gitBlob": "b521513485504e960858f2223cf153d84261b8c5"
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureClearBusyLifetimeTests.swift",
+      "bytes": 51401,
+      "sha256": "dc7d98ff4658a081f5675af523656b02d727d042da3fed5ca4a7a944d7d68890",
+      "gitBlob": "652773ee083d5b13fd8a816becdfd9d275a0af36"
+    }
+  ],
+  "preservedCoordinatorRegions": [
+    {
+      "name": "originalAppearance",
+      "bytes": 488,
+      "sha256": "9c56f6f3a61656a4872a0457895ed453e78f32d3f26c5e0377a95e9a8544d017",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalSubscriptionEntryAndPairs",
+      "bytes": 2119,
+      "sha256": "1ab828739d4cf3bfcfe21667968f14723b42e66b1fb470ceb215900738a6c8e1",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalOriginalSendAdmissionAndSourceWitness",
+      "bytes": 1928,
+      "sha256": "8f1aa4bec3c72bb6849440ea9df83c3996a89bb4528d569176a7340e1da12c84",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalClearReviewAdmissionACKBusyAndReopen",
+      "bytes": 7493,
+      "sha256": "e1147314971c578272b6ffe3c11657a53cd72cd0f8ec47ae9303f21eb2dae6ef",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalSpaceSelectionAndConfirmation",
+      "bytes": 8214,
+      "sha256": "d3593ebf5673874f3546fa6ccc38bcea72f021b01176e0e132f378c9ed7793f4",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalMoveAndCopyUtilities",
+      "bytes": 2726,
+      "sha256": "43baf7aa3d463ee220695577e1c8dab590c50d33b8cdc10c49111adb4468c1f5",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalGenerationClearSendAndSubscriptionOwnership",
+      "bytes": 6051,
+      "sha256": "9d18368c0afbb998880046b95f705fb06efcd63630277d8998bf1094d5cc8266",
+      "fullBodyPreserved": true
+    },
+    {
+      "name": "originalOpenSetupCleanupResetAndEditorUtilities",
+      "bytes": 4566,
+      "sha256": "9e7768efad1ab1d2a9025ed71755856aec925381a1ae40664a76529b35ecec62",
+      "fullBodyPreserved": true
+    }
+  ],
+  "originalServiceCallInventoryUnchanged": {
+    "discoverDrafts": 1,
+    "commitDraft": 1,
+    "clearDraft": 2,
+    "obtainDraft": 3,
+    "hasDraftWithContent": 1,
+    "lastCaptureSpaceId": 1,
+    "moveDraft": 1,
+    "deleteDraftIfEmpty": 1
+  },
+  "originalPreRetirementCleanupDecisionUnchanged": true,
+  "sheetDiscoveryIndependentOfDraftGeneration": true,
+  "originalPollingSeconds": 3,
+  "existingFixtureInventory": [
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSubscriptionLifetimeTests.swift",
+      "gitBlob": "3af3ad6f104df4dece4959889e312b9ff1a88fa6",
+      "xctestDeclarations": 34,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSendLifetimeTests.swift",
+      "gitBlob": "cf9c365112f964e999056f342be5c68c3ec5bb56",
+      "xctestDeclarations": 36,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftStorageTests.swift",
+      "gitBlob": "aa1de501063a8d6a7f5ef6629449c04ce2ba9c5b",
+      "xctestDeclarations": 12,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureDraftTests.swift",
+      "gitBlob": "a664ad23fd82f7215b387699caedd396887635e0",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 19,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureInputObserverTests.swift",
+      "gitBlob": "f34e64fa6de30c087500c8d137e7864380340f43",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 4,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureLifecycleTests.swift",
+      "gitBlob": "4c47ca4b4208b61bd0316130e48d1c185f3dde77",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 7,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift",
+      "gitBlob": "28bfbb7ad4963e004129c1295186da121f203022",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 30,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnyTypeTests/Services/QuickCaptureServiceTests.swift",
+      "gitBlob": "a33326c129be0d9ea8cad0b8c7ac14274150498b",
+      "xctestDeclarations": 0,
+      "swiftTestingDeclarations": 41,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift",
+      "gitBlob": "67458350c413f754e9752e949a30329640bd67ac",
+      "xctestDeclarations": 24,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureDraftActionLifetimeTests.swift",
+      "gitBlob": "e84799dd06b8285c722629afcb73852d3fcd315f",
+      "xctestDeclarations": 28,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    },
+    {
+      "path": "AnytypeTests/Services/QuickCaptureClearBusyLifetimeTests.swift",
+      "gitBlob": "652773ee083d5b13fd8a816becdfd9d275a0af36",
+      "xctestDeclarations": 30,
+      "swiftTestingDeclarations": 0,
+      "fullBodyPreserved": true
+    }
+  ],
+  "newFixtureCases": [
+    {
+      "name": "testAlreadyCancelledCallerDoesNotDispatchDiscovery",
+      "bytes": 505,
+      "sha256": "a0ccf41585e7dcc57a6d6004cbc23b89a6edc2a9f24dd24607d3d58f749acf23",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissedSheetDoesNotAdmitAnotherDiscoveryCaller",
+      "bytes": 421,
+      "sha256": "908343d09d1e876a30fed77c77442e3f77b24b0cb7857434ab2edb4e675645d5",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testPublishedSheetDoesNotAdmitAnotherDiscoveryCaller",
+      "bytes": 757,
+      "sha256": "4502e74329c9e4c8c364e0e1ce0ff8ea369dc2513f74d1130359fd9fc4b0d1a5",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testQueuedCallerEnteringAfterDismissalDoesNotDispatch",
+      "bytes": 707,
+      "sha256": "57024ca69e4e3aa9773d6d3fee3929ccefaacea68f4a39a10ae1d39bfd932a8b",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCompleteSnapshotReplacesPreviousDiscoveredSpaces",
+      "bytes": 846,
+      "sha256": "a779acbde21b386af0a89a63b6ca00eed611984c1b61c6a7faaad8afd2dbd0e5",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testIncompleteSnapshotUnionsPreviouslyKnownSpaces",
+      "bytes": 666,
+      "sha256": "c4b6092c7cfdaed1b24d4a27201e09720cc63f5b85de8de1b75a6bd30d9c51cc",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testEmptyIncompleteSnapshotRetainsKnownIndicators",
+      "bytes": 648,
+      "sha256": "631ca73f16e08f242d1e42fb224026451d4271432bb745d92a4c3e8e68ee0854",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testEmptyCompleteSnapshotClearsOnlyDiscoveredIndicators",
+      "bytes": 626,
+      "sha256": "e625b11cd92da9d533d9c45b6d0f5c4b4d5d33eee3eeca8398583292050e8433",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testEmptyCompleteSnapshotPreservesTheCurrentNonemptyDraftIndicator",
+      "bytes": 763,
+      "sha256": "64b5f60e7bf14edd70d7c00ba05cef8f134b917429cb22383a16b2e99b2756dc",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalIndexedNameDescriptionAndSnippetDetermineRemoteIndicators",
+      "bytes": 1127,
+      "sha256": "c0913a578ebdb56352800744402b6e499e52a7aef347e0fc0e639611e15df636",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testHeldDiscoveryDoesNotDelayOriginalOnAppearLocalLookup",
+      "bytes": 1141,
+      "sha256": "eedb83c93ba4b65d820a296ae738381df6a0f6370b0fc1a0f4ce92ff866be351",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDiscoveredOtherSpaceDoesNotChooseTheOpeningSpace",
+      "bytes": 1080,
+      "sha256": "a2e3cc9d16b486ba55a1c01795328db43623db402ac91d15c879026a17087398",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOrdinaryDiscoveryFailurePreservesIndicatorsWithoutPresentingAToast",
+      "bytes": 844,
+      "sha256": "7f5b6fa71fba9934542a2bba4cefd3da4fb18db7e0964b18da8f18828cc3c10a",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalThreeSecondIntervalIsPreservedAfterSnapshotAndOrdinaryFailure",
+      "bytes": 1508,
+      "sha256": "a22c839a2b60728d062f322c4cbd35d17ded37f68e54dc56cdca56682b38e31b",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalCancellationErrorTerminatesWithoutAnotherSearch",
+      "bytes": 618,
+      "sha256": "53243f573090e2b2eeea1274c2d81e928112a68f642fedcbf8c30ac3dbb67ccd",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCancellingCurrentCallerSuppressesLateCompleteSnapshot",
+      "bytes": 777,
+      "sha256": "02c1dc3090d2a4acb7367869f0d4e9afc9add40c2ead1aca064a0d6a4cb49dfd",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCancellingObserverDuringOriginalPollingSleepFinishesWithoutAnotherSearch",
+      "bytes": 672,
+      "sha256": "3d80cff2937acbe8e204a726b29d9d8528c67c7569c528ac449ab240637c009f",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredCompleteSnapshotCannotOverwriteTheCurrentObserver",
+      "bytes": 149,
+      "sha256": "5894785c6d51089a01cbacf9ee36a827bea14245183167f4f4ec9c964a6ca088",
+      "sharedScenario": "assertRetiredResultIgnored",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredPartialSnapshotCannotUnionIntoTheCurrentObserver",
+      "bytes": 147,
+      "sha256": "036785dd0a24eb1e9306f6bab337ff5b02fe58f18edd862f8212d0dbb43749db",
+      "sharedScenario": "assertRetiredResultIgnored",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRetiredOrdinaryFailureCannotRetireOrRestartTheCurrentObserver",
+      "bytes": 153,
+      "sha256": "eb2bd0c6aa38a65a07edfa6b3189143432c3e784a6ea0ad7c4e67dae1997e186",
+      "sharedScenario": "assertRetiredResultIgnored",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCancellingObsoleteCallerDoesNotCancelItsSuccessor",
+      "bytes": 917,
+      "sha256": "1fe7aa2b0adbe875b10f98ee080b0b4466aeb4eab3dd4d2819e632b257703bdc",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalWaitsForHeldDiscoveryAndRejectsItsLateSnapshot",
+      "bytes": 1107,
+      "sha256": "1d3682fb409e3d9b9007950b3904737286a63319dfe33b864aa026370fe6702d",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalDrainsOlderAndNewestDiscoveryWhenOlderFinishesFirst",
+      "bytes": 161,
+      "sha256": "9fa782202854bc3447c52af37cce54b53a5065aeb37ddf614563d75e61225a2b",
+      "sharedScenario": "assertDismissalDrainsBoth",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalDrainsOlderAndNewestDiscoveryWhenNewestFinishesFirst",
+      "bytes": 161,
+      "sha256": "6df07742a833c401b5c1c8b78938d93ddf786cba8d669ee76e1db0f51aaff1b4",
+      "sharedScenario": "assertDismissalDrainsBoth",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDismissalRetainsThreeUnfinishedObserversThroughMixedCompletionOrder",
+      "bytes": 1593,
+      "sha256": "62b9545473b912af79139a590fcfdc0c893b7b7d190f01fa0408b5f0bfdd1a75",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testRepeatedDismissalCallsBothDrainTheSameUnfinishedObserver",
+      "bytes": 947,
+      "sha256": "42aeb70a708cb6bc4c9d41e0c28ed80d18886198e00f7c313d1155679d171c1a",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCurrentPositiveSendAcknowledgementRetiresDiscoveryBeforeCreatedCallback",
+      "bytes": 185,
+      "sha256": "4608b836af639e0f2396948fa41ba76be1feb55ba8632b34aa58f1183c93083e",
+      "sharedScenario": "assertPublicationRetiresDiscovery",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testCurrentPositiveSendAcknowledgementAfterLateCancellationStillRetiresDiscovery",
+      "bytes": 189,
+      "sha256": "214a4a26e9974ea217599b2af091c7ed20876df685d43a3fa260178da9fcd8f3",
+      "sharedScenario": "assertPublicationRetiresDiscovery",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testPublicationRetiresEveryUnfinishedDiscoveryBeforeCreatedCallback",
+      "bytes": 1520,
+      "sha256": "6138512e60ecd6fafed58fa57af39207b4cda07ef4f8ec58e8575049379597bc",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testReplacedOldSendAcknowledgementDoesNotRetireCurrentSheetDiscovery",
+      "bytes": 1146,
+      "sha256": "9b03c48450714e338daf6af58f937116d68e13127eb1a16d63c148a455e469df",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testFailedSendKeepsSheetDiscoveryLiveAndPreservesTheCurrentEditor",
+      "bytes": 1078,
+      "sha256": "1ef0b6d1a62a7b8bc78a60a20ff6684b8e362a6eb9aa15d2b64b2d16384d0a35",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDiscoveryFailureDoesNotClearAnExistingOriginalSendFailureToast",
+      "bytes": 1026,
+      "sha256": "95959031edd9efb2bc447aec17d86edb98369afcbbab5b059c35d0e37bac311e",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testDiscoveryCanPublishWhileTheOriginalSendIsStillBusy",
+      "bytes": 1003,
+      "sha256": "b1caf5ab7c3688f7263abc2a5877bf798adf3e19ab8711a046cf4e30391dc247",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testPublicDraftReplacementKeepsTheSheetWideDiscoveryLive",
+      "bytes": 748,
+      "sha256": "6eb95a7e5b140459d745a38a39309a56b847da43ad9280d5f1252b7923e8c672",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testSameDocumentReopenGenerationDoesNotRetireSheetDiscovery",
+      "bytes": 930,
+      "sha256": "5280120be1156fcbf9b21fa0c133d53daf56e3edff7feefb613cd75e12e91df4",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testClearAcknowledgementResetAndReopenDoNotRetireSheetDiscovery",
+      "bytes": 1372,
+      "sha256": "72bda0f33c48503821424b8f8bb589e80dec42c929aeeb398ed6e9d0f8375e49",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testClearFailureKeepsOriginalDiscoveryAndEditorAvailable",
+      "bytes": 999,
+      "sha256": "385ca1e1d611e5e2df4349fad12f0ad439f93e817fc23254b9a984486ec8cd1a",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalEmptyDraftSpaceSelectionKeepsDiscoveryThroughItsNestedOpen",
+      "bytes": 1447,
+      "sha256": "e1b6216544405f3aee89b419c73b58d36c2f56820ec4202e8859e4ef7e37f2c1",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testOriginalTypedDraftMoveFailureKeepsDiscoveryAcrossNestedGeneration",
+      "bytes": 1560,
+      "sha256": "1908c41741a5ab35e59e9356247d47a96b09f7e0135c3ef884abceee096ac676",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "testNewCallerCanRestartAfterTheOriginalCancellationErrorCompletes",
+      "bytes": 830,
+      "sha256": "0f57571a2a999460dfe5e32574bfd34b4d1c5bf02b4876e12f6b45b79248827c",
+      "sharedScenario": null,
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "newSharedScenarioHelpers": [
+    {
+      "name": "assertRetiredResultIgnored",
+      "bytes": 1320,
+      "sha256": "fa7f9398cc79256ac463c223e61dc9310824d4de0abca100c587993fd22b0aba",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "assertDismissalDrainsBoth",
+      "bytes": 1456,
+      "sha256": "a82fb7ba8b14f041aead392c6c19c6c25d35026c8da9ee26c8d8d063fba58099",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "name": "assertPublicationRetiresDiscovery",
+      "bytes": 1717,
+      "sha256": "e6105d9fbf0d1c21914052444368e190339f977b069c5f11ee7daaa42e5cd584",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "declarations": {
+    "retainedXCTest": 164,
+    "retainedSwiftTesting": 101,
+    "retainedTotal": 265,
+    "newXCTest": 40,
+    "total": 305,
+    "executed": 0
+  },
+  "fixtureQualification": {
+    "originalCallbacksAndProtocolBoundaries": true,
+    "noPrivateOrBusyStateAssignments": true,
+    "nativeModelAndPermissionsNotReplaced": true,
+    "sharedScenarioMethodCount": 3,
+    "delegatingTestMethods": 7,
+    "pendingObservationMilliseconds": 30,
+    "pendingObservationIsNotProductionDeadlineOrPerformanceProof": true,
+    "actualOriginalIntervalCase": "NOT_RUN",
+    "originalHostedSingletonsPreserved": true
+  },
+  "membership": {
+    "classification": "SOURCE_ONLY_NATIVE_DISCOVERY_NOT_RUN",
+    "canonicalRoot": "AnytypeTests",
+    "distinctUpperRoot": "AnyTypeTests",
+    "projectBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+    "schemeBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+    "planBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+    "exactOriginalPBXObjects": [
+      {
+        "id": "3D0DC0E12DFC9BC000E555FD",
+        "body": "\t\t3D0DC0E12DFC9BC000E555FD /* AnytypeTests */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = AnytypeTests; sourceTree = \"<group>\"; };"
+      },
+      {
+        "id": "03C5C53F22DFD90C00DD91DE",
+        "body": "\t\t03C5C53F22DFD90C00DD91DE /* AnytypeTests */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = 03C5C54722DFD90C00DD91DE /* Build configuration list for PBXNativeTarget \"AnytypeTests\" */;\n\t\t\tbuildPhases = (\n\t\t\t\t03C5C53C22DFD90C00DD91DE /* Sources */,\n\t\t\t\t03C5C53D22DFD90C00DD91DE /* Frameworks */,\n\t\t\t\t03C5C53E22DFD90C00DD91DE /* Resources */,\n\t\t\t\t2A90C467285B5A9100B6B44E /* Embed Frameworks */,\n\t\t\t);\n\t\t\tbuildRules = (\n\t\t\t);\n\t\t\tdependencies = (\n\t\t\t\t03C5C54622DFD90C00DD91DE /* PBXTargetDependency */,\n\t\t\t);\n\t\t\tfileSystemSynchronizedGroups = (\n\t\t\t\t3D0DC0E12DFC9BC000E555FD /* AnytypeTests */,\n\t\t\t);\n\t\t\tname = AnytypeTests;\n\t\t\tpackageProductDependencies = (\n\t\t\t\tFA9B01012F112500006805CC /* PinkhaAnyNative */,\n\t\t\t\t746F06002DB8E712005795F7 /* DesignKit */,\n\t\t\t\tFA9B01022F112500006805CC /* PinkhaAnyUI */,\n\t\t\t\tFA9B01032F112500006805CC /* PinkhaAnyRuntime */,\n\t\t\t\tFA9B01042F112500006805CC /* PinkhaAnyEngine */,\n\t\t\t\tFA9B01052F112500006805CC /* PinkhaAnyIntegration */,\n\t\t\t\tFA9101012F112100006805CC /* PinkhaKit */,\n\t\t\t\tFC0201012F202612006805CC /* PinkhaSharedTorah */,\n\t\t\t\tFA9101022F112100006805CC /* Loc */,\n\t\t\t\tFA9101032F112100006805CC /* TorahInspectorUI */,\n\t\t\t\tFA9101042F112100006805CC /* TorahInspectorCore */,\n\t\t\t\tFA8201012F111900006805CC /* PinkhaTorahPresentation */,\n\t\t\t\tFA9501022F112500006805CC /* PinkhaSharing */,\n\t\t\t\tFA9601022F112500006805CC /* PinkhaEngineHost */,\n\t\t\t\tFA9701022F112500006805CC /* PinkhaAnyHost */,\n\t\t\t\tFA7401012F111900006805CC /* PinkhaHanlinUI */,\n\t\t\t\tFA7201012F111900006805CC /* PinkhaHanlinCore */,\n\t\t\t\tFAB201012F112300006805CC /* HanlinMiniAppsBridge */,\n\t\t\t\tFC0301012F202612006805CC /* HanlinExternalBridgeUI */,\n\t\t\t\tFA6201012F111800006805CC /* HanlinHostContracts */,\n\t\t\t\tFA6201022F111800006805CC /* HanlinPlatformContracts */,\n\t\t\t\tFA6201032F111800006805CC /* HanlinAgentCore */,\n\t\t\t\tFA6201042F111800006805CC /* HanlinChatCore */,\n\t\t\t\tFA6200072F111800006805CC /* HanlinChatUI */,\n\t\t\t\t2A90C465285B5A9100B6B44E /* AnytypeCore */,\n\t\t\t\t2A90C469285B5A9100B6B44E /* Services */,\n\t\t\t\t2A90C46C285B5A9100B6B44E /* ProtobufMessages */,\n\t\t\t\t2A90C46F285B5AA700B6B44E /* SwiftProtobuf */,\n\t\t\t\t3DF266E02BE9382F0038249A /* Factory */,\n\t\t\t);\n\t\t\tproductName = AnytypeTests;\n\t\t\tproductReference = 03C5C54022DFD90C00DD91DE /* AnytypeTests.xctest */;\n\t\t\tproductType = \"com.apple.product-type.bundle.unit-test\";\n\t\t};"
+      },
+      {
+        "id": "3D0DC1052DFC9BC000E555FD",
+        "body": "\t\t3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tAnytypeTests.xctestplan,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift,\n\t\t\t\tHelpers/VersionCompareTests.swift,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = 03C5C53F22DFD90C00DD91DE /* AnytypeTests */;\n\t\t};"
+      }
+    ],
+    "membershipExceptions": [
+      "AnytypeTests.xctestplan",
+      "Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift",
+      "Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift",
+      "Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift",
+      "Helpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift",
+      "Helpers/VersionCompareTests.swift",
+      "Info.plist"
+    ],
+    "schemePlanReferences": [
+      {
+        "reference": "container:AnytypeTests/AnytypeTests.xctestplan",
+        "default": "YES"
+      }
+    ],
+    "testPlanTarget": {
+      "target": {
+        "containerPath": "container:Anytype.xcodeproj",
+        "identifier": "03C5C53F22DFD90C00DD91DE",
+        "name": "AnytypeTests"
+      }
+    },
+    "baseRoots": [
+      {
+        "path": "AnyTypeTests",
+        "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea",
+        "entries": 202,
+        "leaves": 171
+      },
+      {
+        "path": "AnytypeTests",
+        "sha": "de21fe00cc47de87b04b85a9074ae74d4dd4e262",
+        "entries": 59,
+        "leaves": 51
+      }
+    ],
+    "fullReconstructedSubtrees": [
+      {
+        "root": "AnyTypeTests",
+        "path": "",
+        "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea",
+        "directEntries": 16
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Chat",
+        "sha": "5d3e5e718f94eeb32c907fa7638e25d095b0b9b0",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ChatActivity",
+        "sha": "29970e74800deb31d026d21509495b30c5d1013e",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Discussion",
+        "sha": "db5775e357e1c93fbec565141b67639a16fe8810",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Emoji",
+        "sha": "a7bd196a75cbd26bb9c84f427f799a3004d77854",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Extensions",
+        "sha": "aa8eeb2ba58cfcd6403de90feec20813518677af",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Formatters",
+        "sha": "d71be3c87eec752a8d9bca6d0ee6fd3cc6d5aa25",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Helpers",
+        "sha": "e32fb6b964229c0039b2d225ae8a327af059d545",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Helpers/TypePropertiesMoveHandler",
+        "sha": "815c6266a45c60aec394bb7fdafd1114ed3ecf39",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Home",
+        "sha": "a59fc9480201da46f535eea7379719f4704082da",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Kanban",
+        "sha": "7b3be4cb0349c78a9dd7ce92d68a3853a9a84d5e",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Markdown",
+        "sha": "c36193a2a2122303e91d6fc5529351c2e9b96faf",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Markdown/Mocks",
+        "sha": "09d9cf3d09b0c262c2cd5c276cccb4174ae2292e",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pagination",
+        "sha": "9a35265a12d434fe9c74ca66d6387cff9d4d9812",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pinkha",
+        "sha": "01559f8d32bf0613ef12eec096f6ddfc17a9dc16",
+        "directEntries": 71
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Pinkha/Authoring",
+        "sha": "1b07e3185dc47f409c6fbf55771bc6a2284ccd83",
+        "directEntries": 10
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer",
+        "sha": "5ca43531b235cbf02f5b4d8c9297c18759cbb124",
+        "directEntries": 6
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/EditorPage",
+        "sha": "abeb7c1a371742b3a9195c88155424774eab5d43",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/HomeWidgets",
+        "sha": "28a9a838ceb1280714502867d6f23742763d3aac",
+        "directEntries": 7
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/Membership",
+        "sha": "62b620347ef321c4343cf599349e82fd8df59e47",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/SpaceHub",
+        "sha": "7f285e3e20539e0df39bcf392520967e0c94ab0b",
+        "directEntries": 4
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/SpaceNotificationsSettings",
+        "sha": "87ecddee7eddd6391984d4958fce79ac590984e2",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "PresentationLayer/UnifiedSearch",
+        "sha": "6074fb47d575d469e1e938efd83c5fd19ab0af24",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer",
+        "sha": "2766b8c792a1d76f5b64c6b21b06a281da3ba86d",
+        "directEntries": 5
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/Badge",
+        "sha": "e1dc76f7fd83d727bda46f9c59115354d22c251f",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/BlockIdGenerator",
+        "sha": "902f9ce2d9a6cc836ca9c3fad548975e629c94b4",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/LocalDiscovery",
+        "sha": "6ab68ab436cc44cd01720e764d6414ffcbd46e60",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/ObjectsUnread",
+        "sha": "8480c020aa87d57f68b9793111edb228c441a653",
+        "directEntries": 3
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "ServiceLayer/SessionCreatedBlocks",
+        "sha": "dbb41fa0dfa75aa3804237b783fd47591e7d6c01",
+        "directEntries": 1
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Services",
+        "sha": "3899e2c536376fba2cd9e7be92087738c7e57ad3",
+        "directEntries": 31
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Services/Mocks",
+        "sha": "9df5e1a70490caff58a0220a598885747315c7d0",
+        "directEntries": 2
+      },
+      {
+        "root": "AnyTypeTests",
+        "path": "Text",
+        "sha": "838e9290d7540d903fa535e32231f5819d241520",
+        "directEntries": 1
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "",
+        "sha": "de21fe00cc47de87b04b85a9074ae74d4dd4e262",
+        "directEntries": 16
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "AttributedStringParser",
+        "sha": "c6a7f69e28035b72893bc9838d496cc2c3871641",
+        "directEntries": 1
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "ManagedOriginalEditor",
+        "sha": "b79c3468fcf737e3ea30adfb3bfb5a72a81871dd",
+        "directEntries": 7
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Markdown",
+        "sha": "58a49e2334504b5cb088842283facbe42ea7f94c",
+        "directEntries": 3
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Markdown/Mocks",
+        "sha": "22bcfd7c56dfe66f1411d36726897d860a54f67b",
+        "directEntries": 8
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Pinkha",
+        "sha": "ba380c29184fcec50a07e3e201c78926dede683a",
+        "directEntries": 2
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Pinkha/Authoring",
+        "sha": "7445de2b3db8eb54ebf3b323961aed135414c2cb",
+        "directEntries": 6
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "Services",
+        "sha": "14ad257f45ec348d16ea081cba4a8baffbcfe2bc",
+        "directEntries": 15
+      },
+      {
+        "root": "AnytypeTests",
+        "path": "TextBlockApplyMarkup",
+        "sha": "e23b4a6cc9972b68cb1a4f13a6fe0caf75470b7a",
+        "directEntries": 1
+      }
+    ],
+    "baseTopTreeRecomputed": true,
+    "newFixtureAbsentFromBase": true,
+    "newFixtureExcludedByOriginalMembershipExceptions": false,
+    "existingCasefoldFileCollisions": 0
+  },
+  "validation": {
+    "sourceForwardInverseAndBodyChecks": "PASS",
+    "whitespaceCheck": {
+      "returncode": 1,
+      "stdout": "",
+      "stderr": ""
+    },
+    "SwiftGrammar": "NOT_RUN",
+    "SwiftTypecheck": "NOT_RUN",
+    "App": "NOT_RUN",
+    "newFixtureExecution": "NOT_RUN",
+    "existingFixtureExecution": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "iPhoneIPad": "NOT_RUN",
+    "liveSDKOfflineData": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "MacInvocations": 0,
+    "NativeInvocations": 0
+  },
+  "limits": [
+    "Original service already checks cancellation before/after search; this supplies coordinator lifetime ownership, not atomic service/cache/native behavior.",
+    "Dismissal awaits cooperative completion of every retained original discovery task without a forced deadline.",
+    "No generation/object/space coupling or retirement is added inside normal draft opening/reset/setup/Clear/move/onAppear sequences.",
+    "Original selection, conflict and onAppear busy lifetime remain separate original consumer scopes.",
+    "Outside-tap behavior, mounted UI, Swift/App/native/device/SDK and whole IDEA08 acceptance remain unproven."
+  ]
+}

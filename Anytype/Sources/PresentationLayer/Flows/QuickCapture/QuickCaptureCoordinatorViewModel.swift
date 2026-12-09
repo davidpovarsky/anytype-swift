@@ -131,6 +131,10 @@ final class QuickCaptureCoordinatorViewModel {
     private var draftSubscriptionTasks = [UUID: Task<Void, Never>]()
     @ObservationIgnored
     private var draftSubscriptionOperationId: UUID?
+    @ObservationIgnored
+    private var draftDiscoveryTasks = [UUID: Task<Void, Never>]()
+    @ObservationIgnored
+    private var draftDiscoveryOperationId: UUID?
 
     @ObservationIgnored
     lazy var pageNavigation = PageNavigation(
@@ -208,11 +212,36 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     func discoverDrafts() async {
-        // This task never selects the opening space or delays the local-pointer lookup.
-        while !Task.isCancelled {
+        guard !Task.isCancelled, !hasDismissed, !hasPublished else { return }
+        retireDraftDiscovery()
+        let operationId = UUID()
+        draftDiscoveryOperationId = operationId
+        let task = Task {
+            await runDraftDiscovery(operationId: operationId)
+        }
+        draftDiscoveryTasks[operationId] = task
+        // Cancel this caller's observer only. An obsolete View task must not
+        // cancel a later sheet-wide discovery admitted by the same coordinator.
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
+    private func runDraftDiscovery(operationId: UUID) async {
+        defer {
+            draftDiscoveryTasks.removeValue(forKey: operationId)
+            if draftDiscoveryOperationId == operationId {
+                draftDiscoveryOperationId = nil
+            }
+        }
+        // This observer belongs to the sheet, not a particular draft generation.
+        // Opening, clearing or moving a draft must not restart its search.
+        while isCurrentDraftDiscovery(operationId) {
             do {
                 let discovery = try await quickCaptureService.discoverDrafts()
-                guard !Task.isCancelled else { return }
+                guard isCurrentDraftDiscovery(operationId) else { return }
                 if discovery.isComplete {
                     draftSpaceIds = discovery.spaceIdsWithContent
                 } else {
@@ -224,8 +253,21 @@ final class QuickCaptureCoordinatorViewModel {
             } catch {
                 // Existing indicators survive unavailable stores; absence isn't evidence.
             }
+            guard isCurrentDraftDiscovery(operationId) else { return }
             do { try await Task.sleep(for: .seconds(3)) } catch { return }
         }
+    }
+
+    private func isCurrentDraftDiscovery(_ operationId: UUID) -> Bool {
+        !Task.isCancelled && !hasDismissed && !hasPublished &&
+            draftDiscoveryOperationId == operationId
+    }
+
+    private func retireDraftDiscovery() {
+        draftDiscoveryOperationId = nil
+        // Keep every unfinished handle until its actual completion. Dismissal
+        // must also drain searches that were superseded by another caller.
+        for task in draftDiscoveryTasks.values { task.cancel() }
     }
 
     // Preserve the original direct entry. The View passes its already captured
@@ -288,6 +330,7 @@ final class QuickCaptureCoordinatorViewModel {
         // operation. Its completion must not turn a busy dismissal into cleanup.
         let canCleanUp = !hasDismissed && !hasPublished && !isProcessing && !hasTypedThisSession
         hasDismissed = true
+        retireDraftDiscovery()
         _ = beginDraftOperation()
         inputObserver.stopObserving()
         if canCleanUp, let document {
@@ -297,6 +340,7 @@ final class QuickCaptureCoordinatorViewModel {
         let clearingTasks = Array(clearDraftTasks.values)
         let sendingTasks = Array(sendTasks.values)
         let observingTasks = Array(draftSubscriptionTasks.values)
+        let discoveringTasks = Array(draftDiscoveryTasks.values)
         conflictTask?.cancel()
         for task in clearingTasks { task.cancel() }
         for task in sendingTasks { task.cancel() }
@@ -305,6 +349,7 @@ final class QuickCaptureCoordinatorViewModel {
         for task in clearingTasks { await task.value }
         for task in sendingTasks { await task.value }
         for task in observingTasks { await task.value }
+        for task in discoveringTasks { await task.value }
         for task in cleanupTasks.values { await task.value }
     }
 
@@ -424,6 +469,7 @@ final class QuickCaptureCoordinatorViewModel {
         guard isCurrentSource() else { return }
         hasPublished = true
         retireDraftSubscriptions()
+        retireDraftDiscovery()
         spaceRecencyStorage.markInteraction(spaceId: source.spaceId)
         AnytypeAnalytics.instance().logCreateObject(
             objectType: source.analyticsType,
