@@ -1,0 +1,842 @@
+{
+  "allOutsideScopeTreesPreserved": true,
+  "atUTC": "2026-12-09T02:06:31.640062+00:00",
+  "branch": "codex/chatgpt-wave15-next-product-source-candidate-20261209",
+  "candidateTreeSHA": "8498b359a5f71e57d2900c86f1faee726618a04f",
+  "changedLeafOccurrences": 562,
+  "checker": {
+    "bytes": 8237,
+    "sha256": "8e7ee04de08bbd051162670ec3c2d7f2374f1a61c1663294be16606fcf3c86a9"
+  },
+  "combinedProductBuildAppSDKDeviceExportAcceptance": "NOT_RUN",
+  "completeOriginalGitTrees": 307,
+  "completeProductBodies": 61,
+  "completeProductBytes": 1053881,
+  "currentSharedCommit": "83eac610282470663ef9ae493070ee4576f07d49",
+  "currentSharedTree": "7e6783187f03439b6b8f051845bf7778a6ca79f7",
+  "everyOriginalGitTreeSHAReconstructed": true,
+  "identicalInheritedOverlaps": [
+    {
+      "identicalOriginalBlob": "e060ac469b9b0b8b6dad6c77ef6eeff988617153",
+      "path": "AnytypeTests/Services/ProfileStorageLifecycleTests.swift",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "9aed4c1baf026622b0a0ad9bbcf8cf49334ab724",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/README.md",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "038fcd8ce0ff2568a22d4463797e9aabae7f323f",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/SOURCE_REVIEW_ENTRY_R1.json",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "33502dd607d28920fa40cbdb416371eee8528708",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/full-public-source-readback-r1.json",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "dba1417fcb99d513a2c2db5fd1ef56b9b717cbb9",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/product-source.diff",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "e3cb73baf90bb012e628c1fcd73438e3922b0681",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/product-whole-inverse-r1.json",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "29d8f873a79752edaa289d9019285b975d63671f",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/root-peer-full-public-readback-r1.json",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "1fac8e9f804bf0181b9ce154611a4a84201273b7",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/source-conservation-r1.json",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "7bbe7cac0c20e5d326303d910aac8f3d0394e6da",
+      "path": "Anytype/Sources/ServiceLayer/ProfileStorage/ProfileStorage.swift",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "cb72d049bdd61abe4691a0b3d4b07f9aa02ac8ba",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/root-source-peer-r1/REVIEW.md",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "7617e0d3b99c1ad385568db4dcc5d280f0fa23cf",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/root-source-peer-r1/independent-complete-public-source-readback-r1.json",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "6c50bc769533b4ff1d3cb19e103e4a2e3bd8508c",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/root-source-peer-r1/independent-original-profile-source-review-r1.json",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "0d4b62e612c860f1843c76f659c65d6e52b6be05",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/root-source-peer-r1/verify-whole-original-profile-source-r1.py",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    },
+    {
+      "identicalOriginalBlob": "42020c7ef1fa662ce6a4ca2d3319101d226db03f",
+      "path": "docs/validation/20261208-next-profile-storage-lifecycle/root-source-peer-r1/whole-original-profile-source-mechanical-review-r1.json",
+      "sources": [
+        "participant",
+        "profile"
+      ]
+    }
+  ],
+  "inputFiles": [
+    {
+      "bytes": 790816,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-source-integration-inputs-r2.private.json",
+      "sha256": "3738b88699d245ae8c1d15f5a489bcb1e482a2e2765c02e5663e40cb54fac048"
+    },
+    {
+      "bytes": 446392,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-read-part-01-r1.private.json",
+      "sha256": "fa302cfa0a23fc59541cd443888ea331595219bdc54ab8ba5ab3f3bcbed09c31"
+    },
+    {
+      "bytes": 295471,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-read-part-02-r1.private.json",
+      "sha256": "6556c9a84a6e6af1d02a422d177b353ab34a448f6102b748efb0c2a416a3f652"
+    },
+    {
+      "bytes": 523131,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-read-part-03-r1.private.json",
+      "sha256": "50e41f54fbc37794b6be6ade1eeefdb580e135297427546fc280b47761887da0"
+    },
+    {
+      "bytes": 344955,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-read-part-04-r1.private.json",
+      "sha256": "2f2432809617f6022a85ac965a47de97a266cdc4aa09845266f56fcfd998da0f"
+    },
+    {
+      "bytes": 323084,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-read-part-05-r1.private.json",
+      "sha256": "66c5a50ef1a67068e5c847c277497b6ff14253382a4b1985d900854c23d87c94"
+    },
+    {
+      "bytes": 287821,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-read-part-06-r1.private.json",
+      "sha256": "4b704afab6eeadb0c3582fc14316f8968dea2124526da008557ecd3063343efe"
+    },
+    {
+      "bytes": 503100,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-read-part-07-r1.private.json",
+      "sha256": "2963ef492460f208052b42e9dd5a63db6cf8d547b980b1824e6eb8bdd37903f1"
+    },
+    {
+      "bytes": 417003,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-read-part-08-r1.private.json",
+      "sha256": "e51e0e8ed6f6298ca03b9d01d6f2835fb4518e1abb0ef2883285380817455af6"
+    },
+    {
+      "bytes": 488364,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-01-r2.private.json",
+      "sha256": "8135866f99d4b82bf3489dcbe42f7163ad1d0b5aad53934a499464e2ff1e2d7c"
+    },
+    {
+      "bytes": 293279,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-02-r2.private.json",
+      "sha256": "242567b05aa21a3a77438325b83eeb2b2d2fbc702cc2ae5c96f9ae0202a781e4"
+    },
+    {
+      "bytes": 293277,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-03-r2.private.json",
+      "sha256": "9c830c6ed7bfa392008f278262a7aa61e5add82f02651f753babc5182b07687e"
+    },
+    {
+      "bytes": 293274,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-04-r2.private.json",
+      "sha256": "b3775be3bc2aba5244ff0bc05186abcd91b7af25193a09adb63fbc8ab0b2e390"
+    },
+    {
+      "bytes": 421287,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-05-r2.private.json",
+      "sha256": "cb95a262850672aafe3e8c78b95af891184905ba7806ef000d14a7d93d8cbc13"
+    },
+    {
+      "bytes": 350046,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-06-r2.private.json",
+      "sha256": "1c49d800d76b3369259eef757f218d990911f3c4d1b701a5c16645fd4b3daff6"
+    },
+    {
+      "bytes": 293277,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-07-r2.private.json",
+      "sha256": "829d6c798ac00acfa57bf63aeb66cb98474d9c0bb928f77fb7081a5ca92f5003"
+    },
+    {
+      "bytes": 293614,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-08-r2.private.json",
+      "sha256": "d50d051b275c19944ad98e2ceec98b33399aa42c7d1d716f4a779ef4d4942032"
+    },
+    {
+      "bytes": 370197,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-09-r2.private.json",
+      "sha256": "c0132119a59e2d5d55867f381741a6ba5626cc65b15b76e6f71ad78ec215b5d5"
+    },
+    {
+      "bytes": 363856,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-10-r2.private.json",
+      "sha256": "6f2e7bb8f0bd25c360f6ed17b2850b4cd452bc76f27ac20bfc957465e18f219e"
+    },
+    {
+      "bytes": 285649,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-11-r2.private.json",
+      "sha256": "81813a5452b050e33246d167fce4bde3c71edebfb04ef8b77b34b9af40b4111d"
+    },
+    {
+      "bytes": 299612,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-github-tree-extra-part-12-r2.private.json",
+      "sha256": "d9cae65152847672263925e6b77f93293c119f05602e0d92e3577e6542259216"
+    },
+    {
+      "bytes": 346875,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-original-product-body-part-01-r2.private.json",
+      "sha256": "788a3c29d1fc96bdf3b8b7e4d8f319694c15de55fe4a7b0292d41a41b2a06785"
+    },
+    {
+      "bytes": 349297,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-original-product-body-part-02-r2.private.json",
+      "sha256": "dd2ff8b6efe5428a8ea5f46a5ea7267f7b58ab733771dd95242e692e3376b398"
+    },
+    {
+      "bytes": 348708,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-original-product-body-part-03-r2.private.json",
+      "sha256": "720ea49a2cb903a24e9f7106de598b5be68c07433ef7a5bf585993994651eabb"
+    },
+    {
+      "bytes": 84778,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/complete-original-product-body-part-04-r2.private.json",
+      "sha256": "93d2447240d99ae312b2ddec3384286f31430e3700574108278032dcc774c680"
+    },
+    {
+      "bytes": 19915,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-current-original-product-integration-preclaim-r1/POSITIVE_ISOLATED_SOURCE_INTEGRATION_CLAIM_R1.json",
+      "sha256": "7c5433347558810aaa063e96db7688e8b02778ad950317f005931da4ab601418"
+    }
+  ],
+  "newNativeAuthority": false,
+  "originalBodiesUnmodified": true,
+  "productBodies": [
+    {
+      "bytes": 23747,
+      "gitBlob": "e25325f7ce0546c936acbc94ff243c856392e9b5",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift",
+      "sha256": "b041c75bf7274edb1f5b111913e82645bf23b389d3a20cc3948ef4c656585bd0",
+      "source": "dd865487ca7e6787305f5f113c3af2419880f4b5"
+    },
+    {
+      "bytes": 17897,
+      "gitBlob": "86df15fb523adb6bc22c837d219b9e0f692d363c",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+      "sha256": "e6cbff36ef646ef345eca883ff44e9957c5bd69de4587efe4ec12bd12355ca97",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 35193,
+      "gitBlob": "8a5459d44a54998c0396c97df777557480992b7d",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "sha256": "25728c5904fcc7984effe93a84cbe15d317a1fc168693495bf9300f662c11b0b",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 17086,
+      "gitBlob": "a77873b898095a43cd6aac5a4c098f0148d38bc5",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+      "sha256": "cc4a5db7b16bd9ba1e2d2e0d97a5cf8e66a9ebbc6ea19ca1423348b1a684f9a3",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 19942,
+      "gitBlob": "6dab2e3347e4a87ad4ff8d47e243969256c41a34",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSharedDocumentsView.swift",
+      "sha256": "deb5db493141dcee302ee8cadca08fa8fb8eadd2b52fb0984167368f2824e993",
+      "source": "a8908fa3d9cf28e3f211a118cc9a00605e49e8c7"
+    },
+    {
+      "bytes": 20329,
+      "gitBlob": "2df7dc0773421b6149465c37d01bc2e61bca33b7",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceQuestionsView.swift",
+      "sha256": "395c75726a0a936ac88d2b111b2433800dc6c3a8c07674c5c8ca6c28cf53f223",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 24493,
+      "gitBlob": "e43fa0cc8afe2323b1c627f4313d2eb8b667d9c6",
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+      "sha256": "21c676037597c18287ee2b7bff72fca5994819c7e28150b31a5cd1061e8e83ee",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 5584,
+      "gitBlob": "f4b2011b0314372a8f49717748657193c524c8b9",
+      "path": "Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "sha256": "76f875bffb0a7891f719d7021ce0f9f6d36f5e754b95a89ea7ec4cf605dd2d96",
+      "source": "d8a276dbbc4de71e8243bbe016ebcda12d88bc3a"
+    },
+    {
+      "bytes": 2697,
+      "gitBlob": "c230e1d5c8100ce23e41ba09cd0f99d27912b146",
+      "path": "Anytype/Sources/ServiceLayer/FileLimitsStorage/FileLimitsStorage.swift",
+      "sha256": "042b78ed682661bb5295e1b526a213eabfcdc14804db6df0265d37bca6d1bbea",
+      "source": "e9c5c7d05fd7b66eda1ce9574b584b647857dc0b"
+    },
+    {
+      "bytes": 6724,
+      "gitBlob": "b0d5de6e4d3658643cdf0d77845ff71aca903890",
+      "path": "Anytype/Sources/ServiceLayer/ObjectsUnread/ObjectsWithUnreadDiscussionsSubscription.swift",
+      "sha256": "9147f1c046391128b0a143a9ebf5569cd9890c3b9d6f7e0c44607bc56060c329",
+      "source": "a07d5df3c72fd7b53038c4397666c9a233113cce"
+    },
+    {
+      "bytes": 4179,
+      "gitBlob": "b2fb670c03f7a9eb333f3906d6f28dd28edffac9",
+      "path": "Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+      "sha256": "e7a65d68a33643f4bd398355a645167e08521cdc0f4ab3505a31999dc01ec4f0",
+      "source": "6e6664eb14f09298b97408aa7fd6e0d91f3cccb7"
+    },
+    {
+      "bytes": 5994,
+      "gitBlob": "9b1cdc6356067353a8a5ab0c6079aeb79adab0e0",
+      "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+      "sha256": "ca5d2957f2b3d6a691670d20e25cce1b5c2c663f7a4210f3c913fcd00332c082",
+      "source": "941c8b3df0a6cbf1312e2d7e3bdaff70da540db4"
+    },
+    {
+      "bytes": 3897,
+      "gitBlob": "7bbe7cac0c20e5d326303d910aac8f3d0394e6da",
+      "path": "Anytype/Sources/ServiceLayer/ProfileStorage/ProfileStorage.swift",
+      "sha256": "673f4ba1854f0904f36c98e3cf8dcf95a0fcd99f853633bccf8bb0ab7f3d3897",
+      "source": "941c8b3df0a6cbf1312e2d7e3bdaff70da540db4"
+    },
+    {
+      "bytes": 4626,
+      "gitBlob": "a858d36fc03fa64117d034b6edc0a0a564339e4a",
+      "path": "Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift",
+      "sha256": "3f85659cc4107784bff5ee64212246133ac13dd5f198aa825037411d15d79e42",
+      "source": "4b46e3a7ea7b1eb4a2b6c76468802e42177d5a0f"
+    },
+    {
+      "bytes": 4171,
+      "gitBlob": "d5e7fdf0cb3b70110c92d92033ff8f0976814124",
+      "path": "Anytype/Sources/ServiceLayer/Subscriptions/Tree/TreeSubscriptionManager.swift",
+      "sha256": "010066f8f8a9eceb48fc0d8e5f81aeaa2f48ccefad1394085ab5ec1aebf43dad",
+      "source": "18e885762133ca050718943d2b1060f224e1f655"
+    },
+    {
+      "bytes": 4934,
+      "gitBlob": "9a1bdb1c622a75f649affb7486015ea3b190d862",
+      "path": "Anytype/Sources/ServiceLayer/SyncStatus/SyncStatusStorage.swift",
+      "sha256": "44c7ddec5e52dba704a53d79500683b23ad955892adff5819d6601306afe5ea5",
+      "source": "ce927e849f5ff6feaaf7bf1ba7537ea37e6e6ee9"
+    },
+    {
+      "bytes": 25800,
+      "gitBlob": "faedfdfd33e008cf0d79c2de637ea3b6e01dedc8",
+      "path": "AnytypeTests/Services/CrossSpaceParticipantsStorageLifecycleTests.swift",
+      "sha256": "83798cd3acec70c5236e0c76771f07c0745782f9453ab0bd779c36a4418085db",
+      "source": "d8a276dbbc4de71e8243bbe016ebcda12d88bc3a"
+    },
+    {
+      "bytes": 11516,
+      "gitBlob": "597f355347ac5d0147f644dafdd2b6a58f3c42f4",
+      "path": "AnytypeTests/Services/FileLimitsStorageEventsTests.swift",
+      "sha256": "d711509a8c8b1a23fced4d1263f3cd187f5317ba318f4966ef3ff8fdecd6fec6",
+      "source": "e9c5c7d05fd7b66eda1ce9574b584b647857dc0b"
+    },
+    {
+      "bytes": 32587,
+      "gitBlob": "8e5e8c4d27e8666945d240a05ca6dcfdc8e82d81",
+      "path": "AnytypeTests/Services/ObjectsWithUnreadDiscussionsSubscriptionLifecycleTests.swift",
+      "sha256": "6ebb4a9df8f5a5f73bd285a1b0e0478630c086693950945acd1bf092b64b994e",
+      "source": "a07d5df3c72fd7b53038c4397666c9a233113cce"
+    },
+    {
+      "bytes": 23171,
+      "gitBlob": "b431222e7440aa46d55fc5770b49ce8deeb7eafa",
+      "path": "AnytypeTests/Services/P2PStatusStorageLifecycleTests.swift",
+      "sha256": "8655f63f1bfbf3da08cedbc1f975dd33bf9226d15f59ded4b0eb33f94e83574a",
+      "source": "6e6664eb14f09298b97408aa7fd6e0d91f3cccb7"
+    },
+    {
+      "bytes": 28655,
+      "gitBlob": "c734a4a0702c37a9134ec0143a028fe4f480e4d2",
+      "path": "AnytypeTests/Services/ParticipantSpacesStorageLifecycleTests.swift",
+      "sha256": "7e9c63274ef394e1d26c50b975f574989e4c96544407d7754702d2683402b79c",
+      "source": "941c8b3df0a6cbf1312e2d7e3bdaff70da540db4"
+    },
+    {
+      "bytes": 21124,
+      "gitBlob": "e060ac469b9b0b8b6dad6c77ef6eeff988617153",
+      "path": "AnytypeTests/Services/ProfileStorageLifecycleTests.swift",
+      "sha256": "6457881928e2478046ad9bd5ec6f9562b40da39c8dc70b064013b3d09fd1a20d",
+      "source": "941c8b3df0a6cbf1312e2d7e3bdaff70da540db4"
+    },
+    {
+      "bytes": 9404,
+      "gitBlob": "6a3de2c028cdf3b0833bcd64bd2feff446cb29d3",
+      "path": "AnytypeTests/Services/PropertyDetailsStorageSnapshotTests.swift",
+      "sha256": "fa0527bb0869d6ddaad930d2f3e3a07df7ed19946411c5d26dd379f38f6f44d4",
+      "source": "4b46e3a7ea7b1eb4a2b6c76468802e42177d5a0f"
+    },
+    {
+      "bytes": 22913,
+      "gitBlob": "96d1935129b3d9d57fbb8b6656ab03505996bb7d",
+      "path": "AnytypeTests/Services/SyncStatusStorageLifecycleTests.swift",
+      "sha256": "100a3f39a3d5434c2d08c286187bfed9c8933aea3fc12e0f7cebfc21d879afea",
+      "source": "ce927e849f5ff6feaaf7bf1ba7537ea37e6e6ee9"
+    },
+    {
+      "bytes": 19456,
+      "gitBlob": "680712b7f5bb2507ad67d1943ad55b01af644618",
+      "path": "AnytypeTests/Services/TreeSubscriptionManagerRecoveryTests.swift",
+      "sha256": "ee956cb6bde995350c73f75cd175e06b9957ff562ab25e4c1d8cfc8c04911de6",
+      "source": "18e885762133ca050718943d2b1060f224e1f655"
+    },
+    {
+      "bytes": 630,
+      "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6",
+      "source": "0af837576d9632f208adab56ce87892be64113cc"
+    },
+    {
+      "bytes": 2429,
+      "gitBlob": "1cbce5df9b5b1727e9e373be0fdfcba90b5d94e3",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "sha256": "610b0d7ab6fb676db29f7953e67bd14a9cbadd6ed577fda8f298176ca28fb337",
+      "source": "0af837576d9632f208adab56ce87892be64113cc"
+    },
+    {
+      "bytes": 1784,
+      "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+      "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531",
+      "source": "0af837576d9632f208adab56ce87892be64113cc"
+    },
+    {
+      "bytes": 16423,
+      "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+      "source": "0af837576d9632f208adab56ce87892be64113cc"
+    },
+    {
+      "bytes": 18993,
+      "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+      "source": "0af837576d9632f208adab56ce87892be64113cc"
+    },
+    {
+      "bytes": 13464,
+      "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+      "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+      "source": "0af837576d9632f208adab56ce87892be64113cc"
+    },
+    {
+      "bytes": 16619,
+      "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+      "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+      "source": "0af837576d9632f208adab56ce87892be64113cc"
+    },
+    {
+      "bytes": 631,
+      "gitBlob": "1066477df6395743ac8e101785a02a0bd3037a81",
+      "path": "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+      "sha256": "4a50f634be9f799b90a1980376d4398bb8db88b2e16a2d89fe15ff1c6300479b",
+      "source": "9814137d01da38b46b20e7fe2f5425186a6a3105"
+    },
+    {
+      "bytes": 19642,
+      "gitBlob": "d0795f9a938054f643db83d7fdc065bde28a0088",
+      "path": "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift",
+      "sha256": "60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb",
+      "source": "9814137d01da38b46b20e7fe2f5425186a6a3105"
+    },
+    {
+      "bytes": 11225,
+      "gitBlob": "22f6a76da19fa0858ebf76799516ebe0ed4b873b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "sha256": "0b5273bfc67535c97bd947e0a2c00e09c08be8904017469c056ca6fc857cb825",
+      "source": "8eee708d2ce928dce3024623116681f9a0fd1ac7"
+    },
+    {
+      "bytes": 56945,
+      "gitBlob": "6f8328956bb296f25a4e7a250461e62a558876db",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "sha256": "e3a189d70c9c10599313ac2b21c596e63ca46f69c1134d9b81b181ad6e2f0af5",
+      "source": "8eee708d2ce928dce3024623116681f9a0fd1ac7"
+    },
+    {
+      "bytes": 13766,
+      "gitBlob": "305f3bb3980238506db9a81532bba8c1c682be2b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaDocumentReferenceComparison.swift",
+      "sha256": "08215a15731e517d8e95896bab09a059ee888d1a3531996b871495af215da6a2",
+      "source": "dd865487ca7e6787305f5f113c3af2419880f4b5"
+    },
+    {
+      "bytes": 12044,
+      "gitBlob": "82c84ab9c53dcfd17ba9093e9030910b033581cd",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "sha256": "a1783785c661e103c90b96956976ecdb2280dd097995f9a8a16d5804dc0013e9",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 11127,
+      "gitBlob": "33ea2aed00602850fd180d093951f2a3c8c20584",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "sha256": "234b2e3e736e1f8157d43a4b76578fdca84fe300137f11cde726a3ae1fc8ffcd",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 19459,
+      "gitBlob": "ba6a7149d705bf9aafc5c4d860582385e585618b",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+      "sha256": "6d02c0490a8ac0045fdac30fbd91a5c165db32ad1cab894b0ad39d21a15212f7",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 17063,
+      "gitBlob": "eee7f7da288a03d49212467cc178257fa2cd4163",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSharedDocuments.swift",
+      "sha256": "3efe60bf7828453bc6210c49343286f43140d6141bc31dae5f10069fcaa1fbee",
+      "source": "a8908fa3d9cf28e3f211a118cc9a00605e49e8c7"
+    },
+    {
+      "bytes": 19513,
+      "gitBlob": "2fb2545959ff0c27dc481e0e7020dda0ec81510d",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+      "sha256": "d9d307fb3eff84f8353d0d49dc83f50d2948f62b9989c7eed9ff2d4e67092dee",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 18450,
+      "gitBlob": "ee7b1160eb892318da93a90cb014f82c4eea1d7f",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+      "sha256": "62d8eba4c89dc3ba7e04115a01bd00d3456127c0d578d1b62723537f8aef0ba7",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 7871,
+      "gitBlob": "eb73a2340086833c2fb0d3354fc100dcb8f5ba4a",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift",
+      "sha256": "27ba502bde5d76166e6dc18008f78fad03c859c8b3ffd0f3955b20865860b299",
+      "source": "9ed679cc3f1105461fb94f28e1856052c6f62d6f"
+    },
+    {
+      "bytes": 20254,
+      "gitBlob": "a6f7012834afbc49e7e46375f9db224d0c72db20",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXCalloutExportTests.swift",
+      "sha256": "df2142dc7090c5fadab40a7fe1d3fd94e273cbc3602cd1eda70535dcb2e17057",
+      "source": "8eee708d2ce928dce3024623116681f9a0fd1ac7"
+    },
+    {
+      "bytes": 25260,
+      "gitBlob": "8f66890c114e7c1e2c04fd73dfae84456a651841",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXImageResourceReuseTests.swift",
+      "sha256": "bc95cd231e2e7ff56c66957c583435fa3ba87312d50ac15a231ef1d77d45c483",
+      "source": "8eee708d2ce928dce3024623116681f9a0fd1ac7"
+    },
+    {
+      "bytes": 26238,
+      "gitBlob": "75875870aac35d6cce02ebd5f30f370d3ca8d3e8",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXMixedDirectionTests.swift",
+      "sha256": "f3dc7a5d1ee809d820701160193641b7c37de82c2e014508dcc45285f4522972",
+      "source": "8eee708d2ce928dce3024623116681f9a0fd1ac7"
+    },
+    {
+      "bytes": 28659,
+      "gitBlob": "5cbf8361f06f7785a808c3cb4e40a668f88c589b",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXPropertyOrderingTests.swift",
+      "sha256": "effd2b1050919369c2ba79c5e56e2fcda1a1157ba4f2cfac7c5a3f5dcb79d8b7",
+      "source": "8eee708d2ce928dce3024623116681f9a0fd1ac7"
+    },
+    {
+      "bytes": 17667,
+      "gitBlob": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+      "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f",
+      "source": "9ed679cc3f1105461fb94f28e1856052c6f62d6f"
+    },
+    {
+      "bytes": 16486,
+      "gitBlob": "8eac483d37eb0a8bb65fcfec82a5b08d6d3ba26a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaDocumentReferenceComparisonSelectionTests.swift",
+      "sha256": "fbd4cd27b560f2607c79ea502d6920c1027efbd5a1f0d6dcab5433b81a74302d",
+      "source": "dd865487ca7e6787305f5f113c3af2419880f4b5"
+    },
+    {
+      "bytes": 20070,
+      "gitBlob": "b1361a41d36d8d683336207994d9ee06160f520a",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "sha256": "24aa77ec8a04d8536cf79354fb4a44045540a75900c0065b205dc6db56825498",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 24009,
+      "gitBlob": "34d997a91e5d4b1a7a673b8472126a48129f001c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift",
+      "sha256": "7a8b58bf03ca019a2f6efa9d825657cdc6e7add7dac1fe39a387e179ca78de2b",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 16218,
+      "gitBlob": "bf52c1b884dd0893b554277bc83e41535a9713f0",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyNavigationTests.swift",
+      "sha256": "ad14374e578d7787e3052f4f4bcc7b58d54d9fef9798b71fbe4b6178c501e0a6",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 19200,
+      "gitBlob": "2f02f4bac3913972de9acb083d65eb0b0c26b29c",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyRemovalContinuationTests.swift",
+      "sha256": "e7306b92f1bb07c6c74eaf1e76030d0ddfdd2452f5f5bf6b5cf4c5d9c04c8dc5",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 21197,
+      "gitBlob": "45e6f92b66930c58ff4218ed40056f69d9ab9bcd",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyStateChangeTests.swift",
+      "sha256": "7f21aa12f26147573798b163bbcf868700172af18316e8fac60bbf8be1fbc4e9",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 21467,
+      "gitBlob": "1c695ac598f257282391857112e38064cd87e124",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsRetryTests.swift",
+      "sha256": "a19cf94901c43c78e563c27195573d272adc38b4b06e204ffdac9eacaba7b861",
+      "source": "a8908fa3d9cf28e3f211a118cc9a00605e49e8c7"
+    },
+    {
+      "bytes": 19838,
+      "gitBlob": "27ef28b43e82d811d53bee4d9822c0a109e30c50",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionFilteringTests.swift",
+      "sha256": "53cce9648cd0b0c4d235a08894802d3f4473cf0a3dbb0f63a8f4020785526e4b",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 22999,
+      "gitBlob": "e48840e5e3127b19432aa333c05c10a0b250e14e",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceQuestionStudyTests.swift",
+      "sha256": "01041daaf37b7bd7c0a932b0cd29c9f8e3af2d9df3c8d023c1a1bb547cee3dab",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 22215,
+      "gitBlob": "a068ff448b9850bd8f5c277aa31d76122cc6babb",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionFilteringTests.swift",
+      "sha256": "d6ddd129ec31c94b8334e7c19eb619b35d060c9a55c15d61596ac7b113e4485b",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 30665,
+      "gitBlob": "fd000c3d35592498b3067cf13c4eaa18cbdb36da",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift",
+      "sha256": "760271540d85ba0970afd8660bf02e27dd629ee27bd5bbb9c4b1b5c65f35a0f2",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    },
+    {
+      "bytes": 27242,
+      "gitBlob": "9e23ea2cbcefb29902008b4427592454f475a23d",
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionStudyTests.swift",
+      "sha256": "85255dc6ca085d523d50a80a7f4512e3580389b3e5585b63bd64c646cdf09b36",
+      "source": "bfc0d0213efb032105d0138109daff787e969f0b"
+    }
+  ],
+  "removedLeaves": [],
+  "schema": "pinkha-original-delivered-product-integration/2",
+  "sourceCount": 17,
+  "sourceOwnersRetained": true,
+  "sourceProofs": [
+    {
+      "commit": "9ed679cc3f1105461fb94f28e1856052c6f62d6f",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 6,
+      "key": "bookmark",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "1625c024b82950ea85c87cb2bd56075501465321"
+    },
+    {
+      "commit": "dd865487ca7e6787305f5f113c3af2419880f4b5",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 16,
+      "key": "comparison",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "2635c3fb5cfe12cc0c1d76509143e5207a32cd89"
+    },
+    {
+      "commit": "35e0aa95b29609236a24b556eeb492986a0d8227",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 169,
+      "key": "core18",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "0284bf9bcd720dce4d4a440f940a7e23de04e8b0"
+    },
+    {
+      "commit": "a8908fa3d9cf28e3f211a118cc9a00605e49e8c7",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 18,
+      "key": "core18product",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "798b14cb0bc8369badea10f6706863c9e17c8f2e"
+    },
+    {
+      "commit": "0af837576d9632f208adab56ce87892be64113cc",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 11,
+      "key": "core40",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "fe1c97b07adc5744a5e195ee895d808c66c667d7"
+    },
+    {
+      "commit": "d8a276dbbc4de71e8243bbe016ebcda12d88bc3a",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 20,
+      "key": "cross",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "3612a41f9a57192e88d926f511767a0b70ee4f8f"
+    },
+    {
+      "commit": "8eee708d2ce928dce3024623116681f9a0fd1ac7",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 55,
+      "key": "docx",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "72906fa265c35a9d582d588da99341d03edcec3b"
+    },
+    {
+      "commit": "e9c5c7d05fd7b66eda1ce9574b584b647857dc0b",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 15,
+      "key": "filelimits",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "721bde0015dd50052220329c63873ca1abd56f58"
+    },
+    {
+      "commit": "6e6664eb14f09298b97408aa7fd6e0d91f3cccb7",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 15,
+      "key": "p2p",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "bf897974cfda1ed2dfee269606fbcae096258955"
+    },
+    {
+      "commit": "941c8b3df0a6cbf1312e2d7e3bdaff70da540db4",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 28,
+      "key": "participant",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "b52d9431e9d32582766c62fb8442d100acb704fe"
+    },
+    {
+      "commit": "1c9bc4b3d3e64b0c39a9957e4b9e4a618e8fa4db",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 14,
+      "key": "profile",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "f70de6a1bcf24b70957a21030d0a7c5da8182b52"
+    },
+    {
+      "commit": "4b46e3a7ea7b1eb4a2b6c76468802e42177d5a0f",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 9,
+      "key": "property",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "6b538393020c98aae42034afd600469c64d63015"
+    },
+    {
+      "commit": "bfc0d0213efb032105d0138109daff787e969f0b",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 131,
+      "key": "question",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "1735f33773cbbb7062a9a7f59c394c9abd828a96"
+    },
+    {
+      "commit": "ce927e849f5ff6feaaf7bf1ba7537ea37e6e6ee9",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 16,
+      "key": "syncstatus",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "e65195d213ff392da65bcadfab2d05b96f64e77c"
+    },
+    {
+      "commit": "9814137d01da38b46b20e7fe2f5425186a6a3105",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 7,
+      "key": "taskstream",
+      "mergeBase": "ea0e5a6933b84704b931cc100fdf966cc6fe8d07",
+      "tree": "5c96a5bcfc89c94ef2c518e3dd3e010a481b45dd"
+    },
+    {
+      "commit": "18e885762133ca050718943d2b1060f224e1f655",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 14,
+      "key": "treeSubscription",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "1e4c8d10edc63ad5f0eedc91ee782f70e9aea910"
+    },
+    {
+      "commit": "a07d5df3c72fd7b53038c4397666c9a233113cce",
+      "completeTreeReconstructed": true,
+      "fullChangedLeafCount": 18,
+      "key": "unread",
+      "mergeBase": "83eac610282470663ef9ae493070ee4576f07d49",
+      "tree": "570bcf25cf7af746a2f30897a567c9ca433477cb"
+    }
+  ],
+  "task": "1221306988257865",
+  "threeSideConflicts": [],
+  "threeSidePreimageChecks": 562,
+  "typeChanges": [],
+  "uniqueChangedLeaves": 548
+}
