@@ -43,7 +43,7 @@ struct ObjectLayoutPicker: View {
             ForEach(DetailsLayout.editorLayouts, id: \.self) { layout in
                 ObjectLayoutRow(
                     layout: layout,
-                    isSelected: layout == viewModel.selectedLayout,
+                    isSelected: viewModel.hasLiveDetails && layout == viewModel.selectedLayout,
                     onTap: {
                         viewModel.didSelectLayout(layout, presentationID: presentationID) {
                             dismiss()
