@@ -112,8 +112,49 @@ All of the following are NOT_RUN for this source handoff:
   keyboard, Undo/Redo, retained actions and account changes.
 - Product acceptance and TestFlight distribution.
 
-The Git repository contains both AnyTypeTests and AnytypeTests paths. This new
-fixture follows the original six Quick Capture files under AnyTypeTests/Services.
-The existing App project and casing configuration are untouched; original host
-membership must be verified when the separately owned Apple test window opens.
+## Original test target placement correction
+
+The initial product commit placed the new fixture beside the six original
+Quick Capture files under AnyTypeTests/Services. Complete current project
+metadata established that the original App test target synchronizes the
+case-distinct AnytypeTests root. The original plan selects that target.
+
+The normal successor
+[04937f6582c1fdeda0130587a0cd58cbfd5f8496](https://github.com/davidpovarsky/anytype-swift/commit/04937f6582c1fdeda0130587a0cd58cbfd5f8496)
+therefore moves only the new fixture to
+AnytypeTests/Services/QuickCaptureSpaceConflictConfirmationTests.swift.
+Its complete blob 67458350c413f754e9752e949a30329640bd67ac and all 24 case bodies
+are unchanged. The two production files, all six original fixture paths/bodies,
+project, scheme and test plan are unchanged.
+
+This resolves the new fixture's source-path mismatch with the existing
+synchronized group on case-sensitive checkouts. It is source membership evidence,
+not an Xcode build or test-discovery result. The two historical test roots and
+the existing fixtures' host behavior remain original; no broad directory rename
+was performed. The initial source-review-r1.json is retained as the historical
+881e13 source snapshot. test-membership-and-placement-r2.json records this
+successor and the complete metadata findings.
+
+Factory is already an explicit original test-target dependency and Frameworks
+entry. The original App Sources group includes ServicesDI.swift, whose
+unconditional @_exported import Factory exposes Container to the existing
+@testable import Anytype fixture pattern. No speculative import change was
+made, and App compilation remains NOT_RUN.
+
+## Remaining original asynchronous boundaries
+
+onDismiss retires the review/generation before it awaits the owned conflict
+task. That await includes an already admitted original service/RPC call.
+Cancellation signals the task; the consumer cannot force native cancellation,
+undo an acknowledged deletion or bound an RPC whose original completion has
+not returned. The original parent may consequently wait for that cleanup before
+opening another capture sheet. This is a lifetime drain, not an atomic service
+transaction or a claimed cancellation guarantee.
+
+The separate original send action, Boolean clear-draft dialog/clear action and
+content/sync subscriptions have further asynchronous publication and identity
+boundaries. They remain unchanged by this space-conflict fix and require
+separately scoped review and native acceptance. No ordinary device reproduction
+of those remaining boundaries is claimed.
+
 Parent IDEA08 and overall product acceptance remain open.
