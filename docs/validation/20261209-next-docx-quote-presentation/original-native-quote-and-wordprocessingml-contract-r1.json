@@ -1,0 +1,92 @@
+{
+  "DOCXMapping": {
+    "borderSizeEighthPoints": 16,
+    "borderSpacePoints": 15,
+    "existingQuoteIndentTwips": [
+      360,
+      360
+    ],
+    "explicitNativeItalicPreserved": true,
+    "physicalBorderSide": "existing resolved rtl ? right : left",
+    "sourceRegularFont": "bodyRegular; exporter retains existing Normal/Arial typography, no new font embedding"
+  },
+  "Native": "NOT_RUN",
+  "changes": [
+    "Remove only the Quote style's unconditional <w:rPr><w:i/><w:iCs/></w:rPr>; preserve its name, basedOn, original w:ind left/right=360 and every other style byte.",
+    "In the existing .quote paragraph branch, add a single physical w:left or w:right paragraph border selected by the existing resolved rtl value, before w:bidi/indentation/alignment in schema order. Use original accent100 RGB377AFF, single line sz16 (2pt), and the original structural 15pt gap. Preserve paragraph text, exact inline mark/run construction, inherited 18pt quote margins, all native ancestor indentation and every existing helper.",
+    "Add genuine original PinkhaDOCXExport.parts-based XCTest coverage in the original PinkhaKit target. No alternative exporter, schema, harness, provider, target or baseline requirement. Identical fixture bytes in a new isolated baseline and candidate."
+  ],
+  "nativeGeometry": {
+    "accentSRGB": "377AFF",
+    "followingTextGapPoints": 4,
+    "markerContainerWidthPoints": 24,
+    "markerLeadingPoints": 11,
+    "markerWidthPoints": 2,
+    "structuralMarkerToTextPoints": 15,
+    "textHorizontalInsetPoints": 0,
+    "textLineFragmentPaddingPoints": 0,
+    "universalAndDarkEqual": true
+  },
+  "nativeSources": [
+    {
+      "fact": "Original .quote uses .bodyRegular, which resolves to Inter regular; quote is not inherently italic.",
+      "sources": [
+        "Anytype/Sources/Design system/TextComponents/TextContent+Font.swift",
+        "Modules/DesignKit/Sources/DesignKit/Fonts/Config/AnytypeFontConfig.swift",
+        "Anytype/Sources/Models/Documents/Parsers/AttributedTextConverter.swift"
+      ]
+    },
+    {
+      "fact": "Original quote decoration is a full-height 2-point view at leading+11 inside a 24-point marker container. The following text view starts after 4 points; its horizontal text-container insets and line-fragment padding are zero. Structural marker-to-text gap is 24 - (11 + 2) + 4 = 15 points.",
+      "sources": [
+        "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/Views/TextBlockIconVIew.swift",
+        "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockContentView.swift",
+        "Anytype/Sources/PresentationLayer/TextEditor/BlocksViews/Blocks/Text/Base/TextBlockViewModel.swift",
+        "Anytype/Sources/PresentationLayer/Common/UIKit/TextView/CustomTextView.swift"
+      ]
+    },
+    {
+      "fact": "Original accent100 has identical opaque sRGB #377AFF values in universal and dark variants. This is an existing fixed decoration, not a new user-configurable color.",
+      "sources": [
+        "Modules/Assets/Sources/Assets/Resources/SystemColors.xcassets/DesignSystem/Control/accent100.colorset/Contents.json"
+      ]
+    },
+    {
+      "fact": "Original paragraph grouping mirrors by resolved content direction, independent of app chrome. Existing native capture already emits .quote and separately carries only actual explicit italic marks.",
+      "sources": [
+        "Anytype/Sources/Pinkha/RTL/PinkhaTextBlockLeadingMarkerAdapter.swift",
+        "Anytype/Sources/Pinkha/Authoring/Native/PinkhaNativeExportSnapshot.swift"
+      ]
+    },
+    {
+      "fact": "Current DOCX Quote style adds w:i and w:iCs to every quote, while .quote paragraphs emit no quote border. The inherited italic therefore invents formatting that the original source did not request.",
+      "sources": [
+        "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift"
+      ]
+    }
+  ],
+  "primarySources": [
+    {
+      "interpretation": "Italic is inherited through the style hierarchy when absent from direct run properties; an unconditional Quote italic style changes otherwise regular source text.",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.italic?view=openxml-3.0.1"
+    },
+    {
+      "interpretation": "The corresponding complex-script italic property also inherits; preserve only explicit source italics.",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.italiccomplexscript?view=openxml-3.0.1"
+    },
+    {
+      "interpretation": "Paragraph left borders are physical and do not reverse with paragraph bidi; select the physical side explicitly.",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.leftborder?view=openxml-3.0.1"
+    },
+    {
+      "interpretation": "Paragraph right borders are physical. Adjacent paragraph borders may form a continuous unit, so XML proof alone is not a Word visual acceptance.",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.rightborder?view=openxml-3.0.1"
+    },
+    {
+      "interpretation": "pBdr belongs to original pPr; no added run/text or fake quoted content is needed.",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.paragraphborders?view=openxml-3.0.1"
+    }
+  ],
+  "schema": "pinkha-original-native-quote-contract.v1",
+  "visualBoundary": "No Word rendering, paragraph-border joining, App/PDF geometry, device or typographic pixel parity acceptance. Only supported native quote semantics within the existing DOCX layout."
+}
