@@ -1,0 +1,245 @@
+{
+  "actionableFindings": [],
+  "actualMechanicalExecution": {
+    "bytes": 949,
+    "gitBlob": "4ce5b1f18ba97dc7a98ed00884caedea7fe2d239",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-docx-mixed-direction-original-source-peer-r1/actual-independent-mechanical-execution-r1.json",
+    "sha256": "eff3f62bf0ce589568afee49d1637e618b55bd52ecfa160820340744e0869753"
+  },
+  "atUTC": "2026-12-09T01:05:45.836044+00:00",
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_NATIVE_AND_WORD_ACCEPTANCE",
+  "fixedRefs": {
+    "baseline": "2bd7197c74b19afb68b47ec727b9e4936ff3fdcf",
+    "candidate": "60f1fb67d2183060a2df6fe0b122d4d0c8c10c48",
+    "docs": "6e0e35d04ed37b006615b9e310ff6f3e81bb1c9d",
+    "leaf": "4b210a70e8c2a4b56bfe5585b6ffe17d9315e3e2",
+    "parent": "9dea70bb8afa866e74859393967340e16698bf53"
+  },
+  "freshAuthorityPrivateHash": "2567502aabb39892034a70edfd5265c85f6163744b8a6027f4a8c9fa543a2522",
+  "fullReadbackLeaf": {
+    "bytes": 553,
+    "gitBlob": "56cfca5760412359e7848994494d4c5d6392d46c",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-docx-mixed-direction-original-source-peer-r1/independent-complete-public-readback-leaf-r1.json",
+    "sha256": "1596bd6fa07811afc8d4819c1e1e5cc3be62c65dbdfd7db4c520726ea755ca56"
+  },
+  "mechanical": {
+    "bytes": 52907,
+    "gitBlob": "be83568c5e86a55f5b7fdf1eb10ba26f5b058e6c",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-docx-mixed-direction-original-source-peer-r1/independent-whole-original-source-mechanical-r1.json",
+    "sha256": "0c5e9e39cd719a53d463d7a28fc104cbea3ae814b7a712c1ea356c74d806e8d0"
+  },
+  "primaryContracts": [
+    {
+      "quote": "This property shall not be used with strongly left-to-right text.",
+      "retrievedRef": "turn862085070view0",
+      "review": "The original run override is inappropriate on a run containing strong L text. Absence inherits styles, so the complete emitted style hierarchy was checked and contains no w:rtl. The candidate omits the override; it does not emit false on strong RTL text.",
+      "section": "ISO/IEC 29500-1 17.3.2.30",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.righttolefttext?view=openxml-3.0.1"
+    },
+    {
+      "retrievedRef": "turn674856113view0",
+      "review": "Apple documents this search option as ICU-compatible and available on the package's platform baseline. The candidate uses the existing Foundation range search; it does not add a regex dependency.",
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/compareoptions/regularexpression.md"
+    },
+    {
+      "retrievedRef": "turn135202654view1",
+      "review": "ICU exposes Bidi_Class through Unicode property patterns and accepts long/short property aliases and values. The query is about bidi class, not general Letter category or an ASCII-only heuristic.",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/properties.html"
+    },
+    {
+      "retrievedRef": "turn135202654view2",
+      "review": "The property escape tests Unicode characters and includes supplementary scalars. This single fixed class search has no quantifier or document-dependent pattern. It is a classifier, not a replacement bidi layout algorithm.",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html"
+    }
+  ],
+  "producer": {
+    "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "branch": "codex/chatgpt-wave15-next-docx-mixed-direction-20261209",
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "task": "1221305882687071"
+  },
+  "publicReadbackCounts": {
+    "plusTwoParentBodies": 15,
+    "plusTwoParentBytes": 402166,
+    "producerBodies": 13,
+    "producerBytes": 316993,
+    "withReadbackLeafBodies": 16,
+    "withReadbackLeafBytes": 412945
+  },
+  "readonlySourceQualificationOnly": true,
+  "reviewer": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "scope": "Read-only original source peer; own disjoint evidence only"
+  },
+  "reviewerDiagnostics": [
+    {
+      "detail": "An encoded-slash branch fetch was rejected as INVALID_ARGUMENT; the existing branch was then read via its exact git/refs/heads path. No source or branch mutation and no execution retry occurred.",
+      "kind": "GitHub branch endpoint encoding"
+    }
+  ],
+  "runtimeAcceptance": {
+    "PDF": "NOT_RUN",
+    "SwiftCompilation": "NOT_RUN",
+    "TestFlight": "NOT_RUN",
+    "WordRendering": "NOT_RUN",
+    "device": "NOT_RUN",
+    "existingPropertyMethods10": "NOT_RUN",
+    "mountedApp": "NOT_RUN",
+    "newMixedMethods9": "NOT_RUN",
+    "originalNative": "NOT_RUN",
+    "timingOrMemoryMeasurement": "NOT_RUN"
+  },
+  "schema": "pinkha.engine.independent.original-docx-mixed-direction-source-review/1",
+  "semanticChecks": [
+    {
+      "conclusion": "One complete original run-property block changes. Entire writer prefix/suffix outside run and whole-file inverse match; media reuse, image orientation, reference lookup, paragraph/list/checkbox/table rendering and provenance remain exact.",
+      "topic": "Exact production delta"
+    },
+    {
+      "conclusion": "Existing U+0590...U+05FF detector is retained. A Hebrew-containing run with any Bidi_Class=L omits only w:rtl; pure Hebrew/niqqud/weak/neutral cases keep it, and non-Hebrew runs keep existing behavior. No expansion to a universal Arabic or presentation-form detector is claimed.",
+      "topic": "Hebrew and strong-LTR scope"
+    },
+    {
+      "conclusion": "The complete emitted style tree does not inherit w:rtl. Run language stays he-IL, ordinary/complex-script bold and italic pairs are unchanged, font faces and size pairs remain equal in the original styles. Paragraph bidi/alignment remain untouched.",
+      "topic": "Formatting and styles"
+    },
+    {
+      "conclusion": "No substring slicing, normalization, manual direction controls, reordering or new run split was introduced. Original UTF-16 boundaries, supplementary scalar boundaries, exact RGB/link precedence, footnote end offsets and start-color capture are unchanged. XML text/tab/LF/CR preservation remains original.",
+      "topic": "Content fidelity"
+    },
+    {
+      "conclusion": "Both baseline and candidate contain byte-identical existing and new fixture files. Existing ten methods retain 93 assertion calls and all 128 trait combinations; exactly two mixed-input expectations and their helper change. Eight methods remain byte-exact. Nine new methods invoke the actual original exporter and genuine original types.",
+      "topic": "Fixture authority"
+    },
+    {
+      "conclusion": "The new fixture uses explicit direction expectations for known scripts/forms rather than importing the production regex. XMLParser decodes actual output with external entities disabled, and complete UTF-8 values plus package/provenance properties are asserted.",
+      "topic": "Independent expectations"
+    },
+    {
+      "conclusion": "The original Callout full-byte control uses LTR-only text and requires no new golden. Existing text-color RTL assertions target pure-Hebrew spans separated from English by the original mark boundaries. Historical controls and their exact authority remain unchanged.",
+      "topic": "Existing Callout and color contracts"
+    },
+    {
+      "conclusion": "One fixed property query is added per Hebrew-containing run. Its matching work is a linear scan of that run and has no backtracking quantifiers; Foundation setup/bridging introduces unmeasured per-run cost. No new all-pairs/span loop or retained cache. The 512-paragraph test is fidelity coverage, not a benchmark.",
+      "topic": "Complexity"
+    },
+    {
+      "conclusion": "Source64/256 and Native0 remain. No host observation, source stage, runtime, fixture execution, producer modification or foreign ownership release occurred.",
+      "topic": "Original bounds and ownership"
+    }
+  ],
+  "sourceConservation": {
+    "existingMethods": 10,
+    "firstCheckerExit": 0,
+    "newMethods": 9,
+    "noRuntimeSuiteRun": true,
+    "protectedArtifacts": 26,
+    "protectedBytes": 2400165,
+    "unchangedMethods": 8,
+    "wholeInverseChains": 3,
+    "wholeOperations": [
+      1,
+      5,
+      1
+    ]
+  },
+  "sourceEntry": {
+    "Native": false,
+    "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "atUTC": "2026-12-09T00:51:05.051941+00:00",
+    "baseline": {
+      "bytes": 56535,
+      "gitBlob": "645e6368332ea8aa690f4f8282f4c91e627cfbb0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "sha256": "890b98f3468341408baf3e66602bdf29a9e1c3f0ac09681758f06c9dd6505251"
+    },
+    "branch": "codex/chatgpt-wave15-next-docx-mixed-direction-20261209",
+    "candidate": {
+      "bytes": 56945,
+      "gitBlob": "6f8328956bb296f25a4e7a250461e62a558876db",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "sha256": "e3a189d70c9c10599313ac2b21c596e63ca46f69c1134d9b81b181ad6e2f0af5"
+    },
+    "conservation": {
+      "bytes": 14943,
+      "gitBlob": "5f703cd3c87623d392635b50501e1537309d5acf",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/docs/original-source-and-fixture-conservation-r1.json",
+      "sha256": "63e65389af395b53eeb3c1c19069472a12e3ed96d98003e2c1de2e0a1af5e555"
+    },
+    "frozenDOCX20": {
+      "allNewExecution": "UNBOUND",
+      "readbackLeaf": "b5480c3e4f1a62cb51d659d63ee83a413c8b1038",
+      "source": "caf28c803073e54d29ff6626ab93b200c45a01d0"
+    },
+    "identicalFixtures": [
+      {
+        "bytes": 28659,
+        "gitBlob": "5cbf8361f06f7785a808c3cb4e40a668f88c589b",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXPropertyOrderingTests.swift",
+        "sha256": "effd2b1050919369c2ba79c5e56e2fcda1a1157ba4f2cfac7c5a3f5dcb79d8b7"
+      },
+      {
+        "bytes": 26238,
+        "gitBlob": "75875870aac35d6cce02ebd5f30f370d3ca8d3e8",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXMixedDirectionTests.swift",
+        "sha256": "f3dc7a5d1ee809d820701160193641b7c37de82c2e014508dcc45285f4522972"
+      }
+    ],
+    "newMethods": 9,
+    "oldPropertyMethods": 10,
+    "originalCalloutMethodsUnchanged": 10,
+    "ownership": {
+      "bytes": 4643,
+      "gitBlob": "3fa039e9c55d7b4e043b4114b493ab94d1be7241",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/docs/original-ownership-summary-r1.json",
+      "sha256": "9216d9a328c4033664eaeeca60c3dd4111a95e7b62bcead32039cff5de14d346"
+    },
+    "parent": "9dea70bb8afa866e74859393967340e16698bf53",
+    "parentRequirement": "1219882515725832",
+    "patch": {
+      "bytes": 30683,
+      "gitBlob": "8dfb2378c28c96c037ce13fc1ac1de494ab25f82",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/docs/original-mixed-direction-r1.patch",
+      "sha256": "a3ffa00650090f9b0c87071d7fc41ac9ab21c25cb87e14b1029ccccd75fbd533"
+    },
+    "primaryContract": {
+      "bytes": 1617,
+      "gitBlob": "8b4a8f90c89bc0e07b3ead917c6dd130a2428218",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/docs/original-wordprocessingml-mixed-direction-contract-r1.json",
+      "sha256": "803c1b3c24fd8a0555154be61f2672a60bf6938a080fd527957df34b53d7122e"
+    },
+    "readme": {
+      "bytes": 2779,
+      "gitBlob": "9b51fd8d749343ec6c05d730e98dd0e3f413b31b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/docs/README.md",
+      "sha256": "26fd0381762514c385db7adf512478897687af96e0abe92b90c27670198ebba0"
+    },
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "runtimeAcceptance": "NOT_RUN",
+    "schema": "pinkha-original-docx-mixed-direction-source-entry.v1",
+    "scope": [
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXPropertyOrderingTests.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXMixedDirectionTests.swift"
+    ],
+    "sourceRoleMiB": [
+      160,
+      256
+    ],
+    "task": "1221305882687071",
+    "taskCreation": {
+      "bytes": 386,
+      "gitBlob": "05b4e73aa529896fc39b584c31febd9babea7da7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/actual-original-component-task-creation-r1.json",
+      "sha256": "403efcd804019927311e37067a2a97b03c1408a64bc92f11d331e3d547fdedfe"
+    },
+    "wholeInverse": {
+      "bytes": 34006,
+      "gitBlob": "3b589dc24a98afdcf643902411c1ce54a7f2cb10",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-docx-mixed-direction-preclaim-r1/source-r1/docs/product-whole-inverse-r1.json",
+      "sha256": "dd680cf86eb5bc538f5436138316c25a2f8ce2d48e6bead52cc6b41744644883"
+    }
+  }
+}

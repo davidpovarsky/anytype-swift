@@ -1,0 +1,138 @@
+{
+  "schema": "original-unread-source-whole-inverse-r1",
+  "chains": [
+    {
+      "name": "original-to-DI-baseline",
+      "beforeBytes": 3363,
+      "beforeSHA256": "a4aade1380d6add19d0e78c896b5225147a20f08820dcedfa442cf3eb5286f96",
+      "afterBytes": 4129,
+      "afterSHA256": "27b689604a5a731c4b5bd9ee50418a55cf155b8de5a8bed11c8757b9961574a1",
+      "operations": [
+        {
+          "index": 475,
+          "before": "    private let subscriptionBuilder: any ObjectsWithUnreadDiscussionsSubscriptionBuilderProtocol = ObjectsWithUnreadDiscussionsSubscriptionBuilder()\n    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol = Container.shared.subscriptionStorageProvider()\n    private let participantsStorage: any ParticipantsStorageProtocol = Container.shared.participantsStorage()\n",
+          "after": "    private let subscriptionBuilder: any ObjectsWithUnreadDiscussionsSubscriptionBuilderProtocol\n    private let subscriptionStorageProvider: (any SubscriptionStorageProviderProtocol)?\n    private let participantsStorage: any ParticipantsStorageProtocol\n",
+          "beforeBytes": 393,
+          "afterBytes": 254,
+          "beforeSHA256": "4f6d3dfbd0d1e0b0f2e11feee6c3b1b493d1e0ef0db9dcd15d77f0e96bd88872",
+          "afterSHA256": "5dd54b78cecb8b013042794de203136d4e0d6d5c91bd20b74decf828f5467bc4"
+        },
+        {
+          "index": 1183,
+          "before": "        self.storage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionBuilder.subscriptionId)\n",
+          "after": "        let builder = ObjectsWithUnreadDiscussionsSubscriptionBuilder()\n        let provider = Container.shared.subscriptionStorageProvider()\n        let participants = Container.shared.participantsStorage()\n        self.init(\n            subscriptionBuilder: builder,\n            subscriptionStorage: provider.createSubscriptionStorage(subId: builder.subscriptionId),\n            participantsStorage: participants,\n            subscriptionStorageProvider: provider\n        )\n    }\n\n    init(\n        subscriptionBuilder: any ObjectsWithUnreadDiscussionsSubscriptionBuilderProtocol,\n        subscriptionStorage: any SubscriptionStorageProtocol,\n        participantsStorage: any ParticipantsStorageProtocol,\n        subscriptionStorageProvider: (any SubscriptionStorageProviderProtocol)? = nil\n    ) {\n        self.subscriptionBuilder = subscriptionBuilder\n        self.subscriptionStorageProvider = subscriptionStorageProvider\n        self.participantsStorage = participantsStorage\n        self.storage = subscriptionStorage\n",
+          "beforeBytes": 120,
+          "afterBytes": 1025,
+          "beforeSHA256": "ffae7d3cf9e9592c24283a2f135ff5ec69469b19e34f78646b3505ebbd3e5dd2",
+          "afterSHA256": "7846df99f1548037935a60a792f00180ff26c99dfa1bd53105f9184a94c164a3"
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    },
+    {
+      "name": "same-fixture-baseline-to-candidate",
+      "beforeBytes": 4129,
+      "beforeSHA256": "27b689604a5a731c4b5bd9ee50418a55cf155b8de5a8bed11c8757b9961574a1",
+      "afterBytes": 6724,
+      "afterSHA256": "9147f1c046391128b0a143a9ebf5569cd9890c3b9d6f7e0c44607bc56060c329",
+      "operations": [
+        {
+          "index": 937,
+          "before": "",
+          "after": "    private var generation: UUID?\n    private var stopTask: Task<Void, Never>?\n    private var stopGeneration: UUID?\n    private var requiresStopRetry = false\n",
+          "beforeBytes": 0,
+          "afterBytes": 159,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "dc8cd052f91f47bf06c3ce1f7ef65bc255032c6b0ab9cc9f60b63e5b1973b821"
+        },
+        {
+          "index": 2675,
+          "before": "",
+          "after": "        guard !Task.isCancelled else { return }\n        // A newer consumer cannot reuse the original storage before its prior\n        // registration has drained and its unsubscribe has actually returned.\n        while let stopping = stopTask {\n            await stopping.value\n        }\n        guard !Task.isCancelled, !requiresStopRetry, participantsTask == nil else { return }\n        let current = UUID()\n        generation = current\n",
+          "beforeBytes": 0,
+          "afterBytes": 440,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "ba89096945208313149b8b54ecb2c433dfe60690dc1184eff47e6eb74eb6e0ef"
+        },
+        {
+          "index": 3266,
+          "before": "                await self?.applyParticipants(Set(participants.map(\\.id)))\n",
+          "after": "                guard !Task.isCancelled else { return }\n                await self?.applyParticipants(Set(participants.map(\\.id)), generation: current)\n",
+          "beforeBytes": 75,
+          "afterBytes": 152,
+          "beforeSHA256": "bdee4900c6f918f534f5e8459fe12647d256ad8d059c55f711755ce2b0c560c5",
+          "afterSHA256": "fbaef6ee49e94bb2a0614845b3476e9a63b7d0f9698b6d11b0933ea165bf3e25"
+        },
+        {
+          "index": 3485,
+          "before": "        participantsTask?.cancel()\n",
+          "after": "        if let stopping = stopTask {\n            await stopping.value\n            return\n        }\n        // Retire publication before suspension. Joining only this captured\n        // consumer also drains any original registration it already issued.\n        generation = nil\n        let retired = participantsTask\n",
+          "beforeBytes": 35,
+          "afterBytes": 316,
+          "beforeSHA256": "67eaad428210eb36a22938a2c97eb41e4f89779ace08888842af744ef59f3165",
+          "afterSHA256": "2952b6757103168eb5fe14ba8c7670d0c9a6f49a83cc77d3080ef9561c4431ab"
+        },
+        {
+          "index": 3832,
+          "before": "        try? await storage.stopSubscription()\n",
+          "after": "        retired?.cancel()\n",
+          "beforeBytes": 46,
+          "afterBytes": 26,
+          "beforeSHA256": "cf6e4a4f2b566c15ed1fd2e70e24e7712786af41cb00e44b27444a4d5f347889",
+          "afterSHA256": "2599a1a52a70cd5b03f989044ab42fb18986eeb6f42936698d5b3c072ec471d8"
+        },
+        {
+          "index": 4033,
+          "before": "",
+          "after": "\n        let current = UUID()\n        stopGeneration = current\n        let stopping = Task<Void, Never> { [weak self, storage] in\n            await retired?.value\n            let succeeded: Bool\n            do {\n                try await storage.stopSubscription()\n                succeeded = true\n            } catch {\n                succeeded = false\n            }\n            await self?.finishStop(generation: current, succeeded: succeeded)\n        }\n        stopTask = stopping\n        await stopping.value\n",
+          "beforeBytes": 0,
+          "afterBytes": 513,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "a065201968f6dc90bbd81650e6cdd97c3fa5c32b4e6e478abe81ac81a95583cf"
+        },
+        {
+          "index": 4577,
+          "before": "    private func applyParticipants(_ ids: Set<String>) async {\n        guard currentParticipantIds != ids else { return }\n",
+          "after": "    private func applyParticipants(_ ids: Set<String>, generation current: UUID) async {\n        guard generation == current, !Task.isCancelled else { return }\n        guard currentParticipantIds != ids || (!subscriptionStarted && !ids.isEmpty) else { return }\n",
+          "beforeBytes": 122,
+          "afterBytes": 261,
+          "beforeSHA256": "6fb48b73fa481a80f6a09b6edb467581aa92693c02f5fe3671e3fcc1003ae8b8",
+          "afterSHA256": "de1f86682502ba2097b080637748552faf6f1ec64bc756817bdf2c3a3fccb49a"
+        },
+        {
+          "index": 4953,
+          "before": "            subscriptionStarted = true\n            try? await storage.startOrUpdateSubscription(\n                data: subscriptionBuilder.build()\n            ) { [weak self] state in\n                await self?.handleState(state)\n",
+          "after": "            // Preserve the original initial-empty behavior. A failed nonempty\n            // request remains retryable on the next identical participant set.\n            guard !ids.isEmpty else { return }\n            do {\n                try await storage.startOrUpdateSubscription(\n                    data: subscriptionBuilder.build()\n                ) { [weak self] state in\n                    await self?.handleState(state, generation: current)\n                }\n                guard generation == current, !Task.isCancelled else { return }\n                subscriptionStarted = true\n            } catch {\n                // The original storage did not acknowledge this registration.\n                // Leave it uncommitted; no timer or replacement RPC is invented.\n",
+          "beforeBytes": 231,
+          "afterBytes": 774,
+          "beforeSHA256": "fed162c92b79ad6f80fd6cde5b4f39ac2516d4af0e521cb5f44dd2e4e7ad0c96",
+          "afterSHA256": "3c15731e452a8d8c151b54414e9b9c5cd97abab614e8aa29a0da007f06544d3e"
+        },
+        {
+          "index": 5758,
+          "before": "    private func handleState(_ state: SubscriptionStorageState) {\n",
+          "after": "    private func handleState(_ state: SubscriptionStorageState, generation current: UUID) {\n        guard generation == current else { return }\n",
+          "beforeBytes": 66,
+          "afterBytes": 144,
+          "beforeSHA256": "67e77c958a3388b5f91089b5748014bcafeac9178b254ec33ba412a2164909cd",
+          "afterSHA256": "f51359505424c807d92c6751d3bf2ae8e66a62c40d3b33206a7b975aefb360dc"
+        },
+        {
+          "index": 5966,
+          "before": "",
+          "after": "    }\n\n    private func finishStop(generation current: UUID, succeeded: Bool) {\n        guard stopGeneration == current else { return }\n        // A failed unsubscribe may leave the original storage's cached request\n        // live. An explicit stop retry must succeed before a fresh consumer.\n        requiresStopRetry = !succeeded\n        stopGeneration = nil\n        stopTask = nil\n",
+          "beforeBytes": 0,
+          "afterBytes": 385,
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "b1261fa4886289bf314d43140125a4864aa2554bb327d3eb9070b7f6bfddc4dd"
+        }
+      ],
+      "wholeForward": true,
+      "wholeInverse": true
+    }
+  ],
+  "fixtureBytesIdentical": true,
+  "SwiftExecuted": false,
+  "Native": 0
+}

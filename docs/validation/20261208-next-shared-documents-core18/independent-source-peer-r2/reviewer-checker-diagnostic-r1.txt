@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/mnt/development/projects/evidence/pinkha-next-255b921a/research-shared-documents-core18-r2-binding-source-peer-r1/check-complete-original-core18-r2-binding-r1.py", line 181, in <module>
+    try:main()
+        ^^^^^^
+  File "/mnt/development/projects/evidence/pinkha-next-255b921a/research-shared-documents-core18-r2-binding-source-peer-r1/check-complete-original-core18-r2-binding-r1.py", line 79, in main
+    t=ast.parse(code);n=assignment(code,name);j=t.body.index(n);assert isinstance(t.body[j+1],ast.Assert)
+                                                ^^^^^^^^^^^^^^^
+ValueError: <ast.Assign object at 0x78e56b341450> is not in list

@@ -1,0 +1,250 @@
+{
+  "schema": "question-source-selection-source-review-entry-r2",
+  "task": "1221305984023945",
+  "parent": "1219878944126260",
+  "branch": "codex/chatgpt-wave15-next-question-source-selection-20261209",
+  "status": "SOURCE_CORRECTED_PENDING_INDEPENDENT_RECHECK_AND_ACCEPTANCE",
+  "normalJoin": {
+    "commit": "dfa7e176109f4711636014e80719dd019902f658",
+    "tree": "a095011ae6f16178d367f2a05323be620f2660c2",
+    "parents": [
+      "8f9a623294a98d8f1779e1c0ba721e0eebd84651",
+      "4b285c6ab6f81fa56d498a0883a976d8c68930e9"
+    ],
+    "changedFromPrimary": [
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift"
+    ],
+    "purpose": "Consume the existing reviewed citation occurrence-set copy path without reimplementing formatter, clipboard or provider."
+  },
+  "originals": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "fixedRef": "8f9a623294a98d8f1779e1c0ba721e0eebd84651",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "bytes": 8047,
+      "sha256": "c71b7f4d380fd2221c34e6964d37317ca12d6d0cceee7175f8c0d20b0c292a3c",
+      "gitBlob": "61f0a595ac879405ecf2a1255a0b7474368d0d6d"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "fixedRef": "8f9a623294a98d8f1779e1c0ba721e0eebd84651",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/baseline/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "bytes": 22517,
+      "sha256": "ad279ec49fbe5ca68f82b665c3b3ad8c598fce56452d1d58f6e6b2d724ebac80",
+      "gitBlob": "fef89f581a056b4a996ab2ef2a7e35594750daba"
+    }
+  ],
+  "current": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "bytes": 11127,
+      "sha256": "234b2e3e736e1f8157d43a4b76578fdca84fe300137f11cde726a3ae1fc8ffcd",
+      "gitBlob": "33ea2aed00602850fd180d093951f2a3c8c20584",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "mode": "100644"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "bytes": 35193,
+      "sha256": "25728c5904fcc7984effe93a84cbe15d317a1fc168693495bf9300f662c11b0b",
+      "gitBlob": "8a5459d44a54998c0396c97df777557480992b7d",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "mode": "100644"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift",
+      "bytes": 24009,
+      "sha256": "7a8b58bf03ca019a2f6efa9d825657cdc6e7add7dac1fe39a387e179ca78de2b",
+      "gitBlob": "34d997a91e5d4b1a7a673b8472126a48129f001c",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift",
+      "mode": "100644"
+    }
+  ],
+  "protected": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "bytes": 12044,
+      "sha256": "a1783785c661e103c90b96956976ecdb2280dd097995f9a8a16d5804dc0013e9",
+      "gitBlob": "82c84ab9c53dcfd17ba9093e9030910b033581cd",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "fixedRef": "4b285c6ab6f81fa56d498a0883a976d8c68930e9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+      "bytes": 17897,
+      "sha256": "e6cbff36ef646ef345eca883ff44e9957c5bd69de4587efe4ec12bd12355ca97",
+      "gitBlob": "86df15fb523adb6bc22c837d219b9e0f692d363c",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+      "fixedRef": "4b285c6ab6f81fa56d498a0883a976d8c68930e9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "fixedRef": "8f9a623294a98d8f1779e1c0ba721e0eebd84651"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourcesTests.swift",
+      "bytes": 14802,
+      "sha256": "073b1eedf89994e370ff99741dab789620e0cc688ca23042ebfbd38c1ca57a8c",
+      "gitBlob": "8dc74813b508481e3fc5ec7cf002475e96d3443c",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourcesTests.swift",
+      "fixedRef": "8f9a623294a98d8f1779e1c0ba721e0eebd84651"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "bytes": 20070,
+      "sha256": "24aa77ec8a04d8536cf79354fb4a44045540a75900c0065b205dc6db56825498",
+      "gitBlob": "b1361a41d36d8d683336207994d9ee06160f520a",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "fixedRef": "4b285c6ab6f81fa56d498a0883a976d8c68930e9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift",
+      "bytes": 18135,
+      "sha256": "c4009dbf8a80a65ec543081da11ad68d23982a00e35ff4fcee4977e3c6e0d00a",
+      "gitBlob": "0c4100d4c15a53d8d90033a65b7a61f662b32ab7",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift",
+      "fixedRef": "4b285c6ab6f81fa56d498a0883a976d8c68930e9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "bytes": 13716,
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6",
+      "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "fixedRef": "dfa7e176109f4711636014e80719dd019902f658"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+      "bytes": 19459,
+      "sha256": "6d02c0490a8ac0045fdac30fbd91a5c165db32ad1cab894b0ad39d21a15212f7",
+      "gitBlob": "ba6a7149d705bf9aafc5c4d860582385e585618b",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+      "fixedRef": "dfa7e176109f4711636014e80719dd019902f658"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionRemoval.swift",
+      "bytes": 4131,
+      "sha256": "0413e1b91becedc60ecbbc770027f41bae0e3d1cd4e017862c76023875e11826",
+      "gitBlob": "6433529974d7fd851099667401435d724f815b95",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionRemoval.swift",
+      "fixedRef": "dfa7e176109f4711636014e80719dd019902f658"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationModels.swift",
+      "bytes": 15128,
+      "sha256": "0007274a78d39fd4c8e0105eb50cec106c807cf53735caa0de1f4a85cd7fbde1",
+      "gitBlob": "e9bcec8e147ccd196d6d585bc5d1198b7d023078",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationModels.swift",
+      "fixedRef": "dfa7e176109f4711636014e80719dd019902f658"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahCanonicalAssociations.swift",
+      "bytes": 8403,
+      "sha256": "e5c988ebb64572e5228592f8a833ca8e5c2638fd991d0f7fc7e9bb114e4e3f3d",
+      "gitBlob": "fbbd77cb935c64fff73e096575a0d0393ef6d49d",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahCanonicalAssociations.swift",
+      "fixedRef": "dfa7e176109f4711636014e80719dd019902f658"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahReferenceUtil.swift",
+      "bytes": 1592,
+      "sha256": "5271b1dad0b719fbe88daabde9a9fa83bbd305669c4951a533d41fda45c47de6",
+      "gitBlob": "225b606f1656cffc1f60c1f039674ae01b584c2b",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahReferenceUtil.swift",
+      "fixedRef": "dfa7e176109f4711636014e80719dd019902f658"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationInspectorSelection.swift",
+      "bytes": 2161,
+      "sha256": "d93d18261e5936227adbb0d62dd200e137d04dcfc3b53260afc500bc3cf979a7",
+      "gitBlob": "f66f113ec783f2209d35a5aa12331dd48375dc35",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahAssociationInspectorSelection.swift",
+      "fixedRef": "dfa7e176109f4711636014e80719dd019902f658"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+      "bytes": 12232,
+      "sha256": "381b964d60deff3e4c98b2c4a45a4f0b17e83fdd0240d0427fd516328a2f516d",
+      "gitBlob": "f0791de5f3d2c1d1ff2e75d293511b540d281ded",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+      "fixedRef": "dfa7e176109f4711636014e80719dd019902f658"
+    }
+  ],
+  "inverse": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/docs/complete-original-product-whole-inverse-r1.json",
+    "bytes": 26212,
+    "sha256": "c19c8279583ecfc39505e59e6fa0788a10643e10edf22f555fd16756bbb30033",
+    "gitBlob": "ea15a25e80227bfc5922aed49828ef1a761d3e20"
+  },
+  "conservation": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/docs/complete-original-source-conservation-r1.json",
+    "bytes": 15070,
+    "sha256": "42aab5f36fdb7736a2d7c2f0d5a0b45aefcab3a435bcfcf542b5d9b91fa3b411",
+    "gitBlob": "9908501ef3d25cb1fd8d4c932aad5b1810ee5d37"
+  },
+  "ownershipSummary": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/docs/complete-original-own-scope-ownership-summary-r1.json",
+    "bytes": 7703,
+    "sha256": "06ddd3b3c54f546d1ace17d187ea817b421fa428d8f2df02b9660017f9bea96a",
+    "gitBlob": "234234f02020a006349eb4a0f9ac1df50e8bac99"
+  },
+  "feature": [
+    "Choose the question-linked document/block/semantic source rows.",
+    "Copy only the selection in original occurrence order using all three existing reference formats.",
+    "Use the original authorized question/source reread and original synchronous clipboard after full current validation.",
+    "Retire pending copy on presentation, access, generation or operation changes."
+  ],
+  "acceptance": {
+    "oldQuestionSource": 7,
+    "oldCitation": 20,
+    "newGenuine": 10,
+    "focusedTotal": 37,
+    "core": "NOT_RUN",
+    "swift": "NOT_RUN",
+    "app": "NOT_RUN",
+    "clipboard": "NOT_RUN",
+    "mountedRTL": "NOT_RUN",
+    "device": "NOT_RUN",
+    "independentSource": "RECHECK_PENDING"
+  },
+  "reviewFocus": [
+    "Complete QuestionSources eligibility and original raw scope/target identity.",
+    "Original citation review UUID, style/locale, selected ordinals and full hidden witness.",
+    "Actual Workspace question read before/after guards and synchronous copy authority.",
+    "App cancellation after await, selection reset and mutual exclusion with navigation/removal/study writes.",
+    "All ten real-type fixtures and original twenty-seven unchanged tests."
+  ],
+  "privateInput": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-finalization-inputs-r1.private.json",
+    "bytes": 124315,
+    "sha256": "500c7d4fd2e69c5066f939b55f657a4bd8ad6fa0c073e3ee895d2b52f1dc1754",
+    "gitBlob": "4bea529824e9ba884639d509d9cb4f8ea231b62c"
+  },
+  "publicSafe": true,
+  "retainedR1Entry": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/docs/source-review-entry-r1.json",
+    "bytes": 14384,
+    "sha256": "28f4880fde7b194904e725f96b47622393638025ba1916dc5eb71431f71c89e4",
+    "gitBlob": "58d72a85c4389f262f969745429b7d0078426a52"
+  },
+  "retainedR1Product": "5840c208ffb9843873ee7d39691ba602726413cd",
+  "correctionInverse": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/complete-close-action-correction-inverse-r1.json",
+    "bytes": 1501,
+    "sha256": "ef9cfab59d84ad2f61821b02b1227192bba82b1eba48e225502494147237a87d",
+    "gitBlob": "4d645f493d6a727e0be9d759458b8ec8f7937a38"
+  },
+  "correctionFinding": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/independent-close-action-finding-r1.json",
+    "bytes": 533,
+    "sha256": "f8b0c756adef424c22fbc983e491a5b802a7596cf290450037ef9605cb01fe21",
+    "gitBlob": "2f0ce0f18175bd9845677b5b441a4cf2f199dfaf"
+  },
+  "correctionScope": "One exact Close action only: synchronous original copy retirement before dismiss. Core, all old/new fixtures, all other View bytes and protected dependencies remain unchanged."
+}

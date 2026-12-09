@@ -1,0 +1,9 @@
+{
+  "Native": false,
+  "cause": "After interruption the code-mode stored original helper string was absent; Python received the literal undefined before any file/source statement.",
+  "correction": "Restore the already-read original desc/dump helpers verbatim; validate checker absent before source creation.",
+  "failure": "NameError: name undefined is not defined at first Python line",
+  "returncode": 1,
+  "runtimeFilesChanged": false,
+  "schema": "pinkha-source-author-diagnostic/1"
+}

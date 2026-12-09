@@ -1,0 +1,431 @@
+{
+  "actualGitGraph": {
+    "bytes": 87477,
+    "gitBlobSHA": "bc19c28bda84b14a987c69b8756e814c8fcfeae2",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/complete-actual-original-git-scope-r1.json",
+    "sha256": "10cfd65264f89717cf9e6c1027b26ec38575083abbee825932d2ffff716382af"
+  },
+  "actualOriginalAppTarget": {
+    "existingSynchronizedAnytypeTestsRoot": true,
+    "newFixtureNotExcluded": true,
+    "originalAnytypeAppHostRetained": true,
+    "projectBytes": 166737,
+    "projectSHA256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+  },
+  "appTestsRun": 0,
+  "atUTC": "2026-12-08T17:46:03.094033+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "completeFetchedBodyCount": 18,
+  "completeFetchedBytes": 266686,
+  "completePublicPacket": {
+    "bytes": 665632,
+    "gitBlobSHA": "4069e4d423d8311657de1afe75d5fad9cdaa1a70",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/complete-original-fixed-git-response-bodies-r1.json",
+    "sha256": "253accaabc142533eb8854a0a50707b6583702286dfb76262c69cf4f3888162b"
+  },
+  "fixedDocs": "c2f2b7b2f049ee64f46fdfb6ae33f45b85a492fa",
+  "fixedProduct": "c868c06e75b962006aad1f09353181f315b9c5b2",
+  "fixtureMethods": [
+    "testDefaultRegistrationReceivesImmediateOriginalDispatcherEvent",
+    "testStartWaitsAndAcceptsEventsRegisteredBeforeReturn",
+    "testCurrentGenerationPreservesSpacesAndLatestOriginalPayload",
+    "testStopClearsStoreAndRejectsAlreadyCapturedOldCallback",
+    "testReplacementCancelsOnlyPreviousHandleAndRejectsItsEvents",
+    "testStopDuringRegistrationCancelsLateHandleWithoutRestoringData",
+    "testLaterStartWinsWhenEarlierRegistrationReturnsLast",
+    "testCancelledOldStartCannotClearNewRegistration",
+    "testCancellationDuringRegistrationRejectsEventsAndCancelsReturnedHandle",
+    "testAlreadyCancelledStartLeavesExistingSubscriptionUntouched",
+    "testSynchronousPublicationCancellationRejectsRemainingBunchEvents",
+    "testCleanupBeforeStartAndRepeatedCleanupAreEmptyAndSafe",
+    "testStoreDeallocationCancelsWithoutCycleThroughCapturedHandler",
+    "testUnrelatedAndLocalEventsPreserveCurrentSnapshot",
+    "testCancellingCompletedStartDoesNotRetroactivelyStopSubscription"
+  ],
+  "fullDeclarationHashConvention": "functions include one terminal LF; full reused driver includes its original 301-byte introductory comment and 3374-byte class; whole bytes independently equal",
+  "fullFixedTreesAndRef": {
+    "bytes": 33827698,
+    "gitBlobSHA": "a38a2c8965198180a4c345a97dcab11a56fbca09",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/complete-original-fixed-tree-and-ref-verification-r1.json",
+    "sha256": "9c4107058831a3b81f0141380eb70c560850293d1d06e763fff3dd559ba7bb5f"
+  },
+  "macOperations": 0,
+  "originalContracts": [
+    {
+      "bytes": 2004,
+      "gitBlobSHA": "50648745e91360e1dd3700c4bc78eee684a6e200",
+      "key": "eventBus",
+      "path": "Anytype/Sources/Models/Documents/Events/Model/EventBunchSubscribtion.swift",
+      "sha256": "f40d1e6c6fdec92edda6254c616e30dd6c27d10e4649b563d858fd03b5e153fd"
+    },
+    {
+      "bytes": 1675,
+      "gitBlobSHA": "d28e55bd1e31bbb3380b52661f1b2603e6f421f3",
+      "key": "events",
+      "path": "Anytype/Sources/Models/Documents/Events/Model/EventsBunch.swift",
+      "sha256": "d22211e73cff92fec10215bec2f2d411dbc5985e905c397c4e622848f6096ad8"
+    },
+    {
+      "bytes": 944,
+      "gitBlobSHA": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+      "key": "publisher",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+      "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a"
+    },
+    {
+      "bytes": 3526,
+      "gitBlobSHA": "e0a1b8055d1eed63722e850c29e3773d817b3e9f",
+      "key": "adapter",
+      "path": "Modules/ProtobufMessages/Sources/ServiceMessageHandlerAdapter.swift",
+      "sha256": "d1424fb57ac57e138615d92562fffe28aa388b0527f55af1ed9a71a3bb656ede"
+    },
+    {
+      "bytes": 598,
+      "gitBlobSHA": "b529207c14f5fc16a19da7a90273083e15320e9f",
+      "key": "listener",
+      "path": "Anytype/Sources/ApplicationLayer/MiddlewareEventsListener.swift",
+      "sha256": "81ed4ed8ddeec2f523e34c27ac8b92d729b6165336ea2fcebc3dd7362f0caeb4"
+    },
+    {
+      "bytes": 19205,
+      "gitBlobSHA": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "key": "di",
+      "path": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052"
+    },
+    {
+      "bytes": 3025,
+      "gitBlobSHA": "7f6862925605de7a15220f6c44dbf4d6d884113d",
+      "key": "invocation",
+      "sha256": "e304f05ed114342795dbc3a603490311142d63f9a6a156bdcdafd68743e710cb"
+    },
+    {
+      "bytes": 18567,
+      "gitBlobSHA": "4f86624cc4f6c98de39811b818eadf32cf2ddf4a",
+      "key": "login",
+      "sha256": "8eaaa4ad9bc5bc757a18dc1c9b982cf4cb9c1af97f0d5a303b4206a993c4afb6"
+    },
+    {
+      "bytes": 1426,
+      "gitBlobSHA": "d5136be239de15f4434fcbe62733362ab1f8d906",
+      "key": "original",
+      "path": "Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+      "sha256": "c3e26e543086f365026f306d944e8f8767488c32c3da7216cf93d0db28acd61e"
+    },
+    {
+      "bytes": 700,
+      "gitBlobSHA": "6941aa33ef89055fe7089d0250632881513425c4",
+      "key": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+    },
+    {
+      "bytes": 166737,
+      "gitBlobSHA": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "key": "Anytype.xcodeproj/project.pbxproj",
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    }
+  ],
+  "originalProtectedBodiesStable": [
+    {
+      "bytes": 3751,
+      "gitBlobSHA": "276eb9cc894e580143e14d3173c1780f3d6766ac",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/full-public-source-readback-r1.json",
+      "sha256": "66be4071075add96cbe3bf3313baa29e92539dc42101ea7cde4d4cd5daacc912"
+    },
+    {
+      "bytes": 7148,
+      "gitBlobSHA": "d512a8c31ce36e54f6cfa27c9ea8b0fb6ab10397",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/docs/product-whole-inverse-r1.json",
+      "sha256": "442920266a462f4ae1e44b965de964bc76a7afff191ccb01f530a1ddf568f541"
+    },
+    {
+      "bytes": 4187,
+      "gitBlobSHA": "95307d04a6b9510c2e05c0a187e21ddfae48dc4b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/docs/source-conservation-r1.json",
+      "sha256": "13ad98c38cbc7c6a48766fba9482683ddd6cb80a03f768cf5669f94db45670f6"
+    },
+    {
+      "bytes": 1426,
+      "gitBlobSHA": "d5136be239de15f4434fcbe62733362ab1f8d906",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+      "sha256": "c3e26e543086f365026f306d944e8f8767488c32c3da7216cf93d0db28acd61e"
+    },
+    {
+      "bytes": 4179,
+      "gitBlobSHA": "b2fb670c03f7a9eb333f3906d6f28dd28edffac9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+      "sha256": "e7a65d68a33643f4bd398355a645167e08521cdc0f4ab3505a31999dc01ec4f0"
+    },
+    {
+      "bytes": 23171,
+      "gitBlobSHA": "b431222e7440aa46d55fc5770b49ce8deeb7eafa",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/P2PStatusStorageLifecycleTests.swift",
+      "sha256": "8655f63f1bfbf3da08cedbc1f975dd33bf9226d15f59ded4b0eb33f94e83574a"
+    },
+    {
+      "bytes": 1041,
+      "gitBlobSHA": "4aae0881d0ee8ecd020a51e91d76a9e928b78f22",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/docs/retained-source-checker-diagnostic-r1.json",
+      "sha256": "7d4253ff5d9c72dd3685f9867f2cfc7f093e4d5564c8caa5dbad3fd21009a3ce"
+    },
+    {
+      "bytes": 4236,
+      "gitBlobSHA": "c89f1ef1727ee265dbfc3dfcfc42afa84745d14a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/docs/README.md",
+      "sha256": "085eefafe84d9a9da1a66fc959d3395a29dd3b87eadc070b108435809d29c3cd"
+    },
+    {
+      "bytes": 4317,
+      "gitBlobSHA": "3ef00364fd3eb2af6b09a26b82f4ba75c0c8d1e9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/docs/product-source.diff",
+      "sha256": "0d18729e154bfe47e02c7744561000553d6cfcff10e34f6f0a3b702a3e41ec38"
+    },
+    {
+      "bytes": 4934,
+      "gitBlobSHA": "9a1bdb1c622a75f649affb7486015ea3b190d862",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-sync-status-lifecycle-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/SyncStatus/SyncStatusStorage.swift",
+      "sha256": "44c7ddec5e52dba704a53d79500683b23ad955892adff5819d6601306afe5ea5"
+    },
+    {
+      "bytes": 22913,
+      "gitBlobSHA": "96d1935129b3d9d57fbb8b6656ab03505996bb7d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-sync-status-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/SyncStatusStorageLifecycleTests.swift",
+      "sha256": "100a3f39a3d5434c2d08c286187bfed9c8933aea3fc12e0f7cebfc21d879afea"
+    },
+    {
+      "bytes": 1671131,
+      "gitBlobSHA": "1b583caf04edb0bd24ac77f7b4597c64aa28d146",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/complete-exact-p2p-source-ownership-r1.private.json",
+      "sha256": "69b6abebf1d89a3aaa3cbdd5413f823e2eaf72e57bfcc32d5e217653b8fffd9e"
+    },
+    {
+      "bytes": 559884,
+      "gitBlobSHA": "5159c2304ab524cbc4c093dbaf740ee829ef93c5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/fresh-original-source-and-owner-preclaim-r1.private.json",
+      "sha256": "110ae7b56f2fdac8f0fa33bdc91f4aae0b493547a58e05e3da1571e835e7712a"
+    }
+  ],
+  "originalProtocolAndImports": {
+    "bytes": 286,
+    "fullBytesEqual": true,
+    "sha256": "38256b618f1a85e274ff1a26762b4d33bdaefaf7b385b4796173ebbc78996507"
+  },
+  "originalPublisher": {
+    "bytes": 201,
+    "fullBytesEqual": true,
+    "sha256": "d29ae393ef173c594f918e816821d8620e252951a1725616e2e6388ed3c9ff7d"
+  },
+  "producerSourceEdits": 0,
+  "productAndProvidersUnchangedOutsideExactScope": true,
+  "publicBodyRows": [
+    {
+      "bytes": 4179,
+      "gitBlobSHA": "b2fb670c03f7a9eb333f3906d6f28dd28edffac9",
+      "key": "Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+      "kind": "public",
+      "sha256": "e7a65d68a33643f4bd398355a645167e08521cdc0f4ab3505a31999dc01ec4f0"
+    },
+    {
+      "bytes": 23171,
+      "gitBlobSHA": "b431222e7440aa46d55fc5770b49ce8deeb7eafa",
+      "key": "AnytypeTests/Services/P2PStatusStorageLifecycleTests.swift",
+      "kind": "public",
+      "sha256": "8655f63f1bfbf3da08cedbc1f975dd33bf9226d15f59ded4b0eb33f94e83574a"
+    },
+    {
+      "bytes": 7148,
+      "gitBlobSHA": "d512a8c31ce36e54f6cfa27c9ea8b0fb6ab10397",
+      "key": "docs/validation/20261208-next-p2p-status-lifecycle/product-whole-inverse-r1.json",
+      "kind": "public",
+      "sha256": "442920266a462f4ae1e44b965de964bc76a7afff191ccb01f530a1ddf568f541"
+    },
+    {
+      "bytes": 4187,
+      "gitBlobSHA": "95307d04a6b9510c2e05c0a187e21ddfae48dc4b",
+      "key": "docs/validation/20261208-next-p2p-status-lifecycle/source-conservation-r1.json",
+      "kind": "public",
+      "sha256": "13ad98c38cbc7c6a48766fba9482683ddd6cb80a03f768cf5669f94db45670f6"
+    },
+    {
+      "bytes": 1041,
+      "gitBlobSHA": "4aae0881d0ee8ecd020a51e91d76a9e928b78f22",
+      "key": "docs/validation/20261208-next-p2p-status-lifecycle/retained-source-checker-diagnostic-r1.json",
+      "kind": "public",
+      "sha256": "7d4253ff5d9c72dd3685f9867f2cfc7f093e4d5564c8caa5dbad3fd21009a3ce"
+    },
+    {
+      "bytes": 4236,
+      "gitBlobSHA": "c89f1ef1727ee265dbfc3dfcfc42afa84745d14a",
+      "key": "docs/validation/20261208-next-p2p-status-lifecycle/README.md",
+      "kind": "public",
+      "sha256": "085eefafe84d9a9da1a66fc959d3395a29dd3b87eadc070b108435809d29c3cd"
+    },
+    {
+      "bytes": 4317,
+      "gitBlobSHA": "3ef00364fd3eb2af6b09a26b82f4ba75c0c8d1e9",
+      "key": "docs/validation/20261208-next-p2p-status-lifecycle/product-source.diff",
+      "kind": "public",
+      "sha256": "0d18729e154bfe47e02c7744561000553d6cfcff10e34f6f0a3b702a3e41ec38"
+    },
+    {
+      "bytes": 2004,
+      "gitBlobSHA": "50648745e91360e1dd3700c4bc78eee684a6e200",
+      "key": "eventBus",
+      "kind": "contract",
+      "sha256": "f40d1e6c6fdec92edda6254c616e30dd6c27d10e4649b563d858fd03b5e153fd"
+    },
+    {
+      "bytes": 1675,
+      "gitBlobSHA": "d28e55bd1e31bbb3380b52661f1b2603e6f421f3",
+      "key": "events",
+      "kind": "contract",
+      "sha256": "d22211e73cff92fec10215bec2f2d411dbc5985e905c397c4e622848f6096ad8"
+    },
+    {
+      "bytes": 944,
+      "gitBlobSHA": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+      "key": "publisher",
+      "kind": "contract",
+      "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a"
+    },
+    {
+      "bytes": 3526,
+      "gitBlobSHA": "e0a1b8055d1eed63722e850c29e3773d817b3e9f",
+      "key": "adapter",
+      "kind": "contract",
+      "sha256": "d1424fb57ac57e138615d92562fffe28aa388b0527f55af1ed9a71a3bb656ede"
+    },
+    {
+      "bytes": 598,
+      "gitBlobSHA": "b529207c14f5fc16a19da7a90273083e15320e9f",
+      "key": "listener",
+      "kind": "contract",
+      "sha256": "81ed4ed8ddeec2f523e34c27ac8b92d729b6165336ea2fcebc3dd7362f0caeb4"
+    },
+    {
+      "bytes": 19205,
+      "gitBlobSHA": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "key": "di",
+      "kind": "contract",
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052"
+    },
+    {
+      "bytes": 3025,
+      "gitBlobSHA": "7f6862925605de7a15220f6c44dbf4d6d884113d",
+      "key": "invocation",
+      "kind": "contract",
+      "sha256": "e304f05ed114342795dbc3a603490311142d63f9a6a156bdcdafd68743e710cb"
+    },
+    {
+      "bytes": 18567,
+      "gitBlobSHA": "4f86624cc4f6c98de39811b818eadf32cf2ddf4a",
+      "key": "login",
+      "kind": "contract",
+      "sha256": "8eaaa4ad9bc5bc757a18dc1c9b982cf4cb9c1af97f0d5a303b4206a993c4afb6"
+    },
+    {
+      "bytes": 1426,
+      "gitBlobSHA": "d5136be239de15f4434fcbe62733362ab1f8d906",
+      "key": "original",
+      "kind": "contract",
+      "sha256": "c3e26e543086f365026f306d944e8f8767488c32c3da7216cf93d0db28acd61e"
+    },
+    {
+      "bytes": 700,
+      "gitBlobSHA": "6941aa33ef89055fe7089d0250632881513425c4",
+      "key": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "kind": "contract",
+      "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+    },
+    {
+      "bytes": 166737,
+      "gitBlobSHA": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "key": "Anytype.xcodeproj/project.pbxproj",
+      "kind": "contract",
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    }
+  ],
+  "publicProductBodyCount": 7,
+  "publicProductBytes": 48279,
+  "rawForeignBodiesPublished": false,
+  "retainedReviewerDiagnostic": {
+    "bytes": 3657,
+    "gitBlobSHA": "a99dde826d5c96278bfe86ca262cc3137edb6b71",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/reviewer-declaration-final-lf-diagnostic-r1.json",
+    "sha256": "2abd7db3a3306bd2f0f8a07be3b12463c7b5e1b626054d75087490018418e24a"
+  },
+  "reusedOriginalRegistrationDriver": {
+    "bytes": 3675,
+    "sha256": "edebc82dd4df28a94680d9c1d5b4472244c48b401fafd1ad16751f86ccd737d1"
+  },
+  "reusedSyncLifecycleFunctions": [
+    {
+      "bytes": 1345,
+      "prefix": "    func startSubscription() async {",
+      "sha256": "945de7586740020d216e16c0fa2d7ae9ddd6554b93cfaac069262b37c8fdeca7",
+      "wholeOriginalSyncBodyEqual": true
+    },
+    {
+      "bytes": 379,
+      "prefix": "    func stopSubscriptionAndClean() async {",
+      "sha256": "7061ab8ceb17b7e99477de6b79545e88643847d02940a3504b6a35876efaddf4",
+      "wholeOriginalSyncBodyEqual": true
+    },
+    {
+      "bytes": 486,
+      "prefix": "    nonisolated private static func cancel(",
+      "sha256": "58e8509d083782507950921321439b3a0b6a30f1f061997e591f43dad640160f",
+      "wholeOriginalSyncBodyEqual": true
+    }
+  ],
+  "reviewer": {
+    "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "native": 0,
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "sourceMiB": [
+      160,
+      256
+    ],
+    "task": "1221288447145234"
+  },
+  "schema": "pinkha.independent-original-p2p-source-mechanical-review/2",
+  "swiftCompiled": false,
+  "verdict": "PASS_SOURCE_MECHANICAL_ONLY",
+  "wholeSourceForwardAndReverseExact": true,
+  "wholeSourceForwardReverse": [
+    {
+      "afterSHA256": "fd9b94cbe75f8c0d257c8823077fdc42b1708f69bf889f61db9d579f678e240a",
+      "beforeSHA256": "c3e26e543086f365026f306d944e8f8767488c32c3da7216cf93d0db28acd61e",
+      "index": 0,
+      "newBytes": 912,
+      "oldBytes": 141,
+      "wholeForwardExact": true
+    },
+    {
+      "afterSHA256": "36be378d016c098a6e1a7778cc2e5a818043dca1b5e9997df7cb29de43fbb91b",
+      "beforeSHA256": "fd9b94cbe75f8c0d257c8823077fdc42b1708f69bf889f61db9d579f678e240a",
+      "index": 1,
+      "newBytes": 1345,
+      "oldBytes": 189,
+      "wholeForwardExact": true
+    },
+    {
+      "afterSHA256": "1b6af11abdc34d2e7e2287a3f0a79c4d0d5e5c727a7112e4dbffe0eb6adafebe",
+      "beforeSHA256": "36be378d016c098a6e1a7778cc2e5a818043dca1b5e9997df7cb29de43fbb91b",
+      "index": 2,
+      "newBytes": 379,
+      "oldBytes": 190,
+      "wholeForwardExact": true
+    },
+    {
+      "afterSHA256": "e7a65d68a33643f4bd398355a645167e08521cdc0f4ab3505a31999dc01ec4f0",
+      "beforeSHA256": "1b6af11abdc34d2e7e2287a3f0a79c4d0d5e5c727a7112e4dbffe0eb6adafebe",
+      "index": 3,
+      "newBytes": 938,
+      "oldBytes": 301,
+      "wholeForwardExact": true
+    }
+  ]
+}

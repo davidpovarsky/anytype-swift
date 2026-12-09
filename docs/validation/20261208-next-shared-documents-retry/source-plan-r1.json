@@ -1,0 +1,77 @@
+{
+  "schema": "original-product-source-plan-v1",
+  "createdAtUTC": "2026-12-08T18:28:01.912733+00:00",
+  "task": "1221293779665760",
+  "parent": "1219881052322677",
+  "branch": "codex/chatgpt-wave15-next-shared-documents-retry-20261208",
+  "parentCommit": "83eac610282470663ef9ae493070ee4576f07d49",
+  "positiveOriginalOwnershipStory": "1221198087948508",
+  "historicalTaskLookupDoesNotReleaseUnknownOwners": true,
+  "scope": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSharedDocuments.swift",
+    "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSharedDocumentsView.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsRetryTests.swift"
+  ],
+  "docsPrefix": "docs/validation/20261208-next-shared-documents-retry/",
+  "problem": "The original state retains a successful side after an ordinary failure, but the only App retry path begins both original reads again and discards both results.",
+  "behavior": [
+    "Explicit retry is available only for a terminal failed side of the exact retained full pair.",
+    "Only that original child request restarts; the other snapshot retains every original record, coverage and limitation.",
+    "A distinct single-side token and original generation fence reject all retired/full-read/previous-retry callbacks.",
+    "Both complete capture payloads, capture UUIDs, ordering, original scope and source generation stay bound.",
+    "The unchanged Workspace sharedDocumentsSnapshot method reauthorizes the chosen side and checks BOTH full stored/local captures around its original provider query.",
+    "An ordinary App retry failure reauthorizes the complete pair through unchanged validateSharedDocumentsRead before retaining the other result.",
+    "Access loss, cancellation, selection/source-generation changes and a full refresh retire the whole pair.",
+    "The existing open action remains byte-identical: it rereads both sides and validates the complete original target witness before native open.",
+    "Bilingual UI explicitly discloses that the retained successful side comes from its earlier independent read."
+  ],
+  "excluded": [
+    "WorkspaceModel/View",
+    "RelatedLoadState",
+    "repository/provider/SDK/T5/index",
+    "capture",
+    "formatter",
+    "original eight-method fixture",
+    "native controls or package"
+  ],
+  "ownershipAudit": {
+    "job": "job_7c2e28f9b540",
+    "safeProof": "/mnt/development/projects/evidence/pinkha-next-255b921a/shared-documents-retry-preclaim-r1/complete-original-exact-ownership-and-closure-r1.json",
+    "sha256": "b67b5fd76e540964cb3bb9415301056c51d743cb835e49f38fcca274efa12ace",
+    "commands": 2322,
+    "observedExactScopeConflicts": 0,
+    "discoveryTruncated": true,
+    "unknownOwnersRemainProtected": true,
+    "remoteReaderSelfAbsence": "NOT_SEPARATELY_OBSERVED"
+  },
+  "resource": {
+    "MacSourceMiB": [
+      64,
+      256
+    ],
+    "MacNativeMiB": [
+      0,
+      0
+    ],
+    "separateGCPMiB": [
+      256,
+      512
+    ]
+  },
+  "validation": {
+    "sourceInverse": "PASS",
+    "originalContractComparison": "PASS",
+    "originalOldMethods": 8,
+    "newMethods": 10,
+    "Core18": "NOT_RUN",
+    "App": "NOT_RUN",
+    "mountedUI": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "device": "NOT_RUN",
+    "performance": "NOT_MEASURED"
+  },
+  "informationClassification": {
+    "safe": "Own source, source diffs/inverses, own semantic summary and hash-only private original references.",
+    "private": "Full ownership stdout, canonical registries, all raw Asana/HB/inbox bodies and inherited ownership payloads stay only on GCP/Mac."
+  }
+}

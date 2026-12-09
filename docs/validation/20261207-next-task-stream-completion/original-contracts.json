@@ -1,0 +1,52 @@
+{
+  "schema": "pinkha-original-task-stream-contracts-v1",
+  "ref": "ea0e5a6933b84704b931cc100fdf966cc6fe8d07",
+  "originals": [
+    {
+      "path": "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+      "blob": "7d1de13ee796ccb727e08e473df02223da3387a9",
+      "bytes": 583,
+      "sha256": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41"
+    },
+    {
+      "path": "Modules/AsyncTools/Sources/AsyncTools/ConvertDataStream.swift",
+      "blob": "38ce35bd0af1c400d8adeb7e399f6c3f27853c38",
+      "bytes": 648,
+      "sha256": "99e3e7ccf1cd0b5d57022ce6b866344fbca4e5fd12e94ca47ea7a7529d6f36d3"
+    },
+    {
+      "path": "Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift",
+      "blob": "cba64fc41e3009888c55021abc251dede890bd84",
+      "bytes": 1251,
+      "sha256": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5"
+    },
+    {
+      "path": "Modules/AsyncTools/Package.swift",
+      "blob": "3167c53fef26408ecc55991fd2e78777ed418840",
+      "bytes": 994,
+      "sha256": "d28ae15ce917f24bc4cfd8452e582dfcc904f7d03184229dfc46da6d9abcd3bd"
+    },
+    {
+      "path": "CLAUDE.md",
+      "blob": "8c60d6d172fdc79de9c585aafccf3070c0dcc30a",
+      "sha256": "8810144b299d2ef4a2fd8b15d3ae03bcc7c38ac942e4692dd72e5805ee0f58d1"
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "blob": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db",
+      "sha256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9"
+    }
+  ],
+  "swiftLibraryReference": {
+    "repository": "swiftlang/swift",
+    "ref": "swift-6.0-RELEASE",
+    "path": "stdlib/public/Concurrency/AsyncStream.swift",
+    "sha256": "dac3df5b07614c1e8ee6d175e299cb4f8ece77a11dcf1efd24b429dd3f885789",
+    "scope": "Source contract reference only; not an installed-toolchain proof."
+  },
+  "productionInverse": {
+    "removeExactlyOnce": "                defer { continuation.finish() }\n",
+    "restoresOriginalBytes": 583,
+    "restoresOriginalSHA256": "33d958a4c223b0aa849ab3043d7d4c132efba009b3c1a279e606eb5c82c41c41"
+  }
+}

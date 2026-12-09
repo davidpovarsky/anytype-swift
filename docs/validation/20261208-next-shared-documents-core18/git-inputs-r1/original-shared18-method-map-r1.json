@@ -1,0 +1,69 @@
+{
+  "AppProviderDevice": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "baselineReason": "New retry APIs have no old-source equivalent. Execute all eight original and ten new unchanged methods together against the exact candidate; do not fabricate an old-API baseline or a compile-failure requirement.",
+  "baselineRequired": false,
+  "candidateOnly": true,
+  "count": 18,
+  "fixtures": [
+    {
+      "bytes": 15586,
+      "className": "PinkhaResearchSharedDocumentsTests",
+      "gitBlob": "c947a0db2ea938ce8612874df538528f2690671c",
+      "methods": [
+        "PinkhaResearchSharedDocumentsTests.testCanonicalIntersectionPreservesBothOriginalTargetsAndAllFields",
+        "PinkhaResearchSharedDocumentsTests.testCapturePairRequiresDistinctCanonicalSourcesAndExactScope",
+        "PinkhaResearchSharedDocumentsTests.testExactObjectAndRecordBytesDoNotMergeDifferentTargets",
+        "PinkhaResearchSharedDocumentsTests.testForeignSpaceWrongSourceAndMissingNativeTargetsAreRejected",
+        "PinkhaResearchSharedDocumentsTests.testOpeningRequiresTheOriginalRecordInFreshSharedEvidence",
+        "PinkhaResearchSharedDocumentsTests.testPartialFailureCancellationRetirementAndLateResultsStaySeparate",
+        "PinkhaResearchSharedDocumentsTests.testReloadedCapturesMustMatchTheirCompleteRecordedPayload",
+        "PinkhaResearchSharedDocumentsTests.testThousandsOfReturnedTargetsHaveNoMissingExtraOrDuplicateSharedObjects"
+      ],
+      "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsTests.swift",
+      "sha256": "a5c69d7778baea11af0a226c7d41c86960f8064dbd7f927f717d106fd591c736"
+    },
+    {
+      "bytes": 21467,
+      "className": "PinkhaResearchSharedDocumentsRetryTests",
+      "gitBlob": "1c695ac598f257282391857112e38064cd87e124",
+      "methods": [
+        "PinkhaResearchSharedDocumentsRetryTests.testCancellationAccessLossAndNewFullReadRetireEveryRetryToken",
+        "PinkhaResearchSharedDocumentsRetryTests.testEmptySuccessfulSnapshotIsRetainedAndNeverTreatedAsFailure",
+        "PinkhaResearchSharedDocumentsRetryTests.testMalformedRetryResultsCannotPublishOrReplaceTheOtherSide",
+        "PinkhaResearchSharedDocumentsRetryTests.testOnlyFailedTerminalSideCanRetryAndOldFullReadCannotCompleteIt",
+        "PinkhaResearchSharedDocumentsRetryTests.testOrdinaryFailureAllowsNewRetryButOldRetryCannotReplaceOrCancelIt",
+        "PinkhaResearchSharedDocumentsRetryTests.testRetryFirstRetainsSecondSnapshotAndItsCoverageIndependently",
+        "PinkhaResearchSharedDocumentsRetryTests.testRetryRequiresExactPairScopeGenerationAndCompleteCapturePayloads",
+        "PinkhaResearchSharedDocumentsRetryTests.testRetrySecondRetainsCompleteFirstSnapshotAndBuildsOriginalIntersection",
+        "PinkhaResearchSharedDocumentsRetryTests.testRetrySuccessStillRequiresBothFreshLinksAndFullCaptureWitnessForOpening",
+        "PinkhaResearchSharedDocumentsRetryTests.testTwoFailedSidesRetrySequentiallyWithoutPublishingPartialIntersection"
+      ],
+      "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSharedDocumentsRetryTests.swift",
+      "sha256": "a19cf94901c43c78e563c27195573d272adc38b4b06e204ffdac9eacaba7b861"
+    }
+  ],
+  "methods": [
+    "PinkhaResearchSharedDocumentsRetryTests.testCancellationAccessLossAndNewFullReadRetireEveryRetryToken",
+    "PinkhaResearchSharedDocumentsRetryTests.testEmptySuccessfulSnapshotIsRetainedAndNeverTreatedAsFailure",
+    "PinkhaResearchSharedDocumentsRetryTests.testMalformedRetryResultsCannotPublishOrReplaceTheOtherSide",
+    "PinkhaResearchSharedDocumentsRetryTests.testOnlyFailedTerminalSideCanRetryAndOldFullReadCannotCompleteIt",
+    "PinkhaResearchSharedDocumentsRetryTests.testOrdinaryFailureAllowsNewRetryButOldRetryCannotReplaceOrCancelIt",
+    "PinkhaResearchSharedDocumentsRetryTests.testRetryFirstRetainsSecondSnapshotAndItsCoverageIndependently",
+    "PinkhaResearchSharedDocumentsRetryTests.testRetryRequiresExactPairScopeGenerationAndCompleteCapturePayloads",
+    "PinkhaResearchSharedDocumentsRetryTests.testRetrySecondRetainsCompleteFirstSnapshotAndBuildsOriginalIntersection",
+    "PinkhaResearchSharedDocumentsRetryTests.testRetrySuccessStillRequiresBothFreshLinksAndFullCaptureWitnessForOpening",
+    "PinkhaResearchSharedDocumentsRetryTests.testTwoFailedSidesRetrySequentiallyWithoutPublishingPartialIntersection",
+    "PinkhaResearchSharedDocumentsTests.testCanonicalIntersectionPreservesBothOriginalTargetsAndAllFields",
+    "PinkhaResearchSharedDocumentsTests.testCapturePairRequiresDistinctCanonicalSourcesAndExactScope",
+    "PinkhaResearchSharedDocumentsTests.testExactObjectAndRecordBytesDoNotMergeDifferentTargets",
+    "PinkhaResearchSharedDocumentsTests.testForeignSpaceWrongSourceAndMissingNativeTargetsAreRejected",
+    "PinkhaResearchSharedDocumentsTests.testOpeningRequiresTheOriginalRecordInFreshSharedEvidence",
+    "PinkhaResearchSharedDocumentsTests.testPartialFailureCancellationRetirementAndLateResultsStaySeparate",
+    "PinkhaResearchSharedDocumentsTests.testReloadedCapturesMustMatchTheirCompleteRecordedPayload",
+    "PinkhaResearchSharedDocumentsTests.testThousandsOfReturnedTargetsHaveNoMissingExtraOrDuplicateSharedObjects"
+  ],
+  "schema": "pinkha-original-shared-documents-core18-method-map/1",
+  "source": "9585573de71ff804c0f8ac39e442761c23e2340a",
+  "testSourceUnchanged": true
+}

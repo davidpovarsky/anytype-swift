@@ -60,8 +60,7 @@ public struct PinkhaResearchTopicQuestions: Sendable {
 
         public func sourceInput(for sourceID: UUID) throws -> PinkhaResearchSourceQuestions.Input {
             guard let source = groupInput.source(for: sourceID) else { throw PinkhaResearchError.missingItem }
-            return try .init(source: source, questions: questions, spaceID: spaceID,
-                             objectID: objectID, questionSnapshotID: questionSnapshotID)
+            return try questionInput.retargeted(to: source)
         }
 
         public static func == (lhs: Self, rhs: Self) -> Bool {
@@ -131,6 +130,17 @@ public struct PinkhaResearchTopicQuestions: Sendable {
         fileprivate let records: PinkhaResearchCitationReview.Input
     }
 
+    /// A filtered question selection with the complete original group authority.
+    /// Captures and editions remain separate witnesses even when they support
+    /// the same question. This request alone does not authorize presentation.
+    public struct StudyRequest: Sendable {
+        public let input: Input
+        public let questionIDs: [UUID]
+        public let startingQuestionID: UUID
+        fileprivate let allRows: [Row]
+        fileprivate let coverage: [Coverage]
+    }
+
     public let id = UUID()
     public let input: Input
     public let rows: [Row]
@@ -148,12 +158,14 @@ public struct PinkhaResearchTopicQuestions: Sendable {
         self.records = proof
         var matches: [UUID: [Match]] = [:]
         var coverage: [Coverage] = []
-        // One original resolver at a time; no provider calls or parallel native
-        // reads. Each distinct capture/edition remains a separate provenance.
+        // Prepare the accepted questions, all-kind collision counts and reference
+        // buckets once. Each original capture still validates its own Input and
+        // receives distinct coverage, UUID, ordinal and edition provenance.
+        var batch = PinkhaResearchSourceQuestions.Batch(
+            input: try input.sourceInput(for: input.sources[0].id), records: records)
         for (ordinal, source) in input.sources.enumerated() {
             try Task.checkCancellation()
-            let resolved = PinkhaResearchSourceQuestions(input: try input.sourceInput(for: source.id),
-                                                         records: records)
+            let resolved = try batch.projection(input: input.sourceInput(for: source.id))
             coverage.append(Coverage(sourceID: source.id, sourceOrdinal: ordinal, questionCount: resolved.rows.count,
                                      unavailableRecordCount: resolved.unavailableRecordCount))
             for row in resolved.rows {
@@ -166,6 +178,67 @@ public struct PinkhaResearchTopicQuestions: Sendable {
             guard let provenance = matches[question.id], !provenance.isEmpty else { return nil }
             return Row(question: question, matches: provenance, input: input, records: proof)
         }
+    }
+
+    /// Local presentation filters reuse the original board's question matching.
+    /// Each returned row is the original token with its full input and canonical
+    /// witness. A capture facet never trims the row's other matching captures.
+    public func filteredRows(query: String = "", questionKind: PinkhaQuestionKind? = nil,
+                             includesResolved: Bool = true, sourceID: UUID? = nil) -> [Row] {
+        let matching = PinkhaResearchBoardProjection(
+            spaceID: input.spaceID, sources: [], questions: rows.map(\.question), related: nil,
+            query: query, includesResolved: includesResolved, questionKind: questionKind)
+        let questionIDs = Set(matching.questions.map(\.id))
+        return rows.filter { row in
+            questionIDs.contains(row.id)
+                && (sourceID.map { selected in row.matches.contains { $0.sourceID == selected } } ?? true)
+        }
+    }
+
+    /// Capture the current local list in its original order, including the exact
+    /// capture facet. The original authorized supplier must be read again before
+    /// this selection can enter the existing QuestionStudy working set.
+    public func prepareStudy(query: String = "", questionKind: PinkhaQuestionKind? = nil,
+                             includesResolved: Bool = true, sourceID: UUID? = nil,
+                             startingAt questionID: UUID? = nil) throws -> StudyRequest {
+        try Task.checkCancellation()
+        let selected = filteredRows(query: query, questionKind: questionKind,
+                                    includesResolved: includesResolved, sourceID: sourceID)
+        guard let first = selected.first else { throw PinkhaResearchError.missingItem }
+        let startingID = questionID ?? first.id
+        guard selected.contains(where: { $0.id == startingID }) else {
+            throw PinkhaResearchError.missingItem
+        }
+        return StudyRequest(input: input, questionIDs: selected.map(\.id),
+                            startingQuestionID: startingID, allRows: rows, coverage: coverage)
+    }
+
+    /// Resolve on the fresh authorized projection. Compare the complete ordered
+    /// canonical witness once, then every unfiltered row, match and coverage entry.
+    /// A visible subset never narrows admission to only its displayed questions.
+    public func study(for request: StudyRequest) throws -> PinkhaResearchQuestionStudy {
+        try Task.checkCancellation()
+        guard input == request.input, let expectedFirst = request.allRows.first,
+              records.matches(expectedFirst.records), rows.count == request.allRows.count,
+              coverage.count == request.coverage.count,
+              zip(rows, request.allRows).allSatisfy({ current, expected in
+                  current.id == expected.id && current.matches == expected.matches
+              }),
+              zip(coverage, request.coverage).allSatisfy({ current, expected in
+                  current.sourceID == expected.sourceID && current.sourceOrdinal == expected.sourceOrdinal
+                      && current.questionCount == expected.questionCount
+                      && current.unavailableRecordCount == expected.unavailableRecordCount
+              }) else { throw PinkhaResearchError.missingItem }
+        let selectedIDs = Set(request.questionIDs)
+        let questions = rows.filter { selectedIDs.contains($0.id) }.map(\.question)
+        guard questions.map(\.id) == request.questionIDs else {
+            throw PinkhaResearchError.missingItem
+        }
+        let study = try PinkhaResearchQuestionStudy(questions: questions, spaceID: input.spaceID,
+            objectID: input.objectID, snapshotID: input.questionSnapshotID,
+            startingAt: request.startingQuestionID)
+        try Task.checkCancellation()
+        return study
     }
 
     /// Called on a fresh authorized projection. Identical visible labels or

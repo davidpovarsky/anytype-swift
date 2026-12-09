@@ -1,0 +1,73 @@
+{
+  "schema": "pinkha.original-callout-independent-source-review.v1",
+  "reviewer": {
+    "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "task": "/root/pdf_export_r2"
+  },
+  "producerTask": "1221279543708837",
+  "verdict": "SOURCE_CLEAR_FOR_ORIGINAL_CORE_DOCX_INCREMENT",
+  "actionableFindings": [],
+  "scope": [
+    "Full 11,225-byte Core source",
+    "Full 55,518-byte original DOCX writer successor",
+    "Full 20,254-byte ten-method original PinkhaKit fixture",
+    "All 7 Core and 5 DOCX whole-byte forward and reverse operations",
+    "Original fixed-83e UI/capture/color/emoji/provider contracts"
+  ],
+  "source": {
+    "core": "0b5273bfc67535c97bd947e0a2c00e09c08be8904017469c056ca6fc857cb825",
+    "docx": "d70716b0b340b2613c6d048e1f02538202bad47de9038d37d77aae21579395c6",
+    "fixture": "4f49c275df0893acafd0f6d8cd219dd638cd939e123332788b8a377973d35591",
+    "inverse": "1f0356ccab4e2018f8f3daa6833dd9cf0f435aafcc924ec752f148d2640afda2"
+  },
+  "mechanicalProof": {
+    "path": "complete-original-callout-source-mechanical-peer-r1.json",
+    "bytes": 12139,
+    "sha256": "320b8bed609ca9b908074d0bb81ba3aa28a5c8d061e2cf0c01befe5c0f070f70"
+  },
+  "findings": [
+    {
+      "area": "Exporter capability",
+      "result": "The new supportsCallouts argument defaults to false. DOCX opts in explicitly. The unchanged PDF and other default callers continue to reject projected callouts. Navigation and original footnote projection use requireExportable:false and still validate structural identities. No silent plain-paragraph acceptance."
+    },
+    {
+      "area": "Canonical presentation",
+      "result": "Optional transient metadata preserves the original paragraph text and paragraph style. Original resolved Emoji.value is carried unchanged; no invented Unicode classifier or palette is added. The existing opaque RGB projection supplies the background. Nonempty imageID is retained for provenance but DOCX explicitly throws until its original image provider is supported."
+    },
+    {
+      "area": "Text, RTL, formatting, links",
+      "result": "The original run function renders the icon as a separate run, using its existing Hebrew/escaping behavior. Paragraph w:bidi, alignment and original logical indentation remain unchanged. The native text and every UTF-16 inline range remain unshifted. Original inline/color/links/marker machinery is byte-exact outside the two intentional insertions into paragraph. Physical Word layout and glyph appearance are not source acceptance."
+    },
+    {
+      "area": "Footnotes and tables",
+      "result": "Original rendering traversals are unchanged. Callout metadata is allowed only for plain text blocks with no table/image payload, so actual table-cell paragraphs and original note body paragraphs can carry it without conflating table roots or images. Original note marker remains first; the icon is inserted after it. Body-note separation, canonical IDs, table order and reference colors are covered by the real writer fixture."
+    },
+    {
+      "area": "XML and provenance",
+      "result": "The new metadata uses the original xml escape function, including numeric escapes preserving tab/newline/CR through attribute normalization. It stores the resolved icon string and original RGB without editing canonical text. ImageID throws rather than substituting another icon."
+    },
+    {
+      "area": "Unchanged documents",
+      "result": "The whole-byte inverses reconstruct the entire fixed original Core/DOCX bodies. The no-callout path adds only empty/nil branches; the fixture pins original document and provenance bytes. All existing image-orientation, table, checkbox, numbering, inline, style and source payload logic is retained."
+    },
+    {
+      "area": "Meaningful fixtures",
+      "result": "Ten methods cover explicit opt-in/refusal, full original Hebrew/Unicode text with tabs/newlines, links/colors/offsets, table and footnote callouts, original image-ID refusal, malformed metadata/type combinations, permissive original Emoji contract, unchanged color/range/restriction gates, 1,024-block ordered completeness, unchanged no-callout bytes and already-cancelled export. Baseline/candidate fixture and additive Core schema are physically identical; baseline writer is the exact original."
+    }
+  ],
+  "remainingGates": [
+    "Original Swift/PinkhaKit compilation and actual ten-method execution have NOT_RUN.",
+    "Native UIKit capture remains held and unchanged. This increment alone does not make original App callouts exportable.",
+    "Original custom icon-image capture/provider support remains explicitly unsupported in this DOCX increment.",
+    "Word/LibreOffice visual rendering, iPad/iPhone, full App and TestFlight acceptance are not established by source review."
+  ],
+  "mutations": {
+    "producerSource": false,
+    "producerBranch": false,
+    "Mac": false,
+    "Native": false,
+    "ownReviewEvidenceOnly": true
+  },
+  "atUTC": "2026-12-08T13:31:12.892146+00:00"
+}

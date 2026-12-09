@@ -9,6 +9,7 @@ public actor HandlerKeyStorage<Key: Hashable, Handler: Sendable> {
     
     public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {
         let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()
+        cancellableHandlers[key] = keyStorage
         return await keyStorage.addHandler(handler: handler)
     }
     

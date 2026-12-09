@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "atUTC": "2026-12-08T17:55:42.215447+00:00",
+  "task": "1221292564197486",
+  "productPaths": [
+    "Anytype/Sources/ServiceLayer/FileLimitsStorage/FileLimitsStorage.swift",
+    "AnytypeTests/Services/FileLimitsStorageEventsTests.swift"
+  ],
+  "baseCommit": "83eac610282470663ef9ae493070ee4576f07d49",
+  "sourceOnly": true,
+  "Native": "NOT_RUN",
+  "AppHostedFixtureMethods": [
+    "testUnknownFirstSpaceDoesNotDropLaterNodeAndKnownSpaceUpdates",
+    "testUnknownMiddleSpacePreservesUpdatesOnBothSides",
+    "testRepeatedUnknownSpacesDoNotDropLastValidSpaceValue",
+    "testUnknownLastSpaceStillAllowsFollowingLimitEvent",
+    "testEmptySpaceSnapshotStillAppliesLaterNodeEvents",
+    "testValuesAfterUnknownSpaceRetainOriginalInt64Clamping",
+    "testKnownBatchPreservesFirstMatchingSpaceOrderAndAllMetadata"
+  ],
+  "wholeFileInverseOperations": 6,
+  "productionEventBehaviorChange": "unknown Space event return -> continue; all later valid events remain eligible in original order",
+  "defaultDependencies": "same Container.shared.fileActionsService() and EventBunchSubscribtion.default.addHandler; no global DI mutation",
+  "initialLoadAndNestedMainActorTask": "preserved; no registration/lifecycle/retry scope change",
+  "protocolSHA256": "2cf322ac59cda0f2dfaa97d644bdb9a16ee54db44e611ae104faa6d9fec778e2",
+  "publisherSHA256": "fda68172e1c4e2b9d54d7785287f38c5ba5500e2faddf6ef8c7ece14637df5bd",
+  "numericClamps": 3,
+  "modelsAndDispatcherContractsUnchanged": true,
+  "allSevenMethodsStatus": "NOT_RUN",
+  "sourceBoundaryChecksOnly": true,
+  "ownershipSummarySHA256": "6d01033ae84fad94ddc505a6244227c5b3acf1ed69f0ec8b03b2fd40796746f2",
+  "resourceRoleSHA256": "f97c625809d973d9781a3a81f3d746fc1459a5955cb9b66b3b918b5fe235c21e",
+  "records": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/original/Anytype/Sources/ServiceLayer/FileLimitsStorage/FileLimitsStorage.swift",
+      "bytes": 2058,
+      "sha256": "24d0878b25ad68242880f33f7d859474632efc577e4713efd0a3607a6c1c0ad3"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/FileLimitsStorage/FileLimitsStorage.swift",
+      "bytes": 2697,
+      "sha256": "042b78ed682661bb5295e1b526a213eabfcdc14804db6df0265d37bca6d1bbea"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/candidate/AnytypeTests/Services/FileLimitsStorageEventsTests.swift",
+      "bytes": 11516,
+      "sha256": "d711509a8c8b1a23fced4d1263f3cd187f5317ba318f4966ef3ff8fdecd6fec6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/contracts/NodeUsage.swift",
+      "bytes": 1052,
+      "sha256": "2491e1c2ae8857236a440156e1b1769c8f5067f03d07a66132e15a44acaf2b4e"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/contracts/NodeUsageInfo.swift",
+      "bytes": 479,
+      "sha256": "51186181609ebace58fe58526976d9be354f5b74ff3e8daf7f5651d30d028762"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/contracts/SpaceUsage.swift",
+      "bytes": 731,
+      "sha256": "0f96dddb067b432a1a9b65512ad3f7060bbf13371c8043c3bb47bfc7dc463933"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/contracts/FileActionsServiceProtocol.swift",
+      "bytes": 2786,
+      "sha256": "612368d297e08b3a7dff0cde35cd1b5f844c1d344cb8cd663be85886f6f6743b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/contracts/EventBunchSubscribtion.swift",
+      "bytes": 2004,
+      "sha256": "f40d1e6c6fdec92edda6254c616e30dd6c27d10e4649b563d858fd03b5e153fd"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/contracts/EventsBunch.swift",
+      "bytes": 1675,
+      "sha256": "d22211e73cff92fec10215bec2f2d411dbc5985e905c397c4e622848f6096ad8"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/docs/product-whole-inverse-r1.json",
+      "bytes": 3941,
+      "sha256": "74d00dc610c0bc92f3108e05ce028d0e505fdc062fdaf617eae3c9347c5746c4"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-file-limits-event-batch-preclaim-r1/source-r1/docs/product.diff",
+      "bytes": 2727,
+      "sha256": "07658188525a8964ad5470490aa93d85e129b5ac700e2c0aea87d563a7b26d38"
+    }
+  ]
+}

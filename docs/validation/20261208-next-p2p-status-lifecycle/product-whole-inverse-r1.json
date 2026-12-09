@@ -1,0 +1,65 @@
+{
+  "atUTC": "2026-12-08T17:09:25.817408+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "baseline": {
+    "bytes": 1426,
+    "gitBlobSHA": "d5136be239de15f4434fcbe62733362ab1f8d906",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+    "sha256": "c3e26e543086f365026f306d944e8f8767488c32c3da7216cf93d0db28acd61e"
+  },
+  "candidate": {
+    "bytes": 4179,
+    "gitBlobSHA": "b2fb670c03f7a9eb333f3906d6f28dd28edffac9",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+    "sha256": "e7a65d68a33643f4bd398355a645167e08521cdc0f4ab3505a31999dc01ec4f0"
+  },
+  "fixture": {
+    "bytes": 23171,
+    "gitBlobSHA": "b431222e7440aa46d55fc5770b49ce8deeb7eafa",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-p2p-status-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/P2PStatusStorageLifecycleTests.swift",
+    "sha256": "8655f63f1bfbf3da08cedbc1f975dd33bf9226d15f59ded4b0eb33f94e83574a"
+  },
+  "fixtureCreationOnly": true,
+  "fixtureOriginallyAbsent": true,
+  "nativeTestsRun": 0,
+  "operations": [
+    {
+      "afterOffset": 352,
+      "afterSHA256": "fd9b94cbe75f8c0d257c8823077fdc42b1708f69bf889f61db9d579f678e240a",
+      "beforeOffset": 352,
+      "beforeSHA256": "c3e26e543086f365026f306d944e8f8767488c32c3da7216cf93d0db28acd61e",
+      "count": 1,
+      "new": "    private struct RegistrationState {\n        var isCancelled = false\n        // A weak handle avoids a cycle through the registered event closure.\n        weak var cancellable: AnyCancellable?\n    }\n\n    private let storage = AtomicPublishedStorage([String: P2PStatusInfo]())\n    private let registerHandler: @Sendable (@escaping @Sendable (EventsBunch) async -> Void) async -> AnyCancellable\n    private var registration: AtomicStorage<RegistrationState>?\n    private var subscription: AnyCancellable?\n\n    init() {\n        registerHandler = { handler in\n            await EventBunchSubscribtion.default.addHandlerAwaiting(handler)\n        }\n    }\n\n    // The same original event boundary can be suspended deterministically in tests.\n    init(registerHandler: @escaping @Sendable (@escaping @Sendable (EventsBunch) async -> Void) async -> AnyCancellable) {\n        self.registerHandler = registerHandler\n    }",
+      "old": "    private let storage = AtomicPublishedStorage([String: P2PStatusInfo]())\n    private var subscription: AnyCancellable?\n    \n    init() { }"
+    },
+    {
+      "afterOffset": 1476,
+      "afterSHA256": "36be378d016c098a6e1a7778cc2e5a818043dca1b5e9997df7cb29de43fbb91b",
+      "beforeOffset": 1476,
+      "beforeSHA256": "fd9b94cbe75f8c0d257c8823077fdc42b1708f69bf889f61db9d579f678e240a",
+      "count": 1,
+      "new": "    func startSubscription() async {\n        guard !Task.isCancelled else { return }\n\n        let next = AtomicStorage(RegistrationState())\n        let previous = registration\n        registration = next\n        if let previous {\n            Self.cancel(previous)\n        }\n        subscription = nil\n\n        await withTaskCancellationHandler {\n            let registered = await registerHandler { [weak self] events in\n                await self?.handle(events: events, registration: next)\n            }\n\n            // Registration suspends this actor. A stop or later start owns the\n            // state now, so an older completion must only cancel its own handle.\n            guard registration === next else {\n                registered.cancel()\n                return\n            }\n\n            let canInstall = next.access { state in\n                guard !state.isCancelled, !Task.isCancelled else {\n                    state.isCancelled = true\n                    return false\n                }\n                state.cancellable = registered\n                return true\n            }\n            guard canInstall else {\n                registered.cancel()\n                storage.value = [:]\n                return\n            }\n            subscription = registered\n        } onCancel: {\n            Self.cancel(next)\n        }\n    }\n",
+      "old": "    func startSubscription() async {\n        subscription = EventBunchSubscribtion.default.addHandler { [weak self] events in\n            await self?.handle(events: events)\n        }\n    }\n"
+    },
+    {
+      "afterOffset": 2826,
+      "afterSHA256": "1b6af11abdc34d2e7e2287a3f0a79c4d0d5e5c727a7112e4dbffe0eb6adafebe",
+      "beforeOffset": 2826,
+      "beforeSHA256": "36be378d016c098a6e1a7778cc2e5a818043dca1b5e9997df7cb29de43fbb91b",
+      "count": 1,
+      "new": "    func stopSubscriptionAndClean() async {\n        // Cleanup is also valid before a pending registration returns, or after\n        // a cancelled start that never installed a handle.\n        let previous = registration\n        registration = nil\n        if let previous {\n            Self.cancel(previous)\n        }\n        subscription = nil\n        storage.value = [:]\n    }\n",
+      "old": "    func stopSubscriptionAndClean() async {\n        anytypeAssert(subscription.isNotNil, \"Nil subscription in P2PStatusStorage\")\n        subscription = nil\n        storage.value = [:]\n    }\n"
+    },
+    {
+      "afterOffset": 3238,
+      "afterSHA256": "e7a65d68a33643f4bd398355a645167e08521cdc0f4ab3505a31999dc01ec4f0",
+      "beforeOffset": 3238,
+      "beforeSHA256": "1b6af11abdc34d2e7e2287a3f0a79c4d0d5e5c727a7112e4dbffe0eb6adafebe",
+      "count": 1,
+      "new": "    nonisolated private static func cancel(_ registration: AtomicStorage<RegistrationState>) {\n        let cancellable = registration.access { state in\n            state.isCancelled = true\n            let cancellable = state.cancellable\n            state.cancellable = nil\n            return cancellable\n        }\n        // Combine cancellation can invoke arbitrary code. Do not hold the\n        // registration lock while cancelling or publishing.\n        cancellable?.cancel()\n    }\n\n    private func handle(events: EventsBunch, registration: AtomicStorage<RegistrationState>) {\n        for event in events.middlewareEvents {\n            guard self.registration === registration, !registration.value.isCancelled else { return }\n            switch event.value {\n            case .p2PStatusUpdate(let update):\n                storage.value[update.spaceID] = update\n            default:\n                break\n            }\n        }\n    }",
+      "old": "    private func handle(events: EventsBunch) {\n        for event in events.middlewareEvents {\n            switch event.value {\n            case .p2PStatusUpdate(let update):\n                storage.value[update.spaceID] = update\n            default:\n                break\n            }\n        }\n    }"
+    }
+  ],
+  "schema": "pinkha.original-p2p-lifecycle-whole-product-inverse/1",
+  "wholeForwardReverseExact": true
+}

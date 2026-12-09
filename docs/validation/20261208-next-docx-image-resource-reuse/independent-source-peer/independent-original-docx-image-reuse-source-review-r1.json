@@ -1,0 +1,168 @@
+{
+  "schema": "pinkha-research-original-docx-image-resource-reuse-source-peer/1",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_NATIVE9_AND_FULL_EXPORT_APPLICATION_ACCEPTANCE",
+  "actionableFindings": [],
+  "requestedSourceCorrections": [],
+  "scope": {
+    "reviewerAgent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "reviewerRun": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "authorAgent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "authorRun": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "task": "1221298413946491",
+    "sourceOwnershipTransferred": false,
+    "sourceOnly": true,
+    "MacNativeOrCompilerInvoked": false,
+    "productEdited": false,
+    "macSourceMiB": [
+      64,
+      256
+    ],
+    "separateGCPMiB": [
+      256,
+      512
+    ]
+  },
+  "fixedSource": {
+    "parent": "e7f0b77cfe25f7586ede07bed24c95381e3d44e2",
+    "baseline": "bbd77e154a49573205862e36d81f0a159ee2297d",
+    "candidate": "caa917e3ca81693e7d3e572b423afade6f300317",
+    "docs": "3ed7afd7f9ec764da0041b93a8fa0c79d840a32c",
+    "branch": "codex/chatgpt-wave15-next-docx-image-resource-reuse-20261208",
+    "originalSHA256": "d70716b0b340b2613c6d048e1f02538202bad47de9038d37d77aae21579395c6",
+    "candidateSHA256": "d17c70ee6820ef5e2f6f8407cdb66e3f3f2e05233ec5b33c5376b2b0005b72b9",
+    "fixtureSHA256": "bc95cd231e2e7ff56c66957c583435fa3ba87312d50ac15a231ef1d77d45c483",
+    "fixtureBytes": 25260,
+    "wholeInverseSHA256": "53a0993179717b81a59cf130ac2b4afa9f4f551aadacf6a422976bacb3023095"
+  },
+  "independentEvidence": {
+    "fixedProductAndDocsFullBodies": 10,
+    "fixedProductAndDocsBytes": 183911,
+    "allOriginalAndContractFullBodies": 18,
+    "allOriginalAndContractBytes": 388050,
+    "wholeInverseOperations": 3,
+    "forwardAndReverseExact": true,
+    "protectedRetainedOriginals": 17,
+    "protectedRetainedOriginalsUnchanged": true,
+    "originalTaskCancellationCalls": 12,
+    "originalCancellationCallCountUnchanged": true,
+    "fixtureBaselineCandidateIdentical": true,
+    "newFixtureMethodCount": 9,
+    "mechanicalProofSHA256": "1c302a6fa9568ab5d1378cae84b7b8599ef1c8e5309814777da5f7966acb67a5",
+    "mechanicalProofBytes": 31517
+  },
+  "semanticReview": [
+    {
+      "topic": "Exact immutable identity",
+      "result": "CLEAR",
+      "reason": "The new dictionary key is Data(nativeObjectID.utf8), so canonically equivalent but byte-distinct native IDs cannot share a bucket. Within a bucket synthesized PinkhaAuthoringImage equality covers provider-returned Data, format, encoded dimensions, orientation and both strings; the explicit fileName UTF-8 comparison preserves exact name bytes. Both string fields are therefore byte-exact before reuse. No external ID, URL, provider, decoder, formatter or persisted cache is introduced."
+    },
+    {
+      "topic": "Per-occurrence identity and geometry",
+      "result": "CLEAR",
+      "reason": "The original duplicate-block assertion remains before insertion. A successful imageDrawing increments imagesByBlockID exactly once, so count+1 supplies a distinct wp:docPr ID across body and all real footnotes. Original size/scale/indentation calculations execute for every occurrence before lookup. Fallback names now use that occurrence ID, preserving the original sequential names even when media parts are shared."
+    },
+    {
+      "topic": "Resource naming and package relationships",
+      "result": "CLEAR",
+      "reason": "ImageResource.drawingID remains the distinct resource number used by displayTarget; it is intentionally separate from the occurrence's docPr ID. A new resource alone appends to images, so original and display media names cannot collide. The unchanged relationship writer emits each resource once into both document and footnote relationship parts, with the same valid internal target paths and content types."
+    },
+    {
+      "topic": "Native display data",
+      "result": "CLEAR",
+      "reason": "orientedDisplayPNG depends only on the immutable image, not block geometry. Exact reuse can therefore share the separately labeled oriented display PNG while preserving original provider bytes. The entire original ImageIO/CGContext renderer, pixel-depth/profile/ICC/alpha checks and complete decoded-pixel comparison are byte-exact. No tolerance or image validation has been relaxed."
+    },
+    {
+      "topic": "Whole document, footnotes and provenance",
+      "result": "CLEAR",
+      "reason": "The complete parts(), footnote projection and table/snapshot contracts were read. Writer renders original body and original footnote subtrees once. imagesByBlockID still maps every distinct image block to its resource. Unchanged provenance iterates every original snapshot block and uses that block's exact image metadata while recording the shared media target. Text/citations/table identities/callout metadata, ordering, real note markers and formatted source payloads are not deduplicated."
+    },
+    {
+      "topic": "Cancellation and lifetime",
+      "result": "CLEAR",
+      "reason": "All twelve original Task.checkCancellation calls remain, including the imageDrawing entry before the cache lookup, block/footnote/provenance/media loops and original native renderer. All state lives in one synchronous per-export Writer. No asynchronous operation, retained global cache, ownership change or cancellation handler was introduced. Reuse bypasses only a redundant renderer call for an equal immutable image."
+    },
+    {
+      "topic": "Source and existing fixture conservation",
+      "result": "CLEAR",
+      "reason": "Independent Git commits show fixture-only baseline over e7f0, then a single existing writer modification, then only six documentation additions. The three exact inverse operations recover the entire original writer in both directions. Every old test file is unchanged in this chain. Full retained image/orientation/whole-document fixture bodies match their protected hashes; full old image/orientation methods and the relevant original cancellation, footnote, formatting and XML tests were read."
+    },
+    {
+      "topic": "Bounded performance statement",
+      "result": "CLEAR_WITH_EXPLICIT_SCOPE",
+      "reason": "The source removes duplicate package media and repeated orientation conversion for an exact capture within one export. It still keeps all occurrence/provenance work and compares full immutable data on lookup. The per-native-ID variant bucket is a linear search. No measured wall-clock, universal complexity improvement, peak-memory reduction, Native pass or external-reader fidelity is inferred from this source review."
+    }
+  ],
+  "fixtureReview": [
+    {
+      "method": "testRepeatedUprightNativeImagesReuseMediaButKeepEveryOccurrence",
+      "checks": "Real PNG and JPEG; 32 occurrences; one exact provider media payload; all sequential IDs, embeds and raw Unicode metadata; both relationship parts."
+    },
+    {
+      "method": "testRepeatedOrientedImageSharesExactNativeDisplayAcrossBodyAndRealFootnote",
+      "checks": "Real PNG orientation6/JPEG5; genuine anchored note subtree; three drawing occurrences across body and note; exact shared display result versus original single export; original layer and note references."
+    },
+    {
+      "method": "testSameNativeIdentityWithDifferentProviderBytesOrDimensionsStaysSeparate",
+      "checks": "Distinct native bytes and dimensions under one ID remain distinct resources; a later exact repeated capture selects its original resource; per-occurrence metadata and IDs remain."
+    },
+    {
+      "method": "testByteDistinctNativeIdentitiesAndNamesNeverCollapseUnderUnicodeEquality",
+      "checks": "Actual composed/decomposed equal Swift Strings with different UTF-8; distinct opaque IDs and names stay separate; later exact same value reuses; exact provenance bytes."
+    },
+    {
+      "method": "testSharedMediaKeepsPerOccurrenceDrawingIDsFallbackNamesAndGeometry",
+      "checks": "Large image repeated at three real insets plus small unique image; unique drawing IDs/fallback names; correct aspect ratio/page fit and no upscale."
+    },
+    {
+      "method": "testSameIdentityWithDifferentNativeOrientationsRetainsBothOriginalResources",
+      "checks": "Same native ID/name but actual upright and turned payloads; separate original resources and exactly one display resource for the turned image."
+    },
+    {
+      "method": "testReuseLivesOnlyInsideOneOriginalExport",
+      "checks": "Repeated first export, changed capture in second export, and byte-identical re-export of the first full parts; no cross-export cache contamination."
+    },
+    {
+      "method": "testRepeatedMediaPreservesOriginalCalloutTableColorLinksAndFootnoteContent",
+      "checks": "Original native image occurrences in body and note, complete block provenance, table cells, callout emoji/background, text color, external link, Hebrew/decomposed text and note marker."
+    },
+    {
+      "method": "testLongOriginalDocumentRetainsEveryBlockWithOneExactImagePayload",
+      "checks": "512 original blocks with256 image occurrences; deterministic media byte count, all exact text runs, all block IDs and all drawing/provenance occurrences; no timing claim."
+    }
+  ],
+  "limitations": {
+    "SwiftCompilation": "NOT_RUN",
+    "newNativeMethods": "9 NOT_RUN",
+    "oldOriginalSuites": "NOT_RUN by this peer",
+    "AppWordPDFDevice": "NOT_RUN",
+    "fullVisualExportAcceptance": "OPEN",
+    "timing": "NOT_MEASURED",
+    "macAction": "NONE",
+    "archiveOrResourceDisposition": "NONE",
+    "historicalDirtyOrUnknownOwners": "Retained; no release or reassignment"
+  },
+  "classification": {
+    "safeFiles": "Only the four files enumerated by delivery-r1.json are public-safe own source-review artifacts.",
+    "privateInputs": "Fresh full task/heartbeat authority, fixed response/intake packet, raw diagnostics and packet chunks remain GCP-only. Safe proof uses path/hash references only."
+  },
+  "reviewerDiagnostics": {
+    "canonicalHeartbeatLookup": "Initial reviewer intake incorrectly assumed one heartbeat file per run across projects; it refused before source input or product writes. The exact known Anytype/Pinkha project-specific record was then read, with original failure retained privately. This did not change source or findings.",
+    "footnoteLocator": "A guessed PinkhaFootnoteProjection.swift path returned404; the actual original type is in Authoring/Footnotes/PinkhaFootnotes.swift. The full fixed baseline body was then read and hash-verified. No product defect or source correction inferred."
+  },
+  "atUTC": "2026-12-08T20:07:28.801275+00:00",
+  "mechanicalProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-docx-native-image-resource-reuse-source-peer-r1/complete-original-docx-image-reuse-mechanical-review-r1.json",
+    "bytes": 31517,
+    "sha256": "1c302a6fa9568ab5d1378cae84b7b8599ef1c8e5309814777da5f7966acb67a5"
+  },
+  "privateAuthority": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-docx-native-image-resource-reuse-source-peer-r1/private-fresh-authority-intake-r1.json",
+    "bytes": 26932,
+    "sha256": "4b6cf0d9cbf5c3ea747a2d6bc01779325c2f18052c4a34d9716cb9cf834ebe16"
+  },
+  "privateFullFixedIntake": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-docx-native-image-resource-reuse-source-peer-r1/complete-independent-fixed-source-intake-r1.private.json",
+    "bytes": 485203,
+    "sha256": "e8289ab7002d2d9802b28519250a0841cd13ad2cac9d48f3b92d54651c40f4dc"
+  }
+}

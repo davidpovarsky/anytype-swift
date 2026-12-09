@@ -1,0 +1,12 @@
+{
+  "allThreeFullLifetimeMethodBodiesEqualAfterCorrectExtraction": true,
+  "correction": "Require the complete method signature including its opening brace, with exactly one match.",
+  "fixtureEditedForCorrection": false,
+  "initialCheck": "Unqualified start/stop signatures matched the protocol declaration before the actor method.",
+  "initialStdout": "Traceback (most recent call last):\n  File \"/var/lib/sentinelx/uploads/.sentinelx_uploads/script_job_7f4a87dd12f44d96a37adb8763bc9718/engine_p2p_original_lifecycle_source.py\", line 49, in <module>\n    a=method(d['acceptedSyncSource'],sig);b=method(d['candidate'],sig);assert a==b;reused[sig]={'bytes':len(a.encode()),'sha256':sha(a.encode()),'fullBytesEqual':True}\n                                                                              ^^^^\nAssertionError",
+  "kind": "SOURCE_MECHANICAL_CHECKER_ONLY",
+  "nativeInvocations": 0,
+  "runtimeSourceEditedForCorrection": false,
+  "schema": "pinkha.p2p-source-checker-signature-diagnostic/1",
+  "sourceBeforeAndAfterSame": true
+}

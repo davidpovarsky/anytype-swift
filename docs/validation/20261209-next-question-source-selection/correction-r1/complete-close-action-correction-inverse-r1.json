@@ -1,0 +1,28 @@
+{
+  "schema": "question-copy-close-correction-r1",
+  "before": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+    "bytes": 35168,
+    "sha256": "bc1b677520d75f87b4f11fd50d6966a8c9b92c102f6f7d58ce272d6161bfcb5e",
+    "gitBlob": "d37582805ac00276165ee6f8a103cbf627403fe6"
+  },
+  "after": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+    "bytes": 35193,
+    "sha256": "25728c5904fcc7984effe93a84cbe15d317a1fc168693495bf9300f662c11b0b",
+    "gitBlob": "8a5459d44a54998c0396c97df777557480992b7d"
+  },
+  "operation": {
+    "before": "Button(tr(\"סגירה\", \"Close\")) { dismiss() }",
+    "after": "Button(tr(\"סגירה\", \"Close\")) { retireSourceCitations(); dismiss() }"
+  },
+  "fullForwardEqual": true,
+  "fullReverseEqual": true,
+  "finding": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/source-correction-r1/independent-close-action-finding-r1.json",
+    "bytes": 533,
+    "sha256": "f8b0c756adef424c22fbc983e491a5b802a7596cf290450037ef9605cb01fe21",
+    "gitBlob": "2f0ce0f18175bd9845677b5b441a4cf2f199dfaf"
+  },
+  "allOtherOriginalAndR1SourceBytesUnchanged": true
+}

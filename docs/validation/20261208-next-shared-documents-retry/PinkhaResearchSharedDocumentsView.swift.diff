@@ -1,0 +1,68 @@
+--- a/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSharedDocumentsView.swift
++++ b/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSharedDocumentsView.swift
+@@ -159,7 +159,19 @@
+             let source = input.source(for: side)
+             AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)
+             if load.isLoading(side) { ProgressView() }
+-            if let error = load.failure(for: side) { errorRow(error) }
++            if let error = load.failure(for: side) {
++                errorRow(error)
++                if load.canRetry(side) {
++                    Button(tr("ניסיון חוזר למקור זה", "Retry this source")) { retry(side) }
++                        .disabled(isOpening || model.isLoading || model.isSaving)
++                        .accessibilityIdentifier("pinkha-shared-documents-retry-\(side.rawValue)")
++                    AnytypeText(tr(
++                        "הניסיון החוזר קורא מקור זה בלבד. תוצאה מוצלחת של המקור האחר נשמרת מהקריאה הקודמת; פתיחת מסמך בודקת שוב את שני המקורות.",
++                        "Retry reads only this source. Any successful result for the other source is kept from its earlier read; opening a document checks both sources again."),
++                        style: .caption1Regular)
++                        .foregroundStyle(Color.Text.secondary)
++                }
++            }
+             if let snapshot = load.snapshot(for: side) {
+                 AnytypeText(coverageText(snapshot.coverage), style: .caption1Regular)
+                     .foregroundStyle(Color.Text.secondary)
+@@ -214,6 +226,44 @@
+         } catch { load.discard(error: error) }
+     }
+ 
++    private func retry(_ side: PinkhaResearchSharedDocuments.Side) {
++        guard contextIsCurrent, !isOpening, !load.isLoading, let input = load.input,
++              let request = load.beginRetry(side, input: input) else { return }
++        task?.cancel()
++        let operation = UUID()
++        generation = operation
++        task = Task { @MainActor in
++            defer { if generation == operation { task = nil } }
++            do {
++                // The original method freshly authorizes this read and checks
++                // both complete captures around the unchanged provider call.
++                let snapshot = try await model.sharedDocumentsSnapshot(input, side: side)
++                try Task.checkCancellation()
++                guard generation == operation, load.isCurrent(request) else { return }
++                try model.validateSharedDocumentsSnapshot(input)
++                _ = try load.complete(snapshot, for: request)
++            } catch is CancellationError {
++                if generation == operation { _ = load.cancel(request) }
++            } catch {
++                guard generation == operation, load.isCurrent(request) else { return }
++                if error is TorahRelatedDocumentsAccessError {
++                    load.discard(error: error)
++                    return
++                }
++                do {
++                    // A retry failure cannot authorize retaining the other
++                    // result. Re-admit the original complete pair first.
++                    try await model.validateSharedDocumentsRead(input)
++                    try Task.checkCancellation()
++                    guard generation == operation, load.isCurrent(request) else { return }
++                    _ = load.fail(error, for: request)
++                } catch {
++                    if generation == operation { load.discard(error: error) }
++                }
++            }
++        }
++    }
++
+     private func open(_ record: TorahRelatedDocument, side: PinkhaResearchSharedDocuments.Side,
+                       review: PinkhaResearchSharedDocuments) {
+         guard contextIsCurrent, !isOpening, !load.isLoading, load.review?.input == review.input else { return }

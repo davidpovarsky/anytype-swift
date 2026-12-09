@@ -1,0 +1,21 @@
+{
+  "NativeReplay": false,
+  "candidateCountsFunction": "def counts(data):\n ns={'re':re,'logText':data.decode()};exec(compile(counter_source,'exact-original-counter-lines','exec'),ns)\n started=ns['startedNames'];passed=ns['passedNames']\n return {'starts':len(started),'passes':len(passed),'exactStarted':collections.Counter(started)==collections.Counter(expected),'exactPassed':collections.Counter(passed)==collections.Counter(expected),'strictPass':collections.Counter(started)==collections.Counter(expected) and collections.Counter(passed)==collections.Counter(expected) and 'Executed 18 tests, with 0 failures' in ns['logText']}\n",
+  "checker": {
+    "bytes": 9946,
+    "gitBlob": "a495550e67b3df2a31172dc8614f82313b19c7a8",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/parser-r3-observed-shared18-boundary/verify-original-shared18-focused-parser-regression-r1.py",
+    "sha256": "f6c74ea2e40a6740ef7619d52e00ba378f5a8c41f8fa9283e6c78a54bac8bc57"
+  },
+  "controlsPlanned": 14,
+  "countsChange": "Exactly one 27 to 18 selected-suite literal; original counter lines and Native predicate are loaded byte-for-byte from the immutable executed current controller. No old controls rerun.",
+  "originalChecker": {
+    "bytes": 9802,
+    "gitBlob": "1c1c2480a2a25eea6425ee0c386896410e6d7d42",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/parser-r2-observed-failed-boundary/source-controls-checker-r1.py",
+    "sha256": "144a2b5a3224c09359552ee2550ec4d4de6e8515d4521934b39e9339a62b8536"
+  },
+  "originalCountsFunction": "def counts(data):\n ns={'re':re,'logText':data.decode()};exec(compile(counter_source,'exact-original-counter-lines','exec'),ns)\n started=ns['startedNames'];passed=ns['passedNames']\n return {'starts':len(started),'passes':len(passed),'exactStarted':collections.Counter(started)==collections.Counter(expected),'exactPassed':collections.Counter(passed)==collections.Counter(expected),'strictPass':collections.Counter(started)==collections.Counter(expected) and collections.Counter(passed)==collections.Counter(expected) and 'Executed 27 tests, with 0 failures' in ns['logText']}\n",
+  "schema": "pinkha-original-parser-focused-checker-derivation/1",
+  "unchangedCountsFunctionAfterInverse": true
+}

@@ -40,8 +40,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         }
     }
 
-    public enum ActionKind: Equatable, Sendable { case previous, next, open, edit }
-    public enum Phase: Equatable, Sendable { case reviewing, checking, dismissingReview, checkingEditor, editing, refreshing, retired }
+    public enum ActionKind: Equatable, Sendable { case previous, next, open, edit, select(UUID), changeState }
+    public enum Phase: Equatable, Sendable { case reviewing, selecting, checking, savingState, dismissingReview, checkingEditor, editing, refreshing, retired }
 
     public struct Action: Identifiable, Sendable {
         public let id: UUID
@@ -53,6 +53,7 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         public let target: Entry
         fileprivate let epoch: UUID
         fileprivate let targetIndex: Int
+        fileprivate let capturedEntries: [Entry]?
 
         /// Full original payload checks happen at explicit action time, including
         /// after the real review dismissal before the original editor is opened.
@@ -60,9 +61,29 @@ public struct PinkhaResearchQuestionStudy: Sendable {
             guard scope == Scope(spaceID: spaceID, objectID: objectID) else {
                 throw PinkhaResearchError.invalidScope
             }
+            if let capturedEntries {
+                // The index keeps the whole captured authority, including rows
+                // outside the visible viewport. Group once for a linear read.
+                let byID = Dictionary(grouping: questions, by: \.id)
+                for entry in capturedEntries {
+                    try entry.validate(questions: byID[entry.id] ?? [], scope: scope)
+                }
+                return
+            }
             try source.validate(questions: questions, scope: scope)
             if target != source { try target.validate(questions: questions, scope: scope) }
         }
+    }
+
+    /// A transient ticket for the same visible review. The original sheet and
+    /// its dismissal/editor callbacks keep their presentation identity.
+    public struct NavigationIndex: Identifiable, Sendable {
+        public let id: UUID
+        public let sessionID: UUID
+        public let snapshotID: UUID
+        public let scope: Scope
+        public let originQuestionID: UUID
+        fileprivate let epoch: UUID
     }
 
     public struct Editor: Identifiable, Sendable {
@@ -89,6 +110,11 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     public private(set) var reviewID = UUID()
     public private(set) var reviewIsVisible = true
     public private(set) var editor: Editor?
+    public private(set) var navigationIndex: NavigationIndex?
+    public private(set) var reviewContentID = UUID()
+    // Captured membership/order never changes, even when refresh marks missing
+    // rows. UUID lookup is independent of text, kind and current array content.
+    private let indexByQuestionID: [UUID: Int]
     private var epoch = UUID()
     private var action: Action?
     private var refresh: Refresh?
@@ -108,8 +134,10 @@ public struct PinkhaResearchQuestionStudy: Sendable {
             return Entry(input: input, isMissing: false)
         }
         entries = captured
+        indexByQuestionID = Dictionary(uniqueKeysWithValues:
+            captured.enumerated().map { ($0.element.id, $0.offset) })
         if let questionID {
-            guard let start = captured.firstIndex(where: { $0.id == questionID }) else {
+            guard let start = indexByQuestionID[questionID] else {
                 throw PinkhaResearchError.missingItem
             }
             index = start
@@ -131,6 +159,83 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         }
     }
 
+    public func position(of questionID: UUID) -> Int? { indexByQuestionID[questionID] }
+
+    public mutating func beginNavigationIndex() -> NavigationIndex? {
+        guard phase == .reviewing, !needsRefresh, reviewIsVisible else { return nil }
+        let ticket = NavigationIndex(id: UUID(), sessionID: id, snapshotID: snapshotID,
+                                     scope: scope, originQuestionID: current.id, epoch: epoch)
+        // Retire callbacks from the old card immediately, including returning to
+        // this same question. The outer sheet's reviewID stays unchanged.
+        reviewContentID = UUID()
+        navigationIndex = ticket
+        phase = .selecting
+        return ticket
+    }
+
+    /// Selection and returning to the origin both require the original
+    /// authorized read. Moving to checking consumes this ticket before awaiting.
+    /// The index stays visible, disabled, until that read accepts or fails.
+    public mutating func beginSelection(_ questionID: UUID, from ticket: NavigationIndex) -> Action? {
+        guard phase == .selecting, matches(ticket),
+              let targetIndex = indexByQuestionID[questionID] else { return nil }
+        let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,
+                             scope: scope, kind: .select(questionID), source: current,
+                             target: entries[targetIndex], epoch: epoch,
+                             targetIndex: targetIndex, capturedEntries: entries)
+        action = request
+        phase = .checking
+        return request
+    }
+
+    /// A synchronous failed authority check returns to the retained original
+    /// card with an explicit refresh requirement; it never accepts a target.
+    @discardableResult
+    public mutating func invalidateNavigationIndex(_ ticket: NavigationIndex) -> Bool {
+        guard phase == .selecting, matches(ticket) else { return false }
+        navigationIndex = nil
+        needsRefresh = true
+        phase = .reviewing
+        return true
+    }
+
+    /// A state change belongs to this visible card and the complete captured set.
+    /// It is neither navigation nor an acknowledgement of a native write.
+    public mutating func beginStateChange(from contentID: UUID) -> Action? {
+        guard phase == .reviewing, !needsRefresh, reviewIsVisible,
+              navigationIndex == nil, reviewContentID == contentID,
+              !current.isMissing else { return nil }
+        let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,
+                             scope: scope, kind: .changeState, source: current,
+                             target: current, epoch: epoch, targetIndex: index,
+                             capturedEntries: entries)
+        action = request
+        phase = .checking
+        return request
+    }
+
+    /// Called after the unchanged authorized read. Consume write admission before
+    /// awaiting the original throwing save; preserve the accepted display values.
+    public mutating func beginStateWrite(_ request: Action, at date: Date) -> PinkhaOpenQuestion? {
+        guard phase == .checking, request.kind == .changeState,
+              matches(request) else { return nil }
+        var updated = request.source.question
+        updated.state = updated.state == .resolved ? .open : .resolved
+        updated.updatedAt = date
+        phase = .savingState
+        return updated
+    }
+
+    /// Only the original save acknowledgement admits the existing fresh read.
+    /// The read, not this callback, supplies the state shown in the retained card.
+    public mutating func completeStateWrite(_ request: Action) -> Refresh? {
+        guard phase == .savingState, request.kind == .changeState,
+              matches(request) else { return nil }
+        action = nil
+        reviewContentID = UUID()
+        return startRefresh()
+    }
+
     public mutating func begin(_ kind: ActionKind) -> Action? {
         guard phase == .reviewing, !needsRefresh else { return nil }
         let targetIndex: Int
@@ -144,10 +249,13 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         case .open, .edit:
             guard !current.isMissing else { return nil }
             targetIndex = index
+        case .select, .changeState:
+            // Selection and state changes require their own captured tickets.
+            return nil
         }
         let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,
                              scope: scope, kind: kind, source: current, target: entries[targetIndex],
-                             epoch: epoch, targetIndex: targetIndex)
+                             epoch: epoch, targetIndex: targetIndex, capturedEntries: nil)
         action = request
         phase = .checking
         return request
@@ -157,8 +265,9 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     /// This method fences late, duplicate and superseded read completions.
     @discardableResult
     public mutating func accept(_ request: Action) -> Bool {
-        guard phase == .checking, matches(request) else { return false }
+        guard phase == .checking, request.kind != .changeState, matches(request) else { return false }
         index = request.targetIndex
+        navigationIndex = nil
         if request.kind == .edit {
             phase = .dismissingReview
             reviewIsVisible = false
@@ -171,8 +280,10 @@ public struct PinkhaResearchQuestionStudy: Sendable {
 
     @discardableResult
     public mutating func fail(_ request: Action) -> Bool {
-        guard phase == .checking || phase == .checkingEditor, matches(request) else { return false }
+        guard phase == .checking || phase == .checkingEditor || phase == .savingState,
+              matches(request) else { return false }
         action = nil
+        navigationIndex = nil
         needsRefresh = true
         phase = .reviewing
         if !reviewIsVisible { showReview() }
@@ -183,7 +294,7 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     /// It cannot admit an editor or acknowledge a write.
     public mutating func hideReview(_ presentationID: UUID) {
         guard presentationID == reviewID else { return }
-        if phase == .reviewing || phase == .checking
+        if phase == .reviewing || phase == .selecting || phase == .checking || phase == .savingState
             || (phase == .refreshing && refresh?.originatingReviewID == presentationID) {
             // Closing a visible refresh also retires it; its late completion
             // cannot recreate this presentation. A hidden post-editor refresh
@@ -200,7 +311,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
             retire()
             return nil
         }
-        guard phase == .reviewing || phase == .checking || phase == .dismissingReview else { return nil }
+        guard phase == .reviewing || phase == .selecting || phase == .checking || phase == .savingState
+            || phase == .dismissingReview else { return nil }
         reviewIsVisible = false
         guard phase == .dismissingReview, let action else {
             retire()
@@ -240,6 +352,18 @@ public struct PinkhaResearchQuestionStudy: Sendable {
 
     public mutating func beginRefresh() -> Refresh? {
         guard phase == .reviewing else { return nil }
+        return startRefresh()
+    }
+
+    /// Called only after the original confirmed removal acknowledges success.
+    /// Keep the captured set and last accepted text until its authorized reread;
+    /// acknowledgement alone does not prove that the next read will be absent.
+    public mutating func beginRefreshAfterRemoval(of expected: Entry, from contentID: UUID) -> Refresh? {
+        guard phase == .reviewing, reviewIsVisible, navigationIndex == nil,
+              reviewContentID == contentID, current == expected, !expected.isMissing else { return nil }
+        // Retire callbacks from this card before starting the existing refresh.
+        // The outer review presentation and captured UUID/order stay unchanged.
+        reviewContentID = UUID()
         return startRefresh()
     }
 
@@ -287,6 +411,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         action = nil
         editor = nil
         refresh = nil
+        navigationIndex = nil
+        reviewContentID = UUID()
         epoch = UUID()
     }
 
@@ -309,6 +435,12 @@ public struct PinkhaResearchQuestionStudy: Sendable {
             && action?.id == request.id && request.scope == scope
             && entries.indices.contains(request.targetIndex)
             && entries[request.targetIndex] == request.target
+    }
+
+    private func matches(_ ticket: NavigationIndex) -> Bool {
+        ticket.sessionID == id && ticket.epoch == epoch && ticket.snapshotID == snapshotID
+            && ticket.scope == scope && navigationIndex?.id == ticket.id
+            && ticket.originQuestionID == current.id
     }
 
     private func matches(_ request: Refresh) -> Bool {

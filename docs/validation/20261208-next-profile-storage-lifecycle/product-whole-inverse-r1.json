@@ -1,0 +1,255 @@
+{
+  "schema": "original-profile-whole-source-inverse/1",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "path": "Anytype/Sources/ServiceLayer/ProfileStorage/ProfileStorage.swift",
+  "original": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-profile-storage-lifecycle-preclaim-r1/source-r1/original/Anytype/Sources/ServiceLayer/ProfileStorage/ProfileStorage.swift",
+    "bytes": 1691,
+    "sha256": "2ae8900dbc17706f9d1ae643b4b09a43a2dbf95aeabcda5a954ab424a1228374",
+    "gitBlob": "f831a12df94518de767bcea9f6a4c7ae3c73e5a1"
+  },
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-profile-storage-lifecycle-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/ProfileStorage/ProfileStorage.swift",
+    "bytes": 3897,
+    "sha256": "673f4ba1854f0904f36c98e3cf8dcf95a0fcd99f853633bccf8bb0ab7f3d3897",
+    "gitBlob": "7bbe7cac0c20e5d326303d910aac8f3d0394e6da"
+  },
+  "offsetUnit": "Unicode code points, sequential current body",
+  "operations": [
+    {
+      "offset": 297,
+      "before": "fin",
+      "after": ""
+    },
+    {
+      "offset": 298,
+      "before": "l ",
+      "after": ""
+    },
+    {
+      "offset": 299,
+      "before": "lass",
+      "after": "tor"
+    },
+    {
+      "offset": 452,
+      "before": " = Container.shared.singleObjectSubscriptionService()",
+      "after": ""
+    },
+    {
+      "offset": 511,
+      "before": " = Container.shared.accountManager()",
+      "after": ""
+    },
+    {
+      "offset": 586,
+      "before": "",
+      "after": " nonisolated"
+    },
+    {
+      "offset": 726,
+      "before": "",
+      "after": "    private var session: Session?\n\n    private struct Session: Sendable {\n        let id = UUID()\n        let accountId: String\n        let spaceId: String\n        let objectId: String\n\n        init(account: AccountData) {\n            accountId = account.id\n            spaceId = account.info.techSpaceId\n            objectId = account.info.profileObjectID\n        }\n\n        func matches(_ account: AccountData) -> Bool {\n            accountId.utf8.elementsEqual(account.id.utf8)\n                && spaceId.utf8.elementsEqual(account.info.techSpaceId.utf8)\n                && objectId.utf8.elementsEqual(account.info.profileObjectID.utf8)\n        }\n    }\n"
+    },
+    {
+      "offset": 1409,
+      "before": "",
+      "after": " nonisolated"
+    },
+    {
+      "offset": 1464,
+      "before": "",
+      "after": " nonisolated"
+    },
+    {
+      "offset": 1589,
+      "before": "",
+      "after": "\n        subscriptionService = Container.shared.singleObjectSubscriptionService()\n        accountManager = Container.shared.accountManager()\n    }\n\n    init(\n        subscriptionService: any SingleObjectSubscriptionServiceProtocol,\n        accountManager: any AccountManagerProtocol\n    ) {\n        self.subscriptionService = subscriptionService\n        self.accountManager = accountManager\n    "
+    },
+    {
+      "offset": 2027,
+      "before": "",
+      "after": "\n        guard !Task.isCancelled else { return }\n\n        // Read the account once so the original request cannot mix targets from\n        // different snapshots. The original LoginStateService drains startup\n        // before stopping the underlying subscription.\n        let current = Session(account: accountManager.account)\n        session = current\n        clearProfile()\n"
+    },
+    {
+      "offset": 2505,
+      "before": "a",
+      "after": ""
+    },
+    {
+      "offset": 2506,
+      "before": "co",
+      "after": ""
+    },
+    {
+      "offset": 2507,
+      "before": "ntManag",
+      "after": "rr"
+    },
+    {
+      "offset": 2510,
+      "before": "r.accou",
+      "after": ""
+    },
+    {
+      "offset": 2513,
+      "before": "info.techS",
+      "after": "s"
+    },
+    {
+      "offset": 2544,
+      "before": "a",
+      "after": ""
+    },
+    {
+      "offset": 2545,
+      "before": "co",
+      "after": ""
+    },
+    {
+      "offset": 2546,
+      "before": "ntManag",
+      "after": "rr"
+    },
+    {
+      "offset": 2549,
+      "before": "r.accou",
+      "after": ""
+    },
+    {
+      "offset": 2552,
+      "before": "inf",
+      "after": ""
+    },
+    {
+      "offset": 2553,
+      "before": ".profileO",
+      "after": ""
+    },
+    {
+      "offset": 2559,
+      "before": "D",
+      "after": "d"
+    },
+    {
+      "offset": 2658,
+      "before": "",
+      "after": "await "
+    },
+    {
+      "offset": 2670,
+      "before": "",
+      "after": "receive(detail"
+    },
+    {
+      "offset": 2685,
+      "before": "t",
+      "after": ", f"
+    },
+    {
+      "offset": 2690,
+      "before": "",
+      "after": ": current)\n        }\n\n        if T"
+    },
+    {
+      "offset": 2725,
+      "before": "g",
+      "after": "sk.isCanc"
+    },
+    {
+      "offset": 2735,
+      "before": "",
+      "after": "lled, session?"
+    },
+    {
+      "offset": 2750,
+      "before": "value",
+      "after": "id"
+    },
+    {
+      "offset": 2754,
+      "before": "",
+      "after": "="
+    },
+    {
+      "offset": 2756,
+      "before": "P",
+      "after": "cu"
+    },
+    {
+      "offset": 2759,
+      "before": "of",
+      "after": "rent."
+    },
+    {
+      "offset": 2765,
+      "before": "le(",
+      "after": "d {"
+    },
+    {
+      "offset": 2781,
+      "before": "",
+      "after": "session"
+    },
+    {
+      "offset": 2789,
+      "before": "",
+      "after": "="
+    },
+    {
+      "offset": 2791,
+      "before": "  id: deta",
+      "after": "n"
+    },
+    {
+      "offset": 2794,
+      "before": "s.id,",
+      "after": ""
+    },
+    {
+      "offset": 2807,
+      "before": "    n",
+      "after": "cle"
+    },
+    {
+      "offset": 2811,
+      "before": "me: deta",
+      "after": "rProf"
+    },
+    {
+      "offset": 2818,
+      "before": "s.nam",
+      "after": ""
+    },
+    {
+      "offset": 2819,
+      "before": ",\n                icon: details.objectIconImage,\n                sharedSpacesLimit: details.sharedSpacesLimit\n            ",
+      "after": "("
+    },
+    {
+      "offset": 2878,
+      "before": "",
+      "after": "\n        // Invalidate before the original stop can suspend. A retained callback\n        // must not republish this account while its subscription is retiring.\n        session = nil\n        clearProfile()"
+    },
+    {
+      "offset": 3154,
+      "before": "",
+      "after": "\n    private func receive(_ details: ObjectDetails, for current: Session) {\n        guard !Task.isCancelled, session?.id == current.id else { return "
+    },
+    {
+      "offset": 3305,
+      "before": "",
+      "after": "        guard current.matches(accountManager.account) else {\n            session = nil\n            clearProfile()\n            return\n        }\n        guard details.id.utf8.elementsEqual(current.objectId.utf8) else { return }\n\n        storage.value = Profile(\n            id: details.id,\n            name: details.name,\n            icon: details.objectIconImage,\n            sharedSpacesLimit: details.sharedSpacesLimit\n        )\n    }\n\n    private func clearProfile() {\n        storage.value = Profile(id: \"\", name: \"\", icon: .object(.profile(.placeholder)), sharedSpacesLimit: nil)\n    }\n}\n"
+    }
+  ],
+  "forwardWholeExact": true,
+  "reverseWholeExact": true,
+  "newFixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-profile-storage-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/ProfileStorageLifecycleTests.swift",
+    "bytes": 21124,
+    "sha256": "6457881928e2478046ad9bd5ec6f9562b40da39c8dc70b064013b3d09fd1a20d",
+    "gitBlob": "e060ac469b9b0b8b6dad6c77ef6eeff988617153"
+  },
+  "newFixtureWasAbsentInBase": true,
+  "noSwiftExecution": true
+}

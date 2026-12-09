@@ -11,6 +11,22 @@ public enum PinkhaDocumentReferenceComparison {
     public enum Failure: Error, Sendable, Equatable { case unavailable, changed, chooseTwo, invalidReference }
     public enum Side: Sendable, Equatable { case first, second }
 
+    /// Local chooser filtering only; the full Review and original Input remain
+    /// the authority for selection, comparison and reader handoff.
+    public enum LocationFilter: String, CaseIterable, Sendable {
+        case all, document, block, semantic, invalidSemantic
+
+        fileprivate func includes(_ location: Location) -> Bool {
+            switch self {
+            case .all: return true
+            case .document: return location == .document
+            case .block: return location == .block
+            case .semantic: return location == .semantic
+            case .invalidSemantic: return location == .invalidSemantic
+            }
+        }
+    }
+
     public struct Row: Sendable, Identifiable {
         public let id: Int
         public let record: TorahStoredAssociationRecord
@@ -45,6 +61,31 @@ public enum PinkhaDocumentReferenceComparison {
             }
             self.rows = rows
             otherKindCount = input.records.count - rows.count
+        }
+
+        /// An ordered view of the original occurrences, never a replacement
+        /// Input or a new selection identity. All query terms must match one of
+        /// the displayed label/provider/reference/block/recorded-edition fields.
+        /// Opaque payload and unknown fields remain in the full action witness.
+        public func filteredRows(query: String = "", location: LocationFilter = .all,
+                                 locale: Locale = .current) -> [Row] {
+            let terms = query.split(whereSeparator: { $0.isWhitespace }).map(String.init)
+            guard location != .all || !terms.isEmpty else { return rows }
+            return rows.filter { row in
+                guard location.includes(row.location) else { return false }
+                guard !terms.isEmpty else { return true }
+                let fields = [
+                    TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale),
+                    row.record.item.providerID, row.record.item.canonicalKey,
+                    row.record.blockId ?? "", row.source?.sourceContext?.editionID ?? ""
+                ]
+                return terms.allSatisfy { term in
+                    fields.contains {
+                        $0.range(of: term, options: [.caseInsensitive, .diacriticInsensitive],
+                                 locale: locale) != nil
+                    }
+                }
+            }
         }
 
         fileprivate func row(_ id: Int) throws -> Row {

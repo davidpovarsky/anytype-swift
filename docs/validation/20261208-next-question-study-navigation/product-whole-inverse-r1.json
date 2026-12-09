@@ -1,0 +1,424 @@
+{
+  "Native": 0,
+  "WorkspaceModelAndWorkspaceViewChanged": false,
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "files": [
+    {
+      "child": {
+        "bytes": 16689,
+        "gitBlob": "f87d58099074d001e8ce9c10a3407d3854d4e6ae",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+        "sha256": "af0ea14f431a328fa67a7bcb144cbd84ac8ee0b4a60cb3328bc8d5862a3784e9"
+      },
+      "offsetUnit": "Unicode code point; all intermediate SHA256 hashes are full UTF-8 bytes",
+      "operations": [
+        {
+          "after": "public enum ActionKind: Equatable, Sendable { case previous, next, open, edit, select(UUID) }",
+          "afterOffsets": [
+            1571
+          ],
+          "before": "public enum ActionKind: Equatable, Sendable { case previous, next, open, edit }",
+          "beforeOffsets": [
+            1571
+          ],
+          "childSHA256": "e44582c015fbfb41c5775b729dd785b27da597b741783cd03f9583a8e25af2b1",
+          "count": 1,
+          "parentSHA256": "8b0c59ce85d921730ebafc9aad291e8b0d7b9cad40c2cad976ac1a2c8a49c020"
+        },
+        {
+          "after": "case reviewing, selecting, checking, dismissingReview",
+          "afterOffsets": [
+            1710
+          ],
+          "before": "case reviewing, checking, dismissingReview",
+          "beforeOffsets": [
+            1710
+          ],
+          "childSHA256": "077d1e9a4b8284eb1609d6bc1fe2a5ff06e4e51ab2feffe88c6b7b88c93bf2ef",
+          "count": 1,
+          "parentSHA256": "e44582c015fbfb41c5775b729dd785b27da597b741783cd03f9583a8e25af2b1"
+        },
+        {
+          "after": "        fileprivate let targetIndex: Int\n        fileprivate let capturedEntries: [Entry]?\n",
+          "afterOffsets": [
+            2133
+          ],
+          "before": "        fileprivate let targetIndex: Int\n",
+          "beforeOffsets": [
+            2133
+          ],
+          "childSHA256": "0c24cdee1927b1f3a616ccda88f360e63c8d576414fa8a7a74736e3e645aa450",
+          "count": 1,
+          "parentSHA256": "077d1e9a4b8284eb1609d6bc1fe2a5ff06e4e51ab2feffe88c6b7b88c93bf2ef"
+        },
+        {
+          "after": "            if let capturedEntries {\n                // The index keeps the whole captured authority, including rows\n                // outside the visible viewport. Group once for a linear read.\n                let byID = Dictionary(grouping: questions, by: \\.id)\n                for entry in capturedEntries {\n                    try entry.validate(questions: byID[entry.id] ?? [], scope: scope)\n                }\n                return\n            }\n            try source.validate(questions: questions, scope: scope)\n            if target != source { try target.validate(questions: questions, scope: scope) }",
+          "afterOffsets": [
+            2643
+          ],
+          "before": "            try source.validate(questions: questions, scope: scope)\n            if target != source { try target.validate(questions: questions, scope: scope) }",
+          "beforeOffsets": [
+            2643
+          ],
+          "childSHA256": "3b8499d414d94cb655f26355698e2361616142d060e3a6dd7276548b42fe0f5e",
+          "count": 1,
+          "parentSHA256": "0c24cdee1927b1f3a616ccda88f360e63c8d576414fa8a7a74736e3e645aa450"
+        },
+        {
+          "after": "    /// A transient ticket for the same visible review. The original sheet and\n    /// its dismissal/editor callbacks keep their presentation identity.\n    public struct NavigationIndex: Identifiable, Sendable {\n        public let id: UUID\n        public let sessionID: UUID\n        public let snapshotID: UUID\n        public let scope: Scope\n        public let originQuestionID: UUID\n        fileprivate let epoch: UUID\n    }\n\n    public struct Editor: Identifiable, Sendable {",
+          "afterOffsets": [
+            3273
+          ],
+          "before": "    public struct Editor: Identifiable, Sendable {",
+          "beforeOffsets": [
+            3273
+          ],
+          "childSHA256": "59caef8521aada82ff5ef92ecc1de07727a7ad2134affb1415a585539134dc64",
+          "count": 1,
+          "parentSHA256": "3b8499d414d94cb655f26355698e2361616142d060e3a6dd7276548b42fe0f5e"
+        },
+        {
+          "after": "    public private(set) var editor: Editor?\n    public private(set) var navigationIndex: NavigationIndex?\n    public private(set) var reviewContentID = UUID()\n    // Captured membership/order never changes, even when refresh marks missing\n    // rows. UUID lookup is independent of text, kind and current array content.\n    private let indexByQuestionID: [UUID: Int]\n",
+          "afterOffsets": [
+            4557
+          ],
+          "before": "    public private(set) var editor: Editor?\n",
+          "beforeOffsets": [
+            4557
+          ],
+          "childSHA256": "c25002c5733c63c6ea9d0687b7a8990946021c7e61bfab0c9c4299968f6cffb1",
+          "count": 1,
+          "parentSHA256": "59caef8521aada82ff5ef92ecc1de07727a7ad2134affb1415a585539134dc64"
+        },
+        {
+          "after": "        entries = captured\n        indexByQuestionID = Dictionary(uniqueKeysWithValues:\n            captured.enumerated().map { ($0.element.id, $0.offset) })\n        if let questionID {\n            guard let start = indexByQuestionID[questionID] else {",
+          "afterOffsets": [
+            5845
+          ],
+          "before": "        entries = captured\n        if let questionID {\n            guard let start = captured.firstIndex(where: { $0.id == questionID }) else {",
+          "beforeOffsets": [
+            5845
+          ],
+          "childSHA256": "4cc8e3b9954578e9a1d150d733a861a7d9ab5438a8c27339f06aa473a2a958c6",
+          "count": 1,
+          "parentSHA256": "c25002c5733c63c6ea9d0687b7a8990946021c7e61bfab0c9c4299968f6cffb1"
+        },
+        {
+          "after": "    public func position(of questionID: UUID) -> Int? { indexByQuestionID[questionID] }\n\n    public mutating func beginNavigationIndex() -> NavigationIndex? {\n        guard phase == .reviewing, !needsRefresh, reviewIsVisible else { return nil }\n        let ticket = NavigationIndex(id: UUID(), sessionID: id, snapshotID: snapshotID,\n                                     scope: scope, originQuestionID: current.id, epoch: epoch)\n        // Retire callbacks from the old card immediately, including returning to\n        // this same question. The outer sheet's reviewID stays unchanged.\n        reviewContentID = UUID()\n        navigationIndex = ticket\n        phase = .selecting\n        return ticket\n    }\n\n    /// Selection and returning to the origin both require the original\n    /// authorized read. Moving to checking consumes this ticket before awaiting.\n    /// The index stays visible, disabled, until that read accepts or fails.\n    public mutating func beginSelection(_ questionID: UUID, from ticket: NavigationIndex) -> Action? {\n        guard phase == .selecting, matches(ticket),\n              let targetIndex = indexByQuestionID[questionID] else { return nil }\n        let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,\n                             scope: scope, kind: .select(questionID), source: current,\n                             target: entries[targetIndex], epoch: epoch,\n                             targetIndex: targetIndex, capturedEntries: entries)\n        action = request\n        phase = .checking\n        return request\n    }\n\n    /// A synchronous failed authority check returns to the retained original\n    /// card with an explicit refresh requirement; it never accepts a target.\n    @discardableResult\n    public mutating func invalidateNavigationIndex(_ ticket: NavigationIndex) -> Bool {\n        guard phase == .selecting, matches(ticket) else { return false }\n        navigationIndex = nil\n        needsRefresh = true\n        phase = .reviewing\n        return true\n    }\n\n    public mutating func begin(_ kind: ActionKind) -> Action? {",
+          "afterOffsets": [
+            6829
+          ],
+          "before": "    public mutating func begin(_ kind: ActionKind) -> Action? {",
+          "beforeOffsets": [
+            6829
+          ],
+          "childSHA256": "4f0bd93b01e329fd09b6019108a69f86594e27904cf67f4f78059ee4d20a00ad",
+          "count": 1,
+          "parentSHA256": "4cc8e3b9954578e9a1d150d733a861a7d9ab5438a8c27339f06aa473a2a958c6"
+        },
+        {
+          "after": "        case .open, .edit:\n            guard !current.isMissing else { return nil }\n            targetIndex = index\n        case .select:\n            // Direct selection requires its once-only captured index ticket.\n            return nil\n        }",
+          "afterOffsets": [
+            9254
+          ],
+          "before": "        case .open, .edit:\n            guard !current.isMissing else { return nil }\n            targetIndex = index\n        }",
+          "beforeOffsets": [
+            9254
+          ],
+          "childSHA256": "871628c16ca66c9b0526860adaf865884174ae55fbab45c9b1df622a2551de37",
+          "count": 1,
+          "parentSHA256": "4f0bd93b01e329fd09b6019108a69f86594e27904cf67f4f78059ee4d20a00ad"
+        },
+        {
+          "after": "                             epoch: epoch, targetIndex: targetIndex, capturedEntries: nil)\n",
+          "afterOffsets": [
+            9685
+          ],
+          "before": "                             epoch: epoch, targetIndex: targetIndex)\n",
+          "beforeOffsets": [
+            9685
+          ],
+          "childSHA256": "c132e7668475f7d3d15011f9fe9beea8da079a4d07efc19e827280769cd18abf",
+          "count": 1,
+          "parentSHA256": "871628c16ca66c9b0526860adaf865884174ae55fbab45c9b1df622a2551de37"
+        },
+        {
+          "after": "        index = request.targetIndex\n        navigationIndex = nil\n        if request.kind == .edit {",
+          "afterOffsets": [
+            10169
+          ],
+          "before": "        index = request.targetIndex\n        if request.kind == .edit {",
+          "beforeOffsets": [
+            10169
+          ],
+          "childSHA256": "acd73e78a3ece4b25cba6e86b363851107d604b123bb13afd20ce999cb238391",
+          "count": 1,
+          "parentSHA256": "c132e7668475f7d3d15011f9fe9beea8da079a4d07efc19e827280769cd18abf"
+        },
+        {
+          "after": "        action = nil\n        navigationIndex = nil\n        needsRefresh = true\n        phase = .reviewing",
+          "afterOffsets": [
+            10637
+          ],
+          "before": "        action = nil\n        needsRefresh = true\n        phase = .reviewing",
+          "beforeOffsets": [
+            10637
+          ],
+          "childSHA256": "698903428e83bf092d16ee4babf96a9c15986962e09d868d2dc1020234059f11",
+          "count": 1,
+          "parentSHA256": "acd73e78a3ece4b25cba6e86b363851107d604b123bb13afd20ce999cb238391"
+        },
+        {
+          "after": "        if phase == .reviewing || phase == .selecting || phase == .checking\n",
+          "afterOffsets": [
+            11072
+          ],
+          "before": "        if phase == .reviewing || phase == .checking\n",
+          "beforeOffsets": [
+            11072
+          ],
+          "childSHA256": "7ea7b952bad7749bead65c9ba84b6b949eb83bf3fc3d1348632f65fbf3663f90",
+          "count": 1,
+          "parentSHA256": "698903428e83bf092d16ee4babf96a9c15986962e09d868d2dc1020234059f11"
+        },
+        {
+          "after": "        guard phase == .reviewing || phase == .selecting || phase == .checking || phase == .dismissingReview else { return nil }",
+          "afterOffsets": [
+            11843
+          ],
+          "before": "        guard phase == .reviewing || phase == .checking || phase == .dismissingReview else { return nil }",
+          "beforeOffsets": [
+            11843
+          ],
+          "childSHA256": "6fbebf2bc0a6b112726e90407a1153b19c33ebbb41b0021e0100c6e8c0bef618",
+          "count": 1,
+          "parentSHA256": "7ea7b952bad7749bead65c9ba84b6b949eb83bf3fc3d1348632f65fbf3663f90"
+        },
+        {
+          "after": "        refresh = nil\n        navigationIndex = nil\n        reviewContentID = UUID()\n        epoch = UUID()\n",
+          "afterOffsets": [
+            15367
+          ],
+          "before": "        refresh = nil\n        epoch = UUID()\n",
+          "beforeOffsets": [
+            15367
+          ],
+          "childSHA256": "a185f76a7d67212191ec1a8664c01446e7eec6e9aa4dd797d622946359859787",
+          "count": 1,
+          "parentSHA256": "6fbebf2bc0a6b112726e90407a1153b19c33ebbb41b0021e0100c6e8c0bef618"
+        },
+        {
+          "after": "    private func matches(_ ticket: NavigationIndex) -> Bool {\n        ticket.sessionID == id && ticket.epoch == epoch && ticket.snapshotID == snapshotID\n            && ticket.scope == scope && navigationIndex?.id == ticket.id\n            && ticket.originQuestionID == current.id\n    }\n\n    private func matches(_ request: Refresh) -> Bool {",
+          "afterOffsets": [
+            16253
+          ],
+          "before": "    private func matches(_ request: Refresh) -> Bool {",
+          "beforeOffsets": [
+            16253
+          ],
+          "childSHA256": "af0ea14f431a328fa67a7bcb144cbd84ac8ee0b4a60cb3328bc8d5862a3784e9",
+          "count": 1,
+          "parentSHA256": "a185f76a7d67212191ec1a8664c01446e7eec6e9aa4dd797d622946359859787"
+        }
+      ],
+      "parent": {
+        "bytes": 12672,
+        "gitBlob": "8b2f5b5cfb2cb536c5fe5122d6a9f8a48aabbe67",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+        "sha256": "8b0c59ce85d921730ebafc9aad291e8b0d7b9cad40c2cad976ac1a2c8a49c020"
+      },
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+      "wholeForwardAndReverseExact": true
+    },
+    {
+      "child": {
+        "bytes": 15165,
+        "gitBlob": "416a408621a5a5fd73501cad90a18788049e9b7c",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+        "sha256": "84e1780ae35d51890e966716c3130691c86131d488cba4f455ebaa8405c1ffad"
+      },
+      "offsetUnit": "Unicode code point; all intermediate SHA256 hashes are full UTF-8 bytes",
+      "operations": [
+        {
+          "after": "    private var task: Task<Void, Never>?\n    private var taskID: UUID?\n",
+          "afterOffsets": [
+            472
+          ],
+          "before": "    private var task: Task<Void, Never>?\n",
+          "beforeOffsets": [
+            472
+          ],
+          "childSHA256": "1b887c6e8494aaf73cd31e30bbe5a3d1a1552c7f97e8df8532d4b80a109e5083",
+          "count": 1,
+          "parentSHA256": "1111d811c66c9eb6bbab31e59ba66e4f034769d0578a85d3fb47666de9d7d104"
+        },
+        {
+          "after": "        if state.phase == .retired { task?.cancel(); task = nil; taskID = nil }",
+          "afterOffsets": [
+            1246,
+            2693
+          ],
+          "before": "        if state.phase == .retired { task?.cancel(); task = nil }",
+          "beforeOffsets": [
+            1246,
+            2679
+          ],
+          "childSHA256": "f0547bd6b0360075f2f4364d38185307414d79a874162dc5a2f0a941ff2c0397",
+          "count": 2,
+          "parentSHA256": "1b887c6e8494aaf73cd31e30bbe5a3d1a1552c7f97e8df8532d4b80a109e5083"
+        },
+        {
+          "after": "        taskID = request.id\n        task = Task {\n            defer {\n                if taskID == request.id { task = nil; taskID = nil }\n            }",
+          "afterOffsets": [
+            1541,
+            2900,
+            4008
+          ],
+          "before": "        task = Task {\n            defer { task = nil }",
+          "beforeOffsets": [
+            1541,
+            2802,
+            3812
+          ],
+          "childSHA256": "ba4442ca3e659f34e28914bada58ed69d883d53cf4ca514f0b5b1e00623c0d4d",
+          "count": 3,
+          "parentSHA256": "f0547bd6b0360075f2f4364d38185307414d79a874162dc5a2f0a941ff2c0397"
+        },
+        {
+          "after": "    // Each card callback retains its own content identity. Returning from an\n    // index to the same UUID/snapshot cannot revive the old card's callbacks.\n    func performFromReview(_ kind: PinkhaResearchQuestionStudy.ActionKind, contentID: UUID) {\n        guard acceptsReviewCallback(contentID) else { return }\n        perform(kind)\n    }\n\n    func refreshFromReview(contentID: UUID) {\n        guard acceptsReviewCallback(contentID) else { return }\n        refresh()\n    }\n\n    func showIndex(from contentID: UUID) {\n        guard acceptsReviewCallback(contentID), isCurrent,\n              state.beginNavigationIndex() != nil else { return }\n        error = nil\n    }\n\n    func select(_ questionID: UUID, from ticket: PinkhaResearchQuestionStudy.NavigationIndex) {\n        guard state.navigationIndex?.id == ticket.id else { return }\n        guard isCurrent else {\n            if state.invalidateNavigationIndex(ticket) { error = PinkhaResearchError.missingItem }\n            return\n        }\n        guard let request = state.beginSelection(questionID, from: ticket) else { return }\n        error = nil\n        taskID = request.id\n        task = Task {\n            defer {\n                if taskID == request.id { task = nil; taskID = nil }\n            }\n            do {\n                // The unchanged WorkspaceModel checks the same captured current\n                // authority before and after its original authorized native read.\n                try await model.validateQuestionStudyAction(request)\n                try Task.checkCancellation()\n                _ = state.accept(request)\n            } catch {\n                if state.fail(request) { self.error = error }\n            }\n        }\n    }\n\n    private func acceptsReviewCallback(_ contentID: UUID) -> Bool {\n        contentID == state.reviewContentID && state.navigationIndex == nil\n            && state.reviewIsVisible && state.phase == .reviewing\n    }\n\n    /// This is invoked by WorkspaceView's actual sheet onDismiss, not by",
+          "afterOffsets": [
+            2294
+          ],
+          "before": "    /// This is invoked by WorkspaceView's actual sheet onDismiss, not by",
+          "beforeOffsets": [
+            2294
+          ],
+          "childSHA256": "7a0d71618fdd6022322e0fda504c85bab393b8a195a1b3c9a8b4726758fa3aa9",
+          "count": 1,
+          "parentSHA256": "ba4442ca3e659f34e28914bada58ed69d883d53cf4ca514f0b5b1e00623c0d4d"
+        },
+        {
+          "after": "        task?.cancel()\n        task = nil\n        taskID = nil\n    }\n}",
+          "afterOffsets": [
+            6843
+          ],
+          "before": "        task?.cancel()\n        task = nil\n    }\n}",
+          "beforeOffsets": [
+            6843
+          ],
+          "childSHA256": "cd251242aad2bd81d35dcf49a7a7eabe9c963f70e1b3166ffbf3b193ec10bba2",
+          "count": 1,
+          "parentSHA256": "7a0d71618fdd6022322e0fda504c85bab393b8a195a1b3c9a8b4726758fa3aa9"
+        },
+        {
+          "after": "    let refresh: () -> Void\n    var showIndex: (() -> Void)? = nil\n}",
+          "afterOffsets": [
+            7354
+          ],
+          "before": "    let refresh: () -> Void\n}",
+          "beforeOffsets": [
+            7354
+          ],
+          "childSHA256": "3b25440988d6ec9f93febfbc795ae815669108bf48de21e8e711fa8632a780bf",
+          "count": 1,
+          "parentSHA256": "cd251242aad2bd81d35dcf49a7a7eabe9c963f70e1b3166ffbf3b193ec10bba2"
+        },
+        {
+          "after": "        let snapshot: UUID\n        let reviewContent: UUID\n    }\n",
+          "afterOffsets": [
+            7592
+          ],
+          "before": "        let snapshot: UUID\n    }\n",
+          "beforeOffsets": [
+            7592
+          ],
+          "childSHA256": "e3ac77446ce9ad8967fe0b97a378ce40874da9fb004efa1d096a0875de472ebc",
+          "count": 1,
+          "parentSHA256": "3b25440988d6ec9f93febfbc795ae815669108bf48de21e8e711fa8632a780bf"
+        },
+        {
+          "after": "    var body: some View {\n        let state = session.state\n        let contentID = state.reviewContentID\n        Group {\n            if let ticket = state.navigationIndex {\n                PinkhaResearchQuestionStudyIndexView(session: session, ticket: ticket)\n            } else {\n                PinkhaResearchQuestionReviewView(model: session.model, question: state.current.question,\n                    study: .init(position: state.index + 1, count: state.entries.count,\n                                 missingCount: state.missingCount, isMissing: state.current.isMissing,\n                                 isCurrent: session.isCurrent, isBusy: session.isBusy,\n                                 hasPrevious: state.hasPrevious, hasNext: state.hasNext, error: session.error,\n                                 previous: { session.performFromReview(.previous, contentID: contentID) },\n                                 next: { session.performFromReview(.next, contentID: contentID) },\n                                 open: { session.performFromReview(.open, contentID: contentID) },\n                                 edit: { session.performFromReview(.edit, contentID: contentID) },\n                                 refresh: { session.refreshFromReview(contentID: contentID) },\n                                 showIndex: { session.showIndex(from: contentID) }))\n                    .id(ContentID(question: state.current.id, snapshot: state.snapshotID,\n                                  reviewContent: contentID))\n            }\n        }\n        .accessibilityIdentifier(\"pinkha-question-study\")\n    }\n}\n\n/// Replaces only the inner card while the same original outer review sheet stays\n/// alive. List instantiates visible rows lazily; stable UUIDs remain the identity.\nprivate struct PinkhaResearchQuestionStudyIndexView: View {\n    let session: PinkhaResearchQuestionStudySession\n    let ticket: PinkhaResearchQuestionStudy.NavigationIndex\n    @Environment(\\.dismiss) private var dismiss\n    @Environment(\\.locale) private var locale\n\n    private var he: Bool { locale.language.languageCode?.identifier == \"he\" }\n    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }\n\n    var body: some View {\n        let state = session.state\n        let canSelect = state.phase == .selecting\n        NavigationStack {\n            List {\n                Section {\n                    AnytypeText(tr(\"\\(state.entries.count) \u05e7\u05d5\u05e9\u05d9\u05d5\u05ea \u05d1\u05e1\u05d1\u05d1 \u05d4\u05e0\u05d5\u05db\u05d7\u05d9\",\n                                   \"\\(state.entries.count) questions in this working set\"),\n                                style: .bodyRegular)\n                    if !session.isCurrent {\n                        AnytypeText(tr(\"\u05d4\u05e8\u05e9\u05d9\u05de\u05d4 \u05d4\u05e9\u05ea\u05e0\u05ea\u05d4 \u05d0\u05d5 \u05d0\u05d9\u05e0\u05d4 \u05d6\u05de\u05d9\u05e0\u05d4. \u05d7\u05d6\u05d5\u05e8 \u05dc\u05e7\u05d5\u05e9\u05d9\u05d4 \u05d5\u05e8\u05e2\u05e0\u05df \u05d0\u05ea \u05d4\u05e1\u05d1\u05d1.\",\n                                       \"The snapshot changed or is unavailable. Return to the question and refresh the working set.\"),\n                                    style: .caption1Regular)\n                            .foregroundStyle(Color.Text.secondary)\n                            .accessibilityIdentifier(\"pinkha-question-study-index-stale\")\n                    }\n                    if !canSelect {\n                        ProgressView(tr(\"\u05d1\u05d5\u05d3\u05e7 \u05d0\u05ea \u05d4\u05e7\u05d5\u05e9\u05d9\u05d5\u05ea\u2026\", \"Checking questions\u2026\"))\n                            .accessibilityIdentifier(\"pinkha-question-study-index-checking\")\n                    }\n                } footer: {\n                    Text(tr(\"\u05de\u05d5\u05e4\u05d9\u05e2\u05d5\u05ea \u05db\u05d0\u05df \u05e8\u05e7 \u05d4\u05e7\u05d5\u05e9\u05d9\u05d5\u05ea \u05e9\u05e0\u05db\u05dc\u05dc\u05d5 \u05d1\u05e4\u05ea\u05d9\u05d7\u05ea \u05d4\u05e1\u05d1\u05d1, \u05d1\u05e1\u05d3\u05e8 \u05d4\u05de\u05e7\u05d5\u05e8\u05d9 \u05e9\u05dc\u05d4\u05df.\",\n                            \"Only the questions captured when this working set opened appear here, in their original order.\"))\n                }\n                Section {\n                    ForEach(state.entries) { entry in\n                        Button {\n                            session.select(entry.id, from: ticket)\n                        } label: {\n                            HStack(alignment: .top, spacing: 12) {\n                                VStack(alignment: .leading, spacing: 6) {\n                                    if let position = state.position(of: entry.id) {\n                                        AnytypeText(tr(\"\u05e7\u05d5\u05e9\u05d9\u05d4 \\(position + 1)\", \"Question \\(position + 1)\"),\n                                                    style: .caption1Regular)\n                                            .foregroundStyle(Color.Text.secondary)\n                                    }\n                                    AnytypeText(entry.question.text, style: .bodyRegular)\n                                        .lineLimit(3)\n                                        .fixedSize(horizontal: false, vertical: true)\n                                    AnytypeText(PinkhaResearchQuestionKindText.label(entry.question.kind, hebrew: he),\n                                                style: .caption1Regular)\n                                        .foregroundStyle(Color.Text.secondary)\n                                    AnytypeText(entry.isMissing\n                                        ? tr(\"\u05d0\u05d9\u05e0\u05d4 \u05e7\u05d9\u05d9\u05de\u05ea \u05d1\u05e7\u05e8\u05d9\u05d0\u05d4 \u05d4\u05e2\u05d3\u05db\u05e0\u05d9\u05ea \u00b7 \u05d4\u05d8\u05e7\u05e1\u05d8 \u05d4\u05d0\u05d7\u05e8\u05d5\u05df \u05e0\u05e9\u05de\u05e8 \u05dc\u05e2\u05d9\u05d5\u05df\",\n                                             \"Absent from the current read \u00b7 last accepted text retained\")\n                                        : entry.question.state == .resolved\n                                            ? tr(\"\u05e0\u05e4\u05ea\u05e8\", \"Resolved\") : tr(\"\u05e4\u05ea\u05d5\u05d7\", \"Open\"),\n                                        style: .caption1Regular)\n                                        .foregroundStyle(Color.Text.secondary)\n                                }\n                                .frame(maxWidth: .infinity, alignment: .leading)\n                                if entry.id == ticket.originQuestionID {\n                                    Image(systemName: \"checkmark\")\n                                        .accessibilityHidden(true)\n                                }\n                            }\n                            .contentShape(Rectangle())\n                        }\n                        .buttonStyle(.plain)\n                        .disabled(!canSelect || !session.isCurrent)\n                        .accessibilityValue(entry.id == ticket.originQuestionID\n                            ? tr(\"\u05d4\u05e7\u05d5\u05e9\u05d9\u05d4 \u05d4\u05e0\u05d5\u05db\u05d7\u05d9\u05ea\", \"Current question\") : \"\")\n                        .accessibilityIdentifier(\"pinkha-question-study-index-row-\\(entry.id.uuidString)\")\n                    }\n                }\n            }\n            .navigationTitle(tr(\"\u05d1\u05d7\u05d9\u05e8\u05ea \u05e7\u05d5\u05e9\u05d9\u05d4 \u05d1\u05e1\u05d1\u05d1\", \"Choose a question\"))\n            .navigationBarTitleDisplayMode(.inline)\n            .toolbar {\n                ToolbarItem(placement: .cancellationAction) {\n                    Button(tr(\"\u05d7\u05d6\u05e8\u05d4 \u05dc\u05e7\u05d5\u05e9\u05d9\u05d4\", \"Return to question\")) {\n                        session.select(ticket.originQuestionID, from: ticket)\n                    }\n                    .disabled(!canSelect)\n                    .accessibilityIdentifier(\"pinkha-question-study-index-cancel\")\n                }\n                ToolbarItem(placement: .confirmationAction) {\n                    Button(tr(\"\u05e1\u05d2\u05d9\u05e8\u05ea \u05d4\u05e1\u05d1\u05d1\", \"Close working set\")) { dismiss() }\n                        .accessibilityIdentifier(\"pinkha-question-study-index-close\")\n                }\n            }\n        }\n        .presentationDetents([.medium, .large])\n        .accessibilityIdentifier(\"pinkha-question-study-index-list\")\n    }\n}",
+          "afterOffsets": [
+            7658
+          ],
+          "before": "    var body: some View {\n        let state = session.state\n        PinkhaResearchQuestionReviewView(model: session.model, question: state.current.question,\n            study: .init(position: state.index + 1, count: state.entries.count,\n                         missingCount: state.missingCount, isMissing: state.current.isMissing,\n                         isCurrent: session.isCurrent, isBusy: session.isBusy,\n                         hasPrevious: state.hasPrevious, hasNext: state.hasNext, error: session.error,\n                         previous: { session.perform(.previous) }, next: { session.perform(.next) },\n                         open: { session.perform(.open) }, edit: { session.perform(.edit) },\n                         refresh: { session.refresh() }))\n            .id(ContentID(question: state.current.id, snapshot: state.snapshotID))\n            .accessibilityIdentifier(\"pinkha-question-study\")\n    }\n}",
+          "beforeOffsets": [
+            7658
+          ],
+          "childSHA256": "84e1780ae35d51890e966716c3130691c86131d488cba4f455ebaa8405c1ffad",
+          "count": 1,
+          "parentSHA256": "e3ac77446ce9ad8967fe0b97a378ce40874da9fb004efa1d096a0875de472ebc"
+        }
+      ],
+      "parent": {
+        "bytes": 6205,
+        "gitBlob": "67e9d89a7cce156b291206adfd91e04f309abbe9",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/baseline/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+        "sha256": "1111d811c66c9eb6bbab31e59ba66e4f034769d0578a85d3fb47666de9d7d104"
+      },
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+      "wholeForwardAndReverseExact": true
+    },
+    {
+      "child": {
+        "bytes": 21279,
+        "gitBlob": "cabcba84b91e116467a781f89dfde668f410d071",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+        "sha256": "08ada2493503acca7ca9b5cd0d41bb3cf2fee8ce7c52bacf65e01678938bfe15"
+      },
+      "offsetUnit": "Unicode code point; all intermediate SHA256 hashes are full UTF-8 bytes",
+      "operations": [
+        {
+          "after": "                if let showIndex = study.showIndex {\n                    Button(tr(\"\u05d1\u05d7\u05d9\u05e8\u05ea \u05e7\u05d5\u05e9\u05d9\u05d4 \u05d1\u05e1\u05d1\u05d1\", \"Choose a question\"), systemImage: \"list.number\", action: showIndex)\n                        .disabled(!study.isCurrent || study.isBusy)\n                        .accessibilityIdentifier(\"pinkha-question-study-index\")\n                }\n                HStack {\n                    Button(tr(\"\u05d4\u05e7\u05d5\u05d3\u05de\u05ea\", \"Previous\"), systemImage: \"chevron.backward\", action: study.previous)",
+          "afterOffsets": [
+            8735
+          ],
+          "before": "                HStack {\n                    Button(tr(\"\u05d4\u05e7\u05d5\u05d3\u05de\u05ea\", \"Previous\"), systemImage: \"chevron.backward\", action: study.previous)",
+          "beforeOffsets": [
+            8735
+          ],
+          "childSHA256": "08ada2493503acca7ca9b5cd0d41bb3cf2fee8ce7c52bacf65e01678938bfe15",
+          "count": 1,
+          "parentSHA256": "2b7a3b1cb3dfc3278056b8bfd6ff7d76d54c087653eb5fabd5562360254f051b"
+        }
+      ],
+      "parent": {
+        "bytes": 20927,
+        "gitBlob": "861c1ee7d86701972b960a96a50048a8419659e7",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/baseline/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+        "sha256": "2b7a3b1cb3dfc3278056b8bfd6ff7d76d54c087653eb5fabd5562360254f051b"
+      },
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "wholeForwardAndReverseExact": true
+    }
+  ],
+  "newFixture": {
+    "bytes": 16218,
+    "gitBlob": "bf52c1b884dd0893b554277bc83e41535a9713f0",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyNavigationTests.swift",
+    "sha256": "ad14374e578d7787e3052f4f4bcc7b58d54d9fef9798b71fbe4b6178c501e0a6"
+  },
+  "newFixtureMethodNames": [
+    "testDirectSelectionUsesCapturedUUIDAndOriginalFilteredOrder",
+    "testIdenticalLabelsAndUnicodePayloadsKeepDistinctOriginalIDs",
+    "testIndexTicketIsConsumedBeforeReadAndCannotAffectReplacement",
+    "testDirectSelectionValidatesEveryHiddenCapturedPayloadAndDuplicate",
+    "testUnknownUUIDCannotBypassIndexOrConsumeValidTicket",
+    "testReturnToOriginUsesSameFreshValidationAndRetainsOuterContext",
+    "testInteractiveCloseRetiresIndexAndPendingReadWithoutLateSelection",
+    "testRefreshKeepsLookupAndMissingRowsButRetiresOldIndexEpoch",
+    "testSelectedQuestionStillUsesOriginalDismissalEditorAndRefreshRoute",
+    "testLargeCapturedGroupHasDirectStableLookupWithoutDeduplicationOrReordering"
+  ],
+  "newSourceFixturePath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyNavigationTests.swift",
+  "oldFixture": {
+    "bytes": 16474,
+    "gitBlob": "05b9ff89b44b82839dedc00e50667bc4e1ff7b04",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-study-navigation-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyTests.swift",
+    "sha256": "44e09b61e5647fff004989ba683952c876626aa4a882770b5de9f2c7e44305df"
+  },
+  "oldTenFixtureBytesUnchanged": true,
+  "onlyThreeExistingProductPathsChanged": true,
+  "schema": "question-study-direct-uuid-product-whole-inverse/1",
+  "task": "1221276193144984"
+}

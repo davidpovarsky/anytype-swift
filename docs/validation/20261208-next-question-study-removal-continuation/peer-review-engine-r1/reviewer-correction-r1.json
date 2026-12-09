@@ -1,0 +1,7 @@
+{
+  "kind": "reviewer-only-correction",
+  "originalFailure": "The producer inverse records whole before/after file digests; the first checker compared them against replacement fragment digests.",
+  "correction": "Require each complete indexed pre/post file SHA256 and retain independent fragment digests separately. Original source, fixture and inverse untouched.",
+  "additionalPreExecutionSourceLiteralCorrections": "Read exact state.beginRefreshAfterRemoval and actual phase/request-based Removal.perform signature before running the corrected checker.",
+  "nativeExecution": false
+}

@@ -1,0 +1,130 @@
+{
+  "schema": "pinkha-independent-original-file-limits-event-batch-source-review/1",
+  "reviewer": {
+    "agent_id": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+    "conversation_id": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "task": "1221292564197486",
+  "owner": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_APP_ACCEPTANCE",
+  "actionableFindings": [],
+  "requestedProductChanges": [],
+  "source": {
+    "product": "50fcd7cd6418ba6cf7eb1543960004138eacf83d",
+    "fixedDocs": "60f194dc4b86497c154a3104e27cf4b9a66d6abc",
+    "verifiedBranchHead": "88900276cd016499580b3305ba7cc4a871e63c7b",
+    "branch": "codex/chatgpt-wave15-next-file-limits-event-batch-20261208",
+    "originalShared": "83eac610282470663ef9ae493070ee4576f07d49",
+    "originalUpstream": "7f4faf14b1d14274564a182c223d408527ce028f",
+    "productSHA256": "042b78ed682661bb5295e1b526a213eabfcdc14804db6df0265d37bca6d1bbea",
+    "fixtureSHA256": "d711509a8c8b1a23fced4d1263f3cd187f5317ba318f4966ef3ff8fdecd6fec6"
+  },
+  "authority": {
+    "freshTaskModifiedUTC": "2026-12-08T17:59:46.596Z",
+    "freshServerGitHBUTC": "2026-12-08T18:09:10.481642+00:00",
+    "originalOwnershipSummarySHA256": "6d01033ae84fad94ddc505a6244227c5b3acf1ed69f0ec8b03b2fd40796746f2",
+    "positiveCurrentOwnerAndRootReadOnlyAllocation": true,
+    "knownOriginalObservedGroupsClosed": 2609,
+    "unknownRowsRetained": 409,
+    "originalDiscoveryExhaustive": false,
+    "oldOwnersReleased": false,
+    "independentMacObservationByReviewer": false,
+    "privateAuthorityPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-file-limits-event-batch-source-peer-r1/fresh-original-task-and-ownership.private.json"
+  },
+  "mechanical": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-file-limits-event-batch-source-peer-r1/whole-original-file-limits-source-mechanical-review-r1.json",
+    "bytes": 18750,
+    "sha256": "b40c192a96525a858e05fc799010a5f08b8acfdd805dab335ec1c118011383eb",
+    "publicBodies": 8,
+    "publicBytes": 36145,
+    "completeOriginalAndPublicBodies": 22,
+    "completeOriginalAndPublicBytes": 241862,
+    "wholeForwardReverseOperations": 6
+  },
+  "semanticFindings": [
+    {
+      "topic": "Original unknown-Space event",
+      "finding": "The sole event-reducer logic change is the exact guard's return→continue. A missing Space still is not inserted or mutated; only that event is skipped, and subsequent original protobuf events remain eligible in their existing sequence. No new reducer, storage, retry policy or provider is introduced."
+    },
+    {
+      "topic": "Existing known-Space behavior",
+      "finding": "The first matching row is still selected with the original firstIndex predicate, preserving duplicate-ID behavior, snapshot row order and metadata. Multiple valid updates to one row still apply in input order; no deduplication, sorting or aggregation was added."
+    },
+    {
+      "topic": "Numeric and publisher contracts",
+      "finding": "The three Int64(clamping:) conversions are byte-exact. The complete production $data.compactMap{$0}.eraseToAnyPublisher() property, protocol and cancellation helper are byte-exact. The original per-event optional struct mutation and publication behavior remain."
+    },
+    {
+      "topic": "Original dependency boundary",
+      "finding": "The internal initializer receives a Sendable initial-load closure and original callback-registration closure. The default convenience initializer resolves the same Container.shared.fileActionsService and invokes its unchanged nodeUsage passthrough, then the same EventBunchSubscribtion.default.addHandler. Full service/protocol and models are read and Sendable. No global Factory override or dispatcher change occurs."
+    },
+    {
+      "topic": "Original asynchronous registration behavior",
+      "finding": "The original initial Task, stop/load/publish/register order, weak storage capture and nested MainActor event Task remain, apart from the two named dependency calls. Deferred addHandler registration remains the production contract; this change does not claim to solve its lifecycle or event-gap behavior."
+    },
+    {
+      "topic": "Genuine fixture execution path",
+      "finding": "Every case constructs the actual FileLimitsStorage and real NodeUsageInfo, NodeUsage, SpaceUsage, generated MiddlewareEventMessage, EventsBunch, Combine publisher and AnyCancellable. The local driver only provides initial data and retains/delivers the genuine callback; it does not replicate the reducer."
+    },
+    {
+      "topic": "Meaningful asynchronous observation",
+      "finding": "Fixture initialization waits for its actual registration callback and then asserts the actual publisher's initial snapshot. After sending the original batch, it waits for a distinct final limit event through the publisher. Both finite waits fail and throw on timeout. No sleep/yield is used as proof of completion, and terminal overfulfilment is an assertion."
+    },
+    {
+      "topic": "Original App target",
+      "finding": "The unchanged full original project.pbxproj uses the existing AnytypeTests synchronized root and Anytype.app TEST_HOST. The new fixture belongs to that original target. No standalone test host, SDK replacement or alternative renderer was added."
+    }
+  ],
+  "fixtureCoverage": [
+    {
+      "method": "testUnknownFirstSpaceDoesNotDropLaterNodeAndKnownSpaceUpdates",
+      "behavior": "Unknown first; later node local usage, known second Space and final limit must all publish."
+    },
+    {
+      "method": "testUnknownMiddleSpacePreservesUpdatesOnBothSides",
+      "behavior": "Earlier values survive; valid values after an unknown event remain observable, including a repeated local update."
+    },
+    {
+      "method": "testRepeatedUnknownSpacesDoNotDropLastValidSpaceValue",
+      "behavior": "Several unknown events do not stop later known updates; final repeated known row value wins in order."
+    },
+    {
+      "method": "testUnknownLastSpaceStillAllowsFollowingLimitEvent",
+      "behavior": "The final Space event may be unknown without suppressing the subsequent different event kind."
+    },
+    {
+      "method": "testEmptySpaceSnapshotStillAppliesLaterNodeEvents",
+      "behavior": "No Space rows are invented; local usage and final node limit still update an empty Space snapshot."
+    },
+    {
+      "method": "testValuesAfterUnknownSpaceRetainOriginalInt64Clamping",
+      "behavior": "Real UInt64.max fields saturate to Int64.max in all three original counters after an unknown event."
+    },
+    {
+      "method": "testKnownBatchPreservesFirstMatchingSpaceOrderAndAllMetadata",
+      "behavior": "Original missing-payload/default handling, duplicate-ID first match, row order, later known value and all untouched node/Space metadata remain."
+    }
+  ],
+  "retainedLimits": [
+    "All seven fixture methods, Swift compilation, App execution, device behavior and real RPC/network integration are NOT_RUN.",
+    "The source review does not qualify newly added/removed Space discovery, initial-load retry, dispatcher registration lifetime or storage concurrency beyond the unchanged original contracts.",
+    "No shared-branch integration, whole-engine/SDK acceptance, TestFlight or project completion is inferred.",
+    "Original physical files, unknown registrations, caches, leases and producer ownership remain preserved. Source160/256 and Native0 remain the reviewer allocation."
+  ],
+  "reviewerExecution": {
+    "sourceInspectionAndHashVerificationOnly": true,
+    "Swift": 0,
+    "AppTests": 0,
+    "MacActions": 0,
+    "Native": 0,
+    "productEdits": 0
+  },
+  "privacy": "Public-safe review contains own source facts and private original hash references only. Complete task/HB/foreign ownership packets remain private.",
+  "atUTC": "2026-12-08T18:17:14.000557+00:00",
+  "completeOriginalProductionPublisher": {
+    "bytes": 115,
+    "sha256": "fda68172e1c4e2b9d54d7785287f38c5ba5500e2faddf6ef8c7ece14637df5bd",
+    "wholeBodyExact": true
+  }
+}

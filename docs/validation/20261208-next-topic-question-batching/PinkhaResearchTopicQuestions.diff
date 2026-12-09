@@ -1,0 +1,31 @@
+--- baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift
++++ candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift
+@@ -60,8 +60,7 @@
+ 
+         public func sourceInput(for sourceID: UUID) throws -> PinkhaResearchSourceQuestions.Input {
+             guard let source = groupInput.source(for: sourceID) else { throw PinkhaResearchError.missingItem }
+-            return try .init(source: source, questions: questions, spaceID: spaceID,
+-                             objectID: objectID, questionSnapshotID: questionSnapshotID)
++            return try questionInput.retargeted(to: source)
+         }
+ 
+         public static func == (lhs: Self, rhs: Self) -> Bool {
+@@ -148,12 +147,14 @@
+         self.records = proof
+         var matches: [UUID: [Match]] = [:]
+         var coverage: [Coverage] = []
+-        // One original resolver at a time; no provider calls or parallel native
+-        // reads. Each distinct capture/edition remains a separate provenance.
++        // Prepare the accepted questions, all-kind collision counts and reference
++        // buckets once. Each original capture still validates its own Input and
++        // receives distinct coverage, UUID, ordinal and edition provenance.
++        var batch = PinkhaResearchSourceQuestions.Batch(
++            input: try input.sourceInput(for: input.sources[0].id), records: records)
+         for (ordinal, source) in input.sources.enumerated() {
+             try Task.checkCancellation()
+-            let resolved = PinkhaResearchSourceQuestions(input: try input.sourceInput(for: source.id),
+-                                                         records: records)
++            let resolved = try batch.projection(input: input.sourceInput(for: source.id))
+             coverage.append(Coverage(sourceID: source.id, sourceOrdinal: ordinal, questionCount: resolved.rows.count,
+                                      unavailableRecordCount: resolved.unavailableRecordCount))
+             for row in resolved.rows {

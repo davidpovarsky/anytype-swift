@@ -1,0 +1,88 @@
+{
+  "schema": "original-cross-space-consumer-whole-inverse/1",
+  "chains": [
+    {
+      "from": "original",
+      "to": "baseline",
+      "operations": [
+        {
+          "index": 608,
+          "before": "    private let subscriptionBuilder: any CrossSpaceParticipantsSubscriptionBuilderProtocol = Container.shared.crossSpaceParticipantsSubscriptionBuilder()",
+          "after": "    private let subscriptionBuilder: any CrossSpaceParticipantsSubscriptionBuilderProtocol"
+        },
+        {
+          "index": 699,
+          "before": "    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol = Container.shared.subscriptionStorageProvider()",
+          "after": "    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol"
+        },
+        {
+          "index": 1187,
+          "before": "    init() {\n        self.subscriptionStorage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionBuilder.subscriptionId)\n    }",
+          "after": "    init() {\n        self.subscriptionBuilder = Container.shared.crossSpaceParticipantsSubscriptionBuilder()\n        self.subscriptionStorageProvider = Container.shared.subscriptionStorageProvider()\n        self.subscriptionStorage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionBuilder.subscriptionId)\n    }\n\n    init(\n        subscriptionBuilder: any CrossSpaceParticipantsSubscriptionBuilderProtocol,\n        subscriptionStorageProvider: any SubscriptionStorageProviderProtocol\n    ) {\n        self.subscriptionBuilder = subscriptionBuilder\n        self.subscriptionStorageProvider = subscriptionStorageProvider\n        self.subscriptionStorage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionBuilder.subscriptionId)\n    }"
+        }
+      ],
+      "forwardAndWholeInverse": true,
+      "fromSHA256": "91581305326c7752f6bf69b14834657bc195d7933e2db363a0fd8914f1c9356a",
+      "toSHA256": "14859128869466aeead9d30691d9299854acbe9b9c907ace03bd4b96934660f3"
+    },
+    {
+      "from": "baseline",
+      "to": "candidate",
+      "operations": [
+        {
+          "index": 854,
+          "before": "    private let allParticipantsStream = AsyncToManyStream<[Participant]>()",
+          "after": "    private let allParticipantsStream = AsyncToManyStream<[Participant]>()\n    private var generation: UUID?\n    private var registration: Task<Bool, Never>?\n    private var stopping: (id: UUID, task: Task<Bool, Never>)?\n    private var requiresStop = false"
+        },
+        {
+          "index": 2152,
+          "before": "    func startSubscription() async {\n        let data = subscriptionBuilder.build()\n        try? await subscriptionStorage.startOrUpdateSubscription(data: data) { [weak self] data in\n            guard let self else { return }\n            self.allParticipantsStream.send(data.items.compactMap { try? Participant(details: $0) })\n        }\n    }\n\n    func stopSubscription() async {\n        try? await subscriptionStorage.stopSubscription()\n    }",
+          "after": "    func startSubscription() async {\n        guard !Task.isCancelled else { return }\n\n        if let retiring = stopping {\n            let stopped = await retiring.task.value\n            finishStopping(id: retiring.id, stopped: stopped)\n        }\n        // An unsuccessful stop leaves the original storage's cached query live.\n        // Only an explicit stop retry may clear that barrier.\n        guard !Task.isCancelled, stopping == nil, !requiresStop else { return }\n\n        if let registration {\n            _ = await registration.value\n            return\n        }\n        guard generation == nil else { return }\n\n        let current = UUID()\n        generation = current\n        allParticipantsStream.send([])\n        let data = subscriptionBuilder.build()\n        let registering = Task { [weak self, subscriptionStorage] in\n            do {\n                try await subscriptionStorage.startOrUpdateSubscription(data: data) { [weak self] state in\n                    await self?.updateParticipants(state, generation: current)\n                }\n                return true\n            } catch {\n                return false\n            }\n        }\n        registration = registering\n        let started = await withTaskCancellationHandler {\n            await registering.value\n        } onCancel: {\n            registering.cancel()\n        }\n\n        guard generation == current else { return }\n        registration = nil\n        if !started || Task.isCancelled {\n            generation = nil\n            allParticipantsStream.send([])\n            // A cancelled RPC may have committed before noticing cancellation.\n            // Keep its storage closed to a replacement until stop acknowledges.\n            if Task.isCancelled { requiresStop = true }\n        }\n    }\n\n    func stopSubscription() async {\n        // Invalidate callback authority and replay before the first suspension.\n        // The original Login already drains startup; retain the same boundary\n        // for a direct caller stopping during registration.\n        generation = nil\n        allParticipantsStream.send([])\n\n        if let retiring = stopping {\n            let stopped = await retiring.task.value\n            finishStopping(id: retiring.id, stopped: stopped)\n            return\n        }\n\n        requiresStop = true\n        let pending = registration\n        registration = nil\n        pending?.cancel()\n        let id = UUID()\n        let retiring = Task { [subscriptionStorage] in\n            _ = await pending?.value\n            do {\n                try await subscriptionStorage.stopSubscription()\n                return true\n            } catch {\n                return false\n            }\n        }\n        stopping = (id, retiring)\n        let stopped = await retiring.value\n        finishStopping(id: id, stopped: stopped)\n    }\n\n    private func updateParticipants(_ state: SubscriptionStorageState, generation current: UUID) {\n        guard !Task.isCancelled, generation == current else { return }\n        allParticipantsStream.send(state.items.compactMap { try? Participant(details: $0) })\n    }\n\n    private func finishStopping(id: UUID, stopped: Bool) {\n        // Several callers can await the same cleanup. Its late waiter must not\n        // retire a newly registered generation or a newer cleanup operation.\n        guard stopping?.id == id else { return }\n        stopping = nil\n        requiresStop = !stopped\n    }"
+        }
+      ],
+      "forwardAndWholeInverse": true,
+      "fromSHA256": "14859128869466aeead9d30691d9299854acbe9b9c907ace03bd4b96934660f3",
+      "toSHA256": "76f875bffb0a7891f719d7021ce0f9f6d36f5e754b95a89ea7ec4cf605dd2d96"
+    }
+  ],
+  "fixtureSameCompleteBytes": true,
+  "files": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "relativePath": "original/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "bytes": 1897,
+      "sha256": "91581305326c7752f6bf69b14834657bc195d7933e2db363a0fd8914f1c9356a",
+      "gitBlob": "f78bc772c7866d8e7e981fafbe9e527a2e36e196"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "relativePath": "baseline/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "bytes": 2415,
+      "sha256": "14859128869466aeead9d30691d9299854acbe9b9c907ace03bd4b96934660f3",
+      "gitBlob": "c131a10400d83bbbfa208b9c2e72522cc61e61f4"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "relativePath": "candidate/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "bytes": 5584,
+      "sha256": "76f875bffb0a7891f719d7021ce0f9f6d36f5e754b95a89ea7ec4cf605dd2d96",
+      "gitBlob": "f4b2011b0314372a8f49717748657193c524c8b9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/baseline/AnytypeTests/Services/CrossSpaceParticipantsStorageLifecycleTests.swift",
+      "relativePath": "baseline/AnytypeTests/Services/CrossSpaceParticipantsStorageLifecycleTests.swift",
+      "bytes": 25800,
+      "sha256": "83798cd3acec70c5236e0c76771f07c0745782f9453ab0bd779c36a4418085db",
+      "gitBlob": "faedfdfd33e008cf0d79c2de637ea3b6e01dedc8"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/CrossSpaceParticipantsStorageLifecycleTests.swift",
+      "relativePath": "candidate/AnytypeTests/Services/CrossSpaceParticipantsStorageLifecycleTests.swift",
+      "bytes": 25800,
+      "sha256": "83798cd3acec70c5236e0c76771f07c0745782f9453ab0bd779c36a4418085db",
+      "gitBlob": "faedfdfd33e008cf0d79c2de637ea3b6e01dedc8"
+    }
+  ],
+  "Native": "NOT_RUN",
+  "runtimeAssertionsNotExecuted": true
+}

@@ -1,0 +1,116 @@
+{
+  "schema": "pinkha.root.original-unread-independent-source-review/1",
+  "reviewer": {
+    "agent": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+    "run": "chat-244d5457ef784b1384cfaa7e4fc4d880",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "originalOwner": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308"
+  },
+  "task": "1221304810460926",
+  "product": "d77d64852fd503495a74cb5f4adf8a9526bfae99",
+  "baseline": "e0131bb2e845db54a03b537d4dc501d3559754ce",
+  "sharedBase": "83eac610282470663ef9ae493070ee4576f07d49",
+  "sourceLeaf": "f9f1caa009625e133d9d2ef45c816f7af03beddb",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_SWIFT_APP_AND_ACCOUNT_LIFECYCLE_ACCEPTANCE",
+  "actionableSourceFindings": [],
+  "scope": [
+    "Anytype/Sources/ServiceLayer/ObjectsUnread/ObjectsWithUnreadDiscussionsSubscription.swift",
+    "AnytypeTests/Services/ObjectsWithUnreadDiscussionsSubscriptionLifecycleTests.swift"
+  ],
+  "semanticReview": [
+    {
+      "subject": "Reachable retry defect in the original consumer",
+      "finding": "Original applyParticipants committed IDs and subscriptionStarted before the throwing original SubscriptionStorage registration. After failure, the same set returned early and even a changed set only reaggregated without a successful registration. Original Storage sets its data/update after the toggler succeeds; this confirms a real consumer acknowledgement defect."
+    },
+    {
+      "subject": "Candidate retry and original data semantics",
+      "finding": "The candidate commits subscriptionStarted only after the real storage acknowledgement and current-generation/cancellation checks. currentParticipantIds continues to track the observed set before the await; the explicit unacknowledged nonempty guard permits identical-set retry. No claim that the IDs themselves are transactionally committed after the RPC. Initial empty behavior, acknowledged equal-set deduplication, original builder, aggregate counts/order and stream replay remain intact."
+    },
+    {
+      "subject": "Stop and replacement serialization",
+      "finding": "The actor retires the generation and clears the replayed aggregate before its first stop suspension, captures/cancels its actual participant task, then joins that task before original unsubscribe. The stop task and stop generation distinguish this completion; a replacement start joins it. An unsuccessful original stop keeps the consumer retired until a later explicit stop succeeds. No timeout, substitute storage, new RPC or account authority is invented."
+    },
+    {
+      "subject": "Late callback retirement",
+      "finding": "The exact generation is captured by the original storage callback and checked before changing lastObservedItems. A previously issued registration may finish during retirement, but its captured participant task is drained before stop and its obsolete callback cannot publish. This is consumer lifetime fencing; the original Login/SDK/account authorization remains unchanged."
+    },
+    {
+      "subject": "Original replay hypothesis",
+      "finding": "Rejected as a defect: original AsyncToManyStream.subscribe(initial) already sends its retained lastValue. The candidate keeps the original unread getters and emits the empty aggregate on retirement. No replacement stream or replay implementation is introduced."
+    },
+    {
+      "subject": "Original application routes",
+      "finding": "The current ServicesDI singleton still constructs the original consumer. Login starts ParticipantsStorage before unread observation, and its existing drained stop sequence calls original participant and unread stop methods. Candidate dependency injection preserves the same production builder/provider/participants/storage and retains the provider lifetime; the five baseline runtime methods are byte exact to the original."
+    },
+    {
+      "subject": "Meaningful identical fixtures",
+      "finding": "All 15 methods use the actual original consumer, SubscriptionStorage, builder, aggregator, values, EventBunch delivery and async stream. Only participant input and the original RPC-facing toggler are controlled. A recorded next iterator request observes completion of the prior consumer item; held RPCs have a five-second release deadline and are joined on failure. Both two-second assertions and the two 50ms inverted observations are retained."
+    }
+  ],
+  "checked": {
+    "fullFixedGitBodies": 28,
+    "fullFixedGitBytes": 227357,
+    "wholeInverseOperations": [
+      2,
+      10
+    ],
+    "protectedBodies": 34,
+    "protectedBytes": 270921,
+    "originalContractBodies": 23,
+    "fixtureMethods": 15,
+    "fixtureBytes": 32587,
+    "baselineAndCandidateFixtureByteExact": true,
+    "mechanicalActualExitCode": 0,
+    "mechanicalActualElapsedSeconds": 0.08386713801883161
+  },
+  "qualification": {
+    "sourceReview": true,
+    "SwiftBuild": "NOT_RUN",
+    "AppTests": "NOT_RUN",
+    "mountedAccountLifecycle": "NOT_RUN",
+    "deviceRTL": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "wholeProductAccepted": false
+  },
+  "limits": [
+    "The two 50ms negative observations are bounded observations and do not prove all possible schedules.",
+    "No original provider/RPC/account/SDK producer ownership is transferred; a consumer generation is not an authentication token.",
+    "Original RPC completion/deadline behavior and global event subscriber lifetime still require real application acceptance.",
+    "No benchmark, Swift compilation, full app build, device interaction or new Native acceptance was performed by this peer."
+  ],
+  "nextAcceptance": [
+    "Run both identical baseline/candidate fixtures in the original Anytype test target and preserve all baseline failures.",
+    "Exercise real login/logout, failed registration recovery, stop failure/retry, late events and fresh account data with the existing product observation paths.",
+    "Keep all old source/fixture/failed evidence and current foreign owners intact."
+  ],
+  "atUTC": "2026-12-09T01:16:13.770640+00:00",
+  "evidence": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-unread-discussions-original-source-peer-r1/complete-independent-fixed-git-readback-r1.json",
+      "bytes": 16386,
+      "sha256": "bbfc69ce12dc4e4838c3ea2a10575602e02196441c48de3aea5048cd05a28f89",
+      "gitBlob": "b24ef05bc22be91da9af74ab593dcc9e7f147fd9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-unread-discussions-original-source-peer-r1/verify-original-unread-independent-source-r1.py",
+      "bytes": 5199,
+      "sha256": "b462262ac8a894e4126d14c7ef0d0e8b945ef6c9736f847b75c0a31c481d567c",
+      "gitBlob": "bd7d95d2470ddde911f70db20ac16e75a04bce03"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-unread-discussions-original-source-peer-r1/actual-independent-original-unread-source-review-r1.json",
+      "bytes": 1090,
+      "sha256": "5aed76ba964b2f6b8d1e461d583751d04394bffe394c2809d9511e204e6815b8",
+      "gitBlob": "19926ddaedf5b90b146ec6d130266ddd9c9e416d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/root-unread-discussions-original-source-peer-r1/independent-original-unread-mechanical-review-r1.json",
+      "bytes": 15860,
+      "sha256": "e3ad6ef25d4024f8a2511ed435a59e74088101c48ab007db803376607c2e4a0f",
+      "gitBlob": "53a76b6441bd155751de26768629dcefda17c7b7"
+    }
+  ]
+}

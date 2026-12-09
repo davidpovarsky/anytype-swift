@@ -1,0 +1,91 @@
+{
+  "atUTC": "2026-12-08T13:18:30.443535+00:00",
+  "task": "1221279543708837",
+  "sourceOnly": true,
+  "Native": "NOT_RUN",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "coreOperations": [
+    [
+      "public func validated(requireExportable: Bool = true, supportsImages: Bool = false, supportsTextColors: Bool = false)",
+      "public func validated(requireExportable: Bool = true, supportsImages: Bool = false, supportsTextColors: Bool = false,\n                          supportsCallouts: Bool = false)"
+    ],
+    [
+      "        try PinkhaAuthoringImage.validate(in: blocks)\n",
+      "        try PinkhaAuthoringImage.validate(in: blocks)\n        try PinkhaAuthoringCallout.validate(in: blocks)\n"
+    ],
+    [
+      "        return self\n    }\n}\n\npublic enum PinkhaDocumentExportError",
+      "        if requireExportable, !supportsCallouts, blocks.contains(where: { $0.callout != nil }) {\n            throw PinkhaDocumentExportError.unsupportedBlock(\"native callout\")\n        }\n        return self\n    }\n}\n\npublic enum PinkhaDocumentExportError"
+    ],
+    [
+      "public enum PinkhaAuthoringBlockStyle: Sendable, Equatable {\n",
+      "/// A transient projection of the ORIGINAL native Callout presentation.\n/// The native adapter resolves Emoji.value (including its lamp fallback) and\n/// the original background into opaque sRGB for the same white export page.\n/// This is neither Codable nor a second document or icon store.\npublic struct PinkhaAuthoringCallout: Sendable, Equatable {\n    public enum Icon: Sendable, Equatable {\n        /// Already resolved by the original Emoji initializer; not a new\n        /// Unicode emoji validator. Preserve every supplied scalar unchanged.\n        case emoji(String)\n        /// The original iconImage is an image ID, not a file-block object ID.\n        /// Retain that identity until an exporter supports its native provider.\n        case imageID(String)\n    }\n\n    public let icon: Icon\n    /// Reuse the original opaque sRGB channel projection, without a new palette.\n    public let backgroundColor: PinkhaAuthoringTextColor\n\n    public init(icon: Icon, backgroundColor: PinkhaAuthoringTextColor) {\n        self.icon = icon\n        self.backgroundColor = backgroundColor\n    }\n\n    static func validate(in blocks: [PinkhaAuthoringBlock]) throws {\n        for block in blocks {\n            guard let callout = block.callout else { continue }\n            try Task.checkCancellation()\n            guard block.style == .paragraph, block.table == nil, block.image == nil else {\n                throw PinkhaDocumentExportError.invalidSnapshot\n            }\n            switch callout.icon {\n            case .emoji(let value):\n                guard !value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else {\n                    throw PinkhaDocumentExportError.invalidSnapshot\n                }\n            case .imageID(let value):\n                guard !value.isEmpty else { throw PinkhaDocumentExportError.invalidSnapshot }\n            }\n        }\n    }\n}\n\npublic enum PinkhaAuthoringBlockStyle: Sendable, Equatable {\n"
+    ],
+    [
+      "    public let textColor: PinkhaAuthoringTextColor?\n\n    public init(id: String",
+      "    public let textColor: PinkhaAuthoringTextColor?\n    /// Original Callout presentation, separate from its unmodified text/anchors.\n    public let callout: PinkhaAuthoringCallout?\n\n    public init(id: String"
+    ],
+    [
+      "                textColor: PinkhaAuthoringTextColor? = nil) {\n        self.id = id;",
+      "                textColor: PinkhaAuthoringTextColor? = nil, callout: PinkhaAuthoringCallout? = nil) {\n        self.id = id;"
+    ],
+    [
+      "        self.image = image\n        self.textColor = textColor\n",
+      "        self.image = image\n        self.textColor = textColor\n        self.callout = callout\n"
+    ]
+  ],
+  "docxOperations": [
+    [
+      "let snapshot = try snapshot.validated(supportsImages: true, supportsTextColors: true)",
+      "let snapshot = try snapshot.validated(supportsImages: true, supportsTextColors: true, supportsCallouts: true)"
+    ],
+    [
+      "\\(try tableProvenance(block.table))\\(imageMetadata)</block>",
+      "\\(try tableProvenance(block.table))\\(imageMetadata)\\(try calloutProvenance(block.callout))</block>"
+    ],
+    [
+      "    /// Keep exact native row/column/cell identities alongside the existing source\n",
+      "    /// Preserve the projected native presentation without editing the source\n    /// block text or treating an icon image ID as a file-block object identity.\n    private static func calloutProvenance(_ callout: PinkhaAuthoringCallout?) throws -> String {\n        guard let callout else { return \"\" }\n        switch callout.icon {\n        case .emoji(let value):\n            return \"<callout iconKind=\\\"emoji\\\" iconText=\\\"\\(try xml(value))\\\" backgroundRGB=\\\"\\(callout.backgroundColor.hexRGB)\\\"/>\"\n        case .imageID:\n            throw PinkhaDocumentExportError.unsupportedBlock(\"native callout image icon\")\n        }\n    }\n\n    /// Keep exact native row/column/cell identities alongside the existing source\n"
+    ],
+    [
+      "            if rtl { properties += \"<w:bidi/>\" }\n            properties += try indentationProperties(indentation, style: block.style)",
+      "            if let callout = block.callout {\n                properties += \"<w:shd w:val=\\\"clear\\\" w:color=\\\"auto\\\" w:fill=\\\"\\(callout.backgroundColor.hexRGB)\\\"/>\"\n            }\n            if rtl { properties += \"<w:bidi/>\" }\n            properties += try indentationProperties(indentation, style: block.style)"
+    ],
+    [
+      "            if case .checkbox(let checked) = block.style {\n",
+      "            if let callout = block.callout {\n                switch callout.icon {\n                case .emoji(let value):\n                    // A separate original run leaves every native UTF-16 span\n                    // and footnote offset relative to the unchanged body text.\n                    content += try run(value + \" \", styles: [])\n                case .imageID:\n                    throw PinkhaDocumentExportError.unsupportedBlock(\"native callout image icon\")\n                }\n            }\n            if case .checkbox(let checked) = block.style {\n"
+    ]
+  ],
+  "wholeInverseExact": true,
+  "files": [
+    {
+      "phase": "baseline",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "bytes": 11225,
+      "sha256": "0b5273bfc67535c97bd947e0a2c00e09c08be8904017469c056ca6fc857cb825",
+      "gitBlob": "22f6a76da19fa0858ebf76799516ebe0ed4b873b"
+    },
+    {
+      "phase": "candidate",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDocumentExportSnapshot.swift",
+      "bytes": 11225,
+      "sha256": "0b5273bfc67535c97bd947e0a2c00e09c08be8904017469c056ca6fc857cb825",
+      "gitBlob": "22f6a76da19fa0858ebf76799516ebe0ed4b873b"
+    },
+    {
+      "phase": "baseline",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "bytes": 54143,
+      "sha256": "56408999d01c92061dbaccbc7054bc5d9feaaee2c4eacd140ed9cd5bc69d1cc3",
+      "gitBlob": "d86c351c5337f29026d374fa5af28201c7e003d5"
+    },
+    {
+      "phase": "candidate",
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "bytes": 55518,
+      "sha256": "d70716b0b340b2613c6d048e1f02538202bad47de9038d37d77aae21579395c6",
+      "gitBlob": "9a320d3b3bf37dcada17a60bfa9b165c95b96507"
+    }
+  ],
+  "authoringDiagnostic": "Previous large request InternalError reconciled: source-r1 absent/all0files; this create-only reduced payload reads exact original bodies locally."
+}

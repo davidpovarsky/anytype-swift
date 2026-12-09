@@ -8,7 +8,7 @@ import CoreGraphics
 /// existing ZIPFoundation dependency; this type does not implement a ZIP codec.
 public enum PinkhaDOCXExport {
     public static func parts(for snapshot: PinkhaDocumentExportSnapshot) throws -> [String: Data] {
-        let snapshot = try snapshot.validated(supportsImages: true, supportsTextColors: true)
+        let snapshot = try snapshot.validated(supportsImages: true, supportsTextColors: true, supportsCallouts: true)
         let containsCheckboxes = snapshot.blocks.contains {
             if case .checkbox = $0.style { return true }
             return false
@@ -29,7 +29,7 @@ public enum PinkhaDOCXExport {
             body += try writer.plainParagraph(snapshot.title, style: "Title", rtl: TorahAssociationDisplayFormatter.prefersHebrew(snapshot.locale))
         }
         body += try writer.renderBlocks(blocks)
-        let section = "<w:sectPr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"567\" w:footer=\"567\"/><w:footnotePr><w:numFmt w:val=\"decimal\"/><w:numRestart w:val=\"continuous\"/></w:footnotePr></w:sectPr>"
+        let section = "<w:sectPr><w:footnotePr><w:numFmt w:val=\"decimal\"/><w:numRestart w:val=\"continuous\"/></w:footnotePr><w:pgSz w:w=\"11906\" w:h=\"16838\"/><w:pgMar w:top=\"1134\" w:right=\"1134\" w:bottom=\"1134\" w:left=\"1134\" w:header=\"567\" w:footer=\"567\"/></w:sectPr>"
         let document = declaration + "<w:document \(namespaces)><w:body>\(body)\(section)</w:body></w:document>"
         var notes = "<w:footnote w:type=\"separator\" w:id=\"-1\"><w:p><w:r><w:separator/></w:r></w:p></w:footnote>"
         notes += "<w:footnote w:type=\"continuationSeparator\" w:id=\"0\"><w:p><w:r><w:continuationSeparator/></w:r></w:p></w:footnote>"
@@ -94,7 +94,7 @@ public enum PinkhaDOCXExport {
                     " displayMediaPart=\"word/\(resource.displayTarget)\" displayMimeType=\"image/png\" displayOrientation=\"1\" displayDerivation=\"native-CGContext-ImageIO-orientation\""
                 imageMetadata = "<image nativeObjectID=\"\(try xml(image.nativeObjectID))\" fileName=\"\(try xml(image.fileName))\" mimeType=\"\(image.format.mimeType)\" pixelWidth=\"\(image.pixelWidth)\" pixelHeight=\"\(image.pixelHeight)\" mediaPart=\"word/\(resource.target)\" dataProvenance=\"native-provider-returned\"\(orientationMetadata)\(displayMetadata)/>"
             } else { imageMetadata = "" }
-            return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))\(imageMetadata)</block>"
+            return "<block id=\"\(try xml(block.id))\">\(sources)\(try tableProvenance(block.table))\(imageMetadata)\(try calloutProvenance(block.callout))</block>"
         }.joined()
         let provenance = declaration + "<pinkhaExport xmlns=\"urn:pinkha:export:1\" spaceID=\"\(try xml(snapshot.spaceID))\" objectID=\"\(try xml(snapshot.objectID))\">\(provenanceBlocks)</pinkhaExport>"
         var parts = [
@@ -119,6 +119,18 @@ public enum PinkhaDOCXExport {
             }
         }
         return parts
+    }
+
+    /// Preserve the projected native presentation without editing the source
+    /// block text or treating an icon image ID as a file-block object identity.
+    private static func calloutProvenance(_ callout: PinkhaAuthoringCallout?) throws -> String {
+        guard let callout else { return "" }
+        switch callout.icon {
+        case .emoji(let value):
+            return "<callout iconKind=\"emoji\" iconText=\"\(try xml(value))\" backgroundRGB=\"\(callout.backgroundColor.hexRGB)\"/>"
+        case .imageID:
+            throw PinkhaDocumentExportError.unsupportedBlock("native callout image icon")
+        }
     }
 
     /// Keep exact native row/column/cell identities alongside the existing source
@@ -171,6 +183,9 @@ public enum PinkhaDOCXExport {
         }
         var images: [ImageResource] = []
         var imagesByBlockID: [String: ImageResource] = [:]
+        // One export may contain many occurrences of the same immutable native
+        // image. Match opaque identity bytes before comparing the full capture.
+        var imagesByNativeObjectID: [Data: [ImageResource]] = [:]
         var links: [String: String] = [:]
         var numberedStarts: [(level: Int, start: Int)] = []
         var maximumListLevel = 0
@@ -311,7 +326,7 @@ public enum PinkhaDOCXExport {
             case .title: properties += "<w:pStyle w:val=\"Title\"/><w:keepNext/>"
             case .heading(let level):
                 guard (1...6).contains(level) else { throw PinkhaDocumentExportError.invalidSnapshot }
-                properties += "<w:pStyle w:val=\"Heading\(level)\"/><w:keepNext/><w:outlineLvl w:val=\"\(level - 1)\"/>"
+                properties += "<w:pStyle w:val=\"Heading\(level)\"/><w:keepNext/>"
             case .quote: properties += "<w:pStyle w:val=\"Quote\"/>"
             case .code: properties += "<w:pStyle w:val=\"Code\"/>"
             case .bullet:
@@ -345,10 +360,26 @@ public enum PinkhaDOCXExport {
             case .center: alignment = "center"
             case .justified: alignment = "both"
             }
+            if let callout = block.callout {
+                properties += "<w:shd w:val=\"clear\" w:color=\"auto\" w:fill=\"\(callout.backgroundColor.hexRGB)\"/>"
+            }
             if rtl { properties += "<w:bidi/>" }
             properties += try indentationProperties(indentation, style: block.style)
             properties += "<w:jc w:val=\"\(alignment)\"/>"
+            if case .heading(let level) = block.style {
+                properties += "<w:outlineLvl w:val=\"\(level - 1)\"/>"
+            }
             var content = noteMarker ? "<w:r><w:rPr><w:rStyle w:val=\"FootnoteReference\"/></w:rPr><w:footnoteRef/></w:r><w:r><w:t xml:space=\"preserve\"> </w:t></w:r>" : ""
+            if let callout = block.callout {
+                switch callout.icon {
+                case .emoji(let value):
+                    // A separate original run leaves every native UTF-16 span
+                    // and footnote offset relative to the unchanged body text.
+                    content += try run(value + " ", styles: [])
+                case .imageID:
+                    throw PinkhaDocumentExportError.unsupportedBlock("native callout image icon")
+                }
+            }
             if case .checkbox(let checked) = block.style {
                 checkboxCount += 1
                 content += checkbox(checked, id: checkboxCount, rtl: rtl)
@@ -449,13 +480,26 @@ public enum PinkhaDOCXExport {
             guard imagesByBlockID[blockID] == nil else {
                 throw PinkhaDocumentExportError.invalidSnapshot
             }
-            let number = images.count + 1
-            let resource = ImageResource(image: image, relationshipID: "image\(number)",
-                target: "media/image\(number).\(image.format.fileExtension)", drawingID: number,
-                displayData: image.orientation == .up ? nil : try Self.orientedDisplayPNG(image))
-            images.append(resource)
+            // Drawing identity and geometry belong to each occurrence. Media
+            // identity belongs to one complete, byte-equivalent native capture.
+            let drawingID = imagesByBlockID.count + 1
+            let nativeID = Data(image.nativeObjectID.utf8)
+            let resource: ImageResource
+            if let reused = imagesByNativeObjectID[nativeID]?.first(where: {
+                $0.image == image &&
+                $0.image.fileName.utf8.elementsEqual(image.fileName.utf8)
+            }) {
+                resource = reused
+            } else {
+                let number = images.count + 1
+                resource = ImageResource(image: image, relationshipID: "image\(number)",
+                    target: "media/image\(number).\(image.format.fileExtension)", drawingID: number,
+                    displayData: image.orientation == .up ? nil : try Self.orientedDisplayPNG(image))
+                images.append(resource)
+                imagesByNativeObjectID[nativeID, default: []].append(resource)
+            }
             imagesByBlockID[blockID] = resource
-            let name = try xml(image.fileName.isEmpty ? "Image \(number)" : image.fileName)
+            let name = try xml(image.fileName.isEmpty ? "Image \(drawingID)" : image.fileName)
             let description = try xml(image.fileName)
             // A processed display bitmap avoids reader-dependent application of
             // intrinsic EXIF plus DrawingML transforms. MS-ODRAWXML 1.3.3 keeps
@@ -472,7 +516,7 @@ public enum PinkhaDOCXExport {
             }
             let transform = "<a:xfrm><a:off x=\"0\" y=\"0\"/><a:ext cx=\"\(width)\" cy=\"\(height)\"/></a:xfrm>"
             return """
-            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(number)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill>\(blip)<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>\(transform)<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
+            <w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="\(width)" cy="\(height)"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="\(drawingID)" name="\(name)" descr="\(description)"/><wp:cNvGraphicFramePr><a:graphicFrameLocks noChangeAspect="1"/></wp:cNvGraphicFramePr><a:graphic><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="0" name="\(name)"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill>\(blip)<a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>\(transform)<a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>
             """
         }
 
@@ -738,13 +782,21 @@ public enum PinkhaDOCXExport {
         func run(_ text: String, styles: PinkhaAuthoringInlineStyle,
                  textColor: PinkhaAuthoringTextColor? = nil) throws -> String {
             var properties = ""
+            if styles.contains(.code) { properties += "<w:rFonts w:ascii=\"Courier New\" w:hAnsi=\"Courier New\" w:cs=\"Courier New\"/>" }
             if styles.contains(.bold) { properties += "<w:b/><w:bCs/>" }
             if styles.contains(.italic) { properties += "<w:i/><w:iCs/>" }
-            if styles.contains(.underline) { properties += "<w:u w:val=\"single\"/>" }
             if styles.contains(.strikethrough) { properties += "<w:strike/>" }
-            if styles.contains(.code) { properties += "<w:rFonts w:ascii=\"Courier New\" w:hAnsi=\"Courier New\" w:cs=\"Courier New\"/>" }
             if let textColor { properties += "<w:color w:val=\"\(textColor.hexRGB)\"/>" }
-            if TorahAssociationDisplayFormatter.containsHebrew(text) { properties += "<w:rtl/><w:lang w:bidi=\"he-IL\"/>" }
+            if styles.contains(.underline) { properties += "<w:u w:val=\"single\"/>" }
+            if TorahAssociationDisplayFormatter.containsHebrew(text) {
+                // OOXML 17.3.2.30 excludes strong LTR text from this run
+                // override. Keep native boundaries and let Unicode bidi resolve
+                // mixed text; retain the original complex-script formatting.
+                if text.range(of: #"\p{Bidi_Class=L}"#, options: .regularExpression) == nil {
+                    properties += "<w:rtl/>"
+                }
+                properties += "<w:lang w:bidi=\"he-IL\"/>"
+            }
             let pieces = try text.components(separatedBy: "\n").map { line in
                 try line.components(separatedBy: "\t").map { "<w:t xml:space=\"preserve\">\(try xml($0))</w:t>" }.joined(separator: "<w:tab/>")
             }.joined(separator: "<w:br/>")

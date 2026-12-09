@@ -1,0 +1,28 @@
+{
+  "change": "Only omit w:rtl when an original Hebrew-containing run contains Bidi_Class=L. Existing fonts, language, all original boundaries and content preserved.",
+  "contracts": [
+    {
+      "inference": "Applying w:rtl to an unsegmented Hebrew plus strong-LTR run violates this condition; behavior is unspecified.",
+      "quote": "This property shall not be used with strongly left-to-right text.",
+      "section": "ISO/IEC 29500-1 17.3.2.30",
+      "url": "https://learn.microsoft.com/en-us/dotnet/api/documentformat.openxml.wordprocessing.righttolefttext?view=openxml-3.0.1"
+    },
+    {
+      "meaning": "The existing Foundation search uses ICU-compatible syntax.",
+      "url": "https://developer.apple.com/documentation/foundation/nsstring/compareoptions/regularexpression"
+    },
+    {
+      "meaning": "ICU exposes Bidi_Class to UnicodeSet and regular expressions.",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/properties.html"
+    },
+    {
+      "meaning": "A Unicode property expression classifies a character; it does not replace the bidi layout algorithm.",
+      "url": "https://unicode-org.github.io/icu/userguide/strings/regexp.html"
+    }
+  ],
+  "currentOwnTask": "1221305882687071",
+  "oldFixtureChanges": "Two existing mixed-input methods and one expected-property helper; all ten methods retained and the other eight byte-exact.",
+  "schema": "pinkha-original-docx-mixed-direction-primary-contract.v1",
+  "scope": "Original run property only; no Unicode bidi layout replacement or Word rendering qualification",
+  "status": "SOURCE_ONLY_ALL_NATIVE_AND_WORD_NOT_RUN"
+}

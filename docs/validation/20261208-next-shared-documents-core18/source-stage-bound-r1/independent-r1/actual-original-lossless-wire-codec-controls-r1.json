@@ -1,0 +1,256 @@
+{
+  "MacRSSClaim": false,
+  "atUTC": "2026-12-08T20:08:06.911773+00:00",
+  "cases": [
+    {
+      "accepted": true,
+      "allRawBytesAndFullOriginalValuesEqual": true,
+      "case": "authentic_full_original_Callout_receipt_roundtrip",
+      "compressedBytes": 250752,
+      "compressedSHA256": "0bff083d65928a4c9fd545b6d2c93f41835c2cef11ff8842cf077b062a5eca12",
+      "errorType": null,
+      "expectedAccepted": true,
+      "input": {
+        "bytes": 2187049,
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/independent-r1/source-full-package-freeze-r1.json",
+        "sha256": "e80ca1ccf0651252457048331961ba277d45464c69c876e1bc7c91373dde386d"
+      },
+      "returnedBytes": 2187049
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_unknown_codec",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_missing_codec_field",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_unknown_envelope_field",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_boolean_raw_length",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_larger_declared_raw_length",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_smaller_declared_raw_length",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_wrong_declared_raw_hash",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_boolean_compressed_length",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_zero_compressed_length",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_compressed_length_over_existing_wire_cap",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_wrong_compressed_length",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_wrong_compressed_hash",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_invalid_base64",
+      "errorType": "Error",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_non_string_base64",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_non_gzip_even_with_matching_compressed_hash",
+      "errorType": "error",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_truncated_header",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": 0
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_truncated_trailer",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": 2187049
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_corrupt_deflate_with_updated_transport_hash",
+      "errorType": "error",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_corrupt_crc_with_updated_transport_hash",
+      "errorType": "error",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_trailing_nonmember_bytes",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": 2187049
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_second_gzip_member",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": 2187049
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_same_length_changed_raw_body",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": 2187049
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": true,
+      "case": "reject_over_expansion_before_full_output_allocation",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": 2187050
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_non_object_envelope",
+      "errorType": "AssertionError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    },
+    {
+      "accepted": false,
+      "boundedMaxLengthProven": false,
+      "case": "reject_absent_envelope",
+      "errorType": "KeyError",
+      "expectedAccepted": false,
+      "returnedBytes": null
+    }
+  ],
+  "currentShared18PhysicalRawExpected": {
+    "bytes": 2421654,
+    "observed": "NOT_YET_IN_GCP; actual one Mac read still required",
+    "sha256": "0e4edc6f423dddd845fa5a71867ee671925542472d52ae5f1fe7ee4cd3d66da8"
+  },
+  "decoderExactSourceSHA256": "41f7ac8edb9fa7167f97f98cc98fe574b4b5b80c984729c97306a330875a1729",
+  "encoderExactSourceSHA256": "ecda6ce80e02b0c22cceb124d5d59f9d8ff92907d069edd3b3a96441a431ecaa",
+  "executedOn": "GCP Linux Python only; no Swift/Mac/Native",
+  "failed": 0,
+  "originalFullValuesEqual": true,
+  "originalRetainedRaw": {
+    "bytes": 2187049,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/source-stage-bound-r1/independent-r1/source-full-package-freeze-r1.json",
+    "sha256": "e80ca1ccf0651252457048331961ba277d45464c69c876e1bc7c91373dde386d"
+  },
+  "passed": 26,
+  "peakGCPRSSKiB": 46360,
+  "rawForeignBodiesEmbedded": false,
+  "schema": "pinkha-original-shared18-lossless-receipt-codec-source-controls/1",
+  "sourceControlsNotCurrentShared18RawIntake": true,
+  "sourceHelpersAndLifecycleUnchanged": [
+    2,
+    4
+  ],
+  "sourceLauncher": {
+    "bytes": 7792,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/independent-r1/launch-source-independent-read-r1.py",
+    "sha256": "c00dd3bce7efc7a84414fb4f0bb665c50163280cac01c9ce3a4c86cf66e43af5"
+  },
+  "sourceReader": {
+    "bytes": 6821,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/source-stage-bound-r1/independent-r1/source-independent-read-r1.py",
+    "sha256": "488995dbc466947000d1343d4a56336fda9f59c4dbc38af30aa533fa00a2b6b0"
+  },
+  "wireLimitUnchangedBytes": 3145728
+}

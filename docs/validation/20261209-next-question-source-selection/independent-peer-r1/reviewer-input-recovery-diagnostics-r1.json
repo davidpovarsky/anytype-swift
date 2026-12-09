@@ -1,0 +1,18 @@
+{
+  "schema": "independent-reviewer-input-diagnostics-r1",
+  "records": [
+    {
+      "kind": "tool-output-truncation",
+      "detail": "The initial combined read-only GCP source read returned exit 0 but inserted output truncation inside JSON. Parsing refused the incomplete body. The reviewer instead fetched every full source and contract through fixed Git file responses and smaller complete GCP reads.",
+      "sourceMutation": false,
+      "usedAsCompleteEvidence": false
+    },
+    {
+      "kind": "code-mode-input-syntax",
+      "detail": "A reviewer packet-assembly JavaScript call had an extra closing parenthesis and was rejected before any execution. The corrected assembly only read already retained complete responses.",
+      "sourceMutation": false,
+      "gcpAction": false
+    }
+  ],
+  "publicSafe": true
+}

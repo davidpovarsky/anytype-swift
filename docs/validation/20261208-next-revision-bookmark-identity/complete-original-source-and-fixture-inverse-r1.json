@@ -1,0 +1,121 @@
+{
+  "AppAcceptance": false,
+  "NativeTests": "NOT_RUN",
+  "SwiftCompilerInvocations": 0,
+  "UIAcceptance": false,
+  "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "allOtherOriginalProductBytesPreserved": true,
+  "atUTC": "2026-12-08T10:14:43.958548+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "branch": "codex/chatgpt-wave15-next-revision-bookmark-identity-20261208",
+  "changes": [
+    {
+      "candidate": {
+        "bytes": 7871,
+        "gitBlob": "eb73a2340086833c2fb0d3354fc100dcb8f5ba4a",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift",
+        "sha256": "27ba502bde5d76166e6dc18008f78fad03c859c8b3ffd0f3955b20865860b299"
+      },
+      "operation": {
+        "after": "            // Preserve the original decoder's nonempty identity contract before any write.\n            guard !item.id.isEmpty, !item.nativeRevisionID.isEmpty, !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,",
+        "before": "            guard !item.nativeRevisionID.isEmpty, !item.name.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,",
+        "count": 1
+      },
+      "original": {
+        "bytes": 7761,
+        "gitBlob": "d7b34f9e33334312b29e9bd8579b0886e99dc9cc",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/source-r1/original/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift",
+        "sha256": "ca5f074520f81f34451961732262b353cc34244378c547fb86e2f356a11f5471"
+      },
+      "repoPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/RevisionBookmarks/PinkhaRevisionBookmarks.swift",
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    },
+    {
+      "candidate": {
+        "bytes": 17667,
+        "gitBlob": "7ce35aa213127bb63140ec07abf4f09b7a1fe517",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+        "sha256": "e0534d54b4df839cbbdaa00e79d7b2c1f3e1387cc58f9c5dcca07a8f960f4f2f"
+      },
+      "operation": {
+        "after": "\n    func testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite() async throws {\n        let metadata = RevisionMetadataFixture()\n        let store = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: \"o\")\n        let invalid = PinkhaRevisionBookmark(\n            id: \"\", nativeRevisionID: \"native-revision-recovery\", name: \"לפני שחזור\",\n            createdAt: Date(timeIntervalSinceReferenceDate: 17))\n\n        do {\n            try await store.merge([invalid])\n            XCTFail(\"A successful merge must never make the original metadata unreadable\")\n        } catch {\n            XCTAssertEqual(error as? PinkhaRevisionError, .invalidRevision)\n        }\n\n        XCTAssertEqual(metadata.writes, 0)\n        XCTAssertNil(metadata.value, \"Refusing an invalid recovery identity must not create metadata\")\n        let reopened = try await PinkhaRevisionBookmarkStore(metadata: metadata, objectID: \"o\").list()\n        XCTAssertTrue(reopened.isEmpty)\n    }\n\n    func testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes() async throws {\n        let original = PinkhaRevisionBookmark(\n            id: \"recovery-existing\", nativeRevisionID: \"native-before-restore\",\n            name: \"שָׁלוֹם — מקור 📖\", createdAt: Date(timeIntervalSinceReferenceDate: 23))\n        let accepted = PinkhaRevisionBookmark(\n            id: \"recovery-new\", nativeRevisionID: \"native-current\",\n            name: \"אחרי שינוי\", createdAt: Date(timeIntervalSinceReferenceDate: 29))\n        let invalid = PinkhaRevisionBookmark(\n            id: \"\", nativeRevisionID: \"native-current\",\n            name: \"שם תקין\", createdAt: Date(timeIntervalSinceReferenceDate: 31))\n        let originalBytes = try metadataWire([original])\n\n        // Neither an earlier nor a later valid addition may be partially persisted.\n        for additions in [[invalid, accepted], [accepted, invalid]] {\n            let metadata = RevisionMetadataFixture(value: originalBytes)\n            let store = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: \"o\")\n            let before = try await store.list()\n            XCTAssertEqual(before, [original])\n\n            do {\n                try await store.merge(additions)\n                XCTFail(\"The complete recovery merge must be refused before the original CAS\")\n            } catch {\n                XCTAssertEqual(error as? PinkhaRevisionError, .invalidRevision)\n            }\n\n            XCTAssertEqual(metadata.writes, 0)\n            XCTAssertTrue(metadata.value?.utf8.elementsEqual(originalBytes.utf8) == true)\n            let reopened = try await PinkhaRevisionBookmarkStore(metadata: metadata, objectID: \"o\").list()\n            XCTAssertEqual(reopened, [original])\n            XCTAssertTrue(try XCTUnwrap(reopened.first).name.utf8.elementsEqual(original.name.utf8))\n        }\n    }\n\n    func testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove() async throws {\n        let metadata = RevisionMetadataFixture()\n        let first = PinkhaRevisionBookmark(\n            id: \"legacy:מהדורה/א\", nativeRevisionID: \"native-revision-before\",\n            name: \"מָקוֹר 📖\", createdAt: Date(timeIntervalSinceReferenceDate: 41))\n        let recovery = PinkhaRevisionBookmark(\n            id: \"recovery/ב:42\", nativeRevisionID: \"native-revision-current\",\n            name: \"לפני השחזור\", createdAt: Date(timeIntervalSinceReferenceDate: 43))\n        let store = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: \"o\")\n\n        try await store.merge([first, recovery])\n        let acknowledgedBytes = try XCTUnwrap(metadata.value)\n        let reopened = PinkhaRevisionBookmarkStore(metadata: metadata, objectID: \"o\")\n        let initialEntries = try await reopened.list()\n        XCTAssertEqual(initialEntries, [first, recovery])\n        XCTAssertEqual(metadata.writes, 1)\n\n        // Keep original opaque IDs and retry semantics; do not impose a UUID format.\n        try await reopened.merge([first, recovery])\n        XCTAssertTrue(metadata.value?.utf8.elementsEqual(acknowledgedBytes.utf8) == true)\n        let retriedEntries = try await reopened.list()\n        XCTAssertEqual(retriedEntries, [first, recovery])\n        XCTAssertEqual(metadata.writes, 2)\n\n        try await reopened.remove(id: recovery.id)\n        let remaining = try await PinkhaRevisionBookmarkStore(metadata: metadata, objectID: \"o\").list()\n        XCTAssertEqual(remaining, [first])\n        XCTAssertTrue(try XCTUnwrap(remaining.first).id.utf8.elementsEqual(first.id.utf8))\n        XCTAssertTrue(try XCTUnwrap(remaining.first).name.utf8.elementsEqual(first.name.utf8))\n        XCTAssertEqual(metadata.writes, 3)\n    }\n\n    private struct MetadataBudgetFixture {",
+        "before": "\n    private struct MetadataBudgetFixture {",
+        "count": 1
+      },
+      "original": {
+        "bytes": 12977,
+        "gitBlob": "41eca15441cb89961e0744e0268fb27448acbf47",
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/source-r1/original/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+        "sha256": "f5a2a17be61e1d236c7a366455e8240d01b00c9f72d19cb7b8dc07479d0397ae"
+      },
+      "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaRevisionBookmarksTests.swift",
+      "wholeForwardEqual": true,
+      "wholeReverseEqual": true
+    }
+  ],
+  "classification": "DOWNSTREAM_OWNED original PinkhaKit consumer and original XCTest fixture",
+  "nativeHistoryCheckpointOrProviderChanged": false,
+  "newMethods": [
+    "testMergeRejectsEmptyBookmarkIDBeforeFirstMetadataWrite",
+    "testMergeRejectsEmptyBookmarkIDWithoutChangingRecoveryBytes",
+    "testMergeKeepsOpaqueNonemptyBookmarkIDsAcrossReopenRetryAndRemove"
+  ],
+  "originalFixtureAndHelpersWholeBytePreserved": true,
+  "originalLimitsUnchanged": {
+    "bookmarkCount": 256,
+    "metadataBytes": 262144,
+    "saveNameCharacters": 120,
+    "saveNativeRevisionCharacters": 1024
+  },
+  "originalMetadataOrUserDataWrites": 0,
+  "patch": {
+    "bytes": 6186,
+    "gitBlob": "840ff1bbfdf7fe39e7b07ac40dd212db702d843b",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/source-r1/original-two-file-change.patch",
+    "sha256": "9785fa3427a2761bd9b6ff93f6b71ad618f353e20222f56e0934a165276cfac6"
+  },
+  "priorMethodsUnchanged": [
+    "testNativeRevisionNamesSurviveStoreRecreation",
+    "testUnknownMetadataRemainsUntouched",
+    "testConcurrentMetadataMutationIsNotOverwritten",
+    "testRecoveryNamesMergeAfterNativeRestoreWithoutRemovingExistingNames",
+    "testBlankEditionAndMissingNativeRevisionAreRejectedWithoutWrites",
+    "testRevisionComparisonRetainsHebrewAndDetectsMoveEditRemoval",
+    "testDuplicateNativeBlockIDsAreRejected",
+    "testSaveRejectsUnreadableMetadataBudgetWithoutMutation",
+    "testMergeRejectsUnreadableMetadataBudgetWithoutMutation",
+    "testUnderMetadataBudgetPreservesMultiscalarNamesAcrossReopenAndRemove",
+    "testRevisionComparisonDetectsByteDistinctCanonicalText",
+    "testRevisionComparisonPreservesEmptyAndMovedNativeChanges"
+  ],
+  "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "schema": "pinkha-original-revision-bookmark-identity-source/1",
+  "sourceOwnerChecks": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/complete-exact-bookmark-source-ownership-r1.json",
+    "sha256": "bd38b05d7fbe2fe52f3f7fdcaa354463b69b27d20b99547f7ec054e89074361e"
+  },
+  "sourceVerification": {
+    "gitBlobOriginals": true,
+    "whitespaceCommand": [
+      "git",
+      "diff",
+      "--no-index",
+      "--check",
+      "--",
+      "original",
+      "candidate"
+    ],
+    "whitespaceExit": 1,
+    "whitespaceStderr": "",
+    "whitespaceStdout": "",
+    "wholeForwardReverse": true
+  },
+  "task": "1221275045435624",
+  "unchangedInput": {
+    "bytes": 1163,
+    "gitBlob": "a4b6578643c063e13aa66a37c8d8fd97467bc6e5",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-revision-bookmark-identity-preclaim-r1/source-r1/original/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchMetadataStore.swift",
+    "sha256": "24f07bb928f37d01059ec6467b728f1258fef65813b842d91d35fc045024df9b"
+  }
+}

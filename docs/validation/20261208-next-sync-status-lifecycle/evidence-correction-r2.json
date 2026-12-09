@@ -1,0 +1,70 @@
+{
+  "NativeInvocations": 0,
+  "all15Methods": "NOT_RUN",
+  "atUTC": "2026-12-08T14:53:07.017562+00:00",
+  "correctedConservation": {
+    "bytes": 8614,
+    "gitBlob": "cddd2e93c86927fcecaa2cf35e7400bb970ded4e",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-sync-status-lifecycle-preclaim-r1/source-evidence-correction-r2/source-conservation-r2.json",
+    "sha256": "351f18a98ce160f5c2c0c9e49c100177d60438a2e358f72fe6e8085e7e72fc02"
+  },
+  "fixtureUnchanged": {
+    "bytes": 22913,
+    "gitBlob": "96d1935129b3d9d57fbb8b6656ab03505996bb7d",
+    "sha256": "100a3f39a3d5434c2d08c286187bfed9c8933aea3fc12e0f7cebfc21d879afea"
+  },
+  "independentPeerUnchanged": [
+    {
+      "bytes": 10721,
+      "gitBlob": "86e5eb672032365c5e965150defe1141c5a10d03",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-sync-status-lifecycle-preclaim-r1/source-evidence-correction-r2/peer-reviews/research/independent-original-source-and-fixture-review-r1.json",
+      "sha256": "b2304ccbec3fed84c44b27d08ab96194b9094d0714b468b584c3e56a35d6833c"
+    },
+    {
+      "bytes": 12890,
+      "gitBlob": "c22c372c842a336b96afa8726ed47fd2ab213f90",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-sync-status-lifecycle-preclaim-r1/source-evidence-correction-r2/peer-reviews/research/independent-mechanical-source-review-r1.json",
+      "sha256": "7e96ea67648fd6deaad67af017f9abea5b79036ef242fc1caa231a2c5b59ba68"
+    },
+    {
+      "bytes": 2015,
+      "gitBlob": "d656156c990379c4715bd3729dc24ae7465ad61e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-sync-status-lifecycle-preclaim-r1/source-evidence-correction-r2/peer-reviews/research/REVIEW.md",
+      "sha256": "42c9def5a33d55c409395619aeb509ce62f7b848768be20f7204bc8baafe14f3"
+    }
+  ],
+  "oldConservationRetained": {
+    "bytes": 6006,
+    "gitBlob": "f99b451fcdb463e2ec744ba31214bb12ed520781",
+    "sha256": "f0d1d90c37de51b29193b3115f8f396404c7b6c68b3f67b5a284ec5bfb9819b8"
+  },
+  "parentDocsCommit": "2e9510e2045c012ba3f6a32f5ba37a1e8b9da941",
+  "readmeAfter": {
+    "bytes": 6549,
+    "gitBlob": "48e5a0cffb39387220b38bcbea8d558991c455c3",
+    "sha256": "3f16abc703b3cd1b22621077b98dcb0de47363aa578e73ef400e8a47ae735ba4"
+  },
+  "readmeBefore": {
+    "bytes": 5434,
+    "gitBlob": "8c44879877f4775c681cb1ee10d19d34c795603a",
+    "sha256": "495d328c14a377f740b7b1ecf9319bb3a115c21f7c7042da816586e13e713a8c"
+  },
+  "readmeOperations": [
+    {
+      "after": "If cancellation is observed before canInstall commits, the returned handle is cancelled and the still-current cache is cleared. If cancellation arrives after installation commits but before start returns, the handle is cancelled and further events are fenced, while an earlier snapshot can remain until explicit stop. An old completion never clears a replacement; an event already past its guard is not rolled back.",
+      "before": "A cancelled current start clears its cache when that registration returns; an old completion never clears a replacement."
+    },
+    {
+      "after": "\n## Reviewed evidence corrections\n\nThe original r1 conservation record is retained. Its publisher digest was computed from an empty author-side slice; source-conservation-r2.json supersedes that field with both complete, unchanged publisher bodies (206 and200 bytes) and their SHA256 digests. Joined with two newline bytes, the digest is79bbe860079312a303b08c67bff64359a9554af6d6ce0cb2e33baf7b8273981c. The complete three-operation source inverse remains valid.\n\nThe independent Research review b2304ccb is included unchanged under peer-reviews/research/. It found no runtime correction to request and required only this digest correction and the precise cancellation boundary described above. All15 genuine methods remain NOT_RUN. Product44c7ddec and fixture100a3f39 are unchanged by this documentation-only successor.\n",
+      "before": "",
+      "position": "append"
+    }
+  ],
+  "sourceCommit": "c20fc4bebb02a358cc61cb8dd89356f74f0c564d",
+  "sourceUnchanged": {
+    "bytes": 4934,
+    "gitBlob": "9a1bdb1c622a75f649affb7486015ea3b190d862",
+    "sha256": "44c7ddec5e52dba704a53d79500683b23ad955892adff5819d6601306afe5ea5"
+  },
+  "wholeReadmeForwardAndReverseExact": true
+}

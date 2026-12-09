@@ -1,0 +1,170 @@
+{
+  "SwiftCompilationRun": false,
+  "atUTC": "2026-12-08T14:53:07.012545+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "cancellationBoundary": "Rejected canInstall clears only the still-current registration cache. Cancellation after installation commits may cancel/fence the handle while retaining the snapshot until explicit stop. No rollback of an event already past its guard is promised.",
+  "candidateOnlyRegistrationBoundarySeam": true,
+  "candidateStore": {
+    "bytes": 4934,
+    "gitBlob": "9a1bdb1c622a75f649affb7486015ea3b190d862",
+    "sha256": "44c7ddec5e52dba704a53d79500683b23ad955892adff5819d6601306afe5ea5"
+  },
+  "completePublisherBodies": [
+    {
+      "bytes": 206,
+      "fullBody": "    nonisolated func statusPublisher(spaceId: String) -> AnyPublisher<SpaceSyncStatusInfo, Never> {\n        storage.publisher\n            .compactMap { $0[spaceId] }\n            .eraseToAnyPublisher()\n    }",
+      "gitBlob": "a25cdbff7bf2420ac18ca423e79dad24c60aad21",
+      "prefix": "    nonisolated func statusPublisher(",
+      "sha256": "787ed6223f97403c52ccc729339e3a05c34f5a00c1825707e91d7c32c2670740"
+    },
+    {
+      "bytes": 200,
+      "fullBody": "    nonisolated func allSpacesStatusPublisher() -> AnyPublisher<[SpaceSyncStatusInfo], Never> {\n        storage.publisher\n            .map { Array($0.values) }\n            .eraseToAnyPublisher()\n    }",
+      "gitBlob": "71b226da994a17ad183a8c721bcf5a7e8c5b14bc",
+      "prefix": "    nonisolated func allSpacesStatusPublisher(",
+      "sha256": "a943cfc73e7c9db97b59b5ac78bdd2b70f0cafc70d1c762a001a41bf02fc15cf"
+    }
+  ],
+  "correctedFieldOnly": "unchangedPublisherBodiesSHA256",
+  "fixture": {
+    "bytes": 22913,
+    "executed": 0,
+    "gitBlob": "96d1935129b3d9d57fbb8b6656ab03505996bb7d",
+    "methods": [
+      "testDefaultRegistrationReceivesImmediateOriginalDispatcherEvent",
+      "testStartWaitsAndAcceptsEventsRegisteredBeforeReturn",
+      "testCurrentGenerationPreservesSpacesAndLatestOriginalPayload",
+      "testStopClearsStoreAndRejectsAlreadyCapturedOldCallback",
+      "testReplacementCancelsOnlyPreviousHandleAndRejectsItsEvents",
+      "testStopDuringRegistrationCancelsLateHandleWithoutRestoringData",
+      "testLaterStartWinsWhenEarlierRegistrationReturnsLast",
+      "testCancelledOldStartCannotClearNewRegistration",
+      "testCancellationDuringRegistrationRejectsEventsAndCancelsReturnedHandle",
+      "testAlreadyCancelledStartLeavesExistingSubscriptionUntouched",
+      "testSynchronousPublicationCancellationRejectsRemainingBunchEvents",
+      "testCleanupBeforeStartAndRepeatedCleanupAreEmptyAndSafe",
+      "testStoreDeallocationCancelsWithoutCycleThroughCapturedHandler",
+      "testUnrelatedAndLocalEventsPreserveCurrentSnapshot",
+      "testCancellingCompletedStartDoesNotRetroactivelyStopSubscription"
+    ],
+    "path": "AnytypeTests/Services/SyncStatusStorageLifecycleTests.swift",
+    "sha256": "100a3f39a3d5434c2d08c286187bfed9c8933aea3fc12e0f7cebfc21d879afea",
+    "status": "NOT_RUN"
+  },
+  "historicalBaselineSameFixtureCompatibilityClaimed": false,
+  "independentSourcePeer": {
+    "outcome": "SOURCE_CLEAR_WITH_TWO_DOCUMENTATION_CORRECTIONS_ACKNOWLEDGED_BY_OWNER",
+    "reviewer": {
+      "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+      "role": "READ_ONLY_INDEPENDENT_SOURCE_REVIEW",
+      "run": "chat-b7578f4c020e43849da5337f9fd906ab"
+    },
+    "runtimeChangeRequested": false
+  },
+  "nativeAllocation": false,
+  "originalProblem": "The r1 author slice stopped at the protocol startSubscription declaration before the implementation; it hashed empty bytes. The three whole-source inverse operations already preserve the actual publisher bodies.",
+  "originalStore": {
+    "bytes": 2186,
+    "gitBlob": "1e19bdcad854671f4d207593cdad4a8efeb5087f",
+    "sha256": "90a455841d4ceef6bc668efb495ece9e0fab26f60ab4bea0aff214708e5f10b9"
+  },
+  "productIncidentCausalityEstablished": false,
+  "publisherExtraction": "Unique implementation prefixes beginning with four spaces + nonisolated func; complete body through its closing brace. Each baseline and candidate body compared byte-for-byte.",
+  "publisherJoinBytes": 408,
+  "publisherJoinSeparator": "two newline bytes",
+  "retainedErroneousR1": {
+    "bytes": 6006,
+    "gitBlob": "f99b451fcdb463e2ec744ba31214bb12ed520781",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-sync-status-lifecycle-preclaim-r1/source-r1/docs/source-conservation-r1.json",
+    "sha256": "f0d1d90c37de51b29193b3115f8f396404c7b6c68b3f67b5a284ec5bfb9819b8"
+  },
+  "revision": "r2-evidence-correction-only",
+  "sourceMutationScope": [
+    "Anytype/Sources/ServiceLayer/SyncStatus/SyncStatusStorage.swift",
+    "AnytypeTests/Services/SyncStatusStorageLifecycleTests.swift"
+  ],
+  "sourceOrFixtureChangedForCorrection": false,
+  "task": "1221282577372140",
+  "unchangedOriginalContracts": [
+    {
+      "bytes": 700,
+      "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add"
+    },
+    {
+      "bytes": 944,
+      "gitBlob": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+      "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a"
+    },
+    {
+      "bytes": 2004,
+      "gitBlob": "50648745e91360e1dd3700c4bc78eee684a6e200",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/Models/Documents/Events/Model/EventBunchSubscribtion.swift",
+      "sha256": "f40d1e6c6fdec92edda6254c616e30dd6c27d10e4649b563d858fd03b5e153fd"
+    },
+    {
+      "bytes": 1675,
+      "gitBlob": "d28e55bd1e31bbb3380b52661f1b2603e6f421f3",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/Models/Documents/Events/Model/EventsBunch.swift",
+      "sha256": "d22211e73cff92fec10215bec2f2d411dbc5985e905c397c4e622848f6096ad8"
+    },
+    {
+      "bytes": 5064,
+      "gitBlob": "14298ce21d3ea308a399cc118c8323463f695bbe",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/SyncStatus/Model/SyncStatusInfoExtension.swift",
+      "sha256": "5ea5c8cd9d3a1d0ee7e971064f21c99cb4daf65e0b822c105ab542170def32ee"
+    },
+    {
+      "bytes": 547,
+      "gitBlob": "7eb3fa01e9b1255d2edeed9e08c7d6a8a9a6b45e",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Modules/Services/Sources/Models/Aliases.swift",
+      "sha256": "61ab7b1bde02b2a58fcb693dc642ef35b0c8da4c9d40a174b3d4826e60c74f08"
+    },
+    {
+      "bytes": 107,
+      "gitBlob": "6d6848aef7833f9f5fb764c5bcc178670bce40cf",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Modules/Services/Sources/Models/MiddlewareEventMessage.swift",
+      "sha256": "f9cbe786a46ccb7b72bd435b01902e623518e0114f92fa70a7fc4903bcb46eb4"
+    },
+    {
+      "bytes": 8435,
+      "gitBlob": "e05e133539fb09fc58505b8cb3caa03d116da5f8",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorage.swift",
+      "sha256": "84c5d40c48ccec1a499dc9f8fdb7edb3df24028a09d2cd271a58f17498e9d7bc"
+    },
+    {
+      "bytes": 166737,
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+    },
+    {
+      "bytes": 8646,
+      "gitBlob": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "AGENTS.md",
+      "sha256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142"
+    },
+    {
+      "bytes": 7960,
+      "gitBlob": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "sha256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9"
+    }
+  ],
+  "unchangedOriginalEventSwitchAndPayload": true,
+  "unchangedProtocolAndParentMetadata": true,
+  "unchangedPublisherBodiesSHA256": "79bbe860079312a303b08c67bff64359a9554af6d6ce0cb2e33baf7b8273981c"
+}

@@ -1,0 +1,206 @@
+{
+  "actionableFindings": [],
+  "actualOriginalGitScope": {
+    "bytes": 87477,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/complete-actual-original-git-scope-r1.json",
+    "sha256": "10cfd65264f89717cf9e6c1027b26ec38575083abbee825932d2ffff716382af"
+  },
+  "atUTC": "2026-12-08T17:46:03.145129+00:00",
+  "base": "83eac610282470663ef9ae493070ee4576f07d49",
+  "classification": {
+    "foreignCanonicalRawDataIncluded": false,
+    "publicationPerformedByReviewer": false,
+    "safeOwnSourceReview": true
+  },
+  "completeOriginalPublicPacket": {
+    "bytes": 665632,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/complete-original-fixed-git-response-bodies-r1.json",
+    "sha256": "253accaabc142533eb8854a0a50707b6583702286dfb76262c69cf4f3888162b"
+  },
+  "execution": {
+    "appTestsRun": 0,
+    "macActions": 0,
+    "nativeInvocations": 0,
+    "originalAppOwnerWindowStillRequired": true,
+    "productWrites": 0,
+    "sourceMiB": [
+      160,
+      256
+    ],
+    "swiftCompile": false
+  },
+  "fixedDocsCommit": "c2f2b7b2f049ee64f46fdfb6ae33f45b85a492fa",
+  "fixture": {
+    "bytes": 23171,
+    "methods": 15,
+    "path": "AnytypeTests/Services/P2PStatusStorageLifecycleTests.swift",
+    "sha256": "8655f63f1bfbf3da08cedbc1f975dd33bf9226d15f59ded4b0eb33f94e83574a",
+    "status": "NOT_RUN"
+  },
+  "fixtureReview": [
+    "Immediate event after awaited default original registration.",
+    "Event received while registration is installed but its returned handle is deliberately suspended.",
+    "Exact opaque, whitespace, Hebrew and empty space IDs; unrecognized enum payload retained.",
+    "Stop and already-selected old callback cannot restore a cleared snapshot.",
+    "Replacement cancels only the retired handle; its retained callback cannot publish.",
+    "Stop before registration returns cancels the late handle.",
+    "Out-of-order registration completions preserve the newer result.",
+    "Cancelled old registration cannot clear an installed replacement.",
+    "Cancellation during registration fences callbacks and clears committed snapshot only at the documented return boundary.",
+    "Already-cancelled start does not supersede the existing subscription.",
+    "Synchronous Combine cancellation on the first event rejects the remainder of the bunch.",
+    "Cleanup before any start and repeated cleanup are safe.",
+    "Actor deallocation cancels the real handle without a retained callback cycle.",
+    "Unrelated middleware and local events preserve the snapshot.",
+    "Cancelling an already completed start is not retroactive unsubscription."
+  ],
+  "meaningfulTestLimits": "Waits are finite and timeout assertions fail. Retained tasks and continuations are released on failure; a timeout is not reported as drained or PASS. This source review does not establish compilation, test execution, live network, App/device behavior or a resource release.",
+  "mechanicalProof": {
+    "bytes": 18612,
+    "gitBlobSHA": "c812aca9fe51d30c56f1946fd6f9720d5da833b2",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/whole-original-source-mechanical-review-r3.json",
+    "sha256": "f41acb0a2335d62000a8307f9843b912ac33ed17b4375a70f514ddbc20aedd8a"
+  },
+  "mechanicalSummary": {
+    "completeBodies": 18,
+    "completeBytes": 266686,
+    "fixtureMethods": [
+      "testDefaultRegistrationReceivesImmediateOriginalDispatcherEvent",
+      "testStartWaitsAndAcceptsEventsRegisteredBeforeReturn",
+      "testCurrentGenerationPreservesSpacesAndLatestOriginalPayload",
+      "testStopClearsStoreAndRejectsAlreadyCapturedOldCallback",
+      "testReplacementCancelsOnlyPreviousHandleAndRejectsItsEvents",
+      "testStopDuringRegistrationCancelsLateHandleWithoutRestoringData",
+      "testLaterStartWinsWhenEarlierRegistrationReturnsLast",
+      "testCancelledOldStartCannotClearNewRegistration",
+      "testCancellationDuringRegistrationRejectsEventsAndCancelsReturnedHandle",
+      "testAlreadyCancelledStartLeavesExistingSubscriptionUntouched",
+      "testSynchronousPublicationCancellationRejectsRemainingBunchEvents",
+      "testCleanupBeforeStartAndRepeatedCleanupAreEmptyAndSafe",
+      "testStoreDeallocationCancelsWithoutCycleThroughCapturedHandler",
+      "testUnrelatedAndLocalEventsPreserveCurrentSnapshot",
+      "testCancellingCompletedStartDoesNotRetroactivelyStopSubscription"
+    ],
+    "inverseOperations": 4,
+    "public7Bytes": 48279,
+    "reused": [
+      {
+        "bytes": 1345,
+        "prefix": "    func startSubscription() async {",
+        "sha256": "945de7586740020d216e16c0fa2d7ae9ddd6554b93cfaac069262b37c8fdeca7",
+        "wholeOriginalSyncBodyEqual": true
+      },
+      {
+        "bytes": 379,
+        "prefix": "    func stopSubscriptionAndClean() async {",
+        "sha256": "7061ab8ceb17b7e99477de6b79545e88643847d02940a3504b6a35876efaddf4",
+        "wholeOriginalSyncBodyEqual": true
+      },
+      {
+        "bytes": 486,
+        "prefix": "    nonisolated private static func cancel(",
+        "sha256": "58e8509d083782507950921321439b3a0b6a30f1f061997e591f43dad640160f",
+        "wholeOriginalSyncBodyEqual": true
+      }
+    ],
+    "stableFiles": 13
+  },
+  "metadataCorrection": {
+    "originalReview": {
+      "bytes": 10862,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/independent-original-p2p-source-review-r1.json",
+      "sha256": "c8a6d78ce010d7ce79ba6d6e0169c277bb291597f69e6b247f74564fe9a30105"
+    },
+    "scope": "Remove a nominal minute timestamp that was not an exact tool observation; retain complete actual Asana response and its exact modified_at. No source, fixture, mechanical or semantic verdict changed."
+  },
+  "originalContractReview": [
+    {
+      "finding": "Default construction remains the original DI singleton and now awaits EventBunchSubscribtion.default.addHandlerAwaiting. That actor installs its subscriber synchronously before returning; the old addHandler's detached Task admission gap is removed without editing the dispatcher.",
+      "topic": "Registration ordering"
+    },
+    {
+      "finding": "The original dispatcher awaits handlers and can already have selected one before cancellation. Each handler captures its own original AtomicStorage registration token and weak actor; actor identity plus cancellation state reject a retired callback before each middleware event.",
+      "topic": "Selected old callback"
+    },
+    {
+      "finding": "The token is installed before awaiting registration. Stop or a later start may win while registration suspends. A returning old start first compares token identity and cancels only its returned handle; it cannot clear the replacement's data.",
+      "topic": "Actor reentrancy"
+    },
+    {
+      "finding": "An already-cancelled start returns before claiming a token. A pending start's cancellation handler marks its token under the original AtomicStorage lock, then cancels outside that lock. Installation checks token cancellation and Task cancellation under the same lock, so a late handle is cancelled instead of installed.",
+      "topic": "Cancellation and registration"
+    },
+    {
+      "finding": "This source does not promise rollback of an event that passed its guard, cancellation of a completed start, or immediate clearing of already committed data during a still-pending start. Existing committed values clear on explicit stop or when the current cancelled registration returns and refuses installation. The README and genuine fixtures preserve these boundaries.",
+      "topic": "Cancellation boundaries"
+    },
+    {
+      "finding": "AtomicPublishedStorage's existing recursive lock and CurrentValueSubject send are unchanged. Its subscriber may synchronously cancel the pending start during one event. The next middleware event rechecks cancellation; no registration lock is held while publishing or cancelling.",
+      "topic": "Synchronous publication"
+    },
+    {
+      "finding": "The actor owns the returned AnyCancellable strongly; the shared registration token holds that handle weakly. The event closure holds the actor weakly. Retained callbacks therefore do not create the actor-handle-token cycle, and the real AnyCancellable deinitialization path is covered in source.",
+      "topic": "Lifetime"
+    },
+    {
+      "finding": "The exact P2PStatusInfo value, opaque spaceID key, original p2PStatusUpdate branch, compactMap no-nil publisher, and unrelated/local event behavior are preserved. Replacement does not invent normalization or a separate status model.",
+      "topic": "Original values and publisher"
+    },
+    {
+      "finding": "The original LoginStateService awaits P2P startup and validates its existing startup owner afterward; its owned stop/drain sequence remains unchanged. Registration is a nonthrowing async boundary, so this patch neither adds a synthetic error/retry path nor changes native Invocation, RPC or middleware transport.",
+      "topic": "Login and service boundary"
+    },
+    {
+      "finding": "The 15 fixtures instantiate the original actor, real EventsBunch/P2PStatusInfo values and Combine cancellables. One uses the actual original default dispatcher; the others control only the existing asynchronous registration boundary. The unchanged original AnytypeTests synchronized group and Anytype.app host include the new Services fixture.",
+      "topic": "Genuine fixture integration"
+    }
+  ],
+  "ownershipAndAuthority": {
+    "existingUnknownOwnersRetained": true,
+    "freshGitCheckedInMechanical": true,
+    "ownOutputDirectoryOnly": true,
+    "privateOriginalOwnershipProofSHA256": "69b6abebf1d89a3aaa3cbdd5413f823e2eaf72e57bfcc32d5e217653b8fffd9e",
+    "producerExplicitlyFrozen": true,
+    "producerHBObservedAt": 1796750737,
+    "taskModifiedObserved": "2026-12-08T17:12:14.332Z",
+    "taskOriginalResponse": {
+      "bytes": 6238,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/actual-original-asana-peer-intake.private.json",
+      "sha256": "3570a8aee5a26deda56243e229f794fc1d1eeec80ccc9b2391e6004cc48ad5e2"
+    },
+    "taskReadTiming": "Read during this independent peer before the retained 17:31:16 GCP metadata observation; the tool supplied no exact wall-clock read timestamp."
+  },
+  "producer": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "ownershipRetained": true,
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308"
+  },
+  "productCommit": "c868c06e75b962006aad1f09353181f315b9c5b2",
+  "productionSource": {
+    "bytes": 4179,
+    "path": "Anytype/Sources/ServiceLayer/P2PStatus/P2PStatusStorage.swift",
+    "sha256": "e7a65d68a33643f4bd398355a645167e08521cdc0f4ab3505a31999dc01ec4f0"
+  },
+  "requestedProducerChanges": [],
+  "reviewer": {
+    "agent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-f4487ab8e6b34c8dabbdda5d676e76ed"
+  },
+  "reviewerDiagnostics": [
+    {
+      "bytes": 3657,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/reviewer-declaration-final-lf-diagnostic-r1.json",
+      "sha256": "2abd7db3a3306bd2f0f8a07be3b12463c7b5e1b626054d75087490018418e24a"
+    },
+    {
+      "bytes": 1714,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-p2p-status-lifecycle-source-peer-r1/reviewer-original-driver-comment-slice-diagnostic-r1.json",
+      "sha256": "6c17c5f4622029ed24ceee784603623b014ba21755704dc74e43237708fe6399"
+    }
+  ],
+  "schema": "pinkha.independent-original-p2p-lifecycle-source-review/1",
+  "sealedAtUTC": "2026-12-08T17:47:23.639883+00:00",
+  "sourceTask": "1221288447145234",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_APP_ACCEPTANCE"
+}

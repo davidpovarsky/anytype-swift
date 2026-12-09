@@ -1,0 +1,183 @@
+{
+  "schema": "question-linked-source-selection-whole-inverse-r1",
+  "sourceBase": "dfa7e176109f4711636014e80719dd019902f658",
+  "chains": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/baseline/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+        "bytes": 8047,
+        "sha256": "c71b7f4d380fd2221c34e6964d37317ca12d6d0cceee7175f8c0d20b0c292a3c",
+        "gitBlob": "61f0a595ac879405ecf2a1255a0b7474368d0d6d"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionSources.swift",
+        "bytes": 11127,
+        "sha256": "234b2e3e736e1f8157d43a4b76578fdca84fe300137f11cde726a3ae1fc8ffcd",
+        "gitBlob": "33ea2aed00602850fd180d093951f2a3c8c20584"
+      },
+      "operations": [
+        {
+          "after": "    /// The question generation and complete original record set remain bound to\n    /// the existing citation review. The target contains original ordinals, not\n    /// a deduplicated reference or the order in which the user selected rows.\n    public struct CitationSelection: Sendable {\n        public let questionInput: Input\n        public let citationInput: PinkhaResearchCitationReview.Input\n        public let target: PinkhaResearchCitationReview.Target\n\n        fileprivate init(questionInput: Input, citationInput: PinkhaResearchCitationReview.Input,\n                         ordinals: [Int]) {\n            self.questionInput = questionInput\n            self.citationInput = citationInput\n            target = .rows(ordinals)\n        }\n    }\n\n    public let input: Input\n    public let rows: [Row]\n    public let unavailableRecordCount: Int\n    private let originalRecords: [TorahStoredAssociationRecord]\n",
+          "before": "    public let input: Input\n    public let rows: [Row]\n    public let unavailableRecordCount: Int\n"
+        },
+        {
+          "after": "        self.input = input\n        originalRecords = records\n        let question = input.question\n",
+          "before": "        self.input = input\n        let question = input.question\n"
+        },
+        {
+          "after": "    /// Reuse the original full-record citation witness, including records that\n    /// are unrelated to this question or unavailable in its visible projection.\n    public func citationInput(scope: PinkhaResearchCitationReview.Scope) throws\n        -> PinkhaResearchCitationReview.Input {\n        guard scope.spaceID.utf8.elementsEqual(input.question.spaceID.utf8),\n              scope.objectID.utf8.elementsEqual(input.question.objectID.utf8) else {\n            throw PinkhaResearchCitationReview.Failure.invalidScope\n        }\n        return try .init(scope: scope, records: originalRecords)\n    }\n\n    /// Only the original eligible question-linked rows can become a Copy target.\n    /// Their exact storage target and raw item ID select original occurrences.\n    public func citationSelection(for selectedIDs: Set<Row.ID>,\n                                  scope: PinkhaResearchCitationReview.Scope) throws -> CitationSelection {\n        try Task.checkCancellation()\n        guard !selectedIDs.isEmpty, selectedIDs.isSubset(of: Set(rows.map(\\.id))) else {\n            throw PinkhaResearchError.missingItem\n        }\n        let current = try citationInput(scope: scope)\n        let ordinals = originalRecords.enumerated().compactMap { ordinal, record in\n            selectedIDs.contains(Row.ID(record)) ? ordinal : nil\n        }\n        guard ordinals.count == selectedIDs.count else { throw PinkhaResearchError.missingItem }\n        return CitationSelection(questionInput: input, citationInput: current, ordinals: ordinals)\n    }\n\n    /// Call after the original authorized question/source reread. Both accepted\n    /// generations, the full question, hidden records and original order matter.\n    public func validateCitationSelection(_ expected: CitationSelection,\n                                         scope: PinkhaResearchCitationReview.Scope) throws\n        -> PinkhaResearchCitationReview.Input {\n        try Task.checkCancellation()\n        guard input == expected.questionInput else { throw PinkhaResearchError.writeConflict }\n        let current = try citationInput(scope: scope)\n        guard current.matches(expected.citationInput) else { throw PinkhaResearchError.writeConflict }\n        return current\n    }\n\n    /// Call on a fresh, authorized projection before navigation. A retained\n",
+          "before": "    /// Call on a fresh, authorized projection before navigation. A retained\n"
+        }
+      ],
+      "fullForwardEqual": true,
+      "fullReverseEqual": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/baseline/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+        "bytes": 22517,
+        "sha256": "ad279ec49fbe5ca68f82b665c3b3ad8c598fce56452d1d58f6e6b2d724ebac80",
+        "gitBlob": "fef89f581a056b4a996ab2ef2a7e35594750daba"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+        "bytes": 35168,
+        "sha256": "bc1b677520d75f87b4f11fd50d6966a8c9b92c102f6f7d58ce272d6161bfcb5e",
+        "gitBlob": "d37582805ac00276165ee6f8a103cbf627403fe6"
+      },
+      "operations": [
+        {
+          "after": "    @State private var sourceNavigationTask: Task<Void, Never>?\n    @State private var sourceCitations = PinkhaResearchCitationReview.Presentation()\n    @State private var sourceCitationInput: PinkhaResearchQuestionSources.Input?\n    @State private var sourceCitationStyle = TorahReferenceFormatStyle.localized\n    @State private var selectedSourceIDs: Set<PinkhaResearchQuestionSources.Row.ID> = []\n    @State private var sourceSelectionReviewID: UUID?\n    @State private var sourceCopyID: UUID?\n    @State private var sourceCopyTask: Task<Void, Never>?\n",
+          "before": "    @State private var sourceNavigationTask: Task<Void, Never>?\n"
+        },
+        {
+          "after": "    private var activeSourceCitationReview: PinkhaResearchCitationReview.Review? {\n        guard let projection = activeSources, projection.input == sourceCitationInput,\n              let review = sourceCitations.review,\n              (try? model.citationReviewScope()) == review.input.scope else { return nil }\n        return review\n    }\n\n    private var sourceCopyControlsBlocked: Bool {\n        studyInteractionBlocked || sourceNavigationID != nil || sourceCopyID != nil\n            || removal.isInFlight || removal.phase == .confirming || model.isLoading || model.isSaving\n    }\n\n    private var he: Bool { locale.language.languageCode?.identifier == \"he\" }\n",
+          "before": "    private var he: Bool { locale.language.languageCode?.identifier == \"he\" }\n"
+        },
+        {
+          "after": "                        guard !studyInteractionBlocked, sourceCopyID == nil, removal.canBegin, model.canEdit(), !model.isSaving, !model.isLoading else { return }\n                        cancelSourceNavigation()\n                        retireSourceCitations()\n",
+          "before": "                        guard !studyInteractionBlocked, removal.canBegin, model.canEdit(), !model.isSaving, !model.isLoading else { return }\n                        cancelSourceNavigation()\n"
+        },
+        {
+          "after": "                    .disabled(studyInteractionBlocked || sourceCopyID != nil || !removal.canBegin || !model.canEdit() || model.isSaving || model.isLoading)\n",
+          "before": "                    .disabled(studyInteractionBlocked || !removal.canBegin || !model.canEdit() || model.isSaving || model.isLoading)\n"
+        },
+        {
+          "after": "                        guard !studyInteractionBlocked, sourceCopyID == nil, removal.confirm(request) else { return }\n",
+          "before": "                        guard !studyInteractionBlocked, removal.confirm(request) else { return }\n"
+        },
+        {
+          "after": "        .onChange(of: sourceCitationStyle) { _, _ in reformatSourceCitations() }\n        .onChange(of: Data(locale.identifier.utf8)) { _, _ in reformatSourceCitations() }\n        .onChange(of: model.sourceSnapshotID) { _, _ in retireSourceCitations() }\n        .onChange(of: model.isLoading) { _, value in if value { retireSourceCitations() } }\n        .onChange(of: model.isSaving) { _, value in if value { retireSourceCitations() } }\n        .onDisappear {\n            retireSourceCitations()\n            sourceLoad.discard()\n",
+          "before": "        .onDisappear {\n            sourceLoad.discard()\n"
+        },
+        {
+          "after": "                        cancelSourceNavigation()\n                        retireSourceCitations()\n                        changeState()\n",
+          "before": "                        cancelSourceNavigation()\n                        changeState()\n"
+        },
+        {
+          "after": "            .disabled(removal.isInFlight || removal.phase == .confirming || sourceNavigationID != nil || sourceCopyID != nil)\n",
+          "before": "            .disabled(removal.isInFlight || removal.phase == .confirming || sourceNavigationID != nil)\n"
+        },
+        {
+          "after": "                if !projection.rows.isEmpty {\n                    sourceCitationControls(projection)\n                }\n                ForEach(projection.rows) { row in\n",
+          "before": "                ForEach(projection.rows) { row in\n"
+        },
+        {
+          "after": "                        if let review = activeSourceCitationReview {\n                            Toggle(tr(\"בחירה להעתקה\", \"Select for copying\"), isOn: Binding(\n                                get: {\n                                    sourceSelectionReviewID == review.id && selectedSourceIDs.contains(row.id)\n                                },\n                                set: { setSourceSelected($0, row: row, reviewID: review.id) }))\n                                .disabled(sourceCopyControlsBlocked)\n                                .accessibilityLabel(Text(tr(\"בחירת מקור: \", \"Select source: \") + row.label(locale: locale)))\n                                .accessibilityIdentifier(\"pinkha-question-source-select\")\n                        }\n                        AnytypeText(TorahAssociationDisplayFormatter.label(for: row.record.item,\n                            locale: locale, style: sourceCitationStyle), style: .bodyRegular)\n",
+          "before": "                        AnytypeText(row.label(locale: locale), style: .bodyRegular)\n"
+        },
+        {
+          "after": "                    .disabled(studyInteractionBlocked || sourceNavigationID != nil || sourceCopyID != nil || removal.isInFlight || removal.phase == .confirming)\n",
+          "before": "                    .disabled(studyInteractionBlocked || sourceNavigationID != nil || removal.isInFlight || removal.phase == .confirming)\n"
+        },
+        {
+          "after": "                    .disabled(studyInteractionBlocked || removal.isInFlight || sourceNavigationID != nil || sourceCopyID != nil)\n",
+          "before": "                    .disabled(studyInteractionBlocked || removal.isInFlight || sourceNavigationID != nil)\n"
+        },
+        {
+          "after": "                    .disabled(studyInteractionBlocked || model.isLoading || removal.isInFlight || sourceCopyID != nil)\n",
+          "before": "                    .disabled(studyInteractionBlocked || model.isLoading || removal.isInFlight)\n"
+        },
+        {
+          "after": "        cancelSourceNavigation()\n        retireSourceCitations()\n        let input: PinkhaResearchQuestionSources.Input\n",
+          "before": "        cancelSourceNavigation()\n        let input: PinkhaResearchQuestionSources.Input\n"
+        },
+        {
+          "after": "        let request = sourceLoad.begin(input)\n        let citationScope = try? model.citationReviewScope()\n",
+          "before": "        let request = sourceLoad.begin(input)\n"
+        },
+        {
+          "after": "            if sourceLoad.complete(request, projection: projection) {\n                if let citationScope {\n                    prepareSourceCitations(projection, scope: citationScope)\n                } else {\n                    retireSourceCitations(error: PinkhaResearchCitationReview.Failure.unavailable)\n                }\n            }\n",
+          "before": "            sourceLoad.complete(request, projection: projection)\n"
+        },
+        {
+          "after": "    private func retrySources() {\n        cancelSourceNavigation()\n        retireSourceCitations()\n",
+          "before": "    private func retrySources() {\n        cancelSourceNavigation()\n"
+        },
+        {
+          "after": "        guard !studyInteractionBlocked, sourceNavigationID == nil, sourceCopyID == nil, !removal.isInFlight, removal.phase != .confirming,\n",
+          "before": "        guard !studyInteractionBlocked, sourceNavigationID == nil, !removal.isInFlight, removal.phase != .confirming,\n"
+        },
+        {
+          "after": "        retireSourceCitations()\n        let navigationID = UUID()\n",
+          "before": "        let navigationID = UUID()\n"
+        },
+        {
+          "after": "        cancelSourceNavigation()\n        retireSourceCitations(error: failure)\n        sourceLoad.discard(for: sourceLoad.input, error: failure)\n",
+          "before": "        cancelSourceNavigation()\n        sourceLoad.discard(for: sourceLoad.input, error: failure)\n"
+        },
+        {
+          "after": "    @ViewBuilder\n    private func sourceCitationControls(_ projection: PinkhaResearchQuestionSources) -> some View {\n        Picker(tr(\"פורמט מראי המקום\", \"Reference format\"), selection: $sourceCitationStyle) {\n            ForEach(TorahReferenceFormatStyle.allCases, id: \\.self) { value in\n                Text(sourceCitationStyleTitle(value)).tag(value)\n            }\n        }\n        .disabled(sourceCopyControlsBlocked)\n        .accessibilityIdentifier(\"pinkha-question-source-citation-style\")\n        if let review = activeSourceCitationReview {\n            let selected = sourceSelectionReviewID == review.id ? selectedSourceIDs.count : 0\n            HStack {\n                Button(tr(\"בחירת הכול\", \"Select all\")) {\n                    guard !sourceCopyControlsBlocked, activeSourceCitationReview?.id == review.id else { return }\n                    sourceSelectionReviewID = review.id\n                    selectedSourceIDs = Set(projection.rows.map(\\.id))\n                }\n                Button(tr(\"ניקוי הבחירה\", \"Clear selection\")) {\n                    guard !sourceCopyControlsBlocked, activeSourceCitationReview?.id == review.id else { return }\n                    sourceSelectionReviewID = nil\n                    selectedSourceIDs = []\n                }\n                .disabled(selected == 0)\n            }\n            .buttonStyle(.borderless)\n            .disabled(sourceCopyControlsBlocked)\n            AnytypeText(tr(\"\\(selected) מתוך \\(projection.rows.count) מקורות זמינים נבחרו.\",\n                           \"\\(selected) of \\(projection.rows.count) available sources selected.\"),\n                        style: .caption1Regular)\n                .foregroundStyle(Color.Text.secondary)\n                .accessibilityIdentifier(\"pinkha-question-source-selected-count\")\n            Button(tr(\"העתקת מראי המקום שנבחרו\", \"Copy selected references\")) {\n                copySelectedSources(reviewID: review.id)\n            }\n            .disabled(sourceCopyControlsBlocked || selected == 0)\n            .accessibilityIdentifier(\"pinkha-question-source-copy-selected\")\n        } else {\n            AnytypeText(tr(\"רענן את המקורות כדי לבחור מראי מקום להעתקה.\",\n                           \"Refresh the sources to select references for copying.\"),\n                        style: .caption1Regular)\n                .foregroundStyle(Color.Text.secondary)\n        }\n        if sourceCopyID != nil {\n            ProgressView(tr(\"בודק ומעתיק את מראי המקום…\", \"Checking and copying references…\"))\n                .accessibilityIdentifier(\"pinkha-question-source-copying\")\n        }\n        if let count = sourceCitations.copiedCount {\n            AnytypeText(tr(\"\\(count) מראי מקום הועתקו.\", \"\\(count) references copied.\"),\n                        style: .caption1Regular)\n                .accessibilityIdentifier(\"pinkha-question-source-copied\")\n        }\n        if sourceCitations.error != nil {\n            AnytypeText(tr(\"לא ניתן להשלים את ההעתקה. רענן את המקורות ובחר אותם מחדש.\",\n                           \"Copy could not be completed. Refresh the sources and select them again.\"),\n                        style: .caption1Regular)\n                .foregroundStyle(Color.Text.secondary)\n                .accessibilityIdentifier(\"pinkha-question-source-copy-error\")\n        }\n        AnytypeText(tr(\"ההעתקה כוללת רק את הבחירה, בסדר המקורות המוצג ובפורמט שנבחר.\",\n                       \"Copy includes only the selection, in the displayed source order and chosen format.\"),\n                    style: .caption1Regular)\n            .foregroundStyle(Color.Text.secondary)\n    }\n\n    private func setSourceSelected(_ selected: Bool, row: PinkhaResearchQuestionSources.Row,\n                                   reviewID: UUID) {\n        guard !sourceCopyControlsBlocked, activeSourceCitationReview?.id == reviewID,\n              activeSources?.rows.contains(where: { $0.id == row.id }) == true else { return }\n        if sourceSelectionReviewID != reviewID {\n            sourceSelectionReviewID = reviewID\n            selectedSourceIDs = []\n        }\n        if selected { selectedSourceIDs.insert(row.id) }\n        else { selectedSourceIDs.remove(row.id) }\n    }\n\n    private func prepareSourceCitations(_ projection: PinkhaResearchQuestionSources,\n                                       scope: PinkhaResearchCitationReview.Scope) {\n        retireSourceCitations()\n        do {\n            try model.validateQuestionSourcesInput(projection.input)\n            try model.validateCitationReviewScope(scope)\n            let input = try projection.citationInput(scope: scope)\n            let request = sourceCitations.beginRead(scope: scope, locale: locale, style: sourceCitationStyle)\n            if try sourceCitations.completeRead(input.records, for: request, currentScope: model.citationReviewScope()) {\n                sourceCitationInput = projection.input\n            }\n        } catch { retireSourceCitations(error: error) }\n    }\n\n    private func reformatSourceCitations() {\n        guard sourceCopyID == nil else { retireSourceCitations(); return }\n        guard activeSourceCitationReview != nil else { retireSourceCitations(); return }\n        selectedSourceIDs = []\n        sourceSelectionReviewID = nil\n        do {\n            try sourceCitations.reformat(style: sourceCitationStyle, locale: locale,\n                                        currentScope: model.citationReviewScope())\n        } catch { retireSourceCitations(error: error) }\n    }\n\n    private func copySelectedSources(reviewID: UUID) {\n        guard !sourceCopyControlsBlocked, let projection = activeSources,\n              let review = activeSourceCitationReview, review.id == reviewID,\n              sourceSelectionReviewID == reviewID else { return }\n        do {\n            let selection = try projection.citationSelection(for: selectedSourceIDs,\n                                                            scope: model.citationReviewScope())\n            guard review.input.matches(selection.citationInput) else {\n                throw PinkhaResearchCitationReview.Failure.changed\n            }\n            let request = try sourceCitations.beginCopy(selection.target, reviewID: reviewID,\n                currentScope: model.citationReviewScope(), locale: locale, style: sourceCitationStyle)\n            let operation = UUID()\n            sourceCopyID = operation\n            sourceCopyTask = Task { @MainActor in\n                defer {\n                    if sourceCopyID == operation {\n                        sourceCopyID = nil\n                        sourceCopyTask = nil\n                    }\n                }\n                do {\n                    let fresh = try await model.questionSources(for: selection.questionInput)\n                    try Task.checkCancellation()\n                    guard sourceCopyID == operation else { return }\n                    guard !studyInteractionBlocked, sourceNavigationID == nil,\n                          !removal.isInFlight, removal.phase != .confirming,\n                          activeSources?.input == selection.questionInput else {\n                        throw PinkhaResearchCitationReview.Failure.changed\n                    }\n                    try model.validateQuestionSourcesInput(selection.questionInput)\n                    let current = try fresh.validateCitationSelection(selection, scope: model.citationReviewScope())\n                    let text = try sourceCitations.copyText(for: request, current: current,\n                                                          locale: locale, style: sourceCitationStyle)\n                    // No await separates the complete question/source witness,\n                    // the real current owner check and the original clipboard.\n                    try model.copyCitationText(text, scope: request.scope)\n                    _ = sourceCitations.completeCopy(request)\n                } catch {\n                    guard sourceCopyID == operation else { return }\n                    if error is CancellationError {\n                        retireSourceCitations()\n                    } else {\n                        _ = sourceCitations.failCopy(error, for: request)\n                        sourceCitationInput = nil\n                        selectedSourceIDs = []\n                        sourceSelectionReviewID = nil\n                    }\n                }\n            }\n        } catch { retireSourceCitations(error: error) }\n    }\n\n    private func retireSourceCitations(error: Error? = nil) {\n        sourceCopyID = nil\n        sourceCopyTask?.cancel()\n        sourceCopyTask = nil\n        sourceCitations.discard(error: error)\n        sourceCitationInput = nil\n        selectedSourceIDs = []\n        sourceSelectionReviewID = nil\n    }\n\n    private func sourceCitationStyleTitle(_ style: TorahReferenceFormatStyle) -> String {\n        switch style {\n        case .localized: tr(\"לפי שפת הממשק\", \"Interface language\")\n        case .canonical: tr(\"זהות קנונית\", \"Canonical reference\")\n        case .qualified: tr(\"תווית מקור מורחבת\", \"Qualified source label\")\n        }\n    }\n\n    private func scopeLabel(_ scope: PinkhaResearchQuestionSources.Scope) -> String {\n",
+          "before": "    private func scopeLabel(_ scope: PinkhaResearchQuestionSources.Scope) -> String {\n"
+        }
+      ],
+      "fullForwardEqual": true,
+      "fullReverseEqual": true
+    }
+  ],
+  "newFixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift",
+    "bytes": 24009,
+    "sha256": "7a8b58bf03ca019a2f6efa9d825657cdc6e7add7dac1fe39a387e179ca78de2b",
+    "gitBlob": "34d997a91e5d4b1a7a673b8472126a48129f001c",
+    "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionSourceSelectionTests.swift",
+    "mode": "100644",
+    "methods": [
+      "testSelectedQuestionOccurrencesReuseOriginalCitationOrdinalsAndOrder",
+      "testOnlyEligibleExactQuestionRowsCanBecomeCopyTargets",
+      "testRawUnicodeScopeAndIdentityCannotAliasASelection",
+      "testEveryHiddenRecordAndOriginalOrderRemainsInCopyWitness",
+      "testSelectedEditionRoleAndUnknownPayloadCannotChangeDuringCopy",
+      "testBothGenerationsAndFullQuestionRetireTheSelection",
+      "testAllOriginalFormatsLocalesAndExactUnicodeLabelsArePreserved",
+      "testPendingOriginalReadCannotCompleteCopyAfterPresentationRetirement",
+      "testCancellationAndSingleUseClipboardFeedbackStayOriginal",
+      "testLargeQuestionSourceSelectionPreservesAllRecordsWithoutDeduplication"
+    ]
+  },
+  "protectedRegions": [
+    {
+      "name": "originalQuestionInput",
+      "bytes": 1878,
+      "sha256": "ac06418335884c16b426bfa338f6fbc5068de4cdf5654d13314e384b938689a6",
+      "unchanged": true
+    },
+    {
+      "name": "originalRowIdentityAndPayload",
+      "bytes": 1199,
+      "sha256": "80d76bd2a587c6ab445015e659973d5d1ad8742ef4b7c5683a59847f487a2a95",
+      "unchanged": true
+    },
+    {
+      "name": "originalNavigationAndLoadLifetime",
+      "bytes": 2744,
+      "sha256": "dd7002efebb82a9ae951d06ebc4606c157c236395434fb3090f9cb1b056aeff7",
+      "unchanged": true
+    }
+  ],
+  "status": "SOURCE_ONLY",
+  "native": "NOT_RUN",
+  "app": "NOT_RUN"
+}

@@ -1,0 +1,87 @@
+--- baseline/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift
++++ candidate/Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift
+@@ -9,6 +9,7 @@
+     
+     public func addHandler(key: Key, handler: Handler) async -> AnyCancellable {
+         let keyStorage = cancellableHandlers[key] ?? HandlerStorage<Handler>()
++        cancellableHandlers[key] = keyStorage
+         return await keyStorage.addHandler(handler: handler)
+     }
+     
+--- baseline/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift
++++ candidate/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift
+@@ -46,8 +46,10 @@
+         }
+         set {
+             lock.lock()
++            let removed = storage[index]
+             storage[index] = newValue
+             lock.unlock()
++            withExtendedLifetime(removed) {}
+         }
+     }
+ 
+@@ -78,20 +80,28 @@
+ 
+     public func forEach(_ body: (T) throws -> Void) rethrows {
+         lock.lock()
++        defer { lock.unlock() }
+         try storage.forEach(body)
+-        lock.unlock()
+     }
+ 
+     public func removeAll() {
+         lock.lock()
++        let removed = storage
+         storage.removeAll()
+         lock.unlock()
++        withExtendedLifetime(removed) {}
+     }
+ 
+     public func removeAll(where shouldBeRemoved: (T) -> Bool) {
+         lock.lock()
+-        storage.removeAll(where: shouldBeRemoved)
++        var removed: [T] = []
++        storage.removeAll { element in
++            let remove = shouldBeRemoved(element)
++            if remove { removed.append(element) }
++            return remove
++        }
+         lock.unlock()
++        withExtendedLifetime(removed) {}
+     }
+     
+     public func mutate(_ closure: (_ array: inout [T]) -> Void)  {
+--- baseline/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift
++++ candidate/Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift
+@@ -26,15 +26,19 @@
+         }
+         set {
+             lock.lock()
++            let retired = dictionary.index(forKey: key).map { dictionary[$0] }
+             dictionary[key] = newValue
+             lock.unlock()
++            withExtendedLifetime(retired) {}
+         }
+     }
+     
+     public func removeValue(forKey key: K) {
+         lock.lock()
++        let retired = dictionary.index(forKey: key).map { dictionary[$0] }
+         dictionary.removeValue(forKey: key)
+         lock.unlock()
++        withExtendedLifetime(retired) {}
+     }
+     
+     public var keys: Dictionary<K, V>.Keys {
+@@ -55,8 +59,10 @@
+     
+     public func removeAll() {
+         lock.lock()
++        let retired = dictionary
+         dictionary.removeAll()
+         lock.unlock()
++        withExtendedLifetime(retired) {}
+     }
+     
+     public func dictionary<T>(using lockDictionary: (Dictionary<K, V>) -> T) -> T {

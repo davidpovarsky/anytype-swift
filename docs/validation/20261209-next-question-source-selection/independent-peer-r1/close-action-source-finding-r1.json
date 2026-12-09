@@ -1,0 +1,48 @@
+{
+  "schema": "independent-original-question-source-selection-finding-r1",
+  "status": "CORRECTION_REQUESTED",
+  "severity": "MEDIUM",
+  "sourceOnly": true,
+  "productRef": "5840c208ffb9843873ee7d39691ba602726413cd",
+  "file": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-selection-preclaim-r1/source-r1/candidate/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+    "bytes": 35168,
+    "sha256": "bc1b677520d75f87b4f11fd50d6966a8c9b92c102f6f7d58ce272d6161bfcb5e",
+    "gitBlob": "d37582805ac00276165ee6f8a103cbf627403fe6",
+    "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+    "mode": "100644"
+  },
+  "method": "toolbar cancellationAction / Close",
+  "currentAction": "Button(tr(\"סגירה\", \"Close\")) { dismiss() }",
+  "originalReference": {
+    "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+    "sha256": "e6cbff36ef646ef345eca883ff44e9957c5bd69de4587efe4ec12bd12355ca97",
+    "action": "Button(tr(\"סיום\", \"Done\")) { retire(); dismiss() }"
+  },
+  "finding": "Close does not synchronously retire the newly retained sourceCopyID/task/Presentation. onDisappear eventually does so, but the close action itself permits a pending original questionSources reread to resume before that callback and reach copyCitationText while its generation remains current.",
+  "schedule": [
+    "Start a valid selected-source copy and suspend at the original authorized questionSources read.",
+    "Tap explicit Close in a standalone QuestionReview, where study is nil. Close calls dismiss without invalidating sourceCopyID or cancelling sourceCopyTask.",
+    "If the read resumes before onDisappear, unchanged scope/question/full records satisfy the existing guards; copyCitationText can still write the original clipboard.",
+    "onDisappear eventually retires. It is not a synchronous explicit-close fence."
+  ],
+  "requestedCorrection": "Call the existing retireSourceCitations() synchronously before dismiss() in the existing Close action. Preserve every other source body, all original authority guards, and the unchanged Core and fixture.",
+  "basis": [
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/view/ondisappear(perform:).md",
+      "title": "Apple SwiftUI onDisappear(perform:)",
+      "paraphrase": "The callback is associated with completed disappearance, and its timing depends on the kind of view; it is not specified as part of a button's synchronous dismissal action."
+    },
+    {
+      "url": "https://developer.apple.com/documentation/swiftui/dismissaction.md",
+      "title": "Apple SwiftUI DismissAction",
+      "paraphrase": "Dismiss acts on its presentation environment. The reviewed code has no synchronous copy retirement in that action."
+    }
+  ],
+  "observedAppIncident": false,
+  "swiftExecution": false,
+  "mac": false,
+  "native": false,
+  "authorAcknowledged": "Research accepted the minimal one-View correction, retaining R1 and all Core/fixture bytes.",
+  "publicSafe": true
+}

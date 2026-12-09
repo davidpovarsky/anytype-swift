@@ -1,0 +1,83 @@
+{
+  "NativeInvocations": 0,
+  "controlsInvoked": 0,
+  "expectedActualFiveFileMap": {
+    "exclusive-source-stage-intent-r1.json": [
+      2353,
+      "74421371d06760f4310905728f4db9449ad1ef309753304ae41772715b8feac1"
+    ],
+    "full-safe-control-public-readback-r1.json": [
+      14259,
+      "e35f89af637033f325431c726de384eaff1afaa947677be8400368e0aef397ed"
+    ],
+    "launch-materialize-shared-documents-core18-controls-r1.py": [
+      5635,
+      "d50c82b86cd7f841e9facb8beb77acfdcb9ffe29accc97679e17bef9f2eb7eb2"
+    ],
+    "materialize-shared-documents-core18-native-controls-r1.py": [
+      1424828,
+      "920cd453e2ef7d36ab69391f340dc3ae9823dfe1375b256bbf51202bd6de819b"
+    ],
+    "root-one-shared-documents-core18-native-allocation-r1.json": [
+      7715,
+      "e6ec8a13cf6846aec4fe5a557eb2358d81841d8df8aff8b5f6eea5f3009cc669"
+    ]
+  },
+  "originalAtomicOpenExclusiveExecLifecycleUnchanged": true,
+  "schema": "pinkha-original-shared18-control-invoker-whole-inverse/1",
+  "sourcePublicCommit": "e0faef382714b76724eb21566033ff842a60e925",
+  "sourcePublicReadback": {
+    "bytes": 14259,
+    "gitBlob": "220e4b0debc62d3bb8216fc51965ed6ab3eb5d44",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/control-materialization-bound-r1/full-safe-control-public-readback-r1.json",
+    "sha256": "e35f89af637033f325431c726de384eaff1afaa947677be8400368e0aef397ed"
+  },
+  "wholeChain": {
+    "candidate": {
+      "bytes": 2202,
+      "gitBlob": "16dfbc044a040970a4e8f89009960d94ce8dae87",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/control-materialization-bound-r1/invoke-one-original-shared-documents-core18-control-materialization-r1.py",
+      "sha256": "f5e2255508fa015fbc30899a2a1b9c0409d651f9079b724ba7d64b9088a01244"
+    },
+    "operations": [
+      {
+        "new": "expected={'materialize-shared-documents-core18-native-controls-r1.py': (1424828, '920cd453e2ef7d36ab69391f340dc3ae9823dfe1375b256bbf51202bd6de819b'), 'launch-materialize-shared-documents-core18-controls-r1.py': (5635, 'd50c82b86cd7f841e9facb8beb77acfdcb9ffe29accc97679e17bef9f2eb7eb2'), 'root-one-shared-documents-core18-native-allocation-r1.json': (7715, 'e6ec8a13cf6846aec4fe5a557eb2358d81841d8df8aff8b5f6eea5f3009cc669'), 'full-safe-control-public-readback-r1.json': (14259, 'e35f89af637033f325431c726de384eaff1afaa947677be8400368e0aef397ed'), 'exclusive-source-stage-intent-r1.json': (2353, '74421371d06760f4310905728f4db9449ad1ef309753304ae41772715b8feac1')}",
+        "offset": 207,
+        "old": "expected={'materialize-callout10-candidate-native-controls-r1.py': (1380464, '4464830b6cd2677905bef8dd83ec7112612f7bf476a9204143d3c4f03d1633be'), 'launch-materialize-callout10-candidate-controls-r1.py': (5628, 'eceec8d5d1763d125eb33de8be7da3cd40f3af699f03d67fa6a288af6ea089d5'), 'root-one-callout10-candidate-native-allocation-r1.json': (10958, 'e1be58a35d383fdcdaa223580d3eac814e3d48602ab54c3f2837de135ea8d1d2'), 'full-safe-control-public-readback-r1.json': (12401, 'a7fdec594725677e10c95b2460e363f12e531a64397d8c9551f3a966ea7680f5'), 'exclusive-source-stage-intent-r1.json': (2358, '14ca34f01e8565bdd093e1c67414176cb09773a61d9b6d032a1acd48d38140e6')}"
+      },
+      {
+        "new": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-shared-documents-core18-native-preparation-r1/control-materialization-bound-r1",
+        "offset": 61,
+        "old": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/control-materialization-bound-r1"
+      },
+      {
+        "new": "shared-documents-core18",
+        "offset": 2151,
+        "old": "callout10-candidate"
+      },
+      {
+        "new": "shared-documents-core18",
+        "offset": 1574,
+        "old": "callout10-candidate"
+      },
+      {
+        "new": "shared-documents-core18",
+        "offset": 1378,
+        "old": "callout10-candidate"
+      },
+      {
+        "new": "e0faef382714b76724eb21566033ff842a60e925",
+        "offset": 1846,
+        "old": "c5adb66fa1fdba00f41f6a533c085af805adda26"
+      }
+    ],
+    "original": {
+      "bytes": 2184,
+      "gitBlob": "b2e5ad3c697e6808c48963b1740e76b495d37129",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-original-callout-native10-preparation-r1/candidate/control-materialization-bound-r1/invoke-one-original-callout10-candidate-control-materialization-r1.py",
+      "sha256": "ea2db8686ef460ec418cf8302bd4cc52d8d905b9e34ad890bd0014fd1068e9df"
+    },
+    "wholeForwardEqual": true,
+    "wholeInverseEqual": true
+  }
+}

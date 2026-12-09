@@ -1,0 +1,21 @@
+{
+  "cause": "The retained method map is sorted; Swift definition order differs. Exact sorted equality plus uniqueness checks preserves every expected method. The original controller derives expectedNames from two literal testFiles descriptors; inspect those unchanged descriptors instead of assuming a single static expectedNames assignment. No producer source or runtime acceptance changed.",
+  "changes": [
+    [
+      "assert actual==f['methods'];names.extend(actual)",
+      "assert sorted(actual)==f['methods'] and len(actual)==len(set(actual));names.extend(actual)"
+    ],
+    [
+      " expected=decoded_assignment(runner,'expectedNames');assert expected==spec['expectedMethods']",
+      " testFiles=decoded_assignment(runner,'testFiles')\n assert testFiles==[(f['className'],f['repoPath'].removeprefix('Modules/PinkhaKit/'),len(f['methods'])) for f in methods['fixtures']]\n assert sorted(names)==spec['expectedMethods']"
+    ],
+    [
+      "reviewer-checker-diagnostic-r2.txt",
+      "reviewer-checker-diagnostic-r3.txt"
+    ]
+  ],
+  "correctedCheckerSHA256": "89bbec48df61fa7ee56fd391828539fc5f08978919f978c429d1686a34f6d566",
+  "originalCheckerSHA256": "3070b9b22eda89a9bafc12e18fb1db69cfd908b5a7911a5b82d3cf416c529992",
+  "retainedDiagnosticSHA256": "eaf0fa3d34f2771d968e8f4e63575412fc76a52cb15a4626cf763c38770df907",
+  "schema": "research-reviewer-only-checker-correction/1"
+}

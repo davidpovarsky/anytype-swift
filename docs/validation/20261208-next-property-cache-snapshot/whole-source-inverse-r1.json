@@ -1,0 +1,89 @@
+{
+  "schema": "pinkha-original-property-cache-source-inverse/1",
+  "atUTC": "2026-12-08T13:35:54.746010+00:00",
+  "original": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift",
+    "bytes": 4160,
+    "sha256": "922edb31022ad1764e8cab565c345e5b55f868c82808a049f973e90ec5c520a6",
+    "gitBlob": "37c69725ac49d7ac7cc5949321a81704a7f45082"
+  },
+  "candidate": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift",
+    "bytes": 4626,
+    "sha256": "3f85659cc4107784bff5ee64212246133ac13dd5f198aa825037411d15d79e42",
+    "gitBlob": "a858d36fc03fa64117d034b6edc0a0a564339e4a"
+  },
+  "fixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/candidate/AnytypeTests/Services/PropertyDetailsStorageSnapshotTests.swift",
+    "bytes": 9404,
+    "sha256": "fa0527bb0869d6ddaad930d2f3e3a07df7ed19946411c5d26dd379f38f6f44d4",
+    "gitBlob": "6a3de2c028cdf3b0833bcd64bd2feff446cb29d3"
+  },
+  "shared": "83eac610282470663ef9ae493070ee4576f07d49",
+  "upstream": "7f4faf14b1d14274564a182c223d408527ce028f",
+  "upstreamSourceExact": true,
+  "operations": [
+    {
+      "before": "private let searchDetailsByKey = SynchronizedDictionary<PropertyDetailsKey, PropertyDetails>()",
+      "after": "private let searchDetailsByKey = AtomicStorage<[PropertyDetailsKey: PropertyDetails]>([:])"
+    },
+    {
+      "before": "return keys.map { searchDetailsByKey[PropertyDetailsKey(key: $0, spaceId: spaceId)] ?? createDeletedRelation(key: $0) }",
+      "after": "let snapshot = searchDetailsByKey.value\n        return keys.map { snapshot[PropertyDetailsKey(key: $0, spaceId: spaceId)] ?? createDeletedRelation(key: $0) }"
+    },
+    {
+      "before": "guard let details = searchDetailsByKey[PropertyDetailsKey(key: bundledKey.rawValue, spaceId: spaceId)] else {",
+      "after": "guard let details = searchDetailsByKey.value[PropertyDetailsKey(key: bundledKey.rawValue, spaceId: spaceId)] else {"
+    },
+    {
+      "before": "guard let details = searchDetailsByKey[PropertyDetailsKey(key: key, spaceId: spaceId)] else {",
+      "after": "guard let details = searchDetailsByKey.value[PropertyDetailsKey(key: key, spaceId: spaceId)] else {"
+    },
+    {
+      "before": "    private func updateSearchCache() {\n        searchDetailsByKey.removeAll()\n        let values = multispaceSubscriptionHelper.data.values.flatMap { $0 }\n        values.forEach {\n            let key = PropertyDetailsKey(key: $0.key, spaceId: $0.spaceId)\n            if searchDetailsByKey[key] != nil {\n                anytypeAssertionFailure(\"Dublicate relation found\", info: [\"key\": $0.key, \"id\": $0.id, \"spaceId\": $0.spaceId])\n            }\n            searchDetailsByKey[key] = $0\n        }\n    }",
+      "after": "    private func updateSearchCache() {\n        updateSearchCache(readValues: {\n            multispaceSubscriptionHelper.data.values.flatMap { $0 }\n        })\n    }\n\n    /// Acquire the original values once, then publish the complete lookup cache.\n    /// Readers keep the previous snapshot while acquisition and indexing are in progress.\n    func updateSearchCache(readValues: () -> [PropertyDetails]) {\n        let values = readValues()\n        var snapshot: [PropertyDetailsKey: PropertyDetails] = [:]\n        snapshot.reserveCapacity(values.count)\n        values.forEach {\n            let key = PropertyDetailsKey(key: $0.key, spaceId: $0.spaceId)\n            if snapshot[key] != nil {\n                anytypeAssertionFailure(\"Dublicate relation found\", info: [\"key\": $0.key, \"id\": $0.id, \"spaceId\": $0.spaceId])\n            }\n            snapshot[key] = $0\n        }\n        searchDetailsByKey.value = snapshot\n    }"
+    }
+  ],
+  "wholeForwardReverseEqual": true,
+  "originalInputs": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/original-inputs/originalProtocol.swift",
+      "bytes": 1283,
+      "sha256": "5d61373ec19a1b7599fac2964174e30e7ca32e5f38f5a9d8a3fcaec3dcdebf59",
+      "gitBlob": "032416e84449fbc16782c49cf6321b9413810d0c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/original-inputs/originalHelper.swift",
+      "bytes": 3338,
+      "sha256": "a7f00c548ca1d84d801f9e20cdebbcbbc7db83529b85ad75eadd88c21768b6ab",
+      "gitBlob": "d6a2e7d2c5de0b127f67fbe30802657ca1ef3f02"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/original-inputs/originalAtomic.swift",
+      "bytes": 700,
+      "sha256": "5197893967990bb38bcbc9d6584f4b52eff3e7624ff2a9f6c7ff8e18e6789add",
+      "gitBlob": "6941aa33ef89055fe7089d0250632881513425c4"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-property-details-snapshot-preclaim-r1/source-r1/original-inputs/originalModel.swift",
+      "bytes": 3280,
+      "sha256": "c17a2acece619c180a284c717bd7b272ecc3b5a27a65ba9e9ba8d53ed5e05fb4",
+      "gitBlob": "b1b1d1b17e9f6a9cf0bf8185fc7b55855b5c89e4"
+    }
+  ],
+  "scope": [
+    "Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorage.swift",
+    "AnytypeTests/Services/PropertyDetailsStorageSnapshotTests.swift"
+  ],
+  "publicProtocolUnchanged": true,
+  "providerHelperAndDIDefinitionsUnchanged": true,
+  "missingPropertyConstructorUnchanged": true,
+  "originalDuplicateMessageAndLastValueBehaviorPreserved": true,
+  "NativeInvocations": 0,
+  "SwiftInvocations": 0,
+  "P0PhysicalCause": "UNPROVEN",
+  "sourceReview": "PENDING",
+  "regressionMethods": 9,
+  "runtimeResult": "NOT_RUN",
+  "testBoundary": "The actual synchronous update path now delegates snapshot acquisition to the same internal rebuild entry exercised by fixtures; no copied model, provider, SDK or cache implementation."
+}

@@ -1,0 +1,10 @@
+{
+  "schema": "root-reviewer-original-budget-cache-semantics-diagnostic/1",
+  "atUTC": "2026-12-08T22:05:57.077276+00:00",
+  "prior": "actual-first-checker-execution-r1.json",
+  "priorCheckerSHA256": "d37ac1194991dd68224f4a37f68abc348e72975b1f20a989aebedcb4298a0a7f",
+  "cause": "Reviewer summed cached JSONL observations as separate disk scans. Original cold_budget increments transientMissing only on disk rescan and reuses observation on following budget rows; timing metric is at function entry while row timestamp is after scan. Five original rows contain one identical cached observation with one missing path.",
+  "change": "Recompute exact all294 peaks and every actual sample disk/RAM ceiling; bind full original135136B controller b049 and actual cached semantics. Preserve original false,outer1,raw18/17/0 and all31closure/32absence/25body/302source checks.",
+  "NativeReplay": false,
+  "controllerEdited": false
+}

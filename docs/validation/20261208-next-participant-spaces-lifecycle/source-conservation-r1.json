@@ -1,0 +1,253 @@
+{
+  "appTypecheckBuildAndNative": "NOT_RUN",
+  "atUTC": "2026-12-08T23:08:12.938698+00:00",
+  "candidate": {
+    "bytes": 5994,
+    "gitBlobSHA": "9b1cdc6356067353a8a5ab0c6079aeb79adab0e0",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+    "sha256": "ca5d2957f2b3d6a691670d20e25cce1b5c2c663f7a4210f3c913fcd00332c082"
+  },
+  "defaultFactoriesExactSameOrder": [
+    "Container.shared.spaceViewsStorage()",
+    "Container.shared.participantsStorage()",
+    "Container.shared.serverConfigurationStorage()",
+    "Container.shared.profileStorage()"
+  ],
+  "fixture": {
+    "bytes": 28655,
+    "gitBlobSHA": "c734a4a0702c37a9134ec0143a028fe4f480e4d2",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/ParticipantSpacesStorageLifecycleTests.swift",
+    "sha256": "7e9c63274ef394e1d26c50b975f574989e4c96544407d7754702d2683402b79c"
+  },
+  "fixtureMethodCount": 15,
+  "fixtureMethods": [
+    "testInitialSnapshotPublisherAndUnknownSharingLimitRemainEmpty",
+    "testOriginalJoinPreservesSpaceOrderAndFirstMatchingParticipant",
+    "testMissingParticipantKeepsOriginalSpaceAndPermissionCalculation",
+    "testLocalModeUsesOriginalPermissionRules",
+    "testOriginalSpaceLookupAndFilteredPublisherUseJoinedValues",
+    "testStopRetiresPublishedSnapshotBeforeReturning",
+    "testStopClearsSharingCountWithoutReplacingOriginalProfileLimit",
+    "testRepeatedStartCannotLeaveAnEarlierConsumerPublishingAfterStop",
+    "testRestartReceivesFreshOriginalProviderValues",
+    "testNextStartWithoutParticipantEmissionKeepsPreviousSnapshotRetired",
+    "testRetiredUpstreamCannotOverwriteReplacementSnapshot",
+    "testCancelledStartBeforeEntryDoesNotObserveOriginalProviders",
+    "testRepeatedStopDoesNotStartOrStopOriginalProviderServices",
+    "testExistingActiveJoiningAndLoadingPublisherSemanticsArePreserved",
+    "testWaitingConsumerDoesNotRetainStorageAndCancelsOnDeinit"
+  ],
+  "joinedTaskBoundary": "Only the retained downstream consumer is cancelled and awaited. Original providers and AsyncAlgorithms upstream task hierarchy are not replaced or claimed as joined.",
+  "lifecycleChanges": [
+    "Actor owns the existing detached consumer and a generation.",
+    "Already-cancelled and repeated start leave provider subscriptions unchanged.",
+    "Stop retires generation, clears owned snapshot, cancels/awaits retained consumer.",
+    "No mutable cleanup occurs after stop await; late generation updates/completion cannot clear a replacement.",
+    "Weak consumer ownership and deinit cancellation."
+  ],
+  "newInternalInitializerUsesOriginalFourProtocols": true,
+  "original": {
+    "bytes": 4345,
+    "gitBlobSHA": "355480b972b04fad2a117e16a040f1bfeb5381cd",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+    "sha256": "f6a761b04d4af9a19e9fa851fbc9eb07ba21d21f47b9e792b52c4ffa42fa0896"
+  },
+  "originalAccountProviderAuthorityUnchanged": true,
+  "originalCombineLatestExpressionExact": true,
+  "originalContracts": [
+    {
+      "bytes": 4345,
+      "gitBlobSHA": "355480b972b04fad2a117e16a040f1bfeb5381cd",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+      "sha256": "f6a761b04d4af9a19e9fa851fbc9eb07ba21d21f47b9e792b52c4ffa42fa0896"
+    },
+    {
+      "bytes": 21412,
+      "gitBlobSHA": "21085b9a22f05d44ce4199005122a0a7e41e5d05",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ParticipantStorage/ParticipantsStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ParticipantStorage/ParticipantsStorage.swift",
+      "sha256": "7fc5fc32d5dd7f21d6133f72511ccc133dea9dbe6bdabcbc9a5e435deffa8da1"
+    },
+    {
+      "bytes": 17829,
+      "gitBlobSHA": "57e247b98ef5d8898154794a4121a6b9ff69b931",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SpaceStorage/SpaceViewsStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/SpaceStorage/SpaceViewsStorage.swift",
+      "sha256": "f1570f8cff28d87152ea455ded6bc0bdfeb729e0beb3a70e3a47fb06b4710a57"
+    },
+    {
+      "bytes": 2450,
+      "gitBlobSHA": "4678f4569647d7f07b82fb98635676519bb9f5a9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+      "sha256": "da98aa3e52834bb8716233d11ee79a5f2c2ea9dbf4d6fd7e7edec6943c1b887d"
+    },
+    {
+      "bytes": 1988,
+      "gitBlobSHA": "28b6281e2541f1d7ad6ecde321997562dc59a14a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+      "sha256": "e831c211f172ccf9f6f79d59db569ef7ce38d73486209a95134d684b9d53c2bb"
+    },
+    {
+      "bytes": 21317,
+      "gitBlobSHA": "b81c82cbadcc07d2653a4a95bf3dfe151eabd600",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype.xcodeproj/project.xcworkspace/xcshareddata/swiftpm/Package.resolved",
+      "sha256": "3c30632004f2af9072f76d4cd8b4344a811027e8670cd2b6c500fc2c52d80cc9"
+    },
+    {
+      "bytes": 1251,
+      "gitBlobSHA": "cba64fc41e3009888c55021abc251dede890bd84",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift",
+      "sha256": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5"
+    },
+    {
+      "bytes": 2638,
+      "gitBlobSHA": "d2c5640db8a4230dc75422ab9f89f0e96c3bd7e0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift",
+      "sha256": "d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32"
+    },
+    {
+      "bytes": 8436,
+      "gitBlobSHA": "c8e826322240520f1df6812a33f886ee1db0a58d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SpaceStorage/Models/SpaceView.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/SpaceStorage/Models/SpaceView.swift",
+      "sha256": "3e0eb5c308f1577f9ac0361025c93dc711acee3bae4ec538a3430c7bc10707c9"
+    },
+    {
+      "bytes": 2694,
+      "gitBlobSHA": "f353056528408195d5dbf42ac41b980b60cf5870",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Participant.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Modules/Services/Sources/Models/Participant.swift",
+      "sha256": "a62eac1133d7ff69ca377bd160a8ef000ce82e6a116ae08acb50b9ed8c458234"
+    },
+    {
+      "bytes": 19205,
+      "gitBlobSHA": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052"
+    },
+    {
+      "bytes": 2986,
+      "gitBlobSHA": "fa68acf7976a08653771fbee3dafd1cc29aaff45",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Sources/AsyncAlgorithms/CombineLatest/AsyncCombineLatest2Sequence.swift",
+      "ref": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97",
+      "repositoryPath": "Sources/AsyncAlgorithms/CombineLatest/AsyncCombineLatest2Sequence.swift",
+      "sha256": "4a28cb2d402c818822ac887de11eb5d0aa0b9a647bfc180b3830c459af0d5edf"
+    },
+    {
+      "bytes": 13225,
+      "gitBlobSHA": "0d97adea62af8a5006a961fa6bf467c32304bce5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Sources/AsyncAlgorithms/CombineLatest/CombineLatestStorage.swift",
+      "ref": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97",
+      "repositoryPath": "Sources/AsyncAlgorithms/CombineLatest/CombineLatestStorage.swift",
+      "sha256": "e311fdaf21db010b18021972e2659f605260785f35eb6dce29f7fff329b981b1"
+    },
+    {
+      "bytes": 25852,
+      "gitBlobSHA": "5217e8de4c11a8bb27053ad578fcfcb27b962c7e",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Sources/AsyncAlgorithms/CombineLatest/CombineLatestStateMachine.swift",
+      "ref": "4c3ea81f81f0a25d0470188459c6d4bf20cf2f97",
+      "repositoryPath": "Sources/AsyncAlgorithms/CombineLatest/CombineLatestStateMachine.swift",
+      "sha256": "b3a1ac7291aec3608fd4318c6b867d4994769b168906e868456c73fe436d813e"
+    },
+    {
+      "bytes": 3897,
+      "gitBlobSHA": "7bbe7cac0c20e5d326303d910aac8f3d0394e6da",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ProfileStorage/ProfileStorage.swift",
+      "ref": "64230ae102b24ad94c58eb213d5b5f2847290e2d",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ProfileStorage/ProfileStorage.swift",
+      "sha256": "673f4ba1854f0904f36c98e3cf8dcf95a0fcd99f853633bccf8bb0ab7f3d3897"
+    },
+    {
+      "bytes": 8477,
+      "gitBlobSHA": "6118acbb8d292c13314e0bb6a2f455b25d39df1d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift",
+      "sha256": "cf6fabb249933b8f8910293d12eb05747cd78ad6c695022398a908050060cfea"
+    },
+    {
+      "bytes": 178,
+      "gitBlobSHA": "49935a66adec4bb91dfe522b693008fbf87eb6e5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpaceSharingInfo.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpaceSharingInfo.swift",
+      "sha256": "e4ac9dc6a1b9a23b34b8b497335eb681a2b1146b609c0ed31499b00a5f8311cb"
+    },
+    {
+      "bytes": 18567,
+      "gitBlobSHA": "4f86624cc4f6c98de39811b818eadf32cf2ddf4a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/Auth/LoginStateService.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/Auth/LoginStateService.swift",
+      "sha256": "8eaaa4ad9bc5bc757a18dc1c9b982cf4cb9c1af97f0d5a303b4206a993c4afb6"
+    },
+    {
+      "bytes": 944,
+      "gitBlobSHA": "4ea3400a92f7ea5d08d7b64301de31dd6b8ba947",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicPublishedStorage.swift",
+      "sha256": "547dedbc4d8257aa2cca100b77b2e77f2a9739d7e21da8ce902a0f5872c2f96a"
+    },
+    {
+      "bytes": 129,
+      "gitBlobSHA": "1caf4d12e1142d8963c68cb3643e4c564f1fab1a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-participant-spaces-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ProfileStorage/Profile.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ProfileStorage/Profile.swift",
+      "sha256": "6ab772e0336690b237d372f7b2cac7a734836307c887ce748ee352371c4e6efa"
+    }
+  ],
+  "schema": "pinkha.participant-spaces-source-conservation/1",
+  "sourceDiskMiB": 64,
+  "sourceMemoryMiB": 256,
+  "sourceOnly": true,
+  "sourceScope": [
+    "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+    "AnytypeTests/Services/ParticipantSpacesStorageLifecycleTests.swift"
+  ],
+  "unchangedFullBodies": [
+    {
+      "bytes": 1682,
+      "name": "imports_protocol_and_all_extension_publishers",
+      "sha256": "3848185340129e1c82c0c4648a39217a490a36dcdf5621e6c6fa639eaff52639",
+      "wholeText": "import Foundation\n@preconcurrency import Combine\nimport Services\nimport AnytypeCore\nimport AsyncAlgorithms\n\nprotocol ParticipantSpacesStorageProtocol: AnyObject, Sendable {\n    var allParticipantSpaces: [ParticipantSpaceViewData] { get }\n    var allParticipantSpacesPublisher: AnyPublisher<[ParticipantSpaceViewData], Never> { get }\n    var spaceSharingInfo: SpaceSharingInfo? { get }\n\n    func startSubscription() async\n    func stopSubscription() async\n}\n\nextension ParticipantSpacesStorageProtocol {\n\n    var activeParticipantSpaces: [ParticipantSpaceViewData] {\n        allParticipantSpaces.filter(\\.spaceView.isActive)\n    }\n\n    var activeParticipantSpacesPublisher: AnyPublisher<[ParticipantSpaceViewData], Never> {\n        allParticipantSpacesPublisher.map {\n            $0.filter { $0.spaceView.isActive || $0.spaceView.isJoining }\n        }\n            .removeDuplicates()\n            .eraseToAnyPublisher()\n    }\n\n    var activeOrLoadingParticipantSpacesPublisher: AnyPublisher<[ParticipantSpaceViewData], Never> {\n        allParticipantSpacesPublisher.map {\n            $0.filter { $0.spaceView.isActive || $0.spaceView.isLoading }\n        }\n        .removeDuplicates()\n        .eraseToAnyPublisher()\n    }\n\n    func participantSpaceView(spaceId: String) -> ParticipantSpaceViewData? {\n        allParticipantSpaces.first { $0.spaceView.targetSpaceId == spaceId }\n    }\n\n    func participantSpaceViewPublisher(spaceId: String) -> AnyPublisher<ParticipantSpaceViewData, Never> {\n        allParticipantSpacesPublisher\n            .compactMap { $0.first { $0.spaceView.targetSpaceId == spaceId } }\n            .removeDuplicates()\n            .eraseToAnyPublisher()\n    }\n}\n\n"
+    },
+    {
+      "bytes": 607,
+      "name": "original_complete_space_participant_permission_mapping",
+      "sha256": "eabbfbaf365be526cbfe611b816f9db4d55d0cea97b642d176bd321d99327a7a",
+      "wholeText": "        allParticipantSpacesStorage.value = spaces.compactMap { space in\n            let participant = participants.first(where:  { $0.spaceId == space.targetSpaceId })\n            let permissions = SpacePermissions(\n                spaceView: space,\n                participant: participant,\n                isLocalMode: serverConfigurationStorage.currentConfiguration().middlewareNetworkMode == .localOnly\n            )\n            return ParticipantSpaceViewData(\n                spaceView: space,\n                participant: participant,\n                permissions: permissions\n            )\n        }"
+    },
+    {
+      "bytes": 86,
+      "name": "original_all_participant_spaces_publisher_body",
+      "sha256": "3d244b42707b9f23555e1ce3faa63191ecdc77aaaa6399a46f0c7cf092d79741",
+      "wholeText": "        allParticipantSpacesStorage.publisher.removeDuplicates().eraseToAnyPublisher()"
+    },
+    {
+      "bytes": 337,
+      "name": "original_complete_space_sharing_calculation",
+      "sha256": "8047bb15d46d44b5a7c2f322e124a3e979c6b8caf47ba52df769a93fc6ecdea6",
+      "wholeText": "        guard let sharedSpacesLimit = profileStorage.profile.sharedSpacesLimit else { return nil }\n        let sharedSpacesCount = allParticipantSpaces.filter { $0.spaceView.isActive && $0.spaceView.isShared && $0.isOwner }.count\n        return SpaceSharingInfo(sharedSpacesLimit: sharedSpacesLimit, sharedSpacesCount: sharedSpacesCount)"
+    }
+  ]
+}

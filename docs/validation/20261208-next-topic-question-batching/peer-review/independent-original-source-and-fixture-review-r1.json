@@ -1,0 +1,124 @@
+{
+  "schema": "pinkha-independent-original-topic-question-batching-source-review/1",
+  "task": "1221278824255810",
+  "reviewer": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "producer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "ownershipTransferred": false
+  },
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_NATIVE_AND_MEASUREMENT",
+  "actionableSourceDefects": [],
+  "scope": {
+    "candidate": "bcf707b073a3fbd2500bf352ce129e45f02f4f4a",
+    "baseline": "a37e8ce3b29c8ba195eae99bf9efbc55df511f67",
+    "docs": "40fc0b824d002cb344a3f1dd31b3cb5a927546d2",
+    "shared": "83eac610282470663ef9ae493070ee4576f07d49",
+    "files": [
+      {
+        "bytes": 15856,
+        "gitBlob": "9f6269c3e1a05d43d2ac852b2a032a843d048b02",
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+        "sha256": "7ae489e1056a64bfbdf0ac1f51cdefc62e150c434b06cb62b0652e5606e48917"
+      },
+      {
+        "bytes": 14139,
+        "gitBlob": "1ddfb628c6165b6296442d4184163fb9dc7db11e",
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "sha256": "5c52ec43bd1f991bdd9f4319d90d7e664b2c598efaa3d8b8cbd4031289ab99cf"
+      },
+      {
+        "bytes": 30665,
+        "gitBlob": "fd000c3d35592498b3067cf13c4eaa18cbdb36da",
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift",
+        "sha256": "760271540d85ba0970afd8660bf02e27dd629ee27bd5bbb9c4b1b5c65f35a0f2"
+      }
+    ]
+  },
+  "freshOriginalOwnership": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-question-batching-source-peer-r1/fresh-original-owner-intake-r1.json",
+    "bytes": 9463,
+    "sha256": "6bd271c0fe9014f3442dc0fe4cc2f7032df3c59d1fc1abbcff278bc21e115937"
+  },
+  "completeMechanicalProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-question-batching-source-peer-r1/independent-whole-source-mechanical-review-r1.json",
+    "bytes": 23526,
+    "sha256": "e689b072bdb7f2c2605c8fb2190f435c1b004d7b459cc724e1efc87b16ed8432"
+  },
+  "checker": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-question-batching-source-peer-r1/verify-original-topic-batching-source-r1.py",
+    "bytes": 7821,
+    "sha256": "f2a7bf70fc5ffc1ee6dca9a59d87c7707e602d1e31b8df77c1e0dd37bf267b6f"
+  },
+  "completeIndependentGitResponses": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-topic-question-batching-source-peer-r1/independent-complete-public-response-packet-r1.json",
+    "bytes": 319545,
+    "sha256": "9cc96206e4808ddab26a0cd5b7c39bb581e8d7de41f141524771409710b0fd09"
+  },
+  "verified": {
+    "fullActualGitBodies": 19,
+    "fullActualGitBytes": 285955,
+    "wholeForwardReverseChains": [
+      7,
+      3
+    ],
+    "exactUnchangedSections": 8,
+    "identicalBaselineCandidateFixtureMethods": 10,
+    "unchangedOriginalMethods": 22,
+    "originalCancellationBoundaries": 3,
+    "NativeInvocations": 0,
+    "SwiftInvocations": 0,
+    "testsExecuted": 0
+  },
+  "sourceFindings": [
+    {
+      "area": "Projection lifetime and immutable preparation",
+      "finding": "Batch is an instance local to one source/topic projection. It snapshots the already accepted question Input, scoped records, all-kind collision counts and question targets. No global/static cache, persistent mutation, provider call, SDK substitution or cross-read storage was introduced."
+    },
+    {
+      "area": "Capture and question identity",
+      "finding": "Retargeting reuses only the validated immutable question payload and generation/scope. Every capture still resolves its original association, encodes its own complete source witness, and receives a separate Input, UUID, ordinal, edition and coverage. The internal projection guard compares raw Space/object bytes, questionSnapshotID and the full question payload. Existing complete Topic capture/question witnesses, including hidden fields and exact Date bits, are unchanged."
+    },
+    {
+      "area": "UTF-8 identity and unknown kinds",
+      "finding": "ReferenceKey stores Data(providerID.utf8) and Data(canonicalKey.utf8), preserving the original byte identity rather than Swift canonical-equivalent String equality. StorageKey retains raw optional block bytes and raw item-ID bytes. All scoped association kinds, including non-reference/unknown kinds, contribute to collision counts before the .ref filter; only the reference membership lookup is bucketed. Unknown fields remain inside the same original complete record witnesses and full ordered Topic witness."
+    },
+    {
+      "area": "Membership, errors and output ordering",
+      "finding": "The complete original per-record do/catch resolver body is exact after indentation and the explicit Self qualification only. Anchor/target membership, malformed/future metadata, collision rejection, selection resolution, payload witnessing and unavailable counting retain their original order. Each matching record is resolved once per byte-exact reference within a Topic projection. Per-capture unavailable counts remain repeated deliberately. Question order, capture order, ordinals, scopes and all matching captures are still emitted separately."
+    },
+    {
+      "area": "Independent action authority",
+      "finding": "The Source question(for:) resolver, complete Source load state, Topic question(for:) resolver and complete Topic read/action state machine are byte-exact. Standalone membership still sorts complete record payloads so supplier order is not relationship identity. Topic still binds all ordered records, including irrelevant hidden records; reordering/hidden changes can retire a Topic action even when visible rows remain equal. No accepted empty result is substituted for cancellation or an error."
+    },
+    {
+      "area": "Cancellation",
+      "finding": "The original three Topic checkCancellation sites remain before work, before each capture and before publishing final rows. The new preparation occurs within those original boundaries. The new fixture retains a real Task, cancels it before construction, releases its actor gate and awaits that same handle; it does not demonstrate mid-loop latency or a measured cancellation deadline."
+    },
+    {
+      "area": "Fixture independence",
+      "finding": "The full 30,665-byte ten-method fixture is identical in direct baseline and candidate and calls only existing public APIs, not Batch/retargeted internals. It combines public single-source consistency with explicit expected outputs: repeated editions/ordinals/scopes, canonical-equivalent raw keys, cross-kind and cross-reference collisions, malformed/future metadata with codec reopening, non-first source hidden changes, full hidden record/order changes, standalone-versus-Topic authority, changed questions/target/generation, a 96-capture group and real cancellation. Public-single-source parity alone is not an independent implementation oracle because both candidate paths share the new membership resolver; the explicit assertions and same genuine baseline fixture are the independent safeguards."
+    },
+    {
+      "area": "Complexity and performance limits",
+      "finding": "Scoped records, all-kind counts and question targets are prepared once. Membership decoding/witnessing is memoized per raw reference. This removes repeated preparation for repeated captures; it does not remove full ordered/capture witnesses or required per-capture/per-question outputs. Existing group source lookup and full payload comparisons remain. The change does not establish O(1) projection, bounded RSS or a measured speedup. The fixture records four finite scenarios with one warmup and five rounds of two constructions, setup and semantic checks outside timing, and no timing threshold. Every measurement remains NOT_RUN."
+    }
+  ],
+  "acceptance": {
+    "sourceReviewOnly": true,
+    "compiler": "NOT_RUN",
+    "all32OriginalAndNewMethods": "NOT_RUN",
+    "performanceMeasurements": "NOT_RUN",
+    "AppAndDevice": "NOT_RUN",
+    "MacAndNativeAuthority": false,
+    "Study27DoesNotQualifyThisSource": true,
+    "originalOwnersPreserved": true,
+    "privateForeignOwnershipMaterialPublished": false
+  },
+  "next": "Run the original complete package route only under a separate current allocation, preserving identical baseline/candidate fixture, all 22 original methods, full results and lifecycle. No source correction is requested by this review.",
+  "atUTC": "2026-12-08T13:52:34.731546+00:00"
+}
