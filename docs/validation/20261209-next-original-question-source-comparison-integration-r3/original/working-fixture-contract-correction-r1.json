@@ -1,0 +1,21 @@
+{
+  "schema": "working-fixture-contract-correction-r1",
+  "status": "UNPUBLISHED_DRAFT_SELF_REVIEW_NO_TEST_RUN",
+  "correction": {
+    "before": "        XCTAssertEqual(reader.expectedSource?.generationID, \"installed-generation\")",
+    "after": "        // The original persistent note identity deliberately drops installation\n        // generation; reopening resolves the recorded edition through the live registry.\n        XCTAssertNil(reader.expectedSource?.generationID)",
+    "count": 1,
+    "reason": "Direct full read of TorahNoteSourceIdentity.persistentSource proves generation-independent persisted identity; fixture must not invent retained installation authority.",
+    "status": "WORKING_DRAFT_SELF_REVIEW_NO_TEST_EXECUTION"
+  },
+  "originalContract": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/question-source-comparison-preclaim-r1/source-r1/protected/Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+    "bytes": 12232,
+    "sha256": "381b964d60deff3e4c98b2c4a45a4f0b17e83fdd0240d0427fd516328a2f516d",
+    "gitBlob": "f0791de5f3d2c1d1ff2e75d293511b540d281ded",
+    "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Torah/TorahNoteSourceIdentity.swift",
+    "fixedRef": "c1bede951fbec2242350fef895c8dd2d8dafcc10",
+    "provenanceRef": "bfc0d0213efb032105d0138109daff787e969f0b"
+  },
+  "effect": "The new fixture expects no persisted installation generation, preserving the original generation-independent note identity. No original source or old fixture changed."
+}
