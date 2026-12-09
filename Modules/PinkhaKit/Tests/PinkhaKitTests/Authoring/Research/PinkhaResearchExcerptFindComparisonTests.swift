@@ -154,7 +154,7 @@ final class PinkhaResearchExcerptFindComparisonTests: XCTestCase {
 
     func testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition() throws {
         let first = try source(text: String(repeating: "א", count: 180) + "needle" + String(repeating: "ב", count: 180))
-        let second = try source(1, text: "prefix needle suffix", edition: "edition-B")
+        let second = try source(1, edition: "edition-B", text: "prefix needle suffix")
         var fixture = try prepared([first, second])
         let request = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[1].id))
         XCTAssertTrue(try fixture.navigation.completeCompare(request, current: fixture.context))
