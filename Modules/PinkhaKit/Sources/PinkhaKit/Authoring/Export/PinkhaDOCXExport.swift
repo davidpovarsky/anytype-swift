@@ -327,7 +327,12 @@ public enum PinkhaDOCXExport {
             case .heading(let level):
                 guard (1...6).contains(level) else { throw PinkhaDocumentExportError.invalidSnapshot }
                 properties += "<w:pStyle w:val=\"Heading\(level)\"/><w:keepNext/>"
-            case .quote: properties += "<w:pStyle w:val=\"Quote\"/>"
+            case .quote:
+                properties += "<w:pStyle w:val=\"Quote\"/>"
+                // The native quote is regular text with an accent100 leading
+                // marker. Paragraph borders are physical, independent of bidi.
+                let edge = rtl ? "right" : "left"
+                properties += "<w:pBdr><w:\(edge) w:val=\"single\" w:sz=\"16\" w:space=\"15\" w:color=\"377AFF\"/></w:pBdr>"
             case .code: properties += "<w:pStyle w:val=\"Code\"/>"
             case .bullet:
                 try registerListLevel(indentation.level)
@@ -848,7 +853,7 @@ public enum PinkhaDOCXExport {
         <w:docDefaults><w:rPrDefault><w:rPr><w:rFonts w:ascii="Arial" w:hAnsi="Arial" w:cs="Arial"/><w:sz w:val="24"/><w:szCs w:val="24"/><w:lang w:val="en-US" w:bidi="he-IL"/></w:rPr></w:rPrDefault><w:pPrDefault><w:pPr><w:spacing w:after="120" w:line="276" w:lineRule="auto"/></w:pPr></w:pPrDefault></w:docDefaults>
         <w:style w:type="paragraph" w:default="1" w:styleId="Normal"><w:name w:val="Normal"/></w:style>
         <w:style w:type="paragraph" w:styleId="Title"><w:name w:val="Title"/><w:basedOn w:val="Normal"/><w:rPr><w:b/><w:bCs/><w:sz w:val="36"/><w:szCs w:val="36"/></w:rPr></w:style>
-        <w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="360" w:right="360"/></w:pPr><w:rPr><w:i/><w:iCs/></w:rPr></w:style>
+        <w:style w:type="paragraph" w:styleId="Quote"><w:name w:val="Quote"/><w:basedOn w:val="Normal"/><w:pPr><w:ind w:left="360" w:right="360"/></w:pPr></w:style>
         <w:style w:type="paragraph" w:styleId="Code"><w:name w:val="Code"/><w:basedOn w:val="Normal"/><w:rPr><w:rFonts w:ascii="Courier New" w:hAnsi="Courier New" w:cs="Courier New"/><w:sz w:val="21"/><w:szCs w:val="21"/></w:rPr></w:style>
         <w:style w:type="paragraph" w:styleId="FootnoteText"><w:name w:val="footnote text"/><w:basedOn w:val="Normal"/><w:pPr><w:spacing w:after="60"/></w:pPr><w:rPr><w:sz w:val="20"/><w:szCs w:val="20"/></w:rPr></w:style>
         <w:style w:type="character" w:styleId="FootnoteReference"><w:name w:val="footnote reference"/><w:rPr><w:vertAlign w:val="superscript"/></w:rPr></w:style>

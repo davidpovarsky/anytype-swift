@@ -1,0 +1,121 @@
+{
+  "schema": "pinkha-root-original-source-consumption-r10",
+  "atUTC": "2026-12-09T06:40:38.769877+00:00",
+  "qualification": "ORIGINAL_SOURCE_CONSUMPTION_ONLY_NATIVE_NOT_RUN",
+  "base": "91acb0a663787ac62ea8741006dab2753f4226a8",
+  "baseTree": "fc491f107d083ef21d258f39fe71fdc359528e97",
+  "source": "914cd01bc59457019bb275da62e444a8278944e8",
+  "sourceTree": "570334e68a60ee2d3e46826731979969c564e552",
+  "sourceIntegration": "17495e51e766521e7e921b9cdbb3d48167c35665",
+  "originalProduct": "02398ac2ef8460aa3b14476825828d50612fab0b",
+  "originalDocs": "daf6ce0e3ccb27ddb824ad4c885babd0bc76d55f",
+  "originalAuthor": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "integrator": "agent-0db136745c644c7385a477fb533ca4a9",
+  "rootReviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "task": "1221310088168185",
+  "consumedPaths": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "bytes": 57265,
+      "sha256": "d4197e8e7014b43eb849266e80b7db481327a09536f99ee64140e5c329000b55",
+      "gitBlob": "6967ad7e6a89c8983ced270f2049a6a004bc1855"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXQuotePresentationTests.swift",
+      "bytes": 31795,
+      "sha256": "1d965f0cf1af83bfb53a98086c42679c770059b4dd973e990525150d72dc00e8",
+      "gitBlob": "dfeb22c3d1848f4bb442747da7c4395c55d6cb21"
+    },
+    {
+      "path": "docs/validation/20261209-next-quote-r2-original-consumption/SOURCE_CONSUMPTION_R1.json",
+      "bytes": 12459,
+      "sha256": "1e260e51fb5f51f0dc6d459c54eff2cdf7a2aafaea253f5528639d740fb66956",
+      "gitBlob": "1db2f42bb76a28392a5fafde906652e1f2cb532f"
+    },
+    {
+      "path": "docs/validation/20261209-next-quote-r2-original-consumption/WHOLE_SOURCE_INVERSE_R1.json",
+      "bytes": 2391,
+      "sha256": "a2000c2cb49867a8c16fa1ce85abcf5648eb75bc886a4914c2f0aaed884e8fbe",
+      "gitBlob": "eb7cbc6bad961f7ad9cc44f163cc9613e1bb3fb6"
+    },
+    {
+      "path": "docs/validation/20261209-next-quote-r2-original-consumption/COMPLETE_PUBLIC_SOURCE_READBACK_R1.json",
+      "bytes": 6485,
+      "sha256": "e5c4a1698ceba7cb9c5f60aee0125b257f772fcdd1b33765badffd52f0c2cb89",
+      "gitBlob": "93a0db59b376f072910fbcea7b1d05b70167addf"
+    },
+    {
+      "path": "docs/validation/20261209-next-quote-r2-original-consumption/README.md",
+      "bytes": 3562,
+      "sha256": "f8b2c7771751a2ac3fa3321b436a6648a31db41a5c1f0242715dfd3a2fdcfe67",
+      "gitBlob": "2a878d3d4a05018b48ab795ee3a7ba423ade09eb"
+    }
+  ],
+  "changedSourcePaths": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift",
+      "bytes": 57265,
+      "sha256": "d4197e8e7014b43eb849266e80b7db481327a09536f99ee64140e5c329000b55",
+      "gitBlob": "6967ad7e6a89c8983ced270f2049a6a004bc1855"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXQuotePresentationTests.swift",
+      "bytes": 31795,
+      "sha256": "1d965f0cf1af83bfb53a98086c42679c770059b4dd973e990525150d72dc00e8",
+      "gitBlob": "dfeb22c3d1848f4bb442747da7c4395c55d6cb21"
+    }
+  ],
+  "wholeOriginalSourceBodiesEqual": true,
+  "fullForwardInverseOperations": 2,
+  "sourceWriterBase": {
+    "bytes": 56945,
+    "sha256": "e3a189d70c9c10599313ac2b21c596e63ca46f69c1134d9b81b181ad6e2f0af5",
+    "gitBlob": "6f8328956bb296f25a4e7a250461e62a558876db"
+  },
+  "sourceWriterDeltaBytes": 320,
+  "fixtureAbsentAtCurrentBase": true,
+  "newOriginalTestMethods": [
+    "testQuoteStyleDoesNotInventItalicWhileExplicitRunsRemainItalic",
+    "testPhysicalQuoteBorderFollowsOriginalResolvedParagraphDirection",
+    "testNativeAccentAndTwoPointBarPreserveInheritedAndNestedIndents",
+    "testRichQuotedContentRetainsExactStylesColorsLinksAndUTF16Boundaries",
+    "testQuotedFootnoteBodiesRetainRealMarkersOrderAndFullOriginalContent",
+    "testQuotesDoNotChangeNeighbouringNativeContentAndPackageProvenance",
+    "testQuoteLineBreaksTabsControlsAndCombiningTextAreExact",
+    "testLongQuotedDocumentPreservesEveryOccurrenceAndBoundary"
+  ],
+  "fixtureAssertionsOrBodyChangedByIntegratorOrRoot": false,
+  "semanticReview": [
+    "Root read the complete original two-operation delta and the changed paragraph/stylesheet context.",
+    "Quotes retain original explicit inline italics; the Quote base style no longer adds italic to every quoted run.",
+    "Physical paragraph border follows the existing resolved RTL/LTR direction while original text/runs/links/footnotes and neighboring paths stay unchanged.",
+    "Root read the entire original31795-byte fixture, all eight methods and helpers; full content, original package/provenance, styles/colors/UTF16, footnotes, long512-block document and rejection assertions remain.",
+    "No PDF renderer, Core model, capture, SDK, original export presentation or prior fixture is changed."
+  ],
+  "priorTrackedSource": {
+    "bodies": 123,
+    "bytes": 2120771
+  },
+  "currentTrackedSource": {
+    "bodies": 124,
+    "bytes": 2152886
+  },
+  "cumulativeLedger": {
+    "bytes": 35355,
+    "sha256": "0cc25c73a90ff4ca48c9ea04d4ee7b63a0e2658b544dca613080581a0c3625c6",
+    "qualification": "Cumulative verified-publication metadata; not a fresh complete leaf walk."
+  },
+  "preservation": "Create tree from exact current Root base and only six explicit original source/evidence leaves plus this proof. All unlisted current source/fixture paths remain inherited.",
+  "originalStrictColorFixtureGap": "Exact historical cross-format fixture absent at current case-sensitive paths per integrator tree audit; separate original byte-identical target-membership intake underway. This source consumption makes no color-gate change.",
+  "historicalNativeFailures": "Original PDFKit color/copy/full-document failures remain unaccepted; no assertion or threshold is weakened.",
+  "runtime": {
+    "newQuote8": "NOT_RUN",
+    "SwiftGrammar": "NOT_RUN",
+    "Core": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "Word": "NOT_RUN",
+    "iPhoneIPad": "NOT_RUN",
+    "TestFlight": "NOT_RUN"
+  }
+}

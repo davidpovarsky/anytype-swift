@@ -1,0 +1,34 @@
+{
+  "SwiftNativeAppWordDevice": "NOT_RUN",
+  "base": "91acb0a663787ac62ea8741006dab2753f4226a8",
+  "fixtureBytes": 31795,
+  "fixtureExactOriginalGitBlob": "dfeb22c3d1848f4bb442747da7c4395c55d6cb21",
+  "fixtureExactOriginalSHA256": "1d965f0cf1af83bfb53a98086c42679c770059b4dd973e990525150d72dc00e8",
+  "fixtureIsNewOnCurrentBase": true,
+  "fixturePath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDOCXQuotePresentationTests.swift",
+  "operations": [
+    {
+      "after": "            case .quote:\n                properties += \"<w:pStyle w:val=\\\"Quote\\\"/>\"\n                // The native quote is regular text with an accent100 leading\n                // marker. Paragraph borders are physical, independent of bidi.\n                let edge = rtl ? \"right\" : \"left\"\n                properties += \"<w:pBdr><w:\\(edge) w:val=\\\"single\\\" w:sz=\\\"16\\\" w:space=\\\"15\\\" w:color=\\\"377AFF\\\"/></w:pBdr>\"",
+      "before": "            case .quote: properties += \"<w:pStyle w:val=\\\"Quote\\\"/>\"",
+      "inputBytes": 56945,
+      "inputSHA256": "e3a189d70c9c10599313ac2b21c596e63ca46f69c1134d9b81b181ad6e2f0af5",
+      "outputBytes": 57294,
+      "outputSHA256": "8867d3fba3ebf8f3915fab371384be366faf51d063d81bffddaef33b24dfb14d"
+    },
+    {
+      "after": "        <w:style w:type=\"paragraph\" w:styleId=\"Quote\"><w:name w:val=\"Quote\"/><w:basedOn w:val=\"Normal\"/><w:pPr><w:ind w:left=\"360\" w:right=\"360\"/></w:pPr></w:style>",
+      "before": "        <w:style w:type=\"paragraph\" w:styleId=\"Quote\"><w:name w:val=\"Quote\"/><w:basedOn w:val=\"Normal\"/><w:pPr><w:ind w:left=\"360\" w:right=\"360\"/></w:pPr><w:rPr><w:i/><w:iCs/></w:rPr></w:style>",
+      "inputBytes": 57294,
+      "inputSHA256": "8867d3fba3ebf8f3915fab371384be366faf51d063d81bffddaef33b24dfb14d",
+      "outputBytes": 57265,
+      "outputSHA256": "d4197e8e7014b43eb849266e80b7db481327a09536f99ee64140e5c329000b55"
+    }
+  ],
+  "originalFixtureCorrectionAppliedByProducerOnly": true,
+  "originalFixtureCorrectionSHA256": "4d6328d37262245a005956516ceb9a5e2b3ced5c1705dad065cfb93080578a14",
+  "originalSource": "02398ac2ef8460aa3b14476825828d50612fab0b",
+  "schema": "pinkha-original-quote-r2-consumption-whole-inverse/1",
+  "wholeForwardExact": true,
+  "wholeReverseExact": true,
+  "writerPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Export/PinkhaDOCXExport.swift"
+}
