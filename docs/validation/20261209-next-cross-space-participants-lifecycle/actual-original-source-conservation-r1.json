@@ -1,0 +1,217 @@
+{
+  "schema": "original-cross-space-source-conservation/1",
+  "atUTC": "2026-12-09T00:49:25.105599+00:00",
+  "sourceFiles": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "bytes": 1897,
+      "sha256": "91581305326c7752f6bf69b14834657bc195d7933e2db363a0fd8914f1c9356a",
+      "gitBlob": "f78bc772c7866d8e7e981fafbe9e527a2e36e196"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "bytes": 2415,
+      "sha256": "14859128869466aeead9d30691d9299854acbe9b9c907ace03bd4b96934660f3",
+      "gitBlob": "c131a10400d83bbbfa208b9c2e72522cc61e61f4"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "bytes": 5584,
+      "sha256": "76f875bffb0a7891f719d7021ce0f9f6d36f5e754b95a89ea7ec4cf605dd2d96",
+      "gitBlob": "f4b2011b0314372a8f49717748657193c524c8b9"
+    }
+  ],
+  "fixture": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/CrossSpaceParticipantsStorageLifecycleTests.swift",
+    "bytes": 25800,
+    "sha256": "83798cd3acec70c5236e0c76771f07c0745782f9453ab0bd779c36a4418085db",
+    "gitBlob": "faedfdfd33e008cf0d79c2de637ea3b6e01dedc8"
+  },
+  "wholeChains": [
+    {
+      "from": "original",
+      "to": "baseline",
+      "wholeForwardInverse": true,
+      "operations": 3
+    },
+    {
+      "from": "baseline",
+      "to": "candidate",
+      "wholeForwardInverse": true,
+      "operations": 2
+    }
+  ],
+  "protocolAndCompleteGetterUnchanged": true,
+  "defaultFactoryOrderAndProviderLifetimePreserved": true,
+  "participantConversionPreserved": true,
+  "sameCompleteFixture": true,
+  "genuineMethodNames": [
+    "testOriginalBuilderAndProviderKeepOneVaultWideSubscription",
+    "testInitialSequenceIsEmpty",
+    "testCompleteParticipantValuesAndOrderArePreserved",
+    "testLateSubscriberReplaysCurrentParticipants",
+    "testStopClearsReplayForNewSubscriber",
+    "testStopPublishesEmptyToMountedSubscriber",
+    "testFailedNextAccountDoesNotReplayPreviousParticipants",
+    "testSameQueryRestartUsesFreshAccountRecords",
+    "testFailedRegistrationAllowsExplicitRetry",
+    "testLateOriginalEventAfterStopCannotRefillReplay",
+    "testCallbackIsRetiredBeforeSuspendedUnsubscribeCompletes",
+    "testStopDrainsRegistrationBeforeUnsubscribe",
+    "testStartWaitsForSuspendedStopBeforeFreshRegistration",
+    "testFailedUnsubscribeRequiresExplicitStopRetry",
+    "testCancelledRegistrationCannotPublishOrBypassRequiredStop"
+  ],
+  "protectedCompleteContracts": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/Models/Documents/Events/Model/EventBunchSubscribtion.swift",
+      "bytes": 2004,
+      "sha256": "f40d1e6c6fdec92edda6254c616e30dd6c27d10e4649b563d858fd03b5e153fd",
+      "gitBlob": "50648745e91360e1dd3700c4bc78eee684a6e200"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/Models/Documents/Events/Model/EventsBunch.swift",
+      "bytes": 1675,
+      "sha256": "d22211e73cff92fec10215bec2f2d411dbc5985e905c397c4e622848f6096ad8",
+      "gitBlob": "d28e55bd1e31bbb3380b52661f1b2603e6f421f3"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/Models/Extensions/ObjectDetailsExtensions.swift",
+      "bytes": 5218,
+      "sha256": "0acf1d57f0bb68e14010d0b1198e738e7236aa5fb713b3069e34e5fa772fd8fa",
+      "gitBlob": "4b6edb9d389205addb2fae02cd4dcfab4444a7c8"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/UnifiedSearch/UnifiedSearchViewModel.swift",
+      "bytes": 74859,
+      "sha256": "760b21483adc649f79a0f776e43fe4dc9932ce96ffbf89652f7201141093b6a1",
+      "gitBlob": "81179c48da6da1479d9db347e49f7ccc87e12a00"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/Auth/LoginStateService.swift",
+      "bytes": 18567,
+      "sha256": "8eaaa4ad9bc5bc757a18dc1c9b982cf4cb9c1af97f0d5a303b4206a993c4afb6",
+      "gitBlob": "4f86624cc4f6c98de39811b818eadf32cf2ddf4a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsStorage.swift",
+      "bytes": 1897,
+      "sha256": "91581305326c7752f6bf69b14834657bc195d7933e2db363a0fd8914f1c9356a",
+      "gitBlob": "f78bc772c7866d8e7e981fafbe9e527a2e36e196"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/CrossSpaceParticipants/CrossSpaceParticipantsSubscriptionBuilder.swift",
+      "bytes": 985,
+      "sha256": "fb00d2c5067db075baf99f137cdae4d9039acf7d0aa03c7daa41d8d897740f70",
+      "gitBlob": "6e25edfca786bbc60981dde298a9158aca8e177c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "bytes": 19205,
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052",
+      "gitBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorage.swift",
+      "bytes": 8435,
+      "sha256": "84c5d40c48ccec1a499dc9f8fdb7edb3df24028a09d2cd271a58f17498e9d7bc",
+      "gitBlob": "e05e133539fb09fc58505b8cb3caa03d116da5f8"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorageProvider.swift",
+      "bytes": 1323,
+      "sha256": "3f9d567d9ee5f3789b6fa20ce092f3f75eb4ab66b293d5cd854b2d95fd780594",
+      "gitBlob": "ec11fa10dfd9bcae8e24198d7b33ead3df302f8b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorageState.swift",
+      "bytes": 188,
+      "sha256": "a49e50b3dc75ec17c60a35f915637b6d949d7c01e1a5cead730f9768966c7da0",
+      "gitBlob": "c695e8ffc261a471ded8f53fe8083917442b6300"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionToggler.swift",
+      "bytes": 2981,
+      "sha256": "b7aabc9571ad6f407744ad1c09fed074a462c051eaa6a4c03b0f7bf369c2ac68",
+      "gitBlob": "c74f287fe29399d90bf033ee6274c65f3e485b7f"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionTogglerResult.swift",
+      "bytes": 190,
+      "sha256": "3a98f5310221cc00e885a40d2aa860e4bdfe2b8a9b7a131d36e8a93885b9a20b",
+      "gitBlob": "e80f55767127b56809d3444b6555fe86b87e2fa8"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift",
+      "bytes": 1251,
+      "sha256": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5",
+      "gitBlob": "cba64fc41e3009888c55021abc251dede890bd84"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift",
+      "bytes": 2638,
+      "sha256": "d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32",
+      "gitBlob": "d2c5640db8a4230dc75422ab9f89f0e96c3bd7e0"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift",
+      "bytes": 38265,
+      "sha256": "04d2434697110393810793139d534e0c80ec44f538142780e9b2f1536d983bcb",
+      "gitBlob": "0f0ef610389ea633f3b892764b6cd24077c2b165"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Details/BundledPropertyValueProvider+CustomProperties.swift",
+      "bytes": 4336,
+      "sha256": "da7aab9c2c068d163b6b2483a2d4df5e5b30a1693b85d4b8efec89bbeb05f449",
+      "gitBlob": "d1f7a6f1e6fc4447f6a49f34141b9235561f2612"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Details/ObjectDetails.swift",
+      "bytes": 1823,
+      "sha256": "6cc61e2d19350790f3fe41636fedcfd807054d835637322cdaf2b0ff3103a778",
+      "gitBlob": "f1e2522941e1b562978fc37994e7bac15cc3a0dc"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Details/Storage/ObjectDetailsStorage+Events.swift",
+      "bytes": 1748,
+      "sha256": "cb7bef8107f0f54eee732a1c4b6a2c4e55e91441143d9a27c86abaeb59f43564",
+      "gitBlob": "46ecba9da7650b8dfa0f7147f20ebd8f14b6fa47"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Details/Storage/ObjectDetailsStorage.swift",
+      "bytes": 1025,
+      "sha256": "11788a89129f5f8da947641a14b648f93125df6a7b63c7fc86db2f03392dbd44",
+      "gitBlob": "85c39e07e81ce387151b091209887be130c99698"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Extensions/DetailsLayoutExtension.swift",
+      "bytes": 5697,
+      "sha256": "4058f813601f8d9c41f228f83294e689619dce7e73f9fe0aabf62533945a0647",
+      "gitBlob": "385f41536f9d998fd79fdb94bcb042ce0884f828"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/MiddlewareEventMessage.swift",
+      "bytes": 107,
+      "sha256": "f9cbe786a46ccb7b72bd435b01902e623518e0114f92fa70a7fc4903bcb46eb4",
+      "gitBlob": "6d6848aef7833f9f5fb764c5bcc178670bce40cf"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Participant.swift",
+      "bytes": 2694,
+      "sha256": "a62eac1133d7ff69ca377bd160a8ef000ce82e6a116ae08acb50b9ed8c458234",
+      "gitBlob": "f353056528408195d5dbf42ac41b980b60cf5870"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/SubscriptionData/SubscriptionData.swift",
+      "bytes": 3154,
+      "sha256": "9772b73ac9eb6f87287d484cce371df6a82079d4d4c0bc756dcf01d4bb3594aa",
+      "gitBlob": "155b75f5036c1f2fc007cbc224f4d79aa8fe9912"
+    }
+  ],
+  "protectedContractCount": 24,
+  "actualExecution": "GCP source-byte and inverse checks only",
+  "SwiftTypecheck": "NOT_RUN",
+  "AppTests": "NOT_RUN",
+  "Native": "NOT_RUN",
+  "noTestOutcomeInferred": true
+}
