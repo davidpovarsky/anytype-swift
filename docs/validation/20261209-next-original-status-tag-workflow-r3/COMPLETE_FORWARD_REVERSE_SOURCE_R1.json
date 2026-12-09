@@ -1,0 +1,2386 @@
+{
+  "schema": "exact-original-status-tag-source-delta/1",
+  "base": "3c4e290d60d0805402ce32e484008fdadff0453e",
+  "files": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift",
+      "originalAbsent": false,
+      "preimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift",
+        "bytes": 4442,
+        "sha256": "5133b94c0b82682f266676966bf100ea999e5b0454f2164172ac76127b9ee296",
+        "gitBlob": "9d0cb92d0fe9a3d2b337ea3d6e28fffffb12bc39"
+      },
+      "postimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift",
+        "bytes": 17102,
+        "sha256": "96b9a5546bc8645106f84dfdd7cb290f3f7cb8c21df655e8d15e285529c6b91c",
+        "gitBlob": "01a62012e824ac2b8c3f3ca61935dbdcc277d054"
+      },
+      "operations": [
+        {
+          "tag": "equal",
+          "oldLines": [
+            0,
+            3
+          ],
+          "newLines": [
+            0,
+            3
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            3,
+            3
+          ],
+          "newLines": [
+            3,
+            4
+          ],
+          "oldText": "",
+          "newText": "@preconcurrency import Combine\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            3,
+            7
+          ],
+          "newLines": [
+            4,
+            8
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            7,
+            7
+          ],
+          "newLines": [
+            8,
+            12
+          ],
+          "oldText": "",
+          "newText": "    struct SearchRequest: Hashable {\n        let readerID: UUID?\n        let revision: UInt64\n    }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            7,
+            8
+          ],
+          "newLines": [
+            12,
+            13
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            8,
+            12
+          ],
+          "newLines": [
+            13,
+            25
+          ],
+          "oldText": "    var selectedOptionsIds: [String] = []\n    var options: [SelectPropertyOption] = []\n    var isEmpty = false\n    var searchText = \"\"\n",
+          "newText": "    private(set) var selectedOptionsIds: [String] = []\n    private(set) var options: [SelectPropertyOption] = []\n    private(set) var hasSelectedSnapshot = false\n    private(set) var hasCurrentSearch = false\n    private(set) var isSearching = false\n    private(set) var searchFailed = false\n    private(set) var readerID: UUID?\n    var searchText = \"\" {\n        didSet {\n            if searchText != oldValue { invalidateSearch() }\n        }\n    }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            12,
+            15
+          ],
+          "newLines": [
+            25,
+            28
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            15,
+            15
+          ],
+          "newLines": [
+            28,
+            29
+          ],
+          "oldText": "",
+          "newText": "    let workflow: SelectPropertyWorkflow\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            15,
+            18
+          ],
+          "newLines": [
+            29,
+            32
+          ]
+        },
+        {
+          "tag": "delete",
+          "oldLines": [
+            18,
+            19
+          ],
+          "newLines": [
+            32,
+            32
+          ],
+          "oldText": "\n",
+          "newText": ""
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            19,
+            20
+          ],
+          "newLines": [
+            32,
+            33
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            20,
+            23
+          ],
+          "newLines": [
+            33,
+            34
+          ],
+          "oldText": "    @Injected(\\.searchService)\n    private var searchService: any SearchServiceProtocol\n\n",
+          "newText": "    private let searchService: any SearchServiceProtocol\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            23,
+            25
+          ],
+          "newLines": [
+            34,
+            36
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            25,
+            25
+          ],
+          "newLines": [
+            36,
+            61
+          ],
+          "oldText": "",
+          "newText": "    @ObservationIgnored\n    private var rawOptions: [SelectPropertyOption] = []\n    @ObservationIgnored\n    private var selectionReader: SelectPropertySelectionReader?\n    @ObservationIgnored\n    private var activeSearchID: UUID?\n    @ObservationIgnored\n    private var mutationTask: Task<Void, Never>?\n    private var searchRevision: UInt64 = 0\n\n    convenience init(\n        data: SelectPropertyListData,\n        output: (any SelectPropertyListModuleOutput)?,\n        workflow: SelectPropertyWorkflow? = nil\n    ) {\n        @Injected(\\.searchService) var service: any SearchServiceProtocol\n        self.init(\n            style: data.style,\n            configuration: data.configuration,\n            relationSelectedOptionsModel: data.relationSelectedOptionsModel,\n            searchService: service,\n            output: output,\n            workflow: workflow\n        )\n    }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            25,
+            27
+          ],
+          "newLines": [
+            61,
+            63
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            27,
+            29
+          ],
+          "newLines": [
+            63,
+            69
+          ],
+          "oldText": "        data: SelectPropertyListData,\n        output: (any SelectPropertyListModuleOutput)?\n",
+          "newText": "        style: SelectPropertyListStyle,\n        configuration: PropertyModuleConfiguration,\n        relationSelectedOptionsModel: any PropertySelectedOptionsModelProtocol,\n        searchService: any SearchServiceProtocol,\n        output: (any SelectPropertyListModuleOutput)?,\n        workflow: SelectPropertyWorkflow? = nil\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            29,
+            30
+          ],
+          "newLines": [
+            69,
+            70
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            30,
+            32
+          ],
+          "newLines": [
+            70,
+            74
+          ],
+          "oldText": "        self.style = data.style\n        self.configuration = data.configuration\n",
+          "newText": "        self.style = style\n        self.configuration = configuration\n        self.relationSelectedOptionsModel = relationSelectedOptionsModel\n        self.searchService = searchService\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            32,
+            33
+          ],
+          "newLines": [
+            74,
+            75
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            33,
+            34
+          ],
+          "newLines": [
+            75,
+            76
+          ],
+          "oldText": "        self.relationSelectedOptionsModel = data.relationSelectedOptionsModel\n",
+          "newText": "        self.workflow = workflow ?? SelectPropertyWorkflow(configuration: configuration)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            34,
+            36
+          ],
+          "newLines": [
+            76,
+            78
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            36,
+            39
+          ],
+          "newLines": [
+            78,
+            155
+          ],
+          "oldText": "    func startSelectedOptionsSubscription() async {\n        for await ids in relationSelectedOptionsModel.selectedOptionsIdsPublisher.values {\n            selectedOptionsIds = ids\n",
+          "newText": "    var searchRequest: SearchRequest { SearchRequest(readerID: readerID, revision: searchRevision) }\n    var isPerformingOperation: Bool { workflow.operation != nil }\n    var outcomeUnconfirmed: Bool { workflow.outcomeUnconfirmed }\n    var canMutate: Bool {\n        configurationMatches && selectionReader?.isRetired == false\n            && hasSelectedSnapshot && hasCurrentSearch && workflow.canMutateParent\n    }\n    var canClear: Bool { canMutate && !selectedOptionsIds.isEmpty }\n    var isEmpty: Bool {\n        hasCurrentSearch && hasSelectedSnapshot && options.isEmpty && searchText.isEmpty\n            && !outcomeUnconfirmed && !isPerformingOperation\n    }\n\n    private var configurationMatches: Bool {\n        workflow.matches(configuration) && workflow.matches(relationSelectedOptionsModel.config)\n    }\n\n    func onAppear() {\n        guard readerID == nil else { return }\n        workflow.parentDidAppear()\n        readerID = UUID()\n        hasSelectedSnapshot = false\n        hasCurrentSearch = false\n        isSearching = false\n        searchFailed = false\n        updateReadiness()\n    }\n\n    func onDisappear() {\n        readerID = nil\n        hasSelectedSnapshot = false\n        hasCurrentSearch = false\n        isSearching = false\n        activeSearchID = nil\n        selectionReader?.retire()\n        workflow.parentDidDisappear()\n        // The retained mutation task is deliberately never cancelled here.\n    }\n\n    func startSelectedOptionsSubscription(readerID requestedID: UUID?) async {\n        guard let requestedID, currentReader(requestedID), !Task.isCancelled else { return }\n        if let previous = selectionReader {\n            previous.retire()\n            await previous.waitForOwnerFinish()\n        }\n        guard currentReader(requestedID), !Task.isCancelled else { return }\n        let reader = SelectPropertySelectionReader()\n        selectionReader = reader\n        hasSelectedSnapshot = false\n        updateReadiness()\n        defer {\n            reader.retire()\n            if selectionReader === reader {\n                selectionReader = nil\n                hasSelectedSnapshot = false\n                updateReadiness()\n            }\n            reader.finishOwner()\n        }\n        let cancellable = relationSelectedOptionsModel.selectedOptionsIdsPublisher.sink(\n            receiveCompletion: { _ in reader.retire() },\n            receiveValue: { [weak self, reader] ids in\n                Task { @MainActor [weak self, reader] in\n                    guard !reader.isRetired, let self,\n                          selectionReader === reader, currentReader(requestedID) else { return }\n                    selectedOptionsIds = ids\n                    hasSelectedSnapshot = true\n                    projectOptions()\n                    updateReadiness()\n                }\n            }\n        )\n        reader.install(cancellable)\n        await withTaskCancellationHandler {\n            await reader.waitForRetirement()\n        } onCancel: {\n            reader.retire()\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            39,
+            42
+          ],
+          "newLines": [
+            155,
+            158
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            42,
+            45
+          ],
+          "newLines": [
+            158,
+            169
+          ],
+          "oldText": "    func onClear() {\n        Task {\n            try await relationSelectedOptionsModel.onClear()\n",
+          "newText": "    func searchTextChanged(request: SearchRequest) async {\n        guard let requestedID = request.readerID, currentReader(requestedID),\n              request == searchRequest, !Task.isCancelled else { return }\n        let query = searchText\n        let searchID = UUID()\n        activeSearchID = searchID\n        defer {\n            if activeSearchID == searchID {\n                activeSearchID = nil\n                isSearching = false\n            }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            45,
+            46
+          ],
+          "newLines": [
+            169,
+            170
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            46,
+            94
+          ],
+          "newLines": [
+            170,
+            174
+          ],
+          "oldText": "    }\n    \n    func onCreate(with title: String?, color: Color? = nil) {\n        output?.onCreateTap(text: title, color: color, completion: { [weak self] option in\n            self?.updateListOnCreate(with: option.id)\n        })\n    }\n    \n    func onOptionDuplicate(_ option: SelectPropertyOption) {\n        onCreate(with: option.text, color: option.color)\n    }\n    \n    func onOptionEdit(_ option: SelectPropertyOption) {\n        output?.onEditTap(option: option, completion: { [weak self] option in\n            guard let self else { return }\n            if let index = options.firstIndex(where: { $0.id == option.id }) {\n                options[index] = option\n            }\n        })\n    }\n    \n    func onOptionDelete(with indexSet: IndexSet) {\n        indexSet.forEach { deleteIndex in\n            guard deleteIndex < options.count else { return }\n            let optionToDelete = options[deleteIndex]\n            onOptionDelete(optionToDelete)\n        }\n    }\n    \n    func onOptionDelete(_ option: SelectPropertyOption) {\n        output?.onDeleteTap { [weak self] isSuccess in\n            guard let self else { return }\n            if isSuccess {\n                removeRelationOption(option)\n            } else {\n                options = options\n            }            \n        }\n    }\n    \n    func optionSelected(_ optionId: String) {\n        Task {\n            try await relationSelectedOptionsModel.optionSelected(optionId)\n            closeIfNeeded()\n        }\n    }\n    \n    func searchTextChanged() async {\n",
+          "newText": "        isSearching = true\n        searchFailed = false\n        hasCurrentSearch = false\n        updateReadiness()\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            94,
+            95
+          ],
+          "newLines": [
+            174,
+            175
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            95,
+            97
+          ],
+          "newLines": [
+            175,
+            177
+          ],
+          "oldText": "            let rawOptions = try await searchService.searchRelationOptions(\n                text: searchText,\n",
+          "newText": "            let results = try await searchService.searchRelationOptions(\n                text: query,\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            97,
+            100
+          ],
+          "newLines": [
+            177,
+            180
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            100,
+            124
+          ],
+          "newLines": [
+            180,
+            196
+          ],
+          "oldText": "            ).map { SelectPropertyOption(relation: $0) }\n            \n            switch configuration.selectionMode {\n            case .single:\n                options = rawOptions\n            case .multi:\n                options = rawOptions.reordered(\n                    by: selectedOptionsIds\n                ) { $0.id }\n            }\n            \n            if !configuration.isEditable {\n                options = options.filter { selectedOptionsIds.contains($0.id) }\n            }\n            \n            setEmptyIfNeeded()\n        } catch { }\n    }\n    \n    private func updateListOnCreate(with optionId: String) {\n        Task {\n            searchText = \"\"\n            try await relationSelectedOptionsModel.optionSelected(optionId)\n            await searchTextChanged()\n",
+          "newText": "            )\n            guard currentReader(requestedID), request == searchRequest,\n                  activeSearchID == searchID, query == searchText, !Task.isCancelled else { return }\n            rawOptions = results.map { SelectPropertyOption(relation: $0) }\n            hasCurrentSearch = true\n            isSearching = false\n            searchFailed = false\n            projectOptions()\n            updateReadiness()\n        } catch {\n            guard currentReader(requestedID), request == searchRequest,\n                  activeSearchID == searchID, query == searchText, !Task.isCancelled else { return }\n            isSearching = false\n            searchFailed = true\n            hasCurrentSearch = false\n            updateReadiness()\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            124,
+            126
+          ],
+          "newLines": [
+            196,
+            198
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            126,
+            134
+          ],
+          "newLines": [
+            198,
+            221
+          ],
+          "oldText": "    \n    private func removeRelationOption(_ option: SelectPropertyOption) {\n        Task {\n            if let index = options.firstIndex(of: option) {\n                options.remove(at: index)\n            }\n            try await relationSelectedOptionsModel.removeRelationOption(option.id)\n            setEmptyIfNeeded()\n",
+          "newText": "\n    func retrySearch() {\n        // Only an original read is retried. Mutation uncertainty is not cleared.\n        invalidateSearch()\n    }\n\n    @discardableResult\n    func onClear() -> Bool {\n        guard canClear else { return false }\n        let revision = searchRevision\n        return performMutation(\n            validate: { self.searchRevision == revision && self.hasSelectedSnapshot },\n            operation: { try await self.relationSelectedOptionsModel.onClear() },\n            success: {}\n        )\n    }\n\n    func onCreate(with title: String?, color: Color? = nil) {\n        guard canMutate, let parentID = workflow.parentID else { return }\n        output?.onCreateTap(text: title, color: color) { [weak self] option in\n            guard let self, workflow.isCurrentParent(parentID), canMutate,\n                  !option.id.isEmpty else { return }\n            selectCreatedOption(option.id)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            134,
+            136
+          ],
+          "newLines": [
+            221,
+            223
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            136,
+            139
+          ],
+          "newLines": [
+            223,
+            227
+          ],
+          "oldText": "    \n    private func setEmptyIfNeeded() {\n        isEmpty = options.isEmpty && searchText.isEmpty\n",
+          "newText": "\n    func onOptionDuplicate(_ option: SelectPropertyOption) {\n        guard options.contains(option) else { return }\n        onCreate(with: option.text, color: option.color)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            139,
+            140
+          ],
+          "newLines": [
+            227,
+            228
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            140,
+            144
+          ],
+          "newLines": [
+            228,
+            446
+          ],
+          "oldText": "    \n    private func closeIfNeeded() {\n        if configuration.selectionMode == .single {\n            output?.onClose()\n",
+          "newText": "\n    func onOptionEdit(_ option: SelectPropertyOption) {\n        guard canMutate, options.contains(option), let parentID = workflow.parentID else { return }\n        output?.onEditTap(option: option) { [weak self] updated in\n            guard let self, workflow.isCurrentParent(parentID), configurationMatches,\n                  updated.id == option.id else { return }\n            // Consume the native option catalog again. A child result does not\n            // authorize patching an arbitrary replacement row or selected model.\n            invalidateSearch()\n        }\n    }\n\n    func onOptionDelete(with indexSet: IndexSet) {\n        let captured = indexSet.sorted().compactMap { index in\n            options.indices.contains(index) ? options[index] : nil\n        }\n        requestDeletion(captured)\n    }\n\n    func onOptionDelete(_ option: SelectPropertyOption) {\n        requestDeletion([option])\n    }\n\n    private func requestDeletion(_ captured: [SelectPropertyOption]) {\n        guard canMutate, !captured.isEmpty, captured.allSatisfy(options.contains),\n              let parentID = workflow.parentID else { return }\n        let revision = searchRevision\n        output?.onDeleteTap { [weak self] confirmed in\n            guard let self, confirmed, workflow.isCurrentParent(parentID), canMutate,\n                  searchRevision == revision, captured.allSatisfy(options.contains) else { return }\n            _ = performMutation(\n                validate: {\n                    self.searchRevision == revision && captured.allSatisfy(self.options.contains)\n                },\n                operation: {\n                    for option in captured {\n                        guard self.workflow.isCurrentParent(parentID), self.configurationMatches,\n                              self.searchRevision == revision, !self.workflow.outcomeUnconfirmed else { return }\n                        try await self.relationSelectedOptionsModel.removeRelationOption(option.id)\n                        // Remove a row only after its original method succeeds.\n                        // If a later removal fails, preserve the remaining rows.\n                        if self.workflow.isCurrentParent(parentID), self.searchRevision == revision {\n                            self.rawOptions.removeAll { $0.id == option.id }\n                            self.projectOptions()\n                        }\n                    }\n                },\n                success: {}\n            )\n        }\n    }\n\n    @discardableResult\n    func optionSelected(_ optionID: String) -> Bool {\n        guard canMutate, let option = options.first(where: { $0.id == optionID }) else { return false }\n        let revision = searchRevision\n        return performMutation(\n            validate: { self.searchRevision == revision && self.options.contains(option) },\n            operation: { try await self.relationSelectedOptionsModel.optionSelected(optionID) },\n            success: {\n                guard self.searchRevision == revision else { return }\n                if case .single = self.configuration.selectionMode {\n                    self.workflow.requestParentDismissal()\n                    self.output?.onClose()\n                }\n            }\n        )\n    }\n\n    private func selectCreatedOption(_ optionID: String) {\n        guard canMutate else { return }\n        // A returned native ID is exact; a multi-selection toggle must not undo an\n        // already-selected ID. No title/color deduplication or guessed rollback.\n        if selectedOptionsIds.contains(optionID) {\n            searchText = \"\"\n            invalidateSearch()\n            return\n        }\n        _ = performMutation(\n            validate: { self.hasSelectedSnapshot },\n            operation: { try await self.relationSelectedOptionsModel.optionSelected(optionID) },\n            success: {\n                self.searchText = \"\"\n                self.invalidateSearch()\n                // The original create-and-select flow keeps the parent open.\n            }\n        )\n    }\n\n    private func performMutation(\n        validate: @escaping @MainActor () -> Bool,\n        operation: @escaping @MainActor () async throws -> Void,\n        success: @escaping @MainActor () -> Void\n    ) -> Bool {\n        guard canMutate, let parentID = workflow.parentID,\n              let admission = workflow.reserveParent(parentID) else { return false }\n        // Unstructured and retained: cancellation of a SwiftUI read task or child\n        // cover does not cancel the original native operation after entry.\n        mutationTask = Task { @MainActor [self] in\n            defer {\n                mutationTask = nil\n                workflow.finish(admission)\n            }\n            guard workflow.owns(admission), workflow.isCurrentParent(parentID),\n                  configurationMatches, selectionReader?.isRetired == false,\n                  hasSelectedSnapshot, hasCurrentSearch,\n                  !workflow.outcomeUnconfirmed, validate() else { return }\n            do {\n                try await operation()\n                guard workflow.isCurrentParent(parentID), configurationMatches,\n                      !workflow.outcomeUnconfirmed else { return }\n                success()\n            } catch {\n                // Original IDs may already have changed optimistically, or a\n                // native delete may have partially succeeded. Do not roll back\n                // or blindly retry. CancellationError is not a drain receipt.\n                workflow.recordUnconfirmedOutcome()\n            }\n        }\n        return true\n    }\n\n    private func currentReader(_ id: UUID) -> Bool {\n        readerID == id && workflow.parentVisible && configurationMatches\n    }\n\n    private func invalidateSearch() {\n        searchRevision &+= 1\n        activeSearchID = nil\n        hasCurrentSearch = false\n        isSearching = false\n        searchFailed = false\n        updateReadiness()\n    }\n\n    private func projectOptions() {\n        switch configuration.selectionMode {\n        case .single:\n            options = rawOptions\n        case .multi:\n            options = rawOptions.reordered(by: selectedOptionsIds) { $0.id }\n        }\n        if !configuration.isEditable {\n            options = options.filter { selectedOptionsIds.contains($0.id) }\n        }\n    }\n\n    private func updateReadiness() {\n        workflow.updateParentReadiness(\n            configurationMatches && readerID != nil && hasSelectedSnapshot && hasCurrentSearch,\n            parentID: workflow.parentID\n        )\n    }\n}\n\n/// Cancels only this Combine subscription. Queued deliveries carry this lease;\n/// replacement awaits the previous reader's real owner cleanup.\nprivate final class SelectPropertySelectionReader: @unchecked Sendable {\n    private let lock = NSLock()\n    private var retired = false\n    private var ownerFinished = false\n    private var cancellable: AnyCancellable?\n    private var retirementWaiters: [CheckedContinuation<Void, Never>] = []\n    private var ownerWaiters: [CheckedContinuation<Void, Never>] = []\n\n    var isRetired: Bool { lock.withLock { retired } }\n\n    func install(_ value: AnyCancellable) {\n        let cancelNow = lock.withLock {\n            if retired { return true }\n            cancellable = value\n            return false\n        }\n        if cancelNow { value.cancel() }\n    }\n\n    func retire() {\n        let captured = lock.withLock { () -> (AnyCancellable?, [CheckedContinuation<Void, Never>]) in\n            retired = true\n            let value = cancellable\n            cancellable = nil\n            let waiters = retirementWaiters\n            retirementWaiters.removeAll()\n            return (value, waiters)\n        }\n        captured.0?.cancel()\n        for waiter in captured.1 { waiter.resume() }\n    }\n\n    func waitForRetirement() async {\n        await withCheckedContinuation { continuation in\n            let done = lock.withLock {\n                if retired { return true }\n                retirementWaiters.append(continuation)\n                return false\n            }\n            if done { continuation.resume() }\n        }\n    }\n\n    func finishOwner() {\n        let waiters = lock.withLock {\n            ownerFinished = true\n            let captured = ownerWaiters\n            ownerWaiters.removeAll()\n            return captured\n        }\n        for waiter in waiters { waiter.resume() }\n    }\n\n    func waitForOwnerFinish() async {\n        await withCheckedContinuation { continuation in\n            let done = lock.withLock {\n                if ownerFinished { return true }\n                ownerWaiters.append(continuation)\n                return false\n            }\n            if done { continuation.resume() }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            144,
+            147
+          ],
+          "newLines": [
+            446,
+            449
+          ]
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListView.swift",
+      "originalAbsent": false,
+      "preimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListView.swift",
+        "bytes": 3838,
+        "sha256": "a062de1adc07397c6bbd215d5701e67630a50c9a9237224d36fd92fde3b6097a",
+        "gitBlob": "76c4a4cf8e504a0a71fbd48eb11be344a7abfd4e"
+      },
+      "postimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListView.swift",
+        "bytes": 5531,
+        "sha256": "d0cff0a68f3ed5f5aa00bb19d0f6e54e751521a1c25d1d79330684b3e0b175e9",
+        "gitBlob": "290ef3d76e94fb39c7b61616484a86e161c279e8"
+      },
+      "operations": [
+        {
+          "tag": "equal",
+          "oldLines": [
+            0,
+            3
+          ],
+          "newLines": [
+            0,
+            3
+          ]
+        },
+        {
+          "tag": "delete",
+          "oldLines": [
+            3,
+            4
+          ],
+          "newLines": [
+            3,
+            3
+          ],
+          "oldText": "\n",
+          "newText": ""
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            4,
+            6
+          ],
+          "newLines": [
+            3,
+            5
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            6,
+            8
+          ],
+          "newLines": [
+            5,
+            13
+          ],
+          "oldText": "    init(data: SelectPropertyListData, output: (any SelectPropertyListModuleOutput)?) {\n        _viewModel = State(initialValue: SelectPropertyListViewModel(data: data, output: output))\n",
+          "newText": "    init(\n        data: SelectPropertyListData,\n        output: (any SelectPropertyListModuleOutput)?,\n        workflow: SelectPropertyWorkflow? = nil\n    ) {\n        _viewModel = State(initialValue: SelectPropertyListViewModel(\n            data: data, output: output, workflow: workflow\n        ))\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            8,
+            9
+          ],
+          "newLines": [
+            13,
+            14
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            9,
+            10
+          ],
+          "newLines": [
+            14,
+            15
+          ],
+          "oldText": "    \n",
+          "newText": "\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            10,
+            11
+          ],
+          "newLines": [
+            15,
+            16
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            11,
+            11
+          ],
+          "newLines": [
+            16,
+            18
+          ],
+          "oldText": "",
+          "newText": "        let readerID = viewModel.readerID\n        let request = viewModel.searchRequest\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            11,
+            16
+          ],
+          "newLines": [
+            18,
+            23
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            16,
+            18
+          ],
+          "newLines": [
+            23,
+            25
+          ],
+          "oldText": "            isClearAvailable: viewModel.selectedOptionsIds.isNotEmpty,\n            isCreateAvailable: true,\n",
+          "newText": "            isClearAvailable: viewModel.canClear,\n            isCreateAvailable: viewModel.canMutate,\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            18,
+            19
+          ],
+          "newLines": [
+            25,
+            26
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            19,
+            19
+          ],
+          "newLines": [
+            26,
+            27
+          ],
+          "oldText": "",
+          "newText": "                workflowStatus\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            19,
+            22
+          ],
+          "newLines": [
+            27,
+            30
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            22,
+            25
+          ],
+          "newLines": [
+            30,
+            32
+          ],
+          "oldText": "                .onDelete {\n                    viewModel.onOptionDelete(with: $0)\n                }\n",
+          "newText": "                .onDelete { viewModel.onOptionDelete(with: $0) }\n                .deleteDisabled(!viewModel.canMutate)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            25,
+            26
+          ],
+          "newLines": [
+            32,
+            33
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            26,
+            32
+          ],
+          "newLines": [
+            33,
+            35
+          ],
+          "oldText": "            onCreate: { title in\n                viewModel.onCreate(with: title)\n            },\n            onClear: {\n                viewModel.onClear()\n            }\n",
+          "newText": "            onCreate: { viewModel.onCreate(with: $0) },\n            onClear: { _ = viewModel.onClear() }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            32,
+            33
+          ],
+          "newLines": [
+            35,
+            36
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            33,
+            36
+          ],
+          "newLines": [
+            36,
+            40
+          ],
+          "oldText": "        .disabled(!viewModel.configuration.isEditable)\n        .task {\n            await viewModel.startSelectedOptionsSubscription()\n",
+          "newText": "        .onAppear { viewModel.onAppear() }\n        .onDisappear { viewModel.onDisappear() }\n        .task(id: readerID) {\n            await viewModel.startSelectedOptionsSubscription(readerID: readerID)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            36,
+            37
+          ],
+          "newLines": [
+            40,
+            41
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            37,
+            39
+          ],
+          "newLines": [
+            41,
+            43
+          ],
+          "oldText": "        .task(id: viewModel.searchText) {\n            await viewModel.searchTextChanged()\n",
+          "newText": "        .task(id: request) {\n            await viewModel.searchTextChanged(request: request)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            39,
+            41
+          ],
+          "newLines": [
+            43,
+            45
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            41,
+            42
+          ],
+          "newLines": [
+            45,
+            78
+          ],
+          "oldText": "    \n",
+          "newText": "\n    @ViewBuilder\n    private var workflowStatus: some View {\n        if viewModel.outcomeUnconfirmed {\n            Text(SelectPropertyWorkflowCopy.unconfirmed)\n                .font(.footnote)\n                .foregroundStyle(Color.Text.primary)\n                .padding(.horizontal, 20)\n                .padding(.vertical, 10)\n                .accessibilityIdentifier(\"property-options-unconfirmed\")\n        }\n        if viewModel.isPerformingOperation {\n            ProgressView(SelectPropertyWorkflowCopy.updating)\n                .padding(.horizontal, 20)\n                .padding(.vertical, 10)\n                .accessibilityIdentifier(\"property-options-writing\")\n        }\n        if viewModel.isSearching {\n            ProgressView(SelectPropertyWorkflowCopy.loading)\n                .padding(.horizontal, 20)\n                .padding(.vertical, 10)\n        }\n        if viewModel.searchFailed {\n            VStack(alignment: .leading, spacing: 8) {\n                Text(SelectPropertyWorkflowCopy.searchFailure)\n                Button(SelectPropertyWorkflowCopy.retrySearch) { viewModel.retrySearch() }\n                    .accessibilityIdentifier(\"property-options-search-retry\")\n            }\n            .padding(.horizontal, 20)\n            .padding(.vertical, 10)\n        }\n    }\n\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            42,
+            44
+          ],
+          "newLines": [
+            78,
+            80
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            44,
+            45
+          ],
+          "newLines": [
+            80,
+            81
+          ],
+          "oldText": "            viewModel.optionSelected(option.id)\n",
+          "newText": "            _ = viewModel.optionSelected(option.id)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            45,
+            48
+          ],
+          "newLines": [
+            81,
+            84
+          ]
+        },
+        {
+          "tag": "delete",
+          "oldLines": [
+            48,
+            49
+          ],
+          "newLines": [
+            84,
+            84
+          ],
+          "oldText": "                \n",
+          "newText": ""
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            49,
+            50
+          ],
+          "newLines": [
+            84,
+            85
+          ]
+        },
+        {
+          "tag": "delete",
+          "oldLines": [
+            50,
+            51
+          ],
+          "newLines": [
+            85,
+            85
+          ],
+          "oldText": "                \n",
+          "newText": ""
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            51,
+            59
+          ],
+          "newLines": [
+            85,
+            93
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            59,
+            59
+          ],
+          "newLines": [
+            93,
+            94
+          ],
+          "oldText": "",
+          "newText": "        .disabled(!viewModel.canMutate)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            59,
+            63
+          ],
+          "newLines": [
+            94,
+            98
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            63,
+            71
+          ],
+          "newLines": [
+            98,
+            105
+          ],
+          "oldText": "            Button(Loc.edit) {\n                viewModel.onOptionEdit(option)\n            }\n            Button(Loc.duplicate) {\n                viewModel.onOptionDuplicate(option)\n            }\n            Button(Loc.delete, role: .destructive) {\n                viewModel.onOptionDelete(option)\n",
+          "newText": "            if viewModel.configuration.isEditable {\n                Button(Loc.edit) { viewModel.onOptionEdit(option) }\n                    .disabled(!viewModel.canMutate)\n                Button(Loc.duplicate) { viewModel.onOptionDuplicate(option) }\n                    .disabled(!viewModel.canMutate)\n                Button(Loc.delete, role: .destructive) { viewModel.onOptionDelete(option) }\n                    .disabled(!viewModel.canMutate)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            71,
+            74
+          ],
+          "newLines": [
+            105,
+            108
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            74,
+            75
+          ],
+          "newLines": [
+            108,
+            109
+          ],
+          "oldText": "    \n",
+          "newText": "\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            75,
+            116
+          ],
+          "newLines": [
+            109,
+            150
+          ]
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorViewModel.swift",
+      "originalAbsent": false,
+      "preimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorViewModel.swift",
+        "bytes": 3305,
+        "sha256": "f5c95294d52b51d86e32b1822223213af8d9a9dd2a2e752f9a8324fbde919d63",
+        "gitBlob": "665be604d6fb99dfac149a1297592396d1b1b342"
+      },
+      "postimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorViewModel.swift",
+        "bytes": 14746,
+        "sha256": "84609df1bbb64c1fe13ad228bf2ac3cd04fb7cca9634ea0b42baf4d4431dec05",
+        "gitBlob": "6db2a3e5af62ef00e00f2b0a716243a09368429a"
+      },
+      "operations": [
+        {
+          "tag": "equal",
+          "oldLines": [
+            0,
+            2
+          ],
+          "newLines": [
+            0,
+            2
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            2,
+            2
+          ],
+          "newLines": [
+            2,
+            244
+          ],
+          "oldText": "",
+          "newText": "\n/// Local presentation admission only. Native authorization and durable state remain\n/// with the original selected-options model and services.\n@MainActor\n@Observable\nfinal class SelectPropertyWorkflow {\n    struct Context: Equatable {\n        let objectID: String\n        let spaceID: String\n        let propertyKey: String\n        let editable: Bool\n        let singleSelection: Bool\n\n        init(_ configuration: PropertyModuleConfiguration) {\n            objectID = configuration.objectId\n            spaceID = configuration.spaceId\n            propertyKey = configuration.relationKey\n            editable = configuration.isEditable\n            switch configuration.selectionMode {\n            case .single: singleSelection = true\n            case .multi: singleSelection = false\n            }\n        }\n    }\n\n    enum Origin: Equatable {\n        case parent(UUID)\n        case child(UUID)\n    }\n\n    struct Operation: Equatable {\n        let id = UUID()\n        let origin: Origin\n    }\n\n    struct Child {\n        let id: UUID\n        let parentID: UUID\n        let configuration: PropertyOptionSettingsConfiguration?\n        var visible = false\n        var closing = false\n        var didDismiss = false\n    }\n\n    let context: Context\n    private(set) var parentID: UUID?\n    private(set) var parentVisible = false\n    private(set) var parentClosing = false\n    private(set) var parentReadReady = false\n    private(set) var child: Child?\n    private(set) var operation: Operation?\n    private(set) var outcomeUnconfirmed = false\n\n    @ObservationIgnored\n    private var childContinuation: (() -> Void)?\n\n    init(configuration: PropertyModuleConfiguration) {\n        context = Context(configuration)\n    }\n\n    func matches(_ configuration: PropertyModuleConfiguration) -> Bool {\n        context == Context(configuration)\n    }\n\n    var canMutateParent: Bool {\n        context.editable && !context.objectID.isEmpty && !context.spaceID.isEmpty\n            && !context.propertyKey.isEmpty && parentVisible && !parentClosing && parentID != nil && parentReadReady\n            && child == nil && operation == nil && !outcomeUnconfirmed\n    }\n\n    func parentDidAppear() {\n        if parentID == nil {\n            parentID = UUID()\n            parentClosing = false\n        }\n        parentVisible = true\n        parentReadReady = false\n    }\n\n    func requestParentDismissal() {\n        parentClosing = true\n        parentReadReady = false\n    }\n\n    func parentDidDisappear() {\n        parentVisible = false\n        parentReadReady = false\n        // A real owned cover temporarily hides this same parent. Its actual\n        // onDismiss and the parent's next real onAppear decide continuation.\n        if child == nil { parentID = nil }\n    }\n\n    func updateParentReadiness(_ ready: Bool, parentID: UUID?) {\n        guard parentVisible, self.parentID == parentID, parentID != nil else { return }\n        parentReadReady = ready\n        resumeChildIfReady()\n    }\n\n    func isCurrentParent(_ id: UUID) -> Bool {\n        parentID == id && parentVisible && !parentClosing\n    }\n\n    func presentChild(id: UUID, configuration: PropertyOptionSettingsConfiguration? = nil) -> Bool {\n        guard canMutateParent, let parentID else { return false }\n        child = Child(id: id, parentID: parentID, configuration: configuration)\n        return true\n    }\n\n    func childDidAppear(id: UUID) -> Bool {\n        guard var current = child, current.id == id, !current.closing,\n              !current.didDismiss, parentID == current.parentID else { return false }\n        current.visible = true\n        child = current\n        return true\n    }\n\n    func childDidDisappear(id: UUID) {\n        guard var current = child, current.id == id else { return }\n        current.visible = false\n        child = current\n    }\n\n    func isCurrentChild(_ id: UUID) -> Bool {\n        guard let child else { return false }\n        return child.id == id && child.parentID == parentID && child.visible\n            && !child.closing && !child.didDismiss\n    }\n\n    func matchesChildConfiguration(_ configuration: PropertyOptionSettingsConfiguration, id: UUID) -> Bool {\n        guard let child, child.id == id, let captured = child.configuration,\n              captured.option.id == configuration.option.id,\n              captured.option.text == configuration.option.text,\n              captured.option.color == configuration.option.color else { return false }\n        switch (captured.mode, configuration.mode) {\n        case (.edit, .edit):\n            return !configuration.option.id.isEmpty\n        case (.create(let original), .create(let current)):\n            return original.relationKey == current.relationKey && original.spaceId == current.spaceId\n                && current.relationKey == context.propertyKey && current.spaceId == context.spaceID\n        default:\n            return false\n        }\n    }\n\n    func canMutateChild(_ id: UUID) -> Bool {\n        context.editable && isCurrentChild(id) && operation == nil && !outcomeUnconfirmed\n    }\n\n    @discardableResult\n    func reserveParent(_ id: UUID) -> Operation? {\n        guard canMutateParent, parentID == id else { return nil }\n        let value = Operation(origin: .parent(id))\n        operation = value\n        return value\n    }\n\n    @discardableResult\n    func reserveChild(_ id: UUID) -> Operation? {\n        guard canMutateChild(id) else { return nil }\n        let value = Operation(origin: .child(id))\n        operation = value\n        return value\n    }\n\n    func owns(_ value: Operation) -> Bool { operation == value }\n\n    func finish(_ value: Operation) {\n        guard operation == value else { return }\n        operation = nil\n        resumeChildIfReady()\n    }\n\n    func recordUnconfirmedOutcome() {\n        // Neither appearance, search nor optimistic publisher values can reset it.\n        outcomeUnconfirmed = true\n        childContinuation = nil\n    }\n\n    @discardableResult\n    func stageChildResult(id: UUID, continuation: @escaping () -> Void) -> Bool {\n        guard isCurrentChild(id), !outcomeUnconfirmed, var current = child else { return false }\n        current.closing = true\n        child = current\n        childContinuation = continuation\n        return true\n    }\n\n    func requestChildDismissal(id: UUID) {\n        guard var current = child, current.id == id else { return }\n        current.closing = true\n        child = current\n    }\n\n    func childDidDismiss(id: UUID) {\n        guard var current = child, current.id == id else { return }\n        current.closing = true\n        current.visible = false\n        current.didDismiss = true\n        child = current\n        resumeChildIfReady()\n    }\n\n    private func resumeChildIfReady() {\n        guard let current = child, current.didDismiss, operation == nil else { return }\n        if outcomeUnconfirmed {\n            childContinuation = nil\n            child = nil\n            return\n        }\n        guard let continuation = childContinuation else {\n            child = nil\n            return\n        }\n        guard parentID == current.parentID, parentVisible, parentReadReady else { return }\n        childContinuation = nil\n        child = nil\n        // No suspension between releasing this exact child and admitting the\n        // captured parent's original operation. A replacement cannot interleave.\n        continuation()\n    }\n}\n\nenum SelectPropertyWorkflowCopy {\n    static var isHebrew: Bool { Locale.preferredLanguages.first?.hasPrefix(\"he\") == true }\n    static var updating: String {\n        isHebrew ? \"מעדכן…\" : \"Updating…\"\n    }\n    static var loading: String {\n        isHebrew ? \"טוען אפשרויות…\" : \"Loading options…\"\n    }\n    static var searchFailure: String {\n        isHebrew ? \"לא ניתן לטעון את האפשרויות כרגע.\" : \"Options could not be loaded.\"\n    }\n    static var retrySearch: String {\n        isHebrew ? \"נסה שוב את החיפוש\" : \"Retry search\"\n    }\n    static var unconfirmed: String {\n        isHebrew\n            ? \"לא ניתן לאמת את תוצאת השינוי. עריכה נוספת בחלון זה הושהתה; אפשר להמשיך לחפש. אין לחזור על הפעולה.\"\n            : \"The change could not be confirmed. Further edits in this window are paused; search remains available. Do not repeat the operation.\"\n    }\n}\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            2,
+            6
+          ],
+          "newLines": [
+            244,
+            248
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            6,
+            6
+          ],
+          "newLines": [
+            248,
+            250
+          ],
+          "oldText": "",
+          "newText": "    let data: SelectPropertyListData\n    let workflow: SelectPropertyWorkflow\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            6,
+            7
+          ],
+          "newLines": [
+            250,
+            251
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            7,
+            8
+          ],
+          "newLines": [
+            251,
+            256
+          ],
+          "oldText": "    let data: SelectPropertyListData\n",
+          "newText": "    private(set) var propertyData: PropertyData?\n    private(set) var deletionAlertData: DeletionAlertData?\n    private(set) var propertyPresentationID: UUID?\n    private(set) var deletionPresentationID: UUID?\n    private(set) var dismiss = false\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            8,
+            9
+          ],
+          "newLines": [
+            256,
+            257
+          ]
+        },
+        {
+          "tag": "delete",
+          "oldLines": [
+            9,
+            13
+          ],
+          "newLines": [
+            257,
+            257
+          ],
+          "oldText": "    var propertyData: PropertyData?\n    var deletionAlertData: DeletionAlertData?\n    var dismiss = false\n    \n",
+          "newText": ""
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            13,
+            15
+          ],
+          "newLines": [
+            257,
+            259
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            15,
+            15
+          ],
+          "newLines": [
+            259,
+            260
+          ],
+          "oldText": "",
+          "newText": "        workflow = SelectPropertyWorkflow(configuration: data.configuration)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            15,
+            17
+          ],
+          "newLines": [
+            260,
+            262
+          ]
+        },
+        {
+          "tag": "delete",
+          "oldLines": [
+            17,
+            19
+          ],
+          "newLines": [
+            262,
+            262
+          ],
+          "oldText": "    // MARK: - SelectPropertyListModuleOutput\n    \n",
+          "newText": ""
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            19,
+            20
+          ],
+          "newLines": [
+            262,
+            263
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            20,
+            21
+          ],
+          "newLines": [
+            263,
+            266
+          ],
+          "oldText": "        dismiss.toggle()\n",
+          "newText": "        guard workflow.parentVisible, workflow.child == nil, !workflow.outcomeUnconfirmed else { return }\n        workflow.requestParentDismissal()\n        dismiss = true\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            21,
+            22
+          ],
+          "newLines": [
+            266,
+            267
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            22,
+            24
+          ],
+          "newLines": [
+            267,
+            299
+          ],
+          "oldText": "    \n    func onCreateTap(text: String?, color: Color?, completion: @escaping (_ option: SelectPropertyOption) -> Void) {\n",
+          "newText": "\n    func onCreateTap(text: String?, color: Color?, completion: @escaping (SelectPropertyOption) -> Void) {\n        presentProperty(\n            configuration: PropertyOptionSettingsConfiguration(\n                option: PropertyOptionParameters(text: text, color: color),\n                mode: .create(PropertyOptionSettingsMode.CreateData(\n                    relationKey: data.configuration.relationKey,\n                    spaceId: data.configuration.spaceId\n                ))\n            ),\n            completion: completion\n        )\n    }\n\n    func onEditTap(option: SelectPropertyOption, completion: @escaping (SelectPropertyOption) -> Void) {\n        presentProperty(\n            configuration: PropertyOptionSettingsConfiguration(\n                option: PropertyOptionParameters(id: option.id, text: option.text, color: option.color),\n                mode: .edit\n            ),\n            completion: completion\n        )\n    }\n\n    private func presentProperty(\n        configuration: PropertyOptionSettingsConfiguration,\n        completion: @escaping (SelectPropertyOption) -> Void\n    ) {\n        let id = UUID()\n        guard propertyPresentationID == nil, deletionPresentationID == nil,\n              workflow.presentChild(id: id, configuration: configuration) else { return }\n        propertyPresentationID = id\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            24,
+            25
+          ],
+          "newLines": [
+            299,
+            300
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            25,
+            40
+          ],
+          "newLines": [
+            300,
+            308
+          ],
+          "oldText": "            configuration: PropertyOptionSettingsConfiguration(\n                option: PropertyOptionParameters(\n                    text: text,\n                    color: color\n                ),\n                mode: .create(\n                    PropertyOptionSettingsMode.CreateData(\n                        relationKey: data.configuration.relationKey,\n                        spaceId: data.configuration.spaceId\n                    )\n                )\n            ),\n            completion: { [weak self] optionParams in\n                completion(SelectPropertyOption(optionParams: optionParams))\n                self?.propertyData = nil\n",
+          "newText": "            id: id,\n            configuration: configuration,\n            completion: { [weak self] parameters in\n                guard let self, propertyPresentationID == id, propertyData?.id == id,\n                      !parameters.id.isEmpty else { return }\n                let option = SelectPropertyOption(optionParams: parameters)\n                guard workflow.stageChildResult(id: id, continuation: { completion(option) }) else { return }\n                propertyData = nil\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            40,
+            43
+          ],
+          "newLines": [
+            308,
+            311
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            43,
+            59
+          ],
+          "newLines": [
+            311,
+            317
+          ],
+          "oldText": "    \n    func onEditTap(option: SelectPropertyOption, completion: @escaping (_ option: SelectPropertyOption) -> Void) {\n        propertyData = PropertyData(\n            configuration: PropertyOptionSettingsConfiguration(\n                option: PropertyOptionParameters(\n                    id: option.id,\n                    text: option.text,\n                    color: option.color\n                ),\n                mode: .edit\n            ),\n            completion: { [weak self] optionParams in\n                completion(SelectPropertyOption(optionParams: optionParams))\n                self?.propertyData = nil\n            }\n        )\n",
+          "newText": "\n    func propertyBinding(expectedID: UUID?) -> Binding<PropertyData?> {\n        Binding(get: { self.propertyData }, set: { [weak self] value in\n            guard value == nil, let expectedID else { return }\n            self?.requestPropertyDismissal(id: expectedID)\n        })\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            59,
+            60
+          ],
+          "newLines": [
+            317,
+            318
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            60,
+            62
+          ],
+          "newLines": [
+            318,
+            338
+          ],
+          "oldText": "    \n    func onDeleteTap(completion: @escaping (_ isSuccess: Bool) -> Void) {\n",
+          "newText": "\n    func requestPropertyDismissal(id: UUID) {\n        guard propertyPresentationID == id else { return }\n        workflow.requestChildDismissal(id: id)\n        if propertyData?.id == id { propertyData = nil }\n    }\n\n    func propertyDidDismiss(id: UUID?) {\n        guard let id, propertyPresentationID == id else { return }\n        if propertyData?.id == id { propertyData = nil }\n        // Retire only this sheet's actual token before a callback can open another.\n        propertyPresentationID = nil\n        workflow.childDidDismiss(id: id)\n    }\n\n    func onDeleteTap(completion: @escaping (Bool) -> Void) {\n        let id = UUID()\n        guard propertyPresentationID == nil, deletionPresentationID == nil,\n              workflow.presentChild(id: id) else { return }\n        deletionPresentationID = id\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            62,
+            63
+          ],
+          "newLines": [
+            338,
+            339
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            63,
+            63
+          ],
+          "newLines": [
+            339,
+            340
+          ],
+          "oldText": "",
+          "newText": "            id: id,\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            63,
+            68
+          ],
+          "newLines": [
+            340,
+            345
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            68,
+            69
+          ],
+          "newLines": [
+            345,
+            372
+          ],
+          "oldText": "    \n",
+          "newText": "\n    func deletionBinding(expectedID: UUID?) -> Binding<DeletionAlertData?> {\n        Binding(get: { self.deletionAlertData }, set: { [weak self] value in\n            guard value == nil, let expectedID else { return }\n            self?.resolveDeletion(id: expectedID, confirmed: false)\n        })\n    }\n\n    func resolveDeletion(id: UUID, confirmed: Bool) {\n        guard deletionPresentationID == id, let data = deletionAlertData, data.id == id else { return }\n        if confirmed {\n            guard workflow.stageChildResult(id: id, continuation: { data.completion(true) }) else { return }\n        } else if !workflow.stageChildResult(id: id, continuation: { data.completion(false) }) {\n            // Interactive dismissal can hide the cover before the binding setter.\n            // It still retires only this exact presentation and never confirms.\n            workflow.requestChildDismissal(id: id)\n        }\n        deletionAlertData = nil\n    }\n\n    func deletionDidDismiss(id: UUID?) {\n        guard let id, deletionPresentationID == id else { return }\n        if deletionAlertData?.id == id { deletionAlertData = nil }\n        deletionPresentationID = nil\n        workflow.childDidDismiss(id: id)\n    }\n\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            69,
+            76
+          ],
+          "newLines": [
+            372,
+            379
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            76,
+            78
+          ],
+          "newLines": [
+            379,
+            380
+          ],
+          "oldText": "                data.completion(false)\n                self?.deletionAlertData = nil\n",
+          "newText": "                self?.resolveDeletion(id: data.id, confirmed: false)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            78,
+            80
+          ],
+          "newLines": [
+            380,
+            382
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            80,
+            82
+          ],
+          "newLines": [
+            382,
+            383
+          ],
+          "oldText": "                data.completion(true)\n                self?.deletionAlertData = nil\n",
+          "newText": "                self?.resolveDeletion(id: data.id, confirmed: true)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            82,
+            83
+          ],
+          "newLines": [
+            383,
+            384
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            83,
+            84
+          ],
+          "newLines": [
+            384,
+            388
+          ],
+          "oldText": "        }.eraseToAnyView()\n",
+          "newText": "        }\n        .onAppear { _ = self.workflow.childDidAppear(id: data.id) }\n        .onDisappear { self.workflow.childDidDisappear(id: data.id) }\n        .eraseToAnyView()\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            84,
+            89
+          ],
+          "newLines": [
+            388,
+            393
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            89,
+            90
+          ],
+          "newLines": [
+            393,
+            394
+          ],
+          "oldText": "        let id = UUID()\n",
+          "newText": "        let id: UUID\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            90,
+            91
+          ],
+          "newLines": [
+            394,
+            395
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            91,
+            92
+          ],
+          "newLines": [
+            395,
+            396
+          ],
+          "oldText": "        let completion: (_ optionParams: PropertyOptionParameters) -> Void\n",
+          "newText": "        let completion: (PropertyOptionParameters) -> Void\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            92,
+            93
+          ],
+          "newLines": [
+            396,
+            397
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            93,
+            94
+          ],
+          "newLines": [
+            397,
+            398
+          ],
+          "oldText": "    \n",
+          "newText": "\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            94,
+            95
+          ],
+          "newLines": [
+            398,
+            399
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            95,
+            96
+          ],
+          "newLines": [
+            399,
+            400
+          ],
+          "oldText": "        let id = UUID()\n",
+          "newText": "        let id: UUID\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            96,
+            98
+          ],
+          "newLines": [
+            400,
+            402
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            98,
+            99
+          ],
+          "newLines": [
+            402,
+            403
+          ],
+          "oldText": "        let completion: (_ isSuccess: Bool) -> Void\n",
+          "newText": "        let completion: (Bool) -> Void\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            99,
+            101
+          ],
+          "newLines": [
+            403,
+            405
+          ]
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorView.swift",
+      "originalAbsent": false,
+      "preimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorView.swift",
+        "bytes": 955,
+        "sha256": "b81f45d1380275af29e8efa6e854f171a88afa656aec67905f61e5c00e1d5492",
+        "gitBlob": "facb1877e831dccd3a3ca5d8406c629775bb8ea2"
+      },
+      "postimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorView.swift",
+        "bytes": 1623,
+        "sha256": "19e15b53f681cb9e6770d89a904c48922a2f8dc4f4d3d09cf01a8e65936531cf",
+        "gitBlob": "52aad02292c5088eeed23722f6f7d930ee7d040a"
+      },
+      "operations": [
+        {
+          "tag": "equal",
+          "oldLines": [
+            0,
+            4
+          ],
+          "newLines": [
+            0,
+            4
+          ]
+        },
+        {
+          "tag": "delete",
+          "oldLines": [
+            4,
+            5
+          ],
+          "newLines": [
+            4,
+            4
+          ],
+          "oldText": "\n",
+          "newText": ""
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            5,
+            11
+          ],
+          "newLines": [
+            4,
+            10
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            11,
+            12
+          ],
+          "newLines": [
+            10,
+            11
+          ],
+          "oldText": "    \n",
+          "newText": "\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            12,
+            13
+          ],
+          "newLines": [
+            11,
+            12
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            13,
+            13
+          ],
+          "newLines": [
+            12,
+            16
+          ],
+          "oldText": "",
+          "newText": "        // Capture the actual held presentation, including while its binding has\n        // become nil but UIKit/SwiftUI has not yet delivered onDismiss.\n        let propertyID = model.propertyPresentationID\n        let deletionID = model.deletionPresentationID\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            13,
+            15
+          ],
+          "newLines": [
+            16,
+            18
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            15,
+            16
+          ],
+          "newLines": [
+            18,
+            20
+          ],
+          "oldText": "            output: model\n",
+          "newText": "            output: model,\n            workflow: model.workflow\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            16,
+            17
+          ],
+          "newLines": [
+            20,
+            21
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            17,
+            18
+          ],
+          "newLines": [
+            21,
+            25
+          ],
+          "oldText": "        .sheet(item: $model.propertyData) { data in\n",
+          "newText": "        .sheet(\n            item: model.propertyBinding(expectedID: propertyID),\n            onDismiss: { model.propertyDidDismiss(id: propertyID) }\n        ) { data in\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            18,
+            20
+          ],
+          "newLines": [
+            25,
+            27
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            20,
+            21
+          ],
+          "newLines": [
+            27,
+            30
+          ],
+          "oldText": "                completion: data.completion\n",
+          "newText": "                completion: data.completion,\n                workflow: model.workflow,\n                childID: data.id\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            21,
+            23
+          ],
+          "newLines": [
+            30,
+            32
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            23,
+            28
+          ],
+          "newLines": [
+            32,
+            40
+          ],
+          "oldText": "        .anytypeSheet(item: $model.deletionAlertData, cancelAction: {\n            model.deletionAlertData?.completion(false)\n        }, content: { data in\n            model.deletionAlertView(data: data)\n        })\n",
+          "newText": "        .anytypeSheet(\n            item: model.deletionBinding(expectedID: deletionID),\n            onDismiss: { model.deletionDidDismiss(id: deletionID) },\n            cancelAction: {\n                if let deletionID { model.resolveDeletion(id: deletionID, confirmed: false) }\n            },\n            content: { data in model.deletionAlertView(data: data) }\n        )\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            28,
+            29
+          ],
+          "newLines": [
+            40,
+            41
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            29,
+            30
+          ],
+          "newLines": [
+            41,
+            42
+          ],
+          "oldText": "            dismiss()\n",
+          "newText": "            if model.dismiss { dismiss() }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            30,
+            33
+          ],
+          "newLines": [
+            42,
+            45
+          ]
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsViewModel.swift",
+      "originalAbsent": false,
+      "preimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsViewModel.swift",
+        "bytes": 2343,
+        "sha256": "7b0b6ff5c711de0902949168ef6572c7cdab3de66bd7bfc678d9f9991356d425",
+        "gitBlob": "d119d8b6eead434e2cba73c50299447cd4af8793"
+      },
+      "postimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsViewModel.swift",
+        "bytes": 7684,
+        "sha256": "af5414a9fb98e921eca8562e632d69772269a72b85ef6fdb68449439b6a1d605",
+        "gitBlob": "ce74484a429e6316598e9b70eba8e3906f3b71ad"
+      },
+      "operations": [
+        {
+          "tag": "equal",
+          "oldLines": [
+            0,
+            7
+          ],
+          "newLines": [
+            0,
+            7
+          ]
+        },
+        {
+          "tag": "delete",
+          "oldLines": [
+            7,
+            8
+          ],
+          "newLines": [
+            7,
+            7
+          ],
+          "oldText": "\n",
+          "newText": ""
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            8,
+            13
+          ],
+          "newLines": [
+            7,
+            12
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            13,
+            13
+          ],
+          "newLines": [
+            12,
+            17
+          ],
+          "oldText": "",
+          "newText": "    private(set) var isSubmitting = false\n    private(set) var outcomeUnconfirmed = false\n    private(set) var returnedOption: PropertyOptionParameters?\n    private(set) var presentationID: UUID?\n    private(set) var isVisible = false\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            13,
+            15
+          ],
+          "newLines": [
+            17,
+            19
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            15,
+            17
+          ],
+          "newLines": [
+            19,
+            28
+          ],
+          "oldText": "    @Injected(\\.propertiesService)\n    private var propertiesService: any PropertiesServiceProtocol\n",
+          "newText": "    private let propertiesService: any PropertiesServiceProtocol\n    @ObservationIgnored\n    private let completion: (PropertyOptionParameters) -> Void\n    @ObservationIgnored\n    private let workflow: SelectPropertyWorkflow?\n    @ObservationIgnored\n    private let childID: UUID?\n    @ObservationIgnored\n    private var mutationTask: Task<Void, Never>?\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            17,
+            18
+          ],
+          "newLines": [
+            28,
+            29
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            18,
+            21
+          ],
+          "newLines": [
+            29,
+            45
+          ],
+          "oldText": "    @ObservationIgnored\n    private let completion: (_ optionParams: PropertyOptionParameters) -> Void\n    \n",
+          "newText": "    convenience init(\n        configuration: PropertyOptionSettingsConfiguration,\n        completion: @escaping (PropertyOptionParameters) -> Void,\n        workflow: SelectPropertyWorkflow? = nil,\n        childID: UUID? = nil\n    ) {\n        @Injected(\\.propertiesService) var service: any PropertiesServiceProtocol\n        self.init(\n            configuration: configuration,\n            propertiesService: service,\n            completion: completion,\n            workflow: workflow,\n            childID: childID\n        )\n    }\n\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            21,
+            23
+          ],
+          "newLines": [
+            45,
+            47
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            23,
+            24
+          ],
+          "newLines": [
+            47,
+            51
+          ],
+          "oldText": "        completion: @escaping (_ optionParams: PropertyOptionParameters) -> Void\n",
+          "newText": "        propertiesService: any PropertiesServiceProtocol,\n        completion: @escaping (PropertyOptionParameters) -> Void,\n        workflow: SelectPropertyWorkflow? = nil,\n        childID: UUID? = nil\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            24,
+            25
+          ],
+          "newLines": [
+            51,
+            52
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            25,
+            27
+          ],
+          "newLines": [
+            52,
+            54
+          ],
+          "oldText": "        self.text = configuration.option.text\n        self.selectedColor = configuration.option.color\n",
+          "newText": "        text = configuration.option.text\n        selectedColor = configuration.option.color\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            27,
+            28
+          ],
+          "newLines": [
+            54,
+            55
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            28,
+            28
+          ],
+          "newLines": [
+            55,
+            56
+          ],
+          "oldText": "",
+          "newText": "        self.propertiesService = propertiesService\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            28,
+            29
+          ],
+          "newLines": [
+            56,
+            57
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            29,
+            30
+          ],
+          "newLines": [
+            57,
+            60
+          ],
+          "oldText": "        self.colors = MiddlewareColor.allCasesWithoutDefault.map { Color.Dark.color(from: $0) }\n",
+          "newText": "        self.workflow = workflow\n        self.childID = childID\n        colors = MiddlewareColor.allCasesWithoutDefault.map { Color.Dark.color(from: $0) }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            30,
+            31
+          ],
+          "newLines": [
+            60,
+            61
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            31,
+            33
+          ],
+          "newLines": [
+            61,
+            109
+          ],
+          "oldText": "    \n    func onColorSelected( _ color: Color) {\n",
+          "newText": "\n    var canSubmit: Bool {\n        isVisible && presentationID != nil && !text.isEmpty && !isSubmitting\n            && !outcomeUnconfirmed && returnedOption == nil && childCanWrite\n    }\n\n    private var childCanWrite: Bool {\n        guard let workflow else { return childID == nil && configurationHasNativeIdentity }\n        guard let childID else { return false }\n        return workflow.canMutateChild(childID) && configurationMatchesWorkflow\n    }\n\n    private var configurationHasNativeIdentity: Bool {\n        switch configuration.mode {\n        case .create(let data): return !data.spaceId.isEmpty && !data.relationKey.isEmpty\n        case .edit: return !configuration.option.id.isEmpty\n        }\n    }\n\n    private var configurationMatchesWorkflow: Bool {\n        guard configurationHasNativeIdentity else { return false }\n        guard let workflow else { return childID == nil }\n        guard let childID else { return false }\n        return workflow.matchesChildConfiguration(configuration, id: childID)\n    }\n\n    func onAppear() {\n        guard !isVisible else { return }\n        if let workflow {\n            guard let childID, configurationMatchesWorkflow,\n                  workflow.childDidAppear(id: childID) else { return }\n        } else if childID != nil {\n            return\n        }\n        presentationID = UUID()\n        isVisible = true\n    }\n\n    func onDisappear() {\n        isVisible = false\n        presentationID = nil\n        if let childID { workflow?.childDidDisappear(id: childID) }\n        // Never cancel an admitted native mutation. A hidden child cannot deliver\n        // success into a replacement presentation, but its real call must return.\n    }\n\n    func onColorSelected(_ color: Color) {\n        guard !isSubmitting, !outcomeUnconfirmed, returnedOption == nil else { return }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            33,
+            35
+          ],
+          "newLines": [
+            109,
+            111
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            35,
+            42
+          ],
+          "newLines": [
+            111,
+            125
+          ],
+          "oldText": "    \n    func onButtonTap() {\n        switch configuration.mode {\n        case let .create(data):\n            create(with: data)\n        case .edit:\n            edit()\n",
+          "newText": "\n    @discardableResult\n    func onButtonTap() -> Bool {\n        guard canSubmit, let presentationID else { return false }\n        let capturedText = text\n        let capturedColor = selectedColor\n        let nativeColor = capturedColor.middlewareString()\n        let capturedConfiguration = configuration\n        let admission: SelectPropertyWorkflow.Operation?\n        if let workflow {\n            guard let childID, let value = workflow.reserveChild(childID) else { return false }\n            admission = value\n        } else {\n            admission = nil\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            42,
+            43
+          ],
+          "newLines": [
+            125,
+            126
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            43,
+            43
+          ],
+          "newLines": [
+            126,
+            179
+          ],
+          "oldText": "",
+          "newText": "        isSubmitting = true\n        mutationTask = Task { @MainActor [self] in\n            defer {\n                mutationTask = nil\n                isSubmitting = false\n                if let admission { workflow?.finish(admission) }\n            }\n            guard isCurrent(presentationID), configurationMatchesWorkflow,\n                  !outcomeUnconfirmed, admissionIsCurrent(admission) else { return }\n            do {\n                let nativeID: String\n                switch capturedConfiguration.mode {\n                case .create(let data):\n                    let result = try await propertiesService.addPropertyOption(\n                        spaceId: data.spaceId,\n                        propertyKey: data.relationKey,\n                        optionText: capturedText,\n                        color: nativeColor\n                    )\n                    // The original service suppresses some native failures into\n                    // nil. Missing/empty IDs are not proof that nothing was made.\n                    guard let result, !result.isEmpty else {\n                        recordUnconfirmedOutcome()\n                        return\n                    }\n                    nativeID = result\n                case .edit:\n                    guard !capturedConfiguration.option.id.isEmpty else { return }\n                    nativeID = capturedConfiguration.option.id\n                    try await propertiesService.updatePropertyOption(\n                        id: nativeID,\n                        text: capturedText,\n                        color: nativeColor\n                    )\n                }\n                let returned = PropertyOptionParameters(\n                    id: nativeID,\n                    text: capturedText,\n                    color: capturedColor\n                )\n                // Retain the exact returned ID even when this presentation has\n                // retired. Reopening this same consumer must not create it twice.\n                returnedOption = returned\n                guard isCurrent(presentationID), admissionIsCurrent(admission),\n                      !outcomeUnconfirmed, workflow?.outcomeUnconfirmed != true else { return }\n                completion(returned)\n            } catch {\n                // Keep the user's draft and disable unsafe repetition. A throw,\n                // including CancellationError, is not native physical closure.\n                recordUnconfirmedOutcome()\n            }\n        }\n        return true\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            43,
+            44
+          ],
+          "newLines": [
+            179,
+            180
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            44,
+            63
+          ],
+          "newLines": [
+            180,
+            186
+          ],
+          "oldText": "    \n    private func create(with data: PropertyOptionSettingsMode.CreateData) {\n        Task {\n            let optionId = try await propertiesService.addPropertyOption(\n                spaceId: data.spaceId,\n                propertyKey: data.relationKey,\n                optionText: text,\n                color: selectedColor.middlewareString()\n            )\n            \n            guard let optionId else { return }\n            \n            completion(\n                PropertyOptionParameters(\n                    id: optionId,\n                    text: text,\n                    color: selectedColor\n                )\n            )\n",
+          "newText": "\n    private func isCurrent(_ id: UUID) -> Bool {\n        guard isVisible, presentationID == id else { return false }\n        if let workflow {\n            guard let childID else { return false }\n            return workflow.isCurrentChild(childID)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            63,
+            64
+          ],
+          "newLines": [
+            186,
+            187
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            64,
+            64
+          ],
+          "newLines": [
+            187,
+            188
+          ],
+          "oldText": "",
+          "newText": "        return childID == nil\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            64,
+            65
+          ],
+          "newLines": [
+            188,
+            189
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            65,
+            81
+          ],
+          "newLines": [
+            189,
+            199
+          ],
+          "oldText": "    \n    private func edit() {\n        Task {\n            try await propertiesService.updatePropertyOption(\n                id: configuration.option.id,\n                text: text,\n                color: selectedColor.middlewareString()\n            )\n            completion(\n                PropertyOptionParameters(\n                    id: configuration.option.id,\n                    text: text,\n                    color: selectedColor\n                )\n            )\n        }\n",
+          "newText": "\n    private func admissionIsCurrent(_ admission: SelectPropertyWorkflow.Operation?) -> Bool {\n        guard let workflow else { return admission == nil }\n        guard let admission else { return false }\n        return workflow.owns(admission)\n    }\n\n    private func recordUnconfirmedOutcome() {\n        outcomeUnconfirmed = true\n        workflow?.recordUnconfirmedOutcome()\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            81,
+            83
+          ],
+          "newLines": [
+            199,
+            201
+          ]
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsView.swift",
+      "originalAbsent": false,
+      "preimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsView.swift",
+        "bytes": 2959,
+        "sha256": "e07e2c5310758f06bc8e88e50d4ddcd0699565bd41420dc923428e7387a30d7f",
+        "gitBlob": "b67de32685802bf07d6c14787bd12a9b383fef3c"
+      },
+      "postimage": {
+        "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsView.swift",
+        "bytes": 3820,
+        "sha256": "ed65bdb56b2a806de25f5a2538866fc92d6a8eaff5ecdb22d4412e46441e9dc4",
+        "gitBlob": "72b6681bfc6fae08aa9b1c0aedafbdd6accc50c8"
+      },
+      "operations": [
+        {
+          "tag": "equal",
+          "oldLines": [
+            0,
+            10
+          ],
+          "newLines": [
+            0,
+            10
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            10,
+            11
+          ],
+          "newLines": [
+            10,
+            13
+          ],
+          "oldText": "        completion: @escaping (_ optionParams: PropertyOptionParameters) -> Void\n",
+          "newText": "        completion: @escaping (_ optionParams: PropertyOptionParameters) -> Void,\n        workflow: SelectPropertyWorkflow? = nil,\n        childID: UUID? = nil\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            11,
+            14
+          ],
+          "newLines": [
+            13,
+            16
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            14,
+            15
+          ],
+          "newLines": [
+            16,
+            19
+          ],
+          "oldText": "            completion: completion\n",
+          "newText": "            completion: completion,\n            workflow: workflow,\n            childID: childID\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            15,
+            25
+          ],
+          "newLines": [
+            19,
+            29
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            25,
+            25
+          ],
+          "newLines": [
+            29,
+            31
+          ],
+          "oldText": "",
+          "newText": "        .onAppear { model.onAppear() }\n        .onDisappear { model.onDisappear() }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            25,
+            35
+          ],
+          "newLines": [
+            31,
+            41
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            35,
+            35
+          ],
+          "newLines": [
+            41,
+            51
+          ],
+          "oldText": "",
+          "newText": "            if model.outcomeUnconfirmed {\n                Text(SelectPropertyWorkflowCopy.unconfirmed)\n                    .font(.footnote)\n                    .padding(.vertical, 10)\n                    .accessibilityIdentifier(\"property-option-write-unconfirmed\")\n            }\n            if model.isSubmitting {\n                ProgressView(SelectPropertyWorkflowCopy.updating)\n                    .padding(.vertical, 10)\n            }\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            35,
+            52
+          ],
+          "newLines": [
+            51,
+            68
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            52,
+            52
+          ],
+          "newLines": [
+            68,
+            69
+          ],
+          "oldText": "",
+          "newText": "        .disabled(model.isSubmitting || model.outcomeUnconfirmed || model.returnedOption != nil)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            52,
+            76
+          ],
+          "newLines": [
+            69,
+            93
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            76,
+            76
+          ],
+          "newLines": [
+            93,
+            94
+          ],
+          "oldText": "",
+          "newText": "        .disabled(model.isSubmitting || model.outcomeUnconfirmed || model.returnedOption != nil)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            76,
+            96
+          ],
+          "newLines": [
+            94,
+            114
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            96,
+            97
+          ],
+          "newLines": [
+            114,
+            115
+          ],
+          "oldText": "                model.onButtonTap()\n",
+          "newText": "                _ = model.onButtonTap()\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            97,
+            99
+          ],
+          "newLines": [
+            115,
+            117
+          ]
+        },
+        {
+          "tag": "replace",
+          "oldLines": [
+            99,
+            100
+          ],
+          "newLines": [
+            117,
+            118
+          ],
+          "oldText": "        .disabled(model.text.isEmpty)\n",
+          "newText": "        .disabled(!model.canSubmit)\n"
+        },
+        {
+          "tag": "equal",
+          "oldLines": [
+            100,
+            113
+          ],
+          "newLines": [
+            118,
+            131
+          ]
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "AnytypeTests/SelectPropertyListOperationLifetimeTests.swift",
+      "originalAbsent": true,
+      "preimage": null,
+      "postimage": {
+        "path": "AnytypeTests/SelectPropertyListOperationLifetimeTests.swift",
+        "bytes": 30604,
+        "sha256": "1975e4b31ed079b87a74d03ceba69e5470561e8292a7de76ca05e795e17625f8",
+        "gitBlob": "f48e07d571992029d4edb4450221b40660f926c1"
+      },
+      "operations": [
+        {
+          "tag": "insert",
+          "oldLines": [
+            0,
+            0
+          ],
+          "newLines": [
+            0,
+            726
+          ],
+          "oldText": "",
+          "newText": "import Foundation\nimport XCTest\n@preconcurrency import Combine\nimport SwiftUI\nimport Services\nimport AnytypeCore\nimport SwiftProtobuf\n@testable import Anytype\n\n/// Genuine consumer/protocol fixtures. UI events are supplied explicitly; these\n/// cases do not claim mounted sheets, native RPC or durable persistence acceptance.\n@MainActor\nfinal class SelectPropertyListOperationLifetimeTests: XCTestCase {\n    func testSingleSelectionWaitsForOriginalReturnBeforeClose() async throws {\n        try await withStatusTagFixture(mode: .single) { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"b\"))\n            XCTAssertEqual(f.output.closeCount, 0)\n            let call = try await f.waitForOperation(0)\n            XCTAssertEqual(call, .select(\"b\"))\n            XCTAssertEqual(f.output.closeCount, 0)\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.output.closeCount, 1)\n            XCTAssertEqual(f.selected.returnedCancelled[0], false)\n        }\n    }\n\n    func testSuccessfulSingleCloseBlocksAnotherTapBeforeActualParentDisappearance() async throws {\n        try await withStatusTagFixture(mode: .single) { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            _ = try await f.waitForOperation(0)\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertTrue(f.workflow.parentClosing)\n            XCTAssertTrue(f.workflow.parentVisible)\n            XCTAssertFalse(f.model.optionSelected(\"b\"))\n            XCTAssertEqual(f.selected.calls, [.select(\"a\")])\n            XCTAssertEqual(f.output.closeCount, 1)\n        }\n    }\n\n    func testRepeatedTapAndClearReserveOneMutationSynchronously() async throws {\n        try await withStatusTagFixture(selectedIDs: [\"a\"]) { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"b\"))\n            XCTAssertFalse(f.model.optionSelected(\"a\"))\n            XCTAssertFalse(f.model.onClear())\n            _ = try await f.waitForOperation(0)\n            XCTAssertEqual(f.selected.calls.count, 1)\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n        }\n    }\n\n    func testReadOnlySelectionRemainsReadableAndCannotWriteOrCreate() async throws {\n        try await withStatusTagFixture(editable: false, selectedIDs: [\"b\"]) { f in\n            try await f.load()\n            XCTAssertEqual(f.model.options.map(\\.id), [\"b\"])\n            XCTAssertEqual(f.model.selectedOptionsIds, [\"b\"])\n            XCTAssertFalse(f.model.optionSelected(\"b\"))\n            XCTAssertFalse(f.model.onClear())\n            f.model.onCreate(with: \"חדש\")\n            XCTAssertTrue(f.output.createRequests.isEmpty)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testContextChangesBeforeTaskEntryPreventNativeCall() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            f.selected.config = statusTagConfiguration(spaceID: \"replacement-space\")\n            try await f.waitForIdle()\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertFalse(f.workflow.outcomeUnconfirmed)\n        }\n    }\n\n    func testParentRetiredBeforeTaskEntryPreventsNativeCall() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            f.model.onDisappear()\n            try await f.waitForIdle()\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testRetiringReaderDuringAdmittedMutationDoesNotCancelItOrCloseReplacement() async throws {\n        try await withStatusTagFixture(mode: .single) { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            _ = try await f.waitForOperation(0)\n            f.model.onDisappear()\n            _ = f.appear()\n            XCTAssertNotNil(f.workflow.operation)\n            XCTAssertFalse(f.model.optionSelected(\"b\"))\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.selected.returnedCancelled[0], false)\n            XCTAssertEqual(f.output.closeCount, 0)\n        }\n    }\n\n    func testMutationFailurePreservesOptimisticIDsAndBlocksUnsafeToggleRetry() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            _ = try await f.waitForOperation(0)\n            try await waitForStatusTag(\"optimistic IDs\") { f.model.selectedOptionsIds == [\"a\"] }\n            try f.selected.fail(0)\n            try await f.waitForIdle()\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertEqual(f.model.selectedOptionsIds, [\"a\"])\n            XCTAssertFalse(f.model.optionSelected(\"a\"))\n            XCTAssertFalse(f.model.onClear())\n            XCTAssertEqual(f.selected.calls, [.select(\"a\")])\n        }\n    }\n\n    func testCancellationErrorIsUnconfirmedAndNeverAnAutomaticRetry() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            _ = try await f.waitForOperation(0)\n            try f.selected.fail(0, cancellation: true)\n            try await f.waitForIdle()\n            XCTAssertTrue(f.workflow.outcomeUnconfirmed)\n            XCTAssertEqual(f.selected.returnedCancelled[0], false)\n            XCTAssertFalse(f.model.optionSelected(\"a\"))\n            XCTAssertEqual(f.output.closeCount, 0)\n        }\n    }\n\n    func testClearWaitsForReturnAndPreservesUnconfirmedOriginalEmptyEmission() async throws {\n        try await withStatusTagFixture(selectedIDs: [\"a\", \"b\"]) { f in\n            try await f.load()\n            XCTAssertTrue(f.model.onClear())\n            let call = try await f.waitForOperation(0)\n            XCTAssertEqual(call, .clear)\n            try await waitForStatusTag(\"original clear emission\") { f.model.selectedOptionsIds.isEmpty }\n            XCTAssertNotNil(f.workflow.operation)\n            try f.selected.fail(0)\n            try await f.waitForIdle()\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertTrue(f.model.selectedOptionsIds.isEmpty)\n            XCTAssertEqual(f.output.closeCount, 0)\n        }\n    }\n\n    func testDeleteKeepsVisibleRowUntilOriginalRemovalReturns() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            let row = try XCTUnwrap(f.model.options.first)\n            f.model.onOptionDelete(row)\n            f.output.deleteCompletion?(true)\n            let call = try await f.waitForOperation(0)\n            XCTAssertEqual(call, .remove(\"a\"))\n            XCTAssertTrue(f.model.options.contains(row))\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.model.options.map(\\.id), [\"b\"])\n        }\n    }\n\n    func testDeleteFailureKeepsRowAndDoesNotPretendRollbackOrRetry() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            let row = try XCTUnwrap(f.model.options.first)\n            f.model.onOptionDelete(row)\n            f.output.deleteCompletion?(true)\n            _ = try await f.waitForOperation(0)\n            try f.selected.fail(0)\n            try await f.waitForIdle()\n            XCTAssertTrue(f.model.options.contains(row))\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            f.model.onOptionDelete(row)\n            XCTAssertEqual(f.output.deleteCount, 1)\n        }\n    }\n\n    func testMultiIndexDeleteSerializesAndPreservesRemainingRowsAfterPartialFailure() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load([statusTagOption(\"a\"), statusTagOption(\"b\"), statusTagOption(\"c\")])\n            f.model.onOptionDelete(with: IndexSet([0, 1, 2]))\n            XCTAssertEqual(f.output.deleteCount, 1)\n            f.output.deleteCompletion?(true)\n            let first = try await f.waitForOperation(0)\n            XCTAssertEqual(first, .remove(\"a\"))\n            XCTAssertEqual(f.selected.calls.count, 1)\n            try f.selected.complete(0)\n            let second = try await f.waitForOperation(1)\n            XCTAssertEqual(second, .remove(\"b\"))\n            XCTAssertEqual(f.model.options.map(\\.id), [\"b\", \"c\"])\n            try f.selected.fail(1)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.selected.calls, [.remove(\"a\"), .remove(\"b\")])\n            XCTAssertEqual(f.model.options.map(\\.id), [\"b\", \"c\"])\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n        }\n    }\n\n    func testRetiringParentAfterFirstBatchDeleteDoesNotStartNextRemoval() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            f.model.onOptionDelete(with: IndexSet([0, 1]))\n            f.output.deleteCompletion?(true)\n            _ = try await f.waitForOperation(0)\n            f.model.onDisappear()\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.selected.calls, [.remove(\"a\")])\n            XCTAssertFalse(f.workflow.outcomeUnconfirmed)\n        }\n    }\n\n    func testCancelDeleteAndInvalidIndexNeverStartOriginalMutation() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            f.model.onOptionDelete(with: IndexSet(integer: 8))\n            XCTAssertEqual(f.output.deleteCount, 0)\n            let row = try XCTUnwrap(f.model.options.first)\n            f.model.onOptionDelete(row)\n            f.output.deleteCompletion?(false)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertEqual(f.model.options.count, 2)\n        }\n    }\n\n    func testOldDeleteConfirmationCannotWriteNewSearchResults() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            let row = try XCTUnwrap(f.model.options.first)\n            f.model.onOptionDelete(row)\n            let old = f.output.deleteCompletion\n            f.model.searchText = \"replacement\"\n            let search = f.startSearch()\n            _ = try await f.search.waitForCall(1)\n            try await f.search.complete(1, options: [statusTagOption(\"a\", text: \"different row\")])\n            await search.value\n            old?(true)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testSelectionCloseCallbackCannotReenterBeforeReservationEnds() async throws {\n        try await withStatusTagFixture(mode: .single) { f in\n            try await f.load()\n            var reentered: Bool?\n            f.output.onCloseCallback = { reentered = f.model.optionSelected(\"b\") }\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            _ = try await f.waitForOperation(0)\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(reentered, false)\n            XCTAssertEqual(f.selected.calls, [.select(\"a\")])\n        }\n    }\n\n    func testUnknownOrChangedRowCannotBeSubmitted() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            XCTAssertFalse(f.model.optionSelected(\"missing\"))\n            let stale = SelectPropertyOption(id: \"a\", text: \"wrong\", color: .blue)\n            f.model.onOptionEdit(stale)\n            f.model.onOptionDelete(stale)\n            f.model.onOptionDuplicate(stale)\n            XCTAssertTrue(f.output.editRequests.isEmpty)\n            XCTAssertEqual(f.output.deleteCount, 0)\n            XCTAssertTrue(f.output.createRequests.isEmpty)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testCreatedNativeIDIsSelectedOnceAndDoesNotCloseSingleParent() async throws {\n        try await withStatusTagFixture(mode: .single) { f in\n            try await f.load()\n            f.model.onCreate(with: \"חדש\")\n            f.output.createCompletion?(SelectPropertyOption(id: \"native-created\", text: \"חדש\", color: .red))\n            let call = try await f.waitForOperation(0)\n            XCTAssertEqual(call, .select(\"native-created\"))\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.output.closeCount, 0)\n            XCTAssertEqual(f.model.searchText, \"\")\n        }\n    }\n\n    func testAlreadySelectedCreatedIDDoesNotToggleItOff() async throws {\n        try await withStatusTagFixture(selectedIDs: [\"native-created\"]) { f in\n            try await f.load()\n            f.model.onCreate(with: \"חדש\")\n            f.output.createCompletion?(SelectPropertyOption(id: \"native-created\", text: \"חדש\", color: .red))\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertEqual(f.model.selectedOptionsIds, [\"native-created\"])\n            XCTAssertFalse(f.model.hasCurrentSearch)\n        }\n    }\n\n    func testCreatedSelectionFailureDoesNotCreateAgainOrDropKnownID() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            f.model.onCreate(with: \"חדש\")\n            f.output.createCompletion?(SelectPropertyOption(id: \"native-created\", text: \"חדש\", color: .red))\n            _ = try await f.waitForOperation(0)\n            try f.selected.fail(0)\n            try await f.waitForIdle()\n            try await waitForStatusTag(\"known original created ID\") { f.model.selectedOptionsIds == [\"native-created\"] }\n            f.model.onCreate(with: \"חדש\")\n            XCTAssertEqual(f.output.createRequests.count, 1)\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n        }\n    }\n\n    func testOldCreatedCallbackCannotSelectIntoReplacementParent() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            f.model.onCreate(with: \"old\")\n            let old = f.output.createCompletion\n            f.model.onDisappear()\n            try await f.load()\n            old?(SelectPropertyOption(id: \"old-native\", text: \"old\", color: .red))\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testEditCallbackRequiresExactNativeIDAndRefreshesOriginalCatalog() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            let row = try XCTUnwrap(f.model.options.first)\n            f.model.onOptionEdit(row)\n            f.output.editCompletion?(SelectPropertyOption(id: \"foreign\", text: \"wrong\", color: .blue))\n            XCTAssertTrue(f.model.hasCurrentSearch)\n            f.output.editCompletion?(SelectPropertyOption(id: row.id, text: \"חדש\", color: .blue))\n            XCTAssertFalse(f.model.hasCurrentSearch)\n            XCTAssertEqual(f.model.options.first?.text, row.text)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testOriginalDuplicatePassesExactUnicodeAndColorWithoutChangingUserData() async throws {\n        try await withStatusTagFixture { f in\n            let name = \"  עברית e\\u{0301} 👩🏽‍💻  \"\n            try await f.load([statusTagOption(\"a\", text: name)])\n            let row = try XCTUnwrap(f.model.options.first)\n            f.model.onOptionDuplicate(row)\n            XCTAssertEqual(f.output.createRequests.first?.0?.utf8.map { $0 }, Array(name.utf8))\n            XCTAssertEqual(f.output.createRequests.first?.1, row.color)\n        }\n    }\n}\n\nenum StatusTagFixtureError: Error {\n    case timeout(String)\n    case missingCall(Int)\n    case nativeFailure\n    case unexpectedMethod\n    case closed\n}\n\n@MainActor\nfunc statusTagConfiguration(\n    editable: Bool = true,\n    mode: PropertySelectionOptionsMode = .multi,\n    objectID: String = \"object-A\",\n    spaceID: String = \"space-A\",\n    propertyKey: String = \"property-A\"\n) -> PropertyModuleConfiguration {\n    PropertyModuleConfiguration(\n        title: \"תגיות — e\\u{0301} 👩🏽‍💻\",\n        isEditable: editable,\n        relationKey: propertyKey,\n        objectId: objectID,\n        spaceId: spaceID,\n        selectionMode: mode,\n        analyticsType: .block\n    )\n}\n\nfunc statusTagOption(_ id: String, text: String? = nil, color: String = \"red\") -> PropertyOption {\n    PropertyOption(details: ObjectDetails(id: id, values: [\n        BundledPropertyKey.name.rawValue: (text ?? id).protobufValue,\n        BundledPropertyKey.relationOptionColor.rawValue: color.protobufValue\n    ]))\n}\n\n@MainActor\nfunc waitForStatusTag(_ description: String, _ condition: @MainActor () -> Bool) async throws {\n    let clock = ContinuousClock()\n    let deadline = clock.now.advanced(by: .seconds(5))\n    while !condition() {\n        guard clock.now < deadline else { throw StatusTagFixtureError.timeout(description) }\n        try await Task.sleep(for: .milliseconds(5))\n    }\n}\n\n@MainActor\nfunc withStatusTagFixture(\n    editable: Bool = true,\n    mode: PropertySelectionOptionsMode = .multi,\n    selectedIDs: [String] = [],\n    _ body: @MainActor (StatusTagFixture) async throws -> Void\n) async throws {\n    let fixture = StatusTagFixture(editable: editable, mode: mode, selectedIDs: selectedIDs)\n    do {\n        try await body(fixture)\n        try await fixture.close()\n    } catch {\n        do { try await fixture.close() }\n        catch { XCTFail(\"Status/tag fixture cleanup failed: \\(error)\") }\n        throw error\n    }\n}\n\n@MainActor\nfinal class StatusTagFixture {\n    let selected: StatusTagSelectedModel\n    let search: StatusTagSearchService\n    let output: StatusTagOutput\n    let workflow: SelectPropertyWorkflow\n    let model: SelectPropertyListViewModel\n    private var reads: [Task<Void, Never>] = []\n    private var searches: [Task<Void, Never>] = []\n    private var closed = false\n\n    init(editable: Bool, mode: PropertySelectionOptionsMode, selectedIDs: [String]) {\n        let config = statusTagConfiguration(editable: editable, mode: mode)\n        let selected = StatusTagSelectedModel(config: config, ids: selectedIDs)\n        let workflow = SelectPropertyWorkflow(configuration: config)\n        let search = StatusTagSearchService()\n        let output = StatusTagOutput()\n        self.selected = selected\n        self.workflow = workflow\n        self.search = search\n        self.output = output\n        model = SelectPropertyListViewModel(\n            style: .tag,\n            configuration: config,\n            relationSelectedOptionsModel: selected,\n            searchService: search,\n            output: output,\n            workflow: workflow\n        )\n    }\n\n    @discardableResult\n    func appear() -> Task<Void, Never> {\n        model.onAppear()\n        let id = model.readerID\n        let model = model\n        let task = Task { @MainActor in\n            await model.startSelectedOptionsSubscription(readerID: id)\n        }\n        reads.append(task)\n        return task\n    }\n\n    @discardableResult\n    func startSearch() -> Task<Void, Never> {\n        let request = model.searchRequest\n        let model = model\n        let task = Task { @MainActor in await model.searchTextChanged(request: request) }\n        searches.append(task)\n        return task\n    }\n\n    func load(_ options: [PropertyOption] = [statusTagOption(\"a\"), statusTagOption(\"b\")]) async throws {\n        _ = appear()\n        try await waitForStatusTag(\"selected publisher\") { self.model.hasSelectedSnapshot }\n        let before = await search.count\n        let task = startSearch()\n        _ = try await search.waitForCall(before)\n        try await search.complete(before, options: options)\n        await task.value\n        XCTAssertTrue(model.hasCurrentSearch)\n    }\n\n    func waitForOperation(_ index: Int) async throws -> StatusTagSelectedModel.Call {\n        try await waitForStatusTag(\"original selected-model operation \\(index)\") { self.selected.calls.count > index }\n        return selected.calls[index]\n    }\n\n    func waitForIdle() async throws {\n        try await waitForStatusTag(\"retained original mutation return\") { self.workflow.operation == nil }\n    }\n\n    func close() async throws {\n        guard !closed else { return }\n        closed = true\n        model.onDisappear()\n        for read in reads { read.cancel() }\n        for task in searches { task.cancel() }\n        selected.close()\n        await search.close()\n        for read in reads { await read.value }\n        for task in searches { await task.value }\n        try await waitForIdle()\n        XCTAssertEqual(selected.pendingCount, 0)\n        XCTAssertEqual(selected.activeReaders, 0)\n        let pendingSearches = await search.pendingCount\n        XCTAssertEqual(pendingSearches, 0)\n    }\n}\n\n@MainActor\nfinal class StatusTagOutput: SelectPropertyListModuleOutput {\n    private(set) var closeCount = 0\n    private(set) var createRequests: [(String?, Color?)] = []\n    private(set) var editRequests: [SelectPropertyOption] = []\n    private(set) var deleteCount = 0\n    var createCompletion: ((SelectPropertyOption) -> Void)?\n    var editCompletion: ((SelectPropertyOption) -> Void)?\n    var deleteCompletion: ((Bool) -> Void)?\n    var onCloseCallback: (() -> Void)?\n\n    func onClose() {\n        closeCount += 1\n        onCloseCallback?()\n    }\n    func onCreateTap(text: String?, color: Color?, completion: @escaping (SelectPropertyOption) -> Void) {\n        createRequests.append((text, color))\n        createCompletion = completion\n    }\n    func onEditTap(option: SelectPropertyOption, completion: @escaping (SelectPropertyOption) -> Void) {\n        editRequests.append(option)\n        editCompletion = completion\n    }\n    func onDeleteTap(completion: @escaping (Bool) -> Void) {\n        deleteCount += 1\n        deleteCompletion = completion\n    }\n}\n\n@MainActor\nfinal class StatusTagSelectedModel: PropertySelectedOptionsModelProtocol {\n    enum Call: Equatable {\n        case clear\n        case select(String)\n        case remove(String)\n        case removeSelected(String)\n    }\n    var config: PropertyModuleConfiguration\n    private let subject: CurrentValueSubject<[String], Never>\n    private(set) var calls: [Call] = []\n    private var pending: [Int: CheckedContinuation<Void, Error>] = [:]\n    private(set) var returnedCancelled: [Int: Bool] = [:]\n    private var closed = false\n    private let observation = StatusTagReaderCounter()\n\n    var activeReaders: Int { observation.active }\n    var maximumReaders: Int { observation.maximum }\n    var pendingCount: Int { pending.count }\n    var ids: [String] { subject.value }\n\n    var selectedOptionsIdsPublisher: AnyPublisher<[String], Never> {\n        let observation = observation\n        return subject\n            .handleEvents(\n                receiveSubscription: { _ in observation.start() },\n                receiveCompletion: { _ in observation.finish() },\n                receiveCancel: { observation.finish() }\n            )\n            .eraseToAnyPublisher()\n    }\n\n    init(config: PropertyModuleConfiguration, ids: [String]) {\n        self.config = config\n        subject = CurrentValueSubject(ids)\n    }\n\n    func publish(_ ids: [String]) { subject.send(ids) }\n    func finishPublisher() { subject.send(completion: .finished) }\n\n    func onClear() async throws {\n        subject.send([])\n        try await enter(.clear)\n    }\n\n    func optionSelected(_ optionId: String) async throws {\n        var next = subject.value\n        switch config.selectionMode {\n        case .single:\n            next = [optionId]\n        case .multi:\n            if let index = next.firstIndex(of: optionId) { next.remove(at: index) }\n            else { next.append(optionId) }\n        }\n        subject.send(next)\n        try await enter(.select(optionId))\n    }\n\n    func removeRelationOption(_ optionId: String) async throws {\n        // Its original method may already have changed native option storage\n        // before the selected-property write fails.\n        try await enter(.remove(optionId))\n        subject.send(subject.value.filter { $0 != optionId })\n    }\n\n    func removeRelationOptionFromSelectedIfNeeded(_ optionId: String) async throws {\n        subject.send(subject.value.filter { $0 != optionId })\n        try await enter(.removeSelected(optionId))\n    }\n\n    private func enter(_ call: Call) async throws {\n        guard !closed else { throw StatusTagFixtureError.closed }\n        let index = calls.count\n        calls.append(call)\n        do {\n            try await withCheckedThrowingContinuation { pending[index] = $0 }\n            returnedCancelled[index] = Task.isCancelled\n        } catch {\n            returnedCancelled[index] = Task.isCancelled\n            throw error\n        }\n    }\n\n    func complete(_ index: Int) throws {\n        guard let continuation = pending.removeValue(forKey: index) else {\n            throw StatusTagFixtureError.missingCall(index)\n        }\n        continuation.resume()\n    }\n\n    func fail(_ index: Int, cancellation: Bool = false) throws {\n        guard let continuation = pending.removeValue(forKey: index) else {\n            throw StatusTagFixtureError.missingCall(index)\n        }\n        if cancellation { continuation.resume(throwing: CancellationError()) }\n        else { continuation.resume(throwing: StatusTagFixtureError.nativeFailure) }\n    }\n\n    func close() {\n        closed = true\n        let remaining = Array(pending.values)\n        pending.removeAll()\n        for continuation in remaining { continuation.resume(throwing: StatusTagFixtureError.closed) }\n    }\n}\n\nprivate final class StatusTagReaderCounter: @unchecked Sendable {\n    private let lock = NSLock()\n    private var count = 0\n    private var peak = 0\n    var active: Int { lock.withLock { count } }\n    var maximum: Int { lock.withLock { peak } }\n    func start() { lock.withLock { count += 1; peak = max(peak, count) } }\n    func finish() { lock.withLock { count -= 1 } }\n}\n\nactor StatusTagSearchService: SearchServiceProtocol {\n    struct Call: Equatable, Sendable {\n        let text: String\n        let key: String\n        let excludedIDs: [String]\n        let spaceID: String\n    }\n    private var calls: [Call] = []\n    private var pending: [Int: CheckedContinuation<[PropertyOption], Error>] = [:]\n    private var closed = false\n    var count: Int { calls.count }\n    var pendingCount: Int { pending.count }\n    func call(_ index: Int) -> Call? { calls.indices.contains(index) ? calls[index] : nil }\n\n    func searchRelationOptions(\n        text: String, relationKey: String, excludedObjectIds: [String], spaceId: String\n    ) async throws -> [PropertyOption] {\n        guard !closed else { throw StatusTagFixtureError.closed }\n        let index = calls.count\n        calls.append(Call(text: text, key: relationKey, excludedIDs: excludedObjectIds, spaceID: spaceId))\n        return try await withCheckedThrowingContinuation { pending[index] = $0 }\n    }\n\n    func complete(_ index: Int, options: [PropertyOption]) throws {\n        guard let continuation = pending.removeValue(forKey: index) else { throw StatusTagFixtureError.missingCall(index) }\n        continuation.resume(returning: options)\n    }\n    func fail(_ index: Int) throws {\n        guard let continuation = pending.removeValue(forKey: index) else { throw StatusTagFixtureError.missingCall(index) }\n        continuation.resume(throwing: StatusTagFixtureError.nativeFailure)\n    }\n    func waitForCall(_ index: Int) async throws -> Call {\n        let clock = ContinuousClock()\n        let deadline = clock.now.advanced(by: .seconds(5))\n        while !calls.indices.contains(index) {\n            guard clock.now < deadline else { throw StatusTagFixtureError.timeout(\"search \\(index)\") }\n            try await Task.sleep(for: .milliseconds(5))\n        }\n        return calls[index]\n    }\n    func close() {\n        closed = true\n        let remaining = Array(pending.values)\n        pending.removeAll()\n        for continuation in remaining { continuation.resume(throwing: StatusTagFixtureError.closed) }\n    }\n\n    func search(text: String, spaceId: String) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchFiles(text: String, excludedFileIds: [String], spaceId: String) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchImages(spaceId: String) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func search(text: String, spaceId: String, limitObjectIds: [String]) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchObjects(spaceId: String, objectIds: [String]) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchObjectsByTypes(text: String, typeIds: [String], excludedObjectIds: [String], spaceId: String) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchTemplates(for type: String, spaceId: String) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchObjects(text: String, excludedObjectIds: [String], excludedLayouts: [DetailsLayout], spaceId: String, sortRelationKey: BundledPropertyKey?) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchRelationOptions(optionIds: [String], spaceId: String) async throws -> [PropertyOption] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchRelations(text: String, excludedIds: [String], spaceId: String) async throws -> [PropertyDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchLibraryRelations(text: String, excludedIds: [String]) async throws -> [PropertyDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchArchiveObjectIds(spaceId: String) async throws -> [String] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchObjectsWithLayouts(text: String, layouts: [DetailsLayout], excludedIds: [String], spaceId: String) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n    func searchAll(text: String, spaceId: String) async throws -> [ObjectDetails] { throw StatusTagFixtureError.unexpectedMethod }\n}\n\n@MainActor\nfunc makeStatusTagCoordinator() -> SelectPropertyListCoordinatorViewModel {\n    let config = statusTagConfiguration()\n    let coordinator = SelectPropertyListCoordinatorViewModel(data: SelectPropertyListData(\n        style: .tag,\n        configuration: config,\n        relationSelectedOptionsModel: PropertySelectedOptionsModel(config: config, selectedOptionsIds: [])\n    ))\n    coordinator.workflow.parentDidAppear()\n    coordinator.workflow.updateParentReadiness(true, parentID: coordinator.workflow.parentID)\n    return coordinator\n}\n"
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift",
+      "originalAbsent": true,
+      "preimage": null,
+      "postimage": {
+        "path": "AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift",
+        "bytes": 14674,
+        "sha256": "c50b2ac03d4b4b718c9414f8ffccd9562bfcb2b3119987af75d4d33a67fbf028",
+        "gitBlob": "92f887dffbbd7e596daac980b0bedab64447c176"
+      },
+      "operations": [
+        {
+          "tag": "insert",
+          "oldLines": [
+            0,
+            0
+          ],
+          "newLines": [
+            0,
+            341
+          ],
+          "oldText": "",
+          "newText": "import Foundation\nimport XCTest\nimport SwiftUI\nimport Services\n@testable import Anytype\n\n@MainActor\nfinal class SelectPropertyListSubscriptionLifetimeTests: XCTestCase {\n    func testOriginalSearchUsesExactUnicodeQueryKeyAndSpace() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            f.model.searchText = \"  עברית e\\u{0301} 👩🏽‍💻  \"\n            let task = f.startSearch()\n            let call = try await f.search.waitForCall(0)\n            XCTAssertEqual(Array(call.text.utf8), Array(f.model.searchText.utf8))\n            XCTAssertEqual(call.key, \"property-A\")\n            XCTAssertEqual(call.spaceID, \"space-A\")\n            XCTAssertEqual(call.excludedIDs, [])\n            try await f.search.complete(0, options: [])\n            await task.value\n        }\n    }\n\n    func testNewQueryInvalidatesRowsBeforeNextAsyncSearchStarts() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            f.model.searchText = \"חדש\"\n            XCTAssertFalse(f.model.hasCurrentSearch)\n            XCTAssertFalse(f.model.optionSelected(\"a\"))\n            XCTAssertFalse(f.model.onClear())\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testOlderSuccessCannotReplaceLatestQueryResults() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            f.model.searchText = \"A\"\n            let older = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            f.model.searchText = \"B\"\n            let latest = f.startSearch()\n            _ = try await f.search.waitForCall(1)\n            try await f.search.complete(1, options: [statusTagOption(\"b\")])\n            await latest.value\n            try await f.search.complete(0, options: [statusTagOption(\"a\")])\n            await older.value\n            XCTAssertEqual(f.model.options.map(\\.id), [\"b\"])\n            XCTAssertTrue(f.model.hasCurrentSearch)\n        }\n    }\n\n    func testABAQueryDoesNotAcceptFirstAAfterSecondA() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            f.model.searchText = \"A\"\n            let first = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            f.model.searchText = \"B\"\n            let middle = f.startSearch()\n            _ = try await f.search.waitForCall(1)\n            f.model.searchText = \"A\"\n            let last = f.startSearch()\n            _ = try await f.search.waitForCall(2)\n            try await f.search.complete(2, options: [statusTagOption(\"new-A\")])\n            await last.value\n            try await f.search.complete(0, options: [statusTagOption(\"old-A\")])\n            try await f.search.complete(1, options: [statusTagOption(\"B\")])\n            await first.value\n            await middle.value\n            XCTAssertEqual(f.model.options.map(\\.id), [\"new-A\"])\n        }\n    }\n\n    func testDuplicateSameRequestUsesLatestActualSearchInvocation() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            let older = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            let newer = f.startSearch()\n            _ = try await f.search.waitForCall(1)\n            try await f.search.complete(1, options: [statusTagOption(\"new\")])\n            await newer.value\n            try await f.search.complete(0, options: [statusTagOption(\"old\")])\n            await older.value\n            XCTAssertEqual(f.model.options.map(\\.id), [\"new\"])\n            XCTAssertFalse(f.model.isSearching)\n        }\n    }\n\n    func testOlderFailureCannotReplaceCurrentSuccessfulResult() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            let older = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            f.model.searchText = \"new\"\n            let newer = f.startSearch()\n            _ = try await f.search.waitForCall(1)\n            try await f.search.complete(1, options: [statusTagOption(\"new\")])\n            await newer.value\n            try await f.search.fail(0)\n            await older.value\n            XCTAssertFalse(f.model.searchFailed)\n            XCTAssertTrue(f.model.hasCurrentSearch)\n            XCTAssertEqual(f.model.options.map(\\.id), [\"new\"])\n        }\n    }\n\n    func testCurrentFailureIsNotAnEmptyCatalogAndSafeRetryUsesOriginalRead() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            let failed = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            try await f.search.fail(0)\n            await failed.value\n            XCTAssertTrue(f.model.searchFailed)\n            XCTAssertFalse(f.model.isEmpty)\n            XCTAssertFalse(f.model.hasCurrentSearch)\n            f.model.retrySearch()\n            let retry = f.startSearch()\n            let call = try await f.search.waitForCall(1)\n            XCTAssertEqual(call.text, \"\")\n            try await f.search.complete(1, options: [])\n            await retry.value\n            try await waitForStatusTag(\"genuine empty catalog with selected snapshot\") { f.model.isEmpty }\n            XCTAssertFalse(f.model.searchFailed)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testReadOnlySearchThenSelectedEmissionReprojectsOriginalRows() async throws {\n        try await withStatusTagFixture(editable: false, selectedIDs: [\"b\"]) { f in\n            f.model.onAppear()\n            let search = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            try await f.search.complete(0, options: [statusTagOption(\"a\"), statusTagOption(\"b\")])\n            await search.value\n            XCTAssertTrue(f.model.options.isEmpty)\n            XCTAssertFalse(f.model.isEmpty)\n            _ = f.appear()\n            try await waitForStatusTag(\"readonly selected row\") { f.model.options.map(\\.id) == [\"b\"] }\n            XCTAssertFalse(f.model.canMutate)\n        }\n    }\n\n    func testMultiSelectionOrderTracksOriginalPublisherWithoutAnotherSearch() async throws {\n        try await withStatusTagFixture(selectedIDs: [\"b\", \"a\"]) { f in\n            try await f.load([statusTagOption(\"a\"), statusTagOption(\"b\"), statusTagOption(\"c\")])\n            XCTAssertEqual(f.model.options.map(\\.id), [\"b\", \"a\", \"c\"])\n            f.selected.publish([\"c\", \"b\"])\n            try await waitForStatusTag(\"new selected order\") { f.model.options.map(\\.id) == [\"c\", \"b\", \"a\"] }\n            let count = await f.search.count\n            XCTAssertEqual(count, 1)\n        }\n    }\n\n    func testSingleSelectionPreservesOriginalCatalogOrder() async throws {\n        try await withStatusTagFixture(mode: .single, selectedIDs: [\"b\"]) { f in\n            try await f.load()\n            XCTAssertEqual(f.model.options.map(\\.id), [\"a\", \"b\"])\n            f.selected.publish([\"a\"])\n            try await waitForStatusTag(\"single original selected value\") { f.model.selectedOptionsIds == [\"a\"] }\n            XCTAssertEqual(f.model.options.map(\\.id), [\"a\", \"b\"])\n        }\n    }\n\n    func testReadonlySelectionChangesRemainReadableWithoutEditPermission() async throws {\n        try await withStatusTagFixture(editable: false, selectedIDs: [\"a\"]) { f in\n            try await f.load()\n            f.selected.publish([\"b\"])\n            try await waitForStatusTag(\"readonly original update\") { f.model.options.map(\\.id) == [\"b\"] }\n            XCTAssertFalse(f.model.canClear)\n            XCTAssertFalse(f.model.canMutate)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }\n\n    func testReplacingOwnedReaderDrainsOldSubscriptionBeforeNewOne() async throws {\n        try await withStatusTagFixture { f in\n            let old = f.appear()\n            try await waitForStatusTag(\"first reader\") { f.model.hasSelectedSnapshot }\n            let replacement = f.appear()\n            await old.value\n            try await waitForStatusTag(\"replacement reader\") { f.model.hasSelectedSnapshot && f.selected.activeReaders == 1 }\n            XCTAssertEqual(f.selected.maximumReaders, 1)\n            replacement.cancel()\n            await replacement.value\n            XCTAssertEqual(f.selected.activeReaders, 0)\n        }\n    }\n\n    func testRetiredQueuedPublisherValueCannotUpdateHiddenParent() async throws {\n        try await withStatusTagFixture(selectedIDs: [\"a\"]) { f in\n            let read = f.appear()\n            try await waitForStatusTag(\"first selected snapshot\") { f.model.selectedOptionsIds == [\"a\"] }\n            f.selected.publish([\"queued-old\"])\n            f.model.onDisappear()\n            await read.value\n            XCTAssertEqual(f.model.selectedOptionsIds, [\"a\"])\n            XCTAssertFalse(f.model.hasSelectedSnapshot)\n        }\n    }\n\n    func testNewReaderReadsLatestOriginalValueAfterOldDeliveryWasRetired() async throws {\n        try await withStatusTagFixture(selectedIDs: [\"a\"]) { f in\n            let old = f.appear()\n            try await waitForStatusTag(\"first selected snapshot\") { f.model.hasSelectedSnapshot }\n            f.selected.publish([\"b\"])\n            f.model.onDisappear()\n            await old.value\n            _ = f.appear()\n            try await waitForStatusTag(\"fresh publisher snapshot\") { f.model.selectedOptionsIds == [\"b\"] }\n            XCTAssertTrue(f.model.hasSelectedSnapshot)\n            XCTAssertEqual(f.selected.maximumReaders, 1)\n        }\n    }\n\n    func testPublisherCompletionRetiresOnlyConsumerAndPreventsFurtherMutation() async throws {\n        try await withStatusTagFixture { f in\n            let read = f.appear()\n            try await waitForStatusTag(\"live original publisher\") { f.model.hasSelectedSnapshot }\n            f.selected.finishPublisher()\n            await read.value\n            XCTAssertEqual(f.selected.activeReaders, 0)\n            XCTAssertFalse(f.model.hasSelectedSnapshot)\n            XCTAssertFalse(f.model.optionSelected(\"a\"))\n        }\n    }\n\n    func testCancelledSearchResultCannotBecomeCurrentAndStopsLoadingAtReturn() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            let task = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            task.cancel()\n            try await f.search.complete(0, options: [statusTagOption(\"old\")])\n            await task.value\n            XCTAssertFalse(f.model.hasCurrentSearch)\n            XCTAssertTrue(f.model.options.isEmpty)\n            XCTAssertFalse(f.model.isSearching)\n        }\n    }\n\n    func testStaleCapturedSearchRequestDoesNotCallOriginalService() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            let old = f.model.searchRequest\n            f.model.searchText = \"new\"\n            await f.model.searchTextChanged(request: old)\n            let count = await f.search.count\n            XCTAssertEqual(count, 0)\n        }\n    }\n\n    func testOldPresentationSearchCannotPopulateReturnedParent() async throws {\n        try await withStatusTagFixture { f in\n            _ = f.appear()\n            let old = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            f.model.onDisappear()\n            _ = f.appear()\n            let fresh = f.startSearch()\n            _ = try await f.search.waitForCall(1)\n            try await f.search.complete(1, options: [statusTagOption(\"new\")])\n            await fresh.value\n            try await f.search.complete(0, options: [statusTagOption(\"old\")])\n            await old.value\n            XCTAssertEqual(f.model.options.map(\\.id), [\"new\"])\n        }\n    }\n\n    func testSearchAndPublisherUpdatesDoNotClearMutationUncertainty() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            _ = try await f.waitForOperation(0)\n            try f.selected.fail(0)\n            try await f.waitForIdle()\n            f.model.retrySearch()\n            let read = f.startSearch()\n            _ = try await f.search.waitForCall(1)\n            try await f.search.complete(1, options: [statusTagOption(\"a\"), statusTagOption(\"b\")])\n            await read.value\n            f.selected.publish([])\n            try await waitForStatusTag(\"new optimistic emission\") { f.model.selectedOptionsIds.isEmpty }\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertTrue(f.model.hasCurrentSearch)\n            XCTAssertFalse(f.model.optionSelected(\"b\"))\n        }\n    }\n\n    func testReappearanceAndNewReaderDoNotPretendAuthoritativeRecovery() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            _ = try await f.waitForOperation(0)\n            try f.selected.fail(0)\n            try await f.waitForIdle()\n            f.model.onDisappear()\n            try await f.load()\n            XCTAssertTrue(f.model.hasCurrentSearch)\n            XCTAssertTrue(f.model.hasSelectedSnapshot)\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertFalse(f.model.canMutate)\n        }\n    }\n\n    func testReadSearchCanContinueDuringRetainedMutationWithoutAdmittingAnotherWrite() async throws {\n        try await withStatusTagFixture { f in\n            try await f.load()\n            XCTAssertTrue(f.model.optionSelected(\"a\"))\n            _ = try await f.waitForOperation(0)\n            f.model.searchText = \"b\"\n            let task = f.startSearch()\n            _ = try await f.search.waitForCall(1)\n            try await f.search.complete(1, options: [statusTagOption(\"b\")])\n            await task.value\n            XCTAssertEqual(f.model.options.map(\\.id), [\"b\"])\n            XCTAssertFalse(f.model.optionSelected(\"b\"))\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.selected.calls, [.select(\"a\")])\n        }\n    }\n\n    func testChangedOriginalConfigRejectsLateSearchAndPublisherValues() async throws {\n        try await withStatusTagFixture(selectedIDs: [\"a\"]) { f in\n            _ = f.appear()\n            try await waitForStatusTag(\"selected source\") { f.model.hasSelectedSnapshot }\n            let task = f.startSearch()\n            _ = try await f.search.waitForCall(0)\n            f.selected.config = statusTagConfiguration(objectID: \"another-object\")\n            f.selected.publish([\"foreign\"])\n            try await f.search.complete(0, options: [statusTagOption(\"foreign\")])\n            await task.value\n            XCTAssertFalse(f.model.hasCurrentSearch)\n            XCTAssertEqual(f.model.selectedOptionsIds, [\"a\"])\n            XCTAssertFalse(f.model.canMutate)\n        }\n    }\n}\n"
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "AnytypeTests/PropertyOptionSettingsOperationLifetimeTests.swift",
+      "originalAbsent": true,
+      "preimage": null,
+      "postimage": {
+        "path": "AnytypeTests/PropertyOptionSettingsOperationLifetimeTests.swift",
+        "bytes": 29777,
+        "sha256": "ddb99b5a21a1ade75413a8ed902b95d97d533b09ca2a6ded6dec914f9a7dc1c9",
+        "gitBlob": "206299345242caf7da2a17d76a704b6db9eb74a0"
+      },
+      "operations": [
+        {
+          "tag": "insert",
+          "oldLines": [
+            0,
+            0
+          ],
+          "newLines": [
+            0,
+            646
+          ],
+          "oldText": "",
+          "newText": "import Foundation\nimport XCTest\nimport SwiftUI\nimport Services\nimport AnytypeCore\nimport SwiftProtobuf\n@testable import Anytype\n\n@MainActor\nfinal class PropertyOptionSettingsOperationLifetimeTests: XCTestCase {\n    func testCreateCapturesOriginalUnicodeColorSpaceAndKeyBeforeSuspension() async throws {\n        try await withStatusTagSettings { f in\n            let text = f.model.text\n            let color = f.model.selectedColor\n            let nativeColor = color.middlewareString()\n            XCTAssertTrue(f.model.onButtonTap())\n            f.model.text = \"new draft after admission\"\n            f.model.selectedColor = .blue\n            let call = try await f.service.waitForCall(0)\n            XCTAssertEqual(call, .create(spaceID: \"space-A\", key: \"property-A\", text: text, color: nativeColor))\n            XCTAssertTrue(f.result.values.isEmpty)\n            try await f.service.complete(0, id: \"native-created\")\n            try await f.waitForIdle()\n            let result = try XCTUnwrap(f.result.values.first)\n            XCTAssertEqual(result.id, \"native-created\")\n            XCTAssertEqual(Array(result.text.utf8), Array(text.utf8))\n            XCTAssertEqual(result.color, color)\n        }\n    }\n\n    func testRepeatedSubmitAdmitsOnlyOneOriginalCreate() async throws {\n        try await withStatusTagSettings { f in\n            XCTAssertTrue(f.model.onButtonTap())\n            XCTAssertFalse(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 1)\n            try await f.service.complete(0, id: \"native\")\n            try await f.waitForIdle()\n            XCTAssertFalse(f.model.onButtonTap())\n        }\n    }\n\n    func testNilCreateResultPreservesDraftAndBlocksUnsafeDuplicateCreation() async throws {\n        try await withStatusTagSettings { f in\n            let draft = f.model.text\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.complete(0, id: nil)\n            try await f.waitForIdle()\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertEqual(f.model.text, draft)\n            XCTAssertNil(f.model.returnedOption)\n            XCTAssertTrue(f.result.values.isEmpty)\n            XCTAssertFalse(f.model.onButtonTap())\n        }\n    }\n\n    func testEmptyNativeIDIsUnconfirmedAndNeverUsesDraftPlaceholderID() async throws {\n        try await withStatusTagSettings { f in\n            XCTAssertEqual(f.model.configuration.option.id, \"draft-placeholder\")\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.complete(0, id: \"\")\n            try await f.waitForIdle()\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertTrue(f.result.values.isEmpty)\n            XCTAssertNil(f.model.returnedOption)\n        }\n    }\n\n    func testThrownCreateFailurePreservesUserDraftAndDoesNotDeliverSuccess() async throws {\n        try await withStatusTagSettings { f in\n            let draft = f.model.text\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.fail(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.model.text, draft)\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertTrue(f.result.values.isEmpty)\n            XCTAssertFalse(f.model.canSubmit)\n        }\n    }\n\n    func testCancellationErrorDoesNotClaimNativeDrainOrEnableRetry() async throws {\n        try await withStatusTagSettings { f in\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.fail(0, cancellation: true)\n            try await f.waitForIdle()\n            let cancelled = await f.service.wasCancelled(0)\n            XCTAssertEqual(cancelled, false)\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertFalse(f.model.onButtonTap())\n        }\n    }\n\n    func testEditUsesOriginalIDAndCapturedPayloadWithoutCreatingAnotherOption() async throws {\n        let configuration = PropertyOptionSettingsConfiguration(\n            option: PropertyOptionParameters(id: \"existing-native\", text: \"מקור\", color: .blue),\n            mode: .edit\n        )\n        try await withStatusTagSettings(configuration: configuration) { f in\n            f.model.text = \"עריכה e\\u{0301}\"\n            let text = f.model.text\n            let color = f.model.selectedColor\n            XCTAssertTrue(f.model.onButtonTap())\n            f.model.text = \"later draft\"\n            let call = try await f.service.waitForCall(0)\n            XCTAssertEqual(call, .edit(id: \"existing-native\", text: text, color: color.middlewareString()))\n            try await f.service.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.result.values.first?.id, \"existing-native\")\n            XCTAssertEqual(f.result.values.first?.text, text)\n        }\n    }\n\n    func testFailedEditKeepsDraftAndDoesNotPretendOriginalMetadataWasRestored() async throws {\n        let configuration = PropertyOptionSettingsConfiguration(\n            option: PropertyOptionParameters(id: \"existing\", text: \"old\", color: .red),\n            mode: .edit\n        )\n        try await withStatusTagSettings(configuration: configuration) { f in\n            f.model.text = \"new\"\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.fail(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.model.text, \"new\")\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertTrue(f.result.values.isEmpty)\n        }\n    }\n\n    func testEmptyTextOrMissingNativeScopeCannotEnterOriginalService() async throws {\n        try await withStatusTagSettings(configuration: statusTagCreateConfiguration(text: \"\")) { f in\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 0)\n        }\n        try await withStatusTagSettings(configuration: statusTagCreateConfiguration(space: \"\")) { f in\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 0)\n        }\n    }\n\n    func testChildNotActuallyVisibleCannotSubmit() async throws {\n        try await withStatusTagSettings(appear: false) { f in\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 0)\n        }\n    }\n\n    func testRetiredBeforeTaskEntryDoesNotEnterNativeCreate() async throws {\n        try await withStatusTagSettings { f in\n            XCTAssertTrue(f.model.onButtonTap())\n            f.model.onDisappear()\n            try await f.waitForIdle()\n            let count = await f.service.count\n            XCTAssertEqual(count, 0)\n            XCTAssertFalse(f.model.outcomeUnconfirmed)\n        }\n    }\n\n    func testRetiredAfterNativeEntryDrainsAndRetainsReturnedIDWithoutLateCallback() async throws {\n        try await withStatusTagSettings { f in\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            f.model.onDisappear()\n            XCTAssertTrue(f.model.isSubmitting)\n            try await f.service.complete(0, id: \"native-created\")\n            try await f.waitForIdle()\n            XCTAssertEqual(f.model.returnedOption?.id, \"native-created\")\n            XCTAssertTrue(f.result.values.isEmpty)\n            let cancelled = await f.service.wasCancelled(0)\n            XCTAssertEqual(cancelled, false)\n        }\n    }\n\n    func testReappearingSameChildCannotReplayOldCreateOrReceiveItsOldCallback() async throws {\n        try await withStatusTagSettings { f in\n            let firstID = f.model.presentationID\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            f.model.onDisappear()\n            f.model.onAppear()\n            XCTAssertNotEqual(f.model.presentationID, firstID)\n            XCTAssertFalse(f.model.onButtonTap())\n            try await f.service.complete(0, id: \"created-once\")\n            try await f.waitForIdle()\n            XCTAssertTrue(f.result.values.isEmpty)\n            XCTAssertEqual(f.model.returnedOption?.id, \"created-once\")\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 1)\n        }\n    }\n\n    func testUnconfirmedChildOutcomeSurvivesReappearance() async throws {\n        try await withStatusTagSettings { f in\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.fail(0)\n            try await f.waitForIdle()\n            f.model.onDisappear()\n            f.model.onAppear()\n            XCTAssertTrue(f.model.outcomeUnconfirmed)\n            XCTAssertFalse(f.model.onButtonTap())\n        }\n    }\n\n    func testResultCallbackCannotReenterOriginalSubmitBeforeReservationEnds() async throws {\n        try await withStatusTagSettings { f in\n            var reentered: Bool?\n            f.result.onResult = { _ in reentered = f.model.onButtonTap() }\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.complete(0, id: \"native\")\n            try await f.waitForIdle()\n            XCTAssertEqual(reentered, false)\n            XCTAssertEqual(f.result.values.count, 1)\n        }\n    }\n\n    func testWrongOwnedChildIDCannotEnterNativeService() async throws {\n        let coordinator = makeStatusTagCoordinator()\n        coordinator.onCreateTap(text: \"new\", color: .red, completion: { _ in })\n        let data = try XCTUnwrap(coordinator.propertyData)\n        try await withStatusTagSettings(\n            configuration: data.configuration, workflow: coordinator.workflow, childID: UUID()\n        ) { f in\n            XCTAssertFalse(f.model.isVisible)\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 0)\n        }\n    }\n\n    func testChangedChildCreateSpaceCannotBorrowOriginalPresentation() async throws {\n        let coordinator = makeStatusTagCoordinator()\n        coordinator.onCreateTap(text: \"new\", color: .red, completion: { _ in })\n        let data = try XCTUnwrap(coordinator.propertyData)\n        let changed = PropertyOptionSettingsConfiguration(\n            option: data.configuration.option,\n            mode: .create(PropertyOptionSettingsMode.CreateData(relationKey: \"property-A\", spaceId: \"other-space\"))\n        )\n        try await withStatusTagSettings(\n            configuration: changed, workflow: coordinator.workflow, childID: data.id\n        ) { f in\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 0)\n        }\n    }\n\n    func testChangedEditIDCannotBorrowOriginalOwnedChild() async throws {\n        let coordinator = makeStatusTagCoordinator()\n        coordinator.onEditTap(option: SelectPropertyOption(id: \"original\", text: \"x\", color: .red), completion: { _ in })\n        let data = try XCTUnwrap(coordinator.propertyData)\n        let changed = PropertyOptionSettingsConfiguration(\n            option: PropertyOptionParameters(id: \"foreign\", text: \"x\", color: .red), mode: .edit\n        )\n        try await withStatusTagSettings(\n            configuration: changed, workflow: coordinator.workflow, childID: data.id\n        ) { f in\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 0)\n        }\n    }\n\n    func testOriginalChildAndParentShareReservationUntilRealNativeReturn() async throws {\n        let coordinator = makeStatusTagCoordinator()\n        coordinator.onCreateTap(text: \"new\", color: .red, completion: { _ in })\n        let data = try XCTUnwrap(coordinator.propertyData)\n        try await withStatusTagSettings(\n            configuration: data.configuration, workflow: coordinator.workflow, childID: data.id\n        ) { f in\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            let parentID = try XCTUnwrap(coordinator.workflow.parentID)\n            XCTAssertNil(coordinator.workflow.reserveParent(parentID))\n            f.model.onDisappear()\n            coordinator.requestPropertyDismissal(id: data.id)\n            coordinator.propertyDidDismiss(id: data.id)\n            XCTAssertNotNil(coordinator.workflow.operation)\n            XCTAssertNotNil(coordinator.workflow.child)\n            try await f.service.complete(0, id: \"native\")\n            try await f.waitForIdle()\n            XCTAssertNil(coordinator.workflow.operation)\n            XCTAssertNil(coordinator.workflow.child)\n        }\n    }\n\n    func testCreateContinuationRequiresActualDismissAndSameVisibleReadyParent() async throws {\n        let coordinator = makeStatusTagCoordinator()\n        var delivered: [String] = []\n        coordinator.onCreateTap(text: \"new\", color: .red) { delivered.append($0.id) }\n        let data = try XCTUnwrap(coordinator.propertyData)\n        try await withStatusTagSettings(\n            configuration: data.configuration, workflow: coordinator.workflow, childID: data.id\n        ) { f in\n            f.result.onResult = data.completion\n            coordinator.workflow.parentDidDisappear()\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.complete(0, id: \"native-created\")\n            try await f.waitForIdle()\n            XCTAssertNil(coordinator.propertyData)\n            XCTAssertEqual(coordinator.propertyPresentationID, data.id)\n            XCTAssertTrue(delivered.isEmpty)\n            coordinator.propertyDidDismiss(id: UUID())\n            XCTAssertTrue(delivered.isEmpty)\n            coordinator.propertyDidDismiss(id: data.id)\n            XCTAssertTrue(delivered.isEmpty)\n            coordinator.workflow.parentDidAppear()\n            XCTAssertTrue(delivered.isEmpty)\n            coordinator.workflow.updateParentReadiness(true, parentID: coordinator.workflow.parentID)\n            XCTAssertEqual(delivered, [\"native-created\"])\n        }\n    }\n\n    func testOnDismissBeforeChildWriteDrainCannotReleaseParentReservation() async throws {\n        let coordinator = makeStatusTagCoordinator()\n        var delivered = 0\n        coordinator.onCreateTap(text: \"new\", color: .red) { _ in delivered += 1 }\n        let data = try XCTUnwrap(coordinator.propertyData)\n        XCTAssertTrue(coordinator.workflow.childDidAppear(id: data.id))\n        let operation = try XCTUnwrap(coordinator.workflow.reserveChild(data.id))\n        data.completion(PropertyOptionParameters(id: \"native\", text: \"new\", color: .red))\n        coordinator.propertyDidDismiss(id: data.id)\n        XCTAssertEqual(delivered, 0)\n        XCTAssertNotNil(coordinator.workflow.operation)\n        coordinator.workflow.finish(operation)\n        XCTAssertEqual(delivered, 1)\n    }\n\n    func testAbsentParentNeverReceivesSyntheticAppearanceOrCreatedSelection() throws {\n        let coordinator = makeStatusTagCoordinator()\n        var delivered = 0\n        coordinator.onCreateTap(text: \"new\", color: .red) { _ in delivered += 1 }\n        let data = try XCTUnwrap(coordinator.propertyData)\n        XCTAssertTrue(coordinator.workflow.childDidAppear(id: data.id))\n        coordinator.workflow.parentDidDisappear()\n        data.completion(PropertyOptionParameters(id: \"native\", text: \"new\", color: .red))\n        coordinator.propertyDidDismiss(id: data.id)\n        XCTAssertEqual(delivered, 0)\n        XCTAssertFalse(coordinator.workflow.parentVisible)\n        XCTAssertNotNil(coordinator.workflow.child)\n    }\n\n    func testStalePropertyCallbackAndDismissCannotClearReplacementChild() throws {\n        let coordinator = makeStatusTagCoordinator()\n        var firstResults = 0\n        coordinator.onCreateTap(text: \"first\", color: .red) { _ in firstResults += 1 }\n        let first = try XCTUnwrap(coordinator.propertyData)\n        XCTAssertTrue(coordinator.workflow.childDidAppear(id: first.id))\n        coordinator.requestPropertyDismissal(id: first.id)\n        coordinator.propertyDidDismiss(id: first.id)\n        coordinator.onCreateTap(text: \"second\", color: .blue, completion: { _ in })\n        let second = try XCTUnwrap(coordinator.propertyData)\n        XCTAssertNotEqual(first.id, second.id)\n        first.completion(PropertyOptionParameters(id: \"old\", text: \"first\", color: .red))\n        coordinator.propertyDidDismiss(id: first.id)\n        XCTAssertEqual(coordinator.propertyData?.id, second.id)\n        XCTAssertEqual(firstResults, 0)\n    }\n\n    func testBindingDismissalDoesNotPretendActualOnDismiss() throws {\n        let coordinator = makeStatusTagCoordinator()\n        coordinator.onCreateTap(text: \"new\", color: .red, completion: { _ in })\n        let data = try XCTUnwrap(coordinator.propertyData)\n        XCTAssertTrue(coordinator.workflow.childDidAppear(id: data.id))\n        coordinator.propertyBinding(expectedID: data.id).wrappedValue = nil\n        XCTAssertNil(coordinator.propertyData)\n        XCTAssertEqual(coordinator.propertyPresentationID, data.id)\n        XCTAssertNotNil(coordinator.workflow.child)\n        coordinator.propertyDidDismiss(id: data.id)\n        XCTAssertNil(coordinator.propertyPresentationID)\n        XCTAssertNil(coordinator.workflow.child)\n    }\n\n    func testDeleteConfirmationWaitsForRealCoverDismissalAndParentReturn() throws {\n        let coordinator = makeStatusTagCoordinator()\n        var answers: [Bool] = []\n        coordinator.onDeleteTap { answers.append($0) }\n        let data = try XCTUnwrap(coordinator.deletionAlertData)\n        XCTAssertTrue(coordinator.workflow.childDidAppear(id: data.id))\n        coordinator.workflow.parentDidDisappear()\n        coordinator.resolveDeletion(id: data.id, confirmed: true)\n        XCTAssertNil(coordinator.deletionAlertData)\n        XCTAssertTrue(answers.isEmpty)\n        coordinator.deletionDidDismiss(id: data.id)\n        XCTAssertTrue(answers.isEmpty)\n        coordinator.workflow.parentDidAppear()\n        coordinator.workflow.updateParentReadiness(true, parentID: coordinator.workflow.parentID)\n        XCTAssertEqual(answers, [true])\n    }\n\n    func testDeleteCancelCannotBePromotedByLaterConfirmOrStaleDismissal() throws {\n        let coordinator = makeStatusTagCoordinator()\n        var answers: [Bool] = []\n        coordinator.onDeleteTap { answers.append($0) }\n        let data = try XCTUnwrap(coordinator.deletionAlertData)\n        XCTAssertTrue(coordinator.workflow.childDidAppear(id: data.id))\n        coordinator.resolveDeletion(id: data.id, confirmed: false)\n        coordinator.resolveDeletion(id: data.id, confirmed: true)\n        coordinator.deletionDidDismiss(id: UUID())\n        XCTAssertTrue(answers.isEmpty)\n        coordinator.deletionDidDismiss(id: data.id)\n        XCTAssertEqual(answers, [false])\n        coordinator.deletionDidDismiss(id: data.id)\n        XCTAssertEqual(answers, [false])\n    }\n\n    func testInteractiveDeleteCoverCanRetireAfterItsContentDisappears() throws {\n        let coordinator = makeStatusTagCoordinator()\n        var answers: [Bool] = []\n        coordinator.onDeleteTap { answers.append($0) }\n        let data = try XCTUnwrap(coordinator.deletionAlertData)\n        XCTAssertTrue(coordinator.workflow.childDidAppear(id: data.id))\n        coordinator.workflow.childDidDisappear(id: data.id)\n        coordinator.deletionBinding(expectedID: data.id).wrappedValue = nil\n        XCTAssertNil(coordinator.deletionAlertData)\n        XCTAssertEqual(coordinator.deletionPresentationID, data.id)\n        coordinator.deletionDidDismiss(id: data.id)\n        XCTAssertFalse(answers.contains(true))\n        XCTAssertNil(coordinator.workflow.child)\n    }\n\n    func testChildNativeFailureLocksTheSameParentWorkflowWithoutInventedRecovery() async throws {\n        let coordinator = makeStatusTagCoordinator()\n        coordinator.onCreateTap(text: \"new\", color: .red, completion: { _ in XCTFail(\"Unexpected success\") })\n        let data = try XCTUnwrap(coordinator.propertyData)\n        try await withStatusTagSettings(\n            configuration: data.configuration, workflow: coordinator.workflow, childID: data.id\n        ) { f in\n            f.result.onResult = data.completion\n            XCTAssertTrue(f.model.onButtonTap())\n            _ = try await f.service.waitForCall(0)\n            try await f.service.fail(0)\n            try await f.waitForIdle()\n            coordinator.requestPropertyDismissal(id: data.id)\n            coordinator.propertyDidDismiss(id: data.id)\n            coordinator.workflow.parentDidAppear()\n            coordinator.workflow.updateParentReadiness(true, parentID: coordinator.workflow.parentID)\n            XCTAssertTrue(coordinator.workflow.outcomeUnconfirmed)\n            XCTAssertFalse(coordinator.workflow.canMutateParent)\n            coordinator.onCreateTap(text: \"retry\", color: .red, completion: { _ in })\n            XCTAssertNil(coordinator.propertyData)\n        }\n    }\n\n    func testChangedChildModeCannotBorrowAnotherOriginalOperation() async throws {\n        let coordinator = makeStatusTagCoordinator()\n        coordinator.onCreateTap(text: \"new\", color: .red, completion: { _ in })\n        let data = try XCTUnwrap(coordinator.propertyData)\n        let wrong = PropertyOptionSettingsConfiguration(option: data.configuration.option, mode: .edit)\n        try await withStatusTagSettings(\n            configuration: wrong, workflow: coordinator.workflow, childID: data.id\n        ) { f in\n            XCTAssertFalse(f.model.onButtonTap())\n            let count = await f.service.count\n            XCTAssertEqual(count, 0)\n        }\n    }\n\n    func testParentCannotPresentAnotherChildWhileCurrentCoverIsClosing() throws {\n        let coordinator = makeStatusTagCoordinator()\n        coordinator.onCreateTap(text: \"first\", color: .red, completion: { _ in })\n        let first = try XCTUnwrap(coordinator.propertyData)\n        coordinator.requestPropertyDismissal(id: first.id)\n        coordinator.onDeleteTap { _ in }\n        coordinator.onCreateTap(text: \"replacement\", color: .blue, completion: { _ in })\n        XCTAssertNil(coordinator.propertyData)\n        XCTAssertNil(coordinator.deletionAlertData)\n        XCTAssertEqual(coordinator.propertyPresentationID, first.id)\n        coordinator.propertyDidDismiss(id: first.id)\n        XCTAssertNil(coordinator.workflow.child)\n    }\n}\n\n@MainActor\nfinal class StatusTagSettingsResult {\n    var values: [PropertyOptionParameters] = []\n    var onResult: ((PropertyOptionParameters) -> Void)?\n    func receive(_ value: PropertyOptionParameters) {\n        values.append(value)\n        onResult?(value)\n    }\n}\n\n@MainActor\nfinal class StatusTagSettingsFixture {\n    let service: StatusTagPropertiesService\n    let result: StatusTagSettingsResult\n    let model: PropertyOptionSettingsViewModel\n\n    init(\n        configuration: PropertyOptionSettingsConfiguration,\n        workflow: SelectPropertyWorkflow? = nil,\n        childID: UUID? = nil\n    ) {\n        let service = StatusTagPropertiesService()\n        let result = StatusTagSettingsResult()\n        self.service = service\n        self.result = result\n        model = PropertyOptionSettingsViewModel(\n            configuration: configuration,\n            propertiesService: service,\n            completion: { result.receive($0) },\n            workflow: workflow,\n            childID: childID\n        )\n    }\n\n    func waitForIdle() async throws {\n        try await waitForStatusTag(\"settings original method returned\") { !self.model.isSubmitting }\n    }\n\n    func close() async throws {\n        model.onDisappear()\n        await service.close()\n        try await waitForIdle()\n        let pending = await service.pendingCount\n        XCTAssertEqual(pending, 0)\n    }\n}\n\n@MainActor\nfunc statusTagCreateConfiguration(\n    text: String = \"  מקור e\\u{0301} 👩🏽‍💻  \",\n    key: String = \"property-A\",\n    space: String = \"space-A\"\n) -> PropertyOptionSettingsConfiguration {\n    PropertyOptionSettingsConfiguration(\n        option: PropertyOptionParameters(id: \"draft-placeholder\", text: text, color: .red),\n        mode: .create(PropertyOptionSettingsMode.CreateData(relationKey: key, spaceId: space))\n    )\n}\n\n@MainActor\nfunc withStatusTagSettings(\n    configuration: PropertyOptionSettingsConfiguration? = nil,\n    workflow: SelectPropertyWorkflow? = nil,\n    childID: UUID? = nil,\n    appear: Bool = true,\n    _ body: @MainActor (StatusTagSettingsFixture) async throws -> Void\n) async throws {\n    let fixture = StatusTagSettingsFixture(\n        configuration: configuration ?? statusTagCreateConfiguration(),\n        workflow: workflow,\n        childID: childID\n    )\n    if appear { fixture.model.onAppear() }\n    do {\n        try await body(fixture)\n        try await fixture.close()\n    } catch {\n        do { try await fixture.close() }\n        catch { XCTFail(\"Original settings fixture cleanup failed: \\(error)\") }\n        throw error\n    }\n}\n\nactor StatusTagPropertiesService: PropertiesServiceProtocol {\n    enum Call: Equatable, Sendable {\n        case create(spaceID: String, key: String, text: String, color: String?)\n        case edit(id: String, text: String, color: String?)\n    }\n    private var calls: [Call] = []\n    private var pending: [Int: CheckedContinuation<String?, Error>] = [:]\n    private var cancelledAtReturn: [Int: Bool] = [:]\n    private var closed = false\n\n    var count: Int { calls.count }\n    var pendingCount: Int { pending.count }\n    func wasCancelled(_ index: Int) -> Bool? { cancelledAtReturn[index] }\n\n    func addPropertyOption(spaceId: String, propertyKey: String, optionText: String, color: String?) async throws -> String? {\n        try await enter(.create(spaceID: spaceId, key: propertyKey, text: optionText, color: color))\n    }\n\n    func updatePropertyOption(id: String, text: String, color: String?) async throws {\n        _ = try await enter(.edit(id: id, text: text, color: color))\n    }\n\n    private func enter(_ call: Call) async throws -> String? {\n        guard !closed else { throw StatusTagFixtureError.closed }\n        let index = calls.count\n        calls.append(call)\n        do {\n            let result = try await withCheckedThrowingContinuation { pending[index] = $0 }\n            cancelledAtReturn[index] = Task.isCancelled\n            return result\n        } catch {\n            cancelledAtReturn[index] = Task.isCancelled\n            throw error\n        }\n    }\n\n    func waitForCall(_ index: Int) async throws -> Call {\n        let clock = ContinuousClock()\n        let deadline = clock.now.advanced(by: .seconds(5))\n        while !calls.indices.contains(index) {\n            guard clock.now < deadline else { throw StatusTagFixtureError.timeout(\"settings call \\(index)\") }\n            try await Task.sleep(for: .milliseconds(5))\n        }\n        return calls[index]\n    }\n\n    func complete(_ index: Int, id: String? = nil) throws {\n        guard let continuation = pending.removeValue(forKey: index) else { throw StatusTagFixtureError.missingCall(index) }\n        continuation.resume(returning: id)\n    }\n\n    func fail(_ index: Int, cancellation: Bool = false) throws {\n        guard let continuation = pending.removeValue(forKey: index) else { throw StatusTagFixtureError.missingCall(index) }\n        if cancellation { continuation.resume(throwing: CancellationError()) }\n        else { continuation.resume(throwing: StatusTagFixtureError.nativeFailure) }\n    }\n\n    func close() {\n        closed = true\n        let remaining = Array(pending.values)\n        pending.removeAll()\n        for continuation in remaining { continuation.resume(throwing: StatusTagFixtureError.closed) }\n    }\n\n    func setFeaturedProperty(objectId: String, featuredPropertyIds: [String]) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func updateProperty(objectId: String, propertyKey: String, value: Google_Protobuf_Value) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func updateProperty(objectId: String, fields: [String: Google_Protobuf_Value]) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func createProperty(spaceId: String, propertyDetails: PropertyDetails) async throws -> PropertyDetails { throw StatusTagFixtureError.unexpectedMethod }\n    func addProperties(objectId: String, propertiesDetails: [PropertyDetails]) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func addProperties(objectId: String, propertyKeys: [String]) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func removeProperty(objectId: String, propertyKey: String) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func removeProperties(objectId: String, propertyKeys: [String]) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func removePropertyOptions(ids: [String]) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func updateTypeProperties(typeId: String, dataviewId: String, recommendedProperties: [PropertyDetails], recommendedFeaturedProperties: [PropertyDetails], recommendedHiddenProperties: [PropertyDetails]) async throws { throw StatusTagFixtureError.unexpectedMethod }\n    func getConflictPropertiesForType(typeId: String, spaceId: String) async throws -> [String] { throw StatusTagFixtureError.unexpectedMethod }\n    func toggleDescription(objectId: String, isOn: Bool) async throws { throw StatusTagFixtureError.unexpectedMethod }\n}\n"
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "originalAbsent": false,
+      "preimage": {
+        "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+        "bytes": 152137,
+        "sha256": "f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4",
+        "gitBlob": "b0535e686820d38c85bb50ec6fe119a83ce86062"
+      },
+      "postimage": {
+        "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+        "bytes": 156977,
+        "sha256": "628adeb3a32d0cd54824a2dfd0e25299caac8e846672b9e1ef2c27729ce3977f",
+        "gitBlob": "36a343a1d73adcbe650e8ee8ae4900cd5e630e64"
+      },
+      "operations": [
+        {
+          "tag": "equal",
+          "oldLines": [
+            0,
+            1120
+          ],
+          "newLines": [
+            0,
+            1120
+          ]
+        },
+        {
+          "tag": "insert",
+          "oldLines": [
+            1120,
+            1120
+          ],
+          "newLines": [
+            1120,
+            1150
+          ],
+          "oldText": "",
+          "newText": "\n\n## 2026-12-09 — Original Status/Tags consumer workflow and child lifetime\n\n- Authorization: explicit Pinkha execution instruction and exact Root nine-path allocation for task [1221359189976854](https://app.asana.com/0/1219604672449660/1221359189976854), bound to commit `3c4e290d60d0805402ce32e484008fdadff0453e` and tree `e64ab2e544c31f3859b9bb0c5e8e2c294196d693`.\n- Implementer: actual agent e6604d60d24c436c8a635beca4de9641, run chat-5ffd8605bd054ec092acbe84f5f2d7b9, conversation conv-255b921ab603498188a57fe1ea49dfdb.\n- Original upstream comparison: all six preimages exactly match anyproto/anytype-swift at `7f4faf14b1d14274564a182c223d408527ce028f`; no alternate producer, editor or SDK is introduced.\n- Exact production exception:\n  1. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift`\n  2. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListView.swift`\n  3. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorViewModel.swift`\n  4. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/Coordinator/SelectPropertyListCoordinatorView.swift`\n  5. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsViewModel.swift`\n  6. `Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertyOptionSettings/PropertyOptionSettingsView.swift`\n- Exact new original-target fixture paths:\n  1. `AnytypeTests/SelectPropertyListOperationLifetimeTests.swift`\n  2. `AnytypeTests/SelectPropertyListSubscriptionLifetimeTests.swift`\n  3. `AnytypeTests/PropertyOptionSettingsOperationLifetimeTests.swift`\n\nThe original list, row styles, tag/status colors, selected-options model, PropertiesService methods, native IDs, container, sheets and full-screen delete cover remain in use. The six consumers now reserve one original parent/child mutation synchronously, retain its non-cancelled task through the original method's return and callback, and capture the exact submitted scope, option, text and color. Matching child UUID/configuration, actual onDismiss, native method return and the same visible parent's current read are all required before a create/delete continuation. A requested parent dismissal blocks a further write before actual disappearance.\n\nSearch uses the same original method and exact query/key/Space, with per-request and per-invocation guards. Loading, a failed read and a successful empty catalog are separate. A read-only search retry does not reset mutation uncertainty. Original selected-ID emissions reproject current rows, including readonly selections and multi-selection order. Only the consumer's owned Combine subscription is retired; replacement waits for its cleanup and queued old deliveries are fenced.\n\nThe existing producers may update selected IDs optimistically and may suppress creation failures into a nil native ID. These contracts are unchanged. A thrown, missing-ID or partial-write outcome remains explicitly unconfirmed and blocks further writes in this same workflow. No guessed rollback, automatic toggle retry, title/color deduplication, duplicate creation or authoritative-recovery claim is added. The exact native ID returned by creation is retained even if its child presentation retires. Neither a new presentation UUID nor a search/publisher refresh proves durable state.\n\nPermissions are the original provided consumer snapshot, checked against the retained original model configuration. No new account authority, BaseDocument binding, native WriteOwner, global cross-window lock, CAS token or revision fence is fabricated. Original native authorization, writer ordering and producer recovery remain with their original owners. Research's independent producer-recovery proposal is not an implemented API consumed by this exception.\n\nValidation: 76 genuine App test methods are added in the three specified files (24 parent operation, 22 search/subscription, 30 child/presentation cases). They use suspended original protocol methods and explicit component lifecycle events. All Swift compilation, App execution, native transport, mounted iPhone/iPad/RTL, persistence and reopened-document acceptance are NOT_RUN here. Source body, forward/reverse and Git integrity checks do not satisfy these runtime gates. Task and parent remain OPEN.\n\nThe complete 152,137-byte preceding register prefix (SHA256 f71d43e9fce84651349d72b5cb2b8aa8043be54c2d393562a174dd2e223956d4), all 26 protected contracts, prior fixtures, project configuration, provider/SDK and original producer files are preserved. Public-safe source provenance and acceptance limits are under `docs/validation/20261209-next-original-status-tag-workflow-r3/`.\n"
+        }
+      ],
+      "forwardExact": true,
+      "reverseExact": true
+    }
+  ],
+  "sourceOnly": true,
+  "allRuntime": "NOT_RUN"
+}
