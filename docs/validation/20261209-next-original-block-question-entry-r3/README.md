@@ -53,3 +53,15 @@ This allocation performed source work only. No Mac/Swift/native commands or orig
 The restrained inline block indicator is still held by the original PRO-02 native UI and FINAL02/native SDK renderer owners. Prepared/managed embedding routes also remain held. Neither the IDEA03 parent nor this execution task is marked completed; source verification does not close the remaining native or whole-product gates.
 
 The companion source contract and mechanical proof contain exact paths, hashes, preserved-body boundaries and qualification labels. Full private ownership/Asana/server inputs remain in the existing authorized delivery archive.
+
+## R2: complete the original navigation lifecycle
+
+The source peer identified two missing connections to the original authoring controller. The normal successor of b4e03ee1acdedf9152c054a9ef6ccd9ad3e12692 completes both inside the new consumer view/session:
+
+- Matching actual child dismissal and parent/session/Host retirement call the existing presentationDidDisappear(). The original intentional dismissal-handoff exception remains unchanged.
+- Explicit user Close calls the existing cancelPendingNavigation() before retirement and dismissal, matching the old authoring workspace.
+- The new view observes the same original controller with ObservedObject and displays its published message, including original missing/ambiguous anchor diagnostics.
+
+No original navigation method or state was replaced. The original accepted Context already checks the complete UIKit presentation edges; this source correction is not evidence that a stale native reveal occurred. The 20 Core and 22 App fixture bodies remain byte-identical, with execution still NOT_RUN. No fake runtime hook was introduced to simulate that acceptance.
+
+The current seven source/fixture bodies total 152,077 bytes. The R2 source contract and lifecycle proof supersede the R1 view body while retaining the complete original R1 publication and evidence.

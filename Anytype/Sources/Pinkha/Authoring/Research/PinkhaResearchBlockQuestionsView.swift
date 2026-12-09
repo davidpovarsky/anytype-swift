@@ -144,6 +144,7 @@ final class PinkhaResearchBlockQuestionsSession {
 
     func childDidDismiss(_ id: UUID) {
         guard presentation.didDismiss(id), !isRetired else { return }
+        controller.presentationDidDisappear()
         // Neither a dismissal request nor the editor closing is a write receipt.
         // The original editor owns save/ACK; display rereads its repository.
         perform(.refresh)
@@ -160,9 +161,19 @@ final class PinkhaResearchBlockQuestionsSession {
         }
     }
 
+    func close() {
+        // An explicit user close cancels even a queued intentional navigation,
+        // exactly as the original authoring workspace's Close action does.
+        controller.cancelPendingNavigation()
+        retire()
+    }
+
     func retire() {
         guard !isRetired else { return }
         isRetired = true
+        // The original method retains its intentional dismissal handoff
+        // exception. No replacement navigation generation is introduced.
+        controller.presentationDidDisappear()
         readTask?.cancel()
         readTask = nil
         documentChanges?.cancel()
@@ -272,8 +283,14 @@ final class PinkhaResearchBlockQuestionsSession {
 
 struct PinkhaResearchBlockQuestionsView: View {
     let session: PinkhaResearchBlockQuestionsSession
+    @ObservedObject private var controller: PinkhaAuthoringController
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+
+    init(session: PinkhaResearchBlockQuestionsSession) {
+        self.session = session
+        _controller = ObservedObject(wrappedValue: session.controller)
+    }
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
@@ -282,6 +299,13 @@ struct PinkhaResearchBlockQuestionsView: View {
         let dismissalID = session.presentation.child?.id
         NavigationStack {
             List {
+                if let message = controller.message {
+                    Section {
+                        Text(message)
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-block-questions-native-message")
+                    }
+                }
                 if session.isRetired {
                     Section {
                         Text(tr("הבלוק או המסמך אינם זמינים עוד בחלון זה. סגור ובחר שוב את הבלוק.",
@@ -347,7 +371,7 @@ struct PinkhaResearchBlockQuestionsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) { session.retire(); dismiss() }
+                    Button(tr("סגירה", "Close")) { session.close(); dismiss() }
                         .disabled(session.model.isSaving)
                 }
                 ToolbarItem(placement: .primaryAction) {
