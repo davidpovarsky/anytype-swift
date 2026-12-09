@@ -14,7 +14,8 @@ struct QuickCaptureCoordinatorView: View {
     }
 
     var body: some View {
-        content
+        let subscriptionKey = model.draftSubscriptionKey
+        return content
             .ignoresSafeArea(.keyboard)
             .onAppear {
                 model.dismiss = dismiss
@@ -26,8 +27,8 @@ struct QuickCaptureCoordinatorView: View {
                 await model.discoverDrafts()
             }
             .interactiveDismissDisabled(model.isProcessing)
-            .task(id: model.editorData?.objectId) {
-                await model.subscribeOnDraft()
+            .task(id: subscriptionKey) {
+                await model.subscribeOnDraft(requestKey: subscriptionKey)
             }
             .homeBottomPanelState(.constant(HomeBottomPanelState()))
             .pageNavigation(model.pageNavigation)

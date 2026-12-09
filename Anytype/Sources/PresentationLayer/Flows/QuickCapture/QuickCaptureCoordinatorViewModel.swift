@@ -40,6 +40,16 @@ private struct QuickCaptureSendSource {
     let analyticsType: AnalyticsObjectType
 }
 
+// This local observation identity conveys no document write authority. It is
+// frozen when the View request key is created, before a queued task can run.
+private struct QuickCaptureDraftSubscriptionSource: Sendable {
+    let requestKey: UUID
+    let objectId: String
+    let spaceId: String
+    let document: ObjectIdentifier
+    let generation: Int
+}
+
 @MainActor
 @Observable
 final class QuickCaptureCoordinatorViewModel {
@@ -77,6 +87,7 @@ final class QuickCaptureCoordinatorViewModel {
     private(set) var pendingSpaceSwitchConfirmation: QuickCaptureSpaceSwitchConfirmation?
     var toastBarData: ToastBarData?
     var syncStatusData: SyncStatusData?
+    private(set) var draftSubscriptionKey: UUID?
     var syncStatusSpaceId: StringIdentifiable?
     var undoRedoObjectId: StringIdentifiable?
 
@@ -112,6 +123,12 @@ final class QuickCaptureCoordinatorViewModel {
     private var sendOperationId: UUID?
     @ObservationIgnored
     private var sendOperationGeneration: Int?
+    @ObservationIgnored
+    private var draftSubscriptionSource: QuickCaptureDraftSubscriptionSource?
+    @ObservationIgnored
+    private var draftSubscriptionTasks = [UUID: Task<Void, Never>]()
+    @ObservationIgnored
+    private var draftSubscriptionOperationId: UUID?
 
     @ObservationIgnored
     lazy var pageNavigation = PageNavigation(
@@ -209,11 +226,59 @@ final class QuickCaptureCoordinatorViewModel {
         }
     }
 
+    // Preserve the original direct entry. The View passes its already captured
+    // key through the overload, so an obsolete task cannot bind a newer source.
     func subscribeOnDraft() async {
-        guard let document else { return }
-        async let contentSub: () = subscribeOnContent(document: document)
-        async let syncSub: () = subscribeOnSyncStatus(document: document)
-        _ = await (contentSub, syncSub)
+        let requestKey = draftSubscriptionKey
+        await subscribeOnDraft(requestKey: requestKey)
+    }
+
+    func subscribeOnDraft(requestKey: UUID?) async {
+        guard !Task.isCancelled, let requestKey,
+              let source = draftSubscriptionSource, source.requestKey == requestKey,
+              matchesDraftSubscriptionSource(source), let document else { return }
+
+        cancelDraftSubscriptionTasks()
+        let operationId = UUID()
+        draftSubscriptionOperationId = operationId
+        let task = Task {
+            await observeDraft(document: document, source: source, operationId: operationId)
+        }
+        draftSubscriptionTasks[operationId] = task
+        // Capture this pair, never a mutable "current" handle. Cancelling an
+        // older View task cannot cancel the replacement's observation.
+        await withTaskCancellationHandler {
+            await task.value
+        } onCancel: {
+            task.cancel()
+        }
+    }
+
+    private func observeDraft(
+        document: any BaseDocumentProtocol,
+        source: QuickCaptureDraftSubscriptionSource,
+        operationId: UUID
+    ) async {
+        defer {
+            draftSubscriptionTasks.removeValue(forKey: operationId)
+            if draftSubscriptionOperationId == operationId {
+                draftSubscriptionOperationId = nil
+            }
+        }
+        guard isCurrentDraftSubscription(source, operationId: operationId) else { return }
+        await withTaskGroup(of: Void.self) { group in
+            group.addTask {
+                await self.subscribeOnContent(document: document, source: source, operationId: operationId)
+            }
+            group.addTask {
+                await self.subscribeOnSyncStatus(document: document, source: source, operationId: operationId)
+            }
+            // A finished or rejected stream must not leave its sibling waiting.
+            // Structured completion still waits for both original consumers.
+            _ = await group.next()
+            group.cancelAll()
+            await group.waitForAll()
+        }
     }
 
     func onDismiss() async {
@@ -229,12 +294,15 @@ final class QuickCaptureCoordinatorViewModel {
         let conflictTask = spaceConflictTask
         let clearingTask = clearDraftTask
         let sendingTasks = Array(sendTasks.values)
+        let observingTasks = Array(draftSubscriptionTasks.values)
         conflictTask?.cancel()
         clearingTask?.cancel()
         for task in sendingTasks { task.cancel() }
+        for task in observingTasks { task.cancel() }
         await conflictTask?.value
         await clearingTask?.value
         for task in sendingTasks { await task.value }
+        for task in observingTasks { await task.value }
         for task in cleanupTasks.values { await task.value }
     }
 
@@ -353,6 +421,7 @@ final class QuickCaptureCoordinatorViewModel {
         // Only the still-current source may publish its banner or close a sheet.
         guard isCurrentSource() else { return }
         hasPublished = true
+        retireDraftSubscriptions()
         spaceRecencyStorage.markInteraction(spaceId: source.spaceId)
         AnytypeAnalytics.instance().logCreateObject(
             objectType: source.analyticsType,
@@ -777,6 +846,7 @@ final class QuickCaptureCoordinatorViewModel {
         clearDraftTask?.cancel()
         retireSendOperations()
         draftGeneration += 1
+        refreshDraftSubscriptions()
         return draftGeneration
     }
 
@@ -798,11 +868,68 @@ final class QuickCaptureCoordinatorViewModel {
         !hasDismissed && draftGeneration == generation
     }
 
+    private func refreshDraftSubscriptions() {
+        retireDraftSubscriptions()
+        // A pending or failed action can leave this original editor visible.
+        // Busy state must not silence its live content and sync status.
+        guard !hasDismissed, !hasPublished, let document, let editorData, let spaceView,
+              document.objectId.utf8.elementsEqual(editorData.objectId.utf8),
+              document.spaceId.utf8.elementsEqual(editorData.spaceId.utf8),
+              document.spaceId.utf8.elementsEqual(spaceView.targetSpaceId.utf8) else { return }
+        let key = UUID()
+        draftSubscriptionSource = QuickCaptureDraftSubscriptionSource(
+            requestKey: key,
+            objectId: document.objectId,
+            spaceId: document.spaceId,
+            document: ObjectIdentifier(document),
+            generation: draftGeneration
+        )
+        draftSubscriptionKey = key
+    }
+
+    private func retireDraftSubscriptions() {
+        draftSubscriptionKey = nil
+        draftSubscriptionSource = nil
+        cancelDraftSubscriptionTasks()
+    }
+
+    private func cancelDraftSubscriptionTasks() {
+        draftSubscriptionOperationId = nil
+        // Keep retired handles until their actual pair completion. A replacement
+        // must not lose the coordinator's ownership of an unfinished observer.
+        for task in draftSubscriptionTasks.values { task.cancel() }
+    }
+
+    private func matchesDraftSubscriptionSource(_ source: QuickCaptureDraftSubscriptionSource) -> Bool {
+        guard !hasDismissed, !hasPublished, draftGeneration == source.generation,
+              draftSubscriptionKey == source.requestKey,
+              let document, let editorData, let spaceView else { return false }
+        return ObjectIdentifier(document) == source.document &&
+            document.objectId.utf8.elementsEqual(source.objectId.utf8) &&
+            document.spaceId.utf8.elementsEqual(source.spaceId.utf8) &&
+            editorData.objectId.utf8.elementsEqual(source.objectId.utf8) &&
+            editorData.spaceId.utf8.elementsEqual(source.spaceId.utf8) &&
+            spaceView.targetSpaceId.utf8.elementsEqual(source.spaceId.utf8)
+    }
+
+    private func isCurrentDraftSubscription(
+        _ source: QuickCaptureDraftSubscriptionSource,
+        operationId: UUID
+    ) -> Bool {
+        !Task.isCancelled && draftSubscriptionOperationId == operationId &&
+            matchesDraftSubscriptionSource(source)
+    }
+
     // Emptiness comes from what is actually written, not from the editorDeleteEmpty
     // flag: that flag is one-way and any details write clears it
-    private func subscribeOnContent(document: any BaseDocumentProtocol) async {
+    private func subscribeOnContent(
+        document: any BaseDocumentProtocol,
+        source: QuickCaptureDraftSubscriptionSource,
+        operationId: UUID
+    ) async {
+        guard isCurrentDraftSubscription(source, operationId: operationId) else { return }
         for await _ in document.syncPublisher.values {
-            guard self.document?.objectId == document.objectId, !Task.isCancelled else { return }
+            guard isCurrentDraftSubscription(source, operationId: operationId) else { return }
             isNotEmpty = hasContent(document: document)
             updateCurrentDraftIndicator()
         }
@@ -816,9 +943,14 @@ final class QuickCaptureCoordinatorViewModel {
         }
     }
 
-    private func subscribeOnSyncStatus(document: any BaseDocumentProtocol) async {
+    private func subscribeOnSyncStatus(
+        document: any BaseDocumentProtocol,
+        source: QuickCaptureDraftSubscriptionSource,
+        operationId: UUID
+    ) async {
+        guard isCurrentDraftSubscription(source, operationId: operationId) else { return }
         for await _ in document.subscibeFor(update: [.syncStatus]).values {
-            guard self.document?.objectId == document.objectId, !Task.isCancelled else { return }
+            guard isCurrentDraftSubscription(source, operationId: operationId) else { return }
             guard let status = document.syncStatus else { continue }
             syncStatusData = SyncStatusData(
                 status: status,
@@ -872,6 +1004,7 @@ final class QuickCaptureCoordinatorViewModel {
             // shimmer a full-height cover and collapse the moment the document opens
             headerHint: ObjectHeaderExpectedLayout(details: details)
         )
+        refreshDraftSubscriptions()
     }
 
     private func scheduleEmptyDraftCleanup(document: any BaseDocumentProtocol) {
@@ -899,6 +1032,7 @@ final class QuickCaptureCoordinatorViewModel {
     }
 
     private func resetDraftState() {
+        retireDraftSubscriptions()
         inputObserver.stopObserving()
         hasTypedThisSession = false
         editorData = nil
