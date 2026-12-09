@@ -1,0 +1,1345 @@
+{
+  "schema": "pinkha.independent-original-topic-question-overlap-mechanical-peer/1",
+  "atUTC": "2026-12-09T20:18:34.093707+00:00",
+  "reviewer": "agent-0db136745c644c7385a477fb533ca4a9",
+  "run": "chat-cafe66b7766647a3a98bc61fd1bfee0d",
+  "base": "3c4e290d60d0805402ce32e484008fdadff0453e",
+  "productCommit": "a486c11c47074c9aaddc6f1b197117967a6a0192",
+  "productTree": "9d422c6faaaa945711a63f690b59e3a979ee37d8",
+  "verdict": "SOURCE_MECHANICS_CLEAR_NOT_RUNTIME_ACCEPTANCE",
+  "source": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+      "bytes": 24452,
+      "sha256": "e336a2be6b5323d66335975f0aa6c7fa0768398f8e10ba1f9c8315c0d76e5e0e",
+      "gitBlob": "2d02be19228856e108fddc01f408e3b97fe23fbe",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+      "bytes": 36773,
+      "sha256": "221eb74989b81e9986bbda10a9e34b414b9fa0af7d4fba6b237571ab2867f030",
+      "gitBlob": "852675d39544aefee14b0b7dce5c95acef9fabdb",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionOverlapTests.swift",
+      "bytes": 28386,
+      "sha256": "431440a719a3aeb2728f61b64a43058ff93e668a23fcf4017cadd15fa19cf6d8",
+      "gitBlob": "95945fab9c90857e4d229e91fac329426ef0f961",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionOverlapTests.swift"
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchTopicQuestionOverlapPresentationTests.swift",
+      "bytes": 25691,
+      "sha256": "93c5bfded2140c260804cbc48bf441cab090b7affb68035db09e618b6d82f343",
+      "gitBlob": "8bf316f07c47fae406202ae7f40319b689fbf2a1",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/AnytypeTests/PinkhaResearchTopicQuestionOverlapPresentationTests.swift"
+    }
+  ],
+  "sourceCount": 4,
+  "sourceBytes": 115302,
+  "protectedOriginalCount": 17,
+  "protectedOriginalBytes": 482111,
+  "wholeOriginalForwardInverseChains": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+      "original": {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "bytes": 18450,
+        "sha256": "62d8eba4c89dc3ba7e04115a01bd00d3456127c0d578d1b62723537f8aef0ba7",
+        "gitBlob": "ee7b1160eb892318da93a90cb014f82c4eea1d7f"
+      },
+      "current": {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "bytes": 24452,
+        "sha256": "e336a2be6b5323d66335975f0aa6c7fa0768398f8e10ba1f9c8315c0d76e5e0e",
+        "gitBlob": "2d02be19228856e108fddc01f408e3b97fe23fbe"
+      },
+      "operationCount": 1,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "operations": [
+        {
+          "operation": "insert",
+          "oldStartLine": 369,
+          "oldEndLine": 369,
+          "newStartLine": 369,
+          "newEndLine": 495,
+          "before": "",
+          "after": "\n\n/// A local shared-question view over an already accepted, complete group read.\n/// It never reads the provider or narrows the original authority. Canonical\n/// sources count once; each captured edition and match remains a full witness.\npublic struct PinkhaResearchTopicQuestionOverlap: Sendable {\n    public struct SourceID: Hashable, Sendable {\n        public let providerBytes: Data\n        public let referenceBytes: Data\n\n        public init(providerID: String, canonicalRef: String) {\n            providerBytes = Data(providerID.utf8)\n            referenceBytes = Data(canonicalRef.utf8)\n        }\n\n        public var stableID: String {\n            providerBytes.base64EncodedString() + \":\" + referenceBytes.base64EncodedString()\n        }\n    }\n\n    public struct Capture: Identifiable, Sendable {\n        public var id: UUID { source.id }\n        public let source: PinkhaCollectedSource\n        /// The zero-based ordinal in the complete original group.\n        public let ordinal: Int\n        public let coverage: PinkhaResearchTopicQuestions.Coverage?\n    }\n\n    public struct Source: Identifiable, Sendable {\n        public let id: SourceID\n        public let captures: [Capture]\n    }\n\n    public struct Evidence: Identifiable, Sendable {\n        public var id: SourceID { source.id }\n        public let source: Source\n        /// Original matches, including every repeated capture's exact scopes.\n        public let matches: [PinkhaResearchTopicQuestions.Match]\n        public var isObserved: Bool { !matches.isEmpty }\n        public var hasUnavailableCoverage: Bool {\n            source.captures.contains { $0.coverage == nil || ($0.coverage?.unavailableRecordCount ?? 0) > 0 }\n        }\n    }\n\n    public struct Question: Identifiable, Sendable {\n        public var id: UUID { original.id }\n        public let original: PinkhaResearchTopicQuestions.Row\n        public let evidence: [Evidence]\n        public var observedSourceCount: Int { evidence.filter(\\.isObserved).count }\n        public var isObservedForEverySelectedSource: Bool { evidence.allSatisfy(\\.isObserved) }\n    }\n\n    public let original: PinkhaResearchTopicQuestions\n    public let selectedSources: [Source]\n    /// Questions observed for at least one selected source, in original order.\n    /// A missing observation is not proof that a relationship does not exist.\n    public let questions: [Question]\n\n    public static func sources(in original: PinkhaResearchTopicQuestions) -> [Source] {\n        var order: [SourceID] = []\n        var captures: [SourceID: [Capture]] = [:]\n        for (ordinal, source) in original.input.sources.enumerated() {\n            let key = SourceID(providerID: source.association.providerID,\n                               canonicalRef: source.association.canonicalKey)\n            if captures[key] == nil { order.append(key) }\n            captures[key, default: []].append(Capture(source: source, ordinal: ordinal,\n                coverage: original.coverage.first { $0.sourceID == source.id && $0.sourceOrdinal == ordinal }))\n        }\n        return order.map { Source(id: $0, captures: captures[$0] ?? []) }\n    }\n\n    public init(original: PinkhaResearchTopicQuestions, selectedSourceIDs: Set<SourceID>) throws {\n        try Task.checkCancellation()\n        let choices = Self.sources(in: original)\n        guard selectedSourceIDs.count >= 2,\n              selectedSourceIDs.isSubset(of: Set(choices.map(\\.id))) else {\n            throw PinkhaResearchError.invalidSource\n        }\n        let selected = choices.filter { selectedSourceIDs.contains($0.id) }\n        self.original = original\n        selectedSources = selected\n        var questions: [Question] = []\n        for row in original.rows {\n            try Task.checkCancellation()\n            let evidence = selected.map { source in\n                let captureIDs = Set(source.captures.map(\\.id))\n                return Evidence(source: source, matches: row.matches.filter { captureIDs.contains($0.sourceID) })\n            }\n            if evidence.contains(where: \\.isObserved) {\n                questions.append(Question(original: row, evidence: evidence))\n            }\n        }\n        self.questions = questions\n    }\n\n    public var sharedQuestions: [Question] {\n        questions.filter(\\.isObservedForEverySelectedSource)\n    }\n\n    /// All normal query/kind/open semantics come from the original projection.\n    /// Returned rows retain unselected matches and the entire hidden witness.\n    public func filteredRows(query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                             includesResolved: Bool = true) -> [PinkhaResearchTopicQuestions.Row] {\n        let sharedIDs = Set(sharedQuestions.map(\\.id))\n        return original.filteredRows(query: query, questionKind: questionKind,\n            includesResolved: includesResolved).filter { sharedIDs.contains($0.id) }\n    }\n\n    public func evidence(for questionID: UUID) -> [Evidence] {\n        questions.first { $0.id == questionID }?.evidence ?? []\n    }\n\n    /// The original fresh authorized read, complete record comparison and\n    /// once-only action still admit the existing QuestionStudy session.\n    public func prepareStudy(query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                             includesResolved: Bool = true,\n                             startingAt questionID: UUID? = nil) throws -> PinkhaResearchTopicQuestions.StudyRequest {\n        try Task.checkCancellation()\n        let rows = filteredRows(query: query, questionKind: questionKind, includesResolved: includesResolved)\n        guard let first = rows.first else { throw PinkhaResearchError.missingItem }\n        let start = questionID ?? first.id\n        guard rows.contains(where: { $0.id == start }) else { throw PinkhaResearchError.missingItem }\n        return .init(input: original.input, questionIDs: rows.map(\\.id), startingQuestionID: start,\n                     allRows: original.rows, coverage: original.coverage)\n    }\n}\n",
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "979be91f786cc2eab0de937a35b965fb7758de67a9a588ad220d773694a7b740"
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+      "original": {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+        "bytes": 24493,
+        "sha256": "21c676037597c18287ee2b7bff72fca5994819c7e28150b31a5cd1061e8e83ee",
+        "gitBlob": "e43fa0cc8afe2323b1c627f4313d2eb8b667d9c6"
+      },
+      "current": {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+        "bytes": 36773,
+        "sha256": "221eb74989b81e9986bbda10a9e34b414b9fa0af7d4fba6b237571ab2867f030",
+        "gitBlob": "852675d39544aefee14b0b7dce5c95acef9fabdb"
+      },
+      "operationCount": 16,
+      "wholeForwardExact": true,
+      "wholeReverseExact": true,
+      "operations": [
+        {
+          "operation": "insert",
+          "oldStartLine": 18,
+          "oldEndLine": 18,
+          "newStartLine": 18,
+          "newEndLine": 19,
+          "before": "",
+          "after": "    @State private var overlap = PinkhaResearchTopicQuestionOverlapPresentation()\n",
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "66f4e2ff7a37d00536087889cbad5646f0f5dc68932663b495eaece4c2426ec8"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 67,
+          "oldEndLine": 67,
+          "newStartLine": 68,
+          "newEndLine": 69,
+          "before": "",
+          "after": "                    sharedQuestionControls(projection)\n",
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "b9309c2244165a88d9c819a1fe1cf2f1e2ffc596508c3b3b29d157caa6777922"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 115,
+          "oldEndLine": 116,
+          "newStartLine": 117,
+          "newEndLine": 122,
+          "before": "        .onChange(of: state.projection?.id) { _, _ in resetFilters() }\n",
+          "after": "        .onChange(of: state.projection?.id) { _, _ in\n            resetFilters()\n            if let projection = activeQuestions { overlap.accept(projection) }\n            else { overlap.retire() }\n        }\n",
+          "beforeSHA256": "e0cee2e5143075800eed0144c621bcec76dd8aa69bed9001a6be3a77f23b8941",
+          "afterSHA256": "c4f9317c8e50093493917a5aaf6b70a3f5ca779bbfa6eb5fc7ebb243897d4545"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 147,
+          "oldEndLine": 151,
+          "newStartLine": 153,
+          "newEndLine": 159,
+          "before": "            Picker(tr(\"לכידת מקור\", \"Source capture\"), selection: $sourceID) {\n                Text(tr(\"כל המקורות בקבוצה\", \"All captures in group\")).tag(Optional<UUID>.none)\n                ForEach(Array(projection.input.sources.enumerated()), id: \\.element.id) { ordinal, source in\n                    Text(sourceLabel(source, ordinal: ordinal)).tag(Optional(source.id))\n",
+          "after": "            if overlap.mode == .allQuestions {\n                Picker(tr(\"לכידת מקור\", \"Source capture\"), selection: $sourceID) {\n                    Text(tr(\"כל המקורות בקבוצה\", \"All captures in group\")).tag(Optional<UUID>.none)\n                    ForEach(Array(projection.input.sources.enumerated()), id: \\.element.id) { ordinal, source in\n                        Text(sourceLabel(source, ordinal: ordinal)).tag(Optional(source.id))\n                    }\n",
+          "beforeSHA256": "277483bd2b5a08aa989736abaf208615301c72994c6c5b1fb91a15105e88a18f",
+          "afterSHA256": "1698722ac76e23f324f50c0d2ba82bc0ebd643a4bc6e3f0d1554ec76c6586d0d"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 152,
+          "oldEndLine": 152,
+          "newStartLine": 160,
+          "newEndLine": 161,
+          "before": "",
+          "after": "                .accessibilityIdentifier(\"pinkha-topic-questions-source\")\n",
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "863c8520bbe69d4978a23cad7870392c5165b4951e9de6239928669bedc09cd6"
+        },
+        {
+          "operation": "delete",
+          "oldStartLine": 153,
+          "oldEndLine": 154,
+          "newStartLine": 162,
+          "newEndLine": 162,
+          "before": "            .accessibilityIdentifier(\"pinkha-topic-questions-source\")\n",
+          "after": "",
+          "beforeSHA256": "808e0c66db15ba30862a06897d8955121a38810a232b785eef6f0035ad9f96fd",
+          "afterSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 155,
+          "oldEndLine": 156,
+          "newStartLine": 163,
+          "newEndLine": 165,
+          "before": "                .disabled(query.isEmpty && questionKind == nil && includesResolved && sourceID == nil)\n",
+          "after": "                .disabled(query.isEmpty && questionKind == nil && includesResolved && sourceID == nil\n                          && overlap.mode == .allQuestions && overlap.selectedSourceIDs.isEmpty)\n",
+          "beforeSHA256": "2e1b3bd26beec8bab98c9d02f39117aabc2b81adfdd8156aab797b23d4883efd",
+          "afterSHA256": "f54408c12b67fa00cbce97054b9367deefdac116c8c231bcedd961800f5f56ad"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 160,
+          "oldEndLine": 162,
+          "newStartLine": 169,
+          "newEndLine": 174,
+          "before": "            Text(tr(\"החיפוש בודק את טקסט הקושיה והתירוץ. בחירת מקור מסננת לפי הלכידה שנבחרה, ושומרת גם את שאר המקורות התואמים בכל קושיה. נתוני הכיסוי וכל הקישורים נשארים מלאים; פתיחת קושיה בודקת אותם מחדש.\",\n                    \"Search matches question and resolution text. Selecting a capture filters by that saved capture and keeps the other matching sources on each question. Coverage and link data remain complete; opening a question checks them again.\"))\n",
+          "after": "            Text(overlap.mode == .sharedQuestions\n                ? tr(\"החיפוש, הסוג והמצב מסננים את הקושיות המשותפות למקורות שנבחרו. מסנן לכידה יחידה אינו חל במצב הזה. כל המקורות, הכיסוי והקישורים נשמרים לבדיקה החוזרת לפני פתיחה.\",\n                     \"Search, kind and resolution state filter the questions shared by the selected sources. The single-capture filter does not apply in this mode. All captures, coverage and links remain available for the fresh check before opening.\")\n                : tr(\"החיפוש בודק את טקסט הקושיה והתירוץ. בחירת מקור מסננת לפי הלכידה שנבחרה, ושומרת גם את שאר המקורות התואמים בכל קושיה. נתוני הכיסוי וכל הקישורים נשארים מלאים; פתיחת קושיה בודקת אותם מחדש.\",\n                     \"Search matches question and resolution text. Selecting a capture filters by that saved capture and keeps the other matching sources on each question. Coverage and link data remain complete; opening a question checks them again.\"))\n",
+          "beforeSHA256": "9df6899de60e022f2a2d7bd04eddaff505bee5bb0fa2832f3c4f16ec5fc64046",
+          "afterSHA256": "7d18f4e70e22bef6c4c17eb83966b4a68fd0dbfbe86f69dead52d62d7757e64d"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 172,
+          "oldEndLine": 172,
+          "newStartLine": 184,
+          "newEndLine": 261,
+          "before": "",
+          "after": "        if let reviewID = overlap.reviewID { _ = overlap.clear(reviewID: reviewID) }\n    }\n\n    @ViewBuilder\n    private func sharedQuestionControls(_ projection: PinkhaResearchTopicQuestions) -> some View {\n        Section {\n            Picker(tr(\"רשימת קושיות\", \"Question list\"), selection: Binding(\n                get: { overlap.mode },\n                set: { _ = overlap.setMode($0, reviewID: projection.id) })) {\n                Text(tr(\"כל המקושרות\", \"All linked\")).tag(PinkhaResearchTopicQuestionOverlapPresentation.Mode.allQuestions)\n                Text(tr(\"משותפות למקורות\", \"Shared by sources\")).tag(PinkhaResearchTopicQuestionOverlapPresentation.Mode.sharedQuestions)\n            }\n            .accessibilityIdentifier(\"pinkha-topic-question-overlap-mode\")\n            if overlap.mode == .sharedQuestions {\n                ForEach(overlap.sources) { source in\n                    Toggle(isOn: Binding(\n                        get: { overlap.selectedSourceIDs.contains(source.id) },\n                        set: { _ = overlap.setSelected($0, sourceID: source.id, reviewID: projection.id) })) {\n                        VStack(alignment: .leading, spacing: 3) {\n                            ForEach(source.captures) { capture in\n                                AnytypeText(sourceLabel(capture.source, ordinal: capture.ordinal), style: .caption1Regular)\n                            }\n                            if let capture = source.captures.first {\n                                AnytypeText(capture.source.association.canonicalKey, style: .caption1Regular)\n                                    .foregroundStyle(Color.Text.secondary)\n                            }\n                        }\n                    }\n                    .accessibilityIdentifier(\"pinkha-topic-question-overlap-source-\" + source.id.stableID)\n                }\n                AnytypeText(tr(\"\\(overlap.selectedSourceIDs.count) מקורות שונים נבחרו\",\n                               \"\\(overlap.selectedSourceIDs.count) distinct sources selected\"), style: .caption1Regular)\n                    .accessibilityIdentifier(\"pinkha-topic-question-overlap-count\")\n                if overlap.selectedSourceIDs.count < 2 {\n                    AnytypeText(tr(\"בחר לפחות שני מראי מקום שונים. לכידות חוזרות ומהדורות של אותו מקור נספרות פעם אחת.\",\n                                   \"Choose at least two different canonical sources. Repeated captures and editions of one source count once.\"),\n                                style: .caption1Regular)\n                        .accessibilityIdentifier(\"pinkha-topic-question-overlap-guidance\")\n                }\n                if let error = overlap.error {\n                    AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .caption1Regular)\n                        .accessibilityIdentifier(\"pinkha-topic-question-overlap-error\")\n                }\n            }\n        } header: {\n            Text(tr(\"לימוד משותף מכמה מקורות\", \"Study questions shared by sources\"))\n        } footer: {\n            Text(tr(\"מוצגות רק קושיות שנצפה עבורן קישור לכל מקור שנבחר בקריאה הזאת. קישור למסמך כולו נחשב כפי שהוא, ואינו הוכחה לקישור ישיר לקטע הקושיה. קישורים שאינם זמינים עלולים להסתיר התאמות; הכיסוי נשאר מלא.\",\n                    \"Only questions with an observed link for every selected source in this read are shown. A whole-document link keeps that scope and does not prove a direct link to the question's excerpt. Unavailable links may hide matches; coverage remains complete.\"))\n        }\n        .disabled(!overlap.isCurrent(projection.id) || state.isOpening || state.isLoading\n                  || model.isLoading || model.isSaving || !canPresentQuestion)\n    }\n\n    @ViewBuilder\n    private func sharedEvidence(_ row: PinkhaResearchTopicQuestions.Row) -> some View {\n        if overlap.mode == .sharedQuestions, let shared = overlap.projection {\n            let evidence = shared.evidence(for: row.id)\n            AnytypeText(tr(\"קישור נצפה בכל \\(evidence.count) המקורות שנבחרו\",\n                           \"Links observed for all \\(evidence.count) selected sources\"), style: .caption1Regular)\n                .accessibilityIdentifier(\"pinkha-topic-question-overlap-evidence\")\n            ForEach(evidence) { source in\n                ForEach(source.source.captures) { capture in\n                    if let coverage = capture.coverage {\n                        if coverage.unavailableRecordCount > 0 {\n                            AnytypeText(tr(\"בלכידה \\(capture.ordinal + 1): \\(coverage.unavailableRecordCount) קישורים נוספים אינם זמינים לבדיקה.\",\n                                           \"Capture \\(capture.ordinal + 1): \\(coverage.unavailableRecordCount) other links are unavailable for review.\"),\n                                        style: .caption1Regular)\n                                .foregroundStyle(Color.Text.secondary)\n                        }\n                    } else {\n                        AnytypeText(tr(\"אין נתון כיסוי ללכידה \\(capture.ordinal + 1).\",\n                                       \"Coverage is unavailable for capture \\(capture.ordinal + 1).\"), style: .caption1Regular)\n                    }\n                }\n            }\n        }\n",
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "97accff31614efce06a46684ea8bd21354ad1dad73fb1fc3c04043ae076ba2e5"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 176,
+          "oldEndLine": 178,
+          "newStartLine": 265,
+          "newEndLine": 270,
+          "before": "        let visibleRows = projection.filteredRows(query: query, questionKind: questionKind,\n                                                   includesResolved: includesResolved, sourceID: sourceID)\n",
+          "after": "        let visibleRows = overlap.mode == .sharedQuestions\n            ? overlap.visibleRows(reviewID: projection.id, query: query, questionKind: questionKind,\n                                  includesResolved: includesResolved)\n            : projection.filteredRows(query: query, questionKind: questionKind,\n                                      includesResolved: includesResolved, sourceID: sourceID)\n",
+          "beforeSHA256": "b616d6149ec0a2d81e077dc7f0968e750b3cefff6d4522d790b5f1ff420f7f73",
+          "afterSHA256": "7e136d6ba70f095aa9438a89629e0d3fc696cee2bb9a27fc97907ede3c2dd888"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 190,
+          "oldEndLine": 192,
+          "newStartLine": 282,
+          "newEndLine": 287,
+          "before": "                AnytypeText(tr(\"הסבב שומר את הקושיות המוצגות בסדר הזה, כולל בחירת לכידת המקור. רענון בסבב מעדכן את תוכנן ואת זמינותן בלי להוסיף קושיות או לעקוב אחר שינויים בקישורי הקבוצה.\",\n                               \"The working set captures the displayed questions in this order, including the selected capture filter. Refreshing it updates their content and availability without adding questions or following changes to the group's links.\"),\n",
+          "after": "                AnytypeText(overlap.mode == .sharedQuestions\n                    ? tr(\"הסבב שומר את הקושיות המשותפות המוצגות בסדר הזה. רענון מעדכן את תוכנן ואת זמינותן, בלי להוסיף קושיות ובלי לחשב מחדש את החיתוך או את קישורי המקורות.\",\n                         \"The working set captures these shared questions in this order. Refreshing updates their content and availability without adding questions or recomputing the intersection or source links.\")\n                    : tr(\"הסבב שומר את הקושיות המוצגות בסדר הזה, כולל בחירת לכידת המקור. רענון בסבב מעדכן את תוכנן ואת זמינותן בלי להוסיף קושיות או לעקוב אחר שינויים בקישורי הקבוצה.\",\n                         \"The working set captures the displayed questions in this order, including the selected capture filter. Refreshing it updates their content and availability without adding questions or following changes to the group's links.\"),\n",
+          "beforeSHA256": "14984982c26ccf4e6c7c2869d9a5bfd7a55c55ecf17185f4d2b25ecf400093fe",
+          "afterSHA256": "4cc4443e84ff84e1c34863c1878150121998d3a18ebf1cc3bd92e2232c096bc3"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 196,
+          "oldEndLine": 197,
+          "newStartLine": 291,
+          "newEndLine": 301,
+          "before": "            if projection.rows.isEmpty {\n",
+          "after": "            if overlap.mode == .sharedQuestions && visibleRows.isEmpty {\n                AnytypeText(overlap.selectedSourceIDs.count < 2\n                    ? tr(\"בחר לפחות שני מקורות כדי להציג קושיות משותפות.\",\n                         \"Choose at least two sources to show shared questions.\")\n                    : tr(\"בקריאה הזאת לא נצפתה קושיה התואמת למסננים עם קישור לכל המקורות שנבחרו. קישורים שאינם זמינים עלולים להסתיר התאמות.\",\n                         \"This read found no question matching the filters with an observed link to every selected source. Unavailable links may hide matches.\"),\n                    style: .bodyRegular)\n                    .foregroundStyle(Color.Text.secondary)\n                    .accessibilityIdentifier(\"pinkha-topic-question-overlap-empty\")\n            } else if projection.rows.isEmpty {\n",
+          "beforeSHA256": "e86fec8fb406ce0f9529cb7891713e7413d09c9ab2dac464aa95e7112ca0712e",
+          "afterSHA256": "64b118aaad4b2da7ccd6e18a8eb35b64b3242e530de2036f68a7f5469ce87a24"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 213,
+          "oldEndLine": 213,
+          "newStartLine": 317,
+          "newEndLine": 318,
+          "before": "",
+          "after": "                    sharedEvidence(row)\n",
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "0899e6c9b7811888a769775393067f59c19f1c08e598c1f0a72ca279760bd6dc"
+        },
+        {
+          "operation": "replace",
+          "oldStartLine": 344,
+          "oldEndLine": 346,
+          "newStartLine": 449,
+          "newEndLine": 456,
+          "before": "            selection = try visible.prepareStudy(query: query, questionKind: questionKind,\n                includesResolved: includesResolved, sourceID: sourceID, startingAt: questionID)\n",
+          "after": "            if overlap.mode == .sharedQuestions {\n                selection = try overlap.prepareStudy(reviewID: visible.id, query: query, questionKind: questionKind,\n                    includesResolved: includesResolved, startingAt: questionID)\n            } else {\n                selection = try visible.prepareStudy(query: query, questionKind: questionKind,\n                    includesResolved: includesResolved, sourceID: sourceID, startingAt: questionID)\n            }\n",
+          "beforeSHA256": "ce8a390c483b4049d0a71a0b9a1e9e72a1a5e6caefdd5e407637306bf404f9ad",
+          "afterSHA256": "130bacb196bfe7b8967c28571e9fbb8fa134309f508f6c5d306f3b233b372335"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 412,
+          "oldEndLine": 412,
+          "newStartLine": 522,
+          "newEndLine": 523,
+          "before": "",
+          "after": "        overlap.retire()\n",
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "d37764d73a26998b6e9e12ae08f5d192ba0c37bb64f06ba9f52a6da44459d909"
+        },
+        {
+          "operation": "insert",
+          "oldStartLine": 414,
+          "oldEndLine": 414,
+          "newStartLine": 525,
+          "newEndLine": 614,
+          "before": "",
+          "after": "\n\n/// The live View's local selection owner. Review UUIDs fence delayed bindings;\n/// this value neither performs native work nor acknowledges a native result.\n@MainActor\nstruct PinkhaResearchTopicQuestionOverlapPresentation {\n    enum Mode: Hashable { case allQuestions, sharedQuestions }\n\n    private(set) var reviewID: UUID?\n    private(set) var mode: Mode = .allQuestions\n    private(set) var sources: [PinkhaResearchTopicQuestionOverlap.Source] = []\n    private(set) var selectedSourceIDs: Set<PinkhaResearchTopicQuestionOverlap.SourceID> = []\n    private(set) var projection: PinkhaResearchTopicQuestionOverlap?\n    private(set) var error: (any Error)?\n    private var original: PinkhaResearchTopicQuestions?\n\n    func isCurrent(_ id: UUID) -> Bool { reviewID == id && original?.id == id }\n\n    mutating func accept(_ review: PinkhaResearchTopicQuestions) {\n        guard reviewID != review.id else { return }\n        retire()\n        original = review\n        reviewID = review.id\n        sources = PinkhaResearchTopicQuestionOverlap.sources(in: review)\n    }\n\n    @discardableResult\n    mutating func setMode(_ mode: Mode, reviewID: UUID) -> Bool {\n        guard isCurrent(reviewID) else { return false }\n        self.mode = mode\n        rebuild()\n        return true\n    }\n\n    @discardableResult\n    mutating func setSelected(_ selected: Bool, sourceID: PinkhaResearchTopicQuestionOverlap.SourceID,\n                             reviewID: UUID) -> Bool {\n        guard isCurrent(reviewID), sources.contains(where: { $0.id == sourceID }) else { return false }\n        if selected { selectedSourceIDs.insert(sourceID) }\n        else { selectedSourceIDs.remove(sourceID) }\n        rebuild()\n        return true\n    }\n\n    @discardableResult\n    mutating func clear(reviewID: UUID) -> Bool {\n        guard isCurrent(reviewID) else { return false }\n        mode = .allQuestions\n        selectedSourceIDs.removeAll()\n        projection = nil\n        error = nil\n        return true\n    }\n\n    func visibleRows(reviewID: UUID, query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                     includesResolved: Bool = true) -> [PinkhaResearchTopicQuestions.Row] {\n        guard isCurrent(reviewID), mode == .sharedQuestions else { return [] }\n        return projection?.filteredRows(query: query, questionKind: questionKind,\n                                        includesResolved: includesResolved) ?? []\n    }\n\n    func prepareStudy(reviewID: UUID, query: String = \"\", questionKind: PinkhaQuestionKind? = nil,\n                      includesResolved: Bool = true,\n                      startingAt questionID: UUID? = nil) throws -> PinkhaResearchTopicQuestions.StudyRequest {\n        guard isCurrent(reviewID), mode == .sharedQuestions, let projection else {\n            throw PinkhaResearchError.missingItem\n        }\n        return try projection.prepareStudy(query: query, questionKind: questionKind,\n                                           includesResolved: includesResolved, startingAt: questionID)\n    }\n\n    mutating func retire() {\n        reviewID = nil\n        mode = .allQuestions\n        sources.removeAll()\n        selectedSourceIDs.removeAll()\n        projection = nil\n        error = nil\n        original = nil\n    }\n\n    private mutating func rebuild() {\n        projection = nil\n        error = nil\n        guard mode == .sharedQuestions, selectedSourceIDs.count >= 2, let original else { return }\n        do { projection = try .init(original: original, selectedSourceIDs: selectedSourceIDs) }\n        catch { self.error = error }\n    }\n}\n",
+          "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "afterSHA256": "9426f7754cef9851d4f15cb4d730b75bd78fba536b8d09cb7a5f26958253bd39"
+        }
+      ]
+    }
+  ],
+  "wholeOriginalCorePrefixBytes": 18450,
+  "wholeOriginalCorePrefixExact": true,
+  "protectedViewRegions": [
+    {
+      "name": "sourceLabel",
+      "bytes": 350,
+      "sha256": "8126fb157f8ed6f44b6619dedc8bdc9868b2bab576f18121284777a5b77c2e99",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "scopeLabel",
+      "bytes": 395,
+      "sha256": "59ac1ede9b8df86c643a4e44672e2e98cdc540d29bd5212b93ba2b4d0a16a71a",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "readQuestions",
+      "bytes": 899,
+      "sha256": "aa04feb3c269163d2ab06b82f93f04ebb0077d2b1b0b2919bd65a1694616cffe",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "navigate",
+      "bytes": 1466,
+      "sha256": "18995d96ff74c21853171d086a272a32d12a3e6231c8f1f7f0cb83cafe871dd0",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "questionStudyDidDismiss",
+      "bytes": 636,
+      "sha256": "e0e5f2c334d260c47a15b68afaa98c4633c216b4eb4822c092fb1fcbbdf52144",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "questionEditorDidDismiss",
+      "bytes": 425,
+      "sha256": "9da51b09b49c34d826f2b933fcd4558e9a4ed61c5488fe7b0af2d9cc1782ffd0",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "finishWork",
+      "bytes": 148,
+      "sha256": "465087f7fc39c1658671bb9a1d36a9e70eeef21cf7b7117345e2e82fd110202b",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "coverage",
+      "bytes": 1849,
+      "sha256": "0fa56ecc289de6eebe62e4102ff98e6b744569397901ab9a58a94b9efc3beeef",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "activeQuestions",
+      "bytes": 248,
+      "sha256": "a91ec283d3184e09da40db8388aa86190cb93bb4d6e6f13ae75d7f824177bfdd",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "canPresentQuestion",
+      "bytes": 208,
+      "sha256": "18559ddf176630794ab6295729b6e509c2d8a2f2f42e8e57d27a57baa51e6435",
+      "wholeBeforeAfterExact": true
+    },
+    {
+      "name": "startStudy complete original asynchronous reread/action/session suffix",
+      "bytes": 1051,
+      "sha256": "7873e9676001ff7636b98b57249ca29346f80116a8961f344cd71835aacc2593",
+      "wholeBeforeAfterExact": true
+    }
+  ],
+  "originalFixtureFiles": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionFilteringTests.swift",
+      "bytes": 22215,
+      "sha256": "d6ddd129ec31c94b8334e7c19eb619b35d060c9a55c15d61596ac7b113e4485b",
+      "methods": [
+        {
+          "name": "testDefaultFiltersKeepOriginalRowsAndAllCaptureProvenance",
+          "bytes": 1697,
+          "sha256": "b4229ea71b009dc4964505da512b50735617b3836ed28c15952745f09f387778"
+        },
+        {
+          "name": "testTextSearchUsesOriginalANDWhitespaceCaseAndDiacriticRules",
+          "bytes": 1564,
+          "sha256": "ce03fd3cf5a9cc7b09bcb10db5e36477b3625696b3b158b6a63fcec021ad9a37"
+        },
+        {
+          "name": "testEveryKindAndOpenOnlyComposeWithoutChangingQuestionPayloads",
+          "bytes": 1501,
+          "sha256": "8a694368ccb4e3a7c52ef01f25ca68cae532a8af9ef4afcb2eee2ad1dc4c8ac2"
+        },
+        {
+          "name": "testCaptureUUIDFacetKeepsRepeatedEditionsAndRejectsUnknownCapture",
+          "bytes": 1915,
+          "sha256": "3b6db4757000c832750acb25e5e14dea8c66059a058e23ebbc4a881c0376ce0b"
+        },
+        {
+          "name": "testAllFourFiltersIntersectAndKeepTheOriginalQuestionOrder",
+          "bytes": 2154,
+          "sha256": "de2238a9259e8fa9875e38fee7e131fd5116605ffc5270e0e0cfc6d6f5d857e3"
+        },
+        {
+          "name": "testNoMatchesAndPartialCoverageDoNotHideOriginalUnavailableLinks",
+          "bytes": 1823,
+          "sha256": "b461e33051daf5f33ef2b66970712df0462492d570ad6aeb9d94207bd36744b6"
+        },
+        {
+          "name": "testHiddenQuestionAndUnselectedCaptureChangesRetireFilteredRows",
+          "bytes": 2461,
+          "sha256": "9ed52310d7f9f57f85060ad66bdebfa718ca13b592d44978d286aa062d3c7fda"
+        },
+        {
+          "name": "testHiddenCanonicalRecordBytesOrderAndDatesStillInvalidateActions",
+          "bytes": 1848,
+          "sha256": "27ec094abfa5aec493650bfe32e892a2a4ec9f211b3c8ad4363f615bc54e3dd3"
+        },
+        {
+          "name": "testFilteredRowActionsKeepFreshReadSingleUseAndRetirement",
+          "bytes": 2175,
+          "sha256": "e099f219f77b5624d3ae7acbbf755c1d8320986c82ab5470e86e1db0d7d8e606"
+        },
+        {
+          "name": "testLargeGroupFilterRetainsOriginalOrderAndEveryCaptureWitness",
+          "bytes": 1857,
+          "sha256": "0bbb0f9d206b1b502fad275e0795442154dda3350453f5970c93d5731c9f7adb"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionStudyTests.swift",
+      "bytes": 27242,
+      "sha256": "85255dc6ca085d523d50a80a7f4512e3580389b3e5585b63bd64c646cdf09b36",
+      "methods": [
+        {
+          "name": "testGroupStudyKeepsOriginalQuestionOrderAndRepeatedCaptureEditions",
+          "bytes": 2531,
+          "sha256": "8fe3ad52606662f3ce49f3d60446acb394d0fb3631e89417fb6b5c73d22eb010"
+        },
+        {
+          "name": "testEntryUsesAllOriginalLocalFiltersAndUnicodeQuestionIdentity",
+          "bytes": 2359,
+          "sha256": "ee0fb55c67dfade79efd166edb111e6c27353f659c3726ef407db4a2c7e680e6"
+        },
+        {
+          "name": "testEmptySelectionAndNonDisplayedStartCannotAdmitStudy",
+          "bytes": 1499,
+          "sha256": "e6a0d654c40872b5a5d4e79c443fa99adf42a833d0d80ee25babc6a41082048c"
+        },
+        {
+          "name": "testUnselectedCapturePayloadOrderMembershipAndBothGenerationsRemainAuthority",
+          "bytes": 2514,
+          "sha256": "4fe9453cc8bc6f7c0335d10a484c859c591bc102ae6297e14ffed0f6a12c9652"
+        },
+        {
+          "name": "testHiddenQuestionPayloadAndOrderCannotBeNarrowedByVisibleSelection",
+          "bytes": 1912,
+          "sha256": "249c6f4105ee39b2cb23ff4fe7f87de4d20d4e1cccf18c32abb28bc4296bc44d"
+        },
+        {
+          "name": "testFullOrderedCanonicalRecordsAndPartialCoverageSurviveCaptureFacet",
+          "bytes": 2706,
+          "sha256": "0506f73df0d36f6ccee836c90490565b312ad16ab7c2313e0bb6c3e12cf61f21"
+        },
+        {
+          "name": "testOriginalActionLifetimeRejectsLateEntryAndCancelledConstruction",
+          "bytes": 2414,
+          "sha256": "67d70654472666e5ab4d942313c59ac2c7c8077c4abee7c7667b0544d70c4c97"
+        },
+        {
+          "name": "testGroupEntryUsesOriginalIndexAndActualEditorDismissalProtocol",
+          "bytes": 2360,
+          "sha256": "550f1f285456ed6c38e8a7475df7087423b7e621531a66a43847f6106b305750"
+        },
+        {
+          "name": "testGroupWorkingSetKeepsMembershipThroughOriginalStateAndRemovalRefresh",
+          "bytes": 2825,
+          "sha256": "8a459a8055f9c77606e5acd38471ea9565f8973775eeb4f7b4934a40f5c9db1f"
+        },
+        {
+          "name": "testLargeGroupStudyRetainsFilteredOrderAllCaptureWitnessesAndExplicitStart",
+          "bytes": 1935,
+          "sha256": "e9a64a750ed7595b81eabcb19bf3b379992297c4a45989bfd692665933e8a8eb"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift",
+      "bytes": 30665,
+      "sha256": "760271540d85ba0970afd8660bf02e27dd629ee27bd5bbb9c4b1b5c65f35a0f2",
+      "methods": [
+        {
+          "name": "testInterleavedRepeatedReferencesKeepEveryCaptureEditionOrdinalAndScope",
+          "bytes": 2278,
+          "sha256": "b780e74eabae0c6d75cb6a0e32146894c4b8493fbcbc7e83e76b3422449c7e5c"
+        },
+        {
+          "name": "testCanonicallyEquivalentUTF8KeysRemainDistinctAcrossInterleavedCaptures",
+          "bytes": 1880,
+          "sha256": "091be6fb77ea52ed1c49264eb24350119eb23e3e2db45ace2ed239a22e84e7c5"
+        },
+        {
+          "name": "testAllKindsAndReferencesStillParticipateInStorageCollisionRefusal",
+          "bytes": 1414,
+          "sha256": "f4bfbe764ba2c351b6bbe4c38cb132dcdfccf0316cd3c063821cd4bf193e6333"
+        },
+        {
+          "name": "testMalformedFutureAndUnknownPayloadsKeepPerCapturePartialResults",
+          "bytes": 2891,
+          "sha256": "10da05997d664b0c56b5d4a312b2db1e76893b9a68071dbf94f23c699946f984"
+        },
+        {
+          "name": "testNonFirstRepeatedCaptureFullWitnessStillRetiresActions",
+          "bytes": 2999,
+          "sha256": "2b50120d11c128edc1a34af0d99ee98bb33f9bdd7462972b3c367d48f09340f6"
+        },
+        {
+          "name": "testCompleteOrderedRecordWitnessRejectsHiddenChangesDespiteEqualRows",
+          "bytes": 1423,
+          "sha256": "e4dc9e75cf9bbc9039c515397b41cd628a15fd1cbc54f026bd5f6eb903fa6063"
+        },
+        {
+          "name": "testStandaloneReorderingRemainsHarmlessWhileTopicAuthorityBindsFullOrder",
+          "bytes": 1238,
+          "sha256": "d1afdc8464ef6a112f0e646ae6c60ff9506d6a1068c8e59ecc10dc2dcc7b59b8"
+        },
+        {
+          "name": "testPreparationCannotEscapeItsQuestionsTargetOrSnapshotGeneration",
+          "bytes": 3045,
+          "sha256": "eec68725118c0ec884568e61976234e92feff8887df9b99b00576315e58a48b2"
+        },
+        {
+          "name": "testLargeMixedGroupRetainsCompleteResultsAndJoinsCancelledConstruction",
+          "bytes": 1371,
+          "sha256": "7105d4c03d2600facb192fd6193fefb2459a47f54b80b4090bf63039509bf7de"
+        },
+        {
+          "name": "testFiniteOriginalConstructionMeasurementsWithExactSemanticChecks",
+          "bytes": 2202,
+          "sha256": "1f3fc4ff749b645356c1b28971457efa0370630a8e0b6c53da744eab207dd059"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift",
+      "bytes": 27095,
+      "sha256": "8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a",
+      "methods": [
+        {
+          "name": "testOriginalGroupRuleAndOrderedRepeatedEditionsRetainEveryCaptureProvenance",
+          "bytes": 2234,
+          "sha256": "30010852554a08c8353a37ee15b71ed667f6082fb7346263ad27f786efb9ce62"
+        },
+        {
+          "name": "testOriginalDocumentBlockAndSemanticResolversPreserveQuestionOrderAndScope",
+          "bytes": 2063,
+          "sha256": "a3f5a146bf68ef1fcde81cab2ae2a585499d71e6f4b8bacdacf6264c9b5c138e"
+        },
+        {
+          "name": "testUnicodeScopeAndCanonicalIdentityRemainByteExactWhileGroupUsesOriginalRule",
+          "bytes": 2649,
+          "sha256": "b10fe381bc5f61a6e0b217857960a1d6db9703d7e359d1a0c4ede0f54c26ca0c"
+        },
+        {
+          "name": "testCompleteCaptureQuestionMembershipAndBothGenerationsRetireRetainedInput",
+          "bytes": 3699,
+          "sha256": "7647b5fb6cc72b4d018a551771b0cfcfa1d91df7128795b3801242f797f74c4b"
+        },
+        {
+          "name": "testFullCanonicalRecordOrderUnknownShadowAndDateBitsCannotRetargetAnAction",
+          "bytes": 3077,
+          "sha256": "ab09dce99927dc32022f897959021c2beca5f6de1b9c222a89c6156ebc8d79c4"
+        },
+        {
+          "name": "testMalformedAndAmbiguousLinksRemainPerCapturePartialCoverageWithoutFalseFallback",
+          "bytes": 1911,
+          "sha256": "3cde61a304361282837c0cb435b8ed8ed9a901ad5328c05f38074061a442c3a6"
+        },
+        {
+          "name": "testReadLifetimeSeparatesEmptyFailureCancellationAndReplacementResults",
+          "bytes": 1774,
+          "sha256": "dff68ce3cfb38c5ff9e81a4dfc2e88a42683e17a2b474997caf7128ee303b0f8"
+        },
+        {
+          "name": "testActionRequiresFreshCompleteProofConsumesOnceAndRejectsLateFailure",
+          "bytes": 1907,
+          "sha256": "5e6c54c61d95873e19192090435d3eecfa2061b76d93b25eda1f01c4d2d98133"
+        },
+        {
+          "name": "testHeldOriginalReadCannotOpenAfterRetirementOrReplacement",
+          "bytes": 1586,
+          "sha256": "b9de489e4b428a3118734c9d394f7a2d390edd5183edaef7eeb3dd354e265f3c"
+        },
+        {
+          "name": "testSixtyFourCapturesAnd8192MatchesPreserveOrderAndRealCancellation",
+          "bytes": 1761,
+          "sha256": "c5bb57992edfcf3e31ff7eafa4d3f1d597fa9f9629ada6b44a365c7e76b2c3eb"
+        }
+      ]
+    }
+  ],
+  "originalMethods": 40,
+  "newFixtureFiles": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionOverlapTests.swift",
+      "bytes": 28386,
+      "sha256": "431440a719a3aeb2728f61b64a43058ff93e668a23fcf4017cadd15fa19cf6d8",
+      "methods": [
+        {
+          "name": "testTwoAndThreeSourceIntersectionKeepsOriginalOrderAndFullMatches",
+          "bytes": 1636,
+          "sha256": "9693b008ffaf47158d3e02eb570adb2ab7a4980418d0b25266f051f6ac3c19da",
+          "XCTAssertCalls": 12,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testRepeatedCaptureEditionsCountOnceAndRetainEveryPayloadAndOrdinal",
+          "bytes": 1380,
+          "sha256": "36150fb12e16f670e55e2d4527657eb9a91f7499f0c0315c77b30461f6a48e12",
+          "XCTAssertCalls": 10,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testRawUnicodeCaseAndSeparatedComponentsDoNotCollapseCanonicalChoices",
+          "bytes": 1284,
+          "sha256": "a1d65d37b6d4b33bded7ac20478690e004eed4ef12cf35d397ee023b5e9c1bfa",
+          "XCTAssertCalls": 9,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testSameReferenceDifferentProvidersRequiresBothActualObservations",
+          "bytes": 914,
+          "sha256": "86962b56b88a476ca267ce278b195798817bcf47af29d062652d4718ca1f945e",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testOriginalDocumentBlockAndSemanticScopesAreNotPromotedToDirectLinks",
+          "bytes": 1368,
+          "sha256": "5e66afb3fa0c07f0920411359f2861b72b1355a68726cbc15973c2bbf2e524b0",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testAllAssociationKindsStillContributeToCanonicalCollisionRefusal",
+          "bytes": 1108,
+          "sha256": "d8309c186383e416dd81c849b0495e529f287b0fdc61aba66ea5a1c31e9e1f99",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testMalformedAndFutureLinksRetainPerCaptureCoverageWithoutSummedClaims",
+          "bytes": 1729,
+          "sha256": "7dc20963bb3aa19bbe2469a2e434d9c8d4a427d059cb9b3c650f45fb2f6beea3",
+          "XCTAssertCalls": 9,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testUnknownSelectionsAndEmptyOrSingleSelectionCannotConstructStudy",
+          "bytes": 1056,
+          "sha256": "33a037a50ad66ee3875d79e2ccec035c38d53fa2d516ac0c258bc58a0b34fa2f",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testOriginalQueryKindAndOpenFiltersComposeWithoutTrimmingHiddenMatches",
+          "bytes": 1583,
+          "sha256": "991c7ba18c7df376fa2ee02e7dc68765eb8249f49ace2379a84916ee58241bc7",
+          "XCTAssertCalls": 9,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testHiddenQuestionPayloadOrderMembershipAndBothGenerationsRemainAuthority",
+          "bytes": 1601,
+          "sha256": "8ecc3888df7dae49a33c7bafa4a1e2076905d8a6e21b7ec7e91ca99cd4d2b8d6",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testUnselectedCaptureUnknownFieldsOrderAndExactDateBitsRetireSharedRequest",
+          "bytes": 1565,
+          "sha256": "51d983ea115a803261307bcf6fe89a9f3b10098776c7ae99850f9c741825b0ea",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testCompleteHiddenOrderedCanonicalWitnessAndCoverageCannotBeReducedToSharedRows",
+          "bytes": 1274,
+          "sha256": "e6fa9da2393e09efd594eff9cc5dab2aad531e84b7bb9844340e95cfbd25b0f1",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testStartMustBelongToTheExactDisplayedSharedSelection",
+          "bytes": 1187,
+          "sha256": "3f5427736e0c7269838af554de39e3b8774301724804611dfec3d9fe16bf8bbb",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testOriginalActionIsOneUseAndCancelledSharedConstructionCannotAdmitStudy",
+          "bytes": 1873,
+          "sha256": "dea9c818ffc3aeca72ded9d5fd2104d0a3e0d3bb2d1a0aaa84585e29c8d8e5fc",
+          "XCTAssertCalls": 9,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testCapturedSharedStudyUsesOriginalAcknowledgedStateAndMissingEntryRefresh",
+          "bytes": 2629,
+          "sha256": "0a39ebdeb1d9a27fd540d52fadbdc5038041a97d132cdaa85b45d075c551762f",
+          "XCTAssertCalls": 17,
+          "XCTUnwrapCalls": 6,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testFiniteLargeOriginalGroupKeepsExactSharedResultsAndEveryCaptureWitness",
+          "bytes": 2004,
+          "sha256": "08dd6b4e5755b3d94e1dd424dac90912399754aabe700c98b018713310153aa2",
+          "XCTAssertCalls": 9,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        }
+      ],
+      "methodCount": 16
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchTopicQuestionOverlapPresentationTests.swift",
+      "bytes": 25691,
+      "sha256": "93c5bfded2140c260804cbc48bf441cab090b7affb68035db09e618b6d82f343",
+      "methods": [
+        {
+          "name": "testLivePresentationStartsWithOriginalAllQuestionsModeAndCompleteChoices",
+          "bytes": 920,
+          "sha256": "19fcbcd8766d998fef7fe8c4714f19b3ab8af3ca0e32b8fc5a18bd189eafa50a",
+          "XCTAssertCalls": 12,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testTwoDistinctChoicesAreRequiredBeforeSharedRowsAndStudyAreAvailable",
+          "bytes": 984,
+          "sha256": "33a01bf4e3029d20f75b309e76b0277d630f0a919b6fd84243c245f6185d495d",
+          "XCTAssertCalls": 11,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testAcceptingSameReviewDoesNotClearTheUsersCurrentSelections",
+          "bytes": 614,
+          "sha256": "63a913a93dbe2c8683a54e2e00bc36203c18c7210834f458024797b5a6722fc4",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testReplacementReviewRetiresOldBindingsWithoutClearingNewSelections",
+          "bytes": 1330,
+          "sha256": "b21ebb454c7f775da13216b5a9c894c5b05f107b7855491a2b8d61944c1c3ebf",
+          "XCTAssertCalls": 14,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testUnknownSourceBindingCannotDamageAnAlreadyAcceptedSelection",
+          "bytes": 727,
+          "sha256": "891ba1cc35e7d7fdf482870a36a779f2093026da32be929e67bffac6aa97c324",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testRepeatedEditionLabelsKeepCaptureIdentityWithoutInflatingSelectedSources",
+          "bytes": 1457,
+          "sha256": "ca51fd50d57ced1ae1af8a23b60a5f6d712ba76cc212fabfda5a2c2dd8c87114",
+          "XCTAssertCalls": 11,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testModeSwitchAndClearUseTheActualPresentationWithoutMutatingTheRead",
+          "bytes": 1153,
+          "sha256": "695ab520c94387613afce8fd1f92005e50fa501616a5f6a9b34928075a6e4308",
+          "XCTAssertCalls": 15,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testViewFiltersUseOriginalQueryKindAndResolutionSemanticsWithAllMatches",
+          "bytes": 1492,
+          "sha256": "0f5e9949990faa8ca0f83faf48fcff802ae22adaca4513682a986268d71ee159",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testRawUnicodeAndProviderIdentitiesStaySelectableWithOriginalHebrewEnglishLabels",
+          "bytes": 1262,
+          "sha256": "1425172fb97ee71f3a36d775b4690ce281480bd2c35ba6dcd96a38e7f818f036",
+          "XCTAssertCalls": 8,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testPartialUnavailableEmptyAndFailedReadsRemainDifferentStates",
+          "bytes": 1846,
+          "sha256": "5a2b1861e550b71af82aa94e2c9cc6747f57478e08c0408621edc70b3eb87543",
+          "XCTAssertCalls": 15,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testCapturedSharedStudyRequestPreservesFullReadAndExplicitStartingQuestion",
+          "bytes": 1022,
+          "sha256": "5ffb258b4a878488f6e90b2919cf911eb700678f50e55da5a0f737c2866c739f",
+          "XCTAssertCalls": 10,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testUnselectedCaptureAndHiddenCanonicalPayloadStillBlockFreshStudyAdmission",
+          "bytes": 1866,
+          "sha256": "fe359c4961c5dd6f4c2a923beac1684cc94967b5d93e326c8af61d1be37d9525",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testRetireSynchronouslyInvalidatesSelectionAndCannotAffectLaterPresentation",
+          "bytes": 1048,
+          "sha256": "934863ba95edb662df3de4350e496ddcf8b27bb99dcd7f6e06a136341dc3cd9f",
+          "XCTAssertCalls": 13,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testHeldOriginalRereadCannotAdmitAfterRetirementOrReplacementAndIsJoined",
+          "bytes": 2021,
+          "sha256": "8da1654caa10ef68c613c22a2370922afc377a83eb9e468deaf38daa8f099ef4",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 1,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testDeselectingRebuildsActualIntersectionAndFallsBackToTwoSourceGuidance",
+          "bytes": 1493,
+          "sha256": "6ab2b44d94e03bfa1e1a6c72b5fc38476ca08c4a043c59ef0fcb9e07abf21a65",
+          "XCTAssertCalls": 12,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        },
+        {
+          "name": "testSharedEntryUsesOriginalOnceOnlyActionAndActualEditorDismissalHandshake",
+          "bytes": 2207,
+          "sha256": "86453d48b5b766f7e9a81af0ebc714d64a93d02e4991bd09fd322341f16eaa4c",
+          "XCTAssertCalls": 13,
+          "XCTUnwrapCalls": 4,
+          "XCTFailCalls": 0,
+          "runtime": "NOT_RUN"
+        }
+      ],
+      "methodCount": 16
+    }
+  ],
+  "newCoreMethods": 16,
+  "newAppMethods": 16,
+  "XCTAssertCalls": 288,
+  "XCTUnwrapCalls": 15,
+  "XCTFailCalls": 1,
+  "actualPublication": {
+    "custodyMode": "Independently recomputed full retained bodies against actual immutable Git blob and complete canonical tree vectors from original publisher custody. No new HTTP fetch or claim of retained raw wire bodies.",
+    "inputPacket": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/private/ACTUAL_FIXED_PRODUCT_PUBLIC_READ_OBJECTS_R1.private.json",
+      "bytes": 80152,
+      "sha256": "649d8106e57ab0e6d06de2bb9d061244e234b9e2c12417c723f7d848439ef5f1",
+      "gitBlob": "d1bab052e9601ca06c563e5343043b41eedf49b0"
+    },
+    "completeTreeChecks": [
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research",
+        "sha": "ae23b0b8c06ac19ddd3b982f80fffe50d497ca9d",
+        "entryCount": 51,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research",
+        "sha": "4a57faabf13c956671fb95f90211f15d506eee52",
+        "entryCount": 28,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring",
+        "sha": "50c55ba9b9112b8f2db3b2f250a13bc777ae3154",
+        "entryCount": 59,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring",
+        "sha": "6eb57fba80d1f5089ec71d70a66bc69518bfac2f",
+        "entryCount": 8,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research",
+        "sha": "13049d5a225e017dbd4ee782e6c6f0b8bdbcd748",
+        "entryCount": 18,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests",
+        "sha": "a20372e2ec8a74be9629ee449441e72332286797",
+        "entryCount": 18,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit",
+        "sha": "bb3eb0d0e03cd709d6f16114dd31c150399b9247",
+        "entryCount": 10,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring",
+        "sha": "5740ea5a300e9a36644b6c65e76c3f4cebe390c1",
+        "entryCount": 9,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests",
+        "sha": "f52c886397d8570e8a989161b6b521306bc93816",
+        "entryCount": 2,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources",
+        "sha": "a6f6ab327e4079331f5918fb6817d2ec0de284e1",
+        "entryCount": 2,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha",
+        "sha": "e88d99123b7feaf7c94f088664ab61e83ae9e41b",
+        "entryCount": 11,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "docs/architecture",
+        "sha": "762bb0db0c4543fc652ab47d6a5224a9840adcd6",
+        "entryCount": 26,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit",
+        "sha": "9dd80d9bc7f729ee996bcc5da0986ad5fe2eb3d9",
+        "entryCount": 8,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Anytype/Sources",
+        "sha": "6b6732e0971712f382fe4a82f7c6956c19765208",
+        "entryCount": 16,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "docs",
+        "sha": "c9d86d89e6cbea729717f425eb9a6ac0b2ac0920",
+        "entryCount": 21,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Modules",
+        "sha": "c1904bc359b9fc25ddeb273d8077ede2177fa071",
+        "entryCount": 34,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "AnytypeTests",
+        "sha": "02f4b234f6806efe2e5ad3d6408bb70859bd85c5",
+        "entryCount": 23,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "Anytype",
+        "sha": "4bbf3a1f6e3a467cc399780027039578846991b9",
+        "entryCount": 5,
+        "fullCanonicalTreeHashExact": true
+      },
+      {
+        "path": "",
+        "sha": "9d422c6faaaa945711a63f690b59e3a979ee37d8",
+        "entryCount": 43,
+        "fullCanonicalTreeHashExact": true
+      }
+    ],
+    "bodies": [
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+        "bytes": 24452,
+        "sha256": "e336a2be6b5323d66335975f0aa6c7fa0768398f8e10ba1f9c8315c0d76e5e0e",
+        "gitBlob": "2d02be19228856e108fddc01f408e3b97fe23fbe",
+        "actualTreeMode": "100644",
+        "fullRetainedBodyToActualGitBlobExact": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+        "bytes": 36773,
+        "sha256": "221eb74989b81e9986bbda10a9e34b414b9fa0af7d4fba6b237571ab2867f030",
+        "gitBlob": "852675d39544aefee14b0b7dce5c95acef9fabdb",
+        "actualTreeMode": "100644",
+        "fullRetainedBodyToActualGitBlobExact": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionOverlapTests.swift",
+        "bytes": 28386,
+        "sha256": "431440a719a3aeb2728f61b64a43058ff93e668a23fcf4017cadd15fa19cf6d8",
+        "gitBlob": "95945fab9c90857e4d229e91fac329426ef0f961",
+        "actualTreeMode": "100644",
+        "fullRetainedBodyToActualGitBlobExact": true
+      },
+      {
+        "path": "AnytypeTests/PinkhaResearchTopicQuestionOverlapPresentationTests.swift",
+        "bytes": 25691,
+        "sha256": "93c5bfded2140c260804cbc48bf441cab090b7affb68035db09e618b6d82f343",
+        "gitBlob": "8bf316f07c47fae406202ae7f40319b689fbf2a1",
+        "actualTreeMode": "100644",
+        "fullRetainedBodyToActualGitBlobExact": true
+      },
+      {
+        "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+        "bytes": 153993,
+        "sha256": "d666a5e400ec02e64d3ca74c1731f45bb4eab806d0b4f461e1a787fce0e4bbc4",
+        "gitBlob": "7ef0d8eeddc11436aaf2397948273a6f54a3e600",
+        "actualTreeMode": "100644",
+        "fullRetainedBodyToActualGitBlobExact": true
+      }
+    ],
+    "protectedFullBodiesInActualTree": [
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+        "gitBlob": "ba6a7149d705bf9aafc5c4d860582385e585618b",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+        "gitBlob": "a77873b898095a43cd6aac5a4c098f0148d38bc5",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+        "gitBlob": "2fb2545959ff0c27dc481e0e7020dda0ec81510d",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionFilteringTests.swift",
+        "gitBlob": "a068ff448b9850bd8f5c277aa31d76122cc6babb",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionStudyTests.swift",
+        "gitBlob": "9e23ea2cbcefb29902008b4427592454f475a23d",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift",
+        "gitBlob": "fd000c3d35592498b3067cf13c4eaa18cbdb36da",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift",
+        "gitBlob": "1ada13a2ca6ee5c29a060673edfc64f284b05ff6",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+        "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+        "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift",
+        "gitBlob": "5677a12df22631ceee95707d6be1c6d5e20ac67c",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+        "gitBlob": "cf12663d299d5c8ce8d5685ca7ab00bf2dae70e8",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "Modules/PinkhaKit/Package.swift",
+        "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      },
+      {
+        "path": "AnytypeTests/AnytypeTests.xctestplan",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "actualTreeMode": "100644",
+        "fullBodyPreservedInActualPublishedTree": true
+      }
+    ],
+    "sourceParentExact": true,
+    "registerOriginalPrefixBytes": 152137,
+    "registerAppendBytes": 1856
+  },
+  "configuration": {
+    "sourceOnlyMembership": "PinkhaKitTests / AnytypeTests, scheme Anytype Debug and original plan",
+    "packageSHA256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+    "appTarget": "03C5C53F22DFD90C00DD91DE",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "groupBody": "\t\t3D0DC0E12DFC9BC000E555FD /* AnytypeTests */ = {isa = PBXFileSystemSynchronizedRootGroup; exceptions = (3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */, ); explicitFileTypes = {}; explicitFolders = (); path = AnytypeTests; sourceTree = \"<group>\"; }",
+    "targetBody": "\t\t03C5C53F22DFD90C00DD91DE /* AnytypeTests */ = {\n\t\t\tisa = PBXNativeTarget;\n\t\t\tbuildConfigurationList = 03C5C54722DFD90C00DD91DE /* Build configuration list for PBXNativeTarget \"AnytypeTests\" */;\n\t\t\tbuildPhases = (\n\t\t\t\t03C5C53C22DFD90C00DD91DE /* Sources */,\n\t\t\t\t03C5C53D22DFD90C00DD91DE /* Frameworks */,\n\t\t\t\t03C5C53E22DFD90C00DD91DE /* Resources */,\n\t\t\t\t2A90C467285B5A9100B6B44E /* Embed Frameworks */,\n\t\t\t);\n\t\t\tbuildRules = (\n\t\t\t);\n\t\t\tdependencies = (\n\t\t\t\t03C5C54622DFD90C00DD91DE /* PBXTargetDependency */,\n\t\t\t);\n\t\t\tfileSystemSynchronizedGroups = (\n\t\t\t\t3D0DC0E12DFC9BC000E555FD /* AnytypeTests */,\n\t\t\t);\n\t\t\tname = AnytypeTests;\n\t\t\tpackageProductDependencies = (\n\t\t\t\tFA9B01012F112500006805CC /* PinkhaAnyNative */,\n\t\t\t\t746F06002DB8E712005795F7 /* DesignKit */,\n\t\t\t\tFA9B01022F112500006805CC /* PinkhaAnyUI */,\n\t\t\t\tFA9B01032F112500006805CC /* PinkhaAnyRuntime */,\n\t\t\t\tFA9B01042F112500006805CC /* PinkhaAnyEngine */,\n\t\t\t\tFA9B01052F112500006805CC /* PinkhaAnyIntegration */,\n\t\t\t\tFA9101012F112100006805CC /* PinkhaKit */,\n\t\t\t\tFC0201012F202612006805CC /* PinkhaSharedTorah */,\n\t\t\t\tFA9101022F112100006805CC /* Loc */,\n\t\t\t\tFA9101032F112100006805CC /* TorahInspectorUI */,\n\t\t\t\tFA9101042F112100006805CC /* TorahInspectorCore */,\n\t\t\t\tFA8201012F111900006805CC /* PinkhaTorahPresentation */,\n\t\t\t\tFA9501022F112500006805CC /* PinkhaSharing */,\n\t\t\t\tFA9601022F112500006805CC /* PinkhaEngineHost */,\n\t\t\t\tFA9701022F112500006805CC /* PinkhaAnyHost */,\n\t\t\t\tFA7401012F111900006805CC /* PinkhaHanlinUI */,\n\t\t\t\tFA7201012F111900006805CC /* PinkhaHanlinCore */,\n\t\t\t\tFAB201012F112300006805CC /* HanlinMiniAppsBridge */,\n\t\t\t\tFC0301012F202612006805CC /* HanlinExternalBridgeUI */,\n\t\t\t\tFA6201012F111800006805CC /* HanlinHostContracts */,\n\t\t\t\tFA6201022F111800006805CC /* HanlinPlatformContracts */,\n\t\t\t\tFA6201032F111800006805CC /* HanlinAgentCore */,\n\t\t\t\tFA6201042F111800006805CC /* HanlinChatCore */,\n\t\t\t\tFA6200072F111800006805CC /* HanlinChatUI */,\n\t\t\t\t2A90C465285B5A9100B6B44E /* AnytypeCore */,\n\t\t\t\t2A90C469285B5A9100B6B44E /* Services */,\n\t\t\t\t2A90C46C285B5A9100B6B44E /* ProtobufMessages */,\n\t\t\t\t2A90C46F285B5AA700B6B44E /* SwiftProtobuf */,\n\t\t\t\t3DF266E02BE9382F0038249A /* Factory */,\n\t\t\t);\n\t\t\tproductName = AnytypeTests;\n\t\t\tproductReference = 03C5C54022DFD90C00DD91DE /* AnytypeTests.xctest */;\n\t\t\tproductType = \"com.apple.product-type.bundle.unit-test\";\n\t\t}",
+    "planEntry": [
+      {
+        "target": {
+          "containerPath": "container:Anytype.xcodeproj",
+          "identifier": "03C5C53F22DFD90C00DD91DE",
+          "name": "AnytypeTests"
+        }
+      }
+    ],
+    "configurationsUnchanged": true,
+    "newAppFixtureExplicitlyExcluded": false
+  },
+  "inputsReadFullyAndRehashedAfter": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-topic-question-overlap-peer-r1/private/EXACT_ROOT_PEER_GRANT_R1.private.json",
+      "bytes": 5713,
+      "sha256": "ee33ade57ffa3dcbc33f3be989a4c0b642b6a6319b202b13ebcd6e0d734e43bb",
+      "gitBlob": "1397c8df5a4cecd98ced1c2b8a142ea09f96d72d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/docs-r1/COMPLETE_FIXED_PRODUCT_PUBLIC_READBACK_R1.json",
+      "bytes": 7009,
+      "sha256": "76892e869f23bdc741aa6aa06fd0627d26c48f155dc8a1239eff11b79b6b8620",
+      "gitBlob": "03849eebc8b1bece5642a9108094af39561d1f5a"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/docs-r1/COMPLETE_ORIGINAL_TOPIC_QUESTION_OVERLAP_SOURCE_CONSERVATION_R1.json",
+      "bytes": 8813,
+      "sha256": "55eb42a117a93a95eba736590ee8a9b86e5721c3bafa815e85c1c47e62aeae7d",
+      "gitBlob": "35439a4530dbce6397136d0a0a4977e88988aec6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/docs-r1/GENUINE_ORIGINAL_FIXTURE_AND_TARGET_MAP_R1.json",
+      "bytes": 20168,
+      "sha256": "3d5cf05f61976fdd9d395a7dfaae37079f7bbdf9f919a12cafc3bdb391ac865c",
+      "gitBlob": "fc55498d7c178ec3835d2fd7bc9a9fd81da91b2c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/docs-r1/SOURCE_REVIEW_ENTRY_R1.json",
+      "bytes": 18065,
+      "sha256": "3e184f07a18b9a0224d5a3db306b47d630044ab276487619d59f1d3cb7551d10",
+      "gitBlob": "fb0e3f7e506564ced29ccc991ea2b771aea8dbe9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/docs-r1/WHOLE_ORIGINAL_TOPIC_QUESTION_OVERLAP_SOURCE_INVERSE_R1.json",
+      "bytes": 29530,
+      "sha256": "dbcf37088ada597ac7886d6ec0bcdde24967a9358a15bd12ea454d8cdc93a6a7",
+      "gitBlob": "f9733c9d793fac37eabffe9e421da99a892168b3"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/original/Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/original/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/original/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/original/AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/original/Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/original/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "bytes": 13716,
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6",
+      "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/original/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift",
+      "bytes": 16339,
+      "sha256": "54d12f68264c62a79b5f29d14db3a41e312563605e95aa7a2827290b7ce319b8",
+      "gitBlob": "5677a12df22631ceee95707d6be1c6d5e20ac67c"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/original/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "bytes": 15867,
+      "sha256": "bf34b19b7c9bfcfaf9d50a101f1513a400d6e06c311ede390ddd870540485fc5",
+      "gitBlob": "cf12663d299d5c8ce8d5685ca7ab00bf2dae70e8"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+      "bytes": 17086,
+      "sha256": "cc4a5db7b16bd9ba1e2d2e0d97a5cf8e66a9ebbc6ea19ca1423348b1a684f9a3",
+      "gitBlob": "a77873b898095a43cd6aac5a4c098f0148d38bc5"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+      "bytes": 24493,
+      "sha256": "21c676037597c18287ee2b7bff72fca5994819c7e28150b31a5cd1061e8e83ee",
+      "gitBlob": "e43fa0cc8afe2323b1c627f4313d2eb8b667d9c6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+      "bytes": 19459,
+      "sha256": "6d02c0490a8ac0045fdac30fbd91a5c165db32ad1cab894b0ad39d21a15212f7",
+      "gitBlob": "ba6a7149d705bf9aafc5c4d860582385e585618b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+      "bytes": 19513,
+      "sha256": "d9d307fb3eff84f8353d0d49dc83f50d2948f62b9989c7eed9ff2d4e67092dee",
+      "gitBlob": "2fb2545959ff0c27dc481e0e7020dda0ec81510d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+      "bytes": 18450,
+      "sha256": "62d8eba4c89dc3ba7e04115a01bd00d3456127c0d578d1b62723537f8aef0ba7",
+      "gitBlob": "ee7b1160eb892318da93a90cb014f82c4eea1d7f"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionFilteringTests.swift",
+      "bytes": 22215,
+      "sha256": "d6ddd129ec31c94b8334e7c19eb619b35d060c9a55c15d61596ac7b113e4485b",
+      "gitBlob": "a068ff448b9850bd8f5c277aa31d76122cc6babb"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionStudyTests.swift",
+      "bytes": 27242,
+      "sha256": "85255dc6ca085d523d50a80a7f4512e3580389b3e5585b63bd64c646cdf09b36",
+      "gitBlob": "9e23ea2cbcefb29902008b4427592454f475a23d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsBatchingTests.swift",
+      "bytes": 30665,
+      "sha256": "760271540d85ba0970afd8660bf02e27dd629ee27bd5bbb9c4b1b5c65f35a0f2",
+      "gitBlob": "fd000c3d35592498b3067cf13c4eaa18cbdb36da"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionsTests.swift",
+      "bytes": 27095,
+      "sha256": "8764a9c02d09a233bb40e2e679da31827abf32d62253e4b5387b046979e27f9a",
+      "gitBlob": "1ada13a2ca6ee5c29a060673edfc64f284b05ff6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/private/ACTUAL_FIXED_PRODUCT_PUBLIC_READ_OBJECTS_R1.private.json",
+      "bytes": 80152,
+      "sha256": "649d8106e57ab0e6d06de2bb9d061244e234b9e2c12417c723f7d848439ef5f1",
+      "gitBlob": "d1bab052e9601ca06c563e5343043b41eedf49b0"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicQuestionsView.swift",
+      "bytes": 36773,
+      "sha256": "221eb74989b81e9986bbda10a9e34b414b9fa0af7d4fba6b237571ab2867f030",
+      "gitBlob": "852675d39544aefee14b0b7dce5c95acef9fabdb"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/AnytypeTests/PinkhaResearchTopicQuestionOverlapPresentationTests.swift",
+      "bytes": 25691,
+      "sha256": "93c5bfded2140c260804cbc48bf441cab090b7affb68035db09e618b6d82f343",
+      "gitBlob": "8bf316f07c47fae406202ae7f40319b689fbf2a1"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicQuestions.swift",
+      "bytes": 24452,
+      "sha256": "e336a2be6b5323d66335975f0aa6c7fa0768398f8e10ba1f9c8315c0d76e5e0e",
+      "gitBlob": "2d02be19228856e108fddc01f408e3b97fe23fbe"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicQuestionOverlapTests.swift",
+      "bytes": 28386,
+      "sha256": "431440a719a3aeb2728f61b64a43058ff93e668a23fcf4017cadd15fa19cf6d8",
+      "gitBlob": "95945fab9c90857e4d229e91fac329426ef0f961"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-question-overlap-r1/source-r1/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 153993,
+      "sha256": "d666a5e400ec02e64d3ca74c1731f45bb4eab806d0b4f461e1a787fce0e4bbc4",
+      "gitBlob": "7ef0d8eeddc11436aaf2397948273a6f54a3e600"
+    }
+  ],
+  "inputCount": 29,
+  "inputBytes": 920856,
+  "sourceOrForeignMutation": false,
+  "mechanics": "Full byte/hashes, line inverse and lexical brace/method inventory. No Swift parser, AST, typecheck or runtime is claimed.",
+  "runtime": {
+    "Swift": "NOT_RUN",
+    "Core16": "NOT_RUN",
+    "App16": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mountedView": "NOT_RUN",
+    "RTLAndDevices": "NOT_RUN",
+    "performance": "NOT_RUN"
+  },
+  "ownDiagnostic": "Initial multi-document read exceeded Sentinel output cap by 8318 bytes in inverse JSON; complete source/fixture JSON lines were preserved. Exact full 29530-byte inverse was subsequently read separately; original outputs and product untouched. Original author verifier was never executed.",
+  "durationSeconds": 12.054567
+}
