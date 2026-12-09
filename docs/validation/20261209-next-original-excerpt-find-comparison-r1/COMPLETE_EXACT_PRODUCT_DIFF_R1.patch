@@ -1,0 +1,1740 @@
+--- a/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift
++++ b/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift
+@@ -160,6 +160,18 @@
+         fileprivate let generation: UUID
+     }
+ 
++    /// The exact retained occurrence whose review was retired for navigation.
++    /// A complete Context prevents a new result with reused UUIDs from adopting it.
++    public struct NavigationOrigin: Equatable, Sendable {
++        public let id = UUID()
++        public let index: Int
++        public let matchID: PinkhaResearchExcerptFind.MatchID
++        public let sourceIndex: Int
++        public let range: NSRange
++        public let context: PinkhaResearchExcerptFind.Context
++        fileprivate let generation: UUID
++    }
++
+     public struct Presentation: Identifiable, Sendable {
+         public let id = UUID()
+         public let source: PinkhaCollectedSource
+@@ -181,6 +193,7 @@
+     private var generation = UUID()
+     private var activeSearch: SearchRequest?
+     private var activeRead: ReadRequest?
++    private var navigationOrigin: NavigationOrigin?
+ 
+     public init() {}
+ 
+@@ -242,6 +255,68 @@
+             return true
+         } catch {
+             discard(error: error)
++            throw error
++        }
++    }
++
++    /// Replacing the review with the result navigator retires its reader hooks
++    /// synchronously. The complete original result remains the navigation witness.
++    public mutating func beginNavigation(from presentationID: UUID,
++                                          current: PinkhaResearchExcerptFind.Context) throws -> NavigationOrigin? {
++        guard let presentation, let result,
++              isCurrent(presentationID: presentationID, sourceID: presentation.source.id) else { return nil }
++        do { try result.validate(current) }
++        catch { discard(error: error); throw error }
++        let origin = NavigationOrigin(index: presentation.index, matchID: presentation.match.id,
++            sourceIndex: presentation.match.sourceIndex, range: presentation.match.range,
++            context: result.context, generation: generation)
++        self.presentation = nil
++        navigationOrigin = origin
++        error = nil
++        return origin
++    }
++
++    public func isCurrent(navigationID: UUID) -> Bool {
++        guard let origin = navigationOrigin else { return false }
++        return origin.id == navigationID && origin.generation == generation
++            && result != nil && presentation == nil && !isLoading
++    }
++
++    /// The App has just completed the original full-group read. No new worker
++    /// result or normalized query is substituted for this exact search witness.
++    @discardableResult
++    public mutating func resume(_ origin: NavigationOrigin,
++                                selecting matchID: PinkhaResearchExcerptFind.MatchID,
++                                current: PinkhaResearchExcerptFind.Context) throws -> Bool {
++        guard navigationOrigin == origin, isCurrent(navigationID: origin.id), let result else { return false }
++        do {
++            try result.validate(origin.context)
++            try result.validate(current)
++            guard let index = result.matches.firstIndex(where: { $0.id == matchID }) else {
++                throw PinkhaResearchExcerptFind.Failure.invalidPosition
++            }
++            presentation = try makePresentation(result, index: index)
++            navigationOrigin = nil
++            error = nil
++            return true
++        } catch {
++            discard(error: error)
++            throw error
++        }
++    }
++
++    /// Consume this suspended parent before the original reader callback.
++    @discardableResult
++    public mutating func consumeNavigation(_ origin: NavigationOrigin,
++                                           current: PinkhaResearchExcerptFind.Context) throws -> Bool {
++        guard navigationOrigin == origin, isCurrent(navigationID: origin.id), let result else { return false }
++        discard()
++        do {
++            try result.validate(origin.context)
++            try result.validate(current)
++            return true
++        } catch {
++            self.error = error
+             throw error
+         }
+     }
+@@ -303,6 +378,7 @@
+         generation = UUID()
+         activeSearch = nil
+         activeRead = nil
++        navigationOrigin = nil
+         context = nil
+         result = nil
+         presentation = nil
+@@ -324,3 +400,198 @@
+             isTruncated: result.isTruncated, generation: generation)
+     }
+ }
++
++/// Navigation over the actual bounded saved-excerpt result. Its comparison
++/// contains complete captures; saved-text ranges never become provider positions.
++public struct PinkhaResearchExcerptFindNavigationState {
++    public typealias Find = PinkhaResearchExcerptFind
++    public typealias Origin = PinkhaResearchExcerptFindState.NavigationOrigin
++
++    public enum Action: Equatable, Sendable {
++        case select(Find.MatchID)
++        case compare(Find.MatchID)
++        case returnToOrigin
++        case openReader
++    }
++
++    public struct Request: Equatable, Sendable {
++        public let id = UUID()
++        public let action: Action
++        fileprivate let generation: UUID
++    }
++
++    public struct Pair: Identifiable, Sendable {
++        public let id = UUID()
++        public let originMatchID: Find.MatchID
++        public let partnerMatchID: Find.MatchID
++        public let sources: [PinkhaCollectedSource]
++    }
++
++    public let result: Find
++    public let origin: Origin
++    public private(set) var pair: Pair?
++    public private(set) var isPresented = false
++    public private(set) var isRetired = false
++    public private(set) var error: Error?
++    private var generation = UUID()
++    private var active: Request?
++    private var readerIntent: (pairID: UUID, selection: TorahInspectorSelection)?
++
++    public var isLoading: Bool { active != nil }
++    public var canChoose: Bool { !isRetired && active == nil && pair == nil }
++    public var canReturn: Bool { !isRetired && pair == nil }
++    public var presentedPair: Pair? { isPresented && !isRetired ? pair : nil }
++
++    public init(result: Find, origin: Origin) throws {
++        try result.validate(origin.context)
++        let match = try result.match(at: origin.index)
++        guard match.id == origin.matchID, match.sourceIndex == origin.sourceIndex,
++              match.range == origin.range else { throw Find.Failure.changedPresentation }
++        self.result = result
++        self.origin = origin
++    }
++
++    public func canCompare(_ matchID: Find.MatchID) -> Bool {
++        matchID.sourceID != origin.matchID.sourceID && index(of: matchID) != nil
++    }
++
++    public func isCurrent(_ request: Request) -> Bool {
++        !isRetired && active == request && request.generation == generation
++    }
++
++    public func isCurrent(pairID: UUID) -> Bool {
++        !isRetired && active == nil && pair?.id == pairID
++    }
++
++    public mutating func beginSelection(_ matchID: Find.MatchID) -> Request? {
++        guard canChoose, index(of: matchID) != nil else { return nil }
++        return request(.select(matchID))
++    }
++
++    public mutating func beginCompare(_ matchID: Find.MatchID) -> Request? {
++        guard canChoose, canCompare(matchID) else { return nil }
++        return request(.compare(matchID))
++    }
++
++    @discardableResult
++    public mutating func completeCompare(_ request: Request, current: Find.Context) throws -> Bool {
++        guard isCurrent(request), case let .compare(matchID) = request.action else { return false }
++        do {
++            try result.validate(current)
++            guard let partnerIndex = index(of: matchID), canCompare(matchID) else {
++                throw Find.Failure.invalidPosition
++            }
++            let first = try result.source(at: origin.index)
++            let second = try result.source(at: partnerIndex)
++            guard first.id != second.id else { throw Find.Failure.changedPresentation }
++            pair = Pair(originMatchID: origin.matchID, partnerMatchID: matchID, sources: [first, second])
++            active = nil
++            isPresented = true
++            error = nil
++            return true
++        } catch {
++            retire(error: error)
++            throw error
++        }
++    }
++
++    /// Both direct selection and ordinary return retire their one-use request
++    /// before a failed complete-context comparison can be observed by the App.
++    public mutating func completeSelection(_ request: Request, current: Find.Context) throws -> Find.MatchID? {
++        guard isCurrent(request) else { return nil }
++        let selected: Find.MatchID
++        switch request.action {
++        case let .select(matchID): selected = matchID
++        case .returnToOrigin: selected = origin.matchID
++        case .compare, .openReader: return nil
++        }
++        retire()
++        do {
++            try result.validate(current)
++            guard index(of: selected) != nil else { throw Find.Failure.invalidPosition }
++            return selected
++        } catch {
++            self.error = error
++            throw error
++        }
++    }
++
++    /// The unchanged renderer owns the actual document/segment read. Preserve
++    /// its exact selection rather than deriving one from the saved-text range.
++    @discardableResult
++    public mutating func recordReader(_ selection: TorahInspectorSelection, pairID: UUID) -> Bool {
++        guard isPresented, isCurrent(pairID: pairID), readerIntent == nil else { return false }
++        readerIntent = (pairID, selection)
++        return true
++    }
++
++    public mutating func hide(_ pairID: UUID) {
++        guard isCurrent(pairID: pairID) else { return }
++        isPresented = false
++    }
++
++    /// Binding nil alone does not authorize navigation. Only the actual matching
++    /// child dismissal admits the original return or the retained reader intent.
++    public mutating func didDismiss(_ pairID: UUID) -> Request? {
++        guard isCurrent(pairID: pairID) else { return nil }
++        let action: Action = readerIntent?.pairID == pairID ? .openReader : .returnToOrigin
++        pair = nil
++        isPresented = false
++        return request(action, preservingReader: action == .openReader)
++    }
++
++    public mutating func beginReturn() -> Request? {
++        guard canReturn else { return nil }
++        return request(.returnToOrigin)
++    }
++
++    public mutating func consumeReader(_ request: Request, current: Find.Context) throws -> TorahInspectorSelection? {
++        guard isCurrent(request), request.action == .openReader, let intent = readerIntent else { return nil }
++        retire()
++        do {
++            try result.validate(current)
++            return intent.selection
++        } catch {
++            self.error = error
++            throw error
++        }
++    }
++
++    @discardableResult
++    public mutating func fail(_ failure: Error, for request: Request) -> Bool {
++        guard isCurrent(request) else { return false }
++        if failure is CancellationError || failure is TorahRelatedDocumentsAccessError {
++            retire(error: failure)
++        } else {
++            active = nil
++            pair = nil
++            isPresented = false
++            readerIntent = nil
++            error = failure
++        }
++        return true
++    }
++
++    public mutating func retire(error: Error? = nil) {
++        generation = UUID()
++        active = nil
++        pair = nil
++        isPresented = false
++        readerIntent = nil
++        isRetired = true
++        self.error = error
++    }
++
++    private func index(of matchID: Find.MatchID) -> Int? {
++        result.matches.firstIndex { $0.id == matchID }
++    }
++
++    private mutating func request(_ action: Action, preservingReader: Bool = false) -> Request {
++        generation = UUID()
++        if !preservingReader { readerIntent = nil }
++        error = nil
++        let request = Request(action: action, generation: generation)
++        active = request
++        return request
++    }
++}
+--- a/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift
++++ b/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift
+@@ -14,6 +14,7 @@
+     private(set) var localeIdentifier: String
+     private(set) var state = PinkhaResearchExcerptFindState()
+     private(set) var isClosed = false
++    private(set) var navigation: PinkhaResearchExcerptFindNavigationSession?
+     private let input: PinkhaResearchExcerptFind.Input
+     private var workTask: Task<Void, Never>?
+     private var workID: UUID?
+@@ -46,6 +47,7 @@
+         do {
+             let context = try currentContext()
+             guard context.input == input else { throw PinkhaResearchExcerptFind.Failure.changedInput }
++            retireNavigation()
+             let request = state.begin(context)
+             cancelWork()
+             workID = request.id
+@@ -103,6 +105,80 @@
+         }
+     }
+ 
++    func showMatches(from presentation: PinkhaResearchExcerptFindState.Presentation,
++                     whileCurrent: @escaping @MainActor () -> Bool) {
++        guard !Task.isCancelled, isCurrent(presentation, whileCurrent: whileCurrent) else { return }
++        do {
++            guard let result = state.result,
++                  let origin = try state.beginNavigation(from: presentation.id, current: currentContext()) else { return }
++            cancelWork()
++            navigation = try PinkhaResearchExcerptFindNavigationSession(result: result, origin: origin,
++                boundary: .init(
++                    isCurrent: { [weak self] in
++                        self?.isCurrentNavigation(origin, whileCurrent: whileCurrent) == true
++                    },
++                    validateSnapshot: { [weak self] input in
++                        guard let self else { throw CancellationError() }
++                        try self.model.validateTopicDocumentsSnapshot(input)
++                    },
++                    read: { [weak self] input in
++                        guard let self else { throw CancellationError() }
++                        try await self.model.validateTopicDocumentsRead(input)
++                    },
++                    currentContext: { [weak self] in
++                        guard let self else { throw CancellationError() }
++                        return try self.currentContext()
++                    },
++                    restore: { [weak self] current, matchID in
++                        guard let self, self.isCurrentNavigation(origin, whileCurrent: whileCurrent) else {
++                            throw CancellationError()
++                        }
++                        do {
++                            guard try self.state.resume(origin, selecting: matchID, current: current) else {
++                                throw CancellationError()
++                            }
++                            self.navigation = nil
++                        } catch {
++                            self.invalidate(error)
++                            throw error
++                        }
++                    },
++                    open: { [weak self] current, selection in
++                        guard let self, self.isCurrentNavigation(origin, whileCurrent: whileCurrent) else {
++                            throw CancellationError()
++                        }
++                        do {
++                            guard try self.state.consumeNavigation(origin, current: current) else {
++                                throw CancellationError()
++                            }
++                            self.isClosed = true
++                            self.navigation = nil
++                            self.cancelWork()
++                            self.model.openSource(selection)
++                        } catch {
++                            self.invalidate(error)
++                            throw error
++                        }
++                    },
++                    invalidate: { [weak self] error in
++                        guard let self, self.state.isCurrent(navigationID: origin.id) else { return }
++                        self.invalidate(error)
++                    }))
++        } catch { invalidate(error) }
++    }
++
++    private func isCurrentNavigation(_ origin: PinkhaResearchExcerptFindState.NavigationOrigin,
++                                     whileCurrent: @MainActor () -> Bool) -> Bool {
++        !isClosed && whileCurrent() && state.isCurrent(navigationID: origin.id)
++            && origin.context.query.utf8.elementsEqual(query.utf8)
++            && origin.context.localeIdentifier.utf8.elementsEqual(localeIdentifier.utf8)
++    }
++
++    private func retireNavigation() {
++        navigation?.retire()
++        navigation = nil
++    }
++
+     func move(_ direction: PinkhaResearchExcerptFindState.Direction,
+               from presentation: PinkhaResearchExcerptFindState.Presentation,
+               whileCurrent: @escaping @MainActor () -> Bool) {
+@@ -150,6 +226,7 @@
+ 
+     func invalidate(_ error: Error? = nil) {
+         guard !isClosed else { return }
++        retireNavigation()
+         state.discard(error: error)
+         cancelWork()
+     }
+@@ -158,6 +235,7 @@
+     /// cannot close its replacement. Sheet dismissal passes nil.
+     func retire(presentationID: UUID? = nil) {
+         if let presentationID, state.presentation?.id != presentationID { return }
++        retireNavigation()
+         state.discard()
+         isClosed = true
+         cancelWork()
+@@ -201,6 +279,156 @@
+     }
+ }
+ 
++/// The production result navigator supplies the unchanged native group read and
++/// original parent restore/open operations through this single tested boundary.
++@MainActor
++struct PinkhaResearchExcerptFindNavigationBoundary {
++    let isCurrent: @MainActor () -> Bool
++    let validateSnapshot: @MainActor (PinkhaResearchExcerptFind.Input) throws -> Void
++    let read: @MainActor (PinkhaResearchExcerptFind.Input) async throws -> Void
++    let currentContext: @MainActor () throws -> PinkhaResearchExcerptFind.Context
++    let restore: @MainActor (PinkhaResearchExcerptFind.Context, PinkhaResearchExcerptFind.MatchID) throws -> Void
++    let open: @MainActor (PinkhaResearchExcerptFind.Context, TorahInspectorSelection) throws -> Void
++    let invalidate: @MainActor (Error) -> Void
++}
++
++@MainActor
++@Observable
++final class PinkhaResearchExcerptFindNavigationSession: Identifiable {
++    typealias State = PinkhaResearchExcerptFindNavigationState
++    let id: UUID
++    private(set) var state: State
++    private let boundary: PinkhaResearchExcerptFindNavigationBoundary
++    private var operation = UUID()
++    private var task: Task<Void, Never>?
++
++    init(result: PinkhaResearchExcerptFind,
++         origin: PinkhaResearchExcerptFindState.NavigationOrigin,
++         boundary: PinkhaResearchExcerptFindNavigationBoundary) throws {
++        id = origin.id
++        state = try State(result: result, origin: origin)
++        self.boundary = boundary
++    }
++
++    var isLive: Bool {
++        !state.isRetired && boundary.isCurrent()
++            && (try? boundary.validateSnapshot(state.result.context.input)) != nil
++    }
++
++    @discardableResult
++    func select(_ matchID: PinkhaResearchExcerptFind.MatchID) -> Task<Void, Never>? {
++        guard !Task.isCancelled, checkAdmission(), let request = state.beginSelection(matchID) else { return nil }
++        return perform(request)
++    }
++
++    @discardableResult
++    func compare(_ matchID: PinkhaResearchExcerptFind.MatchID) -> Task<Void, Never>? {
++        guard !Task.isCancelled, checkAdmission(), let request = state.beginCompare(matchID) else { return nil }
++        return perform(request)
++    }
++
++    @discardableResult
++    func returnToOccurrence() -> Task<Void, Never>? {
++        guard !Task.isCancelled, checkAdmission(), let request = state.beginReturn() else { return nil }
++        return perform(request)
++    }
++
++    func recordReader(_ selection: TorahInspectorSelection, childID: UUID) {
++        guard !Task.isCancelled, checkAdmission() else { return }
++        _ = state.recordReader(selection, pairID: childID)
++    }
++
++    func hideChild(_ childID: UUID) { state.hide(childID) }
++
++    @discardableResult
++    func childDidDismiss(_ childID: UUID) -> Task<Void, Never>? {
++        guard !Task.isCancelled, checkAdmission(), let request = state.didDismiss(childID) else { return nil }
++        return perform(request)
++    }
++
++    func retire(error: Error? = nil) {
++        cancelTask()
++        state.retire(error: error)
++    }
++
++    private func checkAdmission() -> Bool {
++        guard !state.isRetired else { return false }
++        guard boundary.isCurrent() else { retire(); return false }
++        do {
++            try boundary.validateSnapshot(state.result.context.input)
++            try state.result.validate(boundary.currentContext())
++            return true
++        } catch {
++            retire(error: error)
++            boundary.invalidate(error)
++            return false
++        }
++    }
++
++    @discardableResult
++    private func perform(_ request: State.Request) -> Task<Void, Never> {
++        cancelTask()
++        operation = request.id
++        let input = state.result.context.input
++        let pending = Task { @MainActor [weak self] in
++            guard let self else { return }
++            defer { if operation == request.id { task = nil } }
++            do {
++                try Task.checkCancellation()
++                guard boundary.isCurrent(), state.isCurrent(request) else { throw CancellationError() }
++                try boundary.validateSnapshot(input)
++                try state.result.validate(boundary.currentContext())
++                try await boundary.read(input)
++                try Task.checkCancellation()
++                guard operation == request.id, boundary.isCurrent(), state.isCurrent(request) else {
++                    throw CancellationError()
++                }
++                try boundary.validateSnapshot(input)
++                let current = try boundary.currentContext()
++                // No suspension after complete witness validation and before the
++                // original parent restore or its consumed-once reader callback.
++                switch request.action {
++                case .compare:
++                    _ = try state.completeCompare(request, current: current)
++                case .select, .returnToOrigin:
++                    if let matchID = try state.completeSelection(request, current: current) {
++                        try boundary.restore(current, matchID)
++                    }
++                case .openReader:
++                    if let selection = try state.consumeReader(request, current: current) {
++                        try boundary.open(current, selection)
++                    }
++                }
++            } catch {
++                guard operation == request.id else { return }
++                guard boundary.isCurrent() else { retire(); return }
++                if state.isRetired {
++                    boundary.invalidate(error)
++                    return
++                }
++                do {
++                    try boundary.validateSnapshot(input)
++                    try state.result.validate(boundary.currentContext())
++                } catch {
++                    retire(error: error)
++                    boundary.invalidate(error)
++                    return
++                }
++                _ = state.fail(error, for: request)
++                if state.isRetired { boundary.invalidate(error) }
++            }
++        }
++        task = pending
++        return pending
++    }
++
++    private func cancelTask() {
++        operation = UUID()
++        task?.cancel()
++        task = nil
++    }
++}
++
+ struct PinkhaResearchExcerptFindView: View {
+     let session: PinkhaResearchExcerptFindSession
+     let isCurrent: @MainActor () -> Bool
+@@ -212,7 +440,12 @@
+ 
+     var body: some View {
+         ZStack {
+-            if let presentation = session.state.presentation,
++            if let navigation = session.navigation {
++                PinkhaResearchExcerptFindNavigator(session: navigation,
++                    repository: session.model.inspectorRepository,
++                    closeFind: { session.retire(); dismiss() })
++                    .id(navigation.id)
++            } else if let presentation = session.state.presentation,
+                session.isCurrent(presentation, whileCurrent: isCurrent) {
+                 PinkhaCollectedSourceReviewView(model: session.model, source: presentation.source,
+                     presentation: .init(
+@@ -318,6 +551,10 @@
+                 .textSelection(.enabled)
+                 .fixedSize(horizontal: false, vertical: true)
+                 .accessibilityIdentifier("pinkha-excerpt-find-context")
++            Button(tr("כל המופעים והשוואה", "All occurrences and comparison"), systemImage: "list.bullet") {
++                session.showMatches(from: presentation, whileCurrent: isCurrent)
++            }
++            .accessibilityIdentifier("pinkha-excerpt-find-show-results")
+             HStack {
+                 Button(tr("הקודם", "Previous"), systemImage: "chevron.backward") {
+                     session.move(.previous, from: presentation, whileCurrent: isCurrent)
+@@ -373,3 +610,137 @@
+         return PinkhaResearchErrorText.message(error, hebrew: he)
+     }
+ }
++
++
++/// The original ExcerptFind sheet owns the result navigator. Only the unchanged
++/// comparison renderer is a child sheet, with an actual matching dismissal ID.
++private struct PinkhaResearchExcerptFindNavigator: View {
++    let session: PinkhaResearchExcerptFindNavigationSession
++    let repository: TorahInspectorRepository
++    let closeFind: @MainActor () -> Void
++    @Environment(\.locale) private var locale
++    @State private var displayedChildID: UUID?
++
++    private var he: Bool { locale.language.languageCode?.identifier == "he" }
++    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
++
++    var body: some View {
++        NavigationStack {
++            List {
++                Section {
++                    Text(tr("חזרה למופע \(session.state.origin.index + 1) מתוך \(session.state.result.matches.count)",
++                            "Return to occurrence \(session.state.origin.index + 1) of \(session.state.result.matches.count)"))
++                        .accessibilityIdentifier("pinkha-excerpt-find-origin")
++                    Text(session.state.result.context.query)
++                        .textSelection(.enabled)
++                        .accessibilityIdentifier("pinkha-excerpt-find-retained-query")
++                    Text(tr("בחר מופע לקריאה, או השווה את הלכידה המקורית ללכידה אחרת שבה נמצא הביטוי. החזרה תבדוק מחדש את הקבוצה ואת הרשאת הקריאה.",
++                            "Choose an occurrence to read, or compare the original capture with another capture containing the phrase. Returning checks the group and read access again."))
++                        .foregroundStyle(Color.Text.secondary)
++                }
++                if let error = session.state.error {
++                    Section {
++                        AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .bodyRegular)
++                            .accessibilityIdentifier("pinkha-excerpt-find-navigation-error")
++                        Text(tr("הכרטיס הישן אינו מורשה. בחירה או חזרה ינסו רק בדיקת קריאה חדשה.",
++                                "The old card is not authorized. Choosing or returning performs only a fresh read check."))
++                            .foregroundStyle(Color.Text.secondary)
++                    }
++                }
++                if session.state.isLoading {
++                    ProgressView(tr("בודק את קבוצת המקורות…", "Checking the collected group…"))
++                        .accessibilityIdentifier("pinkha-excerpt-find-navigation-loading")
++                }
++                Section {
++                    ForEach(session.state.result.matches) { match in
++                        if let source = session.state.result.context.input.source(for: match.id.sourceID) {
++                            VStack(alignment: .leading, spacing: 8) {
++                                HStack(alignment: .firstTextBaseline) {
++                                    AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)
++                                        .fixedSize(horizontal: false, vertical: true)
++                                    if match.id == session.state.origin.matchID {
++                                        Image(systemName: "bookmark.fill")
++                                            .accessibilityLabel(tr("המופע המקורי", "Origin occurrence"))
++                                    }
++                                }
++                                Text(tr("מקור \(match.sourceIndex + 1), מופע \(match.id.occurrence + 1)",
++                                        "Source \(match.sourceIndex + 1), occurrence \(match.id.occurrence + 1)"))
++                                    .font(.caption)
++                                Text(source.excerpt?.versionTitle
++                                    ?? tr("שם המהדורה לא נשמר", "Edition title not recorded"))
++                                    .font(.caption)
++                                snippet(match.snippet)
++                                    .fixedSize(horizontal: false, vertical: true)
++                                    .textSelection(.enabled)
++                                HStack {
++                                    Button(tr("פתיחת המופע", "Open occurrence")) { session.select(match.id) }
++                                        .disabled(!session.isLive || !session.state.canChoose)
++                                        .accessibilityIdentifier("pinkha-excerpt-find-select-\(match.id.sourceID.uuidString)-\(match.id.occurrence)")
++                                    Spacer()
++                                    if session.state.canCompare(match.id) {
++                                        Button(tr("השוואה למקור", "Compare with origin"),
++                                               systemImage: "rectangle.split.2x1") { session.compare(match.id) }
++                                            .disabled(!session.isLive || !session.state.canChoose)
++                                            .accessibilityIdentifier("pinkha-excerpt-find-compare-\(match.id.sourceID.uuidString)-\(match.id.occurrence)")
++                                    } else {
++                                        Text(tr("אותה לכידה", "Same capture"))
++                                            .font(.caption)
++                                            .foregroundStyle(Color.Text.secondary)
++                                    }
++                                }
++                                .buttonStyle(.borderless)
++                            }
++                            .padding(.vertical, 4)
++                        }
++                    }
++                } header: {
++                    Text(tr("המופעים לפי סדר האיסוף", "Occurrences in collected order"))
++                } footer: {
++                    VStack(alignment: .leading, spacing: 4) {
++                        if session.state.result.isTruncated {
++                            Text(tr("מוצגים \(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים; נמצאו נוספים. צמצם את החיפוש.",
++                                    "Showing the first \(PinkhaResearchExcerptFind.maximumMatches) occurrences; further matches exist. Refine the search."))
++                        }
++                        Text(tr("ההשוואה מציגה את הלכידות המלאות. טווח המופע מתייחס לטקסט השמור בלבד. כל הקבוצה, לרבות מקורות ללא התאמה או ללא טקסט, משתתפת בבדיקת הקריאה.",
++                                "Comparison uses complete captures. Occurrence ranges refer only to saved text. The full group, including nonmatching sources and links without text, participates in the read check."))
++                    }
++                }
++            }
++            .listStyle(.insetGrouped)
++            .navigationTitle(tr("תוצאות והשוואה", "Results and comparison"))
++            .navigationBarTitleDisplayMode(.inline)
++            .toolbar {
++                ToolbarItem(placement: .cancellationAction) {
++                    Button(tr("חזרה למופע", "Return to occurrence")) { session.returnToOccurrence() }
++                        .disabled(!session.isLive || !session.state.canReturn)
++                        .accessibilityIdentifier("pinkha-excerpt-find-return")
++                }
++                ToolbarItem(placement: .confirmationAction) {
++                    Button(tr("סגירה", "Close"), action: closeFind)
++                        .accessibilityIdentifier("pinkha-excerpt-find-navigation-close")
++                }
++            }
++        }
++        .sheet(item: Binding(
++            get: { session.state.presentedPair },
++            set: { value in
++                if value == nil, let pair = session.state.pair { session.hideChild(pair.id) }
++            }), onDismiss: {
++                guard let childID = displayedChildID else { return }
++                displayedChildID = nil
++                session.childDidDismiss(childID)
++            }) { pair in
++                PinkhaSourceComparisonView(sources: pair.sources, repository: repository,
++                    openSource: { session.recordReader($0, childID: pair.id) })
++                    .id(pair.id)
++                    .onAppear { displayedChildID = pair.id }
++            }
++        .accessibilityIdentifier("pinkha-excerpt-find-navigator")
++    }
++
++    private func snippet(_ value: PinkhaResearchExcerptFind.Snippet) -> Text {
++        Text((value.omittedBefore ? "…" : "") + value.before)
++            + Text(value.matched).bold()
++            + Text(value.after + (value.omittedAfter ? "…" : ""))
++    }
++}
+--- /dev/null
++++ b/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchExcerptFindComparisonTests.swift
+@@ -0,0 +1,392 @@
++import Foundation
++import XCTest
++import TorahInspectorCore
++@testable import PinkhaKit
++
++/// Genuine original Find/State/navigation values. No provider, App mount or
++/// native reader acceptance is inferred from these source fixtures.
++final class PinkhaResearchExcerptFindComparisonTests: XCTestCase {
++    private typealias Find = PinkhaResearchExcerptFind
++    private typealias Parent = PinkhaResearchExcerptFindState
++    private typealias Navigation = PinkhaResearchExcerptFindNavigationState
++    private let date = Date(timeIntervalSince1970: 123)
++
++    private struct Fixture {
++        let context: Find.Context
++        let result: Find
++        let oldCard: Parent.Presentation
++        let origin: Parent.NavigationOrigin
++        var parent: Parent
++        var navigation: Navigation
++    }
++
++    private func source(_ index: Int = 0, id: UUID = UUID(), saved: Bool = true,
++                        edition: String = "edition-A", text: String = "needle",
++                        group: String = "סוגיה") throws -> PinkhaCollectedSource {
++        let reference = "Genesis 1:1"
++        let identity = TorahSourceReference(providerID: "sefaria", stableBookID: "Genesis",
++            editionID: edition, profileID: "original-profile", generationID: "installation-\(index)",
++            canonicalRef: reference, sectionRef: "Genesis 1", startLine: 7, endLine: 9)
++        var association = TorahAssociationItem(id: "original-\(index)", kind: .ref, role: .sourceQuote,
++            providerID: "sefaria", externalID: reference, canonicalKey: reference,
++            labelHe: "בראשית א:א", labelEn: "Genesis 1:1", createdAt: date)
++        association.customMetadata = ["future-metadata": "opaque-\(index)"]
++        association.unknownFields = ["future-item": .object(["kept": .bool(true), "value": .number(42)])]
++        let transfer = saved ? TorahSourceTransfer(providerID: "sefaria", canonicalRef: reference,
++            hebrewRef: "בראשית א:א", sectionRef: "Genesis 1", text: text,
++            versionTitle: "Recorded display title", license: "CC-BY", direction: "rtl",
++            rawProviderPayload: "{\"opaque\":\"provider-\(index)\"}", retrievedAt: date,
++            sourceContext: identity) : nil
++        return try .init(id: id, association: association, excerpt: transfer,
++            permitsExcerptRetention: saved, group: group, collectedAt: date, sourceContext: identity)
++    }
++
++    private func context(_ sources: [PinkhaCollectedSource], query: String = "needle",
++                         locale: String = "en_US", snapshot: UUID = UUID(),
++                         group: String = "סוגיה", space: String = "space", object: String = "document") throws -> Find.Context {
++        try .init(input: .init(sources: sources, group: group, spaceID: space,
++                              objectID: object, sourceSnapshotID: snapshot),
++                  query: query, localeIdentifier: locale)
++    }
++
++    private func prepared(_ sources: [PinkhaCollectedSource], query: String = "needle",
++                          locale: String = "en_US", originIndex: Int = 0) throws -> Fixture {
++        let current = try context(sources, query: query, locale: locale)
++        let result = try Find(context: current)
++        var parent = Parent()
++        let search = parent.begin(current)
++        XCTAssertTrue(try parent.complete(result, for: search, current: current))
++        if originIndex > 0 {
++            for _ in 0..<originIndex {
++                let card = try XCTUnwrap(parent.presentation)
++                let read = try XCTUnwrap(try parent.move(.next, from: card.id, current: current))
++                XCTAssertTrue(try parent.complete(read, current: current))
++            }
++        }
++        let old = try XCTUnwrap(parent.presentation)
++        let origin = try XCTUnwrap(try parent.beginNavigation(from: old.id, current: current))
++        return Fixture(context: current, result: result, oldCard: old, origin: origin, parent: parent,
++                       navigation: try Navigation(result: result, origin: origin))
++    }
++
++    private func bytes<T: Encodable>(_ value: T) throws -> Data {
++        let encoder = JSONEncoder()
++        encoder.outputFormatting = [.sortedKeys]
++        return try encoder.encode(value)
++    }
++
++    private func changedMetadata(_ source: PinkhaCollectedSource) throws -> PinkhaCollectedSource {
++        var value = try XCTUnwrap(JSONSerialization.jsonObject(with: bytes(source)) as? [String: Any])
++        var association = try XCTUnwrap(value["association"] as? [String: Any])
++        var metadata = try XCTUnwrap(association["customMetadata"] as? [String: Any])
++        XCTAssertNotNil(metadata["future-metadata"])
++        metadata["future-metadata"] = "changed-hidden-value"
++        association["customMetadata"] = metadata
++        value["association"] = association
++        return try JSONDecoder().decode(PinkhaCollectedSource.self,
++                                        from: JSONSerialization.data(withJSONObject: value))
++    }
++
++    func testDirectSelectionUsesActualOccurrenceAndRetiresOriginalCardBeforeRead() throws {
++        let captures = try [source(text: "needle x needle"), source(1, saved: false), source(2)]
++        for selectedIndex in 0..<3 {
++            var fixture = try prepared(captures)
++            XCTAssertNil(fixture.parent.presentation)
++            XCTAssertTrue(fixture.parent.isCurrent(navigationID: fixture.origin.id))
++            XCTAssertFalse(fixture.parent.isCurrent(presentationID: fixture.oldCard.id, sourceID: captures[0].id))
++            XCTAssertFalse(try fixture.parent.consumeReader(from: fixture.oldCard.id, current: fixture.context,
++                                                            selected: fixture.oldCard.input))
++            let selected = fixture.result.matches[selectedIndex].id
++            let request = try XCTUnwrap(fixture.navigation.beginSelection(selected))
++            XCTAssertTrue(fixture.navigation.isLoading)
++            let returned = try XCTUnwrap(try fixture.navigation.completeSelection(request, current: fixture.context))
++            XCTAssertEqual(returned, selected)
++            XCTAssertTrue(try fixture.parent.resume(fixture.origin, selecting: returned, current: fixture.context))
++            let card = try XCTUnwrap(fixture.parent.presentation)
++            XCTAssertEqual(card.match.id, selected)
++            XCTAssertEqual(card.index, selectedIndex)
++            XCTAssertEqual(card.match.range, fixture.result.matches[selectedIndex].range)
++            XCTAssertEqual(card.match.sourceIndex, fixture.result.matches[selectedIndex].sourceIndex)
++            XCTAssertNotEqual(card.id, fixture.oldCard.id)
++            XCTAssertFalse(fixture.parent.isCurrent(navigationID: fixture.origin.id))
++            XCTAssertFalse(try fixture.parent.resume(fixture.origin, selecting: returned, current: fixture.context))
++        }
++    }
++
++    func testReturningFromNonFirstUnicodeOccurrenceKeepsRawQueryRangeAndOriginalIndex() throws {
++        let text = "📖 \u{00e9} e\u{0301} \u{00c9}"
++        var fixture = try prepared([source(text: text), source(1, text: "é")],
++                                   query: " \u{00e9} \n", originIndex: 1)
++        XCTAssertEqual(fixture.origin.index, 1)
++        XCTAssertEqual(fixture.origin.matchID.occurrence, 1)
++        XCTAssertEqual(fixture.origin.range, NSRange(location: 5, length: 2))
++        XCTAssertEqual(Data(fixture.origin.context.query.utf8), Data(" \u{00e9} \n".utf8))
++        let request = try XCTUnwrap(fixture.navigation.beginReturn())
++        let selected = try XCTUnwrap(try fixture.navigation.completeSelection(request, current: fixture.context))
++        XCTAssertEqual(selected, fixture.origin.matchID)
++        XCTAssertTrue(try fixture.parent.resume(fixture.origin, selecting: selected, current: fixture.context))
++        let card = try XCTUnwrap(fixture.parent.presentation)
++        XCTAssertEqual(card.index, 1)
++        XCTAssertEqual(card.match.range, NSRange(location: 5, length: 2))
++        XCTAssertEqual(Data(card.match.snippet.matched.utf8), Data("e\u{0301}".utf8))
++        XCTAssertEqual(try bytes(card.source), try bytes(fixture.context.input.sources[0]))
++        XCTAssertEqual(Data(try XCTUnwrap(card.source.excerpt).text.utf8), Data(text.utf8))
++    }
++
++    func testSameCaptureCannotBePairedButDuplicateReferencesAndEditionsRemainDistinct() throws {
++        let captures = try [source(text: "needle needle"), source(1, edition: "edition-B")]
++        var fixture = try prepared(captures)
++        XCTAssertFalse(fixture.navigation.canCompare(fixture.result.matches[1].id))
++        XCTAssertNil(fixture.navigation.beginCompare(fixture.result.matches[1].id))
++        XCTAssertTrue(fixture.navigation.canCompare(fixture.result.matches[2].id))
++        let request = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[2].id))
++        XCTAssertTrue(try fixture.navigation.completeCompare(request, current: fixture.context))
++        let pair = try XCTUnwrap(fixture.navigation.presentedPair)
++        XCTAssertEqual(pair.sources.map(\.id), captures.map(\.id))
++        XCTAssertEqual(pair.sources[0].association.canonicalKey, pair.sources[1].association.canonicalKey)
++        XCTAssertEqual(pair.sources[0].sourceContext?.editionID, "edition-A")
++        XCTAssertEqual(pair.sources[1].sourceContext?.editionID, "edition-B")
++        XCTAssertNotEqual(pair.sources[0].id, pair.sources[1].id)
++        XCTAssertEqual(pair.originMatchID, fixture.result.matches[0].id)
++        XCTAssertEqual(pair.partnerMatchID, fixture.result.matches[2].id)
++        XCTAssertNil(fixture.navigation.beginCompare(fixture.result.matches[2].id))
++    }
++
++    func testComparisonPassesCompleteOriginalPayloadAndNotASnippetOrDerivedPosition() throws {
++        let first = try source(text: String(repeating: "א", count: 180) + "needle" + String(repeating: "ב", count: 180))
++        let second = try source(1, text: "prefix needle suffix", edition: "edition-B")
++        var fixture = try prepared([first, second])
++        let request = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[1].id))
++        XCTAssertTrue(try fixture.navigation.completeCompare(request, current: fixture.context))
++        let pair = try XCTUnwrap(fixture.navigation.pair)
++        XCTAssertEqual(try bytes(pair.sources), try bytes([first, second]))
++        XCTAssertEqual(fixture.origin.range, NSRange(location: 180, length: 6))
++        XCTAssertLessThan(fixture.result.matches[0].snippet.before.count, try XCTUnwrap(first.excerpt).text.count)
++        XCTAssertEqual(pair.sources[0].excerpt?.text, first.excerpt?.text)
++        XCTAssertEqual(pair.sources[1].excerpt?.rawProviderPayload, second.excerpt?.rawProviderPayload)
++        XCTAssertEqual(try bytes(pair.sources[0].association), try bytes(first.association))
++        XCTAssertEqual(pair.sources[0].excerpt?.license, "CC-BY")
++        XCTAssertEqual(pair.sources[0].sourceContext?.startLine, 7)
++        XCTAssertEqual(pair.sources[0].sourceContext?.endLine, 9)
++    }
++
++    func testRawQueryAndLocaleChangesConsumeSelectionAuthority() throws {
++        let captures = try [source(text: "é e\u{0301}"), source(1, text: "é")]
++        let base = try prepared(captures, query: "\u{00e9}")
++        let variants = [
++            try Find.Context(input: base.context.input, query: "e\u{0301}", localeIdentifier: "en_US"),
++            try Find.Context(input: base.context.input, query: " \u{00e9} ", localeIdentifier: "en_US"),
++            try Find.Context(input: base.context.input, query: "\u{00e9}", localeIdentifier: "en_us")
++        ]
++        XCTAssertEqual("\u{00e9}", "e\u{0301}")
++        for current in variants {
++            var fixture = base
++            let request = try XCTUnwrap(fixture.navigation.beginSelection(fixture.result.matches[1].id))
++            XCTAssertThrowsError(try fixture.navigation.completeSelection(request, current: current))
++            XCTAssertTrue(fixture.navigation.isRetired)
++            XCTAssertNil(try fixture.navigation.completeSelection(request, current: fixture.context))
++            XCTAssertThrowsError(try fixture.parent.resume(fixture.origin, selecting: fixture.origin.matchID, current: current))
++            XCTAssertNil(fixture.parent.presentation)
++            XCTAssertFalse(fixture.parent.isCurrent(navigationID: fixture.origin.id))
++        }
++    }
++
++    func testNonmatchingLinkOnlyAndSavedEmptyMembersRemainFullWitnesses() throws {
++        let captures = try [source(), source(1, saved: false), source(2, text: ""),
++                            source(3, text: "unrelated"), source(4)]
++        let base = try prepared(captures)
++        XCTAssertEqual(base.result.matches.map(\.sourceIndex), [0, 4])
++        for index in [1, 2, 3] {
++            var changed = captures
++            changed[index] = try changedMetadata(changed[index])
++            let current = try context(changed, snapshot: base.context.input.sourceSnapshotID)
++            var fixture = base
++            let request = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[1].id))
++            XCTAssertThrowsError(try fixture.navigation.completeCompare(request, current: current))
++            XCTAssertNil(fixture.navigation.pair)
++            XCTAssertTrue(fixture.navigation.isRetired)
++            XCTAssertFalse(try fixture.navigation.completeCompare(request, current: base.context))
++        }
++    }
++
++    func testNavigationOriginCannotBeAdoptedByChangedResultWithReusedCaptureIDs() throws {
++        let capture = try source(text: "needle needle")
++        let fixture = try prepared([capture])
++        let modified = try source(id: capture.id, text: "needle changed needle")
++        let current = try context([modified], snapshot: fixture.context.input.sourceSnapshotID)
++        let changedResult = try Find(context: current)
++        XCTAssertEqual(changedResult.matches[0].id, fixture.result.matches[0].id)
++        XCTAssertThrowsError(try Navigation(result: changedResult, origin: fixture.origin))
++        XCTAssertNoThrow(try Navigation(result: fixture.result, origin: fixture.origin))
++    }
++
++    func testReplacementSearchRejectsOldSuspensionAndCannotBeRetiredByOldCallbacks() throws {
++        var fixture = try prepared([source(text: "needle needle"), source(1)])
++        let request = try XCTUnwrap(fixture.navigation.beginSelection(fixture.result.matches[1].id))
++        let replacement = fixture.parent.begin(fixture.context)
++        XCTAssertTrue(try fixture.parent.complete(fixture.result, for: replacement, current: fixture.context))
++        let newCard = try XCTUnwrap(fixture.parent.presentation)
++        let selected = try XCTUnwrap(try fixture.navigation.completeSelection(request, current: fixture.context))
++        XCTAssertFalse(try fixture.parent.resume(fixture.origin, selecting: selected, current: fixture.context))
++        XCTAssertFalse(try fixture.parent.consumeNavigation(fixture.origin, current: fixture.context))
++        XCTAssertEqual(fixture.parent.presentation?.id, newCard.id)
++        XCTAssertNil(try fixture.parent.beginNavigation(from: fixture.oldCard.id, current: fixture.context))
++        XCTAssertEqual(fixture.parent.presentation?.id, newCard.id)
++    }
++
++    func testInvalidOccurrenceCannotAdmitAnActionAndFailedParentResumeCannotReplay() throws {
++        var fixture = try prepared([source()])
++        let invalid = Find.MatchID(sourceID: fixture.origin.matchID.sourceID, occurrence: 9)
++        XCTAssertNil(fixture.navigation.beginSelection(invalid))
++        XCTAssertNil(fixture.navigation.beginCompare(invalid))
++        XCTAssertFalse(fixture.navigation.isLoading)
++        XCTAssertThrowsError(try fixture.parent.resume(fixture.origin, selecting: invalid, current: fixture.context))
++        XCTAssertNil(fixture.parent.result)
++        XCTAssertNil(fixture.parent.presentation)
++        XCTAssertFalse(try fixture.parent.resume(fixture.origin, selecting: fixture.origin.matchID, current: fixture.context))
++    }
++
++    func testHideDoesNotReturnAndActualMatchingDismissalRestoresExactOrigin() throws {
++        var fixture = try prepared([source(text: "needle needle"), source(1)], originIndex: 1)
++        let compare = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[2].id))
++        XCTAssertTrue(try fixture.navigation.completeCompare(compare, current: fixture.context))
++        let pair = try XCTUnwrap(fixture.navigation.pair)
++        fixture.navigation.hide(pair.id)
++        XCTAssertNil(fixture.navigation.presentedPair)
++        XCTAssertNotNil(fixture.navigation.pair)
++        XCTAssertNil(fixture.navigation.beginReturn())
++        XCTAssertNil(fixture.parent.presentation)
++        XCTAssertFalse(fixture.navigation.isLoading)
++        let returned = try XCTUnwrap(fixture.navigation.didDismiss(pair.id))
++        XCTAssertEqual(returned.action, .returnToOrigin)
++        let selected = try XCTUnwrap(try fixture.navigation.completeSelection(returned, current: fixture.context))
++        XCTAssertEqual(selected, fixture.origin.matchID)
++        XCTAssertTrue(try fixture.parent.resume(fixture.origin, selecting: selected, current: fixture.context))
++        XCTAssertEqual(fixture.parent.presentation?.match.id.occurrence, 1)
++        XCTAssertEqual(fixture.parent.presentation?.match.range, fixture.origin.range)
++    }
++
++    func testRendererSelectionIsRetainedExactlyAndConsumedOnceAfterActualDismissal() throws {
++        let captures = try [source(), source(1, edition: "edition-B")]
++        var fixture = try prepared(captures)
++        let compare = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[1].id))
++        XCTAssertTrue(try fixture.navigation.completeCompare(compare, current: fixture.context))
++        let pair = try XCTUnwrap(fixture.navigation.pair)
++        let selection = try captures[1].selection
++        XCTAssertTrue(fixture.navigation.recordReader(selection, pairID: pair.id))
++        XCTAssertFalse(fixture.navigation.recordReader(try captures[0].selection, pairID: pair.id))
++        fixture.navigation.hide(pair.id)
++        let read = try XCTUnwrap(fixture.navigation.didDismiss(pair.id))
++        XCTAssertEqual(read.action, .openReader)
++        let returned = try XCTUnwrap(try fixture.navigation.consumeReader(read, current: fixture.context))
++        XCTAssertEqual(Data(returned.providerID.utf8), Data(selection.providerID.utf8))
++        XCTAssertEqual(Data(returned.canonicalRef.utf8), Data(selection.canonicalRef.utf8))
++        XCTAssertEqual(returned.preferredSegmentRef, selection.preferredSegmentRef)
++        XCTAssertEqual(returned.expectedSource, selection.expectedSource)
++        XCTAssertEqual(returned.sourceContext, selection.sourceContext)
++        XCTAssertTrue(try fixture.parent.consumeNavigation(fixture.origin, current: fixture.context))
++        XCTAssertNil(try fixture.navigation.consumeReader(read, current: fixture.context))
++        XCTAssertFalse(try fixture.parent.consumeNavigation(fixture.origin, current: fixture.context))
++        XCTAssertNil(fixture.parent.result)
++    }
++
++    func testWrongRepeatedAndPostHideReaderCallbacksHaveNoAuthority() throws {
++        var fixture = try prepared([source(), source(1)])
++        let compare = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[1].id))
++        XCTAssertTrue(try fixture.navigation.completeCompare(compare, current: fixture.context))
++        let pair = try XCTUnwrap(fixture.navigation.pair)
++        let selection = try fixture.result.source(at: 1).selection
++        XCTAssertNil(fixture.navigation.didDismiss(UUID()))
++        XCTAssertFalse(fixture.navigation.recordReader(selection, pairID: UUID()))
++        XCTAssertEqual(fixture.navigation.pair?.id, pair.id)
++        fixture.navigation.hide(pair.id)
++        XCTAssertFalse(fixture.navigation.recordReader(selection, pairID: pair.id))
++        let returned = try XCTUnwrap(fixture.navigation.didDismiss(pair.id))
++        XCTAssertNil(fixture.navigation.didDismiss(pair.id))
++        XCTAssertTrue(fixture.navigation.isCurrent(returned))
++        XCTAssertFalse(fixture.navigation.recordReader(selection, pairID: pair.id))
++        XCTAssertEqual(returned.action, .returnToOrigin)
++    }
++
++    func testReadFailureIsHonestAndCancellationOrAccessFailureRetiresNavigation() throws {
++        let base = try prepared([source(), source(1)])
++        var ordinary = base
++        let failed = try XCTUnwrap(ordinary.navigation.beginCompare(ordinary.result.matches[1].id))
++        XCTAssertTrue(ordinary.navigation.fail(URLError(.timedOut), for: failed))
++        XCTAssertFalse(ordinary.navigation.isRetired)
++        XCTAssertNil(ordinary.navigation.pair)
++        XCTAssertTrue(ordinary.navigation.canChoose)
++        XCTAssertEqual((ordinary.navigation.error as? URLError)?.code, .timedOut)
++        let returned = try XCTUnwrap(ordinary.navigation.beginReturn())
++        XCTAssertFalse(ordinary.navigation.fail(URLError(.badServerResponse), for: failed))
++        XCTAssertTrue(ordinary.navigation.isCurrent(returned))
++        XCTAssertNotNil(try ordinary.navigation.completeSelection(returned, current: ordinary.context))
++        let errors: [Error] = [CancellationError(), TorahRelatedDocumentsAccessError.denied,
++                               TorahRelatedDocumentsAccessError.invalidated]
++        for error in errors {
++            var fixture = base
++            let request = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[1].id))
++            XCTAssertTrue(fixture.navigation.fail(error, for: request))
++            XCTAssertTrue(fixture.navigation.isRetired)
++            XCTAssertNil(fixture.navigation.pair)
++            XCTAssertNil(fixture.navigation.beginReturn())
++            XCTAssertFalse(try fixture.navigation.completeCompare(request, current: fixture.context))
++        }
++    }
++
++    func testExplicitReturnSupersedesPendingCompareAndOldFailureCannotClearIt() throws {
++        var fixture = try prepared([source(), source(1)])
++        let compare = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[1].id))
++        let returned = try XCTUnwrap(fixture.navigation.beginReturn())
++        XCTAssertNotEqual(compare.id, returned.id)
++        XCTAssertFalse(try fixture.navigation.completeCompare(compare, current: fixture.context))
++        XCTAssertFalse(fixture.navigation.fail(URLError(.timedOut), for: compare))
++        XCTAssertTrue(fixture.navigation.isCurrent(returned))
++        let selected = try XCTUnwrap(try fixture.navigation.completeSelection(returned, current: fixture.context))
++        XCTAssertEqual(selected, fixture.origin.matchID)
++        XCTAssertNil(fixture.navigation.pair)
++        XCTAssertTrue(fixture.navigation.isRetired)
++    }
++
++    func testSnapshotScopeOrderAndPayloadChangesRejectReaderAndReturnEvenAfterPairRead() throws {
++        let captures = try [source(), source(1)]
++        let base = try prepared(captures)
++        let variants = [
++            try context(captures, snapshot: UUID()),
++            try context(captures, snapshot: base.context.input.sourceSnapshotID, space: "other-space"),
++            try context(captures, snapshot: base.context.input.sourceSnapshotID, object: "other-document"),
++            try context(Array(captures.reversed()), snapshot: base.context.input.sourceSnapshotID),
++            try context([changedMetadata(captures[0]), captures[1]], snapshot: base.context.input.sourceSnapshotID)
++        ]
++        for current in variants {
++            var fixture = base
++            let compare = try XCTUnwrap(fixture.navigation.beginCompare(fixture.result.matches[1].id))
++            XCTAssertTrue(try fixture.navigation.completeCompare(compare, current: fixture.context))
++            let pair = try XCTUnwrap(fixture.navigation.pair)
++            XCTAssertTrue(fixture.navigation.recordReader(try captures[1].selection, pairID: pair.id))
++            let reader = try XCTUnwrap(fixture.navigation.didDismiss(pair.id))
++            XCTAssertThrowsError(try fixture.navigation.consumeReader(reader, current: current))
++            XCTAssertTrue(fixture.navigation.isRetired)
++            XCTAssertNil(try fixture.navigation.consumeReader(reader, current: fixture.context))
++            XCTAssertThrowsError(try fixture.parent.consumeNavigation(fixture.origin, current: current))
++            XCTAssertNil(fixture.parent.result)
++        }
++    }
++
++    func testBoundedOriginalResultNeverOffersAnUnreturnedCaptureAndLastRealOccurrenceCanBeSelected() throws {
++        let first = try source(text: String(repeating: "needle ", count: Find.maximumMatches))
++        let extra = try source(1)
++        var fixture = try prepared([first, extra])
++        XCTAssertEqual(Find.maximumMatches, 4096)
++        XCTAssertEqual(fixture.result.matches.count, 4096)
++        XCTAssertTrue(fixture.result.isTruncated)
++        XCTAssertNil(fixture.navigation.beginCompare(.init(sourceID: extra.id, occurrence: 0)))
++        let last = try XCTUnwrap(fixture.result.matches.last)
++        let request = try XCTUnwrap(fixture.navigation.beginSelection(last.id))
++        let selected = try XCTUnwrap(try fixture.navigation.completeSelection(request, current: fixture.context))
++        XCTAssertTrue(try fixture.parent.resume(fixture.origin, selecting: selected, current: fixture.context))
++        XCTAssertEqual(fixture.parent.presentation?.index, 4095)
++        XCTAssertEqual(fixture.parent.presentation?.match.range, NSRange(location: 4095 * 7, length: 6))
++        XCTAssertEqual(try bytes(fixture.result.context.input.sources), try bytes([first, extra]))
++    }
++}
+--- /dev/null
++++ b/AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift
+@@ -0,0 +1,583 @@
++import Foundation
++import XCTest
++import PinkhaKit
++import TorahInspectorCore
++@testable import Anytype
++
++/// Exercises the actual session/boundary consumed by ExcerptFindView. Controlled
++/// reads stand in for the existing native read boundary, not for its persistence
++/// or provider behavior. Every held task is released/canceled and joined.
++final class PinkhaResearchExcerptFindComparisonPresentationTests: XCTestCase {
++    private typealias Find = PinkhaResearchExcerptFind
++    private typealias Parent = PinkhaResearchExcerptFindState
++    private typealias Session = PinkhaResearchExcerptFindNavigationSession
++
++    private func source(_ index: Int = 0, id: UUID = UUID(), saved: Bool = true,
++                        edition: String = "edition-A", text: String = "needle",
++                        metadata: String = "original") throws -> PinkhaCollectedSource {
++        let date = Date(timeIntervalSince1970: 123)
++        let identity = TorahSourceReference(providerID: "sefaria", stableBookID: "Genesis",
++            editionID: edition, profileID: "original-profile", generationID: "installation-\(index)",
++            canonicalRef: "Genesis 1:1", sectionRef: "Genesis 1", startLine: 7, endLine: 9)
++        var association = TorahAssociationItem(id: "original-\(index)", kind: .ref, role: .sourceQuote,
++            providerID: "sefaria", externalID: "Genesis 1:1", canonicalKey: "Genesis 1:1",
++            labelHe: "בראשית א:א", labelEn: "Genesis 1:1", createdAt: date)
++        association.customMetadata = ["future-metadata": metadata]
++        association.unknownFields = ["future-item": .object(["kept": .bool(true)])]
++        let transfer = saved ? TorahSourceTransfer(providerID: "sefaria", canonicalRef: "Genesis 1:1",
++            hebrewRef: "בראשית א:א", sectionRef: "Genesis 1", text: text,
++            versionTitle: "Recorded title", license: "CC-BY", direction: "rtl",
++            rawProviderPayload: "{\"original\":\(index)}", retrievedAt: date, sourceContext: identity) : nil
++        return try .init(id: id, association: association, excerpt: transfer,
++            permitsExcerptRetention: saved, group: "סוגיה", collectedAt: date, sourceContext: identity)
++    }
++
++    private func context(_ captures: [PinkhaCollectedSource], query: String = "needle",
++                         locale: String = "en_US", snapshot: UUID = UUID()) throws -> Find.Context {
++        try .init(input: .init(sources: captures, group: "סוגיה", spaceID: "space",
++                              objectID: "document", sourceSnapshotID: snapshot),
++                  query: query, localeIdentifier: locale)
++    }
++
++    @MainActor
++    private final class HeldReads {
++        private(set) var inputs: [Find.Input] = []
++        private var pending: [Int: CheckedContinuation<Void, Error>] = [:]
++
++        func read(_ input: Find.Input) async throws {
++            let index = inputs.count
++            inputs.append(input)
++            try await withCheckedThrowingContinuation { continuation in
++                pending[index] = continuation
++            }
++        }
++
++        func waitForCount(_ count: Int) async -> Bool {
++            for _ in 0..<4096 {
++                if inputs.count >= count { return true }
++                await Task.yield()
++            }
++            return inputs.count >= count
++        }
++
++        @discardableResult
++        func finish(_ index: Int, error: Error? = nil) -> Bool {
++            guard let continuation = pending.removeValue(forKey: index) else { return false }
++            if let error { continuation.resume(throwing: error) }
++            else { continuation.resume() }
++            return true
++        }
++
++        func finishAll() {
++            let retained = pending
++            pending.removeAll()
++            for continuation in retained.values { continuation.resume(throwing: CancellationError()) }
++        }
++    }
++
++    @MainActor
++    private final class Harness {
++        var current: Find.Context
++        private(set) var result: Find
++        var parent = Parent()
++        private(set) var origin: Parent.NavigationOrigin
++        var ownerIsCurrent = true
++        var snapshotError: Error?
++        var readError: Error?
++        var gate: HeldReads?
++        private(set) var reads: [Find.Input] = []
++        private(set) var restored: [Find.MatchID] = []
++        private(set) var opened: [TorahInspectorSelection] = []
++        private(set) var invalidated: [String] = []
++
++        init(_ current: Find.Context, originIndex: Int = 0, gate: HeldReads? = nil) throws {
++            self.current = current
++            let initialResult = try Find(context: current)
++            self.result = initialResult
++            self.gate = gate
++            var initial = Parent()
++            let search = initial.begin(current)
++            guard try initial.complete(initialResult, for: search, current: current) else {
++                throw Find.Failure.changedPresentation
++            }
++            if originIndex > 0 {
++                for _ in 0..<originIndex {
++                    let card = try XCTUnwrap(initial.presentation)
++                    let request = try XCTUnwrap(try initial.move(.next, from: card.id, current: current))
++                    guard try initial.complete(request, current: current) else { throw Find.Failure.changedPresentation }
++                }
++            }
++            let card = try XCTUnwrap(initial.presentation)
++            origin = try XCTUnwrap(try initial.beginNavigation(from: card.id, current: current))
++            parent = initial
++        }
++
++        func makeSession() throws -> Session {
++            let expectedOrigin = origin
++            return try Session(result: result, origin: expectedOrigin, boundary: .init(
++                isCurrent: { [weak self] in
++                    guard let self else { return false }
++                    return self.ownerIsCurrent && self.parent.isCurrent(navigationID: expectedOrigin.id)
++                },
++                validateSnapshot: { [weak self] _ in
++                    guard let self else { throw CancellationError() }
++                    if let error = self.snapshotError { throw error }
++                },
++                read: { [weak self] input in
++                    guard let self else { throw CancellationError() }
++                    self.reads.append(input)
++                    if let gate = self.gate { try await gate.read(input) }
++                    if let error = self.readError { throw error }
++                },
++                currentContext: { [weak self] in
++                    guard let self else { throw CancellationError() }
++                    return self.current
++                },
++                restore: { [weak self] current, selected in
++                    guard let self, self.ownerIsCurrent,
++                          try self.parent.resume(expectedOrigin, selecting: selected, current: current) else {
++                        throw CancellationError()
++                    }
++                    self.restored.append(selected)
++                },
++                open: { [weak self] current, selection in
++                    guard let self, self.ownerIsCurrent,
++                          try self.parent.consumeNavigation(expectedOrigin, current: current) else {
++                        throw CancellationError()
++                    }
++                    self.ownerIsCurrent = false
++                    self.opened.append(selection)
++                },
++                invalidate: { [weak self] error in
++                    guard let self, self.parent.isCurrent(navigationID: expectedOrigin.id) else { return }
++                    self.parent.discard(error: error)
++                    self.ownerIsCurrent = false
++                    self.invalidated.append(String(describing: error))
++                }))
++        }
++
++        func replace(with current: Find.Context) throws -> Session {
++            self.current = current
++            result = try Find(context: current)
++            let request = parent.begin(current)
++            guard try parent.complete(result, for: request, current: current) else {
++                throw Find.Failure.changedPresentation
++            }
++            let card = try XCTUnwrap(parent.presentation)
++            origin = try XCTUnwrap(try parent.beginNavigation(from: card.id, current: current))
++            ownerIsCurrent = true
++            return try makeSession()
++        }
++    }
++
++    @MainActor
++    private func awaitReads(_ gate: HeldReads, count: Int, tasks: [Task<Void, Never>],
++                            file: StaticString = #filePath, line: UInt = #line) async -> Bool {
++        if await gate.waitForCount(count) { return true }
++        for task in tasks { task.cancel() }
++        gate.finishAll()
++        for task in tasks { await task.value }
++        XCTFail("The actual production session did not enter its bounded controlled read", file: file, line: line)
++        return false
++    }
++
++    @MainActor
++    func testDirectSelectionReadsCompleteGroupAndRestoresTheActualParentOccurrence() async throws {
++        let captures = try [source(text: "needle needle"), source(1, saved: false), source(2)]
++        let current = try context(captures)
++        let harness = try Harness(current)
++        let session = try harness.makeSession()
++        let target = harness.result.matches[2].id
++        let task = try XCTUnwrap(session.select(target))
++        await task.value
++        XCTAssertEqual(harness.reads, [current.input])
++        XCTAssertEqual(harness.restored, [target])
++        XCTAssertEqual(harness.parent.presentation?.match.id, target)
++        XCTAssertEqual(harness.parent.presentation?.match.sourceIndex, 2)
++        XCTAssertTrue(session.state.isRetired)
++        XCTAssertNil(session.select(target))
++        XCTAssertEqual(harness.reads.count, 1)
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertTrue(harness.invalidated.isEmpty)
++    }
++
++    @MainActor
++    func testSuspendedSelectionCannotPublishBeforeActualReadReturn() async throws {
++        let gate = HeldReads()
++        defer { gate.finishAll() }
++        let harness = try Harness(context([source(text: "needle needle")]), gate: gate)
++        let session = try harness.makeSession()
++        let target = harness.result.matches[1].id
++        let task = try XCTUnwrap(session.select(target))
++        guard await awaitReads(gate, count: 1, tasks: [task]) else { return }
++        XCTAssertTrue(session.state.isLoading)
++        XCTAssertNil(harness.parent.presentation)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertEqual(gate.inputs, [harness.current.input])
++        XCTAssertTrue(gate.finish(0))
++        await task.value
++        XCTAssertEqual(harness.restored, [target])
++        XCTAssertEqual(harness.parent.presentation?.match.id.occurrence, 1)
++        XCTAssertFalse(session.state.isLoading)
++    }
++
++    @MainActor
++    func testLateSuccessOrErrorCannotReplaceOrInvalidateANewSearchPresentation() async throws {
++        let current = try context([source(text: "needle needle"), source(1)])
++        for failOld in [false, true] {
++            let gate = HeldReads()
++            defer { gate.finishAll() }
++            let harness = try Harness(current, gate: gate)
++            let old = try harness.makeSession()
++            let oldTask = try XCTUnwrap(old.select(harness.result.matches[1].id))
++            guard await awaitReads(gate, count: 1, tasks: [oldTask]) else { return }
++            let replacement = Result { try harness.replace(with: current) }
++            XCTAssertTrue(gate.finish(0, error: failOld ? URLError(.timedOut) : nil))
++            await oldTask.value
++            let new = try replacement.get()
++            XCTAssertTrue(new.isLive)
++            XCTAssertFalse(new.state.isRetired)
++            XCTAssertTrue(harness.restored.isEmpty)
++            XCTAssertTrue(harness.invalidated.isEmpty)
++            XCTAssertTrue(old.state.isRetired)
++            harness.gate = nil
++            let target = harness.result.matches[2].id
++            let newTask = try XCTUnwrap(new.select(target))
++            await newTask.value
++            XCTAssertEqual(harness.restored, [target])
++            XCTAssertEqual(harness.parent.presentation?.match.id, target)
++            XCTAssertTrue(harness.opened.isEmpty)
++        }
++    }
++
++    @MainActor
++    func testExplicitReturnSupersedesSuspendedComparisonWithoutPublishingItsLatePair() async throws {
++        let gate = HeldReads()
++        defer { gate.finishAll() }
++        let harness = try Harness(context([source(), source(1)]), gate: gate)
++        let session = try harness.makeSession()
++        let compare = try XCTUnwrap(session.compare(harness.result.matches[1].id))
++        guard await awaitReads(gate, count: 1, tasks: [compare]) else { return }
++        let returnResult = session.returnToOccurrence()
++        if returnResult == nil {
++            compare.cancel()
++            gate.finishAll()
++            await compare.value
++            XCTFail("Return should supersede a pending read without an installed child")
++            return
++        }
++        let returned = try XCTUnwrap(returnResult)
++        guard await awaitReads(gate, count: 2, tasks: [compare, returned]) else { return }
++        XCTAssertTrue(gate.finish(0))
++        await compare.value
++        XCTAssertNil(session.state.pair)
++        XCTAssertTrue(session.state.isLoading)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertTrue(gate.finish(1))
++        await returned.value
++        XCTAssertEqual(harness.restored, [harness.origin.matchID])
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertTrue(harness.invalidated.isEmpty)
++        XCTAssertNil(session.state.pair)
++    }
++
++    @MainActor
++    func testActualTaskCancellationWhileReadIsSuspendedCannotRestoreOrOpen() async throws {
++        let gate = HeldReads()
++        defer { gate.finishAll() }
++        let harness = try Harness(context([source(), source(1)]), gate: gate)
++        let session = try harness.makeSession()
++        let task = try XCTUnwrap(session.compare(harness.result.matches[1].id))
++        guard await awaitReads(gate, count: 1, tasks: [task]) else { return }
++        task.cancel()
++        XCTAssertTrue(gate.finish(0))
++        await task.value
++        XCTAssertTrue(session.state.isRetired)
++        XCTAssertNil(session.state.pair)
++        XCTAssertNil(harness.parent.result)
++        XCTAssertEqual(harness.invalidated.count, 1)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertTrue(harness.opened.isEmpty)
++    }
++
++    @MainActor
++    func testCallerCanceledBeforeAdmissionDoesNotRetireTheCurrentNavigation() async throws {
++        let harness = try Harness(context([source(), source(1)]))
++        let session = try harness.makeSession()
++        let target = harness.result.matches[1].id
++        let caller = Task { @MainActor in
++            XCTAssertTrue(Task.isCancelled)
++            XCTAssertNil(session.select(target))
++            XCTAssertNil(session.compare(target))
++            XCTAssertNil(session.returnToOccurrence())
++        }
++        caller.cancel()
++        await caller.value
++        XCTAssertTrue(session.isLive)
++        XCTAssertTrue(session.state.canChoose)
++        XCTAssertFalse(session.state.isRetired)
++        XCTAssertTrue(harness.reads.isEmpty)
++        XCTAssertTrue(harness.invalidated.isEmpty)
++        XCTAssertTrue(harness.parent.isCurrent(navigationID: harness.origin.id))
++    }
++
++    @MainActor
++    func testCloseRetiresPresentationBeforeSuspendedReadCompletes() async throws {
++        let gate = HeldReads()
++        defer { gate.finishAll() }
++        let harness = try Harness(context([source(), source(1)]), gate: gate)
++        let session = try harness.makeSession()
++        let task = try XCTUnwrap(session.select(harness.result.matches[1].id))
++        guard await awaitReads(gate, count: 1, tasks: [task]) else { return }
++        session.retire()
++        harness.parent.discard()
++        harness.ownerIsCurrent = false
++        XCTAssertTrue(session.state.isRetired)
++        XCTAssertTrue(gate.finish(0))
++        await task.value
++        XCTAssertNil(harness.parent.presentation)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertTrue(harness.invalidated.isEmpty)
++    }
++
++    @MainActor
++    func testRawQueryOrLocaleChangeDuringReadRejectsTheRetainedOccurrence() async throws {
++        let current = try context([source(text: "é e\u{0301}"), source(1, text: "é")], query: "\u{00e9}")
++        let variants = [
++            try Find.Context(input: current.input, query: "e\u{0301}", localeIdentifier: "en_US"),
++            try Find.Context(input: current.input, query: "\u{00e9}", localeIdentifier: "en_us")
++        ]
++        for changed in variants {
++            let gate = HeldReads()
++            defer { gate.finishAll() }
++            let harness = try Harness(current, gate: gate)
++            let session = try harness.makeSession()
++            let task = try XCTUnwrap(session.select(harness.result.matches[1].id))
++            guard await awaitReads(gate, count: 1, tasks: [task]) else { return }
++            harness.current = changed
++            XCTAssertTrue(gate.finish(0))
++            await task.value
++            XCTAssertTrue(session.state.isRetired)
++            XCTAssertNil(harness.parent.presentation)
++            XCTAssertEqual(harness.invalidated.count, 1)
++            XCTAssertTrue(harness.restored.isEmpty)
++            XCTAssertTrue(harness.opened.isEmpty)
++        }
++    }
++
++    @MainActor
++    func testHiddenNonmatchingAndLinkOnlyMemberChangeInvalidatesComparisonAfterRead() async throws {
++        let first = try source()
++        let hidden = try source(1, saved: false)
++        let last = try source(2)
++        let current = try context([first, hidden, last])
++        let altered = try source(1, id: hidden.id, saved: false, metadata: "changed-hidden")
++        let changed = try context([first, altered, last], snapshot: current.input.sourceSnapshotID)
++        let gate = HeldReads()
++        defer { gate.finishAll() }
++        let harness = try Harness(current, gate: gate)
++        let session = try harness.makeSession()
++        let task = try XCTUnwrap(session.compare(harness.result.matches[1].id))
++        guard await awaitReads(gate, count: 1, tasks: [task]) else { return }
++        XCTAssertEqual(gate.inputs[0].sources.map(\.id), [first.id, hidden.id, last.id])
++        harness.current = changed
++        XCTAssertTrue(gate.finish(0))
++        await task.value
++        XCTAssertTrue(session.state.isRetired)
++        XCTAssertNil(session.state.pair)
++        XCTAssertEqual(harness.invalidated.count, 1)
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertTrue(harness.restored.isEmpty)
++    }
++
++    @MainActor
++    func testOrdinaryReadFailureHasNoAutomaticRetryAndExplicitReturnReadsAgain() async throws {
++        let harness = try Harness(context([source(), source(1)]))
++        let session = try harness.makeSession()
++        harness.readError = URLError(.timedOut)
++        let failed = try XCTUnwrap(session.compare(harness.result.matches[1].id))
++        await failed.value
++        XCTAssertEqual(harness.reads.count, 1)
++        XCTAssertEqual((session.state.error as? URLError)?.code, .timedOut)
++        XCTAssertFalse(session.state.isRetired)
++        XCTAssertNil(session.state.pair)
++        XCTAssertNil(harness.parent.presentation)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertTrue(harness.opened.isEmpty)
++        harness.readError = nil
++        let returned = try XCTUnwrap(session.returnToOccurrence())
++        await returned.value
++        XCTAssertEqual(harness.reads.count, 2)
++        XCTAssertEqual(harness.restored, [harness.origin.matchID])
++        XCTAssertTrue(session.state.isRetired)
++        XCTAssertTrue(harness.opened.isEmpty)
++    }
++
++    @MainActor
++    func testOwnerReplacementDuringReadCannotPublishOrInvalidateTheNewOwner() async throws {
++        let gate = HeldReads()
++        defer { gate.finishAll() }
++        let harness = try Harness(context([source(), source(1)]), gate: gate)
++        let session = try harness.makeSession()
++        let task = try XCTUnwrap(session.compare(harness.result.matches[1].id))
++        guard await awaitReads(gate, count: 1, tasks: [task]) else { return }
++        harness.ownerIsCurrent = false
++        XCTAssertTrue(gate.finish(0))
++        await task.value
++        XCTAssertTrue(session.state.isRetired)
++        XCTAssertNil(session.state.pair)
++        XCTAssertTrue(harness.invalidated.isEmpty)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertTrue(harness.opened.isEmpty)
++    }
++
++    @MainActor
++    func testAccessDenialBeforeAdmissionAndAfterReadClearsAuthority() async throws {
++        let current = try context([source(), source(1)])
++        let early = try Harness(current)
++        let earlySession = try early.makeSession()
++        early.snapshotError = TorahRelatedDocumentsAccessError.denied
++        XCTAssertNil(earlySession.compare(early.result.matches[1].id))
++        XCTAssertTrue(earlySession.state.isRetired)
++        XCTAssertTrue(early.reads.isEmpty)
++        XCTAssertNil(early.parent.result)
++        XCTAssertEqual(early.invalidated.count, 1)
++
++        let gate = HeldReads()
++        defer { gate.finishAll() }
++        let late = try Harness(current, gate: gate)
++        let lateSession = try late.makeSession()
++        let task = try XCTUnwrap(lateSession.compare(late.result.matches[1].id))
++        guard await awaitReads(gate, count: 1, tasks: [task]) else { return }
++        late.snapshotError = TorahRelatedDocumentsAccessError.invalidated
++        XCTAssertTrue(gate.finish(0))
++        await task.value
++        XCTAssertTrue(lateSession.state.isRetired)
++        XCTAssertNil(lateSession.state.pair)
++        XCTAssertNil(late.parent.result)
++        XCTAssertEqual(late.invalidated.count, 1)
++        XCTAssertTrue(late.opened.isEmpty)
++    }
++
++    @MainActor
++    func testRendererSelectionWaitsForActualDismissalAndFreshReadThenOpensOnce() async throws {
++        let first = try source()
++        let second = try source(1, edition: "edition-B")
++        let selection = try second.selection
++        let harness = try Harness(context([first, second]))
++        let session = try harness.makeSession()
++        let compare = try XCTUnwrap(session.compare(harness.result.matches[1].id))
++        await compare.value
++        let pair = try XCTUnwrap(session.state.pair)
++        XCTAssertEqual(pair.sources.map(\.id), [first.id, second.id])
++        session.recordReader(selection, childID: UUID())
++        session.recordReader(selection, childID: pair.id)
++        session.recordReader(try first.selection, childID: pair.id)
++        session.hideChild(pair.id)
++        XCTAssertNil(session.state.presentedPair)
++        XCTAssertNotNil(session.state.pair)
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertEqual(harness.reads.count, 1)
++        XCTAssertNil(session.returnToOccurrence())
++
++        let gate = HeldReads()
++        defer { gate.finishAll() }
++        harness.gate = gate
++        let reader = try XCTUnwrap(session.childDidDismiss(pair.id))
++        guard await awaitReads(gate, count: 1, tasks: [reader]) else { return }
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertNil(harness.parent.presentation)
++        XCTAssertNil(session.childDidDismiss(pair.id))
++        XCTAssertTrue(gate.finish(0))
++        await reader.value
++        XCTAssertEqual(harness.opened.count, 1)
++        let opened = try XCTUnwrap(harness.opened.first)
++        XCTAssertEqual(Data(opened.canonicalRef.utf8), Data(selection.canonicalRef.utf8))
++        XCTAssertEqual(Data(opened.providerID.utf8), Data(selection.providerID.utf8))
++        XCTAssertEqual(opened.expectedSource, selection.expectedSource)
++        XCTAssertEqual(opened.sourceContext, selection.sourceContext)
++        XCTAssertEqual(opened.preferredSegmentRef, selection.preferredSegmentRef)
++        XCTAssertEqual(harness.reads.count, 2)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertNil(harness.parent.result)
++        XCTAssertNil(session.childDidDismiss(pair.id))
++        XCTAssertEqual(harness.opened.count, 1)
++    }
++
++    @MainActor
++    func testOrdinaryDismissalReturnsExactNonFirstOccurrenceAndRawQueryAfterFreshRead() async throws {
++        let current = try context([source(text: "needle a needle"), source(1)], query: " needle \n")
++        let harness = try Harness(current, originIndex: 1)
++        let session = try harness.makeSession()
++        let compare = try XCTUnwrap(session.compare(harness.result.matches[2].id))
++        await compare.value
++        let pair = try XCTUnwrap(session.state.pair)
++        session.hideChild(pair.id)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertEqual(harness.reads.count, 1)
++        let returned = try XCTUnwrap(session.childDidDismiss(pair.id))
++        await returned.value
++        XCTAssertEqual(harness.reads.count, 2)
++        XCTAssertEqual(harness.restored, [harness.origin.matchID])
++        let card = try XCTUnwrap(harness.parent.presentation)
++        XCTAssertEqual(card.index, 1)
++        XCTAssertEqual(card.match.id.occurrence, 1)
++        XCTAssertEqual(card.match.range, NSRange(location: 9, length: 6))
++        let restoredContext = try XCTUnwrap(harness.parent.context)
++        XCTAssertEqual(Data(restoredContext.query.utf8), Data(" needle \n".utf8))
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertTrue(harness.invalidated.isEmpty)
++    }
++
++    @MainActor
++    func testWrongAndDuplicateDismissalsCannotRetireAReplacementNavigator() async throws {
++        let current = try context([source(), source(1)])
++        let harness = try Harness(current)
++        let session = try harness.makeSession()
++        let compare = try XCTUnwrap(session.compare(harness.result.matches[1].id))
++        await compare.value
++        let pair = try XCTUnwrap(session.state.pair)
++        XCTAssertNil(session.childDidDismiss(UUID()))
++        XCTAssertEqual(session.state.pair?.id, pair.id)
++        XCTAssertEqual(harness.reads.count, 1)
++        let returned = try XCTUnwrap(session.childDidDismiss(pair.id))
++        await returned.value
++        let replacement = try harness.replace(with: current)
++        XCTAssertTrue(replacement.isLive)
++        XCTAssertNil(session.childDidDismiss(pair.id))
++        session.hideChild(pair.id)
++        XCTAssertTrue(replacement.isLive)
++        XCTAssertFalse(replacement.state.isRetired)
++        XCTAssertTrue(harness.parent.isCurrent(navigationID: harness.origin.id))
++        XCTAssertEqual(harness.reads.count, 2)
++        XCTAssertTrue(harness.invalidated.isEmpty)
++    }
++
++    @MainActor
++    func testFailedPostDismissalReaderCheckDropsIntentAndExplicitReturnCannotOpenIt() async throws {
++        let captures = try [source(), source(1, edition: "edition-B")]
++        let harness = try Harness(context(captures))
++        let session = try harness.makeSession()
++        let compare = try XCTUnwrap(session.compare(harness.result.matches[1].id))
++        await compare.value
++        let pair = try XCTUnwrap(session.state.pair)
++        session.recordReader(try captures[1].selection, childID: pair.id)
++        harness.readError = URLError(.timedOut)
++        let reader = try XCTUnwrap(session.childDidDismiss(pair.id))
++        await reader.value
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertTrue(harness.restored.isEmpty)
++        XCTAssertNil(session.state.pair)
++        XCTAssertEqual(harness.reads.count, 2)
++        XCTAssertFalse(session.state.isRetired)
++        harness.readError = nil
++        let returned = try XCTUnwrap(session.returnToOccurrence())
++        await returned.value
++        XCTAssertEqual(harness.reads.count, 3)
++        XCTAssertEqual(harness.restored, [harness.origin.matchID])
++        XCTAssertTrue(harness.opened.isEmpty)
++        XCTAssertNil(session.childDidDismiss(pair.id))
++    }
++}
+--- a/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md
++++ b/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md
+@@ -1292,3 +1292,16 @@
+ - Preserves the original difference admission and exact text-run algorithm, original14 Core methods, current Study543ce lineage, Pane/Find/Alignment/model/reader/insertion/renderer/provider/SDK ownership, and all four target configuration bodies. No producer or upstream source change.
+ - Own normal branch: codex/chatgpt-wave15-next-original-source-difference-review-20261209-r1. Evidence: docs/validation/20261209-next-source-difference-review/.
+ - Source-only proof: whole6+14 inverses; new16 Core and16 App methods. All Swift/Core/App/Native/provider/mounted/RTL/device/performance outcomes remain NOT_RUN. No retry, persistence or permission guarantee is introduced.
++
++
++## Original ExcerptFind result selection and comparison — Research continuation (2026-12-09)
++
++- Original author: agent-30674a23edc04dc3b3771c6d255c64dd / chat-b7578f4c020e43849da5337f9fd906ab. Own OPEN child1221363531770572 under original same-author1221210479402423.
++- Positive exact Root grant202032a2962d721c1cb9c6d5c32a8c3a229be4ca0b7e14cc6319fffce9ef3286; canonicalmsg-536605f008564becb01207631880066e. Base7fd48689cea98b1c14ec583ab281c23a964d7eb2/tree4574a0de288001ad7a6533d554ad2e6cb4c37a0c.
++- Exactly two existing downstream consumers: Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchExcerptFind.swift and Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchExcerptFindView.swift. Two new genuine fixtures: PinkhaResearchExcerptFindComparisonTests.swift under original PinkhaKitTests/Authoring/Research, and AnytypeTests/PinkhaResearchExcerptFindComparisonPresentationTests.swift.
++- Adds a live navigator over the actual bounded retained-text matches, direct occurrence choice, comparison of distinct matching capture UUIDs through unchanged current ComparisonView, exact-origin return, and consumed-once original reader handoff after matching actual child dismissal and a fresh original full-group read.
++- The full original search worker/value, raw query and locale identity, original UTF16 ranges, capture/occurrence/group ordinals, truthful4096/observed-extra-hit limit and all ten original test methods remain exact. Nonmatching, hidden, saved-empty and link-only members remain in the complete authority witness.
++- Full captured payloads, editions, licenses and unknown metadata pass unchanged to the original renderer. A saved-text match range is not provider positioning or native editor focus. No provider, Workspace/model, renderer, Pane/Find/Alignment/insertion, original Study, SDK, target or dependency change.
++- The actual View consumes the new production presentation/read boundary. New16 Core and16 App methods cover real state transitions, suspended-read replacement/cancel/close, full witnesses, actual dismissals and exact one-use reader outcomes with finite task cleanup.
++- All new Swift/Core/App/Native/mounted/RTL/device/provider/performance outcomes remain NOT_RUN. Canceling a UI read task does not claim that an original provider operation has drained. Existing historical original Core10 acceptance is retained separately and does not qualify this successor.
++- Own normal branch: codex/chatgpt-wave15-next-original-excerpt-find-comparison-20261209-r1. Source/inverse/fixture/target evidence: docs/validation/20261209-next-original-excerpt-find-comparison-r1/. Complete preceding178710B register remains unchanged.
