@@ -1,0 +1,11 @@
+# Original difference review integration R23
+
+This successor consumes the four frozen original Difference review bodies from product121c7573/finala29a02ac on the current original Home productcce4. Two original production files are replaced by the original author postimages and two genuine fixture files are added. All185 tracked R22 bodies remain exact. Four source bodies become newly tracked;458 selected R22 source bindings remain exact, one existing selected Core source is replaced by its exact author postimage and three selected inputs are added; no producer, provider, editor, SDK or configuration is replaced.
+
+The actual capability adds direct changed-passage selection, Previous/Next, local query over both changed texts and references, complete paired previews and the original reader route. Full current original DTO witnesses, exact source/segment identities and presentation/filter generations qualify each action. Unavailable, accepted zero differences and empty filtered results stay distinct. Existing insertion operations and original source/provider permission contracts remain unchanged.
+
+The whole176654-byte current exception register stays an exact prefix, followed only by the original2056-byte Difference appendix. The source inventory now contains189 tracked bodies /3734028 bytes and462 selected inputs /6856621 bytes (337 package and125 application grammar). The same14 tracked sources outside that selected cohort remain explicit separate acceptance work.
+
+The next selected inventory retains all519 previous Core methods and adds14 already existing original Difference/TextDifferences methods that were not selected before, plus16 genuine new Core methods:549 in46 classes. The App inventory retains all459 and adds16 genuine presentation methods:475 in20 fixture files. No original test is deleted or weakened, and these selections are not all package/application tests.
+
+The three exact independent Difference peer bodies are included unchanged. Source review is clear only. All new Swift/Core/App/Native/mounted UI/RTL/device/provider/performance acceptance is NOT_RUN. The existing actualSource432 and pending originalCore471 runtime controllers remain immutable and separate. The shared candidate ref is not advanced. A separate actual publication receipt records the real commit/ref and complete body/tree verification.
