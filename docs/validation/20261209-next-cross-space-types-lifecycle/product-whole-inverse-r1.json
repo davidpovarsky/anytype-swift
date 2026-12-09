@@ -1,0 +1,61 @@
+{
+  "chains": [
+    {
+      "from": "original",
+      "fromSHA256": "1f14f512aabbd93c3b4e09cf897b842753b5b7cb655592af31a7be32c9acf531",
+      "operations": [
+        {
+          "after": "    private let subscriptionBuilder: any CrossSpaceTypesSubscriptionBuilderProtocol\n    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol\n",
+          "before": "    private let subscriptionBuilder: any CrossSpaceTypesSubscriptionBuilderProtocol = Container.shared.crossSpaceTypesSubscriptionBuilder()\n    private let subscriptionStorageProvider: any SubscriptionStorageProviderProtocol = Container.shared.subscriptionStorageProvider()\n",
+          "index": 529
+        },
+        {
+          "after": "        self.subscriptionBuilder = Container.shared.crossSpaceTypesSubscriptionBuilder()\n        self.subscriptionStorageProvider = Container.shared.subscriptionStorageProvider()\n        self.subscriptionStorage = subscriptionStorageProvider.createSubscriptionStorage(subId: subscriptionBuilder.subscriptionId)\n    }\n\n    init(\n        subscriptionBuilder: any CrossSpaceTypesSubscriptionBuilderProtocol,\n        subscriptionStorageProvider: any SubscriptionStorageProviderProtocol\n    ) {\n        self.subscriptionBuilder = subscriptionBuilder\n        self.subscriptionStorageProvider = subscriptionStorageProvider\n",
+          "before": "",
+          "index": 1097
+        }
+      ],
+      "repoPath": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "to": "baseline",
+      "toSHA256": "c87315c46c7b3a1e4f2e76c281f95cd8f07ad0b016a1227cc28f787c1dd1422e"
+    },
+    {
+      "from": "baseline",
+      "fromSHA256": "c87315c46c7b3a1e4f2e76c281f95cd8f07ad0b016a1227cc28f787c1dd1422e",
+      "operations": [
+        {
+          "after": "    private var generation: UUID?\n    private var registration: Task<Bool, Never>?\n    private var stopping: (id: UUID, task: Task<Bool, Never>)?\n    private var requiresStop = false\n",
+          "before": "",
+          "index": 838
+        },
+        {
+          "after": "        guard !Task.isCancelled else { return }\n\n        if let retiring = stopping {\n            let stopped = await retiring.task.value\n            finishStopping(id: retiring.id, stopped: stopped)\n        }\n        // An unsuccessful stop leaves the original storage's cached query live.\n        // Only an explicit stop retry may clear that barrier.\n        guard !Task.isCancelled, stopping == nil, !requiresStop else { return }\n\n        if let registration {\n            _ = await registration.value\n            return\n        }\n        guard generation == nil else { return }\n\n        let current = UUID()\n        generation = current\n        allTypesStream.send([])\n",
+          "before": "",
+          "index": 2072
+        },
+        {
+          "after": "        let registering = Task { [weak self, subscriptionStorage] in\n            do {\n                try await subscriptionStorage.startOrUpdateSubscription(data: data) { [weak self] state in\n                    await self?.updateTypes(state, generation: current)\n                }\n                return true\n            } catch {\n                return false\n            }\n        }\n        registration = registering\n        let started = await withTaskCancellationHandler {\n            await registering.value\n        } onCancel: {\n            registering.cancel()\n        }\n\n        guard generation == current else { return }\n        registration = nil\n        if !started || Task.isCancelled {\n            generation = nil\n            allTypesStream.send([])\n            // A cancelled RPC may have committed before noticing cancellation.\n            // Keep its storage closed to a replacement until stop acknowledges.\n            if Task.isCancelled { requiresStop = true }\n",
+          "before": "        try? await subscriptionStorage.startOrUpdateSubscription(data: data) { [weak self] data in\n            guard let self else { return }\n            self.allTypesStream.send(data.items)\n",
+          "index": 2793
+        },
+        {
+          "after": "        // Invalidate callback authority and replay before the first suspension.\n        // The original Login already drains startup; retain the same boundary\n        // for a direct caller stopping during registration.\n        generation = nil\n        allTypesStream.send([])\n\n        if let retiring = stopping {\n            let stopped = await retiring.task.value\n            finishStopping(id: retiring.id, stopped: stopped)\n            return\n        }\n\n        requiresStop = true\n        let pending = registration\n        registration = nil\n        pending?.cancel()\n        let id = UUID()\n        let retiring = Task { [subscriptionStorage] in\n            _ = await pending?.value\n            do {\n                try await subscriptionStorage.stopSubscription()\n                return true\n            } catch {\n                return false\n            }\n        }\n        stopping = (id, retiring)\n        let stopped = await retiring.value\n        finishStopping(id: id, stopped: stopped)\n    }\n\n    private func updateTypes(_ state: SubscriptionStorageState, generation current: UUID) {\n        guard !Task.isCancelled, generation == current else { return }\n        allTypesStream.send(state.items)\n    }\n\n    private func finishStopping(id: UUID, stopped: Bool) {\n        // Several callers can await the same cleanup. Its late waiter must not\n        // retire a newly registered generation or a newer cleanup operation.\n        guard stopping?.id == id else { return }\n        stopping = nil\n        requiresStop = !stopped\n",
+          "before": "        try? await subscriptionStorage.stopSubscription()\n",
+          "index": 3830
+        }
+      ],
+      "repoPath": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "to": "candidate",
+      "toSHA256": "86ba4ad08019fb6dc3f7bd44d708cfa1b902a4948f882c862ee69e78c72f5dbb"
+    }
+  ],
+  "execution": "GCP source construction only; no Swift or Native",
+  "originalProtocolAndQuerySemanticsRetained": true,
+  "sameComplete15Fixture": {
+    "bytes": 26635,
+    "gitBlob": "b50ff2ef147c83d89027d214a4a7afd580eb2a7b",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/CrossSpaceTypesStorageLifecycleTests.swift",
+    "sha256": "b427f33537531096e15491c051252a7bcaec42c33043fb61692e653f2285f725"
+  },
+  "schema": "original-types-whole-source-inverse/1"
+}

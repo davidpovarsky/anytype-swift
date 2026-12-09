@@ -1,0 +1,444 @@
+{
+  "actualBehavior": "Original types consumer clears replay before stop suspension, retires callback generation, drains retained registration before original unsubscribe and requires explicit successful stop retry after unsubscribe failure. Whole ObjectDetails and original query/order/getter remain unchanged.",
+  "appMembership": {
+    "bytes": 976,
+    "gitBlob": "c0aee261a509eac40401aaa85893f0d61491f816",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/original-app-target-source-membership-r1.json",
+    "sha256": "72a6c066c2f56c0058dbe3d89837e4b4b73dd6c7e7760b97a4827a0ebfd4bddc"
+  },
+  "atUTC": "2026-12-09T02:05:13.210527+00:00",
+  "baselineRef": "573c33f57b9d1dcf732f16eea453ff4c31db213e",
+  "branch": "codex/chatgpt-wave15-next-cross-space-types-lifecycle-20261209",
+  "callerBoundary": "Original Login cancels and drains startup before account services stop. No new Login race or mounted UI incident is asserted.",
+  "candidateRef": "291b06f53a19b0aa42ad704089c3336c49d811ba",
+  "docsPrefix": "docs/validation/20261209-next-cross-space-types-lifecycle/",
+  "exactProductPaths": [
+    "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+    "AnytypeTests/Services/CrossSpaceTypesStorageLifecycleTests.swift"
+  ],
+  "fixedGitGraph": {
+    "baselineChangedFiles": [
+      {
+        "gitBlob": "50199f4863d96e22c72095e84de53c06cd6dc061",
+        "path": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+        "status": "modified"
+      },
+      {
+        "gitBlob": "b50ff2ef147c83d89027d214a4a7afd580eb2a7b",
+        "path": "AnytypeTests/Services/CrossSpaceTypesStorageLifecycleTests.swift",
+        "status": "added"
+      }
+    ],
+    "baselineParent": "83eac610282470663ef9ae493070ee4576f07d49",
+    "candidateChangedFiles": [
+      {
+        "gitBlob": "ee6a82ee8f625186a5c97cbec43191ecd5cd109d",
+        "path": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+        "status": "modified"
+      }
+    ],
+    "candidateParent": "573c33f57b9d1dcf732f16eea453ff4c31db213e"
+  },
+  "freeze": {
+    "bytes": 19546,
+    "gitBlob": "db2d1de1a9a037de8c179e86d4546ffd803c3c2d",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/source-freeze-r1.json",
+    "sha256": "9d96f783e33c6ebee16f47c3c9a8dc5b3b9dd839ac104a8387e50ed470ef755c"
+  },
+  "genuineFixtureMethods": [
+    "testOriginalBuilderAndProviderKeepOneVaultWideSubscription",
+    "testInitialSequenceIsEmpty",
+    "testCompleteTypeValuesAndOrderArePreserved",
+    "testLateSubscriberReplaysCurrentTypes",
+    "testStopClearsReplayForNewSubscriber",
+    "testStopPublishesEmptyToAttachedOriginalSequence",
+    "testFailedNextAccountDoesNotReplayPreviousTypes",
+    "testSameQueryRestartUsesFreshAccountRecords",
+    "testFailedRegistrationAllowsExplicitRetry",
+    "testLateOriginalEventAfterStopCannotRefillReplay",
+    "testCallbackIsRetiredBeforeSuspendedUnsubscribeCompletes",
+    "testStopDrainsRegistrationBeforeUnsubscribe",
+    "testStartWaitsForSuspendedStopBeforeFreshRegistration",
+    "testFailedUnsubscribeRequiresExplicitStopRetry",
+    "testCancelledRegistrationCannotPublishOrBypassRequiredStop"
+  ],
+  "independentSourcePeer": "PENDING",
+  "limitations": [
+    "All 15 Swift/App fixtures are NOT_RUN; no compilation, discovery, Native, device or mounted account acceptance.",
+    "Already delivered or downstream throttled values cannot be retracted.",
+    "An unlabelled provider event through a newly installed callback cannot be independently assigned to an account by this consumer.",
+    "Cancellation after already committed registration is not retroactively undone; original account shutdown/drain remains required.",
+    "Two 50 ms inverted fixture observations cover finite scheduling boundaries only, with no performance or all-interleaving claim.",
+    "Original provider, RPC, Auth/Login, DI, subscription cache and production timeout mechanisms are unchanged."
+  ],
+  "originalAppTarget": {
+    "bytes": 166737,
+    "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-app-target/project.pbxproj",
+    "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6"
+  },
+  "originalRef": "83eac610282470663ef9ae493070ee4576f07d49",
+  "owner": {
+    "agent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "run": "chat-3c33b21eeb3f4aae90058dc1f3074308"
+  },
+  "ownership": {
+    "bytes": 1930,
+    "gitBlob": "4cde8d4271eedc101b657c6751f63ac88353e3d4",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/original-owned-source-scope-r1.json",
+    "sha256": "0c84ca04c952353de4171c86a07d4d4a25604bb5d2dabbc950b54304b65865bf"
+  },
+  "parentTask": "1220709844622733",
+  "productSourceFiles": [
+    {
+      "bytes": 1735,
+      "gitBlob": "a300927c0d9ae0e282d2860834794e5ed62c81c0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original/Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "phase": "original",
+      "repoPath": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "sha256": "1f14f512aabbd93c3b4e09cf897b842753b5b7cb655592af31a7be32c9acf531"
+    },
+    {
+      "bytes": 2246,
+      "gitBlob": "50199f4863d96e22c72095e84de53c06cd6dc061",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/baseline/Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "phase": "baseline",
+      "repoPath": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "sha256": "c87315c46c7b3a1e4f2e76c281f95cd8f07ad0b016a1227cc28f787c1dd1422e"
+    },
+    {
+      "bytes": 5380,
+      "gitBlob": "ee6a82ee8f625186a5c97cbec43191ecd5cd109d",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/candidate/Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "phase": "candidate",
+      "repoPath": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "sha256": "86ba4ad08019fb6dc3f7bd44d708cfa1b902a4948f882c862ee69e78c72f5dbb"
+    },
+    {
+      "bytes": 26635,
+      "gitBlob": "b50ff2ef147c83d89027d214a4a7afd580eb2a7b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/baseline/AnytypeTests/Services/CrossSpaceTypesStorageLifecycleTests.swift",
+      "phase": "baseline",
+      "repoPath": "AnytypeTests/Services/CrossSpaceTypesStorageLifecycleTests.swift",
+      "sha256": "b427f33537531096e15491c051252a7bcaec42c33043fb61692e653f2285f725"
+    },
+    {
+      "bytes": 26635,
+      "gitBlob": "b50ff2ef147c83d89027d214a4a7afd580eb2a7b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/candidate/AnytypeTests/Services/CrossSpaceTypesStorageLifecycleTests.swift",
+      "phase": "candidate",
+      "repoPath": "AnytypeTests/Services/CrossSpaceTypesStorageLifecycleTests.swift",
+      "sha256": "b427f33537531096e15491c051252a7bcaec42c33043fb61692e653f2285f725"
+    }
+  ],
+  "protectedOriginalContracts": [
+    {
+      "bytes": 2004,
+      "gitBlob": "50648745e91360e1dd3700c4bc78eee684a6e200",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/Models/Documents/Events/Model/EventBunchSubscribtion.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/Models/Documents/Events/Model/EventBunchSubscribtion.swift",
+      "sha256": "f40d1e6c6fdec92edda6254c616e30dd6c27d10e4649b563d858fd03b5e153fd"
+    },
+    {
+      "bytes": 1675,
+      "gitBlob": "d28e55bd1e31bbb3380b52661f1b2603e6f421f3",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/Models/Documents/Events/Model/EventsBunch.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/Models/Documents/Events/Model/EventsBunch.swift",
+      "sha256": "d22211e73cff92fec10215bec2f2d411dbc5985e905c397c4e622848f6096ad8"
+    },
+    {
+      "bytes": 5218,
+      "gitBlob": "4b6edb9d389205addb2fae02cd4dcfab4444a7c8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/Models/Extensions/ObjectDetailsExtensions.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/Models/Extensions/ObjectDetailsExtensions.swift",
+      "sha256": "0acf1d57f0bb68e14010d0b1198e738e7236aa5fb713b3069e34e5fa772fd8fa"
+    },
+    {
+      "bytes": 74859,
+      "gitBlob": "81179c48da6da1479d9db347e49f7ccc87e12a00",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/UnifiedSearch/UnifiedSearchViewModel.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/Search/UnifiedSearch/UnifiedSearchViewModel.swift",
+      "sha256": "760b21483adc649f79a0f776e43fe4dc9932ce96ffbf89652f7201141093b6a1"
+    },
+    {
+      "bytes": 18567,
+      "gitBlob": "4f86624cc4f6c98de39811b818eadf32cf2ddf4a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/Auth/LoginStateService.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/Auth/LoginStateService.swift",
+      "sha256": "8eaaa4ad9bc5bc757a18dc1c9b982cf4cb9c1af97f0d5a303b4206a993c4afb6"
+    },
+    {
+      "bytes": 1735,
+      "gitBlob": "a300927c0d9ae0e282d2860834794e5ed62c81c0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesStorage.swift",
+      "sha256": "1f14f512aabbd93c3b4e09cf897b842753b5b7cb655592af31a7be32c9acf531"
+    },
+    {
+      "bytes": 1725,
+      "gitBlob": "3cc9784197f00007c904fad9a9cc408877893bf7",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesSubscriptionBuilder.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/CrossSpaceTypes/CrossSpaceTypesSubscriptionBuilder.swift",
+      "sha256": "b3a00abb468ce7e765c41c9f815e7bfda9852791928d8da81dfd2b64fcd52214"
+    },
+    {
+      "bytes": 19205,
+      "gitBlob": "5aa2e8e5883b19c05035bcbc93d862755a88cc90",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "sha256": "c744ae4e0263041a4879bab13cae69007feb8f7f5742304c3e0ec39d285c8052"
+    },
+    {
+      "bytes": 8435,
+      "gitBlob": "e05e133539fb09fc58505b8cb3caa03d116da5f8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorage.swift",
+      "sha256": "84c5d40c48ccec1a499dc9f8fdb7edb3df24028a09d2cd271a58f17498e9d7bc"
+    },
+    {
+      "bytes": 1323,
+      "gitBlob": "ec11fa10dfd9bcae8e24198d7b33ead3df302f8b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorageProvider.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorageProvider.swift",
+      "sha256": "3f9d567d9ee5f3789b6fa20ce092f3f75eb4ab66b293d5cd854b2d95fd780594"
+    },
+    {
+      "bytes": 188,
+      "gitBlob": "c695e8ffc261a471ded8f53fe8083917442b6300",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorageState.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionStorageState.swift",
+      "sha256": "a49e50b3dc75ec17c60a35f915637b6d949d7c01e1a5cead730f9768966c7da0"
+    },
+    {
+      "bytes": 2981,
+      "gitBlob": "c74f287fe29399d90bf033ee6274c65f3e485b7f",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionToggler.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionToggler.swift",
+      "sha256": "b7aabc9571ad6f407744ad1c09fed074a462c051eaa6a4c03b0f7bf369c2ac68"
+    },
+    {
+      "bytes": 190,
+      "gitBlob": "e80f55767127b56809d3444b6555fe86b87e2fa8",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionTogglerResult.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Anytype/Sources/ServiceLayer/SubscriptionsToggler/Internals/SubscriptionTogglerResult.swift",
+      "sha256": "3a98f5310221cc00e885a40d2aa860e4bdfe2b8a9b7a131d36e8a93885b9a20b"
+    },
+    {
+      "bytes": 1251,
+      "gitBlob": "cba64fc41e3009888c55021abc251dede890bd84",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/AsyncTools/Sources/AsyncTools/AnyAsyncSequence.swift",
+      "sha256": "3fbe7e378cb9c7d9c4b9839af5965f2a3df4561e2f01068d69b6e7908d4fdfa5"
+    },
+    {
+      "bytes": 2638,
+      "gitBlob": "d2c5640db8a4230dc75422ab9f89f0e96c3bd7e0",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/AsyncTools/Sources/AsyncTools/AsyncToManyStream.swift",
+      "sha256": "d7237b6274be25c4f0650749556c5cd3a77379af479cc4c688ce302a2d978c32"
+    },
+    {
+      "bytes": 38265,
+      "gitBlob": "0f0ef610389ea633f3b892764b6cd24077c2b165",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/Services/Sources/Generated/BundledPropertiesValueProvider.swift",
+      "sha256": "04d2434697110393810793139d534e0c80ec44f538142780e9b2f1536d983bcb"
+    },
+    {
+      "bytes": 4336,
+      "gitBlob": "d1f7a6f1e6fc4447f6a49f34141b9235561f2612",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Details/BundledPropertyValueProvider+CustomProperties.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/Services/Sources/Models/Details/BundledPropertyValueProvider+CustomProperties.swift",
+      "sha256": "da7aab9c2c068d163b6b2483a2d4df5e5b30a1693b85d4b8efec89bbeb05f449"
+    },
+    {
+      "bytes": 1823,
+      "gitBlob": "f1e2522941e1b562978fc37994e7bac15cc3a0dc",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Details/ObjectDetails.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/Services/Sources/Models/Details/ObjectDetails.swift",
+      "sha256": "6cc61e2d19350790f3fe41636fedcfd807054d835637322cdaf2b0ff3103a778"
+    },
+    {
+      "bytes": 1748,
+      "gitBlob": "46ecba9da7650b8dfa0f7147f20ebd8f14b6fa47",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Details/Storage/ObjectDetailsStorage+Events.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/Services/Sources/Models/Details/Storage/ObjectDetailsStorage+Events.swift",
+      "sha256": "cb7bef8107f0f54eee732a1c4b6a2c4e55e91441143d9a27c86abaeb59f43564"
+    },
+    {
+      "bytes": 1025,
+      "gitBlob": "85c39e07e81ce387151b091209887be130c99698",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Details/Storage/ObjectDetailsStorage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/Services/Sources/Models/Details/Storage/ObjectDetailsStorage.swift",
+      "sha256": "11788a89129f5f8da947641a14b648f93125df6a7b63c7fc86db2f03392dbd44"
+    },
+    {
+      "bytes": 5697,
+      "gitBlob": "385f41536f9d998fd79fdb94bcb042ce0884f828",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/Extensions/DetailsLayoutExtension.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/Services/Sources/Models/Extensions/DetailsLayoutExtension.swift",
+      "sha256": "4058f813601f8d9c41f228f83294e689619dce7e73f9fe0aabf62533945a0647"
+    },
+    {
+      "bytes": 107,
+      "gitBlob": "6d6848aef7833f9f5fb764c5bcc178670bce40cf",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/MiddlewareEventMessage.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/Services/Sources/Models/MiddlewareEventMessage.swift",
+      "sha256": "f9cbe786a46ccb7b72bd435b01902e623518e0114f92fa70a7fc4903bcb46eb4"
+    },
+    {
+      "bytes": 3154,
+      "gitBlob": "155b75f5036c1f2fc007cbc224f4d79aa8fe9912",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/original-contracts/Modules/Services/Sources/Models/SubscriptionData/SubscriptionData.swift",
+      "ref": "83eac610282470663ef9ae493070ee4576f07d49",
+      "repoPath": "Modules/Services/Sources/Models/SubscriptionData/SubscriptionData.swift",
+      "sha256": "9772b73ac9eb6f87287d484cce371df6a82079d4d4c0bc756dcf01d4bb3594aa"
+    }
+  ],
+  "publicClassification": "Own source and fixture, full own inverse, source metadata, complete original public contract hashes and own source-check results only. Raw project, canonical owner, command, lease and API packets remain GCP-private.",
+  "queryKeys": [
+    "id",
+    "name",
+    "pluralName",
+    "uniqueKey",
+    "spaceId",
+    "resolvedLayout",
+    "recommendedLayout",
+    "iconEmoji",
+    "iconName",
+    "iconOption",
+    "isHidden",
+    "isDeleted",
+    "lastUsedDate"
+  ],
+  "repository": "davidpovarsky/anytype-swift",
+  "resource": {
+    "NativeAllocated": false,
+    "rolePath": "/mnt/development/projects/evidence/pinkha-next-255b921a/current-native-role-dispositions-20261208-0724-r1/root-current-source-role-after-bookmark15-r6-qualified-r1.json",
+    "roleSHA256": "3a7e0cc00d515a39fff3a116dd54394b3f1f6b44db607bdcf36e3d2c710f3781",
+    "sourceDiskMiB": 64,
+    "sourceRAMMiB": 256
+  },
+  "root": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1",
+  "safeDocs": [
+    {
+      "bytes": 5013,
+      "gitBlob": "8fcf1f8db44bc491477ab3fc54b58e1caffb2ca9",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/README.md",
+      "repoPath": "docs/validation/20261209-next-cross-space-types-lifecycle/README.md",
+      "sha256": "1f42b6371523f0e9ef8200da667f42e15b29d559c140c6c595016a2ac618148f"
+    },
+    {
+      "bytes": 6664,
+      "gitBlob": "ddff6a8a0a4610e47d328ecc6955f67f25c546b5",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/product-whole-inverse-r1.json",
+      "repoPath": "docs/validation/20261209-next-cross-space-types-lifecycle/product-whole-inverse-r1.json",
+      "sha256": "777e9a625bd00ba3ad4f15cd1a1ccf90f0aaa2b83832fcbad5be4306c99ea7ef"
+    },
+    {
+      "bytes": 5598,
+      "gitBlob": "b2549e0f0c85d2d37c84d12ce4a970659f4f507a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/verify-complete-original-types-source-r1.py",
+      "repoPath": "docs/validation/20261209-next-cross-space-types-lifecycle/verify-complete-original-types-source-r1.py",
+      "sha256": "f9bafa08beda912844edce1c80468eb18bb86cd266b5583f2c8a169fde0ef05e"
+    },
+    {
+      "bytes": 13171,
+      "gitBlob": "a05153ca6a908b0afc01b5871b31453ce362988a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/actual-original-source-conservation-r1.json",
+      "repoPath": "docs/validation/20261209-next-cross-space-types-lifecycle/actual-original-source-conservation-r1.json",
+      "sha256": "4354459b5af8a9ffb2b30f387149ec88cfb419dabe9db97ceea5867a49d1dffd"
+    },
+    {
+      "bytes": 1930,
+      "gitBlob": "4cde8d4271eedc101b657c6751f63ac88353e3d4",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/original-owned-source-scope-r1.json",
+      "repoPath": "docs/validation/20261209-next-cross-space-types-lifecycle/original-owned-source-scope-r1.json",
+      "sha256": "0c84ca04c952353de4171c86a07d4d4a25604bb5d2dabbc950b54304b65865bf"
+    },
+    {
+      "bytes": 976,
+      "gitBlob": "c0aee261a509eac40401aaa85893f0d61491f816",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/original-app-target-source-membership-r1.json",
+      "repoPath": "docs/validation/20261209-next-cross-space-types-lifecycle/original-app-target-source-membership-r1.json",
+      "sha256": "72a6c066c2f56c0058dbe3d89837e4b4b73dd6c7e7760b97a4827a0ebfd4bddc"
+    },
+    {
+      "bytes": 2156,
+      "gitBlob": "16268913b19ebe0155bd519173eadae770ced34b",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/actual-original-source-check-execution-r1.json",
+      "repoPath": "docs/validation/20261209-next-cross-space-types-lifecycle/actual-original-source-check-execution-r1.json",
+      "sha256": "4c816723e194351fdeb538b3aff74af5b6d1a7243ee519dd97686ccd78db5e75"
+    }
+  ],
+  "schema": "original-types-complete-source-review-entry/1",
+  "sourceCheck": {
+    "actualExit": 0,
+    "actualProof": {
+      "bytes": 13171,
+      "gitBlob": "a05153ca6a908b0afc01b5871b31453ce362988a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/actual-original-source-conservation-r1.json",
+      "sha256": "4354459b5af8a9ffb2b30f387149ec88cfb419dabe9db97ceea5867a49d1dffd"
+    },
+    "checker": {
+      "bytes": 5598,
+      "gitBlob": "b2549e0f0c85d2d37c84d12ce4a970659f4f507a",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/verify-complete-original-types-source-r1.py",
+      "sha256": "f9bafa08beda912844edce1c80468eb18bb86cd266b5583f2c8a169fde0ef05e"
+    },
+    "completeStderr": "",
+    "completeStdout": "{\"proof\": {\"path\": \"/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/actual-original-source-conservation-r1.json\", \"bytes\": 13171, \"sha256\": \"4354459b5af8a9ffb2b30f387149ec88cfb419dabe9db97ceea5867a49d1dffd\", \"gitBlob\": \"a05153ca6a908b0afc01b5871b31453ce362988a\"}, \"methods\": 15, \"contracts\": 23, \"wholeOperations\": 6, \"Swift\": \"NOT_RUN\", \"App\": \"NOT_RUN\", \"Native\": \"NOT_RUN\"}\n",
+    "elapsedSeconds": 0.18,
+    "host": "GCP",
+    "interpreter": "python3",
+    "noSwiftOrAppExecution": true,
+    "schema": "original-types-source-check-first-execution/1",
+    "sourceOnly": true,
+    "stderr": {
+      "bytes": 0,
+      "gitBlob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/source-conservation-first-execution-r1.stderr",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "stdout": {
+      "bytes": 447,
+      "gitBlob": "b63f42bd1b04646f4b9cb082e21a71109f78c451",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/source-conservation-first-execution-r1.stdout",
+      "sha256": "c6e71bd14e6930187f9d5676838f82d0a39bc2bdd003822fbf60339aa3289043"
+    }
+  },
+  "task": "1221306740384039",
+  "wholeInverse": {
+    "bytes": 6664,
+    "gitBlob": "ddff6a8a0a4610e47d328ecc6955f67f25c546b5",
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-types-lifecycle-preclaim-r1/source-r1/docs/product-whole-inverse-r1.json",
+    "sha256": "777e9a625bd00ba3ad4f15cd1a1ccf90f0aaa2b83832fcbad5be4306c99ea7ef"
+  },
+  "wholeOperationCounts": [
+    2,
+    4
+  ]
+}
