@@ -1,0 +1,181 @@
+{
+  "schema": "pinkha-independent-original-study-comparison-semantic-source-review/1",
+  "reviewer": "agent-0db136745c644c7385a477fb533ca4a9",
+  "run": "chat-cafe66b7766647a3a98bc61fd1bfee0d",
+  "grantSHA256": "c93ef1c50bed65d92ef8e18535c0c97680519b36ffe8833dc4395a6505436cc9",
+  "task": "1221363406064673",
+  "disposition": "SOURCE_CLEAR_PENDING_NATIVE_ACCEPTANCE",
+  "concreteSourceBlockers": [],
+  "productCommit": "543ce23ed0b73a96567b6611d5f57233f09b43b8",
+  "productTree": "7a4b2b9d4302ecd36dd4157350fa7556682d9d7f",
+  "finalCommit": "93cea11c49a6736001171dfe1535fa90708cee95",
+  "finalTree": "aa470edcef2e70d80054df0884852605f3577e15",
+  "base": "3c4e290d60d0805402ce32e484008fdadff0453e",
+  "reviewScope": {
+    "completeNewSourceBodies": 4,
+    "completeNewSourceBytes": 105820,
+    "completeNewFixtureMethods": 32,
+    "methodSplit": {
+      "newCore": 16,
+      "newApp": 16,
+      "unchangedCore": 27,
+      "focusedCore": 43
+    },
+    "originalFunctionsIndependentlyHashMatched": 40,
+    "exactWholeSourceInverseOperations": [
+      7,
+      9
+    ],
+    "protectedOriginalWholeBodies": 12,
+    "originalTargetConfigurationBodies": 4,
+    "productionCallerBoundariesRead": [
+      "PinkhaResearchWorkspaceView.startSourceStudy / admitsSourceStudy / original Study sheet",
+      "PinkhaResearchWorkspaceModel.topicDocumentsInput / validateTopicDocumentsSnapshot / validateTopicDocumentsRead",
+      "PinkhaSourceComparisonView.init / exact original open(document:pane:source:segmentRef:)",
+      "PinkhaResearchTopicDocuments.Input whole ordered payload/scope equality",
+      "PinkhaCollectedSourceReview.Input and PinkhaSourceComparisonPane original capture/provider behavior"
+    ],
+    "sourceMechanicsOnly": "No Swift parsing, typechecking, XCTest or runtime controller was run by this peer."
+  },
+  "findings": [
+    {
+      "id": "STUDY-ORIGINAL-CONSUMPTION",
+      "source": "PinkhaResearchSourceStudyView.swift: showComparison, comparison boundary and chooser",
+      "conclusion": "The original Study owns a transient comparison consumer. The actual renderer, repository, provider, editor owner and stored capture models remain original and unchanged.",
+      "reasoning": "The production boundary calls the existing Workspace snapshot/read/current-input methods. The chooser passes exactly the two complete PinkhaCollectedSource values and the original inspectorRepository to PinkhaSourceComparisonView. The new code does not manufacture retained text, choose an edition by display title, write the collected basket, or implement a provider.",
+      "fixtureExamples": [
+        "testSameReferenceEditionsAndRepeatedCapturesRemainDistinctCompleteValues",
+        "testLinkOnlyPartnerRetainsOriginalPayloadWithoutInventingSavedText"
+      ]
+    },
+    {
+      "id": "STUDY-COMPLETE-WITNESS",
+      "source": "PinkhaResearchSourceStudyComparisonState.completeCompare / completeReturn / consumeReader; original TopicDocuments.Input",
+      "conclusion": "Every accepted pair, return and reader handoff validates the complete original ordered group, including hidden and link-only members.",
+      "reasoning": "The existing Input uses sourceSnapshotID, raw UTF-8 scope/group and canonical complete encoded capture payloads. Search only selects visible original candidates. A current request cannot replace the witness with its visible rows, two chosen captures, title or normalized String equality.",
+      "fixtureExamples": [
+        "testFilteredChoicesStillValidateHiddenAndLinkOnlyMembers",
+        "testRawUTF8ScopeGenerationOrderAndMembershipChangesRejectPair",
+        "testCompleteOpaquePayloadAndUnicodeBytesRemainComparisonAuthority",
+        "testHiddenPayloadChangeAcrossAdmissionReturnAndReaderFailsClosed"
+      ]
+    },
+    {
+      "id": "STUDY-ORIGIN-AND-FRESH-RETURN",
+      "source": "PinkhaResearchSourceStudyState.beginComparison / completeComparisonReturn; ComparisonState.completeReturn",
+      "conclusion": "The origin is a saved-capture UUID plus original saved index. Beginning comparison retires the prior card before any suspension, and a successful return creates a new presentation after a fresh authorized read.",
+      "reasoning": "The parent retains the immutable study and origin, clears card/index authority and rotates generation. Completion rechecks the exact origin and uses the existing request/complete path. The disappearing old card cannot retire the chooser because its presentation UUID is no longer current. No old card is restored after a failed read.",
+      "fixtureExamples": [
+        "testComparisonRetiresCardAndKeepsExactOriginAndCollectedCandidateOrder",
+        "testOnlyMatchingActualDismissalReturnsOriginWithFreshPresentationOnce",
+        "testFailedReturnNeedsExplicitNewReadAndCannotRevivePriorCard",
+        "testOnlyActualMatchingDismissalStartsOneFreshOriginRead"
+      ]
+    },
+    {
+      "id": "STUDY-ACTUAL-CHILD-DISMISSAL",
+      "source": "PinkhaResearchSourceStudyComparisonChooser.sheet, displayedChildID; ComparisonState.hide / didDismiss",
+      "conclusion": "Setting the sheet binding to nil only hides the child. A matching captured child UUID is required for the actual onDismiss callback to start return or reader validation.",
+      "reasoning": "The renderer is keyed with pair.id, records that ID on appearance, and callbacks capture the same pair. A foreign or repeated dismissal cannot consume the active child. While a pair exists, a new pair/Return action cannot bypass its dismissal. Replaced parent sessions fail the original host identity fence.",
+      "fixtureExamples": [
+        "testOnlyActualMatchingDismissalStartsOneFreshOriginRead",
+        "testForeignChoicesAndOldDismissalDoNotReadOrReplaceCurrentChoice",
+        "testOnlyMatchingActualDismissalReturnsOriginWithFreshPresentationOnce"
+      ],
+      "limit": "The callback ordering has been source-reviewed; a mounted SwiftUI nested-sheet/device exercise has not run."
+    },
+    {
+      "id": "STUDY-READER-ONE-USE",
+      "source": "Original PinkhaSourceComparisonView.open; ComparisonState.recordReader / consumeReader; production boundary.open",
+      "conclusion": "The exact original renderer selection is retained once, validated after matching dismissal and a fresh full-group read, and consumed once before the original synchronous reader callback.",
+      "reasoning": "The unchanged renderer validates its actual pane/current capture/document and derives readingSelection with its exact segment, edition and expected source. The consumer does not recalculate it. After the read, the child and parent each consume their authority before model.openSource. No await separates final current-parent/snapshot checks from open. Failed read or payload validation clears the intent; returning to the excerpt cannot replay it.",
+      "fixtureExamples": [
+        "testRendererSelectionIsPreservedAndConsumedOnlyAfterMatchingDismissal",
+        "testChangedFullInputConsumesReaderIntentWithoutAllowingAnotherOpen",
+        "testOriginalRendererIntentOpensOnceOnlyAfterDismissalAndFreshRead",
+        "testReaderFailureNeverRetriesTheOpenWhenReturningToExcerpt"
+      ],
+      "limit": "This is source-level single-use and authorization analysis, not actual reader UI or provider acceptance."
+    },
+    {
+      "id": "STUDY-STALE-AND-CANCELLED-READS",
+      "source": "PinkhaResearchSourceStudyComparisonSession.perform / cancelTask / retire / checkAdmission",
+      "conclusion": "Request generation, operation UUID, parent identity and original snapshot validation fence stale or cancelled reads and their errors.",
+      "reasoning": "Each explicit admitted action claims its state request synchronously. Returning may supersede an in-flight pair read; the old result/error cannot publish or invalidate a replacement. Before and after awaiting the original read, the actual consumer checks cancellation/current identity; currentInput is then fully compared without another suspension. Cancellation is correctly treated as a publication fence and never as proof of provider process drainage.",
+      "fixtureExamples": [
+        "testClosingParentDuringUncooperativeReadPreventsPairAndReader",
+        "testLatePairResultOrErrorCannotReplaceNewStudyPresentation",
+        "testReturnCanSupersedeHeldPairReadWithoutLatePublication",
+        "testLateReturnSuccessOrErrorCannotReplaceCurrentStudy",
+        "testTaskCancellationFencesProviderCompletionWithoutClaimingDrain"
+      ]
+    },
+    {
+      "id": "STUDY-ORIGINAL-PRODUCT-PRESENTATION",
+      "source": "Comparison chooser and original Study controls",
+      "conclusion": "The consumer uses original capture order, retained position, original title/edition values, localized Hebrew/English controls and the existing comparison renderer.",
+      "reasoning": "Repeated references and editions remain separate UUID captures. Link-only partners are labeled honestly and use the original reader. Original snapshot checks used during body evaluation bind generation/owner/scope and do not re-encode all stored capture text per row. Search and empty-state behavior are based on the original board projection.",
+      "fixtureExamples": [
+        "testHebrewEnglishPositionAndLinkOnlyChoiceUseActualConsumerValues",
+        "testNoPartnerAndLargeRepeatedGroupPreserveCountsOrderAndBytes"
+      ],
+      "limit": "No measured performance, visual RTL, keyboard, VoiceOver, iPhone or iPad acceptance is inferred."
+    },
+    {
+      "id": "STUDY-GENUINE-FIXTURE-BOUNDARIES",
+      "source": "PinkhaResearchSourceStudyComparisonTests and PinkhaResearchSourceStudyComparisonSessionTests",
+      "conclusion": "The new 16 Core and 16 App methods exercise actual production states/consumer with exact captures and controlled read boundaries; no editor owner or provider is fabricated.",
+      "reasoning": "App fixtures hold the actual consumer's awaited read, release every gate, join returned Tasks and inspect publication/navigation counts. The full production Workspace wiring is separately source-reviewed. All 27 original Core methods reside in unchanged original files; all original assertions and targets remain intact.",
+      "staticCallSites": {
+        "XCTAssert": 235,
+        "XCTUnwrap": 55,
+        "XCTFail": 2
+      },
+      "runtime": "All new methods NOT_RUN; static call-site counts are not executed assertions."
+    }
+  ],
+  "originalPreservation": {
+    "sourceChanges": "Only the two original Study consumer files, two new genuine fixture files and the author's appended provenance entry.",
+    "renderersProvidersWorkspaceAndModels": "All protected originals are retained; no ownership takeover.",
+    "originalMethods": "Core 27 unchanged; original 40 function bodies checked with the explicitly declared comparison cleanup/control additions and whole inverses.",
+    "targets": "PinkhaKitTests / Tests/PinkhaKitTests and synchronized AnytypeTests 03C5C53F22DFD90C00DD91DE, original Anytype scheme/Debug test plan unchanged.",
+    "historicalFailures": "Prior native, color/copy, source, process and resource evidence is untouched.",
+    "currentRootNativeCohort": "Existing actual Source432/Core471 controls and runtime phases remain separate; these new 16 Core and 16 App methods have not been silently added to them."
+  },
+  "requiredActualAcceptance": [
+    "Compile and run the exact original Core target with the 27 preserved plus 16 new focused methods on the authorized Apple route.",
+    "Compile and run all 16 new App consumer methods in the unchanged original synchronized AnytypeTests target.",
+    "Exercise nested comparison sheet dismissal, return to the exact saved-capture position, and reader opening once on real iPhone/iPad UI.",
+    "Exercise original parent close/replacement and owner/group change while reads are pending, including ordinary failure and cancellation.",
+    "Verify Hebrew/RTL, search, link-only/same-reference editions, accessibility and long-group behavior in the actual app."
+  ],
+  "scopeCounters": {
+    "Mac": 0,
+    "SwiftCompiler": 0,
+    "Native": 0,
+    "productSourceWrites": 0,
+    "controlWrites": 0,
+    "refWrites": 0,
+    "sharedAsanaWrites": 0
+  },
+  "action": "The frozen original source is suitable for Root's normal source intake. Runtime acceptance and every required original gate remain open.",
+  "atUTC": "2026-12-09T18:33:53.162652+00:00",
+  "completeMechanicalProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-status-r4-study-comparison-peer-r1/INDEPENDENT_STUDY_COMPARISON_COMPLETE_SOURCE_MECHANICS_R1.json",
+    "bytes": 51203,
+    "sha256": "b1236842ce68ee7077e0aae00010fc9940494a5827727e7eafd3e48c02abd70d",
+    "gitBlob": "bba5ab0582e983443065884c54d6caf69f76af9a"
+  },
+  "finalPublicationCoupling": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-status-r4-study-comparison-peer-r1/INDEPENDENT_STUDY_FINAL_ORIGINAL_PUBLICATION_COUPLING_R1.json",
+    "bytes": 10039,
+    "sha256": "78a77c88a52b23ef3734df29e4202239e438823fa9dca78a562e7d7c278d2220",
+    "gitBlob": "a3b9504d21501998aa80274ac3f347d8cc1270a6"
+  },
+  "originalAuthorHandoff": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-study-comparison-r1/FINAL_ORIGINAL_STUDY_COMPARISON_SOURCE_HANDOFF_R1.json",
+    "bytes": 17943,
+    "sha256": "6709c45fc64320f3b76d53cdbbe53cb0b2c7e5e0decce3bb480397f7a9b83346",
+    "gitBlob": "6193aa8b318f161407343bace58ff248c28150dc"
+  }
+}
