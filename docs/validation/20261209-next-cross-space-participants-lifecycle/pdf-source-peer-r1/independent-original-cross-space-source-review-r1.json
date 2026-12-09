@@ -1,0 +1,379 @@
+{
+  "actionableFindings": [],
+  "actualFinalChecker": {
+    "bytes": 1181,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/actual-third-independent-source-check-r1.json",
+    "sha256": "fa350658ed82834c1933cf6ac3a801c874b473f82a9cf7e14568740182120551"
+  },
+  "atUTC": "2026-12-09T01:11:47.096330+00:00",
+  "counts": {
+    "fixedPublicBodyBytes": 121277,
+    "fixedPublicBodyCount": 14,
+    "fullStableReadCount": 116,
+    "operationCount": 5,
+    "originalContractBytes": 200265,
+    "originalContractCount": 24,
+    "protectedFullBeforeAfterBytes": 513814,
+    "protectedFullBeforeAfterCount": 42
+  },
+  "findings": [
+    {
+      "assessment": "Before its first suspension, stop clears the generation and sends the empty participant array through the original AsyncToManyStream. The unchanged stream stores and replays its last value, so later subscribers get the cleared snapshot instead of a prior account snapshot.",
+      "evidence": [
+        "CrossSpaceParticipantsStorage.stopSubscription",
+        "AsyncToManyStream.send/subscribe"
+      ],
+      "qualification": "The unchanged 300 ms throttle and values already delivered downstream are not retracted; this is not an immediate UI-clearing guarantee.",
+      "topic": "Replay retirement"
+    },
+    {
+      "assessment": "A fresh start claims one UUID, clears replay, retains the original registration Task, and has concurrent start callers await that same registration. A completed active generation does not issue a duplicate vault-wide query. The builder, identifier, filters, keys, source and original provider remain unchanged.",
+      "evidence": [
+        "CrossSpaceParticipantsStorage.startSubscription",
+        "CrossSpaceParticipantsSubscriptionBuilder.build",
+        "SubscriptionStorageProvider.createSubscriptionStorage"
+      ],
+      "topic": "Registration and duplicate starts"
+    },
+    {
+      "assessment": "Stop retires callback authority, retains and cancels the registration, and awaits its actual completion before invoking the original storage stop. Actor reentrancy allows the retired callback to return without publishing, so this sequence does not await a callback that is prevented from entering the actor.",
+      "evidence": [
+        "CrossSpaceParticipantsStorage.stopSubscription",
+        "CrossSpaceParticipantsStorage.updateParticipants",
+        "SubscriptionStorage.startOrUpdateSubscription"
+      ],
+      "topic": "Stop during registration"
+    },
+    {
+      "assessment": "Replacement starts await the retained stopping Task. Cleanup completion mutates shared cleanup state only when its UUID still matches, so a late waiter cannot clear a replacement generation or a later cleanup. The new start separately checks cancellation, current cleanup absence and the failed-stop barrier after the await.",
+      "evidence": [
+        "CrossSpaceParticipantsStorage.startSubscription",
+        "CrossSpaceParticipantsStorage.finishStopping"
+      ],
+      "topic": "Start during cleanup and late cleanup waiters"
+    },
+    {
+      "assessment": "The original provider clears its cached query only after a successful unsubscribe. Keeping requiresStop true after failure therefore prevents a replacement from entering the provider's identical-query cache fast path with old data. An explicit successful stop retry clears the barrier.",
+      "evidence": [
+        "SubscriptionStorage.stopSubscription",
+        "SubscriptionStorage.startOrUpdateSubscription same-query branch",
+        "CrossSpaceParticipantsStorage.finishStopping"
+      ],
+      "qualification": "The public nonthrowing lifecycle API remains unchanged; no new user-facing failure reporting or automatic retry is claimed.",
+      "topic": "Failed unsubscribe"
+    },
+    {
+      "assessment": "Entry cancellation returns before claiming a generation. The owning start caller propagates cancellation to its retained registration; a cancellation-insensitive successful RPC callback is rejected, and replacement stays blocked until stop acknowledges. Ordinary registration failure retires the generation and leaves replay empty while allowing an explicit subsequent start. Joining callers do not cancel another caller's retained registration.",
+      "evidence": [
+        "CrossSpaceParticipantsStorage.startSubscription",
+        "CrossSpaceParticipantsStorage.updateParticipants",
+        "SubscriptionStorage.startOrUpdateSubscription failure path"
+      ],
+      "topic": "Cancelled and failed registration"
+    },
+    {
+      "assessment": "Each installed original callback carries its generation UUID; the consumer accepts it only while that generation is current and the callback task is not cancelled. A late original event can update the unchanged SubscriptionStorage but cannot refill the retired consumer replay.",
+      "evidence": [
+        "CrossSpaceParticipantsStorage.updateParticipants",
+        "SubscriptionStorage.handle",
+        "EventBunchSubscribtion.sendEvent",
+        "EventsBunch.send"
+      ],
+      "qualification": "An unlabeled SDK event received after a new callback is installed is governed by the unchanged provider/event contract. This patch does not infer an event's account from missing provenance.",
+      "topic": "Callback identity boundary"
+    },
+    {
+      "assessment": "The complete LoginStateService source already retains, cancels and drains startup before stopping its subscriptions, and starts the cross-space consumer under the original FeatureFlags.unifiedSearch condition. The change fixes retained replay at that original lifecycle boundary; it does not rely on a newly alleged Login overlap or an observed UI privacy incident.",
+      "evidence": [
+        "LoginStateService.startSubscriptions",
+        "LoginStateService.completeOwnedStop",
+        "LoginStateService.stopSubscriptions"
+      ],
+      "topic": "Original caller"
+    },
+    {
+      "assessment": "The complete UnifiedSearchViewModel observes the original sequence and rebuilds participant-dependent chips, person rows, focus rows and message author rows from its values. Participant conversion and original record order remain unchanged; the fixture compares full Participant values, including same-ID replacements.",
+      "evidence": [
+        "UnifiedSearchViewModel.observeMembers",
+        "Participant.init(details:)",
+        "ObjectDetailsStorage",
+        "CrossSpaceParticipantsStorage.allParticipantsSequence"
+      ],
+      "topic": "Original downstream and value semantics"
+    },
+    {
+      "assessment": "The baseline only introduces internal constructor injection. Production initialization still calls the same builder and provider factories in the original order, retains the provider property, and creates the original storage once. Candidate and baseline initializers, public protocol, full getter and imports are byte-identical.",
+      "evidence": [
+        "complete original -> baseline three-operation inverse",
+        "complete baseline -> candidate two-operation inverse",
+        "ServicesDI original singleton"
+      ],
+      "topic": "DI baseline and factory lifetime"
+    },
+    {
+      "assessment": "All fifteen methods instantiate the actual consumer, actual SubscriptionStorage and ObjectDetailsStorage, actual Participant/ObjectDetails values and the original event dispatcher. The controlled test builder changes only its subscription ID; the existing RPC-facing toggler protocol supplies failures and suspended responses. No replacement consumer/provider implementation is used as the subject.",
+      "evidence": [
+        "CrossSpaceParticipantsStorageLifecycleTests.makeContext",
+        "CrossSpaceFixtureBuilder",
+        "CrossSpaceFixtureToggler",
+        "CrossSpaceParticipantsStorageLifecycleTests.sendDetails"
+      ],
+      "topic": "Genuine fixture boundary"
+    },
+    {
+      "assessment": "Fixture observers are cancelled and joined, held RPCs have a five-second fixture deadline, and teardown releases and drains retained operations. Two 50 ms inverted observations are supplemented by call order, count, final replay and maximum-concurrency assertions; they are finite scheduling observations rather than proof of every schedule.",
+      "evidence": [
+        "fixture retain/drain/firstSnapshot/nextSnapshot",
+        "CrossSpaceFixtureToggler release/deadline methods"
+      ],
+      "qualification": "No Swift test, actual scheduler stress test, compiler, App host or device was invoked by this review.",
+      "topic": "Task retention and timing qualification"
+    }
+  ],
+  "fixedRefs": {
+    "baseline": "0714a6456f7792d1e6ef965b51a0f18821e9bc6f",
+    "candidate": "6ad2382278c20043c5700f9a4acabf78f7c68215",
+    "docs": "da5fab9ba7a69a3aaaa957c980fcb3c0b05f999e",
+    "leaf": "9ac7ef5d0fef2869bcbc32b41289c156f9067528"
+  },
+  "fixtureCoverage": [
+    [
+      "testOriginalBuilderAndProviderKeepOneVaultWideSubscription",
+      "One real storage creation and unchanged vault-wide query/default builder fields."
+    ],
+    [
+      "testInitialSequenceIsEmpty",
+      "Empty initial replay without issuing a subscribe RPC."
+    ],
+    [
+      "testCompleteParticipantValuesAndOrderArePreserved",
+      "Complete original Participant conversion and ordered records."
+    ],
+    [
+      "testLateSubscriberReplaysCurrentParticipants",
+      "The active generation still replays its complete current values."
+    ],
+    [
+      "testStopClearsReplayForNewSubscriber",
+      "A new observer receives empty after completed stop."
+    ],
+    [
+      "testStopPublishesEmptyToMountedSubscriber",
+      "An attached original sequence observer sees the cleared snapshot; not a mounted App UI test."
+    ],
+    [
+      "testFailedNextAccountDoesNotReplayPreviousParticipants",
+      "An ordinary failed later-account registration cannot restore previous replay."
+    ],
+    [
+      "testSameQueryRestartUsesFreshAccountRecords",
+      "Same-ID participant data comes from the fresh successful registration."
+    ],
+    [
+      "testFailedRegistrationAllowsExplicitRetry",
+      "An ordinary failed start can be retried explicitly; no automatic loop."
+    ],
+    [
+      "testLateOriginalEventAfterStopCannotRefillReplay",
+      "Real dispatcher/provider accepts the event while retired consumer callback rejects publication."
+    ],
+    [
+      "testCallbackIsRetiredBeforeSuspendedUnsubscribeCompletes",
+      "Replay remains empty while original unsubscribe is suspended."
+    ],
+    [
+      "testStopDrainsRegistrationBeforeUnsubscribe",
+      "Held subscribe is joined before unsubscribe; RPC order and concurrency are checked."
+    ],
+    [
+      "testStartWaitsForSuspendedStopBeforeFreshRegistration",
+      "Replacement waits for cleanup and then uses fresh records."
+    ],
+    [
+      "testFailedUnsubscribeRequiresExplicitStopRetry",
+      "Failed cleanup blocks cached-query reuse until explicit successful stop."
+    ],
+    [
+      "testCancelledRegistrationCannotPublishOrBypassRequiredStop",
+      "A cancellation-insensitive response is rejected and requires cleanup before a new start."
+    ]
+  ],
+  "fullFixtureMethodRows": [
+    {
+      "assertionCallCount": 9,
+      "bytes": 1067,
+      "name": "testOriginalBuilderAndProviderKeepOneVaultWideSubscription",
+      "sha256": "053e4f4f1291e4e15d68cc587420c66d268caf074bf637020daf0197c0536ef4",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 2,
+      "bytes": 274,
+      "name": "testInitialSequenceIsEmpty",
+      "sha256": "86c5a0f1b04b29c7283c5919c3076bf28ae743ccc3baa84003342d8f7260cbf6",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 2,
+      "bytes": 542,
+      "name": "testCompleteParticipantValuesAndOrderArePreserved",
+      "sha256": "f126ccbd7dbacd5e5c3cc9c92d909972c5b52dedf4b026c365ce46ffdf24e34c",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 2,
+      "bytes": 434,
+      "name": "testLateSubscriberReplaysCurrentParticipants",
+      "sha256": "5dbe9272d704fa59ab97c5f7344b21ab9f0a30f8930b79d9cc8d6c68b90144f1",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 3,
+      "bytes": 525,
+      "name": "testStopClearsReplayForNewSubscriber",
+      "sha256": "a49ef744d42bc503a8b8b7a5eb56f69937446b2f5c12165597c308276e3c65d5",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 1,
+      "bytes": 355,
+      "name": "testStopPublishesEmptyToMountedSubscriber",
+      "sha256": "8dab8605d2cd3941de951243e6f3605c5d9822d2e5021881ad76a77ad92a346c",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 3,
+      "bytes": 557,
+      "name": "testFailedNextAccountDoesNotReplayPreviousParticipants",
+      "sha256": "66f71777208b40ea378d36c1530b93952beddb7d4ffffc311fdc3e869b1c1b1f",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 2,
+      "bytes": 683,
+      "name": "testSameQueryRestartUsesFreshAccountRecords",
+      "sha256": "1404176271f264bb91e51fc015e2d19dc587f7f80b1a0b3a14bc448f47c740bc",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 4,
+      "bytes": 720,
+      "name": "testFailedRegistrationAllowsExplicitRetry",
+      "sha256": "df9942993380469e4b6aa79815e93ba45793d2b963feff3d21a93eea26883cda",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 2,
+      "bytes": 661,
+      "name": "testLateOriginalEventAfterStopCannotRefillReplay",
+      "sha256": "75b319bc69224d7abf848a29ddb8128e55202286998bf1a6323c57cf4144d4bf",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 2,
+      "bytes": 814,
+      "name": "testCallbackIsRetiredBeforeSuspendedUnsubscribeCompletes",
+      "sha256": "f505216c86e87d03da5c52c8a62560b85727d3726798b739ea8fb86a356997bc",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 4,
+      "bytes": 1469,
+      "name": "testStopDrainsRegistrationBeforeUnsubscribe",
+      "sha256": "3d52e08a310fcc62ad58e526579bdc073007a40cc28373f24914e1a553b9f665",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 5,
+      "bytes": 1763,
+      "name": "testStartWaitsForSuspendedStopBeforeFreshRegistration",
+      "sha256": "7e926bb6bf569435396d324aa9d917f147760760087ac14c068935275e253982",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 5,
+      "bytes": 974,
+      "name": "testFailedUnsubscribeRequiresExplicitStopRetry",
+      "sha256": "5fc6921fffe016ffa3846816d5d3b1dc888660928601b5f57057ee5c07f39313",
+      "status": "NOT_RUN"
+    },
+    {
+      "assertionCallCount": 6,
+      "bytes": 1502,
+      "name": "testCancelledRegistrationCannotPublishOrBypassRequiredStop",
+      "sha256": "34510f1e04af6f43b326da93251c5dfc0976773c3cf6a1af1a89962e6d3e2c08",
+      "status": "NOT_RUN"
+    }
+  ],
+  "limitations": [
+    "All fifteen genuine App fixture methods, Swift/typecheck, actual App discovery, mounted account lifecycle and device tests remain NOT_RUN.",
+    "Source review does not assert baseline or candidate pass/fail counts.",
+    "Existing Login/Auth/SDK/provider/dispatcher implementations are preserved and outside the producer edit scope.",
+    "Unknown registrations, bounded discovery, historical physical ownership and remote-reader self-absence limitations remain retained. No new Mac ownership audit was performed.",
+    "The source role remains PDF160/256 MiB under 3a7e; this peer confers no Native allocation or physical/resource release."
+  ],
+  "mechanicalProof": {
+    "bytes": 57761,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/whole-original-source-and-publication-mechanical-review-r3.json",
+    "sha256": "901960a61caf11b64988908207510358144d531410034d26bb56c31f3d38ea87"
+  },
+  "privateFreshAuthority": {
+    "bytes": 66121,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/fresh-original-authority-and-public-intake-r1.private.json",
+    "sha256": "49e07ce25e7e13c60796b837c53755e97422e5e9971bb429fb92f212ce5991f0"
+  },
+  "producerAgent": "agent-e5f3e53795564c35a8d9e0db3f7368b4",
+  "producerRun": "chat-3c33b21eeb3f4aae90058dc1f3074308",
+  "retainedFailedCheckerSourcesAndReceipts": [
+    {
+      "bytes": 17638,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/verify-complete-original-cross-space-source-peer-r1.py",
+      "sha256": "c89c817eff6e41b318d9992ed954e3aa7c5f576c9e852effa70100ae78b4ce59"
+    },
+    {
+      "bytes": 17857,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/verify-complete-original-cross-space-source-peer-r2.py",
+      "sha256": "eac06cf9ef49dd33422082a29d3c719ff6bfd6696b5850f5ad2960773f6628d0"
+    },
+    {
+      "bytes": 905,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/actual-first-independent-source-check-r1.json",
+      "sha256": "02a9398a1408ea6ec7e4646df5cb797fa0b4ac02b12ae4eb72e7f3d545cba57e"
+    },
+    {
+      "bytes": 1107,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/actual-second-independent-source-check-r1.json",
+      "sha256": "40eab5c40ce8ba01b3e6952547e6397862c123c3512b840f6f53a271c6d83651"
+    }
+  ],
+  "reviewerAgent": "agent-8af61d3d52e94198b2d2a0e250635bbb",
+  "reviewerDiagnostics": [
+    {
+      "bytes": 18441,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/reviewer-original-method-boundary-diagnostic-r1.json",
+      "sha256": "05adb938786f0148ff4a1c755f2f9899de7221d8d23f94af785edf7b6186d070"
+    },
+    {
+      "bytes": 1079,
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/pdf-cross-space-participants-original-source-peer-r1/reviewer-original-app-host-boundary-diagnostic-r1.json",
+      "sha256": "2b48e8f3f76c886924c48e10dce946d1681cb52c8fc0fe26ca3dccee4ea5a353"
+    }
+  ],
+  "reviewerRun": "chat-f4487ab8e6b34c8dabbdda5d676e76ed",
+  "runtime": {
+    "App15": "NOT_RUN",
+    "MacActions": 0,
+    "Native": 0,
+    "Swift": "NOT_RUN",
+    "producerEdits": 0
+  },
+  "schema": "independent-original-cross-space-source-review-r1",
+  "sourceEntry": {
+    "bytes": 14404,
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/engine-cross-space-participants-lifecycle-preclaim-r1/source-r1/docs/SOURCE_REVIEW_ENTRY_R1.json",
+    "sha256": "b0b7c52af86eb48b22a9ab692524965eda9c72c9e9cab9d96d0840785df237bc"
+  },
+  "sourceScope": "Independent review of the original CrossSpaceParticipantsStorage consumer and identical original App fixture; Engine retains exclusive producer ownership.",
+  "task": "1221305610297138",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_APP_LIFECYCLE_ACCEPTANCE"
+}
