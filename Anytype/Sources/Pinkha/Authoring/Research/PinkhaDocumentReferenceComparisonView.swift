@@ -13,11 +13,31 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
     private(set) var state = Comparison.Presentation()
     private var task: Task<Void, Never>?
     private var operation = UUID()
+    private let questionSelection: PinkhaResearchQuestionSources.ComparisonSelection?
 
-    init(model: PinkhaResearchWorkspaceModel) { self.model = model }
+    init(model: PinkhaResearchWorkspaceModel) {
+        self.model = model
+        questionSelection = nil
+    }
+
+    init(model: PinkhaResearchWorkspaceModel,
+         questionSelection: PinkhaResearchQuestionSources.ComparisonSelection,
+         current: PinkhaResearchQuestionSources) throws {
+        self.model = model
+        self.questionSelection = questionSelection
+        try model.validateQuestionSourcesInput(questionSelection.questionInput)
+        state = try current.comparisonPresentation(for: questionSelection, scope: model.citationReviewScope())
+    }
+
+    var isQuestionBound: Bool { questionSelection != nil }
+    var questionInput: PinkhaResearchQuestionSources.Input? { questionSelection?.questionInput }
     var id: UUID { state.id }
     var presentation: PinkhaDocumentReferenceComparisonSession? { state.isVisible ? self : nil }
-    var currentScope: Comparison.Scope? { try? model.citationReviewScope() }
+    var currentScope: Comparison.Scope? {
+        if let questionSelection,
+           (try? model.validateQuestionSourcesInput(questionSelection.questionInput)) == nil { return nil }
+        return try? model.citationReviewScope()
+    }
     var isBusy: Bool { state.isReading || state.isChecking }
     var activePair: Comparison.Pair? {
         guard let pair = state.pair, pair.input.scope == currentScope else { return nil }
@@ -25,6 +45,7 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
     }
 
     func read() {
+        guard questionSelection == nil else { return }
         cancelTask()
         do {
             let request = try state.beginRead(scope: model.citationReviewScope())
@@ -47,12 +68,14 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
     }
 
     func choose(_ side: Comparison.Side, rowID: Int, reviewID: UUID) {
+        guard questionSelection == nil else { return }
         do {
             try state.choose(side, rowID: rowID, reviewID: reviewID, currentScope: model.citationReviewScope())
         } catch { cancel(error: error) }
     }
 
     func compare(reviewID: UUID) {
+        guard questionSelection == nil else { return }
         do {
             let request = try state.beginCompare(reviewID: reviewID, currentScope: model.citationReviewScope())
             cancelTask()
@@ -77,6 +100,9 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
     func requestReader(_ selection: TorahInspectorSelection, pairID: UUID) {
         guard state.isVisible else { return }
         do {
+            if let questionSelection {
+                try model.validateQuestionSourcesInput(questionSelection.questionInput)
+            }
             // The unchanged comparison validates its current pane/full DTO and
             // returns this exact selection, then dismisses its original sheet.
             _ = try state.beginReaderOpen(selection, pairID: pairID, currentScope: model.citationReviewScope())
@@ -106,10 +132,10 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
                 guard let self else { return }
                 defer { if operation == token { task = nil } }
                 do {
-                    let current = try await model.documentReferenceComparisonInput(request.scope)
+                    let current = try await currentReaderInput(request.scope)
                     try Task.checkCancellation()
                     guard operation == token else { return }
-                    // Re-read the actual Workspace presenter after the suspension.
+                    // Re-read the actual original presenter after the suspension.
                     // A replacement modal/reader wins even while this sheet is hidden.
                     guard authorizeReader() else { state.retire(); return }
                     let selection = try state.readerSelection(for: request, current: current,
@@ -129,6 +155,20 @@ final class PinkhaDocumentReferenceComparisonSession: Identifiable {
             retire()
             if authorizeReader() { model.error = error }
         }
+    }
+
+    private func currentReaderInput(_ scope: Comparison.Scope) async throws -> Comparison.Input {
+        guard let questionSelection else {
+            return try await model.documentReferenceComparisonInput(scope)
+        }
+        guard questionSelection.citationSelection.citationInput.scope == scope else {
+            throw Comparison.Failure.changed
+        }
+        try model.validateQuestionSourcesInput(questionSelection.questionInput)
+        let current = try await model.questionSources(for: questionSelection.questionInput)
+        try Task.checkCancellation()
+        try model.validateQuestionSourcesInput(questionSelection.questionInput)
+        return try current.validateComparisonSelection(questionSelection, scope: model.citationReviewScope())
     }
 
     func scopeDidChange() {
@@ -167,6 +207,8 @@ struct PinkhaDocumentReferenceComparisonView: View {
                 PinkhaSourceComparisonView(sources: pair.sources, repository: session.model.inspectorRepository,
                     openSource: { session.requestReader($0, pairID: pair.id) })
                     .id(pair.id)
+            } else if session.isQuestionBound {
+                questionComparisonUnavailable
             } else {
                 NavigationStack {
                     List {
@@ -316,6 +358,24 @@ struct PinkhaDocumentReferenceComparisonView: View {
         }
         .onDisappear { session.viewDidDisappear() }
         .accessibilityIdentifier("pinkha-document-reference-comparison")
+    }
+
+    private var questionComparisonUnavailable: some View {
+        NavigationStack {
+            List {
+                AnytypeText(tr("לא ניתן להמשיך בהשוואת הזוג מתוך הקושיה. סגור את ההשוואה ורענן את המקורות לפני בחירה נוספת.",
+                               "This question's selected pair is no longer available. Close comparison and refresh the sources before selecting again."),
+                            style: .bodyRegular)
+                    .accessibilityIdentifier("pinkha-question-comparison-unavailable")
+            }
+            .navigationTitle(tr("השוואת מקורות הקושיה", "Compare question sources"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("סיום", "Done")) { session.retire(); dismiss() }
+                }
+            }
+        }
     }
 
     private func filterTitle(_ filter: Comparison.LocationFilter) -> String {
