@@ -1,0 +1,13 @@
+{
+  "schema": "actual-independent-excerpt-find-source-finding-r1",
+  "status": "OLD_SOURCE_BLOCKED_NOT_ACCEPTED",
+  "originalProduct": "e4c561beab94db9a69c2b56c0d721509f95684ae",
+  "originalDocs": "0391e25af128179174b4e2b0391e2b5ae9ba99c8",
+  "reportedBy": "native_capacity_r3 original0db/cafe",
+  "finding": "Core fixture line157 provides text before edition while helper lines23-24 declare edition before text. Swift argument labels must follow declaration order.",
+  "before": "source(1, text: \"prefix needle suffix\", edition: \"edition-B\")",
+  "after": "source(1, edition: \"edition-B\", text: \"prefix needle suffix\")",
+  "RootAuthorization": "Explicit continuation of exact original grant202032a2: argument order only, normal successor above current docs leaf; assertions and production bodies unchanged.",
+  "sourceGrantSHA256": "202032a2962d721c1cb9c6d5c32a8c3a229be4ca0b7e14cc6319fffce9ef3286",
+  "runtime": "No Swift or Native was run. Source finding only."
+}
