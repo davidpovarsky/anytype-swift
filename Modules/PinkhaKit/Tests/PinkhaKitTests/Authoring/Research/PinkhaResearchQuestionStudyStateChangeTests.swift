@@ -47,7 +47,7 @@ final class PinkhaResearchQuestionStudyStateChangeTests: XCTestCase {
         var expected = a
         expected.state = .resolved
         expected.updatedAt = date
-        XCTAssertEqual(try payload(submitted), payload(expected))
+        XCTAssertEqual(try payload(submitted), try payload(expected))
         XCTAssertEqual(Data(submitted.text.utf8), Data(text.utf8))
         XCTAssertEqual(submitted.anchor, a.anchor)
         XCTAssertEqual(submitted.resolution, a.resolution)
@@ -78,7 +78,7 @@ final class PinkhaResearchQuestionStudyStateChangeTests: XCTestCase {
         var expected = a
         expected.state = .open
         expected.updatedAt = date
-        XCTAssertEqual(try payload(submitted), payload(expected))
+        XCTAssertEqual(try payload(submitted), try payload(expected))
         XCTAssertEqual(Data(submitted.resolution.utf8), Data(a.resolution.utf8))
         let read = try XCTUnwrap(value.completeStateWrite(request))
         XCTAssertEqual(value.current.question.state, .resolved)
@@ -86,7 +86,7 @@ final class PinkhaResearchQuestionStudyStateChangeTests: XCTestCase {
         XCTAssertTrue(value.needsRefresh)
         XCTAssertTrue(try value.complete(read, questions: [submitted], snapshotID: UUID(),
                                          spaceID: "space", objectID: "document"))
-        XCTAssertEqual(try payload(value.current.question), payload(submitted))
+        XCTAssertEqual(try payload(value.current.question), try payload(submitted))
         XCTAssertEqual(value.visibleReviewID, presentation)
         XCTAssertEqual(value.entries.map(\.id), [a.id])
         XCTAssertEqual(value.index, 0)
