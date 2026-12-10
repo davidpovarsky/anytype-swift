@@ -1,0 +1,59 @@
+{
+  "schema": "distinct-original-question-study-source-review-r82/1",
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_COMPILATION_AND_RUNTIME",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "author": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "baseCommit": "71ea9c97cbad2f9bcb7d9fee65803ccb1e38d4eb",
+  "frozenEntrySHA256": "90c28e0201034a20d886fbac6afdfcb7dc68f0864ba42afeddc847bb930a7518",
+  "blockingFindings": [],
+  "reviewed": [
+    {
+      "area": "Original matching and captured source authority",
+      "finding": "The new projection calls the original BoardProjection overload and reuses its query terms, case/diacritic matching, kind and state logic. It preserves every original Entry in the Study. Visible result IDs only restrict row actions; origin return deliberately bypasses visibility while retaining full original action validation."
+    },
+    {
+      "area": "Full payload and missing witnesses",
+      "finding": "Original Action.validate still groups the actual read once and validates every captured Entry, including hidden and missing records. The unchanged WorkspaceModel checks scope/snapshot and full payload before, during and after the original authorized repository read. No provider, writer, editor or persistence layer was added."
+    },
+    {
+      "area": "Rendered callbacks and continuous input",
+      "finding": "Actual production row/Return/Clear/Close factories capture projection and visit identity. One-use action consumption precedes the original session callback. The TextField and Picker bindings retain only their actual visit and accept coalesced edits within it, while each accepted edit retires earlier rendered action authority."
+    },
+    {
+      "area": "Original session and dismissal",
+      "finding": "Selection calls unchanged Session.select, which enters checking before its asynchronous read. Filtering is disabled during admission/checking. The real close button retires only its local presentation then calls the original environment dismiss; WorkspaceView's unchanged sheet binding/onDismiss own original Session retirement. Late read acceptance cannot revive a retired study. Existing editor/state/removal/refresh paths were preserved."
+    },
+    {
+      "area": "Interface and performance scope",
+      "finding": "Original inner index View remains inside the same outer sheet; stable ticket identity scopes State lifetime. The UI has explicit retained-working-set/empty/missing labels in Hebrew and English, original ordering and UUID identity. One projection is built per accepted filter input, with no per-keystroke repository read or per-row full projection. No measured performance or mounted accessibility result is claimed."
+    },
+    {
+      "area": "Meaningful source fixtures",
+      "finding": "Read all25 Core and31 App test methods. They exercise exact production projection/callback factories and original Core action boundaries: hidden payload change/removal/duplicate/reappearance, raw UTF8 query changes and ABA, coalesced binding edits, rejected old visits, two competing selections, suspended read and Close, origin outside filter, cancellation and missing-row open/edit restrictions. Harnesses do not claim native persistence or a mounted interface."
+    }
+  ],
+  "mechanical": {
+    "wholeForwardInverse": true,
+    "currentPreimages": 2,
+    "protectedBodies": 17,
+    "protectedBytes": 535902,
+    "oldNamedFunctions": 45,
+    "oldWholeFixtureFiles": 7,
+    "oldMethods": 76,
+    "newCoreMethods": 25,
+    "newAppMethods": 31,
+    "registerPrefixBytes": 244381,
+    "ownAppendixBytes": 2297,
+    "registerExactConcatenation": true,
+    "ownAppendixOccurrences": 1,
+    "verifierExit": 0
+  },
+  "limitations": [
+    "Swift compilation and XCTest not run.",
+    "Original Source520/Native800 finite input remains71ea; R78 source publication does not retarget it.",
+    "Mounted iPhone/iPad, RTL, keyboard, VoiceOver, storage, SDK, export and TestFlight remain NOT_RUN.",
+    "Source review found no blocker within the allocated four-file change; this is not full product acceptance."
+  ],
+  "next": "Original author may now publish exact frozen four Swift bodies plus register and own safe verification documents on the allocated isolated branch, with complete actual body/tree/commit/ref custody. Preserve frozen source and old branches; keep product tasks OPEN.",
+  "reviewedAtUTC": "2026-12-10T22:00:15.429454+00:00"
+}
