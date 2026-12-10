@@ -1,0 +1,328 @@
+{
+  "base": "e191920acb2fc1569f5099dc9fa0e5a536a66f7b",
+  "newFixtures": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "target": "PinkhaKitTests",
+      "class": "PinkhaDocumentSourceOccurrenceReviewTests",
+      "methods": [
+        {
+          "name": "testGroupsUseKindProviderAndCanonicalKeyTogether",
+          "bytes": 909,
+          "sha256": "195080d40b4615708c2378c7f384402240bb28bb17b9cbbbf64268e91d546f95"
+        },
+        {
+          "name": "testCanonicalUnicodeAliasesRemainSeparateProviderAndKeyGroups",
+          "bytes": 932,
+          "sha256": "d6e6c212d0646dd1d1552c035da72a28553735873d0178da32f5b4f3f56b437e"
+        },
+        {
+          "name": "testGroupsAndTheirRowsFollowOriginalNativeOrderAndRecordOrdinals",
+          "bytes": 757,
+          "sha256": "65d0978acc534fdaa48a0d670945c62391b110a3ccb8c34865acb4d22d121f0e"
+        },
+        {
+          "name": "testSameSourceAcrossDistinctEditionsRetainsEveryOriginalRecord",
+          "bytes": 965,
+          "sha256": "57801bde75f1fd3c04326e30a234213854504a1e9fa6162c37c024feb46d0101"
+        },
+        {
+          "name": "testUnavailableRowsRemainSelectableAndCountedWithoutReveal",
+          "bytes": 894,
+          "sha256": "0ccaf2fc930e19b95322e9fdf590d6b96f437f2059603759b24ccbd7fb8cf8d3"
+        },
+        {
+          "name": "testPreviousNextIncludesUnavailableRowsAndNeverWraps",
+          "bytes": 920,
+          "sha256": "0eb9931c41c7652d9b3d8ffebc81cfe4a08aa115e57c362cfd3d0dd3bf023c05"
+        },
+        {
+          "name": "testPreviousFromNoSelectionStartsAtLastOriginalOccurrence",
+          "bytes": 446,
+          "sha256": "db588773a55b96844a5db59bfc5760be389a7a405aef56a59112e32ce7046ad5"
+        },
+        {
+          "name": "testDirectSelectionNeverSubstitutesHiddenOrUnknownOccurrence",
+          "bytes": 689,
+          "sha256": "887f92012a83a2a3ed8922e18a20bfa20293e0443cb50a07713303ff95b41bee"
+        },
+        {
+          "name": "testGroupChangeClearsSelectionAndAllModeRestoresWholeOriginalRows",
+          "bytes": 915,
+          "sha256": "6974e50d3ccc60b0aaa5807898bca1356e832c9a801c018269a99184a1fc0a00"
+        },
+        {
+          "name": "testDuplicateAddressesAndUnicodeItemAliasesRetainOriginalUnavailableRows",
+          "bytes": 878,
+          "sha256": "cd04ce1698e18c5e6eda570b6d0561e1dc22187d61caa7f37f14d994ef3a95b8"
+        },
+        {
+          "name": "testWholeWitnessRejectsHiddenForeignAndDocumentTagChanges",
+          "bytes": 1053,
+          "sha256": "5fe49f7393ecdb7baa25509ec15f6166bf963ccac4653bf440730901cfb0a986"
+        },
+        {
+          "name": "testWholeWitnessRejectsUnknownShadowPayloadAndDateBits",
+          "bytes": 1504,
+          "sha256": "0629513e6766d6e317f4216419ccd2e311e8170943362314098f0b6ef1dfc101"
+        },
+        {
+          "name": "testWholeWitnessRejectsOtherScopeUnselectedTextAndNativeReordering",
+          "bytes": 871,
+          "sha256": "eb4e3b9c98e9d199fa7d0ad26e4fca3986ca706a23e7fbbd32b7439f32194543"
+        },
+        {
+          "name": "testRevealConsumesOnlyLocalTicketAndReturnsExactOriginalRowID",
+          "bytes": 743,
+          "sha256": "a3d011f5e6f0314dd1ff96182e25aa35d595dc6493b19a31be69e66999925096"
+        },
+        {
+          "name": "testASelectionChangeRetiresAnEarlierRevealIntent",
+          "bytes": 626,
+          "sha256": "78af4ef4278fe1afb106876829982d0414392b2e31e8b9d9306ed389d28afda5"
+        },
+        {
+          "name": "testSemanticRowsPreserveOriginalFragmentsPreviewAndRevealBoundary",
+          "bytes": 1661,
+          "sha256": "27f67cb3627fc88d0378c5dbe6266de4584b99525cb591c0bb2666c7571056e9"
+        },
+        {
+          "name": "testOriginalPreviewBoundAndCoverageAreNotReplacedByFullSourceText",
+          "bytes": 895,
+          "sha256": "291113b9d9c583eca4ec359f229293ea1412beeca39007fb6673498fde139c94"
+        },
+        {
+          "name": "test4096OccurrencesRetainAllGroupsIDsAndExactLastPosition",
+          "bytes": 999,
+          "sha256": "a3a61f1914d1d02f82da9e3091adbd1a95262aec3d62c3c1fdf532d252273d85"
+        },
+        {
+          "name": "testEmptyProjectionHasNoSyntheticSelectionOrNavigation",
+          "bytes": 571,
+          "sha256": "c68989be861b31b7c3aaf9ab537585708deee9e58a9a5c71ce61bfb08be5afa5"
+        },
+        {
+          "name": "testCancelledConstructionDoesNotCreateAnAcceptedReview",
+          "bytes": 531,
+          "sha256": "75242ba6732ec5d98ea1cecb151e7e1698823c3bd24a555bf7cac4e16654da83"
+        }
+      ],
+      "XCTAssert": 113,
+      "XCTUnwrap": 2,
+      "XCTFail": 0,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "target": "AnytypeTests",
+      "class": "PinkhaDocumentSourceOccurrenceReviewTests",
+      "methods": [
+        {
+          "name": "testReadyOriginalProjectionIsAcceptedWithoutInventingSelection",
+          "bytes": 641,
+          "sha256": "25d0fa7630d6e80de0d9bfc5575132f2deb8ace4110bb428feeb8e01f8d5578c"
+        },
+        {
+          "name": "testIdleLoadingAndFailedStatesNeverExposeCachedText",
+          "bytes": 879,
+          "sha256": "b4956ed30727e9edf830f84d85a12894817ca3f49f8cbf3f4edba8bc09125146"
+        },
+        {
+          "name": "testFailureAndUnsupportedCurrentInputBlockActionsBeforeReconciliation",
+          "bytes": 1028,
+          "sha256": "1fcf57bb850778ed5a5e43e82dd648ea2e0711e0bde93bee1e8a32b3793567ca"
+        },
+        {
+          "name": "testChangedOwnerHidesAcceptedRowsBeforeOnChangeAndClearsOnAcceptance",
+          "bytes": 988,
+          "sha256": "72b7ccab7b23091ed97ddcf69c6aaf74cf4c58fe9bf5fbdfd483944a73d95b91"
+        },
+        {
+          "name": "testFullRawScopeIsRequiredEvenForCanonicallyEquivalentOwnerDocumentNames",
+          "bytes": 1290,
+          "sha256": "b0964005400bdae6369227c7b84f32b9f3cf1bc73ce3e12e37a98edd923aac2c"
+        },
+        {
+          "name": "testRepeatedAcceptanceOfSameCompleteInputPreservesIndexesAndSelectionIdentity",
+          "bytes": 940,
+          "sha256": "d21627255213492c5f6411fc66da1eb750432c425253e013627611cd6cf10975"
+        },
+        {
+          "name": "testHiddenRecordReplacementHidesOldTextAndRetiresLocalSelection",
+          "bytes": 1263,
+          "sha256": "15861121ce53f147bb7f91d7997f0cefab9f05f38e4219ceb315bb8b551ec28e"
+        },
+        {
+          "name": "testUnselectedBlockTextReplacementAlsoInvalidatesTheCompletePresentation",
+          "bytes": 740,
+          "sha256": "4b51e638d88b68e0a4b29f72d46cbcb52e5d0bec4f9b631b2e4d8a0c6d7c3005"
+        },
+        {
+          "name": "testSourceFocusAndUnavailableDirectSelectionUseTheProductionBoundary",
+          "bytes": 1314,
+          "sha256": "5b3596a4e9b28e6943f893a55648787e6b806a300b29cbf38ea54f6a7023c92d"
+        },
+        {
+          "name": "testPreviousNextButtonsTraverseOriginalGroupOrderIncludingUnavailableLastRow",
+          "bytes": 1090,
+          "sha256": "b9e4331108a9918a7c6c63b4eaf7a67d2527af8fad37d4114eff25682f3f34f0"
+        },
+        {
+          "name": "testOldGroupCallbackCannotChangeOrRetireNewerSelection",
+          "bytes": 1143,
+          "sha256": "ee46d21e42148d1b4178f0da380bda28751d2c9331dd06aa15a5b914cf1c0b7b"
+        },
+        {
+          "name": "testUnknownAndHiddenDirectSelectionsDoNotReplaceTheActiveSelection",
+          "bytes": 1148,
+          "sha256": "7d31d8085cc2295767112c94af6cc56073f1552fe506e670010a7f360f717e31"
+        },
+        {
+          "name": "testSynchronousLoadRetirementBlocksOldReadyValueUntilNewAcceptance",
+          "bytes": 995,
+          "sha256": "123b854d60a8baf8054e130dbecbcfcd24a3e6aecf43dc6a050920639d37704a"
+        },
+        {
+          "name": "testStopAndOriginalFailedLateCompletionCannotReviveRetiredRows",
+          "bytes": 803,
+          "sha256": "630c3d6d29464c238299e5e239b2e7742f4fc3c5a0721fc6436ce187cd35a51d"
+        },
+        {
+          "name": "testDisappearanceRetiresEvenSameOwnerAndSameCompleteInputTickets",
+          "bytes": 711,
+          "sha256": "901b6d2ace39cddb58d2d060dbc879832441215351d3d887251cb7dada146490"
+        },
+        {
+          "name": "testRevealTicketIsConsumedBeforeExactOriginalCallbackCanBeInvoked",
+          "bytes": 1123,
+          "sha256": "672938f2deddf6ed19047acb758bad6980b599ffeb5b49ef45589f3d4a295046"
+        },
+        {
+          "name": "testFullInputChangeBetweenSelectionAndRevealNeverCallsOriginalCallback",
+          "bytes": 1024,
+          "sha256": "13f8c506207cbf8210929c771f81b576f647470de4f7a602f02da199e879fd5c"
+        },
+        {
+          "name": "testProviderUnicodeAliasesStaySeparateInActualPickerData",
+          "bytes": 819,
+          "sha256": "1a85022dff4d2af878b2f4a5ba2c66c32451590e115720ccd0d87c3691201239"
+        },
+        {
+          "name": "testOriginalUnavailableReasonsAndPreviewRemainVisibleInSelectedSnapshot",
+          "bytes": 996,
+          "sha256": "f4839b59b503a22f5f7dca340d09dbbe5c2b9208972fee14280e7b51152e79a3"
+        },
+        {
+          "name": "testContextEqualityRetainsFullHiddenWitnessAndRawFailureBytes",
+          "bytes": 768,
+          "sha256": "0ec01b3aac488331f17be7da30e11a4cbad7d8bb5f76dcf249458413bc9100e1"
+        },
+        {
+          "name": "testCancelledOldObserverCannotRetireCurrentPresentation",
+          "bytes": 999,
+          "sha256": "dea458cb65e3a8af2ee29bfbf73ab97f6a33c4ee82cf1279db3318eaa79652ce"
+        },
+        {
+          "name": "testCancelledActionDoesNotConsumeOrReplaceCurrentSelection",
+          "bytes": 909,
+          "sha256": "7b2f4a54a3b2a4cef2445d39c75812e754cc6ab3c2df43e407e00db8eb25f44d"
+        }
+      ],
+      "XCTAssert": 114,
+      "XCTUnwrap": 49,
+      "XCTFail": 0,
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "oldFixture": {
+    "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+    "bytes": 13715,
+    "sha256": "f52c1220a05248a755491f0241088b1fce7f53550652b76b943bab767180b31b",
+    "gitBlob": "409be7e5b74e3db2e38d9297cc1680d55dbeda0f"
+  },
+  "oldMethods": [
+    {
+      "name": "testBlockAndSemanticLocationsFollowCurrentNativeOrder",
+      "bytes": 1293,
+      "sha256": "d4a79cd25e3542e7c6f3d17db9bb16e4c0340b5ecf6ba470fb05f39b16691f71"
+    },
+    {
+      "name": "testDocumentTagsNotesAndForeignRecordsHaveSeparateCoverage",
+      "bytes": 744,
+      "sha256": "c77c81094b298488d0cc5539f40d4b585d2d13a3796925a91db09cb3938a0b99"
+    },
+    {
+      "name": "testCanonicalEquivalentAliasesNeverRetargetScopeBlockOrRowIdentity",
+      "bytes": 1252,
+      "sha256": "1f37f3242fe45cdd101dc4180b9748fd67b6e030e538940907cf6a0ddf4f7464"
+    },
+    {
+      "name": "testInvalidForeignFutureAndBlockOwnedSemanticMetadataNeverFallsBack",
+      "bytes": 1400,
+      "sha256": "0c53751ac887a66f8091965c67f2319cefb04cee188fdaa8c843c5e548c22f0b"
+    },
+    {
+      "name": "testMissingAndAmbiguousAnchorsAndRootBlockRemainUnavailable",
+      "bytes": 987,
+      "sha256": "a229119b02ff246440a17ed2f087f185be52f9db8e3c6ea7efa13a4fbf7a4b22"
+    },
+    {
+      "name": "testSelectionRetainsCompleteOriginalRecordPayloadIncludingUnknownFieldsAndDateBits",
+      "bytes": 2098,
+      "sha256": "a4026d3d0071609af77d6bf5ccffa08e9a59d0d3aa8c1f67f9b730a8ac21b373"
+    },
+    {
+      "name": "testChangedTextOrderOrExtraSemanticMarkerRetiresTheCapturedSelection",
+      "bytes": 1389,
+      "sha256": "e645eb3493580080cf5d64e1a408d94aeec8cedca683504941ff6c4629dd816b"
+    },
+    {
+      "name": "testSameCanonicalSourceAtDifferentLocationsRemainsDistinctAndExactDuplicatesAreUnavailable",
+      "bytes": 838,
+      "sha256": "895b5105e685dad99bc35117299900885cf4c448ee176340ba78a76d74636960"
+    },
+    {
+      "name": "testLoadGenerationCancellationAndForeignCompletionCannotReviveResults",
+      "bytes": 1347,
+      "sha256": "a0f2ffbcdc5b8646472673a218dcb0479a58d528ccbb8d0fb4a33bea8ec16a41"
+    },
+    {
+      "name": "test4096OriginalLocationsKeepAllOrderedTargetsWithoutDeduplication",
+      "bytes": 851,
+      "sha256": "db6b9f40cead99c0d8ca8e77e9aa6ef1bde987758f1a9c94c4d24ca6efbe2f6c"
+    }
+  ],
+  "old10WholeByteExact": true,
+  "canonicalConfigurations": [
+    {
+      "path": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477"
+    },
+    {
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+    }
+  ],
+  "coreTarget": "PinkhaKitTests",
+  "appTarget": "03C5C53F22DFD90C00DD91DE",
+  "appSynchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+  "newAppPathExcluded": false,
+  "scheme": "Anytype",
+  "compileAndExecution": "NOT_RUN"
+}
