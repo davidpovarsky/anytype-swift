@@ -1,0 +1,536 @@
+{
+  "schema": "genuine-original-section-source-fixtures-r34",
+  "fixtures": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 21322,
+      "sha256": "a1ba653d9929ed529917a6516327efe876fd25eb0b855ea43d8a08fec5c4a37b",
+      "gitBlob": "c9133068393f23d355f1cc2094b1ca38da3f8c20",
+      "mode": "100644",
+      "target": "PinkhaKitTests",
+      "methods": [
+        {
+          "key": "func testNestedChapterIncludesOriginalDescendantsUntilNextPeer() throws",
+          "occurrence": 0,
+          "name": "testNestedChapterIncludesOriginalDescendantsUntilNextPeer",
+          "start": 335,
+          "end": 1203,
+          "bytes": 868,
+          "sha256": "8d68079b59300726f96b1ef87100c92484d3e142c9151d1d35799923800158e6",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 3
+        },
+        {
+          "key": "func testPrefaceAndNoHeadingDocumentRetainOriginalLocations() throws",
+          "occurrence": 0,
+          "name": "testPrefaceAndNoHeadingDocumentRetainOriginalLocations",
+          "start": 1205,
+          "end": 2201,
+          "bytes": 996,
+          "sha256": "420a7d23a818669e9be818c59f8e0b4e908196cfb2d8cb46801343b8943d0cae",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testHiddenNativeDescendantsRemainInCompleteChapter() throws",
+          "occurrence": 0,
+          "name": "testHiddenNativeDescendantsRemainInCompleteChapter",
+          "start": 2203,
+          "end": 3149,
+          "bytes": 946,
+          "sha256": "47053f868fc4c7551bea89750c1e78dd73e1f56a117863593f68a6f24fa8bb25",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testSourceGroupsKeepRawKindProviderAndCanonicalIdentity() throws",
+          "occurrence": 0,
+          "name": "testSourceGroupsKeepRawKindProviderAndCanonicalIdentity",
+          "start": 3151,
+          "end": 4259,
+          "bytes": 1108,
+          "sha256": "ef33abd615acbbab24fe98d12954472edea6891d2be42467078e3355f5cf58bd",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testSameSourcePreservesEveryEditionAndCompleteRecord() throws",
+          "occurrence": 0,
+          "name": "testSameSourcePreservesEveryEditionAndCompleteRecord",
+          "start": 4261,
+          "end": 5232,
+          "bytes": 971,
+          "sha256": "59999b78a6df6568cec2c1156ca04cd7b52654b4318378832e497d8dd449618d",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testCrossBoundaryPassageAppearsInBothChaptersWithoutChangingRevealTarget() throws",
+          "occurrence": 0,
+          "name": "testCrossBoundaryPassageAppearsInBothChaptersWithoutChangingRevealTarget",
+          "start": 5234,
+          "end": 6652,
+          "bytes": 1420,
+          "sha256": "30ce02db8cf7e6bed3684dd8c0db73d4017b1986aec3ad42211bdaa923fe7174",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "key": "func testPassageCrossesChildButNotItsContainingParent() throws",
+          "occurrence": 0,
+          "name": "testPassageCrossesChildButNotItsContainingParent",
+          "start": 6654,
+          "end": 7834,
+          "bytes": 1180,
+          "sha256": "6b61ccd726e6d61e184401895919072b069a28ac67db49cae9ad50a41ec856ea",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testUnavailableRowsAreNeverAssignedFromHistoricalBlockID() throws",
+          "occurrence": 0,
+          "name": "testUnavailableRowsAreNeverAssignedFromHistoricalBlockID",
+          "start": 7836,
+          "end": 8833,
+          "bytes": 997,
+          "sha256": "8ac6d89607bfb020e1dfdac1b95028ae08796beaba1b54e12b6a8f1e20fa72c8",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testUnavailableInspectionReturnsOnlyOriginalRowIDAndCannotResolveNativeReveal() throws",
+          "occurrence": 0,
+          "name": "testUnavailableInspectionReturnsOnlyOriginalRowIDAndCannotResolveNativeReveal",
+          "start": 8835,
+          "end": 9626,
+          "bytes": 791,
+          "sha256": "64c3bc72e5f26765ad44d5cb27b983004221e3c2621320b43b8d48e6533ad0cd",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testForeignTagsAndInternalNotesRemainInOriginalFullWitness() throws",
+          "occurrence": 0,
+          "name": "testForeignTagsAndInternalNotesRemainInOriginalFullWitness",
+          "start": 9628,
+          "end": 10602,
+          "bytes": 974,
+          "sha256": "d45f7164fe5f7fade70a45313752561afe7eb299bd49535343b16e809e3f6468",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testFullNativeOrderMustMatchOriginalProjectionExactly() throws",
+          "occurrence": 0,
+          "name": "testFullNativeOrderMustMatchOriginalProjectionExactly",
+          "start": 10604,
+          "end": 11459,
+          "bytes": 855,
+          "sha256": "21ba97aa48b68a0e356d6b1ea5ac29d2a4a88124ebae1d28947f6b373e7febb8",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testMissingOutOfOrderAndUnicodeAliasHeadingIDsAreRejected() throws",
+          "occurrence": 0,
+          "name": "testMissingOutOfOrderAndUnicodeAliasHeadingIDsAreRejected",
+          "start": 11461,
+          "end": 12478,
+          "bytes": 1017,
+          "sha256": "17d3a0211e424912ee9710c8686291c2aca500e73c44993c9d9148004696d5e9",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testRawTitleChangeAndHeadingDemotionRetireCompleteInput() throws",
+          "occurrence": 0,
+          "name": "testRawTitleChangeAndHeadingDemotionRetireCompleteInput",
+          "start": 12480,
+          "end": 13668,
+          "bytes": 1188,
+          "sha256": "e81a10d2cc946364c890d9e1352eee3aee951ed2cff46f0b2b7695d040fad3c1",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testUnselectedForeignPayloadAndShadowFieldsInvalidateHandoff() throws",
+          "occurrence": 0,
+          "name": "testUnselectedForeignPayloadAndShadowFieldsInvalidateHandoff",
+          "start": 13670,
+          "end": 14729,
+          "bytes": 1059,
+          "sha256": "18a3356ad1a197c78a0ab0420381130b9b2706ccb723e9c77a9add03010287ad",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testBlockOutsideChosenChapterAndScopeChangesRejectHandoff() throws",
+          "occurrence": 0,
+          "name": "testBlockOutsideChosenChapterAndScopeChangesRejectHandoff",
+          "start": 14731,
+          "end": 15877,
+          "bytes": 1146,
+          "sha256": "fedb7c9f221c8e8226d4e105c648954295cd2d6bb82b85493077061af681605c",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testWrongChapterUnknownRowAndRawAliasNeverSubstituteAnOccurrence() throws",
+          "occurrence": 0,
+          "name": "testWrongChapterUnknownRowAndRawAliasNeverSubstituteAnOccurrence",
+          "start": 15879,
+          "end": 16656,
+          "bytes": 777,
+          "sha256": "5580b3161236752f01c4e7bf3db36f883bd592f1c39a53afc6979816107a877f",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testEmptyDocumentHasNoSyntheticOccurrenceOrReveal() throws",
+          "occurrence": 0,
+          "name": "testEmptyDocumentHasNoSyntheticOccurrenceOrReveal",
+          "start": 16658,
+          "end": 17228,
+          "bytes": 570,
+          "sha256": "460451db9f80bac044c25898719a3c7bc80fbb0274414365395ded3dc9cbd6c5",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testOriginalOrderAndPreviewBoundArePreserved() throws",
+          "occurrence": 0,
+          "name": "testOriginalOrderAndPreviewBoundArePreserved",
+          "start": 17230,
+          "end": 18048,
+          "bytes": 821,
+          "sha256": "de467dc19a13e036bfa72fe4e55b55afe7033ddf0f0a8a4e943401e1db3e867b",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testManyOriginalOccurrencesKeepExactCountsAndLastMembership() throws",
+          "occurrence": 0,
+          "name": "testManyOriginalOccurrencesKeepExactCountsAndLastMembership",
+          "start": 18050,
+          "end": 19035,
+          "bytes": 985,
+          "sha256": "634798544074442e844e6f439b98f6100884e3d7049f771803259db62a172782",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testCancelledReviewDoesNotCreateAcceptedChapterIndexes() async throws",
+          "occurrence": 0,
+          "name": "testCancelledReviewDoesNotCreateAcceptedChapterIndexes",
+          "start": 19037,
+          "end": 19538,
+          "bytes": 501,
+          "sha256": "80abca376f1f5e30d89c6e4bebb3a09120a40aae7df46ed2aad6da58377438ad",
+          "XCTAssertCalls": 2,
+          "XCTUnwrapCalls": 0
+        }
+      ],
+      "wholeFileXCTAssertCalls": 98,
+      "wholeFileXCTUnwrapCalls": 15,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 25141,
+      "sha256": "1cf1467e3dc3806d1d0c1e68c3facc907497ef35e7d34813e109e7cbf6716b05",
+      "gitBlob": "e538ebbd005260baf19fa53ef90ed5d92ea47eb6",
+      "mode": "100644",
+      "target": "AnytypeTests",
+      "methods": [
+        {
+          "key": "func testCompleteReadyInputStartsWithoutChapterOrOccurrenceSelection() throws",
+          "occurrence": 0,
+          "name": "testCompleteReadyInputStartsWithoutChapterOrOccurrenceSelection",
+          "start": 806,
+          "end": 1403,
+          "bytes": 597,
+          "sha256": "823c8a9e9f61b19c247ce557247b5a18090ecdff045ef4c71b339c8eca562492",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testChapterChoiceDoesNotChangeTheOriginalWholeDocumentReview() throws",
+          "occurrence": 0,
+          "name": "testChapterChoiceDoesNotChangeTheOriginalWholeDocumentReview",
+          "start": 1405,
+          "end": 2310,
+          "bytes": 905,
+          "sha256": "6f416c1235408593e2f839eff05da3c7df36b7380048be9b13c45918dbc6798c",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 4
+        },
+        {
+          "key": "func testTransferUsesActualOriginalFocusAndSelectionWithoutNativeReveal() throws",
+          "occurrence": 0,
+          "name": "testTransferUsesActualOriginalFocusAndSelectionWithoutNativeReveal",
+          "start": 2312,
+          "end": 3667,
+          "bytes": 1355,
+          "sha256": "c47db6ffb34f64f6979437fbcfafb013a9b65ce59cec428e87c9b967cd38c584",
+          "XCTAssertCalls": 9,
+          "XCTUnwrapCalls": 4
+        },
+        {
+          "key": "func testUnassignedOccurrenceCanBeInspectedButOriginalRevealRemainsUnavailable() throws",
+          "occurrence": 0,
+          "name": "testUnassignedOccurrenceCanBeInspectedButOriginalRevealRemainsUnavailable",
+          "start": 3669,
+          "end": 4659,
+          "bytes": 990,
+          "sha256": "19b6cc5edcd33b3b34a7b41e1367682b234188abbef429484e14630ebf16da6e",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 4
+        },
+        {
+          "key": "func testCapturedActionCannotActAfterAnotherChapterWasChosen() throws",
+          "occurrence": 0,
+          "name": "testCapturedActionCannotActAfterAnotherChapterWasChosen",
+          "start": 4661,
+          "end": 5412,
+          "bytes": 751,
+          "sha256": "0b6f66ebc491b8449f1e15e1e9510b0edaa2efd4734246daf2292003b25c1e64",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testCapturedActionCannotActAfterCloseAndReopenVisit() throws",
+          "occurrence": 0,
+          "name": "testCapturedActionCannotActAfterCloseAndReopenVisit",
+          "start": 5414,
+          "end": 6146,
+          "bytes": 732,
+          "sha256": "4033f9ee4a49c40b9f452a98bc35cd1ccce54e73c1c7050de834a351a6d6694c",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testCoalescedFacetDepartureAndReturnStillRetiresCapturedAction() throws",
+          "occurrence": 0,
+          "name": "testCoalescedFacetDepartureAndReturnStillRetiresCapturedAction",
+          "start": 6148,
+          "end": 7126,
+          "bytes": 978,
+          "sha256": "a083c5641c214381a96213ba568bfa81ccc5b7099d3113796b3affae1231b80a",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testDifferentLiveSidebarCannotAdmitCapturedOriginalAction() throws",
+          "occurrence": 0,
+          "name": "testDifferentLiveSidebarCannotAdmitCapturedOriginalAction",
+          "start": 7128,
+          "end": 7947,
+          "bytes": 819,
+          "sha256": "78cb2ec2b129bbb8f097ba65993fbfbba02f234ac4670558197dd1baf4ecd25b",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testDifferentOriginalTorahSessionRejectsOtherwiseIdenticalInput() throws",
+          "occurrence": 0,
+          "name": "testDifferentOriginalTorahSessionRejectsOtherwiseIdenticalInput",
+          "start": 7949,
+          "end": 8719,
+          "bytes": 770,
+          "sha256": "4b9050d8bce0b00c1b7c0f5bbddf8d4783d175c9989135879f77c9d0ad53c20c",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testRawHeadingTitleChangeBlocksBeforeObserverReconciliation() throws",
+          "occurrence": 0,
+          "name": "testRawHeadingTitleChangeBlocksBeforeObserverReconciliation",
+          "start": 8721,
+          "end": 9725,
+          "bytes": 1004,
+          "sha256": "5cff7d1dfa44707bd34a83d88514791d15bad1c23fa616161053150db6dd6c9c",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testHiddenRecordReplacementInvalidatesWholeCurrentContext() throws",
+          "occurrence": 0,
+          "name": "testHiddenRecordReplacementInvalidatesWholeCurrentContext",
+          "start": 9727,
+          "end": 10723,
+          "bytes": 996,
+          "sha256": "160fd22085fc4dadd564ea3abf6113a24a685a6c45b250735f0f02ff8df46a50",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testUnsupportedFailureAndLoadingCannotExposeOrTransferCachedRows() throws",
+          "occurrence": 0,
+          "name": "testUnsupportedFailureAndLoadingCannotExposeOrTransferCachedRows",
+          "start": 10725,
+          "end": 11644,
+          "bytes": 919,
+          "sha256": "813cfaae03454b8a0f4401982f78d97e79bdd2e6026d59a97a9ff63c541ca4f7",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testMissingLiveContextCannotSelectOrTransferAfterParentDeparture() throws",
+          "occurrence": 0,
+          "name": "testMissingLiveContextCannotSelectOrTransferAfterParentDeparture",
+          "start": 11646,
+          "end": 12436,
+          "bytes": 790,
+          "sha256": "2198888a7b09fa4382229cfbf74ff5c9a8ce9c7762332be4a1bbfcc1eaceab0c",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testTransferRequiresTheActualOriginalOccurrenceStateToBeAccepted() throws",
+          "occurrence": 0,
+          "name": "testTransferRequiresTheActualOriginalOccurrenceStateToBeAccepted",
+          "start": 12438,
+          "end": 13235,
+          "bytes": 797,
+          "sha256": "9cd6915e614242a580fffed21e6aad0b217893e889e93aad33dfec79cb7aef00",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testOriginalOccurrenceReplacementCannotBeOverwrittenByChapterHandoff() throws",
+          "occurrence": 0,
+          "name": "testOriginalOccurrenceReplacementCannotBeOverwrittenByChapterHandoff",
+          "start": 13237,
+          "end": 14167,
+          "bytes": 930,
+          "sha256": "65004de5d5bd703dbc2ecd7621b431e811c21c69435e54999c068d921cd22f94",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "key": "func testSameCompleteAcceptancePreservesChapterAndTicket() throws",
+          "occurrence": 0,
+          "name": "testSameCompleteAcceptancePreservesChapterAndTicket",
+          "start": 14169,
+          "end": 14751,
+          "bytes": 582,
+          "sha256": "5713986f4cf3a3737454d3f6ea2ccbab979f51588d4f4e1801fb99a3637d35bf",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testExplicitRetirementRejectsOldObservationAndFreshlyAcceptsIdenticalReady() throws",
+          "occurrence": 0,
+          "name": "testExplicitRetirementRejectsOldObservationAndFreshlyAcceptsIdenticalReady",
+          "start": 14753,
+          "end": 15602,
+          "bytes": 849,
+          "sha256": "66ed1d36dda27174c525cbaa2863d4472059c5f1436e003be81739e174f09686",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testStaleObservedContextCannotReviveReplacedHeadingOrFailure() throws",
+          "occurrence": 0,
+          "name": "testStaleObservedContextCannotReviveReplacedHeadingOrFailure",
+          "start": 15604,
+          "end": 16345,
+          "bytes": 741,
+          "sha256": "370240afd28f2cd7d71a16493dcfe6fa217e48d979cb6517409d8878cf8f23af",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testSameUnavailableInputAcceptanceDoesNotRegenerateObservationLoop() throws",
+          "occurrence": 0,
+          "name": "testSameUnavailableInputAcceptanceDoesNotRegenerateObservationLoop",
+          "start": 16347,
+          "end": 16848,
+          "bytes": 501,
+          "sha256": "0926c563e2ea6d912fc1b0adc3b1c4f3c0ffe56ad227e8897c30ddb414f02a9e",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "key": "func testWrongSectionAndUnknownRowNeverChangeOriginalSelection() throws",
+          "occurrence": 0,
+          "name": "testWrongSectionAndUnknownRowNeverChangeOriginalSelection",
+          "start": 16850,
+          "end": 17719,
+          "bytes": 869,
+          "sha256": "e9567283c636622d9367c95190ddd2fb39198b15368557082e047e6dbe6f907d",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "key": "func testCapturedTransferIsConsumedBeforeAnyRepeatedInvocation() throws",
+          "occurrence": 0,
+          "name": "testCapturedTransferIsConsumedBeforeAnyRepeatedInvocation",
+          "start": 17721,
+          "end": 18545,
+          "bytes": 824,
+          "sha256": "ccac00e0808d56f4e05fdb002be547ff5f44a1deae9f4f680280510acbaf7177",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "key": "func testReturningToWholeDocumentLeavesOriginalRecordsAndSelectionIntact() throws",
+          "occurrence": 0,
+          "name": "testReturningToWholeDocumentLeavesOriginalRecordsAndSelectionIntact",
+          "start": 18547,
+          "end": 19604,
+          "bytes": 1057,
+          "sha256": "060657b87b89517d8a7ac664878160288a156b9d79725974e892106a63385dae",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 3
+        },
+        {
+          "key": "func testOriginalRevealStillRequiresFullCurrentInputAfterChapterTransfer() throws",
+          "occurrence": 0,
+          "name": "testOriginalRevealStillRequiresFullCurrentInputAfterChapterTransfer",
+          "start": 19606,
+          "end": 20664,
+          "bytes": 1058,
+          "sha256": "a8f94cc33d5eb8751793c66bfb84aeae33dede157980033bfdac760a86b7db44",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "key": "func testCancelledProductionAdmissionDoesNotMutateEitherPresentation() async throws",
+          "occurrence": 0,
+          "name": "testCancelledProductionAdmissionDoesNotMutateEitherPresentation",
+          "start": 20666,
+          "end": 21685,
+          "bytes": 1019,
+          "sha256": "1a0f64e6748127056d616fdeb24ac233166934bf4f63626022728eba45f83206",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        }
+      ],
+      "wholeFileXCTAssertCalls": 110,
+      "wholeFileXCTUnwrapCalls": 37,
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "newCoreMethods": 20,
+  "newAppMethods": 24,
+  "oldMethods": 96,
+  "targets": {
+    "Core": {
+      "target": "PinkhaKitTests",
+      "package": "Modules/PinkhaKit/Package.swift",
+      "testsPath": "Tests/PinkhaKitTests",
+      "pinnedKit": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+    },
+    "App": {
+      "target": "AnytypeTests",
+      "nativeTarget": "03C5C53F22DFD90C00DD91DE",
+      "synchronizedRoot": "3D0DC0E12DFC9BC000E555FD",
+      "scheme": "Anytype",
+      "configuration": "Debug",
+      "plan": "AnytypeTests/AnytypeTests.xctestplan",
+      "newFixtureNotExcluded": true
+    }
+  },
+  "runtime": "NOT_RUN"
+}

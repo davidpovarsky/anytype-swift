@@ -1,0 +1,2231 @@
+{
+  "schema": "complete-original-section-source-conservation-r34",
+  "base": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+  "source": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "bytes": 148558,
+      "sha256": "f16a76b16470458f33861d5adc2307286d8a7c0044c87052cb2692b69ad7e0e7",
+      "gitBlob": "99739ac9cca9a97a6b4c9d46b7c00d082c1b100b",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "bytes": 38424,
+      "sha256": "25e4c43ea22e56d75f0dd4b321d820fd1c531a0f60a07048384c7bef092f4e7b",
+      "gitBlob": "1239a425783e6dc5f1b4617ba93a23195f399fd8",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionSourceReview.swift",
+      "bytes": 9539,
+      "sha256": "13bd5766ea477dae91e438749107f592361b4722a61bb5e29df6f4765762c3e9",
+      "gitBlob": "05cee9763031abb93d38f6fea08eb0a0c81db209",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionSourceReview.swift"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 21322,
+      "sha256": "a1ba653d9929ed529917a6516327efe876fd25eb0b855ea43d8a08fec5c4a37b",
+      "gitBlob": "c9133068393f23d355f1cc2094b1ca38da3f8c20",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 25141,
+      "sha256": "1cf1467e3dc3806d1d0c1e68c3facc907497ef35e7d34813e109e7cbf6716b05",
+      "gitBlob": "e538ebbd005260baf19fa53ef90ed5d92ea47eb6",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift"
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 212417,
+      "sha256": "dccd362d91fda017ca358825e6972a3671f85c4cfa3ae363434d0f6f76e97d54",
+      "gitBlob": "057eed95ed25200b3c78e141a4fae185781ffbbc",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md"
+    }
+  ],
+  "functionConservation": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "originalDeclarations": 100,
+      "currentDeclarations": 100,
+      "allOriginalCompleteDeclarationsExact": true,
+      "preservedDeclarations": [
+        {
+          "key": "init(value: PinkhaDocumentLinkOccurrences.Review, context: PinkhaNativeBlockNavigation.Context)",
+          "occurrence": 0,
+          "name": "init",
+          "start": 2223,
+          "end": 2393,
+          "bytes": 170,
+          "sha256": "05254dd76597046ebb1d11f3c6426ab22ad9fe511fae4d24381a380913756fc1"
+        },
+        {
+          "key": "init(document: some BaseDocumentProtocol, accountID: String, windowID: String, preferences: UserDefaults = .standard, isCurrent: @escaping () -> Bool =",
+          "occurrence": 0,
+          "name": "init",
+          "start": 5665,
+          "end": 5838,
+          "bytes": 173,
+          "sha256": "7c70312aaf168dd73eee3908b9a6480262702c16013bcc1b55155ea0691f5fd4"
+        },
+        {
+          "key": "func prepareDocumentAssociation(_ item: TorahAssociationItem) throws -> PinkhaNativeDocumentAssociation.Request",
+          "occurrence": 0,
+          "name": "prepareDocumentAssociation",
+          "start": 7765,
+          "end": 8350,
+          "bytes": 585,
+          "sha256": "b33987b8d3eb1f8e51d1823cc673765663769366cc450602d330706bf095ecb3"
+        },
+        {
+          "key": "func cancelSourceLocations()",
+          "occurrence": 0,
+          "name": "cancelSourceLocations",
+          "start": 8448,
+          "end": 8655,
+          "bytes": 207,
+          "sha256": "5f72806b4aca2da401e21d9b6ded1886398ea9d382841b702b6c0201fa52bddc"
+        },
+        {
+          "key": "func loadSourceLocations(locale: Locale)",
+          "occurrence": 0,
+          "name": "loadSourceLocations",
+          "start": 8657,
+          "end": 10633,
+          "bytes": 1976,
+          "sha256": "a67fe2a52913d3d61e86fb01cf186248f7067c13a25e1aa33576869492fcd0bc"
+        },
+        {
+          "key": "func prepareSourceLocation(rowID: String) throws -> PinkhaNativeSourceLocations.Request",
+          "occurrence": 0,
+          "name": "prepareSourceLocation",
+          "start": 10635,
+          "end": 11221,
+          "bytes": 586,
+          "sha256": "7030794e0ea6af4cf5e1cf879ceb604ddef5e58b0e081d32dc3e1c0775a8b501"
+        },
+        {
+          "key": "func prepareBacklinks(propertyID: String) throws -> PinkhaNativeBacklinks.Request",
+          "occurrence": 0,
+          "name": "prepareBacklinks",
+          "start": 11524,
+          "end": 12061,
+          "bytes": 537,
+          "sha256": "1efb6bd819c83bd42bc2ab33bcac37cb38502fe6803385a5097ac7ccf3b360c8"
+        },
+        {
+          "key": "func prepareLinkedDocument(_ item: PinkhaNativeSidebarItems.LinkItem) throws -> PinkhaNativeLinkedDocument.Request",
+          "occurrence": 0,
+          "name": "prepareLinkedDocument",
+          "start": 12063,
+          "end": 12665,
+          "bytes": 602,
+          "sha256": "a91b83dfd00f9c6d1bacba9c915d326f5af80037006e08b2eaa2c1a3613b4495"
+        },
+        {
+          "key": "func cancelLinkOccurrencesReview()",
+          "occurrence": 0,
+          "name": "cancelLinkOccurrencesReview",
+          "start": 12802,
+          "end": 13087,
+          "bytes": 285,
+          "sha256": "799e17c16ef759073641614bb468b9e6ec0ef1cb746d7c445547138e74615f5f"
+        },
+        {
+          "key": "func beginLinkOccurrencesReview()",
+          "occurrence": 0,
+          "name": "beginLinkOccurrencesReview",
+          "start": 13089,
+          "end": 14057,
+          "bytes": 968,
+          "sha256": "70a72350439dd525debb2c3175ac32315fa6dc00c966beb17e426f5a4ebf3388"
+        },
+        {
+          "key": "func performLinkOccurrenceAction(_ action: PinkhaDocumentLinkOccurrences.Action, openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?)",
+          "occurrence": 0,
+          "name": "performLinkOccurrenceAction",
+          "start": 14059,
+          "end": 17634,
+          "bytes": 3575,
+          "sha256": "a0cae02af615ef7370a48580a983f346debc8d0598ed8306603df6fe2efa2eb0"
+        },
+        {
+          "key": "private func currentLinkOccurrences(in context: PinkhaNativeBlockNavigation.Context) throws -> (input: PinkhaDocumentLinkOccurrences.Input, items: [PinkhaNativeSidebarItems.LinkItem], traversal: PinkhaNativeBlockTraversal)",
+          "occurrence": 0,
+          "name": "currentLinkOccurrences",
+          "start": 17636,
+          "end": 19324,
+          "bytes": 1688,
+          "sha256": "a0039cdce7f9155dd1890c1a09b7d4537a83a67e3418fc330cf362b49e620e96"
+        },
+        {
+          "key": "func prepareAttachmentPreview(_ item: PinkhaNativeSidebarItems.AttachmentItem) throws -> PinkhaNativeAttachmentPreview.Request",
+          "occurrence": 0,
+          "name": "prepareAttachmentPreview",
+          "start": 19326,
+          "end": 19983,
+          "bytes": 657,
+          "sha256": "adec4c4ab2f2f2bb76ee9fa978451435e7e9e4fa38a33c23178459fad2cf4791"
+        },
+        {
+          "key": "func headingStyleOptions(for row: PinkhaDocumentOutline.Row) -> (snapshot: PinkhaNativeHeadingStyle.Snapshot, levels: [Int], context: PinkhaNativeBlockNavigation.Context)?",
+          "occurrence": 0,
+          "name": "headingStyleOptions",
+          "start": 20596,
+          "end": 21577,
+          "bytes": 981,
+          "sha256": "8a9ced13755a8b96998cdc4e78164d1e716adca1e485fa4ea12084de5573ffef"
+        },
+        {
+          "key": "func setHeadingStyle(_ snapshot: PinkhaNativeHeadingStyle.Snapshot, level: Int, in context: PinkhaNativeBlockNavigation.Context)",
+          "occurrence": 0,
+          "name": "setHeadingStyle",
+          "start": 21579,
+          "end": 23220,
+          "bytes": 1641,
+          "sha256": "1d382e165341a3383f970c38021c377d73dc568c809d99389f9acc89c802d2d5"
+        },
+        {
+          "key": "func canPrepareHeadingMove(for row: PinkhaDocumentOutline.Row) -> Bool",
+          "occurrence": 0,
+          "name": "canPrepareHeadingMove",
+          "start": 23382,
+          "end": 23981,
+          "bytes": 599,
+          "sha256": "3464605cc7c689f273c8a0c19416f274d275159da638e1970c430a743addae83"
+        },
+        {
+          "key": "func prepareHeadingMove(for row: PinkhaDocumentOutline.Row)",
+          "occurrence": 0,
+          "name": "prepareHeadingMove",
+          "start": 24136,
+          "end": 25830,
+          "bytes": 1694,
+          "sha256": "32012fb03e8068fdebfd78899e31ae3490d06d47dccb7ef59758777dd2ec1814"
+        },
+        {
+          "key": "func cancelHeadingMoveReview(reviewID: UUID? = nil)",
+          "occurrence": 0,
+          "name": "cancelHeadingMoveReview",
+          "start": 25832,
+          "end": 26259,
+          "bytes": 427,
+          "sha256": "407a75fc8ffa893cc967ff9cfb58430206c9a3525173c3b13535c8554b27a09d"
+        },
+        {
+          "key": "func moveHeading(_ snapshot: PinkhaNativeHeadingMove.Snapshot, reviewID: UUID)",
+          "occurrence": 0,
+          "name": "moveHeading",
+          "start": 26261,
+          "end": 27999,
+          "bytes": 1738,
+          "sha256": "40fd9414e4e73eabcc97536427aefca5691e31b91d26f89ee71c5941d78ec439"
+        },
+        {
+          "key": "func prepareHeadingParagraph(for row: PinkhaDocumentOutline.Row)",
+          "occurrence": 0,
+          "name": "prepareHeadingParagraph",
+          "start": 28158,
+          "end": 29851,
+          "bytes": 1693,
+          "sha256": "fa21c6aafb7fc1d4e86ef48634fa71efcb640c6f5404dcf35c526167804a1989"
+        },
+        {
+          "key": "func cancelHeadingParagraphReview(reviewID: UUID? = nil)",
+          "occurrence": 0,
+          "name": "cancelHeadingParagraphReview",
+          "start": 29853,
+          "end": 30360,
+          "bytes": 507,
+          "sha256": "8bc70552f086e4b29d47a2ffa5b67587de76939df3845d2e085b3e60bde56cd5"
+        },
+        {
+          "key": "func insertHeadingParagraph(reviewID: UUID)",
+          "occurrence": 0,
+          "name": "insertHeadingParagraph",
+          "start": 30362,
+          "end": 31915,
+          "bytes": 1553,
+          "sha256": "4786d9c1ecd91d963e9e5fec4e2a21bf3ebae6ef448e3b1af17da9eeed731441"
+        },
+        {
+          "key": "func prepareHeadingHierarchy(for row: PinkhaDocumentOutline.Row)",
+          "occurrence": 0,
+          "name": "prepareHeadingHierarchy",
+          "start": 32080,
+          "end": 33814,
+          "bytes": 1734,
+          "sha256": "f812d9f71b849fca7003b5a54048908008495368de3b5ab2c3dd606d58d4c933"
+        },
+        {
+          "key": "func cancelHeadingHierarchyReview(reviewID: UUID? = nil)",
+          "occurrence": 0,
+          "name": "cancelHeadingHierarchyReview",
+          "start": 33816,
+          "end": 34260,
+          "bytes": 444,
+          "sha256": "f1c9d1a8133e9cce57e0665d57133efebb1f7e99397c5dacc5aaf947adf07f40"
+        },
+        {
+          "key": "func changeHeadingParent(requestID: UUID, reviewID: UUID)",
+          "occurrence": 0,
+          "name": "changeHeadingParent",
+          "start": 34262,
+          "end": 35993,
+          "bytes": 1731,
+          "sha256": "f5fd8dd8b71a74c4b598085f71c572354ee6f5c5ecee501d2d3e20b4bb98884e"
+        },
+        {
+          "key": "func prepareHeadingDestination(for row: PinkhaDocumentOutline.Row)",
+          "occurrence": 0,
+          "name": "prepareHeadingDestination",
+          "start": 36145,
+          "end": 37675,
+          "bytes": 1530,
+          "sha256": "daf09d62f0407c20995b2e6e76b4ebf52aa4ae51ba05605e1ba0a171c293f17f"
+        },
+        {
+          "key": "func cancelHeadingDestinationReview(reviewID: UUID? = nil)",
+          "occurrence": 0,
+          "name": "cancelHeadingDestinationReview",
+          "start": 37677,
+          "end": 38123,
+          "bytes": 446,
+          "sha256": "a17363fde49fa6069e44cb95bdd232b6fe429f117253ff09dfbb5450c8f6a92d"
+        },
+        {
+          "key": "func chooseHeadingDestination(targetID: String, reviewID: UUID)",
+          "occurrence": 0,
+          "name": "chooseHeadingDestination",
+          "start": 38125,
+          "end": 39604,
+          "bytes": 1479,
+          "sha256": "3bc1983609b8c29adeca73c60ad2c53ed8fdcabb52ce9d88b180944c740ec963"
+        },
+        {
+          "key": "func chooseAnotherHeadingDestination(reviewID: UUID)",
+          "occurrence": 0,
+          "name": "chooseAnotherHeadingDestination",
+          "start": 39606,
+          "end": 40490,
+          "bytes": 884,
+          "sha256": "764bc2580cf6f33ec1908e6ece97ccb9b031eeb70a804827347e14300c3100cd"
+        },
+        {
+          "key": "func moveHeadingToDestination(requestID: UUID, reviewID: UUID)",
+          "occurrence": 0,
+          "name": "moveHeadingToDestination",
+          "start": 40492,
+          "end": 42157,
+          "bytes": 1665,
+          "sha256": "73d814e5159557618c785aefcc1b0e902a175c5bf91beef03b9b8bc0ffd1e92d"
+        },
+        {
+          "key": "func setTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem, checked: Bool)",
+          "occurrence": 0,
+          "name": "setTaskCompletion",
+          "start": 42159,
+          "end": 43328,
+          "bytes": 1169,
+          "sha256": "ff40ec6620bf19e8406ab030dad6ad9030c44269064731ee4df6a994361755c3"
+        },
+        {
+          "key": "func updateDocumentSearchQuery(_ query: String)",
+          "occurrence": 0,
+          "name": "updateDocumentSearchQuery",
+          "start": 43330,
+          "end": 43562,
+          "bytes": 232,
+          "sha256": "a335861bdb18df81ae727da44497a2de5b12ea4e1b1b80bf7b175139843bdf5a"
+        },
+        {
+          "key": "func cancelDocumentSearch(clearQuery: Bool = false)",
+          "occurrence": 0,
+          "name": "cancelDocumentSearch",
+          "start": 43564,
+          "end": 43834,
+          "bytes": 270,
+          "sha256": "43a732caf1ed8c1d17d11a8b692adbe252df7f48583b1d4212538140d5e5a29f"
+        },
+        {
+          "key": "func submitDocumentSearch()",
+          "occurrence": 0,
+          "name": "submitDocumentSearch",
+          "start": 43836,
+          "end": 46128,
+          "bytes": 2292,
+          "sha256": "9ba23838eaa4003c484a10800c2c862cc3a98ff36e695e9dc187e7b1ab1190c1"
+        },
+        {
+          "key": "func navigateDocumentSearchMatch(_ id: String)",
+          "occurrence": 0,
+          "name": "navigateDocumentSearchMatch",
+          "start": 46130,
+          "end": 47295,
+          "bytes": 1165,
+          "sha256": "3deae7b42038fc874c4ec48e602ef81f4565f414a72c9835bd49ceb3722b35e1"
+        },
+        {
+          "key": "func isDisplayedOutlineMatch(_ id: String) -> Bool",
+          "occurrence": 0,
+          "name": "isDisplayedOutlineMatch",
+          "start": 48111,
+          "end": 48247,
+          "bytes": 136,
+          "sha256": "89717a62c26a61f5eab86f9fad0e43195b43975ba1f434b8e62ef69b4b08a1ff"
+        },
+        {
+          "key": "func isDisplayedOutlineCollapsed(_ id: String) -> Bool",
+          "occurrence": 0,
+          "name": "isDisplayedOutlineCollapsed",
+          "start": 48249,
+          "end": 48432,
+          "bytes": 183,
+          "sha256": "1303985286b6ca32ffd636ef934adbc3124192c4ec60baef0bccf06bed17da74"
+        },
+        {
+          "key": "func displayedOutlineDepth(_ row: PinkhaDocumentOutline.Row) -> Int",
+          "occurrence": 0,
+          "name": "displayedOutlineDepth",
+          "start": 48434,
+          "end": 48582,
+          "bytes": 148,
+          "sha256": "fd71d97b78deffe2e0e0b96733dc75a30026e633b63b48602c9a6d768677374c"
+        },
+        {
+          "key": "private func acceptsOutlinePresentation(_ token: UUID) -> Bool",
+          "occurrence": 0,
+          "name": "acceptsOutlinePresentation",
+          "start": 48584,
+          "end": 48752,
+          "bytes": 168,
+          "sha256": "9c126b3c1cd2fd7f2ccafe885742a1a064cd09a7dd77a08fbcff6ed22eb1a045"
+        },
+        {
+          "key": "func focusOutline(on id: String, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "focusOutline",
+          "start": 48754,
+          "end": 49295,
+          "bytes": 541,
+          "sha256": "26c03a1cd55a383391a4c307a3409e2a393dd60ce8d110cbe1b52c3f972e9dc3"
+        },
+        {
+          "key": "func moveOutlineFocusUp(presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "moveOutlineFocusUp",
+          "start": 49297,
+          "end": 49544,
+          "bytes": 247,
+          "sha256": "03dec133456e4cb862aae1d358c786e971e3c45e3d75977e9afe9e2f4214632c"
+        },
+        {
+          "key": "func showFullOutline(presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "showFullOutline",
+          "start": 49546,
+          "end": 49728,
+          "bytes": 182,
+          "sha256": "05d5091a262fc2a1cc9ab43eb00d524fea1d052d35593f241b54ccbc14dc3367"
+        },
+        {
+          "key": "func updateDisplayedOutlineQuery(_ query: String, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "updateDisplayedOutlineQuery",
+          "start": 49730,
+          "end": 50059,
+          "bytes": 329,
+          "sha256": "773b3696d2acdb445471010e368084c62f953876cf26c2954d9a39fd382b8c3f"
+        },
+        {
+          "key": "func toggleDisplayedOutline(_ id: String, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "toggleDisplayedOutline",
+          "start": 50061,
+          "end": 50480,
+          "bytes": 419,
+          "sha256": "6a2bb1970fc9fda0d03ce85fa5cded4e63b44f5711a1e0c6145d99c455003a63"
+        },
+        {
+          "key": "func navigateDisplayedOutline(_ id: String, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "navigateDisplayedOutline",
+          "start": 50482,
+          "end": 50878,
+          "bytes": 396,
+          "sha256": "8bbd8f8d8a52e65f8b72b4994b38f47336c9db1c94d918285a17045bdc0619a1"
+        },
+        {
+          "key": "func rememberDisplayedOutlineScrollAnchor(_ id: String?, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "rememberDisplayedOutlineScrollAnchor",
+          "start": 50880,
+          "end": 51252,
+          "bytes": 372,
+          "sha256": "5d1f9118aa4e5a0c2716950530d977e39c68960ddb370c90ef1e7d2d978551f6"
+        },
+        {
+          "key": "func retireOutlinePresentation()",
+          "occurrence": 0,
+          "name": "retireOutlinePresentation",
+          "start": 51254,
+          "end": 51328,
+          "bytes": 74,
+          "sha256": "42e7f82fdf4c221f16f1b6ba6bff8b8d40ef6ad9b74dbfa8206848246d5e9166"
+        },
+        {
+          "key": "private func makeSectionContentsInput(outline: PinkhaDocumentOutline) throws -> PinkhaDocumentSectionContents.Input",
+          "occurrence": 0,
+          "name": "makeSectionContentsInput",
+          "start": 52286,
+          "end": 52585,
+          "bytes": 299,
+          "sha256": "418c4c123aded4e92a5144ac8a563c994d23f86f040003f5a58afaa81b9c6e37"
+        },
+        {
+          "key": "private func rebuildSectionContents(outline: PinkhaDocumentOutline?)",
+          "occurrence": 0,
+          "name": "rebuildSectionContents",
+          "start": 52587,
+          "end": 52859,
+          "bytes": 272,
+          "sha256": "b586bd947252091447e20e208730fda449c157b2ce62e6d557665432daaedb5c"
+        },
+        {
+          "key": "private func rebuildSectionContentsRows()",
+          "occurrence": 0,
+          "name": "rebuildSectionContentsRows",
+          "start": 52861,
+          "end": 53504,
+          "bytes": 643,
+          "sha256": "47643ed97569adff252076a9398e8c5aaf9bb9159bce733305f0056ae8062af7"
+        },
+        {
+          "key": "func reviewSectionContents(on id: String, presentedBy outlineToken: UUID)",
+          "occurrence": 0,
+          "name": "reviewSectionContents",
+          "start": 53506,
+          "end": 54476,
+          "bytes": 1003,
+          "sha256": "4502a297f6f9c39cd0a1867f66164bc499581dfc6934c68ee546694a191bc616"
+        },
+        {
+          "key": "func retireSectionContents()",
+          "occurrence": 0,
+          "name": "retireSectionContents",
+          "start": 54478,
+          "end": 54627,
+          "bytes": 149,
+          "sha256": "57e08137cee44451ce76554e7bbd51e09aec395032902436e0bff88298857f74"
+        },
+        {
+          "key": "private func acceptsContentPresentation(_ token: UUID, facet: PinkhaSidebarDocumentFacet) -> Bool",
+          "occurrence": 0,
+          "name": "acceptsContentPresentation",
+          "start": 54629,
+          "end": 54886,
+          "bytes": 257,
+          "sha256": "873ed9eea70386e98fab8bc69a672d4c12736e74dffe4695ea0be6852c849a29"
+        },
+        {
+          "key": "private func containsDisplayedContent(_ id: String, facet: PinkhaSidebarDocumentFacet) -> Bool",
+          "occurrence": 0,
+          "name": "containsDisplayedContent",
+          "start": 54888,
+          "end": 55364,
+          "bytes": 476,
+          "sha256": "e422e8a23967425e48fa8c6083f60894b7c073d05c79893b4b47ce564d7dc380"
+        },
+        {
+          "key": "func showFullDocumentContents(presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "showFullDocumentContents",
+          "start": 55366,
+          "end": 55622,
+          "bytes": 256,
+          "sha256": "5bad94a7b782dc2388a3c1629a80d2e4b412fabf81749c423f5edbfa97fba9eb"
+        },
+        {
+          "key": "func showSectionContentsFacet(_ facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "showSectionContentsFacet",
+          "start": 55624,
+          "end": 56006,
+          "bytes": 382,
+          "sha256": "53fdd0b30380c4ffc0f0e5b4f80008b5d60598d317e9f14826c24e0b47bb8e21"
+        },
+        {
+          "key": "func displayedContentScrollAnchor(facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID) -> String?",
+          "occurrence": 0,
+          "name": "displayedContentScrollAnchor",
+          "start": 56008,
+          "end": 56560,
+          "bytes": 552,
+          "sha256": "10aadbccd000936cde3bb4bfb569b481a0ccfde73a0eabf61a313fd7aa051475"
+        },
+        {
+          "key": "func rememberDisplayedContentScrollAnchor(_ id: String?, facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "rememberDisplayedContentScrollAnchor",
+          "start": 56562,
+          "end": 57078,
+          "bytes": 516,
+          "sha256": "21dc78b3d3742ceee416051d327657a191eaf3f06dd2c7c16d33b8cee0f17bbb"
+        },
+        {
+          "key": "func navigateDisplayedContent(_ id: String, facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "navigateDisplayedContent",
+          "start": 57080,
+          "end": 57352,
+          "bytes": 272,
+          "sha256": "b205a30234cfa11590b48c94e2a3dd1a538a3f67763be724b4029d192fadce5b"
+        },
+        {
+          "key": "func setDisplayedTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem, checked: Bool, presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "setDisplayedTaskCompletion",
+          "start": 57354,
+          "end": 57709,
+          "bytes": 355,
+          "sha256": "daa1be6156ef886487d6a5751f932c0e4c1dce0e0df6685c9e2e2e0a653faf5d"
+        },
+        {
+          "key": "func prepareDisplayedAttachment(_ item: PinkhaNativeSidebarItems.AttachmentItem, presentedBy token: UUID) throws -> PinkhaNativeAttachmentPreview.Request",
+          "occurrence": 0,
+          "name": "prepareDisplayedAttachment",
+          "start": 57711,
+          "end": 58183,
+          "bytes": 472,
+          "sha256": "ec624dd5419bf30702f46856bec5609530cbcd47addee32ab189f9a06d5976ff"
+        },
+        {
+          "key": "func prepareDisplayedLink(_ item: PinkhaNativeSidebarItems.LinkItem, presentedBy token: UUID) throws -> PinkhaNativeLinkedDocument.Request",
+          "occurrence": 0,
+          "name": "prepareDisplayedLink",
+          "start": 58185,
+          "end": 58617,
+          "bytes": 432,
+          "sha256": "49aa5954f48292f4b8491a4bfe468c42f0ca9b2a18170ed1409889ca6fbba4ac"
+        },
+        {
+          "key": "func beginFullDocumentLinkOccurrencesReview(presentedBy token: UUID)",
+          "occurrence": 0,
+          "name": "beginFullDocumentLinkOccurrencesReview",
+          "start": 58619,
+          "end": 59001,
+          "bytes": 382,
+          "sha256": "b4d3885ea76942c362b025e7a76206e95d2d85aa753e40195d120b8401b05575"
+        },
+        {
+          "key": "func updateOutlineQuery(_ query: String)",
+          "occurrence": 0,
+          "name": "updateOutlineQuery",
+          "start": 59004,
+          "end": 59292,
+          "bytes": 288,
+          "sha256": "2d5f65168abaf49f93165b59c1bbc2a620f35119eacc750eeb017aba0d4152d4"
+        },
+        {
+          "key": "func rememberOutlineScrollAnchor(_ id: String?, displayedQuery: String)",
+          "occurrence": 0,
+          "name": "rememberOutlineScrollAnchor",
+          "start": 59294,
+          "end": 59947,
+          "bytes": 653,
+          "sha256": "81364ce266da3258560c223bc2d04190b9956b0ef7042abaf1f815e19811926a"
+        },
+        {
+          "key": "private func rebuildOutlineFilter()",
+          "occurrence": 0,
+          "name": "rebuildOutlineFilter",
+          "start": 59949,
+          "end": 60698,
+          "bytes": 749,
+          "sha256": "276eae5c2c30a2d86c6f7ec0c744242a7472e3cc6dc8033edf1ac8bc02f35e31"
+        },
+        {
+          "key": "func toggle(_ blockID: String)",
+          "occurrence": 0,
+          "name": "toggle",
+          "start": 60700,
+          "end": 61127,
+          "bytes": 427,
+          "sha256": "f0e58d55589a1f75bee5fc7bcb18999d40280b93da6af67f960dd61b92d216be"
+        },
+        {
+          "key": "func navigate(_ blockID: String)",
+          "occurrence": 0,
+          "name": "navigate",
+          "start": 61129,
+          "end": 61807,
+          "bytes": 722,
+          "sha256": "266de7f9906b47829b58bb35329c7df5f60534c92856624e91d293266a3d664d"
+        },
+        {
+          "key": "func rememberFacetScrollAnchor(_ blockID: String?, facet: PinkhaSidebarDocumentFacet)",
+          "occurrence": 0,
+          "name": "rememberFacetScrollAnchor",
+          "start": 61809,
+          "end": 62401,
+          "bytes": 592,
+          "sha256": "9325cc28548adaa909fe9f15e00ec70ae5200f992a0b5643e55a348b30a155db"
+        },
+        {
+          "key": "func editorDidScroll(firstVisibleBlockID: String)",
+          "occurrence": 0,
+          "name": "editorDidScroll",
+          "start": 62403,
+          "end": 62679,
+          "bytes": 276,
+          "sha256": "a7f76b777fa9dbff3da854dcdfdbd7ab504599cfa87c318fd0ab41fff023a2fa"
+        },
+        {
+          "key": "func setNativeChapter(_ blockID: String, expanded: Bool)",
+          "occurrence": 0,
+          "name": "setNativeChapter",
+          "start": 62745,
+          "end": 62960,
+          "bytes": 215,
+          "sha256": "7ddeba212b2c3b1f6bf3b76da5307d5431127d547a014362fd97b3b5273290d8"
+        },
+        {
+          "key": "func reportNavigationFailure(_ failure: Error)",
+          "occurrence": 0,
+          "name": "reportNavigationFailure",
+          "start": 62962,
+          "end": 63135,
+          "bytes": 173,
+          "sha256": "948d966efae671347b96330cf386db69ea5ac6ffddf9f40e1bce9da6a704d926"
+        },
+        {
+          "key": "func invalidate()",
+          "occurrence": 0,
+          "name": "invalidate",
+          "start": 63137,
+          "end": 64136,
+          "bytes": 1016,
+          "sha256": "023b77ff70c4f73535112b29dc229b20568c03a0fcf629226002cb92ac03a78a"
+        },
+        {
+          "key": "private func rebuild()",
+          "occurrence": 0,
+          "name": "rebuild",
+          "start": 64138,
+          "end": 69997,
+          "bytes": 5884,
+          "sha256": "4cff3c626cb5e028c4712fe92793d17756cd31be814ce3f70f144148c5e7dd82"
+        },
+        {
+          "key": "private func persist()",
+          "occurrence": 0,
+          "name": "persist",
+          "start": 69999,
+          "end": 70217,
+          "bytes": 218,
+          "sha256": "63389cb28760f9b431dcc7e05a8854123bf31f0b1308ed9a91ad42538de3593e"
+        },
+        {
+          "key": "static func text(_ hebrew: String, _ english: String, locale: Locale = .current) -> String",
+          "occurrence": 0,
+          "name": "text",
+          "start": 70251,
+          "end": 70429,
+          "bytes": 178,
+          "sha256": "821c51f40a872a1b94de271da91af29d4c1d8d43d8398b4ed8753b6b8e097322"
+        },
+        {
+          "key": "init(sidebar: PinkhaAuthoringSidebarModel, destination: RecentWidgetType)",
+          "occurrence": 0,
+          "name": "init",
+          "start": 70915,
+          "end": 71187,
+          "bytes": 272,
+          "sha256": "6ff2b4ed39e3264b253875dcb309c48ca2e5c1a98e07de68c5e315a714f18821"
+        },
+        {
+          "key": "func callback(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> () -> Void",
+          "occurrence": 0,
+          "name": "callback",
+          "start": 71265,
+          "end": 71489,
+          "bytes": 224,
+          "sha256": "e09e56e4211343cd6b80623627300613561600a6083835b22c0f2798293352d2"
+        },
+        {
+          "key": "func withCurrentSidebar(_ sidebar: PinkhaAuthoringSidebarModel?, perform: (RecentWidgetType) -> Void)",
+          "occurrence": 0,
+          "name": "withCurrentSidebar",
+          "start": 71648,
+          "end": 71872,
+          "bytes": 224,
+          "sha256": "900a8413681fd3174a9a8ab4eafe6b573b4ff9a560fa3421652dc285bf456edd"
+        },
+        {
+          "key": "private func isCurrent(for sidebar: PinkhaAuthoringSidebarModel?) -> Bool",
+          "occurrence": 0,
+          "name": "isCurrent",
+          "start": 71874,
+          "end": 72329,
+          "bytes": 455,
+          "sha256": "6a4c9cce0618667c1533d04db1081efade8c0e3d1bc998cea4dfd4583a68d06c"
+        },
+        {
+          "key": "init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil, openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil, openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil, openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil, openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil, openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil, openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)? = nil, libraryNavigationIsAvailable: Bool = true, @ViewBuilder library: () -> Library)",
+          "occurrence": 0,
+          "name": "init",
+          "start": 73394,
+          "end": 74609,
+          "bytes": 1215,
+          "sha256": "8406163763f3c56b7914f5055034604d8503b5932dee83f530b5ec52c6345ec2"
+        },
+        {
+          "key": "private func libraryRecentActions(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> some View",
+          "occurrence": 0,
+          "name": "libraryRecentActions",
+          "start": 74611,
+          "end": 75915,
+          "bytes": 1304,
+          "sha256": "5839636d832c930e893c267d8a9200ebe3516b43a1b57b68068bc02849f9e079"
+        },
+        {
+          "key": "private func headingDestinationControls(_ review: PinkhaAuthoringSidebarModel.HeadingDestinationReview) -> some View",
+          "occurrence": 0,
+          "name": "headingDestinationControls",
+          "start": 81040,
+          "end": 85470,
+          "bytes": 4527,
+          "sha256": "9b92649a0369ee20ba643921ecc18405ada944f4356f3cca737ae796f32d30e1"
+        },
+        {
+          "key": "private func headingDestinationPlacementTitle(_ placement: PinkhaHeadingDestinationIntent.Placement) -> String",
+          "occurrence": 0,
+          "name": "headingDestinationPlacementTitle",
+          "start": 85472,
+          "end": 85912,
+          "bytes": 502,
+          "sha256": "fb90cf34461f678e81843631179ce896326f0c5f8985a9e6519ece6ea1a1c8eb"
+        },
+        {
+          "key": "private func headingHierarchyControls(_ review: PinkhaAuthoringSidebarModel.HeadingHierarchyReview) -> some View",
+          "occurrence": 0,
+          "name": "headingHierarchyControls",
+          "start": 85914,
+          "end": 88696,
+          "bytes": 2891,
+          "sha256": "7e756dcf3ab13add1161ba26696b8281feb9d782f37cc1795e3d78c7c1d108e9"
+        },
+        {
+          "key": "private func headingParagraphControls(_ review: PinkhaAuthoringSidebarModel.HeadingParagraphReview) -> some View",
+          "occurrence": 0,
+          "name": "headingParagraphControls",
+          "start": 88698,
+          "end": 90387,
+          "bytes": 1770,
+          "sha256": "5dfbd86c08fbed21895f8df6e510c3d84497dd2cd3d286c21d3be7c700f26d80"
+        },
+        {
+          "key": "private func headingMoveControls(_ review: PinkhaAuthoringSidebarModel.HeadingMoveReview) -> some View",
+          "occurrence": 0,
+          "name": "headingMoveControls",
+          "start": 90389,
+          "end": 92575,
+          "bytes": 2273,
+          "sha256": "e1bd28b9c40cfa6f0f99dac7308fbd30e78a7063749ae1677314e916760812d5"
+        },
+        {
+          "key": "private func searchExcerpt(_ match: PinkhaDocumentSearchState.Match) -> AttributedString",
+          "occurrence": 0,
+          "name": "searchExcerpt",
+          "start": 105155,
+          "end": 105528,
+          "bytes": 373,
+          "sha256": "2e3c6699a91d4161ede91c43b4585fbe4e1878a8c4848b8b881729b0fb9e69e0"
+        },
+        {
+          "key": "private func linkTitle(_ item: PinkhaNativeSidebarItems.LinkItem) -> String",
+          "occurrence": 0,
+          "name": "linkTitle",
+          "start": 122803,
+          "end": 122934,
+          "bytes": 136,
+          "sha256": "d44393a3617dc6ec4c44766e9502040712ffd616b04756c4a9fb66a8b368a073"
+        },
+        {
+          "key": "private func linkStatus(_ state: PinkhaNativeSidebarItems.LinkItem.TargetState) -> String?",
+          "occurrence": 0,
+          "name": "linkStatus",
+          "start": 122936,
+          "end": 123414,
+          "bytes": 524,
+          "sha256": "15be9c60268b7dbd3ac8f8f3a051c2353d52890a92fec3ae475e8c9105a452ac"
+        },
+        {
+          "key": "private func linkAccessibilityLabel(_ item: PinkhaNativeSidebarItems.LinkItem) -> String",
+          "occurrence": 0,
+          "name": "linkAccessibilityLabel",
+          "start": 123416,
+          "end": 123614,
+          "bytes": 198,
+          "sha256": "2aa3300dfd244fc37c8ac7197bfba5c97c5aa638d6b18d5c50b9bc83076af9b3"
+        },
+        {
+          "key": "private func facetStatus(isEmpty: Bool, empty: String) -> some View",
+          "occurrence": 0,
+          "name": "facetStatus",
+          "start": 123633,
+          "end": 123931,
+          "bytes": 298,
+          "sha256": "ff7e06e6da6d4220bc64e6b063f839bbabe453616148dab723d1bc13b4b13d86"
+        },
+        {
+          "key": "private func attachmentTitle(_ item: PinkhaNativeSidebarItems.AttachmentItem) -> String",
+          "occurrence": 0,
+          "name": "attachmentTitle",
+          "start": 123933,
+          "end": 124345,
+          "bytes": 429,
+          "sha256": "18d8627e0d2fbc3351f893875348447fd1368e25ab2b8e36cfc84abab4cc0987"
+        },
+        {
+          "key": "private func attachmentIcon(_ type: FileContentType) -> String",
+          "occurrence": 0,
+          "name": "attachmentIcon",
+          "start": 124347,
+          "end": 124604,
+          "bytes": 257,
+          "sha256": "f01654b78ed80d6660166d79cda85244508ff840d17e1dbb4a907c7230cd9941"
+        },
+        {
+          "key": "private func attachmentStatus(_ state: BlockFileState) -> String?",
+          "occurrence": 0,
+          "name": "attachmentStatus",
+          "start": 124606,
+          "end": 124913,
+          "bytes": 307,
+          "sha256": "017b171da5ca23fd41e08575d3cfcc5be269e59aa42e2c2c18f36cb259932daf"
+        },
+        {
+          "key": "private func restoreOutlineScroll(in proxy: ScrollViewProxy)",
+          "occurrence": 0,
+          "name": "restoreOutlineScroll",
+          "start": 140811,
+          "end": 141366,
+          "bytes": 555,
+          "sha256": "5229ba778fb34e9398ac3f2e85032cae347250bcc6e0d7d11ae1f88ed9b1be83"
+        },
+        {
+          "key": "private func text(_ he: String, _ en: String) -> String",
+          "occurrence": 0,
+          "name": "text",
+          "start": 141368,
+          "end": 141495,
+          "bytes": 127,
+          "sha256": "74acf1975c14cc5b2a6a36772ceacca3da2947c3cfbbd2dc78498fc346ca0898"
+        },
+        {
+          "key": "func appear() -> UUID?",
+          "occurrence": 0,
+          "name": "appear",
+          "start": 141977,
+          "end": 142118,
+          "bytes": 141,
+          "sha256": "166239d5e7f6e1641d045e1414ec1a68d6daa0f1c4082550314f5335eb0184bf"
+        },
+        {
+          "key": "func dismiss() -> UUID?",
+          "occurrence": 0,
+          "name": "dismiss",
+          "start": 142143,
+          "end": 142292,
+          "bytes": 149,
+          "sha256": "54b86387544beae229e433a3a5188b1f6984cb824fa2027a63a09a27f2ba9a3c"
+        },
+        {
+          "key": "init(sidebarPresented: Binding<Bool>, inspectorPresented: Bool, onOverlayPresented: (() -> Void)? = nil, onOverlayDismissed: (() -> Void)? = nil, onOverlayPresentedWithIdentity: ((UUID) -> Void)? = nil, onOverlayDismissedWithIdentity: ((UUID) -> Void)? = nil, @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder editor: () -> Editor)",
+          "occurrence": 0,
+          "name": "init",
+          "start": 142772,
+          "end": 143578,
+          "bytes": 806,
+          "sha256": "dc68037ff2f5e0964eca9fc567798f84c1289659a2435de907dc8aa24722d0d1"
+        }
+      ],
+      "extraction": "Comment/string-aware lexical func and init declarations; not Swift AST or compilation. Computed properties/body changes are accounted in whole-file inverses."
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "originalDeclarations": 19,
+      "currentDeclarations": 28,
+      "allOriginalCompleteDeclarationsExact": true,
+      "preservedDeclarations": [
+        {
+          "key": "private func occurrenceControls(_ snapshot: PinkhaDocumentSourceOccurrencePresentation.Snapshot, proxy: ScrollViewProxy) -> some View",
+          "occurrence": 0,
+          "name": "occurrenceControls",
+          "start": 10986,
+          "end": 14394,
+          "bytes": 3589,
+          "sha256": "6aa7772c91b516c8b8bdf02955314b2ab95dfddf1371036a655691ae9d5f475d"
+        },
+        {
+          "key": "private func moveOccurrence(_ direction: PinkhaDocumentSourceOccurrenceReview.Direction, snapshot: PinkhaDocumentSourceOccurrencePresentation.Snapshot, proxy: ScrollViewProxy)",
+          "occurrence": 0,
+          "name": "moveOccurrence",
+          "start": 14396,
+          "end": 14963,
+          "bytes": 567,
+          "sha256": "9253ff91569a9fbd82c8114a7ffe80d1067a4a23deaec31aaa73a0cd23a86831"
+        },
+        {
+          "key": "private func locationID(_ row: PinkhaDocumentSourceLocations.Row) -> String",
+          "occurrence": 0,
+          "name": "locationID",
+          "start": 14965,
+          "end": 15069,
+          "bytes": 104,
+          "sha256": "e64f38059db433f59ef31929b14eec5c8ca388389a14b19c4e8d27e7cbb166e7"
+        },
+        {
+          "key": "private func locationLabel(_ row: PinkhaDocumentSourceLocations.Row) -> some View",
+          "occurrence": 0,
+          "name": "locationLabel",
+          "start": 15071,
+          "end": 16624,
+          "bytes": 1628,
+          "sha256": "263810850292c7f1eab7dc7bad4415802f72dd355078282927c152db791857c0"
+        },
+        {
+          "key": "private func unavailableMessage(_ reason: PinkhaDocumentSourceLocations.Unavailable) -> String",
+          "occurrence": 0,
+          "name": "unavailableMessage",
+          "start": 16626,
+          "end": 17605,
+          "bytes": 1151,
+          "sha256": "cda58aac1eaed661ef3c314b4a5075504fc2106ad17ca5c8cc2805006258eea0"
+        },
+        {
+          "key": "private func title(_ kind: TorahAssociationKind) -> String",
+          "occurrence": 0,
+          "name": "title",
+          "start": 17607,
+          "end": 17843,
+          "bytes": 253,
+          "sha256": "4f00c1b704dbabcbe97ed344c1f95d2d0d1a2f95de236032b7b6ae4fc5331232"
+        },
+        {
+          "key": "private func icon(_ kind: TorahAssociationKind) -> String",
+          "occurrence": 0,
+          "name": "icon",
+          "start": 17845,
+          "end": 18043,
+          "bytes": 198,
+          "sha256": "53264af242523c0ab56b4f1e72be2f301f039cd9b3233d703830e83b07ce145a"
+        },
+        {
+          "key": "private func text(_ he: String, _ en: String) -> String",
+          "occurrence": 0,
+          "name": "text",
+          "start": 18045,
+          "end": 18172,
+          "bytes": 127,
+          "sha256": "74acf1975c14cc5b2a6a36772ceacca3da2947c3cfbbd2dc78498fc346ca0898"
+        },
+        {
+          "key": "func observation(current context: Context) -> Observation",
+          "occurrence": 0,
+          "name": "observation",
+          "start": 20449,
+          "end": 20581,
+          "bytes": 132,
+          "sha256": "12b66057be9675bbe8e63ab8c23e653e8bb6b0a01dd5eaeb6c937c7406556a8b"
+        },
+        {
+          "key": "mutating func accept(_ observed: Observation, current: Context)",
+          "occurrence": 0,
+          "name": "accept",
+          "start": 20818,
+          "end": 21011,
+          "bytes": 193,
+          "sha256": "921e470db0956087b4d529b855f2f6f5e0d8115be2295969ad33ac1db5454c64"
+        },
+        {
+          "key": "mutating func accept(_ context: Context)",
+          "occurrence": 0,
+          "name": "accept",
+          "start": 21150,
+          "end": 21642,
+          "bytes": 492,
+          "sha256": "048bed94833eb2d216f6b62740e990130c0df5e24949236eabc7be4b66ca3b07"
+        },
+        {
+          "key": "func snapshot(current context: Context) -> Snapshot?",
+          "occurrence": 0,
+          "name": "snapshot",
+          "start": 21801,
+          "end": 22156,
+          "bytes": 355,
+          "sha256": "7df0c79b5fda97b0163ea6037ebaecd0f0b36423b09df71a869d45be61098158"
+        },
+        {
+          "key": "mutating func focus(_ source: Review.SourceID?, ticket: Ticket, current: Context) -> Bool",
+          "occurrence": 0,
+          "name": "focus",
+          "start": 22181,
+          "end": 22468,
+          "bytes": 287,
+          "sha256": "4e44936cd215d421707ea3461ad8735dec85f3e01f7a60413545e975500b43fd"
+        },
+        {
+          "key": "mutating func select(_ rowID: String, ticket: Ticket, current: Context) -> Bool",
+          "occurrence": 0,
+          "name": "select",
+          "start": 22493,
+          "end": 22777,
+          "bytes": 284,
+          "sha256": "a5a8b8d9c26e747aadcee2111c8fae8cf2d2f8859c6615c6d4b0a434e5afee77"
+        },
+        {
+          "key": "mutating func move(_ direction: Review.Direction, ticket: Ticket, current: Context) -> Bool",
+          "occurrence": 0,
+          "name": "move",
+          "start": 22802,
+          "end": 23140,
+          "bytes": 338,
+          "sha256": "d7531872fa96e7c3cd4aa2d11cb6d217dff95c41147d52d3dee61beeb82b918c"
+        },
+        {
+          "key": "mutating func takeReveal(ticket: Ticket, current: Context) -> String?",
+          "occurrence": 0,
+          "name": "takeReveal",
+          "start": 23303,
+          "end": 23708,
+          "bytes": 405,
+          "sha256": "13535a491a7a9b5ab91e9621c2413d6c224884a9bebb74c06a8bb4abd53e1442"
+        },
+        {
+          "key": "mutating func retire()",
+          "occurrence": 0,
+          "name": "retire",
+          "start": 23851,
+          "end": 23949,
+          "bytes": 98,
+          "sha256": "2b8749e0766156325f49108516af8ebb7bb5e66330252e885b930f2038c29e0d"
+        },
+        {
+          "key": "private mutating func clearAcceptedReview()",
+          "occurrence": 0,
+          "name": "clearAcceptedReview",
+          "start": 24110,
+          "end": 24220,
+          "bytes": 110,
+          "sha256": "9bc4d9bcba341074c97bb1c5c19b45538b02fcedb04a7a807cb9202c402b25a1"
+        },
+        {
+          "key": "private func matches(_ ticket: Ticket, current: Context) -> Bool",
+          "occurrence": 0,
+          "name": "matches",
+          "start": 24222,
+          "end": 24417,
+          "bytes": 195,
+          "sha256": "11b02527f53c1e2c5b7b90407942233c5635dcff63c5f8ca30f3e029ec245d67"
+        }
+      ],
+      "extraction": "Comment/string-aware lexical func and init declarations; not Swift AST or compilation. Computed properties/body changes are accounted in whole-file inverses."
+    }
+  ],
+  "originalOccurrencePresentationCompleteSuffix": {
+    "bytes": 6082,
+    "sha256": "ba4bb3d32672bb8b9f0f83a1f2f320e166580cd68047e49071dafb059ca39843",
+    "exact": true
+  },
+  "protectedInputs": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "bytes": 39524,
+      "sha256": "e1e996aa477519320ddbdc7615296f1b51e02105d20d3301f12a870776d4edc7",
+      "gitBlob": "4caa3c646558f1bcc8235d912a8efc23724f7e3e",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "bytes": 19111,
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9",
+      "gitBlob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentAssociation.swift",
+      "bytes": 4475,
+      "sha256": "91e6df27a8cdc584f74d8578b7171fcb94de5d5a11fb5e1793ed4a52c3573205",
+      "gitBlob": "2cf44954ec62bd9d3edb225b26cd61a0f977911e",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentAssociation.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "bytes": 12292,
+      "sha256": "d75f3ae78aa9e6d457d0854ab8890fb0e4cfdd654159b864c7c16d4cba4ad5de",
+      "gitBlob": "2086be3d2880cb74982b9a927be96e5b6a9e8b42",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype.xcodeproj/project.pbxproj",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/AnytypeTests/AnytypeTests.xctestplan",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "bytes": 30869,
+      "sha256": "5cbd248c966756c09ab26ad4f08c6d5324e2f3cfa5a3218a84da02140331e9d9",
+      "gitBlob": "d498c94f8e5bfeafa039790212666c45830dc335",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "bytes": 28637,
+      "sha256": "9268a561ba794de60a0520cf846e78c468ad556a3cefca3a8f26a80ef93ca7db",
+      "gitBlob": "543ad2c2ccbae8832e21d8cf3495a5b3a3550ac8",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Package.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "bytes": 8338,
+      "sha256": "6df1c23b812d92d05d040d2e783b4544946b7f7e6a6e1197b638d9da0ffe2d0f",
+      "gitBlob": "c7ace694eea3e7b845f945b91e27761a15a47c39",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionContents.swift",
+      "bytes": 8153,
+      "sha256": "4601af10db9e820b3bfdd06f5afd1361ef8c487fe635f643aad6ff493c379583",
+      "gitBlob": "9ac2c374faff1ae8e40662af465e6395345f158d",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionContents.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "bytes": 13356,
+      "sha256": "9bb547036e0ae7e50c712c1450924fa78d2f05f22a8f21cc4a17294a83c63546",
+      "gitBlob": "addc0e72a683735e46c49860675c0c3ac29512c7",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceOccurrenceReview.swift",
+      "bytes": 6787,
+      "sha256": "3c659b141e08d17a66a33498d1a9632c6d871dcda2aede12512ec371c12eff44",
+      "gitBlob": "4aa2db3d8f81b0c6de381640b8e4b0c873e0d88d",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceOccurrenceReview.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "bytes": 13715,
+      "sha256": "f52c1220a05248a755491f0241088b1fce7f53550652b76b943bab767180b31b",
+      "gitBlob": "409be7e5b74e3db2e38d9297cc1680d55dbeda0f",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "bytes": 14646,
+      "sha256": "3bfda60c65f2ee89fe42cb268e995e7bf802fe87d7b785d668899dd25940436e",
+      "gitBlob": "68dabec93127ecf4e7b61a04ffd1650e39d941d8",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "bytes": 19440,
+      "sha256": "bf89b7cc3a1b9f6dc1a405888a66bba366fe8da292afdcf154116638531dc8eb",
+      "gitBlob": "3e774d5aea6f49cd08980a1c2ee95be1f1b58b0f",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    }
+  ],
+  "retainedOriginalFixtures": [
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "bytes": 30869,
+      "sha256": "5cbd248c966756c09ab26ad4f08c6d5324e2f3cfa5a3218a84da02140331e9d9",
+      "gitBlob": "d498c94f8e5bfeafa039790212666c45830dc335",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "methods": [
+        {
+          "key": "func testSelectionUsesCompleteNativeOrderAndKeepsWholeDocumentArraysUntouched() throws",
+          "occurrence": 0,
+          "name": "testSelectionUsesCompleteNativeOrderAndKeepsWholeDocumentArraysUntouched",
+          "start": 458,
+          "end": 1729,
+          "bytes": 1271,
+          "sha256": "2d07a74f31445330ac884a0e143aea32c0ee3739b63c17754164e5f00aec3efe"
+        },
+        {
+          "key": "func testFoldedNativeDescendantsAreCountedButOriginalVisibilityGateStillOwnsNavigation() throws",
+          "occurrence": 0,
+          "name": "testFoldedNativeDescendantsAreCountedButOriginalVisibilityGateStillOwnsNavigation",
+          "start": 1731,
+          "end": 2767,
+          "bytes": 1036,
+          "sha256": "53f9261ac2f3d91bb24501554911aa27dc88033201ea640f7f35deca1af0a7fb"
+        },
+        {
+          "key": "func testScopedFacetScrollNeverOverwritesOriginalWholeDocumentAnchors() throws",
+          "occurrence": 0,
+          "name": "testScopedFacetScrollNeverOverwritesOriginalWholeDocumentAnchors",
+          "start": 2769,
+          "end": 4545,
+          "bytes": 1776,
+          "sha256": "4bb47e6bc1cc85ee73d41a55cf227d7e237f7d7feffbf6569364fca886de550a"
+        },
+        {
+          "key": "func testOldWholeDocumentAndOldSectionCallbacksCannotActInsideAReplacementScope() throws",
+          "occurrence": 0,
+          "name": "testOldWholeDocumentAndOldSectionCallbacksCannotActInsideAReplacementScope",
+          "start": 4547,
+          "end": 5754,
+          "bytes": 1207,
+          "sha256": "90ef905dae6e3a81cda9f785e677ade30a779843586a00e562526c917418bc74"
+        },
+        {
+          "key": "func testFacetReplacementRetiresCallbacksAndLibraryDepartureClearsScopeTextAndRows() throws",
+          "occurrence": 0,
+          "name": "testFacetReplacementRetiresCallbacksAndLibraryDepartureClearsScopeTextAndRows",
+          "start": 5756,
+          "end": 6774,
+          "bytes": 1018,
+          "sha256": "c58b6dfaf3f5cbc78ce8f91be59c1d9392d96839d055e6280f9d9955a6856e9e"
+        },
+        {
+          "key": "func testExplicitViewRetirementRejectsCallbacksAndAllowsANewSelectionFromCurrentOriginalRows() throws",
+          "occurrence": 0,
+          "name": "testExplicitViewRetirementRejectsCallbacksAndAllowsANewSelectionFromCurrentOriginalRows",
+          "start": 6776,
+          "end": 7466,
+          "bytes": 690,
+          "sha256": "2bf817ab20f6c746da0f017d75cd17ef04946948a352f9618037837b403733dc"
+        },
+        {
+          "key": "func testSameHeadingSnapshotStillRefreshesRealTaskTextAndCheckedStateBeforeEarlyReturn() async throws",
+          "occurrence": 0,
+          "name": "testSameHeadingSnapshotStillRefreshesRealTaskTextAndCheckedStateBeforeEarlyReturn",
+          "start": 7468,
+          "end": 8299,
+          "bytes": 843,
+          "sha256": "63746a5fca0ccd1e49d911f246a2a16abe0386b8ad63e290efa31d73639532d7"
+        },
+        {
+          "key": "func testCoalescedContentOnlyReplacementUsesFinalLiveRowsAndDropsDeadScopedScroll() async throws",
+          "occurrence": 0,
+          "name": "testCoalescedContentOnlyReplacementUsesFinalLiveRowsAndDropsDeadScopedScroll",
+          "start": 8301,
+          "end": 9441,
+          "bytes": 1140,
+          "sha256": "cf8b883c829bcdc2cdda40af905b1b0c3c93bb1cab4d6303de33342bd68ba08f"
+        },
+        {
+          "key": "func testOriginalFileStateAndLinkTargetRefreshWithoutAnOutlineChange() async throws",
+          "occurrence": 0,
+          "name": "testOriginalFileStateAndLinkTargetRefreshWithoutAnOutlineChange",
+          "start": 9443,
+          "end": 10685,
+          "bytes": 1242,
+          "sha256": "b91a239bb7e3d85e11265e2c587c25b2269e5e6e4d8f09b3f1b99f3025c353f5"
+        },
+        {
+          "key": "func testRealRenameAndReparentUpdateBreadcrumbsWithoutChangingOriginalNavigationIdentity() async throws",
+          "occurrence": 0,
+          "name": "testRealRenameAndReparentUpdateBreadcrumbsWithoutChangingOriginalNavigationIdentity",
+          "start": 10687,
+          "end": 11587,
+          "bytes": 908,
+          "sha256": "8b9f0ac98b62e03cc528f88b7b16799c07bb322c22cddde3b422fcfcbbc7b158"
+        },
+        {
+          "key": "func testDemotedHeadingFallsBackVisiblyToFullNativeFacetLists() async throws",
+          "occurrence": 0,
+          "name": "testDemotedHeadingFallsBackVisiblyToFullNativeFacetLists",
+          "start": 11589,
+          "end": 12432,
+          "bytes": 843,
+          "sha256": "ee4bb025763a9a54f05d9f56f12cbb6892d570d749c40458b1071dba0ba73f68"
+        },
+        {
+          "key": "func testDeletedSectionHeadingCannotRetainItsOldTitleOrSubset() async throws",
+          "occurrence": 0,
+          "name": "testDeletedSectionHeadingCannotRetainItsOldTitleOrSubset",
+          "start": 12434,
+          "end": 13016,
+          "bytes": 582,
+          "sha256": "bc9c235e40faf6504941ba731abf7f0309dedddc3572d1f53d235d83e8074142"
+        },
+        {
+          "key": "func testMalformedOriginalTraversalClearsTheScopeAndCannotDispatchOldRows() async throws",
+          "occurrence": 0,
+          "name": "testMalformedOriginalTraversalClearsTheScopeAndCannotDispatchOldRows",
+          "start": 13018,
+          "end": 13758,
+          "bytes": 740,
+          "sha256": "a6840e05948c6869a4a03353de032287c41707fdaf8e493727dfc622a0103284"
+        },
+        {
+          "key": "func testCurrentOwnerLossImmediatelyHidesRowsAndTheRealUpdateClearsLocalScope() async throws",
+          "occurrence": 0,
+          "name": "testCurrentOwnerLossImmediatelyHidesRowsAndTheRealUpdateClearsLocalScope",
+          "start": 13760,
+          "end": 14614,
+          "bytes": 854,
+          "sha256": "76f6194783f561d396d50a16715ef293128a86af0eae3386dc067d1a71abb167"
+        },
+        {
+          "key": "func testClosedDocumentRetiresLocalTextWithoutInventingADeletedHeading() async throws",
+          "occurrence": 0,
+          "name": "testClosedDocumentRetiresLocalTextWithoutInventingADeletedHeading",
+          "start": 14616,
+          "end": 15318,
+          "bytes": 702,
+          "sha256": "d03e14ff3608ab2804c2e311e965cd348f3ef0d0970d2390292f068ff97a9607"
+        },
+        {
+          "key": "func testCanonicalUnicodeAliasCannotSelectOrReplaceTheOriginalHeadingIdentity() async throws",
+          "occurrence": 0,
+          "name": "testCanonicalUnicodeAliasCannotSelectOrReplaceTheOriginalHeadingIdentity",
+          "start": 15320,
+          "end": 16656,
+          "bytes": 1336,
+          "sha256": "392d40917265f8035f135ebbe15a558f08c3cc7294fe0e282453fae4517fbd13"
+        },
+        {
+          "key": "func testOriginalTaskCompletionFailureDoesNotOptimisticallyChangeTheNativeCheckbox() throws",
+          "occurrence": 0,
+          "name": "testOriginalTaskCompletionFailureDoesNotOptimisticallyChangeTheNativeCheckbox",
+          "start": 16658,
+          "end": 17578,
+          "bytes": 920,
+          "sha256": "90b08fae89e096dfc14ceb4c39e5a1905cc32096c38c4d9d030695b86ed565e6"
+        },
+        {
+          "key": "func testScopedPreviewAndOpenRejectOldTicketsBeforeTheOriginalContextFactory() throws",
+          "occurrence": 0,
+          "name": "testScopedPreviewAndOpenRejectOldTicketsBeforeTheOriginalContextFactory",
+          "start": 17580,
+          "end": 18819,
+          "bytes": 1239,
+          "sha256": "800d0fbc8fd960c2324d3589f672f614417c58bc11c4224ea041bc84d05790e0"
+        },
+        {
+          "key": "func testLinksByDestinationExitsSectionBeforeCallingTheUnchangedWholeDocumentRoute() throws",
+          "occurrence": 0,
+          "name": "testLinksByDestinationExitsSectionBeforeCallingTheUnchangedWholeDocumentRoute",
+          "start": 18821,
+          "end": 19861,
+          "bytes": 1040,
+          "sha256": "08995e25cf1aba937a9a9f04318fb0688023ab94e467d86975b10120824bbe82"
+        },
+        {
+          "key": "func testOutlineQueryFocusAndWholeDocumentSourceSearchStateAreNotRewrittenByScope() throws",
+          "occurrence": 0,
+          "name": "testOutlineQueryFocusAndWholeDocumentSourceSearchStateAreNotRewrittenByScope",
+          "start": 19863,
+          "end": 21146,
+          "bytes": 1283,
+          "sha256": "81184e63d7304cc2e085ebd4f6d97dcf394c89de841f257d26adf2aa50a7f525"
+        },
+        {
+          "key": "func testScopedKeyboardAndRotorInputsKeepExactNativeIDsAndOrder() throws",
+          "occurrence": 0,
+          "name": "testScopedKeyboardAndRotorInputsKeepExactNativeIDsAndOrder",
+          "start": 21148,
+          "end": 22088,
+          "bytes": 940,
+          "sha256": "08dfd2b29d625132ba2ab62c1f0acf78f446a80d3996fb3d10b343bde4d903e2"
+        },
+        {
+          "key": "func testStaleOutlineSelectionCannotReenterAReplacementSection() throws",
+          "occurrence": 0,
+          "name": "testStaleOutlineSelectionCannotReenterAReplacementSection",
+          "start": 22090,
+          "end": 22931,
+          "bytes": 841,
+          "sha256": "45c790f27f366afd31c24e5e1a00fe9938911ef49d0ebc73a15c66fe69392446"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "bytes": 28637,
+      "sha256": "9268a561ba794de60a0520cf846e78c468ad556a3cefca3a8f26a80ef93ca7db",
+      "gitBlob": "543ad2c2ccbae8832e21d8cf3495a5b3a3550ac8",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "methods": [
+        {
+          "key": "func testReadyOriginalProjectionIsAcceptedWithoutInventingSelection() throws",
+          "occurrence": 0,
+          "name": "testReadyOriginalProjectionIsAcceptedWithoutInventingSelection",
+          "start": 634,
+          "end": 1279,
+          "bytes": 645,
+          "sha256": "9ef5364db1573d242676abffba97b2452fc5121dccfc982b2fcca5cc206dbb25"
+        },
+        {
+          "key": "func testIdleLoadingAndFailedStatesNeverExposeCachedText() throws",
+          "occurrence": 0,
+          "name": "testIdleLoadingAndFailedStatesNeverExposeCachedText",
+          "start": 1281,
+          "end": 2164,
+          "bytes": 883,
+          "sha256": "53c9aea6fed657e80e264f325cd50e3a5b8702b3945a611faa8a91ae4359e643"
+        },
+        {
+          "key": "func testFailureAndUnsupportedCurrentInputBlockActionsBeforeReconciliation() throws",
+          "occurrence": 0,
+          "name": "testFailureAndUnsupportedCurrentInputBlockActionsBeforeReconciliation",
+          "start": 2166,
+          "end": 3198,
+          "bytes": 1032,
+          "sha256": "4b6b9c426c3521a10435ba2d2814847b42e1d75b1bca1de8f905dde6c494ee73"
+        },
+        {
+          "key": "func testChangedOwnerHidesAcceptedRowsBeforeOnChangeAndClearsOnAcceptance() throws",
+          "occurrence": 0,
+          "name": "testChangedOwnerHidesAcceptedRowsBeforeOnChangeAndClearsOnAcceptance",
+          "start": 3200,
+          "end": 4192,
+          "bytes": 992,
+          "sha256": "f4d6bd51914d8acb374494e68580bc0a6f25e8a13b27b54082c6b23b796890c0"
+        },
+        {
+          "key": "func testFullRawScopeIsRequiredEvenForCanonicallyEquivalentOwnerDocumentNames() throws",
+          "occurrence": 0,
+          "name": "testFullRawScopeIsRequiredEvenForCanonicallyEquivalentOwnerDocumentNames",
+          "start": 4194,
+          "end": 5488,
+          "bytes": 1294,
+          "sha256": "bf96d735e8b965190a6b0caeef6434ea09a753a08711e1a6e8836429c7b157c7"
+        },
+        {
+          "key": "func testRepeatedAcceptanceOfSameCompleteInputPreservesIndexesAndSelectionIdentity() throws",
+          "occurrence": 0,
+          "name": "testRepeatedAcceptanceOfSameCompleteInputPreservesIndexesAndSelectionIdentity",
+          "start": 5490,
+          "end": 6434,
+          "bytes": 944,
+          "sha256": "917cfa4fd01f105b3977625bb4074d7f9e9081a5e15dc669281624e6a5b6ae4c"
+        },
+        {
+          "key": "func testHiddenRecordReplacementHidesOldTextAndRetiresLocalSelection() throws",
+          "occurrence": 0,
+          "name": "testHiddenRecordReplacementHidesOldTextAndRetiresLocalSelection",
+          "start": 6436,
+          "end": 7703,
+          "bytes": 1267,
+          "sha256": "edd3daa1d3cd0091e7156f00e6fb0c558fcd3c2ccbae79932940ac8364cce775"
+        },
+        {
+          "key": "func testUnselectedBlockTextReplacementAlsoInvalidatesTheCompletePresentation() throws",
+          "occurrence": 0,
+          "name": "testUnselectedBlockTextReplacementAlsoInvalidatesTheCompletePresentation",
+          "start": 7705,
+          "end": 8449,
+          "bytes": 744,
+          "sha256": "df8b13a2dbf7cd2cddb1233f0b2d89fbebaaa71baa9f9516d09e9f8907935f62"
+        },
+        {
+          "key": "func testSourceFocusAndUnavailableDirectSelectionUseTheProductionBoundary() throws",
+          "occurrence": 0,
+          "name": "testSourceFocusAndUnavailableDirectSelectionUseTheProductionBoundary",
+          "start": 8451,
+          "end": 9769,
+          "bytes": 1318,
+          "sha256": "c5a54263dcbceb62e18c7ad950e0c6719e0aa4c155b0aa1cbe42693ca54f05e3"
+        },
+        {
+          "key": "func testPreviousNextButtonsTraverseOriginalGroupOrderIncludingUnavailableLastRow() throws",
+          "occurrence": 0,
+          "name": "testPreviousNextButtonsTraverseOriginalGroupOrderIncludingUnavailableLastRow",
+          "start": 9771,
+          "end": 10865,
+          "bytes": 1094,
+          "sha256": "04a6e051622efd63cdb803055a5e3a4bb2e21e8112e18fea4ed022813a8aaf2d"
+        },
+        {
+          "key": "func testOldGroupCallbackCannotChangeOrRetireNewerSelection() throws",
+          "occurrence": 0,
+          "name": "testOldGroupCallbackCannotChangeOrRetireNewerSelection",
+          "start": 10867,
+          "end": 12014,
+          "bytes": 1147,
+          "sha256": "226aa0b7d6e095eb3baf07395203bf13e4fa6a98858e7c6f5725354f7e901244"
+        },
+        {
+          "key": "func testUnknownAndHiddenDirectSelectionsDoNotReplaceTheActiveSelection() throws",
+          "occurrence": 0,
+          "name": "testUnknownAndHiddenDirectSelectionsDoNotReplaceTheActiveSelection",
+          "start": 12016,
+          "end": 13168,
+          "bytes": 1152,
+          "sha256": "ca66b1dcbf344b5ba9a6a30726340ffeccc9ecfdf1204d6c9da22583b294928d"
+        },
+        {
+          "key": "func testSynchronousLoadRetirementBlocksOldReadyValueUntilNewAcceptance() throws",
+          "occurrence": 0,
+          "name": "testSynchronousLoadRetirementBlocksOldReadyValueUntilNewAcceptance",
+          "start": 13170,
+          "end": 14169,
+          "bytes": 999,
+          "sha256": "eb2bc3ffbe4d6b4d0c0b69b5baef2ee2a0761802753e8d45606640baedcbac64"
+        },
+        {
+          "key": "func testStopAndOriginalFailedLateCompletionCannotReviveRetiredRows() throws",
+          "occurrence": 0,
+          "name": "testStopAndOriginalFailedLateCompletionCannotReviveRetiredRows",
+          "start": 14171,
+          "end": 14978,
+          "bytes": 807,
+          "sha256": "1110650eba8f56ee74bf300d7b649778747cb7634b2ba6176dd8b7a9b1cdef62"
+        },
+        {
+          "key": "func testDisappearanceRetiresEvenSameOwnerAndSameCompleteInputTickets() throws",
+          "occurrence": 0,
+          "name": "testDisappearanceRetiresEvenSameOwnerAndSameCompleteInputTickets",
+          "start": 14980,
+          "end": 15695,
+          "bytes": 715,
+          "sha256": "0c9a49bde328b8845b24b956da1fcb142a19a298ad2981f3ba7c09c9aa59a2d3"
+        },
+        {
+          "key": "func testRevealTicketIsConsumedBeforeExactOriginalCallbackCanBeInvoked() throws",
+          "occurrence": 0,
+          "name": "testRevealTicketIsConsumedBeforeExactOriginalCallbackCanBeInvoked",
+          "start": 15697,
+          "end": 16824,
+          "bytes": 1127,
+          "sha256": "90e7480caa825c1e7f4463ee785e80ea8b7fd3d92b17d96dfde866958f504e05"
+        },
+        {
+          "key": "func testFullInputChangeBetweenSelectionAndRevealNeverCallsOriginalCallback() throws",
+          "occurrence": 0,
+          "name": "testFullInputChangeBetweenSelectionAndRevealNeverCallsOriginalCallback",
+          "start": 16826,
+          "end": 17854,
+          "bytes": 1028,
+          "sha256": "97f765ed3973bbb30d67848bf360f27f3ac9fbf63765d18509aee415f33956f8"
+        },
+        {
+          "key": "func testProviderUnicodeAliasesStaySeparateInActualPickerData() throws",
+          "occurrence": 0,
+          "name": "testProviderUnicodeAliasesStaySeparateInActualPickerData",
+          "start": 17856,
+          "end": 18679,
+          "bytes": 823,
+          "sha256": "4fd9360b692135a828d8c3739997f78a6ea8f215c9c19303bd47ac6f88e62d7a"
+        },
+        {
+          "key": "func testOriginalUnavailableReasonsAndPreviewRemainVisibleInSelectedSnapshot() throws",
+          "occurrence": 0,
+          "name": "testOriginalUnavailableReasonsAndPreviewRemainVisibleInSelectedSnapshot",
+          "start": 18681,
+          "end": 19677,
+          "bytes": 1000,
+          "sha256": "c11f9ed1ffb39e8bc06b25d253ed1dce44f8c65b5e687158000edf8e69b03243"
+        },
+        {
+          "key": "func testContextEqualityRetainsFullHiddenWitnessAndRawFailureBytes() throws",
+          "occurrence": 0,
+          "name": "testContextEqualityRetainsFullHiddenWitnessAndRawFailureBytes",
+          "start": 19679,
+          "end": 20451,
+          "bytes": 772,
+          "sha256": "6661c999534b729b37059e0a84a621f9a71860f3a24aafdebfbae9b5909832ef"
+        },
+        {
+          "key": "func testCancelledOldObserverCannotRetireCurrentPresentation() async throws",
+          "occurrence": 0,
+          "name": "testCancelledOldObserverCannotRetireCurrentPresentation",
+          "start": 20453,
+          "end": 21456,
+          "bytes": 1003,
+          "sha256": "aac9cb5d1571161adf90e60f45995f24b73c29104da5d470570c30d04b4d4181"
+        },
+        {
+          "key": "func testCancelledActionDoesNotConsumeOrReplaceCurrentSelection() async throws",
+          "occurrence": 0,
+          "name": "testCancelledActionDoesNotConsumeOrReplaceCurrentSelection",
+          "start": 21458,
+          "end": 22371,
+          "bytes": 913,
+          "sha256": "2e2aef75227fabc74945634ec6b505ace5242a1d2846cf1fdac55dc31ec34aec"
+        },
+        {
+          "key": "func testCoalescedLoadToIdenticalReadyUsesChangedProductionObservationKey() throws",
+          "occurrence": 0,
+          "name": "testCoalescedLoadToIdenticalReadyUsesChangedProductionObservationKey",
+          "start": 22373,
+          "end": 24020,
+          "bytes": 1647,
+          "sha256": "58070637e270cdbd998accf9aaaa19c1916f8d505f4202dd48d03f9abf02aefa"
+        },
+        {
+          "key": "func testInvalidObservationAcceptanceDoesNotGenerateAReacceptanceLoop() throws",
+          "occurrence": 0,
+          "name": "testInvalidObservationAcceptanceDoesNotGenerateAReacceptanceLoop",
+          "start": 24022,
+          "end": 25005,
+          "bytes": 983,
+          "sha256": "f1dfeb9d24670fc40f8ea8816c8f60ebbcd306949084a718ccf35721fc57a16c"
+        },
+        {
+          "key": "func testOldReadyObservationCannotReadmitAfterCurrentFailureOrFullReplacement() throws",
+          "occurrence": 0,
+          "name": "testOldReadyObservationCannotReadmitAfterCurrentFailureOrFullReplacement",
+          "start": 25007,
+          "end": 26331,
+          "bytes": 1324,
+          "sha256": "5829e79684b7ca748bdf5287300b47117902a33deaa1b37df7cdd3dba8648ec9"
+        },
+        {
+          "key": "func testOldObserverAfterExplicitRetirementCannotAcceptEvenIdenticalReadyInput() throws",
+          "occurrence": 0,
+          "name": "testOldObserverAfterExplicitRetirementCannotAcceptEvenIdenticalReadyInput",
+          "start": 26333,
+          "end": 27148,
+          "bytes": 815,
+          "sha256": "cb92effe3803ebc3190e7f09e692489063557c37c790402705d0eb200870d026"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "bytes": 13715,
+      "sha256": "f52c1220a05248a755491f0241088b1fce7f53550652b76b943bab767180b31b",
+      "gitBlob": "409be7e5b74e3db2e38d9297cc1680d55dbeda0f",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "methods": [
+        {
+          "key": "func testBlockAndSemanticLocationsFollowCurrentNativeOrder() throws",
+          "occurrence": 0,
+          "name": "testBlockAndSemanticLocationsFollowCurrentNativeOrder",
+          "start": 266,
+          "end": 1552,
+          "bytes": 1297,
+          "sha256": "b9daed8e99771de07255bbaec93635b3fa7dc7f74bd48b52053ac99734826fb4"
+        },
+        {
+          "key": "func testDocumentTagsNotesAndForeignRecordsHaveSeparateCoverage() throws",
+          "occurrence": 0,
+          "name": "testDocumentTagsNotesAndForeignRecordsHaveSeparateCoverage",
+          "start": 1554,
+          "end": 2302,
+          "bytes": 748,
+          "sha256": "5a35538574dfa80333ebdcd9ad515342ea5a3f2cb084aaeed13e1d98fd623fd8"
+        },
+        {
+          "key": "func testCanonicalEquivalentAliasesNeverRetargetScopeBlockOrRowIdentity() throws",
+          "occurrence": 0,
+          "name": "testCanonicalEquivalentAliasesNeverRetargetScopeBlockOrRowIdentity",
+          "start": 2304,
+          "end": 3558,
+          "bytes": 1256,
+          "sha256": "5761fa7c4e2c33bf7c4e3e4f57242a035acbb483546f3511b151c46249d62c4e"
+        },
+        {
+          "key": "func testInvalidForeignFutureAndBlockOwnedSemanticMetadataNeverFallsBack() throws",
+          "occurrence": 0,
+          "name": "testInvalidForeignFutureAndBlockOwnedSemanticMetadataNeverFallsBack",
+          "start": 3560,
+          "end": 4964,
+          "bytes": 1404,
+          "sha256": "52d9436c88868f4a497d4119c4da0563214f6047c8963fa5a70d67064b424b03"
+        },
+        {
+          "key": "func testMissingAndAmbiguousAnchorsAndRootBlockRemainUnavailable() throws",
+          "occurrence": 0,
+          "name": "testMissingAndAmbiguousAnchorsAndRootBlockRemainUnavailable",
+          "start": 4966,
+          "end": 5955,
+          "bytes": 991,
+          "sha256": "dc8b30422b198431a99df4c2149e72d57beb010bdb6465faecaf3445f6ac2821"
+        },
+        {
+          "key": "func testSelectionRetainsCompleteOriginalRecordPayloadIncludingUnknownFieldsAndDateBits() throws",
+          "occurrence": 0,
+          "name": "testSelectionRetainsCompleteOriginalRecordPayloadIncludingUnknownFieldsAndDateBits",
+          "start": 5957,
+          "end": 8059,
+          "bytes": 2102,
+          "sha256": "a57119e75fe512fdbf96c094a72794372aac8112732224568963f97a18e48922"
+        },
+        {
+          "key": "func testChangedTextOrderOrExtraSemanticMarkerRetiresTheCapturedSelection() throws",
+          "occurrence": 0,
+          "name": "testChangedTextOrderOrExtraSemanticMarkerRetiresTheCapturedSelection",
+          "start": 8061,
+          "end": 9448,
+          "bytes": 1393,
+          "sha256": "e552ea7c302a00f2ba08708c7c623c388137c3940272b5d2873f5297bf5724ac"
+        },
+        {
+          "key": "func testSameCanonicalSourceAtDifferentLocationsRemainsDistinctAndExactDuplicatesAreUnavailable() throws",
+          "occurrence": 0,
+          "name": "testSameCanonicalSourceAtDifferentLocationsRemainsDistinctAndExactDuplicatesAreUnavailable",
+          "start": 9450,
+          "end": 10292,
+          "bytes": 842,
+          "sha256": "c69eff616c31d078a77c1d6450d663efd990f72afaed5c6b85bcd72812727092"
+        },
+        {
+          "key": "func testLoadGenerationCancellationAndForeignCompletionCannotReviveResults() throws",
+          "occurrence": 0,
+          "name": "testLoadGenerationCancellationAndForeignCompletionCannotReviveResults",
+          "start": 10294,
+          "end": 11645,
+          "bytes": 1351,
+          "sha256": "d5c83dfca7b36a45156d4f93262fcb55cf08613b1af051ed6708b791ed9456b2"
+        },
+        {
+          "key": "func test4096OriginalLocationsKeepAllOrderedTargetsWithoutDeduplication() throws",
+          "occurrence": 0,
+          "name": "test4096OriginalLocationsKeepAllOrderedTargetsWithoutDeduplication",
+          "start": 11647,
+          "end": 12498,
+          "bytes": 855,
+          "sha256": "928d1e1fecb70948cddb4b6466a51ae0823a2057841c95f6f520cf2e41ab8faa"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "bytes": 14646,
+      "sha256": "3bfda60c65f2ee89fe42cb268e995e7bf802fe87d7b785d668899dd25940436e",
+      "gitBlob": "68dabec93127ecf4e7b61a04ffd1650e39d941d8",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "methods": [
+        {
+          "key": "func testRootSectionUsesCompleteOriginalOrderAndStopsBeforeNextPeerHeading() throws",
+          "occurrence": 0,
+          "name": "testRootSectionUsesCompleteOriginalOrderAndStopsBeforeNextPeerHeading",
+          "start": 1209,
+          "end": 2000,
+          "bytes": 791,
+          "sha256": "43459fef75bf900cab93c43a8b08d3b29e0ef684a6ff32b60106384b63a79638"
+        },
+        {
+          "key": "func testNestedSectionUsesOriginalDepthForSkippedLevelsAndExactBreadcrumbs() throws",
+          "occurrence": 0,
+          "name": "testNestedSectionUsesOriginalDepthForSkippedLevelsAndExactBreadcrumbs",
+          "start": 2002,
+          "end": 2612,
+          "bytes": 610,
+          "sha256": "2731122850bfe573566b403f5352730f284a870a94d61f7493c005ab06ef596d"
+        },
+        {
+          "key": "func testLastSectionExtendsToTheActualEndOfTheCompleteTraversal() throws",
+          "occurrence": 0,
+          "name": "testLastSectionExtendsToTheActualEndOfTheCompleteTraversal",
+          "start": 2614,
+          "end": 3049,
+          "bytes": 435,
+          "sha256": "02dfb20737549da2b9d89433ff923478404a2e70c3fc6c4a5ce85cdc408f47e3"
+        },
+        {
+          "key": "func testCollapsedOutlineRowsDoNotTruncateLogicalSectionMembership() throws",
+          "occurrence": 0,
+          "name": "testCollapsedOutlineRowsDoNotTruncateLogicalSectionMembership",
+          "start": 3051,
+          "end": 3550,
+          "bytes": 499,
+          "sha256": "416ad5be192767c8a81ef30f6ed73e74b5edde54f651e1033ce37b023d0cf00e"
+        },
+        {
+          "key": "func testHeadingWithNoFacetItemsStillHasAnHonestEmptyProjection() throws",
+          "occurrence": 0,
+          "name": "testHeadingWithNoFacetItemsStillHasAnHonestEmptyProjection",
+          "start": 3552,
+          "end": 4166,
+          "bytes": 614,
+          "sha256": "e962486846905f71f39d36e4e84caa0afea6af214936b772f6c6f5bc483864fa"
+        },
+        {
+          "key": "func testRawHeadingAndFacetIdentityDoesNotAcceptCanonicalUnicodeAliases() throws",
+          "occurrence": 0,
+          "name": "testRawHeadingAndFacetIdentityDoesNotAcceptCanonicalUnicodeAliases",
+          "start": 4168,
+          "end": 5195,
+          "bytes": 1030,
+          "sha256": "efe0d8bd8e0e19243eab4d4fd3f702cccfc7a5e5da062f9e90131e7af7a47c79"
+        },
+        {
+          "key": "func testOriginalNativeDuplicateAndEmptyKeysFailBeforeAnyProjection() throws",
+          "occurrence": 0,
+          "name": "testOriginalNativeDuplicateAndEmptyKeysFailBeforeAnyProjection",
+          "start": 5197,
+          "end": 5687,
+          "bytes": 490,
+          "sha256": "8ebe60b8bf7f434e3a3b86d6ee52120f652e29619e320fb0bc082f4f1b216f0a"
+        },
+        {
+          "key": "func testMissingReorderedOrByteAliasedOutlineRowsCannotDefineASection() throws",
+          "occurrence": 0,
+          "name": "testMissingReorderedOrByteAliasedOutlineRowsCannotDefineASection",
+          "start": 5689,
+          "end": 6523,
+          "bytes": 835,
+          "sha256": "7aa558f9da3c6e2d5657c499580b4d9c4b111e7f82536e6218bd539d62af35c6"
+        },
+        {
+          "key": "func testFacetProjectionRejectsForeignDuplicateOutOfOrderAndCrossKindIDs() throws",
+          "occurrence": 0,
+          "name": "testFacetProjectionRejectsForeignDuplicateOutOfOrderAndCrossKindIDs",
+          "start": 6525,
+          "end": 7310,
+          "bytes": 785,
+          "sha256": "0858980349ab46bd7e041225fdb6f8ec034b62efb9428e306779f8dfa609d960"
+        },
+        {
+          "key": "func testUnknownHeadingAndRetiredSelectionCannotReplaceTheCurrentScope() throws",
+          "occurrence": 0,
+          "name": "testUnknownHeadingAndRetiredSelectionCannotReplaceTheCurrentScope",
+          "start": 7312,
+          "end": 7974,
+          "bytes": 662,
+          "sha256": "a75171580759440ba9dbd7c94b003c1ae518d4fad30eca3b57d02d9663f9f79b"
+        },
+        {
+          "key": "func testScopedScrollIsIndependentPerFacetAndRejectsNilForeignAndWrongKindRows() throws",
+          "occurrence": 0,
+          "name": "testScopedScrollIsIndependentPerFacetAndRejectsNilForeignAndWrongKindRows",
+          "start": 7976,
+          "end": 9388,
+          "bytes": 1412,
+          "sha256": "e31960322344f0de308629828b619b2d33984f44a369e215a10e6cf37258de76"
+        },
+        {
+          "key": "func testSameOutlineRefreshChangesCountsRetiresOldCallbacksAndPrunesOnlyDeadAnchors() throws",
+          "occurrence": 0,
+          "name": "testSameOutlineRefreshChangesCountsRetiresOldCallbacksAndPrunesOnlyDeadAnchors",
+          "start": 9390,
+          "end": 10470,
+          "bytes": 1080,
+          "sha256": "8bd4e054f72e62115e760c5766c8f125d94fdc770b5f94344043bca1f5ccbbfe"
+        },
+        {
+          "key": "func testRenameReparentAndReorderUseTheCurrentOriginalOutlineAndTraversal() throws",
+          "occurrence": 0,
+          "name": "testRenameReparentAndReorderUseTheCurrentOriginalOutlineAndTraversal",
+          "start": 10472,
+          "end": 11481,
+          "bytes": 1013,
+          "sha256": "e970dcdd901a9bde2ed2f04d00575dad35468c3fb41baa481121012c3fd0dbb3"
+        },
+        {
+          "key": "func testDeletionAndLossOfHeadingStyleRetireTheScopeWithAVisibleFallbackNotice() throws",
+          "occurrence": 0,
+          "name": "testDeletionAndLossOfHeadingStyleRetireTheScopeWithAVisibleFallbackNotice",
+          "start": 11483,
+          "end": 12328,
+          "bytes": 845,
+          "sha256": "fcf0ea53550ecfbfd42abb5b5ce18aebb91481fcbea0511bf77efcd1cd3dc065"
+        },
+        {
+          "key": "func testCanonicalNativeHeadingReplacementDoesNotRebindThePreviousSection() throws",
+          "occurrence": 0,
+          "name": "testCanonicalNativeHeadingReplacementDoesNotRebindThePreviousSection",
+          "start": 12330,
+          "end": 13024,
+          "bytes": 696,
+          "sha256": "75dba5f619c4c13ff2ac039574cd46e9ab9a0f84bc9b14c53d5afdeee38b13dc"
+        },
+        {
+          "key": "func testInvalidTraversalAndCurrentOwnerRetirementHaveDistinctPresentationOutcomes() throws",
+          "occurrence": 0,
+          "name": "testInvalidTraversalAndCurrentOwnerRetirementHaveDistinctPresentationOutcomes",
+          "start": 13026,
+          "end": 13463,
+          "bytes": 437,
+          "sha256": "3332a43a5e5d91e929bf9fd0e226293e35059f0fa05841f3115b636c213f3fc1"
+        },
+        {
+          "key": "func testReturningToWholeDocumentConsumesTheCurrentPresentationAndClearsTransientState() throws",
+          "occurrence": 0,
+          "name": "testReturningToWholeDocumentConsumesTheCurrentPresentationAndClearsTransientState",
+          "start": 13465,
+          "end": 14158,
+          "bytes": 693,
+          "sha256": "b5e15c5efdeda3d31a054768f26bf4f74e72e30632aec3bdca63abd240d96771"
+        },
+        {
+          "key": "func testUnscopedNativeRefreshStillRetiresOldWholeDocumentPresentationTickets() throws",
+          "occurrence": 0,
+          "name": "testUnscopedNativeRefreshStillRetiresOldWholeDocumentPresentationTickets",
+          "start": 14160,
+          "end": 14629,
+          "bytes": 469,
+          "sha256": "36747c34e298258142e6fdbc3eabf241c096a813e7dddffc223678a96811f52b"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "bytes": 19440,
+      "sha256": "bf89b7cc3a1b9f6dc1a405888a66bba366fe8da292afdcf154116638531dc8eb",
+      "gitBlob": "3e774d5aea6f49cd08980a1c2ee95be1f1b58b0f",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "methods": [
+        {
+          "key": "func testGroupsUseKindProviderAndCanonicalKeyTogether() throws",
+          "occurrence": 0,
+          "name": "testGroupsUseKindProviderAndCanonicalKeyTogether",
+          "start": 341,
+          "end": 1254,
+          "bytes": 913,
+          "sha256": "f49d139ce9528efc329a3106a486e49677c99264636a315a541717d5e7aabb2e"
+        },
+        {
+          "key": "func testCanonicalUnicodeAliasesRemainSeparateProviderAndKeyGroups() throws",
+          "occurrence": 0,
+          "name": "testCanonicalUnicodeAliasesRemainSeparateProviderAndKeyGroups",
+          "start": 1256,
+          "end": 2192,
+          "bytes": 936,
+          "sha256": "19e83dbc3405e1cc0f5a231cbeb352b650bf327c6bfd2e4339b591eef51392da"
+        },
+        {
+          "key": "func testGroupsAndTheirRowsFollowOriginalNativeOrderAndRecordOrdinals() throws",
+          "occurrence": 0,
+          "name": "testGroupsAndTheirRowsFollowOriginalNativeOrderAndRecordOrdinals",
+          "start": 2194,
+          "end": 2955,
+          "bytes": 761,
+          "sha256": "78d0104fe01729eb822d169ad2b25c036d854ccff178f3c38055fbb086442e55"
+        },
+        {
+          "key": "func testSameSourceAcrossDistinctEditionsRetainsEveryOriginalRecord() throws",
+          "occurrence": 0,
+          "name": "testSameSourceAcrossDistinctEditionsRetainsEveryOriginalRecord",
+          "start": 2957,
+          "end": 3926,
+          "bytes": 969,
+          "sha256": "a10a5a28d9af18136390915224a97941cd11d3854a4b791812942d1ffe64ee58"
+        },
+        {
+          "key": "func testUnavailableRowsRemainSelectableAndCountedWithoutReveal() throws",
+          "occurrence": 0,
+          "name": "testUnavailableRowsRemainSelectableAndCountedWithoutReveal",
+          "start": 3928,
+          "end": 4826,
+          "bytes": 898,
+          "sha256": "4283178673c9ca5f42c1dc764bf6178cd5406db79c73b4d831f28e8c2c098b77"
+        },
+        {
+          "key": "func testPreviousNextIncludesUnavailableRowsAndNeverWraps() throws",
+          "occurrence": 0,
+          "name": "testPreviousNextIncludesUnavailableRowsAndNeverWraps",
+          "start": 4828,
+          "end": 5752,
+          "bytes": 924,
+          "sha256": "bb349bf9e9f6af09c76c099349f4d83cde52bd29de01cf006ea546d2caa35b6b"
+        },
+        {
+          "key": "func testPreviousFromNoSelectionStartsAtLastOriginalOccurrence() throws",
+          "occurrence": 0,
+          "name": "testPreviousFromNoSelectionStartsAtLastOriginalOccurrence",
+          "start": 5754,
+          "end": 6204,
+          "bytes": 450,
+          "sha256": "549b6d05921b7e15c15e04206966d43f598292561baf2ca4de033993789e2427"
+        },
+        {
+          "key": "func testDirectSelectionNeverSubstitutesHiddenOrUnknownOccurrence() throws",
+          "occurrence": 0,
+          "name": "testDirectSelectionNeverSubstitutesHiddenOrUnknownOccurrence",
+          "start": 6206,
+          "end": 6899,
+          "bytes": 693,
+          "sha256": "e91cbc1f0e2be633de6758e6f23d4d57db7ce0d7d407966a3df9fccb34d4aa14"
+        },
+        {
+          "key": "func testGroupChangeClearsSelectionAndAllModeRestoresWholeOriginalRows() throws",
+          "occurrence": 0,
+          "name": "testGroupChangeClearsSelectionAndAllModeRestoresWholeOriginalRows",
+          "start": 6901,
+          "end": 7820,
+          "bytes": 919,
+          "sha256": "bff43da4226204201b07199ee818dd4863518304a4c4b1008b5c62d8bb046d10"
+        },
+        {
+          "key": "func testDuplicateAddressesAndUnicodeItemAliasesRetainOriginalUnavailableRows() throws",
+          "occurrence": 0,
+          "name": "testDuplicateAddressesAndUnicodeItemAliasesRetainOriginalUnavailableRows",
+          "start": 7822,
+          "end": 8704,
+          "bytes": 882,
+          "sha256": "083e122a2d78ba851e9622a5980bf3d4bb78203dbdd4b84daea1b7af63342451"
+        },
+        {
+          "key": "func testWholeWitnessRejectsHiddenForeignAndDocumentTagChanges() throws",
+          "occurrence": 0,
+          "name": "testWholeWitnessRejectsHiddenForeignAndDocumentTagChanges",
+          "start": 8706,
+          "end": 9758,
+          "bytes": 1057,
+          "sha256": "78b7e2ced13815b032cfdf588f97808cfee526fd6f3e81e43d782235e38efafc"
+        },
+        {
+          "key": "func testWholeWitnessRejectsUnknownShadowPayloadAndDateBits() throws",
+          "occurrence": 0,
+          "name": "testWholeWitnessRejectsUnknownShadowPayloadAndDateBits",
+          "start": 9760,
+          "end": 11268,
+          "bytes": 1508,
+          "sha256": "2b869003ef978b46c2653084c91a2119fa914c0cc9ef2324f8624f19932a76db"
+        },
+        {
+          "key": "func testWholeWitnessRejectsOtherScopeUnselectedTextAndNativeReordering() throws",
+          "occurrence": 0,
+          "name": "testWholeWitnessRejectsOtherScopeUnselectedTextAndNativeReordering",
+          "start": 11270,
+          "end": 12145,
+          "bytes": 875,
+          "sha256": "f22952e7f7649dfaed2caf95462b1210d4d3bed3a3705ecd8f1fddcacd86d3b0"
+        },
+        {
+          "key": "func testRevealConsumesOnlyLocalTicketAndReturnsExactOriginalRowID() throws",
+          "occurrence": 0,
+          "name": "testRevealConsumesOnlyLocalTicketAndReturnsExactOriginalRowID",
+          "start": 12147,
+          "end": 12894,
+          "bytes": 747,
+          "sha256": "ff3c247fff0ce2e54f12b73330212b118fdcb858ac4158a29df4b5b5bd0422ed"
+        },
+        {
+          "key": "func testASelectionChangeRetiresAnEarlierRevealIntent() throws",
+          "occurrence": 0,
+          "name": "testASelectionChangeRetiresAnEarlierRevealIntent",
+          "start": 12896,
+          "end": 13526,
+          "bytes": 630,
+          "sha256": "110a2a52d874ddfed42d6d827b41fa234835f1fdcbf97fb76260a2b16daa365e"
+        },
+        {
+          "key": "func testSemanticRowsPreserveOriginalFragmentsPreviewAndRevealBoundary() throws",
+          "occurrence": 0,
+          "name": "testSemanticRowsPreserveOriginalFragmentsPreviewAndRevealBoundary",
+          "start": 13528,
+          "end": 15185,
+          "bytes": 1665,
+          "sha256": "32ad1775f5c1619d0ed840e13f6fc7f240be0aaa90b4f2f43a6115aea48a9f50"
+        },
+        {
+          "key": "func testOriginalPreviewBoundAndCoverageAreNotReplacedByFullSourceText() throws",
+          "occurrence": 0,
+          "name": "testOriginalPreviewBoundAndCoverageAreNotReplacedByFullSourceText",
+          "start": 15187,
+          "end": 16083,
+          "bytes": 899,
+          "sha256": "ef23d93583d69619184976a0492da22afa7e1fbdad49563d41f9ccdc475647d4"
+        },
+        {
+          "key": "func test4096OccurrencesRetainAllGroupsIDsAndExactLastPosition() throws",
+          "occurrence": 0,
+          "name": "test4096OccurrencesRetainAllGroupsIDsAndExactLastPosition",
+          "start": 16085,
+          "end": 17088,
+          "bytes": 1003,
+          "sha256": "83a471790b81856660c76fbe51b919dfe48cbdec6c8d6b45cc7db37f5c88a353"
+        },
+        {
+          "key": "func testEmptyProjectionHasNoSyntheticSelectionOrNavigation() throws",
+          "occurrence": 0,
+          "name": "testEmptyProjectionHasNoSyntheticSelectionOrNavigation",
+          "start": 17090,
+          "end": 17665,
+          "bytes": 575,
+          "sha256": "9cb90e72e9d0dc7c89acca1ccbefac95a9d14a6d6e26559c50732f8077b27f72"
+        },
+        {
+          "key": "func testCancelledConstructionDoesNotCreateAnAcceptedReview() async throws",
+          "occurrence": 0,
+          "name": "testCancelledConstructionDoesNotCreateAnAcceptedReview",
+          "start": 17667,
+          "end": 18202,
+          "bytes": 535,
+          "sha256": "e338c899bfdcd133fedae72e0f403f87a3a67e20f2266b70d2e24ff031941ab6"
+        }
+      ]
+    }
+  ],
+  "originalMethodsPreserved": 96,
+  "originalDeclarationsPreserved": 119,
+  "allConfigurationUnchanged": true,
+  "semanticStatus": "AUTHOR_SOURCE_REVIEW_COMPLETE_INDEPENDENT_PEER_PENDING",
+  "SwiftCoreAppNative": "NOT_RUN"
+}
