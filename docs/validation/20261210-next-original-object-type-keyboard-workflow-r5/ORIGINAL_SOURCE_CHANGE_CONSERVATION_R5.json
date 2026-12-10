@@ -1,0 +1,400 @@
+{
+  "schema": "pinkha.original-keyboard-r5-source-change-conservation.v1",
+  "base": {
+    "commit": "dc83418676be082f4fb5732ab2d2c7909c1d6f15",
+    "tree": "3871354859dc51599f290d6c13834ae8d839f4c7"
+  },
+  "sourceCommit": "95f4fa58c9ea7b1fb6cc031f58e7c3749b80fa11",
+  "changes": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift",
+      "preimageExisted": true,
+      "beforeBytes": 16194,
+      "beforeSHA256": "2f52f7ddd57d0171c513bdb79e21dfb803f06fbe4c267c9f44335440b724e96a",
+      "beforeGitBlob": "4ec9eccccaa53e265463ff3cd657c9c6e7e67e9b",
+      "afterBytes": 20270,
+      "afterSHA256": "260b2650918165b6ed5452329dce7ae9e73e5f967812fca5b7b15f2aeecee812",
+      "afterGitBlob": "410b317092aa8f2c1ccc84339dcacb901f770d40",
+      "forwardExact": true,
+      "inverseExact": true,
+      "changedFragments": [
+        {
+          "tag": "insert",
+          "beforeLines": [
+            18,
+            18
+          ],
+          "afterLines": [
+            18,
+            19
+          ],
+          "before": "",
+          "after": "    @FocusState private var resultsAreFocused: Bool\n"
+        },
+        {
+          "tag": "replace",
+          "beforeLines": [
+            67,
+            68
+          ],
+          "afterLines": [
+            68,
+            72
+          ],
+          "before": "        .onDisappear { viewModel.onDisappear() }\n",
+          "after": "        .onDisappear {\n            viewModel.onDisappear()\n            resultsAreFocused = false\n        }\n"
+        },
+        {
+          "tag": "replace",
+          "beforeLines": [
+            256,
+            261
+          ],
+          "afterLines": [
+            260,
+            271
+          ],
+          "before": "        ScrollView {\n            LazyVStack(spacing: 0) {\n                ForEach(sectionsData) { sectionData in\n                    Section(header: sectionHeader(sectionData.section)) {\n                        typesView(section: sectionData.section, data: sectionData.types, requestID: sectionData.requestID)\n",
+          "after": "        // Capture precisely the rows rendered below, not later mutable results.\n        let snapshot = viewModel.keyboardSnapshot(renderedSections: sectionsData)\n        let focus = $resultsAreFocused\n        return ScrollViewReader { proxy in\n            ScrollView {\n                LazyVStack(spacing: 0) {\n                    ForEach(sectionsData) { sectionData in\n                        Section(header: sectionHeader(sectionData.section)) {\n                            typesView(section: sectionData.section, data: sectionData.types, requestID: sectionData.requestID)\n                        }\n                        .id(sectionData.id)\n"
+        },
+        {
+          "tag": "delete",
+          "beforeLines": [
+            262,
+            263
+          ],
+          "afterLines": [
+            272,
+            272
+          ],
+          "before": "                    .id(sectionData.id)\n",
+          "after": ""
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            264,
+            264
+          ],
+          "afterLines": [
+            273,
+            274
+          ],
+          "before": "",
+          "after": "                .padding(.bottom, 10)\n"
+        },
+        {
+          "tag": "replace",
+          "beforeLines": [
+            265,
+            266
+          ],
+          "afterLines": [
+            275,
+            343
+          ],
+          "before": "            .padding(.bottom, 10)\n",
+          "after": "            .focusable(snapshot != nil && viewModel.canBeginSelection)\n            .focused($resultsAreFocused)\n            .onKeyPress(keys: [.upArrow, .downArrow, .return], phases: [.down, .repeat]) { event in\n                Self.handleKeyboardInput(\n                    key: event.key, phase: event.phase, modifiers: event.modifiers,\n                    snapshot: snapshot, model: viewModel,\n                    isFocused: { focus.wrappedValue },\n                    scroll: { proxy.scrollTo($0, anchor: .center) }\n                )\n            }\n            .onChange(of: resultsAreFocused) { _, _ in\n                // Read the current binding, not a retained onChange Boolean.\n                viewModel.keyboardFocusDidChange(\n                    isFocused: focus.wrappedValue, snapshot: snapshot\n                )\n            }\n            .accessibilityIdentifier(\"pinkha-object-type-keyboard-results\")\n        }\n    }\n\n    /// This is the actual View adapter, exercised by the App fixtures.\n    /// Tab, text/IME input and modified commands are left to the original system.\n    @MainActor\n    static func handleKeyboardInput(\n        key: KeyEquivalent,\n        phase: KeyPress.Phases,\n        modifiers: EventModifiers,\n        snapshot: ObjectTypeSearchViewModel.KeyboardSnapshot?,\n        model: ObjectTypeSearchViewModel,\n        isFocused: () -> Bool,\n        scroll: (ObjectTypeSearchViewModel.KeyboardRowID) -> Void\n    ) -> KeyPress.Result {\n        guard modifiers.isEmpty, let snapshot else { return .ignored }\n        let command: ObjectTypeSearchViewModel.KeyboardCommand\n        switch key {\n        case .upArrow:\n            guard phase == .down || phase == .repeat else { return .ignored }\n            command = .previous\n        case .downArrow:\n            guard phase == .down || phase == .repeat else { return .ignored }\n            command = .next\n        case .return:\n            guard phase == .down else { return .ignored }\n            command = .activate\n        default:\n            return .ignored\n        }\n        return model.handleKeyboardCommand(\n            command, snapshot: snapshot, isFocused: isFocused, scroll: scroll\n        ) ? .handled : .ignored\n    }\n\n    private func keyboardFocusOutline(\n        _ type: ObjectTypeData, section: SectionType, requestID: UUID\n    ) -> some View {\n        let id = ObjectTypeSearchViewModel.KeyboardRowID(\n            type: type.type, section: section, requestID: requestID\n        )\n        return Group {\n            if resultsAreFocused, viewModel.keyboardFocusID == id,\n               viewModel.canSelectType(type.type, section: section, requestID: requestID) {\n                // Dashed inset focus is distinct from the original default mark.\n                RoundedRectangle(cornerRadius: 10, style: .continuous)\n                    .stroke(Color.Control.accent50, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))\n                    .padding(3)\n                    .allowsHitTesting(false)\n                    .accessibilityHidden(true)\n            }\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            308,
+            308
+          ],
+          "afterLines": [
+            385,
+            396
+          ],
+          "before": "",
+          "after": "                .overlay { keyboardFocusOutline(typeData, section: section, requestID: requestID) }\n                .background {\n                    // Keep the original row ID and add a separate composite\n                    // scroll anchor; the same type may appear in two sections.\n                    Color.clear\n                        .id(ObjectTypeSearchViewModel.KeyboardRowID(\n                            type: typeData.type, section: section, requestID: requestID\n                        ))\n                        .allowsHitTesting(false)\n                        .accessibilityHidden(true)\n                }\n"
+        }
+      ],
+      "newFileCompleteAtPublishedBlob": false
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift",
+      "preimageExisted": true,
+      "beforeBytes": 27919,
+      "beforeSHA256": "a78c41d23d76167870ff2c323ebac82d366618c05f642298a81f62f5528cc1d0",
+      "beforeGitBlob": "13139720a6813a3e9811b4f72db998ebd9a87ddc",
+      "afterBytes": 34572,
+      "afterSHA256": "6a5a9cd78551a23a398982443c2cb49ce19b2564e2efc57286fa326907101ad1",
+      "afterGitBlob": "d224ea1fac8a9e689562b1c5f6388d38f6b16b20",
+      "forwardExact": true,
+      "inverseExact": true,
+      "changedFragments": [
+        {
+          "tag": "replace",
+          "beforeLines": [
+            13,
+            14
+          ],
+          "afterLines": [
+            13,
+            20
+          ],
+          "before": "    var searchText = \"\"\n",
+          "after": "    var searchText = \"\" {\n        didSet {\n            if !searchText.utf8.elementsEqual(oldValue.utf8) {\n                keyboardFocusID = nil\n            }\n        }\n    }\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            28,
+            28
+          ],
+          "afterLines": [
+            34,
+            35
+          ],
+          "before": "",
+          "after": "    private(set) var keyboardFocusID: KeyboardRowID?\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            65,
+            65
+          ],
+          "afterLines": [
+            72,
+            74
+          ],
+          "before": "",
+          "after": "    @ObservationIgnored\n    private var isHandlingKeyboardCommand = false\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            257,
+            257
+          ],
+          "afterLines": [
+            266,
+            397
+          ],
+          "before": "",
+          "after": "\n    // MARK: - Original result-region keyboard navigation\n\n    func keyboardSnapshot(renderedSections: [SectionData]) -> KeyboardSnapshot? {\n        guard let request = searchRequest, isCurrentSearch(request) else { return nil }\n        let snapshot = KeyboardSnapshot(\n            presentationID: request.presentationID, requestID: request.id,\n            query: request.text, spaceID: spaceId, sections: renderedSections\n        )\n        guard isCurrentKeyboardSnapshot(snapshot) else { return nil }\n        return snapshot\n    }\n\n    func keyboardFocusDidChange(isFocused: Bool, snapshot: KeyboardSnapshot?) {\n        guard !isFocused, let snapshot, isCurrentKeyboardSnapshot(snapshot) else { return }\n        keyboardFocusID = nil\n    }\n\n    /// The View and genuine fixtures call this same admission path. Focus and\n    /// scroll are presentation effects only; selection uses the original route.\n    @discardableResult\n    func handleKeyboardCommand(\n        _ command: KeyboardCommand,\n        snapshot: KeyboardSnapshot,\n        isFocused: () -> Bool,\n        scroll: (KeyboardRowID) -> Void\n    ) -> Bool {\n        // Reserve this synchronous input before calling any supplied focus or\n        // scroll closure. Reentrant key events cannot borrow the in-flight key.\n        guard !isHandlingKeyboardCommand else { return false }\n        isHandlingKeyboardCommand = true\n        defer { isHandlingKeyboardCommand = false }\n        guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot) else {\n            return false\n        }\n\n        if case .activate = command {\n            guard let focusID = keyboardFocusID,\n                  let row = snapshot.rows.first(where: { $0.id == focusID }),\n                  canSelectType(row.type, section: row.section, requestID: row.requestID) else {\n                return false\n            }\n            // Consume this focus target before the original synchronous parent\n            // callback or retained native install can reenter the presentation.\n            keyboardFocusID = nil\n            guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot),\n                  keyboardFocusID == nil,\n                  canSelectType(row.type, section: row.section, requestID: row.requestID) else {\n                return false\n            }\n            didSelectType(row.type, section: row.section, requestID: row.requestID)\n            return true\n        }\n\n        // The complete witness already establishes row membership. These cheap\n        // availability filters avoid an O(n²) containsCurrent scan across an\n        // entirely readonly library. canSelectType still admits the actual row.\n        let available = snapshot.rows.filter {\n            ($0.section != .library || participantCanEdit)\n                && !isUncertainDeletionTarget($0.type)\n        }\n        guard !available.isEmpty else { return false }\n        let oldIndex = available.firstIndex { $0.id == keyboardFocusID }\n        let index: Int\n        switch command {\n        case .next:\n            index = oldIndex.map { min($0 + 1, available.count - 1) } ?? 0\n        case .previous:\n            index = oldIndex.map { max($0 - 1, 0) } ?? (available.count - 1)\n        case .activate:\n            return false\n        }\n        let row = available[index]\n        guard canSelectType(row.type, section: row.section, requestID: row.requestID) else {\n            return false\n        }\n        if keyboardFocusID == row.id { return true }\n        keyboardFocusID = row.id\n        // Recheck after publication of focus. A synchronous observer or focus\n        // getter may retire this request before the native scroll effect.\n        return scrollKeyboardFocus(\n            row.id, snapshot: snapshot, isFocused: isFocused, scroll: scroll\n        )\n    }\n\n    /// A retained scroll callback is independently gated at its actual effect.\n    @discardableResult\n    func scrollKeyboardFocus(\n        _ id: KeyboardRowID,\n        snapshot: KeyboardSnapshot,\n        isFocused: () -> Bool,\n        scroll: (KeyboardRowID) -> Void\n    ) -> Bool {\n        guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot),\n              keyboardFocusID == id,\n              let row = snapshot.rows.first(where: { $0.id == id }),\n              canSelectType(row.type, section: row.section, requestID: row.requestID) else {\n            return false\n        }\n        scroll(id)\n        return true\n    }\n\n    private func isCurrentKeyboardSnapshot(_ snapshot: KeyboardSnapshot) -> Bool {\n        guard let request = searchRequest, isCurrentSearch(request),\n              request.id == snapshot.requestID,\n              presentationID == snapshot.presentationID,\n              request.presentationID == snapshot.presentationID,\n              snapshot.queryUTF8.elementsEqual(request.text.utf8),\n              snapshot.ownerSpaceUTF8.elementsEqual(spaceId.utf8),\n              case .searchResults(let current) = state,\n              current.count == snapshot.sections.count,\n              !snapshot.rows.isEmpty else { return false }\n        for (rendered, actual) in zip(snapshot.sections, current) {\n            guard rendered.section == actual.section,\n                  rendered.requestID == request.id, actual.requestID == request.id,\n                  rendered.types.count == actual.types.count else { return false }\n            for (old, new) in zip(rendered.types, actual.types) {\n                guard old.isDefault == new.isDefault, old.type == new.type,\n                      old.type.id.utf8.elementsEqual(new.type.id.utf8),\n                      old.type.spaceId.utf8.elementsEqual(new.type.spaceId.utf8) else {\n                    return false\n                }\n            }\n        }\n        // Distinct sections may contain the same object. An ambiguous duplicate\n        // within a section keeps the existing touch UI but gets no new keyboard\n        // target; neither index nor normalized String equality chooses for it.\n        return Set(snapshot.rows.map(\\.id)).count == snapshot.rows.count\n    }\n\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            272,
+            272
+          ],
+          "afterLines": [
+            412,
+            413
+          ],
+          "before": "",
+          "after": "            keyboardFocusID = nil\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            285,
+            285
+          ],
+          "afterLines": [
+            426,
+            427
+          ],
+          "before": "",
+          "after": "        keyboardFocusID = nil\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            323,
+            323
+          ],
+          "afterLines": [
+            465,
+            466
+          ],
+          "before": "",
+          "after": "                self.keyboardFocusID = nil\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            371,
+            371
+          ],
+          "afterLines": [
+            514,
+            515
+          ],
+          "before": "",
+          "after": "        keyboardFocusID = nil\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            427,
+            427
+          ],
+          "afterLines": [
+            571,
+            572
+          ],
+          "before": "",
+          "after": "        keyboardFocusID = nil\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            441,
+            441
+          ],
+          "afterLines": [
+            586,
+            587
+          ],
+          "before": "",
+          "after": "        keyboardFocusID = nil\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            479,
+            479
+          ],
+          "afterLines": [
+            625,
+            626
+          ],
+          "before": "",
+          "after": "            keyboardFocusID = nil\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            485,
+            485
+          ],
+          "afterLines": [
+            632,
+            633
+          ],
+          "before": "",
+          "after": "        keyboardFocusID = nil\n"
+        },
+        {
+          "tag": "insert",
+          "beforeLines": [
+            539,
+            539
+          ],
+          "afterLines": [
+            687,
+            688
+          ],
+          "before": "",
+          "after": "        keyboardFocusID = nil\n"
+        }
+      ],
+      "newFileCompleteAtPublishedBlob": false
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift",
+      "preimageExisted": true,
+      "beforeBytes": 2102,
+      "beforeSHA256": "77e9327eb9bfafb8fa9de2e2831029a2565fb2d5dbe685676958b36778f4fdef",
+      "beforeGitBlob": "97c13cbf41dec2f26d4304e3b6f565927d7600e8",
+      "afterBytes": 4183,
+      "afterSHA256": "c3cf688b98cc7f8a5c04593f5b24178a5e71a30b4b02c64223bc41ddba56a5a5",
+      "afterGitBlob": "215c4f4d209c4e550823491c6e8281735884ca41",
+      "forwardExact": true,
+      "inverseExact": true,
+      "changedFragments": [
+        {
+          "tag": "insert",
+          "beforeLines": [
+            82,
+            82
+          ],
+          "afterLines": [
+            82,
+            146
+          ],
+          "before": "",
+          "after": "\n    /// Private presentation identity for focus/scroll only. Object IDs and the\n    /// original default-type indication retain their existing meanings.\n    struct KeyboardRowID: Hashable {\n        let requestID: UUID\n        let sectionIndex: Int\n        let typeIDUTF8: [UInt8]\n        let spaceIDUTF8: [UInt8]\n\n        init(type: ObjectType, section: SectionType, requestID: UUID) {\n            self.requestID = requestID\n            switch section {\n            case .pins: sectionIndex = 0\n            case .lists: sectionIndex = 1\n            case .objects: sectionIndex = 2\n            case .library: sectionIndex = 3\n            }\n            typeIDUTF8 = Array(type.id.utf8)\n            spaceIDUTF8 = Array(type.spaceId.utf8)\n        }\n    }\n\n    struct KeyboardRow {\n        let type: ObjectType\n        let section: SectionType\n        let requestID: UUID\n\n        var id: KeyboardRowID {\n            KeyboardRowID(type: type, section: section, requestID: requestID)\n        }\n    }\n\n    /// Constructed from the SAME SectionData array that the View renders.\n    /// It never substitutes the VM's later mutable rows for an old callback.\n    struct KeyboardSnapshot {\n        let presentationID: UUID\n        let requestID: UUID\n        let queryUTF8: [UInt8]\n        let ownerSpaceUTF8: [UInt8]\n        let sections: [SectionData]\n        let rows: [KeyboardRow]\n\n        init(presentationID: UUID, requestID: UUID, query: String,\n             spaceID: String, sections: [SectionData]) {\n            self.presentationID = presentationID\n            self.requestID = requestID\n            queryUTF8 = Array(query.utf8)\n            ownerSpaceUTF8 = Array(spaceID.utf8)\n            self.sections = sections\n            rows = sections.flatMap { section in\n                section.types.map {\n                    KeyboardRow(type: $0.type, section: section.section,\n                                requestID: section.requestID)\n                }\n            }\n        }\n    }\n\n    enum KeyboardCommand {\n        case previous\n        case next\n        case activate\n    }\n\n"
+        }
+      ],
+      "newFileCompleteAtPublishedBlob": false
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeKeyboardNavigationTests.swift",
+      "preimageExisted": false,
+      "beforeBytes": 0,
+      "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "beforeGitBlob": null,
+      "afterBytes": 21023,
+      "afterSHA256": "fc374da14c14ca5f7337dce351d4aaecdd2fc038880ecd301116aa290957b65e",
+      "afterGitBlob": "450fb7aa1c948ce3d109221eafe78c0e9fee49ea",
+      "forwardExact": true,
+      "inverseExact": true,
+      "changedFragments": [],
+      "newFileCompleteAtPublishedBlob": true
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeKeyboardSelectionLifetimeTests.swift",
+      "preimageExisted": false,
+      "beforeBytes": 0,
+      "beforeSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "beforeGitBlob": null,
+      "afterBytes": 24811,
+      "afterSHA256": "662910434bde4385bcf73f1f8c1aa310c6f81dea19e61cc553a59734a07bcd8a",
+      "afterGitBlob": "6c64e2d3e54afa21613fda33527d683875f35362",
+      "forwardExact": true,
+      "inverseExact": true,
+      "changedFragments": [],
+      "newFileCompleteAtPublishedBlob": true
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "preimageExisted": true,
+      "beforeBytes": 229698,
+      "beforeSHA256": "c0720013599abf59125431e6541bed0803f05c2596072ad5977c1fb81777e678",
+      "beforeGitBlob": "792d8c9133683f79a51ce2347a766c32555c7f4c",
+      "afterBytes": 232832,
+      "afterSHA256": "f0810fb8334875746ba76f7dcfe477e26dc6042814eec866be5779b8f60d82df",
+      "afterGitBlob": "f49ee53e99528525f09ba021a34b741787eb91cd",
+      "forwardExact": true,
+      "inverseExact": true,
+      "changedFragments": [
+        {
+          "tag": "insert",
+          "beforeLines": [
+            1835,
+            1835
+          ],
+          "afterLines": [
+            1835,
+            1849
+          ],
+          "before": "",
+          "after": "\n## PINKHA original Object Type result keyboard workflow R5\n\nOwner scope: ObjectTypeSearchView, ObjectTypeSearchViewModel, its State extension, and two dedicated AnytypeTests fixtures. The implementation extends the existing Object Type picker result region; the original shared SearchBar, text/IME handling, service order, renderer, callers, producers and coordinator construction are preserved.\n\nThe result collection accepts unmodified Up/Down while it has system keyboard focus. Movement follows the original section and service order, starts at the appropriate boundary and clamps without wrapping. Return key-down activates only an explicitly focused row through the original canSelectType/didSelectType route. Text, horizontal keys, Tab, modified commands, key-up and repeated Return remain outside this workflow. No input or result arrival forces focus or selects a type. A separate dashed inset indicates focus without changing the original default-type mark or row identity.\n\nEach actual View callback captures the complete rendered sections and original request/presentation identity. Current raw query, owner Space, complete ordered type values/default marks and duplicate ambiguity are validated before accepting a key. Private scroll IDs include raw UTF-8 object/Space identity, section and request. The same type in distinct sections has distinct private anchors; ambiguous duplicates within one section receive no new keyboard target. The original touch paths remain available.\n\nA synchronous admission reservation precedes focus/scroll callbacks and rejects reentrant key handling. Activation consumes the focus target before the original callback; scrolling rechecks current focus and the captured witness immediately before its effect. Search retirement, raw query change, actual creation-cover transitions, deletion confirmation and admitted selection/management operations retire local focus. These are presentation changes only: admitted native writes continue through their original retained lifetime, read-only installed selection stays allowed, and uncertain deletion barriers survive search/focus changes.\n\nTwo genuine App fixture files add 40 methods (21 navigation and 19 selection/lifetime) using the actual production View key adapter, real original VM, and existing controlled service/task fixtures. All 103 previously authored selector, creation and management methods and all 33 protected contracts remain unchanged. The synchronized AnytypeTests target is unchanged. Static full-byte forward/inverse and method-body conservation checks are source evidence, not Swift compilation or execution.\n\nAcceptance remains OPEN. All new and preserved App tests, Swift/Native compilation, mounted keyboard focus/scroll, IME, VoiceOver, Hebrew/RTL and device acceptance are NOT_RUN. Key consumption is not a native success receipt. Original Void/local preference callbacks do not provide durable acknowledgement; same-instance uncertain outcomes and original cross-session recovery limitations remain. No provider, creation producer, search producer, native API, editor or coordinator replacement is introduced.\n"
+        }
+      ],
+      "newFileCompleteAtPublishedBlob": false
+    }
+  ],
+  "changedFragmentsRule": "Line ranges are zero-based half-open offsets into the exact before/after bodies. Whole six forward/inverse chains and full before/after UTF-8 were verified in the private author proof; this public record carries exact changed fragments and immutable file identities.",
+  "completePrivateWholeProof": {
+    "bytes": 1461471,
+    "sha256": "6224a51753ed1948d6f4ea12427df3ec1ba3a4df43d049c61dd0a80e8f17c502"
+  },
+  "register": {
+    "prefixBytes": 229698,
+    "prefixSHA256": "c0720013599abf59125431e6541bed0803f05c2596072ad5977c1fb81777e678",
+    "suffixBytes": 3134,
+    "suffixSHA256": "c5ce09e06c473a272c80fdf6df94ec2e3feed5b06826552b11049a634b196c0b",
+    "fullBytes": 232832,
+    "fullSHA256": "f0810fb8334875746ba76f7dcfe477e26dc6042814eec866be5779b8f60d82df",
+    "prefixExact": true,
+    "singleOwnedAppend": true
+  },
+  "runtime": "NOT_RUN"
+}

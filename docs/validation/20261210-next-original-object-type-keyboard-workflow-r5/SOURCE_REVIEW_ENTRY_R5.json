@@ -1,0 +1,100 @@
+{
+  "schema": "pinkha.original-keyboard-r5-public-source-entry.v1",
+  "status": "AUTHOR_SOURCE_FROZEN_DISTINCT_PEER_SEPARATE",
+  "actualSourceCommit": "95f4fa58c9ea7b1fb6cc031f58e7c3749b80fa11",
+  "actualTree": "4c11ff6f8255b7616d5a66b6cd58f19fa58f2056",
+  "soleParent": "dc83418676be082f4fb5732ab2d2c7909c1d6f15",
+  "sourceFiles": [
+    {
+      "bytes": 20270,
+      "sha256": "260b2650918165b6ed5452329dce7ae9e73e5f967812fca5b7b15f2aeecee812",
+      "gitBlob": "410b317092aa8f2c1ccc84339dcacb901f770d40",
+      "mode": "100644",
+      "change": "replace",
+      "repositoryPath": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift"
+    },
+    {
+      "bytes": 34572,
+      "sha256": "6a5a9cd78551a23a398982443c2cb49ce19b2564e2efc57286fa326907101ad1",
+      "gitBlob": "d224ea1fac8a9e689562b1c5f6388d38f6b16b20",
+      "mode": "100644",
+      "change": "replace",
+      "repositoryPath": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift"
+    },
+    {
+      "bytes": 4183,
+      "sha256": "c3cf688b98cc7f8a5c04593f5b24178a5e71a30b4b02c64223bc41ddba56a5a5",
+      "gitBlob": "215c4f4d209c4e550823491c6e8281735884ca41",
+      "mode": "100644",
+      "change": "replace",
+      "repositoryPath": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift"
+    },
+    {
+      "bytes": 21023,
+      "sha256": "fc374da14c14ca5f7337dce351d4aaecdd2fc038880ecd301116aa290957b65e",
+      "gitBlob": "450fb7aa1c948ce3d109221eafe78c0e9fee49ea",
+      "mode": "100644",
+      "change": "new",
+      "repositoryPath": "AnytypeTests/ObjectTypeKeyboardNavigationTests.swift"
+    },
+    {
+      "bytes": 24811,
+      "sha256": "662910434bde4385bcf73f1f8c1aa310c6f81dea19e61cc553a59734a07bcd8a",
+      "gitBlob": "6c64e2d3e54afa21613fda33527d683875f35362",
+      "mode": "100644",
+      "change": "new",
+      "repositoryPath": "AnytypeTests/ObjectTypeKeyboardSelectionLifetimeTests.swift"
+    }
+  ],
+  "register": {
+    "bytes": 232832,
+    "sha256": "f0810fb8334875746ba76f7dcfe477e26dc6042814eec866be5779b8f60d82df",
+    "gitBlob": "f49ee53e99528525f09ba021a34b741787eb91cd",
+    "mode": "100644",
+    "change": "replace",
+    "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md"
+  },
+  "fiveSwiftBytes": 104859,
+  "newAppMethods": 40,
+  "oldPreservedAppMethods": 103,
+  "protectedOriginalContracts": 33,
+  "twoAdditionalOriginalManagementFixtures": 2,
+  "newMethodSplit": {
+    "navigation": 21,
+    "selectionLifetime": 19
+  },
+  "registerConservation": {
+    "prefixBytes": 229698,
+    "prefixSHA256": "c0720013599abf59125431e6541bed0803f05c2596072ad5977c1fb81777e678",
+    "suffixBytes": 3134,
+    "suffixSHA256": "c5ce09e06c473a272c80fdf6df94ec2e3feed5b06826552b11049a634b196c0b",
+    "fullBytes": 232832,
+    "fullSHA256": "f0810fb8334875746ba76f7dcfe477e26dc6042814eec866be5779b8f60d82df",
+    "prefixExact": true,
+    "singleOwnedAppend": true
+  },
+  "wholePrivateProof": {
+    "bytes": 1461471,
+    "sha256": "6224a51753ed1948d6f4ea12427df3ec1ba3a4df43d049c61dd0a80e8f17c502"
+  },
+  "actualBehavior": [
+    "Original result order; unmodified focused Up/Down move without wrap; Return down uses original selection",
+    "Rendered full immutable witness and raw UTF8/request/presentation/Space checks",
+    "Synchronous per-key reservation before callbacks; effect-time reread; no stale callback borrowing",
+    "System Tab/text/IME, original default mark/selection/readonly installation/creation/uncertainty contracts retained"
+  ],
+  "runtime": {
+    "Swift": "NOT_RUN",
+    "App40": "NOT_RUN",
+    "preservedApp103": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mountedKeyboardIMEVoiceOverRTLDevices": "NOT_RUN"
+  },
+  "limits": [
+    "Key consumption is not mutation success",
+    "No durable ACK added to original Void/local preferences",
+    "No authoritative recovery or uncertainty reset",
+    "No forced focus; actual system focus/scroll acceptance remains open"
+  ],
+  "originalSourceOwnerRetainsCorrections": true
+}

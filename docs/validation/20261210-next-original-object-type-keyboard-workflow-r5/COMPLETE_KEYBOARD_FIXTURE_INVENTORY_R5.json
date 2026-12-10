@@ -1,0 +1,933 @@
+{
+  "schema": "pinkha.original-keyboard-r5-actual-method-inventory.v1",
+  "sourceCommit": "95f4fa58c9ea7b1fb6cc031f58e7c3749b80fa11",
+  "declarationLineRule": "Source line begins with horizontal whitespace then func; preceding blank lines are excluded.",
+  "newFixtures": [
+    {
+      "path": "AnytypeTests/ObjectTypeKeyboardNavigationTests.swift",
+      "bytes": 21023,
+      "sha256": "fc374da14c14ca5f7337dce351d4aaecdd2fc038880ecd301116aa290957b65e",
+      "gitBlob": "450fb7aa1c948ce3d109221eafe78c0e9fee49ea",
+      "assertions": 124,
+      "unwraps": 6,
+      "runtime": "NOT_RUN",
+      "methods": [
+        {
+          "name": "testNextFollowsTheOriginalSectionAndServiceOrderWithoutWriting",
+          "declarationLine": 12,
+          "bytes": 1331,
+          "sha256": "feaf0ee32701f32f47b043f2f109ce52a285c09ddbc8364e149aa0fb53575dc7"
+        },
+        {
+          "name": "testPreviousStartsAtTheLastResultAndClampsAtTheFirst",
+          "declarationLine": 37,
+          "bytes": 819,
+          "sha256": "184b4757bb6c038999dc5c73bc823025f5b23ecd37e7c0fafe912af92679977a"
+        },
+        {
+          "name": "testHeldDownArrowDoesNotWrapOrRepeatedlyScrollAtTheBoundary",
+          "declarationLine": 52,
+          "bytes": 737,
+          "sha256": "9b8c350d0193f8467be19ab56f30df7a62d14ae6e8f9b6e3740ab10b9c052375"
+        },
+        {
+          "name": "testReceivingFocusOrResultsDoesNotChooseAType",
+          "declarationLine": 67,
+          "bytes": 638,
+          "sha256": "f07cdfc4e1137751a5685a3759f50f588f65e396b8ee2d98e3e01a13a039a63a"
+        },
+        {
+          "name": "testTextTabHorizontalAndModifiedKeysStayOutsideTheResultWorkflow",
+          "declarationLine": 81,
+          "bytes": 1184,
+          "sha256": "ea13edef13aa9f83c3bc407fe82290336182f03ff19b8779b6f350e3dab147c4"
+        },
+        {
+          "name": "testKeyUpAndRepeatedReturnCannotActivateTheFocusedRow",
+          "declarationLine": 103,
+          "bytes": 758,
+          "sha256": "6cff2841c2bc16d1f60c26e9293a7b693553e639b37e7783e4bd7538c57384f5"
+        },
+        {
+          "name": "testARegionWithoutActualFocusCannotMoveOrActivate",
+          "declarationLine": 118,
+          "bytes": 604,
+          "sha256": "a7ad9508a7891943ab48489bb761df9cdf3f97c84169117e8485c80666336f84"
+        },
+        {
+          "name": "testReadonlyNavigationSkipsLibraryButKeepsInstalledResults",
+          "declarationLine": 132,
+          "bytes": 889,
+          "sha256": "868093ce3cd2fa4e49648a09586c89f97febfd9313c0f19fe324b9f89b2063f2"
+        },
+        {
+          "name": "testTheSameObjectInTwoSectionsHasTwoPrivateFocusIdentities",
+          "declarationLine": 148,
+          "bytes": 877,
+          "sha256": "850ab43a11c70104dd07505dbd08fe43614718371e75f853d6b051f538875d9c"
+        },
+        {
+          "name": "testAnAmbiguousDuplicateWithinOneSectionGetsNoKeyboardTarget",
+          "declarationLine": 165,
+          "bytes": 699,
+          "sha256": "618ecdeda2b2a8812794da0b317767c69b8d74e6ec18332c18394d2235202762"
+        },
+        {
+          "name": "testRawUTF8IdentifiersAreNotCollapsedByThePrivateFocusIdentity",
+          "declarationLine": 179,
+          "bytes": 830,
+          "sha256": "7cc37c9b65b79c0025e81cc1fec39a145de9d10b340a1f929c0ea642d370a9f0"
+        },
+        {
+          "name": "testRetainedKeyClosureCannotBorrowAReplacementRequestForTheSameQuery",
+          "declarationLine": 194,
+          "bytes": 1172,
+          "sha256": "e90ab7a0e55f18013f40054f49c95ed529831606ba9b4e8b60176430f225a29c"
+        },
+        {
+          "name": "testChangingRawQueryBeforeOnChangeInvalidatesTheKeyboardTarget",
+          "declarationLine": 217,
+          "bytes": 719,
+          "sha256": "4004eff3694540ba89c0a1782462ed290b23fda49f24f0b77bad2bf0f1ff00b8"
+        },
+        {
+          "name": "testSnapshotRequiresTheCompleteActualRenderedOrderAndDefaultMarks",
+          "declarationLine": 232,
+          "bytes": 1226,
+          "sha256": "2de65cb75fb7c7de7813701552771f90b993e92b74971ed83564d53b3a348fcb"
+        },
+        {
+          "name": "testSnapshotRejectsAChangedFullTypeWithTheSameIDAndRequest",
+          "declarationLine": 254,
+          "bytes": 897,
+          "sha256": "03e59087aece26d88bde61a6b58cccd9ce286faec133f5a945e2dc51ced2d805"
+        },
+        {
+          "name": "testRetainedScrollEffectRejectsAReplacedSearchBeforeItScrolls",
+          "declarationLine": 272,
+          "bytes": 984,
+          "sha256": "4d932cf890d5bbd33d7e8320cf312097f8213d74a718d3a16e5130746f404ba5"
+        },
+        {
+          "name": "testLosingFocusClearsOnlyTheKeyboardTargetAndDoesNotSelectOnReturn",
+          "declarationLine": 292,
+          "bytes": 744,
+          "sha256": "8fbfb777881a20fdaca6b61e553b1c31a0754616cdbde1e61af67eded44eba99"
+        },
+        {
+          "name": "testOldFocusLossCallbackCannotClearTheNewRequestsFocus",
+          "declarationLine": 308,
+          "bytes": 804,
+          "sha256": "c428b74d64b80fadcbb7eec1fce3a20260b5a49a54dbb82ee0282b8176f10cdc"
+        },
+        {
+          "name": "testReentrantFocusReadRetiresTheRequestBeforeTheActualScrollEffect",
+          "declarationLine": 324,
+          "bytes": 1036,
+          "sha256": "c53639bc1d25d9befbdd5b78a93e7e59c35483263c0f5459d59a7febc032c0e0"
+        },
+        {
+          "name": "testReentrantKeyFromScrollIsRejectedUntilTheCurrentInputReturns",
+          "declarationLine": 347,
+          "bytes": 1387,
+          "sha256": "49bc470cceb2445e61edf9dc979e86dd2543ba4c40c1f94d5dafa18392c3f268"
+        },
+        {
+          "name": "testMissingRenderedSnapshotCannotUseCurrentMutableRows",
+          "declarationLine": 373,
+          "bytes": 508,
+          "sha256": "3eebcecece08ff02b09b9f0d8d5ec8ac98de94eabb257d8c0b66c62a95c0f1cf"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeKeyboardSelectionLifetimeTests.swift",
+      "bytes": 24811,
+      "sha256": "662910434bde4385bcf73f1f8c1aa310c6f81dea19e61cc553a59734a07bcd8a",
+      "gitBlob": "6c64e2d3e54afa21613fda33527d683875f35362",
+      "assertions": 161,
+      "unwraps": 7,
+      "runtime": "NOT_RUN",
+      "methods": [
+        {
+          "name": "testReturnSelectsAnInstalledReadonlyTypeExactlyOnce",
+          "declarationLine": 12,
+          "bytes": 1309,
+          "sha256": "7945ea949563f52a856639676111160f9127f7d495de6f9679ff9b3ab5ef3e8f"
+        },
+        {
+          "name": "testLibraryReturnWaitsForTheOriginalInstallAndUsesItsActualReturnedType",
+          "declarationLine": 37,
+          "bytes": 1712,
+          "sha256": "85b2121822a13d931632f940ea6a36a290b22c35961621f7aa326314c1390ef6"
+        },
+        {
+          "name": "testRepeatedKeyboardCallbacksCannotAdmitASecondPendingInstall",
+          "declarationLine": 68,
+          "bytes": 1250,
+          "sha256": "33c869ca359071fb0f68240d6997b5a1248ca817f19804f79a72b8c19e71267a"
+        },
+        {
+          "name": "testOriginalPermissionRecheckRejectsLibraryActionAfterTheRenderedObservation",
+          "declarationLine": 92,
+          "bytes": 1121,
+          "sha256": "012512730b5089946d8034323096010612eb8c96850c13539e65734723802916"
+        },
+        {
+          "name": "testObservedReadonlyLibraryCannotAcquireAFocusTarget",
+          "declarationLine": 113,
+          "bytes": 868,
+          "sha256": "ad82b6372715aa026a9a582399189f63c09ff12dd7d35379b5406ce759ed847d"
+        },
+        {
+          "name": "testWrongSpaceInstallReturnRemainsAVisibleOriginalFailure",
+          "declarationLine": 130,
+          "bytes": 1127,
+          "sha256": "1dad197b6d1d2e1eb393f8c54c3e37d8fe7775e91099e092713cba51ebf357cf"
+        },
+        {
+          "name": "testOriginalInstallFailureDoesNotAutomaticallyReactivateOrRetry",
+          "declarationLine": 151,
+          "bytes": 1512,
+          "sha256": "1e87fff3dce3e74ca4995f0cb2411d8df3b918e8d6c310cb5b0c05e487189bf4"
+        },
+        {
+          "name": "testDisappearanceRetiresKeyboardPublicationButDrainsTheAdmittedInstall",
+          "declarationLine": 178,
+          "bytes": 1235,
+          "sha256": "e53820fa022f8822cfe6defa767b3a825a4a5ce723e6dcd20815e5f12553ecb5"
+        },
+        {
+          "name": "testAReplacementSearchCannotPublishTheOlderKeyboardInstallResult",
+          "declarationLine": 201,
+          "bytes": 1313,
+          "sha256": "6ea79112c42af6562ef9115048d911bd0a9bfe176024797818b48235156d24ca"
+        },
+        {
+          "name": "testActualCreationCoverLifetimeRetiresKeyboardAndResumesOnlyANewRead",
+          "declarationLine": 224,
+          "bytes": 1559,
+          "sha256": "8be1928f077ba8899d1366bd3db12e10767313fd1925c57856c9f964cac0762d"
+        },
+        {
+          "name": "testOriginalDeleteConfirmationClearsAndBlocksKeyboardUntilCancelled",
+          "declarationLine": 253,
+          "bytes": 1045,
+          "sha256": "103fd9b727ece8b3ed36df49cf0afa185921a51aad87141f26734c15e09eb406"
+        },
+        {
+          "name": "testAnAdmittedDeleteKeepsItsOriginalReservationAgainstKeyboardActions",
+          "declarationLine": 273,
+          "bytes": 1493,
+          "sha256": "9969d57fef45193451befe261027cfacd4c7bac1c0b4dfc7da84e402b28aee3a"
+        },
+        {
+          "name": "testSearchAndFocusCannotClearAnUncertainOriginalDeletionTarget",
+          "declarationLine": 300,
+          "bytes": 1913,
+          "sha256": "9b9207830e41031efc666439802d9342e07756216bd31a19ac8587bf5a460183"
+        },
+        {
+          "name": "testLoadingFailureAndEmptyReadHaveNoKeyboardResultTarget",
+          "declarationLine": 333,
+          "bytes": 1458,
+          "sha256": "1a572be8f129bfb58a899da7e9999e3afff6e7d5a6f968caa20e4b2b706588dd"
+        },
+        {
+          "name": "testRetainedKeyboardCallbackCannotCrossARealParentReappearance",
+          "declarationLine": 363,
+          "bytes": 932,
+          "sha256": "74645779833280efa2e36ff81476a412f89cad6f1fd08b631f6abc42d2563128"
+        },
+        {
+          "name": "testOriginalLocalPinRefreshCannotLendItsNewRowsToAnOldKeyClosure",
+          "declarationLine": 383,
+          "bytes": 1197,
+          "sha256": "1cb500e8bdef2779a68961e4c42efcaa09f37e19daf5305c3d0a71e8df711764"
+        },
+        {
+          "name": "testReentrantFocusReadPreventsSelectionAfterConsumingTheFocusTarget",
+          "declarationLine": 405,
+          "bytes": 1209,
+          "sha256": "6b985638c37af52c02bd25ce177b1deab045fa9b28222b5294c0152a52352652"
+        },
+        {
+          "name": "testReentrantReturnFromFocusGetterCannotBorrowTheInFlightSelection",
+          "declarationLine": 430,
+          "bytes": 1188,
+          "sha256": "da477238d90e972f79c1c5cd93ffe3e0374781d77f080edcba2c77baa614d407"
+        },
+        {
+          "name": "testRetainedScrollCannotRunAfterTheOriginalSelectionCallbackCompleted",
+          "declarationLine": 455,
+          "bytes": 991,
+          "sha256": "176d4ceb42398099de71addc7a159aeae2e8f3ecd21f4c9feca5e7a041441e41"
+        }
+      ]
+    }
+  ],
+  "preservedOriginalFixtures": [
+    {
+      "path": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+      "bytes": 24108,
+      "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+      "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5",
+      "methods": [
+        {
+          "name": "testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+          "declarationLine": 14,
+          "bytes": 1114,
+          "sha256": "8cc56ff025b8face834217de1bca3d2c55a5effefb17145751c60d618f67e43b"
+        },
+        {
+          "name": "testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+          "declarationLine": 36,
+          "bytes": 990,
+          "sha256": "a79c3b6f077f50dd9609f07134b4f76a05d410d1cbbda897d57e3e04035c860d"
+        },
+        {
+          "name": "testSuccessfulFormCannotSubmitAnotherType",
+          "declarationLine": 55,
+          "bytes": 711,
+          "sha256": "d4253e55b810d796d6eee5a9492a8ce03637f2a0bef222f40d7f4ff5e9205cac"
+        },
+        {
+          "name": "testSuccessfulCompletionReentryCannotCreateADuplicateType",
+          "declarationLine": 70,
+          "bytes": 874,
+          "sha256": "c0ac8357e9ff51b6389acbf691c2bf09000fffae9d2fd3a8758574cd11dcbd06"
+        },
+        {
+          "name": "testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+          "declarationLine": 88,
+          "bytes": 671,
+          "sha256": "0807aff161d31e90be1a64f2d33ba26c27f894fd5329caa79a01d8df9fb6d91d"
+        },
+        {
+          "name": "testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+          "declarationLine": 103,
+          "bytes": 1405,
+          "sha256": "357364fcc2d3006183dc94204d3ad1398febe71bde8f9c67129eb52d1911f4bf"
+        },
+        {
+          "name": "testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+          "declarationLine": 130,
+          "bytes": 838,
+          "sha256": "add763fa1f190679b9892ff7e391ecdd07c1be85c9d8ccf15b514575ef06b63c"
+        },
+        {
+          "name": "testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+          "declarationLine": 148,
+          "bytes": 724,
+          "sha256": "d86fa52e0aabc61fbab7476e33289d4235c071578a7115bf0332c6c8dbebb34a"
+        },
+        {
+          "name": "testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+          "declarationLine": 163,
+          "bytes": 860,
+          "sha256": "5eebd6e3b2acd061ef65298d9085d086a1a5173e5a154b5ded5f58a28b779254"
+        },
+        {
+          "name": "testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+          "declarationLine": 181,
+          "bytes": 683,
+          "sha256": "b7603b6f43dc59209a3e494e82892446a345a93d5446628f86111f5bec70a9a6"
+        },
+        {
+          "name": "testOldLifetimeCannotPublishIntoAReplacementForm",
+          "declarationLine": 197,
+          "bytes": 1225,
+          "sha256": "ab9cd66e381292ea088d5b862aa7b1a9d5267dbb77e1b9f03953d90480f4f914"
+        },
+        {
+          "name": "testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+          "declarationLine": 221,
+          "bytes": 1073,
+          "sha256": "9144afcc6d2b66855195ff548e75ec67fe4dabce2af56821dd3a720ebd77b333"
+        },
+        {
+          "name": "testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+          "declarationLine": 243,
+          "bytes": 860,
+          "sha256": "9521763cd736e7a61fc328f9afe4fa3e75bc45949f88ede659d949dc54ba6bf3"
+        },
+        {
+          "name": "testOriginalNameValidationAndUserPluralArePreserved",
+          "declarationLine": 261,
+          "bytes": 849,
+          "sha256": "9ab4ac48680bca1e714aee8f4ae6332ba08459ad6892c7bdde1247ce025332ba"
+        },
+        {
+          "name": "testOriginalIconSelectionAndRemovalPreserveTheInfoPayload",
+          "declarationLine": 279,
+          "bytes": 1006,
+          "sha256": "91a4c95698a32fee187bc10a078338cba97a40af003054474e201e0e0776f153"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeSearchLifetimeTests.swift",
+      "bytes": 46002,
+      "sha256": "77d423f3b484aca043912ca91fdf68f2e9d5a58dc1327b2b0adb9156095755bc",
+      "gitBlob": "8fcd14acd6196adc172dcc0ca1095ad25e0b946d",
+      "methods": [
+        {
+          "name": "testExactHebrewQueryAndSpaceReachEveryOriginalPhaseInOrder",
+          "declarationLine": 14,
+          "bytes": 1246,
+          "sha256": "ba42e71bfd007471223df2001aea5c8e9ffe54e77109f2b25af0a6c9986deba8"
+        },
+        {
+          "name": "testSupersededPinnedReadCannotEnterLaterOriginalPhases",
+          "declarationLine": 36,
+          "bytes": 129,
+          "sha256": "eb6e93f19f24a1c72b18daed64477e0f6dd713aa5b098fa89632f695f52e4ccb"
+        },
+        {
+          "name": "testSupersededListReadCannotEnterLaterOriginalPhases",
+          "declarationLine": 40,
+          "bytes": 127,
+          "sha256": "f6d81612c9b1374a66c13bff4885e682fce38befba0b9d9b71030d4f9488ad6b"
+        },
+        {
+          "name": "testSupersededObjectReadCannotEnterLibraryOrDefaultLookup",
+          "declarationLine": 44,
+          "bytes": 132,
+          "sha256": "8e38471fa3d5a63e3040628fe1593a47cb4a1604675391b25fb393f907a0bcf9"
+        },
+        {
+          "name": "testSupersededLibraryReadCannotPublishOrReadTheDefaultProvider",
+          "declarationLine": 48,
+          "bytes": 137,
+          "sha256": "5478a4729c6d3820c524e035cc4688c716a54a93a9c3bfe61d5b88cd867e9305"
+        },
+        {
+          "name": "testChangedBoundTextCannotBeBorrowedByAnOlderPendingRequest",
+          "declarationLine": 52,
+          "bytes": 789,
+          "sha256": "37e3ef82af79c19fc0021e6e827c48d8dcc051d067cac1ff515afba986416ebb"
+        },
+        {
+          "name": "testLateFailureCannotReplaceACompletedNewerSearch",
+          "declarationLine": 67,
+          "bytes": 150,
+          "sha256": "123eac7071a8384b57072e6f55cd49b7d2dda66f36b5fb83e502c47624a8f006"
+        },
+        {
+          "name": "testLateProviderCancellationCannotReplaceACompletedNewerSearch",
+          "declarationLine": 71,
+          "bytes": 162,
+          "sha256": "f60cb5c994c378feb8974d5d199b9d88c536d4cc60fd4a0ef4bb37e87fba1759"
+        },
+        {
+          "name": "testCurrentReadFailureIsVisibleAndOnlyExplicitRetryStartsReads",
+          "declarationLine": 75,
+          "bytes": 1276,
+          "sha256": "ea128527fbaa2d2167b5344e4b2c97a6db3b56f25b0228af4c02e38565cf7654"
+        },
+        {
+          "name": "testCurrentProviderCancellationIsAnErrorRatherThanSuccessfulEmpty",
+          "declarationLine": 100,
+          "bytes": 754,
+          "sha256": "1ae7c6808aac81d352fd5ed55030258c6a6f5aac86cc4bb7609f40a9e300249e"
+        },
+        {
+          "name": "testGenuineEmptyResultUsesItsCapturedQueryAndDoesNotSearchLibraryForEmptyText",
+          "declarationLine": 115,
+          "bytes": 701,
+          "sha256": "02d2d64318d56ab07e8aa690e7e488a9ffe794009456b02cb28e12ffde9d830f"
+        },
+        {
+          "name": "testNewSearchImmediatelyRetiresTheOldRenderedSelection",
+          "declarationLine": 129,
+          "bytes": 901,
+          "sha256": "cbb8b53678e987fbb779d9d6a96da8ad3453144dcc12c97d61a30b8a4edb3aa9"
+        },
+        {
+          "name": "testDefaultProviderFailureIsVisibleAndCannotPublishPartialSections",
+          "declarationLine": 145,
+          "bytes": 942,
+          "sha256": "61073dd7518732c37692b5f97aaadc32a52d53f3df24abdef7211987a3199d56"
+        },
+        {
+          "name": "testOriginalDefaultMarkerAndFullTypePayloadArePreserved",
+          "declarationLine": 161,
+          "bytes": 755,
+          "sha256": "31785a3276dcd18affaf2a8f9a47b7f35be96495cc5eb7633242904d38b67149"
+        },
+        {
+          "name": "testAllSevenOriginalSettingsProfilesKeepTheirServiceFlags",
+          "declarationLine": 174,
+          "bytes": 1973,
+          "sha256": "d3f05783feffdd047313be38388e38782340ef288c2b267795571d4532b6e75f"
+        },
+        {
+          "name": "testOneToOneSpaceKeepsTheOriginalChatExclusionFrozenForTheRequest",
+          "declarationLine": 206,
+          "bytes": 792,
+          "sha256": "687eeed416a765921572981db9e7e5e7a2fc8807fde923da67f669f77ac02083"
+        },
+        {
+          "name": "testDisappearAndReturnCannotPublishThePriorAppearanceRead",
+          "declarationLine": 222,
+          "bytes": 950,
+          "sha256": "436b7c8ceb1892ac95b35eca0455e16da258da4f8d1e1c97dfced74884224261"
+        },
+        {
+          "name": "testIndependentSelectorsDoNotRetireEachOthersPendingReads",
+          "declarationLine": 240,
+          "bytes": 1215,
+          "sha256": "1b9bf916f45ad2791a7ed7014c0d4600c78bafd2b6119f4ad7d37eb0c43bfa51"
+        },
+        {
+          "name": "testReleasedOwnerBeforeTaskEntryDoesNotStartReadWork",
+          "declarationLine": 261,
+          "bytes": 477,
+          "sha256": "12d37061200a1e3475e7bd4e750e0e58bc7d55c987ad0d55486bd44f36d258aa"
+        },
+        {
+          "name": "testReleasedOwnerIsNotRetainedAcrossAReadAndRejectsLateCompletion",
+          "declarationLine": 273,
+          "bytes": 786,
+          "sha256": "18a562c861b2a7dab5437b9381ea0723b8a9596ea147016a5c8bbf5713520200"
+        },
+        {
+          "name": "testParticipantRemovalAndRetiredObserverDoNotLeaveEditableUI",
+          "declarationLine": 290,
+          "bytes": 646,
+          "sha256": "d8915e25d18dc95f5fb6a84e185e6272d863d144c81d582f57334801f646e9be"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeSelectionLifetimeTests.swift",
+      "bytes": 27322,
+      "sha256": "159898a015d320f9e9cc6e6a3faa474318c5a8f7b09a7c5955cf1d31a2b13d83",
+      "gitBlob": "d108e386870eb55cbd308ff7ea92da9593ca7193",
+      "methods": [
+        {
+          "name": "testInstalledSelectionRemainsSynchronousAndPreservesTheOriginalType",
+          "declarationLine": 11,
+          "bytes": 636,
+          "sha256": "e1922ac61179ba501696209f0c703b02ce65cbe4bde45c9d815277714bf7ae33"
+        },
+        {
+          "name": "testInstalledSelectionCanCompleteOnlyOnceBeforeRouting",
+          "declarationLine": 25,
+          "bytes": 582,
+          "sha256": "8cde0998ee35c87136b268086a686549123947e4bdcd8a9966639fbd41f7600f"
+        },
+        {
+          "name": "testSynchronousSelectionCallbackReentryCannotSelectAgain",
+          "declarationLine": 39,
+          "bytes": 758,
+          "sha256": "8372d7b51aa240bec440d36d8cde785e1d98441278179cc110d0b6a9e386e879"
+        },
+        {
+          "name": "testReadOnlyLibraryAndSetQueryCanSelectInstalledTypesWithoutAWriteGate",
+          "declarationLine": 57,
+          "bytes": 1209,
+          "sha256": "259d07fc214aa060823b6fbb100a695882c78f25543f5af772c8c8ad7deb80a4"
+        },
+        {
+          "name": "testLibrarySelectionWithoutOriginalParticipantEditObservationDoesNotInstall",
+          "declarationLine": 77,
+          "bytes": 563,
+          "sha256": "cc14248a2a36d3f6c4a28ef051d31e3a632f27552fa690112de052d40ddeb498"
+        },
+        {
+          "name": "testParticipantRemovalBetweenRenderAndTapIsReadAgainBeforeInstallation",
+          "declarationLine": 89,
+          "bytes": 823,
+          "sha256": "0d1d27fa539d497406fdd05ab53a76317e9d096e72e20dad7bec17c43b13dc55"
+        },
+        {
+          "name": "testStaleRowCannotBorrowTheNewSnapshotEvenWhenItsTypeIsStillPresent",
+          "declarationLine": 105,
+          "bytes": 972,
+          "sha256": "3e9987c504a40a4b51013e4c1f0dd7bbc0500f0894470bcba87acfeabcedb6d4"
+        },
+        {
+          "name": "testRowFromAFormerAppearanceCannotSelectInAReturnedLibraryScreen",
+          "declarationLine": 124,
+          "bytes": 839,
+          "sha256": "c23f36eb5cda1fc7f6b6bd2ceb1aa61b906cd06a14227459b2ffac5959a6ead6"
+        },
+        {
+          "name": "testLibraryRowCannotBeRelabelledAsAnInstalledSection",
+          "declarationLine": 141,
+          "bytes": 667,
+          "sha256": "34ff89ccb06be4c46a07613e2e815e178f80ece73a4ad14b2b3a21bf9da41790"
+        },
+        {
+          "name": "testOriginalInstallReceivesExactSourceAndDestinationAndPublishesItsActualResult",
+          "declarationLine": 156,
+          "bytes": 1410,
+          "sha256": "c57e1b4a0b0f8f05effc85eb52171cd7fcc61e50238079d5aa8cc9874ea961d0"
+        },
+        {
+          "name": "testDuplicateInstalledLibraryClipboardAndCreateActionsAreBlockedWhileInstallIsPending",
+          "declarationLine": 181,
+          "bytes": 1343,
+          "sha256": "400344a04cfc17bff4da917fb1bf7cbedfbee3aa9b217ed2b75bc333fd2f573a"
+        },
+        {
+          "name": "testQueryReplacementSuppressesInstallPublicationWithoutCancellingItsTask",
+          "declarationLine": 206,
+          "bytes": 1361,
+          "sha256": "5559dc8cbfbe3dd4c69f18a358672ce43ccea994f0b98373b9f19f73019289c1"
+        },
+        {
+          "name": "testDisappearAndReappearKeepTheOldInstallBusyUntilItsOriginalReturn",
+          "declarationLine": 230,
+          "bytes": 1791,
+          "sha256": "b9e06f2167c81510bf8060430a926dce6a68b873629416da91ce7172431dce9e"
+        },
+        {
+          "name": "testLateInstallFailureCannotPublishIntoANewAppearance",
+          "declarationLine": 263,
+          "bytes": 918,
+          "sha256": "b88775dd6a576bbff9792d3a8eeb1bdaee2631f51d02bc4d77b7a2396856e7f5"
+        },
+        {
+          "name": "testReleasedOwnerDoesNotCancelAnAdmittedOriginalInstallOrReceiveLateSuccess",
+          "declarationLine": 281,
+          "bytes": 754,
+          "sha256": "00126b976c3a7f94cbc8aeae2a7c433ee476bb4b075ef7992d926db588dd334d"
+        },
+        {
+          "name": "testReleasedOwnerBeforeInstallTaskEntryDoesNotDispatch",
+          "declarationLine": 297,
+          "bytes": 520,
+          "sha256": "10e19409e8876bb9fdfeae14048d26d950c4a26d944382e879591cdf8d56e594"
+        },
+        {
+          "name": "testDisappearanceBeforeInstallTaskEntryRetiresTheReservationWithoutDispatch",
+          "declarationLine": 310,
+          "bytes": 533,
+          "sha256": "716fb430cc05b0a5076a464ba1bb2d83f71c4e424f59051aa969f6ee92e260d6"
+        },
+        {
+          "name": "testQueryReplacementBeforeInstallTaskEntryDoesNotDispatchAStaleSelection",
+          "declarationLine": 322,
+          "bytes": 551,
+          "sha256": "06efb45d6a3c56cdec3efbace41649e11d5d593278a7260149ab012e85b41209"
+        },
+        {
+          "name": "testOriginalInstallFailureStaysVisibleAndRetryButtonOnlyRefreshesReads",
+          "declarationLine": 334,
+          "bytes": 1573,
+          "sha256": "4b4d5b7555a070e50344b67f864fa46a0d91b1d1450b20643d554ca097be3d63"
+        },
+        {
+          "name": "testServiceCancellationIsVisibleWithoutAnAutomaticInstallRetry",
+          "declarationLine": 362,
+          "bytes": 834,
+          "sha256": "44d82456630d38796169eeba11413d59ab6d22b16a4c0e30e1e27d8d92e5689e"
+        },
+        {
+          "name": "testWrongDestinationSpaceIsNotRewrittenOrSelected",
+          "declarationLine": 379,
+          "bytes": 171,
+          "sha256": "0ba85826d58e8f29f523ca00a8bf5bce7f0cfc7f83692182c42c29dac27ee687"
+        },
+        {
+          "name": "testEmptyReturnedObjectIDDoesNotBecomeTheLibrarySourceID",
+          "declarationLine": 383,
+          "bytes": 156,
+          "sha256": "2563c38fe5d39f128266e2b529a27ebc51150332ddfa485b97894bc032942620"
+        },
+        {
+          "name": "testInstallCompletionCallbackReentryCannotStartAnotherOriginalInstall",
+          "declarationLine": 387,
+          "bytes": 915,
+          "sha256": "206295097bed1c144a380d297d8cf1975dcdf945eac49a19765d41b56ed02158"
+        },
+        {
+          "name": "testOriginalCreateCoverHasItsOwnMountedIdentityAndOneCompletion",
+          "declarationLine": 407,
+          "bytes": 1513,
+          "sha256": "4c355a88e3c87a6e28feb6a49497a3aad18d90418b00258067de5b042a6dd0b9"
+        },
+        {
+          "name": "testRequestedButNeverMountedCreateCoverCannotPublishAType",
+          "declarationLine": 432,
+          "bytes": 598,
+          "sha256": "a262e6aaea05ec724560cd34f8298ee7f6e7389a91f8e3837b8243c48fa986c6"
+        },
+        {
+          "name": "testDismissedCreateCoverCannotDeliverIntoReturnedSelectorOrANewChild",
+          "declarationLine": 444,
+          "bytes": 1678,
+          "sha256": "1dc6a818711fc186274a8d5865af0052e9036603ab1e2637dcf2e8746dd81d56"
+        },
+        {
+          "name": "testOriginalCreationCompletionKeepsItsSynchronousDismissalHandoffUntilOnDismiss",
+          "declarationLine": 473,
+          "bytes": 1165,
+          "sha256": "7a985a16a61930fdf90466d0a981a678aa3cc136ca7265ba23bc81408ba3bd54"
+        },
+        {
+          "name": "testOriginalClipboardCallbackCompletesOnceWithoutInstallingAType",
+          "declarationLine": 492,
+          "bytes": 976,
+          "sha256": "4361fb331288d95b26b0318873d7c8985bc13036cc79eee0f9bb166b385d4b41"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeManagementLifetimeTests.swift",
+      "bytes": 44249,
+      "sha256": "4526e3c8ddea0b108860ff4988a862a0416b237a4b640a21641944c7658d758d",
+      "gitBlob": "cb708709b9334442591311ab3a5170c38e49ce3f",
+      "methods": [
+        {
+          "name": "testDeleteRequiresExplicitConfirmationBeforeTheOriginalService",
+          "declarationLine": 13,
+          "bytes": 812,
+          "sha256": "3bfa52b2ced244ffa4b45c870bb148f604624380f19275154fbce7195b70a5df"
+        },
+        {
+          "name": "testConfirmedDeleteUsesExactOriginalIdentityAndRefreshesOnlyAfterReturn",
+          "declarationLine": 30,
+          "bytes": 1641,
+          "sha256": "66bd536c64e752d4241a6a47ab0727e92c83726e0e3a84284e270c47219f020d"
+        },
+        {
+          "name": "testPendingDeleteExcludesDuplicateMutationSelectionClipboardAndCreation",
+          "declarationLine": 59,
+          "bytes": 1883,
+          "sha256": "ea9007e62b7b15e84f28019ad462e039464785266f681bff5dda1022eb2e0dd8"
+        },
+        {
+          "name": "testQueryReplacementWhileDeleteDrainsDoesNotCancelOrPublishOldRows",
+          "declarationLine": 93,
+          "bytes": 1050,
+          "sha256": "4b11f767867845d24dd528bc5cdfdb0862dcce38ce63ab18a669a8b15db26113"
+        },
+        {
+          "name": "testDisappearAndReappearKeepDeleteBusyUntilTheOriginalReturn",
+          "declarationLine": 113,
+          "bytes": 1291,
+          "sha256": "292fc066eafa0f2698dabdb36de9d66a811c592cda08fd2cef21af1811bceb57"
+        },
+        {
+          "name": "testReleasedOwnerDoesNotCancelAnAdmittedDeleteOrReceiveItsResult",
+          "declarationLine": 137,
+          "bytes": 918,
+          "sha256": "8d008e774d9ef6743fdfb5e2de18d063b3f9b6d89101a594fb7615942b010517"
+        },
+        {
+          "name": "testDisappearanceBeforeTaskEntryRetiresTheDeleteWithoutDispatch",
+          "declarationLine": 158,
+          "bytes": 542,
+          "sha256": "35cfedd1b6c2e4d7a31b28fd1bef8c2c87aa99099485c64623b6e62d030885b2"
+        },
+        {
+          "name": "testReleasedOwnerBeforeTaskEntryDoesNotDispatchDelete",
+          "declarationLine": 171,
+          "bytes": 484,
+          "sha256": "91ed615c46c62dad07469490a5504612cbc28982fa8405268da79869eaff1341"
+        },
+        {
+          "name": "testPermissionRemovalAfterRenderingIsReadAgainAtConfirmation",
+          "declarationLine": 184,
+          "bytes": 795,
+          "sha256": "d7f36106a71d652e9ba3cdebd2012002f0bedd090653e5a0baa8aac39ebce13f"
+        },
+        {
+          "name": "testPermissionRemovalBeforeTaskEntryPreventsTheNativeCall",
+          "declarationLine": 201,
+          "bytes": 547,
+          "sha256": "3bf94cbeced4e15d88b21552c15e73a2a0c4236df33916a00948c1607818ab95"
+        },
+        {
+          "name": "testDeleteFailureRetainsTargetUncertaintyAcrossExplicitReadRefresh",
+          "declarationLine": 214,
+          "bytes": 2157,
+          "sha256": "bd07c92c24895d7d7bffde3ee87c60b4874e0783a903d9941a5f80f5a7920ac6"
+        },
+        {
+          "name": "testProviderCancellationErrorIsNotTreatedAsAnUnappliedDeletion",
+          "declarationLine": 248,
+          "bytes": 729,
+          "sha256": "c14eab03fbd3c6fd939ba7e76526f825856f658464907b57914be67b75fd0788"
+        },
+        {
+          "name": "testLateFailureRetainsItsSafetyRecordAcrossANewAppearance",
+          "declarationLine": 263,
+          "bytes": 1242,
+          "sha256": "a52c134be462cf268e248e7c942cd88563982aeb6757d369f58b8b1f7d67a1a1"
+        },
+        {
+          "name": "testSuccessfulDeleteWithFailedRefreshReportsReadFailureWithoutInventingRows",
+          "declarationLine": 286,
+          "bytes": 866,
+          "sha256": "a65336edd743b468d94ca26f9fae7a54ea12bc643475f38c6cd5bcdc6f27ec59"
+        },
+        {
+          "name": "testPinFailureIsVisibleAndRetrySearchDoesNotReplayTheMutation",
+          "declarationLine": 304,
+          "bytes": 1600,
+          "sha256": "bdda593fb8aea765369e5372f817162885e149579ab8f8bc369e78229a0627b6"
+        },
+        {
+          "name": "testUnpinFailureDoesNotOptimisticallyRemoveTheOriginalPinnedRow",
+          "declarationLine": 332,
+          "bytes": 692,
+          "sha256": "69be264b36d4c097e4d5e024de7d0e3e923e9c820e6621a299ec823bb49fc1be"
+        },
+        {
+          "name": "testReadOnlyParticipantCanUseLocalPinAndDefaultPreferences",
+          "declarationLine": 346,
+          "bytes": 1515,
+          "sha256": "904500d1a685f17b6e82afbe9f357577eec5e0e291ebbefd1cf00c412cfcebb3"
+        },
+        {
+          "name": "testSynchronousPinReentryCannotStartAnotherManagementOperation",
+          "declarationLine": 370,
+          "bytes": 1260,
+          "sha256": "5e2aee9aadb2d039dc95167a84b78858033f225f6da2c140741d4e66c032b039"
+        },
+        {
+          "name": "testPendingOriginalInstallExcludesEveryManagementAction",
+          "declarationLine": 394,
+          "bytes": 1221,
+          "sha256": "23f4b0d3df25aa2a3cb548db21c662174014345a1f172bff3b3f47057a9976f8"
+        },
+        {
+          "name": "testLocalPreferenceOnAnotherTypeCannotEraseAnUncertainDeletion",
+          "declarationLine": 417,
+          "bytes": 1382,
+          "sha256": "432b022937913f0b2c886c8b8d3fbe5ad32a12a5558333ec081db3998ae37413"
+        },
+        {
+          "name": "testLaterPreferenceFailureIsVisibleWithoutReplacingUncertainDeletion",
+          "declarationLine": 440,
+          "bytes": 2463,
+          "sha256": "d8b66e6329df0146a2459958f78fb798f755cedbaa54fa335e1a26bf817ed60c"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeManagementPresentationTests.swift",
+      "bytes": 16328,
+      "sha256": "78f10e451b3bb31d0f40b8bab1978074c80ca7e955ba11e6f113d4c6ad7728d1",
+      "gitBlob": "4ee1530f9be0af005398d312be432922525609b4",
+      "methods": [
+        {
+          "name": "testRetainedMenuRejectsChangedTextBeforeTheNextSearchStarts",
+          "declarationLine": 12,
+          "bytes": 581,
+          "sha256": "1510be040af83e4ad206fb642b1b8578aef513b8b02e96dbf5ad0469afc8d9b4"
+        },
+        {
+          "name": "testRetainedMenuCannotBorrowANewRequestForTheSameType",
+          "declarationLine": 25,
+          "bytes": 792,
+          "sha256": "f0fc00df757c4e759e89ab29eea7925c1f7f02fbc007c9321db45e756e69ec33"
+        },
+        {
+          "name": "testRetainedMenuCannotCrossARealParentAppearance",
+          "declarationLine": 41,
+          "bytes": 651,
+          "sha256": "138f10757297da13a7e1709221b1c97c2bf3c79bfac34af2b77aca675e67f41b"
+        },
+        {
+          "name": "testAChangedFullTypeCannotUseTheRenderedRequestAndID",
+          "declarationLine": 56,
+          "bytes": 886,
+          "sha256": "4a83ca5e248da3d135df482dc6655001aa38a1725d627d9d822293b1b09b0493"
+        },
+        {
+          "name": "testOriginalSearchResultFromAnotherSpaceCannotBecomeAManagementTarget",
+          "declarationLine": 74,
+          "bytes": 748,
+          "sha256": "bfc229f6952eb4ea8940429cfa060bb7cc6b961987aac3ed7037e640def28d28"
+        },
+        {
+          "name": "testLibraryResultKeepsInstallationRouteAndCannotUseManagementActions",
+          "declarationLine": 90,
+          "bytes": 792,
+          "sha256": "c91e31528fce5f3408c9309d5dfdcccd10ae7165a1ff03b318b0126d1f55b586"
+        },
+        {
+          "name": "testMenuCannotRelabelItsSectionToBorrowAnOriginalPinAction",
+          "declarationLine": 105,
+          "bytes": 662,
+          "sha256": "5094db30c0ebebbc8a0042dc0871c2c1ef9051115ca49c11fe72a58337781d18"
+        },
+        {
+          "name": "testChangedDefaultMarkCannotBorrowTheOriginalCompletedSnapshot",
+          "declarationLine": 119,
+          "bytes": 703,
+          "sha256": "67508a63b0611e10c1530692deee5e54f1d14ba279c976d96e3d056aa2e24936"
+        },
+        {
+          "name": "testRetainedCancelButtonCannotDismissANewerConfirmation",
+          "declarationLine": 134,
+          "bytes": 1010,
+          "sha256": "f2a412a796898b29ad11da7fd7bd7ae012142f83a70276483794c5332151370c"
+        },
+        {
+          "name": "testRetainedConfirmButtonCannotApproveADifferentNewPrompt",
+          "declarationLine": 152,
+          "bytes": 1356,
+          "sha256": "91ec0e179b5eb2651b66d700be3c81101193d3e5d5f03579054a96e5b96ce0d6"
+        },
+        {
+          "name": "testSearchRetiresTheExactConfirmationBeforeAStaleConfirmCallback",
+          "declarationLine": 175,
+          "bytes": 791,
+          "sha256": "7bccc41d1f27be470d89913149e99bc643b81bb28708005eb624e33d17f9f628"
+        },
+        {
+          "name": "testDisappearanceRetiresTheConfirmationAndItsRetainedButton",
+          "declarationLine": 191,
+          "bytes": 679,
+          "sha256": "764f3b672c0e3a40ff69937486746c7df57f8ebb458c251cef7e8b99e531d4cf"
+        },
+        {
+          "name": "testNativeDeleteRestrictionIsPreservedByTheConsumer",
+          "declarationLine": 206,
+          "bytes": 619,
+          "sha256": "57200a6d4530189fef35f30138f03c43d6dc0c42b58bb70bdef63fba46c6d4f3"
+        },
+        {
+          "name": "testOriginalDefaultEligibilityRemainsUnchangedForListsChatAndRestrictedTypes",
+          "declarationLine": 219,
+          "bytes": 852,
+          "sha256": "89bd566b6cbbd4e8b64f71b74a16dfcf779c42b94cf9e7b9b99c8cb174fde67b"
+        },
+        {
+          "name": "testOriginalProfilesWithoutPinsDoNotAcquirePinOrUnpinCommands",
+          "declarationLine": 237,
+          "bytes": 728,
+          "sha256": "06227aadf01821705e7cdc5e54a75ec9791026f2ff9b58ded50c191509d12ac5"
+        },
+        {
+          "name": "testReadOnlyInstalledSelectionRemainsSynchronousAfterRejectedDelete",
+          "declarationLine": 251,
+          "bytes": 1074,
+          "sha256": "604e5c9532958e05de480c2025bad57501968106d794b1f93fc0721606905b0b"
+        },
+        {
+          "name": "testFailureRetainsFullHebrewMixedTypeIdentityWithoutTranslatingUserData",
+          "declarationLine": 271,
+          "bytes": 1136,
+          "sha256": "1242fd87e0ff3f9bd0e07ed6c219e766ebcad4824b894f77d1a876b907a35fe5"
+        },
+        {
+          "name": "testOriginalCompatibilityAdaptersKeepTheCurrentTypeAndConfirmationRoute",
+          "declarationLine": 290,
+          "bytes": 1755,
+          "sha256": "c1cca2071015ceed12b238709c373958e24366dd0d42f420f01b22093e607174"
+        }
+      ]
+    }
+  ],
+  "newMethods": 40,
+  "preservedMethods": 103,
+  "runtime": "NOT_RUN",
+  "qualification": "Source lexical full-body extraction and file identity only; no Swift parser/compiler or fixture execution"
+}
