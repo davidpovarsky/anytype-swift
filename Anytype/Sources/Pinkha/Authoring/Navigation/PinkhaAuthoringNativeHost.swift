@@ -282,33 +282,35 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         return libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented)
     }
 
-    func openLibraryRecent(_ destination: RecentWidgetType) {
-        guard !Task.isCancelled, scopeIsCurrent(), !inspectorPresented,
-              mountedSidebar?.state.isPresented == true, let editor,
-              let scope = currentLibraryScope(),
-              libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented) else { return }
-        do {
-            // This is the original owner-bound Context, not a local UI UUID.
-            let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly)
-            try context.validate()
-            guard let request = libraryNavigation.begin(destination: destination, scope: scope,
-                                                        requiresOverlay: overlayPresented) else { return }
-            navigationTask?.cancel(); navigationEpoch &+= 1
-            pendingNavigation = nil; toolsAfterOverlayDismissal = false
-            pendingAssociation = nil; pendingBacklinks = nil
-            pendingLinkedDocument = nil; pendingAttachmentPreview = nil; pendingSourceLocation = nil
-            libraryRequestContext = (request.id, navigationEpoch, context)
-            if request.overlayID != nil {
-                // Do not call the explicit-user-close action: this admitted request
-                // owns the closing transition and still waits for real onDismiss.
-                sidebarPresented = false
-            } else {
-                openLibraryRecentIfCurrent(id: request.id, dismissedOverlayID: nil)
+    func openLibraryRecent(_ action: PinkhaAuthoringLibraryRenderedAction) {
+        action.withCurrentSidebar(mountedSidebar) { destination in
+            guard !Task.isCancelled, scopeIsCurrent(), !inspectorPresented,
+                  mountedSidebar?.state.isPresented == true, let editor,
+                  let scope = currentLibraryScope(),
+                  libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented) else { return }
+            do {
+                // This is the original owner-bound Context, not a local UI UUID.
+                let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly)
+                try context.validate()
+                guard let request = libraryNavigation.begin(destination: destination, scope: scope,
+                                                            requiresOverlay: overlayPresented) else { return }
+                navigationTask?.cancel(); navigationEpoch &+= 1
+                pendingNavigation = nil; toolsAfterOverlayDismissal = false
+                pendingAssociation = nil; pendingBacklinks = nil
+                pendingLinkedDocument = nil; pendingAttachmentPreview = nil; pendingSourceLocation = nil
+                libraryRequestContext = (request.id, navigationEpoch, context)
+                if request.overlayID != nil {
+                    // Do not call the explicit-user-close action: this admitted request
+                    // owns the closing transition and still waits for real onDismiss.
+                    sidebarPresented = false
+                } else {
+                    openLibraryRecentIfCurrent(id: request.id, dismissedOverlayID: nil)
+                }
+            } catch {
+                retireLibraryNavigation()
+                guard scopeIsCurrent(), !inspectorPresented else { return }
+                mountedSidebar?.reportNavigationFailure(error)
             }
-        } catch {
-            retireLibraryNavigation()
-            guard scopeIsCurrent(), !inspectorPresented else { return }
-            mountedSidebar?.reportNavigationFailure(error)
         }
     }
 

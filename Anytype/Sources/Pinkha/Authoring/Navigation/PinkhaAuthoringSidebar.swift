@@ -1392,6 +1392,49 @@ enum PinkhaAuthoringStrings {
     }
 }
 
+/// A rendered UI action retains its original local visit; it is not native
+/// account, document or presentation authority. The Host still validates its
+/// original Context before admission and after the real sheet dismissal.
+@MainActor
+final class PinkhaAuthoringLibraryRenderedAction {
+    let destination: RecentWidgetType
+    let libraryPresentationID: UUID
+    private let sidebarIdentity: ObjectIdentifier
+    private weak var renderedSidebar: PinkhaAuthoringSidebarModel?
+
+    init(sidebar: PinkhaAuthoringSidebarModel, destination: RecentWidgetType) {
+        self.destination = destination
+        libraryPresentationID = sidebar.libraryPresentationID
+        sidebarIdentity = ObjectIdentifier(sidebar)
+        renderedSidebar = sidebar
+    }
+
+    /// This exact captured closure is installed as the real Button action.
+    func callback(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> () -> Void {
+        { [self] in
+            guard isCurrent(for: renderedSidebar) else { return }
+            open(self)
+        }
+    }
+
+    /// Called by the actual Host before it samples native scope or begins a
+    /// request. A live old Sidebar cannot be rebound to another mounted model.
+    func withCurrentSidebar(_ sidebar: PinkhaAuthoringSidebarModel?,
+                            perform: (RecentWidgetType) -> Void) {
+        guard isCurrent(for: sidebar) else { return }
+        perform(destination)
+    }
+
+    private func isCurrent(for sidebar: PinkhaAuthoringSidebarModel?) -> Bool {
+        guard let sidebar, let renderedSidebar, renderedSidebar === sidebar,
+              ObjectIdentifier(sidebar) == sidebarIdentity,
+              sidebar.libraryPresentationID == libraryPresentationID,
+              sidebar.state.page == .library, sidebar.state.isPresented,
+              sidebar.supportsLibraryNavigation else { return false }
+        return true
+    }
+}
+
 /// `library` is the original HomeWidgetsView/Space navigation supplied by the
 /// native host. No parallel Home, hierarchy or object collection is created.
 struct PinkhaAuthoringSidebarView<Library: View>: View {
@@ -1408,7 +1451,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     var openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?
     var openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)?
     var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?
-    var openLibraryRecent: ((RecentWidgetType) -> Void)?
+    var openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)?
     var libraryNavigationIsAvailable: Bool
 
     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
@@ -1417,7 +1460,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
          openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,
          openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil,
          openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,
-         openLibraryRecent: ((RecentWidgetType) -> Void)? = nil,
+         openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)? = nil,
          libraryNavigationIsAvailable: Bool = true,
          @ViewBuilder library: () -> Library) {
         self.model = model
@@ -1433,15 +1476,17 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         self.library = library()
     }
 
-    private func libraryRecentActions(_ open: @escaping (RecentWidgetType) -> Void) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Button { open(.recentOpen) } label: {
+    private func libraryRecentActions(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> some View {
+        let recentOpen = PinkhaAuthoringLibraryRenderedAction(sidebar: model, destination: .recentOpen)
+        let recentEdit = PinkhaAuthoringLibraryRenderedAction(sidebar: model, destination: .recentEdit)
+        return VStack(alignment: .leading, spacing: 4) {
+            Button(action: recentOpen.callback(open)) {
                 Label(RecentWidgetType.recentOpen.title, systemImage: "clock")
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())
             }
             .accessibilityIdentifier("pinkha.authoring.library.recent-open")
-            Button { open(.recentEdit) } label: {
+            Button(action: recentEdit.callback(open)) {
                 Label(RecentWidgetType.recentEdit.title, systemImage: "square.and.pencil")
                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                     .contentShape(Rectangle())

@@ -1527,3 +1527,10 @@ reentrancy, raw identity, actual presentation retirement, stale completion and
 the production Sidebar model's coalesced publication/lifetime. All30 are
 NOT_RUN. No Swift/App/Native/CI, mounted navigation, iPad/iPhone, RTL,
 accessibility or device acceptance is claimed by this source publication.
+
+
+### Pinkha original Library/Recent rendered-action correction (R2)
+
+The author-owned Library4 continuation retains the initial product db8f11c10a0929962b11091325a2aab8b33e9ef1 as SOURCE_BLOCKED after independent review found a pre-admission stale action. A retained Button callback could sample a replacement Library visit in the Host. The corrected original Sidebar captures its exact model identity and local visit when constructing the action; the original Host checks that provenance before entering its unchanged native Context and request admission flow. The local visit is never native account, owner, document or permission authority.
+
+The actual Button uses the production captured callback. Its production Host origin gate rejects close/reopen, Library/Document/Library and a different mounted Sidebar, including a second check after callback forwarding. Six new genuine App methods exercise those paths and the original matching sheet completion/native route dispatch. All thirty earlier method bodies and assertions, the original64 fixture methods, and original Context/Coordinator/Home/Recent/provider/configuration contracts remain unchanged. App36, Swift, mounted native, device, RTL and CI acceptance are NOT_RUN. The frozen R1 bodies and finding are retained; this is an explicit normal source successor, not an acceptance claim or producer replacement.
