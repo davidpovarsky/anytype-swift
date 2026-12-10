@@ -1,0 +1,901 @@
+{
+  "schema": "complete-original-citation-source-conservation-r33",
+  "base": "5bb24941db0d0e5e1adc938864959ad205c20f7c",
+  "source": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "bytes": 17268,
+      "sha256": "56bdf429c6c72ebf86ae929404e35b1da44042bffb387bd63368b184ab1d72c7",
+      "gitBlob": "6a0eaaf1a61fd8bbb74024fadf73f97c4fa6411a",
+      "mode": "100644"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+      "bytes": 36533,
+      "sha256": "b605401538256255b9235428ec65162550e151b225816e7b8042f58f1c83de49",
+      "gitBlob": "555afa494e181c329fbe6661bbfbc102275a3bcc",
+      "mode": "100644"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationComparisonTests.swift",
+      "bytes": 19122,
+      "sha256": "d9a8e27325915bb0b02602eae939ab976389202f37cbf963192a29c884ee197f",
+      "gitBlob": "5364ebe77d33f497877f423710622d06b7d0ed70",
+      "mode": "100644"
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchCitationComparisonLifetimeTests.swift",
+      "bytes": 26172,
+      "sha256": "19049a5963b5ee93d2c12fbcf6a4759a477b5b7b1aeee710d36a08d51cecd29c",
+      "gitBlob": "cc086ab17b7ae1b067b4d07b535174e335397810",
+      "mode": "100644"
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 209475,
+      "sha256": "80e3bd68b0935a3a3e1c9d86b5632edf9a5d7e250e46e59cf0d67658d41913f3",
+      "gitBlob": "f3ec8cfd996c75f753864436759465261f2bc6c8",
+      "mode": "100644"
+    }
+  ],
+  "declarations": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "originalDeclarations": 19,
+      "currentDeclarations": 24,
+      "exactOriginalDeclarations": 19,
+      "unchanged": [
+        {
+          "key": "public init(spaceID: String, objectID: String, snapshotID: UUID) throws",
+          "occurrence": 0,
+          "name": "init",
+          "start": 514,
+          "end": 782,
+          "bytes": 268,
+          "sha256": "81c984396e753422cc5cae8751cc7a8bff690971f51087d602e1952b62a0b2f1"
+        },
+        {
+          "key": "public func hash(into hasher: inout Hasher)",
+          "occurrence": 0,
+          "name": "hash",
+          "start": 991,
+          "end": 1177,
+          "bytes": 186,
+          "sha256": "634279fe31db74a2eb8849e939b053664e1c440782b4272773a434585843b988"
+        },
+        {
+          "key": "public init(scope: Scope, records: [TorahStoredAssociationRecord]) throws",
+          "occurrence": 0,
+          "name": "init",
+          "start": 1351,
+          "end": 1729,
+          "bytes": 378,
+          "sha256": "afc6519445ef8c33d4c08336a368b8662d2a8fdf2f7a9a1e823d22b66d97ae61"
+        },
+        {
+          "key": "public func matches(_ other: Self) -> Bool",
+          "occurrence": 0,
+          "name": "matches",
+          "start": 1893,
+          "end": 2052,
+          "bytes": 159,
+          "sha256": "92fec6ce096fc699b7ce86e1d97352dee74a40381c69f333a11daabf35810599"
+        },
+        {
+          "key": "private static func witness(_ records: [TorahStoredAssociationRecord]) throws -> Data",
+          "occurrence": 0,
+          "name": "witness",
+          "start": 2054,
+          "end": 3107,
+          "bytes": 1053,
+          "sha256": "e147b4c0bdce2b3fffa6bd9fbe1bd7128ca53c726db741d1d4d8097e87817837"
+        },
+        {
+          "key": "public init(input: Input, locale: Locale, style: TorahReferenceFormatStyle) throws",
+          "occurrence": 0,
+          "name": "init",
+          "start": 3880,
+          "end": 5079,
+          "bytes": 1199,
+          "sha256": "d2a0c9c01f868b964e04b04b8e0e9d533a23a20bd1f99c565f2d5763f598563d"
+        },
+        {
+          "key": "fileprivate func text(for target: Target) throws -> String",
+          "occurrence": 0,
+          "name": "text",
+          "start": 5081,
+          "end": 6241,
+          "bytes": 1160,
+          "sha256": "8bbd355c52c1f57fbb681a2e549d8588bf22d4da6573eab98843cdb65e836392"
+        },
+        {
+          "key": "public init()",
+          "occurrence": 0,
+          "name": "init",
+          "start": 7503,
+          "end": 7527,
+          "bytes": 24,
+          "sha256": "64f35710403183b025244eefc1f56c0b2dac300d5fd475d54eadf55363b44636"
+        },
+        {
+          "key": "public mutating func beginRead(scope: Scope, locale: Locale, style: TorahReferenceFormatStyle) -> ReadRequest",
+          "occurrence": 0,
+          "name": "beginRead",
+          "start": 7529,
+          "end": 7883,
+          "bytes": 354,
+          "sha256": "4bb4d706d6733a1292c6aa628edd4b6bb8d8072ba5170ca13fbe533c6e876f07"
+        },
+        {
+          "key": "public mutating func completeRead(_ records: [TorahStoredAssociationRecord], for request: ReadRequest, currentScope: Scope) throws -> Bool",
+          "occurrence": 0,
+          "name": "completeRead",
+          "start": 7912,
+          "end": 8524,
+          "bytes": 612,
+          "sha256": "3886db1ef663f90015689f9a02b5257be1b9bfa7084cd115745f265aa0bde6d8"
+        },
+        {
+          "key": "public mutating func failRead(_ error: any Error, for request: ReadRequest) -> Bool",
+          "occurrence": 0,
+          "name": "failRead",
+          "start": 8553,
+          "end": 8784,
+          "bytes": 231,
+          "sha256": "98a004994b8639ccaead23a00875c473d6544962769e560b14cdb7c3b58dbaba"
+        },
+        {
+          "key": "public mutating func reformat(style: TorahReferenceFormatStyle, locale: Locale, currentScope: Scope) throws",
+          "occurrence": 0,
+          "name": "reformat",
+          "start": 8786,
+          "end": 9254,
+          "bytes": 468,
+          "sha256": "37d86409f58acbaa855eb89252063f61aaf1b176ac2c3a909af800336b1d754f"
+        },
+        {
+          "key": "public mutating func beginCopy(_ target: Target, reviewID: UUID, currentScope: Scope, locale: Locale, style: TorahReferenceFormatStyle) throws -> CopyRequest",
+          "occurrence": 0,
+          "name": "beginCopy",
+          "start": 9256,
+          "end": 10016,
+          "bytes": 760,
+          "sha256": "60c6aa1366a0663b26153558efd642672c3028f17bf8023604dfec9ef08ba3ae"
+        },
+        {
+          "key": "public func copyText(for request: CopyRequest, current: Input, locale: Locale, style: TorahReferenceFormatStyle) throws -> String",
+          "occurrence": 0,
+          "name": "copyText",
+          "start": 10176,
+          "end": 10717,
+          "bytes": 541,
+          "sha256": "82c63c788e3f027f9ba5bfaba97f65ab61a8bdee45abcb93eeffec5c89fc56de"
+        },
+        {
+          "key": "public mutating func completeCopy(_ request: CopyRequest) -> Bool",
+          "occurrence": 0,
+          "name": "completeCopy",
+          "start": 10906,
+          "end": 11358,
+          "bytes": 452,
+          "sha256": "e0ea2add7d79044d6846e7d88cb61c6675a2a1a6eac8ea5a965ff1998d45451c"
+        },
+        {
+          "key": "public mutating func failCopy(_ error: any Error, for request: CopyRequest) -> Bool",
+          "occurrence": 0,
+          "name": "failCopy",
+          "start": 11387,
+          "end": 11618,
+          "bytes": 231,
+          "sha256": "1f339f0b61ee8280d7568a6e82e59d80d13d4615e1ae3b0211e9a272cbd2a9c5"
+        },
+        {
+          "key": "public mutating func discard(error: (any Error)? = nil)",
+          "occurrence": 0,
+          "name": "discard",
+          "start": 11620,
+          "end": 11797,
+          "bytes": 177,
+          "sha256": "f9ed5ca78780dcddb2380484396bea3d8b2854a04c92d8efc4ca1cbcd1b4c826"
+        },
+        {
+          "key": "private static func exact(_ a: String, _ b: String) -> Bool",
+          "occurrence": 0,
+          "name": "exact",
+          "start": 11805,
+          "end": 11901,
+          "bytes": 96,
+          "sha256": "f8f0c5f74ea2a6501fe27e42190e11ae9d5866d8ecc7b0129e855f4a3893f283"
+        },
+        {
+          "key": "private static func valid(_ value: String) -> Bool",
+          "occurrence": 0,
+          "name": "valid",
+          "start": 11902,
+          "end": 12041,
+          "bytes": 139,
+          "sha256": "8b76471c3e4aea3c63db347859c6968c63ede79a8f0e645d2f3ad91e59bbc2a2"
+        }
+      ],
+      "changed": [],
+      "meaning": "Comment/string-aware lexical declaration extraction reused from the original R32 source checker, not Swift AST, compilation or test execution."
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+      "originalDeclarations": 12,
+      "currentDeclarations": 31,
+      "exactOriginalDeclarations": 8,
+      "unchanged": [
+        {
+          "key": "private func tr(_ hebrew: String, _ english: String) -> String",
+          "occurrence": 0,
+          "name": "tr",
+          "start": 839,
+          "end": 931,
+          "bytes": 92,
+          "sha256": "3b1c04c1e415249bb2d79608c9173edbb9908cfd92df974917e88244c2142626"
+        },
+        {
+          "key": "private func selectedIDs(in review: PinkhaResearchCitationReview.Review) -> Set<Int>",
+          "occurrence": 0,
+          "name": "selectedIDs",
+          "start": 11010,
+          "end": 11231,
+          "bytes": 221,
+          "sha256": "9b7f97ff6c08a63f432b884dbb979bf5f1df67832c872610a6105bad18a55fe4"
+        },
+        {
+          "key": "private func setSelected(_ selected: Bool, rowID: Int, reviewID: UUID)",
+          "occurrence": 0,
+          "name": "setSelected",
+          "start": 11233,
+          "end": 11691,
+          "bytes": 458,
+          "sha256": "d44382bcde6c96d570c915ede22e2bee01893eae50a1d7649e01eb4bcdde66d0"
+        },
+        {
+          "key": "private func selectAll(in review: PinkhaResearchCitationReview.Review)",
+          "occurrence": 0,
+          "name": "selectAll",
+          "start": 11693,
+          "end": 11934,
+          "bytes": 241,
+          "sha256": "51c84b92a6a683923e6679a5c61f0e6bad92539f77ae627db6757cf43f4731bf"
+        },
+        {
+          "key": "private func clearSelection(reviewID: UUID)",
+          "occurrence": 0,
+          "name": "clearSelection",
+          "start": 11936,
+          "end": 12119,
+          "bytes": 183,
+          "sha256": "cb9592477dedd8d570a1d236da8805da0f1f68b99a0a538ee1f486be7d5a7e26"
+        },
+        {
+          "key": "private func reformat()",
+          "occurrence": 0,
+          "name": "reformat",
+          "start": 13116,
+          "end": 13398,
+          "bytes": 282,
+          "sha256": "fe692be15110ccb502ce0437dfc8b260bb699f88e5632f126aab34859319a3fc"
+        },
+        {
+          "key": "private func styleTitle(_ value: TorahReferenceFormatStyle) -> String",
+          "occurrence": 0,
+          "name": "styleTitle",
+          "start": 14920,
+          "end": 15242,
+          "bytes": 358,
+          "sha256": "96f6fcd4ddf13d5be497d7715f4cd6a1a3d4e9c8f8f9dcd1188b07512c5f762f"
+        },
+        {
+          "key": "private func locationTitle(_ row: PinkhaResearchCitationReview.Row) -> String",
+          "occurrence": 0,
+          "name": "locationTitle",
+          "start": 15244,
+          "end": 15796,
+          "bytes": 636,
+          "sha256": "adcaf7960dd77178fb17556861ac76ded35361859caf41482d92247b2227d67a"
+        }
+      ],
+      "changed": [
+        {
+          "name": "read",
+          "before": {
+            "key": "private func read()",
+            "occurrence": 0,
+            "name": "read",
+            "start": 12121,
+            "end": 13114,
+            "bytes": 993,
+            "sha256": "5bd468346c22c32d8d56f599e6247770819757c58a8d2994c95bd06d881a8a71",
+            "body": "    private func read() {\n        retire()\n        do {\n            let request = state.beginRead(scope: try model.citationReviewScope(), locale: locale, style: style)\n            let operation = UUID()\n            generation = operation\n            task = Task { @MainActor in\n                defer { if generation == operation { task = nil } }\n                do {\n                    let input = try await model.citationReviewInput(request.scope)\n                    try Task.checkCancellation()\n                    guard generation == operation else { return }\n                    _ = try state.completeRead(input.records, for: request, currentScope: model.citationReviewScope())\n                } catch {\n                    guard generation == operation else { return }\n                    if error is CancellationError { state.discard() }\n                    else { _ = state.failRead(error, for: request) }\n                }\n            }\n        } catch { retire(error: error) }\n    }"
+          },
+          "after": {
+            "key": "private func read()",
+            "occurrence": 0,
+            "name": "read",
+            "start": 15439,
+            "end": 16515,
+            "bytes": 1076,
+            "sha256": "000a4950b95c37fb344ce0421e138ab96c92f2beeb906fba2955bd51a2dbb7f4",
+            "body": "    private func read() {\n        guard comparison.isParentVisible, !comparison.blocksParent else { return }\n        retire()\n        do {\n            let request = state.beginRead(scope: try model.citationReviewScope(), locale: locale, style: style)\n            let operation = UUID()\n            generation = operation\n            task = Task { @MainActor in\n                defer { if generation == operation { task = nil } }\n                do {\n                    let input = try await model.citationReviewInput(request.scope)\n                    try Task.checkCancellation()\n                    guard generation == operation else { return }\n                    _ = try state.completeRead(input.records, for: request, currentScope: model.citationReviewScope())\n                } catch {\n                    guard generation == operation else { return }\n                    if error is CancellationError { state.discard() }\n                    else { _ = state.failRead(error, for: request) }\n                }\n            }\n        } catch { retire(error: error) }\n    }"
+          }
+        },
+        {
+          "name": "copy",
+          "before": {
+            "key": "private func copy(_ target: PinkhaResearchCitationReview.Target, reviewID: UUID)",
+            "occurrence": 0,
+            "name": "copy",
+            "start": 13400,
+            "end": 14765,
+            "bytes": 1365,
+            "sha256": "76fbb34a9d0e4f66e4a0e4ae6783910895a48b15556ef9a56c8e2aed6622b7b4",
+            "body": "    private func copy(_ target: PinkhaResearchCitationReview.Target, reviewID: UUID) {\n        do {\n            let request = try state.beginCopy(target, reviewID: reviewID,\n                currentScope: model.citationReviewScope(), locale: locale, style: style)\n            let operation = UUID()\n            generation = operation\n            task = Task { @MainActor in\n                defer { if generation == operation { task = nil } }\n                do {\n                    let current = try await model.citationReviewInput(request.scope)\n                    try Task.checkCancellation()\n                    guard generation == operation else { return }\n                    let text = try state.copyText(for: request, current: current, locale: locale, style: style)\n                    // No await occurs between the full current witness, the\n                    // final real native-owner check and the original helper.\n                    try model.copyCitationText(text, scope: request.scope)\n                    _ = state.completeCopy(request)\n                } catch {\n                    guard generation == operation else { return }\n                    if error is CancellationError { state.discard() }\n                    else { _ = state.failCopy(error, for: request) }\n                }\n            }\n        } catch { retire(error: error) }\n    }"
+          },
+          "after": {
+            "key": "private func copy(_ target: PinkhaResearchCitationReview.Target, reviewID: UUID)",
+            "occurrence": 0,
+            "name": "copy",
+            "start": 16801,
+            "end": 18204,
+            "bytes": 1403,
+            "sha256": "0cf3b44b29250b9a31e845045a57c7b48c38742006b783f2aaf70bd339716b00",
+            "body": "    private func copy(_ target: PinkhaResearchCitationReview.Target, reviewID: UUID) {\n        guard !isBusy else { return }\n        do {\n            let request = try state.beginCopy(target, reviewID: reviewID,\n                currentScope: model.citationReviewScope(), locale: locale, style: style)\n            let operation = UUID()\n            generation = operation\n            task = Task { @MainActor in\n                defer { if generation == operation { task = nil } }\n                do {\n                    let current = try await model.citationReviewInput(request.scope)\n                    try Task.checkCancellation()\n                    guard generation == operation else { return }\n                    let text = try state.copyText(for: request, current: current, locale: locale, style: style)\n                    // No await occurs between the full current witness, the\n                    // final real native-owner check and the original helper.\n                    try model.copyCitationText(text, scope: request.scope)\n                    _ = state.completeCopy(request)\n                } catch {\n                    guard generation == operation else { return }\n                    if error is CancellationError { state.discard() }\n                    else { _ = state.failCopy(error, for: request) }\n                }\n            }\n        } catch { retire(error: error) }\n    }"
+          }
+        },
+        {
+          "name": "retire",
+          "before": {
+            "key": "private func retire(error: Error? = nil)",
+            "occurrence": 0,
+            "name": "retire",
+            "start": 14767,
+            "end": 14918,
+            "bytes": 151,
+            "sha256": "7c5e4a31907334a6245fedfcbef2d23c1f07ff5d9ef521013445132a1768275a",
+            "body": "    private func retire(error: Error? = nil) {\n        generation = UUID()\n        task?.cancel(); task = nil\n        state.discard(error: error)\n    }"
+          },
+          "after": {
+            "key": "private func retire(error: Error? = nil)",
+            "occurrence": 0,
+            "name": "retire",
+            "start": 18206,
+            "end": 18389,
+            "bytes": 183,
+            "sha256": "bf82843dc984f8178fb2d217fb3c3176dd17b2a33c17afafe29e4e218e9efefe",
+            "body": "    private func retire(error: Error? = nil) {\n        comparison.invalidate()\n        generation = UUID()\n        task?.cancel(); task = nil\n        state.discard(error: error)\n    }"
+          }
+        },
+        {
+          "name": "errorRow",
+          "before": {
+            "key": "private func errorRow(_ error: Error) -> some View",
+            "occurrence": 0,
+            "name": "errorRow",
+            "start": 15798,
+            "end": 17092,
+            "bytes": 1453,
+            "sha256": "4e451de2eff816da25c93669074c2f1c6f943acf4beb823753b5bf533e3e7429",
+            "body": "    private func errorRow(_ error: Error) -> some View {\n        let message: String\n        if let failure = error as? PinkhaResearchCitationReview.Failure {\n            message = switch failure {\n            case .changed:\n                tr(\"מראי המקום או סביבת הקריאה השתנו. קרא מחדש לפני ההעתקה.\",\n                   \"The references or reading context changed. Read again before copying.\")\n            case .invalidScope, .foreignRecord, .unavailable:\n                tr(\"לא ניתן לאמת את הרשומות למסמך הנוכחי. פתח את הסקירה מחדש.\",\n                   \"The records cannot be verified for this document. Reopen the review.\")\n            case .emptyLabel:\n                tr(\"חסרה תווית באחד ממראי המקום שנבחרו. לא בוצעה העתקה.\",\n                   \"A selected reference has no label. Nothing was copied.\")\n            }\n        } else if error is TorahRelatedDocumentsAccessError {\n            message = tr(\"הגישה השתנתה. פתח את כלי הלימוד מחדש.\",\n                         \"Access changed. Reopen the study tools.\")\n        } else {\n            message = PinkhaResearchErrorText.message(error, hebrew: he)\n        }\n        return AnytypeText(message, style: .bodyRegular)\n            .foregroundStyle(Color.Text.secondary)\n            .accessibilityIdentifier(\"pinkha-citation-error\")\n    }"
+          },
+          "after": {
+            "key": "private func errorRow(_ error: Error) -> some View",
+            "occurrence": 0,
+            "name": "errorRow",
+            "start": 19985,
+            "end": 21917,
+            "bytes": 2194,
+            "sha256": "a3ca3a6be5bf887663e6aa7ac22960b0f7cd389861d090c48d811fb0fb37821d",
+            "body": "    private func errorRow(_ error: Error) -> some View {\n        let message: String\n        if let failure = error as? PinkhaResearchCitationReview.Failure {\n            message = switch failure {\n            case .changed:\n                tr(\"מראי המקום או סביבת הקריאה השתנו. קרא מחדש לפני ההעתקה.\",\n                   \"The references or reading context changed. Read again before copying.\")\n            case .invalidScope, .foreignRecord, .unavailable:\n                tr(\"לא ניתן לאמת את הרשומות למסמך הנוכחי. פתח את הסקירה מחדש.\",\n                   \"The records cannot be verified for this document. Reopen the review.\")\n            case .emptyLabel:\n                tr(\"חסרה תווית באחד ממראי המקום שנבחרו. לא בוצעה העתקה.\",\n                   \"A selected reference has no label. Nothing was copied.\")\n            }\n        } else if let failure = error as? PinkhaDocumentReferenceComparison.Failure {\n            message = switch failure {\n            case .chooseTwo:\n                tr(\"בחר בדיוק שני מופעים להשוואה.\", \"Select exactly two occurrences to compare.\")\n            case .invalidReference:\n                tr(\"אחד המופעים אינו ניתן לפתיחה בהשוואה המקורית.\", \"One occurrence cannot be opened by the original comparison.\")\n            case .changed, .unavailable:\n                tr(\"הסקירה או סביבת הקריאה השתנו. קרא שוב לפני ההשוואה.\",\n                   \"The review or reading context changed. Read again before comparing.\")\n            }\n        } else if error is TorahRelatedDocumentsAccessError {\n            message = tr(\"הגישה השתנתה. פתח את כלי הלימוד מחדש.\",\n                         \"Access changed. Reopen the study tools.\")\n        } else {\n            message = PinkhaResearchErrorText.message(error, hebrew: he)\n        }\n        return AnytypeText(message, style: .bodyRegular)\n            .foregroundStyle(Color.Text.secondary)\n            .accessibilityIdentifier(\"pinkha-citation-error\")\n    }"
+          }
+        }
+      ],
+      "meaning": "Comment/string-aware lexical declaration extraction reused from the original R32 source checker, not Swift AST, compilation or test execution."
+    }
+  ],
+  "unchangedProtectedInputs": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 8646,
+      "sha256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142",
+      "gitBlob": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/AGENTS.md",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift",
+      "bytes": 26786,
+      "sha256": "7cf8c9a588c7cfbe943f94bf8b6c2e08fd5ac761de711b0821c24c9d9af1a254",
+      "gitBlob": "cb27d62397e1de44c96855fa296574c053bc3951",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "bytes": 42268,
+      "sha256": "eff9288d225de823f74b92a7a442535c201955f72e06c43466b1ebd7fc5fa244",
+      "gitBlob": "b4d76fa01a9d8b05ae617de19d5b43aa10f84a6f",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "bytes": 59508,
+      "sha256": "c02f5a3df259f4a73a5ef393464d9d5b45bd21ff29d8e3cff4d9a716164a04d6",
+      "gitBlob": "789aaead5ca7f00a0a5630684e15808a4fada94a",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "bytes": 83584,
+      "sha256": "c73d538bbc32aea809ff71d28c82faddb608000e23f0dd47e2cfa56e6ffd8d91",
+      "gitBlob": "cf56f2174e460e31879ee935edd4f57f39939622",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Anytype.xcodeproj/project.pbxproj",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/AnytypeTests/AnytypeTests.xctestplan",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift",
+      "bytes": 24224,
+      "sha256": "4209c090e9196be9b2282240d20dc43235687858c9a54f267e5fe3ec8275c9a6",
+      "gitBlob": "0dec6fe687dcc32098a0e61539fe5e97f2879a74",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Modules/PinkhaKit/Package.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaDocumentReferenceComparison.swift",
+      "bytes": 13766,
+      "sha256": "08215a15731e517d8e95896bab09a059ee888d1a3531996b871495af215da6a2",
+      "gitBlob": "305f3bb3980238506db9a81532bba8c1c682be2b",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaDocumentReferenceComparison.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift",
+      "bytes": 18135,
+      "sha256": "c4009dbf8a80a65ec543081da11ad68d23982a00e35ff4fcee4977e3c6e0d00a",
+      "gitBlob": "0c4100d4c15a53d8d90033a65b7a61f662b32ab7",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "bytes": 20070,
+      "sha256": "24aa77ec8a04d8536cf79354fb4a44045540a75900c0065b205dc6db56825498",
+      "gitBlob": "b1361a41d36d8d683336207994d9ee06160f520a",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "bytes": 7960,
+      "sha256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9",
+      "gitBlob": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    }
+  ],
+  "wholeOldFixtures": [
+    {
+      "path": "AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift",
+      "bytes": 24224,
+      "sha256": "4209c090e9196be9b2282240d20dc43235687858c9a54f267e5fe3ec8275c9a6",
+      "gitBlob": "0dec6fe687dcc32098a0e61539fe5e97f2879a74",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c",
+      "methods": [
+        {
+          "key": "func testActualConsumerWaitsForOriginalReadBeforePublishingCompletePair() async throws",
+          "occurrence": 0,
+          "name": "testActualConsumerWaitsForOriginalReadBeforePublishingCompletePair",
+          "start": 9245,
+          "end": 10147,
+          "bytes": 902,
+          "sha256": "541754b65bfc6965963968ff48f8910902e347d61e469a21d30106b97aefbcc3"
+        },
+        {
+          "key": "func testAlreadyCancelledCallerDoesNotRetireOrStartTheCurrentChooser() async throws",
+          "occurrence": 0,
+          "name": "testAlreadyCancelledCallerDoesNotRetireOrStartTheCurrentChooser",
+          "start": 10149,
+          "end": 10730,
+          "bytes": 581,
+          "sha256": "72dfcf9d68d250010d4fe861fdb59dc80ecb0c03b46a8d54a7b4e726bc3c9dd2"
+        },
+        {
+          "key": "func testClosingParentDuringUncooperativeReadPreventsPairAndReader() async throws",
+          "occurrence": 0,
+          "name": "testClosingParentDuringUncooperativeReadPreventsPairAndReader",
+          "start": 10732,
+          "end": 11361,
+          "bytes": 629,
+          "sha256": "9eeb9b2b095d0eab694e5d7097ddf46a50556ecbbe9c85903b1a7f38d8cf854c"
+        },
+        {
+          "key": "func testLatePairResultOrErrorCannotReplaceNewStudyPresentation() async throws",
+          "occurrence": 0,
+          "name": "testLatePairResultOrErrorCannotReplaceNewStudyPresentation",
+          "start": 11363,
+          "end": 12174,
+          "bytes": 811,
+          "sha256": "c4f78865d877e611ad6d2c2c919250600c80131f935e4094f457a417a2360ec7"
+        },
+        {
+          "key": "func testReturnCanSupersedeHeldPairReadWithoutLatePublication() async throws",
+          "occurrence": 0,
+          "name": "testReturnCanSupersedeHeldPairReadWithoutLatePublication",
+          "start": 12176,
+          "end": 13192,
+          "bytes": 1016,
+          "sha256": "5c0ede584702046650efaa9f37dfb89f81a7c1c23cbdf1b7d1ac75ecd5aee66e"
+        },
+        {
+          "key": "func testOnlyActualMatchingDismissalStartsOneFreshOriginRead() async throws",
+          "occurrence": 0,
+          "name": "testOnlyActualMatchingDismissalStartsOneFreshOriginRead",
+          "start": 13194,
+          "end": 14246,
+          "bytes": 1052,
+          "sha256": "c2c6f7de94429a17b712bcfa6108c4fba02f4442fffb6ddca1c049b707657ea3"
+        },
+        {
+          "key": "func testFailedReturnShowsErrorUntilExplicitFreshReturnSucceeds() async throws",
+          "occurrence": 0,
+          "name": "testFailedReturnShowsErrorUntilExplicitFreshReturnSucceeds",
+          "start": 14248,
+          "end": 15418,
+          "bytes": 1170,
+          "sha256": "9797b5ec484411b9ea9cb594eb5dc64d076c6d76e8d3c3dcc9ddc0015083bbd4"
+        },
+        {
+          "key": "func testLateReturnSuccessOrErrorCannotReplaceCurrentStudy() async throws",
+          "occurrence": 0,
+          "name": "testLateReturnSuccessOrErrorCannotReplaceCurrentStudy",
+          "start": 15420,
+          "end": 16262,
+          "bytes": 842,
+          "sha256": "5be46d6e124ae039fd92180d71b0da778331d96897f7f9e80afe990fe13af48c"
+        },
+        {
+          "key": "func testOriginalRendererIntentOpensOnceOnlyAfterDismissalAndFreshRead() async throws",
+          "occurrence": 0,
+          "name": "testOriginalRendererIntentOpensOnceOnlyAfterDismissalAndFreshRead",
+          "start": 16264,
+          "end": 17893,
+          "bytes": 1629,
+          "sha256": "8a20dd57a2577ede01dbe6436a2a1600e5b16bcd8aa961cab33b8ee6dd7f1014"
+        },
+        {
+          "key": "func testParentInvalidationDuringReaderReadCannotOpenOrRestore() async throws",
+          "occurrence": 0,
+          "name": "testParentInvalidationDuringReaderReadCannotOpenOrRestore",
+          "start": 17895,
+          "end": 18673,
+          "bytes": 778,
+          "sha256": "aaebc92e6e3abc536d70593b6176b2dd919bfd706a9d5c32df33c52db8b55731"
+        },
+        {
+          "key": "func testHiddenPayloadChangeAcrossAdmissionReturnAndReaderFailsClosed() async throws",
+          "occurrence": 0,
+          "name": "testHiddenPayloadChangeAcrossAdmissionReturnAndReaderFailsClosed",
+          "start": 18675,
+          "end": 20286,
+          "bytes": 1611,
+          "sha256": "f9c937b1cee157d09af58abecddf885fc9d2836c05dff993e7ec8767463523e0"
+        },
+        {
+          "key": "func testTaskCancellationFencesProviderCompletionWithoutClaimingDrain() async throws",
+          "occurrence": 0,
+          "name": "testTaskCancellationFencesProviderCompletionWithoutClaimingDrain",
+          "start": 20288,
+          "end": 20916,
+          "bytes": 628,
+          "sha256": "199b6fd0aa9368766a99d5d26a17199b6855aa5b13f750358791ce065b35ca6d"
+        },
+        {
+          "key": "func testHebrewEnglishPositionAndLinkOnlyChoiceUseActualConsumerValues() throws",
+          "occurrence": 0,
+          "name": "testHebrewEnglishPositionAndLinkOnlyChoiceUseActualConsumerValues",
+          "start": 20918,
+          "end": 21935,
+          "bytes": 1071,
+          "sha256": "085033c27dbd7299834c74ac62d3829146320a6800d7c46dbb1ffc2504262bb2"
+        },
+        {
+          "key": "func testSnapshotDenialBeforeAdmissionRetiresWithoutReadOrFabricatedOwner() throws",
+          "occurrence": 0,
+          "name": "testSnapshotDenialBeforeAdmissionRetiresWithoutReadOrFabricatedOwner",
+          "start": 21937,
+          "end": 22419,
+          "bytes": 482,
+          "sha256": "e6fc2a31ba01876a5d280edefb44452e332d8201bfde247dee95a5a890d4e247"
+        },
+        {
+          "key": "func testForeignChoicesAndOldDismissalDoNotReadOrReplaceCurrentChoice() async throws",
+          "occurrence": 0,
+          "name": "testForeignChoicesAndOldDismissalDoNotReadOrReplaceCurrentChoice",
+          "start": 22421,
+          "end": 23172,
+          "bytes": 751,
+          "sha256": "e2cc93c429986467b33c21abef94f8193c7c543e091c75c3550b42ec9ece1306"
+        },
+        {
+          "key": "func testReaderFailureNeverRetriesTheOpenWhenReturningToExcerpt() async throws",
+          "occurrence": 0,
+          "name": "testReaderFailureNeverRetriesTheOpenWhenReturningToExcerpt",
+          "start": 23174,
+          "end": 24127,
+          "bytes": 953,
+          "sha256": "2d7e41ea4259f6e2c8d6dfbe81d60b5171bfcbb7dcddf834a5e3a4c87d974f53"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift",
+      "bytes": 18135,
+      "sha256": "c4009dbf8a80a65ec543081da11ad68d23982a00e35ff4fcee4977e3c6e0d00a",
+      "gitBlob": "0c4100d4c15a53d8d90033a65b7a61f662b32ab7",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c",
+      "methods": [
+        {
+          "key": "func testExactScopeAndForeignRecordsAreRefusedBeforePublication() throws",
+          "occurrence": 0,
+          "name": "testExactScopeAndForeignRecordsAreRefusedBeforePublication",
+          "start": 2165,
+          "end": 3126,
+          "bytes": 963,
+          "sha256": "c5bc2ec447cf23b629ef949e03d20cd509f71c4e7b396c4a87ccbadb29fdb51f"
+        },
+        {
+          "key": "func testOriginalFormatterAllStylesLocaleAndCustomLabelAreReused() throws",
+          "occurrence": 0,
+          "name": "testOriginalFormatterAllStylesLocaleAndCustomLabelAreReused",
+          "start": 3128,
+          "end": 4841,
+          "bytes": 1773,
+          "sha256": "ba79cca18b26609d5837659f691784b4f7e303f3fff467e32879d38cb89d6b87"
+        },
+        {
+          "key": "func testRepeatedReferencesKeepOriginalOrderLocationEditionAndInvalidAnchorProvenance() throws",
+          "occurrence": 0,
+          "name": "testRepeatedReferencesKeepOriginalOrderLocationEditionAndInvalidAnchorProvenance",
+          "start": 4843,
+          "end": 6392,
+          "bytes": 1549,
+          "sha256": "c1b8ad88ca5d7e9c0fffd5c3a4f9525c4210ee471ef79a9e4df7eeab6caa1083"
+        },
+        {
+          "key": "func testCopyOneAndDisplayedListPreserveExactHebrewRTLAndUnicodeBytes() throws",
+          "occurrence": 0,
+          "name": "testCopyOneAndDisplayedListPreserveExactHebrewRTLAndUnicodeBytes",
+          "start": 6394,
+          "end": 7820,
+          "bytes": 1441,
+          "sha256": "0a9023d7777d2b32253c63b2d6bba29e48f9ec46b53c77d6a9f29dfd962523da"
+        },
+        {
+          "key": "func testEveryPublicRecordFieldAndOrderAreRecheckedBeforeCopy() throws",
+          "occurrence": 0,
+          "name": "testEveryPublicRecordFieldAndOrderAreRecheckedBeforeCopy",
+          "start": 7822,
+          "end": 10121,
+          "bytes": 2315,
+          "sha256": "a9b8e45473a3da5cc6de78929e3081c6ecd3eea4765bbd1d3eb9b3bc6dd0a277"
+        },
+        {
+          "key": "func testCanonicalEquivalentPayloadAndChangedScopeLocaleOrStyleCannotAuthorizeCopy() throws",
+          "occurrence": 0,
+          "name": "testCanonicalEquivalentPayloadAndChangedScopeLocaleOrStyleCannotAuthorizeCopy",
+          "start": 10123,
+          "end": 11717,
+          "bytes": 1598,
+          "sha256": "f67b7e95f884fe263483ee8e47db1250a96df1a5772a5f2e67ed095be5739f37"
+        },
+        {
+          "key": "func testLoadReplacementCancellationFailureAndLateCompletionCannotReviveAReview() throws",
+          "occurrence": 0,
+          "name": "testLoadReplacementCancellationFailureAndLateCompletionCannotReviveAReview",
+          "start": 11719,
+          "end": 13245,
+          "bytes": 1526,
+          "sha256": "36e4eb1088c4be51c70c6a3ff4dd0c13401a666c2e9c493412664fb89d87b153"
+        },
+        {
+          "key": "func testCopyFailureRetirementAndReformatInvalidateCapturedActionsAndFeedback() throws",
+          "occurrence": 0,
+          "name": "testCopyFailureRetirementAndReformatInvalidateCapturedActionsAndFeedback",
+          "start": 13247,
+          "end": 14925,
+          "bytes": 1678,
+          "sha256": "4a3ff4f2955079ae023d2e6828b8b0314ab968fda483c3f0ab63869f231e8d84"
+        },
+        {
+          "key": "func testEmptyReadBlankLabelsAndUnknownRowsDoNotPretendCopySuccess() throws",
+          "occurrence": 0,
+          "name": "testEmptyReadBlankLabelsAndUnknownRowsDoNotPretendCopySuccess",
+          "start": 14927,
+          "end": 16273,
+          "bytes": 1346,
+          "sha256": "d37a2d9fd8cb27e3172260cfc074a2ddaf1b738b8a4dcccdda2f5ee9647189a1"
+        },
+        {
+          "key": "func testLargeOrderedReviewKeepsEveryOriginalOccurrenceWithoutDeduplication() throws",
+          "occurrence": 0,
+          "name": "testLargeOrderedReviewKeepsEveryOriginalOccurrenceWithoutDeduplication",
+          "start": 16275,
+          "end": 17997,
+          "bytes": 1734,
+          "sha256": "3d97a2ea4a095a417a24f8a658848a4ff0d8e10fad6a11f8d1933669a1e9ed7f"
+        }
+      ]
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "bytes": 20070,
+      "sha256": "24aa77ec8a04d8536cf79354fb4a44045540a75900c0065b205dc6db56825498",
+      "gitBlob": "b1361a41d36d8d683336207994d9ee06160f520a",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c",
+      "methods": [
+        {
+          "key": "func testSelectedOrdinalsFollowOriginalReviewOrderInsteadOfTapOrder() throws",
+          "occurrence": 0,
+          "name": "testSelectedOrdinalsFollowOriginalReviewOrderInsteadOfTapOrder",
+          "start": 2225,
+          "end": 3473,
+          "bytes": 1248,
+          "sha256": "bdf472759e311c78a40215b86d185b2e8ba322735e191037a5f467b4a3f29cdc"
+        },
+        {
+          "key": "func testRepeatedIdentitiesLocationsAndEditionsRemainSeparateSelectedOccurrences() throws",
+          "occurrence": 0,
+          "name": "testRepeatedIdentitiesLocationsAndEditionsRemainSeparateSelectedOccurrences",
+          "start": 3475,
+          "end": 5332,
+          "bytes": 1865,
+          "sha256": "606dc535d552e34c103c5ed094310e2e5b666b162389d34ad45449140d8755fc"
+        },
+        {
+          "key": "func testEmptyDuplicateUnknownAndNonReferenceSelectionsCannotBeginCopy() throws",
+          "occurrence": 0,
+          "name": "testEmptyDuplicateUnknownAndNonReferenceSelectionsCannotBeginCopy",
+          "start": 5334,
+          "end": 6429,
+          "bytes": 1095,
+          "sha256": "c1275ae1c46270158d1407e9c4b496ec449480616589078399c5a1e7401a5960"
+        },
+        {
+          "key": "func testSelectedCopyReusesEveryOriginalStyleLocaleAndExactUnicodeLabel() throws",
+          "occurrence": 0,
+          "name": "testSelectedCopyReusesEveryOriginalStyleLocaleAndExactUnicodeLabel",
+          "start": 6431,
+          "end": 8118,
+          "bytes": 1729,
+          "sha256": "2333dee41d590b3b51922caabc1d47ef33d0193a9ea50b7da83ff0440ebd4fb6"
+        },
+        {
+          "key": "func testUnselectedAndOtherKindRecordsStillInvalidateTheFullCopyWitness() throws",
+          "occurrence": 0,
+          "name": "testUnselectedAndOtherKindRecordsStillInvalidateTheFullCopyWitness",
+          "start": 8120,
+          "end": 9460,
+          "bytes": 1357,
+          "sha256": "a4da8f4dfad15ff97d3c16d171ac4505a8b59ed84d5206e816465fba042471dd"
+        },
+        {
+          "key": "func testEveryHiddenPublicFieldUnknownShadowAndExactDateBitRemainsAuthoritative() throws",
+          "occurrence": 0,
+          "name": "testEveryHiddenPublicFieldUnknownShadowAndExactDateBitRemainsAuthoritative",
+          "start": 9462,
+          "end": 12049,
+          "bytes": 2607,
+          "sha256": "775742e56440cad10842b2a793867e2be62d8c865212c9d556ce098ee0a500da"
+        },
+        {
+          "key": "func testSelectionRequestsStayBoundToReviewScopeLocaleStyleAndGeneration() throws",
+          "occurrence": 0,
+          "name": "testSelectionRequestsStayBoundToReviewScopeLocaleStyleAndGeneration",
+          "start": 12051,
+          "end": 14076,
+          "bytes": 2025,
+          "sha256": "071a6fe0723d6877ce1fda54494409843183d7d362ea217fc0b111804e7a6697"
+        },
+        {
+          "key": "func testSelectedCopyFailureCancellationAndFeedbackRemainSingleUse() throws",
+          "occurrence": 0,
+          "name": "testSelectedCopyFailureCancellationAndFeedbackRemainSingleUse",
+          "start": 14078,
+          "end": 15973,
+          "bytes": 1895,
+          "sha256": "79c4d15b839c6172da521808b754089398c4ad684031f9ab12d663fb1265fcb6"
+        },
+        {
+          "key": "func testSelectedCopiesPreserveAllAndOneBehaviorWithoutRequiringUnselectedLabels() throws",
+          "occurrence": 0,
+          "name": "testSelectedCopiesPreserveAllAndOneBehaviorWithoutRequiringUnselectedLabels",
+          "start": 15975,
+          "end": 17866,
+          "bytes": 1891,
+          "sha256": "1377460c4f54383116cd5bfd84855facc683af8558fde1ab948cb176f77178e8"
+        },
+        {
+          "key": "func testLargeOriginalGroupSelectionPreservesEveryOccurrenceAndHiddenWitness() throws",
+          "occurrence": 0,
+          "name": "testLargeOriginalGroupSelectionPreservesEveryOccurrenceAndHiddenWitness",
+          "start": 17868,
+          "end": 19942,
+          "bytes": 2086,
+          "sha256": "84f645e42a6f55c03371533339c515e67af77bebb238650aa9ff03cbb3eb1fca"
+        }
+      ]
+    }
+  ],
+  "preservedCitationCoreMethods": 20,
+  "unchangedReferenceAppMethods": 16,
+  "allConfigurationUnchanged": true,
+  "sourceOnly": true,
+  "compilerOrRuntime": "NOT_RUN",
+  "semanticLimit": "Author static verification is not the distinct independent source peer or actual target acceptance."
+}
