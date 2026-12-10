@@ -1360,3 +1360,85 @@ All 69 existing fixture method bodies, the other four Swift bodies, all 34 origi
 - The actual View consumes the new production presentation/read boundary. New16 Core and16 App methods cover real state transitions, suspended-read replacement/cancel/close, full witnesses, actual dismissals and exact one-use reader outcomes with finite task cleanup.
 - All new Swift/Core/App/Native/mounted/RTL/device/provider/performance outcomes remain NOT_RUN. Canceling a UI read task does not claim that an original provider operation has drained. Existing historical original Core10 acceptance is retained separately and does not qualify this successor.
 - Own normal branch: codex/chatgpt-wave15-next-original-excerpt-find-comparison-20261209-r1. Source/inverse/fixture/target evidence: docs/validation/20261209-next-original-excerpt-find-comparison-r1/. Complete preceding178710B register remains unchanged.
+
+## 2026-12-09 — e660 original template application consumer lifetime (R3)
+
+Authority: explicit original six-path consumer allocation under Asana child
+1221363547422849 and editor parent 1221014094580415. Base is the immutable
+7fd48689cea98b1c14ec583ab281c23a964d7eb2 original R23 integration. This entry
+appends to the complete 178,710-byte register prefix; no earlier entry is removed
+or reinterpreted as an ownership release.
+
+### Exact consumer exception
+
+Only TemplatePickerViewModel.swift, TemplatePickerView.swift and
+TemplatesCoordinator.swift in the original ObjectCreationSettings presentation
+flow are changed. Three canonical AnytypeTests files cover selection, apply and
+presentation lifetime. The original embedded EditorPageCoordinatorView,
+EditorPageObject(usecase: .embedded, showHeader: false), selection-options
+construction, original TabView and ObjectSettingsMenuContainer are retained.
+There is no replacement template editor, provider, SDK, native owner, write
+binding or prepared-editor route.
+
+Selection uses raw UTF-8 template and Space identity. Original initial default
+selection is preserved; later reorder does not retarget a selected page, and a
+removed choice requires an explicit current choice. Rendered source records,
+duplicate identities, Space and target type are checked before accepting the
+existing producer's publication. Retained page/apply callbacks carry the original
+visible reader/catalog correspondence rather than an old integer index.
+
+The original subscription start/consume/stop is serial. A unique replacement
+claim is established before suspension, and a replacement waits for the previous
+retained owner's actual stop return. Cancelling the UI waiter retires only its
+Combine consumption; it never cancels the native start/stop owner or stops a
+different producer/session. The producer still swallows its own errors and may
+publish an initial empty list. Loading, empty/unavailable and ended-reader states
+do not claim authoritative catalog recovery or expose a fabricated error.
+
+The actual original BaseDocument supplied to the document overload is retained
+for an admitted application. Current isOpened, document identity, raw object,
+Space, type and original permissions.canApplyTemplates are rechecked. Data-only
+type inspection stays available without an edit gate. Data-only object mode
+does not manufacture a document or native authority. EditorRouter's original
+rejectPrepared("showTemplatesPicker") and its owner/service dependencies remain
+unchanged.
+
+Application reserves once before the original non-detached Task. A UI departure
+does not cancel an admitted original ObjectActionsService.applyTemplate call.
+Its return is a consumer completion boundary, not durable storage or sync
+acknowledgment. Any throw, including CancellationError, is an uncertain outcome
+that blocks further mutations in the retained workflow; a read reload or fresh
+catalog does not reset it. Readonly inspection remains possible where the
+original context is current. Cross-session recovery still needs the original
+producer's authoritative contract and is OPEN.
+
+Each actual host has a distinct output receiver, original parent callback and
+returned AnytypeDismiss. The real presenter-to-host, host identity, window/root,
+visibility, dismissal and presented-child state gate continuation. A successful
+apply waits while the host is covered and only closes that still-current host.
+A bounded pending UI observer handles a partial-height child whose dismissal
+need not produce a SwiftUI onAppear; it never replays or cancels a native write.
+Stale input/host/selection receivers cannot target a later original session.
+
+Original parent default-template callbacks still return Void and start their
+own protected asynchronous operations/dismissal. Scoped forwarding keeps the
+original callback and blocks repeat forwarding in this workflow, but supplies
+no completion, native drain, safe write retry, rollback or persisted-default
+claim. That original owner contract gap remains OPEN. No original parent,
+renderer, service, subscription storage, SDK, permissions producer, project or
+existing fixture body is modified.
+
+### Acceptance boundary
+
+The three new canonical App fixture classes contain 58 actual authored methods
+(20 selection, 18 apply, 20 presentation). They exercise the real original
+consumer and actual UIKit presentation edges with controlled protocol services,
+including overlapping replacement and actual service-return gates; construction
+tests explicitly do not mount an uninjected native provider. Full byte, inverse,
+Git tree and publication conservation are source evidence only.
+
+App/Swift compilation, all 58 fixture executions, mounted original editor and
+settings behavior, Hebrew/RTL/device behavior, native apply and storage/reopen
+acceptance are NOT_RUN in this GCP-only author lane. Original producer ownership
+and all existing native acceptance gates remain held. The implementation task
+stays OPEN pending original acceptance.

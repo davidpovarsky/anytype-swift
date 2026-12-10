@@ -1,0 +1,267 @@
+{
+  "schema": "independent-original-template-application-semantic-source-peer-r3",
+  "source": {
+    "commit": "5183facc9b95a1ba38c77a4e46f2d4193abe081d",
+    "tree": "2dddf37b88c561e0f2f97b71189842c67d4bd993",
+    "soleParent": "7fd48689cea98b1c14ec583ab281c23a964d7eb2",
+    "sixSwiftBytes": 103874
+  },
+  "verdict": "SOURCE_CLEAR_PENDING_NATIVE_ACCEPTANCE",
+  "blockerCount": 0,
+  "scope": "Full independent source review of the three original production consumers and three genuine canonical AnytypeTests fixtures. All 26 protected originals, eight supplemental originals and four changed preimages were fully read and hash/blob bound. All seven whole forward/reverse chains and actual source publication were independently checked.",
+  "findings": [
+    {
+      "topic": "Original renderer and UI",
+      "conclusion": "The actual TabView, ObjectSettingsMenuContainer and embedded EditorPageCoordinatorView remain the product path. Both original onTemplatesChanged and selectionOptionsView bodies are byte-identical. Each presentation creates its own original model, UIKit host, output receiver and parent callback.",
+      "locations": [
+        "TemplatesCoordinator.present",
+        "TemplatePickerSessionOutput.onTemplatesChanged",
+        "TemplatePickerSessionOutput.selectionOptionsView",
+        "TemplatePickerView.contentView",
+        "TemplatePickerView.settingsButton"
+      ],
+      "fixtures": [
+        "testOriginalRendererMustReturnTheSameOrderedSourceRecords",
+        "testOriginalCoordinatorConstructsDistinctSessionReceiversForEachHost",
+        "testTwoRealHostsKeepTheirOriginalParentCallbacksSeparate"
+      ]
+    },
+    {
+      "topic": "Identity, empty and removed selection",
+      "conclusion": "Raw UTF-8 object/Space identity is used for TemplateID, with raw type/object/Space/default input checks. Invalid, duplicate, archived/deleted and foreign Space/type records cannot become a usable catalog. Initial default choice waits for a nonempty valid publication; reorder preserves identity, and removal requires explicit selection rather than adopting an old index occupant. The compatibility index adapter checks bounds before resolving.",
+      "locations": [
+        "TemplatePickerInput",
+        "TemplatePickerViewModel.TemplateID",
+        "TemplatePickerViewModel.updateItems",
+        "TemplatePickerViewModel.selectedTab"
+      ],
+      "fixtures": [
+        "testInitialEmptyEmissionDoesNotConsumeTheOriginalDefault",
+        "testRemovedSelectionDoesNotApplyItsPositionalReplacement",
+        "testRawUnicodeIdentitiesRemainDistinctAndDefaultIsExact",
+        "testLegacyIndexAdapterBoundsChecksWithoutChangingTheChoice"
+      ]
+    },
+    {
+      "topic": "Retained rendered actions",
+      "conclusion": "Actual page/choice closures capture SelectionSnapshot and apply closures capture ApplyIntent. Each catalog emission advances a revision, including same-ID payload/reorder publications. The receiver checks the exact snapshot, current canonical choice and current eligibility. Retained callbacks cannot silently target a newer rendered row.",
+      "locations": [
+        "TemplatePickerView.contentView",
+        "TemplatePickerView.applyButton",
+        "TemplatePickerViewModel.chooseTemplate",
+        "TemplatePickerViewModel.onApplyButton"
+      ],
+      "fixtures": [
+        "testRetainedPageCallbackCannotSelectFromANewerCatalog",
+        "testRetainedApplyIntentRejectsAChangedOriginalCatalog"
+      ]
+    },
+    {
+      "topic": "Original reader ownership",
+      "conclusion": "ServicesDI supplies a separate TemplatesSubscriptionService instance, whose original actor owns its subscription UUID. Replacement claims a unique start before suspension, retires only its previous run, waits for that run's retained task, then checks the latest claim, context and cancellation before installing. UI cancellation retires only Combine consumption; the retained start/stop task is not cancelled. An overlapping or cancelled latest waiter cannot install an older replacement.",
+      "locations": [
+        "ServicesDI.templatesSubscription",
+        "TemplatePickerViewModel.ReaderRun",
+        "TemplatePickerViewModel.startTemplateSubscription",
+        "TemplatePickerViewModel.consume",
+        "TemplatePickerViewModel.readerDidFinish"
+      ],
+      "fixtures": [
+        "testReplacementWaitsForTheActualOriginalStopReturn",
+        "testTwoOverlappingReplacementInvocationsInstallOnlyTheLatestReader",
+        "testCancelledLatestReplacementCannotLeaveAnOlderWaiterSubscribed",
+        "testCancelledAwaiterStillDrainsUncancelledNativeStartAndStop"
+      ]
+    },
+    {
+      "topic": "Producer errors and authority",
+      "conclusion": "The unchanged producer suppresses start/stop errors with try? and returns its stored publisher. A matched current emission is not authoritative recovery or proof of successful native start/stop. This review establishes consumer serialization through the returned original API, not physical middleware drain. Loading, empty, rejected and ended states remain distinct. Reload cannot erase write uncertainty.",
+      "locations": [
+        "TemplatesSubscriptionService.startSubscription",
+        "TemplatesSubscriptionService.stopSubscription",
+        "TemplatePickerViewModel.rejectCatalog",
+        "TemplatePickerViewModel.reloadTemplates"
+      ],
+      "fixtures": [
+        "testNaturalPublisherEndReportsReloadWithoutClaimingCatalogAuthority",
+        "testReloadAndFreshEmissionDoNotClearAnUncertainWriteBarrier"
+      ]
+    },
+    {
+      "topic": "Actual document and mutation admission",
+      "conclusion": "Only the real document overload supplies object-mode correspondence. Exact document identity, isOpened, raw object/Space/type and current canApplyTemplates are checked at the action boundary and again inside the task. Data-only object input cannot manufacture document authority; type-only inspection remains possible. Synchronous applyID/isApplying reservation prevents duplicate calls and selection changes before the retained operation starts.",
+      "locations": [
+        "TemplatesCoordinator.showTemplatesPicker(document:)",
+        "TemplatesCoordinator.showTemplatesPicker(data:)",
+        "TemplatePickerViewModel.documentIsCurrent",
+        "TemplatePickerViewModel.canApply",
+        "TemplatePickerViewModel.onApplyButton"
+      ],
+      "fixtures": [
+        "testDataOnlyObjectRouteCannotManufactureDocumentAuthority",
+        "testCurrentOriginalPermissionIsCheckedAtTheActionBoundary",
+        "testPermissionRevokedBeforeTaskEntryDoesNotCallTheOriginalMutation",
+        "testRepeatedApplyAndChoiceCannotEnterWhileOriginalWriteIsPending"
+      ]
+    },
+    {
+      "topic": "Retained call and TaskLocal",
+      "conclusion": "The consumer calls the original ObjectActionsService.applyTemplate/objectApplyTemplate path with a non-detached Task. It neither installs a native owner nor replaces InvocationDispatchContext. Source inspection supports caller TaskLocal inheritance. The admitted document is retained and UI departure does not cancel or replay the original call. Real native/TaskLocal propagation has not been executed by this peer or the controlled protocol-service fixtures.",
+      "locations": [
+        "TemplatePickerViewModel.onApplyButton",
+        "ObjectActionsService.applyTemplate",
+        "Invocation.invoke",
+        "WithUncancellableHandler"
+      ],
+      "fixtures": [
+        "testViewDisappearanceDoesNotCancelTheAdmittedOriginalWrite",
+        "testAdmittedOperationRetainsTheActualDocumentUntilItsServiceReturns",
+        "testChangedDocumentAfterAdmissionDrainsWithoutClosingAnotherContext"
+      ]
+    },
+    {
+      "topic": "Failure and return semantics",
+      "conclusion": "Return means the original service returned, not durable storage, sync or reopen success. Every throw including CancellationError retains uncertainty and blocks further mutation in that same workflow. Fresh reads cannot clear it. Read-only inspection can continue only where the original context remains current; a new coordinator is not certified recovery.",
+      "locations": [
+        "TemplatePickerViewModel.onApplyButton",
+        "TemplatePickerViewModel.outcomeNotice",
+        "TemplatePickerViewModel.canApply",
+        "TemplatePickerViewModel.canShowSettings"
+      ],
+      "fixtures": [
+        "testThrownWriteKeepsUncertaintyAndBlocksAnotherApplication",
+        "testCancellationErrorIsAnUncertainNativeOutcomeNotASafeRetry",
+        "testReloadAndFreshEmissionDoNotClearAnUncertainWriteBarrier"
+      ]
+    },
+    {
+      "topic": "Exact UIKit host and cover",
+      "conclusion": "Presentation binds actual host identity, presenter-host edge, window/root and visibility. Action requires a captured original dismissal closure and no presented child. Foreign lifecycle callbacks cannot replace the edge. Successful apply waits while covered, then rechecks and closes only its current host; retired input or broken edge cannot close a later presentation.",
+      "locations": [
+        "TemplatePickerPresentation.structuralEdgeIsCurrent",
+        "TemplatePickerPresentation.mayRead",
+        "TemplatePickerPresentation.mayAct",
+        "TemplatePickerPresentation.close",
+        "TemplatePickerHostingController",
+        "TemplatePickerViewModel.resumeSuccessfulClose"
+      ],
+      "fixtures": [
+        "testRetainedOldHostCallbackCannotDismissALaterPresentation",
+        "testSuccessfulReturnWaitsForTheActualCoverBeforeClosing",
+        "testFullScreenCoverRequiresActualHostVisibilityBeforeApplyCompletionCloses",
+        "testChangedWindowRootRetiresTheOldPresentation"
+      ]
+    },
+    {
+      "topic": "Pending UI observer",
+      "conclusion": "The pending-close task sleeps 150 ms between checks, holds a weak consumer reference and performs no native replay. It ends or is cancelled on relevant retirement/close. Its scope is bounded to one pending continuation; the source does not impose a finite overall timeout on a legitimately covered presentation. Mounted timing and resource behavior remain unmeasured.",
+      "locations": [
+        "TemplatePickerViewModel.resumeSuccessfulClose"
+      ]
+    },
+    {
+      "topic": "Settings and held Void parent",
+      "conclusion": "Settings callbacks retain model/visible lifetime/template identity and recheck the current choice. Default forwarding preserves the original empty unset ID, rejects foreign IDs, reserves pending state before calling the matching synchronous SessionOutput and prevents repeated mutation. Protected original parents still return Void and own asynchronous default writes plus later global dismissal. Neither their return nor this peer proves completion, durability, drain or matching later dismissal ownership. That producer contract gap stays OPEN.",
+      "locations": [
+        "TemplatePickerViewModel.settingsOutput",
+        "TemplatePickerViewModel.forwardDefault",
+        "TemplatePickerViewModel.permitsCurrentDefaultForward",
+        "TemplatePickerSessionOutput.didTapUseTemplateAsDefault",
+        "EditorRouter.didTapUseTemplateAsDefault",
+        "EditorSetCoordinatorViewModel.setTemplateAsDefault"
+      ],
+      "fixtures": [
+        "testCurrentSettingsForwardsTheActualOriginalParentCallbackOnlyOnce",
+        "testOriginalUnsetDefaultCallbackPreservesTheEmptyTemplateID",
+        "testRetainedSettingsFromAnEarlierVisibleLifetimeIsRejected"
+      ]
+    },
+    {
+      "topic": "Held prepared route",
+      "conclusion": "EditorRouter.rejectPrepared(\"showTemplatesPicker\") remains unchanged, along with all original providers, SDK, permissions, native dispatch and parent contracts. The peer does not authorize bypassing the refusal or creating a replacement native owner.",
+      "locations": [
+        "EditorRouter.showTemplatesPicker",
+        "EditorRouter.rejectPrepared",
+        "Invocation.invoke"
+      ]
+    }
+  ],
+  "fixtures": {
+    "classes": {
+      "TemplatePickerSelectionLifetimeTests": 20,
+      "TemplatePickerApplyLifetimeTests": 18,
+      "TemplatePickerPresentationLifetimeTests": 20
+    },
+    "methods": 58,
+    "methodBodyXCTAssert": 222,
+    "methodBodyXCTUnwrap": 26,
+    "wholeFileXCTAssert": 235,
+    "wholeFileXCTUnwrap": 26,
+    "wholeFileXCTFail": 7,
+    "allMethodsAndHelperSignaturesRead": true,
+    "noConcreteSignatureMismatchFound": true,
+    "methodExtraction": "Exact lexical method spans, not Swift AST/typecheck/discovery.",
+    "realCode": "Actual TemplatePickerViewModel, TemplatePickerPresentation and TemplatesCoordinator construction; per-instance implementations of original protocols expose gates/counters.",
+    "concurrency": "Actual overlapping async calls and suspended original-service probes are asserted before release. Cleanup asserts all reader owners returned, zero active probes/subscribers and no unresolved apply before emergency cleanup.",
+    "UIKit": "Genuine UIWindow/presenter/host edges call production lifecycle methods. Coordinator construction deliberately does not mount an uninjected native provider. Actual SwiftUI scheduling is not proven.",
+    "execution": "NOT_RUN"
+  },
+  "preservation": {
+    "all34OriginalsExact": true,
+    "allSevenWholeForwardInverseExact": true,
+    "originalRendererAndOptionsBodiesExact": true,
+    "originalCanonicalAnytypeTestsTargetPreserved": true,
+    "register": {
+      "prefixBytes": 178710,
+      "appendixBytes": 5003,
+      "totalBytes": 183713,
+      "entirePrefixExact": true
+    }
+  },
+  "publication": {
+    "sourceCommitActual": true,
+    "bodyCount": 7,
+    "bytes": 287587,
+    "canonicalTrees": 20,
+    "unchangedEntries": 162,
+    "proofMethod": "Full retained actual connector bodies/canonical trees independently read and hash-framed; fresh independent fixed commit, root tree and branch ref GET. Not seven new HTTP body downloads.",
+    "freshGETCustodySHA256": "78a5c71fbfbf701f63b09d7951b2afb6994e05f2222b2f89663a35c5d3e5f87d",
+    "laterDocsLeaf": "NOT_YET_QUALIFIED"
+  },
+  "remainingAcceptance": [
+    "Swift/App compilation and execution of all 58 canonical new methods.",
+    "Mounted original SwiftUI/UIKit host and original embedded editor/settings, including partial-height/full-screen covers.",
+    "Native TaskLocal/dispatch continuity, middleware failures and actual physical native drain.",
+    "Durable template apply, sync, reopen/restore and original producer recovery.",
+    "Authoritative cross-session uncertain/default recovery; no inferred recovery from a new coordinator or catalog.",
+    "Original Void parent completion and matching later dismissal ownership; held prepared route.",
+    "Hebrew/RTL, keyboard, accessibility and iPhone/iPad behavior."
+  ],
+  "execution": {
+    "purePythonSourceCheckExit": 0,
+    "purePythonSourceCheckSeconds": 0.18993058404885232,
+    "Swift": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "Mac": 0,
+    "sourceWrites": 0,
+    "GitWrites": 0,
+    "AsanaWrites": 0
+  },
+  "originalAuthorRetainsOwnership": true,
+  "atUTC": "2026-12-10T00:26:13.999685+00:00",
+  "wholeSourceEvidence": [
+    {
+      "name": "COMPLETE_INDEPENDENT_ORIGINAL_TEMPLATE6_SOURCE_MECHANICAL_REVIEW_R3.json",
+      "bytes": 89929,
+      "sha256": "6a0b9b217031103e346c71081ad7b60a2de18ef58b534bd5859d2c2c20051aae",
+      "gitBlob": "c4aca27716eb3d1efe94531597b98d6d223bb054"
+    },
+    {
+      "name": "COMPLETE_INDEPENDENT_ORIGINAL_TEMPLATE6_SOURCE_PUBLICATION_REVIEW_R3.json",
+      "bytes": 99523,
+      "sha256": "db7e44df0155fcf3f1869a46b68e0149012e4fb89bcae135c24832216dff9564",
+      "gitBlob": "6df12ded1f8893f45ce6aabd9506ff4499352610"
+    }
+  ]
+}
