@@ -1,0 +1,538 @@
+{
+  "schema": "genuine original Outline keyboard fixture inventory R41",
+  "fixtures": [
+    {
+      "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentOutlineKeyboardNavigationTests.swift",
+      "className": "PinkhaDocumentOutlineKeyboardNavigationTests",
+      "target": "PinkhaKitTests",
+      "body": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-outline-keyboard-navigation-r41/source/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentOutlineKeyboardNavigationTests.swift",
+        "bytes": 18362,
+        "sha256": "3c3540ec12130219ddb9ca54c5561853aad3455b88b0066feec3c80bd6cd3dfc",
+        "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentOutlineKeyboardNavigationTests.swift",
+        "blob": "9bbd0ba8e3c474db8a1d4cef4acdda9f18f2d0d0",
+        "mode": "100644",
+        "functionCount": 25,
+        "testMethodCount": 23
+      },
+      "methods": [
+        {
+          "name": "testLeftToRightUsesTheFirstOriginalDirectChildAcrossSkippedLevels",
+          "declarationLine": 8,
+          "utf8Start": 297,
+          "utf8End": 864,
+          "bytes": 567,
+          "sha256": "dd309dcec180e99c0de50830cb70534d00d4d87b02d072164b28a5a3433b6c83",
+          "source": "func testLeftToRightUsesTheFirstOriginalDirectChildAcrossSkippedLevels() throws {\n        let outline = try fixture()\n        let value = try navigation(outline)\n        XCTAssertEqual(value.operation(from: \"a\", key: .right, direction: .leftToRight), .focus(\"b\"))\n        XCTAssertEqual(value.operation(from: \"b\", key: .right, direction: .leftToRight), .focus(\"c\"))\n        XCTAssertNil(value.operation(from: \"c\", key: .right, direction: .leftToRight))\n        XCTAssertEqual(value.fullRows, outline.rows)\n        XCTAssertEqual(value.visibleRows, outline.rows)\n    }"
+        },
+        {
+          "name": "testExpandedParentReturnsDisclosureBeforeMovingToItsOwnParent",
+          "declarationLine": 18,
+          "utf8Start": 870,
+          "utf8End": 1485,
+          "bytes": 615,
+          "sha256": "21d38bd85dbe1ba446efea49df321c081ef44ea2b4148f9db859bad512f5dc77",
+          "source": "func testExpandedParentReturnsDisclosureBeforeMovingToItsOwnParent() throws {\n        let outline = try fixture()\n        let value = try navigation(outline)\n        XCTAssertEqual(value.operation(from: \"b\", key: .left, direction: .leftToRight), .collapse(\"b\"))\n        XCTAssertEqual(value.operation(from: \"a\", key: .left, direction: .leftToRight), .collapse(\"a\"))\n        XCTAssertEqual(value.operation(from: \"c\", key: .left, direction: .leftToRight), .focus(\"b\"))\n        XCTAssertEqual(outline.rows.map(\\.id), [\"a\", \"b\", \"c\", \"d\", \"other\", \"last\"])\n        XCTAssertTrue(value.collapsedHeadingIDs.isEmpty)\n    }"
+        },
+        {
+          "name": "testCollapsedParentExpandsAndCannotAddressItsHiddenChild",
+          "declarationLine": 28,
+          "utf8Start": 1491,
+          "utf8End": 2144,
+          "bytes": 653,
+          "sha256": "e7c985737a3073cb0b5c4f4cc71d2e9c6cc0e9dc40e328d8cdf66ca828a4b540",
+          "source": "func testCollapsedParentExpandsAndCannotAddressItsHiddenChild() throws {\n        let outline = try fixture()\n        let value = try navigation(outline, collapsed: [\"b\"])\n        XCTAssertEqual(value.visibleRows.map(\\.id), [\"a\", \"b\", \"d\", \"other\", \"last\"])\n        XCTAssertEqual(value.operation(from: \"b\", key: .right, direction: .leftToRight), .expand(\"b\"))\n        XCTAssertEqual(value.operation(from: \"b\", key: .left, direction: .leftToRight), .focus(\"a\"))\n        XCTAssertNil(value.operation(from: \"c\", key: .left, direction: .leftToRight))\n        XCTAssertFalse(value.contains(\"c\"))\n        XCTAssertEqual(value.collapsedHeadingIDs, [\"b\"])\n    }"
+        },
+        {
+          "name": "testCollapsedRootAndSeparateRootDoNotWrapToAnotherBranch",
+          "declarationLine": 39,
+          "utf8Start": 2150,
+          "utf8End": 2830,
+          "bytes": 680,
+          "sha256": "204c2dde5f9c1fa4f391f3b8b9f03eed23caf4f0cc72e49c6dc814143c42565a",
+          "source": "func testCollapsedRootAndSeparateRootDoNotWrapToAnotherBranch() throws {\n        let value = try navigation(fixture(), collapsed: [\"a\"])\n        XCTAssertEqual(value.visibleRows.map(\\.id), [\"a\", \"other\", \"last\"])\n        XCTAssertNil(value.operation(from: \"a\", key: .left, direction: .leftToRight))\n        XCTAssertEqual(value.operation(from: \"a\", key: .right, direction: .leftToRight), .expand(\"a\"))\n        XCTAssertNil(value.operation(from: \"other\", key: .left, direction: .leftToRight))\n        XCTAssertNil(value.operation(from: \"last\", key: .right, direction: .leftToRight))\n        XCTAssertNil(value.operation(from: \"missing\", key: .right, direction: .leftToRight))\n    }"
+        },
+        {
+          "name": "testRightToLeftMirrorsOnlyTheHorizontalParentChildMeaning",
+          "declarationLine": 49,
+          "utf8Start": 2836,
+          "utf8End": 3658,
+          "bytes": 822,
+          "sha256": "fa26fb39780e4651f64b3c8437541fcf2e4c7f48a5e7cd83247e098607aaa480",
+          "source": "func testRightToLeftMirrorsOnlyTheHorizontalParentChildMeaning() throws {\n        let outline = try fixture()\n        let expanded = try navigation(outline)\n        let collapsed = try navigation(outline, collapsed: [\"b\"])\n        XCTAssertEqual(expanded.operation(from: \"a\", key: .left, direction: .rightToLeft), .focus(\"b\"))\n        XCTAssertEqual(expanded.operation(from: \"b\", key: .right, direction: .rightToLeft), .collapse(\"b\"))\n        XCTAssertEqual(expanded.operation(from: \"c\", key: .right, direction: .rightToLeft), .focus(\"b\"))\n        XCTAssertEqual(collapsed.operation(from: \"b\", key: .left, direction: .rightToLeft), .expand(\"b\"))\n        XCTAssertEqual(collapsed.operation(from: \"b\", key: .right, direction: .rightToLeft), .focus(\"a\"))\n        XCTAssertEqual(expanded.visibleRows, collapsed.fullRows)\n    }"
+        },
+        {
+          "name": "testOriginalFilterKeepsAncestorNavigationWithoutChangingCollapsePreferences",
+          "declarationLine": 61,
+          "utf8Start": 3664,
+          "utf8End": 4452,
+          "bytes": 788,
+          "sha256": "145af84dc2eeeeb91174428d8b84995e7ff2f67acd24f7805987c5df41feb976",
+          "source": "func testOriginalFilterKeepsAncestorNavigationWithoutChangingCollapsePreferences() throws {\n        let outline = try fixture()\n        let value = try navigation(outline, collapsed: [\"a\", \"b\"], query: \"needle\")\n        XCTAssertTrue(value.isFiltering)\n        XCTAssertEqual(value.visibleRows.map(\\.id), [\"a\", \"b\", \"c\", \"other\"])\n        XCTAssertEqual(value.operation(from: \"a\", key: .right, direction: .leftToRight), .focus(\"b\"))\n        XCTAssertEqual(value.operation(from: \"b\", key: .left, direction: .leftToRight), .focus(\"a\"))\n        XCTAssertEqual(value.operation(from: \"c\", key: .left, direction: .leftToRight), .focus(\"b\"))\n        XCTAssertNil(value.operation(from: \"a\", key: .left, direction: .leftToRight))\n        XCTAssertEqual(value.collapsedHeadingIDs, [\"a\", \"b\"])\n    }"
+        },
+        {
+          "name": "testFilterWithOnlyAParentMatchDoesNotInventAVisibleChild",
+          "declarationLine": 73,
+          "utf8Start": 4458,
+          "utf8End": 4963,
+          "bytes": 505,
+          "sha256": "3644e7f8c4c069a94feb5cd859b6edf92388b98df6d8906220d99b7c5c8ad013",
+          "source": "func testFilterWithOnlyAParentMatchDoesNotInventAVisibleChild() throws {\n        let outline = try fixture()\n        let value = try navigation(outline, query: \"Root\")\n        XCTAssertEqual(value.visibleRows.map(\\.id), [\"a\"])\n        XCTAssertTrue(value.visibleRows[0].hasChildren)\n        XCTAssertNil(value.operation(from: \"a\", key: .right, direction: .leftToRight))\n        XCTAssertNil(value.operation(from: \"a\", key: .left, direction: .leftToRight))\n        XCTAssertFalse(value.contains(\"b\"))\n    }"
+        },
+        {
+          "name": "testFocusedBranchCannotNavigateToItsHiddenOutsideParent",
+          "declarationLine": 83,
+          "utf8Start": 4969,
+          "utf8End": 5842,
+          "bytes": 873,
+          "sha256": "3873ac92210d070a96e5d2fcd00222f4792b029e3525e6ffe95f3483d05169ad",
+          "source": "func testFocusedBranchCannotNavigateToItsHiddenOutsideParent() throws {\n        let outline = try fixture()\n        var focus = PinkhaDocumentOutlineFocus()\n        XCTAssertTrue(focus.focus(on: \"b\", in: outline, query: \"\",\n            fullOutlineCollapsed: [\"a\"], presentedBy: focus.presentationID))\n        let projection = try XCTUnwrap(focus.projection)\n        let value = try navigation(outline, collapsed: focus.collapsedHeadingIDs,\n            focused: focus.headingID, rows: projection.rows)\n        XCTAssertEqual(value.visibleRows.map(\\.id), [\"b\", \"c\"])\n        XCTAssertEqual(value.operation(from: \"b\", key: .right, direction: .leftToRight), .focus(\"c\"))\n        XCTAssertEqual(value.operation(from: \"b\", key: .left, direction: .leftToRight), .collapse(\"b\"))\n        XCTAssertFalse(value.contains(\"a\"))\n        XCTAssertEqual(value.fullRows, outline.rows)\n    }"
+        },
+        {
+          "name": "testFocusedCollapsedRootDoesNotEscapeThroughTheOriginalAncestor",
+          "declarationLine": 98,
+          "utf8Start": 5848,
+          "utf8End": 6768,
+          "bytes": 920,
+          "sha256": "836f39eba4d9ccfa76e12fb0be72a02375d3fc00c00c128eb415b5bba96a1cc8",
+          "source": "func testFocusedCollapsedRootDoesNotEscapeThroughTheOriginalAncestor() throws {\n        let outline = try fixture()\n        var focus = PinkhaDocumentOutlineFocus()\n        XCTAssertTrue(focus.focus(on: \"b\", in: outline, query: \"\",\n            fullOutlineCollapsed: [\"a\"], presentedBy: focus.presentationID))\n        XCTAssertTrue(focus.toggle(\"b\", in: outline, presentedBy: focus.presentationID))\n        let projection = try XCTUnwrap(focus.projection)\n        let value = try navigation(outline, collapsed: focus.collapsedHeadingIDs,\n            focused: focus.headingID, rows: projection.rows)\n        XCTAssertEqual(value.visibleRows.map(\\.id), [\"b\"])\n        XCTAssertNil(value.operation(from: \"b\", key: .left, direction: .leftToRight))\n        XCTAssertEqual(value.operation(from: \"b\", key: .right, direction: .leftToRight), .expand(\"b\"))\n        XCTAssertEqual(projection.breadcrumbs.map(\\.id), [\"a\", \"b\"])\n    }"
+        },
+        {
+          "name": "testFocusedFilteredRowsRetainTheFullOutsideWitnessWithoutExposingIt",
+          "declarationLine": 113,
+          "utf8Start": 6774,
+          "utf8End": 7666,
+          "bytes": 892,
+          "sha256": "8c37e7b75b037cd61b7af9430d518ac90669159f23d2f31f61f106aca10b2f80",
+          "source": "func testFocusedFilteredRowsRetainTheFullOutsideWitnessWithoutExposingIt() throws {\n        let outline = try fixture()\n        var focus = PinkhaDocumentOutlineFocus()\n        XCTAssertTrue(focus.focus(on: \"b\", in: outline, query: \"needle\",\n            fullOutlineCollapsed: [\"a\"], presentedBy: focus.presentationID))\n        let projection = try XCTUnwrap(focus.projection)\n        let value = try navigation(outline, collapsed: focus.collapsedHeadingIDs,\n            query: focus.query, focused: focus.headingID, rows: projection.rows)\n        XCTAssertEqual(value.visibleRows.map(\\.id), [\"b\", \"c\"])\n        XCTAssertNil(value.operation(from: \"b\", key: .left, direction: .leftToRight))\n        XCTAssertEqual(value.operation(from: \"b\", key: .right, direction: .leftToRight), .focus(\"c\"))\n        XCTAssertFalse(value.contains(\"other\"))\n        XCTAssertEqual(value.fullRows.count, 6)\n    }"
+        },
+        {
+          "name": "testNestedCollapsedPreferencesDoNotExposeGrandchildrenOnParentExpansionPlan",
+          "declarationLine": 128,
+          "utf8Start": 7672,
+          "utf8End": 8377,
+          "bytes": 705,
+          "sha256": "3079c7e05a0b03fa76aa2d4add72769e52e0b951bf2e649315bbade3c73dfe2f",
+          "source": "func testNestedCollapsedPreferencesDoNotExposeGrandchildrenOnParentExpansionPlan() throws {\n        let outline = try fixture()\n        let closed = try navigation(outline, collapsed: [\"a\", \"b\"])\n        XCTAssertEqual(closed.operation(from: \"a\", key: .right, direction: .leftToRight), .expand(\"a\"))\n        let afterOriginalDisclosure = try navigation(outline, collapsed: [\"b\"])\n        XCTAssertEqual(afterOriginalDisclosure.operation(from: \"a\", key: .right, direction: .leftToRight), .focus(\"b\"))\n        XCTAssertFalse(afterOriginalDisclosure.contains(\"c\"))\n        XCTAssertEqual(closed.collapsedHeadingIDs, [\"a\", \"b\"])\n        XCTAssertEqual(afterOriginalDisclosure.collapsedHeadingIDs, [\"b\"])\n    }"
+        },
+        {
+          "name": "testOpaqueRowIdentityAndOperationEqualityUseRawUTF8",
+          "declarationLine": 139,
+          "utf8Start": 8383,
+          "utf8End": 9358,
+          "bytes": 975,
+          "sha256": "f877a658c24eb0948780efc3c9e0ce78584b7e2768718caa1fd945f39b71013b",
+          "source": "func testOpaqueRowIdentityAndOperationEqualityUseRawUTF8() throws {\n        let exact = \"e\\u{0301}\"\n        let alias = \"\\u{00E9}\"\n        let outline = try PinkhaDocumentOutline(headings: [\n            .init(id: exact, title: \"Parent\", level: 1),\n            .init(id: \"child\", title: \"Child\", level: 3)\n        ])\n        let value = try navigation(outline)\n        XCTAssertTrue(value.contains(exact))\n        XCTAssertFalse(value.contains(alias))\n        XCTAssertNil(value.operation(from: alias, key: .right, direction: .leftToRight))\n        XCTAssertEqual(value.operation(from: \"child\", key: .left, direction: .leftToRight), .focus(exact))\n        XCTAssertNotEqual(PinkhaDocumentOutlineKeyboardNavigation.Operation.focus(exact), .focus(alias))\n        XCTAssertNotEqual(PinkhaDocumentOutlineKeyboardNavigation.Operation.expand(exact), .expand(alias))\n        XCTAssertNotEqual(PinkhaDocumentOutlineKeyboardNavigation.Operation.collapse(exact), .collapse(alias))\n    }"
+        },
+        {
+          "name": "testCompleteWitnessRejectsAHiddenOutsideTitleChange",
+          "declarationLine": 156,
+          "utf8Start": 9364,
+          "utf8End": 10051,
+          "bytes": 687,
+          "sha256": "0df21b8b07971f5722fa4c14d911660115c6068168398a97b74a8ba965e62803",
+          "source": "func testCompleteWitnessRejectsAHiddenOutsideTitleChange() throws {\n        let original = try fixture()\n        let value = try navigation(original, collapsed: [\"a\"])\n        let changed = try fixture(lastTitle: \"Changed outside the collapsed branch\")\n        XCTAssertFalse(value.matches(outline: changed,\n            visibleRows: changed.visibleRows(collapsed: [\"a\"]), collapsedHeadingIDs: [\"a\"],\n            isFiltering: false, query: \"\", focusedHeadingID: nil))\n        XCTAssertTrue(value.matches(outline: original,\n            visibleRows: original.visibleRows(collapsed: [\"a\"]), collapsedHeadingIDs: [\"a\"],\n            isFiltering: false, query: \"\", focusedHeadingID: nil))\n    }"
+        },
+        {
+          "name": "testCompleteWitnessRejectsHiddenReparentingEvenWithTheSameVisibleRows",
+          "declarationLine": 168,
+          "utf8Start": 10057,
+          "utf8End": 10771,
+          "bytes": 714,
+          "sha256": "b7e69dece48673e79501f374aedd0870dd46a91e3b15845115089e4b780ac85e",
+          "source": "func testCompleteWitnessRejectsHiddenReparentingEvenWithTheSameVisibleRows() throws {\n        let original = try fixture()\n        let value = try navigation(original, collapsed: [\"a\"])\n        let changed = try PinkhaDocumentOutline(headings: original.rows.map {\n            .init(id: $0.id, title: $0.heading.title, level: $0.id == \"c\" ? 2 : $0.heading.level)\n        })\n        XCTAssertEqual(original.visibleRows(collapsed: [\"a\"]).map(\\.id),\n            changed.visibleRows(collapsed: [\"a\"]).map(\\.id))\n        XCTAssertFalse(value.matches(outline: changed, visibleRows: changed.visibleRows(collapsed: [\"a\"]),\n            collapsedHeadingIDs: [\"a\"], isFiltering: false, query: \"\", focusedHeadingID: nil))\n    }"
+        },
+        {
+          "name": "testMatchingRejectsChangedQueryBytesEvenWhenTheOriginalMatcherShowsTheSameRows",
+          "declarationLine": 180,
+          "utf8Start": 10777,
+          "utf8End": 11481,
+          "bytes": 704,
+          "sha256": "c3e7f0a77527120a84db8a8d1b3dac7d4da2f46a64af9079ed9c4a3104c7e3a0",
+          "source": "func testMatchingRejectsChangedQueryBytesEvenWhenTheOriginalMatcherShowsTheSameRows() throws {\n        let outline = try fixture()\n        let value = try navigation(outline, query: \"needle\")\n        let sameRows = PinkhaDocumentOutlineFilter(outline: outline, query: \" needle \").rows\n        XCTAssertEqual(value.visibleRows, sameRows)\n        XCTAssertFalse(value.matches(outline: outline, visibleRows: sameRows,\n            collapsedHeadingIDs: [], isFiltering: true, query: \" needle \", focusedHeadingID: nil))\n        XCTAssertFalse(value.matches(outline: outline, visibleRows: value.visibleRows,\n            collapsedHeadingIDs: [], isFiltering: false, query: \"needle\", focusedHeadingID: nil))\n    }"
+        },
+        {
+          "name": "testMatchingRejectsCanonicalTitleAndCollapseIdentityAliases",
+          "declarationLine": 191,
+          "utf8Start": 11487,
+          "utf8End": 12448,
+          "bytes": 961,
+          "sha256": "09a5d920580dbb1b68a0d3ff23670625794429bb1e4211b8111494c707e9d3b8",
+          "source": "func testMatchingRejectsCanonicalTitleAndCollapseIdentityAliases() throws {\n        let exact = \"e\\u{0301}\"\n        let alias = \"\\u{00E9}\"\n        let outline = try PinkhaDocumentOutline(headings: [\n            .init(id: exact, title: \"Cafe\\u{0301}\", level: 1),\n            .init(id: \"child\", title: \"Child\", level: 2)\n        ])\n        let value = try navigation(outline, collapsed: [exact])\n        XCTAssertFalse(value.matches(outline: outline, visibleRows: value.visibleRows,\n            collapsedHeadingIDs: [alias], isFiltering: false, query: \"\", focusedHeadingID: nil))\n        let renamed = try PinkhaDocumentOutline(headings: [\n            .init(id: exact, title: \"Café\", level: 1), .init(id: \"child\", title: \"Child\", level: 2)\n        ])\n        XCTAssertFalse(value.matches(outline: renamed, visibleRows: renamed.visibleRows(collapsed: [exact]),\n            collapsedHeadingIDs: [exact], isFiltering: false, query: \"\", focusedHeadingID: nil))\n    }"
+        },
+        {
+          "name": "testProjectionRejectsDuplicateReorderedAndForeignVisibleRows",
+          "declarationLine": 208,
+          "utf8Start": 12454,
+          "utf8End": 13037,
+          "bytes": 583,
+          "sha256": "bce7252308a8518b2170e0ccbccd04c65c7c0bb9ffac2c43c4e33135db3b37ed",
+          "source": "func testProjectionRejectsDuplicateReorderedAndForeignVisibleRows() throws {\n        let outline = try fixture()\n        let other = try PinkhaDocumentOutline(headings: [.init(id: \"foreign\", title: \"Outside\", level: 1)])\n        for rows in [[outline.rows[0], outline.rows[0]], Array(outline.rows.reversed()), other.rows] {\n            XCTAssertNil(PinkhaDocumentOutlineKeyboardNavigation(outline: outline, visibleRows: rows,\n                collapsedHeadingIDs: [], isFiltering: false, query: \"\", focusedHeadingID: nil))\n        }\n        XCTAssertEqual(outline.rows.count, 6)\n    }"
+        },
+        {
+          "name": "testProjectionRejectsAVisibleRowWithAlteredOriginalContent",
+          "declarationLine": 218,
+          "utf8Start": 13043,
+          "utf8End": 13478,
+          "bytes": 435,
+          "sha256": "91cf0aa48dad3139ade50745f192c81d9fc17f97ee54275e470f24efb73b24f7",
+          "source": "func testProjectionRejectsAVisibleRowWithAlteredOriginalContent() throws {\n        let outline = try fixture()\n        let changed = try fixture(lastTitle: \"Changed\")\n        XCTAssertNil(PinkhaDocumentOutlineKeyboardNavigation(outline: outline, visibleRows: changed.rows,\n            collapsedHeadingIDs: [], isFiltering: false, query: \"\", focusedHeadingID: nil))\n        XCTAssertEqual(outline.rows.last?.heading.title, \"Last\")\n    }"
+        },
+        {
+          "name": "testProjectionRejectsAChildHiddenByAnActuallyVisibleCollapsedAncestor",
+          "declarationLine": 226,
+          "utf8Start": 13484,
+          "utf8End": 14122,
+          "bytes": 638,
+          "sha256": "554828432695a9b8b8bbc55da0ae1835691c7da7ea367b8bed18b43d8c79bd74",
+          "source": "func testProjectionRejectsAChildHiddenByAnActuallyVisibleCollapsedAncestor() throws {\n        let outline = try fixture()\n        XCTAssertNil(PinkhaDocumentOutlineKeyboardNavigation(outline: outline, visibleRows: outline.rows,\n            collapsedHeadingIDs: [\"a\"], isFiltering: false, query: \"\", focusedHeadingID: nil))\n        let filter = PinkhaDocumentOutlineFilter(outline: outline, query: \"needle\", collapsed: [\"a\"])\n        XCTAssertNotNil(PinkhaDocumentOutlineKeyboardNavigation(outline: outline, visibleRows: filter.rows,\n            collapsedHeadingIDs: [\"a\"], isFiltering: true, query: \"needle\", focusedHeadingID: nil))\n    }"
+        },
+        {
+          "name": "testProjectionRejectsAnUnknownFocusAndRowsOutsideTheFocusedBranch",
+          "declarationLine": 235,
+          "utf8Start": 14128,
+          "utf8End": 14930,
+          "bytes": 802,
+          "sha256": "5f627a2bcb9f76d4bb23cccfd8158ba4e389cd569ba131b6014baec3a5e49f13",
+          "source": "func testProjectionRejectsAnUnknownFocusAndRowsOutsideTheFocusedBranch() throws {\n        let outline = try fixture()\n        XCTAssertNil(PinkhaDocumentOutlineKeyboardNavigation(outline: outline, visibleRows: outline.rows,\n            collapsedHeadingIDs: [], isFiltering: false, query: \"\", focusedHeadingID: \"missing\"))\n        XCTAssertNil(PinkhaDocumentOutlineKeyboardNavigation(outline: outline, visibleRows: outline.rows,\n            collapsedHeadingIDs: [], isFiltering: false, query: \"\", focusedHeadingID: \"b\"))\n        let focused = try navigation(outline, focused: \"b\", rows: Array(outline.rows[1...2]))\n        XCTAssertFalse(focused.matches(outline: outline, visibleRows: focused.visibleRows,\n            collapsedHeadingIDs: [], isFiltering: false, query: \"\", focusedHeadingID: \"a\"))\n    }"
+        },
+        {
+          "name": "testEmptyOriginalInputHasNoSelectionOrDisclosureOperation",
+          "declarationLine": 246,
+          "utf8Start": 14936,
+          "utf8End": 15557,
+          "bytes": 621,
+          "sha256": "8b0a1860f6f2df7603d8efa4ac9391db9705ee8049727b0f9dec2447ecf61107",
+          "source": "func testEmptyOriginalInputHasNoSelectionOrDisclosureOperation() throws {\n        let outline = try PinkhaDocumentOutline(headings: [])\n        let value = try navigation(outline)\n        XCTAssertTrue(value.fullRows.isEmpty)\n        XCTAssertTrue(value.visibleRows.isEmpty)\n        XCTAssertNil(value.operation(from: \"\", key: .left, direction: .leftToRight))\n        XCTAssertNil(value.operation(from: \"missing\", key: .right, direction: .rightToLeft))\n        XCTAssertTrue(value.matches(outline: outline, visibleRows: [],\n            collapsedHeadingIDs: [], isFiltering: false, query: \"\", focusedHeadingID: nil))\n    }"
+        },
+        {
+          "name": "testOriginalVisibleOrderStillFeedsVerticalNavigationWithoutHorizontalWrapping",
+          "declarationLine": 257,
+          "utf8Start": 15563,
+          "utf8End": 16290,
+          "bytes": 727,
+          "sha256": "0a5cb752bdfc84961db999252dfad9edc57cfc4392e0f20cbeef471b081b16e0",
+          "source": "func testOriginalVisibleOrderStillFeedsVerticalNavigationWithoutHorizontalWrapping() throws {\n        let value = try navigation(fixture(), collapsed: [\"b\"])\n        let ids = value.visibleRows.map(\\.id)\n        XCTAssertEqual(PinkhaSidebarItemNavigation.target(from: \"b\", direction: .next, orderedIDs: ids), \"d\")\n        XCTAssertEqual(PinkhaSidebarItemNavigation.target(from: \"d\", direction: .previous, orderedIDs: ids), \"b\")\n        XCTAssertNil(PinkhaSidebarItemNavigation.target(from: \"last\", direction: .next, orderedIDs: ids))\n        XCTAssertEqual(value.operation(from: \"d\", key: .left, direction: .leftToRight), .focus(\"a\"))\n        XCTAssertNil(value.operation(from: \"d\", key: .right, direction: .leftToRight))\n    }"
+        },
+        {
+          "name": "testWideOriginalOutlineKeepsItsLastBranchAndHasNoArbitraryHeadingCap",
+          "declarationLine": 267,
+          "utf8Start": 16296,
+          "utf8End": 17203,
+          "bytes": 907,
+          "sha256": "5458af326731148607829a6b70eb0886ca192fb7597347a9524baf9733d642c8",
+          "source": "func testWideOriginalOutlineKeepsItsLastBranchAndHasNoArbitraryHeadingCap() throws {\n        let headings = (0..<2_100).flatMap { index in [\n            PinkhaDocumentOutline.Heading(id: \"root-\\(index)\", title: \"Root \\(index)\", level: 1),\n            PinkhaDocumentOutline.Heading(id: \"child-\\(index)\", title: \"Child \\(index)\", level: 4)\n        ] }\n        let outline = try PinkhaDocumentOutline(headings: headings)\n        let value = try navigation(outline)\n        XCTAssertEqual(value.fullRows.count, 4_200)\n        XCTAssertEqual(value.visibleRows.count, 4_200)\n        XCTAssertEqual(value.operation(from: \"root-2099\", key: .right, direction: .leftToRight), .focus(\"child-2099\"))\n        XCTAssertEqual(value.operation(from: \"child-2099\", key: .left, direction: .leftToRight), .focus(\"root-2099\"))\n        XCTAssertNil(value.operation(from: \"child-2099\", key: .right, direction: .leftToRight))\n    }"
+        }
+      ],
+      "assertions": {
+        "XCTAssert": 103,
+        "XCTUnwrap": 4,
+        "XCTFail": 0
+      },
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repoPath": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentOutlineKeyboardNavigationTests.swift",
+      "className": "PinkhaDocumentOutlineKeyboardPresentationTests",
+      "target": "AnytypeTests",
+      "body": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-outline-keyboard-navigation-r41/source/AnytypeTests/Pinkha/Authoring/PinkhaDocumentOutlineKeyboardNavigationTests.swift",
+        "bytes": 33138,
+        "sha256": "6ac497a6d187ffc0de30f30278002160026c044f17ebdaa4e5edff8f22b36976",
+        "repoPath": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentOutlineKeyboardNavigationTests.swift",
+        "blob": "90f86898df33360fbab80ea9fe20e7f33cecaa07",
+        "mode": "100644",
+        "functionCount": 44,
+        "testMethodCount": 30
+      },
+      "methods": [
+        {
+          "name": "testActualRenderedButtonKeepsOriginalNativePermissionAndLastVisitedRoute",
+          "declarationLine": 15,
+          "utf8Start": 535,
+          "utf8End": 1214,
+          "bytes": 679,
+          "sha256": "c367660f5cbc93800d1a4a10304f5e7e1d2b3b16d116f3750c8f74083aa6d297",
+          "source": "func testActualRenderedButtonKeepsOriginalNativePermissionAndLastVisitedRoute() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let blocks = f.document.children\n        let selection = try f.action(\"c\").selectionCallback(in: f.model)\n        selection()\n        XCTAssertEqual(f.authority.jumps, [\"c\"])\n        XCTAssertEqual(f.model.state.lastVisitedBlockID, \"c\")\n        f.authority.deniedIDs.insert(\"c\")\n        selection()\n        XCTAssertEqual(f.authority.jumps, [\"c\"])\n        XCTAssertNotNil(f.model.error)\n        XCTAssertEqual(f.document.children, blocks)\n        XCTAssertTrue(f.authority.nativeDisclosures.isEmpty)\n    }"
+        },
+        {
+          "name": "testHorizontalFocusUsesTheActualActionWithoutRevealingUntilOriginalButtonActivation",
+          "declarationLine": 31,
+          "utf8Start": 1220,
+          "utf8End": 1883,
+          "bytes": 663,
+          "sha256": "1fcd578b8cc5f0c3ec9e5dc481f56c1494a5701c29dc8ca9885d4e0aeac9ef15",
+          "source": "func testHorizontalFocusUsesTheActualActionWithoutRevealingUntilOriginalButtonActivation() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let action = try f.action(\"a\")\n        let target = try focus(action.performKey(in: f.model, key: .right,\n            direction: .leftToRight, focusedID: \"a\"))\n        XCTAssertEqual(target, \"b\")\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        XCTAssertNil(f.model.state.lastVisitedBlockID)\n        try f.action(target).selectionCallback(in: f.model)()\n        XCTAssertEqual(f.authority.jumps, [\"b\"])\n        XCTAssertEqual(f.model.state.lastVisitedBlockID, \"b\")\n    }"
+        },
+        {
+          "name": "testActualDisclosureRetainsOnlyTheSameFocusedRowAtTheMatchingPresentationOnce",
+          "declarationLine": 45,
+          "utf8Start": 1889,
+          "utf8End": 2976,
+          "bytes": 1087,
+          "sha256": "643d4cf8d75d9300d11fcd17d80955c3bd7c46e4da91b4a9417f3b16fc96a69d",
+          "source": "func testActualDisclosureRetainsOnlyTheSameFocusedRowAtTheMatchingPresentationOnce() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let before = f.token\n        let action = try f.action(\"b\")\n        let receipt = try disclosure(action.performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertNotEqual(f.token, before)\n        XCTAssertEqual(f.model.displayedOutlineRows.map(\\.id), [\"a\", \"b\", \"d\", \"other\"])\n        XCTAssertTrue(f.model.state.collapsedHeadingIDs.contains(\"b\"))\n        XCTAssertTrue(receipt.retains(focusedID: \"b\"))\n        XCTAssertEqual(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"), \"b\")\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"))\n        XCTAssertFalse(receipt.retains(focusedID: \"b\"))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        XCTAssertTrue(f.authority.nativeDisclosures.isEmpty)\n    }"
+        },
+        {
+          "name": "testExpansionUsesOriginalDisclosureThenANewRenderedActionMovesToItsChild",
+          "declarationLine": 65,
+          "utf8Start": 2982,
+          "utf8End": 3931,
+          "bytes": 949,
+          "sha256": "1e4b438bd108f22a2eb169e3f2aae013ebfe38ec4eab49de20acb8429b09ff4b",
+          "source": "func testExpansionUsesOriginalDisclosureThenANewRenderedActionMovesToItsChild() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        f.model.toggleDisplayedOutline(\"b\", presentedBy: f.token)\n        let before = f.token\n        let old = try f.action(\"b\")\n        let receipt = try disclosure(old.performKey(in: f.model, key: .right,\n            direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertFalse(f.model.state.collapsedHeadingIDs.contains(\"b\"))\n        XCTAssertEqual(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"), \"b\")\n        XCTAssertNil(old.performKey(in: f.model, key: .right, direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertEqual(try focus(f.action(\"b\").performKey(in: f.model, key: .right,\n            direction: .leftToRight, focusedID: \"b\")), \"c\")\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testFocusedBranchDisclosureKeepsFullOutlinePreferencesAndNativeFoldsUnchanged",
+          "declarationLine": 82,
+          "utf8Start": 3937,
+          "utf8End": 5199,
+          "bytes": 1262,
+          "sha256": "e10ade63a640e8e5820fd866b4f456a8beb3f655084dab75c7e5cdfe762f485d",
+          "source": "func testFocusedBranchDisclosureKeepsFullOutlinePreferencesAndNativeFoldsUnchanged() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        f.model.toggle(\"a\")\n        f.model.focusOutline(on: \"a\", presentedBy: f.token)\n        let originalState = f.model.state\n        let originalBlocks = f.document.children\n        let key = PinkhaSidebarState.preferenceKey(accountID: \"account\", spaceID: f.document.spaceId,\n            objectID: f.document.objectId, windowID: \"window\")\n        let persisted = f.preferences.data(forKey: key)\n        let before = f.token\n        let receipt = try disclosure(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertEqual(f.model.displayedOutlineRows.map(\\.id), [\"a\", \"b\", \"d\"])\n        XCTAssertEqual(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"), \"b\")\n        XCTAssertEqual(f.model.state, originalState)\n        XCTAssertEqual(f.preferences.data(forKey: key), persisted)\n        XCTAssertEqual(f.document.children, originalBlocks)\n        XCTAssertTrue(f.authority.nativeDisclosures.isEmpty)\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testActualRightToLeftActionMirrorsParentChildWithoutChangingVerticalOrder",
+          "declarationLine": 105,
+          "utf8Start": 5205,
+          "utf8End": 6070,
+          "bytes": 865,
+          "sha256": "d79c035bd17bf731178dab39f607ee9ae02728c5e54f6f36a9783f2eeca0c0fd",
+          "source": "func testActualRightToLeftActionMirrorsParentChildWithoutChangingVerticalOrder() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        XCTAssertEqual(try focus(f.action(\"a\").performKey(in: f.model, key: .left,\n            direction: .rightToLeft, focusedID: \"a\")), \"b\")\n        XCTAssertEqual(try focus(f.action(\"c\").performKey(in: f.model, key: .right,\n            direction: .rightToLeft, focusedID: \"c\")), \"b\")\n        let before = f.token\n        let receipt = try disclosure(f.action(\"b\").performKey(in: f.model, key: .right,\n            direction: .rightToLeft, focusedID: \"b\"))\n        XCTAssertEqual(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"), \"b\")\n        XCTAssertEqual(f.model.displayedOutlineRows.map(\\.id), [\"a\", \"b\", \"d\", \"other\"])\n    }"
+        },
+        {
+          "name": "testHorizontalCallbackDoesNotAcquireFocusFromAnotherRowOrTextControl",
+          "declarationLine": 120,
+          "utf8Start": 6076,
+          "utf8End": 6689,
+          "bytes": 613,
+          "sha256": "58ecbfdc97f78b93f91358d0d569de8c2ab749f51cc0d82b596ebda8a7079897",
+          "source": "func testHorizontalCallbackDoesNotAcquireFocusFromAnotherRowOrTextControl() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let action = try f.action(\"b\")\n        let token = f.token\n        let state = f.model.state\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: nil))\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"c\"))\n        XCTAssertEqual(f.token, token)\n        XCTAssertEqual(f.model.state, state)\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testSavedActualButtonAndKeyCallbackRejectCloseReopenBeforeANewRender",
+          "declarationLine": 133,
+          "utf8Start": 6695,
+          "utf8End": 7623,
+          "bytes": 928,
+          "sha256": "d9d53c536da9421420be6b5f860b1e242b70ea1fb28a04ceae41f94c8cdffdc3",
+          "source": "func testSavedActualButtonAndKeyCallbackRejectCloseReopenBeforeANewRender() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let action = try f.action(\"b\")\n        let savedButton = action.selectionCallback(in: f.model)\n        let oldVisit = f.model.outlineKeyboardVisit\n        let rows = f.model.displayedOutlineRows\n        f.model.state.isPresented = false\n        f.model.state.isPresented = true\n        XCTAssertNotEqual(f.model.outlineKeyboardVisit, oldVisit)\n        XCTAssertEqual(f.model.displayedOutlineRows, rows)\n        savedButton()\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        XCTAssertTrue(f.model.state.collapsedHeadingIDs.isEmpty)\n        try f.action(\"b\").selectionCallback(in: f.model)()\n        XCTAssertEqual(f.authority.jumps, [\"b\"])\n    }"
+        },
+        {
+          "name": "testSavedActualActionRejectsFacetAndPageRoundTripsEvenWithIdenticalRows",
+          "declarationLine": 152,
+          "utf8Start": 7629,
+          "utf8End": 8495,
+          "bytes": 866,
+          "sha256": "6486e95c5c666c1502f5db8e2ad9381b57e5ecd74028aba3b0611006a21afebf",
+          "source": "func testSavedActualActionRejectsFacetAndPageRoundTripsEvenWithIdenticalRows() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let facetAction = try f.action(\"b\")\n        f.model.state.documentFacet = .links\n        f.model.state.documentFacet = .outline\n        facetAction.selectionCallback(in: f.model)()\n        XCTAssertNil(facetAction.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        let pageAction = try f.action(\"b\")\n        f.model.state.page = .library\n        f.model.state.page = .document\n        pageAction.selectionCallback(in: f.model)()\n        XCTAssertNil(pageAction.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        XCTAssertTrue(f.model.state.collapsedHeadingIDs.isEmpty)\n    }"
+        },
+        {
+          "name": "testCapturedActionCannotAdoptAnotherSidebarWithTheSameOpaqueIDs",
+          "declarationLine": 169,
+          "utf8Start": 8501,
+          "utf8End": 9348,
+          "bytes": 847,
+          "sha256": "755ff5a0a0726b847cbd9fe78509c3ef6a43116e8ccceb0d2b989fc240d480fe",
+          "source": "func testCapturedActionCannotAdoptAnotherSidebarWithTheSameOpaqueIDs() throws {\n        let first = SidebarOutlineKeyboardFixture()\n        let second = SidebarOutlineKeyboardFixture(window: \"replacement-window\")\n        defer { first.finish(); second.finish() }\n        let action = try first.action(\"b\")\n        action.selectionCallback(in: second.model)()\n        XCTAssertNil(action.performKey(in: second.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        first.model.invalidate()\n        action.selectionCallback(in: first.model)()\n        XCTAssertNil(action.performKey(in: first.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertTrue(first.authority.jumps.isEmpty)\n        XCTAssertTrue(second.authority.jumps.isEmpty)\n        XCTAssertTrue(second.model.state.collapsedHeadingIDs.isEmpty)\n    }"
+        },
+        {
+          "name": "testOriginalCurrentOwnerAndOpenedDocumentRemainAdmissionRequirements",
+          "declarationLine": 184,
+          "utf8Start": 9354,
+          "utf8End": 10213,
+          "bytes": 859,
+          "sha256": "7830b05d516cfc00e2f8ea5b50d95727104b47fa6ed243088ce47371afa97ab8",
+          "source": "func testOriginalCurrentOwnerAndOpenedDocumentRemainAdmissionRequirements() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let action = try f.action(\"a\")\n        f.authority.isCurrent = false\n        action.selectionCallback(in: f.model)()\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"a\"))\n        XCTAssertNil(f.model.makeOutlineKeyboardSnapshot())\n        f.authority.isCurrent = true\n        f.document.setOpened(false)\n        action.selectionCallback(in: f.model)()\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"a\"))\n        XCTAssertNil(f.model.makeOutlineKeyboardSnapshot())\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        XCTAssertTrue(f.model.state.collapsedHeadingIDs.isEmpty)\n    }"
+        },
+        {
+          "name": "testActualQueryReplacementRejectsSavedActionsAndFilteredNavigationNeverDiscloses",
+          "declarationLine": 201,
+          "utf8Start": 10219,
+          "utf8End": 11221,
+          "bytes": 1002,
+          "sha256": "b84c837e8decba7f547500751f47b659dcdf5f5e3c531a1a99c0c64fb53c3832",
+          "source": "func testActualQueryReplacementRejectsSavedActionsAndFilteredNavigationNeverDiscloses() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let action = try f.action(\"b\")\n        f.model.updateDisplayedOutlineQuery(\"needle\", presentedBy: f.token)\n        action.selectionCallback(in: f.model)()\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertEqual(f.model.displayedOutlineRows.map(\\.id), [\"a\", \"b\", \"c\", \"other\"])\n        XCTAssertEqual(try focus(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\")), \"a\")\n        XCTAssertEqual(try focus(f.action(\"b\").performKey(in: f.model, key: .right,\n            direction: .leftToRight, focusedID: \"b\")), \"c\")\n        XCTAssertTrue(f.model.state.collapsedHeadingIDs.isEmpty)\n        XCTAssertEqual(f.model.displayedOutlineQuery, \"needle\")\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testActualNativeRenameBeforeTheCoalescedNotificationRejectsOldRenderedInput",
+          "declarationLine": 218,
+          "utf8Start": 11227,
+          "utf8End": 12124,
+          "bytes": 897,
+          "sha256": "f2611a4a66c1c16c0dadfa9f518072a4b9532829a6759b8c482030b404bbe958",
+          "source": "func testActualNativeRenameBeforeTheCoalescedNotificationRejectsOldRenderedInput() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let action = try f.action(\"b\")\n        let visit = f.model.outlineKeyboardVisit\n        f.document.replace([\n            (\"a\", \"Root\", .header), (\"b\", \"Renamed\", .header2),\n            (\"c\", \"needle\", .header4), (\"d\", \"Sibling\", .header2), (\"other\", \"Other needle\", .header)\n        ], emit: false)\n        XCTAssertEqual(f.model.outlineKeyboardVisit, visit)\n        XCTAssertEqual(f.model.displayedOutlineRows[1].heading.title, \"הלכה Café\")\n        action.selectionCallback(in: f.model)()\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertTrue(f.model.state.collapsedHeadingIDs.isEmpty)\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testFullNativeWitnessIncludesOrdinaryTextOutsideTheFocusedBranch",
+          "declarationLine": 235,
+          "utf8Start": 12130,
+          "utf8End": 13032,
+          "bytes": 902,
+          "sha256": "0575f6e51e6cdc967a2c9565d254beb186d2e87e5d95b0acdb718b1e990af2ab",
+          "source": "func testFullNativeWitnessIncludesOrdinaryTextOutsideTheFocusedBranch() throws {\n        let f = SidebarOutlineKeyboardFixture(headings: [\n            (\"a\", \"Root\", .header), (\"b\", \"Child\", .header2),\n            (\"body\", \"Original ordinary text\", .text), (\"other\", \"Outside\", .header)\n        ])\n        defer { f.finish() }\n        f.model.focusOutline(on: \"b\", presentedBy: f.token)\n        let action = try f.action(\"b\")\n        f.document.replace([\n            (\"a\", \"Root\", .header), (\"b\", \"Child\", .header2),\n            (\"body\", \"Changed ordinary text\", .text), (\"other\", \"Outside\", .header)\n        ], emit: false)\n        action.selectionCallback(in: f.model)()\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        XCTAssertEqual(f.model.displayedOutlineRows.map(\\.id), [\"b\"])\n    }"
+        },
+        {
+          "name": "testActualCoalescedContentOnlyUpdateRetiresTheVisitDespiteEqualOutlinePresentation",
+          "declarationLine": 253,
+          "utf8Start": 13038,
+          "utf8End": 14071,
+          "bytes": 1033,
+          "sha256": "97bdf402b7d299078fc1c2f8017d5c667efe9be193965fe367b636fdad395993",
+          "source": "func testActualCoalescedContentOnlyUpdateRetiresTheVisitDespiteEqualOutlinePresentation() async throws {\n        let f = SidebarOutlineKeyboardFixture(headings: [\n            (\"a\", \"Root\", .header), (\"b\", \"Child\", .header2), (\"body\", \"Original\", .text)\n        ])\n        defer { f.finish() }\n        let action = try f.action(\"b\")\n        let oldVisit = f.model.outlineKeyboardVisit\n        let oldPresentation = f.token\n        await nextVisit(f) {\n            f.document.replace([\n                (\"a\", \"Root\", .header), (\"b\", \"Child\", .header2), (\"body\", \"Changed\", .text)\n            ])\n        }\n        XCTAssertNotEqual(f.model.outlineKeyboardVisit, oldVisit)\n        XCTAssertEqual(f.token, oldPresentation)\n        XCTAssertNil(action.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        action.selectionCallback(in: f.model)()\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        try f.action(\"b\").selectionCallback(in: f.model)()\n        XCTAssertEqual(f.authority.jumps, [\"b\"])\n    }"
+        },
+        {
+          "name": "testActualCoalescedReparentUsesCurrentOriginalHierarchyAndRejectsOldFactory",
+          "declarationLine": 275,
+          "utf8Start": 14077,
+          "utf8End": 15030,
+          "bytes": 953,
+          "sha256": "7a277348dbc6ddc15558fad90463046e6141912dea31e3c7d231a5f6513b8560",
+          "source": "func testActualCoalescedReparentUsesCurrentOriginalHierarchyAndRejectsOldFactory() async throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let old = try f.action(\"c\")\n        await nextVisit(f) {\n            f.document.replace([\n                (\"a\", \"Root\", .header), (\"other\", \"New parent\", .header),\n                (\"b\", \"Child\", .header3), (\"c\", \"needle\", .header4)\n            ])\n        }\n        XCTAssertNil(old.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"c\"))\n        XCTAssertEqual(try focus(f.action(\"c\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"c\")), \"b\")\n        f.model.toggleDisplayedOutline(\"b\", presentedBy: f.token)\n        XCTAssertEqual(try focus(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\")), \"other\")\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testMalformedOriginalTraversalRejectsImmediatelyAndRetiresThroughItsActualStream",
+          "declarationLine": 294,
+          "utf8Start": 15036,
+          "utf8End": 15724,
+          "bytes": 688,
+          "sha256": "7426186dd224b4d2ca43229d08871fd0dfc6cfff120f0b3db99a352188c8e859",
+          "source": "func testMalformedOriginalTraversalRejectsImmediatelyAndRetiresThroughItsActualStream() async throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let old = try f.action(\"b\")\n        f.document.breakOriginalChildReference(emit: false)\n        old.selectionCallback(in: f.model)()\n        XCTAssertNil(old.performKey(in: f.model, key: .left, direction: .leftToRight, focusedID: \"b\"))\n        await nextVisit(f) { f.document.signal() }\n        XCTAssertNil(f.model.makeOutlineKeyboardSnapshot())\n        XCTAssertTrue(f.model.displayedOutlineRows.isEmpty)\n        XCTAssertNotNil(f.model.error)\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testReceiptRejectedAfterFocusLossIsConsumedAndCannotLaterAcquireFocus",
+          "declarationLine": 308,
+          "utf8Start": 15730,
+          "utf8End": 16473,
+          "bytes": 743,
+          "sha256": "e3f85671519239551f100e292d657356866a95e5e4a473c2e9e20a82dc7ff697",
+          "source": "func testReceiptRejectedAfterFocusLossIsConsumedAndCannotLaterAcquireFocus() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let before = f.token\n        let receipt = try disclosure(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertFalse(receipt.retains(focusedID: nil))\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: nil))\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"))\n        XCTAssertTrue(f.model.state.collapsedHeadingIDs.contains(\"b\"))\n    }"
+        },
+        {
+          "name": "testReceiptCannotStealFocusFromAnotherHeadingAndCannotBeReplayed",
+          "declarationLine": 322,
+          "utf8Start": 16479,
+          "utf8End": 17195,
+          "bytes": 716,
+          "sha256": "88486d94c3839b9b9d2219598e0773498ac9a1c48690d027442b1e1030493a5e",
+          "source": "func testReceiptCannotStealFocusFromAnotherHeadingAndCannotBeReplayed() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let before = f.token\n        let receipt = try disclosure(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertFalse(receipt.retains(focusedID: \"a\"))\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"a\"))\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testWrongPresentationDeliveryConsumesOnlyItsOwnReceipt",
+          "declarationLine": 336,
+          "utf8Start": 17201,
+          "utf8End": 18121,
+          "bytes": 920,
+          "sha256": "5e4d93ed6ed8b125c0e4f19bdef0e3ad4fee9a90a36484676fa4448bb136903b",
+          "source": "func testWrongPresentationDeliveryConsumesOnlyItsOwnReceipt() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let before = f.token\n        let receipt = try disclosure(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: UUID(),\n            currentPresentation: f.token, focusedID: \"b\"))\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"))\n        let nextBefore = f.token\n        let next = try disclosure(f.action(\"b\").performKey(in: f.model, key: .right,\n            direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertEqual(next.consume(in: f.model, previousPresentation: nextBefore,\n            currentPresentation: f.token, focusedID: \"b\"), \"b\")\n    }"
+        },
+        {
+          "name": "testReceiptRejectsNativeChangesBetweenDisclosureAndTheActualPresentationCallback",
+          "declarationLine": 353,
+          "utf8Start": 18127,
+          "utf8End": 18903,
+          "bytes": 776,
+          "sha256": "d52efe4e879bf4594266596240245983a3848952fd6ece021c940c3c589d3d87",
+          "source": "func testReceiptRejectsNativeChangesBetweenDisclosureAndTheActualPresentationCallback() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let before = f.token\n        let receipt = try disclosure(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        f.document.replace([\n            (\"a\", \"Changed after key\", .header), (\"b\", \"הלכה Café\", .header2),\n            (\"c\", \"needle\", .header4), (\"d\", \"Sibling\", .header2), (\"other\", \"Other needle\", .header)\n        ], emit: false)\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testReceiptRejectsAQueryOrFocusedBranchReplacement",
+          "declarationLine": 368,
+          "utf8Start": 18909,
+          "utf8End": 19646,
+          "bytes": 737,
+          "sha256": "27d34bce94143fbe25304d09f1812541a17f73ecc4f01684f9d73720a67f0609",
+          "source": "func testReceiptRejectsAQueryOrFocusedBranchReplacement() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let before = f.token\n        let receipt = try disclosure(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        let afterDisclosure = f.token\n        f.model.updateDisplayedOutlineQuery(\"needle\", presentedBy: f.token)\n        XCTAssertNotEqual(f.token, afterDisclosure)\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"))\n        XCTAssertEqual(f.model.displayedOutlineQuery, \"needle\")\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testReceiptRejectsModelReplacementEvenWhenItsPresentationArgumentsAreRetained",
+          "declarationLine": 383,
+          "utf8Start": 19652,
+          "utf8End": 20453,
+          "bytes": 801,
+          "sha256": "30dd1c014a81c22ce7ab4e795273a20d412862b254376d2930676aabe4462009",
+          "source": "func testReceiptRejectsModelReplacementEvenWhenItsPresentationArgumentsAreRetained() throws {\n        let first = SidebarOutlineKeyboardFixture()\n        let second = SidebarOutlineKeyboardFixture()\n        defer { first.finish(); second.finish() }\n        let before = first.token\n        let receipt = try disclosure(first.action(\"b\").performKey(in: first.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        XCTAssertNil(receipt.consume(in: second.model, previousPresentation: before,\n            currentPresentation: first.token, focusedID: \"b\"))\n        XCTAssertNil(receipt.consume(in: first.model, previousPresentation: before,\n            currentPresentation: first.token, focusedID: \"b\"))\n        XCTAssertTrue(second.model.state.collapsedHeadingIDs.isEmpty)\n    }"
+        },
+        {
+          "name": "testReceiptRejectsCloseReopenWithoutRelyingOnSwiftUIObservingTheIntermediateFrame",
+          "declarationLine": 397,
+          "utf8Start": 20459,
+          "utf8End": 21145,
+          "bytes": 686,
+          "sha256": "adbaac9cf6f687be5d5e0c36f29826e1c547a00f356ab43e27311a44debf6f94",
+          "source": "func testReceiptRejectsCloseReopenWithoutRelyingOnSwiftUIObservingTheIntermediateFrame() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let before = f.token\n        let receipt = try disclosure(f.action(\"b\").performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        let after = f.token\n        f.model.state.isPresented = false\n        f.model.state.isPresented = true\n        XCTAssertEqual(f.token, after)\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: after, focusedID: \"b\"))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testActualRawUTF8RowAndFocusIdentityCannotBeSubstitutedByCanonicalAliases",
+          "declarationLine": 412,
+          "utf8Start": 21151,
+          "utf8End": 22374,
+          "bytes": 1223,
+          "sha256": "c2fb2be686f7ef261ff956e8801954836d0c649fd5ad9342422a5158c4c3198b",
+          "source": "func testActualRawUTF8RowAndFocusIdentityCannotBeSubstitutedByCanonicalAliases() throws {\n        let exact = \"e\\u{0301}\"\n        let alias = \"\\u{00E9}\"\n        let f = SidebarOutlineKeyboardFixture(headings: [\n            (exact, \"Root\", .header), (\"child\", \"Child\", .header3)\n        ])\n        defer { f.finish() }\n        let exactAction = try f.action(exact)\n        XCTAssertNil(exactAction.performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: alias))\n        let snapshot = try XCTUnwrap(f.model.makeOutlineKeyboardSnapshot())\n        let aliasAction = PinkhaOutlineKeyboardRenderedAction(sidebar: f.model, snapshot: snapshot, rowID: alias)\n        aliasAction.selectionCallback(in: f.model)()\n        XCTAssertNil(aliasAction.performKey(in: f.model, key: .right,\n            direction: .leftToRight, focusedID: alias))\n        let before = f.token\n        let receipt = try disclosure(exactAction.performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: exact))\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: alias))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n    }"
+        },
+        {
+          "name": "testActualRawNativeIdentityReplacementBeforeUIUpdateRejectsTheCapturedButton",
+          "declarationLine": 435,
+          "utf8Start": 22380,
+          "utf8End": 23148,
+          "bytes": 768,
+          "sha256": "556cc11b57d8ac858d23887ac9733885d56ee5e0f70039562286cc2cc1e45086",
+          "source": "func testActualRawNativeIdentityReplacementBeforeUIUpdateRejectsTheCapturedButton() throws {\n        let exact = \"e\\u{0301}\"\n        let alias = \"\\u{00E9}\"\n        let f = SidebarOutlineKeyboardFixture(headings: [\n            (exact, \"Root\", .header), (\"child\", \"Child\", .header3)\n        ])\n        defer { f.finish() }\n        let old = try f.action(exact)\n        f.document.replace([(alias, \"Root\", .header), (\"child\", \"Child\", .header3)], emit: false)\n        old.selectionCallback(in: f.model)()\n        XCTAssertNil(old.performKey(in: f.model, key: .right, direction: .leftToRight, focusedID: exact))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        XCTAssertEqual(Data(try XCTUnwrap(f.model.displayedOutlineRows.first).id.utf8), Data(exact.utf8))\n    }"
+        },
+        {
+          "name": "testActualViewRetirementInvalidatesTheSavedFactoryAndOneUseReceipt",
+          "declarationLine": 450,
+          "utf8Start": 23154,
+          "utf8End": 23864,
+          "bytes": 710,
+          "sha256": "9881d363dc508607352cca5763a871e99e084f053f9b54f9a22fb9b2a0af75a1",
+          "source": "func testActualViewRetirementInvalidatesTheSavedFactoryAndOneUseReceipt() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        let before = f.token\n        let action = try f.action(\"b\")\n        let receipt = try disclosure(action.performKey(in: f.model, key: .left,\n            direction: .leftToRight, focusedID: \"b\"))\n        f.model.retireOutlinePresentation()\n        action.selectionCallback(in: f.model)()\n        XCTAssertNil(receipt.consume(in: f.model, previousPresentation: before,\n            currentPresentation: f.token, focusedID: \"b\"))\n        XCTAssertTrue(f.authority.jumps.isEmpty)\n        XCTAssertNotNil(f.model.makeOutlineKeyboardSnapshot())\n    }"
+        },
+        {
+          "name": "testOriginalRotorAndVerticalTargetsKeepExactlyThePresentedRowsAndLabels",
+          "declarationLine": 465,
+          "utf8Start": 23870,
+          "utf8End": 24918,
+          "bytes": 1048,
+          "sha256": "ecbc20a327a2e57b73f1b84876d05a9147849ea12b44b6ebee6ce6bc19750e62",
+          "source": "func testOriginalRotorAndVerticalTargetsKeepExactlyThePresentedRowsAndLabels() throws {\n        let f = SidebarOutlineKeyboardFixture()\n        defer { f.finish() }\n        f.model.focusOutline(on: \"b\", presentedBy: f.token)\n        let items = f.model.displayedOutlineRows.map { PinkhaSidebarNavigationItem(id: $0.id, label: $0.heading.title) }\n        let snapshot = try XCTUnwrap(f.model.makeOutlineKeyboardSnapshot())\n        XCTAssertEqual(items.map(\\.id), [\"b\", \"c\"])\n        XCTAssertEqual(items.map(\\.label), [\"הלכה Café\", \"needle\"])\n        XCTAssertEqual(snapshot.navigation.visibleRows.map(\\.id), items.map(\\.id))\n        XCTAssertEqual(PinkhaSidebarItemNavigation.target(from: \"b\", direction: .next,\n            orderedIDs: items.map(\\.id)), \"c\")\n        XCTAssertNil(PinkhaSidebarItemNavigation.target(from: \"c\", direction: .next,\n            orderedIDs: items.map(\\.id)))\n        XCTAssertFalse(snapshot.navigation.contains(\"a\"))\n        XCTAssertEqual(snapshot.navigation.fullRows.map(\\.id), [\"a\", \"b\", \"c\", \"d\", \"other\"])\n    }"
+        },
+        {
+          "name": "testMissingOriginalAccountOrWindowScopeCannotCreateAnAdmissibleAction",
+          "declarationLine": 482,
+          "utf8Start": 24924,
+          "utf8End": 25681,
+          "bytes": 757,
+          "sha256": "3665a4c7f2767cc76f19e1784ea4d94796ff3f3f44573b144be7e472502ad6f6",
+          "source": "func testMissingOriginalAccountOrWindowScopeCannotCreateAnAdmissibleAction() throws {\n        for (account, window) in [(\"\", \"window\"), (\"account\", \"\")] {\n            let f = SidebarOutlineKeyboardFixture(account: account, window: window)\n            defer { f.finish() }\n            XCTAssertNil(f.model.makeOutlineKeyboardSnapshot())\n            let action = PinkhaOutlineKeyboardRenderedAction(sidebar: f.model, snapshot: nil, rowID: \"b\")\n            action.selectionCallback(in: f.model)()\n            XCTAssertNil(action.performKey(in: f.model, key: .left,\n                direction: .leftToRight, focusedID: \"b\"))\n            XCTAssertTrue(f.authority.jumps.isEmpty)\n            XCTAssertTrue(f.model.state.collapsedHeadingIDs.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testRetainedButtonDoesNotKeepItsOriginalSidebarAlive",
+          "declarationLine": 496,
+          "utf8Start": 25687,
+          "utf8End": 26868,
+          "bytes": 1181,
+          "sha256": "3cd49d2467a8f4a3d36b0b4a29c25db89bf4c257f5c8266a9c8a6d2a027799d7",
+          "source": "func testRetainedButtonDoesNotKeepItsOriginalSidebarAlive() throws {\n        let document = SidebarOutlineKeyboardDocument()\n        let authority = SidebarOutlineKeyboardFixture.Authority()\n        let suite = \"PinkhaOutlineKeyboardWeak-\\(UUID().uuidString)\"\n        let preferences = try XCTUnwrap(UserDefaults(suiteName: suite))\n        defer { preferences.removePersistentDomain(forName: suite) }\n        var model: PinkhaAuthoringSidebarModel? = PinkhaAuthoringSidebarModel(document: document,\n            accountID: \"account\", windowID: \"window\", preferences: preferences,\n            isCurrent: { authority.isCurrent }, jump: { authority.jumps.append($0) })\n        model?.state.isPresented = true\n        weak var weakModel = model\n        let button: () -> Void\n        do {\n            let original = try XCTUnwrap(model)\n            let action = PinkhaOutlineKeyboardRenderedAction(sidebar: original,\n                snapshot: original.makeOutlineKeyboardSnapshot(), rowID: \"b\")\n            button = action.selectionCallback(in: original)\n        }\n        model = nil\n        XCTAssertNil(weakModel)\n        button()\n        XCTAssertTrue(authority.jumps.isEmpty)\n    }"
+        }
+      ],
+      "assertions": {
+        "XCTAssert": 137,
+        "XCTUnwrap": 8,
+        "XCTFail": 2
+      },
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "original39Preserved": true,
+  "targetBinding": {
+    "Core": "PinkhaKitTests existing Package path",
+    "AppTarget": "03C5C53F22DFD90C00DD91DE",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "fullOriginalExceptionBlock": "3D0DC1052DFC9BC000E555FD /* PBXFileSystemSynchronizedBuildFileExceptionSet */ = {\n\t\t\tisa = PBXFileSystemSynchronizedBuildFileExceptionSet;\n\t\t\tmembershipExceptions = (\n\t\t\t\tAnytypeTests.xctestplan,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerAdditionalTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerGeneralTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveBetweenSectionTests.swift,\n\t\t\t\tHelpers/TypePropertiesMoveHandler/TypePropertiesMoveHandlerMoveWithinSectionTests.swift,\n\t\t\t\tHelpers/VersionCompareTests.swift,\n\t\t\t\tInfo.plist,\n\t\t\t);\n\t\t\ttarget = 03C5C53F22DFD90C00DD91DE /* AnytypeTests */;\n\t\t};",
+    "newAppPathNotExcluded": true,
+    "noConfigMutation": true
+  },
+  "runtime": "ALL_NOT_RUN"
+}
