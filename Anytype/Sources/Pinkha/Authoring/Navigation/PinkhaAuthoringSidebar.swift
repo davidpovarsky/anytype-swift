@@ -71,11 +71,14 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var outlineFilter = PinkhaDocumentOutlineFilter(outline: nil, query: "")
     @Published private(set) var filteredOutlineScrollAnchorID: String?
     @Published private(set) var outlineFocus = PinkhaDocumentOutlineFocus()
+    @Published private(set) var sectionContents = PinkhaDocumentSectionContents()
     @Published var state: PinkhaSidebarState {
         willSet {
             if newValue.page != state.page || newValue.documentFacet != state.documentFacet {
                 cancelLinkOccurrencesReview()
                 retireOutlinePresentation()
+                if newValue.page != .document { retireSectionContents() }
+                else { sectionContents.retirePresentation() }
             }
         }
         didSet { if state != oldValue { persist() } }
@@ -110,6 +113,10 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private var attachmentBlockIDs: Set<String> = []
     private var linkBlockIDs: Set<String> = []
     private var headingByBlockID: [String: String] = [:]
+    private var sectionContentsInput: PinkhaDocumentSectionContents.Input?
+    private var sectionTasks: [PinkhaNativeSidebarItems.TaskItem] = []
+    private var sectionAttachments: [PinkhaNativeSidebarItems.AttachmentItem] = []
+    private var sectionLinks: [PinkhaNativeSidebarItems.LinkItem] = []
     private var lastVisibleBlockID: String?
     private var subscriptions = Set<AnyCancellable>()
 
@@ -983,6 +990,163 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     func retireOutlinePresentation() { outlineFocus.retirePresentation() }
 
+    // Local display scope only; original native methods retain all authority.
+    private var canPresentSectionContents: Bool { observing && isCurrent() && document.isOpened }
+
+    var displayedTasks: [PinkhaNativeSidebarItems.TaskItem] {
+        guard canPresentSectionContents else { return [] }
+        return sectionContents.projection == nil ? tasks : sectionTasks
+    }
+
+    var displayedAttachments: [PinkhaNativeSidebarItems.AttachmentItem] {
+        guard canPresentSectionContents else { return [] }
+        return sectionContents.projection == nil ? attachments : sectionAttachments
+    }
+
+    var displayedLinks: [PinkhaNativeSidebarItems.LinkItem] {
+        guard canPresentSectionContents else { return [] }
+        return sectionContents.projection == nil ? links : sectionLinks
+    }
+
+    var displayedSectionContents: PinkhaDocumentSectionContents.Projection? {
+        canPresentSectionContents ? sectionContents.projection : nil
+    }
+
+    private func makeSectionContentsInput(outline: PinkhaDocumentOutline) throws -> PinkhaDocumentSectionContents.Input {
+        try .init(outline: outline, orderedBlockIDs: orderedBlockIDs,
+            taskIDs: tasks.map(\.id), attachmentIDs: attachments.map(\.id), linkIDs: links.map(\.id))
+    }
+
+    private func rebuildSectionContents(outline: PinkhaDocumentOutline?) {
+        sectionContentsInput = outline.flatMap { try? makeSectionContentsInput(outline: $0) }
+        sectionContents.refresh(input: sectionContentsInput)
+        rebuildSectionContentsRows()
+    }
+
+    private func rebuildSectionContentsRows() {
+        guard let projection = sectionContents.projection else {
+            sectionTasks = []; sectionAttachments = []; sectionLinks = []
+            return
+        }
+        // Once per native rebuild/selection, never per displayed row. The full
+        // original arrays remain the inputs to every original native action.
+        sectionTasks = tasks.filter { projection.contains($0.id, facet: .tasks) }
+        sectionAttachments = attachments.filter { projection.contains($0.id, facet: .attachments) }
+        sectionLinks = links.filter { projection.contains($0.id, facet: .links) }
+    }
+
+    func reviewSectionContents(on id: String, presentedBy outlineToken: UUID) {
+        guard acceptsOutlinePresentation(outlineToken), let outline,
+              displayedOutlineRows.contains(where: { $0.id.utf8.elementsEqual(id.utf8) }) else { return }
+        let input = sectionContentsInput ?? (try? makeSectionContentsInput(outline: outline))
+        guard let input, sectionContents.begin(on: id, input: input,
+                                               presentedBy: sectionContents.presentationID) else {
+            error = PinkhaAuthoringStrings.text("לא ניתן להציג את תוכן הפרק מהמסמך הנוכחי.",
+                                               "Unable to display this section from the current document.")
+            return
+        }
+        sectionContentsInput = input
+        rebuildSectionContentsRows()
+        error = nil
+        var updated = state
+        updated.page = .document
+        updated.documentFacet = .tasks
+        state = updated
+    }
+
+    func retireSectionContents() {
+        sectionContentsInput = nil
+        sectionContents.invalidate()
+        rebuildSectionContentsRows()
+    }
+
+    private func acceptsContentPresentation(_ token: UUID, facet: PinkhaSidebarDocumentFacet) -> Bool {
+        canPresentSectionContents && state.page == .document && state.documentFacet == facet
+            && token == sectionContents.presentationID
+    }
+
+    private func containsDisplayedContent(_ id: String, facet: PinkhaSidebarDocumentFacet) -> Bool {
+        switch facet {
+        case .tasks: return displayedTasks.contains { $0.id.utf8.elementsEqual(id.utf8) }
+        case .attachments: return displayedAttachments.contains { $0.id.utf8.elementsEqual(id.utf8) }
+        case .links: return displayedLinks.contains { $0.id.utf8.elementsEqual(id.utf8) }
+        case .outline, .search, .sources: return false
+        }
+    }
+
+    func showFullDocumentContents(presentedBy token: UUID) {
+        guard canPresentSectionContents, state.page == .document,
+              sectionContents.returnToFullDocument(presentedBy: token) else { return }
+        rebuildSectionContentsRows()
+    }
+
+    func showSectionContentsFacet(_ facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID) {
+        guard canPresentSectionContents, state.page == .document,
+              token == sectionContents.presentationID, sectionContents.projection != nil,
+              [.tasks, .attachments, .links, .outline].contains(facet) else { return }
+        state.documentFacet = facet
+    }
+
+    func displayedContentScrollAnchor(facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID) -> String? {
+        guard acceptsContentPresentation(token, facet: facet) else { return nil }
+        if sectionContents.projection != nil { return sectionContents.scrollAnchor(for: facet) }
+        switch facet {
+        case .tasks: return state.taskScrollAnchorID
+        case .attachments: return state.attachmentScrollAnchorID
+        case .links: return state.linkScrollAnchorID
+        case .outline, .search, .sources: return nil
+        }
+    }
+
+    func rememberDisplayedContentScrollAnchor(_ id: String?, facet: PinkhaSidebarDocumentFacet,
+                                               presentedBy token: UUID) {
+        guard acceptsContentPresentation(token, facet: facet), let id,
+              containsDisplayedContent(id, facet: facet) else { return }
+        if sectionContents.projection != nil {
+            sectionContents.rememberScrollAnchor(id, facet: facet, presentedBy: token)
+        } else { rememberFacetScrollAnchor(id, facet: facet) }
+    }
+
+    func navigateDisplayedContent(_ id: String, facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID) {
+        guard acceptsContentPresentation(token, facet: facet),
+              containsDisplayedContent(id, facet: facet) else { return }
+        navigate(id)
+    }
+
+    func setDisplayedTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem,
+                                    checked: Bool, presentedBy token: UUID) {
+        guard acceptsContentPresentation(token, facet: .tasks),
+              containsDisplayedContent(item.id, facet: .tasks) else { return }
+        setTaskCompletion(item, checked: checked)
+    }
+
+    func prepareDisplayedAttachment(_ item: PinkhaNativeSidebarItems.AttachmentItem,
+                                     presentedBy token: UUID) throws -> PinkhaNativeAttachmentPreview.Request {
+        guard acceptsContentPresentation(token, facet: .attachments),
+              containsDisplayedContent(item.id, facet: .attachments) else {
+            throw PinkhaNativeAttachmentPreview.Failure.changed
+        }
+        return try prepareAttachmentPreview(item)
+    }
+
+    func prepareDisplayedLink(_ item: PinkhaNativeSidebarItems.LinkItem,
+                              presentedBy token: UUID) throws -> PinkhaNativeLinkedDocument.Request {
+        guard acceptsContentPresentation(token, facet: .links),
+              containsDisplayedContent(item.id, facet: .links) else {
+            throw PinkhaNativeLinkedDocument.Failure.changed
+        }
+        return try prepareLinkedDocument(item)
+    }
+
+    func beginFullDocumentLinkOccurrencesReview(presentedBy token: UUID) {
+        guard acceptsContentPresentation(token, facet: .links) else { return }
+        // The original review requires the entire native witness. A section's
+        // subset must never be relabelled as the complete document input.
+        retireSectionContents()
+        beginLinkOccurrencesReview()
+    }
+
+
     func updateOutlineQuery(_ query: String) {
         guard observing, isCurrent(), document.isOpened,
               !outlineQuery.utf8.elementsEqual(query.utf8) else { return }
@@ -1076,6 +1240,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func invalidate() {
+        retireSectionContents()
         cancelLinkOccurrencesReview()
         cancelSourceLocations()
         cancelDocumentSearch(clearQuery: true)
@@ -1103,6 +1268,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         cancelHeadingDestinationReview()
         guard observing, isCurrent(), document.isOpened else {
             outlineFocus.invalidate()
+            retireSectionContents()
             return
         }
         headingMoveGeneration = UUID()
@@ -1121,6 +1287,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             rows = []; nativeChapters = [:]; headingTraversal = nil; tasks = []; attachments = []; links = []
             taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []
             outline = nil; orderedBlockIDs = []; headingByBlockID = [:]; activeHeadingID = nil
+            rebuildSectionContents(outline: nil)
             rebuildOutlineFilter()
             self.error = PinkhaAuthoringMessages.message(for: error)
             return
@@ -1181,6 +1348,9 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                 if activeHeadingID != active { activeHeadingID = active }
             }
             error = nil
+            // Tasks/files/links can change without any outline change. Accept
+            // their complete native snapshot before the original early return.
+            rebuildSectionContents(outline: updated)
             // String equality folds canonical Unicode spellings. The focus and
             // its callbacks must instead retain the current native ID/title bytes.
             let sameOutlineBytes = zip(updated.rows, outline?.rows ?? []).allSatisfy { pair in
@@ -1197,6 +1367,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             error = nil
         } catch {
             outlineFocus.invalidate()
+            rebuildSectionContents(outline: nil)
             self.error = PinkhaAuthoringStrings.text("לא ניתן להציג את תוכן העניינים", "Unable to display the outline")
         }
     }
@@ -1259,7 +1430,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("pinkha.authoring.sidebar.page")
                 if let close {
-                    Button { model.cancelLinkOccurrencesReview(); model.cancelHeadingDestinationReview(); close() } label: {
+                    Button { model.retireSectionContents(); model.cancelLinkOccurrencesReview(); model.cancelHeadingDestinationReview(); close() } label: {
                         Image(systemName: "xmark").frame(width: 44, height: 44)
                     }
                         .buttonStyle(.plain)
@@ -1308,6 +1479,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         }
         .onDisappear {
             keyboardFocusedID = nil
+            model.retireSectionContents()
             model.cancelLinkOccurrencesReview()
             model.cancelDocumentSearch()
             model.cancelHeadingMoveReview()
@@ -1325,6 +1497,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             }
             .padding(.horizontal, 12)
             .padding(.bottom, 8)
+            sectionContentsControls
 
             if model.state.documentFacet == .outline, let review = model.headingMoveReview {
                 headingMoveControls(review)
@@ -1557,6 +1730,73 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         .accessibilityIdentifier("pinkha.authoring.heading.move.review")
     }
 
+
+    @ViewBuilder
+    private var sectionContentsControls: some View {
+        let presentationID = model.sectionContents.presentationID
+        if let section = model.displayedSectionContents {
+            VStack(alignment: .leading, spacing: 8) {
+                Text(text("תוכן הפרק", "Section contents")).font(.headline)
+                Text(section.breadcrumbs.map(\.heading.title).joined(separator: " › "))
+                    .font(.subheadline)
+                    .fixedSize(horizontal: false, vertical: true)
+                    .accessibilityIdentifier("pinkha.authoring.section.breadcrumbs")
+                Text(text("מהכותרת שנבחרה עד הכותרת הבאה באותה רמה או מעליה, כולל תוכן בפרקים מקופלים.",
+                          "From the selected heading to the next heading at the same level or above, including folded content."))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+                HStack(spacing: 12) {
+                    Button { model.showSectionContentsFacet(.tasks, presentedBy: presentationID) } label: {
+                        Text(text("משימות \(section.taskIDs.count)", "Tasks \(section.taskIDs.count)"))
+                    }
+                    .accessibilityIdentifier("pinkha.authoring.section.tasks")
+                    Button { model.showSectionContentsFacet(.attachments, presentedBy: presentationID) } label: {
+                        Text(text("קבצים \(section.attachmentIDs.count)", "Files \(section.attachmentIDs.count)"))
+                    }
+                    .accessibilityIdentifier("pinkha.authoring.section.files")
+                    Button { model.showSectionContentsFacet(.links, presentedBy: presentationID) } label: {
+                        Text(text("קישורים \(section.linkIDs.count)", "Links \(section.linkIDs.count)"))
+                    }
+                    .accessibilityIdentifier("pinkha.authoring.section.links")
+                }
+                .font(.subheadline)
+                .buttonStyle(.plain)
+                .frame(minHeight: 44, alignment: .leading)
+                Text(text("הסינון חל רק על משימות, קבצים וקישורים. תוכן העניינים, החיפוש, המקורות והקישורים החוזרים נשארים לכל המסמך.",
+                          "This scope applies only to tasks, files and links. Outline, search, sources and backlinks still cover the whole document."))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+                HStack(spacing: 16) {
+                    Button { model.showSectionContentsFacet(.outline, presentedBy: presentationID) } label: {
+                        Label(text("חזרה לכותרות", "Back to outline"), systemImage: "list.bullet")
+                    }
+                    Button { model.showFullDocumentContents(presentedBy: presentationID) } label: {
+                        Label(text("כל המסמך", "Whole document"), systemImage: "arrow.uturn.backward")
+                    }
+                    .accessibilityIdentifier("pinkha.authoring.section.clear")
+                }
+                .font(.subheadline)
+                .buttonStyle(.plain)
+                .frame(minHeight: 44, alignment: .leading)
+            }
+            .padding(12)
+            .background(Color.Background.secondary)
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("pinkha.authoring.section.contents")
+        } else if model.sectionContents.scopeWasRemoved {
+            VStack(alignment: .leading, spacing: 6) {
+                Text(text("תחום הפרק אינו זמין עוד. מוצג כעת כל המסמך.",
+                          "The section is no longer available. The whole document is now shown."))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+                Button(text("סגירת ההודעה", "Dismiss notice")) {
+                    model.showFullDocumentContents(presentedBy: presentationID)
+                }
+                .buttonStyle(.plain)
+                .frame(minHeight: 44)
+            }
+            .padding(12)
+            .accessibilityIdentifier("pinkha.authoring.section.removed")
+        }
+    }
+
     private var documentFacetPicker: some View {
         Picker(text("תוכן המסמך", "Document contents"), selection: $model.state.documentFacet) {
             Text(text("כותרות", "Outline")).tag(PinkhaSidebarDocumentFacet.outline)
@@ -1716,19 +1956,21 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var tasks: some View {
-        let items = model.tasks.map { item in
+        let displayed = model.displayedTasks
+        let presentationID = model.sectionContents.presentationID
+        let items = displayed.map { item in
             PinkhaSidebarNavigationItem(id: item.id, label: item.text.isEmpty ? Loc.untitled : item.text)
         }
         let ids = items.map(\.id)
         return ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    facetStatus(isEmpty: model.tasks.isEmpty,
-                        empty: text("משימות המסמך יופיעו כאן", "Document tasks appear here"))
-                    ForEach(model.tasks) { item in
+                    facetStatus(isEmpty: displayed.isEmpty,
+                        empty: model.displayedSectionContents == nil ? text("משימות המסמך יופיעו כאן", "Document tasks appear here") : text("אין משימות בתחום הפרק", "No tasks in this section"))
+                    ForEach(displayed) { item in
                         HStack(spacing: 10) {
                             Button {
-                                model.setTaskCompletion(item, checked: !item.isChecked)
+                                model.setDisplayedTaskCompletion(item, checked: !item.isChecked, presentedBy: presentationID)
                             } label: {
                                 Image(systemName: item.isChecked ? "checkmark.square" : "square")
                                     .frame(width: 44, height: 44)
@@ -1744,7 +1986,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                 ? text("הושלמה", "Completed") : text("לא הושלמה", "Not completed"))
                             .accessibilityIdentifier("pinkha.authoring.task.completion.\(item.id)")
 
-                            Button { model.navigate(item.id) } label: {
+                            Button { model.navigateDisplayedContent(item.id, facet: .tasks, presentedBy: presentationID) } label: {
                                 AnytypeText(item.text.isEmpty ? Loc.untitled : item.text, style: .previewTitle2Medium)
                                     .multilineTextAlignment(.leading)
                                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -1769,31 +2011,33 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .scrollTargetLayout()
             }
             .scrollPosition(id: Binding(
-                get: { model.state.taskScrollAnchorID },
-                set: { model.rememberFacetScrollAnchor($0, facet: .tasks) }
+                get: { model.displayedContentScrollAnchor(facet: .tasks, presentedBy: presentationID) },
+                set: { model.rememberDisplayedContentScrollAnchor($0, facet: .tasks, presentedBy: presentationID) }
             ), anchor: .top)
             .onAppear {
-                if let id = model.state.taskScrollAnchorID { proxy.scrollTo(id, anchor: .top) }
+                if let id = model.displayedContentScrollAnchor(facet: .tasks, presentedBy: presentationID) { proxy.scrollTo(id, anchor: .top) }
             }
-            .pinkhaSidebarRotor(text("משימות המסמך", "Document tasks"), items: items, namespace: rotorNamespace) {
+            .pinkhaSidebarRotor(model.displayedSectionContents == nil ? text("משימות המסמך", "Document tasks") : text("משימות הפרק", "Section tasks"), items: items, namespace: rotorNamespace) {
                 proxy.scrollTo($0, anchor: .center)
             }
         }
     }
 
     private var attachments: some View {
-        let items = model.attachments.map { item in
+        let displayed = model.displayedAttachments
+        let presentationID = model.sectionContents.presentationID
+        let items = displayed.map { item in
             PinkhaSidebarNavigationItem(id: item.id, label: attachmentTitle(item))
         }
         let ids = items.map(\.id)
         return ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    facetStatus(isEmpty: model.attachments.isEmpty,
-                        empty: text("קובצי המסמך יופיעו כאן", "Document files appear here"))
-                    ForEach(model.attachments) { item in
+                    facetStatus(isEmpty: displayed.isEmpty,
+                        empty: model.displayedSectionContents == nil ? text("קובצי המסמך יופיעו כאן", "Document files appear here") : text("אין קבצים בתחום הפרק", "No files in this section"))
+                    ForEach(displayed) { item in
                         HStack(spacing: 0) {
-                            Button { model.navigate(item.id) } label: {
+                            Button { model.navigateDisplayedContent(item.id, facet: .attachments, presentedBy: presentationID) } label: {
                                 HStack(spacing: 10) {
                                     Image(systemName: attachmentIcon(item.contentType))
                                         .frame(width: 24)
@@ -1822,7 +2066,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                             .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
                             if let openAttachmentPreview {
                                 Button {
-                                    do { openAttachmentPreview(try model.prepareAttachmentPreview(item)) }
+                                    do { openAttachmentPreview(try model.prepareDisplayedAttachment(item, presentedBy: presentationID)) }
                                     catch { model.reportNavigationFailure(error) }
                                 } label: {
                                     Image(systemName: "eye")
@@ -1842,20 +2086,26 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .scrollTargetLayout()
             }
             .scrollPosition(id: Binding(
-                get: { model.state.attachmentScrollAnchorID },
-                set: { model.rememberFacetScrollAnchor($0, facet: .attachments) }
+                get: { model.displayedContentScrollAnchor(facet: .attachments, presentedBy: presentationID) },
+                set: { model.rememberDisplayedContentScrollAnchor($0, facet: .attachments, presentedBy: presentationID) }
             ), anchor: .top)
             .onAppear {
-                if let id = model.state.attachmentScrollAnchorID { proxy.scrollTo(id, anchor: .top) }
+                if let id = model.displayedContentScrollAnchor(facet: .attachments, presentedBy: presentationID) { proxy.scrollTo(id, anchor: .top) }
             }
-            .pinkhaSidebarRotor(text("קובצי המסמך", "Document files"), items: items, namespace: rotorNamespace) {
+            .pinkhaSidebarRotor(model.displayedSectionContents == nil ? text("קובצי המסמך", "Document files") : text("קובצי הפרק", "Section files"), items: items, namespace: rotorNamespace) {
                 proxy.scrollTo($0, anchor: .center)
             }
         }
     }
 
     private var links: some View {
-        VStack(spacing: 0) {
+        let presentationID = model.sectionContents.presentationID
+        return VStack(spacing: 0) {
+            if model.displayedSectionContents != nil {
+                Text(text("קישורים חוזרים — כל המסמך", "Backlinks — whole document"))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+                    .padding(.horizontal, 16)
+            }
             backlinksEntry
             if let review = model.linkOccurrencesReview {
                 PinkhaDocumentLinkOccurrencesView(review: review.value,
@@ -1863,8 +2113,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                     perform: { model.performLinkOccurrenceAction($0, openLinkedDocument: openLinkedDocument) },
                     close: { model.cancelLinkOccurrencesReview() })
             } else {
-                Button { model.beginLinkOccurrencesReview() } label: {
-                    Label(text("קישורים לפי מסמך יעד", "Links by destination"), systemImage: "square.stack")
+                Button { model.beginFullDocumentLinkOccurrencesReview(presentedBy: presentationID) } label: {
+                    Label(text("כל המסמך: קישורים לפי יעד", "Whole document: links by destination"), systemImage: "square.stack")
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
                         .padding(.horizontal, 16)
                 }
@@ -1880,18 +2130,20 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var inDocumentLinks: some View {
-        let items = model.links.map { item in
+        let displayed = model.displayedLinks
+        let presentationID = model.sectionContents.presentationID
+        let items = displayed.map { item in
             PinkhaSidebarNavigationItem(id: item.id, label: linkAccessibilityLabel(item))
         }
         let ids = items.map(\.id)
         return ScrollViewReader { proxy in
             ScrollView {
                 LazyVStack(spacing: 0) {
-                    facetStatus(isEmpty: model.links.isEmpty,
-                        empty: text("קישורי המסמך יופיעו כאן", "Document links appear here"))
-                    ForEach(model.links) { item in
+                    facetStatus(isEmpty: displayed.isEmpty,
+                        empty: model.displayedSectionContents == nil ? text("קישורי המסמך יופיעו כאן", "Document links appear here") : text("אין קישורים בתחום הפרק", "No links in this section"))
+                    ForEach(displayed) { item in
                         HStack(spacing: 0) {
-                            Button { model.navigate(item.id) } label: {
+                            Button { model.navigateDisplayedContent(item.id, facet: .links, presentedBy: presentationID) } label: {
                                 HStack(spacing: 10) {
                                     Image(systemName: "link")
                                         .frame(width: 24)
@@ -1922,7 +2174,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                             .accessibilityRotorEntry(id: item.id, in: rotorNamespace)
                             if let openLinkedDocument {
                                 Button {
-                                    do { openLinkedDocument(try model.prepareLinkedDocument(item)) }
+                                    do { openLinkedDocument(try model.prepareDisplayedLink(item, presentedBy: presentationID)) }
                                     catch { model.reportNavigationFailure(error) }
                                 } label: {
                                     Image(systemName: "arrow.up.forward.square")
@@ -1942,13 +2194,13 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .scrollTargetLayout()
             }
             .scrollPosition(id: Binding(
-                get: { model.state.linkScrollAnchorID },
-                set: { model.rememberFacetScrollAnchor($0, facet: .links) }
+                get: { model.displayedContentScrollAnchor(facet: .links, presentedBy: presentationID) },
+                set: { model.rememberDisplayedContentScrollAnchor($0, facet: .links, presentedBy: presentationID) }
             ), anchor: .top)
             .onAppear {
-                if let id = model.state.linkScrollAnchorID { proxy.scrollTo(id, anchor: .top) }
+                if let id = model.displayedContentScrollAnchor(facet: .links, presentedBy: presentationID) { proxy.scrollTo(id, anchor: .top) }
             }
-            .pinkhaSidebarRotor(text("קישורי המסמך", "Document links"), items: items, namespace: rotorNamespace) {
+            .pinkhaSidebarRotor(model.displayedSectionContents == nil ? text("קישורי המסמך", "Document links") : text("קישורי הפרק", "Section links"), items: items, namespace: rotorNamespace) {
                 proxy.scrollTo($0, anchor: .center)
             }
         }
@@ -2102,6 +2354,14 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                 .disabled(model.outlineFocus.headingID?.utf8.elementsEqual(row.id.utf8) == true)
                                 .accessibilityLabel(text("מיקוד בפרק", "Focus on chapter") + " " + row.heading.title)
                                 .accessibilityIdentifier("pinkha.authoring.outline.focus.\(row.id)")
+                                Button { model.reviewSectionContents(on: row.id, presentedBy: presentationID) } label: {
+                                    Image(systemName: "list.bullet.rectangle").frame(width: 44, height: 44)
+                                }
+                                .buttonStyle(.plain)
+                                .foregroundStyle(Color.Control.secondary)
+                                .accessibilityLabel(text("עיון בתוכן הפרק", "Review section contents") + " " + row.heading.title)
+                                .accessibilityHint(text("משימות, קבצים וקישורים תחת כותרת זו", "Tasks, files and links under this heading"))
+                                .accessibilityIdentifier("pinkha.authoring.outline.contents.\(row.id)")
                             }
                             .padding(.leading, CGFloat(model.displayedOutlineDepth(row)) * 16 + 8)
                             .padding(.trailing, 12)
