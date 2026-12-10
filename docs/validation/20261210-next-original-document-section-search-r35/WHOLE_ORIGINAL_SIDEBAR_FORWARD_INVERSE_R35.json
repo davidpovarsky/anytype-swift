@@ -1,0 +1,463 @@
+{
+  "schema": "whole-original-sidebar-source-forward-inverse-r35/1",
+  "baseCommit": "99558ad19e74c3d9bea182e9617891ec6f9b8cba",
+  "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+  "preimage": {
+    "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+    "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+    "bytes": 148558,
+    "sha256": "f16a76b16470458f33861d5adc2307286d8a7c0044c87052cb2692b69ad7e0e7",
+    "gitBlob": "99739ac9cca9a97a6b4c9d46b7c00d082c1b100b",
+    "mode": "100644"
+  },
+  "postimage": {
+    "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+    "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/source/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+    "bytes": 163779,
+    "sha256": "89212eb8a6cb36f6268626ebe650f23035f87128ff7e876c2025cfbaa04d589b",
+    "gitBlob": "bd6aa3ec3d0a1d7d5d1b68a7c6f7072e1e1f2289",
+    "mode": "100644"
+  },
+  "chains": [
+    {
+      "preimageSHA256": "f16a76b16470458f33861d5adc2307286d8a7c0044c87052cb2692b69ad7e0e7",
+      "postimageSHA256": "b6b00fa680d171f126845370a801367a7fd85cbc4184920fe50eb52c3487f69a",
+      "operations": [
+        {
+          "before": "    @Published private(set) var searchFailure: String?\n",
+          "after": "    @Published private(set) var searchFailure: String?\n    @Published private(set) var sectionSearch = PinkhaDocumentSectionSearch()\n    private(set) var documentSearchVisit = UUID()\n"
+        },
+        {
+          "before": "        willSet {\n            if newValue.page != state.page",
+          "after": "        willSet {\n            if newValue.page != state.page || newValue.documentFacet != state.documentFacet\n                || newValue.isPresented != state.isPresented {\n                retireDocumentSearchPresentation(resetScope: newValue.page != .document || !newValue.isPresented)\n            }\n            if newValue.page != state.page"
+        },
+        {
+          "before": "    func updateDocumentSearchQuery(_ query: String) {\n        guard searchState.updateQuery(query) else { return }\n",
+          "after": "    func updateDocumentSearchQuery(_ query: String) {\n        guard searchState.updateQuery(query) else { return }\n        sectionSearch.retireResults()\n"
+        },
+        {
+          "before": "    func cancelDocumentSearch(clearQuery: Bool = false) {\n        searchTask?.cancel(); searchTask = nil\n",
+          "after": "    func cancelDocumentSearch(clearQuery: Bool = false) {\n        sectionSearch.retireResults()\n        searchTask?.cancel(); searchTask = nil\n"
+        },
+        {
+          "before": "    func submitDocumentSearch() {\n        guard observing, isCurrent(), document.isOpened else { return }\n",
+          "after": "    func submitDocumentSearch() {\n        let visit = documentSearchVisit\n        guard acceptsDocumentSearchVisit(visit), state.documentFacet == .search,\n              sectionSearch.isAvailable else { return }\n"
+        },
+        {
+          "before": "        guard let request = searchState.begin() else { return }\n        searchTask?.cancel()\n",
+          "after": "        guard let request = searchState.begin() else { return }\n        guard let ticket = sectionSearch.begin(request) else {\n            searchState.invalidateResults()\n            return\n        }\n        searchTask?.cancel()\n"
+        },
+        {
+          "before": "                    guard let self, self.searchState.isCurrent(request) else { return }\n                    guard self.observing, self.isCurrent(), document.isOpened else {\n                        self.cancelDocumentSearch()\n                        return\n                    }\n",
+          "after": "                    guard let self, self.searchState.isCurrent(request),\n                          self.sectionSearch.isCurrent(ticket) else { return }\n                    guard self.acceptsDocumentSearchVisit(visit), self.state.documentFacet == .search else {\n                        self.cancelDocumentSearch()\n                        return\n                    }\n"
+        },
+        {
+          "before": "                    if self.searchState.finish(request, candidates: response.candidates,\n                                               liveTextBlockIDs: response.liveTextBlockIDs) {\n                        self.displayedSearchContext = context\n",
+          "after": "                    if self.searchState.finish(request, candidates: response.candidates,\n                                               liveTextBlockIDs: response.liveTextBlockIDs) {\n                        guard self.sectionSearch.complete(ticket, state: self.searchState) else {\n                            self.cancelDocumentSearch()\n                            return\n                        }\n                        self.displayedSearchContext = context\n"
+        },
+        {
+          "before": "                    guard let self, self.searchState.isCurrent(request) else { return }\n                    self.searchTask = nil\n                    self.displayedSearchContext = nil\n                    if error is CancellationError || !self.observing || !self.isCurrent() {\n",
+          "after": "                    guard let self, self.searchState.isCurrent(request),\n                          self.sectionSearch.isCurrent(ticket) else { return }\n                    self.sectionSearch.retireResults()\n                    self.searchTask = nil\n                    self.displayedSearchContext = nil\n                    if error is CancellationError || !self.acceptsDocumentSearchVisit(visit) {\n"
+        },
+        {
+          "before": "            if searchState.fail(request) { searchFailure = PinkhaAuthoringMessages.message(for: error) }\n        }\n    }\n\n    func navigateDocumentSearchMatch",
+          "after": "            if searchState.fail(request) {\n                sectionSearch.retireResults()\n                searchFailure = PinkhaAuthoringMessages.message(for: error)\n            }\n        }\n    }\n\n    func navigateDocumentSearchMatch"
+        },
+        {
+          "before": "    var displayedOutlineRows: [PinkhaDocumentOutline.Row] {",
+          "after": "    // The rendered visit fences UI callbacks before any native Context is\n    // sampled. It is local presentation identity, never native read authority.\n    func acceptsDocumentSearchVisit(_ visit: UUID) -> Bool {\n        guard observing, isCurrent(), document.isOpened, state.isPresented,\n              state.page == .document, visit == documentSearchVisit,\n              let preferenceKey else { return false }\n        return preferenceKey.utf8.elementsEqual(PinkhaSidebarState.preferenceKey(\n            accountID: linkOccurrencesAccountID, spaceID: document.spaceId,\n            objectID: document.objectId, windowID: linkOccurrencesWindowID).utf8)\n    }\n\n    var displayedDocumentSearchMatches: [PinkhaDocumentSearchState.Match] {\n        guard acceptsDocumentSearchVisit(documentSearchVisit), state.documentFacet == .search,\n              searchState.phase == .results, sectionSearch.accepts(query: searchState.query) else { return [] }\n        return sectionSearch.matches\n    }\n\n    var displayedDocumentSearchSection: PinkhaDocumentSectionContents.Projection? {\n        acceptsDocumentSearchVisit(documentSearchVisit) ? sectionSearch.section : nil\n    }\n\n    func updateRenderedDocumentSearchQuery(_ query: String, visit: UUID) {\n        guard acceptsDocumentSearchVisit(visit), state.documentFacet == .search else { return }\n        updateDocumentSearchQuery(query)\n    }\n\n    func retireDocumentSearchPresentation(resetScope: Bool = false) {\n        documentSearchVisit = UUID()\n        cancelDocumentSearch()\n        if resetScope {\n            sectionSearch.reset()\n            sectionSearch.refresh(input: sectionContentsInput)\n        }\n    }\n\n    func performSectionSearchAction(_ action: PinkhaDocumentSectionSearchRenderedAction.Operation,\n                                    visit: UUID, presentation: UUID) {\n        guard acceptsDocumentSearchVisit(visit), presentation == sectionSearch.presentationID else { return }\n        switch action {\n        case .chapter(let id, let outlineToken):\n            guard state.documentFacet == .outline, acceptsOutlinePresentation(outlineToken),\n                  displayedOutlineRows.contains(where: { $0.id.utf8.elementsEqual(id.utf8) }),\n                  sectionSearch.chooseChapter(id, presentedBy: presentation) else { return }\n            cancelDocumentSearch()\n            state.documentFacet = .search\n        case .section(let id, let contentToken):\n            guard contentToken == sectionContents.presentationID,\n                  sectionContents.projection?.root.id.utf8.elementsEqual(id.utf8) == true,\n                  sectionSearch.chooseChapter(id, presentedBy: presentation) else { return }\n            cancelDocumentSearch()\n            state.documentFacet = .search\n        case .wholeDocument:\n            guard state.documentFacet == .search,\n                  sectionSearch.showWholeDocument(presentedBy: presentation) else { return }\n            cancelDocumentSearch()\n        case .submit:\n            guard state.documentFacet == .search else { return }\n            submitDocumentSearch()\n        case .clear:\n            guard state.documentFacet == .search else { return }\n            updateDocumentSearchQuery(\"\")\n        case .match(let match):\n            guard state.documentFacet == .search, searchState.phase == .results,\n                  sectionSearch.accepts(query: searchState.query),\n                  sectionSearch.select(match) else { return }\n            // This unchanged method owns Context, traversal and the real reveal.\n            navigateDocumentSearchMatch(match.match.id)\n        }\n    }\n\n    var displayedOutlineRows: [PinkhaDocumentOutline.Row] {"
+        },
+        {
+          "before": "        sectionContents.refresh(input: sectionContentsInput)\n        rebuildSectionContentsRows()\n",
+          "after": "        sectionContents.refresh(input: sectionContentsInput)\n        sectionSearch.refresh(input: sectionContentsInput)\n        rebuildSectionContentsRows()\n"
+        },
+        {
+          "before": "    func invalidate() {\n        libraryPresentationID = UUID()\n",
+          "after": "    func invalidate() {\n        libraryPresentationID = UUID()\n        documentSearchVisit = UUID()\n        sectionSearch.reset()\n"
+        },
+        {
+          "before": "    private func rebuild() {\n        cancelLinkOccurrencesReview()\n",
+          "after": "    private func rebuild() {\n        // Retire before native validity and the equal-outline short circuit.\n        // Coalesced content-only changes invalidate accepted reads as well.\n        retireDocumentSearchPresentation()\n        cancelLinkOccurrencesReview()\n"
+        },
+        {
+          "before": "            outlineFocus.invalidate()\n            retireSectionContents()\n            return\n",
+          "after": "            outlineFocus.invalidate()\n            retireSectionContents()\n            sectionSearch.reset()\n            return\n"
+        },
+        {
+          "before": "/// `library` is the original HomeWidgetsView/Space navigation supplied by the",
+          "after": "/// Captured by the actual chapter/submit/result Button before admission.\n/// A retained closure cannot sample a replacement Sidebar visit or search.\n@MainActor\nfinal class PinkhaDocumentSectionSearchRenderedAction {\n    enum Operation {\n        case chapter(String, outline: UUID)\n        case section(String, content: UUID)\n        case wholeDocument, submit, clear\n        case match(PinkhaDocumentSectionSearch.MatchAction)\n    }\n\n    private weak var sidebar: PinkhaAuthoringSidebarModel?\n    private let identity: ObjectIdentifier\n    private let visit: UUID\n    private let presentation: UUID\n    private let operation: Operation\n\n    init(sidebar: PinkhaAuthoringSidebarModel, operation: Operation) {\n        self.sidebar = sidebar\n        identity = ObjectIdentifier(sidebar)\n        visit = sidebar.documentSearchVisit\n        presentation = sidebar.sectionSearch.presentationID\n        self.operation = operation\n    }\n\n    func callback() -> () -> Void {\n        { [self] in\n            guard let sidebar, ObjectIdentifier(sidebar) == identity else { return }\n            sidebar.performSectionSearchAction(operation, visit: visit, presentation: presentation)\n        }\n    }\n}\n\n/// `library` is the original HomeWidgetsView/Space navigation supplied by the"
+        }
+      ]
+    },
+    {
+      "preimageSHA256": "b6b00fa680d171f126845370a801367a7fd85cbc4184920fe50eb52c3487f69a",
+      "postimageSHA256": "6a94ba29c8a4fec7d628dbcf4940b693ba3f89692359e554624ded477d26de2e",
+      "operations": [
+        {
+          "before": "Button { model.retireSectionContents(); model.cancelLinkOccurrencesReview(); model.cancelHeadingDestinationReview(); close() }",
+          "after": "Button { model.retireDocumentSearchPresentation(resetScope: true); model.retireSectionContents(); model.cancelLinkOccurrencesReview(); model.cancelHeadingDestinationReview(); close() }"
+        },
+        {
+          "before": "            model.retireSectionContents()\n            model.cancelLinkOccurrencesReview()\n            model.cancelDocumentSearch()\n",
+          "after": "            model.retireDocumentSearchPresentation(resetScope: true)\n            model.retireSectionContents()\n            model.cancelLinkOccurrencesReview()\n            model.cancelDocumentSearch()\n"
+        },
+        {
+          "before": "        if let section = model.displayedSectionContents {\n            VStack(alignment: .leading, spacing: 8) {",
+          "after": "        if let section = model.displayedSectionContents {\n            let search = PinkhaDocumentSectionSearchRenderedAction(sidebar: model,\n                operation: .section(section.root.id, content: presentationID))\n            VStack(alignment: .leading, spacing: 8) {"
+        },
+        {
+          "before": "                Text(text(\"הסינון חל רק על משימות, קבצים וקישורים. תוכן העניינים שומר על המיקוד והסינון הקיימים. החיפוש, המקורות והקישורים החוזרים חלים על כל המסמך.\",\n                          \"This scope applies only to tasks, files and links. The outline keeps its existing focus and filter. Search, sources and backlinks cover the whole document.\"))",
+          "after": "                Button(action: search.callback()) {\n                    Label(text(\"חיפוש בפרק זה\", \"Search this chapter\"), systemImage: \"magnifyingglass\")\n                }\n                .buttonStyle(.plain)\n                .frame(minHeight: 44)\n                .accessibilityIdentifier(\"pinkha.authoring.section.search\")\n                Text(text(\"הסינון חל על משימות, קבצים וקישורים. אפשר לפתוח חיפוש נפרד בפרק זה. תוכן העניינים שומר על המיקוד והסינון הקיימים; למקורות ולקישורים החוזרים יש תחום משלהם.\",\n                          \"This scope applies to tasks, files and links. You can open a separate search in this chapter. The outline keeps its existing focus and filter; sources and backlinks have their own scope.\"))"
+        },
+        {
+          "before": "        let matches = model.searchState.matches\n        let items = matches.map { PinkhaSidebarNavigationItem(id: $0.id, label: $0.excerpt) }\n        let ids = items.map(\\.id)\n        return VStack(spacing: 0) {\n            if model.supportsDocumentSearch {",
+          "after": "        let matches = model.displayedDocumentSearchMatches\n        let items = matches.map { PinkhaSidebarNavigationItem(id: $0.id, label: $0.excerpt) }\n        let ids = items.map(\\.id)\n        let visit = model.documentSearchVisit\n        let submit = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .submit)\n        let clear = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .clear)\n        return VStack(spacing: 0) {\n            documentSearchScopeControls\n            if model.supportsDocumentSearch {"
+        },
+        {
+          "before": "TextField(text(\"חיפוש במסמך\", \"Search this document\"), text: Binding(\n                        get: { model.searchState.query },\n                        set: { model.updateDocumentSearchQuery($0) }\n",
+          "after": "TextField(model.sectionSearch.isChapter ? text(\"חיפוש בפרק\", \"Search this chapter\")\n                        : text(\"חיפוש במסמך\", \"Search this document\"), text: Binding(\n                        get: { model.searchState.query },\n                        set: { model.updateRenderedDocumentSearchQuery($0, visit: visit) }\n"
+        },
+        {
+          "before": "                    .onSubmit { model.submitDocumentSearch() }",
+          "after": "                    .onSubmit(submit.callback())"
+        },
+        {
+          "before": "                    Button { model.submitDocumentSearch() } label: {",
+          "after": "                    Button(action: submit.callback()) {"
+        },
+        {
+          "before": "                    .disabled(!model.searchState.hasQuery || model.searchState.activeRequest != nil)",
+          "after": "                    .disabled(!model.searchState.hasQuery || model.searchState.activeRequest != nil\n                              || !model.sectionSearch.isAvailable)"
+        },
+        {
+          "before": "                        Button { model.updateDocumentSearchQuery(\"\") } label: {",
+          "after": "                        Button(action: clear.callback()) {"
+        },
+        {
+          "before": "                Text(text(\"התוצאות משקפות את המסמך השמור. ייתכן שעריכות חדשות יופיעו לאחר זמן קצר.\",\n                          \"Results reflect the saved document. Recent changes may take time to appear.\"))",
+          "after": "                Text(text(\"מוצגים קטעים שהוחזרו מחיפוש במסמך השמור, ולא בהכרח כל המופעים. בחיפוש בפרק, הקטעים מסוננים לפי הבלוקים הנוכחיים שלו. ייתכן שעריכות חדשות טרם נכללו באינדקס.\",\n                          \"These are returned excerpts from the saved document, not necessarily every occurrence. Chapter search filters them by its current blocks. Recent edits may not yet be indexed.\"))"
+        },
+        {
+          "before": "                            ForEach(matches) { match in\n                                Button { model.navigateDocumentSearchMatch(match.id) } label: {",
+          "after": "                            ForEach(matches) { match in\n                                if let value = model.sectionSearch.action(for: match.id) {\n                                let action = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .match(value))\n                                Button(action: action.callback()) {"
+        },
+        {
+          "before": "                                .id(match.id)\n                            }\n                        }\n                    }\n                    .pinkhaSidebarRotor",
+          "after": "                                .id(match.id)\n                                }\n                            }\n                        }\n                    }\n                    .pinkhaSidebarRotor"
+        },
+        {
+          "before": "    @ViewBuilder\n    private var documentSearchStatus: some View {\n        if let failure = model.searchFailure ?? model.error {",
+          "after": "    @ViewBuilder\n    private var documentSearchStatus: some View {\n        if !model.sectionSearch.isAvailable {\n            Text(text(\"הפרק שנבחר אינו זמין עוד. בחר פרק מתוכן העניינים או עבור במפורש לכל המסמך.\",\n                      \"The selected chapter is no longer available. Choose a chapter from the outline or switch explicitly to the whole document.\"))\n                .foregroundStyle(Color.Text.secondary).padding()\n        } else if let failure = model.searchFailure ?? model.error {"
+        },
+        {
+          "before": "                if model.searchState.matches.isEmpty {\n                    Text(text(\"לא הוחזרו קטעי טקסט עבור החיפוש הזה.\",\n                              \"No text excerpts were returned for this search.\"))",
+          "after": "                if model.displayedDocumentSearchMatches.isEmpty {\n                    Text(model.sectionSearch.isChapter\n                        ? text(\"לא הוחזרו קטעים השייכים לפרק זה. אין בכך הוכחה שהטקסט אינו מופיע בו.\",\n                               \"No returned excerpts belong to this chapter. This does not establish that the text is absent.\")\n                        : text(\"לא הוחזרו קטעי טקסט עבור החיפוש הזה.\",\n                               \"No text excerpts were returned for this search.\"))"
+        },
+        {
+          "before": "    @ViewBuilder\n    private var documentSearchStatus: some View {",
+          "after": "    private var documentSearchScopeControls: some View {\n        let whole = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .wholeDocument)\n        return VStack(alignment: .leading, spacing: 8) {\n            Text(model.sectionSearch.isChapter ? text(\"חיפוש בפרק נבחר\", \"Selected chapter search\")\n                                              : text(\"חיפוש בכל המסמך\", \"Whole document search\"))\n                .font(.headline)\n            if let section = model.displayedDocumentSearchSection {\n                Text(section.breadcrumbs.map(\\.heading.title).joined(separator: \" › \"))\n                    .font(.subheadline).fixedSize(horizontal: false, vertical: true)\n                Text(text(\"עד הכותרת הבאה באותה רמה או מעליה, כולל תוכן מקופל.\",\n                          \"Up to the next heading at the same level or above, including folded content.\"))\n                    .font(.caption).foregroundStyle(Color.Text.secondary)\n            }\n            if model.sectionSearch.isChapter {\n                Button(action: whole.callback()) {\n                    Label(text(\"חיפוש בכל המסמך\", \"Search whole document\"), systemImage: \"arrow.uturn.backward\")\n                }\n                .buttonStyle(.plain)\n                .frame(minHeight: 44)\n                .accessibilityIdentifier(\"pinkha.authoring.search.whole-document\")\n            } else {\n                Text(text(\"לבחירת פרק, פתח את פעולות הכותרת בתוכן העניינים ובחר חיפוש בפרק זה.\",\n                          \"To choose a chapter, open a heading's actions in the outline and choose Search this chapter.\"))\n                    .font(.caption).foregroundStyle(Color.Text.secondary)\n            }\n            if model.sectionSearch.hasAcceptedResults, !model.displayedDocumentSearchMatches.isEmpty {\n                HStack {\n                    if let previous = model.sectionSearch.adjacentAction(offset: -1) {\n                        let action = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .match(previous))\n                        Button(action: action.callback()) { Text(text(\"הקודם\", \"Previous\")) }\n                            .accessibilityIdentifier(\"pinkha.authoring.search.previous\")\n                    }\n                    Text(\"\\((model.sectionSearch.selectedIndex ?? 0) + 1) / \\(model.displayedDocumentSearchMatches.count)\")\n                        .accessibilityIdentifier(\"pinkha.authoring.search.position\")\n                    if let next = model.sectionSearch.adjacentAction(offset: 1) {\n                        let action = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .match(next))\n                        Button(action: action.callback()) { Text(text(\"הבא\", \"Next\")) }\n                            .accessibilityIdentifier(\"pinkha.authoring.search.next\")\n                    }\n                }\n                .buttonStyle(.plain)\n                .frame(minHeight: 44)\n            }\n        }\n        .padding(12)\n        .frame(maxWidth: .infinity, alignment: .leading)\n        .accessibilityElement(children: .contain)\n        .accessibilityIdentifier(\"pinkha.authoring.search.scope\")\n    }\n\n    @ViewBuilder\n    private var documentSearchStatus: some View {"
+        },
+        {
+          "before": "                        ForEach(displayedRows) { row in\n                            HStack(spacing: 8) {",
+          "after": "                        ForEach(displayedRows) { row in\n                            let search = PinkhaDocumentSectionSearchRenderedAction(sidebar: model,\n                                operation: .chapter(row.id, outline: presentationID))\n                            HStack(spacing: 8) {"
+        },
+        {
+          "before": "                            .contextMenu {\n                                if let options = model.headingStyleOptions(for: row) {",
+          "after": "                            .contextMenu {\n                                Button(action: search.callback()) {\n                                    Label(text(\"חיפוש בפרק זה\", \"Search this chapter\"), systemImage: \"magnifyingglass\")\n                                }\n                                .accessibilityIdentifier(\"pinkha.authoring.heading.search.\\(row.id)\")\n                                if let options = model.headingStyleOptions(for: row) {"
+        }
+      ]
+    },
+    {
+      "preimageSHA256": "6a94ba29c8a4fec7d628dbcf4940b693ba3f89692359e554624ded477d26de2e",
+      "postimageSHA256": "bb8f0b0ba1f8fb7a4dffd75adc2b0df147f6b1dc6ad90c3f9ea48fe4cfd705ef",
+      "operations": [
+        {
+          "before": "        guard acceptsDocumentSearchVisit(visit), state.documentFacet == .search,\n              sectionSearch.isAvailable else { return }\n",
+          "after": "        guard acceptsDocumentSearchVisit(visit), state.documentFacet == .search,\n              sectionSearch.isAvailable else { return }\n        guard hasCurrentDocumentSearchSnapshot() else {\n            retireChangedDocumentSearchSnapshot()\n            return\n        }\n"
+        },
+        {
+          "before": "                    _ = try context.validate()\n                    if self.searchState.finish(request, candidates: response.candidates,\n",
+          "after": "                    _ = try context.validate()\n                    guard self.hasCurrentDocumentSearchSnapshot() else {\n                        self.retireChangedDocumentSearchSnapshot()\n                        return\n                    }\n                    if self.searchState.finish(request, candidates: response.candidates,\n"
+        },
+        {
+          "before": "        case .chapter(let id, let outlineToken):\n            guard state.documentFacet == .outline,",
+          "after": "        case .chapter(let id, let outlineToken):\n            guard hasCurrentDocumentSearchSnapshot() else { retireChangedDocumentSearchSnapshot(); return }\n            guard state.documentFacet == .outline,"
+        },
+        {
+          "before": "        case .section(let id, let contentToken):\n            guard contentToken == sectionContents.presentationID,",
+          "after": "        case .section(let id, let contentToken):\n            guard hasCurrentDocumentSearchSnapshot() else { retireChangedDocumentSearchSnapshot(); return }\n            guard contentToken == sectionContents.presentationID,"
+        },
+        {
+          "before": "        case .match(let match):\n            guard state.documentFacet == .search,",
+          "after": "        case .match(let match):\n            guard hasCurrentDocumentSearchSnapshot() else { retireChangedDocumentSearchSnapshot(); return }\n            guard state.documentFacet == .search,"
+        },
+        {
+          "before": "    func updateRenderedDocumentSearchQuery(_ query: String, visit: UUID) {",
+          "after": "    /// Compare the complete ORIGINAL traversal at an action/completion boundary.\n    /// This closes the interval before the coalesced publisher delivers an edit;\n    /// it creates no subscription, provider, index or native permission.\n    private func hasCurrentDocumentSearchSnapshot() -> Bool {\n        guard let previous = headingTraversal,\n              let current = try? PinkhaNativeBlockTraversal(rootID: document.objectId,\n                  container: document.infoContainer),\n              current.orderedBlocks.count == previous.orderedBlocks.count else { return false }\n        return zip(current.orderedBlocks, previous.orderedBlocks).allSatisfy { pair in\n            guard pair.0 == pair.1, pair.0.id.utf8.elementsEqual(pair.1.id.utf8),\n                  pair.0.childrenIds.count == pair.1.childrenIds.count,\n                  zip(pair.0.childrenIds, pair.1.childrenIds).allSatisfy({\n                      $0.0.utf8.elementsEqual($0.1.utf8)\n                  }) else { return false }\n            if case .text(let first) = pair.0.content, case .text(let second) = pair.1.content {\n                return first.text.utf8.elementsEqual(second.text.utf8)\n            }\n            return true\n        }\n    }\n\n    private func retireChangedDocumentSearchSnapshot() {\n        retireDocumentSearchPresentation()\n        sectionSearch.refresh(input: nil)\n        searchFailure = PinkhaAuthoringStrings.text(\"המסמך השתנה. המתן לרענון התצוגה וחפש שוב.\",\n                                                    \"The document changed. Wait for the view to refresh, then search again.\")\n    }\n\n    func updateRenderedDocumentSearchQuery(_ query: String, visit: UUID) {"
+        }
+      ]
+    },
+    {
+      "preimageSHA256": "bb8f0b0ba1f8fb7a4dffd75adc2b0df147f6b1dc6ad90c3f9ea48fe4cfd705ef",
+      "postimageSHA256": "89212eb8a6cb36f6268626ebe650f23035f87128ff7e876c2025cfbaa04d589b",
+      "operations": [
+        {
+          "before": "        return VStack(spacing: 0) {\n            documentSearchScopeControls\n            if model.supportsDocumentSearch {",
+          "after": "        return VStack(spacing: 0) {\n            if model.acceptsDocumentSearchVisit(visit) { documentSearchScopeControls }\n            if !model.acceptsDocumentSearchVisit(visit) {\n                Text(text(\"המסמך או התצוגה השתנו. פתח שוב את החיפוש.\",\n                          \"The document or view changed. Open search again.\"))\n                    .foregroundStyle(Color.Text.secondary).padding()\n            } else if model.supportsDocumentSearch {"
+        }
+      ]
+    }
+  ],
+  "operationCounts": [
+    16,
+    18,
+    6,
+    1
+  ],
+  "wholeInverseExact": true,
+  "protectedOriginals": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "bytes": 39524,
+      "sha256": "e1e996aa477519320ddbdc7615296f1b51e02105d20d3301f12a870776d4edc7",
+      "gitBlob": "4caa3c646558f1bcc8235d912a8efc23724f7e3e",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "bytes": 19111,
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9",
+      "gitBlob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentAssociation.swift",
+      "bytes": 4475,
+      "sha256": "91e6df27a8cdc584f74d8578b7171fcb94de5d5a11fb5e1793ed4a52c3573205",
+      "gitBlob": "2cf44954ec62bd9d3edb225b26cd61a0f977911e",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentAssociation.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "bytes": 12292,
+      "sha256": "d75f3ae78aa9e6d457d0854ab8890fb0e4cfdd654159b864c7c16d4cba4ad5de",
+      "gitBlob": "2086be3d2880cb74982b9a927be96e5b6a9e8b42",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype.xcodeproj/project.pbxproj",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/AnytypeTests/AnytypeTests.xctestplan",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "bytes": 30869,
+      "sha256": "5cbd248c966756c09ab26ad4f08c6d5324e2f3cfa5a3218a84da02140331e9d9",
+      "gitBlob": "d498c94f8e5bfeafa039790212666c45830dc335",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "bytes": 28637,
+      "sha256": "9268a561ba794de60a0520cf846e78c468ad556a3cefca3a8f26a80ef93ca7db",
+      "gitBlob": "543ad2c2ccbae8832e21d8cf3495a5b3a3550ac8",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Package.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "bytes": 8338,
+      "sha256": "6df1c23b812d92d05d040d2e783b4544946b7f7e6a6e1197b638d9da0ffe2d0f",
+      "gitBlob": "c7ace694eea3e7b845f945b91e27761a15a47c39",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionContents.swift",
+      "bytes": 8153,
+      "sha256": "4601af10db9e820b3bfdd06f5afd1361ef8c487fe635f643aad6ff493c379583",
+      "gitBlob": "9ac2c374faff1ae8e40662af465e6395345f158d",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionContents.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "bytes": 13356,
+      "sha256": "9bb547036e0ae7e50c712c1450924fa78d2f05f22a8f21cc4a17294a83c63546",
+      "gitBlob": "addc0e72a683735e46c49860675c0c3ac29512c7",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceOccurrenceReview.swift",
+      "bytes": 6787,
+      "sha256": "3c659b141e08d17a66a33498d1a9632c6d871dcda2aede12512ec371c12eff44",
+      "gitBlob": "4aa2db3d8f81b0c6de381640b8e4b0c873e0d88d",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceOccurrenceReview.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "bytes": 13715,
+      "sha256": "f52c1220a05248a755491f0241088b1fce7f53550652b76b943bab767180b31b",
+      "gitBlob": "409be7e5b74e3db2e38d9297cc1680d55dbeda0f",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentSourceLocationsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "bytes": 14646,
+      "sha256": "3bfda60c65f2ee89fe42cb268e995e7bf802fe87d7b785d668899dd25940436e",
+      "gitBlob": "68dabec93127ecf4e7b61a04ffd1650e39d941d8",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "bytes": 19440,
+      "sha256": "bf89b7cc3a1b9f6dc1a405888a66bba366fe8da292afdcf154116638531dc8eb",
+      "gitBlob": "3e774d5aea6f49cd08980a1c2ee95be1f1b58b0f",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSourceOccurrenceReviewTests.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+      "custody": "retained full original R34 preimage; current99558 identity pending exact canonical-tree coupling"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSearchState.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSearchState.swift",
+      "bytes": 5241,
+      "sha256": "b83ca0b958dbd11cbdd2bde6288b85fa745b590f5694b84563f4be6a98fc1f5a",
+      "gitBlob": "15785e37c3f0167d15300ff7104c0c67a454c42a",
+      "mode": "100644"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentSearch.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentSearch.swift",
+      "bytes": 5578,
+      "sha256": "2399c733249668c97b131a3079a7f29e6904c886987da861f414481c017ee79d",
+      "gitBlob": "ef54b13bc5c678676eda2a61076cf605543954b3",
+      "mode": "100644"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSearchStateTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSearchStateTests.swift",
+      "bytes": 7178,
+      "sha256": "0efe32852ca767ff4fa6599691c4b9e20e0a4d99072a312a3f78b35e0badd697",
+      "gitBlob": "d33be69960a2a9bd38fa5339252ec01322243a32",
+      "mode": "100644",
+      "fixedRef": "99558ad19e74c3d9bea182e9617891ec6f9b8cba"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift",
+      "bytes": 3447,
+      "sha256": "97a1c6ca5ef4e0a137ba197839ea482bde28cc98befb9bea33ce8d9bd4a799fc",
+      "gitBlob": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea",
+      "mode": "100644",
+      "fixedRef": "99558ad19e74c3d9bea182e9617891ec6f9b8cba"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "bytes": 39500,
+      "sha256": "338072617bbe9a41c861fba0c9c9997eeda776db5d7c4f5786c659185c022f82",
+      "gitBlob": "c29ba9765dc40f26ea06bbc7d3bd25c1551a164e",
+      "mode": "100644",
+      "custody": "actual original R34/F1 donor; canonical identity to be coupled"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionSourceReview.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionSourceReview.swift",
+      "bytes": 9539,
+      "sha256": "13bd5766ea477dae91e438749107f592361b4722a61bb5e29df6f4765762c3e9",
+      "gitBlob": "05cee9763031abb93d38f6fea08eb0a0c81db209",
+      "mode": "100644",
+      "custody": "actual original R34/F1 donor; canonical identity to be coupled"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 30295,
+      "sha256": "d6c4bbd55d3bba4248dbe9233ff36aa77507d19ef0d1036998102d99f4a03d32",
+      "gitBlob": "e573b7bc7ff5bb6491a72c5df43a7a1257ee6375",
+      "mode": "100644",
+      "custody": "actual original R34/F1 donor; canonical identity to be coupled"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-search-r35/preimages/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 21322,
+      "sha256": "a1ba653d9929ed529917a6516327efe876fd25eb0b855ea43d8a08fec5c4a37b",
+      "gitBlob": "c9133068393f23d355f1cc2094b1ca38da3f8c20",
+      "mode": "100644",
+      "custody": "actual original R34/F1 donor; canonical identity to be coupled"
+    }
+  ],
+  "allOriginalBytesRetained": true,
+  "scope": "41 precise Sidebar spans only; three newly authored source/fixture files; native contracts and original tests unmodified.",
+  "execution": "Own source/inverse checker only; no Swift/compiler/App/Core/Native/controller run"
+}
