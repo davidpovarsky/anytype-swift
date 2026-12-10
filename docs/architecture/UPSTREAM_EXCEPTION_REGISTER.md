@@ -1933,3 +1933,22 @@ The held producer removes IDs optimistically and awaits the original property-up
 Source verification preserves all 34 protected contracts, both original Coordinator bodies and all 76 prior App test methods. The two new fixtures contain 24 selection-review and 26 unlink/lifetime methods. They call the real production factories and VM with the existing original protocol harness, including complete membership over 100 IDs, unresolved targets, retained callbacks, optimistic-before-error publication, same-Coordinator replacement, actual parent visibility, task-local retention and distinct archive/unlink effects. They do not substitute a model-only helper for the real UI action.
 
 All 50 new tests and all existing App, Swift compilation, Native, mounted UI, Hebrew/RTL, device and storage/reopen acceptance remain NOT_RUN for this candidate. Static whole-body/inverse and target-membership checks do not imply runtime acceptance. Source publication is isolated and follows the distinct source peer; the shared candidate and original producers remain separately owned.
+
+
+## R78 — original QuestionStudy filtered navigation (2026-12-10)
+
+This original consumer continuation adds transient query, question-kind, resolved-state and last-read availability filters inside the captured QuestionStudy navigation index. The existing PinkhaResearchBoardProjection supplies all text, kind and state matching. The complete captured working set and its original order remain the authority; a visible filtered slice never substitutes for hidden questions, missing witnesses or complete payload validation.
+
+Original paths extended:
+- Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift
+- Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift
+
+New genuine fixture paths:
+- Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFilteredNavigationTests.swift
+- AnytypeTests/PinkhaResearchQuestionStudyFilterLifetimeTests.swift
+
+The production row, Return, Clear and Close factories retain the rendered index visit and filter identity. Continuous native TextField/Picker bindings accept coalesced edits in the same visit while refusing a retired visit. Selection delegates to the unchanged Session.select and its original full-authority read; Return may target an origin hidden by the local filter. Close invokes the real original dismissal closure and does not acknowledge read completion. The original review/editor/removal/state-write lifecycle remains unchanged.
+
+This section is appended once after the complete 244,381-byte R76 register on commit 71ea9c97cbad2f9bcb7d9fee65803ccb1e38d4eb. Seventeen original protected bodies, all seven complete prior Core fixtures and their 76 methods, all 45 original named production function bodies, and the four original target configurations are preserved.
+
+New fixtures contain 25 Core and 31 App methods, including full hidden-payload validation, same-origin reentry, raw UTF-8 identity, actual saved callbacks and a controlled suspended-read boundary. All new and prior runtime results remain NOT_RUN. Source conservation and any subsequent independent source/publication review are separate from Swift, App, mounted, device and Native acceptance. Original producers, WorkspaceModel, reader/editor routes and repositories are not changed.

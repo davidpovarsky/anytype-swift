@@ -245,6 +245,7 @@ struct PinkhaResearchQuestionStudyView: View {
         Group {
             if let ticket = state.navigationIndex {
                 PinkhaResearchQuestionStudyIndexView(session: session, ticket: ticket)
+                    .id(ticket.id)
             } else {
                 PinkhaResearchQuestionReviewView(model: session.model, question: state.current.question,
                     study: .init(position: state.index + 1, count: state.entries.count,
@@ -268,26 +269,226 @@ struct PinkhaResearchQuestionStudyView: View {
     }
 }
 
+/// The actual index View owns this presentation. Its boundary delegates selection
+/// to the original Session.select; it never reads or writes native metadata.
+@Observable
+@MainActor
+final class PinkhaResearchQuestionStudyFilterPresentation {
+    typealias Study = PinkhaResearchQuestionStudy
+    typealias Projection = Study.FilteredNavigationIndex
+    typealias Filter = Study.NavigationFilter
+
+    struct Boundary {
+        let study: @MainActor () -> Study?
+        let isCurrent: @MainActor () -> Bool
+        /// True means the original session entered checking, not read acceptance.
+        let select: @MainActor (UUID, Study.NavigationIndex) -> Bool
+    }
+
+    private let boundary: Boundary
+    private(set) var filter = Filter()
+    private(set) var projection: Projection?
+    private(set) var error: Error?
+    private(set) var isAdmitting = false
+    private(set) var isRetired = true
+    private var indexID: UUID?
+    private var visitID = UUID()
+
+    init(boundary: Boundary) { self.boundary = boundary }
+
+    func activate(_ index: Study.NavigationIndex) {
+        guard !Task.isCancelled, let study = boundary.study(),
+              study.navigationIndex?.id == index.id else { return }
+        // Repeated appearance/body evaluation cannot renew old action authority.
+        guard isRetired || indexID != index.id else { return }
+        visitID = UUID()
+        indexID = index.id
+        isRetired = false
+        isAdmitting = false
+        error = nil
+        rebuild(index, study: study)
+    }
+
+    var canEditFilter: Bool {
+        guard !isRetired, !isAdmitting, let projection, let study = boundary.study() else { return false }
+        return study.phase == .selecting && boundary.isCurrent()
+            && projection.matchesPresentation(in: study)
+    }
+
+    /// Native continuous TextField/Picker editing belongs to this index visit.
+    /// Each accepted value makes a new displayed projection, retiring row,
+    /// Clear and Return actions; queued keystrokes need not borrow an old query.
+    func queryChangeAction(in index: Study.NavigationIndex) -> @MainActor (String) -> Void {
+        let visit = visitID
+        return { [weak self] value in
+            self?.update(in: index, visit: visit) { $0.query = value }
+        }
+    }
+
+    func kindChangeAction(in index: Study.NavigationIndex) -> @MainActor (PinkhaQuestionKind?) -> Void {
+        let visit = visitID
+        return { [weak self] value in
+            self?.update(in: index, visit: visit) { $0.questionKind = value }
+        }
+    }
+
+    func includesResolvedChangeAction(in index: Study.NavigationIndex) -> @MainActor (Bool) -> Void {
+        let visit = visitID
+        return { [weak self] value in
+            self?.update(in: index, visit: visit) { $0.includesResolved = value }
+        }
+    }
+
+    func availabilityChangeAction(in index: Study.NavigationIndex) -> @MainActor (Study.NavigationAvailability) -> Void {
+        let visit = visitID
+        return { [weak self] value in
+            self?.update(in: index, visit: visit) { $0.availability = value }
+        }
+    }
+
+    /// This exact factory supplies the production row and Return Buttons.
+    func selectionAction(_ target: Study.FilteredNavigationTarget,
+                         from rendered: Projection) -> @MainActor () -> Void {
+        let visit = visitID
+        var used = false
+        return { [weak self] in
+            guard !used else { return }
+            used = true
+            guard !Task.isCancelled, let self,
+                  self.accepts(rendered, visit: visit), !self.isAdmitting,
+                  self.boundary.isCurrent(), let study = self.boundary.study() else { return }
+            do {
+                let id = try rendered.target(target, in: study, currentFilter: self.filter)
+                self.error = nil
+                // Consume presentation admission before the original session
+                // begins its real authorized asynchronous read.
+                self.isAdmitting = true
+                if !self.boundary.select(id, rendered.index) {
+                    self.isAdmitting = false
+                    self.error = PinkhaResearchError.missingItem
+                }
+            } catch {
+                if self.accepts(rendered, visit: visit) { self.error = error }
+            }
+        }
+    }
+
+    func resetAction(from rendered: Projection) -> @MainActor () -> Void {
+        let visit = visitID
+        var used = false
+        return { [weak self] in
+            guard !used else { return }
+            used = true
+            guard !Task.isCancelled, let self,
+                  self.accepts(rendered, visit: visit), self.canEditFilter,
+                  let study = self.boundary.study() else { return }
+            do {
+                try rendered.validate(in: study, currentFilter: self.filter)
+                self.filter = Filter()
+                self.error = nil
+                self.rebuild(rendered.index, study: study)
+            } catch {
+                if self.accepts(rendered, visit: visit) { self.error = error }
+            }
+        }
+    }
+
+    /// Closing needs matching presentation identity, including while checking;
+    /// it never requires read/write permission and never acknowledges a read.
+    func closeAction(from rendered: Projection,
+                     dismiss: @escaping @MainActor () -> Void) -> @MainActor () -> Void {
+        let visit = visitID
+        var used = false
+        return { [weak self] in
+            guard !used else { return }
+            used = true
+            guard let self, self.accepts(rendered, visit: visit),
+                  let study = self.boundary.study(),
+                  rendered.matchesPresentation(in: study) else { return }
+            self.retire(in: rendered.index)
+            dismiss()
+        }
+    }
+
+    func retire(in index: Study.NavigationIndex) {
+        guard indexID == index.id else { return }
+        isRetired = true
+        isAdmitting = false
+        projection = nil
+        indexID = nil
+        visitID = UUID()
+    }
+
+    private func update(in index: Study.NavigationIndex, visit: UUID, change: (inout Filter) -> Void) {
+        guard !Task.isCancelled, visitID == visit, indexID == index.id, canEditFilter,
+              let study = boundary.study() else { return }
+        var next = filter
+        change(&next)
+        guard next != filter else { return }
+        filter = next
+        error = nil
+        rebuild(index, study: study)
+    }
+
+    private func rebuild(_ index: Study.NavigationIndex, study: Study) {
+        do {
+            projection = try Projection(study: study, index: index, filter: filter)
+        } catch {
+            projection = nil
+            self.error = error
+        }
+    }
+
+    private func accepts(_ rendered: Projection, visit: UUID) -> Bool {
+        !isRetired && visitID == visit && indexID == rendered.index.id
+            && projection?.id == rendered.id && filter == rendered.filter
+    }
+}
+
 /// Replaces only the inner card while the same original outer review sheet stays
-/// alive. List instantiates visible rows lazily; stable UUIDs remain the identity.
+/// alive. The full working set stays in the original state; rows are a view of it.
 private struct PinkhaResearchQuestionStudyIndexView: View {
     let session: PinkhaResearchQuestionStudySession
     let ticket: PinkhaResearchQuestionStudy.NavigationIndex
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
+    @State private var navigation: PinkhaResearchQuestionStudyFilterPresentation
+
+    init(session: PinkhaResearchQuestionStudySession,
+         ticket: PinkhaResearchQuestionStudy.NavigationIndex) {
+        self.session = session
+        self.ticket = ticket
+        _navigation = State(initialValue: PinkhaResearchQuestionStudyFilterPresentation(boundary: .init(
+            study: { [weak session] in session?.state },
+            isCurrent: { [weak session] in session?.isCurrent == true },
+            select: { [weak session] id, index in
+                guard let session else { return false }
+                session.select(id, from: index)
+                return session.state.phase == .checking
+                    && session.state.navigationIndex?.id == index.id
+            })))
+    }
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
 
     var body: some View {
         let state = session.state
-        let canSelect = state.phase == .selecting
+        let rendered = navigation.projection
+        let canSelect = state.phase == .selecting && session.isCurrent && navigation.canEditFilter
         NavigationStack {
             List {
                 Section {
                     AnytypeText(tr("\(state.entries.count) קושיות בסבב הנוכחי",
                                    "\(state.entries.count) questions in this working set"),
                                 style: .bodyRegular)
+                    if let rendered {
+                        AnytypeText(tr("\(rendered.entries.count) מתוך \(rendered.capturedCount) בסינון הנוכחי",
+                                       "\(rendered.entries.count) of \(rendered.capturedCount) match these filters"),
+                                    style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-question-study-filter-count")
+                    }
                     if !session.isCurrent {
                         AnytypeText(tr("הרשימה השתנתה או אינה זמינה. חזור לקושיה ורענן את הסבב.",
                                        "The snapshot changed or is unavailable. Return to the question and refresh the working set."),
@@ -295,53 +496,101 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-question-study-index-stale")
                     }
-                    if !canSelect {
+                    if state.phase != .selecting {
                         ProgressView(tr("בודק את הקושיות…", "Checking questions…"))
                             .accessibilityIdentifier("pinkha-question-study-index-checking")
+                    }
+                    if let error = navigation.error {
+                        AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-question-study-filter-error")
                     }
                 } footer: {
                     Text(tr("מופיעות כאן רק הקושיות שנכללו בפתיחת הסבב, בסדר המקורי שלהן.",
                             "Only the questions captured when this working set opened appear here, in their original order."))
                 }
+                Section(tr("סינון בסבב", "Filter this working set")) {
+                    TextField(tr("חיפוש בקושיה ובתירוץ", "Search question and resolution"), text: Binding(
+                        get: { navigation.filter.query },
+                        set: navigation.queryChangeAction(in: ticket)))
+                        .accessibilityIdentifier("pinkha-question-study-filter-query")
+                    Picker(tr("סוג", "Kind"), selection: Binding(
+                        get: { navigation.filter.questionKind },
+                        set: navigation.kindChangeAction(in: ticket))) {
+                        Text(tr("כל הסוגים", "All kinds")).tag(Optional<PinkhaQuestionKind>.none)
+                        ForEach(PinkhaResearchQuestionKindText.orderedKinds, id: \.self) { kind in
+                            Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he))
+                                .tag(Optional(kind))
+                        }
+                    }
+                    .accessibilityIdentifier("pinkha-question-study-filter-kind")
+                    Toggle(tr("כולל קושיות שנפתרו", "Include resolved questions"), isOn: Binding(
+                        get: { navigation.filter.includesResolved },
+                        set: navigation.includesResolvedChangeAction(in: ticket)))
+                        .accessibilityIdentifier("pinkha-question-study-filter-resolved")
+                    Picker(tr("זמינות", "Availability"), selection: Binding(
+                        get: { navigation.filter.availability },
+                        set: navigation.availabilityChangeAction(in: ticket))) {
+                        Text(tr("כולן", "All")).tag(PinkhaResearchQuestionStudy.NavigationAvailability.all)
+                        Text(tr("קיימות בקריאה האחרונה", "Present in the last read"))
+                            .tag(PinkhaResearchQuestionStudy.NavigationAvailability.available)
+                        Text(tr("חסרות בקריאה האחרונה", "Absent from the last read"))
+                            .tag(PinkhaResearchQuestionStudy.NavigationAvailability.missing)
+                    }
+                    .accessibilityIdentifier("pinkha-question-study-filter-availability")
+                    if let rendered {
+                        Button(tr("ניקוי הסינון", "Clear filters"),
+                               action: navigation.resetAction(from: rendered))
+                            .disabled(!navigation.filter.isActive)
+                            .accessibilityIdentifier("pinkha-question-study-filter-clear")
+                    }
+                }
+                .disabled(!canSelect)
                 Section {
-                    ForEach(state.entries) { entry in
-                        Button {
-                            session.select(entry.id, from: ticket)
-                        } label: {
-                            HStack(alignment: .top, spacing: 12) {
-                                VStack(alignment: .leading, spacing: 6) {
-                                    if let position = state.position(of: entry.id) {
-                                        AnytypeText(tr("קושיה \(position + 1)", "Question \(position + 1)"),
+                    if let rendered {
+                        if rendered.entries.isEmpty {
+                            AnytypeText(tr("אין קושיות התואמות לסינון. הסבב המלא נשמר.",
+                                           "No questions match these filters. The complete working set is retained."),
+                                        style: .bodyRegular)
+                                .accessibilityIdentifier("pinkha-question-study-filter-empty")
+                        }
+                        ForEach(rendered.entries) { entry in
+                            Button(action: navigation.selectionAction(.question(entry.id), from: rendered)) {
+                                HStack(alignment: .top, spacing: 12) {
+                                    VStack(alignment: .leading, spacing: 6) {
+                                        if let position = state.position(of: entry.id) {
+                                            AnytypeText(tr("קושיה \(position + 1)", "Question \(position + 1)"),
+                                                        style: .caption1Regular)
+                                                .foregroundStyle(Color.Text.secondary)
+                                        }
+                                        AnytypeText(entry.question.text, style: .bodyRegular)
+                                            .lineLimit(3)
+                                            .fixedSize(horizontal: false, vertical: true)
+                                        AnytypeText(PinkhaResearchQuestionKindText.label(entry.question.kind, hebrew: he),
                                                     style: .caption1Regular)
                                             .foregroundStyle(Color.Text.secondary)
+                                        AnytypeText(entry.isMissing
+                                            ? tr("אינה קיימת בקריאה העדכנית · הטקסט האחרון נשמר לעיון",
+                                                 "Absent from the current read · last accepted text retained")
+                                            : entry.question.state == .resolved
+                                                ? tr("נפתר", "Resolved") : tr("פתוח", "Open"),
+                                            style: .caption1Regular)
+                                            .foregroundStyle(Color.Text.secondary)
                                     }
-                                    AnytypeText(entry.question.text, style: .bodyRegular)
-                                        .lineLimit(3)
-                                        .fixedSize(horizontal: false, vertical: true)
-                                    AnytypeText(PinkhaResearchQuestionKindText.label(entry.question.kind, hebrew: he),
-                                                style: .caption1Regular)
-                                        .foregroundStyle(Color.Text.secondary)
-                                    AnytypeText(entry.isMissing
-                                        ? tr("אינה קיימת בקריאה העדכנית · הטקסט האחרון נשמר לעיון",
-                                             "Absent from the current read · last accepted text retained")
-                                        : entry.question.state == .resolved
-                                            ? tr("נפתר", "Resolved") : tr("פתוח", "Open"),
-                                        style: .caption1Regular)
-                                        .foregroundStyle(Color.Text.secondary)
+                                    .frame(maxWidth: .infinity, alignment: .leading)
+                                    if entry.id == ticket.originQuestionID {
+                                        Image(systemName: "checkmark")
+                                            .accessibilityHidden(true)
+                                    }
                                 }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                if entry.id == ticket.originQuestionID {
-                                    Image(systemName: "checkmark")
-                                        .accessibilityHidden(true)
-                                }
+                                .contentShape(Rectangle())
                             }
-                            .contentShape(Rectangle())
+                            .buttonStyle(.plain)
+                            .disabled(!canSelect)
+                            .accessibilityValue(entry.id == ticket.originQuestionID
+                                ? tr("הקושיה הנוכחית", "Current question") : "")
+                            .accessibilityIdentifier("pinkha-question-study-index-row-\(entry.id.uuidString)")
                         }
-                        .buttonStyle(.plain)
-                        .disabled(!canSelect || !session.isCurrent)
-                        .accessibilityValue(entry.id == ticket.originQuestionID
-                            ? tr("הקושיה הנוכחית", "Current question") : "")
-                        .accessibilityIdentifier("pinkha-question-study-index-row-\(entry.id.uuidString)")
                     }
                 }
             }
@@ -349,18 +598,24 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("חזרה לקושיה", "Return to question")) {
-                        session.select(ticket.originQuestionID, from: ticket)
+                    if let rendered {
+                        Button(tr("חזרה לקושיה", "Return to question"),
+                               action: navigation.selectionAction(.origin, from: rendered))
+                            .disabled(!canSelect)
+                            .accessibilityIdentifier("pinkha-question-study-index-cancel")
                     }
-                    .disabled(!canSelect)
-                    .accessibilityIdentifier("pinkha-question-study-index-cancel")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(tr("סגירת הסבב", "Close working set")) { dismiss() }
-                        .accessibilityIdentifier("pinkha-question-study-index-close")
+                    if let rendered {
+                        Button(tr("סגירת הסבב", "Close working set"),
+                               action: navigation.closeAction(from: rendered, dismiss: { dismiss() }))
+                            .accessibilityIdentifier("pinkha-question-study-index-close")
+                    }
                 }
             }
         }
+        .onAppear { navigation.activate(ticket) }
+        .onDisappear { navigation.retire(in: ticket) }
         .presentationDetents([.medium, .large])
         .accessibilityIdentifier("pinkha-question-study-index-list")
     }

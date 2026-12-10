@@ -447,3 +447,123 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         request.sessionID == id && request.epoch == epoch && refresh?.id == request.id
     }
 }
+
+
+// MARK: - Focused navigation inside the captured question working set
+
+extension PinkhaResearchQuestionStudy {
+    /// Display choices only. They never replace the captured entries or native
+    /// authority carried by the original NavigationIndex and Action.
+    public enum NavigationAvailability: String, CaseIterable, Hashable, Sendable {
+        case all, available, missing
+    }
+
+    public struct NavigationFilter: Sendable, Equatable {
+        public var query: String
+        public var questionKind: PinkhaQuestionKind?
+        public var includesResolved: Bool
+        public var availability: NavigationAvailability
+
+        public init(query: String = "", questionKind: PinkhaQuestionKind? = nil,
+                    includesResolved: Bool = true,
+                    availability: NavigationAvailability = .all) {
+            self.query = query
+            self.questionKind = questionKind
+            self.includesResolved = includesResolved
+            self.availability = availability
+        }
+
+        public var isActive: Bool {
+            query.contains { !$0.isWhitespace } || questionKind != nil
+                || !includesResolved || availability != .all
+        }
+
+        /// Search matching may ignore case/diacritics; action identity may not.
+        public static func == (lhs: Self, rhs: Self) -> Bool {
+            lhs.query.utf8.elementsEqual(rhs.query.utf8)
+                && lhs.questionKind == rhs.questionKind
+                && lhs.includesResolved == rhs.includesResolved
+                && lhs.availability == rhs.availability
+        }
+    }
+
+    public enum FilteredNavigationTarget: Sendable {
+        case question(UUID), origin
+    }
+
+    public struct FilteredNavigationIndex: Sendable, Identifiable {
+        public let id = UUID()
+        public let index: NavigationIndex
+        public let filter: NavigationFilter
+        public let entries: [Entry]
+        public let capturedCount: Int
+        public let capturedMissingCount: Int
+        private let originalEntries: [Entry]
+        private let visibleIDs: Set<UUID>
+        private let reviewID: UUID
+
+        public init(study: PinkhaResearchQuestionStudy, index: NavigationIndex,
+                    filter: NavigationFilter) throws {
+            guard study.reviewIsVisible, study.matches(index),
+                  study.phase == .selecting || study.phase == .checking else {
+                throw PinkhaResearchError.missingItem
+            }
+            self.index = index
+            self.filter = filter
+            originalEntries = study.entries
+            capturedCount = study.entries.count
+            capturedMissingCount = study.entries.lazy.filter(\.isMissing).count
+            reviewID = study.reviewID
+
+            // The existing board supplies the actual query/type/state matching.
+            // Build it once per accepted input/filter, never once for each row.
+            let matches = PinkhaResearchBoardProjection(
+                spaceID: study.scope.spaceID, sources: [],
+                questions: study.entries.map(\.question), related: nil,
+                query: filter.query, includesResolved: filter.includesResolved,
+                questionKind: filter.questionKind)
+            let matchingIDs = Set(matches.questions.map(\.id))
+            entries = study.entries.filter { entry in
+                guard matchingIDs.contains(entry.id) else { return false }
+                switch filter.availability {
+                case .all: return true
+                case .available: return !entry.isMissing
+                case .missing: return entry.isMissing
+                }
+            }
+            visibleIDs = Set(entries.map(\.id))
+        }
+
+        /// Cheap presentation identity. The action boundary below also checks
+        /// every captured payload, including entries outside the visible filter.
+        public func matchesPresentation(in study: PinkhaResearchQuestionStudy) -> Bool {
+            study.reviewIsVisible && study.reviewID == reviewID
+                && study.matches(index)
+                && (study.phase == .selecting || study.phase == .checking)
+        }
+
+        public func validate(in study: PinkhaResearchQuestionStudy,
+                             currentFilter: NavigationFilter) throws {
+            try Task.checkCancellation()
+            guard study.phase == .selecting, matchesPresentation(in: study),
+                  filter == currentFilter, study.entries == originalEntries else {
+                throw PinkhaResearchError.missingItem
+            }
+        }
+
+        /// The return action intentionally accepts an origin hidden by the
+        /// filter. Both results still go through the unchanged beginSelection.
+        public func target(_ target: FilteredNavigationTarget,
+                           in study: PinkhaResearchQuestionStudy,
+                           currentFilter: NavigationFilter) throws -> UUID {
+            try validate(in: study, currentFilter: currentFilter)
+            switch target {
+            case .question(let id):
+                guard visibleIDs.contains(id) else { throw PinkhaResearchError.missingItem }
+                return id
+            case .origin:
+                return index.originQuestionID
+            }
+        }
+    }
+}
