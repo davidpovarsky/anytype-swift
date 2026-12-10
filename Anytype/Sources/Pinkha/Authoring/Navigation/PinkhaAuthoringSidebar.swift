@@ -63,6 +63,23 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         }
     }
 
+    @Published private(set) var sectionLinkReview: SectionLinkReview?
+    private(set) var sectionLinkVisit = UUID()
+
+    @MainActor
+    final class SectionLinkReview {
+        var value: PinkhaDocumentSectionLinkReview
+        let context: PinkhaNativeBlockNavigation.Context
+        let presentation: UUID
+        let visit: UUID
+
+        init(value: PinkhaDocumentSectionLinkReview, context: PinkhaNativeBlockNavigation.Context,
+             presentation: UUID, visit: UUID) {
+            self.value = value; self.context = context
+            self.presentation = presentation; self.visit = visit
+        }
+    }
+
     @Published private(set) var searchState = PinkhaDocumentSearchState()
     @Published private(set) var searchFailure: String?
     @Published private(set) var sectionSearch = PinkhaDocumentSectionSearch()
@@ -80,6 +97,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
             if newValue.page != state.page || newValue.documentFacet != state.documentFacet
                 || newValue.isPresented != state.isPresented {
                 retireDocumentSearchPresentation(resetScope: newValue.page != .document || !newValue.isPresented)
+                retireSectionLinkReview()
             }
             if newValue.page != state.page || (!state.isPresented && newValue.isPresented) {
                 libraryPresentationID = UUID()
@@ -286,6 +304,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func cancelLinkOccurrencesReview() {
+        retireSectionLinkReview()
         // Rotate before any replacement/departure can publish new authority.
         linkOccurrencesGeneration = UUID()
         linkOccurrencesReview?.value.retire()
@@ -367,6 +386,148 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         } catch {
             guard linkOccurrencesReview === review, generation == linkOccurrencesGeneration else { return }
             cancelLinkOccurrencesReview()
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    // Chapter review is a display adapter over the ORIGINAL complete link
+    // review. A local presentation token never grants native read authority.
+    func acceptsSectionLinkVisit(_ visit: UUID, presentation: UUID) -> Bool {
+        guard observing, isCurrent(), document.isOpened, state.isPresented,
+              state.page == .document, state.documentFacet == .links,
+              visit == sectionLinkVisit, presentation == sectionContents.presentationID,
+              sectionContents.projection != nil, let preferenceKey else { return false }
+        return preferenceKey.utf8.elementsEqual(PinkhaSidebarState.preferenceKey(
+            accountID: linkOccurrencesAccountID, spaceID: document.spaceId,
+            objectID: document.objectId, windowID: linkOccurrencesWindowID).utf8)
+    }
+
+    var displayedSectionLinkReview: SectionLinkReview? {
+        guard let review = sectionLinkReview,
+              acceptsSectionLinkVisit(review.visit, presentation: review.presentation),
+              !review.value.isRetired else { return nil }
+        return review
+    }
+
+    func retireSectionLinkReview() {
+        sectionLinkVisit = UUID()
+        sectionLinkReview?.value.retire()
+        if sectionLinkReview != nil { sectionLinkReview = nil }
+    }
+
+    func performSectionLinkAction(_ operation: PinkhaDocumentSectionLinkRenderedAction.Operation,
+                                  visit: UUID, presentation: UUID,
+                                  openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?) {
+        guard acceptsSectionLinkVisit(visit, presentation: presentation) else { return }
+        switch operation {
+        case .begin:
+            beginSectionLinkReview(visit: visit, presentation: presentation)
+        case .close(let reviewID):
+            guard sectionLinkReview?.value.id == reviewID else { return }
+            retireSectionLinkReview()
+        case .perform(let action):
+            performSectionLinkReviewAction(action, visit: visit, presentation: presentation,
+                                           openLinkedDocument: openLinkedDocument)
+        }
+    }
+
+    private func hasCurrentSectionLinkSnapshot() -> Bool {
+        guard hasCurrentDocumentSearchSnapshot(), let previous = headingTraversal,
+              let current = try? PinkhaNativeBlockTraversal(rootID: document.objectId,
+                  container: document.infoContainer),
+              current.orderedBlocks.count == previous.orderedBlocks.count else { return false }
+        // Original BlockInformation equality covers its full content. Opaque
+        // link destinations additionally need raw UTF8 equality before admission.
+        return zip(current.orderedBlocks, previous.orderedBlocks).allSatisfy { pair in
+            if case .link(let first) = pair.0.content, case .link(let second) = pair.1.content {
+                return first.targetBlockID.utf8.elementsEqual(second.targetBlockID.utf8)
+            }
+            return true
+        }
+    }
+
+    private func beginSectionLinkReview(visit: UUID, presentation: UUID) {
+        guard acceptsSectionLinkVisit(visit, presentation: presentation) else { return }
+        // Consume the rendered admission before sampling any original Context.
+        cancelLinkOccurrencesReview()
+        let admittedVisit = sectionLinkVisit
+        do {
+            guard hasCurrentSectionLinkSnapshot(),
+                  let contents = sectionContentsInput, let headingID = sectionContents.headingID,
+                  let makeSearchContext else { throw PinkhaNativeLinkedDocument.Failure.changed }
+            let context = try makeSearchContext()
+            let current = try currentLinkOccurrences(in: context)
+            let input = try PinkhaDocumentSectionLinkReview.Input(
+                links: current.input, contents: contents, headingID: headingID)
+            let value = try PinkhaDocumentSectionLinkReview(input: input)
+            _ = try context.validate()
+            guard acceptsSectionLinkVisit(admittedVisit, presentation: presentation),
+                  hasCurrentSectionLinkSnapshot() else { throw PinkhaNativeLinkedDocument.Failure.changed }
+            sectionLinkReview = .init(value: value, context: context,
+                presentation: presentation, visit: admittedVisit)
+            error = nil
+        } catch {
+            guard admittedVisit == sectionLinkVisit else { return }
+            retireSectionLinkReview()
+            self.error = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    private func performSectionLinkReviewAction(_ action: PinkhaDocumentSectionLinkReview.Action,
+                                               visit: UUID, presentation: UUID,
+                                               openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?) {
+        guard let review = sectionLinkReview, review.value.isCurrent(action),
+              review.visit == visit, review.presentation == presentation else { return }
+        var currentItems: [PinkhaNativeSidebarItems.LinkItem] = []
+        var currentTraversal: PinkhaNativeBlockTraversal?
+        do {
+            let effect = try review.value.perform(action, current: {
+                guard self.sectionLinkReview === review,
+                      self.acceptsSectionLinkVisit(visit, presentation: presentation),
+                      self.hasCurrentSectionLinkSnapshot(),
+                      let contents = self.sectionContentsInput,
+                      let headingID = self.sectionContents.headingID else {
+                    throw PinkhaNativeLinkedDocument.Failure.changed
+                }
+                let current = try self.currentLinkOccurrences(in: review.context)
+                currentItems = current.items; currentTraversal = current.traversal
+                return try .init(links: current.input, contents: contents, headingID: headingID)
+            })
+            guard sectionLinkReview === review,
+                  acceptsSectionLinkVisit(visit, presentation: presentation),
+                  hasCurrentSectionLinkSnapshot() else { throw PinkhaNativeLinkedDocument.Failure.changed }
+            _ = try review.context.validate()
+            switch effect {
+            case .selectionChanged:
+                error = nil
+            case .reveal(let occurrence):
+                let item = try PinkhaNativeDocumentLinkOccurrences.originalItem(occurrence,
+                    in: currentItems, context: review.value.input.links.context)
+                guard let currentTraversal,
+                      review.value.input.section.contains(item.id, facet: .links) else {
+                    throw PinkhaNativeLinkedDocument.Failure.changed
+                }
+                try review.context.validate(path: currentTraversal.path(to: item.id).map(\.id))
+                navigate(item.id)
+            case .open(let occurrence):
+                guard let openLinkedDocument else { throw PinkhaNativeLinkedDocument.Failure.unavailable }
+                let item = try PinkhaNativeDocumentLinkOccurrences.originalItem(occurrence,
+                    in: currentItems, context: review.value.input.links.context)
+                let request = try prepareLinkedDocument(item)
+                _ = try review.context.validate()
+                guard sectionLinkReview === review,
+                      acceptsSectionLinkVisit(visit, presentation: presentation),
+                      hasCurrentSectionLinkSnapshot() else { throw PinkhaNativeLinkedDocument.Failure.changed }
+                // ORIGINAL Request revalidates again at the real Host dismissal.
+                openLinkedDocument(request)
+            }
+            if sectionLinkReview === review,
+               acceptsSectionLinkVisit(visit, presentation: presentation) {
+                sectionLinkReview = review
+            }
+        } catch {
+            guard sectionLinkReview === review, visit == sectionLinkVisit else { return }
+            retireSectionLinkReview()
             self.error = PinkhaAuthoringMessages.message(for: error)
         }
     }
@@ -1175,6 +1336,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     private func rebuildSectionContents(outline: PinkhaDocumentOutline?) {
+        retireSectionLinkReview()
         sectionContentsInput = outline.flatMap { try? makeSectionContentsInput(outline: $0) }
         sectionContents.refresh(input: sectionContentsInput)
         sectionSearch.refresh(input: sectionContentsInput)
@@ -1203,6 +1365,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                                                "Unable to display this section from the current document.")
             return
         }
+        retireSectionLinkReview()
         sectionContentsInput = input
         rebuildSectionContentsRows()
         error = nil
@@ -1213,6 +1376,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func retireSectionContents() {
+        retireSectionLinkReview()
         sectionContentsInput = nil
         sectionContents.invalidate()
         rebuildSectionContentsRows()
@@ -1235,6 +1399,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     func showFullDocumentContents(presentedBy token: UUID) {
         guard canPresentSectionContents, state.page == .document,
               sectionContents.returnToFullDocument(presentedBy: token) else { return }
+        retireSectionLinkReview()
         rebuildSectionContentsRows()
     }
 
@@ -1622,6 +1787,39 @@ final class PinkhaDocumentSectionSearchRenderedAction {
         { [self] in
             guard let sidebar, ObjectIdentifier(sidebar) == identity else { return }
             sidebar.performSectionSearchAction(operation, visit: visit, presentation: presentation)
+        }
+    }
+}
+
+/// This is the SAME captured-action factory used by the chapter Buttons and
+/// original-model fixtures. It does not retain or admit a replacement Sidebar.
+@MainActor
+final class PinkhaDocumentSectionLinkRenderedAction {
+    enum Operation {
+        case begin
+        case close(UUID)
+        case perform(PinkhaDocumentSectionLinkReview.Action)
+    }
+
+    private weak var sidebar: PinkhaAuthoringSidebarModel?
+    private let identity: ObjectIdentifier
+    private let visit: UUID
+    private let presentation: UUID
+    private let operation: Operation
+
+    init(sidebar: PinkhaAuthoringSidebarModel, operation: Operation) {
+        self.sidebar = sidebar
+        identity = ObjectIdentifier(sidebar)
+        visit = sidebar.sectionLinkVisit
+        presentation = sidebar.sectionContents.presentationID
+        self.operation = operation
+    }
+
+    func callback(openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil) -> () -> Void {
+        { [self] in
+            guard let sidebar, ObjectIdentifier(sidebar) == identity else { return }
+            sidebar.performSectionLinkAction(operation, visit: visit, presentation: presentation,
+                                             openLinkedDocument: openLinkedDocument)
         }
     }
 }
@@ -2465,12 +2663,25 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                     .padding(.horizontal, 16)
             }
             backlinksEntry
-            if let review = model.linkOccurrencesReview {
+            if let review = model.displayedSectionLinkReview {
+                chapterLinkReview(review)
+            } else if let review = model.linkOccurrencesReview {
                 PinkhaDocumentLinkOccurrencesView(review: review.value,
                     canOpenTarget: openLinkedDocument != nil,
                     perform: { model.performLinkOccurrenceAction($0, openLinkedDocument: openLinkedDocument) },
                     close: { model.cancelLinkOccurrencesReview() })
             } else {
+                if model.displayedSectionContents != nil {
+                    let begin = PinkhaDocumentSectionLinkRenderedAction(sidebar: model, operation: .begin)
+                    Button(action: begin.callback()) {
+                        Label(text("הפרק הזה: קישורים לפי יעד", "This chapter: links by destination"), systemImage: "square.stack")
+                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            .padding(.horizontal, 16)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!model.supportsLinkOccurrencesReview)
+                    .accessibilityIdentifier("pinkha.authoring.section.links.review.begin")
+                }
                 Button { model.beginFullDocumentLinkOccurrencesReview(presentedBy: presentationID) } label: {
                     Label(text("כל המסמך: קישורים לפי יעד", "Whole document: links by destination"), systemImage: "square.stack")
                         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
@@ -2484,6 +2695,153 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 Divider()
                 inDocumentLinks
             }
+        }
+    }
+
+    private func chapterLinkReview(_ review: PinkhaAuthoringSidebarModel.SectionLinkReview) -> some View {
+        let value = review.value
+        let close = PinkhaDocumentSectionLinkRenderedAction(sidebar: model, operation: .close(value.id))
+        return VStack(alignment: .leading, spacing: 8) {
+            Button(action: close.callback()) {
+                Label(text("חזרה לקישורי הפרק", "Back to chapter links"), systemImage: "list.bullet")
+                    .frame(minHeight: 44)
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier("pinkha.authoring.section.links.review.close")
+            Text(value.input.section.root.heading.title).font(.headline)
+                .accessibilityAddTraits(.isHeader)
+            Text(text("קישורים שנטענו בתחום הפרק בלבד. כל מופע שומר על סדרו המקורי במסמך.",
+                      "Loaded links in this chapter only. Every occurrence keeps its original document order."))
+                .font(.caption).foregroundStyle(Color.Text.secondary)
+            if let group = value.selectedGroup {
+                chapterLinkDestination(group, review: value)
+            } else {
+                chapterLinkDestinations(value)
+            }
+        }
+        .padding(.horizontal, 16)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .onChange(of: value.selectedGroupIndex) { _, _ in keyboardFocusedID = nil }
+        .accessibilityIdentifier("pinkha.authoring.section.links.review")
+    }
+
+    private func chapterLinkDestinations(_ review: PinkhaDocumentSectionLinkReview) -> some View {
+        let items = review.groups.map { group in
+            PinkhaSidebarNavigationItem(id: "chapter-link-destination-\(group.id)",
+                label: (group.occurrences.first?.title ?? text("קישור", "Link"))
+                    + ", " + text("\(group.occurrences.count) מופעים בפרק", "\(group.occurrences.count) occurrences in chapter"))
+        }
+        let ids = items.map(\.id)
+        return ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 8) {
+                    if review.groups.isEmpty {
+                        Text(text("אין קישורים בתחום הפרק.", "No links in this chapter."))
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                    ForEach(review.groups) { group in
+                        let rowID = "chapter-link-destination-\(group.id)"
+                        chapterLinkButton(items[group.id].label, systemImage: "link",
+                            action: review.action(.group(group.id)),
+                            identifier: "pinkha.authoring.section.links.destination.\(group.id)")
+                        .pinkhaSidebarKeyboardRow(id: rowID, orderedIDs: ids, focus: $keyboardFocusedID) {
+                            proxy.scrollTo($0, anchor: .center)
+                        }
+                        .accessibilityRotorEntry(id: rowID, in: rotorNamespace)
+                        .id(rowID)
+                    }
+                }
+            }
+            .pinkhaSidebarRotor(text("יעדי הקישורים בפרק", "Chapter link destinations"),
+                items: items, namespace: rotorNamespace) { proxy.scrollTo($0, anchor: .center) }
+        }
+    }
+
+    private func chapterLinkDestination(_ group: PinkhaDocumentSectionLinkReview.Group,
+                                        review: PinkhaDocumentSectionLinkReview) -> some View {
+        let selected = review.selectedOccurrenceIndex
+        let rows = group.occurrences.enumerated().map { index, occurrence in
+            PinkhaSidebarNavigationItem(id: occurrence.id,
+                label: text("מופע \(index + 1) מתוך \(group.occurrences.count)", "Occurrence \(index + 1) of \(group.occurrences.count)")
+                    + ", " + (occurrence.title ?? text("קישור", "Link")) + ", " + chapterLinkState(occurrence.targetState))
+        }
+        let ids = rows.map(\.id)
+        return VStack(alignment: .leading, spacing: 8) {
+            chapterLinkButton(text("יעדי הקישורים בפרק", "Chapter link destinations"), systemImage: "list.bullet",
+                action: review.action(.destinations), identifier: "pinkha.authoring.section.links.destinations")
+            if let occurrence = review.selectedOccurrence, let selected {
+                Text(occurrence.title ?? text("קישור", "Link")).font(.headline)
+                Text(text("מופע \(selected + 1) מתוך \(group.occurrences.count) בפרק",
+                          "Occurrence \(selected + 1) of \(group.occurrences.count) in chapter"))
+                    .font(.subheadline)
+                Text(chapterLinkState(occurrence.targetState))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+                HStack {
+                    chapterLinkButton(text("הקודם", "Previous"), systemImage: "chevron.backward",
+                        action: review.action(.previous), identifier: "pinkha.authoring.section.links.previous")
+                    Spacer(minLength: 8)
+                    chapterLinkButton(text("הבא", "Next"), systemImage: "chevron.forward",
+                        action: review.action(.next), identifier: "pinkha.authoring.section.links.next")
+                }
+                chapterLinkButton(text("הצגת הקישור בעורך", "Reveal link in editor"), systemImage: "scope",
+                    action: review.action(.reveal), identifier: "pinkha.authoring.section.links.reveal")
+                if openLinkedDocument != nil {
+                    chapterLinkButton(text("פתיחת מסמך היעד", "Open destination"), systemImage: "arrow.up.forward.square",
+                        action: review.action(.open), identifier: "pinkha.authoring.section.links.open")
+                }
+            }
+            Divider()
+            ScrollViewReader { proxy in
+                ScrollView {
+                    LazyVStack(alignment: .leading, spacing: 8) {
+                        ForEach(Array(group.occurrences.enumerated()), id: \.element.id) { index, occurrence in
+                            chapterLinkButton(rows[index].label,
+                                systemImage: selected == index ? "checkmark.circle.fill" : "circle",
+                                action: review.action(.occurrence(index)),
+                                identifier: "pinkha.authoring.section.links.occurrence.\(occurrence.id)")
+                            .accessibilityValue(selected == index ? text("נבחר", "Selected") : "")
+                            .pinkhaSidebarKeyboardRow(id: occurrence.id, orderedIDs: ids, focus: $keyboardFocusedID) {
+                                proxy.scrollTo($0, anchor: .center)
+                            }
+                            .accessibilityRotorEntry(id: occurrence.id, in: rotorNamespace)
+                            .id(occurrence.id)
+                        }
+                    }
+                }
+                .onChange(of: selected) { _, index in
+                    if let index { proxy.scrollTo(group.occurrences[index].id, anchor: .center) }
+                }
+                .pinkhaSidebarRotor(text("מופעי הקישורים בפרק", "Chapter link occurrences"),
+                    items: rows, namespace: rotorNamespace) { proxy.scrollTo($0, anchor: .center) }
+            }
+        }
+    }
+
+    private func chapterLinkButton(_ label: String, systemImage: String,
+                                   action: PinkhaDocumentSectionLinkReview.Action?,
+                                   identifier: String) -> some View {
+        let callback: () -> Void
+        if let action {
+            callback = PinkhaDocumentSectionLinkRenderedAction(sidebar: model, operation: .perform(action))
+                .callback(openLinkedDocument: openLinkedDocument)
+        } else { callback = {} }
+        return Button(action: callback) {
+            Label(label, systemImage: systemImage)
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+        }
+        .buttonStyle(.plain)
+        .disabled(action == nil)
+        .accessibilityIdentifier(identifier)
+    }
+
+    private func chapterLinkState(_ state: PinkhaDocumentLinkOccurrences.TargetState) -> String {
+        switch state {
+        case .empty: return text("לא נבחר יעד", "No target selected")
+        case .unavailable: return text("פרטי היעד אינם זמינים", "Target details unavailable")
+        case .available: return text("פרטי היעד זמינים", "Target details available")
+        case .archived: return text("היעד בארכיון", "Target is archived")
+        case .deleted: return text("היעד נמחק", "Target is deleted")
         }
     }
 
