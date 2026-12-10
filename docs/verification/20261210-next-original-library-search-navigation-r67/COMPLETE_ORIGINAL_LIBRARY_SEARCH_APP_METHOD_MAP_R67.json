@@ -1,0 +1,935 @@
+{
+  "schema": "original-library-search-real-app-fixture-map-r67",
+  "baseCommit": "d4f84742a95fc16a79d354973636e55bf7c9817f",
+  "newAppMethods": 41,
+  "newCoreMethods": 0,
+  "fixtures": [
+    {
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-library-search-navigation-r67/source/AnytypeTests/LibrarySearchNavigationTests.swift",
+      "bytes": 20491,
+      "sha256": "2bbae24f4a6f88efb07e7c05e83b99691e7f5223b2f4c55986104ad310e0c0a0",
+      "gitBlob": "e3de1adc9157ed088d4adb3c03aba674c8270a4c",
+      "repositoryPath": "AnytypeTests/LibrarySearchNavigationTests.swift",
+      "class": "LibrarySearchNavigationTests",
+      "methodCount": 21,
+      "methods": [
+        {
+          "name": "testWideSearchDispatchCallsOnlyOriginalPageNavigationOpenSearchOnce",
+          "signature": "func testWideSearchDispatchCallsOnlyOriginalPageNavigationOpenSearchOnce() throws",
+          "bytes": 1342,
+          "sha256": "895f984b20ea240e76d6a52c539692bab3fa7f289700645a0d823067fe1a741f",
+          "body": "    func testWideSearchDispatchCallsOnlyOriginalPageNavigationOpenSearchOnce() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let rawSpace = \"space-e\\u{0301}-אב\"\n        let scope = identities.scope(spaceID: rawSpace)\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        let dispatch = try XCTUnwrap(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        var searches = 0\n        var otherRoutes = 0\n        let navigation = PageNavigation(open: { _ in otherRoutes += 1 }, pushHome: { otherRoutes += 1 },\n            pop: { otherRoutes += 1 }, popToFirstInSpace: { otherRoutes += 1 },\n            replace: { _ in otherRoutes += 1 }, openSearch: { searches += 1 },\n            replaceHome: { _, _ in otherRoutes += 1 })\n        XCTAssertEqual(dispatch.requestID, request.id)\n        XCTAssertEqual(Data(dispatch.scope.spaceID.utf8), Data(rawSpace.utf8))\n        XCTAssertNil(request.overlayID)\n        XCTAssertNil(state.pendingSearch)\n        XCTAssertTrue(dispatch.perform(using: navigation))\n        XCTAssertFalse(dispatch.perform(using: navigation))\n        XCTAssertEqual(searches, 1)\n        XCTAssertEqual(otherRoutes, 0)\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 9,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 8,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testCompactSearchCannotBeTakenBeforeActualMatchingDismissal",
+          "signature": "func testCompactSearchCannotBeTakenBeforeActualMatchingDismissal() throws",
+          "bytes": 1401,
+          "sha256": "95efbc39dcbdade8f15228d9ce024443a07aff0dfbc5f73b63728a81e13484c4",
+          "body": "    func testCompactSearchCannotBeTakenBeforeActualMatchingDismissal() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let actualID = try XCTUnwrap(presentation.appear())\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(actualID)\n        let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: true))\n        XCTAssertEqual(request.overlayID, actualID)\n        XCTAssertNil(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        XCTAssertNil(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: actualID))\n        XCTAssertEqual(state.pendingSearch?.id, request.id)\n        let completion = try XCTUnwrap(presentation.dismiss())\n        XCTAssertTrue(state.overlayDidDismiss(completion))\n        let dispatch = try XCTUnwrap(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: completion))\n        var calls = 0\n        XCTAssertTrue(dispatch.perform(using: librarySearchTestNavigation { calls += 1 }))\n        XCTAssertEqual(calls, 1)\n        XCTAssertNil(presentation.dismiss())\n        XCTAssertNil(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: completion))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 33,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 9,
+            "XCTUnwrap": 4,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testOldPresentationCannotAcknowledgeNewSearchRequest",
+          "signature": "func testOldPresentationCannotAcknowledgeNewSearchRequest() throws",
+          "bytes": 1511,
+          "sha256": "345756ace66fc4862180873c0aad8486e7192543870de41e962f89cf107ba82b",
+          "body": "    func testOldPresentationCannotAcknowledgeNewSearchRequest() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        let oldPresentation = PinkhaAuthoringOverlayPresentation()\n        let currentPresentation = PinkhaAuthoringOverlayPresentation()\n        let oldID = try XCTUnwrap(oldPresentation.appear())\n        let currentID = try XCTUnwrap(currentPresentation.appear())\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(oldID)\n        let old = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: true))\n        state.overlayDidPresent(currentID)\n        let current = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: true))\n        let oldCompletion = try XCTUnwrap(oldPresentation.dismiss())\n        XCTAssertFalse(state.overlayDidDismiss(oldCompletion))\n        XCTAssertNil(state.takeSearch(id: old.id, currentScope: scope, dismissedOverlayID: oldCompletion))\n        XCTAssertNil(state.takeSearch(id: current.id, currentScope: scope, dismissedOverlayID: oldCompletion))\n        XCTAssertEqual(state.pendingSearch?.id, current.id)\n        let completion = try XCTUnwrap(currentPresentation.dismiss())\n        XCTAssertTrue(state.overlayDidDismiss(completion))\n        XCTAssertEqual(state.takeSearch(id: current.id, currentScope: scope,\n                                       dismissedOverlayID: completion)?.requestID, current.id)\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 56,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 6,
+            "XCTUnwrap": 6,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testCompactAdmissionRequiresActualOverlayAndWideAdmissionRejectsOne",
+          "signature": "func testCompactAdmissionRequiresActualOverlayAndWideAdmissionRejectsOne() throws",
+          "bytes": 676,
+          "sha256": "6f591fb68a94ec6daef7f3a766e714b0c7a657721c6502d5758b6cc63cf1bafe",
+          "body": "    func testCompactAdmissionRequiresActualOverlayAndWideAdmissionRejectsOne() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        XCTAssertNil(state.beginSearch(scope: scope, requiresOverlay: true))\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let id = try XCTUnwrap(presentation.appear())\n        state.overlayDidPresent(id)\n        XCTAssertNil(state.beginSearch(scope: scope, requiresOverlay: false))\n        XCTAssertNotNil(state.beginSearch(scope: scope, requiresOverlay: true))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 80,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testWideSearchRejectsInventedDismissalWithoutConsumingPendingRequest",
+          "signature": "func testWideSearchRejectsInventedDismissalWithoutConsumingPendingRequest() throws",
+          "bytes": 649,
+          "sha256": "c6ca13bca3d4ae0b1eed422062156b6017d7fabe9d6091b0fe10f83e6573f3c4",
+          "body": "    func testWideSearchRejectsInventedDismissalWithoutConsumingPendingRequest() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        XCTAssertNil(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: UUID()))\n        XCTAssertEqual(state.pendingSearch?.id, request.id)\n        XCTAssertNotNil(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 93,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testWrongRequestIdentityLeavesCurrentSearchPending",
+          "signature": "func testWrongRequestIdentityLeavesCurrentSearchPending() throws",
+          "bytes": 669,
+          "sha256": "1cfee3b29118a8095bf56dcefd5a90134d90010cc079dbe04ca7c109c80eafd1",
+          "body": "    func testWrongRequestIdentityLeavesCurrentSearchPending() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        XCTAssertNil(state.takeSearch(id: UUID(), currentScope: scope, dismissedOverlayID: nil))\n        XCTAssertEqual(state.pendingSearch?.id, request.id)\n        XCTAssertEqual(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: nil)?.requestID,\n                       request.id)\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 104,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testEachMissingRawIdentityRejectsSearchAdmission",
+          "signature": "func testEachMissingRawIdentityRejectsSearchAdmission()",
+          "bytes": 650,
+          "sha256": "cbc4ce98c6d02a80c93eb2e8e4e165560bc0aac52a82a48007770dbd5340c211",
+          "body": "    func testEachMissingRawIdentityRejectsSearchAdmission() {\n        let identities = LibrarySearchIdentityFixture()\n        let invalid = [identities.scope(accountID: \"\"), identities.scope(spaceID: \"\"),\n                       identities.scope(objectID: \"\"), identities.scope(windowID: \"\")]\n        for scope in invalid {\n            var state = PinkhaAuthoringLibraryNavigation()\n            XCTAssertFalse(state.canBegin(scope: scope, requiresOverlay: false))\n            XCTAssertNil(state.beginSearch(scope: scope, requiresOverlay: false))\n            XCTAssertNil(state.pendingSearch)\n        }\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 116,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testChangingAnyRawAccountSpaceDocumentOrWindowRejectsSearchTake",
+          "signature": "func testChangingAnyRawAccountSpaceDocumentOrWindowRejectsSearchTake() throws",
+          "bytes": 837,
+          "sha256": "3165855baaf4366d5c06d30c73b7bed07d8178bbde7c8a500cd80487730c8eb4",
+          "body": "    func testChangingAnyRawAccountSpaceDocumentOrWindowRejectsSearchTake() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let original = identities.scope()\n        let replacements = [identities.scope(accountID: \"another-account\"),\n            identities.scope(spaceID: \"another-space\"), identities.scope(objectID: \"another-document\"),\n            identities.scope(windowID: \"another-window\")]\n        for replacement in replacements {\n            var state = PinkhaAuthoringLibraryNavigation()\n            let request = try XCTUnwrap(state.beginSearch(scope: original, requiresOverlay: false))\n            XCTAssertNil(state.takeSearch(id: request.id, currentScope: replacement, dismissedOverlayID: nil))\n            XCTAssertNil(state.pendingSearch)\n        }\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 129,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testCanonicalEquivalentUnicodeIsNotTheSameOriginalSearchScope",
+          "signature": "func testCanonicalEquivalentUnicodeIsNotTheSameOriginalSearchScope() throws",
+          "bytes": 1076,
+          "sha256": "20872dc5130472d898061644833606acb1efefa6d2d27c4b445c6725fe8beef5",
+          "body": "    func testCanonicalEquivalentUnicodeIsNotTheSameOriginalSearchScope() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let composed = \"é\"\n        let decomposed = \"e\\u{0301}\"\n        XCTAssertEqual(composed, decomposed)\n        let pairs = [(identities.scope(accountID: composed), identities.scope(accountID: decomposed)),\n            (identities.scope(spaceID: composed), identities.scope(spaceID: decomposed)),\n            (identities.scope(objectID: composed), identities.scope(objectID: decomposed)),\n            (identities.scope(windowID: composed), identities.scope(windowID: decomposed))]\n        for (before, after) in pairs {\n            XCTAssertNotEqual(before, after)\n            var state = PinkhaAuthoringLibraryNavigation()\n            let request = try XCTUnwrap(state.beginSearch(scope: before, requiresOverlay: false))\n            XCTAssertNil(state.takeSearch(id: request.id, currentScope: after, dismissedOverlayID: nil))\n            XCTAssertNil(state.pendingSearch)\n        }\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 144,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testReplacementOfAnyOriginalObjectIdentityRejectsSearchTake",
+          "signature": "func testReplacementOfAnyOriginalObjectIdentityRejectsSearchTake() throws",
+          "bytes": 824,
+          "sha256": "871f44ff1f5446aa36a0a57fa90b8422b2731ebc731859c5429319f983f87105",
+          "body": "    func testReplacementOfAnyOriginalObjectIdentityRejectsSearchTake() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let replacement = NSObject()\n        let scope = identities.scope()\n        let others = [identities.scope(editor: replacement), identities.scope(model: replacement),\n                      identities.scope(document: replacement), identities.scope(window: replacement)]\n        for other in others {\n            var state = PinkhaAuthoringLibraryNavigation()\n            let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n            XCTAssertNil(state.takeSearch(id: request.id, currentScope: other, dismissedOverlayID: nil))\n            XCTAssertNil(state.pendingSearch)\n        }\n        withExtendedLifetime((identities, replacement)) {}\n    }",
+          "declarationLine": 163,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testNewLibraryVisitCannotConsumeEarlierSearchRequest",
+          "signature": "func testNewLibraryVisitCannotConsumeEarlierSearchRequest() throws",
+          "bytes": 615,
+          "sha256": "782f9599d3134894ed25758126fed5f6e0ac355b44695405a118c5072a864b21",
+          "body": "    func testNewLibraryVisitCannotConsumeEarlierSearchRequest() throws {\n        let identities = LibrarySearchIdentityFixture()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: identities.scope(), requiresOverlay: false))\n        let later = identities.scope(visit: UUID())\n        XCTAssertNil(state.takeSearch(id: request.id, currentScope: later, dismissedOverlayID: nil))\n        XCTAssertNil(state.pendingSearch)\n        XCTAssertNotNil(state.beginSearch(scope: later, requiresOverlay: false))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 178,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testRepeatedSearchAdmissionCannotReplaceOriginalPendingRequest",
+          "signature": "func testRepeatedSearchAdmissionCannotReplaceOriginalPendingRequest() throws",
+          "bytes": 604,
+          "sha256": "ee28111fddb6e6d685dbc7d0e38a7c1d745c233eee7680decfb95450d07deb1e",
+          "body": "    func testRepeatedSearchAdmissionCannotReplaceOriginalPendingRequest() throws {\n        let identities = LibrarySearchIdentityFixture()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: identities.scope(), requiresOverlay: false))\n        XCTAssertNil(state.beginSearch(scope: identities.scope(), requiresOverlay: false))\n        XCTAssertNil(state.beginSearch(scope: identities.scope(visit: UUID()), requiresOverlay: false))\n        XCTAssertEqual(state.pendingSearch?.id, request.id)\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 189,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testPendingRecentAndSearchUseTheSameExclusiveAdmission",
+          "signature": "func testPendingRecentAndSearchUseTheSameExclusiveAdmission() throws",
+          "bytes": 987,
+          "sha256": "1128e9387e827ec924c038e9c2165dd84423e58d6350ae58bb1a798800b0fc9a",
+          "body": "    func testPendingRecentAndSearchUseTheSameExclusiveAdmission() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        let destinations: [RecentWidgetType] = [.recentOpen, .recentEdit]\n        for destination in destinations {\n            var state = PinkhaAuthoringLibraryNavigation()\n            let recent = try XCTUnwrap(state.begin(destination: destination, scope: scope, requiresOverlay: false))\n            XCTAssertNil(state.beginSearch(scope: scope, requiresOverlay: false))\n            XCTAssertEqual(state.pending?.id, recent.id)\n            state.retire()\n            let search = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n            XCTAssertNil(state.begin(destination: destination, scope: scope, requiresOverlay: false))\n            XCTAssertEqual(state.pendingSearch?.id, search.id)\n            XCTAssertNil(state.pending)\n        }\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 199,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 5,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testConsumedSearchBlocksRecentAndSearchUntilANewVisit",
+          "signature": "func testConsumedSearchBlocksRecentAndSearchUntilANewVisit() throws",
+          "bytes": 853,
+          "sha256": "762426209f1b81de8f2b2f025b2e1850679c2e5e8115ea97a3828cfadde366bc",
+          "body": "    func testConsumedSearchBlocksRecentAndSearchUntilANewVisit() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        _ = try XCTUnwrap(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        XCTAssertNil(state.beginSearch(scope: scope, requiresOverlay: false))\n        XCTAssertNil(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: false))\n        XCTAssertNil(state.begin(destination: .recentEdit, scope: scope, requiresOverlay: false))\n        XCTAssertNotNil(state.beginSearch(scope: identities.scope(visit: UUID()), requiresOverlay: false))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 217,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testConsumedRecentAlsoBlocksSearchInTheSameVisit",
+          "signature": "func testConsumedRecentAlsoBlocksSearchInTheSameVisit() throws",
+          "bytes": 664,
+          "sha256": "0007b61fc2240a6e450aa0db70ee9a3da3e165235e11d635cd264ef274a16ad0",
+          "body": "    func testConsumedRecentAlsoBlocksSearchInTheSameVisit() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let recent = try XCTUnwrap(state.begin(destination: .recentEdit, scope: scope, requiresOverlay: false))\n        _ = try XCTUnwrap(state.take(id: recent.id, currentScope: scope, dismissedOverlayID: nil))\n        XCTAssertNil(state.beginSearch(scope: scope, requiresOverlay: false))\n        XCTAssertNotNil(state.beginSearch(scope: identities.scope(visit: UUID()), requiresOverlay: false))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 230,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testRetireDropsPendingSearchWithoutAllowingItsOldRequestToTakeANewOne",
+          "signature": "func testRetireDropsPendingSearchWithoutAllowingItsOldRequestToTakeANewOne() throws",
+          "bytes": 797,
+          "sha256": "3a4a47c9eea8d220e43a8b2c793e57924fbbd59ad0c337b2ee493a2f8b893386",
+          "body": "    func testRetireDropsPendingSearchWithoutAllowingItsOldRequestToTakeANewOne() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let old = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        state.retire()\n        XCTAssertNil(state.pendingSearch)\n        let current = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        XCTAssertNil(state.takeSearch(id: old.id, currentScope: scope, dismissedOverlayID: nil))\n        XCTAssertEqual(state.pendingSearch?.id, current.id)\n        XCTAssertNotNil(state.takeSearch(id: current.id, currentScope: scope, dismissedOverlayID: nil))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 241,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testDetachRetiresPendingOverlayAndConsumedVisitTogether",
+          "signature": "func testDetachRetiresPendingOverlayAndConsumedVisitTogether() throws",
+          "bytes": 964,
+          "sha256": "9b4779730907c389d46bb22ea21d85a2be2c913b62e6961bd269ac27dd19512c",
+          "body": "    func testDetachRetiresPendingOverlayAndConsumedVisitTogether() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let id = try XCTUnwrap(presentation.appear())\n        state.overlayDidPresent(id)\n        let old = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: true))\n        state.detach()\n        XCTAssertNil(state.pendingSearch)\n        XCTAssertNil(state.pending)\n        XCTAssertNil(state.activeOverlayID)\n        XCTAssertNil(state.completedOverlayID)\n        XCTAssertFalse(state.overlayDidDismiss(id))\n        XCTAssertNil(state.takeSearch(id: old.id, currentScope: scope, dismissedOverlayID: id))\n        XCTAssertNotNil(state.beginSearch(scope: identities.scope(visit: UUID()), requiresOverlay: false))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 255,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 7,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testRepeatedActualPresentationDoesNotRetireAdmittedSearch",
+          "signature": "func testRepeatedActualPresentationDoesNotRetireAdmittedSearch() throws",
+          "bytes": 852,
+          "sha256": "cc058b13fa040873779f6b889a05208f8e9d09c2e5fc7920107a615ef7c640b1",
+          "body": "    func testRepeatedActualPresentationDoesNotRetireAdmittedSearch() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let id = try XCTUnwrap(presentation.appear())\n        state.overlayDidPresent(id)\n        let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: true))\n        state.overlayDidPresent(id)\n        XCTAssertEqual(state.pendingSearch?.id, request.id)\n        XCTAssertNil(presentation.appear())\n        XCTAssertTrue(state.overlayDidDismiss(try XCTUnwrap(presentation.dismiss())))\n        XCTAssertNotNil(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: id))\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 274,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 3,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testDispatchConsumesBeforeReentrantOriginalCallback",
+          "signature": "func testDispatchConsumesBeforeReentrantOriginalCallback() throws",
+          "bytes": 1136,
+          "sha256": "7dc317ff71b9998fe332ed81c062b70fc64857263ac5bf3d82f59a01a53df0c7",
+          "body": "    func testDispatchConsumesBeforeReentrantOriginalCallback() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        let dispatch = try XCTUnwrap(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        var callbacks = 0\n        var repeatedDispatch: Bool?\n        var reentrantAdmission: PinkhaAuthoringLibraryNavigation.SearchRequest?\n        let navigation = librarySearchTestNavigation {\n            callbacks += 1\n            repeatedDispatch = dispatch.perform(using: librarySearchTestNavigation { callbacks += 100 })\n            reentrantAdmission = state.beginSearch(scope: scope, requiresOverlay: false)\n        }\n        XCTAssertTrue(dispatch.perform(using: navigation))\n        XCTAssertEqual(callbacks, 1)\n        XCTAssertEqual(repeatedDispatch, false)\n        XCTAssertNil(reentrantAdmission)\n        XCTAssertNil(state.pendingSearch)\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 290,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 5,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testOriginalRecentDestinationRemainsExactAfterSearchRetirement",
+          "signature": "func testOriginalRecentDestinationRemainsExactAfterSearchRetirement() throws",
+          "bytes": 914,
+          "sha256": "d722e9436737793ab4f35e938b044f21bd477f6c4c09256200d2dfa26a33c5f8",
+          "body": "    func testOriginalRecentDestinationRemainsExactAfterSearchRetirement() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope(spaceID: \"exact-מרחב\")\n        var state = PinkhaAuthoringLibraryNavigation()\n        _ = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        state.retire()\n        let recent = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: false))\n        let taken = try XCTUnwrap(state.take(id: recent.id, currentScope: scope, dismissedOverlayID: nil))\n        guard case .editor(.recentOpen(let spaceID)) = taken.screen else {\n            return XCTFail(\"Search must not replace the original Recent destination\")\n        }\n        XCTAssertEqual(Data(spaceID.utf8), Data(scope.spaceID.utf8))\n        XCTAssertNil(state.pendingSearch)\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 312,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 3,
+            "XCTFail": 1
+          }
+        },
+        {
+          "name": "testSearchTakeClearsPendingStateEvenWhenOriginalCallbackDoesNothing",
+          "signature": "func testSearchTakeClearsPendingStateEvenWhenOriginalCallbackDoesNothing() throws",
+          "bytes": 857,
+          "sha256": "d1bf90369cea3d2c34a1d56fb8e511bfd2db0857e308926bbfa36d1107cdfd84",
+          "body": "    func testSearchTakeClearsPendingStateEvenWhenOriginalCallbackDoesNothing() throws {\n        let identities = LibrarySearchIdentityFixture()\n        let scope = identities.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: scope, requiresOverlay: false))\n        let dispatch = try XCTUnwrap(state.takeSearch(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        XCTAssertTrue(dispatch.perform(using: librarySearchTestNavigation {}))\n        XCTAssertNil(state.pendingSearch)\n        XCTAssertFalse(dispatch.perform(using: librarySearchTestNavigation {}))\n        XCTAssertFalse(state.canBegin(scope: scope, requiresOverlay: false))\n        // The Void callback is not asserted to have opened, loaded or closed UI.\n        withExtendedLifetime(identities) {}\n    }",
+          "declarationLine": 328,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        }
+      ],
+      "target": "AnytypeTests",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-library-search-navigation-r67/source/AnytypeTests/LibrarySearchPresentationLifetimeTests.swift",
+      "bytes": 24218,
+      "sha256": "c204f3cc1e9476e9a840b08f5bffc6f31b2a3992d7cbf16979915b1a5bd5c73a",
+      "gitBlob": "9184ba4242586d6d9533c2f5f49ade009fa25f8f",
+      "repositoryPath": "AnytypeTests/LibrarySearchPresentationLifetimeTests.swift",
+      "class": "LibrarySearchPresentationLifetimeTests",
+      "methodCount": 20,
+      "methods": [
+        {
+          "name": "testActualRenderedSearchCallbackAdmitsItsCurrentOriginalSidebar",
+          "signature": "func testActualRenderedSearchCallbackAdmitsItsCurrentOriginalSidebar() throws",
+          "bytes": 1192,
+          "sha256": "e45961c6d501863c306b05aebd5b09dd60d7f17cfc683ff55e3c0e471210e4ec",
+          "body": "    func testActualRenderedSearchCallbackAdmitsItsCurrentOriginalSidebar() throws {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var received: PinkhaAuthoringLibraryNavigation.SearchRequest?\n        let savedButton = action.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) {\n                received = state.beginSearch(scope: fixture.scope, requiresOverlay: false)\n            }\n        }\n        savedButton()\n        let request = try XCTUnwrap(received)\n        XCTAssertEqual(action.libraryPresentationID, fixture.model.libraryPresentationID)\n        XCTAssertEqual(request.scope, fixture.scope)\n        let dispatch = try XCTUnwrap(state.takeSearch(id: request.id, currentScope: fixture.scope, dismissedOverlayID: nil))\n        var calls = 0\n        XCTAssertTrue(dispatch.perform(using: librarySearchTestNavigation { calls += 1 }))\n        savedButton()\n        XCTAssertEqual(calls, 1)\n        XCTAssertNil(received)\n        XCTAssertNil(state.pendingSearch)\n    }",
+          "declarationLine": 14,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 6,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testSavedButtonFromBeforeCloseAndReopenCannotAdoptNewVisit",
+          "signature": "func testSavedButtonFromBeforeCloseAndReopenCannotAdoptNewVisit() throws",
+          "bytes": 1093,
+          "sha256": "7d7fe7f65cad9543236271b3f33b4f096fe0070fb4818d73f950dc7c7b1da921",
+          "body": "    func testSavedButtonFromBeforeCloseAndReopenCannotAdoptNewVisit() throws {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let old = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var oldCalls = 0\n        let savedOld = old.callback { _ in oldCalls += 1 }\n        fixture.model.state.isPresented = false\n        fixture.model.state.isPresented = true\n        XCTAssertNotEqual(old.libraryPresentationID, fixture.model.libraryPresentationID)\n        savedOld()\n        XCTAssertEqual(oldCalls, 0)\n        let current = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var request: PinkhaAuthoringLibraryNavigation.SearchRequest?\n        current.callback { action in\n            action.withCurrentSidebar(fixture.model) {\n                request = state.beginSearch(scope: fixture.scope, requiresOverlay: false)\n            }\n        }()\n        XCTAssertNotNil(request)\n        XCTAssertEqual(state.pendingSearch?.id, request?.id)\n    }",
+          "declarationLine": 38,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testSavedButtonFromLibraryDocumentLibraryCannotAdoptLaterVisit",
+          "signature": "func testSavedButtonFromLibraryDocumentLibraryCannotAdoptLaterVisit()",
+          "bytes": 563,
+          "sha256": "a5584f123e7068620a97dce2048b8503eb349542a57e3f3ddf7ad0d3c4a140bf",
+          "body": "    func testSavedButtonFromLibraryDocumentLibraryCannotAdoptLaterVisit() {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        var calls = 0\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        let saved = action.callback { _ in calls += 1 }\n        fixture.model.state.page = .document\n        fixture.model.state.page = .library\n        saved()\n        XCTAssertEqual(calls, 0)\n        XCTAssertNotEqual(action.libraryPresentationID, fixture.model.libraryPresentationID)\n    }",
+          "declarationLine": 61,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testActualHostEntryGateRejectsDifferentMountedSidebarWithSameRawIDs",
+          "signature": "func testActualHostEntryGateRejectsDifferentMountedSidebarWithSameRawIDs()",
+          "bytes": 749,
+          "sha256": "aa86ffb2dcf987a6e075513b0da9bc62fd376023a2312f26a9477fd6b0e8496e",
+          "body": "    func testActualHostEntryGateRejectsDifferentMountedSidebarWithSameRawIDs() {\n        let first = LibrarySearchVisitFixture()\n        let second = LibrarySearchVisitFixture()\n        defer { first.finish(); second.finish() }\n        XCTAssertEqual(first.document.spaceId, second.document.spaceId)\n        XCTAssertEqual(first.document.objectId, second.document.objectId)\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: first.model)\n        var admitted = 0\n        action.callback { rendered in\n            rendered.withCurrentSidebar(second.model) { admitted += 1 }\n        }()\n        XCTAssertEqual(admitted, 0)\n        action.withCurrentSidebar(first.model) { admitted += 1 }\n        XCTAssertEqual(admitted, 1)\n    }",
+          "declarationLine": 74,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testVisitReplacedBetweenButtonFactoryAndHostEntryIsRejected",
+          "signature": "func testVisitReplacedBetweenButtonFactoryAndHostEntryIsRejected()",
+          "bytes": 628,
+          "sha256": "8d408868e5a81a20ed9ce66643168652a2a9c3025e3ce0b83c61f1198059aeb7",
+          "body": "    func testVisitReplacedBetweenButtonFactoryAndHostEntryIsRejected() {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var delivered = 0\n        var admitted = 0\n        action.callback { rendered in\n            delivered += 1\n            fixture.model.state.isPresented = false\n            fixture.model.state.isPresented = true\n            rendered.withCurrentSidebar(fixture.model) { admitted += 1 }\n        }()\n        XCTAssertEqual(delivered, 1)\n        XCTAssertEqual(admitted, 0)\n    }",
+          "declarationLine": 90,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testRenderedActionRejectsInvalidatedOriginalSidebar",
+          "signature": "func testRenderedActionRejectsInvalidatedOriginalSidebar()",
+          "bytes": 533,
+          "sha256": "c804c5d50e44681e10a806762060579c5f21e5c66eab2d39f83a11b3cdbd1da9",
+          "body": "    func testRenderedActionRejectsInvalidatedOriginalSidebar() {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var calls = 0\n        let saved = action.callback { _ in calls += 1 }\n        fixture.model.invalidate()\n        saved()\n        action.withCurrentSidebar(fixture.model) { calls += 1 }\n        XCTAssertEqual(calls, 0)\n        XCTAssertFalse(fixture.model.supportsLibraryNavigation)\n    }",
+          "declarationLine": 106,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testRenderedActionRejectsClosedOriginalDocumentBeforeAdmission",
+          "signature": "func testRenderedActionRejectsClosedOriginalDocumentBeforeAdmission()",
+          "bytes": 551,
+          "sha256": "3e5f8897ce18b764d276dad343e1e6a3ec8e02aaedac780ab04492fe2af75240",
+          "body": "    func testRenderedActionRejectsClosedOriginalDocumentBeforeAdmission() {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var calls = 0\n        let saved = action.callback { _ in calls += 1 }\n        fixture.document.setOpened(false)\n        saved()\n        action.withCurrentSidebar(fixture.model) { calls += 1 }\n        XCTAssertEqual(calls, 0)\n        XCTAssertFalse(fixture.model.supportsLibraryNavigation)\n    }",
+          "declarationLine": 119,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testOriginalSidebarCurrentAuthorityFailureRejectsSavedAction",
+          "signature": "func testOriginalSidebarCurrentAuthorityFailureRejectsSavedAction()",
+          "bytes": 619,
+          "sha256": "5c04a3d236ab7798f9831c061f07a39a4dc5a468f94caea059b8fecaccaa0479",
+          "body": "    func testOriginalSidebarCurrentAuthorityFailureRejectsSavedAction() {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var calls = 0\n        fixture.authority.current = false\n        action.callback { _ in calls += 1 }()\n        action.withCurrentSidebar(fixture.model) { calls += 1 }\n        XCTAssertEqual(calls, 0)\n        // This fixture boolean exercises the original consumer callback only.\n        // It does not impersonate an original native owner or permission grant.\n    }",
+          "declarationLine": 132,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 1,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testNilMountedSidebarCannotReceiveRenderedSearchAction",
+          "signature": "func testNilMountedSidebarCannotReceiveRenderedSearchAction()",
+          "bytes": 411,
+          "sha256": "425d307ab32357cea6e1fd0479cae52ca78d1210a21b7dcc1c15dadd8aae5d35",
+          "body": "    func testNilMountedSidebarCannotReceiveRenderedSearchAction() {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var calls = 0\n        action.callback { rendered in\n            rendered.withCurrentSidebar(nil) { calls += 1 }\n        }()\n        XCTAssertEqual(calls, 0)\n    }",
+          "declarationLine": 145,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 1,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testCompactAdmittedCloseKeepsOriginalVisitUntilActualDismissal",
+          "signature": "func testCompactAdmittedCloseKeepsOriginalVisitUntilActualDismissal() throws",
+          "bytes": 1696,
+          "sha256": "d7b02b69d81a40419c5ae8d5c146a514d9e11937c0053ade9671008082946a32",
+          "body": "    func testCompactAdmittedCloseKeepsOriginalVisitUntilActualDismissal() throws {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let id = try XCTUnwrap(presentation.appear())\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(id)\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var request: PinkhaAuthoringLibraryNavigation.SearchRequest?\n        action.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) {\n                request = state.beginSearch(scope: fixture.scope, requiresOverlay: true)\n            }\n        }()\n        let original = try XCTUnwrap(request)\n        fixture.model.state.isPresented = false\n        XCTAssertEqual(original.scope.libraryPresentationID, fixture.model.libraryPresentationID)\n        XCTAssertNil(state.takeSearch(id: original.id, currentScope: fixture.scope, dismissedOverlayID: nil))\n        var inadmissibleCallback = 0\n        action.callback { _ in inadmissibleCallback += 1 }()\n        XCTAssertEqual(inadmissibleCallback, 0)\n        let completion = try XCTUnwrap(presentation.dismiss())\n        XCTAssertTrue(state.overlayDidDismiss(completion))\n        let dispatch = try XCTUnwrap(state.takeSearch(id: original.id, currentScope: fixture.scope,\n                                                     dismissedOverlayID: completion))\n        var calls = 0\n        XCTAssertTrue(dispatch.perform(using: librarySearchTestNavigation { calls += 1 }))\n        XCTAssertEqual(calls, 1)\n        XCTAssertNil(presentation.dismiss())\n    }",
+          "declarationLine": 156,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 7,
+            "XCTUnwrap": 4,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testWideCloseThenExplicitReopenCreatesANewEligibleSearchVisit",
+          "signature": "func testWideCloseThenExplicitReopenCreatesANewEligibleSearchVisit() throws",
+          "bytes": 1698,
+          "sha256": "eb6f877f0ad6a5fef03df6560eb4ea912dfb76413fdbc93c66069deb226bae51",
+          "body": "    func testWideCloseThenExplicitReopenCreatesANewEligibleSearchVisit() throws {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let originalScope = fixture.scope\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        var request: PinkhaAuthoringLibraryNavigation.SearchRequest?\n        action.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) {\n                request = state.beginSearch(scope: fixture.scope, requiresOverlay: false)\n            }\n        }()\n        fixture.model.state.isPresented = false\n        let admitted = try XCTUnwrap(request)\n        let dispatch = try XCTUnwrap(state.takeSearch(id: admitted.id, currentScope: fixture.scope, dismissedOverlayID: nil))\n        var calls = 0\n        XCTAssertTrue(dispatch.perform(using: librarySearchTestNavigation { calls += 1 }))\n        XCTAssertEqual(fixture.scope, originalScope)\n        fixture.model.state.isPresented = true\n        XCTAssertNotEqual(fixture.scope.libraryPresentationID, originalScope.libraryPresentationID)\n        XCTAssertTrue(state.canBegin(scope: fixture.scope, requiresOverlay: false))\n        action.callback { _ in calls += 100 }()\n        XCTAssertEqual(calls, 1)\n        let fresh = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        fresh.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) {\n                request = state.beginSearch(scope: fixture.scope, requiresOverlay: false)\n            }\n        }()\n        XCTAssertEqual(state.pendingSearch?.scope, fixture.scope)\n    }",
+          "declarationLine": 187,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 6,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testOldActualSheetCompletionCannotTakeReopenedSearch",
+          "signature": "func testOldActualSheetCompletionCannotTakeReopenedSearch() throws",
+          "bytes": 1429,
+          "sha256": "0ce6c63de2035b7d46131aad4c0c635df737ca3b25dbeaaade845f202dc91fcd",
+          "body": "    func testOldActualSheetCompletionCannotTakeReopenedSearch() throws {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let oldPresentation = PinkhaAuthoringOverlayPresentation()\n        let oldID = try XCTUnwrap(oldPresentation.appear())\n        state.overlayDidPresent(oldID)\n        let old = try XCTUnwrap(state.beginSearch(scope: fixture.scope, requiresOverlay: true))\n        fixture.model.state.isPresented = false\n        fixture.model.state.isPresented = true\n        let currentPresentation = PinkhaAuthoringOverlayPresentation()\n        let currentID = try XCTUnwrap(currentPresentation.appear())\n        state.overlayDidPresent(currentID)\n        let current = try XCTUnwrap(state.beginSearch(scope: fixture.scope, requiresOverlay: true))\n        let stale = try XCTUnwrap(oldPresentation.dismiss())\n        XCTAssertFalse(state.overlayDidDismiss(stale))\n        XCTAssertNil(state.takeSearch(id: old.id, currentScope: fixture.scope, dismissedOverlayID: stale))\n        XCTAssertEqual(state.pendingSearch?.id, current.id)\n        let completion = try XCTUnwrap(currentPresentation.dismiss())\n        XCTAssertTrue(state.overlayDidDismiss(completion))\n        XCTAssertNotNil(state.takeSearch(id: current.id, currentScope: fixture.scope,\n                                         dismissedOverlayID: completion))\n    }",
+          "declarationLine": 219,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 5,
+            "XCTUnwrap": 6,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testSearchAndOriginalRecentRenderedCallbacksCompeteForOneRequest",
+          "signature": "func testSearchAndOriginalRecentRenderedCallbacksCompeteForOneRequest() throws",
+          "bytes": 1847,
+          "sha256": "8d37e5ade37690fc3ae681ae312575b102bd567d123c535f3d8584070f692f2f",
+          "body": "    func testSearchAndOriginalRecentRenderedCallbacksCompeteForOneRequest() throws {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let search = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        let recent = PinkhaAuthoringLibraryRenderedAction(sidebar: fixture.model, destination: .recentEdit)\n        var recentRequest: PinkhaAuthoringLibraryNavigation.Request?\n        recent.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) { destination in\n                recentRequest = state.begin(destination: destination, scope: fixture.scope, requiresOverlay: false)\n            }\n        }()\n        let originalRecent = try XCTUnwrap(recentRequest)\n        var searchRequest: PinkhaAuthoringLibraryNavigation.SearchRequest?\n        search.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) {\n                searchRequest = state.beginSearch(scope: fixture.scope, requiresOverlay: false)\n            }\n        }()\n        XCTAssertNil(searchRequest)\n        XCTAssertEqual(state.pending?.id, originalRecent.id)\n        state.retire()\n        search.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) {\n                searchRequest = state.beginSearch(scope: fixture.scope, requiresOverlay: false)\n            }\n        }()\n        let admittedSearch = try XCTUnwrap(searchRequest)\n        recent.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) { destination in\n                recentRequest = state.begin(destination: destination, scope: fixture.scope, requiresOverlay: false)\n            }\n        }()\n        XCTAssertNil(recentRequest)\n        XCTAssertEqual(state.pendingSearch?.id, admittedSearch.id)\n    }",
+          "declarationLine": 243,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testDifferentOriginalSceneCannotConsumeRetainedSearch",
+          "signature": "func testDifferentOriginalSceneCannotConsumeRetainedSearch() throws",
+          "bytes": 857,
+          "sha256": "fbffb675b24aa6da3749d7304182d15c313bbc711acafe0ac4bcb73d582122ee",
+          "body": "    func testDifferentOriginalSceneCannotConsumeRetainedSearch() throws {\n        let first = LibrarySearchVisitFixture(windowID: \"window-A\")\n        let second = LibrarySearchVisitFixture(windowID: \"window-B\")\n        defer { first.finish(); second.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: first.scope, requiresOverlay: false))\n        XCTAssertNotEqual(first.scope.windowIdentity, second.scope.windowIdentity)\n        XCTAssertNil(state.takeSearch(id: request.id, currentScope: second.scope, dismissedOverlayID: nil))\n        XCTAssertNil(state.pendingSearch)\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: first.model)\n        var calls = 0\n        action.withCurrentSidebar(second.model) { calls += 1 }\n        XCTAssertEqual(calls, 0)\n    }",
+          "declarationLine": 280,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testDifferentOriginalSpaceCannotConsumeRetainedSearch",
+          "signature": "func testDifferentOriginalSpaceCannotConsumeRetainedSearch() throws",
+          "bytes": 657,
+          "sha256": "b69249613b8a18970161bb210fdaf8062b83e5f009aad32be49daba013ee3c52",
+          "body": "    func testDifferentOriginalSpaceCannotConsumeRetainedSearch() throws {\n        let first = LibrarySearchVisitFixture(spaceID: \"space-A\")\n        let second = LibrarySearchVisitFixture(spaceID: \"space-B\")\n        defer { first.finish(); second.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.beginSearch(scope: first.scope, requiresOverlay: false))\n        XCTAssertNotEqual(Data(first.scope.spaceID.utf8), Data(second.scope.spaceID.utf8))\n        XCTAssertNil(state.takeSearch(id: request.id, currentScope: second.scope, dismissedOverlayID: nil))\n        XCTAssertNil(state.pendingSearch)\n    }",
+          "declarationLine": 295,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 1,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testUnchangedOriginalStateDoesNotInvalidateRenderedSearchAction",
+          "signature": "func testUnchangedOriginalStateDoesNotInvalidateRenderedSearchAction()",
+          "bytes": 626,
+          "sha256": "4ac181353bdcbc4d202eeee2615cd80cc416e9aff364d6631b410af4b9874653",
+          "body": "    func testUnchangedOriginalStateDoesNotInvalidateRenderedSearchAction() {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        let original = fixture.model.libraryPresentationID\n        fixture.model.state = fixture.model.state\n        fixture.model.state.page = .library\n        fixture.model.state.isPresented = true\n        var calls = 0\n        action.callback { _ in calls += 1 }()\n        XCTAssertEqual(calls, 1)\n        XCTAssertEqual(original, fixture.model.libraryPresentationID)\n    }",
+          "declarationLine": 306,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testOriginalDocumentContentChangeDoesNotRelabelLibraryVisit",
+          "signature": "func testOriginalDocumentContentChangeDoesNotRelabelLibraryVisit()",
+          "bytes": 641,
+          "sha256": "ec9755bbf27f4f3f368ecb7a64a1bb1c3d059257ea4d3ec1f34e56b0ce511158",
+          "body": "    func testOriginalDocumentContentChangeDoesNotRelabelLibraryVisit() {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        let original = fixture.model.libraryPresentationID\n        fixture.document.replaceHeading(\"updated-original-heading\")\n        var calls = 0\n        action.callback { _ in calls += 1 }()\n        XCTAssertEqual(calls, 1)\n        XCTAssertEqual(original, fixture.model.libraryPresentationID)\n        XCTAssertNotNil(fixture.document.infoContainer.get(id: \"updated-original-heading\"))\n    }",
+          "declarationLine": 320,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testSuspendedActualSavedCallbackRejectsVisitReplacementBeforeEntry",
+          "signature": "func testSuspendedActualSavedCallbackRejectsVisitReplacementBeforeEntry() async throws",
+          "bytes": 746,
+          "sha256": "1e96208ba2ec5ff909c0da6f8e6555da39b9cb0b2d146c29d7de215e81d9214a",
+          "body": "    func testSuspendedActualSavedCallbackRejectsVisitReplacementBeforeEntry() async throws {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let gate = LibrarySearchCallbackGate()\n        var calls = 0\n        let saved = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n            .callback { _ in calls += 1 }\n        let task = Task { @MainActor in await gate.wait(); saved() }\n        defer { gate.release(); task.cancel() }\n        await gate.waitForArrival()\n        XCTAssertTrue(gate.arrived)\n        fixture.model.state.isPresented = false\n        fixture.model.state.isPresented = true\n        gate.release()\n        await task.value\n        XCTAssertEqual(calls, 0)\n    }",
+          "declarationLine": 333,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 2,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testSuspendedActualCallbackKeepsUnchangedVisitAndDispatchesOnce",
+          "signature": "func testSuspendedActualCallbackKeepsUnchangedVisitAndDispatchesOnce() async throws",
+          "bytes": 1307,
+          "sha256": "644b43805359734e991c973c1a9056c1eef3616bbafe731d439a7c5a49f60770",
+          "body": "    func testSuspendedActualCallbackKeepsUnchangedVisitAndDispatchesOnce() async throws {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let gate = LibrarySearchCallbackGate()\n        var state = PinkhaAuthoringLibraryNavigation()\n        var request: PinkhaAuthoringLibraryNavigation.SearchRequest?\n        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n        let saved = action.callback { rendered in\n            rendered.withCurrentSidebar(fixture.model) {\n                request = state.beginSearch(scope: fixture.scope, requiresOverlay: false)\n            }\n        }\n        let task = Task { @MainActor in await gate.wait(); saved() }\n        defer { gate.release(); task.cancel() }\n        await gate.waitForArrival()\n        XCTAssertTrue(gate.arrived)\n        gate.release()\n        await task.value\n        let admitted = try XCTUnwrap(request)\n        let dispatch = try XCTUnwrap(state.takeSearch(id: admitted.id, currentScope: fixture.scope, dismissedOverlayID: nil))\n        var calls = 0\n        XCTAssertTrue(dispatch.perform(using: librarySearchTestNavigation { calls += 1 }))\n        XCTAssertFalse(dispatch.perform(using: librarySearchTestNavigation { calls += 1 }))\n        XCTAssertEqual(calls, 1)\n    }",
+          "declarationLine": 351,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 4,
+            "XCTUnwrap": 2,
+            "XCTFail": 0
+          }
+        },
+        {
+          "name": "testSearchCallbackCannotRestoreAnInvalidatedPresentationAfterSuspension",
+          "signature": "func testSearchCallbackCannotRestoreAnInvalidatedPresentationAfterSuspension() async",
+          "bytes": 748,
+          "sha256": "a744be52d3647b2b490cfcb096a184527127d16e9965b6c0fbb4dbff89f027d8",
+          "body": "    func testSearchCallbackCannotRestoreAnInvalidatedPresentationAfterSuspension() async {\n        let fixture = LibrarySearchVisitFixture()\n        defer { fixture.finish() }\n        let gate = LibrarySearchCallbackGate()\n        var calls = 0\n        let saved = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: fixture.model)\n            .callback { _ in calls += 1 }\n        let task = Task { @MainActor in await gate.wait(); saved() }\n        defer { gate.release(); task.cancel() }\n        await gate.waitForArrival()\n        XCTAssertTrue(gate.arrived)\n        fixture.model.invalidate()\n        gate.release()\n        await task.value\n        XCTAssertEqual(calls, 0)\n        XCTAssertFalse(fixture.model.supportsLibraryNavigation)\n    }",
+          "declarationLine": 377,
+          "runtime": "NOT_RUN",
+          "assertions": {
+            "XCTAssert": 3,
+            "XCTUnwrap": 0,
+            "XCTFail": 0
+          }
+        }
+      ],
+      "target": "AnytypeTests",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "originalLibraryFixtureFiles": [
+    {
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-library-search-navigation-r67/protected/AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationLifetimeTests.swift",
+      "bytes": 22716,
+      "sha256": "84c228bc6a6cabd0721eced39c12aad46595fcf88f759fcb50b101f68a1f58a3",
+      "gitBlob": "0adab1c7cf5d9a7d48fb0c783e47a04e0ff3f5a5",
+      "repositoryPath": "AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationLifetimeTests.swift",
+      "role": "unchanged original Library fixture",
+      "currentGitJoin": "COMPLETE_CURRENT_BASE_TREE",
+      "methodCount": 19,
+      "methods": [
+        {
+          "name": "testActualPresentationRetiresBeforeItsCompletionIsForwarded",
+          "signature": "func testActualPresentationRetiresBeforeItsCompletionIsForwarded() throws",
+          "bytes": 602,
+          "sha256": "60cf59f9a5bb72dc04b727c4d5adc37b0ed5f0f04b62edb22be9be9f2a94af4e",
+          "body": "    func testActualPresentationRetiresBeforeItsCompletionIsForwarded() throws {\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        XCTAssertFalse(presentation.hasAppeared)\n        XCTAssertFalse(presentation.hasDismissed)\n        let appeared = try XCTUnwrap(presentation.appear())\n        XCTAssertEqual(appeared, presentation.id)\n        let completed = try XCTUnwrap(presentation.dismiss())\n        XCTAssertEqual(completed, appeared)\n        XCTAssertTrue(presentation.hasDismissed)\n        XCTAssertNil(presentation.dismiss())\n        XCTAssertNil(presentation.appear())\n    }"
+        },
+        {
+          "name": "testDismissalBeforeAppearanceStillRetiresTheOldActualPresentation",
+          "signature": "func testDismissalBeforeAppearanceStillRetiresTheOldActualPresentation()",
+          "bytes": 464,
+          "sha256": "0ef6818e01dd96fb7d8b5ce4a50ffff1e2c492fab2d1a8b041c2cfaeb66810dd",
+          "body": "    func testDismissalBeforeAppearanceStillRetiresTheOldActualPresentation() {\n        let old = PinkhaAuthoringOverlayPresentation()\n        XCTAssertNil(old.dismiss())\n        XCTAssertTrue(old.hasDismissed)\n        XCTAssertFalse(old.hasAppeared)\n        XCTAssertNil(old.appear())\n        XCTAssertNil(old.dismiss())\n        let next = PinkhaAuthoringOverlayPresentation()\n        XCTAssertNotEqual(old.id, next.id)\n        XCTAssertNotNil(next.appear())\n    }"
+        },
+        {
+          "name": "testRepeatedContentAppearanceDoesNotCreateAnotherSheetIdentity",
+          "signature": "func testRepeatedContentAppearanceDoesNotCreateAnotherSheetIdentity() throws",
+          "bytes": 448,
+          "sha256": "40268bbfcac1abed3e046da58f70dd12a0353d3a023a2b5a8ee4899edcbd4ad0",
+          "body": "    func testRepeatedContentAppearanceDoesNotCreateAnotherSheetIdentity() throws {\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let first = try XCTUnwrap(presentation.appear())\n        XCTAssertNil(presentation.appear())\n        XCTAssertEqual(first, presentation.id)\n        XCTAssertFalse(presentation.hasDismissed)\n        XCTAssertEqual(presentation.dismiss(), first)\n        XCTAssertNil(presentation.appear())\n    }"
+        },
+        {
+          "name": "testActualOldPresentationCannotAcknowledgeANewLibraryRequest",
+          "signature": "func testActualOldPresentationCannotAcknowledgeANewLibraryRequest() throws",
+          "bytes": 1447,
+          "sha256": "677502febb8f6e908239e071cf893eed3d17066fa7ea6febdf5bf39ab9bc33d1",
+          "body": "    func testActualOldPresentationCannotAcknowledgeANewLibraryRequest() throws {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let old = PinkhaAuthoringOverlayPresentation()\n        let oldID = try XCTUnwrap(old.appear())\n        state.overlayDidPresent(oldID)\n        let oldRequest = try XCTUnwrap(state.begin(destination: .recentOpen, scope: f.scope, requiresOverlay: true))\n        f.model.state.isPresented = false\n        f.model.state.isPresented = true\n        let current = PinkhaAuthoringOverlayPresentation()\n        let currentID = try XCTUnwrap(current.appear())\n        state.overlayDidPresent(currentID)\n        let currentRequest = try XCTUnwrap(state.begin(destination: .recentEdit, scope: f.scope, requiresOverlay: true))\n        let oldCompletion = try XCTUnwrap(old.dismiss())\n        XCTAssertFalse(state.overlayDidDismiss(oldCompletion))\n        XCTAssertNil(state.take(id: oldRequest.id, currentScope: f.scope, dismissedOverlayID: oldCompletion))\n        XCTAssertEqual(state.pending?.id, currentRequest.id)\n        let completion = try XCTUnwrap(current.dismiss())\n        XCTAssertTrue(state.overlayDidDismiss(completion))\n        XCTAssertEqual(state.take(id: currentRequest.id, currentScope: f.scope,\n                                  dismissedOverlayID: completion)?.id, currentRequest.id)\n        XCTAssertNil(current.dismiss())\n    }"
+        },
+        {
+          "name": "testLibraryToDocumentAndBackRetiresTheCapturedVisitSynchronously",
+          "signature": "func testLibraryToDocumentAndBackRetiresTheCapturedVisitSynchronously() throws",
+          "bytes": 763,
+          "sha256": "ffe7121b81d421f6b63ccdcfe73071b538f7ae9faac91c677da28fdaf96b2c40",
+          "body": "    func testLibraryToDocumentAndBackRetiresTheCapturedVisitSynchronously() throws {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        let first = f.scope\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: first, requiresOverlay: false))\n        f.model.state.page = .document\n        let documentVisit = f.model.libraryPresentationID\n        XCTAssertNotEqual(documentVisit, first.libraryPresentationID)\n        f.model.state.page = .library\n        XCTAssertNotEqual(f.model.libraryPresentationID, documentVisit)\n        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: nil))\n        XCTAssertNil(state.pending)\n    }"
+        },
+        {
+          "name": "testSamePageAndUnchangedStateAssignmentsDoNotCreateAReacceptLoop",
+          "signature": "func testSamePageAndUnchangedStateAssignmentsDoNotCreateAReacceptLoop()",
+          "bytes": 455,
+          "sha256": "f655c4abe61753fc281bf889baa85819350ba90a1db08d69aa68c93b75839e34",
+          "body": "    func testSamePageAndUnchangedStateAssignmentsDoNotCreateAReacceptLoop() {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        let original = f.model.libraryPresentationID\n        let state = f.model.state\n        f.model.state = state\n        f.model.state.page = .library\n        f.model.state.isPresented = true\n        XCTAssertEqual(f.model.libraryPresentationID, original)\n        XCTAssertEqual(f.model.state, state)\n    }"
+        },
+        {
+          "name": "testAdmittedCompactCloseKeepsTheVisitUntilActualDismissal",
+          "signature": "func testAdmittedCompactCloseKeepsTheVisitUntilActualDismissal() throws",
+          "bytes": 1035,
+          "sha256": "70a878ca795b5950b0dbb30eccb41f99cb6a40eec2fd3bb5f3ca9e7d7e39caa6",
+          "body": "    func testAdmittedCompactCloseKeepsTheVisitUntilActualDismissal() throws {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let id = try XCTUnwrap(presentation.appear())\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(id)\n        let scope = f.scope\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: true))\n        f.model.state.isPresented = false\n        XCTAssertEqual(f.model.libraryPresentationID, scope.libraryPresentationID)\n        XCTAssertEqual(f.scope, scope)\n        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: id))\n        let completed = try XCTUnwrap(presentation.dismiss())\n        XCTAssertTrue(state.overlayDidDismiss(completed))\n        XCTAssertNotNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: completed))\n        XCTAssertFalse(f.model.state.isPresented)\n    }"
+        },
+        {
+          "name": "testCoalescedCloseAndReopenStillInvalidatesTheOldVisitBeforeAnyRender",
+          "signature": "func testCoalescedCloseAndReopenStillInvalidatesTheOldVisitBeforeAnyRender() throws",
+          "bytes": 924,
+          "sha256": "e6cd7da38ce02e856513ba0c49932ceedf3c06d19e67d0f174f667e8b77452ae",
+          "body": "    func testCoalescedCloseAndReopenStillInvalidatesTheOldVisitBeforeAnyRender() throws {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        let sheet = UUID()\n        let oldScope = f.scope\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(sheet)\n        let request = try XCTUnwrap(state.begin(destination: .recentEdit, scope: oldScope, requiresOverlay: true))\n        // No manual acceptance or SwiftUI onChange is invoked between these writes.\n        f.model.state.isPresented = false\n        f.model.state.isPresented = true\n        XCTAssertNotEqual(f.scope.libraryPresentationID, oldScope.libraryPresentationID)\n        XCTAssertTrue(state.overlayDidDismiss(sheet))\n        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: sheet))\n        XCTAssertNil(state.pending)\n        XCTAssertTrue(f.model.state.isPresented)\n    }"
+        },
+        {
+          "name": "testOriginalModelLifetimeRefusesClosedOrRetiredDocumentAvailability",
+          "signature": "func testOriginalModelLifetimeRefusesClosedOrRetiredDocumentAvailability()",
+          "bytes": 894,
+          "sha256": "2218cfe01366171aa0cc47d74440e4a28d4d6fca3a668befb2a0921ba78ec11a",
+          "body": "    func testOriginalModelLifetimeRefusesClosedOrRetiredDocumentAvailability() {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        XCTAssertTrue(f.model.supportsLibraryNavigation)\n        f.document.setOpened(false)\n        XCTAssertFalse(f.model.supportsLibraryNavigation)\n        f.document.setOpened(true)\n        XCTAssertTrue(f.model.supportsLibraryNavigation)\n        f.authority.current = false\n        XCTAssertFalse(f.model.supportsLibraryNavigation)\n        f.authority.current = true\n        XCTAssertTrue(f.model.supportsLibraryNavigation)\n        f.model.invalidate()\n        XCTAssertFalse(f.model.supportsLibraryNavigation)\n        // A new UI visit is not native owner authority and cannot undo retirement.\n        f.model.state.isPresented = false\n        f.model.state.isPresented = true\n        XCTAssertFalse(f.model.supportsLibraryNavigation)\n    }"
+        },
+        {
+          "name": "testOriginalModelInvalidationRotatesTheVisitAndRejectsItsRetainedIntent",
+          "signature": "func testOriginalModelInvalidationRotatesTheVisitAndRejectsItsRetainedIntent() throws",
+          "bytes": 639,
+          "sha256": "01b822ca8c6d7b94f27f52c4034667ac1c13cf1a90c291dcdcf1991842a21dfd",
+          "body": "    func testOriginalModelInvalidationRotatesTheVisitAndRejectsItsRetainedIntent() throws {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        let original = f.scope\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: original, requiresOverlay: false))\n        f.model.invalidate()\n        XCTAssertNotEqual(f.model.libraryPresentationID, original.libraryPresentationID)\n        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: nil))\n        XCTAssertFalse(f.model.supportsLibraryNavigation)\n    }"
+        },
+        {
+          "name": "testUnrelatedDocumentFacetPreferenceDoesNotRelabelTheCurrentLibraryVisit",
+          "signature": "func testUnrelatedDocumentFacetPreferenceDoesNotRelabelTheCurrentLibraryVisit()",
+          "bytes": 490,
+          "sha256": "e7261e384a91e6091eaeecf8c37eb54aad70df1a0d7793a9e0111f14c377633d",
+          "body": "    func testUnrelatedDocumentFacetPreferenceDoesNotRelabelTheCurrentLibraryVisit() {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        let original = f.model.libraryPresentationID\n        f.model.state.documentFacet = .tasks\n        XCTAssertEqual(f.model.state.page, .library)\n        XCTAssertEqual(f.model.state.documentFacet, .tasks)\n        XCTAssertEqual(f.model.libraryPresentationID, original)\n        XCTAssertTrue(f.model.supportsLibraryNavigation)\n    }"
+        },
+        {
+          "name": "testRealCoalescedNativePublicationPreservesTheLibraryVisitAndUpdatesOriginalRows",
+          "signature": "func testRealCoalescedNativePublicationPreservesTheLibraryVisitAndUpdatesOriginalRows() async",
+          "bytes": 948,
+          "sha256": "2e1420682ac7b16160730205f666d0ec26b22a50ecf83b019b4e8e9075f2dd0c",
+          "body": "    func testRealCoalescedNativePublicationPreservesTheLibraryVisitAndUpdatesOriginalRows() async {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        let original = f.model.libraryPresentationID\n        let updated = expectation(description: \"Original coalesced Sidebar publication reaches current rows\")\n        let observation = f.model.$rows.dropFirst()\n            .filter { $0.contains { $0.id == \"final-heading\" } }.prefix(1)\n            .sink { _ in updated.fulfill() }\n        defer { observation.cancel() }\n        f.document.replaceHeading(\"intermediate-heading\")\n        f.document.replaceHeading(\"final-heading\")\n        await fulfillment(of: [updated], timeout: 2)\n        XCTAssertEqual(f.model.rows.map(\\.id), [\"final-heading\"])\n        XCTAssertEqual(f.model.libraryPresentationID, original)\n        XCTAssertEqual(f.model.state.page, .library)\n        XCTAssertTrue(f.model.supportsLibraryNavigation)\n    }"
+        },
+        {
+          "name": "testLocalVisitUUIDCannotSupplyAbsentOriginalAccountOrWindowIdentity",
+          "signature": "func testLocalVisitUUIDCannotSupplyAbsentOriginalAccountOrWindowIdentity()",
+          "bytes": 726,
+          "sha256": "1e04a705999df12ed182d5fb7180cb5bbc329f168565af9f26fcffbee25298c5",
+          "body": "    func testLocalVisitUUIDCannotSupplyAbsentOriginalAccountOrWindowIdentity() {\n        let f = LibraryVisitFixture(accountID: \"\", windowID: \"\")\n        defer { f.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let first = f.model.libraryPresentationID\n        XCTAssertFalse(f.scope.hasRequiredIDs)\n        XCTAssertNil(state.begin(destination: .recentOpen, scope: f.scope, requiresOverlay: false))\n        f.model.state.isPresented = false\n        f.model.state.isPresented = true\n        XCTAssertNotEqual(f.model.libraryPresentationID, first)\n        XCTAssertFalse(f.scope.hasRequiredIDs)\n        XCTAssertNil(state.begin(destination: .recentEdit, scope: f.scope, requiresOverlay: false))\n    }"
+        },
+        {
+          "name": "testRetainedProductionButtonCallbackCannotBeginAfterCoalescedCloseAndReopen",
+          "signature": "func testRetainedProductionButtonCallbackCannotBeginAfterCoalescedCloseAndReopen()",
+          "bytes": 1144,
+          "sha256": "cef9cff388e7fd9ed2aeb1e25e6308286d01ea3f08bf1b74d8122516b580ded3",
+          "body": "    func testRetainedProductionButtonCallbackCannotBeginAfterCoalescedCloseAndReopen() {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        var admissions: [RecentWidgetType] = []\n        let rendered = PinkhaAuthoringLibraryRenderedAction(sidebar: f.model, destination: .recentOpen)\n        let retainedButton = rendered.callback { action in\n            action.withCurrentSidebar(f.model) { destination in\n                admissions.append(destination)\n                _ = state.begin(destination: destination, scope: f.scope, requiresOverlay: false)\n            }\n        }\n        // The real Button installs this callback. There is no begin or render\n        // between the original model's synchronous close/reopen writes.\n        f.model.state.isPresented = false\n        f.model.state.isPresented = true\n        XCTAssertNotEqual(rendered.libraryPresentationID, f.model.libraryPresentationID)\n        retainedButton()\n        XCTAssertTrue(admissions.isEmpty)\n        XCTAssertNil(state.pending)\n        XCTAssertTrue(f.model.supportsLibraryNavigation)\n    }"
+        },
+        {
+          "name": "testRetainedProductionButtonCallbackCannotBeginAfterLibraryDocumentLibrary",
+          "signature": "func testRetainedProductionButtonCallbackCannotBeginAfterLibraryDocumentLibrary()",
+          "bytes": 990,
+          "sha256": "3843da31b8cf0fc85f6c8d47131000808bf62f7763b774852290387ddf4964ec",
+          "body": "    func testRetainedProductionButtonCallbackCannotBeginAfterLibraryDocumentLibrary() {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        var admissions = 0\n        let rendered = PinkhaAuthoringLibraryRenderedAction(sidebar: f.model, destination: .recentEdit)\n        let retainedButton = rendered.callback { action in\n            action.withCurrentSidebar(f.model) { destination in\n                admissions += 1\n                _ = state.begin(destination: destination, scope: f.scope, requiresOverlay: false)\n            }\n        }\n        f.model.state.page = .document\n        f.model.state.page = .library\n        XCTAssertNotEqual(rendered.libraryPresentationID, f.model.libraryPresentationID)\n        retainedButton()\n        XCTAssertEqual(admissions, 0)\n        XCTAssertNil(state.pending)\n        XCTAssertEqual(f.model.state.page, .library)\n        XCTAssertTrue(f.model.state.isPresented)\n    }"
+        },
+        {
+          "name": "testRetainedProductionCallbackCannotBindAnotherLiveOriginalSidebar",
+          "signature": "func testRetainedProductionCallbackCannotBindAnotherLiveOriginalSidebar() throws",
+          "bytes": 1805,
+          "sha256": "28a5db8189462909837f210d5e2142346f287435825dbbac0a5e4df5d31e660e",
+          "body": "    func testRetainedProductionCallbackCannotBindAnotherLiveOriginalSidebar() throws {\n        let original = LibraryVisitFixture()\n        let replacement = LibraryVisitFixture()\n        defer { original.finish(); replacement.finish() }\n        var mountedSidebar = original.model\n        var state = PinkhaAuthoringLibraryNavigation()\n        var admissions: [RecentWidgetType] = []\n        let retainedButton = PinkhaAuthoringLibraryRenderedAction(\n            sidebar: original.model, destination: .recentOpen).callback { action in\n                action.withCurrentSidebar(mountedSidebar) { destination in\n                    admissions.append(destination)\n                    _ = state.begin(destination: destination, scope: replacement.scope, requiresOverlay: false)\n                }\n            }\n        mountedSidebar = replacement.model\n        XCTAssertTrue(original.model.supportsLibraryNavigation)\n        XCTAssertTrue(replacement.model.supportsLibraryNavigation)\n        XCTAssertFalse(original.model === mountedSidebar)\n        retainedButton()\n        XCTAssertTrue(admissions.isEmpty)\n        XCTAssertNil(state.pending)\n        let currentButton = PinkhaAuthoringLibraryRenderedAction(\n            sidebar: mountedSidebar, destination: .recentEdit).callback { action in\n                action.withCurrentSidebar(mountedSidebar) { destination in\n                    admissions.append(destination)\n                    _ = state.begin(destination: destination, scope: replacement.scope, requiresOverlay: false)\n                }\n            }\n        currentButton()\n        XCTAssertEqual(admissions, [.recentEdit])\n        let request = try XCTUnwrap(state.pending)\n        XCTAssertEqual(request.destination, .recentEdit)\n        XCTAssertEqual(request.scope, replacement.scope)\n    }"
+        },
+        {
+          "name": "testCurrentProductionCallbackAdmitsOnceAndWaitsForActualMatchingDismissal",
+          "signature": "func testCurrentProductionCallbackAdmitsOnceAndWaitsForActualMatchingDismissal() throws",
+          "bytes": 2418,
+          "sha256": "1f43bd71a1334ec71625b1fa2a06a192110a3a0f572067937ba40ce880469a32",
+          "body": "    func testCurrentProductionCallbackAdmitsOnceAndWaitsForActualMatchingDismissal() throws {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        var state = PinkhaAuthoringLibraryNavigation()\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let presentationID = try XCTUnwrap(presentation.appear())\n        state.overlayDidPresent(presentationID)\n        var admitted: [UUID] = []\n        var opened: [ScreenData] = []\n        let navigation = PageNavigation(open: { opened.append($0) }, pushHome: {}, pop: {},\n            popToFirstInSpace: {}, replace: { _ in }, replaceHome: { _, _ in })\n        let currentButton = PinkhaAuthoringLibraryRenderedAction(\n            sidebar: f.model, destination: .recentOpen).callback { action in\n                action.withCurrentSidebar(f.model) { destination in\n                    guard let request = state.begin(destination: destination, scope: f.scope,\n                                                    requiresOverlay: true) else { return }\n                    admitted.append(request.id)\n                    f.model.state.isPresented = false\n                }\n            }\n        currentButton()\n        let request = try XCTUnwrap(state.pending)\n        currentButton()\n        XCTAssertEqual(admitted, [request.id])\n        XCTAssertTrue(opened.isEmpty)\n        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: presentationID))\n        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: UUID()))\n        let completed = try XCTUnwrap(presentation.dismiss())\n        XCTAssertTrue(state.overlayDidDismiss(completed))\n        let dispatch = try XCTUnwrap(state.take(id: request.id, currentScope: f.scope,\n                                                dismissedOverlayID: completed))\n        navigation.open(dispatch.screen)\n        XCTAssertNil(state.pending)\n        XCTAssertEqual(opened.count, 1)\n        guard case .editor(.recentOpen(let spaceID)) = opened[0] else {\n            return XCTFail(\"The original recent-open route must be retained\")\n        }\n        XCTAssertTrue(spaceID.utf8.elementsEqual(f.document.spaceId.utf8))\n        currentButton()\n        XCTAssertEqual(admitted, [request.id])\n        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: completed))\n        XCTAssertEqual(opened.count, 1)\n    }"
+        },
+        {
+          "name": "testProductionCallbackRejectsClosedNoncurrentAndRetiredOriginalModel",
+          "signature": "func testProductionCallbackRejectsClosedNoncurrentAndRetiredOriginalModel()",
+          "bytes": 833,
+          "sha256": "d2b396e9d380735664de8989e74e378f6a7c449faaaaef83d9678381c63b5bc5",
+          "body": "    func testProductionCallbackRejectsClosedNoncurrentAndRetiredOriginalModel() {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        var admissions = 0\n        let retainedButton = PinkhaAuthoringLibraryRenderedAction(\n            sidebar: f.model, destination: .recentEdit).callback { action in\n                action.withCurrentSidebar(f.model) { _ in admissions += 1 }\n            }\n        f.document.setOpened(false)\n        retainedButton()\n        XCTAssertEqual(admissions, 0)\n        f.document.setOpened(true)\n        f.authority.current = false\n        retainedButton()\n        XCTAssertEqual(admissions, 0)\n        f.authority.current = true\n        f.model.invalidate()\n        retainedButton()\n        XCTAssertEqual(admissions, 0)\n        XCTAssertFalse(f.model.supportsLibraryNavigation)\n    }"
+        },
+        {
+          "name": "testHostOriginGateRechecksTheCapturedVisitAfterCallbackForwarding",
+          "signature": "func testHostOriginGateRechecksTheCapturedVisitAfterCallbackForwarding() throws",
+          "bytes": 1108,
+          "sha256": "617568ae94c520da917f3d679c3052b3adaade152213fd8e735b83db4fe82610",
+          "body": "    func testHostOriginGateRechecksTheCapturedVisitAfterCallbackForwarding() throws {\n        let f = LibraryVisitFixture()\n        defer { f.finish() }\n        var forwarded: PinkhaAuthoringLibraryRenderedAction?\n        let retainedButton = PinkhaAuthoringLibraryRenderedAction(\n            sidebar: f.model, destination: .recentOpen).callback { forwarded = $0 }\n        retainedButton()\n        let action = try XCTUnwrap(forwarded)\n        var state = PinkhaAuthoringLibraryNavigation()\n        var admissions = 0\n        f.model.state.isPresented = false\n        f.model.state.isPresented = true\n        // This is the same production gate called by Host before any Context\n        // or begin; the fixture does not fabricate native permission.\n        action.withCurrentSidebar(f.model) { destination in\n            admissions += 1\n            _ = state.begin(destination: destination, scope: f.scope, requiresOverlay: false)\n        }\n        XCTAssertEqual(admissions, 0)\n        XCTAssertNil(state.pending)\n        XCTAssertNotEqual(action.libraryPresentationID, f.model.libraryPresentationID)\n    }"
+        }
+      ]
+    },
+    {
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-library-search-navigation-r67/protected/AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationTests.swift",
+      "bytes": 15921,
+      "sha256": "450ccf32c8e5c62f573e4fe037c6ddd9a47a08495bfeb332550932c79ea32698",
+      "gitBlob": "044ae3199e3566e84b75d8c4342b9923aed86cea",
+      "repositoryPath": "AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationTests.swift",
+      "role": "unchanged original Library fixture",
+      "currentGitJoin": "COMPLETE_CURRENT_BASE_TREE",
+      "methodCount": 17,
+      "methods": [
+        {
+          "name": "testRecentOpenDispatchUsesOriginalPageNavigationAndExactCapturedSpace",
+          "signature": "func testRecentOpenDispatchUsesOriginalPageNavigationAndExactCapturedSpace() throws",
+          "bytes": 1135,
+          "sha256": "5ea448de1befe3229caad1c79a73706600347541ce848c8b5f9998b3f773e9ff",
+          "body": "    func testRecentOpenDispatchUsesOriginalPageNavigationAndExactCapturedSpace() throws {\n        let ids = LibraryNavigationIdentities()\n        let rawSpace = \"space-e\\u{0301}-אב\"\n        let scope = ids.scope(spaceID: rawSpace)\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: false))\n        let consumed = try XCTUnwrap(state.take(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        var received: [ScreenData] = []\n        let navigation = PageNavigation(open: { received.append($0) }, pushHome: {}, pop: {},\n            popToFirstInSpace: {}, replace: { _ in }, replaceHome: { _, _ in })\n        navigation.open(consumed.screen)\n        XCTAssertEqual(received.count, 1)\n        guard case .editor(.recentOpen(let spaceID)) = try XCTUnwrap(received.first) else {\n            return XCTFail(\"Must use the existing RecentOpen editor destination\")\n        }\n        XCTAssertEqual(Data(spaceID.utf8), Data(rawSpace.utf8))\n        XCTAssertNil(state.pending)\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testRecentEditDispatchUsesOriginalNativeDestinationWithoutInferringAnObject",
+          "signature": "func testRecentEditDispatchUsesOriginalNativeDestinationWithoutInferringAnObject() throws",
+          "bytes": 888,
+          "sha256": "b9069a61bf5542862a4680a1628510ec0138f01999aecf8f7bf1f52326fed5c1",
+          "body": "    func testRecentEditDispatchUsesOriginalNativeDestinationWithoutInferringAnObject() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope(spaceID: \"original-space\")\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.begin(destination: .recentEdit, scope: scope, requiresOverlay: false))\n        let consumed = try XCTUnwrap(state.take(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        guard case .editor(.recentEdit(let spaceID)) = consumed.screen else {\n            return XCTFail(\"Must use the existing RecentEdit editor destination\")\n        }\n        XCTAssertEqual(Data(spaceID.utf8), Data(scope.spaceID.utf8))\n        XCTAssertEqual(consumed.scope.objectID, \"original-document\")\n        XCTAssertEqual(consumed.destination, .recentEdit)\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testEachAbsentOriginalIdentityRejectsLocalAdmission",
+          "signature": "func testEachAbsentOriginalIdentityRejectsLocalAdmission()",
+          "bytes": 684,
+          "sha256": "f2d98de8a80c06289e3d1cd75f6009bff1f9d41864292f588119309dc69477db",
+          "body": "    func testEachAbsentOriginalIdentityRejectsLocalAdmission() {\n        let ids = LibraryNavigationIdentities()\n        let missing = [\n            ids.scope(accountID: \"\"), ids.scope(spaceID: \"\"),\n            ids.scope(objectID: \"\"), ids.scope(windowID: \"\")\n        ]\n        for scope in missing {\n            var state = PinkhaAuthoringLibraryNavigation()\n            XCTAssertFalse(scope.hasRequiredIDs)\n            XCTAssertFalse(state.canBegin(scope: scope, requiresOverlay: false))\n            XCTAssertNil(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: false))\n            XCTAssertNil(state.pending)\n        }\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testCanonicalEquivalentAccountSpaceDocumentAndWindowAliasesRemainDifferentScopes",
+          "signature": "func testCanonicalEquivalentAccountSpaceDocumentAndWindowAliasesRemainDifferentScopes()",
+          "bytes": 834,
+          "sha256": "874aa97c4f028726d0794c5f4e5cda86239b3293ba5836027f27ed4d7867e3e5",
+          "body": "    func testCanonicalEquivalentAccountSpaceDocumentAndWindowAliasesRemainDifferentScopes() {\n        let ids = LibraryNavigationIdentities()\n        let composed = \"é\"\n        let decomposed = \"e\\u{0301}\"\n        XCTAssertEqual(composed, decomposed)\n        let pairs = [\n            (ids.scope(accountID: composed), ids.scope(accountID: decomposed)),\n            (ids.scope(spaceID: composed), ids.scope(spaceID: decomposed)),\n            (ids.scope(objectID: composed), ids.scope(objectID: decomposed)),\n            (ids.scope(windowID: composed), ids.scope(windowID: decomposed))\n        ]\n        for (original, alias) in pairs {\n            XCTAssertNotEqual(original, alias)\n            XCTAssertTrue(original.hasRequiredIDs)\n            XCTAssertTrue(alias.hasRequiredIDs)\n        }\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testReplacingAnyOriginalObjectIdentityRejectsTheRetainedIntent",
+          "signature": "func testReplacingAnyOriginalObjectIdentityRejectsTheRetainedIntent() throws",
+          "bytes": 862,
+          "sha256": "9ab8b83d70842a28ef71c5d346c8f6500838077c9121a50d1e26bd2958294776",
+          "body": "    func testReplacingAnyOriginalObjectIdentityRejectsTheRetainedIntent() throws {\n        let ids = LibraryNavigationIdentities()\n        let replacement = NSObject()\n        let original = ids.scope()\n        let replacements = [\n            ids.scope(editor: replacement), ids.scope(model: replacement),\n            ids.scope(document: replacement), ids.scope(window: replacement)\n        ]\n        for scope in replacements {\n            var state = PinkhaAuthoringLibraryNavigation()\n            let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: original, requiresOverlay: false))\n            XCTAssertNotEqual(original, scope)\n            XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n            XCTAssertNil(state.pending)\n        }\n        withExtendedLifetime((ids, replacement)) {}\n    }"
+        },
+        {
+          "name": "testCompactAdmissionRequiresAnActualPresentationIdentityAndWideAdmissionRejectsOne",
+          "signature": "func testCompactAdmissionRequiresAnActualPresentationIdentityAndWideAdmissionRejectsOne() throws",
+          "bytes": 882,
+          "sha256": "942c2665746b217fcbe70e9278d8c96ff8b8ffad88a0b5532c65c900f47ffb6d",
+          "body": "    func testCompactAdmissionRequiresAnActualPresentationIdentityAndWideAdmissionRejectsOne() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        XCTAssertNil(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: true))\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let actualID = try XCTUnwrap(presentation.appear())\n        state.overlayDidPresent(actualID)\n        XCTAssertFalse(state.canBegin(scope: scope, requiresOverlay: false))\n        XCTAssertNil(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: false))\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: true))\n        XCTAssertEqual(request.overlayID, actualID)\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testKnowingTheExpectedDismissalUUIDCannotConsumeBeforeTheRealCompletion",
+          "signature": "func testKnowingTheExpectedDismissalUUIDCannotConsumeBeforeTheRealCompletion() throws",
+          "bytes": 1021,
+          "sha256": "355edff9e40f01f01698412e0b0c08014e0a4e5ef102e3992c393c5a83c21478",
+          "body": "    func testKnowingTheExpectedDismissalUUIDCannotConsumeBeforeTheRealCompletion() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        let presentation = PinkhaAuthoringOverlayPresentation()\n        let actualID = try XCTUnwrap(presentation.appear())\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(actualID)\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: true))\n        XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: actualID))\n        XCTAssertEqual(state.pending?.id, request.id)\n        XCTAssertNil(state.completedOverlayID)\n        let completed = try XCTUnwrap(presentation.dismiss())\n        XCTAssertTrue(presentation.hasDismissed)\n        XCTAssertTrue(state.overlayDidDismiss(completed))\n        XCTAssertNotNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: completed))\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testUnrelatedDismissalCannotRetireOrDispatchTheCurrentCompactRequest",
+          "signature": "func testUnrelatedDismissalCannotRetireOrDispatchTheCurrentCompactRequest() throws",
+          "bytes": 884,
+          "sha256": "c96977a0e27cba91c42d7718298c847e057be84d55a460602739fc035eeef52c",
+          "body": "    func testUnrelatedDismissalCannotRetireOrDispatchTheCurrentCompactRequest() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        let current = UUID()\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(current)\n        let request = try XCTUnwrap(state.begin(destination: .recentEdit, scope: scope, requiresOverlay: true))\n        XCTAssertFalse(state.overlayDidDismiss(UUID()))\n        XCTAssertEqual(state.activeOverlayID, current)\n        XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: UUID()))\n        XCTAssertEqual(state.pending?.id, request.id)\n        XCTAssertTrue(state.overlayDidDismiss(current))\n        XCTAssertEqual(state.take(id: request.id, currentScope: scope, dismissedOverlayID: current)?.id, request.id)\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testRepeatedAppearanceOfTheSameSheetDoesNotReplaceItsPendingIntent",
+          "signature": "func testRepeatedAppearanceOfTheSameSheetDoesNotReplaceItsPendingIntent() throws",
+          "bytes": 713,
+          "sha256": "f177ac5c5134553ee7115306897b641b712139d137f153bb7835422ad8ee37eb",
+          "body": "    func testRepeatedAppearanceOfTheSameSheetDoesNotReplaceItsPendingIntent() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        let presentation = UUID()\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(presentation)\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: true))\n        state.overlayDidPresent(presentation)\n        XCTAssertEqual(state.pending?.id, request.id)\n        XCTAssertEqual(state.activeOverlayID, presentation)\n        XCTAssertNil(state.begin(destination: .recentEdit, scope: scope, requiresOverlay: true))\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testNewActualSheetRetiresOldIntentAndOldDismissalCannotConsumeItsReplacement",
+          "signature": "func testNewActualSheetRetiresOldIntentAndOldDismissalCannotConsumeItsReplacement() throws",
+          "bytes": 1099,
+          "sha256": "c2b29b648f7e1fe0836ceb099ff2941a2ee3abe92ea8ca35ce3fbb3fbf3227e5",
+          "body": "    func testNewActualSheetRetiresOldIntentAndOldDismissalCannotConsumeItsReplacement() throws {\n        let ids = LibraryNavigationIdentities()\n        let oldScope = ids.scope()\n        let newScope = ids.scope(visit: UUID())\n        let oldID = UUID(), newID = UUID()\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(oldID)\n        let oldRequest = try XCTUnwrap(state.begin(destination: .recentOpen, scope: oldScope, requiresOverlay: true))\n        state.overlayDidPresent(newID)\n        XCTAssertNil(state.pending)\n        let current = try XCTUnwrap(state.begin(destination: .recentEdit, scope: newScope, requiresOverlay: true))\n        XCTAssertFalse(state.overlayDidDismiss(oldID))\n        XCTAssertNil(state.take(id: oldRequest.id, currentScope: newScope, dismissedOverlayID: oldID))\n        XCTAssertEqual(state.pending?.id, current.id)\n        XCTAssertTrue(state.overlayDidDismiss(newID))\n        XCTAssertEqual(state.take(id: current.id, currentScope: newScope, dismissedOverlayID: newID)?.id, current.id)\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testConsumptionPrecedesTheOriginalCallbackAndBlocksSynchronousReentrantDispatch",
+          "signature": "func testConsumptionPrecedesTheOriginalCallbackAndBlocksSynchronousReentrantDispatch() throws",
+          "bytes": 1198,
+          "sha256": "d26f001d815b0f109a46e33799db9522b000ef72ea17b99714882c758040fd7a",
+          "body": "    func testConsumptionPrecedesTheOriginalCallbackAndBlocksSynchronousReentrantDispatch() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: false))\n        let consumed = try XCTUnwrap(state.take(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        var callbacks = 0\n        var reentrantAccepted = false\n        let navigation = PageNavigation(open: { _ in\n            callbacks += 1\n            XCTAssertNil(state.pending)\n            reentrantAccepted = state.begin(destination: .recentEdit, scope: scope, requiresOverlay: false) != nil\n            XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        }, pushHome: {}, pop: {}, popToFirstInSpace: {}, replace: { _ in }, replaceHome: { _, _ in })\n        navigation.open(consumed.screen)\n        XCTAssertEqual(callbacks, 1)\n        XCTAssertFalse(reentrantAccepted)\n        XCTAssertFalse(state.canBegin(scope: scope, requiresOverlay: false))\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testWrongRequestIdentifierCannotConsumeOrEraseTheCurrentRequest",
+          "signature": "func testWrongRequestIdentifierCannotConsumeOrEraseTheCurrentRequest() throws",
+          "bytes": 617,
+          "sha256": "96671f2cb95112a213cfe2344a79ac90a253aca51331e798d11ba2eec15a00d9",
+          "body": "    func testWrongRequestIdentifierCannotConsumeOrEraseTheCurrentRequest() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let current = try XCTUnwrap(state.begin(destination: .recentEdit, scope: scope, requiresOverlay: false))\n        XCTAssertNil(state.take(id: UUID(), currentScope: scope, dismissedOverlayID: nil))\n        XCTAssertEqual(state.pending?.id, current.id)\n        XCTAssertNotNil(state.take(id: current.id, currentScope: scope, dismissedOverlayID: nil))\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testChangedRawSpaceAtActualDismissalDropsTheOldIntentWithoutRetargeting",
+          "signature": "func testChangedRawSpaceAtActualDismissalDropsTheOldIntentWithoutRetargeting() throws",
+          "bytes": 805,
+          "sha256": "92df1e9620a5a38393337c34cd6bae42b4631a680772652ec02e09450f829865",
+          "body": "    func testChangedRawSpaceAtActualDismissalDropsTheOldIntentWithoutRetargeting() throws {\n        let ids = LibraryNavigationIdentities()\n        let original = ids.scope(spaceID: \"e\\u{0301}\")\n        let alias = ids.scope(spaceID: \"é\")\n        let sheet = UUID()\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(sheet)\n        let current = try XCTUnwrap(state.begin(destination: .recentOpen, scope: original, requiresOverlay: true))\n        XCTAssertTrue(state.overlayDidDismiss(sheet))\n        XCTAssertNil(state.take(id: current.id, currentScope: alias, dismissedOverlayID: sheet))\n        XCTAssertNil(state.pending)\n        XCTAssertNil(state.take(id: current.id, currentScope: original, dismissedOverlayID: sheet))\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testExplicitRetirementCannotBeRevivedByTheLateMatchingDismissal",
+          "signature": "func testExplicitRetirementCannotBeRevivedByTheLateMatchingDismissal() throws",
+          "bytes": 649,
+          "sha256": "ec7f40e616486e9f01a7b15c8327a137d55bac41e40108e2bd87cf076bf4e9a7",
+          "body": "    func testExplicitRetirementCannotBeRevivedByTheLateMatchingDismissal() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        let sheet = UUID()\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(sheet)\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: true))\n        state.retire()\n        XCTAssertNil(state.pending)\n        XCTAssertTrue(state.overlayDidDismiss(sheet))\n        XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: sheet))\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testActualDetachDropsPendingAndCompletedPresentationState",
+          "signature": "func testActualDetachDropsPendingAndCompletedPresentationState() throws",
+          "bytes": 735,
+          "sha256": "b721ad3fb8a50ba2f6be4543cb4075a5aa600f48fd8d8f30d7d9623c606a1de6",
+          "body": "    func testActualDetachDropsPendingAndCompletedPresentationState() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        let sheet = UUID()\n        var state = PinkhaAuthoringLibraryNavigation()\n        state.overlayDidPresent(sheet)\n        let request = try XCTUnwrap(state.begin(destination: .recentEdit, scope: scope, requiresOverlay: true))\n        state.detach()\n        XCTAssertNil(state.pending)\n        XCTAssertNil(state.activeOverlayID)\n        XCTAssertNil(state.completedOverlayID)\n        XCTAssertFalse(state.overlayDidDismiss(sheet))\n        XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: sheet))\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testOnlyANewLibraryVisitMayAdmitAnotherIntentAfterDispatch",
+          "signature": "func testOnlyANewLibraryVisitMayAdmitAnotherIntentAfterDispatch() throws",
+          "bytes": 885,
+          "sha256": "01337ab392208a50a6f3b7516e7e5ac894284feba33235501cd00446df3f56e9",
+          "body": "    func testOnlyANewLibraryVisitMayAdmitAnotherIntentAfterDispatch() throws {\n        let ids = LibraryNavigationIdentities()\n        let first = ids.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.begin(destination: .recentEdit, scope: first, requiresOverlay: false))\n        XCTAssertNotNil(state.take(id: request.id, currentScope: first, dismissedOverlayID: nil))\n        state.retire()\n        XCTAssertNil(state.begin(destination: .recentOpen, scope: first, requiresOverlay: false))\n        let next = ids.scope(visit: UUID())\n        let later = try XCTUnwrap(state.begin(destination: .recentOpen, scope: next, requiresOverlay: false))\n        XCTAssertNotEqual(later.id, request.id)\n        XCTAssertNotNil(state.take(id: later.id, currentScope: next, dismissedOverlayID: nil))\n        withExtendedLifetime(ids) {}\n    }"
+        },
+        {
+          "name": "testWideIntentCannotBeConsumedThroughAnUnrelatedSheetCallback",
+          "signature": "func testWideIntentCannotBeConsumedThroughAnUnrelatedSheetCallback() throws",
+          "bytes": 622,
+          "sha256": "b3d417f7696a37c6df8add778aca89eecb8404c1be2f07da76583b6b3c08ea39",
+          "body": "    func testWideIntentCannotBeConsumedThroughAnUnrelatedSheetCallback() throws {\n        let ids = LibraryNavigationIdentities()\n        let scope = ids.scope()\n        var state = PinkhaAuthoringLibraryNavigation()\n        let request = try XCTUnwrap(state.begin(destination: .recentOpen, scope: scope, requiresOverlay: false))\n        XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: UUID()))\n        XCTAssertEqual(state.pending?.id, request.id)\n        XCTAssertNotNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: nil))\n        withExtendedLifetime(ids) {}\n    }"
+        }
+      ]
+    }
+  ],
+  "priorMethodsRetained": 36,
+  "canonicalTarget": {
+    "target": "AnytypeTests",
+    "targetID": "03C5C53F22DFD90C00DD91DE",
+    "scheme": "Anytype",
+    "configuration": "Debug",
+    "synchronizedRootGroup": "3D0DC0E12DFC9BC000E555FD",
+    "configurations": [
+      {
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-occurrence-review-r1/private/config/Modules/PinkhaKit/Package.swift",
+        "bytes": 1374,
+        "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+        "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+        "repositoryPath": "Modules/PinkhaKit/Package.swift",
+        "role": "retained unchanged original target configuration",
+        "currentGitJoin": "RETAINED_CANONICAL_CONFIGURATION; R67 does not modify configuration"
+      },
+      {
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-occurrence-review-r1/private/config/Anytype.xcodeproj/project.pbxproj",
+        "bytes": 166737,
+        "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+        "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+        "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+        "role": "retained unchanged original target configuration",
+        "currentGitJoin": "RETAINED_CANONICAL_CONFIGURATION; R67 does not modify configuration"
+      },
+      {
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-occurrence-review-r1/private/config/AnytypeTests/AnytypeTests.xctestplan",
+        "bytes": 1173,
+        "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "repositoryPath": "AnytypeTests/AnytypeTests.xctestplan",
+        "role": "retained unchanged original target configuration",
+        "currentGitJoin": "RETAINED_CANONICAL_CONFIGURATION; R67 does not modify configuration"
+      },
+      {
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-occurrence-review-r1/private/config/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "bytes": 3715,
+        "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+        "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+        "repositoryPath": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "role": "retained unchanged original target configuration",
+        "currentGitJoin": "RETAINED_CANONICAL_CONFIGURATION; R67 does not modify configuration"
+      }
+    ],
+    "noTargetConfigurationMutation": true
+  },
+  "runtime": "NOT_RUN",
+  "boundary": "Actual local Sidebar/action/state/overlay/dispatch types; fixture scope identities are not mounted native Context or original permission evidence."
+}
