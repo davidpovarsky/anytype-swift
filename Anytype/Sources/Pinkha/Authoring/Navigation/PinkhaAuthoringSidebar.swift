@@ -1885,6 +1885,30 @@ enum PinkhaAuthoringStrings {
     }
 }
 
+/// The original rendered-visit check shared by Recent and Search actions.
+/// This local identity never substitutes for the Host's native Context.
+@MainActor
+private final class PinkhaAuthoringLibraryRenderedVisit {
+    let libraryPresentationID: UUID
+    private let sidebarIdentity: ObjectIdentifier
+    private(set) weak var sidebar: PinkhaAuthoringSidebarModel?
+
+    init(sidebar: PinkhaAuthoringSidebarModel) {
+        libraryPresentationID = sidebar.libraryPresentationID
+        sidebarIdentity = ObjectIdentifier(sidebar)
+        self.sidebar = sidebar
+    }
+
+    func isCurrent(for candidate: PinkhaAuthoringSidebarModel?) -> Bool {
+        guard let candidate, let sidebar, sidebar === candidate,
+              ObjectIdentifier(candidate) == sidebarIdentity,
+              candidate.libraryPresentationID == libraryPresentationID,
+              candidate.state.page == .library, candidate.state.isPresented,
+              candidate.supportsLibraryNavigation else { return false }
+        return true
+    }
+}
+
 /// A rendered UI action retains its original local visit; it is not native
 /// account, document or presentation authority. The Host still validates its
 /// original Context before admission and after the real sheet dismissal.
@@ -1892,14 +1916,13 @@ enum PinkhaAuthoringStrings {
 final class PinkhaAuthoringLibraryRenderedAction {
     let destination: RecentWidgetType
     let libraryPresentationID: UUID
-    private let sidebarIdentity: ObjectIdentifier
-    private weak var renderedSidebar: PinkhaAuthoringSidebarModel?
+    private let visit: PinkhaAuthoringLibraryRenderedVisit
+    private var renderedSidebar: PinkhaAuthoringSidebarModel? { visit.sidebar }
 
     init(sidebar: PinkhaAuthoringSidebarModel, destination: RecentWidgetType) {
         self.destination = destination
-        libraryPresentationID = sidebar.libraryPresentationID
-        sidebarIdentity = ObjectIdentifier(sidebar)
-        renderedSidebar = sidebar
+        visit = PinkhaAuthoringLibraryRenderedVisit(sidebar: sidebar)
+        libraryPresentationID = visit.libraryPresentationID
     }
 
     /// This exact captured closure is installed as the real Button action.
@@ -1919,12 +1942,30 @@ final class PinkhaAuthoringLibraryRenderedAction {
     }
 
     private func isCurrent(for sidebar: PinkhaAuthoringSidebarModel?) -> Bool {
-        guard let sidebar, let renderedSidebar, renderedSidebar === sidebar,
-              ObjectIdentifier(sidebar) == sidebarIdentity,
-              sidebar.libraryPresentationID == libraryPresentationID,
-              sidebar.state.page == .library, sidebar.state.isPresented,
-              sidebar.supportsLibraryNavigation else { return false }
-        return true
+        visit.isCurrent(for: sidebar)
+    }
+}
+
+/// The actual Search Button and Host both use this captured original visit.
+@MainActor
+final class PinkhaAuthoringLibrarySearchRenderedAction {
+    private let visit: PinkhaAuthoringLibraryRenderedVisit
+    var libraryPresentationID: UUID { visit.libraryPresentationID }
+
+    init(sidebar: PinkhaAuthoringSidebarModel) {
+        visit = PinkhaAuthoringLibraryRenderedVisit(sidebar: sidebar)
+    }
+
+    func callback(_ open: @escaping (PinkhaAuthoringLibrarySearchRenderedAction) -> Void) -> () -> Void {
+        { [self] in
+            guard visit.isCurrent(for: visit.sidebar) else { return }
+            open(self)
+        }
+    }
+
+    func withCurrentSidebar(_ sidebar: PinkhaAuthoringSidebarModel?, perform: () -> Void) {
+        guard visit.isCurrent(for: sidebar) else { return }
+        perform()
     }
 }
 
@@ -2012,6 +2053,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     var openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)?
     var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?
     var openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)?
+    var openLibrarySearch: ((PinkhaAuthoringLibrarySearchRenderedAction) -> Void)?
     var libraryNavigationIsAvailable: Bool
 
     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
@@ -2021,6 +2063,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
          openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil,
          openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,
          openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)? = nil,
+         openLibrarySearch: ((PinkhaAuthoringLibrarySearchRenderedAction) -> Void)? = nil,
          libraryNavigationIsAvailable: Bool = true,
          @ViewBuilder library: () -> Library) {
         self.model = model
@@ -2032,8 +2075,23 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         self.openAttachmentPreview = openAttachmentPreview
         self.openSourceLocation = openSourceLocation
         self.openLibraryRecent = openLibraryRecent
+        self.openLibrarySearch = openLibrarySearch
         self.libraryNavigationIsAvailable = libraryNavigationIsAvailable
         self.library = library()
+    }
+
+    private func librarySearchAction(_ open: @escaping (PinkhaAuthoringLibrarySearchRenderedAction) -> Void) -> some View {
+        let action = PinkhaAuthoringLibrarySearchRenderedAction(sidebar: model)
+        return Button(action: action.callback(open)) {
+            Label(text("חיפוש במרחב", "Search this space"), systemImage: "magnifyingglass")
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .disabled(!libraryNavigationIsAvailable || !model.supportsLibraryNavigation)
+        .accessibilityIdentifier("pinkha.authoring.library.search")
+        .padding(.horizontal, 12)
+        .padding(.vertical, 4)
     }
 
     private func libraryRecentActions(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> some View {
@@ -2087,6 +2145,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             Group {
                 if model.state.page == .library {
                     VStack(spacing: 0) {
+                        if let openLibrarySearch { librarySearchAction(openLibrarySearch) }
                         if let openLibraryRecent {
                             libraryRecentActions(openLibraryRecent)
                             Divider()

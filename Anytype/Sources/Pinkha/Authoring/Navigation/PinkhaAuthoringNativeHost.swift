@@ -48,7 +48,38 @@ struct PinkhaAuthoringLibraryNavigation {
         }
     }
 
+    struct SearchRequest {
+        let id = UUID()
+        let scope: Scope
+        let overlayID: UUID?
+    }
+
+    /// Created only by a successful local take. The Host separately validates
+    /// the original native Context before taking; this is not native authority.
+    @MainActor
+    final class SearchDispatch {
+        let requestID: UUID
+        let scope: Scope
+        private var consumed = false
+
+        fileprivate init(requestID: UUID, scope: Scope) {
+            self.requestID = requestID
+            self.scope = scope
+        }
+
+        /// Consume before the existing Void callback, including reentrant calls.
+        /// No search presentation, result or close acknowledgement is inferred.
+        @discardableResult
+        func perform(using navigation: PageNavigation) -> Bool {
+            guard !consumed else { return false }
+            consumed = true
+            navigation.openSearch()
+            return true
+        }
+    }
+
     private(set) var pending: Request?
+    private(set) var pendingSearch: SearchRequest?
     private(set) var activeOverlayID: UUID?
     private(set) var completedOverlayID: UUID?
     private var consumedScope: Scope?
@@ -56,6 +87,7 @@ struct PinkhaAuthoringLibraryNavigation {
     mutating func overlayDidPresent(_ id: UUID) {
         guard activeOverlayID != id else { return }
         pending = nil
+        pendingSearch = nil
         activeOverlayID = id
         completedOverlayID = nil
     }
@@ -70,7 +102,7 @@ struct PinkhaAuthoringLibraryNavigation {
     }
 
     func canBegin(scope: Scope, requiresOverlay: Bool) -> Bool {
-        scope.hasRequiredIDs && pending == nil && consumedScope != scope
+        scope.hasRequiredIDs && pending == nil && pendingSearch == nil && consumedScope != scope
             && (requiresOverlay ? activeOverlayID != nil : activeOverlayID == nil)
     }
 
@@ -101,10 +133,39 @@ struct PinkhaAuthoringLibraryNavigation {
         return request
     }
 
-    mutating func retire() { pending = nil }
+    mutating func beginSearch(scope: Scope, requiresOverlay: Bool) -> SearchRequest? {
+        guard canBegin(scope: scope, requiresOverlay: requiresOverlay) else { return nil }
+        let request = SearchRequest(scope: scope, overlayID: requiresOverlay ? activeOverlayID : nil)
+        pendingSearch = request
+        return request
+    }
+
+    @MainActor
+    mutating func takeSearch(id: UUID, currentScope: Scope, dismissedOverlayID: UUID?) -> SearchDispatch? {
+        guard let request = pendingSearch, request.id == id else { return nil }
+        guard request.scope == currentScope, currentScope.hasRequiredIDs else {
+            pendingSearch = nil
+            return nil
+        }
+        guard activeOverlayID == nil else { return nil }
+        if let required = request.overlayID {
+            guard dismissedOverlayID == required, completedOverlayID == required else { return nil }
+        } else {
+            guard dismissedOverlayID == nil else { return nil }
+        }
+        pendingSearch = nil
+        consumedScope = request.scope
+        return SearchDispatch(requestID: request.id, scope: request.scope)
+    }
+
+    mutating func retire() {
+        pending = nil
+        pendingSearch = nil
+    }
 
     mutating func detach() {
         pending = nil
+        pendingSearch = nil
         activeOverlayID = nil
         completedOverlayID = nil
         consumedScope = nil
@@ -314,6 +375,63 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         }
     }
 
+    func openLibrarySearch(_ action: PinkhaAuthoringLibrarySearchRenderedAction) {
+        action.withCurrentSidebar(mountedSidebar) {
+            guard !Task.isCancelled, scopeIsCurrent(), !inspectorPresented,
+                  mountedSidebar?.state.isPresented == true, let editor,
+                  let scope = currentLibraryScope(),
+                  libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented) else { return }
+            do {
+                let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly)
+                try context.validate()
+                guard let request = libraryNavigation.beginSearch(scope: scope,
+                                                                  requiresOverlay: overlayPresented) else { return }
+                navigationTask?.cancel(); navigationEpoch &+= 1
+                pendingNavigation = nil; toolsAfterOverlayDismissal = false
+                pendingAssociation = nil; pendingBacklinks = nil
+                pendingLinkedDocument = nil; pendingAttachmentPreview = nil; pendingSourceLocation = nil
+                libraryRequestContext = (request.id, navigationEpoch, context)
+                // The admitted request owns this close. Both layouts leave the
+                // Library; a later explicit reopen creates a new local visit.
+                // Compact still waits for the actual identity-bearing onDismiss.
+                sidebarPresented = false
+                if request.overlayID == nil {
+                    openLibrarySearchIfCurrent(id: request.id, dismissedOverlayID: nil)
+                }
+            } catch {
+                retireLibraryNavigation()
+                guard scopeIsCurrent(), !inspectorPresented else { return }
+                mountedSidebar?.reportNavigationFailure(error)
+            }
+        }
+    }
+
+    private func openLibrarySearchIfCurrent(id: UUID, dismissedOverlayID: UUID?) {
+        guard !Task.isCancelled, !inspectorPresented, let scope = currentLibraryScope(),
+              let retained = libraryRequestContext, retained.id == id,
+              retained.epoch == navigationEpoch, let editor, let navigation = pageNavigation else {
+            retireLibraryNavigation()
+            return
+        }
+        do {
+            try retained.context.validate()
+            let uncovered = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered)
+            try uncovered.validate()
+            guard let dispatch = libraryNavigation.takeSearch(id: id, currentScope: scope,
+                                                               dismissedOverlayID: dismissedOverlayID) else {
+                retireLibraryNavigation()
+                return
+            }
+            libraryRequestContext = nil
+            dispatch.perform(using: navigation)
+        } catch {
+            retireLibraryNavigation()
+            guard scopeIsCurrent(), !inspectorPresented else { return }
+            mountedSidebar?.reportNavigationFailure(error)
+            if editor.presentedViewController == nil { showSidebar() }
+        }
+    }
+
     private func currentLibraryScope() -> PinkhaAuthoringLibraryNavigation.Scope? {
         guard scopeIsCurrent(), let sidebar = mountedSidebar, sidebar.state.page == .library,
               sidebar.supportsLibraryNavigation,
@@ -367,7 +485,10 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     /// Old or duplicate sheet callbacks cannot consume a newer presentation.
     func overlayDidDismiss(_ presentationID: UUID) {
         guard libraryNavigation.overlayDidDismiss(presentationID) else { return }
-        if let pending = libraryNavigation.pending {
+        if let pending = libraryNavigation.pendingSearch {
+            overlayPresented = false
+            openLibrarySearchIfCurrent(id: pending.id, dismissedOverlayID: presentationID)
+        } else if let pending = libraryNavigation.pending {
             overlayPresented = false
             openLibraryRecentIfCurrent(id: pending.id, dismissedOverlayID: presentationID)
         } else {
@@ -808,6 +929,7 @@ struct PinkhaAuthoringNativeHost<Content: View>: View {
                         openAttachmentPreview: { model.openAttachmentPreview($0) },
                         openSourceLocation: { model.openSourceLocation($0) },
                         openLibraryRecent: { model.openLibraryRecent($0) },
+                        openLibrarySearch: { model.openLibrarySearch($0) },
                         libraryNavigationIsAvailable: model.canOpenLibraryRecent) {
                         HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: editor.viewModel.document.spaceId),
                             context: .navigation)
