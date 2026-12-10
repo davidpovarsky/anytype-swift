@@ -1,5 +1,6 @@
 import Foundation
 import XCTest
+import SwiftUI
 import PinkhaKit
 @testable import Anytype
 
@@ -372,6 +373,102 @@ final class PinkhaDocumentSectionSourceReviewTests: XCTestCase {
         XCTAssertNil(model.snapshot(current: ready)?.selectedSectionID)
         XCTAssertNil(occurrences.snapshot(current: ready.occurrences)?.review.selectedRow)
         XCTAssertNotNil(model.snapshot(current: ready))
+    }
+
+    @MainActor
+    func testRetainedWholeDocumentReturnDoesNotScrollAfterChapterReplacement() throws {
+        let ready = try context()
+        var model = accepted(ready)
+        let occurrences = original(ready)
+        let original = try XCTUnwrap(occurrences.snapshot(current: ready.occurrences))
+        let selected = try focus("a", model: &model, current: ready)
+        let binding = Binding(get: { model }, set: { model = $0 })
+        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)
+        var scrolls = 0
+        let retained = { action.perform(on: binding, current: ready) { scrolls += 1 } }
+
+        XCTAssertTrue(model.focus(.heading("b"), ticket: selected.ticket, current: ready))
+        let replacement = try XCTUnwrap(model.snapshot(current: ready))
+        XCTAssertFalse(retained())
+        XCTAssertEqual(scrolls, 0)
+        XCTAssertEqual(model.snapshot(current: ready)?.selectedSectionID, .heading("b"))
+        XCTAssertEqual(model.snapshot(current: ready)?.ticket, replacement.ticket)
+        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.ticket, original.ticket)
+        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.rows.count, 3)
+    }
+
+    @MainActor
+    func testRetainedWholeDocumentReturnRejectsChangedContextAndRetirementBeforeObservation() throws {
+        let ready = try context()
+        var current: Presentation.Context? = ready
+        var model = accepted(ready)
+        let selected = try focus("a", model: &model, current: ready)
+        let binding = Binding(get: { model }, set: { model = $0 })
+        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)
+        var scrolls = 0
+        let retained = { action.perform(on: binding, current: current) { scrolls += 1 } }
+        let replacementOwner = NSObject()
+        let replacements: [Presentation.Context?] = [
+            nil, try context(owner: replacementOwner), try context(visit: UUID()),
+            try context(contentVisit: UUID()),
+            try context(records: [record("replacement", block: "b-body")])
+        ]
+        for replacement in replacements {
+            current = replacement
+            XCTAssertFalse(retained())
+            XCTAssertEqual(scrolls, 0)
+            XCTAssertNil(model.snapshot(current: current))
+            XCTAssertEqual(model.snapshot(current: ready)?.ticket, selected.ticket)
+            XCTAssertEqual(model.snapshot(current: ready)?.selectedSectionID, .heading("a"))
+        }
+        current = ready
+        model.retire()
+        XCTAssertFalse(retained())
+        XCTAssertEqual(scrolls, 0)
+        XCTAssertNil(model.snapshot(current: ready))
+        model.accept(model.observation(current: ready), current: ready)
+        XCTAssertFalse(retained())
+        XCTAssertEqual(scrolls, 0)
+        XCTAssertNotEqual(model.snapshot(current: ready)?.ticket, selected.ticket)
+    }
+
+    @MainActor
+    func testWholeDocumentReturnCommitsBeforeReentrantCallbackAndScrollsOnce() throws {
+        let ready = try context()
+        var model = accepted(ready)
+        var occurrences = original(ready)
+        var selected = try focus("a", model: &model, current: ready)
+        let id = try XCTUnwrap(selected.selectedSection?.occurrences.first?.id)
+        XCTAssertTrue(model.transferOccurrence(id, ticket: selected.ticket, current: ready, to: &occurrences))
+        selected = try XCTUnwrap(model.snapshot(current: ready))
+        let original = try XCTUnwrap(occurrences.snapshot(current: ready.occurrences))
+        let binding = Binding(get: { model }, set: { model = $0 })
+        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)
+        var scrolls = 0
+        var reentrantResult: Bool?
+        let retained = {
+            action.perform(on: binding, current: ready) {
+                scrolls += 1
+                XCTAssertNil(model.snapshot(current: ready)?.selectedSectionID)
+                XCTAssertNotEqual(model.snapshot(current: ready)?.ticket, selected.ticket)
+                reentrantResult = action.perform(on: binding, current: ready) { scrolls += 1 }
+            }
+        }
+
+        XCTAssertTrue(retained())
+        XCTAssertEqual(reentrantResult, false)
+        XCTAssertEqual(scrolls, 1)
+        XCTAssertFalse(retained())
+        XCTAssertEqual(scrolls, 1)
+        XCTAssertNil(model.snapshot(current: ready)?.selectedSectionID)
+        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.ticket, original.ticket)
+        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.selectedRowID, id)
+        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.rows.map(\.id), original.review.rows.map(\.id))
+        XCTAssertTrue(original.review.projection.input.matches(ready.input.projection.input))
+        let cleared = try XCTUnwrap(model.snapshot(current: ready))
+        let noChapter = Presentation.ReturnToWholeDocumentAction(ticket: cleared.ticket)
+        XCTAssertFalse(noChapter.perform(on: binding, current: ready) { scrolls += 1 })
+        XCTAssertEqual(scrolls, 1)
     }
 
     private func accepted(_ current: Presentation.Context) -> Presentation { Self.buildAccepted(current) }

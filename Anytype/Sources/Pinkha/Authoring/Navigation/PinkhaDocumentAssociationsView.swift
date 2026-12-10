@@ -267,9 +267,12 @@ struct PinkhaDocumentAssociationsView: View {
                         .accessibilityIdentifier("pinkha.authoring.sources.chapterOccurrence.\(occurrence.id)")
                     }
                 }
+                let returnAction = PinkhaDocumentSectionSourcePresentation.ReturnToWholeDocumentAction(
+                    ticket: snapshot.ticket)
                 Button(text("חזרה לסקירת כל המסמך", "Return to whole-document review")) {
-                    _ = sectionSourceReview.focus(nil, ticket: snapshot.ticket, current: currentSectionSourceContext)
-                    proxy.scrollTo("pinkha.authoring.sources.originalOccurrenceReview", anchor: .top)
+                    returnAction.perform(on: $sectionSourceReview, current: currentSectionSourceContext) {
+                        proxy.scrollTo("pinkha.authoring.sources.originalOccurrenceReview", anchor: .top)
+                    }
                 }
                 .accessibilityIdentifier("pinkha.authoring.sources.clearChapter")
             }
@@ -618,6 +621,26 @@ struct PinkhaDocumentSectionSourcePresentation: Sendable {
         let ticket: Ticket
         var selectedSection: Review.Section? {
             selectedSectionID.flatMap { review.section($0) }
+        }
+    }
+
+    /// The Button captures this rendered ticket, while its Binding and context
+    /// are read at invocation. Commit the consumed value before the effect so
+    /// a callback can neither replay the action nor observe the old chapter.
+    struct ReturnToWholeDocumentAction: Sendable {
+        let ticket: Ticket
+
+        @MainActor
+        @discardableResult
+        func perform(on presentation: Binding<PinkhaDocumentSectionSourcePresentation>,
+                     current: Context?, scroll: () -> Void) -> Bool {
+            var next = presentation.wrappedValue
+            guard let snapshot = next.snapshot(current: current),
+                  snapshot.ticket == ticket, snapshot.selectedSectionID != nil,
+                  next.focus(nil, ticket: ticket, current: current) else { return false }
+            presentation.wrappedValue = next
+            scroll()
+            return true
         }
     }
 

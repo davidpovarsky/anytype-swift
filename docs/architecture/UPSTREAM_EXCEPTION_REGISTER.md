@@ -1652,3 +1652,11 @@ accessibility/RTL and original native acceptance are NOT_RUN. Static checks
 and source publication do not replace the independent semantic source peer or
 the required runtime gates. Frozen R32/R33 products and native-control lanes
 remain separate; Root owns shared integration and any future runtime.
+
+## 2026-12-10 — R34-F1: consume the original whole-document return before scrolling
+
+The original Section Source Review return Button now uses one captured production action and the existing SwiftUI State Binding. It checks the live full context and captured ticket, requires the currently selected chapter, uses the original focus(nil) guard, and writes the consumed state before invoking the scroll callback. A stale, retired, replaced or replayed action has no scroll effect. This is a local presentation correction and grants no native navigation, reader or storage authority.
+
+Only PinkhaDocumentAssociationsView.swift and its existing App fixture change. Three genuine regression methods call the same production handler used by the Button, covering a retained action after another chapter, changed owner/visit/content or retirement before observation, and successful consumption before a reentrant callback. The original twenty Core and twenty-four App method bodies, other three feature bodies, original occurrence selection/records, and protected providers, SourceLocations, SectionContents, Host and native actions are retained.
+
+Historical product 8225f110363c1a0271839dc19ec3e829a96ae79f and final 7fab8824a17816e8876b2752708bd2f1830648be remain immutable and SOURCE_BLOCKED by the independent R34-F1 finding. This isolated successor requires a distinct focused source peer and original current App/Core/Native acceptance. No Swift compiler, Mac, Native, mounted UI, device or runtime test was run by this source author. Root owns shared integration and runtime admission.
