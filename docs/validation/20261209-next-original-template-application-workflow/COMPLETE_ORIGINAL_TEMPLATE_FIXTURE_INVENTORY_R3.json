@@ -1,0 +1,502 @@
+{
+  "fixtures": [
+    {
+      "path": "AnytypeTests/TemplatePickerSelectionLifetimeTests.swift",
+      "bytes": 28748,
+      "sha256": "b43ba6558ba87d7d5ca83ec217337b92a94f708acbcdb9d63b577624a5975dc8",
+      "gitBlob": "c34631b28e1c0b555c1d418bf706641364ceb7b0",
+      "methodCount": 20,
+      "methods": [
+        {
+          "name": "testInitialDefaultUsesItsCanonicalIdentity",
+          "bytes": 418,
+          "sha256": "e90d8dc30d6177c66a37156edd8a4ea13f64c7bd3f9c610a78349822e977e6c4",
+          "gitBlob": "3471469f7d7b7360e8fd51a0721be6445c88ed37",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testInitialEmptyEmissionDoesNotConsumeTheOriginalDefault",
+          "bytes": 481,
+          "sha256": "c4e196d08eace48694e35e1b7650d2e7872652d902e16b56a468bd81843849e7",
+          "gitBlob": "57d089e2c75e5ed170b3ab5f7d8910364abd6d92",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testReorderedOriginalCatalogPreservesSelectedIdentity",
+          "bytes": 379,
+          "sha256": "0f661656f22a0108f35824e2ac596094a97c60fba7e8349f0531aebd02200be4",
+          "gitBlob": "dff20d99b139664ce4aae74a0506fc7b609fd81f",
+          "XCTAssertCalls": 2,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testRemovedSelectionDoesNotApplyItsPositionalReplacement",
+          "bytes": 552,
+          "sha256": "0568f0fd8b77aadec246b8579f9dd0f036f61d5d03657e2733a0ed055e6a6f15",
+          "gitBlob": "e4d55bb07c78a99353de8a5fc4ce35b9fd1f1aae",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testUnavailableSelectionRequiresAnExplicitCurrentChoice",
+          "bytes": 565,
+          "sha256": "f63c51c249d4fca38ea62bf2d3147837063c0245f577018f0666b06e7db710af",
+          "gitBlob": "9382322259b597b34a19951ccf1979a5bbca33e9",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testRetainedPageCallbackCannotSelectFromANewerCatalog",
+          "bytes": 564,
+          "sha256": "94a166451ea99a9b343ecdbb65fe3cfa7a980529c0409942a078acfdc70354ce",
+          "gitBlob": "b3755c3cbd3e5122221db3eb9ea0baf2caddc795",
+          "XCTAssertCalls": 2,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testForeignSpaceCatalogRetainsPreviewsButDisablesMutation",
+          "bytes": 469,
+          "sha256": "8de9e2181a4ba6ca8e687bae6e57e60b5892c61ec9cda17d1d92b7bdd1241b7d",
+          "gitBlob": "eb3d1f867a33f1de5a841eae64121d02236c3c0c",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testDuplicateCanonicalTemplateIdentityIsRejected",
+          "bytes": 395,
+          "sha256": "0a13758df0e26860fa8e953a78f824135e8c405c6e3ce8fd186de166c750c2a0",
+          "gitBlob": "06f49e233e63365f483e02ddc28e6b4236ad9553",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testWrongTargetTypeAndArchivedRowsAreNotAccepted",
+          "bytes": 582,
+          "sha256": "cba2112847abd5132cd80da29e59650cddcb5c279f92aafe05984216f5b1589b",
+          "gitBlob": "5bed4cf5dd101228be9cb58d04b8f4fbe1575f32",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testOriginalRendererMustReturnTheSameOrderedSourceRecords",
+          "bytes": 469,
+          "sha256": "8934575a87009d9bc0a0b1adeb29e7e963a7e00d411c674be8a533ff8327f016",
+          "gitBlob": "d1b0f601fcf86b5b337b9a35b7b0952f99cf7e12",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testRawUnicodeIdentitiesRemainDistinctAndDefaultIsExact",
+          "bytes": 570,
+          "sha256": "85ec0ed3e4f42fb1521e24f90c1581aae93be560c8f396a8b8a9ff3168e0e13e",
+          "gitBlob": "63493d8ed1c2d35c9df1ab9d2eb7c15118ad17c7",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testLegacyIndexAdapterBoundsChecksWithoutChangingTheChoice",
+          "bytes": 443,
+          "sha256": "d617c75c68ce05a6e1d59e82741f35df7a4d758114d7876a071a0c6b9ee19d12",
+          "gitBlob": "4da44988125426d72454eddc12e68cfd883b2deb",
+          "XCTAssertCalls": 2,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testDataOnlyTypeRouteKeepsReadonlyInspectionWithoutDocumentAuthority",
+          "bytes": 500,
+          "sha256": "91f1c8e1be87781a010a9ab24f0ca785d88bf9d4d03acf1dbf410d1820597fb1",
+          "gitBlob": "9bd7cde08eb4a4e3ea2cb79aabd395f5e1bba560",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testDataOnlyObjectRouteCannotManufactureDocumentAuthority",
+          "bytes": 528,
+          "sha256": "fa26d39aa9708bf0be385d5bb9e5ca49a1a0f96ff5716b1293a9568976903760",
+          "gitBlob": "572064993b2566ed22f92819a3f826734aa16352",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testMissingTypeOrSpaceDoesNotStartAnOriginalSubscription",
+          "bytes": 498,
+          "sha256": "3316d9b612bbbab4b40e69bad04471030bcdbecbfa0761fcf60a62c0599e45a1",
+          "gitBlob": "a5673d6c9ef468f2494a2d908bd317d483d8e31e",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testReloadPreservesTheExactChoiceUntilTheNewOriginalEmission",
+          "bytes": 601,
+          "sha256": "77e414f1b4ce3331c695019f27334df70929208bcc70027158dbf276070fd6da",
+          "gitBlob": "561610fa93e247353adb55e9fa796c23d7b0f25c",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testReplacementWaitsForTheActualOriginalStopReturn",
+          "bytes": 746,
+          "sha256": "f8ef4025107ca3c4fba3f1b37f5ce058171fc6a39e7d025ba7e3fc4beeabd6f5",
+          "gitBlob": "46a571151f18db0ca022aed58223c0dbbec9125b",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testTwoOverlappingReplacementInvocationsInstallOnlyTheLatestReader",
+          "bytes": 914,
+          "sha256": "fb6569bf48fa5484e010e095aa9a3e307f756e6150d3051965f1a9c27b522b07",
+          "gitBlob": "b8239a17f832d90bba851cbe6834eab2224229b9",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testCancelledAwaiterStillDrainsUncancelledNativeStartAndStop",
+          "bytes": 755,
+          "sha256": "48952c9e3a2e8dd608add57f661310b1aea7b10d3cfe3d717b6618672bf205a3",
+          "gitBlob": "3f734328e562d81e531aa042d1da307469d5f0a3",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testNaturalPublisherEndReportsReloadWithoutClaimingCatalogAuthority",
+          "bytes": 491,
+          "sha256": "7315a2a52d1c711d503b91861aa260ab117531fa3f779cbc179456340be5c2db",
+          "gitBlob": "6a99000512f0347ffffd04d90e78288b9a7be542",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        }
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/TemplatePickerApplyLifetimeTests.swift",
+      "bytes": 11750,
+      "sha256": "10aa3a65a9df6f9d4f4e2cb8634e09d78bc1b3c8b3021649f67d7c6f15b01fe0",
+      "gitBlob": "d4526c22e98350d644492ae45ffa87c14ff70cce",
+      "methodCount": 18,
+      "methods": [
+        {
+          "name": "testApplyUsesTheCapturedOriginalObjectAndCanonicalTemplate",
+          "bytes": 847,
+          "sha256": "6c293495705f6722742883cfc37580f857f20fb50235a2067d598a44945e0c8e",
+          "gitBlob": "0b4113fa14318c79eb5af933dcffe5edf19176c5",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "name": "testRepeatedApplyAndChoiceCannotEnterWhileOriginalWriteIsPending",
+          "bytes": 849,
+          "sha256": "f3c3870884cb2a044341fce7ff8b1294016105d38c7dbf676bca2c6636799ed5",
+          "gitBlob": "6badc3dcd77305c1e04d17a1a9c03667bcf01dfb",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "name": "testViewDisappearanceDoesNotCancelTheAdmittedOriginalWrite",
+          "bytes": 695,
+          "sha256": "a0269f3d5bd5b0f4d39310f243245bab8dea645f50038b5189502e2c9fd4a259",
+          "gitBlob": "7935880f182d9c3d731544b460703ec0fa371659",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testSuccessfulOriginalReturnClosesItsOwnHostOnlyOnce",
+          "bytes": 579,
+          "sha256": "d7305812ba6fdc2618ebe06fadd8930d64b94286de6dca9b124ee9429ee40d52",
+          "gitBlob": "d1a4500747a50ae3e2f74aa630b57f9d2a780950",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testSuccessfulReturnWaitsForTheActualCoverBeforeClosing",
+          "bytes": 742,
+          "sha256": "bd9615aa06a97052776c7540f05849f5ea30319b3bc238430a395b3fc9c4f4d5",
+          "gitBlob": "fbb6921f24d35ab8deafe04f6e5a0593898ba368",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testThrownWriteKeepsUncertaintyAndBlocksAnotherApplication",
+          "bytes": 657,
+          "sha256": "7199ca58b8038faf59a59da4a36385e0ba78795a6bc3945cf7d132055b8dcbc9",
+          "gitBlob": "9ff3f684b4e9ae4c12c5a358cd0045ac4f2002df",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testCancellationErrorIsAnUncertainNativeOutcomeNotASafeRetry",
+          "bytes": 562,
+          "sha256": "0cf22a4bd36a3c458cda9d45c36bc266a5ac64d81318de068b778e02553191a4",
+          "gitBlob": "065dc81736eca2a97ed594e0ff61b7f88bc4d550",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testReloadAndFreshEmissionDoNotClearAnUncertainWriteBarrier",
+          "bytes": 679,
+          "sha256": "b46c5a8269255aeb83ac6281cad28672e814b77e440235d8215ba1afb3ed9653",
+          "gitBlob": "302999adcefc7f0c367f5c8fae6d99280a715f2b",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testRetainedApplyIntentRejectsAChangedOriginalCatalog",
+          "bytes": 559,
+          "sha256": "4e04d560d830005ee4dd0335969627e9f64f9f539efcf09c63d42aa21f675635",
+          "gitBlob": "dd8d34d6e52b553efdbe9322233abbcdf2ec0908",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "name": "testCurrentOriginalPermissionIsCheckedAtTheActionBoundary",
+          "bytes": 575,
+          "sha256": "4df023bc4cce6b0aa91cb54dcbea0d65a521ba2d986d7bcad8eb0f0dd89e5b1d",
+          "gitBlob": "8fc8ce9e23d27d1bc7a9dfac5f3814538a23d757",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "name": "testPermissionRevokedBeforeTaskEntryDoesNotCallTheOriginalMutation",
+          "bytes": 532,
+          "sha256": "64edfbe9e0c4ac3cb3e635c9d70ead3b0e99c63a9a0950762c82750e92180b97",
+          "gitBlob": "c88278c3e61acaff77879c002b3e72c46ad6a944",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testDocumentClosedBeforeTaskEntryDoesNotCallTheOriginalMutation",
+          "bytes": 483,
+          "sha256": "dc08da6ff605e5cd67bed44339634d753a651bb862110a907e1397c15f6b1b2c",
+          "gitBlob": "071d6e97d5d0affc354474b9b64107d2445f5106",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testChangedDocumentAfterAdmissionDrainsWithoutClosingAnotherContext",
+          "bytes": 767,
+          "sha256": "4a30620eab7a050f2368329ff981ebf17fc3fe91597c2b411db6e9703955f1fb",
+          "gitBlob": "6a350a013f8775a3db182336fb4125334713a003",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testTypeOnlyInspectionCannotApplyEvenWithASelectedTemplate",
+          "bytes": 404,
+          "sha256": "b02bf2d1d3faef58f415473349e8f4636ec0cf33422a4d6bb70d3d8c5f0523ab",
+          "gitBlob": "8ae5f111d6398dee02190f5247b5a0880e5813f7",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testRetiredHostRejectsAnAlreadyCapturedApplyIntent",
+          "bytes": 457,
+          "sha256": "c9ae5f9d3da51c4bc5f6c122e73e62b03d13ab74004074850c584af11f630e4d",
+          "gitBlob": "b7e9007b166139503f61f27596e970b5e6b1c59d",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1
+        },
+        {
+          "name": "testOriginalParentDefaultRequestBlocksFurtherMutationWithoutClaimingSuccess",
+          "bytes": 747,
+          "sha256": "df08c39e9dfa25b9e3435cd4f614a68d378cd5988de9ec808f8cffd8a2c73a6b",
+          "gitBlob": "96a003560c43c605cc2dd08aca43cd4e7269d0a6",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "name": "testChangedIncomingViewIdentityDoesNotCancelAlreadyAdmittedWork",
+          "bytes": 708,
+          "sha256": "eeaf047523fa4a39e87bc3229c95014a54aed5b03921fabbc3710d6ca2a9d280",
+          "gitBlob": "c0030d5ae908a3f838228c33d7b1cc853c90ccaf",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testAdmittedOperationRetainsTheActualDocumentUntilItsServiceReturns",
+          "bytes": 727,
+          "sha256": "c0ca15c9c8f55f3adef77005fb2599560057d4a63a4947932c8dad2df2a1dc17",
+          "gitBlob": "0c549ab58fea1fadc566bea05ce230bd4c32a80a",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        }
+      ],
+      "execution": "NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/TemplatePickerPresentationLifetimeTests.swift",
+      "bytes": 15807,
+      "sha256": "ebeea00f022c2c82f109f2b2e7b68973e53b806604a385c2bd322f564d2a295f",
+      "gitBlob": "324606a4108dac8236dd0688a1dab6ae0bfefe0b",
+      "methodCount": 20,
+      "methods": [
+        {
+          "name": "testUnpresentedHostCannotAuthorizeReadOrDismiss",
+          "bytes": 555,
+          "sha256": "ab7b4db5631c7a197bb042701ebc0e28810b8082c3767f8ef876ad159532a9c1",
+          "gitBlob": "cfb0128cf318b6a45e344dc75dc6347376969ac2",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testDifferentHostLifecycleCallbacksCannotReplaceTheCapturedHost",
+          "bytes": 540,
+          "sha256": "e503422c3eae8e2c0e0f296e6fe6c72177c0dbd93022bf30726d3e9c8bdac5ce",
+          "gitBlob": "8a46b4b4b97660a8b2eef7337c21b359fe877599",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testOriginalDismissReceiptIsUsedOnlyForItsExactCurrentHost",
+          "bytes": 417,
+          "sha256": "e6669079857a46def66d2cab9f744c531b87602584189d5e9d1a4b9f34b3f141",
+          "gitBlob": "a8d8b1a8ea3b1ef51230a4561a39f31bbe393107",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testForeignPresentedChildBlocksTheCloseCallback",
+          "bytes": 534,
+          "sha256": "fd30e1432c9bd0ba8c3b31874e8fbd4f7bc6836dde7c6fb0d11c7f4eed8be6cd",
+          "gitBlob": "2d09980b6fc7af887335f049138fd6428b4c9413",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testChangedWindowRootRetiresTheOldPresentation",
+          "bytes": 432,
+          "sha256": "a394b3eb166271ed491b68ee591bf979909e395606ab1a30f8c6e8e8724ebf9c",
+          "gitBlob": "02aa4045b856f6ec5aed9d23c935b61b84f08e80",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testRetainedOldHostCallbackCannotDismissALaterPresentation",
+          "bytes": 773,
+          "sha256": "9d1505b011eadd201670d4e984210f791e29393872620b47c234bb46d03165aa",
+          "gitBlob": "7708b3d0c0c8d9f2d93af29f0812d66150bd7a01",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testPresentationInputCannotBeReusedForAnotherSpace",
+          "bytes": 815,
+          "sha256": "721982c5a9153913ff585ab256273310dc553f9f52fca5bb5e9c80600c45a082",
+          "gitBlob": "90927c2bca3299a2bf971a2cc056b0074d0e25da",
+          "XCTAssertCalls": 2,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testIncomingViewModelIdentityRetiresTheRetainedStateObject",
+          "bytes": 495,
+          "sha256": "848101840b6973767b59e9fea8c050c30112b76e8041141adacfe1417104e734",
+          "gitBlob": "7aa8cc273da86c2810e7e300d4a4bd8b90d1fa21",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testChangedOriginalDocumentSpaceRetiresItsCatalogAndSettings",
+          "bytes": 662,
+          "sha256": "5a0ead74897871c32777f68db077f42a5deb61be6c321cd63f0c539896903435",
+          "gitBlob": "10e7afaaeac0b819a3a14caa639fead7e12d90c2",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "name": "testRetainedSettingsReceiverCannotActOnANewSelection",
+          "bytes": 709,
+          "sha256": "0d092e02ad831297ab99c5e332b75be393e79ce1736ce18595fc1fb5fd995efb",
+          "gitBlob": "34a015354bd5c47c877b8d7199fe64093daa1d9c",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "name": "testCurrentSettingsForwardsTheActualOriginalParentCallbackOnlyOnce",
+          "bytes": 922,
+          "sha256": "d5eae0f0dd478c6437190d4e546b5a028953ad4c55ac8a1f3d9554983febd4c8",
+          "gitBlob": "85fe9698f381f120348814d6aeeb3f63a001eeb4",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "name": "testOriginalUnsetDefaultCallbackPreservesTheEmptyTemplateID",
+          "bytes": 508,
+          "sha256": "48b1a7a4630c7b7dff275fe35349b675436214247c2631d1ed2569ba46b4eddf",
+          "gitBlob": "7aee0a4941bb27d74820be7ded7834d68e4c26d6",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "name": "testForeignDefaultIDDoesNotConsumeTheCurrentCallback",
+          "bytes": 583,
+          "sha256": "1034b9e8ae11ea235dbff8084345d2bc072a5b506897e90843f7fa09adc482ff",
+          "gitBlob": "e14f015e6031f088c549e9b6ef37978ec5aa2cd7",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "name": "testRetainedSettingsFromAnEarlierVisibleLifetimeIsRejected",
+          "bytes": 936,
+          "sha256": "eebd4265b4201b808b20ee4b3f2498a5c2d7cfec03cc00820293399b5e5a0e53",
+          "gitBlob": "74c1fdec77752faa8feddb86bc253ee4285981b7",
+          "XCTAssertCalls": 2,
+          "XCTUnwrapCalls": 4
+        },
+        {
+          "name": "testTwoRealHostsKeepTheirOriginalParentCallbacksSeparate",
+          "bytes": 1201,
+          "sha256": "0c30f89aad60451bdace57e51f225b06d2dd93c3640378d3463b1f0d0fc63381",
+          "gitBlob": "30688671d6518470d02badc03834f40d53032dfd",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "name": "testCancelledLatestReplacementCannotLeaveAnOlderWaiterSubscribed",
+          "bytes": 895,
+          "sha256": "25e682ac87b9495c2918aecfb18ef25fe898c66cb959b4aa152235de292e4319",
+          "gitBlob": "91efcf56c73e4debe98273438205a62b0d81ba7c",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testRendererReentrancyCannotPublishAfterItsInputIsRetired",
+          "bytes": 461,
+          "sha256": "a3103a79c80a134d4a1a89ecd297499d80cbfc99fb1c6d7a71e468e5b4463d38",
+          "gitBlob": "3db42c93af493ee7064564d5e3f64142e8681c07",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testFullScreenCoverRequiresActualHostVisibilityBeforeApplyCompletionCloses",
+          "bytes": 772,
+          "sha256": "ffcf0a163d4c53f4c608e31f9fc0bf78d11eeee8da454334cebafcc445ba878d",
+          "gitBlob": "978e750d9c9d8987660cefb66cb4f4f67bcc4fb6",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0
+        },
+        {
+          "name": "testOriginalCoordinatorConstructsDistinctSessionReceiversForEachHost",
+          "bytes": 1244,
+          "sha256": "980804f54862f9f79b831528ebd480fd08fe952ea92580458dfbe1767cf3a274",
+          "gitBlob": "991805beaad4ad23d523a0ad00eee09fe91a2ae9",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 2
+        },
+        {
+          "name": "testOriginalDataOnlyObjectConstructionRemainsFailClosed",
+          "bytes": 916,
+          "sha256": "b0c61168982a13a0e748ac6efe557d5d6a83247dccd8b48b81edb66eb14d3f60",
+          "gitBlob": "e73020e2ff290bc0917565438c69dbe8200ba021",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 1
+        }
+      ],
+      "execution": "NOT_RUN"
+    }
+  ],
+  "methods": 58,
+  "allExecution": "NOT_RUN",
+  "canonicalOriginalAnytypeTestsTarget": true,
+  "targetProjectUnchanged": true
+}
