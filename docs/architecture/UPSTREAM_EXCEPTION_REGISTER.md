@@ -1534,3 +1534,47 @@ accessibility or device acceptance is claimed by this source publication.
 The author-owned Library4 continuation retains the initial product db8f11c10a0929962b11091325a2aab8b33e9ef1 as SOURCE_BLOCKED after independent review found a pre-admission stale action. A retained Button callback could sample a replacement Library visit in the Host. The corrected original Sidebar captures its exact model identity and local visit when constructing the action; the original Host checks that provenance before entering its unchanged native Context and request admission flow. The local visit is never native account, owner, document or permission authority.
 
 The actual Button uses the production captured callback. Its production Host origin gate rejects close/reopen, Library/Document/Library and a different mounted Sidebar, including a second check after callback forwarding. Six new genuine App methods exercise those paths and the original matching sheet completion/native route dispatch. All thirty earlier method bodies and assertions, the original64 fixture methods, and original Context/Coordinator/Home/Recent/provider/configuration contracts remain unchanged. App36, Swift, mounted native, device, RTL and CI acceptance are NOT_RUN. The frozen R1 bodies and finding are retained; this is an explicit normal source successor, not an acceptance claim or producer replacement.
+
+
+## R32 — saved-source Study to original Questions and explicit fresh return
+
+Source base: 6f9412bfc0a15710bc97ba301d3bc95a5e578388. This exception adds the
+Questions action to the existing saved-excerpt Study consumer and presents the
+unchanged original SourceQuestions view for the exact rendered capture. The
+existing SourceQuestions, QuestionStudy, Workspace, repository, renderer, native
+Context and mutation suppliers retain their original authority and bytes.
+
+The actual Button captures the Study, card UUID, source UUID, consumer and visit
+before admission. Admission validates and retires that card before any awaited
+read. The original full-group snapshot/read and source-question input checks
+authorize the original child. Hidden, repeated, edition-specific and link-only
+captures remain in the complete ordered group witness.
+
+A nil child binding means hide intent only. Only its matching actual onDismiss
+records dismissal. A parent that disappeared must independently appear again;
+an outer close, replacement, native departure or access retirement cannot be
+repaired by that callback. No navigation or durable-write acknowledgement is
+invented from an original Void dispatch or mutation return.
+
+Return obtains a fresh current input and original authorized full-group read.
+The old group, raw UTF8 scope and every complete capture must still match. A
+question edit may reload the original model and change its source generation;
+only an explicitly new Study at the original saved UUID may then be created.
+Original Study.validate equality and all old card/request checks remain exact.
+The handoff is consumed before its synchronous restore callback; failed,
+cancelled, late or repeated results cannot rearm it. A failed return permits
+only an explicit fresh read, and an unavailable read is never an empty result.
+
+Exactly two existing consumer files and two new fixture files are in this
+exception. The complete 43 prior Core and 16 prior App methods/four fixture
+bodies remain unchanged. The new 20 Core and 23 App methods exercise the actual
+handoff and production captured-action/read boundary, including both real
+dismissal/parent appearance event orders, uncooperative reads released and
+joined by Task.value, generation changes, full-group changes, and stale
+callbacks. Package, Xcode project, scheme, test plan and pinned Kit are unchanged.
+
+Source-only authorship and static conservation are not compilation or runtime
+acceptance. Swift, Core tests, App tests, mounted nested sheets, iPhone/iPad,
+Hebrew/English layout, VoiceOver and original native routes are NOT_RUN here.
+A distinct independent source peer precedes shared integration; actual target
+execution remains a separate original-runner requirement.
