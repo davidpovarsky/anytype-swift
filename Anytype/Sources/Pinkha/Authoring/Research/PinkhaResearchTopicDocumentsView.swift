@@ -1,4 +1,5 @@
 import SwiftUI
+import Observation
 import PinkhaKit
 import TorahInspectorCore
 
@@ -7,6 +8,7 @@ import TorahInspectorCore
 @MainActor
 struct PinkhaResearchTopicDocumentsView: View {
     @State var model: PinkhaResearchWorkspaceModel
+    let embeddedEntry: PinkhaResearchTopicDocumentsStudyEntry?
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State private var load = PinkhaResearchTopicDocumentsLoadState()
@@ -17,10 +19,16 @@ struct PinkhaResearchTopicDocumentsView: View {
     @State private var documentSourceID: UUID?
     @State private var overlap = PinkhaResearchTopicDocumentOverlapPresentation()
 
+    init(model: PinkhaResearchWorkspaceModel,
+         embeddedEntry: PinkhaResearchTopicDocumentsStudyEntry? = nil) {
+        _model = State(initialValue: model)
+        self.embeddedEntry = embeddedEntry
+    }
+
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
     private var contextIsCurrent: Bool {
-        guard let input = load.input else { return false }
+        guard let input = load.input, embeddedEntry?.isCurrent != false else { return false }
         return (try? model.validateTopicDocumentsSnapshot(input)) != nil
     }
 
@@ -36,22 +44,33 @@ struct PinkhaResearchTopicDocumentsView: View {
                         "This review uses the existing collected-source group. Reads are separate; additional links may exist beyond the reported coverage."),
                         style: .caption1Regular)
                         .foregroundStyle(Color.Text.secondary)
-                    Button(tr("קריאת מסמכי הקבוצה", "Read documents for this group")) { beginRead() }
+                    if embeddedEntry != nil {
+                        AnytypeText(tr(
+                            "הקריאה כוללת את כל הקבוצה. בתחילה מוצגים המסמכים הקשורים ללכידה שממנה הגעת; ניתן להרחיב את הסינון.",
+                            "The read covers the whole group. Documents initially match the capture you came from; you can widen the filter."),
+                            style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                    Button(tr("קריאת מסמכי הקבוצה", "Read documents for this group"),
+                           action: embeddedAction { beginRead() })
                         .disabled(model.topicSources.isEmpty || model.isLoading || model.isSaving
-                                  || load.hasPendingReads || isOpening)
+                                  || load.hasPendingReads || isOpening || embeddedEntry?.isCurrent == false)
                         .accessibilityIdentifier("pinkha-topic-documents-read")
                     if load.hasPendingReads || isOpening {
                         ProgressView(isOpening
                             ? tr("בודק את הקישור לפני הפתיחה", "Checking the link before opening")
                             : tr("קורא את המקורות בזה אחר זה", "Reading sources one at a time"))
-                        Button(tr("ביטול הקריאה", "Cancel read")) { retire() }
+                        Button(tr("ביטול הקריאה", "Cancel read"), action: embeddedAction { retire() })
                             .accessibilityIdentifier("pinkha-topic-documents-cancel")
                     }
                 }
                 if let error = load.error { errorRow(error) }
                 if load.input != nil && !contextIsCurrent {
-                    AnytypeText(tr("הקבוצה או סביבת הקריאה השתנתה. קרא מחדש כדי להמשיך.",
-                                   "The group or reading context changed. Read again to continue."),
+                    AnytypeText(embeddedEntry == nil
+                        ? tr("הקבוצה או סביבת הקריאה השתנתה. קרא מחדש כדי להמשיך.",
+                             "The group or reading context changed. Read again to continue.")
+                        : tr("הקבוצה או סביבת הקריאה השתנתה. חזור ללימוד כדי לבדוק מחדש את הלכידה המקורית.",
+                             "The group or reading context changed. Return to study to check the original capture again."),
                                 style: .bodyRegular)
                         .foregroundStyle(Color.Text.secondary)
                 }
@@ -105,7 +124,7 @@ struct PinkhaResearchTopicDocumentsView: View {
                             ForEach(visibleDocuments) { document in
                                 Section {
                                     ForEach(Array(document.targets.enumerated()), id: \.offset) { index, target in
-                                        Button { open(target, review: review) } label: {
+                                        Button(action: embeddedAction { open(target, review: review) }) {
                                             targetLabel(target, input: input)
                                         }
                                         .disabled(isOpening || load.hasPendingReads)
@@ -129,7 +148,11 @@ struct PinkhaResearchTopicDocumentsView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סיום", "Done")) { retire(); dismiss() }
+                    Button(embeddedEntry == nil ? tr("סיום", "Done") : tr("חזרה ללימוד", "Return to study"),
+                           action: PinkhaResearchTopicDocumentsStudyEntry.closeAction(for: embeddedEntry) {
+                               retire()
+                               dismiss()
+                           })
                 }
             }
             .onChange(of: load.review?.id) { _, _ in
@@ -183,9 +206,10 @@ struct PinkhaResearchTopicDocumentsView: View {
                     + "\(overlap.selectedSourceIDs.count)/\(overlap.sources.count)", style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                 if !overlap.selectedSourceIDs.isEmpty {
-                    Button(tr("ניקוי הבחירה וחזרה לכל המסמכים", "Clear selection and show all documents")) {
-                        _ = overlap.clear(reviewID: review.id)
-                    }
+                    Button(tr("ניקוי הבחירה וחזרה לכל המסמכים", "Clear selection and show all documents"),
+                           action: embeddedAction {
+                               _ = overlap.clear(reviewID: review.id)
+                           })
                     .accessibilityIdentifier("pinkha-topic-connections-clear")
                 }
             }
@@ -297,11 +321,11 @@ struct PinkhaResearchTopicDocumentsView: View {
                         style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
             ForEach(Array(document.original.targets.enumerated()), id: \.offset) { index, target in
-                Button {
+                Button(action: embeddedAction {
                     guard let original = overlap.target(documentID: document.id, index: index,
                                                         reviewID: review.id) else { return }
                     open(original, review: review)
-                } label: {
+                }) {
                     targetLabel(target, input: review.input)
                 }
                 .disabled(isOpening || load.hasPendingReads)
@@ -337,10 +361,10 @@ struct PinkhaResearchTopicDocumentsView: View {
                     .accessibilityIdentifier("pinkha-topic-documents-filter-count")
                 Spacer()
                 if !documentQuery.isEmpty || documentSourceID != nil {
-                    Button(tr("ניקוי הסינון", "Clear filters")) {
+                    Button(tr("ניקוי הסינון", "Clear filters"), action: embeddedAction {
                         documentQuery = ""
                         documentSourceID = nil
-                    }
+                    })
                     .accessibilityIdentifier("pinkha-topic-documents-clear-filters")
                 }
             }
@@ -376,7 +400,8 @@ struct PinkhaResearchTopicDocumentsView: View {
                 }
             case .failed:
                 if let error = load.failure(for: source.id) { errorRow(error) }
-                Button(tr("קריאה חוזרת של מקור זה", "Retry this source")) { retry(source.id) }
+                Button(tr("קריאה חוזרת של מקור זה", "Retry this source"),
+                       action: embeddedAction { retry(source.id) })
                     .disabled(load.hasPendingReads || isOpening)
                     .accessibilityIdentifier("pinkha-topic-source-retry-\(source.id.uuidString)")
             case nil:
@@ -409,10 +434,19 @@ struct PinkhaResearchTopicDocumentsView: View {
         .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
     }
 
+    private func embeddedAction(_ action: @escaping @MainActor () -> Void) -> @MainActor () -> Void {
+        let renderedGeneration = generation
+        return PinkhaResearchTopicDocumentsStudyEntry.action(for: embeddedEntry,
+            whileCurrent: { generation == renderedGeneration }, perform: action)
+    }
+
     private func beginRead() {
         retire()
         do {
-            load.begin(try model.topicDocumentsInput())
+            let input = try model.topicDocumentsInput()
+            try embeddedEntry?.validate(input)
+            load.begin(input)
+            documentSourceID = embeddedEntry?.sourceID
             readQueuedSources()
         } catch { load.discard(error: error) }
     }
@@ -421,6 +455,7 @@ struct PinkhaResearchTopicDocumentsView: View {
         guard contextIsCurrent, !isOpening, let input = load.input else { return }
         do {
             try model.validateTopicDocumentsSnapshot(input)
+            try embeddedEntry?.validate(input)
             guard load.retry(sourceID) else { return }
             overlap.retire()
             readQueuedSources()
@@ -435,10 +470,12 @@ struct PinkhaResearchTopicDocumentsView: View {
             defer { if generation == operation { task = nil } }
             while generation == operation, let request = load.next() {
                 do {
+                    try embeddedEntry?.validate(input)
                     let snapshot = try await model.topicDocumentsSnapshot(input, sourceID: request.sourceID)
                     try Task.checkCancellation()
                     guard generation == operation, load.isCurrent(request) else { return }
                     try model.validateTopicDocumentsSnapshot(input)
+                    try embeddedEntry?.validate(input)
                     _ = try load.complete(snapshot, for: request)
                 } catch is CancellationError {
                     if generation == operation { load.discard() }
@@ -452,9 +489,11 @@ struct PinkhaResearchTopicDocumentsView: View {
                     do {
                         // Keeping successful sources after an ordinary failure
                         // still requires the actual native read authority.
+                        try embeddedEntry?.validate(input)
                         try await model.validateTopicDocumentsRead(input)
                         try Task.checkCancellation()
                         guard generation == operation else { return }
+                        try embeddedEntry?.validate(input)
                         _ = load.fail(error, for: request)
                     } catch {
                         if generation == operation { load.discard(error: error) }
@@ -475,12 +514,14 @@ struct PinkhaResearchTopicDocumentsView: View {
         task = Task { @MainActor in
             defer { if generation == operation { task = nil; isOpening = false } }
             do {
+                try embeddedEntry?.validate(review.input)
                 _ = try review.validatedTarget(target.record, sourceID: target.sourceID)
                 let current = try await model.topicDocumentForOpening(target.record,
                     sourceID: target.sourceID, input: review.input)
                 try Task.checkCancellation()
                 guard generation == operation, load.review?.id == review.id else { return }
                 try model.validateTopicDocumentsSnapshot(review.input)
+                try embeddedEntry?.consumeNativeOpen(review.input)
                 // The unchanged Coordinator owns real dismissal and rechecks the
                 // original account/window/object/block route in its completion.
                 model.openDocument(current)
@@ -645,5 +686,83 @@ struct PinkhaResearchTopicDocumentOverlapPresentation {
         projection = nil
         error = nil
         mode = .allDocuments
+    }
+}
+
+
+/// The original TopicDocuments View can also be one child of a saved-source
+/// Study. This owns only that child lifetime; the original model still validates
+/// account, document, full group, access and the actual target before opening.
+@MainActor
+@Observable
+final class PinkhaResearchTopicDocumentsStudyEntry {
+    typealias Input = PinkhaResearchTopicDocuments.Input
+
+    let id: UUID
+    let input: Input
+    let sourceID: UUID
+    private(set) var closeRequested = false
+    private(set) var wasConsumed = false
+
+    private let whileOwned: @MainActor () -> Bool
+    private let validateOriginal: @MainActor (Input) throws -> Void
+    private let requestClose: @MainActor (UUID) -> Void
+    private let beforeNativeOpen: @MainActor (UUID, Input) throws -> Void
+
+    init(id: UUID, input: Input, sourceID: UUID,
+         whileOwned: @escaping @MainActor () -> Bool,
+         validateOriginal: @escaping @MainActor (Input) throws -> Void,
+         requestClose: @escaping @MainActor (UUID) -> Void,
+         beforeNativeOpen: @escaping @MainActor (UUID, Input) throws -> Void) {
+        self.id = id
+        self.input = input
+        self.sourceID = sourceID
+        self.whileOwned = whileOwned
+        self.validateOriginal = validateOriginal
+        self.requestClose = requestClose
+        self.beforeNativeOpen = beforeNativeOpen
+    }
+
+    /// Closing remains possible after the original group changes. This is a
+    /// local child-lifetime check, never a substitute for validateOriginal.
+    var isCurrent: Bool { !closeRequested && !wasConsumed && whileOwned() }
+
+    func validate(_ current: Input) throws {
+        guard isCurrent, current == input,
+              input.sources.contains(where: { $0.id == sourceID }) else {
+            throw CancellationError()
+        }
+        try validateOriginal(current)
+    }
+
+    /// The actual View calls this factory while rendering each action. A saved
+    /// callback retains its own entry and generation, not a later presentation.
+    static func action(for entry: PinkhaResearchTopicDocumentsStudyEntry?,
+                       whileCurrent: @escaping @MainActor () -> Bool,
+                       perform: @escaping @MainActor () -> Void) -> @MainActor () -> Void {
+        guard let entry else { return perform }
+        return { [weak entry] in
+            guard let entry, entry.isCurrent, whileCurrent() else { return }
+            perform()
+        }
+    }
+
+    /// Done only requests hiding this exact child. The parent's real onDismiss
+    /// supplies the separate receipt needed to return to the original capture.
+    static func closeAction(for entry: PinkhaResearchTopicDocumentsStudyEntry?,
+                            perform: @escaping @MainActor () -> Void) -> @MainActor () -> Void {
+        guard let entry else { return perform }
+        return { [weak entry] in
+            guard let entry, entry.isCurrent else { return }
+            entry.closeRequested = true
+            entry.requestClose(entry.id)
+            perform()
+        }
+    }
+
+    func consumeNativeOpen(_ current: Input) throws {
+        try validate(current)
+        try beforeNativeOpen(id, current)
+        wasConsumed = true
     }
 }

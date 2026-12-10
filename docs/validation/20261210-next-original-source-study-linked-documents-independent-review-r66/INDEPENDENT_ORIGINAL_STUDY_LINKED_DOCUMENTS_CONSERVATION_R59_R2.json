@@ -1,0 +1,1699 @@
+{
+  "schema": "independent-original-study-linked-documents-conservation-r59-r2/1",
+  "base": "93ad08e7ddbb43a0baf5fadb20b6ce4654e1b17a",
+  "baseTree": "3f40607c04e393a2e4522293b8fb49461bbaf288",
+  "mechanicalResult": "PASS",
+  "counts": {
+    "protectedBodies": 29,
+    "oldFixtureFiles": 10,
+    "oldWholeMethods": 154,
+    "initialCore": 25,
+    "initialApp": 32,
+    "currentCore": 25,
+    "currentApp": 33,
+    "currentSwiftBodies": 5,
+    "currentSwiftBytes": 212280,
+    "originalUnchangedNamedFunctions": 45,
+    "originalIntentionalFunctionChanges": 6
+  },
+  "currentSource": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "bytes": 36701,
+      "sha256": "df7817823a7e6b4077c31355f1a34a9fd583fb57ae49df2e2ee51dca4c2406a8",
+      "gitBlob": "d9060aaa05c0673e9c5013d959c351f3373be2bd"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "bytes": 72495,
+      "sha256": "27547bbc6dad91b47d7ed99200caffa65600ffb80bbf519e0d9c4c2a15273170",
+      "gitBlob": "091905db8e660ce6fcb014599aac5cba124ca0c1"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+      "bytes": 42149,
+      "sha256": "560977fbb1b13b84ee40898f98e1242dfd998417ba78579c733d208d03451f0c",
+      "gitBlob": "4bebd54705a5afa32c6c025d5b3498975931c39b"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyDocumentHandoffTests.swift",
+      "bytes": 24154,
+      "sha256": "26fca4d7ef6208c251d2707dfc3f6d4b2b04ec9a10879d3e7c41c0495ac20a5e",
+      "gitBlob": "ba74de710b96410266d961b44459b3c69e0781c5"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyDocumentLifetimeTests.swift",
+      "bytes": 36781,
+      "sha256": "2b854661c653d8b57e0d8aabd705b4a521713c34bc647925322539f8976a80c9",
+      "gitBlob": "b0a374aa69843035ee1616682cd400f458c918e1"
+    }
+  ],
+  "protectedOriginals": [
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceQuestionsView.swift",
+      "bytes": 20329,
+      "sha256": "395c75726a0a936ac88d2b111b2433800dc6c3a8c07674c5c8ca6c28cf53f223",
+      "gitBlob": "2df7dc0773421b6149465c37d01bc2e61bca33b7"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift",
+      "bytes": 24224,
+      "sha256": "4209c090e9196be9b2282240d20dc43235687858c9a54f267e5fe3ec8275c9a6",
+      "gitBlob": "0dec6fe687dcc32098a0e61539fe5e97f2879a74"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+      "bytes": 19513,
+      "sha256": "d9d307fb3eff84f8353d0d49dc83f50d2948f62b9989c7eed9ff2d4e67092dee",
+      "gitBlob": "2fb2545959ff0c27dc481e0e7020dda0ec81510d"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "bytes": 21704,
+      "sha256": "09cd4e18071c15474fd4a85967b4d03d6c8046fff392f146c53d8082543c7132",
+      "gitBlob": "97e7bd05ba5225e08a91a84a7d5af02109eefc96"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyComparisonTests.swift",
+      "bytes": 22629,
+      "sha256": "657bd8e007dadfae81bde681357c013f3be2ca06ed3e87a8a86098bac8ab2d30",
+      "gitBlob": "41e82af203582d458668f72653d1dd39a1036d03"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyNavigationTests.swift",
+      "bytes": 31817,
+      "sha256": "0ce02d516342b940111cf3bef3cf1315a410c57fc2644bd182e403d34e71dfc8",
+      "gitBlob": "9b7c5ede3f0bf3da8de841af1d096b5e525bee2d"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift",
+      "bytes": 22916,
+      "sha256": "2f8f794cbec57653e9fd60fbf2e617154536f5c877f5d532a60b88e52aafc8b8",
+      "gitBlob": "967c83e14512776a7e56fd85939cc330985947b0"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaCollectedSourceReviewView.swift",
+      "bytes": 12750,
+      "sha256": "a99a18608efffefcb90c0c43e1e6327eac214f006821579ff5c74c51943b2149",
+      "gitBlob": "06505ad55e494b45d73a9619750e10a98cd081e3"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionStudyView.swift",
+      "bytes": 17086,
+      "sha256": "cc4a5db7b16bd9ba1e2d2e0d97a5cf8e66a9ebbc6ea19ca1423348b1a684f9a3",
+      "gitBlob": "a77873b898095a43cd6aac5a4c098f0148d38bc5"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "bytes": 89891,
+      "sha256": "ec5bfad77a353076f2a87e0d15d5709c8dc5dd3a9fa225d16cbb52b3ccf70da3",
+      "gitBlob": "3398c9943c3ad2d092b42596b40cca8f8b9d7d4c"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "bytes": 83584,
+      "sha256": "c73d538bbc32aea809ff71d28c82faddb608000e23f0dd47e2cfa56e6ffd8d91",
+      "gitBlob": "cf56f2174e460e31879ee935edd4f57f39939622"
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9"
+    },
+    {
+      "repositoryPath": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaCollectedSourceReview.swift",
+      "bytes": 5831,
+      "sha256": "5442635e8ba3480004f449d4b1fa066505f8832b802e3b29201663ac090c71f6",
+      "gitBlob": "de8471cf878ebff56a3cc5ff717ee30e811ea85e"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchModels.swift",
+      "bytes": 13716,
+      "sha256": "8672c03f416b33ee6b6a9295987a82b452f2c09294716495890527175c688fc6",
+      "gitBlob": "2c2b362d3dfc5f09e260b347157290c27bb0921e"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuestionStudy.swift",
+      "bytes": 19459,
+      "sha256": "6d02c0490a8ac0045fdac30fbd91a5c165db32ad1cab894b0ad39d21a15212f7",
+      "gitBlob": "ba6a7149d705bf9aafc5c4d860582385e585618b"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift",
+      "bytes": 16339,
+      "sha256": "54d12f68264c62a79b5f29d14db3a41e312563605e95aa7a2827290b7ce319b8",
+      "gitBlob": "5677a12df22631ceee95707d6be1c6d5e20ac67c"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaSourceComparisonPane.swift",
+      "bytes": 4760,
+      "sha256": "99f14464bd5e10ecfe8ad7445abc694b769256f157d65a7431a047c4349a66f3",
+      "gitBlob": "fbb2c90950db0c9df49d1306452809f37ccb010d"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyQuestionHandoffTests.swift",
+      "bytes": 21108,
+      "sha256": "eedd84c0864bbb63a781f2361f30b16f8c4b667e27a5b9fa627562c74c29b190",
+      "gitBlob": "cf2682e52a99ecb0af4632b235e30918783264ca"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyQuestionLifetimeTests.swift",
+      "bytes": 28112,
+      "sha256": "6de8ebe0ffb7a032302c8432426f8463d9f887d5317f3fb83085bb3907ddd4eb",
+      "gitBlob": "c032d6a14f6eb6162376ec48d074d41b59d03b84"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentsTests.swift",
+      "bytes": 20829,
+      "sha256": "4496a207dcfda25d7c556c0510ca5142a2a02698aa9a4960bc7210098f31d59c",
+      "gitBlob": "d73912281e8484110784bbfb59a395961ecec181"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+      "bytes": 20514,
+      "sha256": "9d1d2487da3613161020ebb85fcfd23379d1cf845be10f3b792f43256a9564ea",
+      "gitBlob": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentOverlapTests.swift",
+      "bytes": 23737,
+      "sha256": "3f36b71f78aaf1837832710b641c75c154c3c669fa8f70b763b0759fa5c91505",
+      "gitBlob": "b818cd0a8c6edef3295b18a02860b97bbb5a8e80"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchTopicDocumentOverlapPresentationTests.swift",
+      "bytes": 19439,
+      "sha256": "4391075a80e4e00123c5fab19275ecb4255624553d389c940d70d75d8a797ec8",
+      "gitBlob": "f7be297bfb50fdcce1c9797ba3b5a9955a5d1979"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "bytes": 49737,
+      "sha256": "1024fa3f9040c95028e6c5521abb6634357e646870775b2ea11d3b87e02e6d59",
+      "gitBlob": "706f0b2404dd0c3a36aabcc8425e3a1ce0f97f7a"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "bytes": 39524,
+      "sha256": "e1e996aa477519320ddbdc7615296f1b51e02105d20d3301f12a870776d4edc7",
+      "gitBlob": "4caa3c646558f1bcc8235d912a8efc23724f7e3e"
+    }
+  ],
+  "originalCoreWholePrefix": {
+    "bytes": 28598,
+    "sha256": "bf8f372a54991a63aec2c6f9f9537029a8f9afb243afc99b59d0e7b4b979a3fc",
+    "exact": true
+  },
+  "originalComparisonAndQuestionsSections": [
+    {
+      "startsWith": "/// The actual read/navigation boundary used by the Study comparison consumer.",
+      "bytes": 6481,
+      "sha256": "38d1b3170e4525ba66a2f558d4ccaaea59d36825e3ac47de71498c8d1d2a4c06",
+      "byteExact": true,
+      "independentlyVerified": true
+    },
+    {
+      "startsWith": "/// The chooser remains in the Study sheet;",
+      "bytes": 16847,
+      "sha256": "8f27eaa12e2532885787cf16d9c3bedc49e141a2feb63740927e38b6a6cdb9d4",
+      "byteExact": true,
+      "independentlyVerified": true
+    }
+  ],
+  "wholeForwardReverse": {
+    "originalChains": 3,
+    "operations": 42,
+    "allWholeOriginalForwardReverseExact": true,
+    "focusedR2WholeTwoBodyInverseExact": true,
+    "onlyCurrentCloseFactoryAndOneAddedAppRegressionChanged": true
+  },
+  "oldMethods": [
+    {
+      "source": {
+        "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift",
+        "bytes": 24224,
+        "sha256": "4209c090e9196be9b2282240d20dc43235687858c9a54f267e5fe3ec8275c9a6",
+        "gitBlob": "0dec6fe687dcc32098a0e61539fe5e97f2879a74"
+      },
+      "methodCount": 16,
+      "methods": [
+        {
+          "name": "testActualConsumerWaitsForOriginalReadBeforePublishingCompletePair",
+          "declarationLine": 209,
+          "bytes": 902,
+          "sha256": "541754b65bfc6965963968ff48f8910902e347d61e469a21d30106b97aefbcc3"
+        },
+        {
+          "name": "testAlreadyCancelledCallerDoesNotRetireOrStartTheCurrentChooser",
+          "declarationLine": 229,
+          "bytes": 581,
+          "sha256": "72dfcf9d68d250010d4fe861fdb59dc80ecb0c03b46a8d54a7b4e726bc3c9dd2"
+        },
+        {
+          "name": "testClosingParentDuringUncooperativeReadPreventsPairAndReader",
+          "declarationLine": 242,
+          "bytes": 629,
+          "sha256": "9eeb9b2b095d0eab694e5d7097ddf46a50556ecbbe9c85903b1a7f38d8cf854c"
+        },
+        {
+          "name": "testLatePairResultOrErrorCannotReplaceNewStudyPresentation",
+          "declarationLine": 259,
+          "bytes": 811,
+          "sha256": "c4f78865d877e611ad6d2c2c919250600c80131f935e4094f457a417a2360ec7"
+        },
+        {
+          "name": "testReturnCanSupersedeHeldPairReadWithoutLatePublication",
+          "declarationLine": 278,
+          "bytes": 1016,
+          "sha256": "5c0ede584702046650efaa9f37dfb89f81a7c1c23cbdf1b7d1ac75ecd5aee66e"
+        },
+        {
+          "name": "testOnlyActualMatchingDismissalStartsOneFreshOriginRead",
+          "declarationLine": 301,
+          "bytes": 1052,
+          "sha256": "c2c6f7de94429a17b712bcfa6108c4fba02f4442fffb6ddca1c049b707657ea3"
+        },
+        {
+          "name": "testFailedReturnShowsErrorUntilExplicitFreshReturnSucceeds",
+          "declarationLine": 324,
+          "bytes": 1170,
+          "sha256": "9797b5ec484411b9ea9cb594eb5dc64d076c6d76e8d3c3dcc9ddc0015083bbd4"
+        },
+        {
+          "name": "testLateReturnSuccessOrErrorCannotReplaceCurrentStudy",
+          "declarationLine": 350,
+          "bytes": 842,
+          "sha256": "5be46d6e124ae039fd92180d71b0da778331d96897f7f9e80afe990fe13af48c"
+        },
+        {
+          "name": "testOriginalRendererIntentOpensOnceOnlyAfterDismissalAndFreshRead",
+          "declarationLine": 369,
+          "bytes": 1629,
+          "sha256": "8a20dd57a2577ede01dbe6436a2a1600e5b16bcd8aa961cab33b8ee6dd7f1014"
+        },
+        {
+          "name": "testParentInvalidationDuringReaderReadCannotOpenOrRestore",
+          "declarationLine": 400,
+          "bytes": 778,
+          "sha256": "aaebc92e6e3abc536d70593b6176b2dd919bfd706a9d5c32df33c52db8b55731"
+        },
+        {
+          "name": "testHiddenPayloadChangeAcrossAdmissionReturnAndReaderFailsClosed",
+          "declarationLine": 419,
+          "bytes": 1611,
+          "sha256": "f9c937b1cee157d09af58abecddf885fc9d2836c05dff993e7ec8767463523e0"
+        },
+        {
+          "name": "testTaskCancellationFencesProviderCompletionWithoutClaimingDrain",
+          "declarationLine": 453,
+          "bytes": 628,
+          "sha256": "199b6fd0aa9368766a99d5d26a17199b6855aa5b13f750358791ce065b35ca6d"
+        },
+        {
+          "name": "testHebrewEnglishPositionAndLinkOnlyChoiceUseActualConsumerValues",
+          "declarationLine": 470,
+          "bytes": 1071,
+          "sha256": "085033c27dbd7299834c74ac62d3829146320a6800d7c46dbb1ffc2504262bb2"
+        },
+        {
+          "name": "testSnapshotDenialBeforeAdmissionRetiresWithoutReadOrFabricatedOwner",
+          "declarationLine": 485,
+          "bytes": 482,
+          "sha256": "e6fc2a31ba01876a5d280edefb44452e332d8201bfde247dee95a5a890d4e247"
+        },
+        {
+          "name": "testForeignChoicesAndOldDismissalDoNotReadOrReplaceCurrentChoice",
+          "declarationLine": 496,
+          "bytes": 751,
+          "sha256": "e2cc93c429986467b33c21abef94f8193c7c543e091c75c3550b42ec9ece1306"
+        },
+        {
+          "name": "testReaderFailureNeverRetriesTheOpenWhenReturningToExcerpt",
+          "declarationLine": 512,
+          "bytes": 953,
+          "sha256": "2d7e41ea4259f6e2c8d6dfbe81d60b5171bfcbb7dcddf834a5e3a4c87d974f53"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyComparisonTests.swift",
+        "bytes": 22629,
+        "sha256": "657bd8e007dadfae81bde681357c013f3be2ca06ed3e87a8a86098bac8ab2d30",
+        "gitBlob": "41e82af203582d458668f72653d1dd39a1036d03"
+      },
+      "methodCount": 16,
+      "methods": [
+        {
+          "name": "testComparisonRetiresCardAndKeepsExactOriginAndCollectedCandidateOrder",
+          "declarationLine": 102,
+          "bytes": 916,
+          "sha256": "89575119906b51218cdabce9c5e21bec8dad04cac09aa5d5a6aa090372dfb0a9"
+        },
+        {
+          "name": "testSameReferenceEditionsAndRepeatedCapturesRemainDistinctCompleteValues",
+          "declarationLine": 117,
+          "bytes": 924,
+          "sha256": "601c29c0efc38c884ecf62b78b498bbd4433a22b636f09793f0958da788fc41b"
+        },
+        {
+          "name": "testOwnForeignAndRepeatedPartnerIntentCannotAcquireAnotherPair",
+          "declarationLine": 132,
+          "bytes": 825,
+          "sha256": "7174b7eff8778d4eafaec85857c6979164c4dc92f0778781cbe71aad928a7a2f"
+        },
+        {
+          "name": "testLinkOnlyPartnerRetainsOriginalPayloadWithoutInventingSavedText",
+          "declarationLine": 146,
+          "bytes": 1303,
+          "sha256": "c811077dac2bf8a1306d84c14de014c844e19d0f2a2aabedcbdeb2a9f8fabbbd"
+        },
+        {
+          "name": "testFilteredChoicesStillValidateHiddenAndLinkOnlyMembers",
+          "declarationLine": 169,
+          "bytes": 997,
+          "sha256": "95f9b014e642333e15e6a94c559bb480b2b839914f0d6ffe9a1fcd2b08151134"
+        },
+        {
+          "name": "testRawUTF8ScopeGenerationOrderAndMembershipChangesRejectPair",
+          "declarationLine": 185,
+          "bytes": 1713,
+          "sha256": "0c60459f3b0dda6b5df12da5c686fd6b360ae2c77cafffcc4b0509abbd763e46"
+        },
+        {
+          "name": "testCompleteOpaquePayloadAndUnicodeBytesRemainComparisonAuthority",
+          "declarationLine": 212,
+          "bytes": 1124,
+          "sha256": "f86d259fac529bbdd7ac1420d5ddbaddf74161f36c545b618203c4b4246971fc"
+        },
+        {
+          "name": "testOnlyMatchingActualDismissalReturnsOriginWithFreshPresentationOnce",
+          "declarationLine": 233,
+          "bytes": 1315,
+          "sha256": "c45ea03c38bd5fcb6ac47df8f0947d0e2d5d946f6bccf721772e06a5fb928de2"
+        },
+        {
+          "name": "testFailedReturnNeedsExplicitNewReadAndCannotRevivePriorCard",
+          "declarationLine": 256,
+          "bytes": 979,
+          "sha256": "b1d4c3e3bc4f8c4f4af81937a10fb03cbf016a26a9d34e0a972db6dbc4710409"
+        },
+        {
+          "name": "testRendererSelectionIsPreservedAndConsumedOnlyAfterMatchingDismissal",
+          "declarationLine": 273,
+          "bytes": 1901,
+          "sha256": "1f2ebd32dc5ef94c283619632f97820f8aab60cc8bd2bb7895f85a5ae1e708c9"
+        },
+        {
+          "name": "testChangedFullInputConsumesReaderIntentWithoutAllowingAnotherOpen",
+          "declarationLine": 300,
+          "bytes": 885,
+          "sha256": "29ce838126cfbfa07cb98c3c5fb8178813659813c2657d09783dd2e19ad00f18"
+        },
+        {
+          "name": "testParentReplacementAndRetirementRejectOldComparisonCallbacks",
+          "declarationLine": 314,
+          "bytes": 828,
+          "sha256": "b2f9ada25bf4e2ff7c2cdd98d0680455a70b70edb7cafdf04b0ba2e872539bc4"
+        },
+        {
+          "name": "testReturnSupersedesPendingPairReadAndWrongActionCannotConsume",
+          "declarationLine": 328,
+          "bytes": 753,
+          "sha256": "b9a33859cfccaf64788cfa8664b066770d0f08bdaf7875925083b0fa3699b03f"
+        },
+        {
+          "name": "testNoPartnerAndLargeRepeatedGroupPreserveCountsOrderAndBytes",
+          "declarationLine": 340,
+          "bytes": 1135,
+          "sha256": "92bd7a760b72fb15b0f60efaeabe418939f8b35413d24fa802207766e1b32664"
+        },
+        {
+          "name": "testMissingOriginAndChangedReturnCannotAcquireNewCard",
+          "declarationLine": 360,
+          "bytes": 841,
+          "sha256": "d0ab2d1cd7ee629218af853122e377d1b2efb42598da2ccdabf3e4bab4398e29"
+        },
+        {
+          "name": "testCancellationAndAccessFailuresRetireOnlyTheActiveRead",
+          "declarationLine": 375,
+          "bytes": 898,
+          "sha256": "878a1c215983b5d4168ebd5d54d9449a09cd867b601290c4e90c95313eed4b37"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyNavigationTests.swift",
+        "bytes": 31817,
+        "sha256": "0ce02d516342b940111cf3bef3cf1315a410c57fc2644bd182e403d34e71dfc8",
+        "gitBlob": "9b7c5ede3f0bf3da8de841af1d096b5e525bee2d"
+      },
+      "methodCount": 17,
+      "methods": [
+        {
+          "name": "testImmutableLookupPreservesEveryCaptureOrderEditionAndLinkOnlyRow",
+          "declarationLine": 57,
+          "bytes": 1782,
+          "sha256": "ebae2cd1e3f2eaf2d449ab5ac2fe8320bd11af13078f9bcd78019b076701cb58"
+        },
+        {
+          "name": "testDirectSelectionReachesDistantCaptureAndPreservesOriginalReaderRules",
+          "declarationLine": 86,
+          "bytes": 2242,
+          "sha256": "99b1cbf9f04a036847b2bb4fa1467d84a0f32d193518546b9119a5d9c95756ab"
+        },
+        {
+          "name": "testOnlyOriginalSavedUUIDCanConsumeAnIndex",
+          "declarationLine": 121,
+          "bytes": 1217,
+          "sha256": "3537ca81e5569acd72c983bbcd1ab9a9142a5c2e9708545d2ddf7f2690ef9e27"
+        },
+        {
+          "name": "testOpeningAndConsumingIndexRetiresAllPriorPresentationCallbacks",
+          "declarationLine": 144,
+          "bytes": 1943,
+          "sha256": "374ce6afd7d25f51f6854cc3aac0e8419c1b01582bf6e33081de62640dbc7d35"
+        },
+        {
+          "name": "testReturnFromIndexRetainsOriginAndRequiresFreshRead",
+          "declarationLine": 175,
+          "bytes": 1584,
+          "sha256": "8f61e1d5fca82a0d70c98836892b21d944bde6a46ca6e935ff23bff73be31558"
+        },
+        {
+          "name": "testSelectionRejectsChangedCompleteGroupPayloadScopeAndGeneration",
+          "declarationLine": 201,
+          "bytes": 3225,
+          "sha256": "c64d31a8b1309b0b8ba61c479cf1125eab0f9d0afe42977aa034477b8c70fb5e"
+        },
+        {
+          "name": "testSelectionFailureRetryCancellationAndAccessRetirementKeepExactTarget",
+          "declarationLine": 255,
+          "bytes": 2249,
+          "sha256": "615f76ed40a79f73a5d390b0948833cbbf593127eb7f70dc9f7ae3fedd37f98a"
+        },
+        {
+          "name": "testHeldOriginalReaderCannotOpenAfterIndexRetiresCard",
+          "declarationLine": 296,
+          "bytes": 1230,
+          "sha256": "26e4f72146b2f5ec065b000438b540d81c9133b92f7d3e87b796090a265d2530"
+        },
+        {
+          "name": "testHeldDirectSelectionCannotPublishAfterReplacementOrCancellation",
+          "declarationLine": 321,
+          "bytes": 1875,
+          "sha256": "98aa63c3d636f71ef717a9f9a5b6ff21b2f82767685f43a6d3533dc807d7d6c9"
+        },
+        {
+          "name": "testLargeGroupIndexesEveryOriginalUUIDAndSelectsLastWithoutWalkingCards",
+          "declarationLine": 358,
+          "bytes": 1946,
+          "sha256": "199443a6e56a7161a6c76acac717f29294fbac0ebb07ad8307e16e68d9ca3851"
+        },
+        {
+          "name": "testIndexSearchMatchesOriginalLabelsEditionAndAllWordsAcrossFields",
+          "declarationLine": 395,
+          "bytes": 1047,
+          "sha256": "822fe5153382530e8734bf884b4b7a0d497c40413434495370c3f6709a2f537f"
+        },
+        {
+          "name": "testIndexSearchKeepsHebrewUnicodeAndDistinctCaptureBytes",
+          "declarationLine": 411,
+          "bytes": 998,
+          "sha256": "11d77502e82576321ebc965d178d948f30b54ca0353c8f86bd41c5478c2a1744"
+        },
+        {
+          "name": "testIndexSearchNeverSearchesOpaqueProviderPayloadOrProvenanceIDs",
+          "declarationLine": 429,
+          "bytes": 611,
+          "sha256": "6a74451debb42fd6807bb7652dcc5daa0aceaf4ff0861c6e1866cf03f6a7751e"
+        },
+        {
+          "name": "testClearingOrWhitespaceSearchRestoresRowsWithoutChangingIndexAuthority",
+          "declarationLine": 439,
+          "bytes": 1279,
+          "sha256": "a4f4dbd9d592afa2567ccf64ab6d39496b6c79d97a2c2431817b04c097cfdeba"
+        },
+        {
+          "name": "testFilteredLinkAndOtherTopicCannotAcquireSavedReadAuthority",
+          "declarationLine": 462,
+          "bytes": 1260,
+          "sha256": "692f00969fda6942ffe4bdf5ab10bbf32650005a5c97c5f5c24c311de7f8bbe5"
+        },
+        {
+          "name": "testFilteredSelectionStillRejectsChangesToHiddenMembersAndGeneration",
+          "declarationLine": 483,
+          "bytes": 1652,
+          "sha256": "2c017d42064924def15e936839237d4314bc4fd78dda4fe8b7af44cc9ac02ffc"
+        },
+        {
+          "name": "testLargeFilteredIndexKeepsOriginalPositionAndUnfilteredNextPreviousOrder",
+          "declarationLine": 514,
+          "bytes": 1533,
+          "sha256": "12d037b1ca07955bc5e91f5f3aa05acbaacfb15fe02b6ae73fa044a62a382910"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyTests.swift",
+        "bytes": 22916,
+        "sha256": "2f8f794cbec57653e9fd60fbf2e617154536f5c877f5d532a60b88e52aafc8b8",
+        "gitBlob": "967c83e14512776a7e56fd85939cc330985947b0"
+      },
+      "methodCount": 10,
+      "methods": [
+        {
+          "name": "testOriginalOrderRepeatedReferencesEditionsAndLinkOnlyCoverageSurviveReopening",
+          "declarationLine": 69,
+          "bytes": 1796,
+          "sha256": "0affe439efff8697b71b6cdf95d7f58cd5cb0b88f0fe070645dc19080523d118"
+        },
+        {
+          "name": "testNoSavedTextIsInventedAndOriginalLegacyReaderRefusalRemainsIntact",
+          "declarationLine": 98,
+          "bytes": 1479,
+          "sha256": "5546a2255e2bf16e37db900c20e49fb83f113194a06bb9189d2e73c040b9b2d0"
+        },
+        {
+          "name": "testExactUTF8ScopeGroupAndGenerationCannotAuthorizeRetainedPresentation",
+          "declarationLine": 123,
+          "bytes": 1515,
+          "sha256": "bcf604ed53cd5e85774c68f52e41ea69a30a28a515d388b18b965232e05a66cc"
+        },
+        {
+          "name": "testCompletePayloadAndLinkOnlyMembershipAreRequiredForEveryGroupRead",
+          "declarationLine": 149,
+          "bytes": 2550,
+          "sha256": "d88eec646dca5ddd664b1668fe741b2912ab5dd50e3c974caee71a698e8ecb5b"
+        },
+        {
+          "name": "testPreviousNextRefreshAndRequestTokensRetireAuthorityBeforeAwaitedWork",
+          "declarationLine": 189,
+          "bytes": 2125,
+          "sha256": "4080c7667e394a4ccd78ad80eae33a4975f8b2a2a7d9da52a0776927092220a6"
+        },
+        {
+          "name": "testReaderHandoffConsumesOnceAndRequiresBothFullGroupAndSelectedInput",
+          "declarationLine": 225,
+          "bytes": 2390,
+          "sha256": "439447e9c690b0e0479ce1de00468569146911c8ebea65337a4773218462f958"
+        },
+        {
+          "name": "testFailureRetryCancellationAndAccessRetirementDoNotResurrectOldCards",
+          "declarationLine": 261,
+          "bytes": 1471,
+          "sha256": "72bc9dc161bfa7ec92cb2b71f1743478f081b2e1665928104b46fb6c02997655"
+        },
+        {
+          "name": "testHeldOriginalInputReadCannotPublishAfterReplacementOrTaskCancellation",
+          "declarationLine": 291,
+          "bytes": 1395,
+          "sha256": "f7bad61016cdbf17e91d68a0cc2b0771e1d5cf66cc0879bf2e659326ac563ed1"
+        },
+        {
+          "name": "testHeldReaderReadCannotOpenAfterNextOrCloseEvenWithIdenticalReturnedInput",
+          "declarationLine": 324,
+          "bytes": 1555,
+          "sha256": "857e9bdd350c7170904f4f468f8cfd914f138b7a9bac8d31a323d942c9097974"
+        },
+        {
+          "name": "testLargeOriginalGroupPreservesEveryOccurrenceWithoutChangingSavedText",
+          "declarationLine": 359,
+          "bytes": 1920,
+          "sha256": "305e2fee9c1dc81c238205431155dfac156a09063c512a84536ffa17eed8749a"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyQuestionHandoffTests.swift",
+        "bytes": 21108,
+        "sha256": "eedd84c0864bbb63a781f2361f30b16f8c4b667e27a5b9fa627562c74c29b190",
+        "gitBlob": "cf2682e52a99ecb0af4632b235e30918783264ca"
+      },
+      "methodCount": 20,
+      "methods": [
+        {
+          "name": "testOriginKeepsExactSavedPositionAndCompleteUnfilteredGroup",
+          "declarationLine": 109,
+          "bytes": 783,
+          "sha256": "1490d2b3f3fdbbad748bc2a6fa86db5af4bf6866d19c8c68aa482628d9741601"
+        },
+        {
+          "name": "testEntryRequiresItsOriginalGenerationAndPublishesOneOriginalChild",
+          "declarationLine": 123,
+          "bytes": 857,
+          "sha256": "552b0ad108013033ee913da3390be27d43cb2042d8398cea61b2aa229722925a"
+        },
+        {
+          "name": "testForeignStudyOrRequestCannotAcquireTheRetainedCapture",
+          "declarationLine": 139,
+          "bytes": 790,
+          "sha256": "434c0cba2fffc09dba091127cf8a8d85e8b09b464d54348126e71c3ff8228dbe"
+        },
+        {
+          "name": "testHideIntentRetainsChildAndCannotStartReturn",
+          "declarationLine": 153,
+          "bytes": 556,
+          "sha256": "029e00cb651a2d84cdaad0b2144e60bbe979e9c13f31867ee61440d9fdff25eb"
+        },
+        {
+          "name": "testOnlyMatchingActualDismissalCanBeConsumedOnce",
+          "declarationLine": 166,
+          "bytes": 678,
+          "sha256": "3a10f2248c0be36510bc71198e76673886f20541694091a235788779dbba0941"
+        },
+        {
+          "name": "testActualDismissalWhileCoveredStillNeedsIndependentParentAppearance",
+          "declarationLine": 181,
+          "bytes": 562,
+          "sha256": "aa41b782ebab470d04fd7ebe3a0c1143529478216525cfb8354f99571add81dd"
+        },
+        {
+          "name": "testParentAppearanceAloneDoesNotManufactureChildDismissal",
+          "declarationLine": 194,
+          "bytes": 472,
+          "sha256": "9c58c12907d8b83a70fb300ef5c62cf8246d398a1d9543f6cf97b1cd0eaea3e9"
+        },
+        {
+          "name": "testSameGenerationReturnCreatesFreshCardAtOriginalUUIDAndIndex",
+          "declarationLine": 206,
+          "bytes": 920,
+          "sha256": "798fc99f82e7ef52113a4a1d6181a27b5d82347d9bfd0b9b630a2ed469d5f21e"
+        },
+        {
+          "name": "testNewGenerationRequiresNewStudyWhileOldValidationStaysStrict",
+          "declarationLine": 223,
+          "bytes": 1234,
+          "sha256": "c3c5386ac7b09caf85dc14946bcd8b674acaa4be85d2ee8539e97f0cce643710"
+        },
+        {
+          "name": "testHiddenAdditionRemovalReorderAndMissingOriginRefuseReturn",
+          "declarationLine": 244,
+          "bytes": 824,
+          "sha256": "df982e29dc98772e9412982945bb027febcf67fd51297ea53d2b298f2e67e3cf"
+        },
+        {
+          "name": "testOpaqueCanonicalPayloadAndEditionChangesCannotRideNewGeneration",
+          "declarationLine": 264,
+          "bytes": 1005,
+          "sha256": "d38609bd69308913fc6fde2818157b6376558b5c68d3bec1d11b7a481f59dd86"
+        },
+        {
+          "name": "testRawUTF8SpaceObjectAndGroupRemainOriginalAuthority",
+          "declarationLine": 282,
+          "bytes": 843,
+          "sha256": "f6e9d627b773a2008abe9adcd55788c8df6029bc2b04efbf570f60859cb5aed2"
+        },
+        {
+          "name": "testOriginLosingSavedTextCannotBecomeAReaderOrFreshCard",
+          "declarationLine": 300,
+          "bytes": 527,
+          "sha256": "aedbd5e4469b86ca4c29e640f7a8c29b6125536f586ea564facff7fd5e0f8f2c"
+        },
+        {
+          "name": "testEntryFailureIsUnavailableNotAnAcceptedEmptyQuestionChild",
+          "declarationLine": 312,
+          "bytes": 652,
+          "sha256": "0af371b5946de7e8f94774d076ed10b17212585b0e266a1a85b4faca10fd4879"
+        },
+        {
+          "name": "testParentDepartureRetiresPendingEntryAndItsLateResult",
+          "declarationLine": 325,
+          "bytes": 542,
+          "sha256": "63b46603e4474ba4c817e68a01666073d0cbaa0067d046b54302fd3f5bb26d59"
+        },
+        {
+          "name": "testInterruptedReturnNeedsExplicitNewReadAfterParentReappears",
+          "declarationLine": 337,
+          "bytes": 764,
+          "sha256": "7bae83ff1e6bb74d337d244abf90cfe21708ecc4f2a8dc34fc174b98241573ec"
+        },
+        {
+          "name": "testFailedReturnNeedsExplicitRetryAndCannotRearmOldRequests",
+          "declarationLine": 353,
+          "bytes": 726,
+          "sha256": "5a0926a7b47d423adfb7e619370eca0f94dcbbbdf53fef833f34a26b506f1f88"
+        },
+        {
+          "name": "testConsumedReturnCannotBeReplayedEvenAfterAReportedCallbackFailure",
+          "declarationLine": 367,
+          "bytes": 652,
+          "sha256": "fc95b69312052bb050c8cbb55e000c7ffc945f6d47902443bb3cedc59f4152bd"
+        },
+        {
+          "name": "testFreshReturnedStudyKeepsOriginalIndexComparisonAndReaderGenerationChecks",
+          "declarationLine": 380,
+          "bytes": 1383,
+          "sha256": "c7b6a21ea38d4ab536320ba0abf5fe6693a8807856aa71ebbe1e697878fc25d8"
+        },
+        {
+          "name": "testLargeFullGroupRetainsHiddenMembersAndOriginalLastSavedPosition",
+          "declarationLine": 402,
+          "bytes": 934,
+          "sha256": "7c0eeb540aff27fc15bd71e427a1e740019f753449ad648c77449d5829f5f152"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyQuestionLifetimeTests.swift",
+        "bytes": 28112,
+        "sha256": "6de8ebe0ffb7a032302c8432426f8463d9f887d5317f3fb83085bb3907ddd4eb",
+        "gitBlob": "c032d6a14f6eb6162376ec48d074d41b59d03b84"
+      },
+      "methodCount": 23,
+      "methods": [
+        {
+          "name": "testRenderedProductionActionRetiresCardBeforeAwaitAndPublishesOnlyAfterRead",
+          "declarationLine": 230,
+          "bytes": 1087,
+          "sha256": "d37526d1e80ac8852ddf249e0b40769848fa1fa71f14bc335b6e1e7fc07dcc16"
+        },
+        {
+          "name": "testSavedButtonActionCannotAdmitAfterTheRenderedCardMoves",
+          "declarationLine": 254,
+          "bytes": 622,
+          "sha256": "fe136dcbb96585e60d9c4fc53485f0c3829ab74574c713476f1284d85418f8a9"
+        },
+        {
+          "name": "testCapturedActionCannotCrossActualCloseAndAnotherLiveStudy",
+          "declarationLine": 269,
+          "bytes": 631,
+          "sha256": "bed7e14ef34619e980d9cd8606a4b16f76b9b9f2ee49e4fa4c4dbaff386d5bae"
+        },
+        {
+          "name": "testPreAdmissionVisitDepartureCannotBeRepairedBySamplingANewAppearance",
+          "declarationLine": 284,
+          "bytes": 456,
+          "sha256": "1abd7eb25fe3b14bd299d1a05456ecf017a8ee73e26dd51d599f85793f5cd348"
+        },
+        {
+          "name": "testRepeatedRenderedActionCannotCreateOverlappingQuestionReaders",
+          "declarationLine": 295,
+          "bytes": 678,
+          "sha256": "46557c95ef416a08c086b31d30c18fb985ce18f0723786e34d06d735cbeeaa38"
+        },
+        {
+          "name": "testAlreadyCancelledCallerCannotConsumeTheCurrentCard",
+          "declarationLine": 313,
+          "bytes": 558,
+          "sha256": "5e80dad70dbc878f1e6fad55e728b086001cc6979ba7b647def6129c960baff2"
+        },
+        {
+          "name": "testOriginalOwnerDenialBeforeAdmissionDoesNotStartARead",
+          "declarationLine": 327,
+          "bytes": 494,
+          "sha256": "5fbc1b3f34f7c84488feec2e15c591d06b666ff1831b80ec1ad8e559e5b50a0c"
+        },
+        {
+          "name": "testOnlyActualMatchingChildDismissalStartsOneReturnRead",
+          "declarationLine": 339,
+          "bytes": 879,
+          "sha256": "acdb126f4e5d9c202d7fdb385bcc32992bf2fc7200d6a93037446740cfb48411"
+        },
+        {
+          "name": "testMatchingDismissalCannotManufactureCoveredParentVisibility",
+          "declarationLine": 357,
+          "bytes": 698,
+          "sha256": "42445e185d415b8f53dc9f4f519bc6b1aae7346a234c5f9aa38cd311b18a9608"
+        },
+        {
+          "name": "testActualParentAppearanceBeforeDismissalStillCannotResumeEarly",
+          "declarationLine": 373,
+          "bytes": 600,
+          "sha256": "e99c8468670f1355fffaedd4ff094155a8c0f9d999564f84f96b04fb97de0b97"
+        },
+        {
+          "name": "testQuestionReloadReturnsThroughNewInputAndNewStudyAtTheOriginalUUID",
+          "declarationLine": 387,
+          "bytes": 999,
+          "sha256": "9a8a3773ced97d5cdbf43c97b5c4c3a8d78c26842cd35db362ed19a1e8233c93"
+        },
+        {
+          "name": "testReloadChangingAgainDuringTheReturnReadCannotPublishACard",
+          "declarationLine": 409,
+          "bytes": 811,
+          "sha256": "11f8da631e82f8b1a9af3d4f12c81cd86a30d834dacb53405870ab2417cccb38"
+        },
+        {
+          "name": "testHiddenSourcePayloadOrOrderChangeRefusesReturnWithoutNativeDispatch",
+          "declarationLine": 430,
+          "bytes": 1061,
+          "sha256": "0ae405d0236992c229c1d4feb64a69ed6e215c04d5b3f2eb67c3e0abdab8c144"
+        },
+        {
+          "name": "testOriginalQuestionInputFailureIsUnavailableRatherThanAnEmptyChild",
+          "declarationLine": 450,
+          "bytes": 575,
+          "sha256": "0b11300572310f0078d2514a7bd5dd2a9e9cfb7822adb7b08f615d1ffb201af9"
+        },
+        {
+          "name": "testRetiredParentFencesUncooperativeEntrySuccessAndError",
+          "declarationLine": 463,
+          "bytes": 787,
+          "sha256": "2de375676b4d0eebbad49132549b34d351dc89dbc7148850643baf5ef80404c9"
+        },
+        {
+          "name": "testRetiredParentFencesUncooperativeReturnSuccessAndError",
+          "declarationLine": 481,
+          "bytes": 753,
+          "sha256": "767b5037a6df7507e442db44987d64e405e8754f61db6d5415ed91069ac7307b"
+        },
+        {
+          "name": "testReturnFailureRequiresExplicitFreshRetryNotRepeatedLifecycleCallbacks",
+          "declarationLine": 498,
+          "bytes": 970,
+          "sha256": "c06a6e01adcc956882a3d8c06d838cbf9f7cd281dd46529513589890e44fb451"
+        },
+        {
+          "name": "testCancelledReadCannotPublishUntilTheHeldBoundaryActuallyReturns",
+          "declarationLine": 520,
+          "bytes": 657,
+          "sha256": "d477f5989ed465165c18d5a4a6c96b6d147daad7f03738ab2a71c266ec0918b9"
+        },
+        {
+          "name": "testParentDisappearanceDuringReturnRequiresVisibleExplicitRetry",
+          "declarationLine": 537,
+          "bytes": 854,
+          "sha256": "957319901eb80908e456bf70f1c8bd2116a89808db91854f6b14b30dc677664d"
+        },
+        {
+          "name": "testThrowingRestoreIsAlreadyConsumedAndCannotReplayTheCallback",
+          "declarationLine": 558,
+          "bytes": 782,
+          "sha256": "a7df3b95c0ca2c1ccb158ae3a4497699bfa3bd4dc82fdf33c4d8d93281c001b2"
+        },
+        {
+          "name": "testOriginalLocationDeparturePreventsQuestionDismissalFromRestoringStudy",
+          "declarationLine": 575,
+          "bytes": 602,
+          "sha256": "621faed9692b77bdd5e1482cfbbd3355e431492f677ded4dfb975c42fc2019fb"
+        },
+        {
+          "name": "testIncompleteReloadDoesNotInventSourceStateAndAllowsOnlyExplicitFreshReturn",
+          "declarationLine": 588,
+          "bytes": 819,
+          "sha256": "fe5add503970fb289cfb4f69e9122b0c9c732d715ed0031fac850354ebd17ed9"
+        },
+        {
+          "name": "testRestoredCardKeepsOriginalNavigationAndRejectsTheOldRenderedAction",
+          "declarationLine": 607,
+          "bytes": 1107,
+          "sha256": "935b5161785287e18572db358c6e8fa2d092712514437aa31f82794e0cd4bad5"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentsTests.swift",
+        "bytes": 20829,
+        "sha256": "4496a207dcfda25d7c556c0510ca5142a2a02698aa9a4960bc7210098f31d59c",
+        "gitBlob": "d73912281e8484110784bbfb59a395961ecec181"
+      },
+      "methodCount": 10,
+      "methods": [
+        {
+          "name": "testExistingGroupFilterAndSourceOrderAreRetainedWithoutCanonicalTopicInference",
+          "declarationLine": 55,
+          "bytes": 1433,
+          "sha256": "036d27b741aa5c0dea7a6ccb4700b04cdb64884b733ad710e33406cf2d808aed"
+        },
+        {
+          "name": "testExactScopeFullCaptureMembershipAndAcceptedGenerationAreBound",
+          "declarationLine": 76,
+          "bytes": 1657,
+          "sha256": "7b4bd81968dfb7833e3131eba3f11c5e4a32e16a44af979b7e6cef3e9a1b6200"
+        },
+        {
+          "name": "testRepeatedCanonicalReferencesRetainEachCaptureEditionAndQuerySelection",
+          "declarationLine": 98,
+          "bytes": 1567,
+          "sha256": "10c855c3daaf0e3833edf2d4fc422b9ffb8d026ce98c8c9c703af10eaff4415a"
+        },
+        {
+          "name": "testUnionPreservesPerSourceCoverageNotesBlocksAndAllOriginalTargetMetadata",
+          "declarationLine": 128,
+          "bytes": 2156,
+          "sha256": "258434a30c2c1bb290b8bd7f5f9d7b8072c2c68f1e2a57c6a8be0013507bdbeb"
+        },
+        {
+          "name": "testByteDistinctObjectsAndEveryChangedPublicRecordFieldRemainDistinct",
+          "declarationLine": 160,
+          "bytes": 1740,
+          "sha256": "0758f13211cb8d3431ef6fd6ebbf32ae4f4d1a8802c3c190a3a3d8a7a06d0f00"
+        },
+        {
+          "name": "testForeignScopeReferenceEmptyTargetsAndUnrequestedCaptureAreRejected",
+          "declarationLine": 188,
+          "bytes": 1083,
+          "sha256": "d7ab75a7beab29b3eec9339fe30d16ce13363c8d62e1a861707235939b6a1373"
+        },
+        {
+          "name": "testSequentialFailureAdvancesAndExplicitRetryPreservesOtherOriginalResults",
+          "declarationLine": 209,
+          "bytes": 2443,
+          "sha256": "2d0166543927bd8defaf8d1fc5b72e2da8dcca4b81478f2b62fd84eca77a496c"
+        },
+        {
+          "name": "testCancellationAccessRetirementAndReplacementRejectLatePublicationAndTargets",
+          "declarationLine": 253,
+          "bytes": 1859,
+          "sha256": "3ab39789d3aacef1a4367acaa4ca361f4a3eabc98d6ffe928e5d5324a8df81c1"
+        },
+        {
+          "name": "testInvalidSourceResultAndAllFailedRemainDistinctFromAnAcceptedEmptyRead",
+          "declarationLine": 291,
+          "bytes": 1557,
+          "sha256": "abec51032edfe716385464c1b32c274fc74b3105300937f9ddec5e373bbb6b54"
+        },
+        {
+          "name": "testLargeOrderedGroupUnionHasNoMissingExtraOrSilentlyLostProvenance",
+          "declarationLine": 318,
+          "bytes": 2252,
+          "sha256": "9a7d82905d4059b1f303bc40204268fc1d4eb74d55f39996f480ad9cd536a06d"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentFilteringTests.swift",
+        "bytes": 20514,
+        "sha256": "9d1d2487da3613161020ebb85fcfd23379d1cf845be10f3b792f43256a9564ea",
+        "gitBlob": "5c960c44bcb18b88ddcfad2b4b9a2bc57148e227"
+      },
+      "methodCount": 10,
+      "methods": [
+        {
+          "name": "testEmptyAndWhitespaceQueriesReturnCompleteOriginalOrderAndTargets",
+          "declarationLine": 81,
+          "bytes": 1085,
+          "sha256": "5a94aa9f93cd05d61bac8cfb54bdfe2468c8ea215d8a1ecf84d1baa35b3dcbc6"
+        },
+        {
+          "name": "testEveryTokenMustMatchOriginalTitlePassageOrReferenceWithoutSearchingIDs",
+          "declarationLine": 99,
+          "bytes": 1138,
+          "sha256": "a9edf71ce221a2f3bd401dff1d56e0403d461bed12cdf18f813ab7c9e2bb760e"
+        },
+        {
+          "name": "testLocaleAndHebrewDiacriticSearchPreserveByteDistinctObjectIdentities",
+          "declarationLine": 115,
+          "bytes": 1271,
+          "sha256": "192078804d13f621567d17f62f39e759c864c38f4221e471f67001ccb6998f00"
+        },
+        {
+          "name": "testRepeatedReferenceEditionsRemainSeparateCaptureFacets",
+          "declarationLine": 132,
+          "bytes": 1714,
+          "sha256": "9f3db6cc9b22e6a453958365389dd4f9782b398fdc2c308bb519b96d4cf8f703"
+        },
+        {
+          "name": "testCaptureFacetMatchesOnlyItsOwnRecordsAndUnknownCaptureDoesNotBroadenResults",
+          "declarationLine": 156,
+          "bytes": 1229,
+          "sha256": "60af4ffdd8f4048cc033a097666f80df26bf33dec4bdbb2a0f71af63e7d1ae4c"
+        },
+        {
+          "name": "testPartialFailuresAndCoverageRemainCompleteWhenVisibleDocumentsAreFiltered",
+          "declarationLine": 174,
+          "bytes": 1836,
+          "sha256": "5fb9c032c4f4df7b18a2c6c4b86141d5ff4155c62b23e71cf7b07bc79e2d3a76"
+        },
+        {
+          "name": "testMatchingDocumentRetainsAllFourteenTargetFieldsAndNonmatchingLinks",
+          "declarationLine": 205,
+          "bytes": 1401,
+          "sha256": "ca767cfe28b29a98a6bef542c91a6d0a2793cdbfb5c9e8f4fa62913619750387"
+        },
+        {
+          "name": "testHiddenCaptureChangesStillInvalidateTheWholeOriginalInput",
+          "declarationLine": 225,
+          "bytes": 1550,
+          "sha256": "b82b74764782576082e15abab1f57a71ed18fd275203b3ea09fc88717413c7c6"
+        },
+        {
+          "name": "testFilteredTargetStillRequiresFreshOriginalRecordAndRetiredStateRejectsLateResults",
+          "declarationLine": 248,
+          "bytes": 1817,
+          "sha256": "3d0a941fac60f253865196486329dd2e5f98d308254afe510737c10021c3c66d"
+        },
+        {
+          "name": "testLargeGroupFilteringKeepsExactOrderedSubsetAndAllCrossCaptureProvenance",
+          "declarationLine": 279,
+          "bytes": 2470,
+          "sha256": "58085da7d56b8f36b4fc0287981dd7688f514665119c5b9bbdbe7b764c6ed1a0"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentOverlapTests.swift",
+        "bytes": 23737,
+        "sha256": "3f36b71f78aaf1837832710b641c75c154c3c669fa8f70b763b0759fa5c91505",
+        "gitBlob": "b818cd0a8c6edef3295b18a02860b97bbb5a8e80"
+      },
+      "methodCount": 16,
+      "methods": [
+        {
+          "name": "testThreeSourcesSeparateAllObservedMatchesFromOtherEvidenceInOriginalOrder",
+          "declarationLine": 52,
+          "bytes": 1489,
+          "sha256": "c6d70a6512e93988ba83d04f1291beb68d0f74278d9682ba1f759c6328b7e1aa"
+        },
+        {
+          "name": "testRepeatedCaptureEditionsCountOnceAndKeepEveryCaptureOrdinalAndPayload",
+          "declarationLine": 72,
+          "bytes": 1445,
+          "sha256": "e34657cbf33fc6c41d61b7f8bac764d8d284688da27568987dd60003733d3bea"
+        },
+        {
+          "name": "testCanonicalIdentityUsesRawProviderAndReferenceUTF8NotStringNormalizationOrCase",
+          "declarationLine": 96,
+          "bytes": 1246,
+          "sha256": "8be06effe5d0ff7205f74ddfb63e7ee21a93661adf37dd62a1f3c03c5da08fd4"
+        },
+        {
+          "name": "testIdentityEncodingKeepsDelimiterLikeProviderReferencePairsSeparate",
+          "declarationLine": 118,
+          "bytes": 707,
+          "sha256": "87e4ab80cec17a8c83d0956ccf05e12815662704fd8e85afafe951154528a757"
+        },
+        {
+          "name": "testEveryOriginalTargetFieldAndUnselectedLinkSurvivesWithoutInflatingSourceCount",
+          "declarationLine": 131,
+          "bytes": 1888,
+          "sha256": "6e0c8635883eb31b64faa54ae7b9eefbb03e8a9f8825fbbd836563c38ee308a0"
+        },
+        {
+          "name": "testMissingReadAndAcceptedEmptyReadHaveDifferentEvidenceStates",
+          "declarationLine": 156,
+          "bytes": 1069,
+          "sha256": "9777335d54f0ded4bb9ae4be7f8ef10f7afb0ead5e229aadc8bb7be8ae7329c2"
+        },
+        {
+          "name": "testPositiveCanonicalEvidenceDoesNotHideUnavailableRepeatedCapture",
+          "declarationLine": 173,
+          "bytes": 1034,
+          "sha256": "bbb4fcb270fae6b33d8263ee03fd98ed5e577534606f346fc6b747bd2885e7e9"
+        },
+        {
+          "name": "testDocumentsWithoutSelectedSourceEvidenceDoNotReplaceFullOriginalUnion",
+          "declarationLine": 190,
+          "bytes": 987,
+          "sha256": "0f0c6778e63c80936f42edd877dce1f9b67bd3cf240f1b99139e7734b00eeafb"
+        },
+        {
+          "name": "testUnknownAndInsufficientSourceSelectionsFailClosed",
+          "declarationLine": 205,
+          "bytes": 1174,
+          "sha256": "e9dfb3fe39c9e04b42013dc6e478f899ce1c7ac27b872db3477772f8c48a219d"
+        },
+        {
+          "name": "testByteDistinctObjectIDsAreNotMergedByConnectionPresentation",
+          "declarationLine": 226,
+          "bytes": 904,
+          "sha256": "5c2ecabcc55fc68f4024e29d8663c6de5764ea7588342cea45ba446a7d8ca0e3"
+        },
+        {
+          "name": "testExistingSearchAndExactCaptureFacetRetainFullConnectionWitness",
+          "declarationLine": 244,
+          "bytes": 1291,
+          "sha256": "f3f9db2876dac907c1a6f467fff0c32d04bae0518db64002bb7fec1f38698384"
+        },
+        {
+          "name": "testAllOriginalCoverageAndLimitationsRemainPerCaptureWithoutUpgrade",
+          "declarationLine": 261,
+          "bytes": 1427,
+          "sha256": "b5dfbbc147f78f1981983c8a0b184e21d6c47ec32d14c66deac73082cda6d016"
+        },
+        {
+          "name": "testHiddenUnselectedCaptureStillParticipatesInFullOriginalInputValidation",
+          "declarationLine": 284,
+          "bytes": 1339,
+          "sha256": "76f55639b5402b27db756317561e23068ddeb4c1736a4c7be06a3dc49ab70a42"
+        },
+        {
+          "name": "testOriginalFreshTargetWitnessRejectsRemovedOrChangedRecordAfterProjection",
+          "declarationLine": 303,
+          "bytes": 1304,
+          "sha256": "086f8427171d49ae5a6676699fcf07a336b0bc06368161e97561749023aaa8d0"
+        },
+        {
+          "name": "testOriginalFailedReadRetryCreatesNewEvidenceWithoutReusingRetiredRequest",
+          "declarationLine": 320,
+          "bytes": 1725,
+          "sha256": "a38e72e8e18d89c5c1dd9239652cc0406319680e86d73f4b22f5fcb8567f164d"
+        },
+        {
+          "name": "testLargerRepeatedCaptureGroupKeepsExactEvidenceWithoutPerformanceClaim",
+          "declarationLine": 349,
+          "bytes": 1761,
+          "sha256": "9babc045bfb9d1686d20d7ec92b406c8341ea0a8bedfbe02919525adb1e51fff"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "AnytypeTests/PinkhaResearchTopicDocumentOverlapPresentationTests.swift",
+        "bytes": 19439,
+        "sha256": "4391075a80e4e00123c5fab19275ecb4255624553d389c940d70d75d8a797ec8",
+        "gitBlob": "f7be297bfb50fdcce1c9797ba3b5a9955a5d1979"
+      },
+      "methodCount": 16,
+      "methods": [
+        {
+          "name": "testActualPresentationStartsWithOriginalUnionAndCapturedSourceChoices",
+          "declarationLine": 72,
+          "bytes": 668,
+          "sha256": "27b3931174c3a923698752e0bd5b3ebd777e4573f7641067e7c64013c6c9467e"
+        },
+        {
+          "name": "testConnectionModeRequiresTwoActualDifferentSourceSelections",
+          "declarationLine": 87,
+          "bytes": 829,
+          "sha256": "dd66a4ccc6992a415fcca0f985e8e6ba814e45fc6cc125994b464ab317615f8a"
+        },
+        {
+          "name": "testRepeatedEditionsRemainSeparateLabelsWithoutInflatingSelection",
+          "declarationLine": 102,
+          "bytes": 1382,
+          "sha256": "1135c82a03c415746c2ab1724c2d66df08049d9a6e8b3c4aa00a60ef2e0e2d19"
+        },
+        {
+          "name": "testReplacingReviewRetiresPreviousSelectionModeAndTargets",
+          "declarationLine": 124,
+          "bytes": 920,
+          "sha256": "789af17123608e9c0b33c12493272770cadac2d64468259f60f39698d28bcc79"
+        },
+        {
+          "name": "testAcceptingSameImmutableReviewDoesNotLoseUserSelection",
+          "declarationLine": 142,
+          "bytes": 596,
+          "sha256": "b97987b15941e3c3f1728f4d4ca13e29f15da9c515e3c321405ef5329df7f505"
+        },
+        {
+          "name": "testRetirementImmediatelyRejectsEveryPreviousPresentationAction",
+          "declarationLine": 155,
+          "bytes": 904,
+          "sha256": "f297a5471f86f2aeb85d44cd4c78b42d1e2347bbed338a6efb840c893264da99"
+        },
+        {
+          "name": "testUnknownSourceIdentityCannotBroadenOrReplaceCurrentSelection",
+          "declarationLine": 174,
+          "bytes": 787,
+          "sha256": "a9f61de824ca8da398b897b7a11f14a366ef4b4cbc8aea0af27dfbefc77d6152"
+        },
+        {
+          "name": "testRemovingThenReselectingSourceRebuildsOnlyCurrentPresentation",
+          "declarationLine": 188,
+          "bytes": 772,
+          "sha256": "61fdaa0c0a5474239caee48d63c8a6cdb3c7202025013d6f3e57a1f38f321a6f"
+        },
+        {
+          "name": "testClearRestoresOriginalUnionModeWithoutChangingAcceptedReview",
+          "declarationLine": 203,
+          "bytes": 753,
+          "sha256": "1de6fcd029ab669c93fd76dfbabb1a372d6c0d1931bb354d8e0c4865822472a5"
+        },
+        {
+          "name": "testActualQueryAndCaptureFacetNeverNarrowOriginalTargetEvidence",
+          "declarationLine": 218,
+          "bytes": 868,
+          "sha256": "2c2bbe4648a04e02da3ee809cba41184de94d3adcc53ddac05059acae99c543d"
+        },
+        {
+          "name": "testUnavailableAndEmptyCaptureEvidenceAreBothExposedByActualPresentation",
+          "declarationLine": 232,
+          "bytes": 1061,
+          "sha256": "d3683401ac6683a0c59306525361205cd8183dfd3e96fe52a8cb042302832dbb"
+        },
+        {
+          "name": "testNoReturnedDocumentsKeepsRealSourceChoicesAndCoverageRatherThanInventingMatches",
+          "declarationLine": 249,
+          "bytes": 887,
+          "sha256": "49893c77e11185ebdaf141167f58eb99ec206317615ec3cefca76946f40b614c"
+        },
+        {
+          "name": "testTargetForwardingReturnsExactOriginalRecordAndCaptureIncludingUnselectedLinks",
+          "declarationLine": 264,
+          "bytes": 1120,
+          "sha256": "d6b0aefddc87aa928c6cf76f7ba2ea297221fdd358a863d3702d82399c34d44f"
+        },
+        {
+          "name": "testForeignRowIndexModeAndReviewCannotForwardAnOpenTarget",
+          "declarationLine": 281,
+          "bytes": 1019,
+          "sha256": "564843d2ec70d7824d5af8ed9887725158cbfad1ec471e6f132e0c6d27d1b0aa"
+        },
+        {
+          "name": "testOriginalRetryReviewReplacementClearsOldUISelectionAndOpenTarget",
+          "declarationLine": 297,
+          "bytes": 1405,
+          "sha256": "1744c36286f42e69769d7b1f89bb366e6057facb1a1b60e3521bd9be0e2f1238"
+        },
+        {
+          "name": "testHebrewEnglishEditionAndHiddenFullPayloadRemainOriginalConsumerValues",
+          "declarationLine": 323,
+          "bytes": 1678,
+          "sha256": "79a5777d9b00559be52e56ba0b8093a4cd748bd297b02e85f6be60a6cc58da19"
+        }
+      ]
+    }
+  ],
+  "currentNewMethods": [
+    {
+      "source": {
+        "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyDocumentHandoffTests.swift",
+        "bytes": 24154,
+        "sha256": "26fca4d7ef6208c251d2707dfc3f6d4b2b04ec9a10879d3e7c41c0495ac20a5e",
+        "gitBlob": "ba74de710b96410266d961b44459b3c69e0781c5"
+      },
+      "target": "PinkhaKitTests",
+      "methodCount": 25,
+      "methods": [
+        {
+          "name": "testDocumentChildKeepsExactOriginAndAllHiddenGroupPayloads",
+          "declarationLine": 111,
+          "bytes": 859,
+          "sha256": "6d622b680a801d678e4b7ec5fc0c7f703d529534a036b00f1621d277887a4555"
+        },
+        {
+          "name": "testRepeatedReferenceAndEditionRemainDistinctOriginalCaptures",
+          "declarationLine": 127,
+          "bytes": 729,
+          "sha256": "5e241a36f61b241cb2575fc1c52322de39a596b3ca2f7d59e51c8cca0024ac4b"
+        },
+        {
+          "name": "testEntryRequiresVisibleParentAndPublishesOnlyOnce",
+          "declarationLine": 140,
+          "bytes": 656,
+          "sha256": "f93c3dfe295935a162c075c44c28a307ab98f8cbca3ee85be54a72e5b77c1364"
+        },
+        {
+          "name": "testEntryRejectsARefreshedGenerationWithoutReinterpretingTheOldCard",
+          "declarationLine": 154,
+          "bytes": 644,
+          "sha256": "81aea0ceefdf01d690541f6b05e56f3ad55d637efe4a38cad92bb2b09ec7e7f6"
+        },
+        {
+          "name": "testForeignCardAndRequestCannotAcquireAnotherStudy",
+          "declarationLine": 166,
+          "bytes": 679,
+          "sha256": "f0a69873ef4bde9e4d17c5a95fe4ddb87200b3aac9c9093fabdb427f81b7e40b"
+        },
+        {
+          "name": "testHideIsNotDismissalAndWrongChildCannotSupplyReceipt",
+          "declarationLine": 179,
+          "bytes": 695,
+          "sha256": "175b690a5542781bd8b361107137df66b898a8cd8eadf918eb23ceabdeacca7c"
+        },
+        {
+          "name": "testMatchingDismissalCannotManufactureParentVisibility",
+          "declarationLine": 195,
+          "bytes": 483,
+          "sha256": "71e50a031184ed16fd23ce560ef6a912a7a6742c8ae81bc6e01d32e1b10f0b46"
+        },
+        {
+          "name": "testParentAppearanceBeforeActualDismissalDoesNotReturnEarly",
+          "declarationLine": 207,
+          "bytes": 474,
+          "sha256": "d2d5ae22fd6e5cd3a488ecea6941178f06f6cd004113d3547ebe4b6b65dcdd98"
+        },
+        {
+          "name": "testFullAuthorizedReturnCreatesNewStudyAtExactSavedIndex",
+          "declarationLine": 219,
+          "bytes": 1080,
+          "sha256": "854b503d27d26eb03a1995ff31c78d62e096db57e309e02e832ad46b435d7508"
+        },
+        {
+          "name": "testHiddenAdditionRemovalReorderingOrMissingOriginRefusesReturn",
+          "declarationLine": 240,
+          "bytes": 726,
+          "sha256": "2d824fa06003321797be233aa6a416205db90b0bc47111387c910a440d43c962"
+        },
+        {
+          "name": "testOpaqueMetadataProviderPayloadAndEditionChangesRefuseReturn",
+          "declarationLine": 254,
+          "bytes": 862,
+          "sha256": "cde3af2e49316d6e2faa4a07a15902e234bd36c6cfce7442ed0c6ac105bc6bbb"
+        },
+        {
+          "name": "testRawUTF8ScopeAndGroupIdentityAreNotNormalizedIntoAuthority",
+          "declarationLine": 269,
+          "bytes": 757,
+          "sha256": "c171916d4ef3f9de2edb86401f1a60dd8d5e1d744cb390e1ef8b221940bf91a3"
+        },
+        {
+          "name": "testOtherGroupsDoNotBecomePartOfTheOriginalSelectedGroup",
+          "declarationLine": 284,
+          "bytes": 607,
+          "sha256": "e999c4f283b2b469abbde39ffea9ae809d0910a7ecabd068461166553e73a1cb"
+        },
+        {
+          "name": "testLossOfRetainedTextCannotRestoreAnOriginalSavedCapture",
+          "declarationLine": 296,
+          "bytes": 484,
+          "sha256": "1dd79cf1219453ce0b7af99ca64ff35528b4deb0beabc79b0e33f84d4db2a53c"
+        },
+        {
+          "name": "testNativeOpeningConsumesExactChildOnceBeforeAnyDismissalReceipt",
+          "declarationLine": 307,
+          "bytes": 775,
+          "sha256": "01a19e984149eeb75669af8efc32473731b3410ab2c38761275ad6403eaacc09"
+        },
+        {
+          "name": "testNativeOpeningAllowsCoveredParentButRequiresLiveChild",
+          "declarationLine": 322,
+          "bytes": 446,
+          "sha256": "488c9c56937e940b88042db30c1f9c282dbf013de8a40d8f9f14635f4a1428b3"
+        },
+        {
+          "name": "testNativeOpeningRejectsWrongHiddenDismissedAndRetiredChildren",
+          "declarationLine": 332,
+          "bytes": 739,
+          "sha256": "c74e31e11cb3f72207b0d9087da7583cc7f1385298a38eedb4d065e3e2e7a892"
+        },
+        {
+          "name": "testStaleNativeOpenDoesNotConsumeTheAvailableCloseAndReturnRoute",
+          "declarationLine": 346,
+          "bytes": 697,
+          "sha256": "a7eaf711645ed203b55e3e90fc49794b6c251583c3e663fb93146027bbcbc24f"
+        },
+        {
+          "name": "testFailedEntryDoesNotPublishAnEmptyDocumentChildOrAutomaticRetry",
+          "declarationLine": 360,
+          "bytes": 613,
+          "sha256": "c9c58b963e60542b2576a62861d5b1411e249fe7d1ef12ff850a4fd0c45eb327"
+        },
+        {
+          "name": "testFailedReturnRequiresExplicitFreshRequestAndConsumesOnlySuccess",
+          "declarationLine": 372,
+          "bytes": 763,
+          "sha256": "011a54f2d17780a053e5fe06b4bf5effc57009e624191b6eed2236a2cc580528"
+        },
+        {
+          "name": "testParentDepartureRetiresPendingEntryAndRejectsItsLateResult",
+          "declarationLine": 387,
+          "bytes": 549,
+          "sha256": "3f3e9b501d3148c50449948d33dffadd4bd2e326aea7d00811e597bf1ceaecd5"
+        },
+        {
+          "name": "testParentDepartureDuringReturnRequiresExplicitNewRead",
+          "declarationLine": 399,
+          "bytes": 616,
+          "sha256": "4f9e3519a900871d969987acacfb7b98ca8577dd5a1ca00fe8c251e9a0de233f"
+        },
+        {
+          "name": "testReturnKeepsOriginalIndexComparisonNavigationAndReaderRules",
+          "declarationLine": 412,
+          "bytes": 1326,
+          "sha256": "245b4a4cee0806365d0ae559836d4eb2f022aeeca36a016423f63d6b5f46708c"
+        },
+        {
+          "name": "testDocumentReturnCanEnterUnchangedQuestionsHandoffAtSameCapture",
+          "declarationLine": 433,
+          "bytes": 1085,
+          "sha256": "7e2a7891411e657c31ea424564f47154784d8e1e8c0b5d908b65b0d3fbab8c14"
+        },
+        {
+          "name": "testUnchangedQuestionsReturnCanEnterDocumentChildWithoutResettingPosition",
+          "declarationLine": 451,
+          "bytes": 1321,
+          "sha256": "1df8ba40a81561e96c8a0a95b494dcaa3f29da21c1f96cf369c9372255b882a8"
+        }
+      ]
+    },
+    {
+      "source": {
+        "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyDocumentLifetimeTests.swift",
+        "bytes": 36781,
+        "sha256": "2b854661c653d8b57e0d8aabd705b4a521713c34bc647925322539f8976a80c9",
+        "gitBlob": "b0a374aa69843035ee1616682cd400f458c918e1"
+      },
+      "target": "AnytypeTests",
+      "methodCount": 33,
+      "methods": [
+        {
+          "name": "testActualRenderedActionRetiresCardBeforeTheSuspendedFullGroupRead",
+          "declarationLine": 237,
+          "bytes": 1235,
+          "sha256": "3215a3e61803a9e90f15cdb0d23a82e270bab97dd6621b2e0c46e1016ca30f3b"
+        },
+        {
+          "name": "testSavedActualButtonCannotRetireAReplacementCardBeforeAdmission",
+          "declarationLine": 263,
+          "bytes": 716,
+          "sha256": "b9a4bf7eccadca78bbf80e4375579c1134dc78e99c08d9b9535b9a3b8cd26b15"
+        },
+        {
+          "name": "testSavedActualActionCannotCrossCloseAndReopenedStudy",
+          "declarationLine": 279,
+          "bytes": 559,
+          "sha256": "669807ffb3294efa9f3b11a9220b4a88aa7aba8d0c95a1109c90dbba9bbaae23"
+        },
+        {
+          "name": "testCancelledCallerDoesNotRetireOrReadThePresentedCard",
+          "declarationLine": 293,
+          "bytes": 466,
+          "sha256": "5dd1945682424e155df3caeecb95f11460102da697aefbe83f160e2bd891c8da"
+        },
+        {
+          "name": "testRapidRepeatedRenderedActionCreatesOnlyOneAdmittedRead",
+          "declarationLine": 305,
+          "bytes": 599,
+          "sha256": "103a1c908b832620e448945f6c28a19ef3c8b832fe3dafdb14d845f28b485062"
+        },
+        {
+          "name": "testHeldEntryCannotPublishAfterActualParentReplacement",
+          "declarationLine": 322,
+          "bytes": 770,
+          "sha256": "893932125566f675ba3296214bd45640f0b40751fb5e6a1262e313586b278dad"
+        },
+        {
+          "name": "testEntryParentDepartureBeforeChildExistsCannotBeMistakenForCoverage",
+          "declarationLine": 341,
+          "bytes": 644,
+          "sha256": "3fc67bb1f996c580329d76444e3a5087883972e387945bce6b9d4b31d28dc366"
+        },
+        {
+          "name": "testHiddenGroupMutationDuringEntryReadRejectsTheWholeChild",
+          "declarationLine": 358,
+          "bytes": 1046,
+          "sha256": "07511887350c6d07be2339af07bc802f6c3dd6ba653ff7967680a7f74207f0b7"
+        },
+        {
+          "name": "testNilBindingOnlyHidesAndActualMatchingDismissalStartsExactlyOneReturn",
+          "declarationLine": 383,
+          "bytes": 893,
+          "sha256": "41b252799982e8134ef3fc25a7272f9bdc9d4eb37053fb710cb97b47d1843304"
+        },
+        {
+          "name": "testRealDismissalWaitsForIndependentParentAppearance",
+          "declarationLine": 401,
+          "bytes": 644,
+          "sha256": "b48d66f241250908e27fa55d93d168d1ebba4e908970612cb75f8300237f637a"
+        },
+        {
+          "name": "testActualParentAppearanceCannotSubstituteForChildDismissal",
+          "declarationLine": 416,
+          "bytes": 557,
+          "sha256": "f4056775de0d3260f148040e3d82ef5db9963a164b87ff7d20e2a4f7d61b802b"
+        },
+        {
+          "name": "testReturnRereadsNewGenerationAndRestoresExactOriginCaptureNotFirstRow",
+          "declarationLine": 429,
+          "bytes": 958,
+          "sha256": "33836c801e0b4ba7d09ffd766dfbb7f3d1245e7bfe696e6f9202c19cec815aac"
+        },
+        {
+          "name": "testChangedCompleteGroupRefusesReturnWithoutIssuingProviderRead",
+          "declarationLine": 451,
+          "bytes": 685,
+          "sha256": "ade4f6c7cc0fb084e7d6c970ad1f7a6aeefc629f1a126fffa00277ceff1463da"
+        },
+        {
+          "name": "testReturnReadFailureRequiresExplicitRetryAndKeepsOriginalCapture",
+          "declarationLine": 466,
+          "bytes": 992,
+          "sha256": "13eb0be21436682b11a973e642333953875040ed6fa76068d0dfd78c2b2061e6"
+        },
+        {
+          "name": "testHeldReturnCannotOverwriteAReplacementStudy",
+          "declarationLine": 489,
+          "bytes": 744,
+          "sha256": "a4cad28ffed44df9010e46ae0a744c6c76c9566dfe58f35acbff2a42e488d4e3"
+        },
+        {
+          "name": "testConsumedRestoreFailureCannotBeRetriedOrAcknowledgedTwice",
+          "declarationLine": 507,
+          "bytes": 621,
+          "sha256": "3f384fe6dce71e3c163a432fd08abf96dba32b789834959ca0cbba197d2b5369"
+        },
+        {
+          "name": "testActualDoneFactoryOnlyRequestsItsChildCloseAndDoesNotAcknowledgeDismissal",
+          "declarationLine": 521,
+          "bytes": 832,
+          "sha256": "8e397f72082a7b415084d91eabfd3169151cb24f61fa5d392be0af760f176fcc"
+        },
+        {
+          "name": "testSavedDoneAfterReturnCannotCloseTheReplacementCapture",
+          "declarationLine": 540,
+          "bytes": 657,
+          "sha256": "b9639d00edc80c4e9759482bf5ef4217d89f8c338ddf38e2683cd7721f653da2"
+        },
+        {
+          "name": "testActualDoneRemainsAvailableAfterReadGenerationChanges",
+          "declarationLine": 555,
+          "bytes": 775,
+          "sha256": "fdfccebc2e09b2caf4c58e64b744bd37525807af513c8bc2aefa277312a5cd53"
+        },
+        {
+          "name": "testActualReadFactoryRejectsTheRetainedGenerationWithoutResamplingIt",
+          "declarationLine": 574,
+          "bytes": 733,
+          "sha256": "54378deff072b371983bb183c7ed38e00faf6be0b5dac32206d8a2fb4b4be1ff"
+        },
+        {
+          "name": "testActualChildActionCannotAdmitAfterParentRetirement",
+          "declarationLine": 593,
+          "bytes": 483,
+          "sha256": "1ffbf8bb64c04cf3590058b1b9d66f68b778e415198978aee6d53e37c12db579"
+        },
+        {
+          "name": "testOrdinaryBoardActionWithoutStudyEntryPreservesOriginalPath",
+          "declarationLine": 606,
+          "bytes": 394,
+          "sha256": "3071900954e8deee5755a192b30d8db0dca241bc4f521509e262a42af007451e"
+        },
+        {
+          "name": "testNativeOpenConsumesChildAndRetiresStudyBeforeOriginalRouteReceivesControl",
+          "declarationLine": 618,
+          "bytes": 1065,
+          "sha256": "78a01aebae8862e9d69eb5d74b1be1f57d16b031b710448b32957c853cffbe51"
+        },
+        {
+          "name": "testOriginalAuthorityFailureCannotConsumeNativeOpenOrDisableClosing",
+          "declarationLine": 639,
+          "bytes": 933,
+          "sha256": "d747644ce07b8d5fbe16bef4f916f459673f68a51944297a39f05bc59a0db492"
+        },
+        {
+          "name": "testRefreshedModelRejectsOldChildReadsButCloseReturnsThroughNewInput",
+          "declarationLine": 659,
+          "bytes": 972,
+          "sha256": "04b13ddb6963601f3dab8a8e1ae9f10a781ca56e753737ab811183186e0ddffc"
+        },
+        {
+          "name": "testSavedHandoffCloseCannotRetireACompletedReturn",
+          "declarationLine": 680,
+          "bytes": 603,
+          "sha256": "999596588e43bb765808728b87dcb263675da10ece850b27a0d59abd8b7c41db"
+        },
+        {
+          "name": "testActualHandoffCloseDuringHeldEntryPreventsLateChildAndReturn",
+          "declarationLine": 694,
+          "bytes": 738,
+          "sha256": "06aae44632fe971aaa9eee84ef9de914b3af19b51359c31edd3e1f17847909a8"
+        },
+        {
+          "name": "testInterruptedReturnNeedsExplicitRetryAfterRealParentReappearance",
+          "declarationLine": 715,
+          "bytes": 754,
+          "sha256": "dfa6206d99fecdcf398546866c38f0a84c5b65c78c63e0548a1aa0f003e58a52"
+        },
+        {
+          "name": "testOriginalNavigationAfterReturnCreatesNewActionAndRejectsTheSavedOne",
+          "declarationLine": 734,
+          "bytes": 1029,
+          "sha256": "d9afe7f376a5edabfbd469c13749be220e8f643f782d3de70825e383d9f9b5db"
+        },
+        {
+          "name": "testFailedEntryShowsFailureWithoutCreatingAnAcceptedEmptyChild",
+          "declarationLine": 756,
+          "bytes": 793,
+          "sha256": "dfccf6f9349580cf30d84540909679556296eefa613ca7cada480f9af4323025"
+        },
+        {
+          "name": "testCancelledReturnCallerCannotSpendTheExplicitRetry",
+          "declarationLine": 775,
+          "bytes": 760,
+          "sha256": "bbaadc4d4dd94fb990b1146918cc94864efb0ec1302af037186aa419ef14a05e"
+        },
+        {
+          "name": "testChildEntryDoesNotAllowAnotherFullInputOrAnotherCapturedSource",
+          "declarationLine": 794,
+          "bytes": 651,
+          "sha256": "4f4f399cd62267ec8d52d005ac2619bcbab19d74956d92688a993784c1b288e0"
+        },
+        {
+          "name": "testSavedHandoffCloseCannotRetireASecondDocumentAdmissionOnSameController",
+          "declarationLine": 807,
+          "bytes": 1615,
+          "sha256": "9b7d83242e9cdb93500eb2b4a811be010fc797e2b92210cb22e0743993b5aef6"
+        }
+      ]
+    }
+  ],
+  "all57InitialNewBodiesExact": true,
+  "register": {
+    "prefix": {
+      "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 235389,
+      "sha256": "df0b8a967b187e48075c7190b485ed5e9c9182503de4dbd4eebe74fe2673bf65",
+      "gitBlob": "434bd485699c484abe91c5b3af835edff871ed10"
+    },
+    "appendix": {
+      "repositoryPath": null,
+      "bytes": 2599,
+      "sha256": "ffe45870e894267278c50a06235c679040548f78d682e0f173f32d4e4ea19429",
+      "gitBlob": "f5873034906c4ac8acf059cfa22a69d0584bfd54"
+    },
+    "current": {
+      "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 237988,
+      "sha256": "b4885bd94fbb1d82ed2e1009314a0692125f74cffe821b6b28753707d41a4db2",
+      "gitBlob": "bb249a839c9b233c01175498301078b53ff4eaeb"
+    },
+    "exactAppendOnce": true,
+    "currentCountsFromFixtures": "Core25/App33; unchanged register appendix records the initial25/32 cohort as history."
+  },
+  "independentMethod": "Whole UTF-8 byte reads, SHA256/Git blob framing, exact forward/reverse string operations, independent comment/string-aware function spans. No author checker or Swift compiler executed.",
+  "checkerDiagnostic": "An initial own metadata adapter treated draftReceipt JSON as a Swift body. Its diagnostic remains retained; the corrected adapter verifies the complete receipt plus exact stage before/after/operation fields. No source or acceptance condition changed.",
+  "privateFullProofSHA256": "5de812989cad2fd66177dce7d727787353ae38b5d4f29d1b6f804c8e6d3c5817",
+  "runtime": {
+    "Swift": "NOT_RUN",
+    "Core": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "MountedUI": "NOT_RUN",
+    "CI": "NOT_RUN"
+  }
+}

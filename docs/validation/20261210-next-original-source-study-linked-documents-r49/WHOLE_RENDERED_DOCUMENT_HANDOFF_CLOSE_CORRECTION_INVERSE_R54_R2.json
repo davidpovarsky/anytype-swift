@@ -1,0 +1,36 @@
+{
+  "schema": "original-rendered-document-handoff-close-correction-r54-r2/1",
+  "atUTC": "2026-12-10T18:36:32.850673+00:00",
+  "scope": "Only original SourceStudy View close factory and one genuine new App regression. Root accepted R59 finding; no new resource or producer scope.",
+  "historicalR1": "FROZEN_SOURCE_BLOCKED db7e3091. No source commit/tree/ref created; one original Core blob independently reconciled by complete GET.",
+  "view": {
+    "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+    "beforeBytes": 72298,
+    "beforeSha256": "f5dccb48952345871fba9e0404fa81f8a3ed7b2b900ada0758503d42fe38bf85",
+    "afterBytes": 72495,
+    "afterSha256": "27547bbc6dad91b47d7ed99200caffa65600ffb80bbf519e0d9c4c2a15273170",
+    "operations": [
+      {
+        "before": "    func closeStudyAction(perform: @escaping @MainActor () -> Void) -> @MainActor () -> Void {\n        { [weak self] in\n            guard let self, !isRetired, handoff != nil, parentIsCurrent?() == true else { return }\n            retire()\n            perform()\n        }\n    }",
+        "after": "    func closeStudyAction(perform: @escaping @MainActor () -> Void) -> @MainActor () -> Void {\n        let renderedOriginID = handoff?.origin.id\n        let renderedVisit = visit\n        return { [weak self] in\n            guard let self, let renderedOriginID, !isRetired,\n                  visit == renderedVisit, handoff?.origin.id == renderedOriginID,\n                  parentIsCurrent?() == true else { return }\n            retire()\n            perform()\n        }\n    }",
+        "count": 1
+      }
+    ]
+  },
+  "app": {
+    "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyDocumentLifetimeTests.swift",
+    "beforeBytes": 35164,
+    "beforeSha256": "c4549acadc5e5cc309f0c07704299dc3be365bb691e79a55a749f5035c7ccc4f",
+    "afterBytes": 36781,
+    "afterSha256": "2b854661c653d8b57e0d8aabd705b4a521713c34bc647925322539f8976a80c9",
+    "operation": {
+      "kind": "insertBeforeOriginalFinalClassBrace",
+      "beforeSuffix": "}\n",
+      "insert": "\n    func testSavedHandoffCloseCannotRetireASecondDocumentAdmissionOnSameController() async throws {\n        let captures = try [source(0), source(1)]\n        let h = try harness(captures)\n        let firstChild = try await present(h)\n        let controllerID = h.controller.id\n        var oldCloseCalls = 0\n        let closeA = h.controller.closeStudyAction { oldCloseCalls += 1; h.close() }\n        let returned = try XCTUnwrap(h.controller.childDidDismiss(firstChild.id))\n        await returned.value\n        _ = try h.moveNext()\n        let secondAction = try h.action()\n        let secondRead = try XCTUnwrap(secondAction.invoke())\n        await secondRead.value\n        let secondChild = try XCTUnwrap(h.controller.presentedChild)\n        XCTAssertEqual(h.controller.id, controllerID)\n        XCTAssertNotEqual(secondChild.id, firstChild.id)\n        XCTAssertEqual(secondChild.source.id, captures[1].id)\n        closeA()\n        XCTAssertEqual(oldCloseCalls, 0)\n        XCTAssertTrue(h.live)\n        XCTAssertFalse(h.controller.isRetired)\n        XCTAssertEqual(h.controller.presentedChild?.id, secondChild.id)\n        XCTAssertEqual(h.retireCardCalls, 2)\n        XCTAssertEqual(h.restoreCalls, 1)\n        var currentCloseCalls = 0\n        let closeB = h.controller.closeStudyAction { currentCloseCalls += 1; h.close() }\n        closeB()\n        closeB()\n        XCTAssertEqual(currentCloseCalls, 1)\n        XCTAssertTrue(h.controller.isRetired)\n        XCTAssertNil(h.controller.presentedChild)\n        XCTAssertNil(h.controller.childDidDismiss(secondChild.id))\n        XCTAssertEqual(h.restoreCalls, 1)\n    }\n",
+      "afterSuffix": "}\n"
+    }
+  },
+  "wholeTwoFileInverseExact": true,
+  "otherThreeSwiftAndRegisterExact": true,
+  "runtime": "NOT_RUN"
+}

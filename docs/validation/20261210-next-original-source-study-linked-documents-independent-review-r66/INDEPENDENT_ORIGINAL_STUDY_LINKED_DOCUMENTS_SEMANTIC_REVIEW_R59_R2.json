@@ -1,0 +1,147 @@
+{
+  "schema": "independent-original-source-study-linked-documents-semantic-review-r59-r2/1",
+  "disposition": "SOURCE_CLEAR_PENDING_ACTUAL_PUBLICATION_QUALIFICATION_AND_ORIGINAL_CORE25_APP33_NATIVE_ACCEPTANCE",
+  "fixedProductParent": "93ad08e7ddbb43a0baf5fadb20b6ce4654e1b17a",
+  "fixedProductTree": "3f40607c04e393a2e4522293b8fb49461bbaf288",
+  "reviewedSource": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceStudy.swift",
+      "bytes": 36701,
+      "sha256": "df7817823a7e6b4077c31355f1a34a9fd583fb57ae49df2e2ee51dca4c2406a8",
+      "gitBlob": "d9060aaa05c0673e9c5013d959c351f3373be2bd"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchSourceStudyView.swift",
+      "bytes": 72495,
+      "sha256": "27547bbc6dad91b47d7ed99200caffa65600ffb80bbf519e0d9c4c2a15273170",
+      "gitBlob": "091905db8e660ce6fcb014599aac5cba124ca0c1"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+      "bytes": 42149,
+      "sha256": "560977fbb1b13b84ee40898f98e1242dfd998417ba78579c733d208d03451f0c",
+      "gitBlob": "4bebd54705a5afa32c6c025d5b3498975931c39b"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyDocumentHandoffTests.swift",
+      "bytes": 24154,
+      "sha256": "26fca4d7ef6208c251d2707dfc3f6d4b2b04ec9a10879d3e7c41c0495ac20a5e",
+      "gitBlob": "ba74de710b96410266d961b44459b3c69e0781c5"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyDocumentLifetimeTests.swift",
+      "bytes": 36781,
+      "sha256": "2b854661c653d8b57e0d8aabd705b4a521713c34bc647925322539f8976a80c9",
+      "gitBlob": "b0a374aa69843035ee1616682cd400f458c918e1"
+    }
+  ],
+  "reviewedSourceBytes": 212280,
+  "historicalFinding": {
+    "id": "R59-F1",
+    "historicalEntrySHA256": "db7e309136e33c2280529e2c73de89e73159ae61150197347f2c8f33e0132f86",
+    "historicalDisposition": "SOURCE_BLOCKED",
+    "symptom": "A retained Close-study action from document handoff A could act on a later handoff B on the same live controller.",
+    "exactReason": "R1 closeStudyAction sampled handoff != nil at invocation. It did not bind the rendered origin UUID or visit. A completed return cleared handoff without retiring the controller, so a later admission satisfied that stale callback.",
+    "actualConsumer": "PinkhaResearchSourceStudyView.documentHandoff constructs the Button with the production controller.closeStudyAction factory.",
+    "priorCoverageLimit": "The old saved-close regression covered the nil-handoff gap after return. A separate existing regression proved a second document admission on the same controller, but did not invoke the saved Close A after B was admitted.",
+    "resolution": "R2 captures renderedOriginID and renderedVisit when the factory is called, checks both against the current controller before retirement, then retires before invoking the parent closure.",
+    "newRegression": "testSavedHandoffCloseCannotRetireASecondDocumentAdmissionOnSameController",
+    "regressionMeaning": "The real production factory is captured for A; the original controller completes return, navigates to the next capture, and admits B. Saved Close A makes zero callback calls and preserves B. A newly captured Close B is consumed exactly once.",
+    "status": "CLOSED_IN_CORRECTED_SOURCE_ONLY"
+  },
+  "review": [
+    {
+      "boundary": "Rendered admission",
+      "finding": "The actual rendered document action captures the Study, presentation/card ID, captured source, controller visit and weak controller. Before any await it checks the live parent and complete original card, then retires that card. Rejected old actions cannot invalidate a replacement."
+    },
+    {
+      "boundary": "Original complete group and raw identity",
+      "finding": "The original TopicDocuments.Input binds raw UTF-8 Space/object/group identity, accepted generation, ordered selected captures and complete serialized payloads. Hidden and link-only members, opaque metadata, editions and provider payloads remain part of validation. The new initial capture facet changes display only."
+    },
+    {
+      "boundary": "Sequential original reads",
+      "finding": "Entry and return reuse WorkspaceModel.validateTopicDocumentsRead. It validates the accepted snapshot and full group, performs the original authorized repository read, and rechecks current authority. Related-document reads remain an explicit action in the original View, keep their sequential request tokens, preserve partial coverage and distinguish failures from empty results."
+    },
+    {
+      "boundary": "Matching dismissal and independent visibility",
+      "finding": "The actual Study View captures controller and child ID in the sheet binding/onDismiss. Nil binding only hides a child. Only the matching actual dismissal plus separately observed visible parent admits a return. A covered parent, wrong callback or coalesced gap cannot provide the missing receipt."
+    },
+    {
+      "boundary": "Fresh return and consumption",
+      "finding": "Return captures a fresh original input, validates the entire original ordered group before and after the read, creates a new Study at the exact saved capture index, and consumes the return before restoration. Errors require explicit retry; cancelled or retired operations cannot publish or restart themselves."
+    },
+    {
+      "boundary": "Native opening",
+      "finding": "The original TopicDocuments View validates the full original target DTO and refreshes its original authorized provider result. The embedded entry then consumes the live Study child and retires Study before the unchanged model.openDocument callback. No asynchronous gap is inserted between final entry admission and the native dispatch."
+    },
+    {
+      "boundary": "Original Coordinator route",
+      "finding": "The actual WorkspaceModel constructor injects Coordinator.openObject. That method uses the unchanged performAfterDismiss: original read authorization, navigation generation and real editor.dismiss completion are checked before the original editor router call. Source review does not prove mounted UIKit dismissal or native navigation success."
+    },
+    {
+      "boundary": "R32 Questions and ordinary board",
+      "finding": "The original Questions and comparison controller sections and all prior fixture bodies remain exact. Companion controllers are recreated only after the other child returns. With nil embeddedEntry, the original board action and close factories return the original closures; existing initializer and read behavior remain available."
+    },
+    {
+      "boundary": "Task lifetime fixtures",
+      "finding": "New App fixtures invoke actual production action/entry factories and controller boundaries. Held reads are explicitly released and their Tasks awaited before assertions finish. Cancellation is treated as refusal/retirement, not as proof that the original provider drained."
+    }
+  ],
+  "originalBoundarySources": [
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchSourceQuestions.swift",
+      "bytes": 19513,
+      "sha256": "d9d307fb3eff84f8353d0d49dc83f50d2948f62b9989c7eed9ff2d4e67092dee",
+      "gitBlob": "2fb2545959ff0c27dc481e0e7020dda0ec81510d"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "bytes": 21704,
+      "sha256": "09cd4e18071c15474fd4a85967b4d03d6c8046fff392f146c53d8082543c7132",
+      "gitBlob": "97e7bd05ba5225e08a91a84a7d5af02109eefc96"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchRepository.swift",
+      "bytes": 16339,
+      "sha256": "54d12f68264c62a79b5f29d14db3a41e312563605e95aa7a2827290b7ce319b8",
+      "gitBlob": "5677a12df22631ceee95707d6be1c6d5e20ac67c"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "bytes": 49737,
+      "sha256": "1024fa3f9040c95028e6c5521abb6634357e646870775b2ea11d3b87e02e6d59",
+      "gitBlob": "706f0b2404dd0c3a36aabcc8425e3a1ce0f97f7a"
+    }
+  ],
+  "sourceMethodCounts": {
+    "originalWholeMethods": 154,
+    "originalFixtureFiles": 10,
+    "initialNewCore": 25,
+    "initialNewApp": 32,
+    "currentNewCore": 25,
+    "currentNewApp": 33,
+    "all57PriorNewBodiesByteExact": true,
+    "addedAppRegression": 1
+  },
+  "limitations": [
+    "All Swift parsing/compilation, Core tests, App tests, mounted UI, Native, CI and device acceptance remain NOT_RUN.",
+    "The native route is an original Void dispatch; source admission and retirement are not a durable native acknowledgement.",
+    "Actual sheet onDismiss ordering, UIKit modal behavior, visible-parent events and RTL/device presentation require original mounted acceptance.",
+    "This review does not allocate product integration, original providers, runtime capacity, Mac execution or publication of the peer files."
+  ],
+  "runtime": {
+    "Swift": "NOT_RUN",
+    "Core": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "MountedUI": "NOT_RUN",
+    "CI": "NOT_RUN"
+  },
+  "mechanicalProofSHA256": "5de812989cad2fd66177dce7d727787353ae38b5d4f29d1b6f804c8e6d3c5817"
+}

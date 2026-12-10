@@ -709,3 +709,215 @@ public extension PinkhaResearchSourceStudyState {
         return request(index: origin.index)
     }
 }
+
+
+/// One original TopicDocuments child of a saved-source Study. The accepted
+/// full group stays intact; the current capture is only an initial display facet.
+public struct PinkhaResearchSourceStudyDocumentHandoff {
+    public typealias Study = PinkhaResearchSourceStudy
+
+    public struct Origin: Sendable {
+        public let id = UUID()
+        public let study: Study
+        public let presentationID: UUID
+        public let source: PinkhaCollectedSource
+        public let index: Int
+
+        public init(study: Study, presentation: PinkhaResearchSourceStudyState.Presentation) throws {
+            let source = try study.source(at: presentation.index)
+            guard source.id == presentation.source.id,
+                  try study.reviewInput(at: presentation.index) == presentation.input,
+                  presentation.savedCount == study.savedCount,
+                  presentation.totalCount == study.totalCount,
+                  presentation.linkOnlyCount == study.linkOnlyCount else {
+                throw Study.Failure.changedPresentation
+            }
+            self.study = study
+            presentationID = presentation.id
+            self.source = source
+            index = presentation.index
+        }
+
+        /// A refreshed original model may have a different generation. Only a
+        /// fully equal ordered group permits an explicitly NEW Study at return.
+        public func replacementStudy(current: Study.Input) throws -> Study {
+            try study.input.validateSources(current.sources, spaceID: current.spaceID,
+                objectID: current.objectID, group: current.group)
+            let next = try Study(input: current)
+            guard next.savedIndex(for: source.id) == index,
+                  try next.source(at: index).id == source.id else {
+                throw Study.Failure.changedPresentation
+            }
+            return next
+        }
+    }
+
+    public enum Action: Hashable, Sendable { case enterDocuments, returnToSource }
+
+    public struct Request: Hashable, Sendable {
+        public let id = UUID()
+        public let action: Action
+        fileprivate let generation: UUID
+    }
+
+    public struct Child: Identifiable, Sendable {
+        public let id = UUID()
+        public let source: PinkhaCollectedSource
+        public let input: Study.Input
+    }
+
+    public let origin: Origin
+    public private(set) var child: Child?
+    public private(set) var isPresented = false
+    public private(set) var hasActuallyDismissed = false
+    public private(set) var parentIsVisible: Bool
+    public private(set) var hasAttemptedReturn = false
+    public private(set) var isConsumed = false
+    public private(set) var isRetired = false
+    public private(set) var error: Error?
+    private var generation = UUID()
+    private var active: Request?
+    private var entryHasStarted = false
+
+    public init(study: Study, presentation: PinkhaResearchSourceStudyState.Presentation,
+                parentIsVisible: Bool) throws {
+        origin = try Origin(study: study, presentation: presentation)
+        self.parentIsVisible = parentIsVisible
+    }
+
+    public var isLoading: Bool { active != nil }
+    public var presentedChild: Child? {
+        !isRetired && !isConsumed && isPresented ? child : nil
+    }
+    public var holdsChildLifetime: Bool {
+        child != nil && !isRetired && !isConsumed
+    }
+    public var canRetryReturn: Bool {
+        hasActuallyDismissed && parentIsVisible && active == nil
+            && hasAttemptedReturn && !isRetired && !isConsumed
+    }
+
+    public func isCurrent(_ request: Request) -> Bool {
+        active == request && request.generation == generation && !isRetired && !isConsumed
+    }
+
+    public func isCurrent(childID: UUID) -> Bool {
+        child?.id == childID && isPresented && !hasActuallyDismissed
+            && active == nil && !isRetired && !isConsumed
+    }
+
+    public mutating func beginEntry() -> Request? {
+        guard !entryHasStarted, parentIsVisible, active == nil, child == nil,
+              !isRetired, !isConsumed else { return nil }
+        entryHasStarted = true
+        let request = Request(action: .enterDocuments, generation: generation)
+        active = request
+        error = nil
+        return request
+    }
+
+    @discardableResult
+    public mutating func completeEntry(_ request: Request, current: Study.Input) throws -> Bool {
+        guard isCurrent(request), request.action == .enterDocuments,
+              parentIsVisible, child == nil else { return false }
+        try origin.study.validate(current)
+        child = Child(source: origin.source, input: current)
+        isPresented = true
+        active = nil
+        error = nil
+        return true
+    }
+
+    /// A nil binding only requests hiding. It never acknowledges real dismissal.
+    public mutating func hide(_ childID: UUID) {
+        guard child?.id == childID, !hasActuallyDismissed, !isRetired, !isConsumed else { return }
+        isPresented = false
+    }
+
+    @discardableResult
+    public mutating func didDismiss(_ childID: UUID) -> Bool {
+        guard child?.id == childID, !hasActuallyDismissed, !isRetired, !isConsumed else { return false }
+        isPresented = false
+        hasActuallyDismissed = true
+        return true
+    }
+
+    public mutating func parentDidAppear() {
+        guard !isRetired, !isConsumed else { return }
+        parentIsVisible = true
+    }
+
+    public mutating func parentDidDisappear() {
+        parentIsVisible = false
+        if let active {
+            self.active = nil
+            generation = UUID()
+            error = CancellationError()
+            if active.action == .enterDocuments { isRetired = true }
+        }
+    }
+
+    public mutating func beginReturn(explicitRetry: Bool = false) -> Request? {
+        guard hasActuallyDismissed, parentIsVisible, child != nil,
+              active == nil, !isRetired, !isConsumed,
+              !hasAttemptedReturn || explicitRetry else { return nil }
+        hasAttemptedReturn = true
+        let request = Request(action: .returnToSource, generation: generation)
+        active = request
+        error = nil
+        return request
+    }
+
+    public mutating func completeReturn(_ request: Request, current: Study.Input) throws -> Origin? {
+        guard isCurrent(request), request.action == .returnToSource,
+              hasActuallyDismissed, parentIsVisible else { return nil }
+        _ = try origin.replacementStudy(current: current)
+        active = nil
+        isConsumed = true
+        isPresented = false
+        error = nil
+        return origin
+    }
+
+    /// Called only after the original View has validated the complete target.
+    /// Consume before native handoff. This is not a native success/close receipt.
+    @discardableResult
+    public mutating func consumeNativeOpen(childID: UUID, current: Study.Input) throws -> Bool {
+        guard isCurrent(childID: childID) else { return false }
+        try origin.study.validate(current)
+        isConsumed = true
+        isPresented = false
+        active = nil
+        error = nil
+        return true
+    }
+
+    @discardableResult
+    public mutating func fail(_ request: Request, error: Error) -> Bool {
+        guard isCurrent(request) else { return false }
+        active = nil
+        self.error = error
+        return true
+    }
+
+    public mutating func retire(error: Error? = nil) {
+        generation = UUID()
+        active = nil
+        isPresented = false
+        parentIsVisible = false
+        isRetired = true
+        self.error = error
+    }
+}
+
+public extension PinkhaResearchSourceStudyState {
+    /// Preserve the old immutable Study and all old request-generation rules.
+    /// This new request is issued only after the original full authorized read.
+    mutating func beginDocumentReturn(_ origin: PinkhaResearchSourceStudyDocumentHandoff.Origin,
+                                      current: PinkhaResearchSourceStudy.Input) throws -> Request {
+        let next = try origin.replacementStudy(current: current)
+        discard()
+        study = next
+        return request(index: origin.index)
+    }
+}
