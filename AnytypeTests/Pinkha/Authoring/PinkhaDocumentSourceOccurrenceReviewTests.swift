@@ -370,6 +370,95 @@ final class PinkhaDocumentSourceOccurrenceReviewTests: XCTestCase {
         XCTAssertEqual(after.snapshot(current: ready)?.ticket, selected.ticket)
     }
 
+    func testCoalescedLoadToIdenticalReadyUsesChangedProductionObservationKey() throws {
+        let ready = try context(records: [record("a", block: "a")], blocks: [block("a")])
+        var model = Presentation()
+        let appeared = model.observation(current: ready)
+        model.accept(appeared, current: ready)
+        let first = try XCTUnwrap(model.snapshot(current: ready))
+        XCTAssertTrue(model.select(first.review.rows[0].id, ticket: first.ticket, current: ready))
+        let selected = try XCTUnwrap(model.snapshot(current: ready))
+        let beforeLoad = model.observation(current: ready)
+
+        model.retire() // The actual Load button retires before its original callback.
+        // No intervening .loading Context or artificial accept(context) call.
+        // This is precisely the ready value SwiftUI can see after coalescing.
+        let afterLoad = model.observation(current: ready)
+        XCTAssertEqual(beforeLoad.context, afterLoad.context)
+        XCTAssertNotEqual(beforeLoad, afterLoad)
+        XCTAssertNil(model.snapshot(current: ready))
+        if beforeLoad != afterLoad { // The actual onChange equality boundary.
+            model.accept(afterLoad, current: ready)
+        }
+        let reaccepted = try XCTUnwrap(model.snapshot(current: ready))
+        XCTAssertEqual(reaccepted.review.rows.map(\.id), first.review.rows.map(\.id))
+        XCTAssertNil(reaccepted.review.selectedRowID)
+        XCTAssertNotEqual(reaccepted.ticket, selected.ticket)
+        XCTAssertNil(model.takeReveal(ticket: selected.ticket, current: ready))
+        XCTAssertEqual(model.observation(current: ready), afterLoad)
+    }
+
+    func testInvalidObservationAcceptanceDoesNotGenerateAReacceptanceLoop() throws {
+        var model = Presentation()
+        var state = Locations.LoadState()
+        let idle = context(state: state)
+        var key = model.observation(current: idle)
+        model.accept(key, current: idle)
+        XCTAssertEqual(model.observation(current: idle), key)
+        let request = state.begin(scope: scope)
+        let loading = context(state: state)
+        key = model.observation(current: loading)
+        model.accept(key, current: loading)
+        XCTAssertEqual(model.observation(current: loading), key)
+        XCTAssertTrue(state.fail(request))
+        let failed = context(state: state, failure: "actual failure")
+        key = model.observation(current: failed)
+        for _ in 0..<3 {
+            model.accept(key, current: failed)
+            XCTAssertEqual(model.observation(current: failed), key)
+            XCTAssertNil(model.snapshot(current: failed))
+        }
+    }
+
+    func testOldReadyObservationCannotReadmitAfterCurrentFailureOrFullReplacement() throws {
+        let ready = try context(records: [record("a", block: "a")], blocks: [block("a", text: "old")])
+        var model = Presentation()
+        let oldKey = model.observation(current: ready)
+        model.accept(oldKey, current: ready)
+        let failed = context(state: ready.locations, failure: "real failure")
+        let failureKey = model.observation(current: failed)
+        model.accept(failureKey, current: failed)
+        model.accept(oldKey, current: failed)
+        XCTAssertNil(model.snapshot(current: failed))
+        XCTAssertNil(model.snapshot(current: ready))
+
+        let replacement = try context(records: [record("a", block: "a")],
+                                      blocks: [block("a", text: "replacement")])
+        let replacementKey = model.observation(current: replacement)
+        model.accept(replacementKey, current: replacement)
+        let current = try XCTUnwrap(model.snapshot(current: replacement))
+        model.accept(oldKey, current: replacement)
+        XCTAssertEqual(model.snapshot(current: replacement)?.ticket, current.ticket)
+        XCTAssertEqual(model.snapshot(current: replacement)?.review.rows[0].preview, "replacement")
+        XCTAssertNil(model.snapshot(current: ready))
+    }
+
+    func testOldObserverAfterExplicitRetirementCannotAcceptEvenIdenticalReadyInput() throws {
+        let ready = try context(records: [record("a", block: "a")], blocks: [block("a")])
+        var model = Presentation()
+        let oldKey = model.observation(current: ready)
+        model.accept(oldKey, current: ready)
+        model.retire()
+        let currentKey = model.observation(current: ready)
+        model.accept(oldKey, current: ready)
+        XCTAssertNil(model.snapshot(current: ready))
+        model.accept(currentKey, current: ready)
+        let current = try XCTUnwrap(model.snapshot(current: ready))
+        model.accept(oldKey, current: ready)
+        XCTAssertEqual(model.snapshot(current: ready)?.ticket, current.ticket)
+        XCTAssertEqual(model.observation(current: ready), currentKey)
+    }
+
     private func record(_ id: String, block: String?, provider: String = "original") -> TorahStoredAssociationRecord {
         .init(location: .init(spaceId: scope.spaceID,
             target: block.map { .block(objectId: scope.objectID, blockId: $0) } ?? .object(objectId: scope.objectID)),

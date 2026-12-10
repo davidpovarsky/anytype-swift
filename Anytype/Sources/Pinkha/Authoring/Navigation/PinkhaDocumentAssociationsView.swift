@@ -22,6 +22,7 @@ struct PinkhaDocumentAssociationsView: View {
         let projection = session.documentPropertyProjection
         let all = projection.sources + projection.topics + projection.words
         let context = occurrenceContext
+        let observation = occurrenceReview.observation(current: context)
         let snapshot = occurrenceReview.snapshot(current: context)
         let locationRows = snapshot?.review.rows ?? []
         let items = all.map {
@@ -157,9 +158,9 @@ struct PinkhaDocumentAssociationsView: View {
                     keyboardFocusedID = nil
                 }
             }
-            .onAppear { occurrenceReview.accept(occurrenceContext) }
-            .onChange(of: context) { _, current in
-                occurrenceReview.accept(current)
+            .onAppear { occurrenceReview.accept(observation, current: occurrenceContext) }
+            .onChange(of: observation) { _, current in
+                occurrenceReview.accept(current, current: occurrenceContext)
             }
             .onDisappear {
                 occurrenceReview.retire(); keyboardFocusedID = nil; cancelLocations()
@@ -345,6 +346,13 @@ struct PinkhaDocumentSourceOccurrencePresentation: Sendable {
         }
     }
 
+    /// Includes a local explicit-retirement epoch so identical ready input after
+    /// a coalesced Load still changes the ACTUAL View observation key.
+    struct Observation: Sendable, Equatable {
+        fileprivate let epoch: UUID
+        let context: Context
+    }
+
     struct Ticket: Sendable, Equatable {
         fileprivate let generation: UUID
         fileprivate let revision: UUID
@@ -357,19 +365,32 @@ struct PinkhaDocumentSourceOccurrencePresentation: Sendable {
 
     private var owner: ObjectIdentifier?
     private var generation = UUID()
+    private var observationEpoch = UUID()
     private var review: Review?
+
+    func observation(current context: Context) -> Observation {
+        Observation(epoch: observationEpoch, context: context)
+    }
+
+    /// The real onAppear/onChange boundary checks its captured key against the
+    /// current complete context. An old observer cannot revive failure or a
+    /// replaced input. This epoch is local UI state, never native authority.
+    mutating func accept(_ observed: Observation, current: Context) {
+        guard observed.epoch == observationEpoch, observed.context == current else { return }
+        accept(current)
+    }
 
     /// Reuses indexes when the complete original input is unchanged.
     /// A cancelled observer must not retire a newer presentation.
     mutating func accept(_ context: Context) {
         guard !Task.isCancelled else { return }
-        guard let accepted = context.accepted else { retire(); return }
+        guard let accepted = context.accepted else { clearAcceptedReview(); return }
         if owner == context.owner, let review, review.projection.input.matches(accepted.input) { return }
         do {
             let next = try Review(projection: accepted)
             owner = context.owner; generation = UUID(); review = next
         } catch {
-            retire()
+            clearAcceptedReview()
         }
     }
 
@@ -418,7 +439,15 @@ struct PinkhaDocumentSourceOccurrencePresentation: Sendable {
     }
 
     /// Called synchronously before Load/Stop and on the actual disappearance.
+    /// Only explicit retirement advances the observed epoch.
     mutating func retire() {
+        observationEpoch = UUID()
+        clearAcceptedReview()
+    }
+
+    /// Acceptance never changes its observation key, including idle/failure.
+    /// Otherwise accepting an invalid phase could recursively trigger onChange.
+    private mutating func clearAcceptedReview() {
         owner = nil; review = nil; generation = UUID()
     }
 
