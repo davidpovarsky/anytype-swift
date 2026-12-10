@@ -1,0 +1,12 @@
+import pathlib,hashlib,json,os,datetime,stat
+D=pathlib.Path('/mnt/development/projects/evidence/pinkha-next-255b921a/native-original-current-r34-mac1-controls-r1/current-receipt-note-correction-r2/controls/control-materialization-terminal')
+expected={'current-core683-r34-source228-control-independent-read-r1.py': (12068, '907638713aa9358fed5bf4ae406d0d6cf42de9378076724bcd029588fd9851eb'), 'launch-current-core683-r34-source228-control-independent-read-r1.py': (7228, 'ef2fb0d88f10b941329368e8c0bd0e93fbf1912a70f60fc57485405fd138d0fd'), 'root-one-research-study-core112-native-allocation-r1.json': ('UNBOUND_ROOT_NATIVE683_GRANT_BYTES', 'UNBOUND_ROOT_NATIVE683_EXECUTION_GRANT_SHA256'), 'full-public-readback-r1.json': ('UNBOUND_CURRENT_CORE683_R34_SOURCE228_CONTROL_READER_PUBLIC_READBACK_BYTES', 'UNBOUND_CURRENT_CORE683_R34_SOURCE228_CONTROL_READER_PUBLIC_READBACK_SHA256'), 'exclusive-control-read-intent-r1.json': ('UNBOUND_CURRENT_CORE683_R34_SOURCE228_CONTROL_READER_INTENT_BYTES', 'UNBOUND_CURRENT_CORE683_R34_SOURCE228_CONTROL_READER_INTENT_SHA256')}
+for name,(size,digest) in expected.items():
+ p=D/name;s=p.lstat();b=p.read_bytes()
+ assert stat.S_ISREG(s.st_mode) and not p.is_symlink() and len(b)==s.st_size==size and hashlib.sha256(b).hexdigest()==digest
+for name in ['current-core683-r34-source228-control-independent-read-r1-transport.json', 'current-core683-r34-source228-control-independent-read-r1-stdout.bin', 'current-core683-r34-source228-control-independent-read-r1-stderr.bin', 'control-independent-read-invocation-r1.json']:
+ assert not os.path.lexists(D/name),name
+if os.getpgrp()!=os.getpid():os.setsid()
+record={'schema':'pinkha-current-core683-r34-source228-one-authorized-control-read-invocation/1','at':datetime.datetime.now(datetime.timezone.utc).isoformat(),'pid':os.getpid(),'pgid':os.getpgrp(),'authorizationRecordSHA256':expected['root-one-research-study-core112-native-allocation-r1.json'][1],'intentSHA256':expected['exclusive-control-read-intent-r1.json'][1],'count':1,'nativeInvocations':0,'retry':False,'sourceBudget':{'diskMiB':64,'ramMiB':256},'sourceReadOutcome':'PENDING_ACTUAL_RESULT','publicCommit':'UNBOUND_CURRENT_CORE683_R34_SOURCE228_CONTROL_READER_PUBLIC_COMMIT','publicReadbackSHA256':expected['full-public-readback-r1.json'][1]}
+with (D/'control-independent-read-invocation-r1.json').open('x') as f:json.dump(record,f,indent=2,sort_keys=True);f.write('\n')
+os.execv('/usr/bin/python3',['/usr/bin/python3',str(D/'launch-current-core683-r34-source228-control-independent-read-r1.py')])
