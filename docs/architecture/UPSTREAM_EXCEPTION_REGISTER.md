@@ -1820,3 +1820,16 @@ No new index/provider/storage/native offsets or new engine is added. Search rema
 - Source-only verification: complete 12-operation Sidebar inverse, 97 of 102 original named function bodies exact, five original lifecycle functions gain only review retirement; all34 protected bodies and210 original method bodies retained. Genuine new Core27/App24 methods are authored and NOT_RUN.
 - Canonical targets/configuration are unchanged. Swift compilation, Core/App execution, mounted native Context, original reader/open/dismissal, keyboard/RTL/VoiceOver and device acceptance remain NOT_RUN.
 - Exact source/inverse/custody documentation: docs/validation/20261210-next-original-document-section-link-review-r36/. Original provenance prefix preserved in full; this is one append-only downstream exception under Root grant d918090221547a66fb6d26bc50d9c00f0db5fbf7dfb2b7e4a7269780529e8515.
+
+
+## R37 — Original collected-source quotation preparation
+
+Owner: original Research agent-30674a23edc04dc3b3771c6d255c64dd; OPEN child 1221389293910410 under 1221205778055067. This is the exact four-path continuation granted by Root eea581a0, advanced to actual parent36670fbb/treee12afc85 under082a7e6c. All earlier Register bytes and R35/R36 suffixes are retained.
+
+The existing Research Workspace now prepares an ordered selection from the complete original collected group, reviews each actual retained capture through the unchanged saved-source renderer, and inserts only one quotation per explicit action. The original PinkhaSourceComparisonInsertion.Request and WorkspaceModel.insertComparisonExcerpt remain the sole transfer/ACK path. Review order is local: there is no automatic batch, created-block/cursor chain, or native block-order promise.
+
+The same original full ordered group, original snapshot and owner, raw UTF8 scope and selected insertion target are checked at admission and across reads. Rendered callbacks capture their plan/visit/revision; original reader handoff retires the plan before the unchanged callback. An admitted operation remains reserved until its real return, including after local Close. A real positive ACK is retained; an unconfirmed result blocks further preparation in that consumer and is never treated as a rollback or a retry opportunity. Only an actual original refreshed snapshot with the same complete group can continue the plan after an ACK.
+
+Exact source paths: Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift; AnytypeTests/PinkhaResearchQuotePlanPresentationTests.swift; Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuotePlan.swift; Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuotePlanTests.swift.
+
+Original model, repository, Coordinator, insertion receipt, renderer, provider/identity contracts and four target configurations are unchanged. Fourteen protected inputs and all seven original insertion methods are preserved. New genuine tests: Core20 and App26, all NOT_RUN. No Swift compiler, mounted App, native write, device, CI or runtime acceptance is claimed. No persistent recovery journal or new native authority is introduced.

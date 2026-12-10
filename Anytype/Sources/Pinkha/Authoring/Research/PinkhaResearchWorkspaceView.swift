@@ -1,4 +1,5 @@
 import SwiftUI
+import Observation
 import PinkhaKit
 import TorahInspectorCore
 import UniformTypeIdentifiers
@@ -6,6 +7,7 @@ import UniformTypeIdentifiers
 /// Presented from the existing editor. Home, Spaces, collections and object types remain native.
 struct PinkhaResearchWorkspaceView: View {
     @State var model: PinkhaResearchWorkspaceModel
+    @State private var quotePlan = PinkhaResearchQuotePlanPresentation()
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var tab = 0
@@ -36,6 +38,8 @@ struct PinkhaResearchWorkspaceView: View {
 
     var body: some View {
         @Bindable var model = model
+        let quotePlanChild = quotePlan.preview
+        let quotePlanDismissalID = quotePlanChild?.id ?? quotePlan.dismissingPreviewID
         let sourceDropDismissalID = model.sourceDropPresentationID
         let sourceStudySession = sourceStudy
         let excerptFindSession = excerptFind
@@ -63,6 +67,7 @@ struct PinkhaResearchWorkspaceView: View {
                                 loadStatus
                                 droppedSourcesSection
                                 sourcesSection
+                                quotePlanSection
                             }
                             .listStyle(.insetGrouped)
                             .refreshable { await refreshBoard() }
@@ -85,6 +90,7 @@ struct PinkhaResearchWorkspaceView: View {
                             if tab == 0 || tab == 1 {
                                 droppedSourcesSection
                                 sourcesSection
+                                quotePlanSection
                             }
                             if tab == 0 || tab == 2 { questionsSection }
                             if tab == 0 { relatedSection }
@@ -96,6 +102,7 @@ struct PinkhaResearchWorkspaceView: View {
                 }
                 .searchable(text: $model.searchText, prompt: tr("חיפוש בלוח", "Search this board"))
                 .onDrop(of: [UTType.torahSource.identifier], isTargeted: nil) { providers in
+                    quotePlan.retire()
                     sourceStudy?.retire()
                     excerptFind?.retire()
                     return model.receiveSourceDrop(providers)
@@ -243,6 +250,13 @@ struct PinkhaResearchWorkspaceView: View {
             }) { review in
                 PinkhaResearchSourceCaptureView(transfer: review.transfer, model: model, dropReview: review)
             }
+            .sheet(item: Binding(get: { quotePlan.preview }, set: { value in
+                if value == nil, let quotePlanChild { quotePlan.closePreview(quotePlanChild) }
+            }), onDismiss: { quotePlan.previewDidDismiss(quotePlanDismissalID, binding: quotePlanBinding) }) { child in
+                quotePlanReview(child)
+            }
+            .onAppear { quotePlan.appear(quotePlanBinding) }
+            .onChange(of: quotePlanContext) { _, context in quotePlan.observe(context) }
             .task { await model.reload() }
             .task(id: model.relatedSelectionIdentity) { await model.reloadRelated() }
             .task(id: model.questionTopicInput) { await model.reloadQuestionTopics() }
@@ -251,6 +265,7 @@ struct PinkhaResearchWorkspaceView: View {
                 model.questionTopicsAccessDidChange($0)
                 model.sourceDropAccessDidChange()
                 if let sender = $0.object as? TorahInspectorRepository, sender === model.inspectorRepository {
+                    quotePlan.retire()
                     questionStudy?.retire()
                     documentReferenceComparison?.retire()
                     sourceStudy?.retire()
@@ -258,6 +273,7 @@ struct PinkhaResearchWorkspaceView: View {
                 }
             }
             .onDisappear {
+                quotePlan.disappear()
                 relatedRetryTask?.cancel()
                 relatedRetryTask = nil
                 model.cancelRelatedLoad()
@@ -278,7 +294,7 @@ struct PinkhaResearchWorkspaceView: View {
     /// Called at the final handoff, after the original full-record read returns.
     /// A hidden comparison session is not authority over a newer modal/reader.
     private func admitsDocumentReferenceReader(_ session: PinkhaDocumentReferenceComparisonSession) -> Bool {
-        documentReferenceComparison === session && session.presentation == nil
+        !quotePlan.isActive && documentReferenceComparison === session && session.presentation == nil
             && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil
             && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil
             && reviewingCollectedSource == nil && sourceStudy?.presentation == nil && excerptFind?.presentation == nil
@@ -290,13 +306,14 @@ struct PinkhaResearchWorkspaceView: View {
     /// New workspace actions also retire a pending saved-source reader before
     /// presenting another original route.
     private func retireDocumentReferenceComparison() {
+        quotePlan.retire()
         documentReferenceComparison?.retire()
         sourceStudy?.retire()
         excerptFind?.retire()
     }
 
     private func admitsSourceStudy(_ session: PinkhaResearchSourceStudySession) -> Bool {
-        sourceStudy === session && !session.isClosed && excerptFind?.presentation == nil
+        !quotePlan.isActive && sourceStudy === session && !session.isClosed && excerptFind?.presentation == nil
             && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil
             && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil
             && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview
@@ -306,7 +323,7 @@ struct PinkhaResearchWorkspaceView: View {
     }
 
     private func admitsExcerptFind(_ session: PinkhaResearchExcerptFindSession) -> Bool {
-        excerptFind === session && !session.isClosed
+        !quotePlan.isActive && excerptFind === session && !session.isClosed
             && !showsSourcePicker && !showsQuestionEditor && questionStudyEditor == nil
             && reviewingQuestion == nil && groupingSource == nil && sourceForQuestions == nil
             && reviewingCollectedSource == nil && !showsComparison && !showsCitationReview
@@ -415,6 +432,7 @@ struct PinkhaResearchWorkspaceView: View {
     }
 
     private func refreshBoard() async {
+        quotePlan.retire()
         sourceStudy?.retire()
         excerptFind?.retire()
         await model.reload()
@@ -512,6 +530,7 @@ struct PinkhaResearchWorkspaceView: View {
         return Section {
             if !model.groups.isEmpty {
                 Picker(tr("סוגיה", "Topic"), selection: Binding(get: { model.groupFilter }, set: {
+                    quotePlan.retire()
                     sourceStudy?.retire()
                     excerptFind?.retire()
                     model.groupFilter = $0
@@ -642,6 +661,188 @@ struct PinkhaResearchWorkspaceView: View {
         } else {
             accessibleRow
         }
+    }
+
+
+    private var quotePlanContext: PinkhaResearchQuotePlanPresentation.Context {
+        .init(owner: model, spaceID: model.repository.spaceID, objectID: model.repository.objectID,
+              group: model.groupFilter, targetBlockID: model.selectedBlockID(),
+              snapshotID: model.sourceSnapshotID, canEdit: model.canEdit(),
+              isLoading: model.isLoading, isSaving: model.isSaving,
+              modalFree: (tab == 0 || tab == 1) && !showsSourcePicker && !showsQuestionEditor
+                && questionStudyEditor == nil && reviewingQuestion == nil && groupingSource == nil
+                && sourceForQuestions == nil && reviewingCollectedSource == nil
+                && sourceStudy?.presentation == nil && excerptFind?.presentation == nil
+                && documentReferenceComparison?.presentation == nil
+                && !showsComparison && !showsCitationReview && !showsSharedDocuments
+                && !showsTopicDocuments && !showsTopicQuestions && model.pendingSourceCapture == nil
+                && (questionStudy == nil || questionStudy?.isClosed == true))
+    }
+
+    private var quotePlanBinding: PinkhaResearchQuotePlanPresentation.Binding {
+        let original = model
+        return .init(context: { quotePlanContext },
+                     input: { try original.topicDocumentsInput() },
+                     validateSnapshot: { try original.validateTopicDocumentsSnapshot($0) },
+                     read: { try await original.validateTopicDocumentsRead($0) },
+                     insert: { try await original.insertComparisonExcerpt($0) })
+    }
+
+    @ViewBuilder
+    private var quotePlanSection: some View {
+        let binding = quotePlanBinding
+        Section {
+            if quotePlan.isPreparing {
+                ProgressView(tr("בודק את קבוצת המקורות…", "Checking the collected group…"))
+            } else if quotePlan.plan?.phase == .retired || quotePlan.plan == nil {
+                Button(tr("הכנת ציטוטים לכתיבה", "Prepare quotations for writing"),
+                       systemImage: "text.badge.checkmark", action: quotePlan.prepareAction(binding))
+                    .disabled(!quotePlan.canStart || model.topicSources.isEmpty)
+                    .accessibilityIdentifier("pinkha-quote-plan-prepare")
+                if quotePlan.hasUnconfirmedInsertion {
+                    Text(tr("הכנסה קודמת לא אומתה. אין לשלוח אותה שוב מחלון זה; בדוק את המסמך המקורי.",
+                            "A previous insertion is unconfirmed. This window will not resubmit it; inspect the original document."))
+                        .accessibilityIdentifier("pinkha-quote-plan-uncertain-barrier")
+                } else if let error = quotePlan.error { researchError(error) }
+            }
+            if let plan = quotePlan.plan, plan.phase != .retired {
+                Text(tr("ניתן להכין \(plan.eligibleCount) מתוך \(plan.input.sources.count) לכידות בקבוצה.",
+                        "\(plan.eligibleCount) of \(plan.input.sources.count) captures in this group can be prepared."))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+                if plan.phase == .selecting {
+                    ForEach(plan.input.sources) { source in
+                        Button(action: quotePlan.action(.toggle(source.id), binding: binding)) {
+                            HStack(alignment: .top) {
+                                Image(systemName: plan.selectedIDs.contains(source.id) ? "checkmark.circle.fill" : "circle")
+                                quotePlanSourceLabel(source)
+                            }
+                        }
+                        .disabled(!quotePlan.canAct || !plan.canSelect(source.id))
+                        .accessibilityIdentifier("pinkha-quote-plan-choice-\(source.id.uuidString)")
+                        if !plan.canSelect(source.id) {
+                            Text(tr("אין לכידה עם זהות מהדורה המתאימה להכנסה.",
+                                    "No retained capture with a qualified edition is available for insertion."))
+                                .font(.caption).foregroundStyle(Color.Text.secondary)
+                        }
+                    }
+                    if !plan.selectedIDs.isEmpty {
+                        Text(tr("סדר ההכנה", "Preparation order")).font(.headline)
+                        ForEach(plan.selectedIDs, id: \.self) { id in
+                            if let source = plan.input.source(for: id) {
+                                HStack {
+                                    quotePlanSourceLabel(source)
+                                    Spacer()
+                                    Button(tr("למעלה", "Up"), systemImage: "arrow.up",
+                                           action: quotePlan.action(.move(id, -1), binding: binding))
+                                        .labelStyle(.iconOnly).disabled(plan.selectedIDs.first == id || !quotePlan.canAct)
+                                    Button(tr("למטה", "Down"), systemImage: "arrow.down",
+                                           action: quotePlan.action(.move(id, 1), binding: binding))
+                                        .labelStyle(.iconOnly).disabled(plan.selectedIDs.last == id || !quotePlan.canAct)
+                                }
+                            }
+                        }
+                    }
+                    Button(tr("סקירת הציטוטים שנבחרו", "Review selected quotations"),
+                           action: quotePlan.action(.beginReview, binding: binding))
+                        .disabled(plan.selectedIDs.isEmpty || !quotePlan.canAct)
+                        .accessibilityIdentifier("pinkha-quote-plan-review")
+                } else {
+                    ForEach(plan.selectedIDs, id: \.self) { id in
+                        if let source = plan.input.source(for: id) {
+                            Button(action: quotePlan.action(.select(id), binding: binding)) {
+                                HStack {
+                                    if plan.currentID == id { Image(systemName: "arrowtriangle.forward.fill") }
+                                    quotePlanSourceLabel(source)
+                                    Spacer()
+                                    Text(quotePlanOutcome(plan.outcomes[id] ?? .pending)).font(.caption)
+                                }
+                            }
+                            .disabled(!quotePlan.canAct || plan.phase != .reviewing)
+                            .accessibilityIdentifier("pinkha-quote-plan-review-choice-\(id.uuidString)")
+                        }
+                    }
+                    if let source = plan.currentSource {
+                        if let excerpt = source.excerpt {
+                            Text(excerpt.text).lineLimit(8).textSelection(.enabled)
+                                .accessibilityIdentifier("pinkha-quote-plan-retained-preview")
+                        }
+                        Button(tr("קריאת הקטע המלא שנשמר", "Read the complete retained excerpt"),
+                               action: quotePlan.action(.preview(source.id), binding: binding))
+                            .disabled(!quotePlan.canAct || plan.phase != .reviewing)
+                            .accessibilityIdentifier("pinkha-quote-plan-read")
+                        HStack {
+                            Button(tr("הקודם", "Previous"), action: quotePlan.action(.step(-1), binding: binding))
+                                .disabled(plan.selectedIDs.first == source.id || !quotePlan.canAct)
+                            Spacer()
+                            Button(tr("הבא", "Next"), action: quotePlan.action(.step(1), binding: binding))
+                                .disabled(plan.selectedIDs.last == source.id || !quotePlan.canAct)
+                        }
+                        Button(tr("הכנסת הציטוט הזה למסמך", "Insert this quotation into the document"),
+                               systemImage: "text.badge.plus",
+                               action: quotePlan.action(.insert, binding: binding))
+                            .disabled(!quotePlan.canAct || plan.phase != .reviewing || plan.outcomes[source.id] != .pending)
+                            .accessibilityIdentifier("pinkha-quote-plan-insert")
+                        Button(tr("דילוג על הציטוט הזה", "Skip this quotation"),
+                               action: quotePlan.action(.skip, binding: binding))
+                            .disabled(!quotePlan.canAct || plan.phase != .reviewing || plan.outcomes[source.id] != .pending)
+                    }
+                    Text(tr("\(plan.confirmedCount) הכנסות קיבלו אישור.", "\(plan.confirmedCount) insertions were acknowledged."))
+                        .font(.caption).accessibilityIdentifier("pinkha-quote-plan-acknowledged")
+                    if plan.phase == .stopped {
+                        Text(tr("התכנית נעצרה. בדוק את המסמך ואת המקורות לפני הכנה חדשה. הכנסה שלא אומתה לא תישלח שוב מתכנית זו.",
+                                "The plan stopped. Check the document and sources before preparing again. An unconfirmed insertion will not be resubmitted from this plan."))
+                            .foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-quote-plan-stopped")
+                    }
+                }
+                Button(tr("סגירת תכנית ההכנה", "Close preparation plan")) { quotePlan.retire() }
+                    .accessibilityIdentifier("pinkha-quote-plan-close")
+            }
+            if quotePlan.plan?.isBusy == true {
+                ProgressView(tr("ממתין לחזרת הפעולה המקורית…", "Waiting for the original operation to return…"))
+                    .accessibilityIdentifier("pinkha-quote-plan-operation-pending")
+            } else if quotePlan.isReturning {
+                ProgressView(tr("בודק חזרה לאותה קבוצת מקורות…", "Checking return to the same collected group…"))
+            }
+        } header: {
+            Text(tr("ציטוטים לכתיבה", "Quotations for writing"))
+        } footer: {
+            Text(tr("זהו סדר הכנה בלבד. כל ציטוט מוכנס בפעולה נפרדת למקום ההכנסה המקורי; אין הכנסה אוטומטית או הבטחה לסדר הבלוקים במסמך.",
+                    "This is a preparation order. Each quotation requires its own action at the original insertion location; there is no automatic insertion or guarantee of document block order."))
+        }
+        .accessibilityIdentifier("pinkha-quote-plan")
+    }
+
+    private func quotePlanSourceLabel(_ source: PinkhaCollectedSource) -> some View {
+        let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)
+        return VStack(alignment: .leading, spacing: 3) {
+            Text(choice.referenceTitle)
+            Text(choice.providerID).font(.caption).foregroundStyle(Color.Text.secondary)
+            if let edition = choice.versionTitle { Text(edition).font(.caption) }
+            if let license = choice.license { Text(license).font(.caption).foregroundStyle(Color.Text.secondary) }
+        }
+    }
+
+    private func quotePlanOutcome(_ outcome: PinkhaResearchQuotePlan.Outcome) -> String {
+        switch outcome {
+        case .pending: tr("ממתין", "Pending")
+        case .confirmed: tr("הכנסה אושרה", "Insertion acknowledged")
+        case .unconfirmed: tr("הכנסה לא אומתה", "Insertion unconfirmed")
+        case .skipped: tr("דולג", "Skipped")
+        }
+    }
+
+    private func quotePlanReview(_ child: PinkhaResearchQuotePlanPresentation.Preview) -> some View {
+        let binding = quotePlanBinding
+        return PinkhaCollectedSourceReviewView(model: model, source: child.source, presentation: .init(
+            controls: AnyView(Text(tr("קריאה בלבד; חזור לתכנית כדי להכניס ציטוט.",
+                                      "Read only; return to the plan to insert a quotation."))),
+            isCurrent: { quotePlan.previewIsCurrent(child, binding: binding) },
+            validate: { try await quotePlan.validatePreview(child, binding: binding) },
+            readerWillOpen: { try quotePlan.readerWillOpen(child, input: $0, binding: binding) },
+            retry: { quotePlan.retryPreview(child, binding: binding) },
+            retire: { quotePlan.closePreview(child) }))
+            .id(child.renderID)
     }
 
     private var questionsSection: some View {
@@ -1018,5 +1219,364 @@ enum PinkhaResearchErrorText {
             return message
         }
         return hebrew ? "לא ניתן להשלים כעת. נסה שוב." : "Unable to complete this now. Try again."
+    }
+}
+
+
+@Observable
+@MainActor
+final class PinkhaResearchQuotePlanPresentation {
+    typealias Plan = PinkhaResearchQuotePlan
+    typealias Input = Plan.Input
+
+    struct Context: Equatable {
+        let owner: ObjectIdentifier
+        let space: Data
+        let object: Data
+        let group: Data
+        let target: Data?
+        let snapshotID: UUID?
+        let canEdit: Bool
+        let isLoading: Bool
+        let isSaving: Bool
+        let modalFree: Bool
+
+        init(owner: AnyObject, spaceID: String, objectID: String, group: String,
+             targetBlockID: String?, snapshotID: UUID?, canEdit: Bool,
+             isLoading: Bool, isSaving: Bool, modalFree: Bool) {
+            self.owner = ObjectIdentifier(owner)
+            space = Data(spaceID.utf8)
+            object = Data(objectID.utf8)
+            self.group = Data(group.utf8)
+            target = targetBlockID.map { Data($0.utf8) }
+            self.snapshotID = snapshotID
+            self.canEdit = canEdit
+            self.isLoading = isLoading
+            self.isSaving = isSaving
+            self.modalFree = modalFree
+        }
+
+        var ready: Bool { canEdit && !isLoading && !isSaving && modalFree && snapshotID != nil }
+        func sameScope(as other: Self) -> Bool {
+            owner == other.owner && space == other.space && object == other.object
+                && group == other.group && target == other.target
+        }
+    }
+
+    /// This adapter calls the existing model/owner. Injected fixture closures
+    /// exercise this consumer, not native authorization or persistence.
+    @MainActor
+    final class Binding {
+        let context: () -> Context
+        let input: () throws -> Input
+        let validateSnapshot: (Input) throws -> Void
+        let read: (Input) async throws -> Void
+        let insert: (Plan.Request) async throws -> Void
+
+        init(context: @escaping () -> Context, input: @escaping () throws -> Input,
+             validateSnapshot: @escaping (Input) throws -> Void,
+             read: @escaping (Input) async throws -> Void,
+             insert: @escaping (Plan.Request) async throws -> Void) {
+            self.context = context
+            self.input = input
+            self.validateSnapshot = validateSnapshot
+            self.read = read
+            self.insert = insert
+        }
+    }
+
+    enum Command {
+        case toggle(UUID), move(UUID, Int), beginReview, select(UUID), step(Int), skip, insert, preview(UUID)
+        var sourceID: UUID? {
+            switch self {
+            case .toggle(let id), .move(let id, _), .select(let id), .preview(let id): id
+            default: nil
+            }
+        }
+    }
+
+    struct Preview: Identifiable {
+        let id: UUID
+        let renderID: UUID
+        let planID: UUID
+        let input: Input
+        let source: PinkhaCollectedSource
+    }
+
+    private(set) var plan: Plan?
+    private(set) var isPreparing = false
+    private(set) var error: Error?
+    private(set) var preview: Preview?
+    private(set) var dismissingPreviewID: UUID?
+    private(set) var isReturning = false
+    private(set) var visible = false
+    private var epoch = UUID()
+    private var current: Context?
+    private var prepareID: UUID?
+    private var returnID: UUID?
+    private var pendingPreview: Preview?
+    @ObservationIgnored private var readTask: Task<Void, Never>?
+    @ObservationIgnored private var writeTask: Task<Void, Never>?
+
+    var isBusy: Bool { isPreparing || isReturning || plan?.isBusy == true }
+    var isActive: Bool { isPreparing || hasPreview || (plan != nil && plan?.phase != .retired) }
+    var hasPreview: Bool { preview != nil || dismissingPreviewID != nil || isReturning }
+    var hasUnconfirmedInsertion: Bool { plan?.outcomes.values.contains(.unconfirmed) == true }
+    var canStart: Bool {
+        visible && current?.ready == true && !isBusy && !hasPreview && !hasUnconfirmedInsertion
+            && (plan == nil || plan?.phase == .retired || plan?.phase == .stopped)
+    }
+    var canAct: Bool {
+        visible && current?.ready == true && !isBusy && !hasPreview
+            && plan?.phase != .retired && plan?.phase != .stopped
+    }
+
+    func appear(_ binding: Binding) {
+        if visible { observe(binding.context()); return }
+        retire()
+        visible = true
+        current = binding.context()
+    }
+
+    func observe(_ context: Context) {
+        guard visible else { return }
+        if let current, current != context {
+            let ownWrite = plan?.isBusy == true
+                && (plan?.phase == .inserting || plan?.phase == .refreshing)
+            if !(ownWrite && current.sameScope(as: context) && context.canEdit && context.modalFree) {
+                retire()
+            }
+        }
+        current = context
+    }
+
+    func disappear() {
+        visible = false
+        retire()
+    }
+
+    func retire() {
+        epoch = UUID()
+        prepareID = nil
+        returnID = nil
+        isPreparing = false
+        isReturning = false
+        readTask?.cancel()
+        readTask = nil
+        plan?.retire()
+        if let preview {
+            pendingPreview = preview
+            dismissingPreviewID = preview.id
+        }
+        preview = nil
+        // The write Task and original Plan reservation are intentionally retained
+        // until the actual operation returns. UI cancellation is not a drain.
+    }
+
+    func prepareAction(_ binding: Binding) -> () -> Void {
+        let renderedEpoch = epoch
+        let renderedContext = binding.context()
+        return { [weak self] in
+            guard let self, self.epoch == renderedEpoch, self.canStart,
+                  self.current == renderedContext, binding.context() == renderedContext else { return }
+            let input: Input
+            do {
+                input = try binding.input()
+                try binding.validateSnapshot(input)
+                guard input.sourceSnapshotID == renderedContext.snapshotID else { return }
+            } catch {
+                self.error = error
+                return
+            }
+            self.plan?.retire()
+            self.epoch = UUID()
+            let admittedEpoch = self.epoch
+            let requestID = UUID()
+            self.prepareID = requestID
+            self.isPreparing = true
+            self.error = nil
+            self.readTask = Task { @MainActor [weak self] in
+                defer {
+                    if let self, self.prepareID == requestID {
+                        self.prepareID = nil
+                        self.isPreparing = false
+                        self.readTask = nil
+                    }
+                }
+                do {
+                    try Task.checkCancellation()
+                    try await binding.read(input)
+                    try Task.checkCancellation()
+                    guard let self, self.visible, self.epoch == admittedEpoch,
+                          self.prepareID == requestID,
+                          binding.context() == renderedContext else { return }
+                    try binding.validateSnapshot(input)
+                    self.plan = Plan(input: input)
+                    self.current = binding.context()
+                } catch {
+                    if let self, self.epoch == admittedEpoch, self.prepareID == requestID {
+                        self.error = error
+                    }
+                }
+            }
+        }
+    }
+
+    /// Both the production Buttons and the fixtures use this exact factory.
+    /// Retained actions carry the rendered plan, visit, scope and revision.
+    func action(_ command: Command, binding: Binding) -> () -> Void {
+        let renderedPlan = plan
+        let renderedEpoch = epoch
+        let renderedContext = binding.context()
+        let action = plan?.action(for: command.sourceID ?? plan?.currentID)
+        return { [weak self, weak renderedPlan] in
+            guard let self, let renderedPlan, let action,
+                  self.plan === renderedPlan, self.epoch == renderedEpoch, self.canAct,
+                  self.current == renderedContext, binding.context() == renderedContext,
+                  renderedPlan.accepts(action) else { return }
+            do { try binding.validateSnapshot(renderedPlan.input) }
+            catch { self.error = error; self.retire(); return }
+            switch command {
+            case .toggle: _ = renderedPlan.toggle(action)
+            case .move(_, let distance): _ = renderedPlan.move(action, by: distance)
+            case .beginReview: _ = renderedPlan.beginReview(action)
+            case .select: _ = renderedPlan.select(action)
+            case .step(let distance): _ = renderedPlan.step(action, by: distance)
+            case .skip: _ = renderedPlan.skip(action)
+            case .insert:
+                guard let attempt = renderedPlan.reserve(action) else { return }
+                self.startInsertion(attempt, plan: renderedPlan, epoch: renderedEpoch,
+                                    scope: renderedContext, binding: binding)
+            case .preview(let sourceID):
+                guard let source = renderedPlan.input.source(for: sourceID), source.capturedDocument != nil else { return }
+                renderedPlan.invalidateActions()
+                self.preview = Preview(id: UUID(), renderID: UUID(), planID: renderedPlan.id,
+                                       input: renderedPlan.input, source: source)
+            }
+        }
+    }
+
+    private func startInsertion(_ attempt: Plan.Attempt, plan: Plan, epoch: UUID,
+                                scope: Context, binding: Binding) {
+        writeTask = Task { @MainActor [self] in
+            await plan.perform(attempt, validate: { [weak self] in
+                guard let self, self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,
+                                                   allowsOwnSaving: false) else { throw Plan.Failure.staleAction }
+                try binding.validateSnapshot(attempt.input)
+                try await binding.read(attempt.input)
+                try Task.checkCancellation()
+                guard self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,
+                                          allowsOwnSaving: false) else { throw Plan.Failure.staleAction }
+                try binding.validateSnapshot(attempt.input)
+            }, operation: { [weak self] request in
+                guard let self, self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,
+                                                   allowsOwnSaving: false) else { throw Plan.Failure.staleAction }
+                try binding.validateSnapshot(attempt.input)
+                try await binding.insert(request)
+            }, refresh: { [weak self] in
+                guard let self, self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,
+                                                   allowsOwnSaving: true) else { throw Plan.Failure.staleAction }
+                let input = try binding.input()
+                try binding.validateSnapshot(input)
+                try attempt.input.validateSources(input.sources, spaceID: input.spaceID,
+                                                   objectID: input.objectID, group: input.group)
+                try await binding.read(input)
+                try Task.checkCancellation()
+                guard self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,
+                                          allowsOwnSaving: true) else { throw Plan.Failure.staleAction }
+                try binding.validateSnapshot(input)
+                self.current = binding.context()
+                return input
+            })
+            if self.plan === plan {
+                self.current = binding.context()
+                self.error = plan.error
+            }
+            self.writeTask = nil
+        }
+    }
+
+    private func currentAttempt(_ plan: Plan, epoch: UUID, scope: Context,
+                                binding: Binding, allowsOwnSaving: Bool) -> Bool {
+        let now = binding.context()
+        guard visible, self.epoch == epoch, self.plan === plan, plan.phase != .retired,
+              !hasPreview, now.sameScope(as: scope), now.canEdit, now.modalFree else { return false }
+        if allowsOwnSaving { return now.ready }
+        return now == scope && now.ready
+    }
+
+    func previewIsCurrent(_ child: Preview, binding: Binding) -> Bool {
+        guard visible, preview?.id == child.id, preview?.renderID == child.renderID,
+              plan?.id == child.planID, plan?.phase != .retired,
+              plan?.input == child.input, current == binding.context(), current?.ready == true else { return false }
+        return (try? binding.validateSnapshot(child.input)) != nil
+    }
+
+    func validatePreview(_ child: Preview, binding: Binding) async throws {
+        guard previewIsCurrent(child, binding: binding) else { throw Plan.Failure.staleAction }
+        try await binding.read(child.input)
+        try Task.checkCancellation()
+        guard previewIsCurrent(child, binding: binding) else { throw Plan.Failure.staleAction }
+        try binding.validateSnapshot(child.input)
+    }
+
+    func retryPreview(_ child: Preview, binding: Binding) {
+        guard previewIsCurrent(child, binding: binding) else { return }
+        preview = Preview(id: child.id, renderID: UUID(), planID: child.planID,
+                          input: child.input, source: child.source)
+    }
+
+    func closePreview(_ child: Preview) {
+        guard preview?.id == child.id, preview?.renderID == child.renderID else { return }
+        pendingPreview = child
+        dismissingPreviewID = child.id
+        preview = nil
+        plan?.invalidateActions()
+    }
+
+    func previewDidDismiss(_ id: UUID?, binding: Binding) {
+        guard let id, dismissingPreviewID == id, let child = pendingPreview, child.id == id else { return }
+        dismissingPreviewID = nil
+        pendingPreview = nil
+        guard visible, let plan, plan.id == child.planID, plan.phase != .retired,
+              plan.input == child.input, current == binding.context(), current?.ready == true else { return }
+        let request = UUID()
+        let capturedEpoch = epoch
+        returnID = request
+        isReturning = true
+        readTask = Task { @MainActor [weak self, weak plan] in
+            defer {
+                if let self, self.returnID == request {
+                    self.returnID = nil
+                    self.isReturning = false
+                    self.readTask = nil
+                }
+            }
+            do {
+                try await binding.read(child.input)
+                try Task.checkCancellation()
+                guard let self, let plan, self.returnID == request, self.epoch == capturedEpoch,
+                      self.visible, self.plan === plan, self.current == binding.context() else { return }
+                try binding.validateSnapshot(child.input)
+                plan.invalidateActions()
+            } catch {
+                if let self, self.returnID == request, self.epoch == capturedEpoch {
+                    self.error = error
+                    self.retire()
+                }
+            }
+        }
+    }
+
+    func readerWillOpen(_ child: Preview, input: PinkhaCollectedSourceReview.Input,
+                        binding: Binding) throws {
+        guard previewIsCurrent(child, binding: binding), input.sourceID == child.source.id,
+              input.sourceSnapshotID == child.input.sourceSnapshotID else {
+            throw Plan.Failure.staleAction
+        }
+        _ = try input.source(in: child.input.sources, spaceID: child.input.spaceID, objectID: child.input.objectID)
+        try binding.validateSnapshot(child.input)
+        retire()
+        // The unchanged renderer immediately calls its original model.openSource.
     }
 }
