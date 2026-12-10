@@ -1,0 +1,274 @@
+{
+  "schema": "independent-original-object-type-keyboard-r43-semantic-source-review/1",
+  "status": "SOURCE_CLEAR_PENDING_ORIGINAL_APP40_AND_NATIVE_ACCEPTANCE",
+  "reviewer": "Original independent Native peer",
+  "reviewBasis": "Complete manual source reading plus independently reproduced full byte, method, inverse and canonical-publication checks. No source, fixture, service, application or controller was executed.",
+  "findings": [],
+  "disposition": "No concrete source correction is requested for the frozen five-body R5 tuple. This disposition admits source integration review; it does not certify compilation, test execution, mounted keyboard behavior or native effects.",
+  "reviewAreas": [
+    {
+      "area": "Actual View event route and local focus",
+      "conclusion": "The real searchResults View captures the same full SectionData array it renders. The results ScrollView owns a local FocusState and registers only Up, Down and Return. The production static handleKeyboardInput adapter rejects modifiers, key-up, repeated Return and missing snapshots; all other keys return ignored. Shared SearchBar remains focused:false and unchanged. System Tab, text entry and IME are not replaced by a global input handler.",
+      "evidence": [
+        "ObjectTypeSearchView.searchResults",
+        "ObjectTypeSearchView.handleKeyboardInput",
+        "SearchBar.body",
+        "AutofocusedTextField.body"
+      ],
+      "limits": "No mounted proof of focus traversal, IME interaction or hardware-key delivery; these remain explicit acceptance tasks."
+    },
+    {
+      "area": "Exact rendered witness and raw identity",
+      "conclusion": "KeyboardSnapshot captures request and presentation identities, raw UTF-8 query and owner Space, complete ordered sections, full ObjectType values, default marks and rows. isCurrentKeyboardSnapshot compares these against the same live request and current full results. It rejects subset/reorder/default/full-type changes and uses raw ID/Space comparisons alongside full DTO equality. Private focus IDs include request, section and raw ID/Space bytes; the same object in two sections remains distinct. Ambiguous duplicates within a section receive no new keyboard target.",
+      "evidence": [
+        "ObjectTypeSearchViewModel.keyboardSnapshot",
+        "ObjectTypeSearchViewModel.isCurrentKeyboardSnapshot",
+        "KeyboardRowID",
+        "KeyboardSnapshot"
+      ],
+      "limits": "The keyboard additions preserve the original provider/account authorization boundaries; they do not create a new account or native authorization contract."
+    },
+    {
+      "area": "Reservation before callbacks and effect-time checks",
+      "conclusion": "handleKeyboardCommand reserves the synchronous input before invoking the first supplied focus getter and clears that reservation with defer. Reentrant keys from the focus getter or scroll callback are rejected. A navigation target is published only after current admission, and scrollKeyboardFocus re-reads live focus, selection availability, the full captured snapshot and the exact focus ID before the actual scroll. Return consumes the focus ID before the second focus getter and the original selection route, then rechecks request/context/availability. A retired request cannot borrow newer rows or cause a stale scroll/selection.",
+      "evidence": [
+        "ObjectTypeSearchViewModel.handleKeyboardCommand",
+        "ObjectTypeSearchViewModel.scrollKeyboardFocus"
+      ],
+      "limits": "Returning handled means this keyboard input was consumed. It is not confirmation of native mutation success."
+    },
+    {
+      "area": "Ordered navigation and unchanged presentation meaning",
+      "conclusion": "Up/Down follow the original flattened pin/list/object/library order and clamp at the ends. A repeated boundary key does not repeat scrolling. Readonly library entries and uncertain-deletion targets are filtered from new keyboard navigation; the actual target still passes canSelectType. The dashed inset is a private focus indicator and leaves the existing default marker, touch Button, haptics and management menus in place.",
+      "evidence": [
+        "ObjectTypeSearchViewModel.handleKeyboardCommand",
+        "ObjectTypeSearchView.keyboardFocusOutline",
+        "ObjectTypeSearchView.typesView"
+      ],
+      "limits": "Physical focus-ring rendering, scrolling geometry, accessibility and RTL presentation require original mounted acceptance."
+    },
+    {
+      "area": "Original installed and library selection",
+      "conclusion": "The keyboard route calls original didSelectType with the captured full type/section/request. Installed readonly selection remains synchronous and one-shot. Library installation uses the existing participant permission recheck and the original workspace install call. A valid completion uses the actual returned object ID and exact destination Space; wrong-Space/empty-ID/error/cancellation outcomes retain the existing failure behavior. An admitted installation remains uncancelled and busy until its original return even after UI retirement; stale publication is rejected.",
+      "evidence": [
+        "ObjectTypeSearchViewModel.canSelectType",
+        "ObjectTypeSearchViewModel.didSelectType",
+        "WorkspaceService.installObject",
+        "ParticipantsStorageProtocol"
+      ],
+      "limits": "Original read-retry and later explicit selection remain original behavior. No rollback, durable acknowledgment or cross-session idempotency is inferred."
+    },
+    {
+      "area": "Management, deletion uncertainty and creation cover",
+      "conclusion": "Keyboard focus is retired at the existing management/selection/creation boundaries. Pending confirmation or an admitted deletion blocks keyboard actions. The same live coordinator's uncertain deletion target stays blocked across search/focus/reappearance; a separate local preference failure remains separately visible. The keyboard change does not cancel admitted deletion/installation writes. Original creation remains a separate child presentation using the existing mounted identity and actual onDismiss; the original creation producer's cancellation/retry contract is unchanged.",
+      "evidence": [
+        "ObjectTypeSearchViewModel.performTypeManagement",
+        "ObjectTypeSearchViewModel.confirmTypeDeletion",
+        "ObjectTypeSearchViewModel.creationDidDismiss",
+        "ObjectTypeSearchViewModel.onDisappear",
+        "CreateObjectTypeViewModel.onDisappear"
+      ],
+      "limits": "Reopening or creating a new coordinator is not authoritative recovery from an uncertain producer outcome. Original Void callbacks and local preferences supply no new durable ACK."
+    },
+    {
+      "area": "Real fixture production path and cleanup",
+      "conclusion": "All 40 new test bodies were read. They call the actual ObjectTypeSearchView.handleKeyboardInput adapter and real ObjectTypeSearchViewModel, while the original service protocols control returned values, ordering and errors. Captured callbacks are invoked after request/query/appearance changes; reentrant focus and scroll callbacks act during the real production command. Existing task-local completion tokens and controlled continuations observe the original tasks and wait for completion. Cleanup is bounded and releases pending fixture continuations; no substitute keyboard algorithm supplies the expected result.",
+      "evidence": [
+        "ObjectTypeKeyboardHarness.send",
+        "withObjectTypeManagementFixture",
+        "ObjectTypeManagementFixture.capture",
+        "ObjectTypeManagementFixture.waitForAttempt"
+      ],
+      "limits": "All 40 new and 103 preserved test methods are source-reviewed and NOT_RUN. Fixture service returns do not establish RPC rollback, process drain or device success."
+    },
+    {
+      "area": "Original code, target and publication conservation",
+      "conclusion": "The complete three consumer preimages, two fixture additions and append-only register were replayed forward and backward from full bytes. The existing 33 protected inputs plus two R4 fixtures remain exact. All 103 prior method bodies/assertions and all 40 new method bodies were independently extracted with actual func-token declaration lines. The unchanged synchronized AnytypeTests target admits both new fixture paths, which are absent from its exclusion set. Actual six-body source and seven-doc successor custody are coupled to their complete canonical vectors and sole parents.",
+      "evidence": [
+        "independent complete source/method/publication proof",
+        "original Anytype.xcodeproj/project.pbxproj"
+      ],
+      "limits": "Source target membership is not a successful build or executed test plan."
+    }
+  ],
+  "fixtureReview": {
+    "navigationMethods": 21,
+    "selectionLifetimeMethods": 19,
+    "totalNew": 40,
+    "preservedOriginal": 103,
+    "originalSplit": {
+      "creation": 15,
+      "search": 21,
+      "selection": 28,
+      "managementLifetime": 21,
+      "managementPresentation": 18
+    },
+    "XCTAssertCallsNew": 285,
+    "XCTUnwrapCallsNew": 13,
+    "genuineScenarios": [
+      "Original section order, first/last boundary clamping, repeated Down without repeated boundary scroll.",
+      "Readonly installed navigation with library write targets excluded.",
+      "Same object in separate sections; ambiguous duplicate rejection; raw Unicode identifiers.",
+      "Captured key/scroll callbacks across raw query changes, same-query request replacement and actual parent reappearance.",
+      "Complete snapshot order/default/full-type correspondence rather than a current mutable-array wrapper.",
+      "Reentrant focus getter and scroll callbacks, including retirement after consuming the Return target.",
+      "Original install admission, exact arguments/actual returned type, wrong-Space/error/cancellation and retained uncancelled pending work.",
+      "Original creation child mounted identity/onDismiss, deletion confirmation, pending delete and same-instance uncertain-deletion barrier.",
+      "Loading, error and empty results with no stale keyboard target; local preference refresh cannot lend a new request to an old callback."
+    ],
+    "runtime": "NOT_RUN"
+  },
+  "originalBoundaries": {
+    "unchanged": [
+      "TypesServiceProtocol/TypesService",
+      "WorkspaceServiceProtocol/WorkspaceService",
+      "ObjectTypeProviderProtocol/ObjectTypeProvider",
+      "participant and Space storage/account producers",
+      "original creation consumers and coordinator callbacks",
+      "ObjectActionsServiceProtocol/ObjectActionsService",
+      "TypesPinStorage",
+      "SearchBar and AutofocusedTextField",
+      "project target configuration"
+    ],
+    "scope": "Only the three original ObjectTypeSearch consumer bodies, two new App fixtures and one register append are changed by this source publication."
+  },
+  "acceptanceStillRequired": [
+    "Compile and run the original Anytype App target with the 40 new and 103 preserved methods.",
+    "Mounted hardware keyboard focus acquisition/traversal and actual ScrollViewReader behavior.",
+    "Search-field text entry, marked-text/IME, modified keys and system Tab behavior on the original UI.",
+    "VoiceOver, Full Keyboard Access, RTL/mixed Hebrew text and device presentation.",
+    "Original native install/delete authorization, durable outcomes, RPC drain and account/Space lifecycle.",
+    "Any separate process-wide or cross-session recovery contract remains with the original producers."
+  ],
+  "integrationRequirements": [
+    "Compose all three frozen consumers and both new fixtures together from exact preimages, preserving intervening accepted source.",
+    "Preserve the complete current register and append only this exact 3,134-byte suffix once.",
+    "Keep original creation15/search21/selection28/management39 methods and all 35 protected bodies intact.",
+    "Preserve the actual source95f4 and docs56a6 ancestry/custody; do not infer a later branch head.",
+    "Publish independent peer files only under a separate Root allocation and the exact final safe allowlist."
+  ],
+  "runtime": "App, Swift/compiler, Native, mounted/device, IME, VoiceOver and RTL NOT_RUN.",
+  "atUTC": "2026-12-10T16:53:51.899631+00:00",
+  "sourceTuple": {
+    "commit": "95f4fa58c9ea7b1fb6cc031f58e7c3749b80fa11",
+    "tree": "4c11ff6f8255b7616d5a66b6cd58f19fa58f2056",
+    "soleParent": "dc83418676be082f4fb5732ab2d2c7909c1d6f15"
+  },
+  "finalTuple": {
+    "commit": "56a6cc7157c914ad108dcfa22d73b594a897359c",
+    "tree": "637caa55ee455bf069cda77c8d69136d0216dcb5",
+    "soleParent": "95f4fa58c9ea7b1fb6cc031f58e7c3749b80fa11"
+  },
+  "fiveFrozenSourceBodies": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift",
+      "bytes": 20270,
+      "sha256": "260b2650918165b6ed5452329dce7ae9e73e5f967812fca5b7b15f2aeecee812",
+      "gitBlob": "410b317092aa8f2c1ccc84339dcacb901f770d40",
+      "mode": "100644"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift",
+      "bytes": 34572,
+      "sha256": "6a5a9cd78551a23a398982443c2cb49ce19b2564e2efc57286fa326907101ad1",
+      "gitBlob": "d224ea1fac8a9e689562b1c5f6388d38f6b16b20",
+      "mode": "100644"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift",
+      "bytes": 4183,
+      "sha256": "c3cf688b98cc7f8a5c04593f5b24178a5e71a30b4b02c64223bc41ddba56a5a5",
+      "gitBlob": "215c4f4d209c4e550823491c6e8281735884ca41",
+      "mode": "100644"
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeKeyboardNavigationTests.swift",
+      "bytes": 21023,
+      "sha256": "fc374da14c14ca5f7337dce351d4aaecdd2fc038880ecd301116aa290957b65e",
+      "gitBlob": "450fb7aa1c948ce3d109221eafe78c0e9fee49ea",
+      "mode": "100644"
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeKeyboardSelectionLifetimeTests.swift",
+      "bytes": 24811,
+      "sha256": "662910434bde4385bcf73f1f8c1aa310c6f81dea19e61cc553a59734a07bcd8a",
+      "gitBlob": "6c64e2d3e54afa21613fda33527d683875f35362",
+      "mode": "100644"
+    }
+  ],
+  "independentCompleteEvidence": {
+    "filename": "INDEPENDENT_COMPLETE_ORIGINAL_TYPE_KEYBOARD_SOURCE_METHOD_AND_PUBLICATION_PROOF_R43.private.json",
+    "bytes": 3139692,
+    "sha256": "9ac05352f42000fb8f5ef761ae65f9b933027620c02737e276ce2f1bd24a81e1",
+    "classification": "PRIVATE_COMPLETE_BODY_AND_CUSTODY_PROOF_RETAINED_FOR_ROOT"
+  },
+  "allFiveOriginalFixtureGitCoupling": [
+    {
+      "path": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+      "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5",
+      "methods": 15,
+      "baseSourceFinalExact": true
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeSearchLifetimeTests.swift",
+      "gitBlob": "8fcd14acd6196adc172dcc0ca1095ad25e0b946d",
+      "methods": 21,
+      "baseSourceFinalExact": true
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeSelectionLifetimeTests.swift",
+      "gitBlob": "d108e386870eb55cbd308ff7ea92da9593ca7193",
+      "methods": 28,
+      "baseSourceFinalExact": true
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeManagementLifetimeTests.swift",
+      "gitBlob": "cb708709b9334442591311ab3a5170c38e49ce3f",
+      "methods": 21,
+      "baseSourceFinalExact": true
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeManagementPresentationTests.swift",
+      "gitBlob": "4ee1530f9be0af005398d312be432922525609b4",
+      "methods": 18,
+      "baseSourceFinalExact": true
+    }
+  ],
+  "actualSourceWitnesses": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift",
+      "startLine": 260,
+      "bytes": 3015,
+      "sha256": "b328306f72241a0a89a1f2196da1ca5b917a1f6b2eed88a8bdf2bbb72d8a5779",
+      "completeSourceExcerpt": "private func searchResults(sectionsData: [SectionData]) -> some View {\n        // Capture precisely the rows rendered below, not later mutable results.\n        let snapshot = viewModel.keyboardSnapshot(renderedSections: sectionsData)\n        let focus = $resultsAreFocused\n        return ScrollViewReader { proxy in\n            ScrollView {\n                LazyVStack(spacing: 0) {\n                    ForEach(sectionsData) { sectionData in\n                        Section(header: sectionHeader(sectionData.section)) {\n                            typesView(section: sectionData.section, data: sectionData.types, requestID: sectionData.requestID)\n                        }\n                        .id(sectionData.id)\n                    }\n                }\n                .padding(.bottom, 10)\n            }\n            .focusable(snapshot != nil && viewModel.canBeginSelection)\n            .focused($resultsAreFocused)\n            .onKeyPress(keys: [.upArrow, .downArrow, .return], phases: [.down, .repeat]) { event in\n                Self.handleKeyboardInput(\n                    key: event.key, phase: event.phase, modifiers: event.modifiers,\n                    snapshot: snapshot, model: viewModel,\n                    isFocused: { focus.wrappedValue },\n                    scroll: { proxy.scrollTo($0, anchor: .center) }\n                )\n            }\n            .onChange(of: resultsAreFocused) { _, _ in\n                // Read the current binding, not a retained onChange Boolean.\n                viewModel.keyboardFocusDidChange(\n                    isFocused: focus.wrappedValue, snapshot: snapshot\n                )\n            }\n            .accessibilityIdentifier(\"pinkha-object-type-keyboard-results\")\n        }\n    }\n\n    /// This is the actual View adapter, exercised by the App fixtures.\n    /// Tab, text/IME input and modified commands are left to the original system.\n    @MainActor\n    static func handleKeyboardInput(\n        key: KeyEquivalent,\n        phase: KeyPress.Phases,\n        modifiers: EventModifiers,\n        snapshot: ObjectTypeSearchViewModel.KeyboardSnapshot?,\n        model: ObjectTypeSearchViewModel,\n        isFocused: () -> Bool,\n        scroll: (ObjectTypeSearchViewModel.KeyboardRowID) -> Void\n    ) -> KeyPress.Result {\n        guard modifiers.isEmpty, let snapshot else { return .ignored }\n        let command: ObjectTypeSearchViewModel.KeyboardCommand\n        switch key {\n        case .upArrow:\n            guard phase == .down || phase == .repeat else { return .ignored }\n            command = .previous\n        case .downArrow:\n            guard phase == .down || phase == .repeat else { return .ignored }\n            command = .next\n        case .return:\n            guard phase == .down else { return .ignored }\n            command = .activate\n        default:\n            return .ignored\n        }\n        return model.handleKeyboardCommand(\n            command, snapshot: snapshot, isFocused: isFocused, scroll: scroll\n        ) ? .handled : .ignored\n    }\n\n"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift",
+      "startLine": 270,
+      "bytes": 6021,
+      "sha256": "ba7d57047f922a8a4904039017f32c65320df41643b2ed10dda200912ba43d84",
+      "completeSourceExcerpt": "func keyboardSnapshot(renderedSections: [SectionData]) -> KeyboardSnapshot? {\n        guard let request = searchRequest, isCurrentSearch(request) else { return nil }\n        let snapshot = KeyboardSnapshot(\n            presentationID: request.presentationID, requestID: request.id,\n            query: request.text, spaceID: spaceId, sections: renderedSections\n        )\n        guard isCurrentKeyboardSnapshot(snapshot) else { return nil }\n        return snapshot\n    }\n\n    func keyboardFocusDidChange(isFocused: Bool, snapshot: KeyboardSnapshot?) {\n        guard !isFocused, let snapshot, isCurrentKeyboardSnapshot(snapshot) else { return }\n        keyboardFocusID = nil\n    }\n\n    /// The View and genuine fixtures call this same admission path. Focus and\n    /// scroll are presentation effects only; selection uses the original route.\n    @discardableResult\n    func handleKeyboardCommand(\n        _ command: KeyboardCommand,\n        snapshot: KeyboardSnapshot,\n        isFocused: () -> Bool,\n        scroll: (KeyboardRowID) -> Void\n    ) -> Bool {\n        // Reserve this synchronous input before calling any supplied focus or\n        // scroll closure. Reentrant key events cannot borrow the in-flight key.\n        guard !isHandlingKeyboardCommand else { return false }\n        isHandlingKeyboardCommand = true\n        defer { isHandlingKeyboardCommand = false }\n        guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot) else {\n            return false\n        }\n\n        if case .activate = command {\n            guard let focusID = keyboardFocusID,\n                  let row = snapshot.rows.first(where: { $0.id == focusID }),\n                  canSelectType(row.type, section: row.section, requestID: row.requestID) else {\n                return false\n            }\n            // Consume this focus target before the original synchronous parent\n            // callback or retained native install can reenter the presentation.\n            keyboardFocusID = nil\n            guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot),\n                  keyboardFocusID == nil,\n                  canSelectType(row.type, section: row.section, requestID: row.requestID) else {\n                return false\n            }\n            didSelectType(row.type, section: row.section, requestID: row.requestID)\n            return true\n        }\n\n        // The complete witness already establishes row membership. These cheap\n        // availability filters avoid an O(n²) containsCurrent scan across an\n        // entirely readonly library. canSelectType still admits the actual row.\n        let available = snapshot.rows.filter {\n            ($0.section != .library || participantCanEdit)\n                && !isUncertainDeletionTarget($0.type)\n        }\n        guard !available.isEmpty else { return false }\n        let oldIndex = available.firstIndex { $0.id == keyboardFocusID }\n        let index: Int\n        switch command {\n        case .next:\n            index = oldIndex.map { min($0 + 1, available.count - 1) } ?? 0\n        case .previous:\n            index = oldIndex.map { max($0 - 1, 0) } ?? (available.count - 1)\n        case .activate:\n            return false\n        }\n        let row = available[index]\n        guard canSelectType(row.type, section: row.section, requestID: row.requestID) else {\n            return false\n        }\n        if keyboardFocusID == row.id { return true }\n        keyboardFocusID = row.id\n        // Recheck after publication of focus. A synchronous observer or focus\n        // getter may retire this request before the native scroll effect.\n        return scrollKeyboardFocus(\n            row.id, snapshot: snapshot, isFocused: isFocused, scroll: scroll\n        )\n    }\n\n    /// A retained scroll callback is independently gated at its actual effect.\n    @discardableResult\n    func scrollKeyboardFocus(\n        _ id: KeyboardRowID,\n        snapshot: KeyboardSnapshot,\n        isFocused: () -> Bool,\n        scroll: (KeyboardRowID) -> Void\n    ) -> Bool {\n        guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot),\n              keyboardFocusID == id,\n              let row = snapshot.rows.first(where: { $0.id == id }),\n              canSelectType(row.type, section: row.section, requestID: row.requestID) else {\n            return false\n        }\n        scroll(id)\n        return true\n    }\n\n    private func isCurrentKeyboardSnapshot(_ snapshot: KeyboardSnapshot) -> Bool {\n        guard let request = searchRequest, isCurrentSearch(request),\n              request.id == snapshot.requestID,\n              presentationID == snapshot.presentationID,\n              request.presentationID == snapshot.presentationID,\n              snapshot.queryUTF8.elementsEqual(request.text.utf8),\n              snapshot.ownerSpaceUTF8.elementsEqual(spaceId.utf8),\n              case .searchResults(let current) = state,\n              current.count == snapshot.sections.count,\n              !snapshot.rows.isEmpty else { return false }\n        for (rendered, actual) in zip(snapshot.sections, current) {\n            guard rendered.section == actual.section,\n                  rendered.requestID == request.id, actual.requestID == request.id,\n                  rendered.types.count == actual.types.count else { return false }\n            for (old, new) in zip(rendered.types, actual.types) {\n                guard old.isDefault == new.isDefault, old.type == new.type,\n                      old.type.id.utf8.elementsEqual(new.type.id.utf8),\n                      old.type.spaceId.utf8.elementsEqual(new.type.spaceId.utf8) else {\n                    return false\n                }\n            }\n        }\n        // Distinct sections may contain the same object. An ambiguous duplicate\n        // within a section keeps the existing touch UI but gets no new keyboard\n        // target; neither index nor normalized String equality chooses for it.\n        return Set(snapshot.rows.map(\\.id)).count == snapshot.rows.count\n    }\n\n"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift",
+      "startLine": 84,
+      "bytes": 2080,
+      "sha256": "ae5f7a48ac25a124f104160f898c8ba13b01a26f71bf8d551209c8645fa4ae6f",
+      "completeSourceExcerpt": "    /// Private presentation identity for focus/scroll only. Object IDs and the\n    /// original default-type indication retain their existing meanings.\n    struct KeyboardRowID: Hashable {\n        let requestID: UUID\n        let sectionIndex: Int\n        let typeIDUTF8: [UInt8]\n        let spaceIDUTF8: [UInt8]\n\n        init(type: ObjectType, section: SectionType, requestID: UUID) {\n            self.requestID = requestID\n            switch section {\n            case .pins: sectionIndex = 0\n            case .lists: sectionIndex = 1\n            case .objects: sectionIndex = 2\n            case .library: sectionIndex = 3\n            }\n            typeIDUTF8 = Array(type.id.utf8)\n            spaceIDUTF8 = Array(type.spaceId.utf8)\n        }\n    }\n\n    struct KeyboardRow {\n        let type: ObjectType\n        let section: SectionType\n        let requestID: UUID\n\n        var id: KeyboardRowID {\n            KeyboardRowID(type: type, section: section, requestID: requestID)\n        }\n    }\n\n    /// Constructed from the SAME SectionData array that the View renders.\n    /// It never substitutes the VM's later mutable rows for an old callback.\n    struct KeyboardSnapshot {\n        let presentationID: UUID\n        let requestID: UUID\n        let queryUTF8: [UInt8]\n        let ownerSpaceUTF8: [UInt8]\n        let sections: [SectionData]\n        let rows: [KeyboardRow]\n\n        init(presentationID: UUID, requestID: UUID, query: String,\n             spaceID: String, sections: [SectionData]) {\n            self.presentationID = presentationID\n            self.requestID = requestID\n            queryUTF8 = Array(query.utf8)\n            ownerSpaceUTF8 = Array(spaceID.utf8)\n            self.sections = sections\n            rows = sections.flatMap { section in\n                section.types.map {\n                    KeyboardRow(type: $0.type, section: section.section,\n                                requestID: section.requestID)\n                }\n            }\n        }\n    }\n\n    enum KeyboardCommand {\n        case previous\n        case next\n        case activate\n    }\n\n"
+    }
+  ],
+  "additionalOriginalCallerEvidence": [
+    {
+      "filename": "ACTUAL_CURRENT_DC834_FULL_SOURCE_PAIR_2_R1.private.json",
+      "bytes": 6307,
+      "sha256": "3b96a31490b2f71d06c30c613cbda2feee8bac821e5d9891cd0c424a8f5a7f84",
+      "readMeaning": "Retained complete original connector source content at dc834; unchanged by the exact six-leaf source overlay. No mounted IME/focus claim."
+    },
+    {
+      "filename": "ACTUAL_CURRENT_DC834_FOCUS_AND_LIBRARY_CALLER_READ_R1.private.json",
+      "bytes": 3246,
+      "sha256": "7f47934f6b3fc6d681f61279479e8d72d920c129776330ec88b289e32bf32781",
+      "readMeaning": "Retained complete original connector source content at dc834; unchanged by the exact six-leaf source overlay. No mounted IME/focus claim."
+    }
+  ]
+}
