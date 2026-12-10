@@ -1,0 +1,188 @@
+{
+  "schema": "independent semantic source review of original Outline hierarchical keyboard R46",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_CORE23_APP30_AND_NATIVE_ACCEPTANCE",
+  "findings": [],
+  "fixedSource": {
+    "commit": "3cb14ddf35a09cd1aff59766c96e2aefe4894f78",
+    "tree": "1a6c82a2c43cc18017dbe7edc88c98b815a70207",
+    "soleParent": "dc83418676be082f4fb5732ab2d2c7909c1d6f15",
+    "branch": "codex/chatgpt-wave15-next-original-outline-keyboard-navigation-20261210-r41"
+  },
+  "frozenEntrySHA256": "85218cf0318bc3d64804498786c7a245cbba153296bb8e78a487560a59bc21c5",
+  "sourceBodies": [
+    {
+      "repoPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "bytes": 194523,
+      "sha256": "05b6399559d3415d4fd5b2b197c4aece349b87e10b93a24c672175d63b750971",
+      "blob": "322027846373d096164415b6164bb16d7113ed15",
+      "mode": "100644"
+    },
+    {
+      "repoPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutlineKeyboardNavigation.swift",
+      "bytes": 7414,
+      "sha256": "c5569033af6d4711e2fcaa47f494e2cef33519facb1ac8705efab22503473cd5",
+      "blob": "cf73a0ecacb7ed1c182dc4dbfba1517cf4d25012",
+      "mode": "100644"
+    },
+    {
+      "repoPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaDocumentOutlineKeyboardNavigationTests.swift",
+      "bytes": 18362,
+      "sha256": "3c3540ec12130219ddb9ca54c5561853aad3455b88b0066feec3c80bd6cd3dfc",
+      "blob": "9bbd0ba8e3c474db8a1d4cef4acdda9f18f2d0d0",
+      "mode": "100644"
+    },
+    {
+      "repoPath": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentOutlineKeyboardNavigationTests.swift",
+      "bytes": 33138,
+      "sha256": "6ac497a6d187ffc0de30f30278002160026c044f17ebdaa4e5edff8f22b36976",
+      "blob": "90f86898df33360fbab80ea9fe20e7f33cecaa07",
+      "mode": "100644"
+    }
+  ],
+  "sourceBytes": 253437,
+  "reviewBoundary": "Static independent reading of the complete four current Swift bodies, the complete original Sidebar through shared exact text plus all inverse spans, seventeen complete protected inputs and every original/new fixture body. The independent Python checker inspected source and Git data only. No Swift/compiler, author checker, Mac, mounted app or Native execution.",
+  "analysis": [
+    {
+      "topic": "Original hierarchy and horizontal key meaning",
+      "decision": "The new Core value projects the original validated ordered Outline and its actual displayed slice. It neither writes hierarchy nor supplies native permission.",
+      "detail": "Construction indexes raw UTF-8 identities, rejects duplicate/foreign/reordered/altered visible rows, retains every full row including hidden branches, and validates the original parent chain. Left/right choose only the original visible parent or first visible direct child. Expanded/collapsed branch decisions use the original local disclosure state; roots do not wrap. Right-to-left layout reverses only the horizontal parent/child meaning. Filtering keeps the original matching ancestors without changing collapse preferences, and a focused subtree cannot navigate to a hidden outside ancestor.",
+      "methods": [
+        "testLeftToRightUsesTheFirstOriginalDirectChildAcrossSkippedLevels",
+        "testRightToLeftMirrorsOnlyTheHorizontalParentChildMeaning",
+        "testOriginalFilterKeepsAncestorNavigationWithoutChangingCollapsePreferences",
+        "testFocusedBranchCannotNavigateToItsHiddenOutsideParent",
+        "testWideOriginalOutlineKeepsItsLastBranchAndHasNoArbitraryHeadingCap"
+      ]
+    },
+    {
+      "topic": "Actual rendered Button and key path",
+      "decision": "The real Outline title Button is bound to selectionCallback from the captured production action; the actual horizontal key handler invokes that same action's performKey.",
+      "detail": "One snapshot is created for the entire Outline render. Every row action retains a weak exact Sidebar reference, ObjectIdentifier, the rendered visit/presentation and the row's raw ID. It does not resample a newer visit at admission. A foreign/replaced model, missing snapshot, nonpresented Sidebar, wrong facet/page, closed document or stale original owner is rejected. Horizontal keys additionally require the current focused ID to equal that rendered row byte-for-byte. Modified keys are ignored; no TextField, IME, Tab or global key handler was added. Return/Space retain the original Button activation route.",
+      "methods": [
+        "testSavedActualButtonAndKeyCallbackRejectCloseReopenBeforeANewRender",
+        "testSavedActualActionRejectsFacetAndPageRoundTripsEvenWithIdenticalRows",
+        "testCapturedActionCannotAdoptAnotherSidebarWithTheSameOpaqueIDs",
+        "testHorizontalCallbackDoesNotAcquireFocusFromAnotherRowOrTextControl",
+        "testRetainedButtonDoesNotKeepItsOriginalSidebarAlive"
+      ]
+    },
+    {
+      "topic": "Complete current native read and coalesced update gap",
+      "decision": "Local UUIDs do not substitute for current native input. Admission calls the retained original complete traversal comparison.",
+      "detail": "acceptsOutlineKeyboardSnapshot first checks the complete ordered Outline, displayed rows, raw query, collapse set, focused root and visit/presentation. It then calls hasCurrentDocumentSearchSnapshot, which rereads the original native traversal and compares full BlockInformation values, raw IDs, ordered child IDs and text bytes. An ordinary-text change outside the focused branch, a rename/reparent or malformed native reference is therefore rejected before the throttled publisher updates the view. The existing coalesced stream remains the only subscription. rebuild retires outlineKeyboardVisit before any invalid-owner or equal-outline early return.",
+      "methods": [
+        "testActualNativeRenameBeforeTheCoalescedNotificationRejectsOldRenderedInput",
+        "testFullNativeWitnessIncludesOrdinaryTextOutsideTheFocusedBranch",
+        "testActualCoalescedContentOnlyUpdateRetiresTheVisitDespiteEqualOutlinePresentation",
+        "testActualCoalescedReparentUsesCurrentOriginalHierarchyAndRejectsOldFactory",
+        "testMalformedOriginalTraversalRejectsImmediatelyAndRetiresThroughItsActualStream"
+      ]
+    },
+    {
+      "topic": "Disclosure and one-use focus continuation",
+      "decision": "A disclosure receipt can retain only focus already held by its originating row across that exact disclosure presentation.",
+      "detail": "The action invokes the original toggleDisplayedOutline, verifies the requested collapse result, requires the same visit and a changed presentation, and validates the complete after snapshot. The receipt retains both snapshots and the exact weak Sidebar. consume sets consumed=true before calling any current-Sidebar/native check, including reentrant current-owner evaluation; rejection also consumes it. It checks the exact previous/current presentation pair, same visit, raw still-focused origin and surviving target. It cannot acquire focus after nil/foreign focus or revive a replaced receipt. The View clears pending receipts on appear/disappear, visit change and focus departure. A normal horizontal .focus result is applied synchronously in its actual key handler; no delayed arbitrary focus callback or new focus-getter/setter seam is introduced.",
+      "methods": [
+        "testActualDisclosureRetainsOnlyTheSameFocusedRowAtTheMatchingPresentationOnce",
+        "testReceiptRejectedAfterFocusLossIsConsumedAndCannotLaterAcquireFocus",
+        "testReceiptCannotStealFocusFromAnotherHeadingAndCannotBeReplayed",
+        "testWrongPresentationDeliveryConsumesOnlyItsOwnReceipt",
+        "testReceiptRejectsNativeChangesBetweenDisclosureAndTheActualPresentationCallback",
+        "testReceiptRejectsCloseReopenWithoutRelyingOnSwiftUIObservingTheIntermediateFrame"
+      ]
+    },
+    {
+      "topic": "Raw identities and original account/document authority",
+      "decision": "Opaque identity comparisons in the added projection/action/receipt use raw UTF-8. Native account, Space, object and scene authority remain in the original Host.",
+      "detail": "The new value compares row IDs, titles, parent IDs, complete collapse ID bytes, query and focus bytes; canonical Unicode aliases are not interchangeable. The actual Host supplies isCurrent through scopeIsCurrent, which checks original model/document/window identity and raw account/Space/object/window IDs. Missing account/window cannot create a valid preference scope. The added consumer creates no account, owner, Context, provider or navigation registry.",
+      "methods": [
+        "testOpaqueRowIdentityAndOperationEqualityUseRawUTF8",
+        "testMatchingRejectsCanonicalTitleAndCollapseIdentityAliases",
+        "testActualRawUTF8RowAndFocusIdentityCannotBeSubstitutedByCanonicalAliases",
+        "testActualRawNativeIdentityReplacementBeforeUIUpdateRejectsTheCapturedButton",
+        "testMissingOriginalAccountOrWindowScopeCannotCreateAnAdmissibleAction"
+      ]
+    },
+    {
+      "topic": "Original navigation, native folds and UI actions",
+      "decision": "Native reveal and native editor disclosure retain their original route and lifetime.",
+      "detail": "The title callback calls navigateDisplayedOutline, which preserves original presentation admission, canNavigate, last-visited state and jump. Host navigation retains its original epoch and native Context; compact presentation waits for the actual original sheet dismissal before starting the original reveal. Context validates account/document/owner/window and actual UIKit edges again during native work. Horizontal disclosure changes only the existing Outline presentation preference or focused subtree. The original editor-fold callback, full Up/Down helper and accessibility rotor are byte-exact. No successful callback is treated as native completion or persistence acknowledgement.",
+      "methods": [
+        "testActualRenderedButtonKeepsOriginalNativePermissionAndLastVisitedRoute",
+        "testHorizontalFocusUsesTheActualActionWithoutRevealingUntilOriginalButtonActivation",
+        "testFocusedBranchDisclosureKeepsFullOutlinePreferencesAndNativeFoldsUnchanged",
+        "testOriginalRotorAndVerticalTargetsKeepExactlyThePresentedRowsAndLabels"
+      ]
+    },
+    {
+      "topic": "Meaningful tests and target membership",
+      "decision": "All 53 new methods exercise the real Core value or the actual production Sidebar/action/receipt; the tests were inspected but not run.",
+      "detail": "The 23 Core methods construct the original Outline/Filter/Focus inputs and assert exact operation targets, immutable original order, hidden/full witnesses, raw identity, malformed slices, empty and 4,200-heading cases. The 30 App methods invoke the real factory installed in the title Button, real model disclosure and original InfoContainer/coalesced stream; retained callbacks are exercised after actual model transitions, without using an after-admission substitute. The original mocked authority only supplies the existing constructor seams and records original callbacks. This is not mounted SwiftUI, UIKit or hardware validation. Package target paths and the AnytypeTests synchronized group/exception list are unchanged; the new files are not excluded.",
+      "counts": {
+        "newCore": 23,
+        "newApp": 30,
+        "XCTAssertCalls": 240,
+        "XCTUnwrapCalls": 12,
+        "XCTFailCalls": 2,
+        "oldMethods": 39
+      }
+    },
+    {
+      "topic": "Complete original conservation",
+      "decision": "The exact original source and fixtures are preserved within the authorized five-leaf publication.",
+      "detail": "All fifteen Sidebar replacement spans replay forward to the frozen 194,523-byte body and reverse to the complete 183,779-byte preimage. Of 114 original named functions, 111 remain byte-exact; only retireOutlinePresentation, invalidate and rebuild gain keyboard retirement. The new Core and two fixtures were absent at the fixed parent. All seventeen protected whole bodies and thirty-nine old method bodies remain exact, including four original Swift Testing @Test methods whose names do not start with test. The register retains its entire 229,698-byte prefix and appends exactly one 2,557-byte R41 entry. The separate R5 Types appendix is not consumed by this branch."
+    },
+    {
+      "topic": "Actual publication custody",
+      "decision": "The fixed product is independently coupled to its complete retained connector readback, not inferred from filenames or a moving branch.",
+      "detail": "All five complete actual content responses equal the frozen four sources and register: 485,692 bytes. All twenty-one base and twenty-one current nonrecursive tree responses are untruncated and independently rehashed with canonical Git tree framing. Rebuilding the parent tree with only the five authorized leaves yields the actual 1a6c82a2 root. All 369 unlisted direct entries are preserved. Actual retained commit/ref responses bind source 3cb14ddf to sole parent dc834. The peer made no additional HTTP body GETs."
+    }
+  ],
+  "limitations": [
+    "All 23 new Core and 30 new App tests, all 39 retained original methods, Swift compilation and Native execution are NOT_RUN.",
+    "Mounted SwiftUI FocusState delivery, lazy/offscreen row focus, key-repeat ordering, IME coexistence, RTL hardware behavior, VoiceOver rotor interactions and real UIKit/editor timing require original app/device acceptance. Source review and model fixtures do not establish those runtime results.",
+    "The added horizontal key handler accepts focus only on its actual current rendered row. Existing Up/Down and rotor behavior is preserved rather than requalified as newly executed.",
+    "Original native callbacks and local disclosure return values are not durable save/ACK or native navigation-completion acknowledgements.",
+    "Any source successor, shared integration or future runtime requires its exact original ownership/allocation. This peer does not publish files or authorize Mac/Native work."
+  ],
+  "runtime": {
+    "Swift": "NOT_RUN",
+    "Core23": "NOT_RUN",
+    "App30": "NOT_RUN",
+    "old39": "NOT_RUN",
+    "mounted": "NOT_RUN",
+    "hardwareKeyboard": "NOT_RUN",
+    "VoiceOver": "NOT_RUN",
+    "Native": "NOT_RUN"
+  },
+  "mechanicalProof": {
+    "bytes": 4534533,
+    "sha256": "45d98b8e7b389b414a12a44c759b905181270f0cc72de0f544e825c14594c169",
+    "exactOwnConfigurationLocatorSupplement": {
+      "bytes": 4096,
+      "sha256": "a3d7fe1c5283679051d0f00d9166e7df150bc66c49ac3e1bc0bb1730675d2da4"
+    },
+    "immutableDocsProof": {
+      "bytes": 3269279,
+      "sha256": "d8b17d600c90c90237b288adf69d0467c431bb2fc13078d74e2e5d728a1c2e2f"
+    }
+  },
+  "atUTC": "2026-12-10T17:23:12.059837+00:00",
+  "immutableDocsCustody": {
+    "commit": "bf2862d1531eef0551526470ceb3bd3c1e95cdd5",
+    "tree": "fe8e2284b4f94dd628b2cf3650095d1859a6a410",
+    "soleParent": "3cb14ddf35a09cd1aff59766c96e2aefe4894f78",
+    "actualAuthorRef": "3cb14ddf35a09cd1aff59766c96e2aefe4894f78",
+    "unknownRefUpdateAttempts": 2,
+    "readback": {
+      "newDocs": 8,
+      "newDocBytes": 175328,
+      "retainedWholeBodies": 13,
+      "retainedWholeBytes": 661020,
+      "completeFinalPrefixes": 23,
+      "newDocTreeGETs": 4,
+      "reusedDocTreeGETs": 3
+    },
+    "boundary": "Fixed immutable docs commit read and qualified. Author ref remains at source; no successful docs-ref update, new mutation or peer HTTP fetch is claimed."
+  }
+}
