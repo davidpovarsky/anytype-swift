@@ -109,6 +109,8 @@ final class TemplatePickerViewModel: ObservableObject, OptionsItemProvider {
     let presentation: TemplatePickerPresentation
 
     @Published private(set) var items = [Item]()
+    @Published private(set) var catalogQuery = ""
+    private var catalogQueryRevision: UInt64 = 0
     @Published private(set) var selectedTemplate: TemplateID?
     @Published private(set) var isVisible = false
     @Published private(set) var isLoading = false
@@ -389,6 +391,59 @@ final class TemplatePickerViewModel: ObservableObject, OptionsItemProvider {
         if selectedTemplate != template { settingsOutputs.removeAll() }
         selectedTemplate = template
         interactionNotice = nil
+    }
+
+
+    // MARK: - Search and direct navigation of the original loaded catalog
+
+    /// The original SelectionSnapshot remains the authority for selecting a row.
+    /// Query correspondence is local UI state, never a native request or revision.
+    struct CatalogSnapshot: Equatable {
+        let selection: SelectionSnapshot
+        let queryRevision: UInt64
+        let query: [UInt8]
+        let results: [TemplateID]
+    }
+
+    var catalogHasQuery: Bool {
+        !catalogQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    var catalogItems: [Item] {
+        let query = catalogQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        return items.filter {
+            query.isEmpty || $0.object.objectName.range(
+                of: query, options: [.caseInsensitive, .diacriticInsensitive], locale: .current
+            ) != nil
+        }
+    }
+
+    var catalogSnapshot: CatalogSnapshot {
+        CatalogSnapshot(
+            selection: selectionSnapshot,
+            queryRevision: catalogQueryRevision,
+            query: Array(catalogQuery.utf8),
+            results: catalogItems.map(\.id)
+        )
+    }
+
+    var selectedTemplateIsOutsideCatalogResults: Bool {
+        guard let selected = selectedItem() else { return false }
+        return !catalogItems.contains { $0.id == selected.id }
+    }
+
+    func setCatalogQuery(_ value: String, from key: ReaderKey) {
+        guard key == readerKey, canChooseTemplate else { return }
+        guard !catalogQuery.utf8.elementsEqual(value.utf8) else { return }
+        catalogQueryRevision &+= 1
+        catalogQuery = value
+        // Preserve selectedTemplate, apply/default uncertainty and the reader key.
+    }
+
+    func chooseCatalogTemplate(_ template: TemplateID, from snapshot: CatalogSnapshot) {
+        guard canChooseTemplate, snapshot == catalogSnapshot,
+              snapshot.results.contains(template) else { return }
+        chooseTemplate(template, from: snapshot.selection)
     }
 
     func reloadTemplates() {

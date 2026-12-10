@@ -1,0 +1,533 @@
+{
+  "schema": "pinkha-distinct-original-template-catalog-semantic-source-peer/1",
+  "atUTC": "2026-12-10T05:08:27Z",
+  "reviewer": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+  "author": "agent-e6604d60d24c436c8a635beca4de9641",
+  "grantSHA256": "fe58bf532c56fb5e2d8e224dfeaf912cd1eaeb2649ae2a1a653154a08e35be97",
+  "task": "1221368151546953",
+  "taskState": "OPEN",
+  "base": "1da0b5c97818fcb1f341c67c7db5f4ec4b2b3539",
+  "source": "6547a435713059c9a929bbc20f3ce44b757af1a4",
+  "sourceTree": "867200ed569021040f47f7c14a506bba4b171bd2",
+  "final": "92757a957f9798ac6db7ad5ffd047bfe212783a2",
+  "finalTree": "e1d5616a5ff2eca4faa36bf5e61f6c1288d18357",
+  "normalOrderedChain": [
+    "1da0b5c97818fcb1f341c67c7db5f4ec4b2b3539",
+    "6547a435713059c9a929bbc20f3ce44b757af1a4",
+    "92757a957f9798ac6db7ad5ffd047bfe212783a2"
+  ],
+  "branch": "codex/chatgpt-wave15-next-original-template-catalog-navigation-20261210-r31",
+  "wholeSwiftBodies": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerView.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerView.swift",
+      "bytes": 9463,
+      "sha256": "d018bd5c639aa7163bc6342a4fa668f1a37dc30586200264cff21bff6f9a9b4c",
+      "gitBlob": "2401e3fa46c2f64917754ba79f9952025996335a"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerViewModel.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerViewModel.swift",
+      "bytes": 27061,
+      "sha256": "f006142c1a5a7ddd367c89c999a28f94feee11092beb373eed9e63b375b1311c",
+      "gitBlob": "94921438ba3d196255a47287ec88ebff3ee6dd84"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerView.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerView.swift",
+      "bytes": 14446,
+      "sha256": "c92c74dd57d740d829a808d02651e98143169886ed7306da312583a762f1d152",
+      "gitBlob": "4b107a5576a9890aaab7e3b91a42879b1efd3a76"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerViewModel.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerViewModel.swift",
+      "bytes": 30006,
+      "sha256": "ef56599470e070fee3b617172c6f6f1d69b477a41465eca048ba54e889f5b893",
+      "gitBlob": "30e3531328761307e64eb9f58d802fb4c778a4df"
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeTemplateCatalogNavigationTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/AnytypeTests/ObjectTypeTemplateCatalogNavigationTests.swift",
+      "bytes": 14867,
+      "sha256": "ab117b8b6b0120aaf000af16cd45f1fc3ab21879df4505ae250eea13d05ecee2",
+      "gitBlob": "739d61b587200997f430a117b9a5bfa5e89d064e"
+    },
+    {
+      "path": "AnytypeTests/TemplatePickerCatalogNavigationTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/AnytypeTests/TemplatePickerCatalogNavigationTests.swift",
+      "bytes": 14886,
+      "sha256": "da4dddea29dbd58c7425aaa0081c75b77373f990a3916cd386764dd63d561055",
+      "gitBlob": "fd1f5ebc9d4f7b99f29c859347674e50c6cc1ac3"
+    },
+    {
+      "path": "AnytypeTests/TemplateCatalogNavigationLifetimeTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/AnytypeTests/TemplateCatalogNavigationLifetimeTests.swift",
+      "bytes": 12880,
+      "sha256": "19e802a08d26d22125ace7227087567b0da1a954ecf47455db84646270ec0094",
+      "gitBlob": "6c2052b22a1d7cfb87ced9fd530dc99e4aa2fc22"
+    }
+  ],
+  "wholeSwiftBytes": 123609,
+  "sourceAnchors": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerView.swift",
+      "anchors": [
+        {
+          "text": "private var catalogSearch",
+          "line": 6
+        },
+        {
+          "text": "let snapshot = model.catalogSnapshot",
+          "line": 201
+        },
+        {
+          "text": "model.onCatalogTemplateTap(model: template.model, from: snapshot)",
+          "line": 209
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerViewModel.swift",
+      "anchors": [
+        {
+          "text": "struct CatalogSnapshot: Equatable",
+          "line": 241
+        },
+        {
+          "text": "var canSearchCatalog",
+          "line": 250
+        },
+        {
+          "text": "func setCatalogQuery",
+          "line": 288
+        },
+        {
+          "text": "func onCatalogTemplateTap",
+          "line": 297
+        },
+        {
+          "text": "private func isCurrentRow",
+          "line": 379
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerView.swift",
+      "anchors": [
+        {
+          "text": "private var catalogNavigation",
+          "line": 116
+        },
+        {
+          "text": "let key = viewModel.readerKey",
+          "line": 18
+        },
+        {
+          "text": "let snapshot = viewModel.catalogSnapshot",
+          "line": 118
+        },
+        {
+          "text": "viewModel.chooseCatalogTemplate(item.id, from: snapshot)",
+          "line": 198
+        },
+        {
+          "text": "viewModel.chooseTemplate($0, from: snapshot)",
+          "line": 290
+        },
+        {
+          "text": "let intent = viewModel.applyIntent",
+          "line": 314
+        }
+      ]
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerViewModel.swift",
+      "anchors": [
+        {
+          "text": "struct TemplateID: Hashable",
+          "line": 55
+        },
+        {
+          "text": "var canChooseTemplate",
+          "line": 232
+        },
+        {
+          "text": "struct CatalogSnapshot: Equatable",
+          "line": 401
+        },
+        {
+          "text": "func setCatalogQuery",
+          "line": 435
+        },
+        {
+          "text": "func chooseCatalogTemplate",
+          "line": 443
+        },
+        {
+          "text": "func startTemplateSubscription(_ key: ReaderKey)",
+          "line": 460
+        },
+        {
+          "text": "private func updateItems",
+          "line": 533
+        },
+        {
+          "text": "func onApplyButton(_ intent: ApplyIntent)",
+          "line": 595
+        },
+        {
+          "text": "fileprivate func forwardDefault",
+          "line": 715
+        }
+      ]
+    }
+  ],
+  "completeRelevantOriginalContractsReadForSemantics": [
+    {
+      "path": "Anytype/Sources/CoreLayer/Navigation/NavigationContext.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Anytype/Sources/CoreLayer/Navigation/NavigationContext.swift",
+      "bytes": 4317,
+      "sha256": "80b4f7a03e3c9cbac491fddb6c696e31a9fdfbe44d05d4e4311703bb70968e35",
+      "gitBlob": "fdcb608fcb2ad3ffeae59fd0cbb6856e3d3c1679",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol+Sync.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/contracts/Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol+Sync.swift",
+      "bytes": 3951,
+      "sha256": "40047a890f0ef35cb91abea72f47ea842455a07242e44067de1393c5eb710ef3",
+      "gitBlob": "c23b0ac5748a1029e507c4565decbcef8d46fb34",
+      "provenance": "Retained original Type workflow contract; preserved by normal current-base ancestry."
+    },
+    {
+      "path": "Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Anytype/Sources/Models/Documents/Document/BaseDocumentProtocol.swift",
+      "bytes": 960,
+      "sha256": "c41dd53747e0f8245aac0c173e0738cbcb8419f717a8f73ae05a6f11479f3b10",
+      "gitBlob": "ebd88df90a7355661c1adaa92000853df0410f9f",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/TemplatePreview/TemplatePreview.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-next-owned-original-consumer-preclaim-r31/inputs/Anytype/Sources/PresentationLayer/Common/SwiftUI/TemplatePreview/TemplatePreview.swift",
+      "bytes": 5222,
+      "sha256": "f731b4295198b9836ccfd2dee988f6bd00ae061671fb3356f017e3af14508b3b",
+      "gitBlob": "8c71f10e0bdad8b99fb035e3b056ec8123ddb4de",
+      "provenance": "Exact full original Git body already read at fixed current R28 1da0."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Common/SwiftUI/TemplatePreview/TemplatePreviewModel.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-next-owned-original-consumer-preclaim-r31/inputs/Anytype/Sources/PresentationLayer/Common/SwiftUI/TemplatePreview/TemplatePreviewModel.swift",
+      "bytes": 2345,
+      "sha256": "17fa8c73338e06f25f2667a334bf0b85a69eda743eb74c503263b47a87a1e82c",
+      "gitBlob": "9614d84137fa193cc30a971818803130fd2439d4",
+      "provenance": "Exact full original Git body already read at fixed current R28 1da0."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/EditorSetFlow/EditorSetCoordinatorView.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-next-owned-original-consumer-preclaim-r31/inputs/Anytype/Sources/PresentationLayer/Flows/EditorSetFlow/EditorSetCoordinatorView.swift",
+      "bytes": 2631,
+      "sha256": "e622e90e5b90eef3a63c24dac8f19333b85f1675699bfd035d405bf939587619",
+      "gitBlob": "318743daefdbf509d854c36001a4db875f5a65e4",
+      "provenance": "Exact full original Git body already read at fixed current R28 1da0."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/EditorSetFlow/EditorSetCoordinatorViewModel.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Anytype/Sources/PresentationLayer/Flows/EditorSetFlow/EditorSetCoordinatorViewModel.swift",
+      "bytes": 11642,
+      "sha256": "2e46e6f46ff5d79e4faf205909c04f0d47fd7709dac1d3b66f49d1b1a62433a9",
+      "gitBlob": "be0c18591cce77125149349dd6c138eafa86b43c",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/Flows/ObjectSettingsFlow/ObjectSettingsCoordinatorOutput.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Anytype/Sources/PresentationLayer/Flows/ObjectSettingsFlow/ObjectSettingsCoordinatorOutput.swift",
+      "bytes": 607,
+      "sha256": "8e8efb522079abef98f4b4c9b28de365fa91b4a84a7cd231c73323c3e2e218cc",
+      "gitBlob": "d3ed399332fec3e9a4e37dfa0a4ce6f8bff98ac3",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/SetObjectCreationSettingsCoordinator.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Anytype/Sources/PresentationLayer/ObjectCreationSettings/SetObjectCreationSettingsCoordinator.swift",
+      "bytes": 4318,
+      "sha256": "c82cb4ad37c6c31beafcc1a442cef59677a5db504672da24f3b92989d6c51622",
+      "gitBlob": "01b1c508b067a063ba59f1cb43fa9fd1394399c0",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/TemplatesCoordinator.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-next-owned-original-consumer-preclaim-r31/inputs/Anytype/Sources/PresentationLayer/ObjectCreationSettings/TemplatesCoordinator.swift",
+      "bytes": 10732,
+      "sha256": "a28b1d80b6e67024e71bc874274a243709adfcebba338248b60ffc95cafd0e1d",
+      "gitBlob": "98f00173f0dcbb69fbbea04a7615b842d9f1c219",
+      "provenance": "Exact full original Git body already read at fixed current R28 1da0."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Selection/EditableView.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/contracts/Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Selection/EditableView.swift",
+      "bytes": 1887,
+      "sha256": "4e60ae9451481c4d5eec24a63b67088f418cdada36e8a5764e3fac290dc5c6c7",
+      "gitBlob": "403234bf5dc30972aeabde939bc06440490f564f",
+      "provenance": "Retained original Type workflow contract; preserved by normal current-base ancestry."
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/Set/EditorSetModuleOutput.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/contracts/Anytype/Sources/PresentationLayer/TextEditor/Assembly/Set/EditorSetModuleOutput.swift",
+      "bytes": 1941,
+      "sha256": "30b47216499c7165f07ef7da4eca1920d78799f9dc1065752bdbd09435b61fdd",
+      "gitBlob": "f8864b030cc2755f78cc3305432cfa84896e8cc4",
+      "provenance": "Retained original Type workflow contract; preserved by normal current-base ancestry."
+    },
+    {
+      "path": "Anytype/Sources/ServiceLayer/Subscriptions/TemplatesSubscriptionService.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-next-owned-original-consumer-preclaim-r31/inputs/Anytype/Sources/ServiceLayer/Subscriptions/TemplatesSubscriptionService.swift",
+      "bytes": 1997,
+      "sha256": "f05f760fc3b59bf22f10dbf81fcfb791a5651ad74a3b0e756b648ea86a6d3bdc",
+      "gitBlob": "e90c1236ca30ef10b77100dcd06331f834a31df5",
+      "provenance": "Exact full original Git body already read at fixed current R28 1da0."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/Invocation.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Modules/ProtobufMessages/Sources/Invocation.swift",
+      "bytes": 6233,
+      "sha256": "bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e",
+      "gitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift",
+      "bytes": 3606,
+      "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0",
+      "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Modules/Services/Sources/Services/ObjectActions/ObjectActionsService.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Modules/Services/Sources/Services/ObjectActions/ObjectActionsService.swift",
+      "bytes": 9706,
+      "sha256": "892d9e23b11abddf1b14026801538c4b24f4dfc953d65a6af38b1c26d909212f",
+      "gitBlob": "7cd6726e2cb5efd0f0432bc01164f19e6e3fee0e",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Modules/Services/Sources/Services/ObjectActions/ObjectActionsServiceProtocol.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/finished-original-source-intake-r3/original-template-application-workflow-proposal-r1/inputs/Modules/Services/Sources/Services/ObjectActions/ObjectActionsServiceProtocol.swift",
+      "bytes": 3830,
+      "sha256": "b54a01ca82bb7a59e9939bdc39e80f8e941d38404f7fa35fe36860b23421bb65",
+      "gitBlob": "2d70454e9a376630fae93616ac4cbb45fce4cdce",
+      "provenance": "Retained original Template Application protected contract; original author proof, unchanged by this scope."
+    },
+    {
+      "path": "Modules/Services/Sources/Services/Templates/TemplatesService.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-next-owned-original-consumer-preclaim-r31/inputs/Modules/Services/Sources/Services/Templates/TemplatesService.swift",
+      "bytes": 3233,
+      "sha256": "4ed468112d54ca8ff9544ebddf0e8ffc5a82082825fdc4922657504f9aca5de6",
+      "gitBlob": "3e2dd365bf7f2e6a77ce6ef49de4e417aed9252d",
+      "provenance": "Exact full original Git body already read at fixed current R28 1da0."
+    }
+  ],
+  "protectedOriginalByteScope": {
+    "count": 36,
+    "qualification": "All complete retained original bodies checked; original provenance retained, with actual exact eight-leaf overlay preserving every external path. Not a fresh full HTTP-body read of old contracts."
+  },
+  "priorMethods": {
+    "type": 50,
+    "application": 58,
+    "wholeMethodsAndHelpersExact": true
+  },
+  "newMethods": {
+    "typeCatalog": 17,
+    "applicationCatalog": 18,
+    "lifetime": 12,
+    "total": 47,
+    "XCTAssert": 215,
+    "XCTUnwrap": 1,
+    "XCTFail": 4,
+    "execution": "NOT_RUN"
+  },
+  "mechanical": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-template-catalog-peer-r31/safe/INDEPENDENT_COMPLETE_TEMPLATE_CATALOG_SOURCE_AND_PUBLICATION_PROOF_R1.json",
+    "bytes": 141876,
+    "sha256": "3ca2580694724a5671707aa036584120d55f4a804c31081f43e0d77dc30a313c"
+  },
+  "canonicalTarget": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-template-catalog-peer-r31/safe/ORIGINAL_CANONICAL_TEMPLATE_CATALOG_FIXTURE_TARGET_BINDING_R1.json",
+    "bytes": 8318,
+    "sha256": "bd88f422df6ae93bf23d982149f14b97ccbf55a5164c9abd01b343beedd178a6"
+  },
+  "authorFinalHandoff": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/FINAL_ORIGINAL_TEMPLATE_CATALOG_AUTHOR_HANDOFF_R31.json",
+    "bytes": 18165,
+    "sha256": "bc4d0da26261d2aaac04c41ad8a9217a90fffd9f5f20eabc09f60eaeb6cf17f2"
+  },
+  "publication": {
+    "sourceFiles": 8,
+    "sourceBytes": 326097,
+    "finalFiles": 16,
+    "finalBytes": 523752,
+    "distinctCanonicalTreeObjects": 35,
+    "actualSourceTrees": 15,
+    "sourceBaseTrees": 15,
+    "finalCurrentVectors": 17,
+    "finalBaseVectors": 16,
+    "sourceChangedLeaves": 8,
+    "docsOnlyChangedLeaves": 8,
+    "sourceBodyReuseAtFinal": "exact same Git blobs",
+    "peerFreshCommitAndRef": true,
+    "peerFreshWholeHTTPBodyFetch": false,
+    "registerPrefixBytes": 198714,
+    "registerAppendixBytes": 3774
+  },
+  "reviewerDiagnostics": [
+    {
+      "kind": "PRIVATE_INTAKE_SERIALIZATION",
+      "disposition": "First invalid Unicode-padding packet retained; corrected from retained actual tool objects before claim/HB. No original source, public response or task mutation.",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-template-catalog-peer-r31/private/REVIEWER_INTAKE_SERIALIZATION_DIAGNOSTIC_R1.json"
+    },
+    {
+      "kind": "UNCHANGED_TREE_VECTOR_JOIN",
+      "disposition": "First checker missed unchanged docs/validation vector; retained full vector explicitly coupled and corrected checker passed. Source assertions/guards unchanged.",
+      "safeDiagnostic": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-template-catalog-peer-r31/safe/REVIEWER_UNCHANGED_DOCS_VECTOR_BINDING_DIAGNOSTIC_R1.json",
+        "bytes": 1485,
+        "sha256": "509d6213b23515358d3d270e3782e2366c15ecbec84ccb1599bfebc335e417dd"
+      },
+      "firstExit": 1,
+      "correctedExit": 0
+    }
+  ],
+  "execution": {
+    "Swift": "NOT_RUN",
+    "App47": "NOT_RUN",
+    "priorApp108": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mounted": "NOT_RUN",
+    "device": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "keyboard": "NOT_RUN",
+    "VoiceOver": "NOT_RUN",
+    "CI": "NOT_RUN"
+  },
+  "mutations": {
+    "authorSource": 0,
+    "provider": 0,
+    "Git": 0,
+    "Asana": 0,
+    "Mac": 0,
+    "SSH": 0,
+    "Swift": 0,
+    "Native": 0,
+    "CI": 0
+  },
+  "next": "Root can consume this exact source-only verdict for its separately authorized normal integration. Original runtime acceptance remains pending.",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_APP47_AND_NATIVE_ACCEPTANCE",
+  "actionableFindings": [],
+  "producerCorrectionRequested": false,
+  "reviewScope": "Full four current production bodies and all three new fixture bodies; complete forward/reverse source coverage; actual View callbacks read together with VM admission; complete relevant original caller/protocol/lifetime contracts and original shared fixture helper implementations. No duplicate source authoring or runtime execution.",
+  "disposition": [
+    {
+      "area": "Rendered callbacks and pre-admission correspondence",
+      "conclusion": "CLEAR",
+      "reason": "Both Views capture correspondence before the retained action is invoked. Type rows capture the original full preview and CatalogSnapshot. Application rows capture a CatalogSnapshot containing the original SelectionSnapshot. The VM checks current presentation, catalog/query revision, result membership and original identity before delegating to original onTemplateTap or chooseTemplate. Neither actual row callback samples a newer snapshot during invocation.",
+      "fixtures": [
+        "testRetainedRowCallbackRejectsAChangedQuery",
+        "testQueryABARejectsTheEarlierCapturedCatalogAction",
+        "testOldTypeRowCallbackCannotActOnIdenticalRowsAfterRetirement",
+        "testRetainedCatalogCallbackCannotChooseAfterQueryChanges",
+        "testQueryABADoesNotReadmitOldCatalogCallback"
+      ]
+    },
+    {
+      "area": "Query binding lifetime",
+      "conclusion": "CLEAR",
+      "reason": "Search bindings capture the existing presentation or ReaderKey. A stable live binding accepts consecutive keystrokes without restarting a reader; retirement or replacement rejects it. Raw UTF8 query changes advance a local revision, so returning to the same query does not revive an earlier row action. These values describe UI correspondence and grant no native authority or persistence acknowledgement.",
+      "fixtures": [
+        "testOneLiveSearchBindingAcceptsConsecutiveTypingWithoutReaderRestart",
+        "testOldTypeSearchBindingCannotChangeAReappearedPresentation",
+        "testOldApplicationReaderKeyCannotChangeAReappearedViewQuery",
+        "testChangedOriginalTypeSpaceRejectsSavedSearchAndChoice"
+      ]
+    },
+    {
+      "area": "Reordered or replaced catalog and exact destination",
+      "conclusion": "CLEAR_WITH_ORIGINAL_IDENTITY_BOUNDARIES",
+      "reason": "The application retains original raw-byte TemplateIDs and catalog revision. The type snapshot retains a revision for every templates assignment, raw row IDs and full preview values. Reorder, rename and equivalent re-emission invalidate old row callbacks. Original type-preview String Identifiable and isCurrentRow remain unchanged. Its Unicode fixture proves raw projection preservation; the application Unicode fixture additionally proves exact direct choice. This peer does not claim a rewrite of legacy type-renderer identity semantics.",
+      "fixtures": [
+        "testReorderRejectsSavedCallbackAndCurrentCallbackKeepsIdentity",
+        "testSameIDTitleReplacementInvalidatesTheCapturedRow",
+        "testEquivalentCatalogReemissionStillRetiresTheEarlierCallback",
+        "testCanonicallyEquivalentLookingIDsStayDistinctInProjection",
+        "testIdenticalTitlesKeepRawDistinctCanonicalIDs"
+      ]
+    },
+    {
+      "area": "Selection, preview and no-match state",
+      "conclusion": "CLEAR",
+      "reason": "Search filters loaded original titles in original order without mutating the original list, selecting the first result, rendering replacement editors or changing the selected preview/apply intent. The selected preview outside results remains selected and is named visibly. A vanished identity remains unavailable until an explicit current choice. Original TabView and full preview are retained. The type Add card stays explicit and is excluded from template match counts.",
+      "fixtures": [
+        "testEmptyQueryPreservesOriginalOrderDefaultAndAddCard",
+        "testNoMatchKeepsExplicitAddWithoutStartingAnyMutation",
+        "testQueryPreservesOrderAndDoesNotRenderOrSelectAnotherTemplate",
+        "testNoMatchRetainsSelectedPreviewAndOriginalApplyIntent",
+        "testMissingSelectionWaitsForAnExplicitFilteredChoice"
+      ]
+    },
+    {
+      "area": "Readonly inspection and actual caller",
+      "conclusion": "CLEAR",
+      "reason": "Inspection is not made dependent on edit permission. Existing write gates remain separate. Type selection forwards original objectID, Space and templateID through EditorSetModuleOutput/onObjectTypeSingleTemplateTap into the unchanged original Coordinator. Application selection retains actual BaseDocument identity/opened/details/type/Space predicates and original UIKit presentation-edge checks. Data-only input receives no fabricated editor/native authority.",
+      "fixtures": [
+        "testReadonlyCatalogSearchStillUsesOriginalInspectionRoute",
+        "testPermissionOnlyChangeKeepsReadonlySearchAndDefaultDecoration",
+        "testReadonlyTypeRouteCanSearchAndChooseWithoutAWriteGate",
+        "testReadonlyObjectCanInspectSearchResultsButCannotApply",
+        "testChangedActualDocumentTypeRejectsCatalogBeforeQueuedRefresh"
+      ]
+    },
+    {
+      "area": "Pending writes and unknown outcomes",
+      "conclusion": "CLEAR",
+      "reason": "All original create/apply reservations and service-return handling remain byte-exact. Search and choice cannot interrupt an active operation. Later catalog navigation preserves uncertain apply/error and original Void/default pending state, and cannot reopen another write. Original type failure/retry behavior is retained without claiming it is persistence recovery. No query event invokes mutation, auto-retry or rollback, and cancellation is not relabelled as drain.",
+      "fixtures": [
+        "testSearchAndClearLeaveOriginalFailureAndRetryStateIntact",
+        "testTypeSearchCannotInterruptOrDuplicateARetainedCreate",
+        "testRetainedApplyBlocksCatalogActionsAndItsUncertaintySurvivesLaterSearch",
+        "testOriginalVoidDefaultOutcomeRemainsUnknownAcrossCatalogNavigation"
+      ]
+    },
+    {
+      "area": "Subscription and actual child presentation lifetime",
+      "conclusion": "CLEAR",
+      "reason": "Query/direct choice do not change original reader keys or start/stop providers. Loading, rejected/foreign catalogs, renderer mismatch, ended reader, covered actual UIKit host and retired model remain unavailable for current actions. The complete original native start/stop/drain and render-correspondence code is unchanged. Original provider limit100/offset0, added-date descending order, Never publisher and suppressed start/stop errors remain limitations of loaded-row search.",
+      "fixtures": [
+        "testRepeatedQueriesDoNotRestartTheOriginalSubscription",
+        "testQueriesAndDirectChoicesDoNotCreateOrRestartNativeReaders",
+        "testRejectedOriginalCatalogCannotBeUnlockedBySearch",
+        "testRendererMismatchKeepsOriginalPreviewsBlockedDuringSearch",
+        "testCoveredActualApplicationHostCannotSearchOrChooseBehindItsChild",
+        "testSearchCannotReactivateAnEndedOriginalCatalogReader"
+      ]
+    },
+    {
+      "area": "Genuine fixtures, cleanup and original target",
+      "conclusion": "SOURCE_VALIDATED_NOT_EXECUTED",
+      "reason": "All 47 new method bodies were read. They exercise actual production model entry points, captured query/row actions, existing controlled original protocols and UIKit fixture edges; no production acceptance hooks or replacement catalog were added. Existing type fixture closes success/error scopes, releases gates and waits for task lifetime. Existing application fixture asserts real reader return/active count before emergency release. All 108 old methods and complete helper-containing files are unchanged. Canonical AnytypeTests source membership is separately qualified; no compiler/discovery outcome is claimed."
+    },
+    {
+      "area": "Hebrew, keyboard and accessibility",
+      "conclusion": "AUTHORED_SOURCE_ONLY",
+      "reason": "The real Views provide labelled search, clear, loaded/matched counts, no-match copy and submit-to-dismiss keyboard focus. Application result rows expose selection and a minimum hit height. Original Hebrew/English conventions and layout direction are retained. Mounted layout, VoiceOver, keyboard, focus, dynamic type and RTL behavior remain untested."
+    }
+  ],
+  "limits": [
+    "Swift/App/Native/mounted UI/keyboard/RTL/VoiceOver/device/CI were not executed.",
+    "No global catalog search, provider recovery, native revision, persistence acknowledgement, rollback, retry safety, account atomicity or other owner release is asserted.",
+    "The original type preview String-based identity remains its existing contract. Raw projected-ID preservation is distinct from reauthoring that renderer.",
+    "Original services, SDK/editor/Coordinator/providers and e660 source ownership remain held.",
+    "Source clearance does not close task 1221368151546953 or authorize integration, publication, Mac or Native execution."
+  ]
+}

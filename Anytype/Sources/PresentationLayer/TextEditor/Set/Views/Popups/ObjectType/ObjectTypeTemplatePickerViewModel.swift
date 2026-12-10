@@ -7,7 +7,12 @@ import AsyncAlgorithms
 
 @MainActor
 final class ObjectTypeTemplatePickerViewModel: ObservableObject {
-    @Published var templates = [TemplatePreviewViewModel]()
+    @Published var templates = [TemplatePreviewViewModel]() {
+        didSet { catalogRevision &+= 1 }
+    }
+    @Published private(set) var catalogQuery = ""
+    private var catalogQueryRevision: UInt64 = 0
+    private var catalogRevision: UInt64 = 0
     @Published var templatesCount = 0
     @Published var toastBarData: ToastBarData?
     @Published var isEditing = false
@@ -227,6 +232,74 @@ final class ObjectTypeTemplatePickerViewModel: ObservableObject {
         guard currentPresentation(matching: presentationID) != nil else { return }
         operationFailure = nil
         failedAction = nil
+    }
+
+
+    // MARK: - Search and direct navigation of the original loaded catalog
+
+    /// This is only a consumer/display correspondence. It grants no native authority.
+    struct CatalogSnapshot: Equatable {
+        let presentationID: UUID?
+        let catalogRevision: UInt64
+        let queryRevision: UInt64
+        let query: [UInt8]
+        let rowIDs: [[UInt8]]
+        let rows: [TemplatePreviewModel]
+    }
+
+    var canSearchCatalog: Bool {
+        guard let presentation else { return false }
+        return isCurrent(presentation) && !isLoadingTemplates && !isPerformingOperation
+    }
+
+    var catalogHasQuery: Bool {
+        !catalogQuery.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+    }
+
+    /// Preserve the original preview values/order and its explicit Add card.
+    /// This searches only the original subscription's loaded rows (up to100).
+    var catalogTemplates: [TemplatePreviewViewModel] {
+        let query = catalogQuery.trimmingCharacters(in: .whitespacesAndNewlines)
+        return templates.filter { row in
+            guard case .installed(let template) = row.model.mode else { return true }
+            return query.isEmpty || template.title.range(
+                of: query, options: [.caseInsensitive, .diacriticInsensitive], locale: .current
+            ) != nil
+        }
+    }
+
+    var catalogMatchCount: Int {
+        catalogTemplates.reduce(into: 0) { count, row in
+            if case .installed = row.model.mode { count += 1 }
+        }
+    }
+
+    var catalogSnapshot: CatalogSnapshot {
+        CatalogSnapshot(
+            presentationID: presentationID,
+            catalogRevision: catalogRevision,
+            queryRevision: catalogQueryRevision,
+            query: Array(catalogQuery.utf8),
+            rowIDs: templates.map { Array($0.id.utf8) },
+            rows: templates.map(\.model)
+        )
+    }
+
+    func setCatalogQuery(_ value: String, presentationID: UUID?) {
+        guard currentPresentation(matching: presentationID) != nil,
+              canSearchCatalog else { return }
+        guard !catalogQuery.utf8.elementsEqual(value.utf8) else { return }
+        catalogQueryRevision &+= 1
+        catalogQuery = value
+        // No selection, subscription, write or failure state is changed.
+    }
+
+    func onCatalogTemplateTap(model: TemplatePreviewModel, from snapshot: CatalogSnapshot) {
+        guard canSearchCatalog, snapshot == catalogSnapshot,
+              catalogTemplates.contains(where: {
+                  $0.id.utf8.elementsEqual(model.id.utf8) && $0.model == model
+              }) else { return }
+        onTemplateTap(model: model, presentationID: snapshot.presentationID)
     }
 
     // MARK: - Original operation admission

@@ -3,6 +3,7 @@ import SwiftUI
 struct TemplatePickerView: View {
     @StateObject var viewModel: TemplatePickerViewModel
     private let expectedModel: UUID
+    @FocusState private var catalogSearchFocused: Bool
 
     init(viewModel: TemplatePickerViewModel) {
         expectedModel = viewModel.identity
@@ -41,6 +42,7 @@ struct TemplatePickerView: View {
 
             Spacer.fixedHeight(6)
             workflowStatus
+            catalogNavigation
             contentView
 
             if viewModel.showApplyButton {
@@ -110,6 +112,135 @@ struct TemplatePickerView: View {
         }
     }
 
+
+    private var catalogNavigation: some View {
+        let key = viewModel.readerKey
+        let snapshot = viewModel.catalogSnapshot
+        let results = viewModel.catalogItems
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityHidden(true)
+                TextField(
+                    TemplatePickerViewModel.text("Search loaded templates", "חיפוש בתבניות שנטענו"),
+                    text: Binding(
+                        get: { viewModel.catalogQuery },
+                        set: { viewModel.setCatalogQuery($0, from: key) }
+                    )
+                )
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .focused($catalogSearchFocused)
+                .onSubmit { catalogSearchFocused = false }
+                .accessibilityLabel(
+                    TemplatePickerViewModel.text("Search loaded templates", "חיפוש בתבניות שנטענו")
+                )
+                .accessibilityIdentifier("original-template-catalog-search")
+
+                if !viewModel.catalogQuery.isEmpty {
+                    Button {
+                        viewModel.setCatalogQuery("", from: key)
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(TemplatePickerViewModel.text("Clear search", "ניקוי החיפוש"))
+                    .accessibilityIdentifier("original-template-catalog-clear")
+                }
+            }
+            .padding(10)
+            .background(Color.Shape.primary)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .disabled(!viewModel.canChooseTemplate)
+
+            if viewModel.catalogIsCurrent {
+                AnytypeText(
+                    TemplatePickerViewModel.text(
+                        "\(results.count) of \(viewModel.items.count) loaded templates",
+                        "\(results.count) מתוך \(viewModel.items.count) תבניות שנטענו"
+                    ),
+                    style: .caption1Regular
+                )
+                .foregroundStyle(Color.Text.secondary)
+                .accessibilityIdentifier("original-template-catalog-count")
+            }
+
+            if let selected = viewModel.selectedItem() {
+                AnytypeText(
+                    TemplatePickerViewModel.text(
+                        "Selected preview: \(catalogTitle(selected))",
+                        "התבנית שנבחרה לתצוגה: \(catalogTitle(selected))"
+                    ),
+                    style: .caption1Regular
+                )
+                .accessibilityIdentifier("original-template-catalog-selected")
+                if viewModel.selectedTemplateIsOutsideCatalogResults {
+                    AnytypeText(
+                        TemplatePickerViewModel.text(
+                            "The selected template is outside these search results; its preview and selection are unchanged.",
+                            "התבנית שנבחרה אינה בתוצאות החיפוש האלה; הבחירה והתצוגה שלה נשמרו."
+                        ),
+                        style: .caption1Regular
+                    )
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityIdentifier("original-template-catalog-selection-outside-results")
+                }
+            }
+
+            if !results.isEmpty {
+                ScrollView(.vertical) {
+                    LazyVStack(alignment: .leading, spacing: 0) {
+                        ForEach(results) { item in
+                            Button {
+                                viewModel.chooseCatalogTemplate(item.id, from: snapshot)
+                                catalogSearchFocused = false
+                            } label: {
+                                HStack(spacing: 8) {
+                                    AnytypeText(catalogTitle(item), style: .uxBodyRegular)
+                                        .frame(maxWidth: .infinity, alignment: .leading)
+                                    if item.id == viewModel.selectedTemplate {
+                                        Image(systemName: "checkmark")
+                                            .accessibilityHidden(true)
+                                    }
+                                }
+                                .frame(minHeight: 44)
+                                .contentShape(Rectangle())
+                            }
+                            .buttonStyle(.plain)
+                            .disabled(!viewModel.canChooseTemplate)
+                            .accessibilityValue(
+                                item.id == viewModel.selectedTemplate
+                                    ? TemplatePickerViewModel.text("Selected", "נבחרה") : ""
+                            )
+                        }
+                    }
+                }
+                .frame(maxHeight: 144)
+                .accessibilityIdentifier("original-template-catalog-results")
+            } else if viewModel.catalogIsCurrent && !viewModel.items.isEmpty && viewModel.catalogHasQuery {
+                AnytypeText(
+                    TemplatePickerViewModel.text(
+                        "No loaded templates match this search.",
+                        "אין תבניות טעונות שתואמות לחיפוש."
+                    ),
+                    style: .uxBodyRegular
+                )
+                .accessibilityIdentifier("original-template-catalog-no-matches")
+            }
+        }
+        .padding(.horizontal, 20)
+        .padding(.vertical, 8)
+    }
+
+    private func catalogTitle(_ item: TemplatePickerViewModel.Item) -> String {
+        item.object.objectName.isEmpty
+            ? TemplatePickerViewModel.text("Untitled template", "תבנית ללא שם")
+            : item.object.objectName
+    }
+
     private func noticeView(_ text: String) -> some View {
         AnytypeText(text, style: .uxBodyRegular)
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -141,33 +272,17 @@ struct TemplatePickerView: View {
         } else if viewModel.selectedItem() == nil {
             // No TabView is bound to a vanished selection. Its automatic page
             // fallback cannot silently select the replacement at an old index.
-            let snapshot = viewModel.selectionSnapshot
-            ScrollView {
-                VStack(alignment: .leading, spacing: 12) {
-                    AnytypeText(
-                        TemplatePickerViewModel.text(
-                            "The selected template is unavailable. Choose a template to inspect it.",
-                            "התבנית שנבחרה אינה זמינה. יש לבחור תבנית כדי לעיין בה."
-                        ),
-                        style: .uxBodyRegular
-                    )
-                    ForEach(viewModel.items) { item in
-                        Button {
-                            viewModel.chooseTemplate(item.id, from: snapshot)
-                        } label: {
-                            AnytypeText(
-                                item.object.objectName.isEmpty
-                                    ? TemplatePickerViewModel.text("Untitled template", "תבנית ללא שם")
-                                    : item.object.objectName,
-                                style: .uxBodyRegular
-                            )
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                        }
-                        .disabled(!viewModel.canChooseTemplate)
-                    }
-                }
-                .padding(20)
+            VStack(alignment: .leading, spacing: 12) {
+                AnytypeText(
+                    TemplatePickerViewModel.text(
+                        "The selected template is unavailable. Choose a template from the catalog above to inspect it.",
+                        "התבנית שנבחרה אינה זמינה. יש לבחור תבנית מהקטלוג שמעל כדי לעיין בה."
+                    ),
+                    style: .uxBodyRegular
+                )
+                Spacer()
             }
+            .padding(20)
         } else {
             let snapshot = viewModel.selectionSnapshot
             TabView(selection: Binding<TemplatePickerViewModel.TemplateID?>(
