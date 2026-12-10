@@ -1,0 +1,670 @@
+{
+  "schema": "original-type-management-fixture-source/4",
+  "new": [
+    {
+      "path": "AnytypeTests/ObjectTypeManagementLifetimeTests.swift",
+      "count": 21,
+      "priorAuthoredMethodsPreserved": 20,
+      "methods": [
+        {
+          "name": "testDeleteRequiresExplicitConfirmationBeforeTheOriginalService",
+          "bytes": 812,
+          "sha256": "3bfa52b2ced244ffa4b45c870bb148f604624380f19275154fbce7195b70a5df",
+          "bodyUTF8": "    func testDeleteRequiresExplicitConfirmationBeforeTheOriginalService() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let row = try f.snapshot()\n            f.model().performTypeManagement(.delete, snapshot: row)\n            let confirmation = try XCTUnwrap(f.model().deleteConfirmation)\n            XCTAssertEqual(confirmation.snapshot.type, row.type)\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertFalse(f.model().canBeginSelection)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n            f.model().cancelTypeDeletion(id: confirmation.id)\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertTrue(f.model().canBeginSelection)\n        }\n    }"
+        },
+        {
+          "name": "testConfirmedDeleteUsesExactOriginalIdentityAndRefreshesOnlyAfterReturn",
+          "bytes": 1641,
+          "sha256": "66bd536c64e752d4241a6a47ab0727e92c83726e0e3a84284e270c47219f020d",
+          "bodyUTF8": "    func testConfirmedDeleteUsesExactOriginalIdentityAndRefreshesOnlyAfterReturn() async throws {\n        try await withObjectTypeManagementFixture { f in\n            let detail = f.details(\"שָׁלוֹם 👩🏽‍💻\", id: \"type-e\\u{0301}\")\n            try await f.load(objects: [detail])\n            let row = try f.snapshot()\n            let attempt = try f.confirmDeletion(row)\n            XCTAssertTrue(f.model().isManagingType)\n            XCTAssertEqual(Array(try XCTUnwrap(f.model().managingTypeID).utf8), Array(detail.id.utf8))\n            XCTAssertNil(f.model().deleteConfirmation)\n            let request = try await f.waitForDeletion(0)\n            XCTAssertEqual(Array(request.typeID.utf8), Array(detail.id.utf8))\n            XCTAssertEqual(Array(request.spaceID.utf8), Array(f.spaceID.utf8))\n            XCTAssertEqual(try f.snapshot().type, row.type)\n            XCTAssertTrue(f.completions.isEmpty)\n            let first = await f.reads.requestCount\n            try await f.deletions.complete(0)\n            try await f.finishSearch(attempt, startingAt: first, objects: [])\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertNil(f.model().managementFailure)\n            XCTAssertFalse(f.model().hasCompletedSelection)\n            guard case .emptyScreen = f.model().state else { return XCTFail(\"Expected actual empty read\") }\n            let cancelled = await f.deletions.wasCancelledOnReturn(0)\n            let active = await f.deletions.activeCount\n            XCTAssertEqual(cancelled, false)\n            XCTAssertEqual(active, 0)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testPendingDeleteExcludesDuplicateMutationSelectionClipboardAndCreation",
+          "bytes": 1883,
+          "sha256": "ea9007e62b7b15e84f28019ad462e039464785266f681bff5dda1022eb2e0dd8",
+          "bodyUTF8": "    func testPendingDeleteExcludesDuplicateMutationSelectionClipboardAndCreation() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(pinned: [f.details(\"pinned\")])\n            let row = try f.snapshot()\n            let pin = try f.snapshot(.pins)\n            f.model().performTypeManagement(.delete, snapshot: row)\n            let prompt = try XCTUnwrap(f.model().deleteConfirmation)\n            let attempt = f.capture { f.model().confirmTypeDeletion(prompt) }\n            let duplicate = f.capture { f.model().confirmTypeDeletion(prompt) }\n            _ = try await f.waitForDeletion(0)\n            f.model().performTypeManagement(.pin, snapshot: row)\n            f.model().performTypeManagement(.unpin, snapshot: pin)\n            f.model().performTypeManagement(.setDefault, snapshot: row)\n            f.model().performTypeManagement(.delete, snapshot: row)\n            f.model().didSelectType(row.type, section: row.section, requestID: row.requestID)\n            f.pasteboard.setSlots(true)\n            let paste = f.capture { f.model().createObjectFromClipboard() }\n            f.model().createType(name: \"no competing creation\")\n            try await f.waitForAttempt(duplicate)\n            try await f.waitForAttempt(paste)\n            XCTAssertNil(f.model().newTypeInfo)\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertTrue(f.provider.writes.isEmpty)\n            XCTAssertTrue(f.completions.isEmpty)\n            XCTAssertEqual(f.pasteboard.emptyReadCount, 0)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 1)\n            let first = await f.reads.requestCount\n            try await f.deletions.complete(0)\n            try await f.finishSearch(attempt, startingAt: first, objects: [])\n        }\n    }"
+        },
+        {
+          "name": "testQueryReplacementWhileDeleteDrainsDoesNotCancelOrPublishOldRows",
+          "bytes": 1050,
+          "sha256": "4b11f767867845d24dd528bc5cdfdb0862dcce38ce63ab18a669a8b15db26113",
+          "bodyUTF8": "    func testQueryReplacementWhileDeleteDrainsDoesNotCancelOrPublishOldRows() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let old = try f.snapshot()\n            let attempt = try f.confirmDeletion(old)\n            _ = try await f.waitForDeletion(0)\n            try await f.replaceQuery(\"new query\", objects: [f.details(\"current\")])\n            XCTAssertTrue(f.model().isManagingType)\n            XCTAssertEqual(try f.snapshot().type.id, \"type-current\")\n            let first = await f.reads.requestCount\n            try await f.deletions.complete(0)\n            try await f.finishSearch(attempt, startingAt: first, query: \"new query\",\n                                     objects: [f.details(\"current-after-return\")])\n            XCTAssertEqual(try f.snapshot().type.id, \"type-current-after-return\")\n            let cancelled = await f.deletions.wasCancelledOnReturn(0)\n            XCTAssertEqual(cancelled, false)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testDisappearAndReappearKeepDeleteBusyUntilTheOriginalReturn",
+          "bytes": 1291,
+          "sha256": "292fc066eafa0f2698dabdb36de9d66a811c592cda08fd2cef21af1811bceb57",
+          "bodyUTF8": "    func testDisappearAndReappearKeepDeleteBusyUntilTheOriginalReturn() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let attempt = try f.confirmDeletion(try f.snapshot())\n            _ = try await f.waitForDeletion(0)\n            f.model().onDisappear()\n            XCTAssertTrue(f.model().isManagingType)\n            try await f.load(query: \"returned\", objects: [f.details(\"returned\")])\n            let current = try f.snapshot()\n            f.model().performTypeManagement(.delete, snapshot: current)\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertFalse(f.model().canSelectType(current.type, section: current.section,\n                                                   requestID: current.requestID))\n            let first = await f.reads.requestCount\n            try await f.deletions.complete(0)\n            try await f.finishSearch(attempt, startingAt: first, query: \"returned\",\n                                     objects: [f.details(\"returned\")])\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertTrue(f.model().canBeginSelection)\n            let cancelled = await f.deletions.wasCancelledOnReturn(0)\n            XCTAssertEqual(cancelled, false)\n        }\n    }"
+        },
+        {
+          "name": "testReleasedOwnerDoesNotCancelAnAdmittedDeleteOrReceiveItsResult",
+          "bytes": 918,
+          "sha256": "8d008e774d9ef6743fdfb5e2de18d063b3f9b6d89101a594fb7615942b010517",
+          "bodyUTF8": "    func testReleasedOwnerDoesNotCancelAnAdmittedDeleteOrReceiveItsResult() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let attempt = try f.confirmDeletion(try f.snapshot())\n            _ = try await f.waitForDeletion(0)\n            weak var owner = f.model()\n            let readsBefore = await f.reads.requestCount\n            f.release()\n            XCTAssertNil(owner)\n            try await f.deletions.complete(0)\n            try await f.waitForAttempt(attempt)\n            let cancelled = await f.deletions.wasCancelledOnReturn(0)\n            let readsAfter = await f.reads.requestCount\n            let active = await f.deletions.activeCount\n            XCTAssertEqual(cancelled, false)\n            XCTAssertEqual(readsAfter, readsBefore)\n            XCTAssertEqual(active, 0)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testDisappearanceBeforeTaskEntryRetiresTheDeleteWithoutDispatch",
+          "bytes": 542,
+          "sha256": "35cfedd1b6c2e4d7a31b28fd1bef8c2c87aa99099485c64623b6e62d030885b2",
+          "bodyUTF8": "    func testDisappearanceBeforeTaskEntryRetiresTheDeleteWithoutDispatch() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let attempt = try f.confirmDeletion(try f.snapshot())\n            f.model().onDisappear()\n            try await f.waitForAttempt(attempt)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertNil(f.model().managementFailure)\n        }\n    }"
+        },
+        {
+          "name": "testReleasedOwnerBeforeTaskEntryDoesNotDispatchDelete",
+          "bytes": 484,
+          "sha256": "91ed615c46c62dad07469490a5504612cbc28982fa8405268da79869eaff1341",
+          "bodyUTF8": "    func testReleasedOwnerBeforeTaskEntryDoesNotDispatchDelete() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let attempt = try f.confirmDeletion(try f.snapshot())\n            weak var owner = f.model()\n            f.release()\n            XCTAssertNil(owner)\n            try await f.waitForAttempt(attempt)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testPermissionRemovalAfterRenderingIsReadAgainAtConfirmation",
+          "bytes": 795,
+          "sha256": "d7f36106a71d652e9ba3cdebd2012002f0bedd090653e5a0baa8aac39ebce13f",
+          "bodyUTF8": "    func testPermissionRemovalAfterRenderingIsReadAgainAtConfirmation() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let row = try f.snapshot()\n            f.model().performTypeManagement(.delete, snapshot: row)\n            let prompt = try XCTUnwrap(f.model().deleteConfirmation)\n            f.participants.removeParticipant()\n            XCTAssertTrue(f.model().participantCanEdit)\n            let attempt = f.capture { f.model().confirmTypeDeletion(prompt) }\n            try await f.waitForAttempt(attempt)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertNil(f.model().deleteConfirmation)\n        }\n    }"
+        },
+        {
+          "name": "testPermissionRemovalBeforeTaskEntryPreventsTheNativeCall",
+          "bytes": 547,
+          "sha256": "3bf94cbeced4e15d88b21552c15e73a2a0c4236df33916a00948c1607818ab95",
+          "bodyUTF8": "    func testPermissionRemovalBeforeTaskEntryPreventsTheNativeCall() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let attempt = try f.confirmDeletion(try f.snapshot())\n            f.participants.removeParticipant()\n            try await f.waitForAttempt(attempt)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertNil(f.model().managementFailure)\n        }\n    }"
+        },
+        {
+          "name": "testDeleteFailureRetainsTargetUncertaintyAcrossExplicitReadRefresh",
+          "bytes": 2157,
+          "sha256": "bd07c92c24895d7d7bffde3ee87c60b4874e0783a903d9941a5f80f5a7920ac6",
+          "bodyUTF8": "    func testDeleteFailureRetainsTargetUncertaintyAcrossExplicitReadRefresh() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(objects: [f.details(\"target\"), f.details(\"other\")])\n            let row = try f.snapshot(id: \"type-target\")\n            let attempt = try f.confirmDeletion(row)\n            _ = try await f.waitForDeletion(0)\n            try await f.deletions.fail(0)\n            try await f.waitForAttempt(attempt)\n            let failure = try XCTUnwrap(f.model().managementFailure)\n            XCTAssertTrue(failure.deletionOutcomeIsUncertain)\n            XCTAssertEqual(failure.snapshot.type, row.type)\n            XCTAssertEqual(failure.message, ObjectTypeManagementFixtureError.serviceFailure.localizedDescription)\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertFalse(f.model().canSelectType(row.type, section: row.section, requestID: row.requestID))\n            let first = await f.reads.requestCount\n            let refresh = f.capture { f.model().retrySearch() }\n            try await f.finishSearch(refresh, startingAt: first,\n                                     objects: [f.details(\"target\"), f.details(\"other\")])\n            let current = try f.snapshot(id: \"type-target\")\n            let other = try f.snapshot(id: \"type-other\")\n            XCTAssertTrue(try XCTUnwrap(f.model().managementFailure).deletionOutcomeIsUncertain)\n            XCTAssertFalse(f.model().canManageType(.delete, snapshot: current))\n            XCTAssertFalse(f.model().canManageType(.delete, snapshot: other))\n            XCTAssertFalse(f.model().canSelectType(current.type, section: current.section,\n                                                   requestID: current.requestID))\n            XCTAssertTrue(f.model().canSelectType(other.type, section: other.section, requestID: other.requestID))\n            f.model().performTypeManagement(.delete, snapshot: current)\n            XCTAssertNil(f.model().deleteConfirmation)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testProviderCancellationErrorIsNotTreatedAsAnUnappliedDeletion",
+          "bytes": 729,
+          "sha256": "c14eab03fbd3c6fd939ba7e76526f825856f658464907b57914be67b75fd0788",
+          "bodyUTF8": "    func testProviderCancellationErrorIsNotTreatedAsAnUnappliedDeletion() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let attempt = try f.confirmDeletion(try f.snapshot())\n            _ = try await f.waitForDeletion(0)\n            try await f.deletions.fail(0, cancellation: true)\n            try await f.waitForAttempt(attempt)\n            let cancelled = await f.deletions.wasCancelledOnReturn(0)\n            XCTAssertEqual(cancelled, false)\n            XCTAssertTrue(try XCTUnwrap(f.model().managementFailure).deletionOutcomeIsUncertain)\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testLateFailureRetainsItsSafetyRecordAcrossANewAppearance",
+          "bytes": 1242,
+          "sha256": "a52c134be462cf268e248e7c942cd88563982aeb6757d369f58b8b1f7d67a1a1",
+          "bodyUTF8": "    func testLateFailureRetainsItsSafetyRecordAcrossANewAppearance() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(objects: [f.details(\"old\")])\n            let old = try f.snapshot()\n            let attempt = try f.confirmDeletion(old)\n            _ = try await f.waitForDeletion(0)\n            f.model().onDisappear()\n            try await f.load(query: \"new\", objects: [f.details(\"current\")])\n            try await f.deletions.fail(0)\n            try await f.waitForAttempt(attempt)\n            XCTAssertEqual(try XCTUnwrap(f.model().managementFailure).snapshot.type, old.type)\n            XCTAssertEqual(try f.snapshot().type.id, \"type-current\")\n            f.model().onDisappear()\n            try await f.load(query: \"old again\", objects: [f.details(\"old\")])\n            let returned = try f.snapshot()\n            XCTAssertFalse(f.model().canSelectType(returned.type, section: returned.section,\n                                                   requestID: returned.requestID))\n            XCTAssertTrue(try XCTUnwrap(f.model().managementFailure).deletionOutcomeIsUncertain)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testSuccessfulDeleteWithFailedRefreshReportsReadFailureWithoutInventingRows",
+          "bytes": 866,
+          "sha256": "a65336edd743b468d94ca26f9fae7a54ea12bc643475f38c6cd5bcdc6f27ec59",
+          "bodyUTF8": "    func testSuccessfulDeleteWithFailedRefreshReportsReadFailureWithoutInventingRows() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let attempt = try f.confirmDeletion(try f.snapshot())\n            _ = try await f.waitForDeletion(0)\n            let first = await f.reads.requestCount\n            try await f.deletions.complete(0)\n            _ = try await f.waitForRead(first)\n            try await f.reads.fail(first)\n            try await f.waitForAttempt(attempt)\n            guard case .failed(let query, _) = f.model().state else { return XCTFail(\"Expected genuine read failure\") }\n            XCTAssertEqual(query, \"\")\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertNil(f.model().managementFailure)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testPinFailureIsVisibleAndRetrySearchDoesNotReplayTheMutation",
+          "bytes": 1600,
+          "sha256": "bdda593fb8aea765369e5372f817162885e149579ab8f8bc369e78229a0627b6",
+          "bodyUTF8": "    func testPinFailureIsVisibleAndRetrySearchDoesNotReplayTheMutation() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let row = try f.snapshot()\n            f.preferences.setFailure(true)\n            f.model().performTypeManagement(.pin, snapshot: row)\n            XCTAssertEqual(f.preferences.calls.count, 1)\n            XCTAssertEqual(f.model().managementFailure?.action, .pin)\n            XCTAssertEqual(f.model().managementFailure?.message,\n                           ObjectTypeManagementFixtureError.serviceFailure.localizedDescription)\n            XCTAssertFalse(f.model().isManagingType)\n            XCTAssertEqual(try f.snapshot().type, row.type)\n            let first = await f.reads.requestCount\n            let refresh = f.capture { f.model().retrySearch() }\n            try await f.finishSearch(refresh, startingAt: first, objects: [f.details(\"target\")])\n            XCTAssertEqual(f.preferences.calls.count, 1)\n            XCTAssertNotNil(f.model().managementFailure)\n            f.preferences.setFailure(false)\n            let current = try f.snapshot()\n            let secondRead = await f.reads.requestCount\n            let retry = f.capture { f.model().performTypeManagement(.pin, snapshot: current) }\n            try await f.finishSearch(retry, startingAt: secondRead, pinned: [f.details(\"target\")], objects: [])\n            XCTAssertEqual(f.preferences.calls.count, 2)\n            XCTAssertNil(f.model().managementFailure)\n            XCTAssertEqual(try f.snapshot(.pins).type.id, \"type-target\")\n        }\n    }"
+        },
+        {
+          "name": "testUnpinFailureDoesNotOptimisticallyRemoveTheOriginalPinnedRow",
+          "bytes": 692,
+          "sha256": "69be264b36d4c097e4d5e024de7d0e3e923e9c820e6621a299ec823bb49fc1be",
+          "bodyUTF8": "    func testUnpinFailureDoesNotOptimisticallyRemoveTheOriginalPinnedRow() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(pinned: [f.details(\"pinned\")])\n            let row = try f.snapshot(.pins)\n            f.preferences.setFailure(true)\n            f.model().performTypeManagement(.unpin, snapshot: row)\n            XCTAssertEqual(f.preferences.calls.count, 1)\n            XCTAssertEqual(f.preferences.calls.first?.kind, \"unpin\")\n            XCTAssertEqual(try f.snapshot(.pins).type, row.type)\n            XCTAssertEqual(f.model().managementFailure?.action, .unpin)\n            XCTAssertFalse(f.model().isManagingType)\n        }\n    }"
+        },
+        {
+          "name": "testReadOnlyParticipantCanUseLocalPinAndDefaultPreferences",
+          "bytes": 1515,
+          "sha256": "904500d1a685f17b6e82afbe9f357577eec5e0e291ebbefd1cf00c412cfcebb3",
+          "bodyUTF8": "    func testReadOnlyParticipantCanUseLocalPinAndDefaultPreferences() async throws {\n        try await withObjectTypeManagementFixture(editable: false) { f in\n            try await f.load()\n            var row = try f.snapshot()\n            XCTAssertFalse(f.model().canManageType(.delete, snapshot: row))\n            XCTAssertTrue(f.model().canManageType(.pin, snapshot: row))\n            XCTAssertTrue(f.model().canManageType(.setDefault, snapshot: row))\n            var first = await f.reads.requestCount\n            var attempt = f.capture { f.model().performTypeManagement(.pin, snapshot: row) }\n            try await f.finishSearch(attempt, startingAt: first, pinned: [f.details(\"target\")], objects: [])\n            row = try f.snapshot(.pins)\n            first = await f.reads.requestCount\n            attempt = f.capture { f.model().performTypeManagement(.setDefault, snapshot: row) }\n            XCTAssertEqual(f.provider.writes.count, 1)\n            XCTAssertEqual(f.provider.writes.first?.type, row.type)\n            XCTAssertEqual(f.provider.writes.first?.spaceID, f.spaceID)\n            XCTAssertEqual(f.provider.writes.first?.isNavigation, true)\n            guard case .loading = f.model().state else { return XCTFail(\"Expected original read after preference return\") }\n            try await f.finishSearch(attempt, startingAt: first, pinned: [f.details(\"target\")], objects: [])\n            XCTAssertTrue(try f.snapshot(.pins).isDefault)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testSynchronousPinReentryCannotStartAnotherManagementOperation",
+          "bytes": 1260,
+          "sha256": "5e2aee9aadb2d039dc95167a84b78858033f225f6da2c140741d4e66c032b039",
+          "bodyUTF8": "    func testSynchronousPinReentryCannotStartAnotherManagementOperation() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let row = try f.snapshot()\n            f.preferences.setHook { [weak f] in\n                MainActor.assumeIsolated {\n                    guard let f else { return }\n                    XCTAssertTrue(f.model().isManagingType)\n                    f.model().performTypeManagement(.pin, snapshot: row)\n                    f.model().performTypeManagement(.delete, snapshot: row)\n                    f.model().performTypeManagement(.setDefault, snapshot: row)\n                    f.model().didSelectType(row.type, section: row.section, requestID: row.requestID)\n                }\n            }\n            let first = await f.reads.requestCount\n            let attempt = f.capture { f.model().performTypeManagement(.pin, snapshot: row) }\n            try await f.finishSearch(attempt, startingAt: first, pinned: [f.details(\"target\")], objects: [])\n            XCTAssertEqual(f.preferences.calls.count, 1)\n            XCTAssertTrue(f.provider.writes.isEmpty)\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testPendingOriginalInstallExcludesEveryManagementAction",
+          "bytes": 1221,
+          "sha256": "23f4b0d3df25aa2a3cb548db21c662174014345a1f172bff3b3f47057a9976f8",
+          "bodyUTF8": "    func testPendingOriginalInstallExcludesEveryManagementAction() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(query: \"library\", library: [f.details(\"source\", space: \"original-library\")])\n            let installed = try f.snapshot()\n            let library = try f.snapshot(.library)\n            let attempt = f.capture {\n                f.model().didSelectType(library.type, section: library.section, requestID: library.requestID)\n            }\n            _ = try await f.waitForInstall(0)\n            f.model().performTypeManagement(.delete, snapshot: installed)\n            f.model().performTypeManagement(.pin, snapshot: installed)\n            f.model().performTypeManagement(.setDefault, snapshot: installed)\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertTrue(f.provider.writes.isEmpty)\n            let deletes = await f.deletions.requestCount\n            XCTAssertEqual(deletes, 0)\n            try await f.workspace.complete(0, with: f.details(\"installed\"))\n            try await f.waitForAttempt(attempt)\n            XCTAssertEqual(f.completions.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testLocalPreferenceOnAnotherTypeCannotEraseAnUncertainDeletion",
+          "bytes": 1382,
+          "sha256": "432b022937913f0b2c886c8b8d3fbe5ad32a12a5558333ec081db3998ae37413",
+          "bodyUTF8": "    func testLocalPreferenceOnAnotherTypeCannotEraseAnUncertainDeletion() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(objects: [f.details(\"target\"), f.details(\"other\")])\n            let target = try f.snapshot(id: \"type-target\")\n            let deletion = try f.confirmDeletion(target)\n            _ = try await f.waitForDeletion(0)\n            try await f.deletions.fail(0)\n            try await f.waitForAttempt(deletion)\n            let other = try f.snapshot(id: \"type-other\")\n            let first = await f.reads.requestCount\n            let pin = f.capture { f.model().performTypeManagement(.pin, snapshot: other) }\n            try await f.finishSearch(pin, startingAt: first, pinned: [f.details(\"other\")],\n                                     objects: [f.details(\"target\")])\n            XCTAssertEqual(f.preferences.calls.count, 1)\n            let failure = try XCTUnwrap(f.model().managementFailure)\n            XCTAssertTrue(failure.deletionOutcomeIsUncertain)\n            XCTAssertEqual(failure.snapshot.type, target.type)\n            XCTAssertFalse(f.model().canSelectType(try f.snapshot().type, section: .objects,\n                                                   requestID: try f.snapshot().requestID))\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testLaterPreferenceFailureIsVisibleWithoutReplacingUncertainDeletion",
+          "bytes": 2463,
+          "sha256": "d8b66e6329df0146a2459958f78fb798f755cedbaa54fa335e1a26bf817ed60c",
+          "bodyUTF8": "    func testLaterPreferenceFailureIsVisibleWithoutReplacingUncertainDeletion() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(objects: [f.details(\"target\"), f.details(\"other\")])\n            let target = try f.snapshot(id: \"type-target\")\n            let deletion = try f.confirmDeletion(target)\n            _ = try await f.waitForDeletion(0)\n            try await f.deletions.fail(0)\n            try await f.waitForAttempt(deletion)\n            let other = try f.snapshot(id: \"type-other\")\n            f.preferences.setFailure(true)\n            f.model().performTypeManagement(.pin, snapshot: other)\n            let unresolved = try XCTUnwrap(f.model().managementFailure)\n            let local = try XCTUnwrap(f.model().additionalManagementFailure)\n            XCTAssertTrue(unresolved.deletionOutcomeIsUncertain)\n            XCTAssertEqual(unresolved.snapshot.type, target.type)\n            XCTAssertEqual(local.snapshot.type, other.type)\n            XCTAssertEqual(local.action, .pin)\n            XCTAssertEqual(local.message, ObjectTypeManagementFixtureError.serviceFailure.localizedDescription)\n            XCTAssertFalse(local.deletionOutcomeIsUncertain)\n            XCTAssertFalse(f.model().canSelectType(target.type, section: target.section,\n                                                   requestID: target.requestID))\n            XCTAssertFalse(f.model().canManageType(.delete, snapshot: other))\n            XCTAssertEqual(f.preferences.calls.count, 1)\n            f.preferences.setFailure(false)\n            let first = await f.reads.requestCount\n            let retry = f.capture { f.model().performTypeManagement(.pin, snapshot: other) }\n            try await f.finishSearch(retry, startingAt: first, pinned: [f.details(\"other\")],\n                                     objects: [f.details(\"target\")])\n            XCTAssertNil(f.model().additionalManagementFailure)\n            XCTAssertTrue(try XCTUnwrap(f.model().managementFailure).deletionOutcomeIsUncertain)\n            let current = try f.snapshot()\n            XCTAssertFalse(f.model().canSelectType(current.type, section: current.section,\n                                                   requestID: current.requestID))\n            XCTAssertEqual(f.preferences.calls.count, 2)\n            let deletes = await f.deletions.requestCount\n            XCTAssertEqual(deletes, 1)\n            XCTAssertTrue(f.completions.isEmpty)\n        }\n    }"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeManagementPresentationTests.swift",
+      "count": 18,
+      "priorAuthoredMethodsPreserved": 18,
+      "methods": [
+        {
+          "name": "testRetainedMenuRejectsChangedTextBeforeTheNextSearchStarts",
+          "bytes": 581,
+          "sha256": "1510be040af83e4ad206fb642b1b8578aef513b8b02e96dbf5ad0469afc8d9b4",
+          "bodyUTF8": "    func testRetainedMenuRejectsChangedTextBeforeTheNextSearchStarts() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let rendered = try f.snapshot()\n            let retainedAction = { f.model().performTypeManagement(.pin, snapshot: rendered) }\n            f.model().searchText = \"changed before onChange\"\n            retainedAction()\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertFalse(f.model().isManagingType)\n        }\n    }"
+        },
+        {
+          "name": "testRetainedMenuCannotBorrowANewRequestForTheSameType",
+          "bytes": 792,
+          "sha256": "f0fc00df757c4e759e89ab29eea7925c1f7f02fbc007c9321db45e756e69ec33",
+          "bodyUTF8": "    func testRetainedMenuCannotBorrowANewRequestForTheSameType() async throws {\n        try await withObjectTypeManagementFixture { f in\n            let detail = f.details(\"target\")\n            try await f.load(objects: [detail])\n            let rendered = try f.snapshot()\n            let retainedAction = { f.model().performTypeManagement(.pin, snapshot: rendered) }\n            try await f.replaceQuery(\"same object new read\", objects: [detail])\n            let current = try f.snapshot()\n            XCTAssertEqual(current.type, rendered.type)\n            XCTAssertNotEqual(current.requestID, rendered.requestID)\n            retainedAction()\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertTrue(f.model().canManageType(.pin, snapshot: current))\n        }\n    }"
+        },
+        {
+          "name": "testRetainedMenuCannotCrossARealParentAppearance",
+          "bytes": 651,
+          "sha256": "138f10757297da13a7e1709221b1c97c2bf3c79bfac34af2b77aca675e67f41b",
+          "bodyUTF8": "    func testRetainedMenuCannotCrossARealParentAppearance() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let rendered = try f.snapshot()\n            let retainedAction = { f.model().performTypeManagement(.delete, snapshot: rendered) }\n            f.model().onDisappear()\n            try await f.load()\n            retainedAction()\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertTrue(f.model().canManageType(.delete, snapshot: try f.snapshot()))\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testAChangedFullTypeCannotUseTheRenderedRequestAndID",
+          "bytes": 886,
+          "sha256": "4a83ca5e248da3d135df482dc6655001aa38a1725d627d9d822293b1b09b0493",
+          "bodyUTF8": "    func testAChangedFullTypeCannotUseTheRenderedRequestAndID() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let rendered = try f.snapshot()\n            let changed = ObjectTypeSearchViewModel.ManagementSnapshot(\n                type: ObjectType(details: f.details(\"different full type\", id: rendered.type.id)),\n                section: rendered.section, requestID: rendered.requestID, isDefault: rendered.isDefault\n            )\n            for action in actions {\n                XCTAssertFalse(f.model().canManageType(action, snapshot: changed))\n                f.model().performTypeManagement(action, snapshot: changed)\n            }\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertTrue(f.provider.writes.isEmpty)\n            XCTAssertNil(f.model().deleteConfirmation)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalSearchResultFromAnotherSpaceCannotBecomeAManagementTarget",
+          "bytes": 748,
+          "sha256": "bfc229f6952eb4ea8940429cfa060bb7cc6b961987aac3ed7037e640def28d28",
+          "bodyUTF8": "    func testOriginalSearchResultFromAnotherSpaceCannotBecomeAManagementTarget() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(objects: [f.details(\"foreign\", space: \"another-space\")])\n            let row = try f.snapshot()\n            for action in actions {\n                XCTAssertFalse(f.model().canManageType(action, snapshot: row))\n                f.model().performTypeManagement(action, snapshot: row)\n            }\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertTrue(f.provider.writes.isEmpty)\n            XCTAssertNil(f.model().deleteConfirmation)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testLibraryResultKeepsInstallationRouteAndCannotUseManagementActions",
+          "bytes": 792,
+          "sha256": "c91e31528fce5f3408c9309d5dfdcccd10ae7165a1ff03b318b0126d1f55b586",
+          "bodyUTF8": "    func testLibraryResultKeepsInstallationRouteAndCannotUseManagementActions() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(query: \"source\", library: [f.details(\"library\", space: \"original-library\")])\n            let row = try f.snapshot(.library)\n            for action in actions {\n                XCTAssertFalse(f.model().canManageType(action, snapshot: row))\n                f.model().performTypeManagement(action, snapshot: row)\n            }\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertTrue(f.provider.writes.isEmpty)\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertTrue(f.model().canSelectType(row.type, section: row.section, requestID: row.requestID))\n        }\n    }"
+        },
+        {
+          "name": "testMenuCannotRelabelItsSectionToBorrowAnOriginalPinAction",
+          "bytes": 662,
+          "sha256": "5094db30c0ebebbc8a0042dc0871c2c1ef9051115ca49c11fe72a58337781d18",
+          "bodyUTF8": "    func testMenuCannotRelabelItsSectionToBorrowAnOriginalPinAction() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let row = try f.snapshot()\n            let forged = ObjectTypeSearchViewModel.ManagementSnapshot(\n                type: row.type, section: .pins, requestID: row.requestID, isDefault: row.isDefault\n            )\n            f.model().performTypeManagement(.unpin, snapshot: forged)\n            f.model().performTypeManagement(.delete, snapshot: forged)\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertNil(f.model().deleteConfirmation)\n        }\n    }"
+        },
+        {
+          "name": "testChangedDefaultMarkCannotBorrowTheOriginalCompletedSnapshot",
+          "bytes": 703,
+          "sha256": "67508a63b0611e10c1530692deee5e54f1d14ba279c976d96e3d056aa2e24936",
+          "bodyUTF8": "    func testChangedDefaultMarkCannotBorrowTheOriginalCompletedSnapshot() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let row = try f.snapshot()\n            XCTAssertFalse(row.isDefault)\n            let forged = ObjectTypeSearchViewModel.ManagementSnapshot(\n                type: row.type, section: row.section, requestID: row.requestID, isDefault: true\n            )\n            f.model().performTypeManagement(.pin, snapshot: forged)\n            f.model().performTypeManagement(.delete, snapshot: forged)\n            XCTAssertTrue(f.preferences.calls.isEmpty)\n            XCTAssertNil(f.model().deleteConfirmation)\n        }\n    }"
+        },
+        {
+          "name": "testRetainedCancelButtonCannotDismissANewerConfirmation",
+          "bytes": 1010,
+          "sha256": "f2a412a796898b29ad11da7fd7bd7ae012142f83a70276483794c5332151370c",
+          "bodyUTF8": "    func testRetainedCancelButtonCannotDismissANewerConfirmation() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(objects: [f.details(\"first\"), f.details(\"second\")])\n            f.model().performTypeManagement(.delete, snapshot: try f.snapshot(id: \"type-first\"))\n            let first = try XCTUnwrap(f.model().deleteConfirmation)\n            let retainedCancel = { f.model().cancelTypeDeletion(id: first.id) }\n            retainedCancel()\n            f.model().performTypeManagement(.delete, snapshot: try f.snapshot(id: \"type-second\"))\n            let second = try XCTUnwrap(f.model().deleteConfirmation)\n            XCTAssertNotEqual(first.id, second.id)\n            retainedCancel()\n            XCTAssertEqual(f.model().deleteConfirmation?.id, second.id)\n            XCTAssertEqual(f.model().deleteConfirmation?.snapshot.type.id, \"type-second\")\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testRetainedConfirmButtonCannotApproveADifferentNewPrompt",
+          "bytes": 1356,
+          "sha256": "91ec0e179b5eb2651b66d700be3c81101193d3e5d5f03579054a96e5b96ce0d6",
+          "bodyUTF8": "    func testRetainedConfirmButtonCannotApproveADifferentNewPrompt() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(objects: [f.details(\"first\"), f.details(\"second\")])\n            f.model().performTypeManagement(.delete, snapshot: try f.snapshot(id: \"type-first\"))\n            let first = try XCTUnwrap(f.model().deleteConfirmation)\n            let retainedConfirm = { f.model().confirmTypeDeletion(first) }\n            f.model().cancelTypeDeletion(id: first.id)\n            f.model().performTypeManagement(.delete, snapshot: try f.snapshot(id: \"type-second\"))\n            let second = try XCTUnwrap(f.model().deleteConfirmation)\n            let staleAttempt = f.capture(retainedConfirm)\n            try await f.waitForAttempt(staleAttempt)\n            XCTAssertEqual(f.model().deleteConfirmation?.id, second.id)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n            let actual = f.capture { f.model().confirmTypeDeletion(second) }\n            let request = try await f.waitForDeletion(0)\n            XCTAssertEqual(request.typeID, \"type-second\")\n            let next = await f.reads.requestCount\n            try await f.deletions.complete(0)\n            try await f.finishSearch(actual, startingAt: next, objects: [f.details(\"first\")])\n        }\n    }"
+        },
+        {
+          "name": "testSearchRetiresTheExactConfirmationBeforeAStaleConfirmCallback",
+          "bytes": 791,
+          "sha256": "7bccc41d1f27be470d89913149e99bc643b81bb28708005eb624e33d17f9f628",
+          "bodyUTF8": "    func testSearchRetiresTheExactConfirmationBeforeAStaleConfirmCallback() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            f.model().performTypeManagement(.delete, snapshot: try f.snapshot())\n            let prompt = try XCTUnwrap(f.model().deleteConfirmation)\n            let retained = { f.model().confirmTypeDeletion(prompt) }\n            try await f.replaceQuery(\"replacement\", objects: [f.details(\"target\")])\n            XCTAssertNil(f.model().deleteConfirmation)\n            let attempt = f.capture(retained)\n            try await f.waitForAttempt(attempt)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n            XCTAssertFalse(f.model().isManagingType)\n        }\n    }"
+        },
+        {
+          "name": "testDisappearanceRetiresTheConfirmationAndItsRetainedButton",
+          "bytes": 679,
+          "sha256": "764f3b672c0e3a40ff69937486746c7df57f8ebb458c251cef7e8b99e531d4cf",
+          "bodyUTF8": "    func testDisappearanceRetiresTheConfirmationAndItsRetainedButton() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            f.model().performTypeManagement(.delete, snapshot: try f.snapshot())\n            let prompt = try XCTUnwrap(f.model().deleteConfirmation)\n            f.model().onDisappear()\n            XCTAssertNil(f.model().deleteConfirmation)\n            try await f.load()\n            let attempt = f.capture { f.model().confirmTypeDeletion(prompt) }\n            try await f.waitForAttempt(attempt)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testNativeDeleteRestrictionIsPreservedByTheConsumer",
+          "bytes": 619,
+          "sha256": "57200a6d4530189fef35f30138f03c43d6dc0c42b58bb70bdef63fba46c6d4f3",
+          "bodyUTF8": "    func testNativeDeleteRestrictionIsPreservedByTheConsumer() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load(objects: [f.details(\"restricted\", restrictions: [.delete])])\n            let row = try f.snapshot()\n            XCTAssertFalse(row.type.isDeletable)\n            XCTAssertFalse(f.model().canManageType(.delete, snapshot: row))\n            f.model().performTypeManagement(.delete, snapshot: row)\n            XCTAssertNil(f.model().deleteConfirmation)\n            let count = await f.deletions.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalDefaultEligibilityRemainsUnchangedForListsChatAndRestrictedTypes",
+          "bytes": 852,
+          "sha256": "89bd566b6cbbd4e8b64f71b74a16dfcf779c42b94cf9e7b9b99c8cb174fde67b",
+          "bodyUTF8": "    func testOriginalDefaultEligibilityRemainsUnchangedForListsChatAndRestrictedTypes() async throws {\n        try await withObjectTypeManagementFixture { f in\n            let details = [\n                f.details(\"list\", layout: .set),\n                f.details(\"chat\", uniqueKey: ObjectTypeUniqueKey.chatDerived.value),\n                f.details(\"no creation\", restrictions: [.createObjectOfThisType])\n            ]\n            try await f.load(objects: details)\n            for detail in details {\n                let row = try f.snapshot(id: detail.id)\n                XCTAssertFalse(f.model().canManageType(.setDefault, snapshot: row))\n                f.model().performTypeManagement(.setDefault, snapshot: row)\n            }\n            XCTAssertTrue(f.provider.writes.isEmpty)\n            XCTAssertFalse(f.model().isManagingType)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalProfilesWithoutPinsDoNotAcquirePinOrUnpinCommands",
+          "bytes": 728,
+          "sha256": "06227aadf01821705e7cdc5e54a75ec9791026f2ff9b58ded50c191509d12ac5",
+          "bodyUTF8": "    func testOriginalProfilesWithoutPinsDoNotAcquirePinOrUnpinCommands() async throws {\n        for settings in [ObjectTypeSearchViewSettings.library, .queryInSet, .editorChangeType] {\n            try await withObjectTypeManagementFixture(settings: settings) { f in\n                try await f.load()\n                let row = try f.snapshot()\n                XCTAssertFalse(f.model().canManageType(.pin, snapshot: row))\n                XCTAssertFalse(f.model().canManageType(.unpin, snapshot: row))\n                f.model().performTypeManagement(.pin, snapshot: row)\n                f.model().performTypeManagement(.unpin, snapshot: row)\n                XCTAssertTrue(f.preferences.calls.isEmpty)\n            }\n        }\n    }"
+        },
+        {
+          "name": "testReadOnlyInstalledSelectionRemainsSynchronousAfterRejectedDelete",
+          "bytes": 1074,
+          "sha256": "604e5c9532958e05de480c2025bad57501968106d794b1f93fc0721606905b0b",
+          "bodyUTF8": "    func testReadOnlyInstalledSelectionRemainsSynchronousAfterRejectedDelete() async throws {\n        try await withObjectTypeManagementFixture(settings: .queryInSet, editable: false) { f in\n            try await f.load()\n            let row = try f.snapshot()\n            f.model().performTypeManagement(.delete, snapshot: row)\n            XCTAssertNil(f.model().deleteConfirmation)\n            XCTAssertTrue(f.model().canSelectType(row.type, section: row.section, requestID: row.requestID))\n            f.model().didSelectType(row.type, section: row.section, requestID: row.requestID)\n            XCTAssertEqual(f.completions.count, 1)\n            guard case .objectType(let selected) = try XCTUnwrap(f.completions.first) else {\n                return XCTFail(\"Expected original installed type route\")\n            }\n            XCTAssertEqual(selected, row.type)\n            let deletes = await f.deletions.requestCount\n            let installs = await f.workspace.requestCount\n            XCTAssertEqual(deletes, 0)\n            XCTAssertEqual(installs, 0)\n        }\n    }"
+        },
+        {
+          "name": "testFailureRetainsFullHebrewMixedTypeIdentityWithoutTranslatingUserData",
+          "bytes": 1136,
+          "sha256": "1242fd87e0ff3f9bd0e07ed6c219e766ebcad4824b894f77d1a876b907a35fe5",
+          "bodyUTF8": "    func testFailureRetainsFullHebrewMixedTypeIdentityWithoutTranslatingUserData() async throws {\n        try await withObjectTypeManagementFixture { f in\n            let original = f.details(\"שָׁלוֹם / e\\u{0301} 👩🏽‍💻\", id: \"id-e\\u{0301}\")\n            try await f.load(objects: [original])\n            let row = try f.snapshot()\n            let attempt = try f.confirmDeletion(row)\n            _ = try await f.waitForDeletion(0)\n            try await f.deletions.fail(0)\n            try await f.waitForAttempt(attempt)\n            let failure = try XCTUnwrap(f.model().managementFailure)\n            XCTAssertEqual(Array(failure.snapshot.type.id.utf8), Array(original.id.utf8))\n            XCTAssertEqual(Array(failure.snapshot.type.spaceId.utf8), Array(f.spaceID.utf8))\n            XCTAssertEqual(Array(failure.snapshot.type.name.utf8), Array(row.type.name.utf8))\n            XCTAssertEqual(Array(failure.snapshot.type.pluralName.utf8), Array(row.type.pluralName.utf8))\n            XCTAssertEqual(failure.snapshot.requestID, row.requestID)\n            XCTAssertTrue(failure.deletionOutcomeIsUncertain)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalCompatibilityAdaptersKeepTheCurrentTypeAndConfirmationRoute",
+          "bytes": 1755,
+          "sha256": "c1cca2071015ceed12b238709c373958e24366dd0d42f420f01b22093e607174",
+          "bodyUTF8": "    func testOriginalCompatibilityAdaptersKeepTheCurrentTypeAndConfirmationRoute() async throws {\n        try await withObjectTypeManagementFixture { f in\n            try await f.load()\n            let row = try f.snapshot()\n            f.model().deleteType(row.type)\n            let prompt = try XCTUnwrap(f.model().deleteConfirmation)\n            XCTAssertEqual(prompt.snapshot.type, row.type)\n            f.model().cancelTypeDeletion(id: prompt.id)\n            let first = await f.reads.requestCount\n            let pin = f.capture { f.model().addPinedType(row.type) }\n            try await f.finishSearch(pin, startingAt: first, pinned: [f.details(\"target\")], objects: [])\n            XCTAssertEqual(f.preferences.calls.count, 1)\n            XCTAssertEqual(f.preferences.calls.first?.typeID, row.type.id)\n            let pinned = try f.snapshot(.pins)\n            let next = await f.reads.requestCount\n            let unpin = f.capture { f.model().removePinedType(pinned.type) }\n            try await f.finishSearch(unpin, startingAt: next, objects: [f.details(\"target\")])\n            XCTAssertEqual(f.preferences.calls.count, 2)\n            XCTAssertEqual(f.preferences.calls.last?.kind, \"unpin\")\n            let current = try f.snapshot()\n            let finalRead = await f.reads.requestCount\n            let setDefault = f.capture { f.model().setDefaultType(current.type) }\n            try await f.finishSearch(setDefault, startingAt: finalRead, objects: [f.details(\"target\")])\n            XCTAssertTrue(try f.snapshot().isDefault)\n            XCTAssertEqual(f.provider.writes.count, 1)\n            XCTAssertTrue(f.completions.isEmpty)\n            let deletes = await f.deletions.requestCount\n            XCTAssertEqual(deletes, 0)\n        }\n    }"
+        }
+      ]
+    }
+  ],
+  "old": [
+    {
+      "path": "AnytypeTests/ObjectTypeSearchLifetimeTests.swift",
+      "bytes": 46002,
+      "sha256": "77d423f3b484aca043912ca91fdf68f2e9d5a58dc1327b2b0adb9156095755bc",
+      "gitBlob": "8fcd14acd6196adc172dcc0ca1095ad25e0b946d",
+      "count": 21,
+      "methods": [
+        {
+          "name": "testExactHebrewQueryAndSpaceReachEveryOriginalPhaseInOrder",
+          "bytes": 1246,
+          "sha256": "ba42e71bfd007471223df2001aea5c8e9ffe54e77109f2b25af0a6c9986deba8",
+          "bodyUTF8": "    func testExactHebrewQueryAndSpaceReachEveryOriginalPhaseInOrder() async throws {\n        try await withObjectTypeSelectorFixture(settings: .newObjectCreation) { fixture in\n            let query = \"שָׁלוֹם e\\u{0301} 👩🏽‍💻 <&>\"\n            let attempt = fixture.appear(query: query)\n            try await fixture.finishSearch(\n                attempt, startingAt: 0, query: query,\n                pinned: [fixture.details(\"pinned\")], lists: [fixture.details(\"list\")],\n                objects: [fixture.details(\"object\")],\n                library: [fixture.details(\"library\", spaceID: \"original-library\")]\n            )\n            let sections = try fixture.sections()\n            XCTAssertEqual(sections.map(\\.section), [.pins, .lists, .objects, .library])\n            XCTAssertEqual(sections.map { $0.types[0].type.id },\n                           [\"type-pinned\", \"type-list\", \"type-object\", \"type-library\"])\n            XCTAssertEqual(Set(sections.map(\\.requestID)).count, 1)\n            XCTAssertEqual(fixture.provider.defaultReadSpaces, [fixture.spaceID])\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 4)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testSupersededPinnedReadCannotEnterLaterOriginalPhases",
+          "bytes": 129,
+          "sha256": "eb6e93f19f24a1c72b18daed64477e0f6dd713aa5b098fa89632f695f52e4ccb",
+          "bodyUTF8": "    func testSupersededPinnedReadCannotEnterLaterOriginalPhases() async throws {\n        try await assertSupersededPhase(0)\n    }"
+        },
+        {
+          "name": "testSupersededListReadCannotEnterLaterOriginalPhases",
+          "bytes": 127,
+          "sha256": "f6d81612c9b1374a66c13bff4885e682fce38befba0b9d9b71030d4f9488ad6b",
+          "bodyUTF8": "    func testSupersededListReadCannotEnterLaterOriginalPhases() async throws {\n        try await assertSupersededPhase(1)\n    }"
+        },
+        {
+          "name": "testSupersededObjectReadCannotEnterLibraryOrDefaultLookup",
+          "bytes": 132,
+          "sha256": "8e38471fa3d5a63e3040628fe1593a47cb4a1604675391b25fb393f907a0bcf9",
+          "bodyUTF8": "    func testSupersededObjectReadCannotEnterLibraryOrDefaultLookup() async throws {\n        try await assertSupersededPhase(2)\n    }"
+        },
+        {
+          "name": "testSupersededLibraryReadCannotPublishOrReadTheDefaultProvider",
+          "bytes": 137,
+          "sha256": "5478a4729c6d3820c524e035cc4688c716a54a93a9c3bfe61d5b88cd867e9305",
+          "bodyUTF8": "    func testSupersededLibraryReadCannotPublishOrReadTheDefaultProvider() async throws {\n        try await assertSupersededPhase(3)\n    }"
+        },
+        {
+          "name": "testChangedBoundTextCannotBeBorrowedByAnOlderPendingRequest",
+          "bytes": 789,
+          "sha256": "37e3ef82af79c19fc0021e6e827c48d8dcc051d067cac1ff515afba986416ebb",
+          "bodyUTF8": "    func testChangedBoundTextCannotBeBorrowedByAnOlderPendingRequest() async throws {\n        try await withObjectTypeSelectorFixture(settings: .newObjectCreation) { fixture in\n            let attempt = fixture.appear(query: \"old\")\n            _ = try await fixture.waitForRead(0)\n            // A bound text update may precede SwiftUI's onChange callback.\n            fixture.model().searchText = \"חדש e\\u{0301}\"\n            try await fixture.service.complete(0, with: [fixture.details(\"old\")])\n            try await fixture.waitForAttempt(attempt)\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertTrue(fixture.provider.defaultReadSpaces.isEmpty)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testLateFailureCannotReplaceACompletedNewerSearch",
+          "bytes": 150,
+          "sha256": "123eac7071a8384b57072e6f55cd49b7d2dda66f36b5fb83e502c47624a8f006",
+          "bodyUTF8": "    func testLateFailureCannotReplaceACompletedNewerSearch() async throws {\n        try await assertOldFailureCannotPublish(cancellation: false)\n    }"
+        },
+        {
+          "name": "testLateProviderCancellationCannotReplaceACompletedNewerSearch",
+          "bytes": 162,
+          "sha256": "f60cb5c994c378feb8974d5d199b9d88c536d4cc60fd4a0ef4bb37e87fba1759",
+          "bodyUTF8": "    func testLateProviderCancellationCannotReplaceACompletedNewerSearch() async throws {\n        try await assertOldFailureCannotPublish(cancellation: true)\n    }"
+        },
+        {
+          "name": "testCurrentReadFailureIsVisibleAndOnlyExplicitRetryStartsReads",
+          "bytes": 1276,
+          "sha256": "ea128527fbaa2d2167b5344e4b2c97a6db3b56f25b0228af4c02e38565cf7654",
+          "bodyUTF8": "    func testCurrentReadFailureIsVisibleAndOnlyExplicitRetryStartsReads() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            let old = fixture.appear(query: \"failed\")\n            _ = try await fixture.waitForRead(0)\n            try await fixture.service.fail(0)\n            try await fixture.waitForAttempt(old)\n            guard case .failed(let query, let message) = fixture.model().state else {\n                return XCTFail(\"A failed original read must not become empty or stale success\")\n            }\n            XCTAssertEqual(query, \"failed\")\n            XCTAssertFalse(message.isEmpty)\n            let failedCount = await fixture.service.requestCount\n            XCTAssertEqual(failedCount, 1)\n            XCTAssertEqual(fixture.model().searchText, \"failed\")\n\n            fixture.model().searchText = \"ניסיון e\\u{0301}\"\n            let retry = fixture.retry()\n            try await fixture.finishSearch(retry, startingAt: 1, query: \"ניסיון e\\u{0301}\",\n                                           objects: [fixture.details(\"retry\")])\n            XCTAssertEqual(try fixture.row().type, fixture.type(\"retry\"))\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 3)\n        }\n    }"
+        },
+        {
+          "name": "testCurrentProviderCancellationIsAnErrorRatherThanSuccessfulEmpty",
+          "bytes": 754,
+          "sha256": "1ae7c6808aac81d352fd5ed55030258c6a6f5aac86cc4bb7609f40a9e300249e",
+          "bodyUTF8": "    func testCurrentProviderCancellationIsAnErrorRatherThanSuccessfulEmpty() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            let attempt = fixture.appear(query: \"cancel-response\")\n            _ = try await fixture.waitForRead(0)\n            try await fixture.service.fail(0, cancellation: true)\n            try await fixture.waitForAttempt(attempt)\n            guard case .failed(let query, let message) = fixture.model().state else {\n                return XCTFail(\"An uncancelled current request must expose the provider failure\")\n            }\n            XCTAssertEqual(query, \"cancel-response\")\n            XCTAssertFalse(message.isEmpty)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testGenuineEmptyResultUsesItsCapturedQueryAndDoesNotSearchLibraryForEmptyText",
+          "bytes": 701,
+          "sha256": "02d2d64318d56ab07e8aa690e7e488a9ffe794009456b02cb28e12ffde9d830f",
+          "bodyUTF8": "    func testGenuineEmptyResultUsesItsCapturedQueryAndDoesNotSearchLibraryForEmptyText() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            let attempt = fixture.appear()\n            try await fixture.finishSearch(attempt, startingAt: 0, query: \"\")\n            guard case .emptyScreen(let query) = fixture.model().state else {\n                return XCTFail(\"A successful empty read must remain distinct from failure\")\n            }\n            XCTAssertEqual(query, \"\")\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(fixture.provider.defaultReadSpaces, [fixture.spaceID])\n        }\n    }"
+        },
+        {
+          "name": "testNewSearchImmediatelyRetiresTheOldRenderedSelection",
+          "bytes": 901,
+          "sha256": "cbb8b53678e987fbb779d9d6a96da8ad3453144dcc12c97d61a30b8a4edb3aa9",
+          "bodyUTF8": "    func testNewSearchImmediatelyRetiresTheOldRenderedSelection() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            let first = fixture.appear(query: \"first\")\n            try await fixture.finishSearch(first, startingAt: 0, query: \"first\",\n                                           objects: [fixture.details(\"old\")])\n            let oldRow = try fixture.row()\n            _ = fixture.search(\"second\")\n            guard case .loading = fixture.model().state else { return XCTFail(\"Expected real loading\") }\n            XCTAssertFalse(fixture.model().canSelectType(oldRow.type, section: oldRow.section,\n                                                        requestID: oldRow.requestID))\n            let rejected = fixture.select(oldRow)\n            try await fixture.waitForAttempt(rejected)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testDefaultProviderFailureIsVisibleAndCannotPublishPartialSections",
+          "bytes": 942,
+          "sha256": "61073dd7518732c37692b5f97aaadc32a52d53f3df24abdef7211987a3199d56",
+          "bodyUTF8": "    func testDefaultProviderFailureIsVisibleAndCannotPublishPartialSections() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            fixture.provider.setDefaultFailure(true)\n            let attempt = fixture.appear(query: \"query\")\n            try await fixture.finishSearch(attempt, startingAt: 0, query: \"query\",\n                                           objects: [fixture.details(\"not-partial\")])\n            guard case .failed = fixture.model().state else { return XCTFail(\"Expected provider failure\") }\n            XCTAssertTrue(fixture.completions.isEmpty)\n            fixture.provider.setDefaultFailure(false)\n            let retry = fixture.retry()\n            try await fixture.finishSearch(retry, startingAt: 2, query: \"query\",\n                                           objects: [fixture.details(\"actual\")])\n            XCTAssertEqual(try fixture.row().type, fixture.type(\"actual\"))\n        }\n    }"
+        },
+        {
+          "name": "testOriginalDefaultMarkerAndFullTypePayloadArePreserved",
+          "bytes": 755,
+          "sha256": "31785a3276dcd18affaf2a8f9a47b7f35be96495cc5eb7633242904d38b67149",
+          "bodyUTF8": "    func testOriginalDefaultMarkerAndFullTypePayloadArePreserved() async throws {\n        try await withObjectTypeSelectorFixture(settings: .newObjectCreation) { fixture in\n            let details = fixture.details(\"default\", id: \"default-type\")\n            let attempt = fixture.appear(query: \"default\")\n            try await fixture.finishSearch(attempt, startingAt: 0, query: \"default\",\n                                           pinned: [details], objects: [fixture.details(\"other\")])\n            let sections = try fixture.sections()\n            XCTAssertEqual(sections[0].types[0].type, ObjectType(details: details))\n            XCTAssertTrue(sections[0].types[0].isDefault)\n            XCTAssertFalse(sections[1].types[0].isDefault)\n        }\n    }"
+        },
+        {
+          "name": "testAllSevenOriginalSettingsProfilesKeepTheirServiceFlags",
+          "bytes": 1973,
+          "sha256": "d3f05783feffdd047313be38388e38782340ef288c2b267795571d4532b6e75f",
+          "bodyUTF8": "    func testAllSevenOriginalSettingsProfilesKeepTheirServiceFlags() async throws {\n        let profiles: [(ObjectTypeSearchViewSettings, Bool, Bool, Bool, Bool, Bool, Bool)] = [\n            (.newObjectCreation, true, true, false, true, false, false),\n            (.quickCaptureObjectCreation, true, false, false, false, false, false),\n            (.queryInSet, false, true, true, true, true, true),\n            (.setByRelationNewObject, false, true, false, false, false, false),\n            (.editorChangeType, false, false, false, false, false, false),\n            (.spaceDefaultObject, false, false, false, false, false, false),\n            (.library, false, true, true, true, true, true)\n        ]\n        for (settings, pins, lists, files, chat, templates, notForCreation) in profiles {\n            try await withObjectTypeSelectorFixture(settings: settings) { fixture in\n                let attempt = fixture.appear(query: \"profile\")\n                try await fixture.finishSearch(attempt, startingAt: 0, query: \"profile\")\n                let objectIndex = (pins ? 1 : 0) + (lists ? 1 : 0)\n                let objectResponse = await fixture.service.request(objectIndex)\n                let object = try XCTUnwrap(objectResponse)\n                XCTAssertEqual(object.phase, .objects)\n                XCTAssertEqual(object.includePins, !pins)\n                XCTAssertEqual(object.includeLists, false)\n                XCTAssertEqual(object.includeBookmarks, true)\n                XCTAssertEqual(object.includeFiles, files)\n                XCTAssertEqual(object.includeChat, chat)\n                XCTAssertEqual(object.includeTemplates, templates)\n                XCTAssertEqual(object.includeNotForCreation, notForCreation)\n                let libraryResponse = await fixture.service.request(objectIndex + 1)\n                let library = try XCTUnwrap(libraryResponse)\n                XCTAssertEqual(library.includeInstalledTypes, false)\n            }\n        }\n    }"
+        },
+        {
+          "name": "testOneToOneSpaceKeepsTheOriginalChatExclusionFrozenForTheRequest",
+          "bytes": 792,
+          "sha256": "687eeed416a765921572981db9e7e5e7a2fc8807fde923da67f669f77ac02083",
+          "bodyUTF8": "    func testOneToOneSpaceKeepsTheOriginalChatExclusionFrozenForTheRequest() async throws {\n        try await withObjectTypeSelectorFixture(settings: .queryInSet) { fixture in\n            fixture.spaceViews.setOneToOne(true)\n            let attempt = fixture.appear(query: \"chat\")\n            _ = try await fixture.waitForRead(0)\n            fixture.spaceViews.setOneToOne(false)\n            try await fixture.service.complete(0, with: [])\n            let objects = try await fixture.waitForRead(1)\n            XCTAssertEqual(objects.includeChat, false)\n            try await fixture.service.complete(1, with: [])\n            _ = try await fixture.waitForRead(2)\n            try await fixture.service.complete(2, with: [])\n            try await fixture.waitForAttempt(attempt)\n        }\n    }"
+        },
+        {
+          "name": "testDisappearAndReturnCannotPublishThePriorAppearanceRead",
+          "bytes": 950,
+          "sha256": "436b7c8ceb1892ac95b35eca0455e16da258da4f8d1e1c97dfced74884224261",
+          "bodyUTF8": "    func testDisappearAndReturnCannotPublishThePriorAppearanceRead() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            let old = fixture.appear(query: \"old\")\n            _ = try await fixture.waitForRead(0)\n            fixture.model().onDisappear()\n            let current = fixture.appear(query: \"current\")\n            try await fixture.finishSearch(current, startingAt: 1, query: \"current\",\n                                           objects: [fixture.details(\"current\")])\n            let row = try fixture.row()\n            try await fixture.service.complete(0, with: [fixture.details(\"old\")])\n            try await fixture.waitForAttempt(old)\n            XCTAssertEqual(try fixture.row().requestID, row.requestID)\n            XCTAssertEqual(try fixture.row().type, row.type)\n            let cancelled = await fixture.service.wasCancelledOnReturn(0)\n            XCTAssertEqual(cancelled, true)\n        }\n    }"
+        },
+        {
+          "name": "testIndependentSelectorsDoNotRetireEachOthersPendingReads",
+          "bytes": 1215,
+          "sha256": "1b9bf916f45ad2791a7ed7014c0d4600c78bafd2b6119f4ad7d37eb0c43bfa51",
+          "bodyUTF8": "    func testIndependentSelectorsDoNotRetireEachOthersPendingReads() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            fixture.addOwner(\"other\")\n            let first = fixture.appear(query: \"first\")\n            _ = try await fixture.waitForRead(0)\n            let other = fixture.appear(query: \"other\", owner: \"other\")\n            try await fixture.finishSearch(other, startingAt: 1, query: \"other\",\n                                           objects: [fixture.details(\"other\")], owner: \"other\")\n            try await fixture.service.complete(0, with: [fixture.details(\"first\")])\n            _ = try await fixture.waitForRead(3)\n            try await fixture.service.complete(3, with: [])\n            try await fixture.waitForAttempt(first)\n            XCTAssertEqual(try fixture.row().type, fixture.type(\"first\"))\n            XCTAssertEqual(try fixture.row(owner: \"other\").type, fixture.type(\"other\"))\n            let firstCancelled = await fixture.service.wasCancelledOnReturn(0)\n            let otherCancelled = await fixture.service.wasCancelledOnReturn(1)\n            XCTAssertEqual(firstCancelled, false)\n            XCTAssertEqual(otherCancelled, false)\n        }\n    }"
+        },
+        {
+          "name": "testReleasedOwnerBeforeTaskEntryDoesNotStartReadWork",
+          "bytes": 477,
+          "sha256": "12d37061200a1e3475e7bd4e750e0e58bc7d55c987ad0d55486bd44f36d258aa",
+          "bodyUTF8": "    func testReleasedOwnerBeforeTaskEntryDoesNotStartReadWork() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            weak var owner = fixture.model()\n            let attempt = fixture.appear(query: \"never entered\")\n            fixture.release()\n            XCTAssertNil(owner)\n            try await fixture.waitForAttempt(attempt)\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testReleasedOwnerIsNotRetainedAcrossAReadAndRejectsLateCompletion",
+          "bytes": 786,
+          "sha256": "18a562c861b2a7dab5437b9381ea0723b8a9596ea147016a5c8bbf5713520200",
+          "bodyUTF8": "    func testReleasedOwnerIsNotRetainedAcrossAReadAndRejectsLateCompletion() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            weak var owner = fixture.model()\n            let attempt = fixture.appear(query: \"late\")\n            _ = try await fixture.waitForRead(0)\n            fixture.release()\n            XCTAssertNil(owner)\n            try await fixture.service.complete(0, with: [fixture.details(\"late\")])\n            try await fixture.waitForAttempt(attempt)\n            let count = await fixture.service.requestCount\n            let cancelled = await fixture.service.wasCancelledOnReturn(0)\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(cancelled, true)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testParticipantRemovalAndRetiredObserverDoNotLeaveEditableUI",
+          "bytes": 646,
+          "sha256": "d8915e25d18dc95f5fb6a84e185e6272d863d144c81d582f57334801f646e9be",
+          "bodyUTF8": "    func testParticipantRemovalAndRetiredObserverDoNotLeaveEditableUI() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            _ = fixture.appear(query: \"permissions\")\n            let observation = fixture.observeParticipants()\n            fixture.participants.removeParticipant()\n            try await fixture.waitUntil(\"participant removal\") { !fixture.model().participantCanEdit }\n            fixture.model().onDisappear()\n            fixture.participants.setEditable(true)\n            try await fixture.waitForAttempt(observation)\n            XCTAssertFalse(fixture.model().participantCanEdit)\n        }\n    }"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeSelectionLifetimeTests.swift",
+      "bytes": 27322,
+      "sha256": "159898a015d320f9e9cc6e6a3faa474318c5a8f7b09a7c5955cf1d31a2b13d83",
+      "gitBlob": "d108e386870eb55cbd308ff7ea92da9593ca7193",
+      "count": 28,
+      "methods": [
+        {
+          "name": "testInstalledSelectionRemainsSynchronousAndPreservesTheOriginalType",
+          "bytes": 636,
+          "sha256": "e1922ac61179ba501696209f0c703b02ce65cbe4bde45c9d815277714bf7ae33",
+          "bodyUTF8": "    func testInstalledSelectionRemainsSynchronousAndPreservesTheOriginalType() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let row = try fixture.row()\n            let attempt = fixture.select(row)\n            XCTAssertEqual(fixture.completions.count, 1)\n            XCTAssertEqual(fixture.completions.first?.type, row.type)\n            XCTAssertTrue(fixture.model().hasCompletedSelection)\n            try await fixture.waitForAttempt(attempt)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testInstalledSelectionCanCompleteOnlyOnceBeforeRouting",
+          "bytes": 582,
+          "sha256": "8cde0998ee35c87136b268086a686549123947e4bdcd8a9966639fbd41f7600f",
+          "bodyUTF8": "    func testInstalledSelectionCanCompleteOnlyOnceBeforeRouting() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let row = try fixture.row()\n            let first = fixture.select(row)\n            let second = fixture.select(row)\n            try await fixture.waitForAttempt(first)\n            try await fixture.waitForAttempt(second)\n            XCTAssertEqual(fixture.completions.count, 1)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testSynchronousSelectionCallbackReentryCannotSelectAgain",
+          "bytes": 758,
+          "sha256": "8372d7b51aa240bec440d36d8cde785e1d98441278179cc110d0b6a9e386e879",
+          "bodyUTF8": "    func testSynchronousSelectionCallbackReentryCannotSelectAgain() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let row = try fixture.row()\n            var reentrant: Int?\n            fixture.onCompletion = { [weak fixture] _ in\n                guard let fixture else { return }\n                reentrant = fixture.select(row)\n            }\n            let first = fixture.select(row)\n            try await fixture.waitForAttempt(first)\n            try await fixture.waitForAttempt(try XCTUnwrap(reentrant))\n            XCTAssertEqual(fixture.completions.count, 1)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testReadOnlyLibraryAndSetQueryCanSelectInstalledTypesWithoutAWriteGate",
+          "bytes": 1209,
+          "sha256": "259d07fc214aa060823b6fbb100a695882c78f25543f5af772c8c8ad7deb80a4",
+          "bodyUTF8": "    func testReadOnlyLibraryAndSetQueryCanSelectInstalledTypesWithoutAWriteGate() async throws {\n        for settings in [ObjectTypeSearchViewSettings.library, .queryInSet] {\n            try await withObjectTypeSelectorFixture(settings: settings, editable: false) { fixture in\n                try await load(fixture)\n                let installed = try fixture.row()\n                let library = try fixture.row(.library)\n                XCTAssertFalse(fixture.model().participantCanEdit)\n                XCTAssertTrue(fixture.model().canSelectType(installed.type, section: installed.section,\n                                                            requestID: installed.requestID))\n                XCTAssertFalse(fixture.model().canSelectType(library.type, section: library.section,\n                                                             requestID: library.requestID))\n                let attempt = fixture.select(installed)\n                XCTAssertEqual(fixture.completions.first?.type, installed.type)\n                try await fixture.waitForAttempt(attempt)\n                let count = await fixture.workspace.requestCount\n                XCTAssertEqual(count, 0)\n            }\n        }\n    }"
+        },
+        {
+          "name": "testLibrarySelectionWithoutOriginalParticipantEditObservationDoesNotInstall",
+          "bytes": 563,
+          "sha256": "cc14248a2a36d3f6c4a28ef051d31e3a632f27552fa690112de052d40ddeb498",
+          "bodyUTF8": "    func testLibrarySelectionWithoutOriginalParticipantEditObservationDoesNotInstall() async throws {\n        try await withObjectTypeSelectorFixture(editable: false) { fixture in\n            try await load(fixture)\n            let attempt = fixture.select(try fixture.row(.library))\n            try await fixture.waitForAttempt(attempt)\n            XCTAssertFalse(fixture.model().isInstalling)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testParticipantRemovalBetweenRenderAndTapIsReadAgainBeforeInstallation",
+          "bytes": 823,
+          "sha256": "0d1d27fa539d497406fdd05ab53a76317e9d096e72e20dad7bec17c43b13dc55",
+          "bodyUTF8": "    func testParticipantRemovalBetweenRenderAndTapIsReadAgainBeforeInstallation() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let row = try fixture.row(.library)\n            XCTAssertTrue(fixture.model().canSelectType(row.type, section: row.section, requestID: row.requestID))\n            fixture.participants.removeParticipant()\n            // The published UI Boolean has not received its observer event yet.\n            XCTAssertTrue(fixture.model().participantCanEdit)\n            let attempt = fixture.select(row)\n            try await fixture.waitForAttempt(attempt)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n            XCTAssertFalse(fixture.model().isInstalling)\n        }\n    }"
+        },
+        {
+          "name": "testStaleRowCannotBorrowTheNewSnapshotEvenWhenItsTypeIsStillPresent",
+          "bytes": 972,
+          "sha256": "3e9987c504a40a4b51013e4c1f0dd7bbc0500f0894470bcba87acfeabcedb6d4",
+          "bodyUTF8": "    func testStaleRowCannotBorrowTheNewSnapshotEvenWhenItsTypeIsStillPresent() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let oldRow = try fixture.row()\n            let read = fixture.search(\"replacement\")\n            try await fixture.finishSearch(read, startingAt: 2, query: \"replacement\",\n                                           objects: [fixture.details(\"installed\")])\n            let newRow = try fixture.row()\n            XCTAssertEqual(oldRow.type, newRow.type)\n            XCTAssertNotEqual(oldRow.requestID, newRow.requestID)\n            let rejected = fixture.select(oldRow)\n            try await fixture.waitForAttempt(rejected)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            let accepted = fixture.select(newRow)\n            try await fixture.waitForAttempt(accepted)\n            XCTAssertEqual(fixture.completions.first?.type, newRow.type)\n        }\n    }"
+        },
+        {
+          "name": "testRowFromAFormerAppearanceCannotSelectInAReturnedLibraryScreen",
+          "bytes": 839,
+          "sha256": "c23f36eb5cda1fc7f6b6bd2ceb1aa61b906cd06a14227459b2ffac5959a6ead6",
+          "bodyUTF8": "    func testRowFromAFormerAppearanceCannotSelectInAReturnedLibraryScreen() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let oldRow = try fixture.row()\n            fixture.model().onDisappear()\n            let read = fixture.appear(query: \"types\")\n            try await fixture.finishSearch(read, startingAt: 2, query: \"types\",\n                                           objects: [fixture.details(\"installed\")])\n            let rejected = fixture.select(oldRow)\n            try await fixture.waitForAttempt(rejected)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            let accepted = fixture.select(try fixture.row())\n            try await fixture.waitForAttempt(accepted)\n            XCTAssertEqual(fixture.completions.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testLibraryRowCannotBeRelabelledAsAnInstalledSection",
+          "bytes": 667,
+          "sha256": "34ff89ccb06be4c46a07613e2e815e178f80ece73a4ad14b2b3a21bf9da41790",
+          "bodyUTF8": "    func testLibraryRowCannotBeRelabelledAsAnInstalledSection() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let library = try fixture.row(.library)\n            let forgedSection = ObjectTypeSelectorFixture.Row(\n                type: library.type, section: .objects, requestID: library.requestID\n            )\n            let attempt = fixture.select(forgedSection)\n            try await fixture.waitForAttempt(attempt)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalInstallReceivesExactSourceAndDestinationAndPublishesItsActualResult",
+          "bytes": 1410,
+          "sha256": "c57e1b4a0b0f8f05effc85eb52171cd7fcc61e50238079d5aa8cc9874ea961d0",
+          "bodyUTF8": "    func testOriginalInstallReceivesExactSourceAndDestinationAndPublishesItsActualResult() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let library = try fixture.row(.library)\n            let attempt = fixture.select(library)\n            XCTAssertTrue(fixture.model().isInstalling)\n            XCTAssertEqual(fixture.model().installingTypeID, library.type.id)\n            let request = try await fixture.waitForInstall(0)\n            XCTAssertEqual(Array(request.spaceID.utf8), Array(fixture.spaceID.utf8))\n            XCTAssertEqual(Array(request.objectID.utf8), Array(library.type.id.utf8))\n            XCTAssertEqual(library.type.spaceId, \"original-library\")\n            XCTAssertTrue(fixture.completions.isEmpty)\n\n            let returned = fixture.details(\"native-result\", id: \"actual-installed-id\")\n            try await fixture.workspace.complete(0, with: returned)\n            try await fixture.waitForAttempt(attempt)\n            XCTAssertEqual(fixture.completions.first?.type, ObjectType(details: returned))\n            XCTAssertFalse(fixture.model().isInstalling)\n            XCTAssertNotNil(fixture.model().toastData)\n            XCTAssertTrue(fixture.model().hasCompletedSelection)\n            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)\n            XCTAssertEqual(cancelled, false)\n        }\n    }"
+        },
+        {
+          "name": "testDuplicateInstalledLibraryClipboardAndCreateActionsAreBlockedWhileInstallIsPending",
+          "bytes": 1343,
+          "sha256": "400344a04cfc17bff4da917fb1bf7cbedfbee3aa9b217ed2b75bc333fd2f573a",
+          "bodyUTF8": "    func testDuplicateInstalledLibraryClipboardAndCreateActionsAreBlockedWhileInstallIsPending() async throws {\n        try await withObjectTypeSelectorFixture(settings: .library) { fixture in\n            try await load(fixture)\n            let library = try fixture.row(.library)\n            let first = fixture.select(library)\n            _ = try await fixture.waitForInstall(0)\n            let same = fixture.select(library)\n            let installed = fixture.select(try fixture.row())\n            fixture.pasteboard.setSlots(true)\n            let paste = fixture.capture { fixture.model().createObjectFromClipboard() }\n            fixture.model().createType(name: \"must not start another selection\")\n            XCTAssertNil(fixture.model().newTypeInfo)\n            try await fixture.waitForAttempt(same)\n            try await fixture.waitForAttempt(installed)\n            try await fixture.waitForAttempt(paste)\n            XCTAssertEqual(fixture.pasteboard.emptyReadCount, 0)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            try await fixture.workspace.complete(0, with: fixture.details(\"only\"))\n            try await fixture.waitForAttempt(first)\n            XCTAssertEqual(fixture.completions.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testQueryReplacementSuppressesInstallPublicationWithoutCancellingItsTask",
+          "bytes": 1361,
+          "sha256": "5559dc8cbfbe3dd4c69f18a358672ce43ccea994f0b98373b9f19f73019289c1",
+          "bodyUTF8": "    func testQueryReplacementSuppressesInstallPublicationWithoutCancellingItsTask() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let first = fixture.select(try fixture.row(.library))\n            _ = try await fixture.waitForInstall(0)\n            let read = fixture.search(\"new query\")\n            try await fixture.finishSearch(read, startingAt: 2, query: \"new query\",\n                                           objects: [fixture.details(\"new\")],\n                                           library: [fixture.details(\"new-library\", spaceID: \"original-library\")])\n            XCTAssertTrue(fixture.model().isInstalling)\n            let rejected = fixture.select(try fixture.row(.library))\n            try await fixture.waitForAttempt(rejected)\n            try await fixture.workspace.complete(0, with: fixture.details(\"old-result\"))\n            try await fixture.waitForAttempt(first)\n            XCTAssertFalse(fixture.model().isInstalling)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            XCTAssertNil(fixture.model().toastData)\n            let count = await fixture.workspace.requestCount\n            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(cancelled, false)\n        }\n    }"
+        },
+        {
+          "name": "testDisappearAndReappearKeepTheOldInstallBusyUntilItsOriginalReturn",
+          "bytes": 1791,
+          "sha256": "b9e06f2167c81510bf8060430a926dce6a68b873629416da91ce7172431dce9e",
+          "bodyUTF8": "    func testDisappearAndReappearKeepTheOldInstallBusyUntilItsOriginalReturn() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let old = fixture.select(try fixture.row(.library))\n            _ = try await fixture.waitForInstall(0)\n            fixture.model().onDisappear()\n            XCTAssertTrue(fixture.model().isInstalling)\n            let read = fixture.appear(query: \"returned\")\n            try await fixture.finishSearch(read, startingAt: 2, query: \"returned\",\n                                           library: [fixture.details(\"current-source\", spaceID: \"original-library\")])\n            let currentRow = try fixture.row(.library)\n            let duplicate = fixture.select(currentRow)\n            try await fixture.waitForAttempt(duplicate)\n            let pendingCount = await fixture.workspace.requestCount\n            XCTAssertEqual(pendingCount, 1)\n            XCTAssertTrue(fixture.model().isInstalling)\n\n            try await fixture.workspace.complete(0, with: fixture.details(\"old-result\"))\n            try await fixture.waitForAttempt(old)\n            XCTAssertFalse(fixture.model().isInstalling)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            XCTAssertNil(fixture.model().toastData)\n            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)\n            XCTAssertEqual(cancelled, false)\n\n            let current = fixture.select(currentRow)\n            _ = try await fixture.waitForInstall(1)\n            try await fixture.workspace.complete(1, with: fixture.details(\"current-result\"))\n            try await fixture.waitForAttempt(current)\n            XCTAssertEqual(fixture.completions.compactMap(\\.type), [fixture.type(\"current-result\")])\n        }\n    }"
+        },
+        {
+          "name": "testLateInstallFailureCannotPublishIntoANewAppearance",
+          "bytes": 918,
+          "sha256": "b88775dd6a576bbff9792d3a8eeb1bdaee2631f51d02bc4d77b7a2396856e7f5",
+          "bodyUTF8": "    func testLateInstallFailureCannotPublishIntoANewAppearance() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let old = fixture.select(try fixture.row(.library))\n            _ = try await fixture.waitForInstall(0)\n            fixture.model().onDisappear()\n            let current = fixture.appear(query: \"returned\")\n            try await fixture.finishSearch(current, startingAt: 2, query: \"returned\",\n                                           objects: [fixture.details(\"current\")])\n            try await fixture.workspace.fail(0)\n            try await fixture.waitForAttempt(old)\n            XCTAssertNil(fixture.model().selectionError)\n            XCTAssertNil(fixture.model().toastData)\n            XCTAssertFalse(fixture.model().isInstalling)\n            XCTAssertEqual(try fixture.row().type, fixture.type(\"current\"))\n        }\n    }"
+        },
+        {
+          "name": "testReleasedOwnerDoesNotCancelAnAdmittedOriginalInstallOrReceiveLateSuccess",
+          "bytes": 754,
+          "sha256": "00126b976c3a7f94cbc8aeae2a7c433ee476bb4b075ef7992d926db588dd334d",
+          "bodyUTF8": "    func testReleasedOwnerDoesNotCancelAnAdmittedOriginalInstallOrReceiveLateSuccess() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            weak var owner = fixture.model()\n            let attempt = fixture.select(try fixture.row(.library))\n            _ = try await fixture.waitForInstall(0)\n            fixture.release()\n            XCTAssertNil(owner)\n            try await fixture.workspace.complete(0, with: fixture.details(\"late\"))\n            try await fixture.waitForAttempt(attempt)\n            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)\n            XCTAssertEqual(cancelled, false)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testReleasedOwnerBeforeInstallTaskEntryDoesNotDispatch",
+          "bytes": 520,
+          "sha256": "10e19409e8876bb9fdfeae14048d26d950c4a26d944382e879591cdf8d56e594",
+          "bodyUTF8": "    func testReleasedOwnerBeforeInstallTaskEntryDoesNotDispatch() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            weak var owner = fixture.model()\n            let attempt = fixture.select(try fixture.row(.library))\n            fixture.release()\n            XCTAssertNil(owner)\n            try await fixture.waitForAttempt(attempt)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testDisappearanceBeforeInstallTaskEntryRetiresTheReservationWithoutDispatch",
+          "bytes": 533,
+          "sha256": "716fb430cc05b0a5076a464ba1bb2d83f71c4e424f59051aa969f6ee92e260d6",
+          "bodyUTF8": "    func testDisappearanceBeforeInstallTaskEntryRetiresTheReservationWithoutDispatch() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let attempt = fixture.select(try fixture.row(.library))\n            fixture.model().onDisappear()\n            try await fixture.waitForAttempt(attempt)\n            XCTAssertFalse(fixture.model().isInstalling)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testQueryReplacementBeforeInstallTaskEntryDoesNotDispatchAStaleSelection",
+          "bytes": 551,
+          "sha256": "06efb45d6a3c56cdec3efbace41649e11d5d593278a7260149ab012e85b41209",
+          "bodyUTF8": "    func testQueryReplacementBeforeInstallTaskEntryDoesNotDispatchAStaleSelection() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let attempt = fixture.select(try fixture.row(.library))\n            _ = fixture.search(\"replacement before admission\")\n            try await fixture.waitForAttempt(attempt)\n            XCTAssertFalse(fixture.model().isInstalling)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalInstallFailureStaysVisibleAndRetryButtonOnlyRefreshesReads",
+          "bytes": 1573,
+          "sha256": "4b4d5b7555a070e50344b67f864fa46a0d91b1d1450b20643d554ca097be3d63",
+          "bodyUTF8": "    func testOriginalInstallFailureStaysVisibleAndRetryButtonOnlyRefreshesReads() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let old = fixture.select(try fixture.row(.library))\n            _ = try await fixture.waitForInstall(0)\n            try await fixture.workspace.fail(0)\n            try await fixture.waitForAttempt(old)\n            XCTAssertNotNil(fixture.model().selectionError)\n            XCTAssertFalse(fixture.model().isInstalling)\n            XCTAssertFalse(fixture.model().hasCompletedSelection)\n            XCTAssertEqual(fixture.model().searchText, \"types\")\n            let failedCount = await fixture.workspace.requestCount\n            XCTAssertEqual(failedCount, 1)\n\n            let read = fixture.retry()\n            try await fixture.finishSearch(read, startingAt: 2, query: \"types\",\n                                           library: [fixture.details(\"refreshed-source\", spaceID: \"original-library\")])\n            let afterRead = await fixture.workspace.requestCount\n            XCTAssertEqual(afterRead, 1)\n            XCTAssertNil(fixture.model().selectionError)\n            let explicitSelection = fixture.select(try fixture.row(.library))\n            _ = try await fixture.waitForInstall(1)\n            try await fixture.workspace.complete(1, with: fixture.details(\"explicit-result\"))\n            try await fixture.waitForAttempt(explicitSelection)\n            XCTAssertEqual(fixture.completions.compactMap(\\.type), [fixture.type(\"explicit-result\")])\n        }\n    }"
+        },
+        {
+          "name": "testServiceCancellationIsVisibleWithoutAnAutomaticInstallRetry",
+          "bytes": 834,
+          "sha256": "44d82456630d38796169eeba11413d59ab6d22b16a4c0e30e1e27d8d92e5689e",
+          "bodyUTF8": "    func testServiceCancellationIsVisibleWithoutAnAutomaticInstallRetry() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let attempt = fixture.select(try fixture.row(.library))\n            _ = try await fixture.waitForInstall(0)\n            try await fixture.workspace.fail(0, cancellation: true)\n            try await fixture.waitForAttempt(attempt)\n            XCTAssertNotNil(fixture.model().selectionError)\n            XCTAssertFalse(fixture.model().isInstalling)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            let count = await fixture.workspace.requestCount\n            let cancelled = await fixture.workspace.wasCancelledOnReturn(0)\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(cancelled, false)\n        }\n    }"
+        },
+        {
+          "name": "testWrongDestinationSpaceIsNotRewrittenOrSelected",
+          "bytes": 171,
+          "sha256": "0ba85826d58e8f29f523ca00a8bf5bce7f0cfc7f83692182c42c29dac27ee687",
+          "bodyUTF8": "    func testWrongDestinationSpaceIsNotRewrittenOrSelected() async throws {\n        try await assertInvalidInstalledDetails(space: \"different-space\", id: \"returned\")\n    }"
+        },
+        {
+          "name": "testEmptyReturnedObjectIDDoesNotBecomeTheLibrarySourceID",
+          "bytes": 156,
+          "sha256": "2563c38fe5d39f128266e2b529a27ebc51150332ddfa485b97894bc032942620",
+          "bodyUTF8": "    func testEmptyReturnedObjectIDDoesNotBecomeTheLibrarySourceID() async throws {\n        try await assertInvalidInstalledDetails(space: nil, id: \"\")\n    }"
+        },
+        {
+          "name": "testInstallCompletionCallbackReentryCannotStartAnotherOriginalInstall",
+          "bytes": 915,
+          "sha256": "206295097bed1c144a380d297d8cf1975dcdf945eac49a19765d41b56ed02158",
+          "bodyUTF8": "    func testInstallCompletionCallbackReentryCannotStartAnotherOriginalInstall() async throws {\n        try await withObjectTypeSelectorFixture { fixture in\n            try await load(fixture)\n            let row = try fixture.row(.library)\n            var reentrant: Int?\n            fixture.onCompletion = { [weak fixture] _ in\n                guard let fixture else { return }\n                reentrant = fixture.select(row)\n            }\n            let first = fixture.select(row)\n            _ = try await fixture.waitForInstall(0)\n            try await fixture.workspace.complete(0, with: fixture.details(\"first\"))\n            try await fixture.waitForAttempt(first)\n            try await fixture.waitForAttempt(try XCTUnwrap(reentrant))\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(fixture.completions.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalCreateCoverHasItsOwnMountedIdentityAndOneCompletion",
+          "bytes": 1513,
+          "sha256": "4c355a88e3c87a6e28feb6a49497a3aad18d90418b00258067de5b042a6dd0b9",
+          "bodyUTF8": "    func testOriginalCreateCoverHasItsOwnMountedIdentityAndOneCompletion() async throws {\n        try await withObjectTypeSelectorFixture(settings: .library) { fixture in\n            try await load(fixture)\n            fixture.model().createType(name: \"טיוטה e\\u{0301}\")\n            let child = try XCTUnwrap(fixture.model().newTypeInfo)\n            XCTAssertEqual(child.data.spaceId, fixture.spaceID)\n            XCTAssertEqual(Array(child.data.name.utf8), Array(\"טיוטה e\\u{0301}\".utf8))\n            fixture.model().onDisappear()\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"too-early\"), presentationID: child.id)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            fixture.model().creationDidAppear(id: UUID())\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"wrong-child\"), presentationID: child.id)\n            XCTAssertTrue(fixture.completions.isEmpty)\n\n            fixture.model().creationDidAppear(id: child.id)\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"created\"), presentationID: child.id)\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"duplicate\"), presentationID: child.id)\n            XCTAssertEqual(fixture.completions.compactMap(\\.type), [fixture.type(\"created\")])\n            fixture.model().creationDidDisappear(id: child.id)\n            fixture.model().creationDidDismiss()\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testRequestedButNeverMountedCreateCoverCannotPublishAType",
+          "bytes": 598,
+          "sha256": "a262e6aaea05ec724560cd34f8298ee7f6e7389a91f8e3837b8243c48fa986c6",
+          "bodyUTF8": "    func testRequestedButNeverMountedCreateCoverCannotPublishAType() async throws {\n        try await withObjectTypeSelectorFixture(settings: .library) { fixture in\n            try await load(fixture)\n            fixture.model().createType(name: \"not mounted\")\n            let child = try XCTUnwrap(fixture.model().newTypeInfo)\n            fixture.model().onDisappear()\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"not accepted\"), presentationID: child.id)\n            fixture.model().creationDidDismiss()\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testDismissedCreateCoverCannotDeliverIntoReturnedSelectorOrANewChild",
+          "bytes": 1678,
+          "sha256": "1dc6a818711fc186274a8d5865af0052e9036603ab1e2637dcf2e8746dd81d56",
+          "bodyUTF8": "    func testDismissedCreateCoverCannotDeliverIntoReturnedSelectorOrANewChild() async throws {\n        try await withObjectTypeSelectorFixture(settings: .library) { fixture in\n            try await load(fixture)\n            fixture.model().createType(name: \"first\")\n            let first = try XCTUnwrap(fixture.model().newTypeInfo)\n            fixture.model().onDisappear()\n            fixture.model().creationDidAppear(id: first.id)\n            fixture.model().creationDidDisappear(id: first.id)\n            fixture.model().newTypeInfo = nil\n            fixture.model().creationDidDismiss()\n            let read = fixture.appear(query: \"returned\")\n            try await fixture.finishSearch(read, startingAt: 3, query: \"returned\",\n                                           objects: [fixture.details(\"current\")])\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"old\"), presentationID: first.id)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            XCTAssertTrue(fixture.model().canBeginSelection)\n\n            fixture.model().createType(name: \"second\")\n            let second = try XCTUnwrap(fixture.model().newTypeInfo)\n            XCTAssertNotEqual(first.id, second.id)\n            fixture.model().onDisappear()\n            fixture.model().creationDidAppear(id: second.id)\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"wrong\"), presentationID: first.id)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"second\"), presentationID: second.id)\n            XCTAssertEqual(fixture.completions.compactMap(\\.type), [fixture.type(\"second\")])\n        }\n    }"
+        },
+        {
+          "name": "testOriginalCreationCompletionKeepsItsSynchronousDismissalHandoffUntilOnDismiss",
+          "bytes": 1165,
+          "sha256": "7a985a16a61930fdf90466d0a981a678aa3cc136ca7265ba23bc81408ba3bd54",
+          "bodyUTF8": "    func testOriginalCreationCompletionKeepsItsSynchronousDismissalHandoffUntilOnDismiss() async throws {\n        try await withObjectTypeSelectorFixture(settings: .library) { fixture in\n            try await load(fixture)\n            fixture.model().createType(name: \"handoff\")\n            let child = try XCTUnwrap(fixture.model().newTypeInfo)\n            fixture.model().onDisappear()\n            fixture.model().creationDidAppear(id: child.id)\n            // The unchanged producer calls dismiss and then its completion in\n            // one MainActor turn. A cover-disappearance notification alone is\n            // not the completed fullScreenCover onDismiss acknowledgement.\n            fixture.model().creationDidDisappear(id: child.id)\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"created\"), presentationID: child.id)\n            fixture.model().creationDidDismiss()\n            XCTAssertEqual(fixture.completions.compactMap(\\.type), [fixture.type(\"created\")])\n            fixture.model().onCreateTypeSubmit(type: fixture.type(\"late\"), presentationID: child.id)\n            XCTAssertEqual(fixture.completions.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalClipboardCallbackCompletesOnceWithoutInstallingAType",
+          "bytes": 976,
+          "sha256": "4361fb331288d95b26b0318873d7c8985bc13036cc79eee0f9bb166b385d4b41",
+          "bodyUTF8": "    func testOriginalClipboardCallbackCompletesOnceWithoutInstallingAType() async throws {\n        try await withObjectTypeSelectorFixture(settings: .quickCaptureObjectCreation) { fixture in\n            fixture.pasteboard.setSlots(true)\n            try await load(fixture)\n            let first = fixture.capture { fixture.model().createObjectFromClipboard() }\n            let duplicate = fixture.capture { fixture.model().createObjectFromClipboard() }\n            try await fixture.waitForAttempt(first)\n            try await fixture.waitForAttempt(duplicate)\n            XCTAssertEqual(fixture.completions.count, 1)\n            guard case .createFromPasteboard = fixture.completions[0].result else {\n                return XCTFail(\"Original clipboard result must remain unchanged\")\n            }\n            XCTAssertEqual(fixture.pasteboard.emptyReadCount, 1)\n            let count = await fixture.workspace.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        }
+      ]
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+      "bytes": 24108,
+      "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+      "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5",
+      "count": 15,
+      "methods": [
+        {
+          "name": "testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+          "bytes": 1114,
+          "sha256": "8cc56ff025b8face834217de1bca3d2c55a5effefb17145751c60d618f67e43b",
+          "bodyUTF8": "    func testOriginalServiceArgumentsAndSuccessfulCompletionStayExact() async throws {\n        try await withFixture { fixture in\n            let draft = fixture.draft(\"סוּג e\\u{0301} 😀\", plural: \"סוגים <&>\", icon: .book, color: .blue)\n            let attempt = fixture.submit(draft)\n            let request = try await fixture.waitForRequest(0)\n            XCTAssertEqual(request.name, draft.singularName)\n            XCTAssertEqual(request.pluralName, draft.pluralName)\n            XCTAssertEqual(request.icon, .book)\n            XCTAssertEqual(request.color, .blue)\n            XCTAssertEqual(request.spaceID, fixture.spaceID)\n            XCTAssertTrue(fixture.completions.isEmpty)\n\n            let type = fixture.type(\"created\")\n            try await fixture.service.complete(0, with: type)\n            try await fixture.waitForAttempt(attempt)\n            XCTAssertEqual(fixture.completions.map(\\.type), [type])\n            XCTAssertEqual(fixture.completions.map(\\.owner), [\"primary\"])\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+          "bytes": 990,
+          "sha256": "a79c3b6f077f50dd9609f07134b4f76a05d410d1cbbda897d57e3e04035c860d",
+          "bodyUTF8": "    func testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest() async throws {\n        try await withFixture { fixture in\n            let first = fixture.submit(fixture.draft(\"first\", plural: \"first plural\"))\n            _ = try await fixture.waitForRequest(0)\n            let duplicate = fixture.submit(fixture.draft(\"must not replace\", plural: \"other plural\"))\n            // A rejected submission has no child task. A baseline duplicate\n            // remains pending and fails this finite completion boundary.\n            try await fixture.waitForAttempt(duplicate)\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(fixture.model().info.singularName, \"first\")\n\n            let type = fixture.type(\"only\")\n            try await fixture.service.complete(0, with: type)\n            try await fixture.waitForAttempt(first)\n            XCTAssertEqual(fixture.completions.map(\\.type), [type])\n        }\n    }"
+        },
+        {
+          "name": "testSuccessfulFormCannotSubmitAnotherType",
+          "bytes": 711,
+          "sha256": "d4253e55b810d796d6eee5a9492a8ce03637f2a0bef222f40d7f4ff5e9205cac",
+          "bodyUTF8": "    func testSuccessfulFormCannotSubmitAnotherType() async throws {\n        try await withFixture { fixture in\n            let first = fixture.submit(fixture.draft(\"created\", plural: \"created plural\"))\n            _ = try await fixture.waitForRequest(0)\n            try await fixture.service.complete(0, with: fixture.type(\"first\"))\n            try await fixture.waitForAttempt(first)\n\n            let second = fixture.submit(fixture.draft(\"duplicate after success\", plural: \"duplicates\"))\n            try await fixture.waitForAttempt(second)\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(fixture.completions.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testSuccessfulCompletionReentryCannotCreateADuplicateType",
+          "bytes": 874,
+          "sha256": "c0ac8357e9ff51b6389acbf691c2bf09000fffae9d2fd3a8758574cd11dcbd06",
+          "bodyUTF8": "    func testSuccessfulCompletionReentryCannotCreateADuplicateType() async throws {\n        try await withFixture { fixture in\n            var reentrant: Int?\n            fixture.onCompletion = { [weak fixture] _ in\n                guard let fixture else { return }\n                reentrant = fixture.submit(fixture.draft(\"reentrant\", plural: \"reentrant\"))\n            }\n            let first = fixture.submit(fixture.draft(\"first\", plural: \"first\"))\n            _ = try await fixture.waitForRequest(0)\n            try await fixture.service.complete(0, with: fixture.type(\"first\"))\n            try await fixture.waitForAttempt(first)\n            try await fixture.waitForAttempt(try XCTUnwrap(reentrant))\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 1)\n            XCTAssertEqual(fixture.completions.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+          "bytes": 671,
+          "sha256": "0807aff161d31e90be1a64f2d33ba26c27f894fd5329caa79a01d8df9fb6d91d",
+          "bodyUTF8": "    func testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry() async throws {\n        try await withFixture { fixture in\n            let draft = fixture.draft(\"טיוטה e\\u{0301}\", plural: \"טיוטות\", icon: .library, color: .purple)\n            let attempt = fixture.submit(draft)\n            _ = try await fixture.waitForRequest(0)\n            try await fixture.service.fail(0)\n            try await fixture.waitForAttempt(attempt)\n\n            XCTAssertEqual(fixture.model().info, draft)\n            XCTAssertTrue(fixture.completions.isEmpty)\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+          "bytes": 1405,
+          "sha256": "357364fcc2d3006183dc94204d3ad1398febe71bde8f9c67129eb52d1911f4bf",
+          "bodyUTF8": "    func testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce() async throws {\n        try await withFixture { fixture in\n            let first = fixture.submit(fixture.draft(\"first\", plural: \"first plural\", icon: .book, color: .red))\n            _ = try await fixture.waitForRequest(0)\n            try await fixture.service.fail(0)\n            try await fixture.waitForAttempt(first)\n\n            let retryDraft = fixture.draft(\"ניסיון נוסף\", plural: \"ניסיונות\", icon: .journal, color: .green)\n            let retry = fixture.submit(retryDraft)\n            let request = try await fixture.waitForRequest(1)\n            XCTAssertEqual(request.name, retryDraft.singularName)\n            XCTAssertEqual(request.pluralName, retryDraft.pluralName)\n            XCTAssertEqual(request.icon, retryDraft.icon)\n            XCTAssertEqual(request.color, retryDraft.color)\n            XCTAssertEqual(request.spaceID, fixture.spaceID)\n            XCTAssertTrue(fixture.completions.isEmpty)\n\n            let result = fixture.type(\"retry\")\n            try await fixture.service.complete(1, with: result)\n            try await fixture.waitForAttempt(retry)\n            XCTAssertEqual(fixture.model().info, retryDraft)\n            XCTAssertEqual(fixture.completions.map(\\.type), [result])\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 2)\n        }\n    }"
+        },
+        {
+          "name": "testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+          "bytes": 838,
+          "sha256": "add763fa1f190679b9892ff7e391ecdd07c1be85c9d8ccf15b514575ef06b63c",
+          "bodyUTF8": "    func testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry() async throws {\n        try await withFixture { fixture in\n            let draft = fixture.draft(\"retry cancellation\", plural: \"retries\")\n            let cancelled = fixture.submit(draft)\n            _ = try await fixture.waitForRequest(0)\n            try await fixture.service.cancelResponse(0)\n            try await fixture.waitForAttempt(cancelled)\n            XCTAssertTrue(fixture.completions.isEmpty)\n\n            let retry = fixture.submit(draft)\n            _ = try await fixture.waitForRequest(1)\n            let result = fixture.type(\"after-cancellation\")\n            try await fixture.service.complete(1, with: result)\n            try await fixture.waitForAttempt(retry)\n            XCTAssertEqual(fixture.completions.map(\\.type), [result])\n        }\n    }"
+        },
+        {
+          "name": "testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+          "bytes": 724,
+          "sha256": "d86fa52e0aabc61fbab7476e33289d4235c071578a7115bf0332c6c8dbebb34a",
+          "bodyUTF8": "    func testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService() async throws {\n        try await withFixture { fixture in\n            weak var owner = fixture.model()\n            let attempt = fixture.submit(fixture.draft(\"not submitted\", plural: \"not submitted\"))\n            // No actor suspension has occurred since onCreate. This releases\n            // the original owner before the queued creation task first enters.\n            fixture.release(\"primary\")\n            XCTAssertNil(owner)\n            try await fixture.waitForAttempt(attempt)\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 0)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+          "bytes": 860,
+          "sha256": "5eebd6e3b2acd061ef65298d9085d086a1a5173e5a154b5ded5f58a28b779254",
+          "bodyUTF8": "    func testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess() async throws {\n        try await withFixture { fixture in\n            weak var owner = fixture.model()\n            let attempt = fixture.submit(fixture.draft(\"old\", plural: \"old\"))\n            _ = try await fixture.waitForRequest(0)\n            fixture.release(\"primary\")\n            XCTAssertNil(owner)\n\n            // A real boundary may deliver success after cancellation. The\n            // controlled service deliberately does so to exercise publication.\n            try await fixture.service.complete(0, with: fixture.type(\"late\"))\n            try await fixture.waitForAttempt(attempt)\n            let wasCancelled = await fixture.service.wasCancelledOnReturn(0)\n            XCTAssertEqual(wasCancelled, true)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+          "bytes": 683,
+          "sha256": "b7603b6f43dc59209a3e494e82892446a345a93d5446628f86111f5bec70a9a6",
+          "bodyUTF8": "    func testReleasedOwnerRejectsLateFailureWithoutBeingRetained() async throws {\n        try await withFixture { fixture in\n            weak var owner = fixture.model()\n            let attempt = fixture.submit(fixture.draft(\"old failure\", plural: \"old failures\"))\n            _ = try await fixture.waitForRequest(0)\n            fixture.release(\"primary\")\n            XCTAssertNil(owner)\n\n            try await fixture.service.fail(0)\n            try await fixture.waitForAttempt(attempt)\n            let wasCancelled = await fixture.service.wasCancelledOnReturn(0)\n            XCTAssertEqual(wasCancelled, true)\n            XCTAssertTrue(fixture.completions.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testOldLifetimeCannotPublishIntoAReplacementForm",
+          "bytes": 1225,
+          "sha256": "ab9cd66e381292ea088d5b862aa7b1a9d5267dbb77e1b9f03953d90480f4f914",
+          "bodyUTF8": "    func testOldLifetimeCannotPublishIntoAReplacementForm() async throws {\n        try await withFixture { fixture in\n            let old = fixture.submit(fixture.draft(\"same draft\", plural: \"same drafts\"))\n            _ = try await fixture.waitForRequest(0)\n            fixture.release(\"primary\")\n            fixture.addOwner(\"replacement\")\n\n            let current = fixture.submit(fixture.draft(\"same draft\", plural: \"same drafts\"), owner: \"replacement\")\n            _ = try await fixture.waitForRequest(1)\n            let result = fixture.type(\"current\")\n            try await fixture.service.complete(1, with: result)\n            try await fixture.waitForAttempt(current)\n            try await fixture.service.complete(0, with: fixture.type(\"old\"))\n            try await fixture.waitForAttempt(old)\n\n            XCTAssertEqual(fixture.completions.map(\\.owner), [\"replacement\"])\n            XCTAssertEqual(fixture.completions.map(\\.type), [result])\n            let oldCancelled = await fixture.service.wasCancelledOnReturn(0)\n            let currentCancelled = await fixture.service.wasCancelledOnReturn(1)\n            XCTAssertEqual(oldCancelled, true)\n            XCTAssertEqual(currentCancelled, false)\n        }\n    }"
+        },
+        {
+          "name": "testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+          "bytes": 1073,
+          "sha256": "9144afcc6d2b66855195ff548e75ec67fe4dabce2af56821dd3a720ebd77b333",
+          "bodyUTF8": "    func testIndependentFormsDoNotRetireEachOthersOriginalRequests() async throws {\n        try await withFixture { fixture in\n            fixture.addOwner(\"other\")\n            let draft = fixture.draft(\"same\", plural: \"same\")\n            let first = fixture.submit(draft)\n            _ = try await fixture.waitForRequest(0)\n            let other = fixture.submit(draft, owner: \"other\")\n            _ = try await fixture.waitForRequest(1)\n\n            let secondResult = fixture.type(\"other\")\n            try await fixture.service.complete(1, with: secondResult)\n            try await fixture.waitForAttempt(other)\n            let firstResult = fixture.type(\"primary\")\n            try await fixture.service.complete(0, with: firstResult)\n            try await fixture.waitForAttempt(first)\n            XCTAssertEqual(fixture.completions.map(\\.owner), [\"other\", \"primary\"])\n            XCTAssertEqual(fixture.completions.map(\\.type), [secondResult, firstResult])\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 2)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+          "bytes": 860,
+          "sha256": "9521763cd736e7a61fc328f9afe4fa3e75bc45949f88ede659d949dc54ba6bf3",
+          "bodyUTF8": "    func testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous() async throws {\n        try await withFixture { fixture in\n            let info = ObjectTypeInfo(singularName: \"edit\", pluralName: \"edits\",\n                                      icon: .book, color: .blue, mode: .edit)\n            var received: [ObjectTypeInfo] = []\n            let model = ObjectTypeInfoViewModel(info: info) { received.append($0) }\n            model.name = \"עריכה\"\n            model.pluralName = \"עריכות\"\n            model.onSaveTap()\n            XCTAssertEqual(received, [\n                ObjectTypeInfo(singularName: \"עריכה\", pluralName: \"עריכות\",\n                               icon: .book, color: .blue, mode: .edit)\n            ])\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalNameValidationAndUserPluralArePreserved",
+          "bytes": 849,
+          "sha256": "9ab4ac48680bca1e714aee8f4ae6332ba08459ad6892c7bdde1247ce025332ba",
+          "bodyUTF8": "    func testOriginalNameValidationAndUserPluralArePreserved() async throws {\n        try await withFixture { fixture in\n            let model = ObjectTypeInfoViewModel(info: fixture.draft(\"old\", plural: \"old\")) { _ in }\n            model.name = \"new\"\n            model.onNameChange(old: \"old\", new: \"new\")\n            XCTAssertEqual(model.pluralName, \"new\")\n            model.pluralName = \"צורת רבים נפרדת\"\n            model.name = \"שֵׁם\"\n            model.onNameChange(old: \"new\", new: \"שֵׁם\")\n            XCTAssertEqual(model.pluralName, \"צורת רבים נפרדת\")\n            XCTAssertTrue(model.isCreateButtonEnabled)\n            model.name = \" \\n\\t\"\n            XCTAssertFalse(model.isCreateButtonEnabled)\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        },
+        {
+          "name": "testOriginalIconSelectionAndRemovalPreserveTheInfoPayload",
+          "bytes": 1006,
+          "sha256": "91a4c95698a32fee187bc10a078338cba97a40af003054474e201e0e0776f153",
+          "bodyUTF8": "    func testOriginalIconSelectionAndRemovalPreserveTheInfoPayload() async throws {\n        try await withFixture { fixture in\n            var saved: [ObjectTypeInfo] = []\n            let model = ObjectTypeInfoViewModel(info: fixture.draft(\"icon\", plural: \"icons\")) { saved.append($0) }\n            XCTAssertFalse(model.isRemoveIconButtonAvailable)\n            model.onIconSelect(icon: .library, color: .green)\n            XCTAssertTrue(model.isRemoveIconButtonAvailable)\n            model.onSaveTap()\n            XCTAssertEqual(saved.last?.icon, .library)\n            XCTAssertEqual(saved.last?.color, .green)\n            model.onIconDelete()\n            XCTAssertFalse(model.isRemoveIconButtonAvailable)\n            model.onSaveTap()\n            XCTAssertNil(saved.last?.icon)\n            XCTAssertNil(saved.last?.color)\n            XCTAssertEqual(saved.map(\\.singularName), [\"icon\", \"icon\"])\n            let count = await fixture.service.requestCount\n            XCTAssertEqual(count, 0)\n        }\n    }"
+        }
+      ]
+    }
+  ],
+  "newMethods": 39,
+  "oldMethods": 64,
+  "runtime": "NOT_RUN",
+  "claim": "Actual source methods, not executed tests or native semantics."
+}
