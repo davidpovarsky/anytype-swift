@@ -1,3 +1,4 @@
+import Foundation
 import SwiftUI
 import PinkhaKit
 
@@ -15,11 +16,14 @@ struct PinkhaDocumentAssociationsView: View {
     @Environment(\.locale) private var locale
     @FocusState private var keyboardFocusedID: String?
     @Namespace private var rotorNamespace
+    @State private var occurrenceReview = PinkhaDocumentSourceOccurrencePresentation()
 
     var body: some View {
         let projection = session.documentPropertyProjection
         let all = projection.sources + projection.topics + projection.words
-        let locationRows = locations.projection?.rows ?? []
+        let context = occurrenceContext
+        let snapshot = occurrenceReview.snapshot(current: context)
+        let locationRows = snapshot?.review.rows ?? []
         let items = all.map {
             PinkhaSidebarNavigationItem(id: $0.id,
                 label: TorahAssociationDisplayFormatter.label(for: $0, locale: locale))
@@ -83,9 +87,13 @@ struct PinkhaDocumentAssociationsView: View {
                         Spacer()
                         if locations.phase == .loading {
                             ProgressView()
-                            Button(text("עצור", "Stop"), action: cancelLocations)
+                            Button(text("עצור", "Stop")) {
+                                occurrenceReview.retire(); cancelLocations()
+                            }
                         } else if supportsLocations {
-                            Button(text("טען מיקומים", "Load locations"), action: loadLocations)
+                            Button(text("טען מיקומים", "Load locations")) {
+                                occurrenceReview.retire(); loadLocations()
+                            }
                                 .accessibilityIdentifier("pinkha.authoring.sources.loadLocations")
                         }
                     }
@@ -101,7 +109,7 @@ struct PinkhaDocumentAssociationsView: View {
                             .foregroundStyle(Color.Text.secondary).padding()
                     } else if let locationFailure {
                         Text(locationFailure).foregroundStyle(Color.Text.secondary).padding()
-                    } else if locations.phase == .ready, locationRows.isEmpty {
+                    } else if locations.phase == .ready, locations.projection?.rows.isEmpty == true {
                         Text(text("לא נמצאו קישורים לבלוקים או לקטעים במסמך זה.",
                                   "No block or passage links were found in this document."))
                             .foregroundStyle(Color.Text.secondary).padding()
@@ -111,18 +119,34 @@ struct PinkhaDocumentAssociationsView: View {
                                   "Some link records do not belong to this document and are not shown."))
                             .font(.caption).foregroundStyle(Color.Text.secondary).padding(.horizontal, 16)
                     }
-                    ForEach(locationRows) { row in
-                        Button { revealLocation(row.id) } label: { locationLabel(row) }
-                            .buttonStyle(.plain).disabled(!row.canReveal)
+                    if let snapshot {
+                        occurrenceControls(snapshot, proxy: proxy)
+                        ForEach(locationRows) { row in
+                            let selected = snapshot.review.selectedRowID?.utf8.elementsEqual(row.id.utf8) == true
+                            Button {
+                                _ = occurrenceReview.select(row.id, ticket: snapshot.ticket, current: occurrenceContext)
+                            } label: {
+                                HStack(alignment: .top, spacing: 0) {
+                                    locationLabel(row)
+                                    if selected {
+                                        Image(systemName: "checkmark.circle.fill")
+                                            .padding(.trailing, 16).padding(.top, 12)
+                                            .accessibilityHidden(true)
+                                    }
+                                }
+                            }
+                            .buttonStyle(.plain)
                             .accessibilityElement(children: .combine)
-                            .accessibilityHint(text("חשיפת הבלוק המקושר בעורך המקורי",
-                                                    "Reveal the linked block in the original editor"))
+                            .accessibilityAddTraits(selected ? [.isSelected] : [])
+                            .accessibilityHint(text("בחירת מופע לסקירה; חשיפה בעורך היא פעולה נפרדת",
+                                                    "Select this occurrence for review; reveal is a separate action"))
                             .accessibilityIdentifier("pinkha.authoring.sourceLocation.\(row.id)")
                             .pinkhaSidebarKeyboardRow(id: locationID(row), orderedIDs: ids, focus: $keyboardFocusedID) {
                                 proxy.scrollTo($0, anchor: .center)
                             }
                             .accessibilityRotorEntry(id: locationID(row), in: rotorNamespace)
                             .id(locationID(row))
+                        }
                     }
                 }
             }
@@ -133,9 +157,88 @@ struct PinkhaDocumentAssociationsView: View {
                     keyboardFocusedID = nil
                 }
             }
-            .onDisappear { keyboardFocusedID = nil; cancelLocations() }
+            .onAppear { occurrenceReview.accept(occurrenceContext) }
+            .onChange(of: context) { _, current in
+                occurrenceReview.accept(current)
+            }
+            .onDisappear {
+                occurrenceReview.retire(); keyboardFocusedID = nil; cancelLocations()
+            }
         }
         .accessibilityIdentifier("pinkha.authoring.sidebar.sources")
+    }
+
+    private var occurrenceContext: PinkhaDocumentSourceOccurrencePresentation.Context {
+        .init(owner: ObjectIdentifier(session),
+              scope: try? .init(spaceID: session.spaceId, objectID: session.objectId),
+              locations: locations, supported: supportsLocations, failure: locationFailure)
+    }
+
+    private func occurrenceControls(_ snapshot: PinkhaDocumentSourceOccurrencePresentation.Snapshot,
+                                    proxy: ScrollViewProxy) -> some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Picker(text("מופעי מקור", "Source occurrences"), selection: Binding(
+                get: { snapshot.review.focusedSource },
+                set: { source in
+                    _ = occurrenceReview.focus(source, ticket: snapshot.ticket, current: occurrenceContext)
+                }
+            )) {
+                Text(text("כל המופעים", "All occurrences"))
+                    .tag(Optional<PinkhaDocumentSourceOccurrenceReview.SourceID>.none)
+                ForEach(snapshot.review.groups) { group in
+                    Text(TorahAssociationDisplayFormatter.label(for: group.item, locale: locale)
+                        + " · " + title(group.id.kind) + " · " + group.id.providerID
+                        + " · " + String(group.rows.count))
+                        .tag(Optional(group.id))
+                }
+            }
+            .pickerStyle(.menu)
+            .accessibilityIdentifier("pinkha.authoring.sources.occurrenceGroup")
+            Text(text("הסקירה כוללת גם מיקומים שאינם זמינים. קיבוץ לפי סוג, ספק ומקור; שדות המסמך למעלה אינם מסוננים.",
+                      "Review includes unavailable locations. Groups use kind, provider and source; document properties above are unfiltered."))
+                .font(.caption).foregroundStyle(Color.Text.secondary)
+            HStack {
+                Button(text("הקודם", "Previous")) {
+                    moveOccurrence(.previous, snapshot: snapshot, proxy: proxy)
+                }
+                .disabled(!snapshot.review.canMove(.previous))
+                .accessibilityIdentifier("pinkha.authoring.sources.previousOccurrence")
+                Spacer()
+                Text(snapshot.review.position.map {
+                    text("מופע \($0.ordinal) מתוך \($0.count)", "Occurrence \($0.ordinal) of \($0.count)")
+                } ?? text("בחר מופע לסקירה", "Select an occurrence"))
+                    .font(.caption).accessibilityIdentifier("pinkha.authoring.sources.occurrencePosition")
+                Spacer()
+                Button(text("הבא", "Next")) {
+                    moveOccurrence(.next, snapshot: snapshot, proxy: proxy)
+                }
+                .disabled(!snapshot.review.canMove(.next))
+                .accessibilityIdentifier("pinkha.authoring.sources.nextOccurrence")
+            }
+            if let row = snapshot.review.selectedRow {
+                locationLabel(row)
+                    .accessibilityIdentifier("pinkha.authoring.sources.selectedOccurrence")
+                Button(text("חשוף בלוק מקושר", "Reveal linked block")) {
+                    if let id = occurrenceReview.takeReveal(ticket: snapshot.ticket, current: occurrenceContext) {
+                        revealLocation(id)
+                    }
+                }
+                .disabled(!row.canReveal)
+                .accessibilityHint(text("העורך המקורי יאמת מחדש את הקישור; טווח טקסט אינו נבחר.",
+                                        "The original editor revalidates the link; no text range is selected."))
+                .accessibilityIdentifier("pinkha.authoring.sources.revealSelectedOccurrence")
+            }
+        }
+        .padding(.horizontal, 16).padding(.vertical, 10)
+    }
+
+    private func moveOccurrence(_ direction: PinkhaDocumentSourceOccurrenceReview.Direction,
+                                snapshot: PinkhaDocumentSourceOccurrencePresentation.Snapshot,
+                                proxy: ScrollViewProxy) {
+        guard occurrenceReview.move(direction, ticket: snapshot.ticket, current: occurrenceContext),
+              let row = occurrenceReview.snapshot(current: occurrenceContext)?.review.selectedRow else { return }
+        keyboardFocusedID = locationID(row)
+        proxy.scrollTo(locationID(row), anchor: .center)
     }
 
     private func locationID(_ row: PinkhaDocumentSourceLocations.Row) -> String { "location:" + row.id }
@@ -153,7 +256,7 @@ struct PinkhaDocumentAssociationsView: View {
             if let unavailable = row.unavailable {
                 Text(unavailableMessage(unavailable)).font(.caption).foregroundStyle(Color.Text.secondary)
             } else {
-                Text(text("חשוף בלוק מקושר", "Reveal linked block")).font(.caption)
+                Text(text("ניתן לחשוף את הבלוק המקושר", "Linked block can be revealed")).font(.caption)
                 if row.anchor != nil {
                     Text(text("יוצג הבלוק המכיל הראשון; טווח הטקסט לא ייבחר.",
                               "Shows the first containing block; the text range is not selected."))
@@ -202,5 +305,125 @@ struct PinkhaDocumentAssociationsView: View {
 
     private func text(_ he: String, _ en: String) -> String {
         PinkhaAuthoringStrings.text(he, en, locale: locale)
+    }
+}
+
+/// The value state actually used by the Sources view. Its owner identity is the
+/// current TorahEditorSession object's UI lifetime, never an editor permission.
+struct PinkhaDocumentSourceOccurrencePresentation: Sendable {
+    typealias Locations = PinkhaDocumentSourceLocations
+    typealias Review = PinkhaDocumentSourceOccurrenceReview
+
+    struct Context: Sendable, Equatable {
+        let owner: ObjectIdentifier
+        let scope: Locations.Scope?
+        let locations: Locations.LoadState
+        let supported: Bool
+        let failure: String?
+
+        var accepted: Locations.Projection? {
+            guard supported, failure == nil, locations.phase == .ready,
+                  let scope, let projection = locations.projection,
+                  projection.input.scope == scope else { return nil }
+            return projection
+        }
+
+        static func == (lhs: Self, rhs: Self) -> Bool {
+            guard lhs.owner == rhs.owner, lhs.scope == rhs.scope,
+                  lhs.supported == rhs.supported, lhs.locations.phase == rhs.locations.phase else { return false }
+            switch (lhs.failure, rhs.failure) {
+            case (nil, nil): break
+            case (.some(let left), .some(let right)):
+                guard left.utf8.elementsEqual(right.utf8) else { return false }
+            default: return false
+            }
+            switch (lhs.locations.projection, rhs.locations.projection) {
+            case (nil, nil): return true
+            case (.some(let left), .some(let right)): return left.input.matches(right.input)
+            default: return false
+            }
+        }
+    }
+
+    struct Ticket: Sendable, Equatable {
+        fileprivate let generation: UUID
+        fileprivate let revision: UUID
+    }
+
+    struct Snapshot: Sendable {
+        let review: Review
+        let ticket: Ticket
+    }
+
+    private var owner: ObjectIdentifier?
+    private var generation = UUID()
+    private var review: Review?
+
+    /// Reuses indexes when the complete original input is unchanged.
+    /// A cancelled observer must not retire a newer presentation.
+    mutating func accept(_ context: Context) {
+        guard !Task.isCancelled else { return }
+        guard let accepted = context.accepted else { retire(); return }
+        if owner == context.owner, let review, review.projection.input.matches(accepted.input) { return }
+        do {
+            let next = try Review(projection: accepted)
+            owner = context.owner; generation = UUID(); review = next
+        } catch {
+            retire()
+        }
+    }
+
+    /// The body does one whole-input check before rendering cached rows/groups.
+    /// An onChange callback may not have run yet; stale text stays hidden.
+    func snapshot(current context: Context) -> Snapshot? {
+        guard !Task.isCancelled, owner == context.owner, let review,
+              let accepted = context.accepted, review.projection.input.matches(accepted.input) else { return nil }
+        return Snapshot(review: review, ticket: Ticket(generation: generation, revision: review.revision))
+    }
+
+    @discardableResult
+    mutating func focus(_ source: Review.SourceID?, ticket: Ticket, current: Context) -> Bool {
+        guard matches(ticket, current: current), var next = review else { return false }
+        do { try next.focus(source); review = next; return true }
+        catch { return false }
+    }
+
+    @discardableResult
+    mutating func select(_ rowID: String, ticket: Ticket, current: Context) -> Bool {
+        guard matches(ticket, current: current), var next = review else { return false }
+        do { try next.select(rowID: rowID); review = next; return true }
+        catch { return false }
+    }
+
+    @discardableResult
+    mutating func move(_ direction: Review.Direction, ticket: Ticket, current: Context) -> Bool {
+        guard matches(ticket, current: current), var next = review else { return false }
+        do {
+            let moved = try next.move(direction)
+            review = next
+            return moved
+        } catch { return false }
+    }
+
+    /// The caller immediately invokes the original synchronous reveal callback.
+    /// The ticket is consumed first; a Void callback is not a success receipt.
+    mutating func takeReveal(ticket: Ticket, current: Context) -> String? {
+        guard matches(ticket, current: current), var next = review,
+              let accepted = current.accepted else { return nil }
+        do {
+            let id = try next.takeRevealRowID(revision: ticket.revision, current: accepted.input)
+            review = next
+            return id
+        } catch { return nil }
+    }
+
+    /// Called synchronously before Load/Stop and on the actual disappearance.
+    mutating func retire() {
+        owner = nil; review = nil; generation = UUID()
+    }
+
+    private func matches(_ ticket: Ticket, current: Context) -> Bool {
+        guard let snapshot = snapshot(current: current) else { return false }
+        return ticket == snapshot.ticket
     }
 }
