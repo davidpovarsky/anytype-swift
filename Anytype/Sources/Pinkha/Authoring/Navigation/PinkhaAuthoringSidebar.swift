@@ -166,6 +166,24 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         return try? PinkhaNativeDocumentAssociation.session(in: context)
     }
 
+
+    /// A live, read-only context for chapter source review. Complete native
+    /// order must match the ORIGINAL accepted location load exactly.
+    var sectionSourceReviewContext: PinkhaDocumentSectionSourcePresentation.Context? {
+        guard observing, isCurrent(), document.isOpened,
+              state.page == .document, state.documentFacet == .sources,
+              let outline, let session = documentAssociationSession else { return nil }
+        let occurrences = PinkhaDocumentSourceOccurrencePresentation.Context(
+            owner: ObjectIdentifier(session),
+            scope: try? .init(spaceID: session.spaceId, objectID: session.objectId),
+            locations: sourceLocations, supported: supportsSourceLocations, failure: sourceLocationFailure)
+        guard let projection = occurrences.accepted,
+              let input = try? PinkhaDocumentSectionSourceReview.Input(projection: projection,
+                  outline: outline, orderedBlockIDs: orderedBlockIDs) else { return nil }
+        return .init(owner: ObjectIdentifier(self), visit: libraryPresentationID,
+                     contentVisit: sectionContents.presentationID, occurrences: occurrences, input: input)
+    }
+
     func prepareDocumentAssociation(_ item: TorahAssociationItem) throws -> PinkhaNativeDocumentAssociation.Request {
         guard observing, isCurrent(), document.isOpened, let makeSearchContext else {
             throw PinkhaNativeDocumentAssociation.Failure.unavailable
@@ -1905,6 +1923,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 PinkhaDocumentAssociationsView(session: session,
                     locations: model.sourceLocations, locationFailure: model.sourceLocationFailure,
                     supportsLocations: model.supportsSourceLocations && openSourceLocation != nil,
+                    sectionSourcesContext: { model.sectionSourceReviewContext },
                     loadLocations: { model.loadSourceLocations(locale: locale) },
                     cancelLocations: { model.cancelSourceLocations() },
                     revealLocation: { rowID in

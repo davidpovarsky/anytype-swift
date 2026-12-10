@@ -1,0 +1,3020 @@
+{
+  "schema": "independent-complete-focused-original-R34-F1-source-and-publication-proof-v1",
+  "atUTC": "2026-12-10T09:03:55.791963+00:00",
+  "reviewer": "agent-47d24eb4e77347f6a89ad79ed46edd17",
+  "source": "da2c3fea8f61bb133c5b9120c70336e6518d2442",
+  "tree": "d9dda1bd4bc90866f3da0489c5d61cd7e0bbe1e8",
+  "soleParent": "7fab8824a17816e8876b2752708bd2f1830648be",
+  "originalFullReviewSHA256": "bda4d4cb025534279a134ede7779309d0b1da31a3568af33b21918a66ce379d9",
+  "exactChangedChains": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "before": {
+        "bytes": 38424,
+        "sha256": "25e4c43ea22e56d75f0dd4b321d820fd1c531a0f60a07048384c7bef092f4e7b",
+        "gitBlob": "1239a425783e6dc5f1b4617ba93a23195f399fd8"
+      },
+      "after": {
+        "bytes": 39500,
+        "sha256": "338072617bbe9a41c861fba0c9c9997eeda776db5d7c4f5786c659185c022f82",
+        "gitBlob": "c29ba9765dc40f26ea06bbc7d3bd25c1551a164e"
+      },
+      "operations": [
+        {
+          "characterOffset": 17635,
+          "before": "                Button(text(\"חזרה לסקירת כל המסמך\", \"Return to whole-document review\")) {\n                    _ = sectionSourceReview.focus(nil, ticket: snapshot.ticket, current: currentSectionSourceContext)\n                    proxy.scrollTo(\"pinkha.authoring.sources.originalOccurrenceReview\", anchor: .top)\n                }",
+          "after": "                let returnAction = PinkhaDocumentSectionSourcePresentation.ReturnToWholeDocumentAction(\n                    ticket: snapshot.ticket)\n                Button(text(\"חזרה לסקירת כל המסמך\", \"Return to whole-document review\")) {\n                    returnAction.perform(on: $sectionSourceReview, current: currentSectionSourceContext) {\n                        proxy.scrollTo(\"pinkha.authoring.sources.originalOccurrenceReview\", anchor: .top)\n                    }\n                }",
+          "beforeWholeSHA256": "25e4c43ea22e56d75f0dd4b321d820fd1c531a0f60a07048384c7bef092f4e7b",
+          "afterWholeSHA256": "6e52d97b7ee751554a38c92417e99b08248736bf7bcedeba6cfc710309f139ac"
+        },
+        {
+          "characterOffset": 34252,
+          "before": "    private var context: Context?\n",
+          "after": "    /// The Button captures this rendered ticket, while its Binding and context\n    /// are read at invocation. Commit the consumed value before the effect so\n    /// a callback can neither replay the action nor observe the old chapter.\n    struct ReturnToWholeDocumentAction: Sendable {\n        let ticket: Ticket\n\n        @MainActor\n        @discardableResult\n        func perform(on presentation: Binding<PinkhaDocumentSectionSourcePresentation>,\n                     current: Context?, scroll: () -> Void) -> Bool {\n            var next = presentation.wrappedValue\n            guard let snapshot = next.snapshot(current: current),\n                  snapshot.ticket == ticket, snapshot.selectedSectionID != nil,\n                  next.focus(nil, ticket: ticket, current: current) else { return false }\n            presentation.wrappedValue = next\n            scroll()\n            return true\n        }\n    }\n\n    private var context: Context?\n",
+          "beforeWholeSHA256": "6e52d97b7ee751554a38c92417e99b08248736bf7bcedeba6cfc710309f139ac",
+          "afterWholeSHA256": "338072617bbe9a41c861fba0c9c9997eeda776db5d7c4f5786c659185c022f82"
+        }
+      ],
+      "fullForwardInverse": true
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "before": {
+        "bytes": 25141,
+        "sha256": "1cf1467e3dc3806d1d0c1e68c3facc907497ef35e7d34813e109e7cbf6716b05",
+        "gitBlob": "e538ebbd005260baf19fa53ef90ed5d92ea47eb6"
+      },
+      "after": {
+        "bytes": 30295,
+        "sha256": "d6c4bbd55d3bba4248dbe9233ff36aa77507d19ef0d1036998102d99f4a03d32",
+        "gitBlob": "e573b7bc7ff5bb6491a72c5df43a7a1257ee6375"
+      },
+      "operations": [
+        {
+          "characterOffset": 18,
+          "before": "import XCTest\n",
+          "after": "import XCTest\nimport SwiftUI\n",
+          "beforeWholeSHA256": "1cf1467e3dc3806d1d0c1e68c3facc907497ef35e7d34813e109e7cbf6716b05",
+          "afterWholeSHA256": "2fc4d3aae546cdb906384f88e417a0d1039fb0c8939ea1f2a5e18065bf14a0de"
+        },
+        {
+          "characterOffset": 21702,
+          "before": "    private func accepted(_ current: Presentation.Context) -> Presentation { Self.buildAccepted(current) }\n",
+          "after": "    @MainActor\n    func testRetainedWholeDocumentReturnDoesNotScrollAfterChapterReplacement() throws {\n        let ready = try context()\n        var model = accepted(ready)\n        let occurrences = original(ready)\n        let original = try XCTUnwrap(occurrences.snapshot(current: ready.occurrences))\n        let selected = try focus(\"a\", model: &model, current: ready)\n        let binding = Binding(get: { model }, set: { model = $0 })\n        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)\n        var scrolls = 0\n        let retained = { action.perform(on: binding, current: ready) { scrolls += 1 } }\n\n        XCTAssertTrue(model.focus(.heading(\"b\"), ticket: selected.ticket, current: ready))\n        let replacement = try XCTUnwrap(model.snapshot(current: ready))\n        XCTAssertFalse(retained())\n        XCTAssertEqual(scrolls, 0)\n        XCTAssertEqual(model.snapshot(current: ready)?.selectedSectionID, .heading(\"b\"))\n        XCTAssertEqual(model.snapshot(current: ready)?.ticket, replacement.ticket)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.ticket, original.ticket)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.rows.count, 3)\n    }\n\n    @MainActor\n    func testRetainedWholeDocumentReturnRejectsChangedContextAndRetirementBeforeObservation() throws {\n        let ready = try context()\n        var current: Presentation.Context? = ready\n        var model = accepted(ready)\n        let selected = try focus(\"a\", model: &model, current: ready)\n        let binding = Binding(get: { model }, set: { model = $0 })\n        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)\n        var scrolls = 0\n        let retained = { action.perform(on: binding, current: current) { scrolls += 1 } }\n        let replacementOwner = NSObject()\n        let replacements: [Presentation.Context?] = [\n            nil, try context(owner: replacementOwner), try context(visit: UUID()),\n            try context(contentVisit: UUID()),\n            try context(records: [record(\"replacement\", block: \"b-body\")])\n        ]\n        for replacement in replacements {\n            current = replacement\n            XCTAssertFalse(retained())\n            XCTAssertEqual(scrolls, 0)\n            XCTAssertNil(model.snapshot(current: current))\n            XCTAssertEqual(model.snapshot(current: ready)?.ticket, selected.ticket)\n            XCTAssertEqual(model.snapshot(current: ready)?.selectedSectionID, .heading(\"a\"))\n        }\n        current = ready\n        model.retire()\n        XCTAssertFalse(retained())\n        XCTAssertEqual(scrolls, 0)\n        XCTAssertNil(model.snapshot(current: ready))\n        model.accept(model.observation(current: ready), current: ready)\n        XCTAssertFalse(retained())\n        XCTAssertEqual(scrolls, 0)\n        XCTAssertNotEqual(model.snapshot(current: ready)?.ticket, selected.ticket)\n    }\n\n    @MainActor\n    func testWholeDocumentReturnCommitsBeforeReentrantCallbackAndScrollsOnce() throws {\n        let ready = try context()\n        var model = accepted(ready)\n        var occurrences = original(ready)\n        var selected = try focus(\"a\", model: &model, current: ready)\n        let id = try XCTUnwrap(selected.selectedSection?.occurrences.first?.id)\n        XCTAssertTrue(model.transferOccurrence(id, ticket: selected.ticket, current: ready, to: &occurrences))\n        selected = try XCTUnwrap(model.snapshot(current: ready))\n        let original = try XCTUnwrap(occurrences.snapshot(current: ready.occurrences))\n        let binding = Binding(get: { model }, set: { model = $0 })\n        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)\n        var scrolls = 0\n        var reentrantResult: Bool?\n        let retained = {\n            action.perform(on: binding, current: ready) {\n                scrolls += 1\n                XCTAssertNil(model.snapshot(current: ready)?.selectedSectionID)\n                XCTAssertNotEqual(model.snapshot(current: ready)?.ticket, selected.ticket)\n                reentrantResult = action.perform(on: binding, current: ready) { scrolls += 1 }\n            }\n        }\n\n        XCTAssertTrue(retained())\n        XCTAssertEqual(reentrantResult, false)\n        XCTAssertEqual(scrolls, 1)\n        XCTAssertFalse(retained())\n        XCTAssertEqual(scrolls, 1)\n        XCTAssertNil(model.snapshot(current: ready)?.selectedSectionID)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.ticket, original.ticket)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.selectedRowID, id)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.rows.map(\\.id), original.review.rows.map(\\.id))\n        XCTAssertTrue(original.review.projection.input.matches(ready.input.projection.input))\n        let cleared = try XCTUnwrap(model.snapshot(current: ready))\n        let noChapter = Presentation.ReturnToWholeDocumentAction(ticket: cleared.ticket)\n        XCTAssertFalse(noChapter.perform(on: binding, current: ready) { scrolls += 1 })\n        XCTAssertEqual(scrolls, 1)\n    }\n\n    private func accepted(_ current: Presentation.Context) -> Presentation { Self.buildAccepted(current) }\n",
+          "beforeWholeSHA256": "2fc4d3aae546cdb906384f88e417a0d1039fb0c8939ea1f2a5e18065bf14a0de",
+          "afterWholeSHA256": "d6c4bbd55d3bba4248dbe9233ff36aa77507d19ef0d1036998102d99f4a03d32"
+        }
+      ],
+      "fullForwardInverse": true
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "before": {
+        "bytes": 212417,
+        "sha256": "dccd362d91fda017ca358825e6972a3671f85c4cfa3ae363434d0f6f76e97d54",
+        "gitBlob": "057eed95ed25200b3c78e141a4fae185781ffbbc"
+      },
+      "after": {
+        "bytes": 214005,
+        "sha256": "caadd74dd8e02e81ec0351f5ed4bad3291244525e33328a82c8b5855ad7249a6",
+        "gitBlob": "7a5e3efe857b603a3d5654ec8751e7e2069bb060"
+      },
+      "operations": [
+        {
+          "byteOffset": 212417,
+          "before": "",
+          "after": "\n## 2026-12-10 — R34-F1: consume the original whole-document return before scrolling\n\nThe original Section Source Review return Button now uses one captured production action and the existing SwiftUI State Binding. It checks the live full context and captured ticket, requires the currently selected chapter, uses the original focus(nil) guard, and writes the consumed state before invoking the scroll callback. A stale, retired, replaced or replayed action has no scroll effect. This is a local presentation correction and grants no native navigation, reader or storage authority.\n\nOnly PinkhaDocumentAssociationsView.swift and its existing App fixture change. Three genuine regression methods call the same production handler used by the Button, covering a retained action after another chapter, changed owner/visit/content or retirement before observation, and successful consumption before a reentrant callback. The original twenty Core and twenty-four App method bodies, other three feature bodies, original occurrence selection/records, and protected providers, SourceLocations, SectionContents, Host and native actions are retained.\n\nHistorical product 8225f110363c1a0271839dc19ec3e829a96ae79f and final 7fab8824a17816e8876b2752708bd2f1830648be remain immutable and SOURCE_BLOCKED by the independent R34-F1 finding. This isolated successor requires a distinct focused source peer and original current App/Core/Native acceptance. No Swift compiler, Mac, Native, mounted UI, device or runtime test was run by this source author. Root owns shared integration and runtime admission.\n",
+          "beforeWholeSHA256": "dccd362d91fda017ca358825e6972a3671f85c4cfa3ae363434d0f6f76e97d54",
+          "afterWholeSHA256": "caadd74dd8e02e81ec0351f5ed4bad3291244525e33328a82c8b5855ad7249a6"
+        }
+      ],
+      "fullForwardInverse": true
+    }
+  ],
+  "baseCanonicalTrees": [
+    {
+      "prefix": "",
+      "sha": "a43e12b1c56ee42fb3ed839ad207664e9cb56e13",
+      "canonicalVector": [
+        {
+          "path": ".agents",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "34522331153c6aa261482a8502f32466c7b076ac"
+        },
+        {
+          "path": ".claude",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dd8d21c36c93b4b975b3186c8dd5ae4bcee7d4fa"
+        },
+        {
+          "path": ".codex",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e9bfebb3d7f618c75f73f4aca4b3fb43fe7f6957"
+        },
+        {
+          "path": ".editorconfig",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9ee6a3196e9556b1d7efcade8b36dd3661d575c"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "40c9c4e228c33c5211fdbbdd756840036a469178"
+        },
+        {
+          "path": ".githooks",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0dcd900530e3621b2934eab01701216152e170a2"
+        },
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1b0fb70896fc1e08c4abeabe7f5dd20570ba2460"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b42273a6489ec16850bbf8e80dccbf4c9a1a59c7"
+        },
+        {
+          "path": ".mcp.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2aec98619ddc4e2e1abb8d08e96c9119387039bd"
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43f091d046b577462316e3e63318a2824c787cb0"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7"
+        },
+        {
+          "path": "AnyTypeTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea"
+        },
+        {
+          "path": "Anytype.xcodeproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8c585af539536619217468b60623555e64c7c951"
+        },
+        {
+          "path": "Anytype",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b99b0a357990dc77f222412c26f8db59faaaada8"
+        },
+        {
+          "path": "AnytypeNotificationServiceExtension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b02a5eefeef3d728e3b277942fe0f902bdc5ff24"
+        },
+        {
+          "path": "AnytypeShareExtension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4e87b1677928ef6f9da4b5eef784cac5bff80496"
+        },
+        {
+          "path": "AnytypeTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8aaf47fc42f59e2511afe5948258765e3ac354a6"
+        },
+        {
+          "path": "AnytypeWidget",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1108084a01a1bb3127a40c9f8a148ccfaf97f48c"
+        },
+        {
+          "path": "CLAUDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8c60d6d172fdc79de9c585aafccf3070c0dcc30a"
+        },
+        {
+          "path": "Config",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f9374e74fdc00b881691f462fa80c394a657b200"
+        },
+        {
+          "path": "Dependencies",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "10f82c1c2bf622ecf0a93f2bdc1332da0385f874"
+        },
+        {
+          "path": "Distribution",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5c1c8cf91690251977a9e027c5f61d268549d97"
+        },
+        {
+          "path": "Docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f7e85ec3286d8c4c3f1679f39f4a719c498b090f"
+        },
+        {
+          "path": "GEMINI.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "987e5c34247948596d7f6a8562e1eaf192f072ee"
+        },
+        {
+          "path": "Gemfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f7b52e98e6c3ea21c6501cf9cc2b0f972d10d6fe"
+        },
+        {
+          "path": "Gemfile.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6745e355b4d7b805c1587d429acfc8ff0fd4ed8b"
+        },
+        {
+          "path": "LICENSE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1781d06251cf12f23221899f9b32e41b4de8107d"
+        },
+        {
+          "path": "Libraryfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03640a96b799d0516fae337baf2ac31e7eafc6f0"
+        },
+        {
+          "path": "Makefile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea18aa0ecb23116d8c8ede71a64f69e0ecdd3d51"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd3e5d6bf43dd69cd7b59f31eed584e107f725b7"
+        },
+        {
+          "path": "Modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "632dff8110b125cd45753a9e13949acac4eb86bc"
+        },
+        {
+          "path": "NativeApp",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ce1e7bf995a7d1039e1add27138b0dff0db7f9d2"
+        },
+        {
+          "path": "PROJECT_BOARD.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08"
+        },
+        {
+          "path": "PinkhaStage1Acceptance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5b983b86ced3e4441cb510b4c9e70614c86ee96b"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "693f65f7535762f2ffa3221aab1a94d0ab4c81a2"
+        },
+        {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "37fde5ac7e90e5bb82b247bf835911b85477830b"
+        },
+        {
+          "path": "TASTE_INVARIANTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "484b06ef4564c6700e08005704d59fa571c4f43d"
+        },
+        {
+          "path": "Tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1f6b40ff2cc3492592a930d384ecb76d1f897c03"
+        },
+        {
+          "path": "crowdin.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b82b969212916893c4d2eb88cd279e8e80845173"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cad30c1252e76cc2ba274256deb3dc7d83b9945b"
+        },
+        {
+          "path": "fastlane",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "de0c2c64325c0f72afa4deb85c0c13b90fda9b63"
+        },
+        {
+          "path": "scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "954edd75a33852bf59442c8745e30d4f06e5349b"
+        },
+        {
+          "path": "source-carriers",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6fe8f61e05d9027e84fedea0c5dbfba66d404604"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_FINAL_RECEIPT_LEAF_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 602042,
+        "sha256": "41d5c7879a969418168a15ea0ca4a827d01d07945ff485198693b810c850f0c6"
+      }
+    },
+    {
+      "prefix": "Anytype",
+      "sha": "b99b0a357990dc77f222412c26f8db59faaaada8",
+      "canonicalVector": [
+        {
+          "path": "Anytype.entitlements",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "92b15ccbea71d0c1e7636ea83ba4ff2d92ec6135"
+        },
+        {
+          "path": "AnytypeDebug.entitlements",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a2e430b2fbc4fc40f63dbc256fe79560e370fae5"
+        },
+        {
+          "path": "Resources",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0827010674c089cfe9846e592e1d801e9d3f7a9b"
+        },
+        {
+          "path": "Sources",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ae8c23b2aa8f7d31275ddad27832332b44ba6096"
+        },
+        {
+          "path": "Supporting files",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9756f479f7b869e75bf79aa7730308ac308b0fe7"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    },
+    {
+      "prefix": "Anytype/Sources",
+      "sha": "ae8c23b2aa8f7d31275ddad27832332b44ba6096",
+      "canonicalVector": [
+        {
+          "path": "Analytics",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "903d15ab9ec29cbe9f8a491a365ad542baac7672"
+        },
+        {
+          "path": "ApplicationLayer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "300035fd35bd4bac2aafadc741e4110fac4c08e1"
+        },
+        {
+          "path": "CoreLayer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d0eb1d25fd24da0e79f78635d68ee5c96fc9105c"
+        },
+        {
+          "path": "Design system",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5b833114b9047ce86ad0f257de92258bdf245cfd"
+        },
+        {
+          "path": "DesignSystem",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "52d676defeaf8267f10d22dcd7c8ba421ab3171a"
+        },
+        {
+          "path": "FrameworkExtensions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "13a02bcf4bf021dbf75f375e0788b87d6d739146"
+        },
+        {
+          "path": "Helpers",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ecac105beda235238fd6c4d6b4109d04f0b3c127"
+        },
+        {
+          "path": "IOS_DEVELOPMENT_GUIDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "886a24c10652fcf154b3ce42bf9840e5a28b337b"
+        },
+        {
+          "path": "Models",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5be309f745cfc46b5874a489d87c19c202cc0f60"
+        },
+        {
+          "path": "OBJECT_CREATION_GUIDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2467598a1e02884548e27ea88e9eb5da0e3b1cf0"
+        },
+        {
+          "path": "Pinkha",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "223e07a6bacfb8c640b9dde854095fa4b4b7c4e4"
+        },
+        {
+          "path": "PresentationLayer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c79e5d54d9b6dce4dfae8a8f2ec460e157f000fb"
+        },
+        {
+          "path": "PreviewMocks",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1220d3c64a9fb3fc93e730e6fa9364b68c99fbc4"
+        },
+        {
+          "path": "ServiceLayer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1ce7e6150bf6751cddcc51e99adf85f0d8334fef"
+        },
+        {
+          "path": "Shared",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3c89ca601a50a17b996e44d2205325fc74eaa977"
+        },
+        {
+          "path": "Utilities",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d6fb9c4bb5b4c67439c33a4348f8983c786cc0c3"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    },
+    {
+      "prefix": "Anytype/Sources/Pinkha",
+      "sha": "223e07a6bacfb8c640b9dde854095fa4b4b7c4e4",
+      "canonicalVector": [
+        {
+          "path": "AI",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0c105be4c8667505f4748c8ac4e9f5cc6ebcdc1b"
+        },
+        {
+          "path": "Authoring",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "484681608f05490044cd8c1d0933e2ef7d5c6376"
+        },
+        {
+          "path": "Bootstrap",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c1c1538e7af62a361cdbe52172e1693f53ae6f8a"
+        },
+        {
+          "path": "Diagnostics",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6f3c3a19150c2993b1f30cd8f2aed57c2948ff12"
+        },
+        {
+          "path": "Editor",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0c1330b99761da5bde9df4464044be227af15d6e"
+        },
+        {
+          "path": "Hierarchy",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d58adb7f2c53e8b79b81342c5f966b16e5392ed8"
+        },
+        {
+          "path": "Migration",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1992d63f9ae605713f8779736a62c8b88a282fe3"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "12bf9ef870f33d863d5b7defd7ea530d473d304b"
+        },
+        {
+          "path": "RTL",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "35433da25c4faa1b226147fca563a6a5560da64b"
+        },
+        {
+          "path": "Sharing",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e85e006009dd338daf93dccdb5e326085461d2f1"
+        },
+        {
+          "path": "Torah",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9af5bf717981b32f1434e27bb5240b3478696f8d"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    },
+    {
+      "prefix": "Anytype/Sources/Pinkha/Authoring",
+      "sha": "484681608f05490044cd8c1d0933e2ef7d5c6376",
+      "canonicalVector": [
+        {
+          "path": "Export",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3bef06287fdc7244353e19dc97098d15f507d66c"
+        },
+        {
+          "path": "Footnotes",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b3a05698b40dc8e20d05aefb4c1d7e5cf5d859ce"
+        },
+        {
+          "path": "Native",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2f75514ee9ed1c411f8dd58934f0bae6be726ec4"
+        },
+        {
+          "path": "Navigation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c2cb6b49588731d8206017027332c0e95c73e100"
+        },
+        {
+          "path": "QuickCapture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f27aa12b478496b1f9f313685fa33c659261d801"
+        },
+        {
+          "path": "ReferenceRecognition",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f0983a4ba4719ab5c984aaa376403df2162c4bb9"
+        },
+        {
+          "path": "Research",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "44da0bee75938f5748f8a78f8377610ca00245c9"
+        },
+        {
+          "path": "RevisionBookmarks",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "242f9acb3f103c3ce74e15a9a80bcb8637843a66"
+        },
+        {
+          "path": "Storage",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1db17b77a9b007a12be50cf30fee55e4039e1c17"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    },
+    {
+      "prefix": "Anytype/Sources/Pinkha/Authoring/Navigation",
+      "sha": "c2cb6b49588731d8206017027332c0e95c73e100",
+      "canonicalVector": [
+        {
+          "path": "PinkhaAuthoringNativeHost.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4caa3c646558f1bcc8235d912a8efc23724f7e3e"
+        },
+        {
+          "path": "PinkhaAuthoringSidebar.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "99739ac9cca9a97a6b4c9d46b7c00d082c1b100b"
+        },
+        {
+          "path": "PinkhaDocumentAssociationsView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1239a425783e6dc5f1b4617ba93a23195f399fd8"
+        },
+        {
+          "path": "PinkhaDocumentLinkOccurrencesView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ba49a83e2c00cc006dd185742561d625d18a34c3"
+        },
+        {
+          "path": "PinkhaNativeAttachmentPreview.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1613e0441007ad1b435f72111fcac9ff4f6818a3"
+        },
+        {
+          "path": "PinkhaNativeBacklinks.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "120512429fa82515976ab93c2c978d805105676b"
+        },
+        {
+          "path": "PinkhaNativeBlockNavigation.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae"
+        },
+        {
+          "path": "PinkhaNativeBlockQuestions.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2b31ccc8d03d40b7563b00372767167026479d5c"
+        },
+        {
+          "path": "PinkhaNativeBlockTraversal.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea"
+        },
+        {
+          "path": "PinkhaNativeDocumentAssociation.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2cf44954ec62bd9d3edb225b26cd61a0f977911e"
+        },
+        {
+          "path": "PinkhaNativeDocumentSearch.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ef54b13bc5c678676eda2a61076cf605543954b3"
+        },
+        {
+          "path": "PinkhaNativeHeadingDestination.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c986436cba7ea6b7e2e1fc554b27293d90d17fa"
+        },
+        {
+          "path": "PinkhaNativeHeadingHierarchy.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e926a3dbe4000b05c7f32c62db12c1890b212247"
+        },
+        {
+          "path": "PinkhaNativeHeadingMove.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c90c9e7934a239026bb581c95b0bdbd6052ba184"
+        },
+        {
+          "path": "PinkhaNativeHeadingParagraphInsertion.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "213a201e27e2941b23f631cc858b109dfb9fac25"
+        },
+        {
+          "path": "PinkhaNativeHeadingStyle.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d2aee0ab9319c17364603d0645dba5474ddfebe3"
+        },
+        {
+          "path": "PinkhaNativeLinkedDocument.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5422cea90d366c8ddfd26e1d9f4a17570b222182"
+        },
+        {
+          "path": "PinkhaNativeSidebarItems.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "72b23e54c54f1f7498af1b2ef8d64bd5694dc456"
+        },
+        {
+          "path": "PinkhaNativeSourceLocations.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2086be3d2880cb74982b9a927be96e5b6a9e8b42"
+        },
+        {
+          "path": "PinkhaNativeTableCellReveal.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "58bb3f792ae46cfd5945176645b6bc1428dab173"
+        },
+        {
+          "path": "PinkhaNativeTaskCompletion.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c67cdd28e4210211ad809baf17ed9f31c6d8b123"
+        },
+        {
+          "path": "PinkhaSidebarUpdatePublisher.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cdd382c07d60b0f4ee5931e6f40c6c0d184c7967"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    },
+    {
+      "prefix": "AnytypeTests",
+      "sha": "8aaf47fc42f59e2511afe5948258765e3ac354a6",
+      "canonicalVector": [
+        {
+          "path": "AnytypeAudioPlayerNotificationOwnershipTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5cae9da751e500815eda4c6e9677630e2b63b910"
+        },
+        {
+          "path": "AnytypeTests.xctestplan",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e13d96dd74abdde06ee747ee5c496964101da477"
+        },
+        {
+          "path": "AttributedStringParser",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c6a7f69e28035b72893bc9838d496cc2c3871641"
+        },
+        {
+          "path": "HomeWidgetsHomepagePresentationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "40ec218ea8aad6602de6931a6ac604d0ad9ba1db"
+        },
+        {
+          "path": "HomepageCreateOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3749f0317eecf3e12ce85f6657b48fefd4c0295c"
+        },
+        {
+          "path": "HomepageSettingsPickerSearchLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9b41dc97a4d571dda489258010b0a09e90c89b8f"
+        },
+        {
+          "path": "Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c0701c6d7ce28ef70d9cf353a81f172c109c4ca5"
+        },
+        {
+          "path": "ManagedOriginalEditor",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b79c3468fcf737e3ea30adfb3bfb5a72a81871dd"
+        },
+        {
+          "path": "Markdown",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "58a49e2334504b5cb088842283facbe42ea7f94c"
+        },
+        {
+          "path": "ObjectLayoutPickerOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8add9afe30c5e0d438fd494df1b1fe1898ac7070"
+        },
+        {
+          "path": "ObjectLayoutPickerSubscriptionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cccba59b0169d114053062571d6d1f90f8afcc84"
+        },
+        {
+          "path": "ObjectPropertyListConfirmationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "debbafad1e6e32965d444fe5b4fde74304e9b45e"
+        },
+        {
+          "path": "ObjectPropertyListOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9b169ea76e27172c1037f753d7810500a55da346"
+        },
+        {
+          "path": "ObjectPropertyListSearchLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03e246180c8841392bbb9b8b005dffc715723288"
+        },
+        {
+          "path": "ObjectTypeCreationSubmissionTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5"
+        },
+        {
+          "path": "ObjectTypeSearchLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8fcd14acd6196adc172dcc0ca1095ad25e0b946d"
+        },
+        {
+          "path": "ObjectTypeSelectionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d108e386870eb55cbd308ff7ea92da9593ca7193"
+        },
+        {
+          "path": "ObjectTypeTemplateCatalogNavigationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "739d61b587200997f430a117b9a5bfa5e89d064e"
+        },
+        {
+          "path": "ObjectTypeTemplateOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d644205f6a3f4c09007faae2ef3735f4b957678c"
+        },
+        {
+          "path": "ObjectTypeTemplateSubscriptionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5a37dcfa0e2d7243a4f6711d0c8c8d48ee8f41d0"
+        },
+        {
+          "path": "Pinkha",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bbd32e8d5962687cfb474e4b5823330031903a14"
+        },
+        {
+          "path": "PinkhaMiniAppsEditPlannerTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11521519cf914d97bd7b3968ff1c048c541fab0f"
+        },
+        {
+          "path": "PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "14dd155edc52d36a3c592821a541241434e98f2b"
+        },
+        {
+          "path": "PinkhaResearchSourceStudyComparisonSessionTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0dec6fe687dcc32098a0e61539fe5e97f2879a74"
+        },
+        {
+          "path": "PinkhaResearchSourceStudyQuestionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c032d6a14f6eb6162376ec48d074d41b59d03b84"
+        },
+        {
+          "path": "PinkhaResearchTopicDocumentOverlapPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f7be297bfb50fdcce1c9797ba3b5a9955a5d1979"
+        },
+        {
+          "path": "PinkhaResearchTopicQuestionOverlapPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8bf316f07c47fae406202ae7f40319b689fbf2a1"
+        },
+        {
+          "path": "PinkhaSourceComparisonDifferenceReviewPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4b217dc4b7b3d310b9ad5658f74b37b5d4dd0696"
+        },
+        {
+          "path": "PreviewMediaCachePathTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869"
+        },
+        {
+          "path": "PropertyCalendarOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "09995d3ac8d523956b78645d0f4e82f2115cac07"
+        },
+        {
+          "path": "PropertyCalendarPresentationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "055cb006e0f67b1890c48942cde501feca956a4c"
+        },
+        {
+          "path": "PropertyOptionSettingsOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "206299345242caf7da2a17d76a704b6db9eb74a0"
+        },
+        {
+          "path": "SelectPropertyListOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f48e07d571992029d4edb4450221b40660f926c1"
+        },
+        {
+          "path": "SelectPropertyListSubscriptionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7739f765a4b80072c857931a93d58f00af8bfb26"
+        },
+        {
+          "path": "Services",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "615203746a4f6ae156e6ef64dc712d22c308fbb2"
+        },
+        {
+          "path": "SimpleTableSubscriptionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8fb05a06e91f888127598983df8a4faae376ad84"
+        },
+        {
+          "path": "TableOfContentsContentProviderTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de349618fb016cc4e078967017e880855a168ce8"
+        },
+        {
+          "path": "TemplateCatalogNavigationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6c2052b22a1d7cfb87ced9fd530dc99e4aa2fc22"
+        },
+        {
+          "path": "TemplatePickerApplyLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4526c22e98350d644492ae45ffa87c14ff70cce"
+        },
+        {
+          "path": "TemplatePickerCatalogNavigationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fd1f5ebc9d4f7b99f29c859347674e50c6cc1ac3"
+        },
+        {
+          "path": "TemplatePickerPresentationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "324606a4108dac8236dd0688a1dab6ae0bfefe0b"
+        },
+        {
+          "path": "TemplatePickerSelectionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c34631b28e1c0b555c1d418bf706641364ceb7b0"
+        },
+        {
+          "path": "TextBlockApplyMarkup",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e23b4a6cc9972b68cb1a4f13a6fe0caf75470b7a"
+        },
+        {
+          "path": "TextBlockLeadingActionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c3d2da11d1ba81a2039685de3a03a77c18ce400c"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    },
+    {
+      "prefix": "AnytypeTests/Pinkha",
+      "sha": "bbd32e8d5962687cfb474e4b5823330031903a14",
+      "canonicalVector": [
+        {
+          "path": "Authoring",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "719c1719b25c380a0415048ef657b3f337a9360b"
+        },
+        {
+          "path": "BlockActionServiceReturnFocusTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9322ea803310252e13856dd034b1cdf9fb99e267"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    },
+    {
+      "prefix": "AnytypeTests/Pinkha/Authoring",
+      "sha": "719c1719b25c380a0415048ef657b3f337a9360b",
+      "canonicalVector": [
+        {
+          "path": "PinkhaAuthoringLibraryNavigationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0adab1c7cf5d9a7d48fb0c783e47a04e0ff3f5a5"
+        },
+        {
+          "path": "PinkhaAuthoringLibraryNavigationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "044ae3199e3566e84b75d8c4342b9923aed86cea"
+        },
+        {
+          "path": "PinkhaBlockQuestionStudyPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0ff7682226177486f51f345971bde0e51f4d1666"
+        },
+        {
+          "path": "PinkhaDocumentOutlineFocusTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "42254e37b8eb970b2bb9fd08ec6c47f46c511471"
+        },
+        {
+          "path": "PinkhaDocumentSectionContentsTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d498c94f8e5bfeafa039790212666c45830dc335"
+        },
+        {
+          "path": "PinkhaDocumentSectionSourceReviewTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e538ebbd005260baf19fa53ef90ed5d92ea47eb6"
+        },
+        {
+          "path": "PinkhaDocumentSourceOccurrenceReviewTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "543ad2c2ccbae8832e21d8cf3495a5b3a3550ac8"
+        },
+        {
+          "path": "PinkhaFootnoteNavigatorPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "268b8f6f53c6418ba6f5f299c19e092eb385664c"
+        },
+        {
+          "path": "PinkhaNativeBlockQuestionsTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4cb756870ec1b5fd53796816b8ee6a42d410ec7"
+        },
+        {
+          "path": "PinkhaNativeDocumentExportFileNameTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "415d5fb819259e4279ecd944a21f85994c9deb1a"
+        },
+        {
+          "path": "PinkhaNativeDocumentLinkOccurrencesTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "10f1136bedd1a9771301a3e6602b929f7c667870"
+        },
+        {
+          "path": "PinkhaNativeHeadingDestinationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c54fa3f7e071c1f42ad37db45f2be2e69fe7e33f"
+        },
+        {
+          "path": "PinkhaNativeRevisionNameRemovalTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "319af1ad67166dc069f4bc178bbfe7733b1f902a"
+        },
+        {
+          "path": "PinkhaNativeTextColorCrossFormatTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "91f8638d302cd2027fa32a06b5ed02f65ffc46ae"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    },
+    {
+      "prefix": "docs",
+      "sha": "cad30c1252e76cc2ba274256deb3dc7d83b9945b",
+      "canonicalVector": [
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6ee035de17c4c845d90d2081fa83462c130fe908"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98406f48d4861c97ca29fa8f3001b5313e95573f"
+        },
+        {
+          "path": "SECURITY.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "07776d39f0f86634848b415705224dc0f44f1cb2"
+        },
+        {
+          "path": "Setup_For_Middleware.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8a22fd110b49373be9750fea1d3843b52c1b68d1"
+        },
+        {
+          "path": "acceptance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "af229a6fe8b802da0fbad253cb2b10efc27ff0b5"
+        },
+        {
+          "path": "ai-team",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ee618ba6aa972910b30bf2e990a3f61bf0345f99"
+        },
+        {
+          "path": "any-engine-port",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ef46a1b476d4ba1238063ac2b14bc8c55aec58c1"
+        },
+        {
+          "path": "anytype",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "79750c4fee13d48bf591a27839d9e97a90cd4b01"
+        },
+        {
+          "path": "architecture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "bca53ea261bb9dc69669d9f752ff30285f52d90d"
+        },
+        {
+          "path": "assets",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "02427870e5897730593cfe28ea1b9f0a02b79bfe"
+        },
+        {
+          "path": "miniapps-cross-app",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5eb9a57c28d1ad21576d1070ec9b702f433d891"
+        },
+        {
+          "path": "pinkha-final01",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1d4dd1f5d86107f5cc4661c3cf469d01fb2e19f3"
+        },
+        {
+          "path": "pinkha-next",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "36693a1df4e59081cca31ffb12e2f7abc9621731"
+        },
+        {
+          "path": "pinkha-wave2",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8de3073eae55f267e5a1c31b57aa09a770c3cf81"
+        },
+        {
+          "path": "pinkha-wave3",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9ecec9702e69f4f649cf0c1e986239d114c2a803"
+        },
+        {
+          "path": "pinkha",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "26b70eece17634fb5be9ede2cd45cf4cc594ed00"
+        },
+        {
+          "path": "plans",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2bb29b6cec849f8e741b61fc1b989da40b665705"
+        },
+        {
+          "path": "pro02",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7a90915426e60014220a2dbd73b4cb868930b6ef"
+        },
+        {
+          "path": "torah-architecture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2bc48afcac8d0e1a7707cafa11fb641a0bba0346"
+        },
+        {
+          "path": "validation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f12bbf036f1e4a2cc8fe2586b10d5e0b46461f7b"
+        },
+        {
+          "path": "verification",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4e7636063beb22932051beb3d87a22ad4fe5442d"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_FINAL_RECEIPT_LEAF_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 602042,
+        "sha256": "41d5c7879a969418168a15ea0ca4a827d01d07945ff485198693b810c850f0c6"
+      }
+    },
+    {
+      "prefix": "docs/architecture",
+      "sha": "bca53ea261bb9dc69669d9f752ff30285f52d90d",
+      "canonicalVector": [
+        {
+          "path": "20261127-heart-cutover-native-core",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3de0abdca825c6fd00eb1f476215adaaf1276983"
+        },
+        {
+          "path": "20261127-heart-cutover-native-rpc",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3f45c74550711cb6c1d2baa4b2ba16be38c43398"
+        },
+        {
+          "path": "MINIAPPS_EXTERNAL_BRIDGE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d496dad0dd7236050e945a36117e8bcca784cc17"
+        },
+        {
+          "path": "STAGE_1_IMPLEMENTATION_HOST_DIFF_2026-11-02.patch",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e7e8628b73cfa4ab223b800e0e2c214c6ed93ee9"
+        },
+        {
+          "path": "TORAH_OBJECT_PROPERTIES_HOST_APPROVAL_2026-11-03.patch",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "065ccb2eb97043953aa0776eb8ed987eac390ede"
+        },
+        {
+          "path": "TORAH_OBJECT_PROPERTIES_HOST_PREFLIGHT_2026-11-03.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ab321b62105f9f8ac5917947e557faa98a4c855d"
+        },
+        {
+          "path": "UPSTREAM_EXCEPTION_REGISTER.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "057eed95ed25200b3c78e141a4fae185781ffbbc"
+        },
+        {
+          "path": "UPSTREAM_INTEGRITY_POLICY.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db"
+        },
+        {
+          "path": "any-custom-type-ui-20261122",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6e30df676ffaae6626c67749c4c34900141c9e7f"
+        },
+        {
+          "path": "hanlin-final03-20261203",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "db41e6f128ddcf6e6a36edbc56ba975718b3e17a"
+        },
+        {
+          "path": "heart-native-type-families-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aa4b8fa524e8b24a44c63c47504b2d0f1c68d9e3"
+        },
+        {
+          "path": "native-canonical-definition-supplement-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4b2d7ea2bf666bc1147ddb0b409c642ebd26383b"
+        },
+        {
+          "path": "native-filesv2-durability-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "104dea45089a12054aec4dc656729896e7203969"
+        },
+        {
+          "path": "native-imported-definition-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "84408c84e2d8ff16ef4365dc1f49b83c6bfecf53"
+        },
+        {
+          "path": "native-imported-source-facts-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5cbbeb7c5bf2e8670c2b7d6f5ba72f6c0b632675"
+        },
+        {
+          "path": "native-markdown-body-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3a037a79c8bd8d2b3aa4b369367fb63e2e0f2652"
+        },
+        {
+          "path": "native-object-links-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "198bb41ffe725402a52d974adf9686d0549211ef"
+        },
+        {
+          "path": "native-prepared-association-proof-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "608017a33cd70d6275ff48ab58d09ac99d811bfd"
+        },
+        {
+          "path": "native-related-local-readiness-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "69955e2ffb39c6799ef42ef3097bdfcdcfaa4d79"
+        },
+        {
+          "path": "native-styled-block-creation-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1308285f091fedf3d739bd1b5c8f127d76ae4d73"
+        },
+        {
+          "path": "ordinary-file-attachment-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ae4bdbc4973ce9b2727ec9e40a6480084a62b299"
+        },
+        {
+          "path": "original156-account-authority-boundary-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2c13ab9f44011771843d4452a53e2fe255a5538e"
+        },
+        {
+          "path": "related-read-authority-20261121",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "175a4bc5f67c3f2473a7228a79acce97f2e3859d"
+        },
+        {
+          "path": "retained-cloud-file-quota-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6f4c1c9795135f6eb4efd8d40c382987560446bb"
+        },
+        {
+          "path": "shared-engine-consumer-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c7a4c6bf5f8aa53828b555fadaf582b5bf16d7ed"
+        },
+        {
+          "path": "wave1-engine-consumer-contracts-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "19b3dbb6677782cfc54fc3ea1f4ebb7e01f79c15"
+        }
+      ],
+      "custodyPacket": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+        "bytes": 835416,
+        "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+      }
+    }
+  ],
+  "actualCurrentCanonicalTrees": [
+    {
+      "prefix": "Anytype/Sources/Pinkha/Authoring/Navigation",
+      "sha": "5d42a881ad60a9c1a2583a862d00ef76b4312249",
+      "canonicalVector": [
+        {
+          "path": "PinkhaAuthoringNativeHost.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4caa3c646558f1bcc8235d912a8efc23724f7e3e"
+        },
+        {
+          "path": "PinkhaAuthoringSidebar.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "99739ac9cca9a97a6b4c9d46b7c00d082c1b100b"
+        },
+        {
+          "path": "PinkhaDocumentAssociationsView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c29ba9765dc40f26ea06bbc7d3bd25c1551a164e"
+        },
+        {
+          "path": "PinkhaDocumentLinkOccurrencesView.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ba49a83e2c00cc006dd185742561d625d18a34c3"
+        },
+        {
+          "path": "PinkhaNativeAttachmentPreview.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1613e0441007ad1b435f72111fcac9ff4f6818a3"
+        },
+        {
+          "path": "PinkhaNativeBacklinks.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "120512429fa82515976ab93c2c978d805105676b"
+        },
+        {
+          "path": "PinkhaNativeBlockNavigation.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae"
+        },
+        {
+          "path": "PinkhaNativeBlockQuestions.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2b31ccc8d03d40b7563b00372767167026479d5c"
+        },
+        {
+          "path": "PinkhaNativeBlockTraversal.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea"
+        },
+        {
+          "path": "PinkhaNativeDocumentAssociation.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2cf44954ec62bd9d3edb225b26cd61a0f977911e"
+        },
+        {
+          "path": "PinkhaNativeDocumentSearch.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ef54b13bc5c678676eda2a61076cf605543954b3"
+        },
+        {
+          "path": "PinkhaNativeHeadingDestination.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9c986436cba7ea6b7e2e1fc554b27293d90d17fa"
+        },
+        {
+          "path": "PinkhaNativeHeadingHierarchy.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e926a3dbe4000b05c7f32c62db12c1890b212247"
+        },
+        {
+          "path": "PinkhaNativeHeadingMove.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c90c9e7934a239026bb581c95b0bdbd6052ba184"
+        },
+        {
+          "path": "PinkhaNativeHeadingParagraphInsertion.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "213a201e27e2941b23f631cc858b109dfb9fac25"
+        },
+        {
+          "path": "PinkhaNativeHeadingStyle.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d2aee0ab9319c17364603d0645dba5474ddfebe3"
+        },
+        {
+          "path": "PinkhaNativeLinkedDocument.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5422cea90d366c8ddfd26e1d9f4a17570b222182"
+        },
+        {
+          "path": "PinkhaNativeSidebarItems.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "72b23e54c54f1f7498af1b2ef8d64bd5694dc456"
+        },
+        {
+          "path": "PinkhaNativeSourceLocations.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2086be3d2880cb74982b9a927be96e5b6a9e8b42"
+        },
+        {
+          "path": "PinkhaNativeTableCellReveal.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "58bb3f792ae46cfd5945176645b6bc1428dab173"
+        },
+        {
+          "path": "PinkhaNativeTaskCompletion.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c67cdd28e4210211ad809baf17ed9f31c6d8b123"
+        },
+        {
+          "path": "PinkhaSidebarUpdatePublisher.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cdd382c07d60b0f4ee5931e6f40c6c0d184c7967"
+        }
+      ]
+    },
+    {
+      "prefix": "Anytype/Sources/Pinkha/Authoring",
+      "sha": "826d567250f5de9cb685e38a76ea120bbfeeb602",
+      "canonicalVector": [
+        {
+          "path": "Export",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3bef06287fdc7244353e19dc97098d15f507d66c"
+        },
+        {
+          "path": "Footnotes",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b3a05698b40dc8e20d05aefb4c1d7e5cf5d859ce"
+        },
+        {
+          "path": "Native",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2f75514ee9ed1c411f8dd58934f0bae6be726ec4"
+        },
+        {
+          "path": "Navigation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5d42a881ad60a9c1a2583a862d00ef76b4312249"
+        },
+        {
+          "path": "QuickCapture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f27aa12b478496b1f9f313685fa33c659261d801"
+        },
+        {
+          "path": "ReferenceRecognition",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f0983a4ba4719ab5c984aaa376403df2162c4bb9"
+        },
+        {
+          "path": "Research",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "44da0bee75938f5748f8a78f8377610ca00245c9"
+        },
+        {
+          "path": "RevisionBookmarks",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "242f9acb3f103c3ce74e15a9a80bcb8637843a66"
+        },
+        {
+          "path": "Storage",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1db17b77a9b007a12be50cf30fee55e4039e1c17"
+        }
+      ]
+    },
+    {
+      "prefix": "AnytypeTests/Pinkha/Authoring",
+      "sha": "b051095bdbcad9c46b55068bfb6b14b01642ce12",
+      "canonicalVector": [
+        {
+          "path": "PinkhaAuthoringLibraryNavigationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0adab1c7cf5d9a7d48fb0c783e47a04e0ff3f5a5"
+        },
+        {
+          "path": "PinkhaAuthoringLibraryNavigationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "044ae3199e3566e84b75d8c4342b9923aed86cea"
+        },
+        {
+          "path": "PinkhaBlockQuestionStudyPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0ff7682226177486f51f345971bde0e51f4d1666"
+        },
+        {
+          "path": "PinkhaDocumentOutlineFocusTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "42254e37b8eb970b2bb9fd08ec6c47f46c511471"
+        },
+        {
+          "path": "PinkhaDocumentSectionContentsTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d498c94f8e5bfeafa039790212666c45830dc335"
+        },
+        {
+          "path": "PinkhaDocumentSectionSourceReviewTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e573b7bc7ff5bb6491a72c5df43a7a1257ee6375"
+        },
+        {
+          "path": "PinkhaDocumentSourceOccurrenceReviewTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "543ad2c2ccbae8832e21d8cf3495a5b3a3550ac8"
+        },
+        {
+          "path": "PinkhaFootnoteNavigatorPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "268b8f6f53c6418ba6f5f299c19e092eb385664c"
+        },
+        {
+          "path": "PinkhaNativeBlockQuestionsTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4cb756870ec1b5fd53796816b8ee6a42d410ec7"
+        },
+        {
+          "path": "PinkhaNativeDocumentExportFileNameTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "415d5fb819259e4279ecd944a21f85994c9deb1a"
+        },
+        {
+          "path": "PinkhaNativeDocumentLinkOccurrencesTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "10f1136bedd1a9771301a3e6602b929f7c667870"
+        },
+        {
+          "path": "PinkhaNativeHeadingDestinationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c54fa3f7e071c1f42ad37db45f2be2e69fe7e33f"
+        },
+        {
+          "path": "PinkhaNativeRevisionNameRemovalTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "319af1ad67166dc069f4bc178bbfe7733b1f902a"
+        },
+        {
+          "path": "PinkhaNativeTextColorCrossFormatTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "91f8638d302cd2027fa32a06b5ed02f65ffc46ae"
+        }
+      ]
+    },
+    {
+      "prefix": "Anytype/Sources/Pinkha",
+      "sha": "1aca489a53e53d8850cbd77b152023486b902b82",
+      "canonicalVector": [
+        {
+          "path": "AI",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0c105be4c8667505f4748c8ac4e9f5cc6ebcdc1b"
+        },
+        {
+          "path": "Authoring",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "826d567250f5de9cb685e38a76ea120bbfeeb602"
+        },
+        {
+          "path": "Bootstrap",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c1c1538e7af62a361cdbe52172e1693f53ae6f8a"
+        },
+        {
+          "path": "Diagnostics",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6f3c3a19150c2993b1f30cd8f2aed57c2948ff12"
+        },
+        {
+          "path": "Editor",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0c1330b99761da5bde9df4464044be227af15d6e"
+        },
+        {
+          "path": "Hierarchy",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d58adb7f2c53e8b79b81342c5f966b16e5392ed8"
+        },
+        {
+          "path": "Migration",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1992d63f9ae605713f8779736a62c8b88a282fe3"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "12bf9ef870f33d863d5b7defd7ea530d473d304b"
+        },
+        {
+          "path": "RTL",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "35433da25c4faa1b226147fca563a6a5560da64b"
+        },
+        {
+          "path": "Sharing",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e85e006009dd338daf93dccdb5e326085461d2f1"
+        },
+        {
+          "path": "Torah",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9af5bf717981b32f1434e27bb5240b3478696f8d"
+        }
+      ]
+    },
+    {
+      "prefix": "docs/architecture",
+      "sha": "b9dc31a60c06f63425a8e992595f2077b09fa662",
+      "canonicalVector": [
+        {
+          "path": "20261127-heart-cutover-native-core",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3de0abdca825c6fd00eb1f476215adaaf1276983"
+        },
+        {
+          "path": "20261127-heart-cutover-native-rpc",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3f45c74550711cb6c1d2baa4b2ba16be38c43398"
+        },
+        {
+          "path": "MINIAPPS_EXTERNAL_BRIDGE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d496dad0dd7236050e945a36117e8bcca784cc17"
+        },
+        {
+          "path": "STAGE_1_IMPLEMENTATION_HOST_DIFF_2026-11-02.patch",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e7e8628b73cfa4ab223b800e0e2c214c6ed93ee9"
+        },
+        {
+          "path": "TORAH_OBJECT_PROPERTIES_HOST_APPROVAL_2026-11-03.patch",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "065ccb2eb97043953aa0776eb8ed987eac390ede"
+        },
+        {
+          "path": "TORAH_OBJECT_PROPERTIES_HOST_PREFLIGHT_2026-11-03.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ab321b62105f9f8ac5917947e557faa98a4c855d"
+        },
+        {
+          "path": "UPSTREAM_EXCEPTION_REGISTER.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7a5e3efe857b603a3d5654ec8751e7e2069bb060"
+        },
+        {
+          "path": "UPSTREAM_INTEGRITY_POLICY.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db"
+        },
+        {
+          "path": "any-custom-type-ui-20261122",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6e30df676ffaae6626c67749c4c34900141c9e7f"
+        },
+        {
+          "path": "hanlin-final03-20261203",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "db41e6f128ddcf6e6a36edbc56ba975718b3e17a"
+        },
+        {
+          "path": "heart-native-type-families-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "aa4b8fa524e8b24a44c63c47504b2d0f1c68d9e3"
+        },
+        {
+          "path": "native-canonical-definition-supplement-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4b2d7ea2bf666bc1147ddb0b409c642ebd26383b"
+        },
+        {
+          "path": "native-filesv2-durability-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "104dea45089a12054aec4dc656729896e7203969"
+        },
+        {
+          "path": "native-imported-definition-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "84408c84e2d8ff16ef4365dc1f49b83c6bfecf53"
+        },
+        {
+          "path": "native-imported-source-facts-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5cbbeb7c5bf2e8670c2b7d6f5ba72f6c0b632675"
+        },
+        {
+          "path": "native-markdown-body-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3a037a79c8bd8d2b3aa4b369367fb63e2e0f2652"
+        },
+        {
+          "path": "native-object-links-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "198bb41ffe725402a52d974adf9686d0549211ef"
+        },
+        {
+          "path": "native-prepared-association-proof-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "608017a33cd70d6275ff48ab58d09ac99d811bfd"
+        },
+        {
+          "path": "native-related-local-readiness-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "69955e2ffb39c6799ef42ef3097bdfcdcfaa4d79"
+        },
+        {
+          "path": "native-styled-block-creation-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1308285f091fedf3d739bd1b5c8f127d76ae4d73"
+        },
+        {
+          "path": "ordinary-file-attachment-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ae4bdbc4973ce9b2727ec9e40a6480084a62b299"
+        },
+        {
+          "path": "original156-account-authority-boundary-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2c13ab9f44011771843d4452a53e2fe255a5538e"
+        },
+        {
+          "path": "related-read-authority-20261121",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "175a4bc5f67c3f2473a7228a79acce97f2e3859d"
+        },
+        {
+          "path": "retained-cloud-file-quota-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6f4c1c9795135f6eb4efd8d40c382987560446bb"
+        },
+        {
+          "path": "shared-engine-consumer-contract-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c7a4c6bf5f8aa53828b555fadaf582b5bf16d7ed"
+        },
+        {
+          "path": "wave1-engine-consumer-contracts-20261127.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "19b3dbb6677782cfc54fc3ea1f4ebb7e01f79c15"
+        }
+      ]
+    },
+    {
+      "prefix": "AnytypeTests/Pinkha",
+      "sha": "e348331d1c794c08e8796089df57f2e5ea08634e",
+      "canonicalVector": [
+        {
+          "path": "Authoring",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b051095bdbcad9c46b55068bfb6b14b01642ce12"
+        },
+        {
+          "path": "BlockActionServiceReturnFocusTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9322ea803310252e13856dd034b1cdf9fb99e267"
+        }
+      ]
+    },
+    {
+      "prefix": "Anytype/Sources",
+      "sha": "349f48a086c11925454ffa4425b4f2834e9be1ab",
+      "canonicalVector": [
+        {
+          "path": "Analytics",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "903d15ab9ec29cbe9f8a491a365ad542baac7672"
+        },
+        {
+          "path": "ApplicationLayer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "300035fd35bd4bac2aafadc741e4110fac4c08e1"
+        },
+        {
+          "path": "CoreLayer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d0eb1d25fd24da0e79f78635d68ee5c96fc9105c"
+        },
+        {
+          "path": "Design system",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5b833114b9047ce86ad0f257de92258bdf245cfd"
+        },
+        {
+          "path": "DesignSystem",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "52d676defeaf8267f10d22dcd7c8ba421ab3171a"
+        },
+        {
+          "path": "FrameworkExtensions",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "13a02bcf4bf021dbf75f375e0788b87d6d739146"
+        },
+        {
+          "path": "Helpers",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ecac105beda235238fd6c4d6b4109d04f0b3c127"
+        },
+        {
+          "path": "IOS_DEVELOPMENT_GUIDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "886a24c10652fcf154b3ce42bf9840e5a28b337b"
+        },
+        {
+          "path": "Models",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5be309f745cfc46b5874a489d87c19c202cc0f60"
+        },
+        {
+          "path": "OBJECT_CREATION_GUIDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2467598a1e02884548e27ea88e9eb5da0e3b1cf0"
+        },
+        {
+          "path": "Pinkha",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1aca489a53e53d8850cbd77b152023486b902b82"
+        },
+        {
+          "path": "PresentationLayer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c79e5d54d9b6dce4dfae8a8f2ec460e157f000fb"
+        },
+        {
+          "path": "PreviewMocks",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1220d3c64a9fb3fc93e730e6fa9364b68c99fbc4"
+        },
+        {
+          "path": "ServiceLayer",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1ce7e6150bf6751cddcc51e99adf85f0d8334fef"
+        },
+        {
+          "path": "Shared",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "3c89ca601a50a17b996e44d2205325fc74eaa977"
+        },
+        {
+          "path": "Utilities",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "d6fb9c4bb5b4c67439c33a4348f8983c786cc0c3"
+        }
+      ]
+    },
+    {
+      "prefix": "docs",
+      "sha": "5126bf3e48dc16f83bae62ed8d7e8ca5d4121e13",
+      "canonicalVector": [
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6ee035de17c4c845d90d2081fa83462c130fe908"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "98406f48d4861c97ca29fa8f3001b5313e95573f"
+        },
+        {
+          "path": "SECURITY.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "07776d39f0f86634848b415705224dc0f44f1cb2"
+        },
+        {
+          "path": "Setup_For_Middleware.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8a22fd110b49373be9750fea1d3843b52c1b68d1"
+        },
+        {
+          "path": "acceptance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "af229a6fe8b802da0fbad253cb2b10efc27ff0b5"
+        },
+        {
+          "path": "ai-team",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ee618ba6aa972910b30bf2e990a3f61bf0345f99"
+        },
+        {
+          "path": "any-engine-port",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ef46a1b476d4ba1238063ac2b14bc8c55aec58c1"
+        },
+        {
+          "path": "anytype",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "79750c4fee13d48bf591a27839d9e97a90cd4b01"
+        },
+        {
+          "path": "architecture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b9dc31a60c06f63425a8e992595f2077b09fa662"
+        },
+        {
+          "path": "assets",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "02427870e5897730593cfe28ea1b9f0a02b79bfe"
+        },
+        {
+          "path": "miniapps-cross-app",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5eb9a57c28d1ad21576d1070ec9b702f433d891"
+        },
+        {
+          "path": "pinkha-final01",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1d4dd1f5d86107f5cc4661c3cf469d01fb2e19f3"
+        },
+        {
+          "path": "pinkha-next",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "36693a1df4e59081cca31ffb12e2f7abc9621731"
+        },
+        {
+          "path": "pinkha-wave2",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8de3073eae55f267e5a1c31b57aa09a770c3cf81"
+        },
+        {
+          "path": "pinkha-wave3",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9ecec9702e69f4f649cf0c1e986239d114c2a803"
+        },
+        {
+          "path": "pinkha",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "26b70eece17634fb5be9ede2cd45cf4cc594ed00"
+        },
+        {
+          "path": "plans",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2bb29b6cec849f8e741b61fc1b989da40b665705"
+        },
+        {
+          "path": "pro02",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "7a90915426e60014220a2dbd73b4cb868930b6ef"
+        },
+        {
+          "path": "torah-architecture",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "2bc48afcac8d0e1a7707cafa11fb641a0bba0346"
+        },
+        {
+          "path": "validation",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f12bbf036f1e4a2cc8fe2586b10d5e0b46461f7b"
+        },
+        {
+          "path": "verification",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4e7636063beb22932051beb3d87a22ad4fe5442d"
+        }
+      ]
+    },
+    {
+      "prefix": "AnytypeTests",
+      "sha": "eed7ee47d008b99537dfee50984894eb8ad37e6c",
+      "canonicalVector": [
+        {
+          "path": "AnytypeAudioPlayerNotificationOwnershipTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5cae9da751e500815eda4c6e9677630e2b63b910"
+        },
+        {
+          "path": "AnytypeTests.xctestplan",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "e13d96dd74abdde06ee747ee5c496964101da477"
+        },
+        {
+          "path": "AttributedStringParser",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c6a7f69e28035b72893bc9838d496cc2c3871641"
+        },
+        {
+          "path": "HomeWidgetsHomepagePresentationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "40ec218ea8aad6602de6931a6ac604d0ad9ba1db"
+        },
+        {
+          "path": "HomepageCreateOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "3749f0317eecf3e12ce85f6657b48fefd4c0295c"
+        },
+        {
+          "path": "HomepageSettingsPickerSearchLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9b41dc97a4d571dda489258010b0a09e90c89b8f"
+        },
+        {
+          "path": "Info.plist",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c0701c6d7ce28ef70d9cf353a81f172c109c4ca5"
+        },
+        {
+          "path": "ManagedOriginalEditor",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b79c3468fcf737e3ea30adfb3bfb5a72a81871dd"
+        },
+        {
+          "path": "Markdown",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "58a49e2334504b5cb088842283facbe42ea7f94c"
+        },
+        {
+          "path": "ObjectLayoutPickerOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8add9afe30c5e0d438fd494df1b1fe1898ac7070"
+        },
+        {
+          "path": "ObjectLayoutPickerSubscriptionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "cccba59b0169d114053062571d6d1f90f8afcc84"
+        },
+        {
+          "path": "ObjectPropertyListConfirmationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "debbafad1e6e32965d444fe5b4fde74304e9b45e"
+        },
+        {
+          "path": "ObjectPropertyListOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "9b169ea76e27172c1037f753d7810500a55da346"
+        },
+        {
+          "path": "ObjectPropertyListSearchLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03e246180c8841392bbb9b8b005dffc715723288"
+        },
+        {
+          "path": "ObjectTypeCreationSubmissionTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5"
+        },
+        {
+          "path": "ObjectTypeSearchLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8fcd14acd6196adc172dcc0ca1095ad25e0b946d"
+        },
+        {
+          "path": "ObjectTypeSelectionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d108e386870eb55cbd308ff7ea92da9593ca7193"
+        },
+        {
+          "path": "ObjectTypeTemplateCatalogNavigationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "739d61b587200997f430a117b9a5bfa5e89d064e"
+        },
+        {
+          "path": "ObjectTypeTemplateOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d644205f6a3f4c09007faae2ef3735f4b957678c"
+        },
+        {
+          "path": "ObjectTypeTemplateSubscriptionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "5a37dcfa0e2d7243a4f6711d0c8c8d48ee8f41d0"
+        },
+        {
+          "path": "Pinkha",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e348331d1c794c08e8796089df57f2e5ea08634e"
+        },
+        {
+          "path": "PinkhaMiniAppsEditPlannerTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "11521519cf914d97bd7b3968ff1c048c541fab0f"
+        },
+        {
+          "path": "PinkhaResearchExcerptFindComparisonPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "14dd155edc52d36a3c592821a541241434e98f2b"
+        },
+        {
+          "path": "PinkhaResearchSourceStudyComparisonSessionTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "0dec6fe687dcc32098a0e61539fe5e97f2879a74"
+        },
+        {
+          "path": "PinkhaResearchSourceStudyQuestionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c032d6a14f6eb6162376ec48d074d41b59d03b84"
+        },
+        {
+          "path": "PinkhaResearchTopicDocumentOverlapPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f7be297bfb50fdcce1c9797ba3b5a9955a5d1979"
+        },
+        {
+          "path": "PinkhaResearchTopicQuestionOverlapPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8bf316f07c47fae406202ae7f40319b689fbf2a1"
+        },
+        {
+          "path": "PinkhaSourceComparisonDifferenceReviewPresentationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4b217dc4b7b3d310b9ad5658f74b37b5d4dd0696"
+        },
+        {
+          "path": "PreviewMediaCachePathTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4cb432a037546c3a1f39dc2a046ae6ce72f0869"
+        },
+        {
+          "path": "PropertyCalendarOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "09995d3ac8d523956b78645d0f4e82f2115cac07"
+        },
+        {
+          "path": "PropertyCalendarPresentationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "055cb006e0f67b1890c48942cde501feca956a4c"
+        },
+        {
+          "path": "PropertyOptionSettingsOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "206299345242caf7da2a17d76a704b6db9eb74a0"
+        },
+        {
+          "path": "SelectPropertyListOperationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f48e07d571992029d4edb4450221b40660f926c1"
+        },
+        {
+          "path": "SelectPropertyListSubscriptionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "7739f765a4b80072c857931a93d58f00af8bfb26"
+        },
+        {
+          "path": "Services",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "615203746a4f6ae156e6ef64dc712d22c308fbb2"
+        },
+        {
+          "path": "SimpleTableSubscriptionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8fb05a06e91f888127598983df8a4faae376ad84"
+        },
+        {
+          "path": "TableOfContentsContentProviderTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "de349618fb016cc4e078967017e880855a168ce8"
+        },
+        {
+          "path": "TemplateCatalogNavigationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6c2052b22a1d7cfb87ced9fd530dc99e4aa2fc22"
+        },
+        {
+          "path": "TemplatePickerApplyLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "d4526c22e98350d644492ae45ffa87c14ff70cce"
+        },
+        {
+          "path": "TemplatePickerCatalogNavigationTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "fd1f5ebc9d4f7b99f29c859347674e50c6cc1ac3"
+        },
+        {
+          "path": "TemplatePickerPresentationLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "324606a4108dac8236dd0688a1dab6ae0bfefe0b"
+        },
+        {
+          "path": "TemplatePickerSelectionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c34631b28e1c0b555c1d418bf706641364ceb7b0"
+        },
+        {
+          "path": "TextBlockApplyMarkup",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e23b4a6cc9972b68cb1a4f13a6fe0caf75470b7a"
+        },
+        {
+          "path": "TextBlockLeadingActionLifetimeTests.swift",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "c3d2da11d1ba81a2039685de3a03a77c18ce400c"
+        }
+      ]
+    },
+    {
+      "prefix": "Anytype",
+      "sha": "c84cd236a5f8524501e4ef39a7fc0d8752baedac",
+      "canonicalVector": [
+        {
+          "path": "Anytype.entitlements",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "92b15ccbea71d0c1e7636ea83ba4ff2d92ec6135"
+        },
+        {
+          "path": "AnytypeDebug.entitlements",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a2e430b2fbc4fc40f63dbc256fe79560e370fae5"
+        },
+        {
+          "path": "Resources",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0827010674c089cfe9846e592e1d801e9d3f7a9b"
+        },
+        {
+          "path": "Sources",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "349f48a086c11925454ffa4425b4f2834e9be1ab"
+        },
+        {
+          "path": "Supporting files",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "9756f479f7b869e75bf79aa7730308ac308b0fe7"
+        }
+      ]
+    },
+    {
+      "prefix": "",
+      "sha": "d9dda1bd4bc90866f3da0489c5d61cd7e0bbe1e8",
+      "canonicalVector": [
+        {
+          "path": ".agents",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "34522331153c6aa261482a8502f32466c7b076ac"
+        },
+        {
+          "path": ".claude",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "dd8d21c36c93b4b975b3186c8dd5ae4bcee7d4fa"
+        },
+        {
+          "path": ".codex",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "e9bfebb3d7f618c75f73f4aca4b3fb43fe7f6957"
+        },
+        {
+          "path": ".editorconfig",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "a9ee6a3196e9556b1d7efcade8b36dd3661d575c"
+        },
+        {
+          "path": ".gitattributes",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "40c9c4e228c33c5211fdbbdd756840036a469178"
+        },
+        {
+          "path": ".githooks",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "0dcd900530e3621b2934eab01701216152e170a2"
+        },
+        {
+          "path": ".github",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1b0fb70896fc1e08c4abeabe7f5dd20570ba2460"
+        },
+        {
+          "path": ".gitignore",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b42273a6489ec16850bbf8e80dccbf4c9a1a59c7"
+        },
+        {
+          "path": ".mcp.json",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "2aec98619ddc4e2e1abb8d08e96c9119387039bd"
+        },
+        {
+          "path": ".pre-commit-config.yaml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "43f091d046b577462316e3e63318a2824c787cb0"
+        },
+        {
+          "path": "AGENTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7"
+        },
+        {
+          "path": "AnyTypeTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "a18fa30d4934f9390475f0d02a61ff0750452dea"
+        },
+        {
+          "path": "Anytype.xcodeproj",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "8c585af539536619217468b60623555e64c7c951"
+        },
+        {
+          "path": "Anytype",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "c84cd236a5f8524501e4ef39a7fc0d8752baedac"
+        },
+        {
+          "path": "AnytypeNotificationServiceExtension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "b02a5eefeef3d728e3b277942fe0f902bdc5ff24"
+        },
+        {
+          "path": "AnytypeShareExtension",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "4e87b1677928ef6f9da4b5eef784cac5bff80496"
+        },
+        {
+          "path": "AnytypeTests",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "eed7ee47d008b99537dfee50984894eb8ad37e6c"
+        },
+        {
+          "path": "AnytypeWidget",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1108084a01a1bb3127a40c9f8a148ccfaf97f48c"
+        },
+        {
+          "path": "CLAUDE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "8c60d6d172fdc79de9c585aafccf3070c0dcc30a"
+        },
+        {
+          "path": "Config",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f9374e74fdc00b881691f462fa80c394a657b200"
+        },
+        {
+          "path": "Dependencies",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "10f82c1c2bf622ecf0a93f2bdc1332da0385f874"
+        },
+        {
+          "path": "Distribution",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f5c1c8cf91690251977a9e027c5f61d268549d97"
+        },
+        {
+          "path": "Docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "f7e85ec3286d8c4c3f1679f39f4a719c498b090f"
+        },
+        {
+          "path": "GEMINI.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "987e5c34247948596d7f6a8562e1eaf192f072ee"
+        },
+        {
+          "path": "Gemfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "f7b52e98e6c3ea21c6501cf9cc2b0f972d10d6fe"
+        },
+        {
+          "path": "Gemfile.lock",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "6745e355b4d7b805c1587d429acfc8ff0fd4ed8b"
+        },
+        {
+          "path": "LICENSE.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "1781d06251cf12f23221899f9b32e41b4de8107d"
+        },
+        {
+          "path": "Libraryfile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "03640a96b799d0516fae337baf2ac31e7eafc6f0"
+        },
+        {
+          "path": "Makefile",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "ea18aa0ecb23116d8c8ede71a64f69e0ecdd3d51"
+        },
+        {
+          "path": "MiniApps",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "cd3e5d6bf43dd69cd7b59f31eed584e107f725b7"
+        },
+        {
+          "path": "Modules",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "632dff8110b125cd45753a9e13949acac4eb86bc"
+        },
+        {
+          "path": "NativeApp",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "ce1e7bf995a7d1039e1add27138b0dff0db7f9d2"
+        },
+        {
+          "path": "PROJECT_BOARD.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "720b9a33fd3eb2ee8ccf466e98ef8ce4af8f9e08"
+        },
+        {
+          "path": "PinkhaStage1Acceptance",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5b983b86ced3e4441cb510b4c9e70614c86ee96b"
+        },
+        {
+          "path": "README.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "693f65f7535762f2ffa3221aab1a94d0ab4c81a2"
+        },
+        {
+          "path": "Scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "37fde5ac7e90e5bb82b247bf835911b85477830b"
+        },
+        {
+          "path": "TASTE_INVARIANTS.md",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "484b06ef4564c6700e08005704d59fa571c4f43d"
+        },
+        {
+          "path": "Tools",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "1f6b40ff2cc3492592a930d384ecb76d1f897c03"
+        },
+        {
+          "path": "crowdin.yml",
+          "mode": "100644",
+          "type": "blob",
+          "sha": "b82b969212916893c4d2eb88cd279e8e80845173"
+        },
+        {
+          "path": "docs",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "5126bf3e48dc16f83bae62ed8d7e8ca5d4121e13"
+        },
+        {
+          "path": "fastlane",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "de0c2c64325c0f72afa4deb85c0c13b90fda9b63"
+        },
+        {
+          "path": "scripts",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "954edd75a33852bf59442c8745e30d4f06e5349b"
+        },
+        {
+          "path": "source-carriers",
+          "mode": "040000",
+          "type": "tree",
+          "sha": "6fe8f61e05d9027e84fedea0c5dbfba66d404604"
+        }
+      ]
+    }
+  ],
+  "exactUnchangedEntries": 200,
+  "threeActualCurrentBodies": {
+    "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift": {
+      "bytes": 39500,
+      "sha256": "338072617bbe9a41c861fba0c9c9997eeda776db5d7c4f5786c659185c022f82",
+      "gitBlob": "c29ba9765dc40f26ea06bbc7d3bd25c1551a164e"
+    },
+    "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift": {
+      "bytes": 30295,
+      "sha256": "d6c4bbd55d3bba4248dbe9233ff36aa77507d19ef0d1036998102d99f4a03d32",
+      "gitBlob": "e573b7bc7ff5bb6491a72c5df43a7a1257ee6375"
+    },
+    "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md": {
+      "bytes": 214005,
+      "sha256": "caadd74dd8e02e81ec0351f5ed4bad3291244525e33328a82c8b5855ad7249a6",
+      "gitBlob": "7a5e3efe857b603a3d5654ec8751e7e2069bb060"
+    }
+  },
+  "retainedOtherBodies": [
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "bytes": 148558,
+      "sha256": "f16a76b16470458f33861d5adc2307286d8a7c0044c87052cb2692b69ad7e0e7",
+      "gitBlob": "99739ac9cca9a97a6b4c9d46b7c00d082c1b100b"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionSourceReview.swift",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionSourceReview.swift",
+      "bytes": 9539,
+      "sha256": "13bd5766ea477dae91e438749107f592361b4722a61bb5e29df6f4765762c3e9",
+      "gitBlob": "05cee9763031abb93d38f6fea08eb0a0c81db209"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 21322,
+      "sha256": "a1ba653d9929ed529917a6516327efe876fd25eb0b855ea43d8a08fec5c4a37b",
+      "gitBlob": "c9133068393f23d355f1cc2094b1ca38da3f8c20"
+    }
+  ],
+  "oldCore20AndApp24Preserved": true,
+  "newAppMethods": [
+    {
+      "name": "testRetainedWholeDocumentReturnDoesNotScrollAfterChapterReplacement",
+      "body": "    func testRetainedWholeDocumentReturnDoesNotScrollAfterChapterReplacement() throws {\n        let ready = try context()\n        var model = accepted(ready)\n        let occurrences = original(ready)\n        let original = try XCTUnwrap(occurrences.snapshot(current: ready.occurrences))\n        let selected = try focus(\"a\", model: &model, current: ready)\n        let binding = Binding(get: { model }, set: { model = $0 })\n        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)\n        var scrolls = 0\n        let retained = { action.perform(on: binding, current: ready) { scrolls += 1 } }\n\n        XCTAssertTrue(model.focus(.heading(\"b\"), ticket: selected.ticket, current: ready))\n        let replacement = try XCTUnwrap(model.snapshot(current: ready))\n        XCTAssertFalse(retained())\n        XCTAssertEqual(scrolls, 0)\n        XCTAssertEqual(model.snapshot(current: ready)?.selectedSectionID, .heading(\"b\"))\n        XCTAssertEqual(model.snapshot(current: ready)?.ticket, replacement.ticket)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.ticket, original.ticket)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.rows.count, 3)\n    }",
+      "bytes": 1226,
+      "sha256": "4d0c489b494ebe95eeb50de77341cc9f7307d45f89cb49873d51a3bdef187b96",
+      "XCTAssert": 7,
+      "XCTUnwrap": 2
+    },
+    {
+      "name": "testRetainedWholeDocumentReturnRejectsChangedContextAndRetirementBeforeObservation",
+      "body": "    func testRetainedWholeDocumentReturnRejectsChangedContextAndRetirementBeforeObservation() throws {\n        let ready = try context()\n        var current: Presentation.Context? = ready\n        var model = accepted(ready)\n        let selected = try focus(\"a\", model: &model, current: ready)\n        let binding = Binding(get: { model }, set: { model = $0 })\n        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)\n        var scrolls = 0\n        let retained = { action.perform(on: binding, current: current) { scrolls += 1 } }\n        let replacementOwner = NSObject()\n        let replacements: [Presentation.Context?] = [\n            nil, try context(owner: replacementOwner), try context(visit: UUID()),\n            try context(contentVisit: UUID()),\n            try context(records: [record(\"replacement\", block: \"b-body\")])\n        ]\n        for replacement in replacements {\n            current = replacement\n            XCTAssertFalse(retained())\n            XCTAssertEqual(scrolls, 0)\n            XCTAssertNil(model.snapshot(current: current))\n            XCTAssertEqual(model.snapshot(current: ready)?.ticket, selected.ticket)\n            XCTAssertEqual(model.snapshot(current: ready)?.selectedSectionID, .heading(\"a\"))\n        }\n        current = ready\n        model.retire()\n        XCTAssertFalse(retained())\n        XCTAssertEqual(scrolls, 0)\n        XCTAssertNil(model.snapshot(current: ready))\n        model.accept(model.observation(current: ready), current: ready)\n        XCTAssertFalse(retained())\n        XCTAssertEqual(scrolls, 0)\n        XCTAssertNotEqual(model.snapshot(current: ready)?.ticket, selected.ticket)\n    }",
+      "bytes": 1672,
+      "sha256": "377e5d76a7524e29e4d84e293a1c71d2ec4bb165d4eed9af50ebac3c590f1bfe",
+      "XCTAssert": 11,
+      "XCTUnwrap": 0
+    },
+    {
+      "name": "testWholeDocumentReturnCommitsBeforeReentrantCallbackAndScrollsOnce",
+      "body": "    func testWholeDocumentReturnCommitsBeforeReentrantCallbackAndScrollsOnce() throws {\n        let ready = try context()\n        var model = accepted(ready)\n        var occurrences = original(ready)\n        var selected = try focus(\"a\", model: &model, current: ready)\n        let id = try XCTUnwrap(selected.selectedSection?.occurrences.first?.id)\n        XCTAssertTrue(model.transferOccurrence(id, ticket: selected.ticket, current: ready, to: &occurrences))\n        selected = try XCTUnwrap(model.snapshot(current: ready))\n        let original = try XCTUnwrap(occurrences.snapshot(current: ready.occurrences))\n        let binding = Binding(get: { model }, set: { model = $0 })\n        let action = Presentation.ReturnToWholeDocumentAction(ticket: selected.ticket)\n        var scrolls = 0\n        var reentrantResult: Bool?\n        let retained = {\n            action.perform(on: binding, current: ready) {\n                scrolls += 1\n                XCTAssertNil(model.snapshot(current: ready)?.selectedSectionID)\n                XCTAssertNotEqual(model.snapshot(current: ready)?.ticket, selected.ticket)\n                reentrantResult = action.perform(on: binding, current: ready) { scrolls += 1 }\n            }\n        }\n\n        XCTAssertTrue(retained())\n        XCTAssertEqual(reentrantResult, false)\n        XCTAssertEqual(scrolls, 1)\n        XCTAssertFalse(retained())\n        XCTAssertEqual(scrolls, 1)\n        XCTAssertNil(model.snapshot(current: ready)?.selectedSectionID)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.ticket, original.ticket)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.selectedRowID, id)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.rows.map(\\.id), original.review.rows.map(\\.id))\n        XCTAssertTrue(original.review.projection.input.matches(ready.input.projection.input))\n        let cleared = try XCTUnwrap(model.snapshot(current: ready))\n        let noChapter = Presentation.ReturnToWholeDocumentAction(ticket: cleared.ticket)\n        XCTAssertFalse(noChapter.perform(on: binding, current: ready) { scrolls += 1 })\n        XCTAssertEqual(scrolls, 1)\n    }",
+      "bytes": 2190,
+      "sha256": "cf22f01d3e180c04b638ee9dbc785f242445f42cb8740e0a33c244ad1fe49f6e",
+      "XCTAssert": 15,
+      "XCTUnwrap": 4
+    }
+  ],
+  "fullSelectedReads": [
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/ACTUAL_FROZEN_ORIGINAL_R34_F1_CORRECTIVE_SOURCE_R2.json",
+      "bytes": 5177,
+      "sha256": "3ed349c1b50889d8a4d30d4151871fb6d5df9dc57eee45bc8c6590382a7e3361"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/safe/COMPLETE_WHOLE_ORIGINAL_R34_F1_FORWARD_REVERSE_R2.json",
+      "bytes": 609939,
+      "sha256": "29119acf3816739aa036543df2cd7419c4aea977f2db0d0b3617c898bc59e668"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/safe/SOURCE_REVIEW_ENTRY_R34_F1_R1.json",
+      "bytes": 6869,
+      "sha256": "3696eae028f8cfaad92c9a11eb528fa8da1e36e0d62833a8724e43a2d70b250b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/publication-r1/COMPLETE_ACTUAL_SOURCE_CORRECTION_CONNECTOR_READBACK_R1.private.json",
+      "bytes": 471033,
+      "sha256": "89941c64129e96d50c37ffa2c03f616b16f8ed3098ff4a9ac390c3982c5c0af5"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/publication-r1/EXACT_CANONICAL_SOURCE_CORRECTION_PUBLICATION_PLAN_R1.private.json",
+      "bytes": 91392,
+      "sha256": "01f3b77f536341f84cb54270f8c331559eadc763e67b1216f485f194ad9d0a9d"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-peer-original-section-source-r34/FINAL_DISTINCT_SECTION_SOURCE_R34_BLOCKED_PEER_HANDOFF_R1.json",
+      "bytes": 3815,
+      "sha256": "bda4d4cb025534279a134ede7779309d0b1da31a3568af33b21918a66ce379d9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_ACTUAL_SOURCE_PRODUCT_CONNECTOR_READBACK_R34.private.json",
+      "bytes": 835416,
+      "sha256": "5e1aac9bd3a4350f3635b7fc84d482b56727c98cd8959b303e7cd62443860527"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/publication-r1/COMPLETE_FINAL_RECEIPT_LEAF_CONNECTOR_READBACK_R34.private.json",
+      "bytes": 602042,
+      "sha256": "41d5c7879a969418168a15ea0ca4a827d01d07945ff485198693b810c850f0c6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "bytes": 38424,
+      "sha256": "25e4c43ea22e56d75f0dd4b321d820fd1c531a0f60a07048384c7bef092f4e7b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/source/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "bytes": 39500,
+      "sha256": "338072617bbe9a41c861fba0c9c9997eeda776db5d7c4f5786c659185c022f82"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/preimages/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 25141,
+      "sha256": "1cf1467e3dc3806d1d0c1e68c3facc907497ef35e7d34813e109e7cbf6716b05"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/source/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 30295,
+      "sha256": "d6c4bbd55d3bba4248dbe9233ff36aa77507d19ef0d1036998102d99f4a03d32"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/preimages/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 212417,
+      "sha256": "dccd362d91fda017ca358825e6972a3671f85c4cfa3ae363434d0f6f76e97d54"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/source/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 214005,
+      "sha256": "caadd74dd8e02e81ec0351f5ed4bad3291244525e33328a82c8b5855ad7249a6"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "bytes": 148558,
+      "sha256": "f16a76b16470458f33861d5adc2307286d8a7c0044c87052cb2692b69ad7e0e7"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionSourceReview.swift",
+      "bytes": 9539,
+      "sha256": "13bd5766ea477dae91e438749107f592361b4722a61bb5e29df6f4765762c3e9"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 21322,
+      "sha256": "a1ba653d9929ed529917a6516327efe876fd25eb0b855ea43d8a08fec5c4a37b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/source/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 21322,
+      "sha256": "a1ba653d9929ed529917a6516327efe876fd25eb0b855ea43d8a08fec5c4a37b"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/source/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "bytes": 39500,
+      "sha256": "338072617bbe9a41c861fba0c9c9997eeda776db5d7c4f5786c659185c022f82"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/source/AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+      "bytes": 30295,
+      "sha256": "d6c4bbd55d3bba4248dbe9233ff36aa77507d19ef0d1036998102d99f4a03d32"
+    },
+    {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/clear-action-correction-r1/source/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 214005,
+      "sha256": "caadd74dd8e02e81ec0351f5ed4bad3291244525e33328a82c8b5855ad7249a6"
+    }
+  ],
+  "actualPublicationCustody": "Consumed complete retained original connector bodies/tree vectors; Root separately fetched actualcommit/ref. No new peer body/treeHTTP call.",
+  "originalAuthorCheckerExecuted": false,
+  "runtime": "ALL_NOT_RUN",
+  "historical8225_7fab": "SOURCE_BLOCKED unchanged"
+}

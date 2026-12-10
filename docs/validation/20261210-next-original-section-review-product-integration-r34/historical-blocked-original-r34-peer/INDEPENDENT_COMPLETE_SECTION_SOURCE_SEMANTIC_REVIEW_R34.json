@@ -1,0 +1,223 @@
+{
+  "schema": "independent-complete-original-section-source-review-r34",
+  "sealedAtUTC": "2026-12-10T08:41:45.496806+00:00",
+  "reviewer": "agent-e6604d60d24c436c8a635beca4de9641",
+  "run": "chat-5ffd8605bd054ec092acbe84f5f2d7b9",
+  "source": {
+    "commit": "8225f110363c1a0271839dc19ec3e829a96ae79f",
+    "tree": "b699c922096bdffc6adbe75aa17693a4915eefca",
+    "soleParent": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+    "finalCommit": "7fab8824a17816e8876b2752708bd2f1830648be",
+    "finalTree": "a43e12b1c56ee42fb3ed839ad207664e9cb56e13",
+    "branch": "codex/chatgpt-wave15-next-original-section-source-review-20261210-r34"
+  },
+  "disposition": "SOURCE_BLOCKED_ONE_CONFIRMED_PRESENTATION_LIFETIME_DEFECT",
+  "completeFindingSet": true,
+  "findings": [
+    {
+      "id": "R34-F1",
+      "title": "Rejected retained clear-chapter action still executes the scroll effect",
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+      "sourceBytes": 38424,
+      "sourceSHA256": "25e4c43ea22e56d75f0dd4b321d820fd1c531a0f60a07048384c7bef092f4e7b",
+      "gitBlob": "1239a425783e6dc5f1b4617ba93a23195f399fd8",
+      "actionLines": [
+        270,
+        274
+      ],
+      "actualCompleteAction": "                Button(text(\"חזרה לסקירת כל המסמך\", \"Return to whole-document review\")) {\n                    _ = sectionSourceReview.focus(nil, ticket: snapshot.ticket, current: currentSectionSourceContext)\n                    proxy.scrollTo(\"pinkha.authoring.sources.originalOccurrenceReview\", anchor: .top)\n                }\n                .accessibilityIdentifier(\"pinkha.authoring.sources.clearChapter\")",
+      "guardLines": [
+        646,
+        658
+      ],
+      "actualSnapshotAndFocusGuards": "    func snapshot(current: Context?) -> Snapshot? {\n        guard !Task.isCancelled, let current, current.accepted,\n              context == current, let review else { return nil }\n        return Snapshot(review: review, selectedSectionID: selectedSectionID,\n            ticket: Ticket(generation: generation, revision: revision))\n    }\n\n    @discardableResult\n    mutating func focus(_ id: Review.SectionID?, ticket: Ticket, current: Context?) -> Bool {\n        guard let snapshot = snapshot(current: current), snapshot.ticket == ticket else { return false }\n        if let id, snapshot.review.section(id) == nil { return false }\n        if selectedSectionID != id { selectedSectionID = id; revision = UUID() }\n        return true",
+      "guardedSiblingLines": [
+        242,
+        248
+      ],
+      "actualGuardedTransferCallback": "                        Button {\n                            if sectionSourceReview.transferOccurrence(occurrence.id,\n                                ticket: snapshot.ticket, current: currentSectionSourceContext,\n                                to: &occurrenceReview) {\n                                keyboardFocusedID = locationID(occurrence.row)\n                                proxy.scrollTo(\"pinkha.authoring.sources.originalOccurrenceReview\", anchor: .top)\n                            }",
+      "impact": "A callback retained from an earlier rendered chapter can scroll the same surviving Sources view after its captured ticket or current context has been rejected. This is a stale UI presentation effect; it does not establish an incorrect native Reveal, provider read, storage mutation or runtime failure.",
+      "exactSourceTrace": [
+        "The View renders a selected chapter and captures snapshot.ticket in the clearChapter Button closure.",
+        "Another chapter selection consumes the ticket, or a document/facet/content visit changes the full current context before the retained closure is invoked.",
+        "The closure calls focus(nil, captured ticket, live current context). The production snapshot/ticket guard returns false and leaves the state unchanged.",
+        "The Button discards that Boolean and executes proxy.scrollTo(originalOccurrenceReview, anchor: .top) unconditionally.",
+        "The sibling transferOccurrence Button already gates keyboard focus and the identical scroll effect on successful current-context admission. No inherited contract requires the unguarded effect."
+      ],
+      "authorConfirmation": {
+        "channel": "direct collaboration message from original agent-0db136745c644c7385a477fb533ca4a9",
+        "confirmed": true,
+        "statement": "Original author explicitly confirmed no original caller guarantee excludes this retained callback interleaving and that the existing test covers focus, not the actual Button scroll effect. Root acknowledged the finding and retained the frozen tuple as blocked.",
+        "notARuntimeReproduction": true
+      },
+      "existingCoverage": {
+        "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift",
+        "method": "testReturningToWholeDocumentLeavesOriginalRecordsAndSelectionIntact",
+        "lines": [
+          327,
+          341
+        ],
+        "completeMethod": "    func testReturningToWholeDocumentLeavesOriginalRecordsAndSelectionIntact() throws {\n        let ready = try context()\n        var model = accepted(ready)\n        var occurrences = original(ready)\n        var selected = try focus(\"a\", model: &model, current: ready)\n        let id = try XCTUnwrap(selected.selectedSection?.occurrences.first?.id)\n        XCTAssertTrue(model.transferOccurrence(id, ticket: selected.ticket, current: ready, to: &occurrences))\n        selected = try XCTUnwrap(model.snapshot(current: ready))\n        let original = try XCTUnwrap(occurrences.snapshot(current: ready.occurrences))\n        XCTAssertTrue(model.focus(nil, ticket: selected.ticket, current: ready))\n        XCTAssertNil(model.snapshot(current: ready)?.selectedSectionID)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.ticket, original.ticket)\n        XCTAssertEqual(occurrences.snapshot(current: ready.occurrences)?.review.rows.count, 3)\n        XCTAssertTrue(original.review.projection.input.matches(ready.input.projection.input))\n    }",
+        "gap": "Asserts production focus return/state only. It does not retain the actual production return action or observe whether the scroll callback is suppressed after rejection."
+      },
+      "minimalCorrectionBoundary": {
+        "author": "agent-0db136745c644c7385a477fb533ca4a9",
+        "existingPaths": [
+          "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaDocumentAssociationsView.swift",
+          "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionSourceReviewTests.swift"
+        ],
+        "requiredBehavior": "Use one actual production return action, invoked by the Button and genuine fixture callbacks. Validate live context and captured ticket and consume a valid chapter action before invoking the effect. A rejected stale/cancelled/retired action invokes no scroll effect and changes neither chapter nor original occurrence state.",
+        "preserve": "All current Core20 and App24 method bodies, all other Swift bodies, the original occurrence state and native source/load/Host/provider/Reveal contracts. Keep historical8225/7fab immutable; correction is a normal isolated successor under Root authority.",
+        "regressionShape": [
+          "Retain the real production return action while a chapter is selected, change the chapter/ticket, invoke it and assert false/no scroll/current selection intact.",
+          "Retain the real action, change the live visit/content/owner context or retire the model, invoke it and assert no effect before observer reconciliation.",
+          "A valid original action clears only chapter selection, leaves original full records/occurrence selection unchanged and invokes the scroll effect exactly once after state consumption; replay of the captured action has no effect."
+        ],
+        "noNewNativeAuthorityOrAlternativeRenderer": true,
+        "peerEditsMade": false
+      }
+    }
+  ],
+  "semanticReview": [
+    {
+      "area": "Complete native chapter interval",
+      "result": "No second defect identified",
+      "details": "Input verifies native ordered IDs against the original accepted projection with raw UTF-8 correspondence. Original outline headings must occur once in strictly increasing native positions. Original depth/ancestor boundaries include hidden descendants; before-first and unassigned buckets are explicit. Original duplicate-block/heading validation supports dictionary construction; no replacement traversal/editor is introduced."
+    },
+    {
+      "area": "Canonical identity and full records",
+      "result": "No second defect identified",
+      "details": "Section IDs and source IDs distinguish raw bytes. Each occurrence retains the complete original row/DTO, payload, edition metadata, unknown fields and exact input witness. Group labels do not replace row identity. Full record changes outside the displayed chapter invalidate handoff."
+    },
+    {
+      "area": "Cross-boundary and unavailable locations",
+      "result": "No second defect identified",
+      "details": "Every actual passage fragment contributes chapter memberships. The same original row remains the selection target in relevant chapters, with crossing disclosure. Missing/root/duplicate/unavailable locations remain inspectable in the unassigned bucket without reveal or guessed historical assignment. Foreign/tag/internal-note records remain in the full witness."
+    },
+    {
+      "area": "Live Sidebar context and retirement",
+      "result": "No second defect beyond R34-F1",
+      "details": "Actual getter requires observing/current/open document, Sources facet, original session, complete outline/order and accepted locations. It captures owner, presentation visit and original sectionContents epoch. Native rebuild cancels locations and refreshes that epoch before outline early return. Facet/close/invalidate retire presentation even when UI frames coalesce. The View checks the live Sidebar occurrence context equals its actual original occurrence context."
+    },
+    {
+      "area": "Observation and current action admission",
+      "result": "No second defect beyond R34-F1",
+      "details": "Observation combines retirement epoch and complete context. Acceptance checks both and does not regenerate that epoch, preserving the prior coalesced-ready/no-loop correction. Invalid input clears display. Selection/transfer require matching captured ticket/live full context. Transfer prepares both value states and consumes chapter revision before assigning original occurrence state, returning true before View effects."
+    },
+    {
+      "area": "Original selection and Reveal",
+      "result": "No second defect identified",
+      "details": "Transfer uses only original occurrence focus/select with exact row ID. Separate Reveal consumes its original ticket. Sidebar.prepareSourceLocation and original Loaded/Request validate source/session/fields. Host uses actual compact-sheet dismissal/navigation epoch. Request re-reads full canonical records/native projection and validates scope/owner/account/window/presentation, then uses original ancestor/row/layout reveal. No exact range reveal or runtime success is claimed."
+    },
+    {
+      "area": "Performance design",
+      "result": "Source design only",
+      "details": "Indexes use complete accepted input and original row/native order. No per-row repository read/provider/native mutation added. Construction and full-context matching still cost work proportional to accepted data; no measured speedup or latency claim. The authored2048-occurrence fixture is NOT_RUN."
+    },
+    {
+      "area": "Hebrew/RTL/accessibility",
+      "result": "Original mechanisms retained; runtime pending",
+      "details": "Original localized formatter/strings, semantic leading alignment, full-width rows, labels/headers/identifiers and original occurrence keyboard/rotor route are used. Actual RTL, VoiceOver focus, SwiftUI callback delivery and iPad/iPhone acceptance remain untested."
+    }
+  ],
+  "reviewCoverage": {
+    "allFiveSwiftFullBytesQualified": 242984,
+    "fullChangedConsumerRegionsAndActualCallbacksRead": true,
+    "allNewCoreMethodsAndHelpersRead": 20,
+    "allNewAppMethodsAndHelpersRead": 24,
+    "originalFuncInitSpanBodiesExact": 119,
+    "priorWholeTestMethodBodiesExact": 96,
+    "wholeOriginalNativeSourceLocationsAndBlockNavigationRead": true,
+    "originalSidebarLifecycleAndNativeHostSourceHandoffRead": true,
+    "wholeNewCoreAndPresentationModelsRead": true,
+    "mechanicalChecks": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-peer-original-section-source-r34/safe/INDEPENDENT_COMPLETE_R34_SOURCE_CONSERVATION_AND_PUBLICATION_R1.json",
+      "bytes": 71602,
+      "sha256": "155227f48fdf83e18424db2f935503da6fa5518cf8e677cfd25341d961a1e851"
+    },
+    "actualPublishedBodies": 14,
+    "actualPublishedBytes": 1073901
+  },
+  "criticalOriginalContracts": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "bytes": 39524,
+      "sha256": "e1e996aa477519320ddbdc7615296f1b51e02105d20d3301f12a870776d4edc7",
+      "gitBlob": "4caa3c646558f1bcc8235d912a8efc23724f7e3e",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "bytes": 19111,
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9",
+      "gitBlob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentAssociation.swift",
+      "bytes": 4475,
+      "sha256": "91e6df27a8cdc584f74d8578b7171fcb94de5d5a11fb5e1793ed4a52c3573205",
+      "gitBlob": "2cf44954ec62bd9d3edb225b26cd61a0f977911e",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeDocumentAssociation.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "bytes": 12292,
+      "sha256": "d75f3ae78aa9e6d457d0854ab8890fb0e4cfdd654159b864c7c16d4cba4ad5de",
+      "gitBlob": "2086be3d2880cb74982b9a927be96e5b6a9e8b42",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSourceLocations.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "bytes": 8338,
+      "sha256": "6df1c23b812d92d05d040d2e783b4544946b7f7e6a6e1197b638d9da0ffe2d0f",
+      "gitBlob": "c7ace694eea3e7b845f945b91e27761a15a47c39",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionContents.swift",
+      "bytes": 8153,
+      "sha256": "4601af10db9e820b3bfdd06f5afd1361ef8c487fe635f643aad6ff493c379583",
+      "gitBlob": "9ac2c374faff1ae8e40662af465e6395345f158d",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionContents.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "bytes": 13356,
+      "sha256": "9bb547036e0ae7e50c712c1450924fa78d2f05f22a8f21cc4a17294a83c63546",
+      "gitBlob": "addc0e72a683735e46c49860675c0c3ac29512c7",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceLocations.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceOccurrenceReview.swift",
+      "bytes": 6787,
+      "sha256": "3c659b141e08d17a66a33498d1a9632c6d871dcda2aede12512ec371c12eff44",
+      "gitBlob": "4aa2db3d8f81b0c6de381640b8e4b0c873e0d88d",
+      "mode": "100644",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSourceOccurrenceReview.swift",
+      "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf"
+    }
+  ],
+  "limits": [
+    "Static source/full-byte/canonical-object review only; no Swift build or runtime reproduction.",
+    "Core20/App24/prior96/Native/mounted/device/RTL/accessibility remain NOT_RUN in this peer.",
+    "Mechanical publication preservation does not clear the UI effect blocker.",
+    "Historical8225/7fab remain SOURCE_BLOCKED. Qualify a distinct frozen corrective successor before integration.",
+    "All producers/SDK/repository/renderer/native owners and newer Root shared source remain unchanged."
+  ],
+  "productGitAsanaMacSSHMutations": 0
+}
