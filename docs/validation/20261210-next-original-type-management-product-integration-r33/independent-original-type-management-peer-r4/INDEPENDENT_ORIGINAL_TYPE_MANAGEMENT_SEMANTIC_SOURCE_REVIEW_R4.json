@@ -1,0 +1,195 @@
+{
+  "schema": "independent-original-type-management-semantic-source-review/4",
+  "reviewer": "agent-0db136745c644c7385a477fb533ca4a9",
+  "status": "SOURCE_CLEAR_PENDING_ORIGINAL_APP39_PRESERVED_APP64_AND_NATIVE_ACCEPTANCE",
+  "sourceCommit": "8d7f84a40476e3c287810f88640cf7a255d23244",
+  "sourceTree": "32d51537d8edfd76ba674c17de209256358ea957",
+  "soleSourceParent": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+  "finalCommit": "a4a81bbddd4e623b659e43c384ae5ba37d804e9d",
+  "finalTree": "0f31fcbc84741d4d31ea939caef0fef1c3a444a5",
+  "scope": "Complete five current Swift bodies, genuine 39 new App method bodies and their controlled original service boundaries; complete original contracts, 64 prior method conservation, original target/plan, full whole-file inverse and actual immutable publication.",
+  "concreteSourceBlockers": [],
+  "reviewedBoundaries": [
+    {
+      "topic": "Rendered management admission",
+      "files": [
+        "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift",
+        "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift",
+        "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift"
+      ],
+      "finding": "The actual context menu constructs an immutable ManagementSnapshot from its captured typeData, section and requestID. The VM requires a current complete search, matching raw object/Space bytes, whole ObjectType, section, request and default decoration. A retained row callback cannot borrow a later completed request even when it contains the same type. Library rows retain the original installation route and cannot invoke management.",
+      "fixtures": [
+        "testRetainedMenuRejectsChangedTextBeforeTheNextSearchStarts",
+        "testRetainedMenuCannotBorrowANewRequestForTheSameType",
+        "testRetainedMenuCannotCrossARealParentAppearance",
+        "testAChangedFullTypeCannotUseTheRenderedRequestAndID",
+        "testOriginalSearchResultFromAnotherSpaceCannotBecomeAManagementTarget",
+        "testLibraryResultKeepsInstallationRouteAndCannotUseManagementActions",
+        "testMenuCannotRelabelItsSectionToBorrowAnOriginalPinAction",
+        "testChangedDefaultMarkCannotBorrowTheOriginalCompletedSnapshot"
+      ]
+    },
+    {
+      "topic": "Matching confirmation and pre-entry permission",
+      "finding": "Delete first creates an inline confirmation in the existing view. Cancel and confirm retain its UUID. A stale confirmation cannot clear or approve a replacement prompt. Search and actual onDisappear retire the prompt. Confirm consumes only the matching prompt, then rechecks the exact snapshot, original participant observation and presentation before reserving deletion; queued task entry checks those prerequisites again.",
+      "fixtures": [
+        "testDeleteRequiresExplicitConfirmationBeforeTheOriginalService",
+        "testRetainedCancelButtonCannotDismissANewerConfirmation",
+        "testRetainedConfirmButtonCannotApproveADifferentNewPrompt",
+        "testSearchRetiresTheExactConfirmationBeforeAStaleConfirmCallback",
+        "testDisappearanceRetiresTheConfirmationAndItsRetainedButton",
+        "testPermissionRemovalAfterRenderingIsReadAgainAtConfirmation",
+        "testPermissionRemovalBeforeTaskEntryPreventsTheNativeCall",
+        "testNativeDeleteRestrictionIsPreservedByTheConsumer"
+      ]
+    },
+    {
+      "topic": "Single retained original operation",
+      "finding": "pendingDeletion and isManagingType exclude duplicate confirmation, management, install, selection, clipboard and creation. The original unstructured Task inherits its dispatch context; no detached replacement or native service implementation is added. Stale pre-entry ownership returns without calling the service. Once admitted, disappearance, reappearance and deinit do not cancel it. The task captures the existing service and exact original identifiers without retaining the owner across await. A returned success releases the matching reservation and initiates a new current read; it never publishes an old row or routes selection.",
+      "fixtures": [
+        "testPendingDeleteExcludesDuplicateMutationSelectionClipboardAndCreation",
+        "testQueryReplacementWhileDeleteDrainsDoesNotCancelOrPublishOldRows",
+        "testDisappearAndReappearKeepDeleteBusyUntilTheOriginalReturn",
+        "testReleasedOwnerDoesNotCancelAnAdmittedDeleteOrReceiveItsResult",
+        "testDisappearanceBeforeTaskEntryRetiresTheDeleteWithoutDispatch",
+        "testReleasedOwnerBeforeTaskEntryDoesNotDispatchDelete",
+        "testPendingOriginalInstallExcludesEveryManagementAction",
+        "testConfirmedDeleteUsesExactOriginalIdentityAndRefreshesOnlyAfterReturn"
+      ]
+    },
+    {
+      "topic": "Partial deletion and uncertainty",
+      "files": [
+        "Anytype/Sources/ServiceLayer/Object/TypesService/TypesService.swift",
+        "Modules/Services/Sources/Services/ObjectActions/ObjectActionsService.swift"
+      ],
+      "finding": "The original TypesService awaits actionsService.delete, which invokes original ObjectListDelete, and only then removes the local pin. A thrown result may therefore follow an applied deletion. The consumer records all such errors, including CancellationError from an uncancelled service call, as uncertain. That same-VM record survives search and disappearance/reappearance. It excludes the exact target from selection/preferences and withholds further deletes. A read refresh never clears it, retries mutation or claims rollback. There is no cross-instance recovery or durable acknowledgement claim.",
+      "fixtures": [
+        "testDeleteFailureRetainsTargetUncertaintyAcrossExplicitReadRefresh",
+        "testProviderCancellationErrorIsNotTreatedAsAnUnappliedDeletion",
+        "testLateFailureRetainsItsSafetyRecordAcrossANewAppearance",
+        "testLocalPreferenceOnAnotherTypeCannotEraseAnUncertainDeletion",
+        "testFailureRetainsFullHebrewMixedTypeIdentityWithoutTranslatingUserData"
+      ]
+    },
+    {
+      "topic": "Original local preferences and distinct errors",
+      "files": [
+        "Anytype/Sources/ServiceLayer/Object/TypesService/TypesPinStorage.swift",
+        "Anytype/Sources/ServiceLayer/Object/TypeProvider/ObjectTypeProvider.swift"
+      ],
+      "finding": "Pin/unpin use the original throwing local preference APIs; default uses the original Void provider with navigation route. The consumer preserves original settings and default eligibility rather than adding a native edit gate to local preferences or installed readonly selection. Actual returned failures are visible. A later preference failure on another type is displayed separately while the older uncertain deletion remains intact. Successful preference return begins the original read path; no optimistic row/default state is synthesized. The synchronous reservation prevents reentrant management.",
+      "fixtures": [
+        "testPinFailureIsVisibleAndRetrySearchDoesNotReplayTheMutation",
+        "testUnpinFailureDoesNotOptimisticallyRemoveTheOriginalPinnedRow",
+        "testReadOnlyParticipantCanUseLocalPinAndDefaultPreferences",
+        "testSynchronousPinReentryCannotStartAnotherManagementOperation",
+        "testLaterPreferenceFailureIsVisibleWithoutReplacingUncertainDeletion",
+        "testOriginalDefaultEligibilityRemainsUnchangedForListsChatAndRestrictedTypes",
+        "testOriginalProfilesWithoutPinsDoNotAcquirePinOrUnpinCommands",
+        "testReadOnlyInstalledSelectionRemainsSynchronousAfterRejectedDelete"
+      ]
+    },
+    {
+      "topic": "Original search, creation and navigation",
+      "finding": "The existing sequential search, original provider mapping, installed/library selection, source names, actual creation child callbacks and onDismiss mechanism remain their original implementations apart from the enumerated management/uncertainty admission additions. All 49 selector and 15 creation fixture methods and their complete containing files remain byte-exact. Original producers, native dispatch, account/Space storage, renderer, creation owner and downstream navigation callers are unchanged. Their existing limitations are not promoted to new global guarantees.",
+      "fixtures": [
+        "testSuccessfulDeleteWithFailedRefreshReportsReadFailureWithoutInventingRows",
+        "testOriginalCompatibilityAdaptersKeepTheCurrentTypeAndConfirmationRoute"
+      ]
+    },
+    {
+      "topic": "Genuine fixture meaning",
+      "finding": "The 21 lifetime/service and 18 presentation methods instantiate the original ObjectTypeSearchViewModel through existing dependency-injection protocols. Controlled services supply delayed/failing returns and recorded calls; they are not a second product engine. Retained callbacks invoke the actual production admission methods with rendered snapshots and confirmation tokens. Task-local completion bookkeeping observes the original unstructured tasks, finite waits and teardown; successful drainage assertions occur before emergency cleanup where exercised. These are source-reviewed assertions, not observed test results.",
+      "counts": {
+        "methods": 39,
+        "XCTAssertCalls": 206,
+        "XCTUnwrapCalls": 22
+      },
+      "runtime": "NOT_RUN"
+    },
+    {
+      "topic": "Original target and user presentation",
+      "finding": "Both new files are genuine AnytypeTests XCTestCase subclasses and use @testable import Anytype. The unchanged PBX synchronized AnytypeTests group includes them without adding a custom target or membership exception. The retained original Anytype scheme selects the existing AnytypeTests test plan, whose target identifier matches the original PBX target. Existing Loc, AnytypeText and original leading/trailing layout are used; raw user names are retained as data. Mounted context menu, inline confirmation, focus, VoiceOver, RTL and devices remain separate acceptance."
+    },
+    {
+      "topic": "Whole source and actual publication",
+      "finding": "Six complete forward/reverse chains with 32 literal operations reconstruct three existing consumer postimages, the two genuinely new fixture files and the append-only register. The whole 208,953-byte register prefix remains exact before the 5,361-byte appendix. All 16 full connector bodies and 25 complete original/retained canonical vectors were independently verified from author custody. The source commit changes exactly six leaves; the two later commits add nine docs and one readback receipt only. No new HTTP-body read is claimed by this peer."
+    }
+  ],
+  "evidence": {
+    "entry": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-original-object-type-product-r4/SOURCE_REVIEW_ENTRY_R4.json",
+      "bytes": 23018,
+      "sha256": "514103e854a4fa3b750144b42c1159d026a71b372745ea0335d5ff467b210e1f"
+    },
+    "mechanics": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-peer-original-type-management-r4/safe/COMPLETE_INDEPENDENT_TYPE_MANAGEMENT_SOURCE_MECHANICS_R4.json",
+      "bytes": 99696,
+      "sha256": "06cdcc875c487163c13b73714da7a3111ef78a412aa87af82eb9e508162507f9",
+      "gitBlob": "4d13b42a15a8903c035b442f9fc14d881ef630ef"
+    },
+    "publication": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-peer-original-type-management-r4/safe/COMPLETE_INDEPENDENT_TYPE_MANAGEMENT_PUBLICATION_R4.json",
+      "bytes": 23892,
+      "sha256": "e7151da19b6ae7d648e1591066214f4eba67259f1ee9d53cdc8953a36624301f",
+      "gitBlob": "08cacb62ad1276959b9dd3b28bad428180bde628"
+    }
+  },
+  "limitations": [
+    "No Swift compiler, parser, typecheck, App39, preserved App64, Native, mounted UI, device or storage/reopen execution occurred in this peer.",
+    "The same-instance uncertain-target barrier does not persist across VM replacement, process relaunch or another consumer. Original producer recovery and any authoritative retry remain open.",
+    "Original Void default and local pin returns are not durable-storage acknowledgements. A successful read cannot prove an uncertain deletion was rolled back.",
+    "The retained compatibility methods can validate only their supplied current full type. The actual reviewed View uses rendered snapshots; no exhaustive repository-wide external caller guarantee is claimed.",
+    "Native authorization and dispatch, task physical drainage, original service errors, layout and actual TaskLocal behavior still require original runtime acceptance; source-level control flow is the evidence reviewed here.",
+    "The isolated source is based on da897. Later shared 5478 product paths must be retained by Root when integrating; this peer neither changes shared HEAD nor claims integration.",
+    "The historical original creation/service contracts and their held limitations stay unchanged; this disposition concerns the exact management successor."
+  ],
+  "reviewerDiagnostic": {
+    "description": "The first independent inverse parser stopped on the register's explicit byteOffset append schema after the Swift row checks. A separate reviewer-only parser successor supports that exact schema, retaining the failure. The complete second source/canonical check finished with exit 0. No source/proof input was edited.",
+    "firstReceiptSHA256": "4891c466327a6df9a8e5e910403f6c489c480d8012ca4329cd5ab016c99b7d9d",
+    "completedReceiptSHA256": "0aacf3f432c732580a707d8b52a217e464d0be9dcb60234d4c414cca4bf9764c"
+  },
+  "requiredNextAcceptance": [
+    "Root-owned normal composition with the current shared source and exact append-only register tail.",
+    "Original App39 and preserved App64 execution against the integrated source.",
+    "Actual menus, inline confirmation, participant changes, partial deletion/error UI, mounted lifecycle, RTL/VoiceOver/keyboard and device acceptance under existing original native controls."
+  ],
+  "allRuntime": "NOT_RUN",
+  "sourceOrGitMutations": 0,
+  "atUTC": "2026-12-10T08:42:06.638397+00:00",
+  "originalTargetPlanCustody": {
+    "inputs": [
+      {
+        "path": "AnytypeTests/AnytypeTests.xctestplan",
+        "bytes": 1173,
+        "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "mode": "100644",
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/AnytypeTests/AnytypeTests.xctestplan",
+        "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+        "provenance": "Reused complete original same-da897 input from prior author custody; no new HTTP fetch and no use of that separate feature semantic verdict."
+      },
+      {
+        "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "bytes": 3715,
+        "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+        "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+        "mode": "100644",
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/preimages/Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "fixedRef": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+        "provenance": "Reused complete original same-da897 input from prior author custody; no new HTTP fetch and no use of that separate feature semantic verdict."
+      }
+    ],
+    "sameBaseEntry": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r34/docs/SOURCE_REVIEW_ENTRY_ACTUAL_R34.json",
+      "bytes": 17059,
+      "sha256": "be28e4cd7777f8a7da6993a360b9e005f9ec257569f9ada91fb606d198e80d9b",
+      "gitBlob": "86b8adc88439976642ce8ef86cef1dd7098564c2"
+    },
+    "targetIdentifier": "03C5C53F22DFD90C00DD91DE",
+    "schemeSelectsOriginalPlan": true,
+    "noFixtureFilterIntroduced": true,
+    "runtime": "NOT_RUN"
+  }
+}

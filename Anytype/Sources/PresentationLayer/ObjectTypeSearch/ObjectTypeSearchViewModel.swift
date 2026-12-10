@@ -21,6 +21,11 @@ final class ObjectTypeSearchViewModel {
     private(set) var selectionError: String?
     private(set) var hasCompletedSelection = false
     private(set) var isVisible = false
+    private(set) var isManagingType = false
+    private(set) var managingTypeID: String?
+    private(set) var deleteConfirmation: DeletionConfirmation?
+    private(set) var managementFailure: ManagementFailure?
+    private(set) var additionalManagementFailure: ManagementFailure?
 
     @ObservationIgnored
     let settings: ObjectTypeSearchViewSettings
@@ -54,6 +59,16 @@ final class ObjectTypeSearchViewModel {
     private var pendingInstall: SelectionRequest?
     @ObservationIgnored
     private var creation: CreationLifetime?
+    @ObservationIgnored
+    private var managementTask: Task<Void, Never>?
+    @ObservationIgnored
+    private var pendingDeletion: DeletionRequest?
+
+    private struct DeletionRequest {
+        let id = UUID()
+        let ownerID: UUID
+        let snapshot: ManagementSnapshot
+    }
 
     private struct SearchRequest {
         let id = UUID()
@@ -106,6 +121,7 @@ final class ObjectTypeSearchViewModel {
     func onDisappear() {
         isVisible = false
         participantCanEdit = false
+        deleteConfirmation = nil
         retireSearch()
         // A requested cover retains only its callback identity. Publication
         // additionally requires the matching original child to have appeared.
@@ -143,6 +159,7 @@ final class ObjectTypeSearchViewModel {
     func search(text: String) {
         guard isVisible, let ownerID = presentationID,
               creation == nil, !hasCompletedSelection else { return }
+        deleteConfirmation = nil
         retireSearch()
         let request = SearchRequest(presentationID: ownerID, text: text)
         searchRequest = request
@@ -239,7 +256,8 @@ final class ObjectTypeSearchViewModel {
     }
 
     func canSelectType(_ type: ObjectType, section: SectionType, requestID: UUID) -> Bool {
-        guard canBeginSelection, containsCurrent(type, section: section, requestID: requestID) else {
+        guard canBeginSelection, !isUncertainDeletionTarget(type),
+              containsCurrent(type, section: section, requestID: requestID) else {
             return false
         }
         // Installed-type navigation and Set query selection are read-only.
@@ -247,7 +265,8 @@ final class ObjectTypeSearchViewModel {
     }
 
     func didSelectType(_ type: ObjectType, section: SectionType, requestID: UUID) {
-        guard canBeginSelection, containsCurrent(type, section: section, requestID: requestID),
+        guard canBeginSelection, !isUncertainDeletionTarget(type),
+              containsCurrent(type, section: section, requestID: requestID),
               let ownerID = presentationID else { return }
         if section != .library {
             hasCompletedSelection = true
@@ -288,7 +307,7 @@ final class ObjectTypeSearchViewModel {
 
     var canBeginSelection: Bool {
         isVisible && presentationID != nil && !hasCompletedSelection
-            && !isInstalling && creation == nil
+            && !isInstalling && creation == nil && !isManagingType && deleteConfirmation == nil
     }
 
     func createObjectFromClipboard() {
@@ -431,35 +450,197 @@ final class ObjectTypeSearchViewModel {
 
     deinit {
         searchTask?.cancel()
-        // Deliberately do not cancel the admitted original installation.
+        // Deliberately do not cancel admitted original installation or deletion.
     }
 
-    func deleteType(_ type: ObjectType) {
-        Task {
-            try await typesService.deleteType(typeId: type.id, spaceId: spaceId)
-            search(text: searchText)
+    // The original menu supplies this full snapshot when it is rendered. A
+    // retained menu action cannot borrow the identity of a later search.
+    func canManageType(_ action: ManagementAction, snapshot: ManagementSnapshot) -> Bool {
+        guard canBeginSelection, isCurrentManagementSnapshot(snapshot),
+              !isUncertainDeletionTarget(snapshot.type) else { return false }
+        switch action {
+        case .pin:
+            return settings.showPins && snapshot.section != .pins
+        case .unpin:
+            return settings.showPins && snapshot.section == .pins
+        case .setDefault:
+            let isNotList = snapshot.type.recommendedLayout.flatMap { !$0.isList } ?? false
+            return !snapshot.isDefault && snapshot.type.canCreateObjectOfThisType
+                && isNotList && !snapshot.type.isChatType
+        case .delete:
+            return snapshot.type.isDeletable && participantCanEdit
+                && managementFailure?.deletionOutcomeIsUncertain != true
         }
     }
-    
+
+    func performTypeManagement(_ action: ManagementAction, snapshot: ManagementSnapshot) {
+        guard canManageType(action, snapshot: snapshot) else { return }
+        if action == .delete {
+            deleteConfirmation = DeletionConfirmation(snapshot: snapshot)
+            return
+        }
+
+        // Pin/default operations are original local preferences. Do not add a
+        // native edit-permission gate or turn their Void return into durable ACK.
+        isManagingType = true
+        managingTypeID = snapshot.type.id
+        if managementFailure?.deletionOutcomeIsUncertain != true { managementFailure = nil }
+        additionalManagementFailure = nil
+        defer {
+            isManagingType = false
+            managingTypeID = nil
+        }
+        do {
+            switch action {
+            case .pin:
+                try typesService.addPinedType(snapshot.type, spaceId: spaceId)
+                AnytypeAnalytics.instance().logPinObjectType(analyticsType: snapshot.type.analyticsType)
+            case .unpin:
+                try typesService.removePinedType(typeId: snapshot.type.id, spaceId: spaceId)
+                AnytypeAnalytics.instance().logUnpinObjectType(analyticsType: snapshot.type.analyticsType)
+            case .setDefault:
+                objectTypeProvider.setDefaultObjectType(type: snapshot.type, spaceId: spaceId, route: .navigation)
+            case .delete:
+                return
+            }
+            // Refresh the original read path; do not optimistically move a row,
+            // set its default mark, synthesize a type, or route a selection.
+            search(text: searchText)
+        } catch {
+            let failure = ManagementFailure(
+                snapshot: snapshot, action: action,
+                message: error.localizedDescription, deletionOutcomeIsUncertain: false
+            )
+            if managementFailure?.deletionOutcomeIsUncertain == true {
+                // Keep the unresolved native target fenced while also showing
+                // a later original local-preference failure on another type.
+                additionalManagementFailure = failure
+            } else {
+                managementFailure = failure
+            }
+        }
+    }
+
+    func cancelTypeDeletion(id: UUID) {
+        guard deleteConfirmation?.id == id else { return }
+        deleteConfirmation = nil
+    }
+
+    func confirmTypeDeletion(_ confirmation: DeletionConfirmation) {
+        guard deleteConfirmation?.id == confirmation.id else { return }
+        deleteConfirmation = nil
+        let snapshot = confirmation.snapshot
+        guard canManageType(.delete, snapshot: snapshot),
+              accountParticipantStorage.canEdit(spaceId: spaceId),
+              let ownerID = presentationID else { return }
+
+        let request = DeletionRequest(ownerID: ownerID, snapshot: snapshot)
+        pendingDeletion = request
+        isManagingType = true
+        managingTypeID = snapshot.type.id
+        managementFailure = nil
+        additionalManagementFailure = nil
+        let service = typesService
+        let targetSpace = spaceId
+        managementTask = Task { [weak self] in
+            guard !Task.isCancelled, self?.mayEnterDeletion(request) == true else {
+                self?.finishDeletionReservation(request)
+                return
+            }
+            do {
+                // The service awaits native ObjectListDelete and then removes
+                // the local pin. Keep the admitted task uncancelled: either
+                // boundary can fail after the native deletion has happened.
+                try await service.deleteType(typeId: snapshot.type.id, spaceId: targetSpace)
+                guard let self, self.pendingDeletion?.id == request.id else { return }
+                self.finishDeletionReservation(request)
+                // An appearance may have changed during the original call.
+                // Start a NEW current read, never publish the old row snapshot.
+                if self.isVisible { self.search(text: self.searchText) }
+            } catch {
+                guard let self, self.pendingDeletion?.id == request.id else { return }
+                self.finishDeletionReservation(request)
+                // This same-instance safety record survives searches and
+                // reappearances. A read/reopen is not authoritative rollback.
+                self.managementFailure = ManagementFailure(
+                    snapshot: snapshot, action: .delete,
+                    message: error.localizedDescription, deletionOutcomeIsUncertain: true
+                )
+            }
+        }
+    }
+
+    private func mayEnterDeletion(_ request: DeletionRequest) -> Bool {
+        pendingDeletion?.id == request.id && presentationID == request.ownerID
+            && isVisible && !hasCompletedSelection && !isInstalling && creation == nil
+            && isCurrentManagementSnapshot(request.snapshot)
+            && request.snapshot.type.isDeletable
+            && accountParticipantStorage.canEdit(spaceId: spaceId)
+    }
+
+    private func finishDeletionReservation(_ request: DeletionRequest) {
+        guard pendingDeletion?.id == request.id else { return }
+        pendingDeletion = nil
+        managementTask = nil
+        isManagingType = false
+        managingTypeID = nil
+    }
+
+    private func isUncertainDeletionTarget(_ type: ObjectType) -> Bool {
+        guard let failure = managementFailure, failure.deletionOutcomeIsUncertain else { return false }
+        return failure.snapshot.type.id.utf8.elementsEqual(type.id.utf8)
+            && failure.snapshot.type.spaceId.utf8.elementsEqual(type.spaceId.utf8)
+    }
+
+    private func isCurrentManagementSnapshot(_ snapshot: ManagementSnapshot) -> Bool {
+        guard snapshot.section != .library,
+              !snapshot.type.id.isEmpty,
+              snapshot.type.spaceId.utf8.elementsEqual(spaceId.utf8),
+              containsCurrent(snapshot.type, section: snapshot.section, requestID: snapshot.requestID),
+              case .searchResults(let sections) = state else { return false }
+        return sections.contains { section in
+            section.section == snapshot.section && section.requestID == snapshot.requestID
+                && section.types.contains { $0.type == snapshot.type && $0.isDefault == snapshot.isDefault }
+        }
+    }
+
+    // Preserve the original method signatures for existing source callers.
+    // The actual View uses the rendered-snapshot entry above, not these
+    // compatibility adapters that can only validate the current supplied type.
+    func deleteType(_ type: ObjectType) {
+        guard let snapshot = currentManagementSnapshot(for: type) else { return }
+        performTypeManagement(.delete, snapshot: snapshot)
+    }
+
     func setDefaultType(_ type: ObjectType) {
-        objectTypeProvider.setDefaultObjectType(type: type, spaceId: spaceId, route: .navigation)
-        search(text: searchText)
+        guard let snapshot = currentManagementSnapshot(for: type) else { return }
+        performTypeManagement(.setDefault, snapshot: snapshot)
     }
-    
+
     func addPinedType(_ type: ObjectType) {
-        do {
-            try typesService.addPinedType(type, spaceId: spaceId)
-            AnytypeAnalytics.instance().logPinObjectType(analyticsType: type.analyticsType)
-            search(text: searchText)
-        } catch { }
+        guard let snapshot = currentManagementSnapshot(for: type) else { return }
+        performTypeManagement(.pin, snapshot: snapshot)
     }
-    
+
     func removePinedType(_ type: ObjectType) {
-        do {
-            try typesService.removePinedType(typeId: type.id, spaceId: spaceId)
-            AnytypeAnalytics.instance().logUnpinObjectType(analyticsType: type.analyticsType)
-            search(text: searchText)
-        } catch { }
+        guard let snapshot = currentManagementSnapshot(for: type) else { return }
+        performTypeManagement(.unpin, snapshot: snapshot)
+    }
+
+    private func currentManagementSnapshot(for type: ObjectType) -> ManagementSnapshot? {
+        guard case .searchResults(let sections) = state else { return nil }
+        for section in sections {
+            if let row = section.types.first(where: {
+                $0.type.id.utf8.elementsEqual(type.id.utf8)
+                    && $0.type.spaceId.utf8.elementsEqual(type.spaceId.utf8) && $0.type == type
+            }) {
+                return ManagementSnapshot(
+                    type: row.type, section: section.section,
+                    requestID: section.requestID, isDefault: row.isDefault
+                )
+            }
+        }
+        return nil
     }
     
     // MARK: - Private

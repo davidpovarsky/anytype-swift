@@ -1,0 +1,967 @@
+{
+  "schema": "exact-r32-to-r33-original-type-management-source-and-method-conservation/1",
+  "currentBaseCommit": "5478c9702438e019c98f51f459f71c9bc62a12a9",
+  "currentBaseTree": "7f054593478ce717581bf424338f99fb10927d16",
+  "originalAuthorSource": "8d7f84a40476e3c287810f88640cf7a255d23244",
+  "originalAuthorSourceTree": "32d51537d8edfd76ba674c17de209256358ea957",
+  "originalAuthorFinalDocs": "a4a81bbddd4e623b659e43c384ae5ba37d804e9d",
+  "originalAuthorHandoffSHA256": "e318bbe6b71774893bee3b25aa8aac96fb46004d1a0dcc69e6c3a2658f6982ef",
+  "acceptedDistinctSourcePeerSHA256": "bbd844f41e4c40f549230e34120ebd5afe80a7fee76f5dccdd0201a246fda6c0",
+  "currentR32ActualBodyTreePacketSHA256": "87291ceaeb029b446a21ba984d6b857841caf550f13771ce4fd01e0902628ce4",
+  "originalSourceBodies": [
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift",
+      "bytes": 16194,
+      "sha256": "2f52f7ddd57d0171c513bdb79e21dfb803f06fbe4c267c9f44335440b724e96a",
+      "gitBlob": "4ec9eccccaa53e265463ff3cd657c9c6e7e67e9b",
+      "mode": "100644"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift",
+      "bytes": 2102,
+      "sha256": "77e9327eb9bfafb8fa9de2e2831029a2565fb2d5dbe685676958b36778f4fdef",
+      "gitBlob": "97c13cbf41dec2f26d4304e3b6f565927d7600e8",
+      "mode": "100644"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift",
+      "bytes": 27919,
+      "sha256": "a78c41d23d76167870ff2c323ebac82d366618c05f642298a81f62f5528cc1d0",
+      "gitBlob": "13139720a6813a3e9811b4f72db998ebd9a87ddc",
+      "mode": "100644"
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectTypeManagementLifetimeTests.swift",
+      "bytes": 44249,
+      "sha256": "4526e3c8ddea0b108860ff4988a862a0416b237a4b640a21641944c7658d758d",
+      "gitBlob": "cb708709b9334442591311ab3a5170c38e49ce3f",
+      "mode": "100644"
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectTypeManagementPresentationTests.swift",
+      "bytes": 16328,
+      "sha256": "78f10e451b3bb31d0f40b8bab1978074c80ca7e955ba11e6f113d4c6ad7728d1",
+      "gitBlob": "4ee1530f9be0af005398d312be432922525609b4",
+      "mode": "100644"
+    }
+  ],
+  "sourceBytes": 106792,
+  "preimageReplacements": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchView.swift",
+      "preimage": {
+        "bytes": 12149,
+        "sha256": "eafbfbd990997872224580bfb21a97b7a931e092877d19660966049ab235db7f",
+        "gitBlob": "a04c13e9e4fdb90950d1c6ad3306d5dd2825766a"
+      },
+      "postimage": {
+        "bytes": 16194,
+        "sha256": "2f52f7ddd57d0171c513bdb79e21dfb803f06fbe4c267c9f44335440b724e96a",
+        "gitBlob": "4ec9eccccaa53e265463ff3cd657c9c6e7e67e9b"
+      },
+      "previouslyTracked": true,
+      "previouslySelected": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel+State.swift",
+      "preimage": {
+        "bytes": 1276,
+        "sha256": "a8daf297ee833df8a189f3698d1b12367d19f93dcd03c8d511afc7101ac1df6c",
+        "gitBlob": "958fa8a1f0ba41ed7522d4dd62654f3f5e0a0a02"
+      },
+      "postimage": {
+        "bytes": 2102,
+        "sha256": "77e9327eb9bfafb8fa9de2e2831029a2565fb2d5dbe685676958b36778f4fdef",
+        "gitBlob": "97c13cbf41dec2f26d4304e3b6f565927d7600e8"
+      },
+      "previouslyTracked": true,
+      "previouslySelected": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewModel.swift",
+      "preimage": {
+        "bytes": 19076,
+        "sha256": "402b3354127695f74d7b4dc0bf3156e310dfd1042cc08175329e8b9725202f4a",
+        "gitBlob": "82ac0aa6cd71864eb7a198b82ed79356410980fe"
+      },
+      "postimage": {
+        "bytes": 27919,
+        "sha256": "a78c41d23d76167870ff2c323ebac82d366618c05f642298a81f62f5528cc1d0",
+        "gitBlob": "13139720a6813a3e9811b4f72db998ebd9a87ddc"
+      },
+      "previouslyTracked": true,
+      "previouslySelected": true
+    }
+  ],
+  "genuineNewFixtures": [
+    {
+      "repositoryPath": "AnytypeTests/ObjectTypeManagementLifetimeTests.swift",
+      "className": "ObjectTypeManagementLifetimeTests",
+      "methodNames": [
+        "testDeleteRequiresExplicitConfirmationBeforeTheOriginalService",
+        "testConfirmedDeleteUsesExactOriginalIdentityAndRefreshesOnlyAfterReturn",
+        "testPendingDeleteExcludesDuplicateMutationSelectionClipboardAndCreation",
+        "testQueryReplacementWhileDeleteDrainsDoesNotCancelOrPublishOldRows",
+        "testDisappearAndReappearKeepDeleteBusyUntilTheOriginalReturn",
+        "testReleasedOwnerDoesNotCancelAnAdmittedDeleteOrReceiveItsResult",
+        "testDisappearanceBeforeTaskEntryRetiresTheDeleteWithoutDispatch",
+        "testReleasedOwnerBeforeTaskEntryDoesNotDispatchDelete",
+        "testPermissionRemovalAfterRenderingIsReadAgainAtConfirmation",
+        "testPermissionRemovalBeforeTaskEntryPreventsTheNativeCall",
+        "testDeleteFailureRetainsTargetUncertaintyAcrossExplicitReadRefresh",
+        "testProviderCancellationErrorIsNotTreatedAsAnUnappliedDeletion",
+        "testLateFailureRetainsItsSafetyRecordAcrossANewAppearance",
+        "testSuccessfulDeleteWithFailedRefreshReportsReadFailureWithoutInventingRows",
+        "testPinFailureIsVisibleAndRetrySearchDoesNotReplayTheMutation",
+        "testUnpinFailureDoesNotOptimisticallyRemoveTheOriginalPinnedRow",
+        "testReadOnlyParticipantCanUseLocalPinAndDefaultPreferences",
+        "testSynchronousPinReentryCannotStartAnotherManagementOperation",
+        "testPendingOriginalInstallExcludesEveryManagementAction",
+        "testLocalPreferenceOnAnotherTypeCannotEraseAnUncertainDeletion",
+        "testLaterPreferenceFailureIsVisibleWithoutReplacingUncertainDeletion"
+      ],
+      "qualifiedMethodNames": [
+        "ObjectTypeManagementLifetimeTests.testDeleteRequiresExplicitConfirmationBeforeTheOriginalService",
+        "ObjectTypeManagementLifetimeTests.testConfirmedDeleteUsesExactOriginalIdentityAndRefreshesOnlyAfterReturn",
+        "ObjectTypeManagementLifetimeTests.testPendingDeleteExcludesDuplicateMutationSelectionClipboardAndCreation",
+        "ObjectTypeManagementLifetimeTests.testQueryReplacementWhileDeleteDrainsDoesNotCancelOrPublishOldRows",
+        "ObjectTypeManagementLifetimeTests.testDisappearAndReappearKeepDeleteBusyUntilTheOriginalReturn",
+        "ObjectTypeManagementLifetimeTests.testReleasedOwnerDoesNotCancelAnAdmittedDeleteOrReceiveItsResult",
+        "ObjectTypeManagementLifetimeTests.testDisappearanceBeforeTaskEntryRetiresTheDeleteWithoutDispatch",
+        "ObjectTypeManagementLifetimeTests.testReleasedOwnerBeforeTaskEntryDoesNotDispatchDelete",
+        "ObjectTypeManagementLifetimeTests.testPermissionRemovalAfterRenderingIsReadAgainAtConfirmation",
+        "ObjectTypeManagementLifetimeTests.testPermissionRemovalBeforeTaskEntryPreventsTheNativeCall",
+        "ObjectTypeManagementLifetimeTests.testDeleteFailureRetainsTargetUncertaintyAcrossExplicitReadRefresh",
+        "ObjectTypeManagementLifetimeTests.testProviderCancellationErrorIsNotTreatedAsAnUnappliedDeletion",
+        "ObjectTypeManagementLifetimeTests.testLateFailureRetainsItsSafetyRecordAcrossANewAppearance",
+        "ObjectTypeManagementLifetimeTests.testSuccessfulDeleteWithFailedRefreshReportsReadFailureWithoutInventingRows",
+        "ObjectTypeManagementLifetimeTests.testPinFailureIsVisibleAndRetrySearchDoesNotReplayTheMutation",
+        "ObjectTypeManagementLifetimeTests.testUnpinFailureDoesNotOptimisticallyRemoveTheOriginalPinnedRow",
+        "ObjectTypeManagementLifetimeTests.testReadOnlyParticipantCanUseLocalPinAndDefaultPreferences",
+        "ObjectTypeManagementLifetimeTests.testSynchronousPinReentryCannotStartAnotherManagementOperation",
+        "ObjectTypeManagementLifetimeTests.testPendingOriginalInstallExcludesEveryManagementAction",
+        "ObjectTypeManagementLifetimeTests.testLocalPreferenceOnAnotherTypeCannotEraseAnUncertainDeletion",
+        "ObjectTypeManagementLifetimeTests.testLaterPreferenceFailureIsVisibleWithoutReplacingUncertainDeletion"
+      ],
+      "methodCount": 21,
+      "lane": "App",
+      "bytes": 44249,
+      "sha256": "4526e3c8ddea0b108860ff4988a862a0416b237a4b640a21641944c7658d758d",
+      "gitBlob": "cb708709b9334442591311ab3a5170c38e49ce3f",
+      "originalAuthorSource": "8d7f84a40476e3c287810f88640cf7a255d23244",
+      "sourceRole": "original-object-type-management-r4",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectTypeManagementPresentationTests.swift",
+      "className": "ObjectTypeManagementPresentationTests",
+      "methodNames": [
+        "testRetainedMenuRejectsChangedTextBeforeTheNextSearchStarts",
+        "testRetainedMenuCannotBorrowANewRequestForTheSameType",
+        "testRetainedMenuCannotCrossARealParentAppearance",
+        "testAChangedFullTypeCannotUseTheRenderedRequestAndID",
+        "testOriginalSearchResultFromAnotherSpaceCannotBecomeAManagementTarget",
+        "testLibraryResultKeepsInstallationRouteAndCannotUseManagementActions",
+        "testMenuCannotRelabelItsSectionToBorrowAnOriginalPinAction",
+        "testChangedDefaultMarkCannotBorrowTheOriginalCompletedSnapshot",
+        "testRetainedCancelButtonCannotDismissANewerConfirmation",
+        "testRetainedConfirmButtonCannotApproveADifferentNewPrompt",
+        "testSearchRetiresTheExactConfirmationBeforeAStaleConfirmCallback",
+        "testDisappearanceRetiresTheConfirmationAndItsRetainedButton",
+        "testNativeDeleteRestrictionIsPreservedByTheConsumer",
+        "testOriginalDefaultEligibilityRemainsUnchangedForListsChatAndRestrictedTypes",
+        "testOriginalProfilesWithoutPinsDoNotAcquirePinOrUnpinCommands",
+        "testReadOnlyInstalledSelectionRemainsSynchronousAfterRejectedDelete",
+        "testFailureRetainsFullHebrewMixedTypeIdentityWithoutTranslatingUserData",
+        "testOriginalCompatibilityAdaptersKeepTheCurrentTypeAndConfirmationRoute"
+      ],
+      "qualifiedMethodNames": [
+        "ObjectTypeManagementPresentationTests.testRetainedMenuRejectsChangedTextBeforeTheNextSearchStarts",
+        "ObjectTypeManagementPresentationTests.testRetainedMenuCannotBorrowANewRequestForTheSameType",
+        "ObjectTypeManagementPresentationTests.testRetainedMenuCannotCrossARealParentAppearance",
+        "ObjectTypeManagementPresentationTests.testAChangedFullTypeCannotUseTheRenderedRequestAndID",
+        "ObjectTypeManagementPresentationTests.testOriginalSearchResultFromAnotherSpaceCannotBecomeAManagementTarget",
+        "ObjectTypeManagementPresentationTests.testLibraryResultKeepsInstallationRouteAndCannotUseManagementActions",
+        "ObjectTypeManagementPresentationTests.testMenuCannotRelabelItsSectionToBorrowAnOriginalPinAction",
+        "ObjectTypeManagementPresentationTests.testChangedDefaultMarkCannotBorrowTheOriginalCompletedSnapshot",
+        "ObjectTypeManagementPresentationTests.testRetainedCancelButtonCannotDismissANewerConfirmation",
+        "ObjectTypeManagementPresentationTests.testRetainedConfirmButtonCannotApproveADifferentNewPrompt",
+        "ObjectTypeManagementPresentationTests.testSearchRetiresTheExactConfirmationBeforeAStaleConfirmCallback",
+        "ObjectTypeManagementPresentationTests.testDisappearanceRetiresTheConfirmationAndItsRetainedButton",
+        "ObjectTypeManagementPresentationTests.testNativeDeleteRestrictionIsPreservedByTheConsumer",
+        "ObjectTypeManagementPresentationTests.testOriginalDefaultEligibilityRemainsUnchangedForListsChatAndRestrictedTypes",
+        "ObjectTypeManagementPresentationTests.testOriginalProfilesWithoutPinsDoNotAcquirePinOrUnpinCommands",
+        "ObjectTypeManagementPresentationTests.testReadOnlyInstalledSelectionRemainsSynchronousAfterRejectedDelete",
+        "ObjectTypeManagementPresentationTests.testFailureRetainsFullHebrewMixedTypeIdentityWithoutTranslatingUserData",
+        "ObjectTypeManagementPresentationTests.testOriginalCompatibilityAdaptersKeepTheCurrentTypeAndConfirmationRoute"
+      ],
+      "methodCount": 18,
+      "lane": "App",
+      "bytes": 16328,
+      "sha256": "78f10e451b3bb31d0f40b8bab1978074c80ca7e955ba11e6f113d4c6ad7728d1",
+      "gitBlob": "4ee1530f9be0af005398d312be432922525609b4",
+      "originalAuthorSource": "8d7f84a40476e3c287810f88640cf7a255d23244",
+      "sourceRole": "original-object-type-management-r4",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "unchangedTrackedBindings": 220,
+  "unchangedSelectedBindings": 492,
+  "allExisting220TrackedAnd492SelectedObjectsEqual": true,
+  "allParent223TrackedAnd495SelectedPathsRetained": true,
+  "allPrior643CoreAnd805AppMethodIdentitiesUnchanged": true,
+  "newCoreMethods": 0,
+  "newAppMethods": 39,
+  "newlyCataloguedInheritedAppMethods": 15,
+  "newlyCataloguedInheritedAppFixtures": [
+    {
+      "repositoryPath": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+      "className": "ObjectTypeCreationSubmissionTests",
+      "methodNames": [
+        "testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+        "testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+        "testSuccessfulFormCannotSubmitAnotherType",
+        "testSuccessfulCompletionReentryCannotCreateADuplicateType",
+        "testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+        "testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+        "testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+        "testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+        "testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+        "testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+        "testOldLifetimeCannotPublishIntoAReplacementForm",
+        "testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+        "testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+        "testOriginalNameValidationAndUserPluralArePreserved",
+        "testOriginalIconSelectionAndRemovalPreserveTheInfoPayload"
+      ],
+      "qualifiedMethodNames": [
+        "ObjectTypeCreationSubmissionTests.testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+        "ObjectTypeCreationSubmissionTests.testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+        "ObjectTypeCreationSubmissionTests.testSuccessfulFormCannotSubmitAnotherType",
+        "ObjectTypeCreationSubmissionTests.testSuccessfulCompletionReentryCannotCreateADuplicateType",
+        "ObjectTypeCreationSubmissionTests.testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+        "ObjectTypeCreationSubmissionTests.testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+        "ObjectTypeCreationSubmissionTests.testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+        "ObjectTypeCreationSubmissionTests.testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+        "ObjectTypeCreationSubmissionTests.testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+        "ObjectTypeCreationSubmissionTests.testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+        "ObjectTypeCreationSubmissionTests.testOldLifetimeCannotPublishIntoAReplacementForm",
+        "ObjectTypeCreationSubmissionTests.testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+        "ObjectTypeCreationSubmissionTests.testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+        "ObjectTypeCreationSubmissionTests.testOriginalNameValidationAndUserPluralArePreserved",
+        "ObjectTypeCreationSubmissionTests.testOriginalIconSelectionAndRemovalPreserveTheInfoPayload"
+      ],
+      "methodCount": 15,
+      "lane": "App",
+      "bytes": 24108,
+      "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+      "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5",
+      "inheritedOriginalSelectedBinding": {
+        "path": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+        "bytes": 24108,
+        "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+        "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5",
+        "mode": "100644",
+        "sourceRef": "3c4e290d60d0805402ce32e484008fdadff0453e",
+        "change": "unchanged original3c4 selected input"
+      },
+      "sourceRole": "unchanged-original-type-creation-fixture-newly-catalogued-r33",
+      "newlyAuthoredMethods": 0,
+      "newlyCataloguedInheritedMethods": 15,
+      "wholeOriginalBodyAndMethodsUnchanged": true,
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "preservedSelector49AndCreation15": [
+    {
+      "path": "AnytypeTests/ObjectTypeSearchLifetimeTests.swift",
+      "bytes": 46002,
+      "sha256": "77d423f3b484aca043912ca91fdf68f2e9d5a58dc1327b2b0adb9156095755bc",
+      "gitBlob": "8fcd14acd6196adc172dcc0ca1095ad25e0b946d",
+      "className": "ObjectTypeSearchLifetimeTests",
+      "methodCount": 21,
+      "allWholeMethodBodiesUnchanged": true,
+      "presentInCurrentTrackedAndSelectedSource": true,
+      "cataloguedCurrentAppMethods": [
+        "ObjectTypeSearchLifetimeTests.testExactHebrewQueryAndSpaceReachEveryOriginalPhaseInOrder",
+        "ObjectTypeSearchLifetimeTests.testSupersededPinnedReadCannotEnterLaterOriginalPhases",
+        "ObjectTypeSearchLifetimeTests.testSupersededListReadCannotEnterLaterOriginalPhases",
+        "ObjectTypeSearchLifetimeTests.testSupersededObjectReadCannotEnterLibraryOrDefaultLookup",
+        "ObjectTypeSearchLifetimeTests.testSupersededLibraryReadCannotPublishOrReadTheDefaultProvider",
+        "ObjectTypeSearchLifetimeTests.testChangedBoundTextCannotBeBorrowedByAnOlderPendingRequest",
+        "ObjectTypeSearchLifetimeTests.testLateFailureCannotReplaceACompletedNewerSearch",
+        "ObjectTypeSearchLifetimeTests.testLateProviderCancellationCannotReplaceACompletedNewerSearch",
+        "ObjectTypeSearchLifetimeTests.testCurrentReadFailureIsVisibleAndOnlyExplicitRetryStartsReads",
+        "ObjectTypeSearchLifetimeTests.testCurrentProviderCancellationIsAnErrorRatherThanSuccessfulEmpty",
+        "ObjectTypeSearchLifetimeTests.testGenuineEmptyResultUsesItsCapturedQueryAndDoesNotSearchLibraryForEmptyText",
+        "ObjectTypeSearchLifetimeTests.testNewSearchImmediatelyRetiresTheOldRenderedSelection",
+        "ObjectTypeSearchLifetimeTests.testDefaultProviderFailureIsVisibleAndCannotPublishPartialSections",
+        "ObjectTypeSearchLifetimeTests.testOriginalDefaultMarkerAndFullTypePayloadArePreserved",
+        "ObjectTypeSearchLifetimeTests.testAllSevenOriginalSettingsProfilesKeepTheirServiceFlags",
+        "ObjectTypeSearchLifetimeTests.testOneToOneSpaceKeepsTheOriginalChatExclusionFrozenForTheRequest",
+        "ObjectTypeSearchLifetimeTests.testDisappearAndReturnCannotPublishThePriorAppearanceRead",
+        "ObjectTypeSearchLifetimeTests.testIndependentSelectorsDoNotRetireEachOthersPendingReads",
+        "ObjectTypeSearchLifetimeTests.testReleasedOwnerBeforeTaskEntryDoesNotStartReadWork",
+        "ObjectTypeSearchLifetimeTests.testReleasedOwnerIsNotRetainedAcrossAReadAndRejectsLateCompletion",
+        "ObjectTypeSearchLifetimeTests.testParticipantRemovalAndRetiredObserverDoNotLeaveEditableUI"
+      ],
+      "notCataloguedCurrentAppMethods": []
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeSelectionLifetimeTests.swift",
+      "bytes": 27322,
+      "sha256": "159898a015d320f9e9cc6e6a3faa474318c5a8f7b09a7c5955cf1d31a2b13d83",
+      "gitBlob": "d108e386870eb55cbd308ff7ea92da9593ca7193",
+      "className": "ObjectTypeSelectionLifetimeTests",
+      "methodCount": 28,
+      "allWholeMethodBodiesUnchanged": true,
+      "presentInCurrentTrackedAndSelectedSource": true,
+      "cataloguedCurrentAppMethods": [
+        "ObjectTypeSelectionLifetimeTests.testInstalledSelectionRemainsSynchronousAndPreservesTheOriginalType",
+        "ObjectTypeSelectionLifetimeTests.testInstalledSelectionCanCompleteOnlyOnceBeforeRouting",
+        "ObjectTypeSelectionLifetimeTests.testSynchronousSelectionCallbackReentryCannotSelectAgain",
+        "ObjectTypeSelectionLifetimeTests.testReadOnlyLibraryAndSetQueryCanSelectInstalledTypesWithoutAWriteGate",
+        "ObjectTypeSelectionLifetimeTests.testLibrarySelectionWithoutOriginalParticipantEditObservationDoesNotInstall",
+        "ObjectTypeSelectionLifetimeTests.testParticipantRemovalBetweenRenderAndTapIsReadAgainBeforeInstallation",
+        "ObjectTypeSelectionLifetimeTests.testStaleRowCannotBorrowTheNewSnapshotEvenWhenItsTypeIsStillPresent",
+        "ObjectTypeSelectionLifetimeTests.testRowFromAFormerAppearanceCannotSelectInAReturnedLibraryScreen",
+        "ObjectTypeSelectionLifetimeTests.testLibraryRowCannotBeRelabelledAsAnInstalledSection",
+        "ObjectTypeSelectionLifetimeTests.testOriginalInstallReceivesExactSourceAndDestinationAndPublishesItsActualResult",
+        "ObjectTypeSelectionLifetimeTests.testDuplicateInstalledLibraryClipboardAndCreateActionsAreBlockedWhileInstallIsPending",
+        "ObjectTypeSelectionLifetimeTests.testQueryReplacementSuppressesInstallPublicationWithoutCancellingItsTask",
+        "ObjectTypeSelectionLifetimeTests.testDisappearAndReappearKeepTheOldInstallBusyUntilItsOriginalReturn",
+        "ObjectTypeSelectionLifetimeTests.testLateInstallFailureCannotPublishIntoANewAppearance",
+        "ObjectTypeSelectionLifetimeTests.testReleasedOwnerDoesNotCancelAnAdmittedOriginalInstallOrReceiveLateSuccess",
+        "ObjectTypeSelectionLifetimeTests.testReleasedOwnerBeforeInstallTaskEntryDoesNotDispatch",
+        "ObjectTypeSelectionLifetimeTests.testDisappearanceBeforeInstallTaskEntryRetiresTheReservationWithoutDispatch",
+        "ObjectTypeSelectionLifetimeTests.testQueryReplacementBeforeInstallTaskEntryDoesNotDispatchAStaleSelection",
+        "ObjectTypeSelectionLifetimeTests.testOriginalInstallFailureStaysVisibleAndRetryButtonOnlyRefreshesReads",
+        "ObjectTypeSelectionLifetimeTests.testServiceCancellationIsVisibleWithoutAnAutomaticInstallRetry",
+        "ObjectTypeSelectionLifetimeTests.testWrongDestinationSpaceIsNotRewrittenOrSelected",
+        "ObjectTypeSelectionLifetimeTests.testEmptyReturnedObjectIDDoesNotBecomeTheLibrarySourceID",
+        "ObjectTypeSelectionLifetimeTests.testInstallCompletionCallbackReentryCannotStartAnotherOriginalInstall",
+        "ObjectTypeSelectionLifetimeTests.testOriginalCreateCoverHasItsOwnMountedIdentityAndOneCompletion",
+        "ObjectTypeSelectionLifetimeTests.testRequestedButNeverMountedCreateCoverCannotPublishAType",
+        "ObjectTypeSelectionLifetimeTests.testDismissedCreateCoverCannotDeliverIntoReturnedSelectorOrANewChild",
+        "ObjectTypeSelectionLifetimeTests.testOriginalCreationCompletionKeepsItsSynchronousDismissalHandoffUntilOnDismiss",
+        "ObjectTypeSelectionLifetimeTests.testOriginalClipboardCallbackCompletesOnceWithoutInstallingAType"
+      ],
+      "notCataloguedCurrentAppMethods": []
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+      "bytes": 24108,
+      "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+      "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5",
+      "className": "ObjectTypeCreationSubmissionTests",
+      "methodCount": 15,
+      "allWholeMethodBodiesUnchanged": true,
+      "presentInCurrentTrackedAndSelectedSource": true,
+      "cataloguedCurrentAppMethods": [],
+      "notCataloguedCurrentAppMethods": [
+        "ObjectTypeCreationSubmissionTests.testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+        "ObjectTypeCreationSubmissionTests.testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+        "ObjectTypeCreationSubmissionTests.testSuccessfulFormCannotSubmitAnotherType",
+        "ObjectTypeCreationSubmissionTests.testSuccessfulCompletionReentryCannotCreateADuplicateType",
+        "ObjectTypeCreationSubmissionTests.testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+        "ObjectTypeCreationSubmissionTests.testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+        "ObjectTypeCreationSubmissionTests.testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+        "ObjectTypeCreationSubmissionTests.testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+        "ObjectTypeCreationSubmissionTests.testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+        "ObjectTypeCreationSubmissionTests.testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+        "ObjectTypeCreationSubmissionTests.testOldLifetimeCannotPublishIntoAReplacementForm",
+        "ObjectTypeCreationSubmissionTests.testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+        "ObjectTypeCreationSubmissionTests.testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+        "ObjectTypeCreationSubmissionTests.testOriginalNameValidationAndUserPluralArePreserved",
+        "ObjectTypeCreationSubmissionTests.testOriginalIconSelectionAndRemovalPreserveTheInfoPayload"
+      ]
+    }
+  ],
+  "originalCreation15MethodCoverageQualification": {
+    "fixture": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+    "fullBody": {
+      "bytes": 24108,
+      "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+      "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5"
+    },
+    "sourcePresentInBothCurrentAndNewTrackedAndSelectedMaps": true,
+    "all15OriginalWholeMethodBodiesPreserved": true,
+    "methods": [
+      "ObjectTypeCreationSubmissionTests.testOriginalServiceArgumentsAndSuccessfulCompletionStayExact",
+      "ObjectTypeCreationSubmissionTests.testRepeatedSubmissionWhilePendingCreatesOnlyOneOriginalRequest",
+      "ObjectTypeCreationSubmissionTests.testSuccessfulFormCannotSubmitAnotherType",
+      "ObjectTypeCreationSubmissionTests.testSuccessfulCompletionReentryCannotCreateADuplicateType",
+      "ObjectTypeCreationSubmissionTests.testFailedCreationRetainsTheEntireDraftWithoutAutomaticRetry",
+      "ObjectTypeCreationSubmissionTests.testExplicitRetryUsesTheEditedDraftAndCompletesOnlyOnce",
+      "ObjectTypeCreationSubmissionTests.testServiceCancellationDoesNotCompleteAndAllowsExplicitRetry",
+      "ObjectTypeCreationSubmissionTests.testOwnerReleasedBeforeTaskEntryDoesNotStartTheOriginalService",
+      "ObjectTypeCreationSubmissionTests.testReleasedOwnerCancelsItsPendingRequestAndRejectsLateSuccess",
+      "ObjectTypeCreationSubmissionTests.testReleasedOwnerRejectsLateFailureWithoutBeingRetained",
+      "ObjectTypeCreationSubmissionTests.testOldLifetimeCannotPublishIntoAReplacementForm",
+      "ObjectTypeCreationSubmissionTests.testIndependentFormsDoNotRetireEachOthersOriginalRequests",
+      "ObjectTypeCreationSubmissionTests.testOriginalEditCallbackPreservesEveryFieldAndStaysSynchronous",
+      "ObjectTypeCreationSubmissionTests.testOriginalNameValidationAndUserPluralArePreserved",
+      "ObjectTypeCreationSubmissionTests.testOriginalIconSelectionAndRemovalPreserveTheInfoPayload"
+    ],
+    "count": 15,
+    "currentR32App805CatalogueIncludesTheseMethods": false,
+    "newR33App859CatalogueIncludesTheseMethods": true,
+    "scope": "Root exact addendum preserves historical current805 and catalogues39 newly authored Types R4 methods plus15 unchanged original creation methods exactly once, giving859/39. Those15 are newly catalogued inherited methods, not new source tests.",
+    "acceptance": "All15 inherited and39 newly authored App methods still require original target discovery and execution. Catalogue inclusion is not a runtime result; all runtime NOT_RUN."
+  },
+  "currentTrackedCount": 225,
+  "currentTrackedBytes": 4576581,
+  "currentSelectedCount": 497,
+  "currentSelectedBytes": 7685656,
+  "currentCoreMethods": 643,
+  "currentCoreClasses": 51,
+  "currentAppMethods": 859,
+  "currentAppFixtures": 39,
+  "futureNativeMethods": 653,
+  "futureNativeClasses": 52,
+  "futureNativeBinding": "UNBOUND_NOT_RUN",
+  "originalAppTarget": {
+    "target": "AnytypeTests",
+    "nativeTarget": "03C5C53F22DFD90C00DD91DE",
+    "scheme": "Anytype",
+    "testPlan": "AnytypeTests/AnytypeTests.xctestplan",
+    "projectUnchanged": true
+  },
+  "protectedOriginals": {
+    "count": 33,
+    "bytes": 422975,
+    "rows": [
+      {
+        "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/ObjectTypeSearchViewSettings.swift",
+        "bytes": 2450,
+        "sha256": "ff66d8edef3942c24ed33c902ba8f794b24a1a1a1130e854d5ba0891d2145023",
+        "gitBlob": "285e1c813f51ef1f58501cd823c6d3a6a0ae6c31"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoView.swift",
+        "bytes": 3641,
+        "sha256": "7c8c9d8faa3fe40ff1fa37a6f7a75b622502190c8651936de329658e50cb3b67",
+        "gitBlob": "0433f25667ac38243efe8194eaa01c5ccb2528e9"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/ObjectTypeSearch/NewTypeCreation/ObjectTypeInfoViewModel.swift",
+        "bytes": 1916,
+        "sha256": "cc5fd9859c56d1cc0bdfc7cff535a528ae1cd75859e40930c90ca8f2729ee93e",
+        "gitBlob": "bec4920a9d25f71cdd96e2c99c549893cd248758"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeView.swift",
+        "bytes": 992,
+        "sha256": "8feace57830abc98845888b64ffb2202c43856afdef664a81da8956399c85013",
+        "gitBlob": "e2d02ef976cd5101ea5395013a5e7c461d7d182d"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/Modules/CreateObjectType/CreateObjectTypeViewModel.swift",
+        "bytes": 2948,
+        "sha256": "5d4b6874cdf79e138c80be61bca0359aade466af567801b9024c492e1dc71726",
+        "gitBlob": "05b7c67b1e76953e7eb339d1e107cee8666cf52c"
+      },
+      {
+        "path": "AnytypeTests/ObjectTypeCreationSubmissionTests.swift",
+        "bytes": 24108,
+        "sha256": "5a59d648ea1befe8f29091780d6c81637e879d50cb05ec67afe6bc99811f7b62",
+        "gitBlob": "b89dfcb8f62ec17f2eb346e105e41a2e5eaa62b5"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Object/TypesService/TypesServiceProtocol.swift",
+        "bytes": 1275,
+        "sha256": "ebb193ccc60a134b924cc5051764cf4f65ed863f8c60d426a7f8ec6ebd147f92",
+        "gitBlob": "f4778efead540f09c92ed73a62f98c427cf60032"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Object/TypesService/TypesService.swift",
+        "bytes": 6434,
+        "sha256": "a3f4540d430366a0668b913e6bba5599a59b6926958c55e90a883ae7091b41c0",
+        "gitBlob": "9ff3e5dc25923918eeb5214b92aed4bef84f7766"
+      },
+      {
+        "path": "Modules/Services/Sources/Services/Workspace/WorkspaceService.swift",
+        "bytes": 12134,
+        "sha256": "284c09888c8cf75b2fa54a0f529e0ac6401fbc9ba9c9a923973edaaace061c21",
+        "gitBlob": "cdf22c38b3f647bcd83ab89af29ae4d9f5b5c317"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Object/TypeProvider/ObjectTypeProviderProtocol.swift",
+        "bytes": 1615,
+        "sha256": "206f1c74606188e20775214080d3a91140ed8391a229db64204e4bea915da7a7",
+        "gitBlob": "88b835deaf6532291bb31ce38f0678b3675c5e61"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Object/TypeProvider/ObjectTypeProvider.swift",
+        "bytes": 6519,
+        "sha256": "98d7a229d613b0724d1274a8535ca972448fd12b01819fa17c137aa0807673d6",
+        "gitBlob": "075a11fad735f50f24d814241fda9c3b16216976"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantStorage/ParticipantsStorage.swift",
+        "bytes": 21412,
+        "sha256": "7fc5fc32d5dd7f21d6133f72511ccc133dea9dbe6bdabcbc9a5e435deffa8da1",
+        "gitBlob": "21085b9a22f05d44ce4199005122a0a7e41e5d05"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/SpaceStorage/SpaceViewsStorage.swift",
+        "bytes": 17829,
+        "sha256": "f1570f8cff28d87152ea455ded6bc0bdfeb729e0beb3a70e3a47fb06b4710a57",
+        "gitBlob": "57e247b98ef5d8898154794a4121a6b9ff69b931"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpaceStorage/ParticipantSpacesStorage.swift",
+        "bytes": 5994,
+        "sha256": "ca5d2957f2b3d6a691670d20e25cce1b5c2c663f7a4210f3c913fcd00332c082",
+        "gitBlob": "9b1cdc6356067353a8a5ab0c6079aeb79adab0e0"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/ParticipantSpaceViewData.swift",
+        "bytes": 2450,
+        "sha256": "da98aa3e52834bb8716233d11ee79a5f2c2ea9dbf4d6fd7e7edec6943c1b887d",
+        "gitBlob": "4678f4569647d7f07b82fb98635676519bb9f5a9"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/ParticipantSpacesStorage/Model/SpacePermissions.swift",
+        "bytes": 1988,
+        "sha256": "e831c211f172ccf9f6f79d59db569ef7ce38d73486209a95134d684b9d53c2bb",
+        "gitBlob": "28b6281e2541f1d7ad6ecde321997562dc59a14a"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Account/AccountManager.swift",
+        "bytes": 1291,
+        "sha256": "954494a8c39f3c913dccb824a4064fdc1199ea46b0afbd9c54fd35f7105b224b",
+        "gitBlob": "8b5d3d362f2c73b248b8b5b68e6ecda9a62f09e2"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Block/Pastboard/PasteboardHelper.swift",
+        "bytes": 6270,
+        "sha256": "2a3bae8d19d907dae93550c4573cb1587a7b6c2aa25ae34801d6055f62359d00",
+        "gitBlob": "fd8185decb9bce1a3662c5ecca19bbbe4e68c467"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/SpaceSettings/SpaceSettings/Views/TypesLibrary/ObjectTypesLibraryView.swift",
+        "bytes": 621,
+        "sha256": "c6fc5d4836ab354a77c053c1f083fa1fb2ddf74cfaa5e845ad242609006ec806",
+        "gitBlob": "68ffcbf43393e7d431764880ea98fb8a15ecd6ff"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/Flows/TypeSearchForNewObjectFlow/TypeSearchForNewObjectCoordinatorView.swift",
+        "bytes": 786,
+        "sha256": "a0f192ffa8902f23ba132921a8ec03f13cbf43f82eda844bde68b8661037f665",
+        "gitBlob": "8ec11e0a2dc3bfff2eb517e65d80dbf6548002b5"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/Flows/TypeSearchForNewObjectFlow/TypeSearchForNewObjectCoordinatorViewModel.swift",
+        "bytes": 5142,
+        "sha256": "0c5a81403c7333d3c29b1c00d9ed68b3d0b4b861b8deed307c8a4a9dde52d2e7",
+        "gitBlob": "007481e0be615a82a54c0b129c14489e31b248f6"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/SetObjectCreationSettingsCoordinator.swift",
+        "bytes": 4318,
+        "sha256": "c82cb4ad37c6c31beafcc1a442cef59677a5db504672da24f3b92989d6c51622",
+        "gitBlob": "01b1c508b067a063ba59f1cb43fa9fd1394399c0"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/Flows/EditorSetFlow/EditorSetCoordinatorViewModel.swift",
+        "bytes": 11642,
+        "sha256": "2e46e6f46ff5d79e4faf205909c04f0d47fd7709dac1d3b66f49d1b1a62433a9",
+        "gitBlob": "be0c18591cce77125149349dd6c138eafa86b43c"
+      },
+      {
+        "path": "Anytype/Sources/PresentationLayer/Flows/QuickCapture/QuickCaptureCoordinatorView.swift",
+        "bytes": 8980,
+        "sha256": "2bf12f51d1fab03a1d1dd2707427d911b1207d9d6bdcddd9ecc1a86d304f0eee",
+        "gitBlob": "bd223a1facf1fd824a61da34abb455bb98cf1877"
+      },
+      {
+        "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+        "bytes": 7960,
+        "sha256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9",
+        "gitBlob": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db"
+      },
+      {
+        "path": "AnytypeTests/ObjectTypeSearchLifetimeTests.swift",
+        "bytes": 46002,
+        "sha256": "77d423f3b484aca043912ca91fdf68f2e9d5a58dc1327b2b0adb9156095755bc",
+        "gitBlob": "8fcd14acd6196adc172dcc0ca1095ad25e0b946d"
+      },
+      {
+        "path": "AnytypeTests/ObjectTypeSelectionLifetimeTests.swift",
+        "bytes": 27322,
+        "sha256": "159898a015d320f9e9cc6e6a3faa474318c5a8f7b09a7c5955cf1d31a2b13d83",
+        "gitBlob": "d108e386870eb55cbd308ff7ea92da9593ca7193"
+      },
+      {
+        "path": "Anytype/Sources/ServiceLayer/Object/TypesService/TypesPinStorage.swift",
+        "bytes": 1895,
+        "sha256": "09be1c5282ba3ceefde4f1346ae7a9ad644fee164cd162adeb7c280b0c4fd9b8",
+        "gitBlob": "3c359caf916e62d8db87f65d848829ba4a3525da"
+      },
+      {
+        "path": "Modules/Services/Sources/Services/ObjectActions/ObjectActionsService.swift",
+        "bytes": 9706,
+        "sha256": "892d9e23b11abddf1b14026801538c4b24f4dfc953d65a6af38b1c26d909212f",
+        "gitBlob": "7cd6726e2cb5efd0f0432bc01164f19e6e3fee0e"
+      },
+      {
+        "path": "Modules/Services/Sources/Services/ObjectActions/ObjectActionsServiceProtocol.swift",
+        "bytes": 3830,
+        "sha256": "b54a01ca82bb7a59e9939bdc39e80f8e941d38404f7fa35fe36860b23421bb65",
+        "gitBlob": "2d70454e9a376630fae93616ac4cbb45fce4cdce"
+      },
+      {
+        "path": "Modules/Services/Sources/Models/ObjectType.swift",
+        "bytes": 6045,
+        "sha256": "e292bfc5bce79a5422e6b10c45c593c73fd1b36dc4f3b032feb5b13a934bc94e",
+        "gitBlob": "3d792615db5aea8dace9737b4fa424a9b59f0c31"
+      },
+      {
+        "path": "Anytype.xcodeproj/project.pbxproj",
+        "bytes": 166737,
+        "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+        "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+      },
+      {
+        "path": "Modules/Services/Sources/Models/ObjectRestrictions/ObjectRestrictions.swift",
+        "bytes": 723,
+        "sha256": "0a0b26c852587bb730b1465c1b7b48235d7f00156f9ce58b16994db23a09e20d",
+        "gitBlob": "c8d098e4d8b96c3931eb091129cdee2d0fdf77d2"
+      }
+    ],
+    "commonAuthorAndCurrentR32Parent": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+    "actualR32ChangedPaths": [
+      "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+      "AnytypeTests/PinkhaResearchCitationComparisonLifetimeTests.swift",
+      "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationComparisonTests.swift",
+      "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/ORIGINAL223_SOURCE_LEDGER_R32.json",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/ORIGINAL495_SOURCE_COHORT_R32.json",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/ORIGINAL643_CORE_METHOD_INVENTORY_R32.json",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/ORIGINAL805_APP_TARGET_INVENTORY_R32.json",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/ROOT_EXACT_R31_TO_R32_CITATION_SOURCE_AND_METHOD_CONSERVATION_R1.json",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/independent-original-citation-comparison-peer/ACTUAL_STATIC_PEER_CHECKER_EXECUTION_R2.json",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/independent-original-citation-comparison-peer/INDEPENDENT_COMPLETE_CITATION_COMPARISON_SOURCE_AND_PUBLICATION_PROOF_R33.json",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/independent-original-citation-comparison-peer/INDEPENDENT_ORIGINAL_CITATION_COMPARISON_SOURCE_REVIEW_R33.json",
+      "docs/validation/20261210-next-original-citation-comparison-product-integration-r32/independent-original-citation-comparison-peer/verify_original_citation_comparison_r33_r2.py"
+    ],
+    "r32ProtectedOverlap": [],
+    "r33ProtectedOverlap": [],
+    "independentSourcePeerSHA256": "bbd844f41e4c40f549230e34120ebd5afe80a7fee76f5dccdd0201a246fda6c0",
+    "sourceSemanticReviewReusedNotRerun": true
+  },
+  "register": {
+    "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+    "bytes": 217575,
+    "sha256": "1d999e2b46f0f7e20ae7052cc48bdf190a323e96971fe433ae16d71f3884cfbc",
+    "gitBlob": "ee1c167a83bc6208ed2495722ee57903b67f53f6",
+    "mode": "100644",
+    "prefixBytes": 212214,
+    "prefixSHA256": "7a739a9415ebf864d6d21378f7d1e745fd15b566ecc59fbaa668564d3356c41b",
+    "appendixBytes": 5361,
+    "appendixSHA256": "c3a1327059b04c017f56cee2f09b8ad7aa9a1924817bad4db1182b4b322ffc47",
+    "originalAuthorAppendices": [
+      {
+        "sourceStage": "original-library-r1-retained-even-though-source-blocked",
+        "offset": 198714,
+        "bytes": 2353,
+        "sha256": "0c61866d7b68881c7cce9544398fd57afaa1692ec5527080afc5efff97121458"
+      },
+      {
+        "sourceStage": "original-library-rendered-action-correction-r2",
+        "offset": 201067,
+        "bytes": 1373,
+        "sha256": "1041142a4e4e5f14a94034ee5ceb47b1d1cda50b89d65c5227fc5185e9665be2"
+      },
+      {
+        "sourceStage": "original-template-catalog-navigation",
+        "offset": 202440,
+        "bytes": 3774,
+        "sha256": "fcefe66f29c6d110d309552a3f10d5a8846fccf29262c3c6340b2ca49e2e95cf"
+      },
+      {
+        "sourceStage": "original-source-study-question-workflow",
+        "offset": 206214,
+        "bytes": 2739,
+        "sha256": "381af9e5409c8e1559bc75a388a69fc761a069f5464e8f2ed0b029161e16fa4f"
+      },
+      {
+        "sourceStage": "original-citation-comparison-workflow",
+        "offset": 208953,
+        "bytes": 3261,
+        "sha256": "5cc77d9def195811f053a5baf3e055e4911fd13fdd2cec004a6a40522035b3c6"
+      },
+      {
+        "sourceStage": "original-object-type-management-r4",
+        "offset": 212214,
+        "bytes": 5361,
+        "sha256": "c3a1327059b04c017f56cee2f09b8ad7aa9a1924817bad4db1182b4b322ffc47"
+      }
+    ],
+    "qualification": "Entire actual R32 register and all previous author appendices retained byte-exact; original Types R4 5361B appendix appended once."
+  },
+  "registerOriginalAuthorFullBody": {
+    "bytes": 214314,
+    "sha256": "e0ca473e2167c627954aad0d048a08051dfbe97e072d907cda910237dda6e819",
+    "gitBlob": "c37d4e11c7b85aef80f07ab82b04ae43064135dd",
+    "prefixBytes": 208953,
+    "appendixBytes": 5361,
+    "appendixSHA256": "c3a1327059b04c017f56cee2f09b8ad7aa9a1924817bad4db1182b4b322ffc47"
+  },
+  "scopeQualification": {
+    "trackedSourceLedgerIsNotSelectedNativeCohort": true,
+    "priorTrackedIntersection": 144,
+    "priorTrackedOutsideSelectedCohort": 14,
+    "retainedTrackedOutsideSelectedCohort": [
+      {
+        "path": "AnytypeTests/Services/QuickCaptureClearBusyLifetimeTests.swift",
+        "bytes": 51401,
+        "sha256": "dc7d98ff4658a081f5675af523656b02d727d042da3fed5ca4a7a944d7d68890",
+        "gitBlob": "652773ee083d5b13fd8a816becdfd9d275a0af36",
+        "mode": "100644"
+      },
+      {
+        "path": "AnytypeTests/Services/QuickCaptureDiscoveryLifetimeTests.swift",
+        "bytes": 63844,
+        "sha256": "410d889156899a75beeb8e0ef6dd736ae13ad77ab529f3e4bba58ee25635dc57",
+        "gitBlob": "bebf0b1fd76e7ac9852ff855f5caf1667e4e77ad",
+        "mode": "100644"
+      },
+      {
+        "path": "AnytypeTests/Services/QuickCaptureSpaceActionLifetimeTests.swift",
+        "bytes": 79920,
+        "sha256": "92023e766524b2e1b5284196130f402b99eb526c49f64dd70515caa372d71390",
+        "gitBlob": "52c7db35b5ec8d725bf350c02f76075665be908f",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+        "bytes": 781,
+        "sha256": "9f2f32536771c7683d4228007f8693164d7740a542eacefe4e33f311efb961ee",
+        "gitBlob": "e42946df6117ebe595e1d4dd1dbce894987f7c47",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+        "bytes": 630,
+        "sha256": "8dae314021b3fd1b2ee9aee776ef416c89805383e6c5aff3f7fd70880eb823c6",
+        "gitBlob": "492b6e64c7cd9b95b52d0b9870135d15b4352a45",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+        "bytes": 2429,
+        "sha256": "610b0d7ab6fb676db29f7953e67bd14a9cbadd6ed577fda8f298176ca28fb337",
+        "gitBlob": "1cbce5df9b5b1727e9e373be0fdfcba90b5d94e3",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+        "bytes": 1784,
+        "sha256": "491c15c7945c8c94b51c9aee0e41e6832935509319c52be0cb7b25ec5958c531",
+        "gitBlob": "03a06176990133518cac114e9a910b99d22497e8",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+        "bytes": 27334,
+        "sha256": "a95fa6ba97b995b37886c1f3f21af439f0e587ea5c220937fa5b4471a65c5946",
+        "gitBlob": "a2ca994e82043b6a4d0114b1c060daa19b6b1d16",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+        "bytes": 16423,
+        "sha256": "71fc7adc33aed1080f2195f34d753f270fcbfd87339fb2aae7cac73046691483",
+        "gitBlob": "0988f64226e91944f688755b2c6763347616136d",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+        "bytes": 18993,
+        "sha256": "3285bb3a9f148db3cf04457a804f3a637947c02a198bdfb8cd7547bdc250be72",
+        "gitBlob": "cb0d9ae58faef0ec99b857049bb8545b855d5783",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+        "bytes": 13464,
+        "sha256": "9a324fdf9dc9e775e7bdb418d2370f1237494dd1166702c5b4629dbd6806887e",
+        "gitBlob": "3f4af8a23abfd4b6825a4a4e7bdf3930de8b3c4c",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+        "bytes": 16619,
+        "sha256": "6582498b49edac0f9908b851e2628b59139e4cf201011d44826c4d8fd41864a4",
+        "gitBlob": "97d725adb804174d400320e334188681a23e961e",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+        "bytes": 631,
+        "sha256": "4a50f634be9f799b90a1980376d4398bb8db88b2e16a2d89fe15ff1c6300479b",
+        "gitBlob": "1066477df6395743ac8e101785a02a0bd3037a81",
+        "mode": "100644"
+      },
+      {
+        "path": "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift",
+        "bytes": 19642,
+        "sha256": "60855bf987f6ee752f496ff079aea8de5c69c2eb72b63ec30683a3b36f8b1ecb",
+        "gitBlob": "d0795f9a938054f643db83d7fdc065bde28a0088",
+        "mode": "100644"
+      }
+    ],
+    "separateAcceptanceRequired": "All14 preserved original bodies outside497 require their original module/App acceptance.",
+    "sourceReuse": "Original158 actual published3c4 ledger and original432 accepted source freeze are distinct complete evidence objects; no new full158 body fetch or Mac run is claimed.",
+    "original158ScopeFactsRetainedAsHistorical": true,
+    "parent179SelectedIntersection": 165,
+    "current185SelectedIntersection": 171,
+    "homeDoesNotChange14OriginalSeparateAcceptanceBodies": true,
+    "parent185SelectedIntersection": 171,
+    "current189SelectedIntersection": 175,
+    "same14OriginalSeparateAcceptanceBodies": true,
+    "outsideSelectedPaths": [
+      "AnytypeTests/Services/QuickCaptureClearBusyLifetimeTests.swift",
+      "AnytypeTests/Services/QuickCaptureDiscoveryLifetimeTests.swift",
+      "AnytypeTests/Services/QuickCaptureSpaceActionLifetimeTests.swift",
+      "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+      "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+      "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+      "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+      "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+      "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+      "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+      "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+      "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+      "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+      "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift"
+    ],
+    "parent189SelectedIntersection": 175,
+    "current196SelectedIntersection": 182,
+    "currentScopeMeaning": "225 tracked bodies and497 selected bindings; source presence is not compilation, discovery or execution.",
+    "parent196SelectedIntersection": 182,
+    "current200SelectedIntersection": 186,
+    "parent200SelectedIntersection": 186,
+    "current206SelectedIntersection": 192,
+    "parent206SelectedIntersection": 192,
+    "current210SelectedIntersection": 196,
+    "parent210SelectedIntersection": 196,
+    "current213SelectedIntersection": 199,
+    "parent213SelectedIntersection": 199,
+    "current216SelectedIntersection": 202,
+    "parent216SelectedIntersection": 202,
+    "current219SelectedIntersection": 205,
+    "parent219SelectedIntersection": 205,
+    "current221SelectedIntersection": 207,
+    "parentSeparateAcceptanceStatement": "All14 preserved original bodies outside495 require original module/App acceptance.",
+    "parent221SelectedIntersection": 207,
+    "current223SelectedIntersection": 209,
+    "parent223SelectedIntersection": 209,
+    "current225SelectedIntersection": 211
+  },
+  "originalExcerptFind10MethodCoverageQualification": {
+    "selectedCore565": "Exact old549 plus new16. This is not all package methods.",
+    "originalTenWholeSourcePreservedButNotInEitherOld549OrNew565MethodFilter": [
+      "PinkhaResearchExcerptFindTests.testEveryOccurrencePreservesOriginalCaptureOrderDuplicatesEditionsAndReview",
+      "PinkhaResearchExcerptFindTests.testUnicodeUTF16LiteralPhraseCaseAndDiacriticsUseUnmodifiedText",
+      "PinkhaResearchExcerptFindTests.testLinkOnlyEmptySavedAndLegacyEditionDoNotInventSearchTextOrReaderAuthority",
+      "PinkhaResearchExcerptFindTests.testFullGroupWitnessQueryLocaleScopeAndGenerationInvalidateRetainedResults",
+      "PinkhaResearchExcerptFindTests.testPreviousNextRefreshRetireEvenAnotherOccurrenceInTheSameCaptureBeforeRead",
+      "PinkhaResearchExcerptFindTests.testReaderHandoffConsumesOnceAndRejectsChangedGroupQueryOrSelectedCapture",
+      "PinkhaResearchExcerptFindTests.testFailuresCancellationAndLateCompletionsCannotReplaceNewSearch",
+      "PinkhaResearchExcerptFindTests.testHeldSearchCannotPublishAfterReplacementOrActualTaskCancellation",
+      "PinkhaResearchExcerptFindTests.testHeldReaderCannotOpenAfterNextQueryReplacementCloseOrCancellation",
+      "PinkhaResearchExcerptFindTests.testBoundedResultsReportOnlyObservedExtraHitAndKeepLongPreviewBounded"
+    ],
+    "remainingAcceptance": "Run these original10 as a separate required current-source gate or explicitly include them in an independently prepared future acceptance selection. No execution or selection is inferred from the body being in selected472.",
+    "currentSelectedCore585": "Exact565 selected IDs plus20 original SourceOccurrences; no Native execution implied.",
+    "originalExcerptFindTenStillOutside585": true,
+    "currentSelectedCore603": "All603 currentR29 Core identities retained exactly; Template adds App fixtures only.",
+    "originalExcerptFindTenStillOutside603": true,
+    "nativeR27CandidateUnchanged": "OriginalSource482/Native595 remains fixed506f; no control retarget or new runtime authorization.",
+    "currentNativeCandidateUnchanged": "Original source485/Native613 control source peer50b08720 is fixed to R28, all runtime bindings UNBOUND. No currentR29/R30 retarget or acceptance implied.",
+    "currentSelectedCore623": "Exact603 currentR30 method identities plus20 original SourceStudyQuestion methods.",
+    "originalExcerptFindTenStillOutside623": true,
+    "future633AcceptanceRequiresOriginalTenExplicitly": "Future current-source Native633/51 must include all623 selected plus original10 ExcerptFind; no runtime selection or execution is implied.",
+    "currentR31DoesNotRetargetExistingControls": "Original R28 Source485/Native613 and derived currentR30 Source491 controls remain separately UNBOUND; this source composition does not rewrite them.",
+    "currentSelectedCore643": "All643 currentR32 method identities and their original fixture rows remain unchanged. No Core method is added by Types R4.",
+    "originalExcerptFindTenStillOutside643": true,
+    "future653AcceptanceRequiresOriginalTenExplicitly": "Future current-source Native653/52 must include all643 selected plus original10 ExcerptFind; no runtime selection, binding or execution is implied.",
+    "currentR32DoesNotRetargetExistingControls": "All original and currentR31 Source493/Native633 controls remain separate frozen UNBOUND inputs under distinct review; no gate is replaced.",
+    "currentR33DoesNotRetargetExistingControls": "All controls remain separate frozen evidence. Historical author R31 blocked tuple and distinct Root corrective successor retain their own recorded statuses; R33 changes no controller body or runtime binding.",
+    "historicalQualificationFieldsRetained": true
+  },
+  "currentR32TreeJoin": [
+    {
+      "prefix": "",
+      "sha": "7f054593478ce717581bf424338f99fb10927d16",
+      "custody": [
+        "actualR32.actualCanonicalTrees:"
+      ]
+    },
+    {
+      "prefix": "Anytype",
+      "sha": "ce34bcab752ad9ef03fa8c2de7bfa49948e79448",
+      "custody": [
+        "actualR32.actualCanonicalTrees:Anytype"
+      ]
+    },
+    {
+      "prefix": "Anytype/Sources",
+      "sha": "c0864560071a233614f87238c684ad7b35f812bf",
+      "custody": [
+        "actualR32.actualCanonicalTrees:Anytype/Sources"
+      ]
+    },
+    {
+      "prefix": "Anytype/Sources/PresentationLayer",
+      "sha": "c79e5d54d9b6dce4dfae8a8f2ec460e157f000fb",
+      "custody": [
+        "actualR4.completeOriginalBaseVectors:Anytype/Sources/PresentationLayer"
+      ]
+    },
+    {
+      "prefix": "Anytype/Sources/PresentationLayer/ObjectTypeSearch",
+      "sha": "ae9f21b8021c58f9379524f16e84759fb5d1d850",
+      "custody": [
+        "actualR4.completeOriginalBaseVectors:Anytype/Sources/PresentationLayer/ObjectTypeSearch"
+      ]
+    },
+    {
+      "prefix": "AnytypeTests",
+      "sha": "0ca6fed9c91e9d86d298c3079323e221cd11e3bb",
+      "custody": [
+        "actualR32.actualCanonicalTrees:AnytypeTests"
+      ]
+    },
+    {
+      "prefix": "docs",
+      "sha": "a8d8e7c3de884ff01b3f6187b158815ab72b0766",
+      "custody": [
+        "actualR32.actualCanonicalTrees:docs"
+      ]
+    },
+    {
+      "prefix": "docs/architecture",
+      "sha": "f8bb38fdd0260f42beb7a159d6fd3a4317e9ad49",
+      "custody": [
+        "actualR32.actualCanonicalTrees:docs/architecture"
+      ]
+    }
+  ],
+  "originalSemanticLimits": [
+    "No Swift compiler, parser, typecheck, App39, preserved App64, Native, mounted UI, device or storage/reopen execution occurred in this peer.",
+    "The same-instance uncertain-target barrier does not persist across VM replacement, process relaunch or another consumer. Original producer recovery and any authoritative retry remain open.",
+    "Original Void default and local pin returns are not durable-storage acknowledgements. A successful read cannot prove an uncertain deletion was rolled back.",
+    "The retained compatibility methods can validate only their supplied current full type. The actual reviewed View uses rendered snapshots; no exhaustive repository-wide external caller guarantee is claimed.",
+    "Native authorization and dispatch, task physical drainage, original service errors, layout and actual TaskLocal behavior still require original runtime acceptance; source-level control flow is the evidence reviewed here.",
+    "The isolated source is based on da897. Later shared 5478 product paths must be retained by Root when integrating; this peer neither changes shared HEAD nor claims integration.",
+    "The historical original creation/service contracts and their held limitations stay unchanged; this disposition concerns the exact management successor."
+  ],
+  "originalSemanticReviewReusedNotReplayed": true,
+  "originalAuthorCheckersNotReplayed": true,
+  "runtime": "ALL_NOT_RUN"
+}
