@@ -1,0 +1,880 @@
+{
+  "schema": "original-r37-captured-close-correction/2",
+  "parent": "ff21448ede053e1c0571241352b13745b0de9729",
+  "historicalSource": "ff21448ede remains SOURCE_BLOCKED; all original R1 bytes/actual publication retained.",
+  "corrections": [
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "before": {
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-quote-plan-r37/source/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+        "bytes": 89233,
+        "sha256": "ee69318f5cea3ce3335894774db22f2f5a48802b391c78a72cce765aa6f5ad90",
+        "gitBlob": "d6dcb794b5899995dff2f7a0740ea29e086005ba",
+        "mode": "100644",
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"
+      },
+      "after": {
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-quote-plan-r37/correction-captured-close-r2/source/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+        "bytes": 89891,
+        "sha256": "ec5bfad77a353076f2a87e0d15d5709c8dc5dd3a9fa225d16cbb52b3ccf70da3",
+        "gitBlob": "3398c9943c3ad2d092b42596b40cca8f8b9d7d4c",
+        "mode": "100644",
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift"
+      },
+      "wholeInverse": {
+        "operations": [
+          {
+            "operation": "replace",
+            "beforeStartByte": 47347,
+            "beforeEndByte": 47459,
+            "afterStartByte": 47347,
+            "afterEndByte": 47476,
+            "before": "                Button(tr(\"סגירת תכנית ההכנה\", \"Close preparation plan\")) { quotePlan.retire() }\n",
+            "after": "                Button(tr(\"סגירת תכנית ההכנה\", \"Close preparation plan\"), action: quotePlan.closeAction(binding))\n"
+          },
+          {
+            "operation": "insert",
+            "beforeStartByte": 88603,
+            "beforeEndByte": 88603,
+            "afterStartByte": 88620,
+            "afterEndByte": 89261,
+            "before": "",
+            "after": "\n    /// A retained Close belongs to the rendered plan and visit. It remains\n    /// available during a real admitted operation, but cannot retire its successor.\n    func closeAction(_ binding: Binding) -> () -> Void {\n        let renderedPlan = plan\n        let renderedEpoch = epoch\n        let renderedOwner = binding.context().owner\n        return { [weak self, weak renderedPlan] in\n            guard let self, let renderedPlan, self.visible,\n                  self.plan === renderedPlan, self.epoch == renderedEpoch,\n                  binding.context().owner == renderedOwner else { return }\n            self.retire()\n        }\n    }\n\n"
+          }
+        ],
+        "operationCount": 2,
+        "forwardExact": true,
+        "inverseExact": true
+      },
+      "allPriorNamedFunctionsExact": true,
+      "preservedFunctions": [
+        {
+          "name": "tr",
+          "startByte": 1880,
+          "endByte": 1972,
+          "bytes": 92,
+          "sha256": "3b1c04c1e415249bb2d79608c9173edbb9908cfd92df974917e88244c2142626",
+          "line": 37
+        },
+        {
+          "name": "admitsDocumentReferenceReader",
+          "startByte": 15782,
+          "endByte": 16551,
+          "bytes": 769,
+          "sha256": "83d5e5d055cab0e2c44ca7b96282b8cdaf636a4b588b579848b16cbd9751041d",
+          "line": 296
+        },
+        {
+          "name": "retireDocumentReferenceComparison",
+          "startByte": 16675,
+          "endByte": 16868,
+          "bytes": 193,
+          "sha256": "d1532d1fe1a989943ef814c48b1e7b9e4e5f3bc6470097433251487300b822c9",
+          "line": 308
+        },
+        {
+          "name": "admitsSourceStudy",
+          "startByte": 16870,
+          "endByte": 17609,
+          "bytes": 739,
+          "sha256": "787545c83bf11a63a5193a6525728d7d35068c33068b8e42b907e5f71f18a226",
+          "line": 315
+        },
+        {
+          "name": "admitsExcerptFind",
+          "startByte": 17611,
+          "endByte": 18362,
+          "bytes": 751,
+          "sha256": "51efcc9e983ca4f706a2fb09ee17612fae0d36771976ba78bf93302d7681fc4e",
+          "line": 325
+        },
+        {
+          "name": "startExcerptFind",
+          "startByte": 18364,
+          "endByte": 19215,
+          "bytes": 851,
+          "sha256": "ddc0e0497a47a03f3a7429ac1ec9e29a8047614605748108acedf4fc9ceace15",
+          "line": 336
+        },
+        {
+          "name": "startSourceStudy",
+          "startByte": 19217,
+          "endByte": 20033,
+          "bytes": 816,
+          "sha256": "e7618612127822d8b6bacf8a12988903a915d5659e4a184ff0048ebc1a647cbc",
+          "line": 349
+        },
+        {
+          "name": "startDocumentReferenceComparison",
+          "startByte": 20035,
+          "endByte": 20953,
+          "bytes": 918,
+          "sha256": "8a35685e77a5804eb5782d063dc96757271cc10e64f75db5f9dab89244b4b2d7",
+          "line": 362
+        },
+        {
+          "name": "startQuestionStudy",
+          "startByte": 20955,
+          "endByte": 21863,
+          "bytes": 908,
+          "sha256": "65c2e39ea94a6fef6ec047a8cffaea1ba8fcb12bb2a702c2f6245ed3b431237d",
+          "line": 377
+        },
+        {
+          "name": "questionStudyDidDismiss",
+          "startByte": 21865,
+          "endByte": 22924,
+          "bytes": 1059,
+          "sha256": "b535bf34ffd2c4e47d8325e9091a137cd425ea73745b45f4d0137b8a5d516af0",
+          "line": 393
+        },
+        {
+          "name": "questionEditorDidDismiss",
+          "startByte": 22926,
+          "endByte": 23430,
+          "bytes": 504,
+          "sha256": "5d07cd5b5cf1da1988fdbd050648c41d75a1ea9250b3034b5d2aeccb31094364",
+          "line": 410
+        },
+        {
+          "name": "refreshBoard",
+          "startByte": 23848,
+          "endByte": 24056,
+          "bytes": 208,
+          "sha256": "4da9473e532cc38a4e9cd22769e02a1553878fc8082176086fd49a41264bf130",
+          "line": 434
+        },
+        {
+          "name": "dropPhaseText",
+          "startByte": 28695,
+          "endByte": 29768,
+          "bytes": 1073,
+          "sha256": "4569b074f061933a843dd1c4c641839362ff318054030ca43e4e288395050ac1",
+          "line": 513
+        },
+        {
+          "name": "sourceRow",
+          "startByte": 34405,
+          "endByte": 37671,
+          "bytes": 3266,
+          "sha256": "6f1070694a0736d3dba2bd2919da2d83d9dcf2b9804f3a04bb7dce44768b944b",
+          "line": 602
+        },
+        {
+          "name": "quotePlanSourceLabel",
+          "startByte": 48638,
+          "endByte": 49204,
+          "bytes": 566,
+          "sha256": "c2c076853f096e7dcdeb3f6cd97affaff447f814195e0205760769a8a5da48d4",
+          "line": 816
+        },
+        {
+          "name": "quotePlanOutcome",
+          "startByte": 49206,
+          "endByte": 49600,
+          "bytes": 394,
+          "sha256": "a5a758b6dbade5abb49a151889a682ef45274770642ac4a0b418a09609384f16",
+          "line": 826
+        },
+        {
+          "name": "quotePlanReview",
+          "startByte": 49602,
+          "endByte": 50491,
+          "bytes": 889,
+          "sha256": "2bfff647044f37e59ceb54535830aaeaa0f333ed4cc8e05616d0c78ad371a909",
+          "line": 835
+        },
+        {
+          "name": "relatedDocumentMetadata",
+          "startByte": 67448,
+          "endByte": 68266,
+          "bytes": 818,
+          "sha256": "f764854652d958c7e26a94224bedace561de832ecd049d584e246194246111ae",
+          "line": 1105
+        },
+        {
+          "name": "collectSource",
+          "startByte": 69853,
+          "endByte": 70581,
+          "bytes": 728,
+          "sha256": "221e9d438a6179d483c8d773cd0626d95f8bcc9536cf4c0e47186f90c2c2686e",
+          "line": 1158
+        },
+        {
+          "name": "researchError",
+          "startByte": 70583,
+          "endByte": 70856,
+          "bytes": 273,
+          "sha256": "3d1bdb698ccffd01c0f7c1896449b4844bd9e671765a56f73c196d5468309551",
+          "line": 1176
+        },
+        {
+          "name": "message",
+          "startByte": 70891,
+          "endByte": 73422,
+          "bytes": 2531,
+          "sha256": "93e8dc5d112f5ef2879882ed9ba47ec26545525dc2147bb43d5cafe1ffb2fa91",
+          "line": 1184
+        },
+        {
+          "name": "sameScope",
+          "startByte": 74630,
+          "endByte": 74837,
+          "bytes": 207,
+          "sha256": "add29f47ad6cba4b05cd00c9c6aaa77da9b2d3a41bfd8b04fbf35d853426431b",
+          "line": 1260
+        },
+        {
+          "name": "appear",
+          "startByte": 77565,
+          "endByte": 77742,
+          "bytes": 177,
+          "sha256": "a843ea42349339a6f07cce172db792c0370328a60e02c1ceec2e470ffed5cace",
+          "line": 1334
+        },
+        {
+          "name": "observe",
+          "startByte": 77744,
+          "endByte": 78174,
+          "bytes": 430,
+          "sha256": "0bf6962b0b1e5fbdcbc6f1b017c850ffb04e58d230a8972ec43369342c77907f",
+          "line": 1341
+        },
+        {
+          "name": "disappear",
+          "startByte": 78176,
+          "endByte": 78245,
+          "bytes": 69,
+          "sha256": "b6628b12af7346140e70b66f69883fa4adf854eb053bed34a8dcda159acbcfa2",
+          "line": 1353
+        },
+        {
+          "name": "retire",
+          "startByte": 78247,
+          "endByte": 78772,
+          "bytes": 525,
+          "sha256": "0e9790e95a03008477303f1c86f0b571f8889e6c23aa1249ed05386bb698fb57",
+          "line": 1358
+        },
+        {
+          "name": "prepareAction",
+          "startByte": 78774,
+          "endByte": 80794,
+          "bytes": 2020,
+          "sha256": "451b931afd61dae2fffdb8a40798c1e4731d33026e836a0eefced0a5af382bea",
+          "line": 1376
+        },
+        {
+          "name": "action",
+          "startByte": 80950,
+          "endByte": 82816,
+          "bytes": 1866,
+          "sha256": "2420e3b000a1c40cb8db032379a798be9215f403f4cbecc4265853039b0eea10",
+          "line": 1427
+        },
+        {
+          "name": "startInsertion",
+          "startByte": 82818,
+          "endByte": 85268,
+          "bytes": 2450,
+          "sha256": "21211856f233bcefe2050a3e43476b7b6226bd895ce41a367f97a063e55a72d1",
+          "line": 1459
+        },
+        {
+          "name": "currentAttempt",
+          "startByte": 85270,
+          "endByte": 85748,
+          "bytes": 478,
+          "sha256": "bff157f56478aad7fb39af213a30a6d98cd7f6ced2a5e30d1eac95cfacd98803",
+          "line": 1499
+        },
+        {
+          "name": "previewIsCurrent",
+          "startByte": 85750,
+          "endByte": 86161,
+          "bytes": 411,
+          "sha256": "6ef78b40b80c8c302cf537880cec8a9915fda487e5cf12432dfbd9fe90d9810b",
+          "line": 1508
+        },
+        {
+          "name": "validatePreview",
+          "startByte": 86163,
+          "endByte": 86567,
+          "bytes": 404,
+          "sha256": "529863a5887fe657145646ed1141162f23dfa99c3bcc7d0f07af3f2f7c646a7d",
+          "line": 1515
+        },
+        {
+          "name": "retryPreview",
+          "startByte": 86569,
+          "endByte": 86854,
+          "bytes": 285,
+          "sha256": "69fdd200e2de778257e982f8c39f4a820cd14b955ad73979a29a981261cca86a",
+          "line": 1523
+        },
+        {
+          "name": "closePreview",
+          "startByte": 86856,
+          "endByte": 87120,
+          "bytes": 264,
+          "sha256": "7178c1ff7f4f2f0f2bc6293abcfcb138946cb905a0408c8b48f09ff83bf7e4cc",
+          "line": 1529
+        },
+        {
+          "name": "previewDidDismiss",
+          "startByte": 87122,
+          "endByte": 88601,
+          "bytes": 1479,
+          "sha256": "54d23e7a67538b81f2f24f3a43dd832359432860cd40197a29c37512a97160d6",
+          "line": 1537
+        },
+        {
+          "name": "readerWillOpen",
+          "startByte": 88603,
+          "endByte": 89230,
+          "bytes": 627,
+          "sha256": "1886abf0d8f8a0e59ae3325e611acd7ff1d627a25519e7379b4b9327715a692d",
+          "line": 1571
+        }
+      ],
+      "newFunctionNames": [
+        "closeAction"
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuotePlanPresentationTests.swift",
+      "before": {
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-quote-plan-r37/source/AnytypeTests/PinkhaResearchQuotePlanPresentationTests.swift",
+        "bytes": 25169,
+        "sha256": "ee0c94b973d263844a9c9dc60ce2aa2e9d38d88af8cfd9c21e42feb742d0665a",
+        "gitBlob": "99c0afa3d064c4e892baf33df20f7068f644671e",
+        "mode": "100644",
+        "repositoryPath": "AnytypeTests/PinkhaResearchQuotePlanPresentationTests.swift"
+      },
+      "after": {
+        "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-quote-plan-r37/correction-captured-close-r2/source/AnytypeTests/PinkhaResearchQuotePlanPresentationTests.swift",
+        "bytes": 26773,
+        "sha256": "6055d83be536ddd91a9ad247dc38295db7e4f7e09aca40a693a52ae00ff47135",
+        "gitBlob": "2c5182b808a737fdca00618eccaaf7f63232b5cb",
+        "mode": "100644",
+        "repositoryPath": "AnytypeTests/PinkhaResearchQuotePlanPresentationTests.swift"
+      },
+      "wholeInverse": {
+        "operations": [
+          {
+            "operation": "insert",
+            "beforeStartByte": 25167,
+            "beforeEndByte": 25167,
+            "afterStartByte": 25167,
+            "afterEndByte": 26771,
+            "before": "",
+            "after": "    func testRetainedProductionCloseCannotRetireAReplacementPreparationPlan() async throws {\n        let a = try source()\n        let h = Harness([a])\n        let first = try await reviewing(h)\n        let savedClose = h.presentation.closeAction(h.binding)\n        h.presentation.closeAction(h.binding)()\n        XCTAssertEqual(first.phase, .retired)\n        let replacement = try await prepared(h)\n        XCTAssertFalse(first === replacement)\n        XCTAssertEqual(replacement.phase, .selecting)\n        savedClose()\n        XCTAssertTrue(h.presentation.plan === replacement)\n        XCTAssertEqual(replacement.phase, .selecting)\n        XCTAssertEqual(h.writes.count, 0)\n    }\n\n    func testProductionCloseDuringAdmittedWriteRetiresOnlyUIAndRetainsReservationUntilACK() async throws {\n        let a = try source()\n        let h = Harness([a])\n        let plan = try await reviewing(h)\n        let close = h.presentation.closeAction(h.binding)\n        let gate = Gate()\n        h.writeHook = { _ in await gate.pause() }\n        h.action(.insert)()\n        let entered = await gate.waitUntilEntered()\n        XCTAssertTrue(entered)\n        close()\n        XCTAssertEqual(plan.phase, .retired)\n        XCTAssertTrue(plan.isBusy)\n        XCTAssertFalse(h.presentation.canStart)\n        XCTAssertEqual(h.writes.count, 1)\n        await gate.release()\n        let drained = await settled { !plan.isBusy && h.liveWrites == 0 }\n        XCTAssertTrue(drained)\n        XCTAssertEqual(plan.outcomes[a.id], .confirmed)\n        XCTAssertEqual(plan.phase, .retired)\n        XCTAssertEqual(h.writes.count, 1)\n    }\n\n"
+          }
+        ],
+        "operationCount": 1,
+        "forwardExact": true,
+        "inverseExact": true
+      },
+      "allPriorNamedFunctionsExact": true,
+      "preservedFunctions": [
+        {
+          "name": "source",
+          "startByte": 539,
+          "endByte": 2119,
+          "bytes": 1580,
+          "sha256": "40e60d2992c5bc4ad39460466c4a16dc0c53ae86bf1c6921d3702ca224311b14",
+          "line": 15
+        },
+        {
+          "name": "input",
+          "startByte": 3260,
+          "endByte": 3528,
+          "bytes": 268,
+          "sha256": "452247be3be7e68f545be0f203535714a6129a4d15d67f0d96f95093ce3273b5",
+          "line": 67
+        },
+        {
+          "name": "validate",
+          "startByte": 3530,
+          "endByte": 3789,
+          "bytes": 259,
+          "sha256": "3403b98c2db632d6f937170aca20f62e0103caa9be7117cf399dcdc096d9a9b5",
+          "line": 73
+        },
+        {
+          "name": "appear",
+          "startByte": 4751,
+          "endByte": 4805,
+          "bytes": 54,
+          "sha256": "a5d63c3ab38c7a40e5d031cf37a6c4b9dc4bbe09cbccc72dccc6b1bf594fcd2d",
+          "line": 98
+        },
+        {
+          "name": "observe",
+          "startByte": 4806,
+          "endByte": 4862,
+          "bytes": 56,
+          "sha256": "aff01f65caab14d935db13f56138c813b2b790dca64f1f6a4267800686e48a3d",
+          "line": 99
+        },
+        {
+          "name": "action",
+          "startByte": 4863,
+          "endByte": 4980,
+          "bytes": 117,
+          "sha256": "5bc547a78b6111108555a2045156b5a058e32163ac38533be9ed3bfc62bfa04a",
+          "line": 100
+        },
+        {
+          "name": "pause",
+          "startByte": 5130,
+          "endByte": 5304,
+          "bytes": 174,
+          "sha256": "0058112281ebbef9d867e703d04efdfeb7ba2c124545ca5fa4b4945c48ef5d44",
+          "line": 107
+        },
+        {
+          "name": "waitUntilEntered",
+          "startByte": 5305,
+          "endByte": 5512,
+          "bytes": 207,
+          "sha256": "97c7fd35f7cd369602c1f5df821f111a696d5c9733237a7dcd888869bc63f0a0",
+          "line": 111
+        },
+        {
+          "name": "release",
+          "startByte": 5513,
+          "endByte": 5599,
+          "bytes": 86,
+          "sha256": "433e8306bf1ff6df8a993700ebcc93ddf6db747a4542e87a6ad8f7634f5cf44e",
+          "line": 118
+        },
+        {
+          "name": "settled",
+          "startByte": 5607,
+          "endByte": 5823,
+          "bytes": 216,
+          "sha256": "048dfb87b334ed324acba8381d2adb407099c25b30865b928e7bc8c6ea3492ad",
+          "line": 121
+        },
+        {
+          "name": "prepared",
+          "startByte": 5825,
+          "endByte": 6175,
+          "bytes": 350,
+          "sha256": "0cc6ef64d5418eb9cdf94c1ee33200fcc3e77d22fbfab5c6a2b27d3ecf260d2c",
+          "line": 129
+        },
+        {
+          "name": "reviewing",
+          "startByte": 6177,
+          "endByte": 6516,
+          "bytes": 339,
+          "sha256": "86d7a73f142bebdf23b5f7275f78e7d2eaae54116a8f5b8ffd0d610bb4b9cac6",
+          "line": 137
+        },
+        {
+          "name": "testPrepareButtonUsesTheCompleteOriginalInputIncludingLinkOnlyCaptures",
+          "startByte": 6518,
+          "endByte": 6956,
+          "bytes": 438,
+          "sha256": "01dd8fb13ebbe6d0d47db15470f0c82e1efeb3697c8b064b0d1fc6f4653a3fba",
+          "line": 145
+        },
+        {
+          "name": "testRetainedPrepareButtonCannotAdmitAfterCloseAndReopenWithIdenticalInput",
+          "startByte": 6958,
+          "endByte": 7370,
+          "bytes": 412,
+          "sha256": "08d2a317f57cef3d824e7d300967e9d47bb3421ffa8b92671eeb3276de4bddd3",
+          "line": 155
+        },
+        {
+          "name": "testPrepareActionRejectsAReplacedModelBeforeAnyRead",
+          "startByte": 7372,
+          "endByte": 7692,
+          "bytes": 320,
+          "sha256": "daec5b960b81e2d3e07d010ab519ce5bc218ae2f506a4275517669bd06c8d52e",
+          "line": 167
+        },
+        {
+          "name": "testSuspendedPreparationCannotReopenARetiredVisit",
+          "startByte": 7694,
+          "endByte": 8348,
+          "bytes": 654,
+          "sha256": "e98549072a90d1ddde74902afb0752c8d8ac68fc8a2f1bbb502512860a1db682",
+          "line": 177
+        },
+        {
+          "name": "testRepeatedAppearWhileAlreadyVisibleDoesNotReplaceAcceptedPlan",
+          "startByte": 8350,
+          "endByte": 8679,
+          "bytes": 329,
+          "sha256": "37e8c9528afb8534211aa5d4d3933851f5986235d32adebca7011b5dde972417",
+          "line": 195
+        },
+        {
+          "name": "testActualSelectionAndReorderFactoriesChangeOnlyLocalOrder",
+          "startByte": 8681,
+          "endByte": 9250,
+          "bytes": 569,
+          "sha256": "2c252149609f3bf85e1f1cea8031e1c83e27938aa31014cc51b84a43e0f984d3",
+          "line": 204
+        },
+        {
+          "name": "testRetainedInsertButtonCannotResampleANewDirectSelection",
+          "startByte": 9252,
+          "endByte": 9680,
+          "bytes": 428,
+          "sha256": "b25fe695d6512f3622b4cd4cdf1ee1caf1d471e1e165a8c49f229e9b8fcb5b41",
+          "line": 219
+        },
+        {
+          "name": "testRetainedInsertButtonCannotAdmitIntoAReplacementVisit",
+          "startByte": 9682,
+          "endByte": 10098,
+          "bytes": 416,
+          "sha256": "d006621b4d9daa198d1f00608091d7aa9226f2b8b56e8357190d2a89039b89ff",
+          "line": 231
+        },
+        {
+          "name": "testRawUTF8InsertionLocationChangeRefusesTheSavedActionBeforeAdmission",
+          "startByte": 10100,
+          "endByte": 10531,
+          "bytes": 431,
+          "sha256": "3dcd100b000dec6b62b8427326228838bf46e290de17b47c189ee90636d002b0",
+          "line": 243
+        },
+        {
+          "name": "testPermissionOrCompetingModalChangeIsCheckedAtActualButtonAdmission",
+          "startByte": 10533,
+          "endByte": 11003,
+          "bytes": 470,
+          "sha256": "6cb17361dbf40356fe1aea65c832dd9a84c43be3dcf1f9f006638b15fb8c7432",
+          "line": 255
+        },
+        {
+          "name": "testRetirementDuringActualSuspendedPreInsertReadHoldsSlotAndPreventsWrite",
+          "startByte": 11005,
+          "endByte": 11713,
+          "bytes": 708,
+          "sha256": "101da4e7c1394954bed774e04a5c10f7468332ca31dbcfec3ebb6b2c2b9a5c3c",
+          "line": 267
+        },
+        {
+          "name": "testForeignSnapshotDuringReadCannotReachTheOriginalWriteClosure",
+          "startByte": 11715,
+          "endByte": 12346,
+          "bytes": 631,
+          "sha256": "084b790d05ad9c2799e8017b39d8bfcbbcb81e2c8a413065b124ca60b52036d5",
+          "line": 285
+        },
+        {
+          "name": "testOwnSavingAndNewOriginalSnapshotRebindAfterACKWithoutAutomaticNext",
+          "startByte": 12348,
+          "endByte": 13488,
+          "bytes": 1140,
+          "sha256": "25543ec219c8590759de1f890f8478841fc8c734e02073e352092530dd93dfdc",
+          "line": 302
+        },
+        {
+          "name": "testCloseDuringAdmittedWriteKeepsReservationUntilRealACKAndNeverReopens",
+          "startByte": 13490,
+          "endByte": 14425,
+          "bytes": 935,
+          "sha256": "70e16ab2e949c0128a2bdcabc82b05db4a25d4204b2f5fb148c68e9fbc9f48aa",
+          "line": 331
+        },
+        {
+          "name": "testUncertainOriginalWriteIsShownAndCannotBeResubmitted",
+          "startByte": 14427,
+          "endByte": 15382,
+          "bytes": 955,
+          "sha256": "a7f17dafb98f2dec8f9d7ebc75ac12184f2d34f0ffaa8b4e611ed70bc9d1aa55",
+          "line": 354
+        },
+        {
+          "name": "testPostACKHiddenCaptureChangeKeepsACKButStopsTheRemainingPlan",
+          "startByte": 15384,
+          "endByte": 16109,
+          "bytes": 725,
+          "sha256": "b0f24dc25ee72e7e44c2e0705fc8b8ef2220c2d053678e246122eb7a8c9f589f",
+          "line": 377
+        },
+        {
+          "name": "testActualSavedPreviewCarriesOriginalSourceAndBlocksInsertionUntilMatchingDismissal",
+          "startByte": 16111,
+          "endByte": 17365,
+          "bytes": 1254,
+          "sha256": "9d375b49ca407103a4462dc77bca633625016e70ef5c7457e80b0d946072cd9d",
+          "line": 394
+        },
+        {
+          "name": "testRealChildReturnRechecksFullGroupAcrossASuspension",
+          "startByte": 17367,
+          "endByte": 18251,
+          "bytes": 884,
+          "sha256": "2306ad3596446a41b71157b6da2a76337e171f86b4b8ab2ce47c0639aa6f87f1",
+          "line": 420
+        },
+        {
+          "name": "testRetriedChildRejectsOldRenderedRetireAndValidationCallbacks",
+          "startByte": 18253,
+          "endByte": 19447,
+          "bytes": 1194,
+          "sha256": "2ab12fb54bad0690b5e7716c572aba4e5241e10d5b1b37fd4936c3cab4a55672",
+          "line": 441
+        },
+        {
+          "name": "testOriginalReaderHookConsumesTheCurrentPreviewBeforeTheCallerRouteOnce",
+          "startByte": 19449,
+          "endByte": 20620,
+          "bytes": 1171,
+          "sha256": "bce5fe3310f0d3f11fe6d0a203e6906ad949ace6e5ba52d98e7fe4bf0d63e585",
+          "line": 465
+        },
+        {
+          "name": "testReaderHookRejectsSameCaptureUUIDWithChangedOriginalPayload",
+          "startByte": 20622,
+          "endByte": 21615,
+          "bytes": 993,
+          "sha256": "26e3be5436ec53aefcf82ec2b0489a7b8baff887215b7f73586e00f549feadd3",
+          "line": 486
+        },
+        {
+          "name": "testAHiddenGroupMemberChangeInvalidatesPreviewValidation",
+          "startByte": 21617,
+          "endByte": 22498,
+          "bytes": 881,
+          "sha256": "6e7dc81cbb1e03436abd739ee618d0580fadbdd87ae2680b02e23aa14576eda2",
+          "line": 503
+        },
+        {
+          "name": "testPrepareFailureSettlesItsReadSlotWithoutCreatingAPlan",
+          "startByte": 22500,
+          "endByte": 23042,
+          "bytes": 542,
+          "sha256": "8725765cb3d8b5186ef0289e2c676e490b47a4112971f02c4e53ce632a172329",
+          "line": 522
+        },
+        {
+          "name": "testACompetingModalDuringActualWriteRetiresUIButPreservesLaterACK",
+          "startByte": 23044,
+          "endByte": 23833,
+          "bytes": 789,
+          "sha256": "b41c98eabe3f6b17e7ea87f2b2f40d9636e8d5c1031fa65d7c86c32ec0ecf2a8",
+          "line": 535
+        },
+        {
+          "name": "testMatchedDismissalCannotRestoreARetiredParentOrAdvanceAnotherCapture",
+          "startByte": 23835,
+          "endByte": 24441,
+          "bytes": 606,
+          "sha256": "486d88600954b9ad4ddb7bb07dcc611451c1fe3874d68b044dcdbeb9445c874b",
+          "line": 556
+        },
+        {
+          "name": "testScopeReplacementDuringReadCannotBeAcknowledgedByANewPresentationUUID",
+          "startByte": 24443,
+          "endByte": 25166,
+          "bytes": 723,
+          "sha256": "53e610ed261a1759e030881340fc578ac578cbd7960d1a62dd07ac76477edfaf",
+          "line": 570
+        }
+      ],
+      "newFunctionNames": [
+        "testRetainedProductionCloseCannotRetireAReplacementPreparationPlan",
+        "testProductionCloseDuringAdmittedWriteRetiresOnlyUIAndRetainsReservationUntilACK"
+      ]
+    }
+  ],
+  "combinedOriginalWorkspaceInverse": {
+    "operations": [
+      {
+        "operation": "insert",
+        "beforeStartByte": 15,
+        "beforeEndByte": 15,
+        "afterStartByte": 15,
+        "afterEndByte": 34,
+        "before": "",
+        "after": "import Observation\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 281,
+        "beforeEndByte": 281,
+        "afterStartByte": 300,
+        "afterEndByte": 373,
+        "before": "",
+        "after": "    @State private var quotePlan = PinkhaResearchQuotePlanPresentation()\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 1944,
+        "beforeEndByte": 1944,
+        "afterStartByte": 2036,
+        "afterEndByte": 2170,
+        "before": "",
+        "after": "        let quotePlanChild = quotePlan.preview\n        let quotePlanDismissalID = quotePlanChild?.id ?? quotePlan.dismissingPreviewID\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 3302,
+        "beforeEndByte": 3302,
+        "afterStartByte": 3528,
+        "afterEndByte": 3577,
+        "before": "",
+        "after": "                                quotePlanSection\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 4388,
+        "beforeEndByte": 4388,
+        "afterStartByte": 4663,
+        "afterEndByte": 4712,
+        "before": "",
+        "after": "                                quotePlanSection\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 5015,
+        "beforeEndByte": 5015,
+        "afterStartByte": 5339,
+        "afterEndByte": 5378,
+        "before": "",
+        "after": "                    quotePlan.retire()\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 13260,
+        "beforeEndByte": 13260,
+        "afterStartByte": 13623,
+        "afterEndByte": 14118,
+        "before": "",
+        "after": "            .sheet(item: Binding(get: { quotePlan.preview }, set: { value in\n                if value == nil, let quotePlanChild { quotePlan.closePreview(quotePlanChild) }\n            }), onDismiss: { quotePlan.previewDidDismiss(quotePlanDismissalID, binding: quotePlanBinding) }) { child in\n                quotePlanReview(child)\n            }\n            .onAppear { quotePlan.appear(quotePlanBinding) }\n            .onChange(of: quotePlanContext) { _, context in quotePlan.observe(context) }\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 13858,
+        "beforeEndByte": 13858,
+        "afterStartByte": 14716,
+        "afterEndByte": 14755,
+        "before": "",
+        "after": "                    quotePlan.retire()\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 14103,
+        "beforeEndByte": 14103,
+        "afterStartByte": 15000,
+        "afterEndByte": 15038,
+        "before": "",
+        "after": "                quotePlan.disappear()\n"
+      },
+      {
+        "operation": "replace",
+        "beforeStartByte": 14957,
+        "beforeEndByte": 15036,
+        "afterStartByte": 15892,
+        "afterEndByte": 15994,
+        "before": "        documentReferenceComparison === session && session.presentation == nil\n",
+        "after": "        !quotePlan.isActive && documentReferenceComparison === session && session.presentation == nil\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 15772,
+        "beforeEndByte": 15772,
+        "afterStartByte": 16730,
+        "afterEndByte": 16757,
+        "before": "",
+        "after": "        quotePlan.retire()\n"
+      },
+      {
+        "operation": "replace",
+        "beforeStartByte": 15975,
+        "beforeEndByte": 16064,
+        "afterStartByte": 16960,
+        "afterEndByte": 17072,
+        "before": "        sourceStudy === session && !session.isClosed && excerptFind?.presentation == nil\n",
+        "after": "        !quotePlan.isActive && sourceStudy === session && !session.isClosed && excerptFind?.presentation == nil\n"
+      },
+      {
+        "operation": "replace",
+        "beforeStartByte": 16693,
+        "beforeEndByte": 16746,
+        "afterStartByte": 17701,
+        "afterEndByte": 17777,
+        "before": "        excerptFind === session && !session.isClosed\n",
+        "after": "        !quotePlan.isActive && excerptFind === session && !session.isClosed\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 22857,
+        "beforeEndByte": 22857,
+        "afterStartByte": 23888,
+        "afterEndByte": 23915,
+        "before": "",
+        "after": "        quotePlan.retire()\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 28968,
+        "beforeEndByte": 28968,
+        "afterStartByte": 30026,
+        "afterEndByte": 30065,
+        "before": "",
+        "after": "                    quotePlan.retire()\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 36569,
+        "beforeEndByte": 36569,
+        "afterStartByte": 37666,
+        "afterEndByte": 50503,
+        "before": "",
+        "after": "    }\n\n\n    private var quotePlanContext: PinkhaResearchQuotePlanPresentation.Context {\n        .init(owner: model, spaceID: model.repository.spaceID, objectID: model.repository.objectID,\n              group: model.groupFilter, targetBlockID: model.selectedBlockID(),\n              snapshotID: model.sourceSnapshotID, canEdit: model.canEdit(),\n              isLoading: model.isLoading, isSaving: model.isSaving,\n              modalFree: (tab == 0 || tab == 1) && !showsSourcePicker && !showsQuestionEditor\n                && questionStudyEditor == nil && reviewingQuestion == nil && groupingSource == nil\n                && sourceForQuestions == nil && reviewingCollectedSource == nil\n                && sourceStudy?.presentation == nil && excerptFind?.presentation == nil\n                && documentReferenceComparison?.presentation == nil\n                && !showsComparison && !showsCitationReview && !showsSharedDocuments\n                && !showsTopicDocuments && !showsTopicQuestions && model.pendingSourceCapture == nil\n                && (questionStudy == nil || questionStudy?.isClosed == true))\n    }\n\n    private var quotePlanBinding: PinkhaResearchQuotePlanPresentation.Binding {\n        let original = model\n        return .init(context: { quotePlanContext },\n                     input: { try original.topicDocumentsInput() },\n                     validateSnapshot: { try original.validateTopicDocumentsSnapshot($0) },\n                     read: { try await original.validateTopicDocumentsRead($0) },\n                     insert: { try await original.insertComparisonExcerpt($0) })\n    }\n\n    @ViewBuilder\n    private var quotePlanSection: some View {\n        let binding = quotePlanBinding\n        Section {\n            if quotePlan.isPreparing {\n                ProgressView(tr(\"בודק את קבוצת המקורות…\", \"Checking the collected group…\"))\n            } else if quotePlan.plan?.phase == .retired || quotePlan.plan == nil {\n                Button(tr(\"הכנת ציטוטים לכתיבה\", \"Prepare quotations for writing\"),\n                       systemImage: \"text.badge.checkmark\", action: quotePlan.prepareAction(binding))\n                    .disabled(!quotePlan.canStart || model.topicSources.isEmpty)\n                    .accessibilityIdentifier(\"pinkha-quote-plan-prepare\")\n                if quotePlan.hasUnconfirmedInsertion {\n                    Text(tr(\"הכנסה קודמת לא אומתה. אין לשלוח אותה שוב מחלון זה; בדוק את המסמך המקורי.\",\n                            \"A previous insertion is unconfirmed. This window will not resubmit it; inspect the original document.\"))\n                        .accessibilityIdentifier(\"pinkha-quote-plan-uncertain-barrier\")\n                } else if let error = quotePlan.error { researchError(error) }\n            }\n            if let plan = quotePlan.plan, plan.phase != .retired {\n                Text(tr(\"ניתן להכין \\(plan.eligibleCount) מתוך \\(plan.input.sources.count) לכידות בקבוצה.\",\n                        \"\\(plan.eligibleCount) of \\(plan.input.sources.count) captures in this group can be prepared.\"))\n                    .font(.caption).foregroundStyle(Color.Text.secondary)\n                if plan.phase == .selecting {\n                    ForEach(plan.input.sources) { source in\n                        Button(action: quotePlan.action(.toggle(source.id), binding: binding)) {\n                            HStack(alignment: .top) {\n                                Image(systemName: plan.selectedIDs.contains(source.id) ? \"checkmark.circle.fill\" : \"circle\")\n                                quotePlanSourceLabel(source)\n                            }\n                        }\n                        .disabled(!quotePlan.canAct || !plan.canSelect(source.id))\n                        .accessibilityIdentifier(\"pinkha-quote-plan-choice-\\(source.id.uuidString)\")\n                        if !plan.canSelect(source.id) {\n                            Text(tr(\"אין לכידה עם זהות מהדורה המתאימה להכנסה.\",\n                                    \"No retained capture with a qualified edition is available for insertion.\"))\n                                .font(.caption).foregroundStyle(Color.Text.secondary)\n                        }\n                    }\n                    if !plan.selectedIDs.isEmpty {\n                        Text(tr(\"סדר ההכנה\", \"Preparation order\")).font(.headline)\n                        ForEach(plan.selectedIDs, id: \\.self) { id in\n                            if let source = plan.input.source(for: id) {\n                                HStack {\n                                    quotePlanSourceLabel(source)\n                                    Spacer()\n                                    Button(tr(\"למעלה\", \"Up\"), systemImage: \"arrow.up\",\n                                           action: quotePlan.action(.move(id, -1), binding: binding))\n                                        .labelStyle(.iconOnly).disabled(plan.selectedIDs.first == id || !quotePlan.canAct)\n                                    Button(tr(\"למטה\", \"Down\"), systemImage: \"arrow.down\",\n                                           action: quotePlan.action(.move(id, 1), binding: binding))\n                                        .labelStyle(.iconOnly).disabled(plan.selectedIDs.last == id || !quotePlan.canAct)\n                                }\n                            }\n                        }\n                    }\n                    Button(tr(\"סקירת הציטוטים שנבחרו\", \"Review selected quotations\"),\n                           action: quotePlan.action(.beginReview, binding: binding))\n                        .disabled(plan.selectedIDs.isEmpty || !quotePlan.canAct)\n                        .accessibilityIdentifier(\"pinkha-quote-plan-review\")\n                } else {\n                    ForEach(plan.selectedIDs, id: \\.self) { id in\n                        if let source = plan.input.source(for: id) {\n                            Button(action: quotePlan.action(.select(id), binding: binding)) {\n                                HStack {\n                                    if plan.currentID == id { Image(systemName: \"arrowtriangle.forward.fill\") }\n                                    quotePlanSourceLabel(source)\n                                    Spacer()\n                                    Text(quotePlanOutcome(plan.outcomes[id] ?? .pending)).font(.caption)\n                                }\n                            }\n                            .disabled(!quotePlan.canAct || plan.phase != .reviewing)\n                            .accessibilityIdentifier(\"pinkha-quote-plan-review-choice-\\(id.uuidString)\")\n                        }\n                    }\n                    if let source = plan.currentSource {\n                        if let excerpt = source.excerpt {\n                            Text(excerpt.text).lineLimit(8).textSelection(.enabled)\n                                .accessibilityIdentifier(\"pinkha-quote-plan-retained-preview\")\n                        }\n                        Button(tr(\"קריאת הקטע המלא שנשמר\", \"Read the complete retained excerpt\"),\n                               action: quotePlan.action(.preview(source.id), binding: binding))\n                            .disabled(!quotePlan.canAct || plan.phase != .reviewing)\n                            .accessibilityIdentifier(\"pinkha-quote-plan-read\")\n                        HStack {\n                            Button(tr(\"הקודם\", \"Previous\"), action: quotePlan.action(.step(-1), binding: binding))\n                                .disabled(plan.selectedIDs.first == source.id || !quotePlan.canAct)\n                            Spacer()\n                            Button(tr(\"הבא\", \"Next\"), action: quotePlan.action(.step(1), binding: binding))\n                                .disabled(plan.selectedIDs.last == source.id || !quotePlan.canAct)\n                        }\n                        Button(tr(\"הכנסת הציטוט הזה למסמך\", \"Insert this quotation into the document\"),\n                               systemImage: \"text.badge.plus\",\n                               action: quotePlan.action(.insert, binding: binding))\n                            .disabled(!quotePlan.canAct || plan.phase != .reviewing || plan.outcomes[source.id] != .pending)\n                            .accessibilityIdentifier(\"pinkha-quote-plan-insert\")\n                        Button(tr(\"דילוג על הציטוט הזה\", \"Skip this quotation\"),\n                               action: quotePlan.action(.skip, binding: binding))\n                            .disabled(!quotePlan.canAct || plan.phase != .reviewing || plan.outcomes[source.id] != .pending)\n                    }\n                    Text(tr(\"\\(plan.confirmedCount) הכנסות קיבלו אישור.\", \"\\(plan.confirmedCount) insertions were acknowledged.\"))\n                        .font(.caption).accessibilityIdentifier(\"pinkha-quote-plan-acknowledged\")\n                    if plan.phase == .stopped {\n                        Text(tr(\"התכנית נעצרה. בדוק את המסמך ואת המקורות לפני הכנה חדשה. הכנסה שלא אומתה לא תישלח שוב מתכנית זו.\",\n                                \"The plan stopped. Check the document and sources before preparing again. An unconfirmed insertion will not be resubmitted from this plan.\"))\n                            .foregroundStyle(Color.Text.secondary)\n                            .accessibilityIdentifier(\"pinkha-quote-plan-stopped\")\n                    }\n                }\n                Button(tr(\"סגירת תכנית ההכנה\", \"Close preparation plan\"), action: quotePlan.closeAction(binding))\n                    .accessibilityIdentifier(\"pinkha-quote-plan-close\")\n            }\n            if quotePlan.plan?.isBusy == true {\n                ProgressView(tr(\"ממתין לחזרת הפעולה המקורית…\", \"Waiting for the original operation to return…\"))\n                    .accessibilityIdentifier(\"pinkha-quote-plan-operation-pending\")\n            } else if quotePlan.isReturning {\n                ProgressView(tr(\"בודק חזרה לאותה קבוצת מקורות…\", \"Checking return to the same collected group…\"))\n            }\n        } header: {\n            Text(tr(\"ציטוטים לכתיבה\", \"Quotations for writing\"))\n        } footer: {\n            Text(tr(\"זהו סדר הכנה בלבד. כל ציטוט מוכנס בפעולה נפרדת למקום ההכנסה המקורי; אין הכנסה אוטומטית או הבטחה לסדר הבלוקים במסמך.\",\n                    \"This is a preparation order. Each quotation requires its own action at the original insertion location; there is no automatic insertion or guarantee of document block order.\"))\n        }\n        .accessibilityIdentifier(\"pinkha-quote-plan\")\n    }\n\n    private func quotePlanSourceLabel(_ source: PinkhaCollectedSource) -> some View {\n        let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)\n        return VStack(alignment: .leading, spacing: 3) {\n            Text(choice.referenceTitle)\n            Text(choice.providerID).font(.caption).foregroundStyle(Color.Text.secondary)\n            if let edition = choice.versionTitle { Text(edition).font(.caption) }\n            if let license = choice.license { Text(license).font(.caption).foregroundStyle(Color.Text.secondary) }\n        }\n    }\n\n    private func quotePlanOutcome(_ outcome: PinkhaResearchQuotePlan.Outcome) -> String {\n        switch outcome {\n        case .pending: tr(\"ממתין\", \"Pending\")\n        case .confirmed: tr(\"הכנסה אושרה\", \"Insertion acknowledged\")\n        case .unconfirmed: tr(\"הכנסה לא אומתה\", \"Insertion unconfirmed\")\n        case .skipped: tr(\"דולג\", \"Skipped\")\n        }\n    }\n\n    private func quotePlanReview(_ child: PinkhaResearchQuotePlanPresentation.Preview) -> some View {\n        let binding = quotePlanBinding\n        return PinkhaCollectedSourceReviewView(model: model, source: child.source, presentation: .init(\n            controls: AnyView(Text(tr(\"קריאה בלבד; חזור לתכנית כדי להכניס ציטוט.\",\n                                      \"Read only; return to the plan to insert a quotation.\"))),\n            isCurrent: { quotePlan.previewIsCurrent(child, binding: binding) },\n            validate: { try await quotePlan.validatePreview(child, binding: binding) },\n            readerWillOpen: { try quotePlan.readerWillOpen(child, input: $0, binding: binding) },\n            retry: { quotePlan.retryPreview(child, binding: binding) },\n            retire: { quotePlan.closePreview(child) }))\n            .id(child.renderID)\n"
+      },
+      {
+        "operation": "insert",
+        "beforeStartByte": 59508,
+        "beforeEndByte": 59508,
+        "afterStartByte": 73442,
+        "afterEndByte": 89891,
+        "before": "",
+        "after": "\n\n@Observable\n@MainActor\nfinal class PinkhaResearchQuotePlanPresentation {\n    typealias Plan = PinkhaResearchQuotePlan\n    typealias Input = Plan.Input\n\n    struct Context: Equatable {\n        let owner: ObjectIdentifier\n        let space: Data\n        let object: Data\n        let group: Data\n        let target: Data?\n        let snapshotID: UUID?\n        let canEdit: Bool\n        let isLoading: Bool\n        let isSaving: Bool\n        let modalFree: Bool\n\n        init(owner: AnyObject, spaceID: String, objectID: String, group: String,\n             targetBlockID: String?, snapshotID: UUID?, canEdit: Bool,\n             isLoading: Bool, isSaving: Bool, modalFree: Bool) {\n            self.owner = ObjectIdentifier(owner)\n            space = Data(spaceID.utf8)\n            object = Data(objectID.utf8)\n            self.group = Data(group.utf8)\n            target = targetBlockID.map { Data($0.utf8) }\n            self.snapshotID = snapshotID\n            self.canEdit = canEdit\n            self.isLoading = isLoading\n            self.isSaving = isSaving\n            self.modalFree = modalFree\n        }\n\n        var ready: Bool { canEdit && !isLoading && !isSaving && modalFree && snapshotID != nil }\n        func sameScope(as other: Self) -> Bool {\n            owner == other.owner && space == other.space && object == other.object\n                && group == other.group && target == other.target\n        }\n    }\n\n    /// This adapter calls the existing model/owner. Injected fixture closures\n    /// exercise this consumer, not native authorization or persistence.\n    @MainActor\n    final class Binding {\n        let context: () -> Context\n        let input: () throws -> Input\n        let validateSnapshot: (Input) throws -> Void\n        let read: (Input) async throws -> Void\n        let insert: (Plan.Request) async throws -> Void\n\n        init(context: @escaping () -> Context, input: @escaping () throws -> Input,\n             validateSnapshot: @escaping (Input) throws -> Void,\n             read: @escaping (Input) async throws -> Void,\n             insert: @escaping (Plan.Request) async throws -> Void) {\n            self.context = context\n            self.input = input\n            self.validateSnapshot = validateSnapshot\n            self.read = read\n            self.insert = insert\n        }\n    }\n\n    enum Command {\n        case toggle(UUID), move(UUID, Int), beginReview, select(UUID), step(Int), skip, insert, preview(UUID)\n        var sourceID: UUID? {\n            switch self {\n            case .toggle(let id), .move(let id, _), .select(let id), .preview(let id): id\n            default: nil\n            }\n        }\n    }\n\n    struct Preview: Identifiable {\n        let id: UUID\n        let renderID: UUID\n        let planID: UUID\n        let input: Input\n        let source: PinkhaCollectedSource\n    }\n\n    private(set) var plan: Plan?\n    private(set) var isPreparing = false\n    private(set) var error: Error?\n    private(set) var preview: Preview?\n    private(set) var dismissingPreviewID: UUID?\n    private(set) var isReturning = false\n    private(set) var visible = false\n    private var epoch = UUID()\n    private var current: Context?\n    private var prepareID: UUID?\n    private var returnID: UUID?\n    private var pendingPreview: Preview?\n    @ObservationIgnored private var readTask: Task<Void, Never>?\n    @ObservationIgnored private var writeTask: Task<Void, Never>?\n\n    var isBusy: Bool { isPreparing || isReturning || plan?.isBusy == true }\n    var isActive: Bool { isPreparing || hasPreview || (plan != nil && plan?.phase != .retired) }\n    var hasPreview: Bool { preview != nil || dismissingPreviewID != nil || isReturning }\n    var hasUnconfirmedInsertion: Bool { plan?.outcomes.values.contains(.unconfirmed) == true }\n    var canStart: Bool {\n        visible && current?.ready == true && !isBusy && !hasPreview && !hasUnconfirmedInsertion\n            && (plan == nil || plan?.phase == .retired || plan?.phase == .stopped)\n    }\n    var canAct: Bool {\n        visible && current?.ready == true && !isBusy && !hasPreview\n            && plan?.phase != .retired && plan?.phase != .stopped\n    }\n\n    func appear(_ binding: Binding) {\n        if visible { observe(binding.context()); return }\n        retire()\n        visible = true\n        current = binding.context()\n    }\n\n    func observe(_ context: Context) {\n        guard visible else { return }\n        if let current, current != context {\n            let ownWrite = plan?.isBusy == true\n                && (plan?.phase == .inserting || plan?.phase == .refreshing)\n            if !(ownWrite && current.sameScope(as: context) && context.canEdit && context.modalFree) {\n                retire()\n            }\n        }\n        current = context\n    }\n\n    func disappear() {\n        visible = false\n        retire()\n    }\n\n    func retire() {\n        epoch = UUID()\n        prepareID = nil\n        returnID = nil\n        isPreparing = false\n        isReturning = false\n        readTask?.cancel()\n        readTask = nil\n        plan?.retire()\n        if let preview {\n            pendingPreview = preview\n            dismissingPreviewID = preview.id\n        }\n        preview = nil\n        // The write Task and original Plan reservation are intentionally retained\n        // until the actual operation returns. UI cancellation is not a drain.\n    }\n\n    func prepareAction(_ binding: Binding) -> () -> Void {\n        let renderedEpoch = epoch\n        let renderedContext = binding.context()\n        return { [weak self] in\n            guard let self, self.epoch == renderedEpoch, self.canStart,\n                  self.current == renderedContext, binding.context() == renderedContext else { return }\n            let input: Input\n            do {\n                input = try binding.input()\n                try binding.validateSnapshot(input)\n                guard input.sourceSnapshotID == renderedContext.snapshotID else { return }\n            } catch {\n                self.error = error\n                return\n            }\n            self.plan?.retire()\n            self.epoch = UUID()\n            let admittedEpoch = self.epoch\n            let requestID = UUID()\n            self.prepareID = requestID\n            self.isPreparing = true\n            self.error = nil\n            self.readTask = Task { @MainActor [weak self] in\n                defer {\n                    if let self, self.prepareID == requestID {\n                        self.prepareID = nil\n                        self.isPreparing = false\n                        self.readTask = nil\n                    }\n                }\n                do {\n                    try Task.checkCancellation()\n                    try await binding.read(input)\n                    try Task.checkCancellation()\n                    guard let self, self.visible, self.epoch == admittedEpoch,\n                          self.prepareID == requestID,\n                          binding.context() == renderedContext else { return }\n                    try binding.validateSnapshot(input)\n                    self.plan = Plan(input: input)\n                    self.current = binding.context()\n                } catch {\n                    if let self, self.epoch == admittedEpoch, self.prepareID == requestID {\n                        self.error = error\n                    }\n                }\n            }\n        }\n    }\n\n    /// Both the production Buttons and the fixtures use this exact factory.\n    /// Retained actions carry the rendered plan, visit, scope and revision.\n    func action(_ command: Command, binding: Binding) -> () -> Void {\n        let renderedPlan = plan\n        let renderedEpoch = epoch\n        let renderedContext = binding.context()\n        let action = plan?.action(for: command.sourceID ?? plan?.currentID)\n        return { [weak self, weak renderedPlan] in\n            guard let self, let renderedPlan, let action,\n                  self.plan === renderedPlan, self.epoch == renderedEpoch, self.canAct,\n                  self.current == renderedContext, binding.context() == renderedContext,\n                  renderedPlan.accepts(action) else { return }\n            do { try binding.validateSnapshot(renderedPlan.input) }\n            catch { self.error = error; self.retire(); return }\n            switch command {\n            case .toggle: _ = renderedPlan.toggle(action)\n            case .move(_, let distance): _ = renderedPlan.move(action, by: distance)\n            case .beginReview: _ = renderedPlan.beginReview(action)\n            case .select: _ = renderedPlan.select(action)\n            case .step(let distance): _ = renderedPlan.step(action, by: distance)\n            case .skip: _ = renderedPlan.skip(action)\n            case .insert:\n                guard let attempt = renderedPlan.reserve(action) else { return }\n                self.startInsertion(attempt, plan: renderedPlan, epoch: renderedEpoch,\n                                    scope: renderedContext, binding: binding)\n            case .preview(let sourceID):\n                guard let source = renderedPlan.input.source(for: sourceID), source.capturedDocument != nil else { return }\n                renderedPlan.invalidateActions()\n                self.preview = Preview(id: UUID(), renderID: UUID(), planID: renderedPlan.id,\n                                       input: renderedPlan.input, source: source)\n            }\n        }\n    }\n\n    private func startInsertion(_ attempt: Plan.Attempt, plan: Plan, epoch: UUID,\n                                scope: Context, binding: Binding) {\n        writeTask = Task { @MainActor [self] in\n            await plan.perform(attempt, validate: { [weak self] in\n                guard let self, self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,\n                                                   allowsOwnSaving: false) else { throw Plan.Failure.staleAction }\n                try binding.validateSnapshot(attempt.input)\n                try await binding.read(attempt.input)\n                try Task.checkCancellation()\n                guard self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,\n                                          allowsOwnSaving: false) else { throw Plan.Failure.staleAction }\n                try binding.validateSnapshot(attempt.input)\n            }, operation: { [weak self] request in\n                guard let self, self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,\n                                                   allowsOwnSaving: false) else { throw Plan.Failure.staleAction }\n                try binding.validateSnapshot(attempt.input)\n                try await binding.insert(request)\n            }, refresh: { [weak self] in\n                guard let self, self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,\n                                                   allowsOwnSaving: true) else { throw Plan.Failure.staleAction }\n                let input = try binding.input()\n                try binding.validateSnapshot(input)\n                try attempt.input.validateSources(input.sources, spaceID: input.spaceID,\n                                                   objectID: input.objectID, group: input.group)\n                try await binding.read(input)\n                try Task.checkCancellation()\n                guard self.currentAttempt(plan, epoch: epoch, scope: scope, binding: binding,\n                                          allowsOwnSaving: true) else { throw Plan.Failure.staleAction }\n                try binding.validateSnapshot(input)\n                self.current = binding.context()\n                return input\n            })\n            if self.plan === plan {\n                self.current = binding.context()\n                self.error = plan.error\n            }\n            self.writeTask = nil\n        }\n    }\n\n    private func currentAttempt(_ plan: Plan, epoch: UUID, scope: Context,\n                                binding: Binding, allowsOwnSaving: Bool) -> Bool {\n        let now = binding.context()\n        guard visible, self.epoch == epoch, self.plan === plan, plan.phase != .retired,\n              !hasPreview, now.sameScope(as: scope), now.canEdit, now.modalFree else { return false }\n        if allowsOwnSaving { return now.ready }\n        return now == scope && now.ready\n    }\n\n    func previewIsCurrent(_ child: Preview, binding: Binding) -> Bool {\n        guard visible, preview?.id == child.id, preview?.renderID == child.renderID,\n              plan?.id == child.planID, plan?.phase != .retired,\n              plan?.input == child.input, current == binding.context(), current?.ready == true else { return false }\n        return (try? binding.validateSnapshot(child.input)) != nil\n    }\n\n    func validatePreview(_ child: Preview, binding: Binding) async throws {\n        guard previewIsCurrent(child, binding: binding) else { throw Plan.Failure.staleAction }\n        try await binding.read(child.input)\n        try Task.checkCancellation()\n        guard previewIsCurrent(child, binding: binding) else { throw Plan.Failure.staleAction }\n        try binding.validateSnapshot(child.input)\n    }\n\n    func retryPreview(_ child: Preview, binding: Binding) {\n        guard previewIsCurrent(child, binding: binding) else { return }\n        preview = Preview(id: child.id, renderID: UUID(), planID: child.planID,\n                          input: child.input, source: child.source)\n    }\n\n    func closePreview(_ child: Preview) {\n        guard preview?.id == child.id, preview?.renderID == child.renderID else { return }\n        pendingPreview = child\n        dismissingPreviewID = child.id\n        preview = nil\n        plan?.invalidateActions()\n    }\n\n    func previewDidDismiss(_ id: UUID?, binding: Binding) {\n        guard let id, dismissingPreviewID == id, let child = pendingPreview, child.id == id else { return }\n        dismissingPreviewID = nil\n        pendingPreview = nil\n        guard visible, let plan, plan.id == child.planID, plan.phase != .retired,\n              plan.input == child.input, current == binding.context(), current?.ready == true else { return }\n        let request = UUID()\n        let capturedEpoch = epoch\n        returnID = request\n        isReturning = true\n        readTask = Task { @MainActor [weak self, weak plan] in\n            defer {\n                if let self, self.returnID == request {\n                    self.returnID = nil\n                    self.isReturning = false\n                    self.readTask = nil\n                }\n            }\n            do {\n                try await binding.read(child.input)\n                try Task.checkCancellation()\n                guard let self, let plan, self.returnID == request, self.epoch == capturedEpoch,\n                      self.visible, self.plan === plan, self.current == binding.context() else { return }\n                try binding.validateSnapshot(child.input)\n                plan.invalidateActions()\n            } catch {\n                if let self, self.returnID == request, self.epoch == capturedEpoch {\n                    self.error = error\n                    self.retire()\n                }\n            }\n        }\n    }\n\n\n    /// A retained Close belongs to the rendered plan and visit. It remains\n    /// available during a real admitted operation, but cannot retire its successor.\n    func closeAction(_ binding: Binding) -> () -> Void {\n        let renderedPlan = plan\n        let renderedEpoch = epoch\n        let renderedOwner = binding.context().owner\n        return { [weak self, weak renderedPlan] in\n            guard let self, let renderedPlan, self.visible,\n                  self.plan === renderedPlan, self.epoch == renderedEpoch,\n                  binding.context().owner == renderedOwner else { return }\n            self.retire()\n        }\n    }\n\n    func readerWillOpen(_ child: Preview, input: PinkhaCollectedSourceReview.Input,\n                        binding: Binding) throws {\n        guard previewIsCurrent(child, binding: binding), input.sourceID == child.source.id,\n              input.sourceSnapshotID == child.input.sourceSnapshotID else {\n            throw Plan.Failure.staleAction\n        }\n        _ = try input.source(in: child.input.sources, spaceID: child.input.spaceID, objectID: child.input.objectID)\n        try binding.validateSnapshot(child.input)\n        retire()\n        // The unchanged renderer immediately calls its original model.openSource.\n    }\n}\n"
+      }
+    ],
+    "operationCount": 17,
+    "forwardExact": true,
+    "inverseExact": true
+  },
+  "unchangedCoreAndCoreFixture": [
+    {
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-quote-plan-r37/source/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuotePlan.swift",
+      "bytes": 9045,
+      "sha256": "c46c72ba66fbc18dfeeb0f60a67bae04a10d91c7a695300c4b5125107c9a82e0",
+      "gitBlob": "6525b78b4c57b17ca4c188b3ad98f8a1d2df8851",
+      "mode": "100644",
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchQuotePlan.swift"
+    },
+    {
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-quote-plan-r37/source/Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuotePlanTests.swift",
+      "bytes": 18696,
+      "sha256": "16d8d138120d7d1fed502e2bb1938795419a943c378fb52f593be270f0aa7a3d",
+      "gitBlob": "06387c69cfbf8c8d0981622b54189e174f887f0e",
+      "mode": "100644",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuotePlanTests.swift"
+    }
+  ],
+  "unchangedRegister": {
+    "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-source-quote-plan-r37/source/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+    "bytes": 229698,
+    "sha256": "c0720013599abf59125431e6541bed0803f05c2596072ad5977c1fb81777e678",
+    "gitBlob": "792d8c9133683f79a51ce2347a766c32555c7f4c",
+    "mode": "100644",
+    "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md"
+  },
+  "oldCore20App26MethodsExact": true,
+  "newAppMethods": 2,
+  "runtime": "NOT_RUN"
+}

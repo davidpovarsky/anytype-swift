@@ -1,0 +1,475 @@
+{
+  "schema": "original-r37-genuine-methods/2",
+  "fixtures": [
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuotePlanPresentationTests.swift",
+      "target": "AnytypeTests",
+      "methodCount": 28,
+      "methods": [
+        {
+          "name": "testPrepareButtonUsesTheCompleteOriginalInputIncludingLinkOnlyCaptures",
+          "startByte": 6518,
+          "endByte": 6956,
+          "bytes": 438,
+          "sha256": "01dd8fb13ebbe6d0d47db15470f0c82e1efeb3697c8b064b0d1fc6f4653a3fba",
+          "line": 145
+        },
+        {
+          "name": "testRetainedPrepareButtonCannotAdmitAfterCloseAndReopenWithIdenticalInput",
+          "startByte": 6958,
+          "endByte": 7370,
+          "bytes": 412,
+          "sha256": "08d2a317f57cef3d824e7d300967e9d47bb3421ffa8b92671eeb3276de4bddd3",
+          "line": 155
+        },
+        {
+          "name": "testPrepareActionRejectsAReplacedModelBeforeAnyRead",
+          "startByte": 7372,
+          "endByte": 7692,
+          "bytes": 320,
+          "sha256": "daec5b960b81e2d3e07d010ab519ce5bc218ae2f506a4275517669bd06c8d52e",
+          "line": 167
+        },
+        {
+          "name": "testSuspendedPreparationCannotReopenARetiredVisit",
+          "startByte": 7694,
+          "endByte": 8348,
+          "bytes": 654,
+          "sha256": "e98549072a90d1ddde74902afb0752c8d8ac68fc8a2f1bbb502512860a1db682",
+          "line": 177
+        },
+        {
+          "name": "testRepeatedAppearWhileAlreadyVisibleDoesNotReplaceAcceptedPlan",
+          "startByte": 8350,
+          "endByte": 8679,
+          "bytes": 329,
+          "sha256": "37e8c9528afb8534211aa5d4d3933851f5986235d32adebca7011b5dde972417",
+          "line": 195
+        },
+        {
+          "name": "testActualSelectionAndReorderFactoriesChangeOnlyLocalOrder",
+          "startByte": 8681,
+          "endByte": 9250,
+          "bytes": 569,
+          "sha256": "2c252149609f3bf85e1f1cea8031e1c83e27938aa31014cc51b84a43e0f984d3",
+          "line": 204
+        },
+        {
+          "name": "testRetainedInsertButtonCannotResampleANewDirectSelection",
+          "startByte": 9252,
+          "endByte": 9680,
+          "bytes": 428,
+          "sha256": "b25fe695d6512f3622b4cd4cdf1ee1caf1d471e1e165a8c49f229e9b8fcb5b41",
+          "line": 219
+        },
+        {
+          "name": "testRetainedInsertButtonCannotAdmitIntoAReplacementVisit",
+          "startByte": 9682,
+          "endByte": 10098,
+          "bytes": 416,
+          "sha256": "d006621b4d9daa198d1f00608091d7aa9226f2b8b56e8357190d2a89039b89ff",
+          "line": 231
+        },
+        {
+          "name": "testRawUTF8InsertionLocationChangeRefusesTheSavedActionBeforeAdmission",
+          "startByte": 10100,
+          "endByte": 10531,
+          "bytes": 431,
+          "sha256": "3dcd100b000dec6b62b8427326228838bf46e290de17b47c189ee90636d002b0",
+          "line": 243
+        },
+        {
+          "name": "testPermissionOrCompetingModalChangeIsCheckedAtActualButtonAdmission",
+          "startByte": 10533,
+          "endByte": 11003,
+          "bytes": 470,
+          "sha256": "6cb17361dbf40356fe1aea65c832dd9a84c43be3dcf1f9f006638b15fb8c7432",
+          "line": 255
+        },
+        {
+          "name": "testRetirementDuringActualSuspendedPreInsertReadHoldsSlotAndPreventsWrite",
+          "startByte": 11005,
+          "endByte": 11713,
+          "bytes": 708,
+          "sha256": "101da4e7c1394954bed774e04a5c10f7468332ca31dbcfec3ebb6b2c2b9a5c3c",
+          "line": 267
+        },
+        {
+          "name": "testForeignSnapshotDuringReadCannotReachTheOriginalWriteClosure",
+          "startByte": 11715,
+          "endByte": 12346,
+          "bytes": 631,
+          "sha256": "084b790d05ad9c2799e8017b39d8bfcbbcb81e2c8a413065b124ca60b52036d5",
+          "line": 285
+        },
+        {
+          "name": "testOwnSavingAndNewOriginalSnapshotRebindAfterACKWithoutAutomaticNext",
+          "startByte": 12348,
+          "endByte": 13488,
+          "bytes": 1140,
+          "sha256": "25543ec219c8590759de1f890f8478841fc8c734e02073e352092530dd93dfdc",
+          "line": 302
+        },
+        {
+          "name": "testCloseDuringAdmittedWriteKeepsReservationUntilRealACKAndNeverReopens",
+          "startByte": 13490,
+          "endByte": 14425,
+          "bytes": 935,
+          "sha256": "70e16ab2e949c0128a2bdcabc82b05db4a25d4204b2f5fb148c68e9fbc9f48aa",
+          "line": 331
+        },
+        {
+          "name": "testUncertainOriginalWriteIsShownAndCannotBeResubmitted",
+          "startByte": 14427,
+          "endByte": 15382,
+          "bytes": 955,
+          "sha256": "a7f17dafb98f2dec8f9d7ebc75ac12184f2d34f0ffaa8b4e611ed70bc9d1aa55",
+          "line": 354
+        },
+        {
+          "name": "testPostACKHiddenCaptureChangeKeepsACKButStopsTheRemainingPlan",
+          "startByte": 15384,
+          "endByte": 16109,
+          "bytes": 725,
+          "sha256": "b0f24dc25ee72e7e44c2e0705fc8b8ef2220c2d053678e246122eb7a8c9f589f",
+          "line": 377
+        },
+        {
+          "name": "testActualSavedPreviewCarriesOriginalSourceAndBlocksInsertionUntilMatchingDismissal",
+          "startByte": 16111,
+          "endByte": 17365,
+          "bytes": 1254,
+          "sha256": "9d375b49ca407103a4462dc77bca633625016e70ef5c7457e80b0d946072cd9d",
+          "line": 394
+        },
+        {
+          "name": "testRealChildReturnRechecksFullGroupAcrossASuspension",
+          "startByte": 17367,
+          "endByte": 18251,
+          "bytes": 884,
+          "sha256": "2306ad3596446a41b71157b6da2a76337e171f86b4b8ab2ce47c0639aa6f87f1",
+          "line": 420
+        },
+        {
+          "name": "testRetriedChildRejectsOldRenderedRetireAndValidationCallbacks",
+          "startByte": 18253,
+          "endByte": 19447,
+          "bytes": 1194,
+          "sha256": "2ab12fb54bad0690b5e7716c572aba4e5241e10d5b1b37fd4936c3cab4a55672",
+          "line": 441
+        },
+        {
+          "name": "testOriginalReaderHookConsumesTheCurrentPreviewBeforeTheCallerRouteOnce",
+          "startByte": 19449,
+          "endByte": 20620,
+          "bytes": 1171,
+          "sha256": "bce5fe3310f0d3f11fe6d0a203e6906ad949ace6e5ba52d98e7fe4bf0d63e585",
+          "line": 465
+        },
+        {
+          "name": "testReaderHookRejectsSameCaptureUUIDWithChangedOriginalPayload",
+          "startByte": 20622,
+          "endByte": 21615,
+          "bytes": 993,
+          "sha256": "26e3be5436ec53aefcf82ec2b0489a7b8baff887215b7f73586e00f549feadd3",
+          "line": 486
+        },
+        {
+          "name": "testAHiddenGroupMemberChangeInvalidatesPreviewValidation",
+          "startByte": 21617,
+          "endByte": 22498,
+          "bytes": 881,
+          "sha256": "6e7dc81cbb1e03436abd739ee618d0580fadbdd87ae2680b02e23aa14576eda2",
+          "line": 503
+        },
+        {
+          "name": "testPrepareFailureSettlesItsReadSlotWithoutCreatingAPlan",
+          "startByte": 22500,
+          "endByte": 23042,
+          "bytes": 542,
+          "sha256": "8725765cb3d8b5186ef0289e2c676e490b47a4112971f02c4e53ce632a172329",
+          "line": 522
+        },
+        {
+          "name": "testACompetingModalDuringActualWriteRetiresUIButPreservesLaterACK",
+          "startByte": 23044,
+          "endByte": 23833,
+          "bytes": 789,
+          "sha256": "b41c98eabe3f6b17e7ea87f2b2f40d9636e8d5c1031fa65d7c86c32ec0ecf2a8",
+          "line": 535
+        },
+        {
+          "name": "testMatchedDismissalCannotRestoreARetiredParentOrAdvanceAnotherCapture",
+          "startByte": 23835,
+          "endByte": 24441,
+          "bytes": 606,
+          "sha256": "486d88600954b9ad4ddb7bb07dcc611451c1fe3874d68b044dcdbeb9445c874b",
+          "line": 556
+        },
+        {
+          "name": "testScopeReplacementDuringReadCannotBeAcknowledgedByANewPresentationUUID",
+          "startByte": 24443,
+          "endByte": 25166,
+          "bytes": 723,
+          "sha256": "53e610ed261a1759e030881340fc578ac578cbd7960d1a62dd07ac76477edfaf",
+          "line": 570
+        },
+        {
+          "name": "testRetainedProductionCloseCannotRetireAReplacementPreparationPlan",
+          "startByte": 25167,
+          "endByte": 25847,
+          "bytes": 680,
+          "sha256": "68e276e2e5f204aa4d9929729e1266a4df543dd1fb83761490901afbb10e4623",
+          "line": 588
+        },
+        {
+          "name": "testProductionCloseDuringAdmittedWriteRetiresOnlyUIAndRetainsReservationUntilACK",
+          "startByte": 25849,
+          "endByte": 26769,
+          "bytes": 920,
+          "sha256": "61841e201d1f758cd35aca19b5fa2613fe857effdd8cf3b3df8a04de20859927",
+          "line": 604
+        }
+      ],
+      "assertions": {
+        "XCTAssert": 151,
+        "XCTUnwrap": 11,
+        "XCTFail": 2
+      },
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuotePlanTests.swift",
+      "target": "PinkhaKitTests",
+      "methodCount": 20,
+      "methods": [
+        {
+          "name": "testCompleteOriginalGroupRetainsUnselectedAndLinkOnlyWitnesses",
+          "startByte": 4190,
+          "endByte": 4842,
+          "bytes": 652,
+          "sha256": "d341f215e0e0b294640e6978e05b8d157fdfb38e8626c9954bba7999a7d4d577",
+          "line": 94
+        },
+        {
+          "name": "testLocalPreparationReorderNeverMutatesTheCapturedInputOrTransfer",
+          "startByte": 4844,
+          "endByte": 5585,
+          "bytes": 741,
+          "sha256": "30053fe572cb9a5985e9ee7985499d915bf70caed24f362e6dcdffd0dbb13176",
+          "line": 107
+        },
+        {
+          "name": "testRetainedSelectionActionCannotOperateAfterAnotherSelection",
+          "startByte": 5587,
+          "endByte": 5972,
+          "bytes": 385,
+          "sha256": "70d3ffa221afa63da4fbe34321249441b488126d78d3108759e189b7c167743c",
+          "line": 121
+        },
+        {
+          "name": "testAnEmptyPlanCannotEnterReviewOrReserveAnInsertion",
+          "startByte": 5974,
+          "endByte": 6290,
+          "bytes": 316,
+          "sha256": "15790a0da9db47fd0b57dc51f5567e5e07beecb1fe41ec8fe9efc4e7b365eb15",
+          "line": 130
+        },
+        {
+          "name": "testRepeatedReferencesRemainDistinctCapturesInDirectAndPreviousNextReview",
+          "startByte": 6292,
+          "endByte": 6958,
+          "bytes": 666,
+          "sha256": "5a6839d11daa2c6809a51954048ebe84bcdcc69d4d1093b527b22a2e98aa9ba6",
+          "line": 138
+        },
+        {
+          "name": "testSkipIsExplicitAndCannotBecomeAnInsertionFromThisPlan",
+          "startByte": 6960,
+          "endByte": 7337,
+          "bytes": 377,
+          "sha256": "8091d58993fedea77363363b1f24697d2eca398d82b5ed7249c82ad16b1c87d1",
+          "line": 151
+        },
+        {
+          "name": "testReservationIsSynchronousAndDuplicatePerformDoesNotReleaseTheRealSlot",
+          "startByte": 7339,
+          "endByte": 8355,
+          "bytes": 1016,
+          "sha256": "84c07eb63f8004a8f3a6201d16f933c812905eeb81f0555ac44ee1373c0ff372",
+          "line": 160
+        },
+        {
+          "name": "testOriginalFullReadFailureMakesNoInsertionAndProvidesNoBlindRetry",
+          "startByte": 8357,
+          "endByte": 9018,
+          "bytes": 661,
+          "sha256": "f1478750a9a8e62c3299d5fe6f112ec5828e9ce03cadd615fc1718fb260d5714",
+          "line": 182
+        },
+        {
+          "name": "testHiddenLinkOnlyPayloadChangeFailsFullGroupAdmission",
+          "startByte": 9020,
+          "endByte": 9790,
+          "bytes": 770,
+          "sha256": "db7afbf15fe9f8ef5e566adeb4cbe2568c0d6294b6c2c9d933886770927658af",
+          "line": 196
+        },
+        {
+          "name": "testInsertionReceivesTheCompleteOriginalTransferAndCaptureUUID",
+          "startByte": 9792,
+          "endByte": 10541,
+          "bytes": 749,
+          "sha256": "5a0c53d79dce3817a102dff5eb0489bb42a7fc777764bdc3d6303c02558bec5d",
+          "line": 211
+        },
+        {
+          "name": "testPositiveAcknowledgementRebindsOnlyTheActualSameGroupSnapshotAndDoesNotDispatchNext",
+          "startByte": 10543,
+          "endByte": 11732,
+          "bytes": 1189,
+          "sha256": "aa8da09cdddc608bb53a24dd7482fa38b9e97629fde6463aa31a659c5e9f3a2b",
+          "line": 225
+        },
+        {
+          "name": "testFailureAfterDispatchIsUnconfirmedAndCannotRetry",
+          "startByte": 11734,
+          "endByte": 12440,
+          "bytes": 706,
+          "sha256": "706ad417be4a9c22a048b302d87e217168fd2562d23e6cddbec94fddcb8274bb",
+          "line": 247
+        },
+        {
+          "name": "testCancelledBeforeValidationPerformsNoReadOrWrite",
+          "startByte": 12442,
+          "endByte": 13291,
+          "bytes": 849,
+          "sha256": "589d53ab86d08a6c70265392402afc3d050f15039bca88d805352e7ddf575380",
+          "line": 263
+        },
+        {
+          "name": "testCancellationAfterDispatchPreservesTheOriginalPositiveACK",
+          "startByte": 13293,
+          "endByte": 14164,
+          "bytes": 871,
+          "sha256": "f2552a20317503e86c003c0b06f1450b90d07318b4a456d9b949490a9adf9522",
+          "line": 284
+        },
+        {
+          "name": "testRetirementDuringOriginalWriteKeepsReservationUntilRealReturnAndCannotRestoreUI",
+          "startByte": 14166,
+          "endByte": 15149,
+          "bytes": 983,
+          "sha256": "fd150c3e7ca305a2bc76e83ebdadae40e380c8a2065dcb8d836e800340dc02f3",
+          "line": 306
+        },
+        {
+          "name": "testRetirementDuringSuspendedFullReadPreventsDispatch",
+          "startByte": 15151,
+          "endByte": 15953,
+          "bytes": 802,
+          "sha256": "3a98568bebaa6640a8fc41db29d8990f2558f04570136b9e459b772b76ffe3d4",
+          "line": 330
+        },
+        {
+          "name": "testPostACKChangedHiddenMemberKeepsConfirmedOutcomeButStopsFurtherAdmission",
+          "startByte": 15955,
+          "endByte": 16689,
+          "bytes": 734,
+          "sha256": "7c9532980bb99b6de47d614f809cd06f04b22496b2db14a4b91f58ad3662f30a",
+          "line": 350
+        },
+        {
+          "name": "testRawUnicodeScopeAndCompleteOrderingMustSurviveRefresh",
+          "startByte": 16691,
+          "endByte": 17446,
+          "bytes": 755,
+          "sha256": "1ab2bf37dc6491835b4ce170baefd2185b4248a1bec6012dec8d31327ea5403c",
+          "line": 364
+        },
+        {
+          "name": "testAPlanCannotConsumeAnotherPlansActionOrAFinishedAttemptAgain",
+          "startByte": 17448,
+          "endByte": 18228,
+          "bytes": 780,
+          "sha256": "4bddcd858eaddcb2a10449536f82158dea833f989c88d406d011c10c6162f68a",
+          "line": 378
+        },
+        {
+          "name": "testPreviewStyleRevisionInvalidationDoesNotChangeTheInputOrAllowARetainedAction",
+          "startByte": 18230,
+          "endByte": 18693,
+          "bytes": 463,
+          "sha256": "eafc6f54b2bb3b72dca301f16ba1f36014cde7e9a075fd075d0a87e72d8f9b90",
+          "line": 392
+        }
+      ],
+      "assertions": {
+        "XCTAssert": 109,
+        "XCTUnwrap": 17,
+        "XCTFail": 0
+      },
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "originalSevenMethods": [
+    {
+      "name": "testRequestRetainsOriginalTransferAndCaptureIdentity",
+      "startByte": 2461,
+      "endByte": 3405,
+      "bytes": 944,
+      "sha256": "85f1aa540592e0324b518d8bd993c6e0214d5b25ab8692014ace4640b2878fbe",
+      "line": 52
+    },
+    {
+      "name": "testCurrentCaptureMustMatchEveryOriginalPayloadByteAndTimestamp",
+      "startByte": 3407,
+      "endByte": 5334,
+      "bytes": 1927,
+      "sha256": "a0aaa8b1e44158ee9213136079bc47d4454b5e19711cf40c6856b3ea0df99227",
+      "line": 68
+    },
+    {
+      "name": "testLinkOnlyAndUnqualifiedLegacyCapturesCannotBecomeTransferRequests",
+      "startByte": 5336,
+      "endByte": 6376,
+      "bytes": 1040,
+      "sha256": "07b59b4c60e70c9ff7b597b4c85c017275514fa639715e46138398e51adce162",
+      "line": 101
+    },
+    {
+      "name": "testSynchronousAdmissionAndDuplicatePerformDispatchOnlyOnce",
+      "startByte": 6378,
+      "endByte": 7731,
+      "bytes": 1353,
+      "sha256": "e9ccff026818d2dd3691242652246d7a6119ba8af783c5447b3339211a25dafe",
+      "line": 118
+    },
+    {
+      "name": "testCancellationBeforeDispatchDoesNotInvokeTheOperation",
+      "startByte": 7733,
+      "endByte": 8598,
+      "bytes": 865,
+      "sha256": "02612cb501d1fd933ab210aa499c9cab66c9e6bc2c1203f3e2c83ecc2cee5951",
+      "line": 149
+    },
+    {
+      "name": "testOriginalOperationAcknowledgementSurvivesPostDispatchCancellation",
+      "startByte": 8600,
+      "endByte": 9591,
+      "bytes": 991,
+      "sha256": "0576e2f4b439eeee940adfd7ab279016d3d39962f0bd9893e6a71c0580fceafa",
+      "line": 171
+    },
+    {
+      "name": "testUncertainFailureAndRetiredPresentationNeverRetryOrPublishLate",
+      "startByte": 9593,
+      "endByte": 11479,
+      "bytes": 1886,
+      "sha256": "ab397606b3b33bb2dbb1afc956adccd287cd2700a8645c8ef381bd59857930cf",
+      "line": 196
+    }
+  ],
+  "allOriginalSevenAndR1FortySixPreserved": true,
+  "runtime": "NOT_RUN"
+}
