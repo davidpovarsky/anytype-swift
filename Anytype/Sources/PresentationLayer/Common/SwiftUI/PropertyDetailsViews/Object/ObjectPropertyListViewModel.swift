@@ -61,6 +61,7 @@ final class ObjectPropertyListWorkflow {
         case clear
         case duplicate
         case archive
+        case unlink
     }
 
     let scope: Scope
@@ -77,6 +78,8 @@ final class ObjectPropertyListWorkflow {
     private(set) var operationError: String?
     private(set) var knownDuplicateID: String?
     private(set) var knownArchivedID: String?
+    private(set) var unlinkTargetID: String?
+    @ObservationIgnored private var unlinkOperationID: UUID?
     private(set) var originalOperationReturned = false
 
     @ObservationIgnored
@@ -178,6 +181,8 @@ final class ObjectPropertyListWorkflow {
         operationError = nil
         knownDuplicateID = nil
         knownArchivedID = nil
+        unlinkTargetID = nil
+        unlinkOperationID = nil
         originalOperationReturned = false
         return id
     }
@@ -190,6 +195,20 @@ final class ObjectPropertyListWorkflow {
     func recordArchive(_ objectID: String, operation id: UUID) {
         guard operationID == id else { return }
         knownArchivedID = objectID
+    }
+
+    func recordUnlink(_ objectID: String, operation id: UUID) {
+        guard operationID == id, operation == .unlink else { return }
+        unlinkTargetID = objectID
+        unlinkOperationID = id
+    }
+
+    func consumeUnlinkResult(operation id: UUID) -> Bool {
+        guard unlinkOperationID == id, operation == .unlink,
+              originalOperationReturned, !hasUncertainOutcome, canPublish else { return false }
+        unlinkTargetID = nil
+        unlinkOperationID = nil
+        return true
     }
 
     func finishOperation(id: UUID, error: Error?, continuation body: (() -> Bool)?) {
@@ -225,6 +244,12 @@ final class ObjectPropertyListWorkflow {
 
     var outcomeNotice: String? {
         guard hasUncertainOutcome else { return nil }
+        if operation == .unlink {
+            return Self.text(
+                "Removal of this link did not return a complete result. The property may already have changed. Further changes are unavailable here; searching again does not confirm removal.",
+                "הסרת הקשר לא החזירה תוצאה מלאה. ייתכן שהמאפיין כבר השתנה. שינויים נוספים אינם זמינים כאן; חיפוש נוסף אינו מאשר את ההסרה."
+            )
+        }
         if knownArchivedID != nil {
             return Self.text(
                 "The archive operation returned, but removal from this property could not be confirmed. Further changes are unavailable here. Closing does not undo the operation.",
@@ -247,6 +272,45 @@ final class ObjectPropertyListWorkflow {
 @MainActor
 @Observable
 final class ObjectPropertyListViewModel {
+
+    enum ReviewMode: Equatable {
+        case all
+        case selected
+    }
+
+    struct SelectionReviewRow: Equatable, Identifiable {
+        let id: String
+        let option: ObjectPropertyOption?
+    }
+
+    /// Complete consumer membership is retained independently of query results.
+    /// This is a rendered-view witness, not an authoritative native readback.
+    struct SelectionReviewSnapshot: Equatable {
+        let search: SearchKey
+        let revision: UInt64
+        let membership: [[UInt8]]
+        let currentPublisherMembership: [[UInt8]]
+        let rows: [SelectionReviewRow]
+        let visibleRows: [SelectionReviewRow]
+        let rawRowIDs: [[UInt8]]
+        let rawRowSpaces: [[[UInt8]]]
+        let mayInspect: Bool
+        let representsCurrentSelection: Bool
+        let mayUnlink: Bool
+    }
+
+    struct SelectionReviewActions {
+        let canOpen: Bool
+        let canUnlink: Bool
+        let open: () -> Void
+        let unlink: () -> Void
+    }
+
+    private struct SelectionResolutionKey: Equatable {
+        let presentation: UUID?
+        let selectionRevision: UInt64
+        let retryRevision: UInt64
+    }
     struct ReaderKey: Equatable {
         let presentation: UUID?
         let mayRead: Bool
@@ -258,6 +322,7 @@ final class ObjectPropertyListViewModel {
         let selectionRevision: UInt64
         let retryRevision: UInt64
         let mayRead: Bool
+        var reviewMode: ReviewMode = .all
     }
 
     /// Immutable rows and consumer correspondence captured when the actual
@@ -299,6 +364,14 @@ final class ObjectPropertyListViewModel {
     private(set) var searchError: String?
     private(set) var interactionError: String?
     private(set) var hasSelectionSnapshot = false
+    private(set) var reviewMode: ReviewMode = .all
+    var unlinkTargetID: String? { workflow.unlinkTargetID }
+    private var selectionReviewIDs: [String] = []
+    private var selectionReviewRows: [SelectionReviewRow] = []
+    private var hasSelectionReviewSnapshot = false
+    private var selectionReviewRevision: UInt64 = 0
+    private var resolvedSelectionKey: SelectionResolutionKey?
+    private var qualifiedSelectionReview: SearchKey?
 
     let configuration: PropertyModuleConfiguration
     let workflow: ObjectPropertyListWorkflow
@@ -362,7 +435,8 @@ final class ObjectPropertyListViewModel {
             selectionRevision: selectionRevision,
             retryRevision: retryRevision,
             mayRead: isVisible && configurationMatches && workflow.canPublish
-                && !workflow.isWorking && (preloadedReadOnlyOptions != nil || hasSelectionSnapshot)
+                && !workflow.isWorking && (preloadedReadOnlyOptions != nil || hasSelectionSnapshot),
+            reviewMode: reviewMode
         )
     }
 
@@ -499,6 +573,10 @@ final class ObjectPropertyListViewModel {
         guard key.mayRead, key == searchKey, !Task.isCancelled else { return }
         let id = UUID()
         searchID = id
+        if reviewMode == .selected, supportsSelectionReview {
+            await loadSelectionReview(id: id, key: key)
+            return
+        }
         if let preloadedReadOnlyOptions {
             options = preloadedReadOnlyOptions
             searchError = nil
@@ -541,6 +619,227 @@ final class ObjectPropertyListViewModel {
 
     private func isCurrentSearch(id: UUID, key: SearchKey) -> Bool {
         !Task.isCancelled && searchID == id && key == searchKey && key.mayRead
+    }
+
+
+    var supportsSelectionReview: Bool {
+        configuration.isEditable && preloadedReadOnlyOptions == nil
+    }
+
+    var canChangeReviewMode: Bool {
+        supportsSelectionReview && isVisible && configurationMatches && workflow.canPublish
+    }
+
+    /// The actual View retains this production closure with its rendered host.
+    func selectionReviewModeAction(_ mode: ReviewMode) -> () -> Void {
+        let key = readerKey
+        var consumed = false
+        return { [weak self] in
+            guard !consumed, !Task.isCancelled, let self,
+                  key == self.readerKey, key.mayRead, self.canChangeReviewMode else { return }
+            consumed = true
+            self.setReviewMode(mode)
+        }
+    }
+
+    func setReviewMode(_ mode: ReviewMode) {
+        guard !Task.isCancelled, canChangeReviewMode, reviewMode != mode else { return }
+        reviewMode = mode
+        searchID = nil
+        qualifiedSearch = nil
+        qualifiedSelectionReview = nil
+        isSearching = false
+        searchError = nil
+        isEmpty = false
+        retryRevision &+= 1
+        selectionReviewRevision &+= 1
+    }
+
+    private var selectionResolutionKey: SelectionResolutionKey {
+        SelectionResolutionKey(
+            presentation: presentationID,
+            selectionRevision: selectionRevision,
+            retryRevision: retryRevision
+        )
+    }
+
+    var selectionReviewSnapshot: SelectionReviewSnapshot {
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines)
+        let rows = selectionReviewRows
+        // Unknown targets stay visible: lack of searchable details cannot erase
+        // a known relation or be presented as proof that its object was deleted.
+        let visible = query.isEmpty ? rows : rows.filter { row in
+            guard let option = row.option else { return true }
+            return option.title.localizedStandardContains(query)
+                || option.type.localizedStandardContains(query)
+        }
+        let membership = selectionReviewIDs.map { Array($0.utf8) }
+        let currentMembership = selectedOptionsIds.map { Array($0.utf8) }
+        let mayInspect = reviewMode == .selected && supportsSelectionReview
+            && isVisible && configurationMatches && workflow.canPublish
+            && hasSelectionSnapshot && hasSelectionReviewSnapshot
+            && !isSearching && searchError == nil && qualifiedSelectionReview == searchKey
+        let current = mayInspect && !workflow.isWorking && !workflow.hasUncertainOutcome
+            && membership == currentMembership && resolvedSelectionKey == selectionResolutionKey
+        return SelectionReviewSnapshot(
+            search: searchKey,
+            revision: selectionReviewRevision,
+            membership: membership,
+            currentPublisherMembership: currentMembership,
+            rows: rows,
+            visibleRows: visible,
+            rawRowIDs: rows.map { Array($0.id.utf8) },
+            rawRowSpaces: rows.map {
+                [Array(($0.option?.screenData?.spaceId ?? "").utf8),
+                 Array(($0.option?.objectScreenData?.spaceId ?? "").utf8)]
+            },
+            mayInspect: mayInspect,
+            representsCurrentSelection: current,
+            mayUnlink: current && workflow.canAdmit
+        )
+    }
+
+    var selectionReviewSummary: String {
+        if isSearching {
+            return ObjectPropertyListWorkflow.text("Loading selected links…", "טוען את הקשרים שנבחרו…")
+        }
+        let snapshot = selectionReviewSnapshot
+        guard snapshot.representsCurrentSelection else {
+            return ObjectPropertyListWorkflow.text(
+                "The current selection cannot be confirmed here.",
+                "לא ניתן לאשר כאן את הבחירה הנוכחית."
+            )
+        }
+        return ObjectPropertyListWorkflow.text(
+            "Showing \(snapshot.visibleRows.count) of \(snapshot.rows.count) selected links",
+            "מוצגים \(snapshot.visibleRows.count) מתוך \(snapshot.rows.count) קשרים שנבחרו"
+        )
+    }
+
+    var selectionReviewEmptyMessage: String? {
+        let snapshot = selectionReviewSnapshot
+        guard snapshot.representsCurrentSelection, snapshot.visibleRows.isEmpty else { return nil }
+        return snapshot.rows.isEmpty
+            ? ObjectPropertyListWorkflow.text("No selected links.", "אין קשרים שנבחרו.")
+            : ObjectPropertyListWorkflow.text(
+                "No selected links match this search.", "אין קשרים נבחרים התואמים לחיפוש הזה."
+            )
+    }
+
+    /// These same closures are used by the actual buttons and the App fixtures.
+    /// Validate and consume before invoking an original navigation/write callback.
+    func selectionReviewActions(
+        for row: SelectionReviewRow,
+        snapshot: SelectionReviewSnapshot
+    ) -> SelectionReviewActions {
+        let mayOpen = canOpenSelectionReview(row, snapshot: snapshot)
+        let mayUnlink = isCurrentSelectionReview(row, snapshot: snapshot) && snapshot.mayUnlink
+        var opened = false
+        var unlinked = false
+        return SelectionReviewActions(
+            canOpen: mayOpen,
+            canUnlink: mayUnlink,
+            open: { [weak self] in
+                guard !opened, let self,
+                      self.canOpenSelectionReview(row, snapshot: snapshot),
+                      let option = row.option else { return }
+                opened = true
+                self.onOpen(option)
+            },
+            unlink: { [weak self] in
+                guard !unlinked, let self,
+                      self.isCurrentSelectionReview(row, snapshot: snapshot),
+                      snapshot.mayUnlink, self.workflow.canAdmit else { return }
+                unlinked = true
+                self.startMutation(.unlink, unlinkID: row.id)
+            }
+        )
+    }
+
+    private func isCurrentSelectionReview(
+        _ row: SelectionReviewRow,
+        snapshot: SelectionReviewSnapshot
+    ) -> Bool {
+        !Task.isCancelled && snapshot.mayInspect && snapshot == selectionReviewSnapshot
+            && snapshot.visibleRows.contains {
+                $0.id.utf8.elementsEqual(row.id.utf8) && $0 == row
+            }
+    }
+
+    private func canOpenSelectionReview(
+        _ row: SelectionReviewRow,
+        snapshot: SelectionReviewSnapshot
+    ) -> Bool {
+        guard output != nil, isCurrentSelectionReview(row, snapshot: snapshot),
+              let option = row.option, let screen = option.screenData,
+              screen.spaceId.utf8.elementsEqual(configuration.spaceId.utf8) else { return false }
+        return canOpen(option)
+    }
+
+    private func loadSelectionReview(id: UUID, key: SearchKey) async {
+        // Optimistic producer emissions after a failed write cannot replace
+        // the retained review or turn a retry into authoritative recovery.
+        if workflow.hasUncertainOutcome {
+            guard isCurrentSearch(id: id, key: key) else { return }
+            options = selectionReviewRows.compactMap(\.option)
+            qualifiedSelectionReview = key
+            selectionReviewRevision &+= 1
+            isSearching = false
+            isEmpty = false
+            return
+        }
+
+        let ids = selectedOptionsIds
+        let resolution = selectionResolutionKey
+        if hasSelectionReviewSnapshot, resolvedSelectionKey == resolution,
+           selectionReviewIDs.map({ Array($0.utf8) }) == ids.map({ Array($0.utf8) }) {
+            options = selectionReviewRows.compactMap(\.option)
+            qualifiedSelectionReview = key
+            selectionReviewRevision &+= 1
+            isSearching = false
+            searchError = nil
+            isEmpty = false
+            return
+        }
+
+        isSearching = true
+        searchError = nil
+        qualifiedSelectionReview = nil
+        isEmpty = false
+        do {
+            guard ids.allSatisfy({ !$0.isEmpty }), Set(ids).count == ids.count else {
+                throw ConsumerError.invalidSearch
+            }
+            // An empty explicit selection must never turn into an unbounded query.
+            let resolved: [ObjectPropertyOption]
+            if ids.isEmpty {
+                resolved = []
+            } else {
+                resolved = try await interactor.searchOptions(text: "", limitObjectIds: ids)
+            }
+            guard isCurrentSearch(id: id, key: key) else { return }
+            let rawIDs = Set(ids.map { Array($0.utf8) })
+            guard resolved.allSatisfy({ !$0.id.isEmpty && rawIDs.contains(Array($0.id.utf8)) }),
+                  Set(resolved.map(\.id)).count == resolved.count else {
+                throw ConsumerError.invalidSearch
+            }
+            let byID = Dictionary(uniqueKeysWithValues: resolved.map { ($0.id, $0) })
+            let rows = ids.map { SelectionReviewRow(id: $0, option: byID[$0]) }
+            selectionReviewIDs = ids
+            selectionReviewRows = rows
+            hasSelectionReviewSnapshot = true
+            resolvedSelectionKey = resolution
+            qualifiedSelectionReview = key
+            selectionReviewRevision &+= 1
+            options = rows.compactMap(\.option)
+            isSearching = false
+            isEmpty = false
+        } catch {
+            guard isCurrentSearch(id: id, key: key) else { return }
+            isSearching = false
+            searchError = error.localizedDescription
+            isEmpty = false
+        }
     }
 
     func onClear() {
@@ -665,12 +964,14 @@ final class ObjectPropertyListViewModel {
     private func startMutation(
         _ kind: ObjectPropertyListWorkflow.Operation,
         option: ObjectPropertyOption? = nil,
-        confirmation: UUID? = nil
+        confirmation: UUID? = nil,
+        unlinkID: String? = nil
     ) {
         guard configurationMatches, configuration.isEditable, preloadedReadOnlyOptions == nil,
               !Task.isCancelled, mutationTask == nil,
               let id = workflow.beginOperation(kind, confirmation: confirmation) else { return }
         interactionError = nil
+        if kind == .unlink, let unlinkID { workflow.recordUnlink(unlinkID, operation: id) }
         let service = serviceOverride ?? objectActionsService
         let producer = relationSelectedOptionsModel
 
@@ -684,6 +985,9 @@ final class ObjectPropertyListViewModel {
                 case .select:
                     guard let option else { throw ConsumerError.invalidSearch }
                     try await producer.optionSelected(option.id)
+                case .unlink:
+                    guard let unlinkID, !unlinkID.isEmpty else { throw ConsumerError.invalidSearch }
+                    try await producer.removeRelationOptionFromSelectedIfNeeded(unlinkID)
                 case .duplicate:
                     guard let option else { throw ConsumerError.invalidSearch }
                     let duplicatedID = try await service.duplicate(objectId: option.id)
@@ -700,7 +1004,17 @@ final class ObjectPropertyListViewModel {
                     try await producer.removeRelationOptionFromSelectedIfNeeded(option.id)
                 }
                 mutationTask = nil
-                workflow.finishOperation(id: id, error: nil) { [weak self] in
+                workflow.finishOperation(id: id, error: nil) { [weak self, weak workflow = self.workflow] in
+                    if kind == .unlink {
+                        guard let workflow else { return true }
+                        // The original operation belongs to this shared Workflow.
+                        // A replacement VM may already be visible when it returns.
+                        guard workflow.consumeUnlinkResult(operation: id) else { return false }
+                        if let self, self.isVisible, self.configurationMatches {
+                            self.retryRevision &+= 1
+                        }
+                        return true
+                    }
                     guard let self else { return true }
                     guard self.isVisible, self.configurationMatches else { return false }
                     if kind == .archive, let option {

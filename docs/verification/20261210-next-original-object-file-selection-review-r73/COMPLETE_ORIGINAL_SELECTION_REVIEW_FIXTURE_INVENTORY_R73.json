@@ -1,0 +1,938 @@
+{
+  "sourceBase": "d4f84742a95fc16a79d354973636e55bf7c9817f",
+  "target": "AnytypeTests",
+  "newFixtures": [
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertySelectionReviewTests.swift",
+      "class": "ObjectPropertySelectionReviewTests",
+      "bytes": 22317,
+      "sha256": "85c6fa45bf89d3c5e616a25b582a29898a5fa0f8f85aff49be5af70699bdcb6b",
+      "gitBlob": "2864b4022660c53eced407ab6cacdd0976b1fa64",
+      "methods": [
+        {
+          "method": "testReviewWaitsForTheActualFullSelectionPublisher",
+          "declarationLine": 10,
+          "bytes": 940,
+          "sha256": "1c4c9eacdf0b876d200c6608c7cd93b0854bbb1b2e4dd18cf5a26c284cf185b1",
+          "bodyUTF8": "    func testReviewWaitsForTheActualFullSelectionPublisher() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(passthrough: true)) { h in\n            h.appear()\n            h.startReader()\n            await objectRelationWait { h.selected.subscriptions.active == 1 }\n            h.model.setReviewMode(.selected)\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertTrue(h.search.calls.isEmpty)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.representsCurrentSelection)\n            h.selected.emit([\"b\", \"a\"])\n            await objectRelationWait { h.model.hasSelectionSnapshot }\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertEqual(h.search.calls.count, 1)\n            XCTAssertEqual(h.search.calls[0].ids, [\"b\", \"a\"])\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"b\", \"a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testReviewResolvesCompleteMembershipBeforeApplyingTheQuery",
+          "declarationLine": 28,
+          "bytes": 1010,
+          "sha256": "c6ce9a69d89870c7ace04907c9ec0647aa2d2aa301575637cd7984ac2db701ac",
+          "bodyUTF8": "    func testReviewResolvesCompleteMembershipBeforeApplyingTheQuery() async throws {\n        let a = objectRelationOption(\"a\", title: \"Alpha\")\n        let b = objectRelationOption(\"b\", title: \"Beta\")\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"b\", \"a\"], rows: [a, b])) { h in\n            await h.ready()\n            h.search.calls.removeAll()\n            h.model.searchText = \"Alpha\"\n            await enterObjectSelectionReview(h)\n            XCTAssertEqual(h.search.calls.count, 1)\n            XCTAssertTrue(h.search.calls[0].selected)\n            XCTAssertEqual(h.search.calls[0].text, \"\")\n            XCTAssertEqual(h.search.calls[0].ids, [\"b\", \"a\"])\n            let snapshot = h.model.selectionReviewSnapshot\n            XCTAssertEqual(snapshot.rows.map(\\.id), [\"b\", \"a\"])\n            XCTAssertEqual(snapshot.visibleRows.map(\\.id), [\"a\"])\n            XCTAssertEqual(h.selected.ids, [\"b\", \"a\"])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testPartialResolutionCannotTruncateMoreThanOneHundredSelectedLinks",
+          "declarationLine": 48,
+          "bytes": 908,
+          "sha256": "6b8bb53ca69d68394633eeef1dac8e944546913465297f6019b5eb2b7e91730e",
+          "bodyUTF8": "    func testPartialResolutionCannotTruncateMoreThanOneHundredSelectedLinks() async throws {\n        let ids = (0..<123).map { \"selected-\\($0)\" }\n        let available = objectRelationOption(ids[120], title: \"Available\")\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: ids, rows: [available])) { h in\n            await h.ready()\n            h.search.calls.removeAll()\n            await enterObjectSelectionReview(h)\n            let snapshot = h.model.selectionReviewSnapshot\n            XCTAssertEqual(h.search.calls.map(\\.ids), [ids])\n            XCTAssertEqual(snapshot.rows.map(\\.id), ids)\n            XCTAssertEqual(snapshot.rows.count, 123)\n            XCTAssertEqual(snapshot.rows.filter { $0.option == nil }.count, 122)\n            XCTAssertEqual(snapshot.rows[120].option, available)\n            XCTAssertTrue(snapshot.representsCurrentSelection)\n        }\n    }\n"
+        },
+        {
+          "method": "testResolvedDetailsCannotReorderTheOriginalSelection",
+          "declarationLine": 65,
+          "bytes": 484,
+          "sha256": "840d6b355e3d32f54dc208c5fde95280b769520b08c40c9fa69586de940f3e81",
+          "bodyUTF8": "    func testResolvedDetailsCannotReorderTheOriginalSelection() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"b\", \"a\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"b\", \"a\"])\n            XCTAssertEqual(h.model.options.map(\\.id), [\"b\", \"a\"])\n            XCTAssertEqual(h.selected.ids, [\"b\", \"a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testUnresolvedSelectedTargetHasNoInventedOpenRoute",
+          "declarationLine": 75,
+          "bytes": 839,
+          "sha256": "07b31213f1395d39c3ff8fc0ddf808c3bb5eb51c32811b5817293e05516597f9",
+          "bodyUTF8": "    func testUnresolvedSelectedTargetHasNoInventedOpenRoute() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"missing\", \"a\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let snapshot = h.model.selectionReviewSnapshot\n            let row = try XCTUnwrap(snapshot.visibleRows.first { $0.id == \"missing\" })\n            let actions = h.model.selectionReviewActions(for: row, snapshot: snapshot)\n            XCTAssertNil(row.option)\n            XCTAssertFalse(actions.canOpen)\n            XCTAssertTrue(actions.canUnlink)\n            actions.open()\n            XCTAssertTrue(h.output.opened.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertEqual(snapshot.rows.map(\\.id), [\"missing\", \"a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testEmptySelectionDoesNotIssueAnUnboundedSearch",
+          "declarationLine": 92,
+          "bytes": 620,
+          "sha256": "d9036da432fa0eab3ad7b3c0e2fc34e2cbe2c15daca179bd052b0f5c50a64cce",
+          "bodyUTF8": "    func testEmptySelectionDoesNotIssueAnUnboundedSearch() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [])) { h in\n            await h.ready()\n            h.search.calls.removeAll()\n            await enterObjectSelectionReview(h)\n            XCTAssertTrue(h.search.calls.isEmpty)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.representsCurrentSelection)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.rows.isEmpty)\n            XCTAssertNotNil(h.model.selectionReviewEmptyMessage)\n            XCTAssertFalse(h.model.canClear)\n        }\n    }\n"
+        },
+        {
+          "method": "testQueryChangesOnlyThePresentationOfTheCompleteResolvedSelection",
+          "declarationLine": 105,
+          "bytes": 970,
+          "sha256": "c5cc59fe1a71d8b49cfd69a4bed47929b05b6e0fe8a3e6d97e19bafe2e9793fe",
+          "bodyUTF8": "    func testQueryChangesOnlyThePresentationOfTheCompleteResolvedSelection() async throws {\n        let a = objectRelationOption(\"a\", title: \"Alpha\")\n        let b = objectRelationOption(\"b\", title: \"Beta\")\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"a\", \"missing\", \"b\"], rows: [a, b])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let callCount = h.search.calls.count\n            h.model.searchText = \"Beta\"\n            await h.model.searchTextChanged(h.model.searchKey)\n            let snapshot = h.model.selectionReviewSnapshot\n            XCTAssertEqual(h.search.calls.count, callCount)\n            XCTAssertEqual(snapshot.rows.map(\\.id), [\"a\", \"missing\", \"b\"])\n            XCTAssertEqual(snapshot.visibleRows.map(\\.id), [\"missing\", \"b\"])\n            XCTAssertEqual(h.selected.ids, [\"a\", \"missing\", \"b\"])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testUnknownTargetsRemainVisibleWhenTheirDetailsCannotMatchAQuery",
+          "declarationLine": 123,
+          "bytes": 772,
+          "sha256": "5509e7d965ab5169a8288884fb4d068a91c1ce87ad434861b6938abc61eb5ecb",
+          "bodyUTF8": "    func testUnknownTargetsRemainVisibleWhenTheirDetailsCannotMatchAQuery() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"missing\", \"a\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            h.model.searchText = \"no matching known title\"\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.visibleRows.map(\\.id), [\"missing\"])\n            XCTAssertEqual(h.model.selectionReviewSnapshot.membership, [Array(\"missing\".utf8), Array(\"a\".utf8)])\n            XCTAssertNil(h.model.selectionReviewEmptyMessage)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.representsCurrentSelection)\n        }\n    }\n"
+        },
+        {
+          "method": "testRetainedOpenCallbackRejectsAChangedQueryBeforeAnyNewRead",
+          "declarationLine": 136,
+          "bytes": 592,
+          "sha256": "7002be478e4666f25ac527743742f21df767ed8fadee3ea967007d1af8bca412",
+          "bodyUTF8": "    func testRetainedOpenCallbackRejectsAChangedQueryBeforeAnyNewRead() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.model.searchText = \"new query\"\n            actions.open()\n            actions.unlink()\n            XCTAssertTrue(h.output.opened.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertFalse(h.model.workflow.isWorking)\n        }\n    }\n"
+        },
+        {
+          "method": "testRawUTF8QueryChangeRetiresTheRenderedReviewCallback",
+          "declarationLine": 150,
+          "bytes": 684,
+          "sha256": "2c58697a864a1e1fe7ef16cfcb337abb792dc2aaad28861d69bacdbce8410937",
+          "bodyUTF8": "    func testRawUTF8QueryChangeRetiresTheRenderedReviewCallback() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            h.model.searchText = \"\\u{00E9}\"\n            await h.model.searchTextChanged(h.model.searchKey)\n            let previous = h.model.selectionReviewSnapshot\n            h.model.searchText = \"e\\u{0301}\"\n            XCTAssertNotEqual(previous.search, h.model.searchKey)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayInspect)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows, previous.rows)\n        }\n    }\n"
+        },
+        {
+          "method": "testSelectionChangeInvalidatesAnAwaitedWholeSelectionResolution",
+          "declarationLine": 164,
+          "bytes": 944,
+          "sha256": "cff07ab3de38d56bf52f5a016fdbf9012138c4527b1424f3e65bc990d9bf7f70",
+          "bodyUTF8": "    func testSelectionChangeInvalidatesAnAwaitedWholeSelectionResolution() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            h.model.setReviewMode(.selected)\n            h.search.manual = true\n            h.search.calls.removeAll()\n            let old = Task { await h.model.searchTextChanged(h.model.searchKey) }\n            await objectRelationWait { h.search.pendingIndices == [0] }\n            h.selected.emit([\"b\"])\n            await objectRelationWait { h.model.selectedOptionsIds == [\"b\"] }\n            h.search.complete(0, with: .success([h.a]))\n            await old.value\n            XCTAssertFalse(h.model.selectionReviewSnapshot.representsCurrentSelection)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.rows.isEmpty)\n            XCTAssertEqual(h.search.calls.count, 1)\n            XCTAssertEqual(h.search.active, 0)\n        }\n    }\n"
+        },
+        {
+          "method": "testLateWholeSelectionResultCannotReplaceTheNewAcceptedMembership",
+          "declarationLine": 183,
+          "bytes": 1251,
+          "sha256": "2f7e34551ccaa8549b21186f9bb08f08a8dd7b72ae12960e078415ed731cf8b2",
+          "bodyUTF8": "    func testLateWholeSelectionResultCannotReplaceTheNewAcceptedMembership() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            h.model.setReviewMode(.selected)\n            h.search.manual = true\n            h.search.calls.removeAll()\n            let old = Task { await h.model.searchTextChanged(h.model.searchKey) }\n            await objectRelationWait { h.search.pendingIndices == [0] }\n            h.selected.emit([\"b\"])\n            await objectRelationWait { h.model.selectedOptionsIds == [\"b\"] }\n            let current = Task { await h.model.searchTextChanged(h.model.searchKey) }\n            await objectRelationWait { h.search.pendingIndices.contains(1) }\n            h.search.complete(1, with: .success([h.b]))\n            await current.value\n            h.search.complete(0, with: .success([h.a]))\n            await old.value\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"b\"])\n            XCTAssertEqual(h.model.options, [h.b])\n            XCTAssertTrue(h.model.selectionReviewSnapshot.representsCurrentSelection)\n            XCTAssertNil(h.model.searchError)\n            XCTAssertEqual(h.search.active, 0)\n        }\n    }\n"
+        },
+        {
+          "method": "testResolutionFailureRetainsRowsButRejectsTheirActionsUntilReadRetry",
+          "declarationLine": 207,
+          "bytes": 1147,
+          "sha256": "b907abbd0e2f9070d9c52c11d733d853ade747de2b96e1fb8b276c0a6c916c7e",
+          "bodyUTF8": "    func testResolutionFailureRetainsRowsButRejectsTheirActionsUntilReadRetry() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            let before = h.model.selectionReviewSnapshot.rows\n            h.search.nextError = ObjectRelationTestFailure.failed\n            h.model.retrySearch()\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertNotNil(h.model.searchError)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows, before)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayInspect)\n            actions.open()\n            actions.unlink()\n            XCTAssertTrue(h.output.opened.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            h.model.retrySearch()\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertNil(h.model.searchError)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.representsCurrentSelection)\n        }\n    }\n"
+        },
+        {
+          "method": "testForeignResolvedIdentifierIsNotAcceptedAsASelectedLink",
+          "declarationLine": 230,
+          "bytes": 856,
+          "sha256": "3c8146c5e0b9b5a52ed4db822f046daa9071b7c65c62fda0ddb472478a3b2eb8",
+          "bodyUTF8": "    func testForeignResolvedIdentifierIsNotAcceptedAsASelectedLink() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            h.model.setReviewMode(.selected)\n            h.search.manual = true\n            h.search.calls.removeAll()\n            let load = Task { await h.model.searchTextChanged(h.model.searchKey) }\n            await objectRelationWait { h.search.pendingIndices == [0] }\n            h.search.complete(0, with: .success([objectRelationOption(\"foreign\")]))\n            await load.value\n            XCTAssertNotNil(h.model.searchError)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.representsCurrentSelection)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.rows.isEmpty)\n            XCTAssertEqual(h.selected.ids, [\"a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testDuplicateResolutionFailsWithoutSilentlyDeduplicatingMembership",
+          "declarationLine": 247,
+          "bytes": 757,
+          "sha256": "517191534814c47e462c54911b38b60e574cb448b430bbaeea804c6ab5754b94",
+          "bodyUTF8": "    func testDuplicateResolutionFailsWithoutSilentlyDeduplicatingMembership() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            h.model.setReviewMode(.selected)\n            h.search.manual = true\n            h.search.calls.removeAll()\n            let load = Task { await h.model.searchTextChanged(h.model.searchKey) }\n            await objectRelationWait { h.search.pendingIndices == [0] }\n            h.search.complete(0, with: .success([h.a, h.a]))\n            await load.value\n            XCTAssertNotNil(h.model.searchError)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.rows.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testAmbiguousPublisherIDsFailBeforeResolutionOrUnlink",
+          "declarationLine": 263,
+          "bytes": 706,
+          "sha256": "2e84ca12409ee37a4d8cf97fa91f59fdd2b88f7a1212af2561ce9076021ea48d",
+          "bodyUTF8": "    func testAmbiguousPublisherIDsFailBeforeResolutionOrUnlink() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"a\", \"a\"])) { h in\n            h.appear()\n            h.startReader()\n            await objectRelationWait { h.model.hasSelectionSnapshot }\n            h.model.setReviewMode(.selected)\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertTrue(h.search.calls.isEmpty)\n            XCTAssertNotNil(h.model.searchError)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayUnlink)\n            XCTAssertEqual(h.selected.ids, [\"a\", \"a\"])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testEmptyPublisherIdentifierIsNotTurnedIntoAnUnboundedQuery",
+          "declarationLine": 278,
+          "bytes": 651,
+          "sha256": "d87e227cc27f233fedca69edee1ace1f9e9b75daef67105256a7b4724d8dd997",
+          "bodyUTF8": "    func testEmptyPublisherIdentifierIsNotTurnedIntoAnUnboundedQuery() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"\"])) { h in\n            h.appear()\n            h.startReader()\n            await objectRelationWait { h.model.hasSelectionSnapshot }\n            h.model.setReviewMode(.selected)\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertTrue(h.search.calls.isEmpty)\n            XCTAssertNotNil(h.model.searchError)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayUnlink)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testReturningToAllResultsPreservesTheOriginalQueryAndTwoSearchCalls",
+          "declarationLine": 292,
+          "bytes": 969,
+          "sha256": "68bb4f5fcb68f4f129aa89940b0dad4cb3f2c8a5d81801a5b5416ac898bdae38",
+          "bodyUTF8": "    func testReturningToAllResultsPreservesTheOriginalQueryAndTwoSearchCalls() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            h.model.searchText = \"מקור\"\n            await h.model.searchTextChanged(h.model.searchKey)\n            h.search.calls.removeAll()\n            h.model.selectionReviewModeAction(.all)()\n            XCTAssertEqual(h.model.searchText, \"מקור\")\n            XCTAssertFalse(h.model.canChangeOptions)\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertEqual(h.search.calls.map(\\.selected), [true, false])\n            XCTAssertEqual(h.search.calls.map(\\.text), [\"מקור\", \"מקור\"])\n            XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n            XCTAssertTrue(h.model.canChangeOptions)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testRetainedModeButtonCannotChangeAReplacementPresentation",
+          "declarationLine": 311,
+          "bytes": 671,
+          "sha256": "67bd342057233ad5d68ae6330a4d9103431b6ec05a0f0d67423a005d705b22e3",
+          "bodyUTF8": "    func testRetainedModeButtonCannotChangeAReplacementPresentation() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let old = h.model.selectionReviewModeAction(.selected)\n            h.model.presentationDidDisappear()\n            await objectRelationWait { h.readerReturned == h.readers.count }\n            await h.ready()\n            old()\n            XCTAssertEqual(h.model.reviewMode, .all)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            h.model.selectionReviewModeAction(.selected)()\n            XCTAssertEqual(h.model.reviewMode, .selected)\n        }\n    }\n"
+        },
+        {
+          "method": "testAcceptedRefreshWithSameIDsRejectsTheOldRenderedRowContent",
+          "declarationLine": 326,
+          "bytes": 862,
+          "sha256": "4b471f4cebc3b6353d31fede10d6c08f93dbceb32b02d615ad10c1e3e79dda1e",
+          "bodyUTF8": "    func testAcceptedRefreshWithSameIDsRejectsTheOldRenderedRowContent() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = try objectSelectionReviewActions(h, id: \"a\")\n            h.search.catalog = [objectRelationOption(\"a\", title: \"Changed\")]\n            h.model.retrySearch()\n            await h.model.searchTextChanged(h.model.searchKey)\n            old.open()\n            old.unlink()\n            XCTAssertTrue(h.output.opened.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.first?.option?.title, \"Changed\")\n            let fresh = try objectSelectionReviewActions(h, id: \"a\")\n            XCTAssertTrue(fresh.canOpen)\n        }\n    }\n"
+        },
+        {
+          "method": "testOpeningUsesTheOriginalMediaRouteRatherThanInventingAnObjectRoute",
+          "declarationLine": 344,
+          "bytes": 859,
+          "sha256": "a1618a414afdae190493c5fbc686a7e2f1cb143226141d0f1d4321f442a1fc0b",
+          "bodyUTF8": "    func testOpeningUsesTheOriginalMediaRouteRatherThanInventingAnObjectRoute() async throws {\n        let normal = ScreenData.editor(.type(EditorTypeObject(objectId: \"normal\", spaceId: \"space\")))\n        let object = ScreenData.editor(.type(EditorTypeObject(objectId: \"as-object\", spaceId: \"space\")))\n        let option = objectRelationOption(\"a\", normal: normal, object: object)\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(rows: [option])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            actions.open()\n            actions.open()\n            XCTAssertEqual(h.output.opened, [normal])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testAResolvedRouteFromAnotherSpaceCannotBeOpened",
+          "declarationLine": 360,
+          "bytes": 757,
+          "sha256": "57255a460a036acff507ca880582f6c6036b41b71a5c7f6d41f47eb266dc1e1d",
+          "bodyUTF8": "    func testAResolvedRouteFromAnotherSpaceCannotBeOpened() async throws {\n        let screen = ScreenData.editor(.type(EditorTypeObject(objectId: \"a\", spaceId: \"other-space\")))\n        let option = objectRelationOption(\"a\", normal: screen)\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(rows: [option])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            XCTAssertFalse(actions.canOpen)\n            actions.open()\n            XCTAssertTrue(h.output.opened.isEmpty)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"a\"])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testReadonlyPreloadedInspectionKeepsItsOriginalRouteAndNoReviewWrites",
+          "declarationLine": 375,
+          "bytes": 761,
+          "sha256": "73382eb2c8c8530fe75ad21e898225ddaad6cac581bc9c2f3f81a1fa83233f09",
+          "bodyUTF8": "    func testReadonlyPreloadedInspectionKeepsItsOriginalRouteAndNoReviewWrites() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(editable: false, preloaded: [objectRelationOption(\"a\")])) { h in\n            await h.ready()\n            h.model.setReviewMode(.selected)\n            h.model.selectionReviewModeAction(.selected)()\n            XCTAssertFalse(h.model.supportsSelectionReview)\n            XCTAssertEqual(h.model.reviewMode, .all)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayUnlink)\n            h.model.onOpen(h.a)\n            XCTAssertEqual(h.output.opened, [h.a.screenData])\n            XCTAssertTrue(h.search.calls.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testActualOpenFactoryConsumesBeforeAReentrantOriginalOutputCallback",
+          "declarationLine": 390,
+          "bytes": 1702,
+          "sha256": "8f4573e72f70740fe751b02dc834f19b0d7320cfc6c293227b54d999493a6c84",
+          "bodyUTF8": "    func testActualOpenFactoryConsumesBeforeAReentrantOriginalOutputCallback() async throws {\n        let h = ObjectRelationHarness()\n        let output = ObjectSelectionReviewReentrantOutput()\n        let data = ObjectPropertyListData(\n            configuration: h.configuration, interactor: h.search,\n            relationSelectedOptionsModel: PropertySelectedOptionsModel(config: h.configuration, selectedOptionsIds: [\"a\"])\n        )\n        let model = ObjectPropertyListViewModel(\n            data: data, output: output, selectedOptionsModel: h.selected, objectActionsService: h.actions\n        )\n        model.presentationDidAppear()\n        let reader = Task { await model.startSelectedOptionsSubscription(model.readerKey) }\n        await objectRelationWait { model.hasSelectionSnapshot }\n        model.setReviewMode(.selected)\n        await model.searchTextChanged(model.searchKey)\n        let snapshot = model.selectionReviewSnapshot\n        do {\n            let row = try XCTUnwrap(snapshot.visibleRows.first)\n            let actions = model.selectionReviewActions(for: row, snapshot: snapshot)\n            output.reenter = { actions.open() }\n            actions.open()\n            XCTAssertEqual(output.opened, [h.a.screenData])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertFalse(model.workflow.isWorking)\n        } catch {\n            model.presentationDidDisappear()\n            await reader.value\n            await h.stopAndAssert()\n            throw error\n        }\n        output.reenter = nil\n        model.presentationDidDisappear()\n        await reader.value\n        XCTAssertEqual(h.selected.subscriptions.active, 0)\n        await h.stopAndAssert()\n    }\n"
+        }
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyUnlinkLifetimeTests.swift",
+      "class": "ObjectPropertyUnlinkLifetimeTests",
+      "bytes": 31842,
+      "sha256": "465d2d56c7c1c736ad6b5e42b52572a59e7387ded256d09386ec15d7e7bb4fc8",
+      "gitBlob": "824cdff8927ecaeb88335c7f3ce0822cf41b14a2",
+      "methods": [
+        {
+          "method": "testExplicitUnlinkCallsOnlyTheOriginalRelationRemovalAPI",
+          "declarationLine": 10,
+          "bytes": 1203,
+          "sha256": "b9176923eea42a47af160f30b520e36fe0e00ae8125565860c925a48b5c1c105",
+          "bodyUTF8": "    func testExplicitUnlinkCallsOnlyTheOriginalRelationRemovalAPI() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"a\", \"b\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            actions.unlink()\n            XCTAssertTrue(h.model.workflow.isWorking)\n            XCTAssertEqual(h.model.workflow.operation, .unlink)\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            await objectRelationWait { h.selected.calls == [\"unlink:a\"] && !h.model.workflow.isWorking }\n            await objectRelationWait { h.model.selectedOptionsIds == [\"b\"] }\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertEqual(h.selected.ids, [\"b\"])\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"b\"])\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n            XCTAssertTrue(h.output.deletions.isEmpty)\n            XCTAssertEqual(h.output.closeCount, 0)\n            XCTAssertNil(h.model.unlinkTargetID)\n        }\n    }\n"
+        },
+        {
+          "method": "testUnknownTargetCanRemoveOnlyItsKnownCanonicalRelation",
+          "declarationLine": 32,
+          "bytes": 804,
+          "sha256": "bba4a216ab8cb43bd5023803bf8f936c5a681a5d5cc816ff6570112b4fd11a88",
+          "bodyUTF8": "    func testUnknownTargetCanRemoveOnlyItsKnownCanonicalRelation() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"missing\", \"a\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"missing\")\n            XCTAssertFalse(actions.canOpen)\n            XCTAssertTrue(actions.canUnlink)\n            actions.unlink()\n            await objectRelationWait { h.selected.calls == [\"unlink:missing\"] && !h.model.workflow.isWorking }\n            XCTAssertEqual(h.selected.ids, [\"a\"])\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            XCTAssertTrue(h.output.opened.isEmpty)\n            XCTAssertTrue(h.output.deletions.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testObjectDeleteRestrictionDoesNotBecomeAnUnrelatedPropertyEditRestriction",
+          "declarationLine": 48,
+          "bytes": 794,
+          "sha256": "8bfa65ffb94bc12d2d87a9dc700d0c83f765e344331da28f1a4b97dd23f4229f",
+          "bodyUTF8": "    func testObjectDeleteRestrictionDoesNotBecomeAnUnrelatedPropertyEditRestriction() async throws {\n        let option = objectRelationOption(\"a\", noDelete: true, noDuplicate: true)\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(rows: [option])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            XCTAssertTrue(actions.canUnlink)\n            actions.unlink()\n            await objectRelationWait { h.selected.calls == [\"unlink:a\"] && !h.model.workflow.isWorking }\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n            XCTAssertTrue(h.output.deletions.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testSynchronousUnlinkReservationRejectsAnotherRenderedRowAndOtherWrites",
+          "declarationLine": 63,
+          "bytes": 1178,
+          "sha256": "a2d996edf22ee89e173abf303c304cdd61ada829e8e1f4672813538dd13e0f30",
+          "bodyUTF8": "    func testSynchronousUnlinkReservationRejectsAnotherRenderedRowAndOtherWrites() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"a\", \"b\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let first = try objectSelectionReviewActions(h, id: \"a\")\n            let second = try objectSelectionReviewActions(h, id: \"b\")\n            h.selected.writes.manual = true\n            first.unlink()\n            XCTAssertTrue(h.model.workflow.isWorking)\n            second.unlink()\n            first.unlink()\n            h.model.onClear()\n            h.model.optionSelected(h.b)\n            h.model.onObjectDuplicate(h.a)\n            h.model.onOptionDelete(h.a)\n            await objectRelationWait { h.selected.writes.active == 1 }\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n            XCTAssertTrue(h.output.deletions.isEmpty)\n            h.selected.writes.release()\n            await objectRelationWait { !h.model.workflow.isWorking }\n        }\n    }\n"
+        },
+        {
+          "method": "testOptimisticPublicationDoesNotRemoveThePendingRenderedTarget",
+          "declarationLine": 88,
+          "bytes": 1378,
+          "sha256": "23634057ab49fa1a22b69cc344dc5185cf80fc8d41096bda722fb9b846caf7fa",
+          "bodyUTF8": "    func testOptimisticPublicationDoesNotRemoveThePendingRenderedTarget() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let before = h.model.selectionReviewSnapshot.rows\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.writes.manual = true\n            actions.unlink()\n            await objectRelationWait { h.selected.writes.active == 1 && h.model.selectedOptionsIds.isEmpty }\n            XCTAssertTrue(h.selected.ids.isEmpty)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows, before)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.representsCurrentSelection)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayUnlink)\n            XCTAssertNil(h.model.selectionReviewEmptyMessage)\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            XCTAssertFalse(h.model.workflow.originalOperationReturned)\n            h.selected.writes.release()\n            await objectRelationWait { !h.model.workflow.isWorking }\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.rows.isEmpty)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.representsCurrentSelection)\n        }\n    }\n"
+        },
+        {
+          "method": "testOptimisticRemovalThenThrowRetainsUnknownOutcomeAndTheOriginalTarget",
+          "declarationLine": 112,
+          "bytes": 1311,
+          "sha256": "6c9097737975aef6e5a862d713cc01518596a90101bda9f03dda9e1c09752854",
+          "bodyUTF8": "    func testOptimisticRemovalThenThrowRetainsUnknownOutcomeAndTheOriginalTarget() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.writes.nextError = ObjectRelationTestFailure.failed\n            actions.unlink()\n            await objectRelationWait { h.model.workflow.hasUncertainOutcome && h.model.selectedOptionsIds.isEmpty }\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertTrue(h.selected.ids.isEmpty)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"a\"])\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            XCTAssertFalse(h.model.selectionReviewSnapshot.representsCurrentSelection)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayUnlink)\n            XCTAssertNil(h.model.selectionReviewEmptyMessage)\n            XCTAssertNotNil(h.model.workflow.outcomeNotice)\n            XCTAssertFalse(h.model.workflow.originalOperationReturned)\n            actions.unlink()\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testCancellationErrorRemainsUncertainWithoutASecondUnlink",
+          "declarationLine": 135,
+          "bytes": 924,
+          "sha256": "6906eccc478d0e7cb45bfef1c983527fed92141ffb0646b8ecee7b6bc919cc17",
+          "bodyUTF8": "    func testCancellationErrorRemainsUncertainWithoutASecondUnlink() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.writes.nextError = CancellationError()\n            actions.unlink()\n            await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n            h.model.retrySearch()\n            await h.model.searchTextChanged(h.model.searchKey)\n            let newActions = try objectSelectionReviewActions(h, id: \"a\")\n            XCTAssertFalse(newActions.canUnlink)\n            newActions.unlink()\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testDisappearanceRetainsAdmittedUnlinkAndDefersItsVisibleContinuation",
+          "declarationLine": 154,
+          "bytes": 1232,
+          "sha256": "f6684960d17c56d9a29d932b4a656055b60c101a4842b1f7dd9f11c2b5c9936e",
+          "bodyUTF8": "    func testDisappearanceRetainsAdmittedUnlinkAndDefersItsVisibleContinuation() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.writes.manual = true\n            actions.unlink()\n            await objectRelationWait { h.selected.writes.active == 1 }\n            h.model.presentationDidDisappear()\n            XCTAssertTrue(h.model.workflow.isWorking)\n            XCTAssertEqual(h.selected.writes.active, 1)\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            h.selected.writes.release()\n            await objectRelationWait { !h.model.workflow.isWorking }\n            XCTAssertTrue(h.model.workflow.originalOperationReturned)\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            XCTAssertEqual(h.output.closeCount, 0)\n            h.model.presentationDidAppear()\n            XCTAssertNil(h.model.unlinkTargetID)\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            h.model.resumePresentation()\n            XCTAssertEqual(h.selected.calls.count, 1)\n        }\n    }\n"
+        },
+        {
+          "method": "testCoordinatedUnlinkContinuationWaitsForTheActualOriginalParent",
+          "declarationLine": 179,
+          "bytes": 1127,
+          "sha256": "0550ebf7c7820b0df3a18be9a69d7827bedd5f8a54c8ccedaf6b52e943dc161d",
+          "bodyUTF8": "    func testCoordinatedUnlinkContinuationWaitsForTheActualOriginalParent() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(coordinated: true)) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            let parent = try XCTUnwrap(h.coordinator)\n            h.selected.writes.manual = true\n            actions.unlink()\n            await objectRelationWait { h.selected.writes.active == 1 }\n            parent.parentDidDisappear()\n            h.selected.writes.release()\n            await objectRelationWait { !h.model.workflow.isWorking }\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            XCTAssertFalse(parent.workflow.canPublish)\n            h.model.resumePresentation()\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            parent.parentDidAppear(configuration: h.configuration)\n            XCTAssertNil(h.model.unlinkTargetID)\n            XCTAssertFalse(parent.dismiss)\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testRetiredOriginalScopeCannotResumeAnOldSuccessfulUnlink",
+          "declarationLine": 202,
+          "bytes": 1090,
+          "sha256": "2089456c58522a591f361420f3b96736b4e31ff5c170e88d9ed18c052a75ad77",
+          "bodyUTF8": "    func testRetiredOriginalScopeCannotResumeAnOldSuccessfulUnlink() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.writes.manual = true\n            actions.unlink()\n            await objectRelationWait { h.selected.writes.active == 1 }\n            h.model.workflow.configurationDidChange(objectRelationConfiguration(space: \"replacement\"))\n            h.selected.writes.release()\n            await objectRelationWait { !h.model.workflow.isWorking }\n            h.model.presentationDidAppear()\n            h.model.resumePresentation()\n            XCTAssertTrue(h.model.workflow.isRetired)\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayUnlink)\n            actions.unlink()\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            XCTAssertTrue(h.output.opened.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testConsumedUnlinkCannotReplayAfterTheSameIDIsSelectedAgain",
+          "declarationLine": 224,
+          "bytes": 1055,
+          "sha256": "7e504e9735ead3e3c63603d4786f573c91e89a2ef9cd43e25e610fc927e6ba4f",
+          "bodyUTF8": "    func testConsumedUnlinkCannotReplayAfterTheSameIDIsSelectedAgain() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = try objectSelectionReviewActions(h, id: \"a\")\n            old.unlink()\n            await objectRelationWait { !h.model.workflow.isWorking && h.model.selectedOptionsIds.isEmpty }\n            h.selected.emit([\"a\"])\n            await objectRelationWait { h.model.selectedOptionsIds == [\"a\"] }\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.mayUnlink)\n            old.unlink()\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            let fresh = try objectSelectionReviewActions(h, id: \"a\")\n            fresh.unlink()\n            await objectRelationWait { !h.model.workflow.isWorking && h.selected.calls.count == 2 }\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\", \"unlink:a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testRetainedUnlinkCannotActAfterQueryChanges",
+          "declarationLine": 244,
+          "bytes": 599,
+          "sha256": "fbb2a5a024edb1917df039596a4099207018b4950ea1ed44105f7cb689426f4f",
+          "bodyUTF8": "    func testRetainedUnlinkCannotActAfterQueryChanges() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = try objectSelectionReviewActions(h, id: \"a\")\n            h.model.searchText = \"other\"\n            await h.model.searchTextChanged(h.model.searchKey)\n            old.unlink()\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertFalse(h.model.workflow.isWorking)\n            XCTAssertEqual(h.selected.ids, [\"a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testRetainedUnlinkCannotActAfterReturningToTheCatalogue",
+          "declarationLine": 258,
+          "bytes": 677,
+          "sha256": "685e03ce49cc0bd5308274187460b5a66748d60e8071439d69ae03ead5af43dc",
+          "bodyUTF8": "    func testRetainedUnlinkCannotActAfterReturningToTheCatalogue() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = try objectSelectionReviewActions(h, id: \"a\")\n            h.model.setReviewMode(.all)\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertTrue(h.model.canChangeOptions)\n            old.unlink()\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertFalse(h.model.workflow.isWorking)\n            XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testRetainedUnlinkCannotActInANewPresentationOfEqualRows",
+          "declarationLine": 273,
+          "bytes": 760,
+          "sha256": "ff64cb9042918f1311769a23ecee0ce848cf49657715ce6baa7ec6c57d49e1f7",
+          "bodyUTF8": "    func testRetainedUnlinkCannotActInANewPresentationOfEqualRows() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = try objectSelectionReviewActions(h, id: \"a\")\n            h.model.presentationDidDisappear()\n            await objectRelationWait { h.readerReturned == h.readers.count }\n            await h.ready()\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"a\"])\n            old.unlink()\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertFalse(h.model.workflow.isWorking)\n            XCTAssertTrue(h.model.selectionReviewSnapshot.mayUnlink)\n        }\n    }\n"
+        },
+        {
+          "method": "testReorderedCurrentSelectionRejectsTheOldRenderedUnlink",
+          "declarationLine": 289,
+          "bytes": 751,
+          "sha256": "04322d1e72297a51c10ae2eeeb28875765d7935b7ee32c2474d72a938c49fa30",
+          "bodyUTF8": "    func testReorderedCurrentSelectionRejectsTheOldRenderedUnlink() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"a\", \"b\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.emit([\"b\", \"a\"])\n            await objectRelationWait { h.model.selectedOptionsIds == [\"b\", \"a\"] }\n            await h.model.searchTextChanged(h.model.searchKey)\n            old.unlink()\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"b\", \"a\"])\n            XCTAssertFalse(h.model.workflow.isWorking)\n        }\n    }\n"
+        },
+        {
+          "method": "testEqualRefreshStillRetiresThePreviousRenderedAction",
+          "declarationLine": 304,
+          "bytes": 745,
+          "sha256": "f5b63eb44f91c26fb785e1c68c19037e66132cb20332a5cb3ac652579f071f0d",
+          "bodyUTF8": "    func testEqualRefreshStillRetiresThePreviousRenderedAction() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = try objectSelectionReviewActions(h, id: \"a\")\n            let before = h.model.selectionReviewSnapshot\n            await h.model.searchTextChanged(h.model.searchKey)\n            let after = h.model.selectionReviewSnapshot\n            XCTAssertEqual(before.rows, after.rows)\n            XCTAssertNotEqual(before.revision, after.revision)\n            old.unlink()\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertFalse(h.model.workflow.isWorking)\n        }\n    }\n"
+        },
+        {
+          "method": "testUnresolvedRowBecomingResolvedRequiresANewRenderedIntent",
+          "declarationLine": 320,
+          "bytes": 795,
+          "sha256": "f9f23ed5b842f0892ff474422ff0c7c8b504c2a8eb715e4251e531047e529799",
+          "bodyUTF8": "    func testUnresolvedRowBecomingResolvedRequiresANewRenderedIntent() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"missing\"], rows: [])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = try objectSelectionReviewActions(h, id: \"missing\")\n            h.search.catalog = [objectRelationOption(\"missing\", title: \"Now available\")]\n            h.model.retrySearch()\n            await h.model.searchTextChanged(h.model.searchKey)\n            old.unlink()\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            let current = try objectSelectionReviewActions(h, id: \"missing\")\n            XCTAssertTrue(current.canOpen)\n            XCTAssertTrue(current.canUnlink)\n        }\n    }\n"
+        },
+        {
+          "method": "testFabricatedRowOutsideTheCanonicalMembershipCannotUnlink",
+          "declarationLine": 336,
+          "bytes": 802,
+          "sha256": "e25cd33f92500adcb743236d3e1b757d34753343e5396944d071c5eb5d163dfb",
+          "bodyUTF8": "    func testFabricatedRowOutsideTheCanonicalMembershipCannotUnlink() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let snapshot = h.model.selectionReviewSnapshot\n            let forged = ObjectPropertyListViewModel.SelectionReviewRow(id: \"b\", option: h.b)\n            let actions = h.model.selectionReviewActions(for: forged, snapshot: snapshot)\n            XCTAssertFalse(actions.canUnlink)\n            XCTAssertFalse(actions.canOpen)\n            actions.unlink()\n            actions.open()\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.output.opened.isEmpty)\n            XCTAssertEqual(h.selected.ids, [\"a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testRemovedPublisherMembershipRejectsAnOldActionBeforeAnyResolution",
+          "declarationLine": 353,
+          "bytes": 671,
+          "sha256": "9edbbeb79d1700832082e7a5c4cf8d3880eb6f6ee37e6ca6022b95181cc366c5",
+          "bodyUTF8": "    func testRemovedPublisherMembershipRejectsAnOldActionBeforeAnyResolution() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.emit([])\n            await objectRelationWait { h.model.selectedOptionsIds.isEmpty }\n            actions.unlink()\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertFalse(h.model.workflow.isWorking)\n            XCTAssertFalse(h.model.selectionReviewSnapshot.representsCurrentSelection)\n        }\n    }\n"
+        },
+        {
+          "method": "testPreCancelledUIActionDoesNotAdmitAnUnlink",
+          "declarationLine": 367,
+          "bytes": 597,
+          "sha256": "63544b30f3b5ba1cf1118786ada3b5a35d32acc53e0ddd966aa5f9fbddc30185",
+          "bodyUTF8": "    func testPreCancelledUIActionDoesNotAdmitAnUnlink() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            let caller = Task { @MainActor in actions.unlink() }\n            caller.cancel()\n            await caller.value\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertFalse(h.model.workflow.isWorking)\n            XCTAssertNil(h.model.unlinkTargetID)\n        }\n    }\n"
+        },
+        {
+          "method": "testSearchModePublisherAndSameConsumerReopenCannotEraseUncertainty",
+          "declarationLine": 381,
+          "bytes": 1507,
+          "sha256": "46312d6b88b089ad6951f4438009437b5be2886a36b7fbc386a97e891dfa8caf",
+          "bodyUTF8": "    func testSearchModePublisherAndSameConsumerReopenCannotEraseUncertainty() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.writes.nextError = ObjectRelationTestFailure.failed\n            actions.unlink()\n            await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n            h.selected.emit([\"a\"])\n            await objectRelationWait { h.model.selectedOptionsIds == [\"a\"] }\n            h.model.setReviewMode(.all)\n            h.model.retrySearch()\n            await h.model.searchTextChanged(h.model.searchKey)\n            await enterObjectSelectionReview(h)\n            h.model.searchText = \"different\"\n            await h.model.searchTextChanged(h.model.searchKey)\n            h.model.presentationDidDisappear()\n            await objectRelationWait { h.readerReturned == h.readers.count }\n            await h.ready()\n            XCTAssertTrue(h.model.workflow.hasUncertainOutcome)\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            XCTAssertFalse(h.model.selectionReviewSnapshot.mayUnlink)\n            XCTAssertFalse(h.model.canClear)\n            XCTAssertFalse(h.model.canChangeOptions)\n            XCTAssertEqual(h.model.selectionReviewSnapshot.rows.map(\\.id), [\"a\"])\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testSingleSelectionUnlinkNeverSelectsAnotherObjectOrClosesTheSheet",
+          "declarationLine": 410,
+          "bytes": 705,
+          "sha256": "3d9d2878f00a9e9a7b6f2b712c13dde000fa02a62da4c60c78737675d22a6ad5",
+          "bodyUTF8": "    func testSingleSelectionUnlinkNeverSelectsAnotherObjectOrClosesTheSheet() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(mode: .single)) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            actions.unlink()\n            await objectRelationWait { !h.model.workflow.isWorking && h.selected.calls == [\"unlink:a\"] }\n            XCTAssertTrue(h.selected.ids.isEmpty)\n            XCTAssertEqual(h.output.closeCount, 0)\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n        }\n    }\n"
+        },
+        {
+          "method": "testOriginalDeleteStillArchivesAfterReturningFromSelectedReview",
+          "declarationLine": 424,
+          "bytes": 982,
+          "sha256": "7e91c8d64de0295c62a63edae63448f54a286b57f42e4b8b90bc3af807c1901d",
+          "bodyUTF8": "    func testOriginalDeleteStillArchivesAfterReturningFromSelectedReview() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            h.model.setReviewMode(.all)\n            await h.model.searchTextChanged(h.model.searchKey)\n            h.model.onOptionDelete(h.a)\n            XCTAssertEqual(h.output.deletions.count, 1)\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            h.output.deletions[0](true)\n            await objectRelationWait { !h.model.workflow.isWorking && h.actions.archiveCalls.count == 1 }\n            XCTAssertEqual(h.actions.archiveCalls[0].ids, [\"a\"])\n            XCTAssertTrue(h.actions.archiveCalls[0].value)\n            XCTAssertEqual(h.model.workflow.knownArchivedID, \"a\")\n            XCTAssertEqual(h.model.workflow.operation, .archive)\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n        }\n    }\n"
+        },
+        {
+          "method": "testSameCoordinatorReplacementRetainsTheUncertainUnlinkTarget",
+          "declarationLine": 444,
+          "bytes": 1933,
+          "sha256": "6325d05f63be72f872f25a3e93e408d6dd91333d046a20b61d2d1568e91f01e5",
+          "bodyUTF8": "    func testSameCoordinatorReplacementRetainsTheUncertainUnlinkTarget() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(coordinated: true)) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let parent = try XCTUnwrap(h.coordinator)\n            let actions = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.writes.nextError = ObjectRelationTestFailure.failed\n            actions.unlink()\n            await objectRelationWait { parent.workflow.hasUncertainOutcome }\n            h.model.presentationDidDisappear()\n            await objectRelationWait { h.readerReturned == h.readers.count }\n            let replacement = ObjectPropertyListViewModel(\n                data: parent.data, output: parent, workflow: parent.workflow,\n                selectedOptionsModel: h.selected, objectActionsService: h.actions\n            )\n            replacement.presentationDidAppear()\n            let reader = Task {\n                await replacement.startSelectedOptionsSubscription(replacement.readerKey)\n            }\n            await objectRelationWait { replacement.hasSelectionSnapshot }\n            replacement.setReviewMode(.selected)\n            await replacement.searchTextChanged(replacement.searchKey)\n            XCTAssertTrue(replacement.workflow.hasUncertainOutcome)\n            XCTAssertEqual(replacement.unlinkTargetID, \"a\")\n            XCTAssertFalse(replacement.selectionReviewSnapshot.representsCurrentSelection)\n            XCTAssertFalse(replacement.selectionReviewSnapshot.mayUnlink)\n            XCTAssertNil(replacement.selectionReviewEmptyMessage)\n            XCTAssertFalse(replacement.canClear)\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            replacement.presentationDidDisappear()\n            await reader.value\n            XCTAssertEqual(h.selected.subscriptions.active, 0)\n        }\n    }\n"
+        },
+        {
+          "method": "testReplacementBeforeSuccessfulUnlinkReturnConsumesTheSharedContinuation",
+          "declarationLine": 479,
+          "bytes": 3723,
+          "sha256": "d4435677eb66f57904c979ccce74474b4b93dc82092c56821fab5d60ba3b5b5e",
+          "bodyUTF8": "    func testReplacementBeforeSuccessfulUnlinkReturnConsumesTheSharedContinuation() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"a\", \"b\"], coordinated: true)) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let parent = try XCTUnwrap(h.coordinator)\n            let original = try objectSelectionReviewActions(h, id: \"a\")\n            h.selected.writes.manual = true\n            original.unlink()\n            await objectRelationWait {\n                h.selected.writes.active == 1 && h.model.selectedOptionsIds == [\"b\"]\n            }\n            XCTAssertTrue(parent.workflow.isWorking)\n            XCTAssertEqual(parent.workflow.unlinkTargetID, \"a\")\n            h.model.presentationDidDisappear()\n            await objectRelationWait { h.readerReturned == h.readers.count }\n            XCTAssertFalse(h.model.isVisible)\n            XCTAssertTrue(parent.workflow.canPublish)\n\n            let replacement = ObjectPropertyListViewModel(\n                data: parent.data, output: parent, workflow: parent.workflow,\n                selectedOptionsModel: h.selected, objectActionsService: h.actions\n            )\n            replacement.presentationDidAppear()\n            let reader = Task {\n                await replacement.startSelectedOptionsSubscription(replacement.readerKey)\n            }\n            await objectRelationWait {\n                replacement.hasSelectionSnapshot && replacement.selectedOptionsIds == [\"b\"]\n            }\n            replacement.setReviewMode(.selected)\n            await replacement.searchTextChanged(replacement.searchKey)\n            XCTAssertTrue(replacement.isVisible)\n            XCTAssertTrue(parent.workflow.isWorking)\n            XCTAssertTrue(parent.workflow.canPublish)\n            XCTAssertFalse(parent.workflow.originalOperationReturned)\n            XCTAssertFalse(parent.workflow.canAdmit)\n\n            h.selected.writes.release()\n            await objectRelationWait { !parent.workflow.isWorking }\n            // No extra appear/resume, parent visibility event or second write:\n            // the actual return must consume the exact shared continuation.\n            XCTAssertTrue(parent.workflow.originalOperationReturned)\n            XCTAssertFalse(parent.workflow.hasUncertainOutcome)\n            XCTAssertTrue(parent.workflow.canPublish)\n            XCTAssertTrue(parent.workflow.canAdmit)\n            XCTAssertNil(replacement.unlinkTargetID)\n            XCTAssertFalse(h.model.isVisible)\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            XCTAssertEqual(h.selected.writes.active, 0)\n\n            do {\n                await replacement.searchTextChanged(replacement.searchKey)\n                let snapshot = replacement.selectionReviewSnapshot\n                let row = try XCTUnwrap(snapshot.visibleRows.first { $0.id == \"b\" })\n                let current = replacement.selectionReviewActions(for: row, snapshot: snapshot)\n                XCTAssertTrue(snapshot.representsCurrentSelection)\n                XCTAssertEqual(snapshot.rows.map(\\.id), [\"b\"])\n                XCTAssertTrue(current.canUnlink)\n                XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n                XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n                XCTAssertTrue(h.output.deletions.isEmpty)\n                XCTAssertFalse(parent.dismiss)\n            } catch {\n                replacement.presentationDidDisappear()\n                await reader.value\n                throw error\n            }\n            replacement.presentationDidDisappear()\n            await reader.value\n            XCTAssertEqual(h.selected.subscriptions.active, 0)\n        }\n    }\n"
+        },
+        {
+          "method": "testAdmittedUnlinkRetainsOriginalTaskLocalAndSurvivesCallerCancellation",
+          "declarationLine": 552,
+          "bytes": 2684,
+          "sha256": "9bab5c479dc683ca0a28c09a39eec3bd61b59ccd5fff75008a941ad033f965e3",
+          "bodyUTF8": "    func testAdmittedUnlinkRetainsOriginalTaskLocalAndSurvivesCallerCancellation() async throws {\n        let h = ObjectRelationHarness()\n        let producer = ObjectSelectionUnlinkRecordingProducer(config: h.configuration)\n        let data = ObjectPropertyListData(\n            configuration: h.configuration, interactor: h.search,\n            relationSelectedOptionsModel: PropertySelectedOptionsModel(config: h.configuration, selectedOptionsIds: [\"a\"])\n        )\n        let model = ObjectPropertyListViewModel(\n            data: data, output: h.output, selectedOptionsModel: producer, objectActionsService: h.actions\n        )\n        model.presentationDidAppear()\n        let reader = Task { await model.startSelectedOptionsSubscription(model.readerKey) }\n        await objectRelationWait { model.hasSelectionSnapshot }\n        model.setReviewMode(.selected)\n        await model.searchTextChanged(model.searchKey)\n        let snapshot = model.selectionReviewSnapshot\n        do {\n            let row = try XCTUnwrap(snapshot.visibleRows.first)\n            let actions = model.selectionReviewActions(for: row, snapshot: snapshot)\n            let callerGate = ObjectRelationServiceGate()\n            callerGate.manual = true\n            producer.writes.manual = true\n            producer.reenter = { actions.unlink() }\n            let caller = Task { @MainActor in\n                await ObjectSelectionUnlinkTaskContext.$value.withValue(\"original-ui-context\") {\n                    actions.unlink()\n                    try? await callerGate.wait()\n                }\n            }\n            await objectRelationWait { producer.writes.active == 1 && callerGate.active == 1 }\n            caller.cancel()\n            XCTAssertTrue(model.workflow.isWorking)\n            XCTAssertEqual(producer.calls, [\"a\"])\n            XCTAssertEqual(producer.observedTaskLocal, \"original-ui-context\")\n            XCTAssertFalse(producer.cancelledBeforeWrite)\n            producer.writes.release()\n            await objectRelationWait { !model.workflow.isWorking }\n            XCTAssertFalse(producer.cancelledAfterWrite)\n            XCTAssertEqual(producer.calls, [\"a\"])\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            callerGate.release()\n            await caller.value\n            producer.reenter = nil\n        } catch {\n            producer.writes.emergencyReleaseAll()\n            model.presentationDidDisappear()\n            await reader.value\n            await h.stopAndAssert()\n            throw error\n        }\n        model.presentationDidDisappear()\n        await reader.value\n        XCTAssertEqual(producer.writes.active, 0)\n        await h.stopAndAssert()\n    }\n"
+        }
+      ]
+    }
+  ],
+  "newAppMethods": 50,
+  "oldFixtures": [
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyListSearchLifetimeTests.swift",
+      "bytes": 25934,
+      "sha256": "d7ef63bc65ca099dabeb6d5f4d16faa6da56d65a0b55bbc99576c9ad8f3d3dad",
+      "gitBlob": "03e246180c8841392bbb9b8b005dffc715723288",
+      "methods": [
+        {
+          "method": "testFirstSearchWaitsForActualSelectionSnapshot",
+          "declarationLine": 11,
+          "bytes": 658,
+          "sha256": "fbfed66ea24bc7fda2558530637c8d173fb50208262ac0faf1f0e0a2ac6a83c0",
+          "bodyUTF8": "    func testFirstSearchWaitsForActualSelectionSnapshot() async {\n        let h = ObjectRelationHarness(passthrough: true)\n        h.appear()\n        h.startReader()\n        await objectRelationWait { h.selected.subscriptions.active == 1 }\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertTrue(h.search.calls.isEmpty)\n        XCTAssertFalse(h.model.hasSelectionSnapshot)\n        h.selected.emit([\"a\"])\n        await objectRelationWait { h.model.hasSelectionSnapshot }\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertEqual(h.search.calls.map(\\.ids), [[\"a\"], [\"a\"]])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testSelectedAndRawQueriesUseOneCapturedSnapshot",
+          "declarationLine": 26,
+          "bytes": 869,
+          "sha256": "8bb758a9a79ec11a5d8f7f02a1cede765cd964d293895ded321a15525d9f4930",
+          "bodyUTF8": "    func testSelectedAndRawQueriesUseOneCapturedSnapshot() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.search.manual = true\n        h.search.calls.removeAll()\n        h.model.searchText = \"מקור\"\n        let query = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices == [0] }\n        h.search.complete(0, with: .success([h.a]))\n        await objectRelationWait { h.search.pendingIndices == [1] }\n        XCTAssertEqual(h.search.calls.map(\\.text), [\"מקור\", \"מקור\"])\n        XCTAssertEqual(h.search.calls.map(\\.ids), [[\"a\"], [\"a\"]])\n        h.search.complete(1, with: .success([h.b]))\n        await query.value\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        XCTAssertEqual(h.search.active, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOldSelectedResultCannotStartRawQueryForNewText",
+          "declarationLine": 45,
+          "bytes": 683,
+          "sha256": "3ea32f607f0e883bfc223c88c382952b78ddaf6d3ab13ffdea4965a3bc0321a7",
+          "bodyUTF8": "    func testOldSelectedResultCannotStartRawQueryForNewText() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.search.manual = true\n        h.search.calls.removeAll()\n        h.model.searchText = \"old\"\n        let old = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices == [0] }\n        h.model.searchText = \"new\"\n        h.search.complete(0, with: .success([h.a]))\n        await old.value\n        XCTAssertEqual(h.search.calls.count, 1)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        XCTAssertEqual(h.search.active, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testLateRawResultCannotOverwriteNewCompletedQuery",
+          "declarationLine": 62,
+          "bytes": 1140,
+          "sha256": "1f94b79cca087413dcaccad6d7d5f8c1cbf14f5f0957e7164c052cc0bd0a676a",
+          "bodyUTF8": "    func testLateRawResultCannotOverwriteNewCompletedQuery() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.search.manual = true\n        h.search.calls.removeAll()\n        h.model.searchText = \"old\"\n        let old = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices == [0] }\n        h.search.complete(0, with: .success([h.a]))\n        await objectRelationWait { h.search.pendingIndices == [1] }\n        h.model.searchText = \"new\"\n        let new = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices.contains(2) }\n        h.search.complete(2, with: .success([]))\n        await objectRelationWait { h.search.pendingIndices.contains(3) }\n        h.search.complete(3, with: .success([h.b]))\n        await new.value\n        h.search.complete(1, with: .success([h.a]))\n        await old.value\n        XCTAssertEqual(h.model.options.map(\\.id), [\"b\"])\n        XCTAssertNil(h.model.searchError)\n        XCTAssertEqual(h.search.active, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testLateErrorCannotReplaceNewSuccess",
+          "declarationLine": 87,
+          "bytes": 1034,
+          "sha256": "22da4caa4a8a4a806f1bed57ab7fcd946bb3ab8a3dcf91a348881e092f57870a",
+          "bodyUTF8": "    func testLateErrorCannotReplaceNewSuccess() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.search.manual = true\n        h.search.calls.removeAll()\n        h.model.searchText = \"old\"\n        let old = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices == [0] }\n        h.model.searchText = \"new\"\n        let new = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices.contains(1) }\n        h.search.complete(1, with: .success([]))\n        await objectRelationWait { h.search.pendingIndices.contains(2) }\n        h.search.complete(2, with: .success([h.b]))\n        await new.value\n        h.search.complete(0, with: .failure(ObjectRelationTestFailure.failed))\n        await old.value\n        XCTAssertNil(h.model.searchError)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"b\"])\n        XCTAssertEqual(h.search.active, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReadFailureRetainsRowsAndExplicitRetryRecovers",
+          "declarationLine": 110,
+          "bytes": 733,
+          "sha256": "7b5ec1923b6a3239d86e52bdd68239f89213bab101bb611c92da0b9d9b9bb9d2",
+          "bodyUTF8": "    func testReadFailureRetainsRowsAndExplicitRetryRecovers() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let originalRows = h.model.options\n        h.search.nextError = ObjectRelationTestFailure.failed\n        h.model.retrySearch()\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertNotNil(h.model.searchError)\n        XCTAssertEqual(h.model.options, originalRows)\n        XCTAssertFalse(h.model.isEmpty)\n        XCTAssertFalse(h.model.canChangeOptions)\n        h.model.retrySearch()\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertNil(h.model.searchError)\n        XCTAssertTrue(h.model.canChangeOptions)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testSelectionChangeInvalidatesAnAwaitedQuery",
+          "declarationLine": 128,
+          "bytes": 732,
+          "sha256": "3c1550dfcc75e93c2b50e9b64cf363bd898dc9680fbab2dceb4a265ed986367f",
+          "bodyUTF8": "    func testSelectionChangeInvalidatesAnAwaitedQuery() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.search.manual = true\n        h.search.calls.removeAll()\n        h.model.retrySearch()\n        let query = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices == [0] }\n        h.selected.emit([\"b\"])\n        await objectRelationWait { h.model.selectedOptionsIds == [\"b\"] }\n        h.search.complete(0, with: .success([h.a]))\n        await query.value\n        XCTAssertEqual(h.search.calls.count, 1)\n        XCTAssertFalse(h.model.canChangeOptions)\n        XCTAssertEqual(h.search.active, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testSelectionChangeRefreshesSameTextWithNewOrder",
+          "declarationLine": 146,
+          "bytes": 491,
+          "sha256": "2528007e586be9b49690a8dc07a9b392135fd6501663ab3cd8cce8ed01b46047",
+          "bodyUTF8": "    func testSelectionChangeRefreshesSameTextWithNewOrder() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.emit([\"b\", \"a\"])\n        await objectRelationWait { h.model.selectedOptionsIds == [\"b\", \"a\"] }\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"b\", \"a\"])\n        XCTAssertEqual(h.search.calls.suffix(2).map(\\.ids), [[\"b\", \"a\"], [\"b\", \"a\"]])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testDuplicateSearchIdentifiersAreVisibleFailureNotSilentlyDropped",
+          "declarationLine": 157,
+          "bytes": 785,
+          "sha256": "767bb7eb7d91b6137e7f64c2410ba74b5a07b6d922623494e4f467763afdfc47",
+          "bodyUTF8": "    func testDuplicateSearchIdentifiersAreVisibleFailureNotSilentlyDropped() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.search.manual = true\n        h.search.calls.removeAll()\n        h.model.retrySearch()\n        let query = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices == [0] }\n        h.search.complete(0, with: .success([h.a]))\n        await objectRelationWait { h.search.pendingIndices == [1] }\n        h.search.complete(1, with: .success([h.a]))\n        await query.value\n        XCTAssertNotNil(h.model.searchError)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        XCTAssertFalse(h.model.canChangeOptions)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testQueryRawUTF8ChangeProducesDifferentSearchKey",
+          "declarationLine": 175,
+          "bytes": 414,
+          "sha256": "3f8fc2a23b96af3c5e7832a5b16b34eb23dbc58243ab809780a7acd52d73699c",
+          "bodyUTF8": "    func testQueryRawUTF8ChangeProducesDifferentSearchKey() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.model.searchText = \"\\u{00E9}\"\n        let first = h.model.searchKey\n        h.model.searchText = \"e\\u{0301}\"\n        XCTAssertNotEqual(first, h.model.searchKey)\n        XCTAssertEqual(h.model.searchKey.query, Array(\"e\\u{0301}\".utf8))\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testDisappearanceSuppressesSuspendedSearchPublication",
+          "declarationLine": 186,
+          "bytes": 701,
+          "sha256": "5b8441709d01e6632dab89a8b73fb5e6947ad2007bac74bf9330fcaaaa0cdbe6",
+          "bodyUTF8": "    func testDisappearanceSuppressesSuspendedSearchPublication() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.search.manual = true\n        h.search.calls.removeAll()\n        h.model.retrySearch()\n        let query = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        await objectRelationWait { h.search.pendingIndices == [0] }\n        h.model.presentationDidDisappear()\n        h.search.complete(0, with: .failure(ObjectRelationTestFailure.failed))\n        await query.value\n        XCTAssertNil(h.model.searchError)\n        XCTAssertFalse(h.model.isSearching)\n        XCTAssertEqual(h.search.calls.count, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testPreCancelledSearchNeverInvokesInteractor",
+          "declarationLine": 203,
+          "bytes": 385,
+          "sha256": "00dd7636e1d8f8ccfa4fbefdb4c93d0c208eb099bed0a455df37953b9a6e506f",
+          "bodyUTF8": "    func testPreCancelledSearchNeverInvokesInteractor() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let count = h.search.calls.count\n        let task = Task { await h.model.searchTextChanged(h.model.searchKey) }\n        task.cancel()\n        await task.value\n        XCTAssertEqual(h.search.calls.count, count)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReadonlyPreloadedHiddenAndLegacyRowsNeverQueryFilteredSearch",
+          "declarationLine": 214,
+          "bytes": 721,
+          "sha256": "85615c0242a74484dace9a3a660155b7a95c5c032da705970692e4e1482f90ed",
+          "bodyUTF8": "    func testReadonlyPreloadedHiddenAndLegacyRowsNeverQueryFilteredSearch() async {\n        let legacy = objectRelationOption(\"hidden\", title: \"מקור ישן\", archived: true, deleted: true)\n        let h = ObjectRelationHarness(editable: false, preloaded: [legacy])\n        await h.ready()\n        XCTAssertEqual(h.model.options, [legacy])\n        XCTAssertTrue(h.search.calls.isEmpty)\n        XCTAssertFalse(h.model.canClear)\n        XCTAssertFalse(h.model.canChangeOptions)\n        h.model.optionSelected(legacy)\n        XCTAssertEqual(h.output.opened, [legacy.screenData])\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReadonlyEmptyPreloadIsAnActualEmptySnapshot",
+          "declarationLine": 229,
+          "bytes": 331,
+          "sha256": "e32c8b4a796dafe7af6bf4c0671b05c9ca1fc1fad5282d7a0d5250cb432e50a2",
+          "bodyUTF8": "    func testReadonlyEmptyPreloadIsAnActualEmptySnapshot() async {\n        let h = ObjectRelationHarness(editable: false, preloaded: [])\n        await h.ready()\n        XCTAssertTrue(h.model.isEmpty)\n        XCTAssertTrue(h.model.options.isEmpty)\n        XCTAssertTrue(h.search.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOneReplacementDrainsPreviousOwnedReader",
+          "declarationLine": 238,
+          "bytes": 459,
+          "sha256": "993c88611f7c88f96044e420c567b0cb5b8ad1e2ef0eb3510c08e39d52bd3224",
+          "bodyUTF8": "    func testOneReplacementDrainsPreviousOwnedReader() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.startReader()\n        await objectRelationWait { h.readerReturned == 1 && h.model.hasSelectionSnapshot }\n        XCTAssertEqual(h.selected.subscriptions.active, 1)\n        XCTAssertEqual(h.selected.subscriptions.maximum, 1)\n        XCTAssertEqual(h.selected.subscriptions.started, 2)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testTwoOverlappingSameKeyReplacementsInstallOnlyOneReader",
+          "declarationLine": 249,
+          "bytes": 863,
+          "sha256": "867643e7bd165ff8eda1b7cfb21081596d2526d36839a29cd23401d4cd0d7443",
+          "bodyUTF8": "    func testTwoOverlappingSameKeyReplacementsInstallOnlyOneReader() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let key = h.model.readerKey\n        var overlapWitnesses = 0\n        h.startReader(key: key) {\n            if h.readerReturned == 0 { overlapWitnesses += 1 }\n        }\n        h.startReader(key: key) {\n            if h.readerReturned == 0 { overlapWitnesses += 1 }\n        }\n        await objectRelationWait { h.readerReturned == 2 && h.model.hasSelectionSnapshot }\n        XCTAssertEqual(overlapWitnesses, 2, \"Both real replacement invocations must enter before the original invocation returns\")\n        XCTAssertEqual(h.selected.subscriptions.active, 1)\n        XCTAssertEqual(h.selected.subscriptions.maximum, 1)\n        XCTAssertEqual(h.selected.subscriptions.started, 2)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testCancelledReplacementDoesNotLeaveAnOrphanReader",
+          "declarationLine": 268,
+          "bytes": 404,
+          "sha256": "cfdc5bb6f6b8ca68695746818fb2e51c673ecc50ae988ba4e31d9d79a749586d",
+          "bodyUTF8": "    func testCancelledReplacementDoesNotLeaveAnOrphanReader() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let replacement = h.startReader()\n        replacement.cancel()\n        await replacement.value\n        XCTAssertEqual(h.selected.subscriptions.maximum, 1)\n        XCTAssertLessThanOrEqual(h.selected.subscriptions.active, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testDisappearanceRetiresPendingReplacementAdmissions",
+          "declarationLine": 279,
+          "bytes": 443,
+          "sha256": "f5a3f708fbb2d343f0a8d857974df4042bd7510222e33c2043db1d59c6c20d37",
+          "bodyUTF8": "    func testDisappearanceRetiresPendingReplacementAdmissions() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.startReader()\n        h.startReader()\n        h.model.presentationDidDisappear()\n        await objectRelationWait { h.readerReturned == 3 }\n        XCTAssertEqual(h.selected.subscriptions.active, 0)\n        XCTAssertEqual(h.selected.subscriptions.maximum, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testProducerScopeMismatchFailsClosedBeforeAnySubscriptionOrSearch",
+          "declarationLine": 291,
+          "bytes": 524,
+          "sha256": "6483672721ab6c83cb2f67bd750e30071b27b3ac73cd239cde7c7080c3ead602",
+          "bodyUTF8": "    func testProducerScopeMismatchFailsClosedBeforeAnySubscriptionOrSearch() async {\n        let h = ObjectRelationHarness(producerSpace: \"different-space\")\n        h.appear()\n        h.startReader()\n        await h.readers[0].value\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertEqual(h.selected.subscriptions.started, 0)\n        XCTAssertTrue(h.search.calls.isEmpty)\n        XCTAssertNotNil(h.model.contextNotice)\n        XCTAssertFalse(h.model.canClear)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOriginalObjectScreenAndNormalScreenRoutesStayDistinct",
+          "declarationLine": 304,
+          "bytes": 665,
+          "sha256": "37fb0584fce5896dfed532f05477c30c03a3a161504e3ced5b4aeb44ac935c44",
+          "bodyUTF8": "    func testOriginalObjectScreenAndNormalScreenRoutesStayDistinct() async {\n        let normal = ScreenData.editor(.type(EditorTypeObject(objectId: \"normal\", spaceId: \"space\")))\n        let object = ScreenData.editor(.type(EditorTypeObject(objectId: \"as-object\", spaceId: \"space\")))\n        let row = objectRelationOption(\"a\", normal: normal, object: object)\n        let h = ObjectRelationHarness(editable: false, preloaded: [row])\n        await h.ready()\n        h.model.onOpen(row)\n        h.model.onOpenAsObject(row)\n        XCTAssertEqual(h.output.opened, [normal, object])\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        }
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyListOperationLifetimeTests.swift",
+      "bytes": 29234,
+      "sha256": "ce8e6650a6fd16cf251d3b3ffe690eb9b5c339edba6bece5f1c8c208fc3aed72",
+      "gitBlob": "9b169ea76e27172c1037f753d7810500a55da346",
+      "methods": [
+        {
+          "method": "testReadonlyRejectsAllMutationsWithoutRemovingInspection",
+          "declarationLine": 10,
+          "bytes": 636,
+          "sha256": "45a22a65d9449cc6200839bc3a525521d7242b9455aa56eb8df8d7c5852cb505",
+          "bodyUTF8": "    func testReadonlyRejectsAllMutationsWithoutRemovingInspection() async {\n        let h = ObjectRelationHarness(editable: false, preloaded: [objectRelationOption(\"a\")])\n        await h.ready()\n        h.model.onClear()\n        h.model.onObjectDuplicate(h.a)\n        h.model.onOptionDelete(h.a)\n        h.model.optionSelected(h.a)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertEqual(h.output.opened, [h.a.screenData])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOriginalDuplicateRestrictionIsEnforcedAtActionBoundary",
+          "declarationLine": 25,
+          "bytes": 421,
+          "sha256": "9ed9ff766ee9d03b4c12be2a4e31bc8ed31032dc398d0160571228fb224ec4ba",
+          "bodyUTF8": "    func testOriginalDuplicateRestrictionIsEnforcedAtActionBoundary() async {\n        let restricted = objectRelationOption(\"a\", noDuplicate: true)\n        let h = ObjectRelationHarness(rows: [restricted])\n        await h.ready()\n        h.model.onObjectDuplicate(restricted)\n        XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n        XCTAssertFalse(h.model.workflow.isWorking)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOriginalDeletionRestrictionIsEnforcedAtActionBoundary",
+          "declarationLine": 35,
+          "bytes": 411,
+          "sha256": "661f154b95bd9482d9d8f458f0fce618e14c1cf35c1d1807a108b89ed42bab57",
+          "bodyUTF8": "    func testOriginalDeletionRestrictionIsEnforcedAtActionBoundary() async {\n        let restricted = objectRelationOption(\"a\", noDelete: true)\n        let h = ObjectRelationHarness(rows: [restricted])\n        await h.ready()\n        h.model.onOptionDelete(restricted)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testPreCancelledCallerCannotAdmitSelection",
+          "declarationLine": 45,
+          "bytes": 386,
+          "sha256": "b6d01123c03b2fec9de0d7e7c48f541ed45accd21996b3c9d7520ab3c6e485e0",
+          "bodyUTF8": "    func testPreCancelledCallerCannotAdmitSelection() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let caller = Task { @MainActor in h.model.optionSelected(h.b) }\n        caller.cancel()\n        await caller.value\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        XCTAssertFalse(h.model.workflow.isWorking)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOnePendingSelectionRejectsAllOtherMutationKinds",
+          "declarationLine": 56,
+          "bytes": 883,
+          "sha256": "976c3e3e8783d19d45201f54a1e9307e03541d2eac6131c5064c9029752d40f4",
+          "bodyUTF8": "    func testOnePendingSelectionRejectsAllOtherMutationKinds() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.writes.manual = true\n        h.model.optionSelected(h.b)\n        XCTAssertTrue(h.model.workflow.isWorking)\n        await objectRelationWait { h.selected.writes.active == 1 }\n        h.model.optionSelected(h.a)\n        h.model.onClear()\n        h.model.onObjectDuplicate(h.a)\n        h.model.onOptionDelete(h.a)\n        XCTAssertEqual(h.selected.calls, [\"select:b\"])\n        XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertFalse(h.model.canDisplaySelection)\n        h.selected.writes.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertTrue(h.model.workflow.originalOperationReturned)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testClearIsSingleAdmittedCallAndDoesNotCloseSingleSelection",
+          "declarationLine": 77,
+          "bytes": 600,
+          "sha256": "0cd85a2bbcd1d75cc300b6424b1e66276643d2e5ca81bebf82a1db08096e38ec",
+          "bodyUTF8": "    func testClearIsSingleAdmittedCallAndDoesNotCloseSingleSelection() async {\n        let h = ObjectRelationHarness(mode: .single)\n        await h.ready()\n        h.selected.writes.manual = true\n        h.model.onClear()\n        await objectRelationWait { h.selected.writes.active == 1 }\n        h.model.onClear()\n        XCTAssertEqual(h.selected.calls, [\"clear\"])\n        XCTAssertEqual(h.output.closeCount, 0)\n        h.selected.writes.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.output.closeCount, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testDuplicateIsSingleAdmittedCallWithExactOriginalID",
+          "declarationLine": 92,
+          "bytes": 732,
+          "sha256": "af1f738a9a7e86d48cc3a72c330eb3306429f1c399c50535115363c645052454",
+          "bodyUTF8": "    func testDuplicateIsSingleAdmittedCallWithExactOriginalID() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.actions.duplicateGate.manual = true\n        h.model.onObjectDuplicate(h.a)\n        await objectRelationWait { h.actions.duplicateGate.active == 1 }\n        h.model.onObjectDuplicate(h.a)\n        h.model.onClear()\n        XCTAssertEqual(h.actions.duplicateCalls, [\"a\"])\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        h.actions.duplicateGate.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.selected.calls, [\"select:copy\"])\n        XCTAssertEqual(h.model.workflow.knownDuplicateID, \"copy\")\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testDisappearanceRetainsAdmittedDuplicateUntilOriginalReturn",
+          "declarationLine": 109,
+          "bytes": 835,
+          "sha256": "8a1e27bdb155e6c21f82a8ea3cd954290d49d3d711522678384a9259000503f9",
+          "bodyUTF8": "    func testDisappearanceRetainsAdmittedDuplicateUntilOriginalReturn() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.actions.duplicateGate.manual = true\n        h.model.onObjectDuplicate(h.a)\n        await objectRelationWait { h.actions.duplicateGate.active == 1 }\n        h.model.presentationDidDisappear()\n        XCTAssertTrue(h.model.workflow.isWorking)\n        XCTAssertEqual(h.actions.duplicateGate.active, 1)\n        XCTAssertFalse(h.actions.wasCancelledDuringDuplicate)\n        h.actions.duplicateGate.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertFalse(h.actions.wasCancelledDuringDuplicate)\n        XCTAssertEqual(h.model.workflow.knownDuplicateID, \"copy\")\n        XCTAssertEqual(h.output.closeCount, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testSelectionFailureDoesNotTreatOptimisticIDsAsSavedState",
+          "declarationLine": 127,
+          "bytes": 791,
+          "sha256": "8783fffbee8fc8f430b859514237193bdd8108fd1ecf9a6298e02d54207d41f5",
+          "bodyUTF8": "    func testSelectionFailureDoesNotTreatOptimisticIDsAsSavedState() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.writes.nextError = ObjectRelationTestFailure.failed\n        h.model.optionSelected(h.b)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        await objectRelationWait { h.model.selectedOptionsIds.contains(\"b\") }\n        XCTAssertEqual(h.selected.ids, [\"a\", \"b\"])\n        XCTAssertNotNil(h.model.workflow.operationError)\n        XCTAssertNotNil(h.model.workflow.outcomeNotice)\n        XCTAssertFalse(h.model.canDisplaySelection)\n        XCTAssertFalse(h.model.canChangeOptions)\n        XCTAssertFalse(h.model.canClear)\n        XCTAssertEqual(h.output.closeCount, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testClearFailureKeepsUncertaintyEvenAfterOptimisticEmptyValue",
+          "declarationLine": 144,
+          "bytes": 581,
+          "sha256": "8906455a911a8a88b2655d902582e711bbda38fd135dc600700d165f72700e26",
+          "bodyUTF8": "    func testClearFailureKeepsUncertaintyEvenAfterOptimisticEmptyValue() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.writes.nextError = ObjectRelationTestFailure.failed\n        h.model.onClear()\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        XCTAssertTrue(h.selected.ids.isEmpty)\n        h.model.onClear()\n        h.model.optionSelected(h.b)\n        XCTAssertEqual(h.selected.calls, [\"clear\"])\n        XCTAssertFalse(h.model.workflow.originalOperationReturned)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testKnownDuplicateIDSurvivesSelectionFailureWithoutRecreation",
+          "declarationLine": 158,
+          "bytes": 875,
+          "sha256": "50748cef6a1caffe06bb2520ba3ad9b493c60f6cdaa596c3f9f0d9446db389ef",
+          "bodyUTF8": "    func testKnownDuplicateIDSurvivesSelectionFailureWithoutRecreation() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.writes.nextError = ObjectRelationTestFailure.failed\n        h.model.onObjectDuplicate(h.a)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        XCTAssertEqual(h.model.workflow.knownDuplicateID, \"copy\")\n        XCTAssertEqual(h.actions.duplicateCalls, [\"a\"])\n        XCTAssertEqual(h.selected.calls, [\"select:copy\"])\n        h.model.retrySearch()\n        await h.model.searchTextChanged(h.model.searchKey)\n        h.model.onObjectDuplicate(h.a)\n        h.model.onClear()\n        XCTAssertEqual(h.actions.duplicateCalls, [\"a\"])\n        XCTAssertEqual(h.selected.calls, [\"select:copy\"])\n        XCTAssertTrue(h.model.workflow.hasUncertainOutcome)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testThrownDuplicateHasNoInventedIDOrSelectionRetry",
+          "declarationLine": 177,
+          "bytes": 563,
+          "sha256": "faf24cde09772a17097aed01d8bbc95f9dbcc060c24f591af6bb9f70ff5dd8c2",
+          "bodyUTF8": "    func testThrownDuplicateHasNoInventedIDOrSelectionRetry() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.actions.duplicateGate.nextError = ObjectRelationTestFailure.failed\n        h.model.onObjectDuplicate(h.a)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        XCTAssertNil(h.model.workflow.knownDuplicateID)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        h.model.onObjectDuplicate(h.a)\n        XCTAssertEqual(h.actions.duplicateCalls.count, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testEmptyDuplicateReturnCannotSelectAnInvalidID",
+          "declarationLine": 190,
+          "bytes": 483,
+          "sha256": "5e4906bfe7b59032ed0e58a37cf7178ce5f7fce0fb6e8220b88b8c9c101d4709",
+          "bodyUTF8": "    func testEmptyDuplicateReturnCannotSelectAnInvalidID() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.actions.duplicateResult = \"\"\n        h.model.onObjectDuplicate(h.a)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        XCTAssertNil(h.model.workflow.knownDuplicateID)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        XCTAssertEqual(h.actions.duplicateCalls.count, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testSameObjectDuplicateReturnCannotToggleOriginalSelection",
+          "declarationLine": 202,
+          "bytes": 483,
+          "sha256": "e21b1f804b2fa0b5c420fda669d195f11dc5f74b39aeb397835626299258b230",
+          "bodyUTF8": "    func testSameObjectDuplicateReturnCannotToggleOriginalSelection() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.actions.duplicateResult = \"a\"\n        h.model.onObjectDuplicate(h.a)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        XCTAssertEqual(h.selected.ids, [\"a\"])\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        XCTAssertNil(h.model.workflow.knownDuplicateID)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testArchiveKeepsRowUntilArchiveAndUnlinkActuallyReturn",
+          "declarationLine": 214,
+          "bytes": 1140,
+          "sha256": "1134f077ea1d07e4d9955c7ef933db67d9768daf613c6f3cfb989f228a1c6f33",
+          "bodyUTF8": "    func testArchiveKeepsRowUntilArchiveAndUnlinkActuallyReturn() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.actions.archiveGate.manual = true\n        h.selected.writes.manual = true\n        h.model.onOptionDelete(h.a)\n        XCTAssertEqual(h.output.deletions.count, 1)\n        h.output.deletions[0](true)\n        await objectRelationWait { h.actions.archiveGate.active == 1 }\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        h.actions.archiveGate.release()\n        await objectRelationWait { h.selected.writes.active == 1 }\n        XCTAssertEqual(h.model.workflow.knownArchivedID, \"a\")\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        h.selected.writes.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.model.options.map(\\.id), [\"b\"])\n        XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n        XCTAssertEqual(h.actions.archiveCalls.first?.ids, [\"a\"])\n        XCTAssertEqual(h.actions.archiveCalls.first?.value, true)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testArchiveThrowNeverInvokesUnlinkOrRemovesRow",
+          "declarationLine": 238,
+          "bytes": 554,
+          "sha256": "46f5692481271ee4a15654a8ea061df4488a34aace579a2bf9964d189e193c1d",
+          "bodyUTF8": "    func testArchiveThrowNeverInvokesUnlinkOrRemovesRow() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.actions.archiveGate.nextError = ObjectRelationTestFailure.failed\n        h.model.onOptionDelete(h.a)\n        h.output.deletions[0](true)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        XCTAssertNil(h.model.workflow.knownArchivedID)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testArchiveReturnThenUnlinkFailureKeepsKnownPartialOutcome",
+          "declarationLine": 251,
+          "bytes": 939,
+          "sha256": "68d3a853187934fbde241068b6fabecd3516626e17849869798fafeffeb338b6",
+          "bodyUTF8": "    func testArchiveReturnThenUnlinkFailureKeepsKnownPartialOutcome() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.writes.nextError = ObjectRelationTestFailure.failed\n        h.model.onOptionDelete(h.a)\n        h.output.deletions[0](true)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        XCTAssertEqual(h.model.workflow.knownArchivedID, \"a\")\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        h.model.retrySearch()\n        await h.model.searchTextChanged(h.model.searchKey)\n        h.model.onOptionDelete(h.a)\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        XCTAssertTrue(h.actions.archiveCalls.allSatisfy(\\.value))\n        XCTAssertTrue(h.model.workflow.hasUncertainOutcome)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOriginalSingleSelectionClosesOnceOnlyAfterReturnedWrite",
+          "declarationLine": 271,
+          "bytes": 653,
+          "sha256": "97fe2e28128bf64073e7c784bde061b0711d27db03da3ee426bbcd256c8bf830",
+          "bodyUTF8": "    func testOriginalSingleSelectionClosesOnceOnlyAfterReturnedWrite() async {\n        let h = ObjectRelationHarness(mode: .single)\n        await h.ready()\n        h.selected.writes.manual = true\n        h.model.optionSelected(h.b)\n        await objectRelationWait { h.selected.writes.active == 1 }\n        XCTAssertEqual(h.output.closeCount, 0)\n        h.selected.writes.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.output.closeCount, 1)\n        h.model.resumePresentation()\n        h.model.resumePresentation()\n        XCTAssertEqual(h.output.closeCount, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testSingleSelectionCompletionWaitsForActualVisibleConsumer",
+          "declarationLine": 287,
+          "bytes": 614,
+          "sha256": "930d419d1fe9d313b8b8ab74a50d926c575cb2cf08263533641b876e690a4708",
+          "bodyUTF8": "    func testSingleSelectionCompletionWaitsForActualVisibleConsumer() async {\n        let h = ObjectRelationHarness(mode: .single)\n        await h.ready()\n        h.selected.writes.manual = true\n        h.model.optionSelected(h.b)\n        await objectRelationWait { h.selected.writes.active == 1 }\n        h.model.presentationDidDisappear()\n        h.selected.writes.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.output.closeCount, 0)\n        h.model.presentationDidAppear()\n        XCTAssertEqual(h.output.closeCount, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testRetiredContextDoesNotResumeAnOldSuccessfulClose",
+          "declarationLine": 302,
+          "bytes": 759,
+          "sha256": "2ab90cafe90a5e25eb747701bc0f8caf83287c8ab6b38b93a11d0dfc3ef5f0be",
+          "bodyUTF8": "    func testRetiredContextDoesNotResumeAnOldSuccessfulClose() async {\n        let h = ObjectRelationHarness(mode: .single)\n        await h.ready()\n        h.selected.writes.manual = true\n        h.model.optionSelected(h.b)\n        await objectRelationWait { h.selected.writes.active == 1 }\n        h.model.workflow.configurationDidChange(objectRelationConfiguration(mode: .single, space: \"other\"))\n        h.selected.writes.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        h.model.presentationDidAppear()\n        h.model.resumePresentation()\n        XCTAssertEqual(h.output.closeCount, 0)\n        XCTAssertTrue(h.model.workflow.isRetired)\n        XCTAssertNotNil(h.model.contextNotice)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testCancellationErrorIsUncertainAndDoesNotAllowAnotherWrite",
+          "declarationLine": 319,
+          "bytes": 531,
+          "sha256": "4a241f55fc0849f3c6f12a565c8e6a8b7eae6fa0d483c0c328dc0a2e18834c23",
+          "bodyUTF8": "    func testCancellationErrorIsUncertainAndDoesNotAllowAnotherWrite() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.writes.nextError = CancellationError()\n        h.model.optionSelected(h.b)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        h.model.onClear()\n        XCTAssertEqual(h.selected.calls, [\"select:b\"])\n        XCTAssertFalse(h.model.canChangeOptions)\n        XCTAssertFalse(h.model.canDisplaySelection)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReadRetryAndPublisherEmissionCannotClearWriteUncertainty",
+          "declarationLine": 332,
+          "bytes": 808,
+          "sha256": "0c03a929b7921fd914ae5104bcfb058dd0e69158bb62e713c88bc54fa8d8840e",
+          "bodyUTF8": "    func testReadRetryAndPublisherEmissionCannotClearWriteUncertainty() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.writes.nextError = ObjectRelationTestFailure.failed\n        h.model.onClear()\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        h.selected.emit([\"a\"])\n        await objectRelationWait { h.model.selectedOptionsIds == [\"a\"] }\n        h.model.retrySearch()\n        await h.model.searchTextChanged(h.model.searchKey)\n        h.model.presentationDidDisappear()\n        h.model.presentationDidAppear()\n        XCTAssertTrue(h.model.workflow.hasUncertainOutcome)\n        XCTAssertFalse(h.model.canClear)\n        h.model.onClear()\n        XCTAssertEqual(h.selected.calls, [\"clear\"])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReturnedOperationAllowsLaterIntentOnlyWithCurrentProjection",
+          "declarationLine": 351,
+          "bytes": 811,
+          "sha256": "28583c2a238f089705aa93ac80eccb37e6876fcd818db048775a75a85b28fbfa",
+          "bodyUTF8": "    func testReturnedOperationAllowsLaterIntentOnlyWithCurrentProjection() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.model.optionSelected(h.b)\n        await objectRelationWait { !h.model.workflow.isWorking && h.selected.calls.count == 1 }\n        await objectRelationWait { h.model.selectedOptionsIds == [\"a\", \"b\"] }\n        XCTAssertFalse(h.model.canChangeOptions)\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertTrue(h.model.canChangeOptions)\n        h.model.optionSelected(h.b)\n        await objectRelationWait { !h.model.workflow.isWorking && h.selected.calls.count == 2 }\n        XCTAssertEqual(h.selected.calls, [\"select:b\", \"select:b\"])\n        XCTAssertFalse(h.model.workflow.hasUncertainOutcome)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testSuccessfulDuplicatePreservesOriginalNoAutoCloseBehavior",
+          "declarationLine": 367,
+          "bytes": 442,
+          "sha256": "5c3b776b610d636e15a638ca93fd9d0e153461f943aaa269a134ec6be1f6a1e7",
+          "bodyUTF8": "    func testSuccessfulDuplicatePreservesOriginalNoAutoCloseBehavior() async {\n        let h = ObjectRelationHarness(mode: .single)\n        await h.ready()\n        h.model.onObjectDuplicate(h.a)\n        await objectRelationWait { !h.model.workflow.isWorking && h.actions.duplicateCalls.count == 1 }\n        XCTAssertEqual(h.selected.calls, [\"select:copy\"])\n        XCTAssertEqual(h.output.closeCount, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOldOptionCannotBypassNewOriginalRestrictionSnapshot",
+          "declarationLine": 377,
+          "bytes": 626,
+          "sha256": "cb300c204349fc44af339c63d84521377247e715ea32c715531cdb887ae718dd",
+          "bodyUTF8": "    func testOldOptionCannotBypassNewOriginalRestrictionSnapshot() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.search.catalog = [objectRelationOption(\"a\", noDelete: true, noDuplicate: true), h.b]\n        h.model.retrySearch()\n        await h.model.searchTextChanged(h.model.searchKey)\n        h.model.onObjectDuplicate(h.a)\n        h.model.onOptionDelete(h.a)\n        h.model.optionSelected(h.a)\n        XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testUncertainWriteDoesNotInventAnEditGateForOriginalInspection",
+          "declarationLine": 392,
+          "bytes": 520,
+          "sha256": "97a6e8d85356783d1b681192ca494ebd339b9c95f0275d482503ae6a633a60cb",
+          "bodyUTF8": "    func testUncertainWriteDoesNotInventAnEditGateForOriginalInspection() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.selected.writes.nextError = ObjectRelationTestFailure.failed\n        h.model.optionSelected(h.b)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        h.model.onOpenAsObject(h.a)\n        XCTAssertEqual(h.output.opened, [h.a.objectScreenData])\n        XCTAssertEqual(h.selected.calls, [\"select:b\"])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testMultipleDeleteIndicesRequireExplicitSingleObjectConfirmation",
+          "declarationLine": 404,
+          "bytes": 597,
+          "sha256": "21700c75c74bdd73c8217e56429baf4a3cd95c72d030559a3a22f7e889cfd131",
+          "bodyUTF8": "    func testMultipleDeleteIndicesRequireExplicitSingleObjectConfirmation() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        h.model.onOptionDelete(with: IndexSet([0, 1]))\n        XCTAssertNotNil(h.model.interactionError)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        h.model.onOptionDelete(with: IndexSet(integer: 0))\n        XCTAssertEqual(h.output.deletions.count, 1)\n        h.output.deletions[0](false)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsReorderedQualifiedRows",
+          "declarationLine": 418,
+          "bytes": 1126,
+          "sha256": "8fa775f5beb11401dc374eaeca1a97cd1f95a2a920b23e6ae4f3aaf03ce20f7e",
+          "bodyUTF8": "    func testRetainedDeleteCallbackRejectsReorderedQualifiedRows() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let snapshot = h.model.deletionSnapshot\n        let retainedDelete = { [snapshot] (indices: IndexSet) in\n            h.model.onOptionDelete(with: indices, snapshot: snapshot)\n        }\n        XCTAssertEqual(snapshot.options.map(\\.id), [\"a\", \"b\"])\n        h.selected.emit([\"b\", \"a\"])\n        await objectRelationWait { h.model.selectedOptionsIds == [\"b\", \"a\"] }\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"b\", \"a\"])\n        XCTAssertTrue(h.model.canChangeOptions)\n\n        retainedDelete(IndexSet(integer: 0))\n\n        XCTAssertNotNil(h.model.interactionError)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertFalse(h.model.workflow.isWorking)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsReplacedRowsWithSameSearchKey",
+          "declarationLine": 444,
+          "bytes": 968,
+          "sha256": "ce299ffd651cfbbc3d5168168b6d3b4c8393c541301a2feff232b55c7b7f9bd6",
+          "bodyUTF8": "    func testRetainedDeleteCallbackRejectsReplacedRowsWithSameSearchKey() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let snapshot = h.model.deletionSnapshot\n        let retainedDelete = { [snapshot] (indices: IndexSet) in\n            h.model.onOptionDelete(with: indices, snapshot: snapshot)\n        }\n        h.search.catalog = [objectRelationOption(\"c\"), h.b]\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertEqual(h.model.searchKey, snapshot.search)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"c\", \"b\"])\n        XCTAssertTrue(h.model.canChangeOptions)\n\n        retainedDelete(IndexSet(integer: 0))\n\n        XCTAssertNotNil(h.model.interactionError)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsChangedRowContentWithSameIDsAndSearchKey",
+          "declarationLine": 467,
+          "bytes": 1126,
+          "sha256": "b9a07df4ced034c7c713574d8e18132e251e80af49a6f242dc755ec15ce06732",
+          "bodyUTF8": "    func testRetainedDeleteCallbackRejectsChangedRowContentWithSameIDsAndSearchKey() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let snapshot = h.model.deletionSnapshot\n        let retainedDelete = { [snapshot] (indices: IndexSet) in\n            h.model.onOptionDelete(with: indices, snapshot: snapshot)\n        }\n        h.search.catalog = [\n            objectRelationOption(\"a\", title: \"מקור מעודכן\", noDelete: true), h.b\n        ]\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertEqual(h.model.searchKey, snapshot.search)\n        XCTAssertEqual(h.model.options.map(\\.id), snapshot.options.map(\\.id))\n        XCTAssertNotEqual(h.model.options, snapshot.options)\n        XCTAssertTrue(h.model.canChangeOptions)\n\n        retainedDelete(IndexSet(integer: 0))\n\n        XCTAssertNotNil(h.model.interactionError)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsChangedQueryEvenWhenRowsAreEqual",
+          "declarationLine": 493,
+          "bytes": 957,
+          "sha256": "687c12e3e27222e4202dd2eeec10ee8542db91cfaee3a0729d234cff99648c74",
+          "bodyUTF8": "    func testRetainedDeleteCallbackRejectsChangedQueryEvenWhenRowsAreEqual() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let snapshot = h.model.deletionSnapshot\n        let retainedDelete = { [snapshot] (indices: IndexSet) in\n            h.model.onOptionDelete(with: indices, snapshot: snapshot)\n        }\n        h.model.searchText = \"מקור חדש\"\n        await h.model.searchTextChanged(h.model.searchKey)\n        XCTAssertNotEqual(h.model.searchKey, snapshot.search)\n        XCTAssertEqual(h.model.options, snapshot.options)\n        XCTAssertTrue(h.model.canChangeOptions)\n\n        retainedDelete(IndexSet(integer: 1))\n\n        XCTAssertNotNil(h.model.interactionError)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsNewPresentationOfEqualRows",
+          "declarationLine": 516,
+          "bytes": 1071,
+          "sha256": "ef05fe94011c390a15c710e783a8aea68019502c138dece7909da37a59ff8a4b",
+          "bodyUTF8": "    func testRetainedDeleteCallbackRejectsNewPresentationOfEqualRows() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let snapshot = h.model.deletionSnapshot\n        let retainedDelete = { [snapshot] (indices: IndexSet) in\n            h.model.onOptionDelete(with: indices, snapshot: snapshot)\n        }\n        h.model.presentationDidDisappear()\n        await objectRelationWait {\n            h.selected.subscriptions.active == 0 && h.readerReturned == h.readers.count\n        }\n        await h.ready()\n        XCTAssertNotEqual(h.model.searchKey.presentation, snapshot.search.presentation)\n        XCTAssertEqual(h.model.options, snapshot.options)\n        XCTAssertTrue(h.model.canChangeOptions)\n\n        retainedDelete(IndexSet(integer: 0))\n\n        XCTAssertNotNil(h.model.interactionError)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testCurrentRenderedDeleteCallbackConfirmsAndArchivesExactlyItsOriginalRow",
+          "declarationLine": 542,
+          "bytes": 1606,
+          "sha256": "6af99cbdc2e80cd6fb6e978a49686c5cb993abe7d92997ce215e9260087f7558",
+          "bodyUTF8": "    func testCurrentRenderedDeleteCallbackConfirmsAndArchivesExactlyItsOriginalRow() async {\n        let h = ObjectRelationHarness()\n        await h.ready()\n        let snapshot = h.model.deletionSnapshot\n        let retainedDelete = { [snapshot] (indices: IndexSet) in\n            h.model.onOptionDelete(with: indices, snapshot: snapshot)\n        }\n        XCTAssertEqual(snapshot.options[1], h.b)\n        h.actions.archiveGate.manual = true\n\n        retainedDelete(IndexSet(integer: 1))\n\n        XCTAssertNil(h.model.interactionError)\n        XCTAssertEqual(h.output.deletions.count, 1)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        h.output.deletions[0](true)\n        await objectRelationWait { h.actions.archiveGate.active == 1 }\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        XCTAssertEqual(h.actions.archiveCalls[0].ids, [\"b\"])\n        XCTAssertTrue(h.actions.archiveCalls[0].value)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        h.actions.archiveGate.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.selected.calls, [\"unlink:b\"])\n        XCTAssertEqual(h.model.workflow.knownArchivedID, \"b\")\n        XCTAssertTrue(h.model.workflow.originalOperationReturned)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\"])\n\n        retainedDelete(IndexSet(integer: 1))\n\n        XCTAssertEqual(h.output.deletions.count, 1)\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        XCTAssertNotNil(h.model.interactionError)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReadonlyRenderedDeleteCallbackKeepsOriginalInspectionAvailable",
+          "declarationLine": 579,
+          "bytes": 913,
+          "sha256": "3b5492c89484d77d18d2b1549e844d5730389aa34b4d2c68fa72abf83c3759a3",
+          "bodyUTF8": "    func testReadonlyRenderedDeleteCallbackKeepsOriginalInspectionAvailable() async {\n        let option = objectRelationOption(\"a\")\n        let h = ObjectRelationHarness(editable: false, preloaded: [option])\n        await h.ready()\n        let snapshot = h.model.deletionSnapshot\n        let retainedDelete = { [snapshot] (indices: IndexSet) in\n            h.model.onOptionDelete(with: indices, snapshot: snapshot)\n        }\n        XCTAssertFalse(snapshot.mayDelete)\n\n        retainedDelete(IndexSet(integer: 0))\n        h.model.onOpenAsObject(option)\n\n        XCTAssertNil(h.model.interactionError)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertTrue(h.output.deletions.isEmpty)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        XCTAssertEqual(h.output.opened, [option.objectScreenData])\n        await h.stopAndAssert()\n    }\n"
+        }
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyListConfirmationLifetimeTests.swift",
+      "bytes": 17283,
+      "sha256": "73cf371e8c0256299cda017f90dca06143c09a7addcd5e0ee1166121c70f092b",
+      "gitBlob": "debbafad1e6e32965d444fe5b4fde74304e9b45e",
+      "methods": [
+        {
+          "method": "testConfirmationCannotAdmitBeforeActualChildAppears",
+          "declarationLine": 24,
+          "bytes": 548,
+          "sha256": "d207b8f54ea958f7d9f346668c7efd2239c35dbac20ab93eb7fab34fde120466",
+          "bodyUTF8": "    func testConfirmationCannotAdmitBeforeActualChildAppears() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h, appeared: false)\n        parent.answerDeletion(id: id, confirmed: true)\n        XCTAssertNil(h.model.workflow.operationID)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertEqual(parent.confirmationPresentationID, id)\n        parent.deletionDidAppear(id: id)\n        cancel(parent, id: id)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testMatchingConfirmedActionIsOneShotAcrossRepeatedButtons",
+          "declarationLine": 37,
+          "bytes": 947,
+          "sha256": "cba5d2995c710987002cf334fa4b4ff5879946a623db9c64cec75f471568df8b",
+          "bodyUTF8": "    func testMatchingConfirmedActionIsOneShotAcrossRepeatedButtons() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        h.actions.archiveGate.manual = true\n        let (parent, id) = try begin(h)\n        parent.answerDeletion(id: id, confirmed: true)\n        parent.answerDeletion(id: id, confirmed: true)\n        parent.answerDeletion(id: id, confirmed: false)\n        await objectRelationWait { h.actions.archiveGate.active == 1 }\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        XCTAssertNil(parent.deletionAlertData)\n        XCTAssertEqual(parent.confirmationPresentationID, id)\n        parent.deletionDidDismiss(id: id)\n        h.actions.archiveGate.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testCancelDoesNotArchiveAndReservationLastsUntilRealDismissal",
+          "declarationLine": 57,
+          "bytes": 776,
+          "sha256": "e0947e4a7e62bf0f9786d29db7cf17cd15398a6e395c743909b9a0e157def35d",
+          "bodyUTF8": "    func testCancelDoesNotArchiveAndReservationLastsUntilRealDismissal() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.answerDeletion(id: id, confirmed: false)\n        XCTAssertNil(parent.deletionAlertData)\n        XCTAssertEqual(parent.confirmationPresentationID, id)\n        XCTAssertEqual(h.model.workflow.confirmationID, id)\n        h.model.onOptionDelete(h.b)\n        XCTAssertEqual(parent.confirmationPresentationID, id)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        parent.deletionDidDismiss(id: id)\n        XCTAssertNil(parent.confirmationPresentationID)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testBindingNilAloneIsNotActualDismissalOrWriteApproval",
+          "declarationLine": 74,
+          "bytes": 649,
+          "sha256": "d952588fcabe17a1e54a555be390d4d3069a5b29f9767082534b7fc8bee3dd8f",
+          "bodyUTF8": "    func testBindingNilAloneIsNotActualDismissalOrWriteApproval() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.deletionAlertData = nil\n        XCTAssertEqual(h.model.workflow.confirmationID, id)\n        XCTAssertFalse(h.model.workflow.canAdmit)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        parent.deletionDidDismiss(id: id)\n        XCTAssertNil(parent.confirmationPresentationID)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testUnrelatedDismissalCannotConsumeActualRecord",
+          "declarationLine": 89,
+          "bytes": 532,
+          "sha256": "655d114ad6289563096d5d218028b9d76ca99b87e5c1668e4e65525445eba0d4",
+          "bodyUTF8": "    func testUnrelatedDismissalCannotConsumeActualRecord() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.deletionDidDismiss(id: UUID())\n        parent.deletionDidDismiss(id: nil)\n        XCTAssertEqual(parent.confirmationPresentationID, id)\n        XCTAssertEqual(parent.deletionAlertData?.id, id)\n        XCTAssertEqual(h.model.workflow.confirmationID, id)\n        cancel(parent, id: id)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOldDismissalCannotRetireNewConfirmation",
+          "declarationLine": 102,
+          "bytes": 556,
+          "sha256": "aed86ab233636e996ae58583f653e3d3e731a93ca81d9a188e016a5bf52d97e3",
+          "bodyUTF8": "    func testOldDismissalCannotRetireNewConfirmation() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, first) = try begin(h)\n        cancel(parent, id: first)\n        let (_, second) = try begin(h)\n        XCTAssertNotEqual(first, second)\n        parent.deletionDidDismiss(id: first)\n        XCTAssertEqual(parent.confirmationPresentationID, second)\n        XCTAssertEqual(h.model.workflow.confirmationID, second)\n        cancel(parent, id: second)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOldConfirmAndCancelCannotChangeNewRecord",
+          "declarationLine": 116,
+          "bytes": 629,
+          "sha256": "b4714bdf03142d161a81920cac48735f948684b2e9d66c3b62fb9b2983c239b9",
+          "bodyUTF8": "    func testOldConfirmAndCancelCannotChangeNewRecord() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, first) = try begin(h)\n        cancel(parent, id: first)\n        let (_, second) = try begin(h)\n        parent.answerDeletion(id: first, confirmed: true)\n        parent.cancelPresentedDeletion(id: first)\n        XCTAssertEqual(parent.confirmationPresentationID, second)\n        XCTAssertNil(h.model.workflow.confirmationDecision)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        cancel(parent, id: second)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOutsideTapCancelsOnlyTheActuallyPresentedRecord",
+          "declarationLine": 131,
+          "bytes": 651,
+          "sha256": "c3df871f68ff79c2aa35dd30fc4a2bc4490a7565315401e603139ac466efe3af",
+          "bodyUTF8": "    func testOutsideTapCancelsOnlyTheActuallyPresentedRecord() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.cancelPresentedDeletion(id: UUID())\n        XCTAssertEqual(parent.deletionAlertData?.id, id)\n        parent.cancelPresentedDeletion(id: id)\n        parent.cancelPresentedDeletion(id: id)\n        XCTAssertEqual(h.model.workflow.confirmationDecision, false)\n        XCTAssertNil(parent.deletionAlertData)\n        parent.deletionDidDismiss(id: id)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testRealDismissalWithoutButtonDeliversCancellationOnce",
+          "declarationLine": 146,
+          "bytes": 582,
+          "sha256": "7163402f724986034651526cd4ff0a372b64d363166f0cef88a440021949a3e4",
+          "bodyUTF8": "    func testRealDismissalWithoutButtonDeliversCancellationOnce() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.deletionDidDisappear(id: id)\n        parent.deletionDidDismiss(id: id)\n        parent.deletionDidDismiss(id: id)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        let (_, next) = try begin(h)\n        XCTAssertNotEqual(next, id)\n        cancel(parent, id: next)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testChangedOriginalConfigurationRetiresPendingConfirmation",
+          "declarationLine": 161,
+          "bytes": 697,
+          "sha256": "07838bccaaedb8e726732968f706991197f3478c278a289eaaccadfed68951b8",
+          "bodyUTF8": "    func testChangedOriginalConfigurationRetiresPendingConfirmation() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.configurationDidChange(objectRelationConfiguration(space: \"different\"))\n        XCTAssertTrue(h.model.workflow.isRetired)\n        XCTAssertNil(parent.deletionAlertData)\n        XCTAssertEqual(parent.confirmationPresentationID, id)\n        parent.answerDeletion(id: id, confirmed: true)\n        parent.deletionDidDismiss(id: id)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        XCTAssertNil(parent.confirmationPresentationID)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testCoveredParentNeedsActualMatchingChildBeforeAdmission",
+          "declarationLine": 176,
+          "bytes": 929,
+          "sha256": "29e1646fd7a14fc3a568eaba7abea463229222d865cb7c2c0e241148c7cb279a",
+          "bodyUTF8": "    func testCoveredParentNeedsActualMatchingChildBeforeAdmission() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        h.actions.archiveGate.manual = true\n        let (parent, id) = try begin(h, appeared: false)\n        parent.parentDidDisappear()\n        h.model.presentationDidDisappear()\n        parent.answerDeletion(id: id, confirmed: true)\n        XCTAssertFalse(h.model.workflow.isWorking)\n        parent.deletionDidAppear(id: id)\n        parent.answerDeletion(id: id, confirmed: true)\n        await objectRelationWait { h.actions.archiveGate.active == 1 }\n        XCTAssertEqual(h.actions.archiveCalls.first?.ids, [\"a\"])\n        parent.deletionDidDismiss(id: id)\n        h.actions.archiveGate.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReturnedArchiveWaitsForDismissalThenActualParentVisibility",
+          "declarationLine": 196,
+          "bytes": 906,
+          "sha256": "af2fe7a11d8a26e6623f05a66624fc1904f366b229e5e578c6fbe11547c35a0d",
+          "bodyUTF8": "    func testReturnedArchiveWaitsForDismissalThenActualParentVisibility() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.parentDidDisappear()\n        h.model.presentationDidDisappear()\n        parent.answerDeletion(id: id, confirmed: true)\n        await objectRelationWait { h.model.workflow.originalOperationReturned }\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        parent.deletionDidDismiss(id: id)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        parent.parentDidAppear(configuration: h.configuration)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        h.model.presentationDidAppear()\n        XCTAssertEqual(h.model.options.map(\\.id), [\"b\"])\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReturnedArchiveWaitsForActualDismissalWhenParentAppearsFirst",
+          "declarationLine": 215,
+          "bytes": 826,
+          "sha256": "7a886b68d44adc258d893c3e5d78a9c2dc9057e6d109bb80945cd9b59a77c1b0",
+          "bodyUTF8": "    func testReturnedArchiveWaitsForActualDismissalWhenParentAppearsFirst() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.parentDidDisappear()\n        h.model.presentationDidDisappear()\n        parent.answerDeletion(id: id, confirmed: true)\n        await objectRelationWait { h.model.workflow.originalOperationReturned }\n        parent.parentDidAppear(configuration: h.configuration)\n        h.model.presentationDidAppear()\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        parent.deletionDidDismiss(id: id)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"b\"])\n        parent.deletionDidDismiss(id: id)\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testWrongChildDismissalCannotResumeReturnedOperation",
+          "declarationLine": 233,
+          "bytes": 642,
+          "sha256": "f72f785fe11f38e3ad85c73c040ffbc8313ac20c9d881856a89792d6c48bc221",
+          "bodyUTF8": "    func testWrongChildDismissalCannotResumeReturnedOperation() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        parent.answerDeletion(id: id, confirmed: true)\n        await objectRelationWait { h.model.workflow.originalOperationReturned }\n        parent.deletionDidDismiss(id: UUID())\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        XCTAssertEqual(parent.confirmationPresentationID, id)\n        parent.deletionDidDismiss(id: id)\n        XCTAssertEqual(h.model.options.map(\\.id), [\"b\"])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testClosingParentDoesNotCancelAdmittedOriginalArchive",
+          "declarationLine": 247,
+          "bytes": 923,
+          "sha256": "627c9f402c8aa9e7f5129125b9b04a94430f45318a64e85b1033501d01f58dd0",
+          "bodyUTF8": "    func testClosingParentDoesNotCancelAdmittedOriginalArchive() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        h.actions.archiveGate.manual = true\n        let (parent, id) = try begin(h)\n        parent.answerDeletion(id: id, confirmed: true)\n        await objectRelationWait { h.actions.archiveGate.active == 1 }\n        parent.onClose()\n        parent.onClose()\n        XCTAssertTrue(parent.dismiss)\n        XCTAssertTrue(h.model.workflow.isRetired)\n        XCTAssertEqual(h.actions.archiveGate.active, 1)\n        parent.deletionDidDismiss(id: id)\n        h.actions.archiveGate.release()\n        await objectRelationWait { !h.model.workflow.isWorking }\n        XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n        XCTAssertEqual(h.model.options.map(\\.id), [\"a\", \"b\"])\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testSecondOptionCannotReplaceTheConfirmedOriginalOption",
+          "declarationLine": 268,
+          "bytes": 658,
+          "sha256": "c5d2fc0b414283771a81eea75d9985ce23877cf4b80a6def056c19362d27bd7d",
+          "bodyUTF8": "    func testSecondOptionCannotReplaceTheConfirmedOriginalOption() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let (parent, id) = try begin(h)\n        h.model.onOptionDelete(h.b)\n        XCTAssertEqual(parent.confirmationPresentationID, id)\n        parent.answerDeletion(id: id, confirmed: true)\n        parent.deletionDidDismiss(id: id)\n        await objectRelationWait { !h.model.workflow.isWorking && !h.actions.archiveCalls.isEmpty }\n        XCTAssertEqual(h.actions.archiveCalls.map(\\.ids), [[\"a\"]])\n        XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testOriginalReadonlyNavigationForwardsOnceAndCloseIsIdempotent",
+          "declarationLine": 282,
+          "bytes": 674,
+          "sha256": "1f9617e960128da8072d4415f0d0246f05784f8d8d7ec3f173b60c1572f45436",
+          "bodyUTF8": "    func testOriginalReadonlyNavigationForwardsOnceAndCloseIsIdempotent() async throws {\n        let row = objectRelationOption(\"a\")\n        let h = ObjectRelationHarness(editable: false, preloaded: [row], coordinated: true)\n        await h.ready()\n        let parent = try XCTUnwrap(h.coordinator)\n        h.model.onOpen(row)\n        h.model.onOpenAsObject(row)\n        parent.onClose()\n        parent.onClose()\n        XCTAssertEqual(h.coordinatorOutput.opened, [row.screenData].compactMap { $0 })\n        XCTAssertTrue(parent.dismiss)\n        XCTAssertTrue(h.model.workflow.isRetired)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testNilOriginalNavigationDoesNotDismissParent",
+          "declarationLine": 298,
+          "bytes": 383,
+          "sha256": "c075a41a2eb98a4475e42ad5b0cb9c2beff1aab6fe704e646b4b0416e1556c05",
+          "bodyUTF8": "    func testNilOriginalNavigationDoesNotDismissParent() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let parent = try XCTUnwrap(h.coordinator)\n        parent.onObjectOpen(screenData: nil)\n        XCTAssertFalse(parent.dismiss)\n        XCTAssertTrue(h.coordinatorOutput.opened.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testNoOriginalVMReservationMeansNoDestructiveConfirmation",
+          "declarationLine": 308,
+          "bytes": 532,
+          "sha256": "66730919a7239bcf5a16c9d30bd7a9f18d39301111931da7da89655a07efe11c",
+          "bodyUTF8": "    func testNoOriginalVMReservationMeansNoDestructiveConfirmation() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        let parent = try XCTUnwrap(h.coordinator)\n        var answers: [Bool] = []\n        parent.onDeleteTap { answers.append($0) }\n        XCTAssertEqual(answers, [false])\n        XCTAssertNil(parent.deletionAlertData)\n        XCTAssertNil(h.model.workflow.confirmationID)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReadonlyWorkflowCannotReserveDestructiveConfirmation",
+          "declarationLine": 321,
+          "bytes": 524,
+          "sha256": "7c758c9022f00da947aad7ecee78c09f403bb6e23ddde7e669c5d0d0f42583e9",
+          "bodyUTF8": "    func testReadonlyWorkflowCannotReserveDestructiveConfirmation() async throws {\n        let h = ObjectRelationHarness(\n            editable: false, preloaded: [objectRelationOption(\"a\")], coordinated: true\n        )\n        await h.ready()\n        let parent = try XCTUnwrap(h.coordinator)\n        h.model.onOptionDelete(h.a)\n        XCTAssertNil(parent.confirmationPresentationID)\n        XCTAssertNil(parent.deletionAlertData)\n        XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testUncertainOutcomeSurvivesSameCoordinatorConsumerReplacement",
+          "declarationLine": 334,
+          "bytes": 1905,
+          "sha256": "9459dc1d67910a1f2cc2074aaa815943049c1341abb530903f4debfdaaa5f703",
+          "bodyUTF8": "    func testUncertainOutcomeSurvivesSameCoordinatorConsumerReplacement() async throws {\n        let h = ObjectRelationHarness(coordinated: true)\n        await h.ready()\n        h.actions.archiveGate.nextError = ObjectRelationTestFailure.failed\n        let (parent, id) = try begin(h)\n        parent.answerDeletion(id: id, confirmed: true)\n        await objectRelationWait { h.model.workflow.hasUncertainOutcome }\n        parent.deletionDidDismiss(id: id)\n        h.model.presentationDidDisappear()\n        await objectRelationWait {\n            h.readerReturned == h.readers.count && h.selected.subscriptions.active == 0\n        }\n        let replacement = ObjectPropertyListViewModel(\n            data: parent.data, output: parent, workflow: parent.workflow,\n            selectedOptionsModel: h.selected, objectActionsService: h.actions\n        )\n        replacement.presentationDidAppear()\n        let reader = Task { @MainActor in\n            await replacement.startSelectedOptionsSubscription(replacement.readerKey)\n        }\n        await objectRelationWait { replacement.hasSelectionSnapshot }\n        await replacement.searchTextChanged(replacement.searchKey)\n        XCTAssertTrue(replacement.workflow === parent.workflow)\n        XCTAssertTrue(replacement.workflow.canPublish)\n        XCTAssertFalse(replacement.options.isEmpty)\n        XCTAssertTrue(replacement.workflow.hasUncertainOutcome)\n        XCTAssertFalse(replacement.canClear)\n        XCTAssertFalse(replacement.canChangeOptions)\n        replacement.onClear()\n        replacement.onObjectDuplicate(h.a)\n        XCTAssertEqual(h.actions.archiveCalls.count, 1)\n        XCTAssertTrue(h.actions.duplicateCalls.isEmpty)\n        XCTAssertTrue(h.selected.calls.isEmpty)\n        replacement.presentationDidDisappear()\n        await reader.value\n        XCTAssertEqual(h.selected.subscriptions.active, 0)\n        await h.stopAndAssert()\n    }\n"
+        },
+        {
+          "method": "testReadonlyIncomingRowsCannotSilentlyReuseOldStateNavigation",
+          "declarationLine": 373,
+          "bytes": 1019,
+          "sha256": "000a4d962dbf6702a1785c17a653970ca2997c97b1f967dca439c61dc08a6814",
+          "bodyUTF8": "    func testReadonlyIncomingRowsCannotSilentlyReuseOldStateNavigation() async throws {\n        let old = objectRelationOption(\"\\u{00E9}\")\n        let next = objectRelationOption(\"e\\u{0301}\")\n        let h = ObjectRelationHarness(\n            editable: false, initialIDs: [old.id], preloaded: [old], coordinated: true\n        )\n        await h.ready()\n        let parent = try XCTUnwrap(h.coordinator)\n        let changed = ObjectPropertyListData(\n            configuration: parent.data.configuration,\n            interactor: parent.data.interactor,\n            relationSelectedOptionsModel: parent.data.relationSelectedOptionsModel,\n            preloadedReadOnlyOptions: [next]\n        )\n        parent.inputDidChange(ObjectPropertyListInput(changed))\n        h.model.onOpen(old)\n        XCTAssertTrue(parent.workflow.isRetired)\n        XCTAssertNotNil(h.model.contextNotice)\n        XCTAssertTrue(h.coordinatorOutput.opened.isEmpty)\n        XCTAssertTrue(h.search.calls.isEmpty)\n        await h.stopAndAssert()\n    }\n"
+        }
+      ]
+    }
+  ],
+  "preservedAppMethods": 76,
+  "allTests": "NOT_RUN",
+  "methodExtraction": "Actual func declaration lines, complete balanced bodies; no runtime or compiler invocation.",
+  "previous49MethodBodiesExact": true,
+  "focusedCorrection": "R75-F1, exact successful unlink continuation on same Workflow replacement; one real production-factory regression."
+}

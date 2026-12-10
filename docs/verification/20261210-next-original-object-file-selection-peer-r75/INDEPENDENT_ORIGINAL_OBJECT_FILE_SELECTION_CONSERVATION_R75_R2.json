@@ -1,0 +1,1984 @@
+{
+  "schema": "independent-original-object-file-selection-conservation-report-r75-r2/1",
+  "atUTC": "2026-12-10T21:06:35.555670+00:00",
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_APP50_AND_NATIVE_ACCEPTANCE",
+  "source": [
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListView.swift",
+      "bytes": 12576,
+      "sha256": "d04d88579e3c599ca588a358c2d0aa98557f91d4954075ed70fb9a773e6d17fd",
+      "gitBlob": "fef5c2a10283093d4ea4a5ec82379140b8df69aa"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListViewModel.swift",
+      "bytes": 42361,
+      "sha256": "f60aeed9a9e51331526e83ddd861c750bbe2dc1f759be215f8ce6779656ec66d",
+      "gitBlob": "925beaf02eb2ae9c9c594e2b28213e30f72e3e3e"
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertySelectionReviewTests.swift",
+      "bytes": 22317,
+      "sha256": "85c6fa45bf89d3c5e616a25b582a29898a5fa0f8f85aff49be5af70699bdcb6b",
+      "gitBlob": "2864b4022660c53eced407ab6cacdd0976b1fa64"
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyUnlinkLifetimeTests.swift",
+      "bytes": 31842,
+      "sha256": "465d2d56c7c1c736ad6b5e42b52572a59e7387ded256d09386ec15d7e7bb4fc8",
+      "gitBlob": "824cdff8927ecaeb88335c7f3ce0822cf41b14a2"
+    },
+    {
+      "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 242023,
+      "sha256": "a12a918a12c64eb1b5dc46a9472998755958dbf3038b500255b814fa0233305d",
+      "gitBlob": "181ed39bec2e6ada0eef8d16b3264ef51f9c2d28"
+    }
+  ],
+  "sourceBase": "d4f84742a95fc16a79d354973636e55bf7c9817f",
+  "wholeFiveCurrentBytes": 351119,
+  "completeProofCustody": {
+    "R1FullPrivateProofSHA256": "fa765e3d981d7ac5e3486cbc6388570fff51243e32f33d04b969224e584bf920",
+    "R1FullPrivateProofBytes": 2037428,
+    "focusedR2FullPrivateProofSHA256": "0993c32cad7150d193938726d549371553df1535a197a7bddda19868fb503203",
+    "focusedR2FullPrivateProofBytes": 1346799,
+    "publicReportContains": "Exact result/identity inventory; complete original full bodies and inverse fragments are retained in the bound private proof, not claimed embedded here."
+  },
+  "inverse": {
+    "baseToR1": {
+      "bodies": 5,
+      "operations": 23,
+      "forward": true,
+      "reverse": true
+    },
+    "R1ToR2": {
+      "bodies": 5,
+      "operations": 7,
+      "forward": true,
+      "reverse": true
+    },
+    "baseToR2": {
+      "bodies": 5,
+      "forward": true,
+      "reverse": true
+    },
+    "changedR2Paths": [
+      "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListViewModel.swift",
+      "AnytypeTests/ObjectPropertyUnlinkLifetimeTests.swift",
+      "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md"
+    ],
+    "unchangedR1Bodies": [
+      "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListView.swift",
+      "AnytypeTests/ObjectPropertySelectionReviewTests.swift"
+    ],
+    "VMDelta": "Exactly two complete source spans: matching returned-unlink consumption returns Bool; unlink alone consumes the same weak shared Workflow independently of old-VM visibility.",
+    "fixtureDelta": "One complete production-factory regression inserted; all49 R1 method bodies/assertion calls and all76 original method bodies/assertion calls remain exact."
+  },
+  "fixtures": [
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertySelectionReviewTests.swift",
+      "bytes": 22317,
+      "sha256": "85c6fa45bf89d3c5e616a25b582a29898a5fa0f8f85aff49be5af70699bdcb6b",
+      "gitBlob": "2864b4022660c53eced407ab6cacdd0976b1fa64",
+      "methodCount": 24,
+      "preservedPriorCount": 24,
+      "addedCount": 0,
+      "methods": [
+        {
+          "method": "testReviewWaitsForTheActualFullSelectionPublisher",
+          "declarationLine": 10,
+          "bytes": 940,
+          "sha256": "1c4c9eacdf0b876d200c6608c7cd93b0854bbb1b2e4dd18cf5a26c284cf185b1",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testReviewResolvesCompleteMembershipBeforeApplyingTheQuery",
+          "declarationLine": 28,
+          "bytes": 1010,
+          "sha256": "c6ce9a69d89870c7ace04907c9ec0647aa2d2aa301575637cd7984ac2db701ac",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testPartialResolutionCannotTruncateMoreThanOneHundredSelectedLinks",
+          "declarationLine": 48,
+          "bytes": 908,
+          "sha256": "6b8bb53ca69d68394633eeef1dac8e944546913465297f6019b5eb2b7e91730e",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testResolvedDetailsCannotReorderTheOriginalSelection",
+          "declarationLine": 65,
+          "bytes": 484,
+          "sha256": "840d6b355e3d32f54dc208c5fde95280b769520b08c40c9fa69586de940f3e81",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testUnresolvedSelectedTargetHasNoInventedOpenRoute",
+          "declarationLine": 75,
+          "bytes": 839,
+          "sha256": "07b31213f1395d39c3ff8fc0ddf808c3bb5eb51c32811b5817293e05516597f9",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertNil",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testEmptySelectionDoesNotIssueAnUnboundedSearch",
+          "declarationLine": 92,
+          "bytes": 620,
+          "sha256": "d9036da432fa0eab3ad7b3c0e2fc34e2cbe2c15daca179bd052b0f5c50a64cce",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testQueryChangesOnlyThePresentationOfTheCompleteResolvedSelection",
+          "declarationLine": 105,
+          "bytes": 970,
+          "sha256": "c5cc59fe1a71d8b49cfd69a4bed47929b05b6e0fe8a3e6d97e19bafe2e9793fe",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testUnknownTargetsRemainVisibleWhenTheirDetailsCannotMatchAQuery",
+          "declarationLine": 123,
+          "bytes": 772,
+          "sha256": "5509e7d965ab5169a8288884fb4d068a91c1ce87ad434861b6938abc61eb5ecb",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testRetainedOpenCallbackRejectsAChangedQueryBeforeAnyNewRead",
+          "declarationLine": 136,
+          "bytes": 592,
+          "sha256": "7002be478e4666f25ac527743742f21df767ed8fadee3ea967007d1af8bca412",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testRawUTF8QueryChangeRetiresTheRenderedReviewCallback",
+          "declarationLine": 150,
+          "bytes": 684,
+          "sha256": "2c58697a864a1e1fe7ef16cfcb337abb792dc2aaad28861d69bacdbce8410937",
+          "assertionCalls": [
+            "XCTAssertNotEqual",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSelectionChangeInvalidatesAnAwaitedWholeSelectionResolution",
+          "declarationLine": 164,
+          "bytes": 944,
+          "sha256": "cff07ab3de38d56bf52f5a016fdbf9012138c4527b1424f3e65bc990d9bf7f70",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testLateWholeSelectionResultCannotReplaceTheNewAcceptedMembership",
+          "declarationLine": 183,
+          "bytes": 1251,
+          "sha256": "2f7e34551ccaa8549b21186f9bb08f08a8dd7b72ae12960e078415ed731cf8b2",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNil",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testResolutionFailureRetainsRowsButRejectsTheirActionsUntilReadRetry",
+          "declarationLine": 207,
+          "bytes": 1147,
+          "sha256": "b907abbd0e2f9070d9c52c11d733d853ade747de2b96e1fb8b276c0a6c916c7e",
+          "assertionCalls": [
+            "XCTAssertNotNil",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertNil",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testForeignResolvedIdentifierIsNotAcceptedAsASelectedLink",
+          "declarationLine": 230,
+          "bytes": 856,
+          "sha256": "3c8146c5e0b9b5a52ed4db822f046daa9071b7c65c62fda0ddb472478a3b2eb8",
+          "assertionCalls": [
+            "XCTAssertNotNil",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testDuplicateResolutionFailsWithoutSilentlyDeduplicatingMembership",
+          "declarationLine": 247,
+          "bytes": 757,
+          "sha256": "517191534814c47e462c54911b38b60e574cb448b430bbaeea804c6ab5754b94",
+          "assertionCalls": [
+            "XCTAssertNotNil",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testAmbiguousPublisherIDsFailBeforeResolutionOrUnlink",
+          "declarationLine": 263,
+          "bytes": 706,
+          "sha256": "2e84ca12409ee37a4d8cf97fa91f59fdd2b88f7a1212af2561ce9076021ea48d",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testEmptyPublisherIdentifierIsNotTurnedIntoAnUnboundedQuery",
+          "declarationLine": 278,
+          "bytes": 651,
+          "sha256": "d87e227cc27f233fedca69edee1ace1f9e9b75daef67105256a7b4724d8dd997",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertFalse",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testReturningToAllResultsPreservesTheOriginalQueryAndTwoSearchCalls",
+          "declarationLine": 292,
+          "bytes": 969,
+          "sha256": "68bb4f5fcb68f4f129aa89940b0dad4cb3f2c8a5d81801a5b5416ac898bdae38",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testRetainedModeButtonCannotChangeAReplacementPresentation",
+          "declarationLine": 311,
+          "bytes": 671,
+          "sha256": "67bd342057233ad5d68ae6330a4d9103431b6ec05a0f0d67423a005d705b22e3",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testAcceptedRefreshWithSameIDsRejectsTheOldRenderedRowContent",
+          "declarationLine": 326,
+          "bytes": 862,
+          "sha256": "4b471f4cebc3b6353d31fede10d6c08f93dbceb32b02d615ad10c1e3e79dda1e",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testOpeningUsesTheOriginalMediaRouteRatherThanInventingAnObjectRoute",
+          "declarationLine": 344,
+          "bytes": 859,
+          "sha256": "a1618a414afdae190493c5fbc686a7e2f1cb143226141d0f1d4321f442a1fc0b",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testAResolvedRouteFromAnotherSpaceCannotBeOpened",
+          "declarationLine": 360,
+          "bytes": 757,
+          "sha256": "57255a460a036acff507ca880582f6c6036b41b71a5c7f6d41f47eb266dc1e1d",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testReadonlyPreloadedInspectionKeepsItsOriginalRouteAndNoReviewWrites",
+          "declarationLine": 375,
+          "bytes": 761,
+          "sha256": "73382eb2c8c8530fe75ad21e898225ddaad6cac581bc9c2f3f81a1fa83233f09",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testActualOpenFactoryConsumesBeforeAReentrantOriginalOutputCallback",
+          "declarationLine": 390,
+          "bytes": 1702,
+          "sha256": "8f4573e72f70740fe751b02dc834f19b0d7320cfc6c293227b54d999493a6c84",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        }
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyUnlinkLifetimeTests.swift",
+      "bytes": 31842,
+      "sha256": "465d2d56c7c1c736ad6b5e42b52572a59e7387ded256d09386ec15d7e7bb4fc8",
+      "gitBlob": "824cdff8927ecaeb88335c7f3ce0822cf41b14a2",
+      "methodCount": 26,
+      "preservedPriorCount": 25,
+      "addedCount": 1,
+      "methods": [
+        {
+          "method": "testExplicitUnlinkCallsOnlyTheOriginalRelationRemovalAPI",
+          "declarationLine": 10,
+          "bytes": 1203,
+          "sha256": "b9176923eea42a47af160f30b520e36fe0e00ae8125565860c925a48b5c1c105",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertNil"
+          ]
+        },
+        {
+          "method": "testUnknownTargetCanRemoveOnlyItsKnownCanonicalRelation",
+          "declarationLine": 32,
+          "bytes": 804,
+          "sha256": "bba4a216ab8cb43bd5023803bf8f936c5a681a5d5cc816ff6570112b4fd11a88",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testObjectDeleteRestrictionDoesNotBecomeAnUnrelatedPropertyEditRestriction",
+          "declarationLine": 48,
+          "bytes": 794,
+          "sha256": "8bfa65ffb94bc12d2d87a9dc700d0c83f765e344331da28f1a4b97dd23f4229f",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testSynchronousUnlinkReservationRejectsAnotherRenderedRowAndOtherWrites",
+          "declarationLine": 63,
+          "bytes": 1178,
+          "sha256": "a2d996edf22ee89e173abf303c304cdd61ada829e8e1f4672813538dd13e0f30",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testOptimisticPublicationDoesNotRemoveThePendingRenderedTarget",
+          "declarationLine": 88,
+          "bytes": 1378,
+          "sha256": "23634057ab49fa1a22b69cc344dc5185cf80fc8d41096bda722fb9b846caf7fa",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertNil",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testOptimisticRemovalThenThrowRetainsUnknownOutcomeAndTheOriginalTarget",
+          "declarationLine": 112,
+          "bytes": 1311,
+          "sha256": "6c9097737975aef6e5a862d713cc01518596a90101bda9f03dda9e1c09752854",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertNil",
+            "XCTAssertNotNil",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testCancellationErrorRemainsUncertainWithoutASecondUnlink",
+          "declarationLine": 135,
+          "bytes": 924,
+          "sha256": "6906eccc478d0e7cb45bfef1c983527fed92141ffb0646b8ecee7b6bc919cc17",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testDisappearanceRetainsAdmittedUnlinkAndDefersItsVisibleContinuation",
+          "declarationLine": 154,
+          "bytes": 1232,
+          "sha256": "f6684960d17c56d9a29d932b4a656055b60c101a4842b1f7dd9f11c2b5c9936e",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testCoordinatedUnlinkContinuationWaitsForTheActualOriginalParent",
+          "declarationLine": 179,
+          "bytes": 1127,
+          "sha256": "0550ebf7c7820b0df3a18be9a69d7827bedd5f8a54c8ccedaf6b52e943dc161d",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testRetiredOriginalScopeCannotResumeAnOldSuccessfulUnlink",
+          "declarationLine": 202,
+          "bytes": 1090,
+          "sha256": "2089456c58522a591f361420f3b96736b4e31ff5c170e88d9ed18c052a75ad77",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testConsumedUnlinkCannotReplayAfterTheSameIDIsSelectedAgain",
+          "declarationLine": 224,
+          "bytes": 1055,
+          "sha256": "7e504e9735ead3e3c63603d4786f573c91e89a2ef9cd43e25e610fc927e6ba4f",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testRetainedUnlinkCannotActAfterQueryChanges",
+          "declarationLine": 244,
+          "bytes": 599,
+          "sha256": "fbb2a5a024edb1917df039596a4099207018b4950ea1ed44105f7cb689426f4f",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testRetainedUnlinkCannotActAfterReturningToTheCatalogue",
+          "declarationLine": 258,
+          "bytes": 677,
+          "sha256": "685e03ce49cc0bd5308274187460b5a66748d60e8071439d69ae03ead5af43dc",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testRetainedUnlinkCannotActInANewPresentationOfEqualRows",
+          "declarationLine": 273,
+          "bytes": 760,
+          "sha256": "ff64cb9042918f1311769a23ecee0ce848cf49657715ce6baa7ec6c57d49e1f7",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testReorderedCurrentSelectionRejectsTheOldRenderedUnlink",
+          "declarationLine": 289,
+          "bytes": 751,
+          "sha256": "04322d1e72297a51c10ae2eeeb28875765d7935b7ee32c2474d72a938c49fa30",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testEqualRefreshStillRetiresThePreviousRenderedAction",
+          "declarationLine": 304,
+          "bytes": 745,
+          "sha256": "f5b63eb44f91c26fb785e1c68c19037e66132cb20332a5cb3ac652579f071f0d",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertNotEqual",
+            "XCTAssertTrue",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testUnresolvedRowBecomingResolvedRequiresANewRenderedIntent",
+          "declarationLine": 320,
+          "bytes": 795,
+          "sha256": "f9f23ed5b842f0892ff474422ff0c7c8b504c2a8eb715e4251e531047e529799",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testFabricatedRowOutsideTheCanonicalMembershipCannotUnlink",
+          "declarationLine": 336,
+          "bytes": 802,
+          "sha256": "e25cd33f92500adcb743236d3e1b757d34753343e5396944d071c5eb5d163dfb",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testRemovedPublisherMembershipRejectsAnOldActionBeforeAnyResolution",
+          "declarationLine": 353,
+          "bytes": 671,
+          "sha256": "9edbbeb79d1700832082e7a5c4cf8d3880eb6f6ee37e6ca6022b95181cc366c5",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testPreCancelledUIActionDoesNotAdmitAnUnlink",
+          "declarationLine": 367,
+          "bytes": 597,
+          "sha256": "63544b30f3b5ba1cf1118786ada3b5a35d32acc53e0ddd966aa5f9fbddc30185",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertNil"
+          ]
+        },
+        {
+          "method": "testSearchModePublisherAndSameConsumerReopenCannotEraseUncertainty",
+          "declarationLine": 381,
+          "bytes": 1507,
+          "sha256": "46312d6b88b089ad6951f4438009437b5be2886a36b7fbc386a97e891dfa8caf",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSingleSelectionUnlinkNeverSelectsAnotherObjectOrClosesTheSheet",
+          "declarationLine": 410,
+          "bytes": 705,
+          "sha256": "3d9d2878f00a9e9a7b6f2b712c13dde000fa02a62da4c60c78737675d22a6ad5",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testOriginalDeleteStillArchivesAfterReturningFromSelectedReview",
+          "declarationLine": 424,
+          "bytes": 982,
+          "sha256": "7e91c8d64de0295c62a63edae63448f54a286b57f42e4b8b90bc3af807c1901d",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSameCoordinatorReplacementRetainsTheUncertainUnlinkTarget",
+          "declarationLine": 444,
+          "bytes": 1933,
+          "sha256": "6325d05f63be72f872f25a3e93e408d6dd91333d046a20b61d2d1568e91f01e5",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertNil",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testReplacementBeforeSuccessfulUnlinkReturnConsumesTheSharedContinuation",
+          "declarationLine": 479,
+          "bytes": 3723,
+          "sha256": "d4435677eb66f57904c979ccce74474b4b93dc82092c56821fab5d60ba3b5b5e",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertNil",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTUnwrap",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testAdmittedUnlinkRetainsOriginalTaskLocalAndSurvivesCallerCancellation",
+          "declarationLine": 552,
+          "bytes": 2684,
+          "sha256": "9bab5c479dc683ca0a28c09a39eec3bd61b59ccd5fff75008a941ad033f965e3",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        }
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyListSearchLifetimeTests.swift",
+      "bytes": 25934,
+      "sha256": "d7ef63bc65ca099dabeb6d5f4d16faa6da56d65a0b55bbc99576c9ad8f3d3dad",
+      "gitBlob": "03e246180c8841392bbb9b8b005dffc715723288",
+      "methodCount": 20,
+      "preservedPriorCount": 20,
+      "addedCount": 0,
+      "methods": [
+        {
+          "method": "testFirstSearchWaitsForActualSelectionSnapshot",
+          "declarationLine": 11,
+          "bytes": 658,
+          "sha256": "fbfed66ea24bc7fda2558530637c8d173fb50208262ac0faf1f0e0a2ac6a83c0",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSelectedAndRawQueriesUseOneCapturedSnapshot",
+          "declarationLine": 26,
+          "bytes": 869,
+          "sha256": "8bb758a9a79ec11a5d8f7f02a1cede765cd964d293895ded321a15525d9f4930",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testOldSelectedResultCannotStartRawQueryForNewText",
+          "declarationLine": 45,
+          "bytes": 683,
+          "sha256": "3ea32f607f0e883bfc223c88c382952b78ddaf6d3ab13ffdea4965a3bc0321a7",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testLateRawResultCannotOverwriteNewCompletedQuery",
+          "declarationLine": 62,
+          "bytes": 1140,
+          "sha256": "1f94b79cca087413dcaccad6d7d5f8c1cbf14f5f0957e7164c052cc0bd0a676a",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testLateErrorCannotReplaceNewSuccess",
+          "declarationLine": 87,
+          "bytes": 1034,
+          "sha256": "22da4caa4a8a4a806f1bed57ab7fcd946bb3ab8a3dcf91a348881e092f57870a",
+          "assertionCalls": [
+            "XCTAssertNil",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testReadFailureRetainsRowsAndExplicitRetryRecovers",
+          "declarationLine": 110,
+          "bytes": 733,
+          "sha256": "7b5ec1923b6a3239d86e52bdd68239f89213bab101bb611c92da0b9d9b9bb9d2",
+          "assertionCalls": [
+            "XCTAssertNotNil",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertNil",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testSelectionChangeInvalidatesAnAwaitedQuery",
+          "declarationLine": 128,
+          "bytes": 732,
+          "sha256": "3c1550dfcc75e93c2b50e9b64cf363bd898dc9680fbab2dceb4a265ed986367f",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSelectionChangeRefreshesSameTextWithNewOrder",
+          "declarationLine": 146,
+          "bytes": 491,
+          "sha256": "2528007e586be9b49690a8dc07a9b392135fd6501663ab3cd8cce8ed01b46047",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testDuplicateSearchIdentifiersAreVisibleFailureNotSilentlyDropped",
+          "declarationLine": 157,
+          "bytes": 785,
+          "sha256": "767bb7eb7d91b6137e7f64c2410ba74b5a07b6d922623494e4f467763afdfc47",
+          "assertionCalls": [
+            "XCTAssertNotNil",
+            "XCTAssertEqual",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testQueryRawUTF8ChangeProducesDifferentSearchKey",
+          "declarationLine": 175,
+          "bytes": 414,
+          "sha256": "3f8fc2a23b96af3c5e7832a5b16b34eb23dbc58243ab809780a7acd52d73699c",
+          "assertionCalls": [
+            "XCTAssertNotEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testDisappearanceSuppressesSuspendedSearchPublication",
+          "declarationLine": 186,
+          "bytes": 701,
+          "sha256": "5b8441709d01e6632dab89a8b73fb5e6947ad2007bac74bf9330fcaaaa0cdbe6",
+          "assertionCalls": [
+            "XCTAssertNil",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testPreCancelledSearchNeverInvokesInteractor",
+          "declarationLine": 203,
+          "bytes": 385,
+          "sha256": "00dd7636e1d8f8ccfa4fbefdb4c93d0c208eb099bed0a455df37953b9a6e506f",
+          "assertionCalls": [
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testReadonlyPreloadedHiddenAndLegacyRowsNeverQueryFilteredSearch",
+          "declarationLine": 214,
+          "bytes": 721,
+          "sha256": "85615c0242a74484dace9a3a660155b7a95c5c032da705970692e4e1482f90ed",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testReadonlyEmptyPreloadIsAnActualEmptySnapshot",
+          "declarationLine": 229,
+          "bytes": 331,
+          "sha256": "e32c8b4a796dafe7af6bf4c0671b05c9ca1fc1fad5282d7a0d5250cb432e50a2",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testOneReplacementDrainsPreviousOwnedReader",
+          "declarationLine": 238,
+          "bytes": 459,
+          "sha256": "993c88611f7c88f96044e420c567b0cb5b8ad1e2ef0eb3510c08e39d52bd3224",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testTwoOverlappingSameKeyReplacementsInstallOnlyOneReader",
+          "declarationLine": 249,
+          "bytes": 863,
+          "sha256": "867643e7bd165ff8eda1b7cfb21081596d2526d36839a29cd23401d4cd0d7443",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testCancelledReplacementDoesNotLeaveAnOrphanReader",
+          "declarationLine": 268,
+          "bytes": 404,
+          "sha256": "cfdc5bb6f6b8ca68695746818fb2e51c673ecc50ae988ba4e31d9d79a749586d",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertLessThanOrEqual"
+          ]
+        },
+        {
+          "method": "testDisappearanceRetiresPendingReplacementAdmissions",
+          "declarationLine": 279,
+          "bytes": 443,
+          "sha256": "f5a3f708fbb2d343f0a8d857974df4042bd7510222e33c2043db1d59c6c20d37",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testProducerScopeMismatchFailsClosedBeforeAnySubscriptionOrSearch",
+          "declarationLine": 291,
+          "bytes": 524,
+          "sha256": "6483672721ab6c83cb2f67bd750e30071b27b3ac73cd239cde7c7080c3ead602",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testOriginalObjectScreenAndNormalScreenRoutesStayDistinct",
+          "declarationLine": 304,
+          "bytes": 665,
+          "sha256": "37fb0584fce5896dfed532f05477c30c03a3a161504e3ced5b4aeb44ac935c44",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        }
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyListOperationLifetimeTests.swift",
+      "bytes": 29234,
+      "sha256": "ce8e6650a6fd16cf251d3b3ffe690eb9b5c339edba6bece5f1c8c208fc3aed72",
+      "gitBlob": "9b169ea76e27172c1037f753d7810500a55da346",
+      "methodCount": 34,
+      "preservedPriorCount": 34,
+      "addedCount": 0,
+      "methods": [
+        {
+          "method": "testReadonlyRejectsAllMutationsWithoutRemovingInspection",
+          "declarationLine": 10,
+          "bytes": 636,
+          "sha256": "45a22a65d9449cc6200839bc3a525521d7242b9455aa56eb8df8d7c5852cb505",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testOriginalDuplicateRestrictionIsEnforcedAtActionBoundary",
+          "declarationLine": 25,
+          "bytes": 421,
+          "sha256": "9ed9ff766ee9d03b4c12be2a4e31bc8ed31032dc398d0160571228fb224ec4ba",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testOriginalDeletionRestrictionIsEnforcedAtActionBoundary",
+          "declarationLine": 35,
+          "bytes": 411,
+          "sha256": "661f154b95bd9482d9d8f458f0fce618e14c1cf35c1d1807a108b89ed42bab57",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertNil"
+          ]
+        },
+        {
+          "method": "testPreCancelledCallerCannotAdmitSelection",
+          "declarationLine": 45,
+          "bytes": 386,
+          "sha256": "b6d01123c03b2fec9de0d7e7c48f541ed45accd21996b3c9d7520ab3c6e485e0",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testOnePendingSelectionRejectsAllOtherMutationKinds",
+          "declarationLine": 56,
+          "bytes": 883,
+          "sha256": "976c3e3e8783d19d45201f54a1e9307e03541d2eac6131c5064c9029752d40f4",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testClearIsSingleAdmittedCallAndDoesNotCloseSingleSelection",
+          "declarationLine": 77,
+          "bytes": 600,
+          "sha256": "0cd85a2bbcd1d75cc300b6424b1e66276643d2e5ca81bebf82a1db08096e38ec",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testDuplicateIsSingleAdmittedCallWithExactOriginalID",
+          "declarationLine": 92,
+          "bytes": 732,
+          "sha256": "af1f738a9a7e86d48cc3a72c330eb3306429f1c399c50535115363c645052454",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testDisappearanceRetainsAdmittedDuplicateUntilOriginalReturn",
+          "declarationLine": 109,
+          "bytes": 835,
+          "sha256": "8a1e27bdb155e6c21f82a8ea3cd954290d49d3d711522678384a9259000503f9",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSelectionFailureDoesNotTreatOptimisticIDsAsSavedState",
+          "declarationLine": 127,
+          "bytes": 791,
+          "sha256": "8783fffbee8fc8f430b859514237193bdd8108fd1ecf9a6298e02d54207d41f5",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertNotNil",
+            "XCTAssertNotNil",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testClearFailureKeepsUncertaintyEvenAfterOptimisticEmptyValue",
+          "declarationLine": 144,
+          "bytes": 581,
+          "sha256": "8906455a911a8a88b2655d902582e711bbda38fd135dc600700d165f72700e26",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testKnownDuplicateIDSurvivesSelectionFailureWithoutRecreation",
+          "declarationLine": 158,
+          "bytes": 875,
+          "sha256": "50748cef6a1caffe06bb2520ba3ad9b493c60f6cdaa596c3f9f0d9446db389ef",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testThrownDuplicateHasNoInventedIDOrSelectionRetry",
+          "declarationLine": 177,
+          "bytes": 563,
+          "sha256": "faf24cde09772a17097aed01d8bbc95f9dbcc060c24f591af6bb9f70ff5dd8c2",
+          "assertionCalls": [
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testEmptyDuplicateReturnCannotSelectAnInvalidID",
+          "declarationLine": 190,
+          "bytes": 483,
+          "sha256": "5e4906bfe7b59032ed0e58a37cf7178ce5f7fce0fb6e8220b88b8c9c101d4709",
+          "assertionCalls": [
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSameObjectDuplicateReturnCannotToggleOriginalSelection",
+          "declarationLine": 202,
+          "bytes": 483,
+          "sha256": "e21b1f804b2fa0b5c420fda669d195f11dc5f74b39aeb397835626299258b230",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNil"
+          ]
+        },
+        {
+          "method": "testArchiveKeepsRowUntilArchiveAndUnlinkActuallyReturn",
+          "declarationLine": 214,
+          "bytes": 1140,
+          "sha256": "1134f077ea1d07e4d9955c7ef933db67d9768daf613c6f3cfb989f228a1c6f33",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testArchiveThrowNeverInvokesUnlinkOrRemovesRow",
+          "declarationLine": 238,
+          "bytes": 554,
+          "sha256": "46f5692481271ee4a15654a8ea061df4488a34aace579a2bf9964d189e193c1d",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertNil",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testArchiveReturnThenUnlinkFailureKeepsKnownPartialOutcome",
+          "declarationLine": 251,
+          "bytes": 939,
+          "sha256": "68d3a853187934fbde241068b6fabecd3516626e17849869798fafeffeb338b6",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testOriginalSingleSelectionClosesOnceOnlyAfterReturnedWrite",
+          "declarationLine": 271,
+          "bytes": 653,
+          "sha256": "97fe2e28128bf64073e7c784bde061b0711d27db03da3ee426bbcd256c8bf830",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSingleSelectionCompletionWaitsForActualVisibleConsumer",
+          "declarationLine": 287,
+          "bytes": 614,
+          "sha256": "930d419d1fe9d313b8b8ab74a50d926c575cb2cf08263533641b876e690a4708",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testRetiredContextDoesNotResumeAnOldSuccessfulClose",
+          "declarationLine": 302,
+          "bytes": 759,
+          "sha256": "2ab90cafe90a5e25eb747701bc0f8caf83287c8ab6b38b93a11d0dfc3ef5f0be",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNotNil"
+          ]
+        },
+        {
+          "method": "testCancellationErrorIsUncertainAndDoesNotAllowAnotherWrite",
+          "declarationLine": 319,
+          "bytes": 531,
+          "sha256": "4a241f55fc0849f3c6f12a565c8e6a8b7eae6fa0d483c0c328dc0a2e18834c23",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testReadRetryAndPublisherEmissionCannotClearWriteUncertainty",
+          "declarationLine": 332,
+          "bytes": 808,
+          "sha256": "0c03a929b7921fd914ae5104bcfb058dd0e69158bb62e713c88bc54fa8d8840e",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testReturnedOperationAllowsLaterIntentOnlyWithCurrentProjection",
+          "declarationLine": 351,
+          "bytes": 811,
+          "sha256": "28583c2a238f089705aa93ac80eccb37e6876fcd818db048775a75a85b28fbfa",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertFalse"
+          ]
+        },
+        {
+          "method": "testSuccessfulDuplicatePreservesOriginalNoAutoCloseBehavior",
+          "declarationLine": 367,
+          "bytes": 442,
+          "sha256": "5c3b776b610d636e15a638ca93fd9d0e153461f943aaa269a134ec6be1f6a1e7",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testOldOptionCannotBypassNewOriginalRestrictionSnapshot",
+          "declarationLine": 377,
+          "bytes": 626,
+          "sha256": "cb300c204349fc44af339c63d84521377247e715ea32c715531cdb887ae718dd",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testUncertainWriteDoesNotInventAnEditGateForOriginalInspection",
+          "declarationLine": 392,
+          "bytes": 520,
+          "sha256": "97a6e8d85356783d1b681192ca494ebd339b9c95f0275d482503ae6a633a60cb",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testMultipleDeleteIndicesRequireExplicitSingleObjectConfirmation",
+          "declarationLine": 404,
+          "bytes": 597,
+          "sha256": "21700c75c74bdd73c8217e56429baf4a3cd95c72d030559a3a22f7e889cfd131",
+          "assertionCalls": [
+            "XCTAssertNotNil",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertNil"
+          ]
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsReorderedQualifiedRows",
+          "declarationLine": 418,
+          "bytes": 1126,
+          "sha256": "8fa775f5beb11401dc374eaeca1a97cd1f95a2a920b23e6ae4f3aaf03ce20f7e",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertNil",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsReplacedRowsWithSameSearchKey",
+          "declarationLine": 444,
+          "bytes": 968,
+          "sha256": "ce299ffd651cfbbc3d5168168b6d3b4c8393c541301a2feff232b55c7b7f9bd6",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsChangedRowContentWithSameIDsAndSearchKey",
+          "declarationLine": 467,
+          "bytes": 1126,
+          "sha256": "b9a07df4ced034c7c713574d8e18132e251e80af49a6f242dc755ec15ce06732",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertNotEqual",
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsChangedQueryEvenWhenRowsAreEqual",
+          "declarationLine": 493,
+          "bytes": 957,
+          "sha256": "687c12e3e27222e4202dd2eeec10ee8542db91cfaee3a0729d234cff99648c74",
+          "assertionCalls": [
+            "XCTAssertNotEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testRetainedDeleteCallbackRejectsNewPresentationOfEqualRows",
+          "declarationLine": 516,
+          "bytes": 1071,
+          "sha256": "ef05fe94011c390a15c710e783a8aea68019502c138dece7909da37a59ff8a4b",
+          "assertionCalls": [
+            "XCTAssertNotEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testCurrentRenderedDeleteCallbackConfirmsAndArchivesExactlyItsOriginalRow",
+          "declarationLine": 542,
+          "bytes": 1606,
+          "sha256": "6af99cbdc2e80cd6fb6e978a49686c5cb993abe7d92997ce215e9260087f7558",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertNotNil"
+          ]
+        },
+        {
+          "method": "testReadonlyRenderedDeleteCallbackKeepsOriginalInspectionAvailable",
+          "declarationLine": 579,
+          "bytes": 913,
+          "sha256": "3b5492c89484d77d18d2b1549e844d5730389aa34b4d2c68fa72abf83c3759a3",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertNil",
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        }
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyListConfirmationLifetimeTests.swift",
+      "bytes": 17283,
+      "sha256": "73cf371e8c0256299cda017f90dca06143c09a7addcd5e0ee1166121c70f092b",
+      "gitBlob": "debbafad1e6e32965d444fe5b4fde74304e9b45e",
+      "methodCount": 22,
+      "preservedPriorCount": 22,
+      "addedCount": 0,
+      "methods": [
+        {
+          "method": "testConfirmationCannotAdmitBeforeActualChildAppears",
+          "declarationLine": 24,
+          "bytes": 548,
+          "sha256": "d207b8f54ea958f7d9f346668c7efd2239c35dbac20ab93eb7fab34fde120466",
+          "assertionCalls": [
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testMatchingConfirmedActionIsOneShotAcrossRepeatedButtons",
+          "declarationLine": 37,
+          "bytes": 947,
+          "sha256": "cba5d2995c710987002cf334fa4b4ff5879946a623db9c64cec75f471568df8b",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testCancelDoesNotArchiveAndReservationLastsUntilRealDismissal",
+          "declarationLine": 57,
+          "bytes": 776,
+          "sha256": "e0947e4a7e62bf0f9786d29db7cf17cd15398a6e395c743909b9a0e157def35d",
+          "assertionCalls": [
+            "XCTAssertNil",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNil",
+            "XCTAssertNil"
+          ]
+        },
+        {
+          "method": "testBindingNilAloneIsNotActualDismissalOrWriteApproval",
+          "declarationLine": 74,
+          "bytes": 649,
+          "sha256": "d952588fcabe17a1e54a555be390d4d3069a5b29f9767082534b7fc8bee3dd8f",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertNil",
+            "XCTAssertNil",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testUnrelatedDismissalCannotConsumeActualRecord",
+          "declarationLine": 89,
+          "bytes": 532,
+          "sha256": "655d114ad6289563096d5d218028b9d76ca99b87e5c1668e4e65525445eba0d4",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testOldDismissalCannotRetireNewConfirmation",
+          "declarationLine": 102,
+          "bytes": 556,
+          "sha256": "aed86ab233636e996ae58583f653e3d3e731a93ca81d9a188e016a5bf52d97e3",
+          "assertionCalls": [
+            "XCTAssertNotEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testOldConfirmAndCancelCannotChangeNewRecord",
+          "declarationLine": 116,
+          "bytes": 629,
+          "sha256": "b4714bdf03142d161a81920cac48735f948684b2e9d66c3b62fb9b2983c239b9",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testOutsideTapCancelsOnlyTheActuallyPresentedRecord",
+          "declarationLine": 131,
+          "bytes": 651,
+          "sha256": "c3df871f68ff79c2aa35dd30fc4a2bc4490a7565315401e603139ac466efe3af",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testRealDismissalWithoutButtonDeliversCancellationOnce",
+          "declarationLine": 146,
+          "bytes": 582,
+          "sha256": "7163402f724986034651526cd4ff0a372b64d363166f0cef88a440021949a3e4",
+          "assertionCalls": [
+            "XCTAssertNil",
+            "XCTAssertTrue",
+            "XCTAssertNotEqual"
+          ]
+        },
+        {
+          "method": "testChangedOriginalConfigurationRetiresPendingConfirmation",
+          "declarationLine": 161,
+          "bytes": 697,
+          "sha256": "07838bccaaedb8e726732968f706991197f3478c278a289eaaccadfed68951b8",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertNil",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertNil"
+          ]
+        },
+        {
+          "method": "testCoveredParentNeedsActualMatchingChildBeforeAdmission",
+          "declarationLine": 176,
+          "bytes": 929,
+          "sha256": "29e1646fd7a14fc3a568eaba7abea463229222d865cb7c2c0e241148c7cb279a",
+          "assertionCalls": [
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testReturnedArchiveWaitsForDismissalThenActualParentVisibility",
+          "declarationLine": 196,
+          "bytes": 906,
+          "sha256": "af2fe7a11d8a26e6623f05a66624fc1904f366b229e5e578c6fbe11547c35a0d",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testReturnedArchiveWaitsForActualDismissalWhenParentAppearsFirst",
+          "declarationLine": 215,
+          "bytes": 826,
+          "sha256": "7a886b68d44adc258d893c3e5d78a9c2dc9057e6d109bb80945cd9b59a77c1b0",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testWrongChildDismissalCannotResumeReturnedOperation",
+          "declarationLine": 233,
+          "bytes": 642,
+          "sha256": "f72f785fe11f38e3ad85c73c040ffbc8313ac20c9d881856a89792d6c48bc221",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testClosingParentDoesNotCancelAdmittedOriginalArchive",
+          "declarationLine": 247,
+          "bytes": 923,
+          "sha256": "627c9f402c8aa9e7f5129125b9b04a94430f45318a64e85b1033501d01f58dd0",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testSecondOptionCannotReplaceTheConfirmedOriginalOption",
+          "declarationLine": 268,
+          "bytes": 658,
+          "sha256": "c5d2fc0b414283771a81eea75d9985ce23877cf4b80a6def056c19362d27bd7d",
+          "assertionCalls": [
+            "XCTAssertEqual",
+            "XCTAssertEqual",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testOriginalReadonlyNavigationForwardsOnceAndCloseIsIdempotent",
+          "declarationLine": 282,
+          "bytes": 674,
+          "sha256": "1f9617e960128da8072d4415f0d0246f05784f8d8d7ec3f173b60c1572f45436",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testNilOriginalNavigationDoesNotDismissParent",
+          "declarationLine": 298,
+          "bytes": 383,
+          "sha256": "c075a41a2eb98a4475e42ad5b0cb9c2beff1aab6fe704e646b4b0416e1556c05",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertFalse",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testNoOriginalVMReservationMeansNoDestructiveConfirmation",
+          "declarationLine": 308,
+          "bytes": 532,
+          "sha256": "66730919a7239bcf5a16c9d30bd7a9f18d39301111931da7da89655a07efe11c",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertEqual",
+            "XCTAssertNil",
+            "XCTAssertNil",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testReadonlyWorkflowCannotReserveDestructiveConfirmation",
+          "declarationLine": 321,
+          "bytes": 524,
+          "sha256": "7c758c9022f00da947aad7ecee78c09f403bb6e23ddde7e669c5d0d0f42583e9",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertNil",
+            "XCTAssertNil",
+            "XCTAssertTrue"
+          ]
+        },
+        {
+          "method": "testUncertainOutcomeSurvivesSameCoordinatorConsumerReplacement",
+          "declarationLine": 334,
+          "bytes": 1905,
+          "sha256": "9459dc1d67910a1f2cc2074aaa815943049c1341abb530903f4debfdaaa5f703",
+          "assertionCalls": [
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertTrue",
+            "XCTAssertFalse",
+            "XCTAssertFalse",
+            "XCTAssertEqual",
+            "XCTAssertTrue",
+            "XCTAssertTrue",
+            "XCTAssertEqual"
+          ]
+        },
+        {
+          "method": "testReadonlyIncomingRowsCannotSilentlyReuseOldStateNavigation",
+          "declarationLine": 373,
+          "bytes": 1019,
+          "sha256": "000a4d962dbf6702a1785c17a653970ca2997c97b1f967dca439c61dc08a6814",
+          "assertionCalls": [
+            "XCTUnwrap",
+            "XCTAssertTrue",
+            "XCTAssertNotNil",
+            "XCTAssertTrue",
+            "XCTAssertTrue"
+          ]
+        }
+      ]
+    }
+  ],
+  "register": {
+    "basePrefixBytes": 237988,
+    "basePrefixSHA256": "b4885bd94fbb1d82ed2e1009314a0692125f74cffe821b6b28753707d41a4db2",
+    "currentOwnAppendixBytes": 4035,
+    "currentOwnAppendixSHA256": "7acf70d1efd6bc3d289e4abb1a0c5839e003d9c971eb1598f2227567df21f4bb",
+    "currentBytes": 242023,
+    "currentSHA256": "a12a918a12c64eb1b5dc46a9472998755958dbf3038b500255b814fa0233305d",
+    "oneOwnHeading": true,
+    "scope": "Only the unpublished author R73 suffix was corrected; the complete current-base prefix remains byte-exact. Historical R1 source/register remains retained unchanged in its own namespace."
+  },
+  "protectedContractCount": 36,
+  "protectedContractPins": [
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Container/PropertyModuleConfiguration.swift",
+      "bytes": 1069,
+      "sha256": "51ae32f10bd93c8f38439bb90f633bb66034aa38d11a563f87c7914b4c68d9f0",
+      "gitBlob": "748c4bea23b49ed434107bca2eba6f86df49df7a"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Container/PropertyListContainerView.swift",
+      "bytes": 3641,
+      "sha256": "3ccc851c50cbea0766d80f80b3a4fa6eb61935269296d95c9350fcf018120310",
+      "gitBlob": "9da71f2ba39f2ee7b01503e8e586d3d41f414321"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListData.swift",
+      "bytes": 451,
+      "sha256": "143dd41d6d71da3dd73dbbb368bef213a973440f41076a3d2a0af800f1d0c2c4",
+      "gitBlob": "f38dfc9224149df7018faa349b90d6beb743273e"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyOption.swift",
+      "bytes": 1598,
+      "sha256": "a4117a788453975375b239dc7ab6ec464bd885d304f9f0bf466a3b21b07d0022",
+      "gitBlob": "592f4c6a23d3e033dcdebc47508a3abcdadc74ac"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/PropertyValueFlow/PropertyValueCoordinator/PropertyValueCoordinatorViewModel.swift",
+      "bytes": 11197,
+      "sha256": "99f130907e2c4b6cc6ac4169474c39ec1de1bfc0cbc04a9ec514873cd1a67d16",
+      "gitBlob": "c6a3cd9c3be93602c12a04fc0eac9f90d4f31929"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/PropertyValueFlow/PropertyValueCoordinator/PropertyValueCoordinatorView.swift",
+      "bytes": 679,
+      "sha256": "7e70a5c85cb890f270b02e11bbd3cb1090b080e5fc1f8226f4661df9f39836b8",
+      "gitBlob": "c3a1ff2199c7562afaf81fee425675e32088a024"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/Interactor/FilePropertyListInteractor.swift",
+      "bytes": 989,
+      "sha256": "2623cd51443541cc903f900e83a24efd92bafea11664c702ed0c6942b51c2839",
+      "gitBlob": "33eed345092c6293582beae31e28bab5e64e2584"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListModuleOutput.swift",
+      "bytes": 220,
+      "sha256": "ba525791020154400dc0660b232d7f684bb65c79349252b34848b58d5be23bfc",
+      "gitBlob": "44c014541b589fb3dddbaa94ae3ca632e34cadae"
+    },
+    {
+      "repositoryPath": "Modules/Services/Sources/Services/Properties/PropertiesServiceProtocol.swift",
+      "bytes": 1571,
+      "sha256": "7b21b3dac4db76063a22c64b98b3550ea2eca8228bbacad7796b0e96e01ea2d8",
+      "gitBlob": "0117042892dc5550c2ad72ecff347652bf13fb84"
+    },
+    {
+      "repositoryPath": "Modules/Services/Sources/Services/Properties/PropertiesService.swift",
+      "bytes": 7725,
+      "sha256": "e9218a5611d91731f54a1f5dccf3c538b02401e2018569dab5f42f1e1ec81755",
+      "gitBlob": "13f00e6ff631bc4bb43ddaed39aa8a6f9183274c"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Design system/SheetView/SheetView.swift",
+      "bytes": 1674,
+      "sha256": "d9aad90a764988ada6053f218a35a73a7282aff50cce9a72c714f89ca32830c5",
+      "gitBlob": "0b85dd7a1b85497cf86a13cfb35df20814091067"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertySelectedOptions/PropertySelectionOptionsMode.swift",
+      "bytes": 69,
+      "sha256": "6ba9aae80e9b7858caa59f8777dcf7d1636a52b63ffe966883225aea7673689e",
+      "gitBlob": "0d568e5c19d87afb691de591b2b43d08c583ea40"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/ServiceLayer/Object/Search/SearchServiceProtocol.swift",
+      "bytes": 1765,
+      "sha256": "b4edcce9eeb0cce1f4071dba6f895d46cc2dc5181553b697030d44ee0fa68e52",
+      "gitBlob": "f1c47be2c7dad8dcfb7281a3206f811e8933e133"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Container/PropertyListSelectionView.swift",
+      "bytes": 858,
+      "sha256": "f3fcd77bade760dfdec75c879a1299f74696fa791aba5a31290dda1a2ab3ee48",
+      "gitBlob": "9a1a7b24bd995e40aba1831ec0fdcee148018b99"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyOptionView.swift",
+      "bytes": 1776,
+      "sha256": "06bcd2cd7d8db930948c3db533e273d9f1e9f44a1ff40c2878d2e9296eb06f52",
+      "gitBlob": "af9b8d5045be8909f7998247c37714da8d8be6e9"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Models/Properties/Entities/PropertyValue/PropertyObject.swift",
+      "bytes": 1375,
+      "sha256": "95ac673feb676128bdd3457ccf01423fdafbacb1427333805557176d0777db51",
+      "gitBlob": "7ac5afac4bf7fc44ce80f79d259aea3cd41693ae"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Models/Properties/Entities/PropertyValue/PropertyFile.swift",
+      "bytes": 701,
+      "sha256": "fbfa301725bfde0ff03bd52b6820f0896bb7bb11ee7ab26f5ce2665d9745145a",
+      "gitBlob": "e324e2c5058ba54290f313a38dac5fa9085aa521"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/ServiceLayer/Object/TypeProvider/ObjectTypeProviderProtocol.swift",
+      "bytes": 1615,
+      "sha256": "206f1c74606188e20775214080d3a91140ed8391a229db64204e4bea915da7a7",
+      "gitBlob": "88b835deaf6532291bb31ce38f0678b3675c5e61"
+    },
+    {
+      "repositoryPath": "Modules/Services/Sources/Services/ObjectActions/ObjectActionsServiceProtocol.swift",
+      "bytes": 3830,
+      "sha256": "b54a01ca82bb7a59e9939bdc39e80f8e941d38404f7fa35fe36860b23421bb65",
+      "gitBlob": "2d70454e9a376630fae93616ac4cbb45fce4cdce"
+    },
+    {
+      "repositoryPath": "Modules/Services/Sources/Services/ObjectActions/ObjectActionsService.swift",
+      "bytes": 9706,
+      "sha256": "892d9e23b11abddf1b14026801538c4b24f4dfc953d65a6af38b1c26d909212f",
+      "gitBlob": "7cd6726e2cb5efd0f0432bc01164f19e6e3fee0e"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/ServiceLayer/ServicesDI.swift",
+      "bytes": 19455,
+      "sha256": "30c993bc8eb588c47e776cf3d1b98da181451b5a167028706e9779213d5345bc",
+      "gitBlob": "1ba6d93ffe7cfe49c806af5e57107c1c7fe2a555"
+    },
+    {
+      "repositoryPath": "Modules/Services/Sources/ServicesDI.swift",
+      "bytes": 6087,
+      "sha256": "8ed0366e5d9762ccaa4a6e73654b3d1e5396fc5abfc9fea0f004ab6aa31626ab",
+      "gitBlob": "c09ce17d891b4cb35a8a51abb73c26ec0775d57d"
+    },
+    {
+      "repositoryPath": "Modules/ProtobufMessages/Sources/Invocation.swift",
+      "bytes": 6233,
+      "sha256": "bff284fa8a6c02ad95f39aea0da28660567f47625ec351dcec1d0dce8255836e",
+      "gitBlob": "edc1e5ea79a2153068d80f8b7df1d7b906621e64"
+    },
+    {
+      "repositoryPath": "Modules/ProtobufMessages/Sources/WithUncancellableHandler.swift",
+      "bytes": 3606,
+      "sha256": "139e03ef7e5b3b1068cfd547c024774193a071d38fbc4217f978c43eabe80ac0",
+      "gitBlob": "38360897fff22c11cc36efc91ae5eaf5279fe8fa"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/SheetDelegate.swift",
+      "bytes": 1404,
+      "sha256": "071fcc8fee90b310f33c068fdad4a7762c8d73887b59a1b93279bf8102ea5610",
+      "gitBlob": "6348236a99423cdeef9d58bcd292d60af0175453"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Design system/SheetView/View+Sheet.swift",
+      "bytes": 1268,
+      "sha256": "3984a9a949c615c165bc35b0c7442311fa6f3e3118ae35f6cf3e75fd1dea24bd",
+      "gitBlob": "197a6ee04dbf7c177d052ca50b39e8f1a4cf8324"
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/ScreenData.swift",
+      "bytes": 2470,
+      "sha256": "64d6827a857b4fcf4b364e74716169c4bda16a40b74a8ac21f6eaedac471e721",
+      "gitBlob": "ed1d6a37efa0fbabdaa3a61061c1383b00bd17dd"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/TextEditor/Assembly/ScreenData+Details.swift",
+      "bytes": 2379,
+      "sha256": "6ecac0a4049ed93f2bcc912a50b2849ca2d87d5457728d6d6e71f64148e53bd8",
+      "gitBlob": "d143abff4ef3d565e5db11ac6d90c0a12ceb5c1a"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/ServiceLayer/PropertyStorage/PropertyDetailsStorageProtocol.swift",
+      "bytes": 1283,
+      "sha256": "5d61373ec19a1b7599fac2964174e30e7ca32e5f38f5a9d8a3fcaec3dcdebf59",
+      "gitBlob": "032416e84449fbc16782c49cf6321b9413810d0c"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/Interactor/ObjectPropertyListInteractorProtocol.swift",
+      "bytes": 338,
+      "sha256": "a8893ad42ac77374778f6beb7503e260c1c8d94ba9bfe06058d20b19e645fe60",
+      "gitBlob": "88b54bf57a2f9fdf4df067371ba86ace66f5047b"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/PropertySelectedOptions/PropertySelectedOptionsModel.swift",
+      "bytes": 3305,
+      "sha256": "7ee65789fb4840e27eae332ef78f56e3d166fb185cf9461cdd53ea9405e3def2",
+      "gitBlob": "a8004621e642201601111298ee46a1fd875b3eb5"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/Interactor/ObjectPropertyListInteractor.swift",
+      "bytes": 1129,
+      "sha256": "64836aa89eb3509887f2cbfeac1496879a11c639261f4145b4535e01d80a7c53",
+      "gitBlob": "f5a6bcc02b5dd07f40b2750b074a4cba370b3c4a"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/ServiceLayer/Object/Search/SearchService.swift",
+      "bytes": 9586,
+      "sha256": "56f881754745a32035ab6633ed9eb4bace2891d02626b9aaa4027fe3c1d06c97",
+      "gitBlob": "d2cd815c8f61f7c772e560ac9f3eb44b0b6e77bc"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/Coordinator/ObjectPropertyListCoordinatorViewModel.swift",
+      "bytes": 5856,
+      "sha256": "36ad1b2c50d618256ad76d8cc1d612474d70f2d36eae989e40a686139c3ed14f",
+      "gitBlob": "85cc55f76628d6ff82e0f1ceb7c48975020a0f66"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/Coordinator/ObjectPropertyListCoordinatorView.swift",
+      "bytes": 1462,
+      "sha256": "63d3813cad5f27fb291a2199c351cff90938021409035e5c80ddc7a8c9459d93",
+      "gitBlob": "32f9ca798e800b3932c7728bc34bb4af132da6f6"
+    }
+  ],
+  "allProtectedBodiesExact": true,
+  "independentMethodExtraction": "Actual func token lines and balanced full method bodies, ignoring comments/string literals for brace boundaries; exact bytes, SHA256 and full assertion-call inventory checked.",
+  "allChecksPassed": true,
+  "runtime": "NOT_RUN"
+}

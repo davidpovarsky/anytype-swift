@@ -1914,3 +1914,22 @@ The original same-author implementation scope is separate from the frozen
 native acceptance candidate. Whole two-consumer inverses, current-source input
 bindings and the complete fixture inventory accompany this isolated source
 candidate; integration and runtime acceptance retain their separate evidence.
+
+
+## R73 — Original Object/File selected-link review and explicit unlink
+
+Base: d4f84742a95fc16a79d354973636e55bf7c9817f. This is an isolated source candidate under the original Object/File consumer owner. The existing register prefix is preserved byte-for-byte.
+
+Exact product envelope: ObjectPropertyListView.swift, ObjectPropertyListViewModel.swift, and the new original App fixtures ObjectPropertySelectionReviewTests.swift and ObjectPropertyUnlinkLifetimeTests.swift. No Coordinator, selected-options producer, PropertiesService, search provider, original editor, project target or native API is replaced or edited.
+
+The existing property picker now offers All results and Selected links. The selected view takes its entire membership from the original selected-options publisher and resolves that exact set through the existing empty-query, ID-constrained interactor API. Presentation search runs over the retained complete membership. Missing details remain explicit unavailable linked targets; a search page, filter, failure or unresolved target does not remove a link or establish that its object was deleted. An empty membership does not become an unbounded search.
+
+The new row uses the original object/file renderer and normal open route. Its explicit Remove link from this property action calls only removeRelationOptionFromSelectedIfNeeded. The original Delete action, confirmation, archive and duplicate routes remain separate and unchanged. Original readonly/preloaded inspection and the original catalogue search remain available.
+
+The actual View captures the full rendered selection snapshot for the production action factory. Before navigation or unlink, the original VM checks the current presentation, raw query, raw selection IDs, row details, Space and consumer visibility, then consumes the matching action before its effect. A write reserves the original Workflow operation before any suspension. Its retained original task is not cancelled by sheet disappearance. The pending unlink target is retained by the same shared Workflow, including replacement of the VM under the real Coordinator. The successful unlink continuation consumes only that Workflow's matching returned operation when its actual parent can publish; it does not wait for an already-replaced VM to become visible. This narrowly corrects the independently confirmed R75-F1 source blocker in the unpublished R1 candidate. The original select/archive continuation remains unchanged.
+
+The held producer removes IDs optimistically and awaits the original property-update API, but supplies no rollback, authoritative refresh, revision/CAS or durable storage-acknowledgement contract. A thrown or cancelled result therefore retains the uncertain outcome and exact target, blocks subsequent writes, and cannot be cleared by searching, mode changes, publisher emissions or same-consumer reopening. A returned operation is reported only as that original API return. Cross-session authoritative recovery remains an original-producer acceptance requirement.
+
+Source verification preserves all 34 protected contracts, both original Coordinator bodies and all 76 prior App test methods. The two new fixtures contain 24 selection-review and 26 unlink/lifetime methods. They call the real production factories and VM with the existing original protocol harness, including complete membership over 100 IDs, unresolved targets, retained callbacks, optimistic-before-error publication, same-Coordinator replacement, actual parent visibility, task-local retention and distinct archive/unlink effects. They do not substitute a model-only helper for the real UI action.
+
+All 50 new tests and all existing App, Swift compilation, Native, mounted UI, Hebrew/RTL, device and storage/reopen acceptance remain NOT_RUN for this candidate. Static whole-body/inverse and target-membership checks do not imply runtime acceptance. Source publication is isolated and follows the distinct source peer; the shared candidate and original producers remain separately owned.

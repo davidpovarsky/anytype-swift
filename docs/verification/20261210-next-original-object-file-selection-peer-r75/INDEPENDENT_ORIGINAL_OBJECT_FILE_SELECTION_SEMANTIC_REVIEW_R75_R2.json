@@ -1,0 +1,172 @@
+{
+  "schema": "independent-original-object-file-selection-semantic-review-r75-r2/1",
+  "atUTC": "2026-12-10T21:06:35.555670+00:00",
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_APP50_AND_NATIVE_ACCEPTANCE",
+  "frozenEntrySHA256": "f97c8120ccc275c831d3cffde2056a6566ee9274e62630d2a44a78d568602b5b",
+  "baseCommit": "d4f84742a95fc16a79d354973636e55bf7c9817f",
+  "baseTree": "e093902d59068e8e67b79bc8d84934dfbf82c190",
+  "candidateCommit": null,
+  "candidatePublicationState": "NOT_CLAIMED_BY_THIS_SOURCE_PEER",
+  "source": [
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListView.swift",
+      "bytes": 12576,
+      "sha256": "d04d88579e3c599ca588a358c2d0aa98557f91d4954075ed70fb9a773e6d17fd",
+      "gitBlob": "fef5c2a10283093d4ea4a5ec82379140b8df69aa"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListViewModel.swift",
+      "bytes": 42361,
+      "sha256": "f60aeed9a9e51331526e83ddd861c750bbe2dc1f759be215f8ce6779656ec66d",
+      "gitBlob": "925beaf02eb2ae9c9c594e2b28213e30f72e3e3e"
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertySelectionReviewTests.swift",
+      "bytes": 22317,
+      "sha256": "85c6fa45bf89d3c5e616a25b582a29898a5fa0f8f85aff49be5af70699bdcb6b",
+      "gitBlob": "2864b4022660c53eced407ab6cacdd0976b1fa64"
+    },
+    {
+      "repositoryPath": "AnytypeTests/ObjectPropertyUnlinkLifetimeTests.swift",
+      "bytes": 31842,
+      "sha256": "465d2d56c7c1c736ad6b5e42b52572a59e7387ded256d09386ec15d7e7bb4fc8",
+      "gitBlob": "824cdff8927ecaeb88335c7f3ce0822cf41b14a2"
+    },
+    {
+      "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 242023,
+      "sha256": "a12a918a12c64eb1b5dc46a9472998755958dbf3038b500255b814fa0233305d",
+      "gitBlob": "181ed39bec2e6ada0eef8d16b3264ef51f9c2d28"
+    }
+  ],
+  "currentSwiftBytes": 109096,
+  "newFixtureMethods": {
+    "selectionReview": 24,
+    "unlinkLifetime": 26,
+    "total": 50,
+    "execution": "NOT_RUN"
+  },
+  "preservedPriorAppMethods": 76,
+  "reviewBasis": "Complete original production and fixture source read; complete original service and Coordinator contracts; genuine fixture/harness reads; independent whole byte inverses, method slices and current-base body/tree coupling.",
+  "assessments": [
+    {
+      "topic": "Complete selected membership and presentation filtering",
+      "source": [
+        "ObjectPropertyListViewModel.loadSelectionReview",
+        "ObjectPropertyListViewModel.selectionReviewSnapshot"
+      ],
+      "conclusion": "The captured selected publisher IDs define the ordered full membership. Resolution uses the unchanged original interactor with an empty query and the entire ID set; presentation filtering subsequently searches retained resolved rows. Empty membership skips the ID-constrained provider call, preventing an empty include-ID list from becoming an unbounded query. Unresolved IDs remain explicit rows and remain visible across presentation filters. The consumer does not convert provider paging/filtering or missing details into deletion or membership removal.",
+      "limits": "A provider-limited result may leave genuine targets unresolved. This does not claim complete detail resolution or authoritative storage state."
+    },
+    {
+      "topic": "Raw identity and rendered action admission",
+      "source": [
+        "ObjectPropertyListInput",
+        "ObjectPropertyListWorkflow.Scope",
+        "SelectionReviewSnapshot",
+        "selectionReviewActions",
+        "isCurrentSelectionReview"
+      ],
+      "conclusion": "The actual View passes its rendered full snapshot to the production action factory. The snapshot includes the original SearchKey/presentation UUID, revision, full raw selected membership/current publisher membership, row details, raw row IDs and route Space bytes. Current snapshot equality and visible-row membership are rechecked before action consumption. Query byte changes, reorder, selection publication, refreshed rows, presentation replacement and stale actions retire the old callback.",
+      "limits": "The original local Scope contains object/Space/property/editability/selection mode, not a new native account lease. Original TaskLocal/native dispatch binding remains the account and command authority."
+    },
+    {
+      "topic": "Original open and unavailable rows",
+      "source": [
+        "selectionReviewActions.open",
+        "canOpenSelectionReview",
+        "onOpen",
+        "ScreenData.spaceId",
+        "ObjectPropertyOptionView"
+      ],
+      "conclusion": "Known rows use the original ObjectPropertyOptionView and normal option.screenData route through onOpen. The current normal route's raw Space must match the property configuration. The original distinct objectScreenData context-menu route remains in the original catalogue. Unknown rows cannot open but may explicitly remove only their known canonical relation ID. ScreenData.preview exposes its original media Space, so file preview is not replaced with an invented object route.",
+      "limits": "The existing output callback is Void. Source checks do not establish mounted navigation, media opening or dismissal acknowledgement."
+    },
+    {
+      "topic": "Explicit unlink preserves original producer semantics",
+      "source": [
+        "startMutation(.unlink)",
+        "PropertySelectedOptionsModel.removeRelationOptionFromSelectedIfNeeded",
+        "PropertiesService.updateProperty",
+        "Invocation.invoke"
+      ],
+      "conclusion": "The new command only calls the existing selected-options remove-if-needed API. It never invokes object Delete/archive, property-option removal or a substitute provider. The original producer first changes its published local array and then awaits original updateProperty. The new Workflow reserves before creating the retained MainActor task, so another row or a reentrant callback cannot admit a second write. The task inherits its original caller context and is not detached or cancelled by a presentation lifecycle callback.",
+      "limits": "An API return is the original API return only. There is no invented rollback, revision/CAS, durable storage ACK or authoritative refresh."
+    },
+    {
+      "topic": "Uncertain outcome and replacement after failure",
+      "source": [
+        "ObjectPropertyListWorkflow.finishOperation",
+        "recordUnlink",
+        "loadSelectionReview uncertain branch",
+        "same-Coordinator replacement fixture"
+      ],
+      "conclusion": "A thrown or cancelled write sets the shared Workflow uncertainty barrier and retains the exact unlink target. Searching, mode switching, publisher emission and reopening do not clear it. A replacement VM under the same Coordinator sees the same Workflow uncertainty and target, blocks further writes and avoids an empty/current-selection claim. The old rendered rows are retained on the original VM while the optimistic publisher changes.",
+      "limits": "This is same-Workflow state. A new independent property session has no newly invented authoritative recovery contract. The separate replacement-before-success gap is closed by the exact R2 correction described below."
+    },
+    {
+      "topic": "Original Delete/archive and read-only boundaries",
+      "source": [
+        "ObjectPropertyListView original catalogue branch",
+        "DeletionSnapshot",
+        "onOptionDelete",
+        "ObjectPropertyListCoordinatorView/Model",
+        "ObjectActionsService.setArchive"
+      ],
+      "conclusion": "The catalogue's original captured deletion snapshot, confirmation identity/actual child lifecycle, archive and duplicate effects remain unchanged. The new Selected route is exposed only for editable, non-preloaded inputs. Original read-only/preloaded routes retain their inspection and original normal/object distinctions. Original parent visibility remains independent of binding=nil and actual child dismissal."
+    },
+    {
+      "topic": "Genuine fixtures and their precise limits",
+      "source": [
+        "ObjectPropertySelectionReviewTests",
+        "ObjectPropertyUnlinkLifetimeTests",
+        "ObjectRelationHarness"
+      ],
+      "conclusion": "All 24 selection-review and 25 unlink/lifetime method bodies were read, and complete byte/method coupling passed. They invoke the real production factories and original VM/Workflow with protocol-conforming original probes. Coverage includes 123 IDs with incomplete resolution, raw UTF-8 keys, delayed/reordered/failed reads, retained callbacks, explicit unknown unlink, optimistic publication-before-error, same-Coordinator failure replacement, parent visibility and operation exclusivity. Cleanup asserts reader/service activity before emergency releases. R2 adds one actual replacement-before-success regression; the original 49 complete method bodies and all76 original bodies remain byte-exact, for current24+26 new methods.",
+      "limits": "The synthetic TaskLocal regression checks inherited task context and retained await semantics, not actual native command execution. The old harness and all 76 prior complete method bodies are preserved. No Swift compile, XCTest, mounted UI, Hebrew/RTL device, native, persistence/reopen or storage acceptance was run."
+    },
+    {
+      "topic": "R75-F1 exact correction and one-use successful result",
+      "source": [
+        "ObjectPropertyListWorkflow.consumeUnlinkResult",
+        "startMutation successful unlink continuation",
+        "testReplacementBeforeSuccessfulUnlinkReturnConsumesTheSharedContinuation"
+      ],
+      "conclusion": "The successful unlink closure now weakly captures the exact shared Workflow. It consumes only its matching unlink operation ID after the original API has returned, with no uncertain outcome and with actual canPublish. It no longer waits for the replaced old VM to become visible. Refreshing that old VM is optional and remains visibility/configuration-gated. The original select/archive continuation statements and producer operations are preserved.",
+      "lifecycle": "If the original parent cannot publish, the exact continuation stays pending under the existing Workflow mechanism. A legitimate subsequent appearance can consume it without requiring the old VM. A retired/foreign operation cannot be consumed.",
+      "regression": "The added method calls the actual rendered production unlink action, holds the original optimistic producer await, hides the old VM, presents/subscribes a replacement on the same Coordinator Workflow before release, then checks canAdmit, originalOperationReturned and target clearance without another appear/resume or a second write. A fresh actual production factory for the remaining selected row becomes eligible after the current read.",
+      "limits": "The regression is source only and NOT_RUN. Original API return is not durable-storage or native UI acknowledgement."
+    }
+  ],
+  "findingHistory": {
+    "R1EntrySHA256": "35af28a22148432f73c86a6b13af50d09e8fd866fe7f7d0019ef8e8e50e0be5a",
+    "R1Disposition": "SOURCE_BLOCKED_UNPUBLISHED_HISTORY",
+    "finding": "R75-F1",
+    "findingSHA256": "ef6939a63f5a81ed5b288e7a85ba8d867c4ebecc66990bb7db0ceea7d6ed3427",
+    "source": "Author-supplied exact trace, independently confirmed by source peer",
+    "completeSet": "One concrete finding; no second source defect identified",
+    "R2Disposition": "F1_CLOSED_IN_SOURCE"
+  },
+  "fullIndependentPrivateProofBindings": [
+    {
+      "sha256": "fa765e3d981d7ac5e3486cbc6388570fff51243e32f33d04b969224e584bf920",
+      "bytes": 2037428,
+      "scope": "Complete R1 full five-body inverse/current-contract/current-base/full-method proof; retained as blocked-history mechanics."
+    },
+    {
+      "sha256": "0993c32cad7150d193938726d549371553df1535a197a7bddda19868fb503203",
+      "bytes": 1346799,
+      "scope": "Complete focused R2 five-body, both inverse chains, all126 method slices and exact two VM spans."
+    }
+  ],
+  "acceptanceBoundary": {
+    "runtimeBaselineRemains": "93ad08e7ddbb43a0baf5fadb20b6ce4654e1b17a",
+    "newAndOldAppMethods": "NOT_RUN",
+    "SwiftCompilation": "NOT_RUN",
+    "NativeAndMountedUI": "NOT_RUN",
+    "HebrewRTLAndDevices": "NOT_RUN",
+    "StoragePersistenceAndReopen": "NOT_RUN",
+    "authorPublication": "Separate authorized author action; no Git action by source peer."
+  },
+  "noFurtherSourceCorrectionRequested": true
+}
