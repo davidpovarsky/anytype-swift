@@ -3,6 +3,7 @@ import SwiftUI
 struct ObjectTypeTemplatePickerView: View {
     @StateObject private var model: ObjectTypeTemplatePickerViewModel
     @Environment(\.locale) private var locale
+    @FocusState private var catalogSearchFocused: Bool
 
     init(document: any BaseDocumentProtocol, output: any EditorSetModuleOutput) {
         _model = StateObject(
@@ -86,6 +87,7 @@ struct ObjectTypeTemplatePickerView: View {
             if let failure = model.operationFailure {
                 operationFailure(failure, presentationID: presentationID)
             }
+            catalogSearch
             templatesList
         }
     }
@@ -130,15 +132,81 @@ struct ObjectTypeTemplatePickerView: View {
         }
     }
 
-    private var templatesList: some View {
+
+    private var catalogSearch: some View {
         let presentationID = model.presentationID
+        return VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(systemName: "magnifyingglass")
+                    .foregroundStyle(Color.Text.secondary)
+                    .accessibilityHidden(true)
+                TextField(
+                    tr("חיפוש בתבניות שנטענו", "Search loaded templates"),
+                    text: Binding(
+                        get: { model.catalogQuery },
+                        set: { model.setCatalogQuery($0, presentationID: presentationID) }
+                    )
+                )
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .focused($catalogSearchFocused)
+                .onSubmit { catalogSearchFocused = false }
+                .accessibilityLabel(tr("חיפוש בתבניות שנטענו", "Search loaded templates"))
+                .accessibilityIdentifier("original-type-template-catalog-search")
+
+                if !model.catalogQuery.isEmpty {
+                    Button {
+                        model.setCatalogQuery("", presentationID: presentationID)
+                    } label: {
+                        Image(systemName: "xmark.circle.fill")
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityLabel(tr("ניקוי החיפוש", "Clear search"))
+                    .accessibilityIdentifier("original-type-template-catalog-clear")
+                }
+            }
+            .padding(10)
+            .background(Color.Shape.primary)
+            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .disabled(!model.canSearchCatalog)
+
+            if model.canSearchCatalog {
+                AnytypeText(
+                    tr(
+                        "\(model.catalogMatchCount) מתוך \(model.templatesCount) תבניות שנטענו",
+                        "\(model.catalogMatchCount) of \(model.templatesCount) loaded templates"
+                    ),
+                    style: .caption1Regular
+                )
+                .foregroundStyle(Color.Text.secondary)
+                .accessibilityIdentifier("original-type-template-catalog-count")
+
+                if model.catalogMatchCount == 0 {
+                    AnytypeText(
+                        model.templatesCount == 0
+                            ? tr("לא נטענו תבניות לסוג הזה.", "No templates are loaded for this type.")
+                            : tr("אין תבניות טעונות שתואמות לחיפוש.", "No loaded templates match this search."),
+                        style: .bodyRegular
+                    )
+                    .accessibilityIdentifier("original-type-template-catalog-empty")
+                }
+            }
+        }
+        .padding(.horizontal, 16)
+    }
+
+    private var templatesList: some View {
+        let snapshot = model.catalogSnapshot
+        let templates = model.catalogTemplates
         return ScrollView(.horizontal, showsIndicators: false) {
             LazyHStack {
-                ForEach(model.templates) { template in
+                ForEach(templates) { template in
                     EditableView<TemplatePreview>(
                         content: TemplatePreview(viewModel: template),
                         onTap: {
-                            model.onTemplateTap(model: template.model, presentationID: presentationID)
+                            model.onCatalogTemplateTap(model: template.model, from: snapshot)
                         },
                         canBeEdited: model.canEdit && !model.isPerformingOperation && template.model.isEditable,
                         isEditing: $model.isEditing
