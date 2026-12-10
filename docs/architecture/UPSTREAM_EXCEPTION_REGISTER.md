@@ -1794,3 +1794,29 @@ The original Section Source Review return Button now uses one captured productio
 Only PinkhaDocumentAssociationsView.swift and its existing App fixture change. Three genuine regression methods call the same production handler used by the Button, covering a retained action after another chapter, changed owner/visit/content or retirement before observation, and successful consumption before a reentrant callback. The original twenty Core and twenty-four App method bodies, other three feature bodies, original occurrence selection/records, and protected providers, SourceLocations, SectionContents, Host and native actions are retained.
 
 Historical product 8225f110363c1a0271839dc19ec3e829a96ae79f and final 7fab8824a17816e8876b2752708bd2f1830648be remain immutable and SOURCE_BLOCKED by the independent R34-F1 finding. This isolated successor requires a distinct focused source peer and original current App/Core/Native acceptance. No Swift compiler, Mac, Native, mounted UI, device or runtime test was run by this source author. Root owns shared integration and runtime admission.
+
+
+## Original R35 — chapter-scoped saved-document search (2026-12-10)
+
+Original consumer continuation, task1221370173160140 under1220172423938123; Research agent-30674a23edc04dc3b3771c6d255c64dd / b757. Exact Root allocation54a9b9b2 and current original Sidebar owner consent8d44f7e9. Isolated base99558ad19e74c3d9bea182e9617891ec6f9b8cba retains original R34/F1 and Sidebar f16a76b1; all historical blocked evidence remains.
+
+Four paths: the original PinkhaAuthoringSidebar.swift; new PinkhaDocumentSectionSearch.swift in PinkhaKit Authoring/Navigation; new PinkhaDocumentSectionSearchTests.swift in the original PinkhaKitTests Authoring target; new AnytypeTests/PinkhaDocumentSectionSearchPresentationTests.swift.
+
+The actual Sidebar exposes Search this chapter from the original heading and selected section, explicit Whole document search, current breadcrumb/scope, original returned-excerpt selection and Previous/Next. The transient Core consumer uses the unchanged SectionContents logical interval, caches raw UTF8 block membership and original result IDs once, and keeps original match order, repeated excerpts, complete text and validated UTF16 ranges. A removed chapter remains unavailable until an explicit new choice.
+
+Actual Button closures capture weak original Sidebar identity, rendered visit and search generation before admission. Query, scope, visibility and native rebuild retire old results; current original native traversal is compared at action/read-completion boundaries, including the interval before coalesced UI updates. Existing NativeDocumentSearch and original Context/nativeOwner/performRead remain authoritative; original result navigation and native reveal are unchanged. Outline focus, contents scope and R34 source review are preserved.
+
+No new index/provider/storage/native offsets or new engine is added. Search remains stock BaseDocument-only and reflects returned saved-index excerpts, which may lag edits and are not exhaustive occurrences. UI states this limit. Core22 and App23 source fixtures use original model/value types and the actual captured Button factory; no fake native Context or successful RPC acceptance is asserted. All45 new methods, Swift/App/native/mounted/RTL/device acceptance remain NOT_RUN. Existing149 fixture methods in25 protected full inputs are unchanged. Normal isolated source publication only; broad Sidebar/project acceptance remains OPEN.
+
+## Original Sidebar chapter-link review — R36
+
+- Original consumer owner: agent-30674a23edc04dc3b3771c6d255c64dd / chat-b7578f4c020e43849da5337f9fd906ab.
+- Parent 1220172423938123; original outgoing-link owner task 1221232605742711; additive child 1221371006976805 remains OPEN.
+- Base 76ebd53cb653f0c61f6c18005d9acbc41d768ef7 / fe498daeb26c934106ed485055ac3a8106da84f6. Stable Native candidate db7856 remains separate.
+- Four exact paths: original PinkhaAuthoringSidebar.swift; new PinkhaDocumentSectionLinkReview.swift; genuine PinkhaDocumentSectionLinkReviewTests.swift and PinkhaDocumentSectionLinkReviewPresentationTests.swift.
+- The new chapter adapter retains the ORIGINAL complete LinkOccurrences.Review/Projection/Input and maps only visible group and occurrence indexes. All hidden/outside-chapter input remains part of every original action validation. The original Core/View/converter, Context, SectionContents/Outline, Host, providers, SDK/editor and link Request route are unchanged.
+- Actual rendered callbacks capture weak exact Sidebar identity, visit, section presentation and opaque action revision before admission. The complete current native traversal and raw link target IDs are rechecked before context admission and actions. Review close retains the existing chapter, OutlineFocus/query and R35 search.
+- Original full-document review and flat links remain available. Empty, unavailable, archived and deleted occurrences retain their original rules. No replacement router, global backlink index, provider, native permission or target lookup is introduced.
+- Source-only verification: complete 12-operation Sidebar inverse, 97 of 102 original named function bodies exact, five original lifecycle functions gain only review retirement; all34 protected bodies and210 original method bodies retained. Genuine new Core27/App24 methods are authored and NOT_RUN.
+- Canonical targets/configuration are unchanged. Swift compilation, Core/App execution, mounted native Context, original reader/open/dismissal, keyboard/RTL/VoiceOver and device acceptance remain NOT_RUN.
+- Exact source/inverse/custody documentation: docs/validation/20261210-next-original-document-section-link-review-r36/. Original provenance prefix preserved in full; this is one append-only downstream exception under Root grant d918090221547a66fb6d26bc50d9c00f0db5fbf7dfb2b7e4a7269780529e8515.

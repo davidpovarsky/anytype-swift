@@ -1,0 +1,161 @@
+{
+  "schema": "independent-original-section-search-semantic-source-review-r35/1",
+  "reviewer": {
+    "agent": "agent-e6604d60d24c436c8a635beca4de9641",
+    "run": "chat-5ffd8605bd054ec092acbe84f5f2d7b9",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb",
+    "role": "distinct original source peer; not the Research producer"
+  },
+  "grant": {
+    "path": "root-source158-mac1-runtime-binding-r1/EXACT_TYPES_DISTINCT_ORIGINAL_SECTION_SEARCH_R35_SOURCE_PEER_GRANT_R1.private.json",
+    "bytes": 3000,
+    "sha256": "ad2e8657d4dc532a1722dffa0174f3c63b5e45b79593e25e7f200a817ee6649f",
+    "canonical": "msg-c25f5526fb6c4794968e85e49eabdca7"
+  },
+  "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_CORE22_APP23_AND_NATIVE_ACCEPTANCE",
+  "findings": [],
+  "qualification": "No concrete source defect was found in the complete four-body review, the actual production callback/native call flow, or the 45 new whole test methods. This is a static source and immutable product-publication verdict, not proof of compiled or executed behavior.",
+  "fixedProduct": {
+    "commit": "a497e5cbf9ca4309fcecb247e71fdc308d91605a",
+    "tree": "5424d458297b49bb04880e0da6bcc3be3a615773",
+    "soleParent": "99558ad19e74c3d9bea182e9617891ec6f9b8cba",
+    "parentTree": "3fdd91ddd6b2afcb31cde6f48c3a106c3c5c406d",
+    "swiftFiles": 4,
+    "swiftBytes": 212155,
+    "allProductLeaves": 5,
+    "allProductBytes": 428575,
+    "entrySHA256": "d38037a6691d8267f907303bb0f662e6afe6bcbe56d327990c6d75f5991a764b"
+  },
+  "completeReadScope": {
+    "production": "All 3,003 lines of the frozen Sidebar and the complete 7,007-byte new Core value were read, including actual View Button/TextField closures and both sync/async completion paths.",
+    "newFixtures": "All 377 Core-fixture lines and all 479 App-fixture lines, including helpers and real-VM/coalesced-publisher setup, were read in full. The first oversized fixture transport was truncated and was not treated as read; bounded complete ranges were read afterward.",
+    "originalContracts": "The complete original Host, BlockNavigation.Context/reveal, NativeDocumentSearch, native traversal, SearchState, SectionContents and Outline contracts were read. Unchanged SourceLocations/SourceOccurrences/SectionSourceReview and configuration/test bodies were additionally qualified by their complete current Git identities and byte conservation; this peer does not reimplement them.",
+    "protectedConservation": "All 25 complete original bodies were independently hashed and resolved from actual donor99558 and producta497. Eight original fixture files contain149 unchanged methods; each complete lexical method body and original file were recorded. Existing prior semantic scopes are not re-labelled as newly executed."
+  },
+  "semanticChecks": [
+    {
+      "area": "Reachable original consumer",
+      "result": "CLEAR_SOURCE",
+      "evidence": "The Outline context-menu action and the current Section Contents header action enter the existing document Search facet. The existing renderer, native search provider and native result-navigation method remain in use. The complete original navigateDocumentSearchMatch body is byte-exact.",
+      "locations": [
+        "PinkhaAuthoringSidebar.swift:2013-2055",
+        "PinkhaAuthoringSidebar.swift:2678-2737",
+        "PinkhaAuthoringSidebar.swift:936-955"
+      ]
+    },
+    {
+      "area": "Chapter membership and raw identity",
+      "result": "CLEAR_SOURCE",
+      "evidence": "The new Core value obtains its interval from the original complete SectionContents.Input/projection, including logical hidden/nested descendants up to the next same-or-shallower heading. It caches Set<Data> raw UTF-8 member IDs once per accepted input. Original candidate order, repeated-result IDs, excerpt bytes and validated UTF-16 highlight ranges are retained. Missing/demoted chapter input keeps an unavailable chapter scope until an explicit valid choice; it never silently broadens to whole-document results."
+    },
+    {
+      "area": "Actual rendered callback capture",
+      "result": "CLEAR_SOURCE",
+      "evidence": "Every new actionable View callback uses PinkhaDocumentSectionSearchRenderedAction, which captures the original weak model identity, documentSearchVisit and sectionSearch.presentationID at construction. Invocation validates those captured values before operation dispatch. The TextField setter separately captures the actual visit. Outline and Section Contents actions also carry their original current presentation IDs; retained old callbacks cannot sample a replacement identity.",
+      "locations": [
+        "PinkhaAuthoringSidebar.swift:958-1057",
+        "PinkhaAuthoringSidebar.swift:1599-1627",
+        "PinkhaAuthoringSidebar.swift:2127-2270"
+      ]
+    },
+    {
+      "area": "Admission and asynchronous result provenance",
+      "result": "CLEAR_SOURCE",
+      "evidence": "The actual caller admits the original SearchState.Request and the matching local display Ticket together. Before completion it verifies the original request and display ticket, current visit/facet, original owner-bound Context and current complete native traversal; only then does it finish the original request and filter its accepted Match values. The local Ticket is not a native authority token. Its complete method deliberately depends on the production caller's same-request provenance because the original SearchState clears activeRequest when finishing; that caller correspondence is present.",
+      "locations": [
+        "PinkhaAuthoringSidebar.swift:866-934",
+        "PinkhaDocumentSectionSearch.swift:begin/isCurrent/complete"
+      ]
+    },
+    {
+      "area": "Retirement before coalesced observation",
+      "result": "CLEAR_SOURCE",
+      "evidence": "Current native ordered block identities, children, whole native BlockInformation and raw text are compared synchronously before search admission and chapter/result actions and after the awaited read. A differing traversal retires the presentation before proceeding. The original coalesced rebuild retires the old visit first and refreshes complete SectionContents input before the equal-visible-outline early return. Closing, changing page/facet, invalidation and explicit retirement invalidate captured work; equal headings and canonical-equivalent text edits do not preserve a stale result token.",
+      "locations": [
+        "PinkhaAuthoringSidebar.swift:80-83",
+        "PinkhaAuthoringSidebar.swift:982-1005",
+        "PinkhaAuthoringSidebar.swift:1400-1527"
+      ]
+    },
+    {
+      "area": "Native owner/account/window and reveal",
+      "result": "CLEAR_SOURCE",
+      "evidence": "The original Host supplies the actual isCurrent closure and Context(.unchanged) from the original editor. Host scope checks model/document/window/account/Space/object identity and opened state. Context additionally validates original write-owner identity, current account, UIKit presentation chain and Inspector reservation. The existing native search only supports actual BaseDocument, uses the original owner read route, validates returned scope and derives real native traversal. Result reveal remains the original path/Context/row/disclosure route, with no synthesized editor, provider, offsets or read authority."
+    },
+    {
+      "area": "Stale success, stale failure and query replacement",
+      "result": "CLEAR_SOURCE",
+      "evidence": "The success and asynchronous error paths both require the captured original request and display ticket to remain current before changing current display state. Raw query changes retire old results; request replacement, scope replacement, closed or replaced visits and complete input refresh prevent reacceptance. Cancellation retires display results without being treated as a successful native read."
+    },
+    {
+      "area": "Direct/previous/next result navigation",
+      "result": "CLEAR_SOURCE",
+      "evidence": "Opaque MatchAction captures presentation, accepted request, exact query bytes and full original Match. The actual result and adjacent Buttons use the same captured action factory. The Core select guard compares raw identities, excerpt and highlight ranges before changing its local cursor; the production caller then invokes the unchanged original native navigation method. Navigation does not wrap and does not create replacement result IDs."
+    },
+    {
+      "area": "Product copy, Hebrew and accessibility",
+      "result": "CLEAR_SOURCE_PENDING_MOUNTED_UI",
+      "evidence": "Existing localized text selection, leading alignment, original highlight Text rendering, keyboard-row and rotor mechanisms are retained. The actual View states that the saved native index can lag edits and return a subset of excerpts, that an empty accepted result is not an exhaustive absence proof, and that unsupported/native-unavailable or changed scope must be reopened. These text/source checks do not establish mounted RTL, VoiceOver or physical-device acceptance."
+    },
+    {
+      "area": "Performance structure",
+      "result": "CLEAR_SOURCE_NO_BENCHMARK",
+      "evidence": "The complete native input establishes cached membership once per input; result filtering is a single pass over original accepted candidates and direct/adjacent lookups use an index. Full traversal validation remains intentional at action/completion boundaries. The2,000-member Core fixture is authored and NOT_RUN; no timing, memory or long-document benchmark result is claimed."
+    }
+  ],
+  "fixtureAssessment": {
+    "newCore": 22,
+    "newApp": 23,
+    "oldOriginal": 149,
+    "newAssertionCalls": 222,
+    "newUnwrapCalls": 24,
+    "actualProductionAdmissionCovered": "The App fixture uses the actual Sidebar model and exact production rendered-action factory, original InfoContainer and traversal, and the real coalesced observation path. It tests retained callbacks and state changes before observation delivery, raw text changes, close/page/facet/owner loss, weak-model lifetime, missing or unsupported original search context, explicit retirement and preserved Outline/SectionContents independence.",
+    "originalNativeBoundaryNotFaked": "The App document deliberately implements BaseDocumentProtocol without impersonating a native BaseDocument. Native successful read and reveal, native owner admission and mounted UIKit acceptance are not simulated or claimed. Core tests exercise complete accepted original Match projections and a suspended completion with a real continuation, but are not substitute native acceptance.",
+    "genuineWholeMethods": "Independent lexical whole-method descriptors record all45 new and149 original methods. The lexical extractor is a byte-conservation aid, not a Swift parser or compiler.",
+    "runtime": "ALL_NOT_RUN"
+  },
+  "preservation": {
+    "sidebarInverseChains": [
+      16,
+      18,
+      6,
+      1
+    ],
+    "wholeForwardAndReverse": true,
+    "protectedBodies": 25,
+    "unchangedOldMethods": 149,
+    "originalNativeNavigationBodyExact": true,
+    "registerPrefixBytes": 214005,
+    "ownAppendBytes": 2415,
+    "registerWholeBytes": 216420,
+    "sourceDependencyProjectSDKChanges": false
+  },
+  "publication": {
+    "actualFiveBodyPacketSHA256": "79c3d933aeb646edad5b530abab4018eba5edaede7c7285ec58df346fe92e55d",
+    "actualCurrentTreeGETs": 18,
+    "retainedBaseVectors": 18,
+    "allImportedCanonicalVectors": 69,
+    "exactChangedLeaves": 5,
+    "untouchedDirectEntries": 340,
+    "commitSoleParentAndHistoricalRefGETQualified": true,
+    "newNetworkReadsByPeer": 0,
+    "authorDocsTail": "Separate actual docs/receipt custody proof will pin the delivered immutable tail; no unpublished final is inferred."
+  },
+  "remainingOriginalAcceptance": [
+    "Swift6/Core compilation and execution of22 new Core methods plus relevant unchanged originals.",
+    "Original Anytype App target compilation and execution of23 new real-VM fixtures plus relevant preserved fixtures.",
+    "Actual native saved-index search and guarded reveal through the original editor/owner, including awaited result/failure and presentation changes.",
+    "Mounted chapter/search/previous-next behavior, Hebrew/RTL, accessibility, iPhone/iPad, long-document behavior and original provider limitations."
+  ],
+  "noChanges": [
+    "No author product, source, fixture, branch, Asana, controller or original dependency was changed.",
+    "No author checker or Swift/native/test execution was invoked.",
+    "This verdict does not release other owners or authorize a shared candidate promotion or runtime action."
+  ],
+  "createdAt": "2026-12-10T09:49:53.812432+00:00",
+  "independentMechanics": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-peer-original-section-search-r35/safe/INDEPENDENT_COMPLETE_SECTION_SEARCH_SOURCE_AND_PRODUCT_MECHANICS_R35.json",
+    "bytes": 76672,
+    "sha256": "4bfa6e7b34a9a22ee59bf09d05068f1d6bb8e4115c9132695b088b7ccc2376ad"
+  }
+}
