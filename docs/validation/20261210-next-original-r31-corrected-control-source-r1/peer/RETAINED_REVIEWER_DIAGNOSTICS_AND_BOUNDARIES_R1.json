@@ -1,0 +1,50 @@
+{
+  "schema": "retained-reviewer-only-R31-correction-diagnostics-v1",
+  "failedOwnStaticChecks": [
+    {
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/private/ACTUAL_OWN_STATIC_CORRECTED_CONTROL_CHECKER_R1.private.json",
+        "bytes": 1195,
+        "sha256": "51520188893c65064ef998f6d88eda5e173d6460c73e97e06e98c3ecedc9df4f"
+      },
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/safe/verify_root_r31_corrected_controls_r1.py\", line 248, in <module>\n    ck(len({x.split('.')[0] for x in spec['expectedMethods']})==51 and spec['sourceClasses']==51,'51 selected classes')\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/safe/verify_root_r31_corrected_controls_r1.py\", line 14, in ck\n    if not ok: raise AssertionError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: 51 selected classes\n",
+      "originalControllerExecuted": false
+    },
+    {
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/private/ACTUAL_OWN_STATIC_CORRECTED_CONTROL_CHECKER_R2.private.json",
+        "bytes": 1176,
+        "sha256": "530887683e41dcab50c6ed16b24ffc48b03f63ab33e2da6ba501fc969b5793a4"
+      },
+      "exitCode": 1,
+      "stderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/safe/verify_root_r31_corrected_controls_r2.py\", line 268, in <module>\n    ck(bool(matches),'retained original helper/proof descriptor found')\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/safe/verify_root_r31_corrected_controls_r2.py\", line 14, in ck\n    if not ok: raise AssertionError(msg)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: retained original helper/proof descriptor found\n",
+      "originalControllerExecuted": false
+    }
+  ],
+  "corrections": [
+    {
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/private/OWN_STATIC_SCHEMA_CORRECTION_R2.private.json",
+        "bytes": 1953,
+        "sha256": "fba422a38ee7c4cda1fd711e4f50a6871619a4840069a41d5221abd4adeae8cf"
+      },
+      "meaning": "Own verifier now respects sourceClasses as51-element original list and supplementalContracts as integer26; original fields unchanged."
+    },
+    {
+      "receipt": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/private/OWN_HELPER_CUSTODY_RESOLUTION_DIAGNOSTIC_R3.private.json",
+        "bytes": 3919,
+        "sha256": "8c30790a607421912d6d96b360b673fb8edbaf8356ff589b464637d82b5d8f40"
+      },
+      "meaning": "Own verifier checks four actual future Mac2 helper/proof copy pins and complete original guarded copying loop. These are not files in the old local full-read table; physical future replica custody remains UNBOUND."
+    }
+  ],
+  "successfulOwnRun": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-root-r31-corrected-controls-peer-r1/safe/ACTUAL_INDEPENDENT_R31_CORRECTION_STATIC_CHECKER_EXECUTION_R3.json",
+    "bytes": 2232,
+    "sha256": "439fc40c7af4a5decc02351737083f0e4d1bbd8833a230fa85e6407d7917ddc9"
+  },
+  "noOriginalChanges": true,
+  "scope": "Original46e9 stays SOURCE_BLOCKED. Root d901 is independently corrected-source-clear only. No original controllers, dry-run, NO_DISPATCH, Mac, SSH, Swift, Native, CI, Git/Asana/product writes occurred."
+}
