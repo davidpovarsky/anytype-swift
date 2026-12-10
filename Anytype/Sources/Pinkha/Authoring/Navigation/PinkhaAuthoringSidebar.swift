@@ -1761,8 +1761,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .font(.subheadline)
                 .buttonStyle(.plain)
                 .frame(minHeight: 44, alignment: .leading)
-                Text(text("הסינון חל רק על משימות, קבצים וקישורים. תוכן העניינים, החיפוש, המקורות והקישורים החוזרים נשארים לכל המסמך.",
-                          "This scope applies only to tasks, files and links. Outline, search, sources and backlinks still cover the whole document."))
+                Text(text("הסינון חל רק על משימות, קבצים וקישורים. תוכן העניינים שומר על המיקוד והסינון הקיימים. החיפוש, המקורות והקישורים החוזרים חלים על כל המסמך.",
+                          "This scope applies only to tasks, files and links. The outline keeps its existing focus and filter. Search, sources and backlinks cover the whole document."))
                     .font(.caption).foregroundStyle(Color.Text.secondary)
                 HStack(spacing: 16) {
                     Button { model.showSectionContentsFacet(.outline, presentedBy: presentationID) } label: {
