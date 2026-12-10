@@ -86,6 +86,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private(set) var documentSearchVisit = UUID()
     @Published private(set) var sourceLocations = PinkhaDocumentSourceLocations.LoadState()
     @Published private(set) var sourceLocationFailure: String?
+    @Published private(set) var outlineKeyboardVisit = UUID()
     @Published private(set) var outlineQuery = ""
     @Published private(set) var outlineFilter = PinkhaDocumentOutlineFilter(outline: nil, query: "")
     @Published private(set) var filteredOutlineScrollAnchorID: String?
@@ -98,6 +99,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                 || newValue.isPresented != state.isPresented {
                 retireDocumentSearchPresentation(resetScope: newValue.page != .document || !newValue.isPresented)
                 retireSectionLinkReview()
+                retireOutlineKeyboardVisit()
             }
             if newValue.page != state.page || (!state.isPresented && newValue.isPresented) {
                 libraryPresentationID = UUID()
@@ -1217,6 +1219,72 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         }
     }
 
+
+    struct OutlineKeyboardSnapshot {
+        let visit: UUID
+        let presentation: UUID
+        let navigation: PinkhaDocumentOutlineKeyboardNavigation
+    }
+
+    /// One projection for the entire rendered Outline, never a per-row index.
+    /// This is local UI custody; original native navigation retains authority.
+    func makeOutlineKeyboardSnapshot() -> OutlineKeyboardSnapshot? {
+        guard observing, isCurrent(), document.isOpened, preferenceKey != nil,
+              state.isPresented, state.page == .document, state.documentFacet == .outline,
+              let outline,
+              let navigation = PinkhaDocumentOutlineKeyboardNavigation(outline: outline,
+                visibleRows: displayedOutlineRows,
+                collapsedHeadingIDs: outlineFocus.projection != nil
+                    ? outlineFocus.collapsedHeadingIDs : state.collapsedHeadingIDs,
+                isFiltering: displayedOutlineIsFiltering, query: displayedOutlineQuery,
+                focusedHeadingID: outlineFocus.headingID) else { return nil }
+        return OutlineKeyboardSnapshot(visit: outlineKeyboardVisit,
+            presentation: outlineFocus.presentationID, navigation: navigation)
+    }
+
+    func acceptsOutlineKeyboardSnapshot(_ snapshot: OutlineKeyboardSnapshot) -> Bool {
+        guard observing, isCurrent(), document.isOpened, preferenceKey != nil,
+              state.isPresented, state.page == .document, state.documentFacet == .outline,
+              snapshot.visit == outlineKeyboardVisit,
+              snapshot.presentation == outlineFocus.presentationID, let outline,
+              snapshot.navigation.matches(outline: outline, visibleRows: displayedOutlineRows,
+                collapsedHeadingIDs: outlineFocus.projection != nil
+                    ? outlineFocus.collapsedHeadingIDs : state.collapsedHeadingIDs,
+                isFiltering: displayedOutlineIsFiltering, query: displayedOutlineQuery,
+                focusedHeadingID: outlineFocus.headingID) else { return false }
+        // Re-read the complete ORIGINAL native traversal before admission.
+        // A source update can precede the original coalesced UI notification.
+        return hasCurrentDocumentSearchSnapshot()
+    }
+
+    func performOutlineKeyboardAction(_ snapshot: OutlineKeyboardSnapshot, from id: String,
+                                      key: PinkhaDocumentOutlineKeyboardNavigation.Key,
+                                      direction: PinkhaDocumentOutlineKeyboardNavigation.Direction)
+        -> PinkhaOutlineKeyboardRenderedAction.Result? {
+        guard acceptsOutlineKeyboardSnapshot(snapshot),
+              let operation = snapshot.navigation.operation(from: id, key: key, direction: direction)
+        else { return nil }
+        switch operation {
+        case .focus(let target):
+            return .focus(target)
+        case .expand(let target), .collapse(let target):
+            let shouldCollapse: Bool
+            if case .collapse = operation { shouldCollapse = true } else { shouldCollapse = false }
+            // This is the existing local Outline disclosure, not editor folding.
+            toggleDisplayedOutline(target, presentedBy: snapshot.presentation)
+            guard outlineKeyboardVisit == snapshot.visit,
+                  isDisplayedOutlineCollapsed(target) == shouldCollapse,
+                  let after = makeOutlineKeyboardSnapshot(),
+                  after.presentation != snapshot.presentation,
+                  after.navigation.contains(target),
+                  acceptsOutlineKeyboardSnapshot(after) else { return nil }
+            return .disclosure(PinkhaOutlineKeyboardFocusReceipt(sidebar: self,
+                before: snapshot, after: after, originID: id, targetID: target))
+        }
+    }
+
+    private func retireOutlineKeyboardVisit() { outlineKeyboardVisit = UUID() }
+
     var displayedOutlineRows: [PinkhaDocumentOutline.Row] {
         if let focus = outlineFocus.projection { return focus.rows }
         return outlineFilter.isFiltering ? outlineFilter.rows : rows
@@ -1306,7 +1374,10 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         }
     }
 
-    func retireOutlinePresentation() { outlineFocus.retirePresentation() }
+    func retireOutlinePresentation() {
+        retireOutlineKeyboardVisit()
+        outlineFocus.retirePresentation()
+    }
 
     // Local display scope only; original native methods retain all authority.
     private var canPresentSectionContents: Bool { observing && isCurrent() && document.isOpened }
@@ -1563,6 +1634,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func invalidate() {
+        retireOutlineKeyboardVisit()
         libraryPresentationID = UUID()
         documentSearchVisit = UUID()
         sectionSearch.reset()
@@ -1588,6 +1660,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     private func rebuild() {
+        retireOutlineKeyboardVisit()
         // Retire before native validity and the equal-outline short circuit.
         // Coalesced content-only changes invalidate accepted reads as well.
         retireDocumentSearchPresentation()
@@ -1706,6 +1779,103 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         guard observing, isCurrent(), let preferenceKey,
               let data = try? JSONEncoder().encode(state) else { return }
         preferences.set(data, forKey: preferenceKey)
+    }
+}
+
+
+/// The real heading Button and horizontal key handler share this captured
+/// action. No retained closure can adopt a later render, model or native input.
+@MainActor
+final class PinkhaOutlineKeyboardRenderedAction {
+    enum Result {
+        case focus(String)
+        case disclosure(PinkhaOutlineKeyboardFocusReceipt)
+    }
+
+    private weak var renderedSidebar: PinkhaAuthoringSidebarModel?
+    private let identity: ObjectIdentifier
+    private let snapshot: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot?
+    private let rowID: String
+
+    init(sidebar: PinkhaAuthoringSidebarModel,
+         snapshot: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot?, rowID: String) {
+        renderedSidebar = sidebar
+        identity = ObjectIdentifier(sidebar)
+        self.snapshot = snapshot
+        self.rowID = rowID
+    }
+
+    /// Installed on the original Button; Return/Space keep that Button's
+    /// activation behavior and its original native reveal route.
+    func selectionCallback(in sidebar: PinkhaAuthoringSidebarModel) -> () -> Void {
+        { [weak sidebar, self] in
+            guard let sidebar, let snapshot = currentSnapshot(in: sidebar) else { return }
+            sidebar.navigateDisplayedOutline(rowID, presentedBy: snapshot.presentation)
+        }
+    }
+
+    func performKey(in sidebar: PinkhaAuthoringSidebarModel,
+                    key: PinkhaDocumentOutlineKeyboardNavigation.Key,
+                    direction: PinkhaDocumentOutlineKeyboardNavigation.Direction,
+                    focusedID: String?) -> Result? {
+        guard let focusedID, focusedID.utf8.elementsEqual(rowID.utf8),
+              let snapshot = currentSnapshot(in: sidebar) else { return nil }
+        return sidebar.performOutlineKeyboardAction(snapshot, from: rowID, key: key, direction: direction)
+    }
+
+    private func currentSnapshot(in sidebar: PinkhaAuthoringSidebarModel)
+        -> PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot? {
+        guard let renderedSidebar, renderedSidebar === sidebar,
+              ObjectIdentifier(sidebar) == identity, let snapshot,
+              snapshot.navigation.contains(rowID),
+              sidebar.acceptsOutlineKeyboardSnapshot(snapshot) else { return nil }
+        return snapshot
+    }
+}
+
+/// A disclosure can preserve only the focus already owned by its originating
+/// row. The actual presentation-change callback consumes this receipt once,
+/// including on rejection. It never requests focus after a lost/changed owner.
+@MainActor
+final class PinkhaOutlineKeyboardFocusReceipt {
+    private weak var sidebar: PinkhaAuthoringSidebarModel?
+    private let identity: ObjectIdentifier
+    private let before: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot
+    private let after: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot
+    private let originID: String
+    private let targetID: String
+    private var consumed = false
+
+    fileprivate init(sidebar: PinkhaAuthoringSidebarModel,
+                     before: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot,
+                     after: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot,
+                     originID: String, targetID: String) {
+        self.sidebar = sidebar
+        identity = ObjectIdentifier(sidebar)
+        self.before = before
+        self.after = after
+        self.originID = originID
+        self.targetID = targetID
+    }
+
+    func retains(focusedID: String?) -> Bool {
+        !consumed && focusedID.map { $0.utf8.elementsEqual(originID.utf8) } == true
+    }
+
+    func consume(in currentSidebar: PinkhaAuthoringSidebarModel,
+                 previousPresentation: UUID, currentPresentation: UUID,
+                 focusedID: String?) -> String? {
+        guard !consumed else { return nil }
+        consumed = true
+        guard let sidebar, sidebar === currentSidebar,
+              ObjectIdentifier(currentSidebar) == identity,
+              previousPresentation == before.presentation,
+              currentPresentation == after.presentation,
+              before.visit == after.visit,
+              focusedID.map({ $0.utf8.elementsEqual(originID.utf8) }) == true,
+              after.navigation.contains(targetID),
+              currentSidebar.acceptsOutlineKeyboardSnapshot(after) else { return nil }
+        return targetID
     }
 }
 
@@ -1831,6 +2001,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var direction
     @FocusState private var keyboardFocusedID: String?
+    @State private var outlineKeyboardFocusReceipt: PinkhaOutlineKeyboardFocusReceipt?
     @Namespace private var rotorNamespace
     let library: Library
     var openTools: (() -> Void)?
@@ -3015,6 +3186,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var outline: some View {
+        let keyboardSnapshot = model.makeOutlineKeyboardSnapshot()
         let displayedRows = model.displayedOutlineRows
         let presentationID = model.outlineFocus.presentationID
         let isFiltering = model.displayedOutlineIsFiltering
@@ -3034,6 +3206,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                 .foregroundStyle(Color.Text.secondary).padding()
                         }
                         ForEach(displayedRows) { row in
+                            let keyboard = PinkhaOutlineKeyboardRenderedAction(sidebar: model,
+                                snapshot: keyboardSnapshot, rowID: row.id)
                             let search = PinkhaDocumentSectionSearchRenderedAction(sidebar: model,
                                 operation: .chapter(row.id, outline: presentationID))
                             HStack(spacing: 8) {
@@ -3049,7 +3223,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                     .accessibilityValue(model.isDisplayedOutlineCollapsed(row.id)
                                         ? text("מקופל", "Collapsed") : text("מורחב", "Expanded"))
                                 } else { Color.clear.frame(width: 28, height: 44) }
-                                Button { model.navigateDisplayedOutline(row.id, presentedBy: presentationID) } label: {
+                                Button(action: keyboard.selectionCallback(in: model)) {
                                     AnytypeText(row.heading.title, style: .previewTitle2Medium)
                                         .foregroundStyle(isFiltering && !model.isDisplayedOutlineMatch(row.id)
                                             ? Color.Text.secondary : Color.Text.primary)
@@ -3062,6 +3236,22 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                 .accessibilityAddTraits(.isHeader)
                                 .pinkhaSidebarKeyboardRow(id: row.id, orderedIDs: ids, focus: $keyboardFocusedID) {
                                     proxy.scrollTo($0, anchor: .center)
+                                }
+                                .onKeyPress(keys: [.leftArrow, .rightArrow], phases: [.down, .repeat]) { press in
+                                    guard press.modifiers.isEmpty,
+                                          let result = keyboard.performKey(in: model,
+                                            key: press.key == .leftArrow ? .left : .right,
+                                            direction: direction == .rightToLeft ? .rightToLeft : .leftToRight,
+                                            focusedID: keyboardFocusedID) else { return .ignored }
+                                    switch result {
+                                    case .focus(let target):
+                                        outlineKeyboardFocusReceipt = nil
+                                        keyboardFocusedID = target
+                                        proxy.scrollTo(target, anchor: .center)
+                                    case .disclosure(let receipt):
+                                        outlineKeyboardFocusReceipt = receipt
+                                    }
+                                    return .handled
                                 }
                                 .accessibilityRotorEntry(id: row.id, in: rotorNamespace)
                                 Button { model.focusOutline(on: row.id, presentedBy: presentationID) } label: {
@@ -3158,14 +3348,33 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                     get: { model.displayedOutlineScrollAnchorID },
                     set: { model.rememberDisplayedOutlineScrollAnchor($0, presentedBy: presentationID) }
                 ), anchor: .top)
-                .onAppear { model.retireOutlinePresentation(); restoreOutlineScroll(in: proxy) }
-                .onDisappear { model.retireOutlinePresentation() }
-                .onChange(of: model.outlineFocus.presentationID) { _, _ in
+                .onAppear {
+                    outlineKeyboardFocusReceipt = nil
+                    model.retireOutlinePresentation(); restoreOutlineScroll(in: proxy)
+                }
+                .onDisappear {
+                    outlineKeyboardFocusReceipt = nil
+                    model.retireOutlinePresentation()
+                }
+                .onChange(of: model.outlineFocus.presentationID) { previous, current in
                     model.cancelHeadingMoveReview()
                     model.cancelHeadingParagraphReview()
                     model.cancelHeadingHierarchyReview(); model.cancelHeadingDestinationReview()
-                    keyboardFocusedID = nil
+                    let retained = outlineKeyboardFocusReceipt?.consume(in: model,
+                        previousPresentation: previous, currentPresentation: current,
+                        focusedID: keyboardFocusedID)
+                    outlineKeyboardFocusReceipt = nil
+                    keyboardFocusedID = retained
                     restoreOutlineScroll(in: proxy)
+                }
+                .onChange(of: model.outlineKeyboardVisit) { _, _ in
+                    outlineKeyboardFocusReceipt = nil
+                    keyboardFocusedID = nil
+                }
+                .onChange(of: keyboardFocusedID) { _, current in
+                    if outlineKeyboardFocusReceipt?.retains(focusedID: current) != true {
+                        outlineKeyboardFocusReceipt = nil
+                    }
                 }
                 .onChange(of: model.activeHeadingID) { _, id in
                     if let id, displayedRows.contains(where: { $0.id.utf8.elementsEqual(id.utf8) }) {

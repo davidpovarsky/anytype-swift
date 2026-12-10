@@ -1,0 +1,1054 @@
+{
+  "schema": "public exact whole-source inverse coupling R41",
+  "repoPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+  "before": {
+    "bytes": 183779,
+    "sha256": "e903cc3e2d8482041a7f09c84f8d0f7d9667fc382ad9a4a76ea60b7e64ab46ca",
+    "commit": "dc83418676be082f4fb5732ab2d2c7909c1d6f15"
+  },
+  "after": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-outline-keyboard-navigation-r41/source/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+    "bytes": 194523,
+    "sha256": "05b6399559d3415d4fd5b2b197c4aece349b87e10b93a24c672175d63b750971",
+    "repoPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+    "blob": "322027846373d096164415b6164bb16d7113ed15",
+    "mode": "100644",
+    "functionCount": 123,
+    "testMethodCount": 0
+  },
+  "operations": [
+    {
+      "label": "publish local render retirement",
+      "before": "    @Published private(set) var outlineQuery = \"\"",
+      "after": "    @Published private(set) var outlineKeyboardVisit = UUID()\n    @Published private(set) var outlineQuery = \"\"",
+      "beforeUTF8Bytes": 49,
+      "afterUTF8Bytes": 111
+    },
+    {
+      "label": "retire keyboard on actual Sidebar lifetime change",
+      "before": "                retireDocumentSearchPresentation(resetScope: newValue.page != .document || !newValue.isPresented)\n                retireSectionLinkReview()",
+      "after": "                retireDocumentSearchPresentation(resetScope: newValue.page != .document || !newValue.isPresented)\n                retireSectionLinkReview()\n                retireOutlineKeyboardVisit()",
+      "beforeUTF8Bytes": 155,
+      "afterUTF8Bytes": 200
+    },
+    {
+      "label": "original input projection and action admission",
+      "before": "    var displayedOutlineRows: [PinkhaDocumentOutline.Row] {",
+      "after": "\n    struct OutlineKeyboardSnapshot {\n        let visit: UUID\n        let presentation: UUID\n        let navigation: PinkhaDocumentOutlineKeyboardNavigation\n    }\n\n    /// One projection for the entire rendered Outline, never a per-row index.\n    /// This is local UI custody; original native navigation retains authority.\n    func makeOutlineKeyboardSnapshot() -> OutlineKeyboardSnapshot? {\n        guard observing, isCurrent(), document.isOpened, preferenceKey != nil,\n              state.isPresented, state.page == .document, state.documentFacet == .outline,\n              let outline,\n              let navigation = PinkhaDocumentOutlineKeyboardNavigation(outline: outline,\n                visibleRows: displayedOutlineRows,\n                collapsedHeadingIDs: outlineFocus.projection != nil\n                    ? outlineFocus.collapsedHeadingIDs : state.collapsedHeadingIDs,\n                isFiltering: displayedOutlineIsFiltering, query: displayedOutlineQuery,\n                focusedHeadingID: outlineFocus.headingID) else { return nil }\n        return OutlineKeyboardSnapshot(visit: outlineKeyboardVisit,\n            presentation: outlineFocus.presentationID, navigation: navigation)\n    }\n\n    func acceptsOutlineKeyboardSnapshot(_ snapshot: OutlineKeyboardSnapshot) -> Bool {\n        guard observing, isCurrent(), document.isOpened, preferenceKey != nil,\n              state.isPresented, state.page == .document, state.documentFacet == .outline,\n              snapshot.visit == outlineKeyboardVisit,\n              snapshot.presentation == outlineFocus.presentationID, let outline,\n              snapshot.navigation.matches(outline: outline, visibleRows: displayedOutlineRows,\n                collapsedHeadingIDs: outlineFocus.projection != nil\n                    ? outlineFocus.collapsedHeadingIDs : state.collapsedHeadingIDs,\n                isFiltering: displayedOutlineIsFiltering, query: displayedOutlineQuery,\n                focusedHeadingID: outlineFocus.headingID) else { return false }\n        // Re-read the complete ORIGINAL native traversal before admission.\n        // A source update can precede the original coalesced UI notification.\n        return hasCurrentDocumentSearchSnapshot()\n    }\n\n    func performOutlineKeyboardAction(_ snapshot: OutlineKeyboardSnapshot, from id: String,\n                                      key: PinkhaDocumentOutlineKeyboardNavigation.Key,\n                                      direction: PinkhaDocumentOutlineKeyboardNavigation.Direction)\n        -> PinkhaOutlineKeyboardRenderedAction.Result? {\n        guard acceptsOutlineKeyboardSnapshot(snapshot),\n              let operation = snapshot.navigation.operation(from: id, key: key, direction: direction)\n        else { return nil }\n        switch operation {\n        case .focus(let target):\n            return .focus(target)\n        case .expand(let target), .collapse(let target):\n            let shouldCollapse: Bool\n            if case .collapse = operation { shouldCollapse = true } else { shouldCollapse = false }\n            // This is the existing local Outline disclosure, not editor folding.\n            toggleDisplayedOutline(target, presentedBy: snapshot.presentation)\n            guard outlineKeyboardVisit == snapshot.visit,\n                  isDisplayedOutlineCollapsed(target) == shouldCollapse,\n                  let after = makeOutlineKeyboardSnapshot(),\n                  after.presentation != snapshot.presentation,\n                  after.navigation.contains(target),\n                  acceptsOutlineKeyboardSnapshot(after) else { return nil }\n            return .disclosure(PinkhaOutlineKeyboardFocusReceipt(sidebar: self,\n                before: snapshot, after: after, originID: id, targetID: target))\n        }\n    }\n\n    private func retireOutlineKeyboardVisit() { outlineKeyboardVisit = UUID() }\n\n    var displayedOutlineRows: [PinkhaDocumentOutline.Row] {",
+      "beforeUTF8Bytes": 59,
+      "afterUTF8Bytes": 3894
+    },
+    {
+      "label": "tie existing actual view retirement",
+      "before": "    func retireOutlinePresentation() { outlineFocus.retirePresentation() }",
+      "after": "    func retireOutlinePresentation() {\n        retireOutlineKeyboardVisit()\n        outlineFocus.retirePresentation()\n    }",
+      "beforeUTF8Bytes": 74,
+      "afterUTF8Bytes": 123
+    },
+    {
+      "label": "retire exact model on invalidation",
+      "before": "    func invalidate() {\n        libraryPresentationID = UUID()",
+      "after": "    func invalidate() {\n        retireOutlineKeyboardVisit()\n        libraryPresentationID = UUID()",
+      "beforeUTF8Bytes": 62,
+      "afterUTF8Bytes": 99
+    },
+    {
+      "label": "retire before coalesced validity and equal-outline return",
+      "before": "    private func rebuild() {\n        // Retire before native validity and the equal-outline short circuit.",
+      "after": "    private func rebuild() {\n        retireOutlineKeyboardVisit()\n        // Retire before native validity and the equal-outline short circuit.",
+      "beforeUTF8Bytes": 106,
+      "afterUTF8Bytes": 143
+    },
+    {
+      "label": "real rendered action and one-use focus receipt",
+      "before": "enum PinkhaAuthoringStrings {",
+      "after": "\n/// The real heading Button and horizontal key handler share this captured\n/// action. No retained closure can adopt a later render, model or native input.\n@MainActor\nfinal class PinkhaOutlineKeyboardRenderedAction {\n    enum Result {\n        case focus(String)\n        case disclosure(PinkhaOutlineKeyboardFocusReceipt)\n    }\n\n    private weak var renderedSidebar: PinkhaAuthoringSidebarModel?\n    private let identity: ObjectIdentifier\n    private let snapshot: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot?\n    private let rowID: String\n\n    init(sidebar: PinkhaAuthoringSidebarModel,\n         snapshot: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot?, rowID: String) {\n        renderedSidebar = sidebar\n        identity = ObjectIdentifier(sidebar)\n        self.snapshot = snapshot\n        self.rowID = rowID\n    }\n\n    /// Installed on the original Button; Return/Space keep that Button's\n    /// activation behavior and its original native reveal route.\n    func selectionCallback(in sidebar: PinkhaAuthoringSidebarModel) -> () -> Void {\n        { [weak sidebar, self] in\n            guard let sidebar, let snapshot = currentSnapshot(in: sidebar) else { return }\n            sidebar.navigateDisplayedOutline(rowID, presentedBy: snapshot.presentation)\n        }\n    }\n\n    func performKey(in sidebar: PinkhaAuthoringSidebarModel,\n                    key: PinkhaDocumentOutlineKeyboardNavigation.Key,\n                    direction: PinkhaDocumentOutlineKeyboardNavigation.Direction,\n                    focusedID: String?) -> Result? {\n        guard let focusedID, focusedID.utf8.elementsEqual(rowID.utf8),\n              let snapshot = currentSnapshot(in: sidebar) else { return nil }\n        return sidebar.performOutlineKeyboardAction(snapshot, from: rowID, key: key, direction: direction)\n    }\n\n    private func currentSnapshot(in sidebar: PinkhaAuthoringSidebarModel)\n        -> PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot? {\n        guard let renderedSidebar, renderedSidebar === sidebar,\n              ObjectIdentifier(sidebar) == identity, let snapshot,\n              snapshot.navigation.contains(rowID),\n              sidebar.acceptsOutlineKeyboardSnapshot(snapshot) else { return nil }\n        return snapshot\n    }\n}\n\n/// A disclosure can preserve only the focus already owned by its originating\n/// row. The actual presentation-change callback consumes this receipt once,\n/// including on rejection. It never requests focus after a lost/changed owner.\n@MainActor\nfinal class PinkhaOutlineKeyboardFocusReceipt {\n    private weak var sidebar: PinkhaAuthoringSidebarModel?\n    private let identity: ObjectIdentifier\n    private let before: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot\n    private let after: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot\n    private let originID: String\n    private let targetID: String\n    private var consumed = false\n\n    fileprivate init(sidebar: PinkhaAuthoringSidebarModel,\n                     before: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot,\n                     after: PinkhaAuthoringSidebarModel.OutlineKeyboardSnapshot,\n                     originID: String, targetID: String) {\n        self.sidebar = sidebar\n        identity = ObjectIdentifier(sidebar)\n        self.before = before\n        self.after = after\n        self.originID = originID\n        self.targetID = targetID\n    }\n\n    func retains(focusedID: String?) -> Bool {\n        !consumed && focusedID.map { $0.utf8.elementsEqual(originID.utf8) } == true\n    }\n\n    func consume(in currentSidebar: PinkhaAuthoringSidebarModel,\n                 previousPresentation: UUID, currentPresentation: UUID,\n                 focusedID: String?) -> String? {\n        guard !consumed else { return nil }\n        consumed = true\n        guard let sidebar, sidebar === currentSidebar,\n              ObjectIdentifier(currentSidebar) == identity,\n              previousPresentation == before.presentation,\n              currentPresentation == after.presentation,\n              before.visit == after.visit,\n              focusedID.map({ $0.utf8.elementsEqual(originID.utf8) }) == true,\n              after.navigation.contains(targetID),\n              currentSidebar.acceptsOutlineKeyboardSnapshot(after) else { return nil }\n        return targetID\n    }\n}\n\nenum PinkhaAuthoringStrings {",
+      "beforeUTF8Bytes": 29,
+      "afterUTF8Bytes": 4332
+    },
+    {
+      "label": "local optional focus receipt",
+      "before": "    @FocusState private var keyboardFocusedID: String?",
+      "after": "    @FocusState private var keyboardFocusedID: String?\n    @State private var outlineKeyboardFocusReceipt: PinkhaOutlineKeyboardFocusReceipt?",
+      "beforeUTF8Bytes": 54,
+      "afterUTF8Bytes": 141
+    },
+    {
+      "label": "one projection for actual full Outline render",
+      "before": "    private var outline: some View {\n        let displayedRows = model.displayedOutlineRows",
+      "after": "    private var outline: some View {\n        let keyboardSnapshot = model.makeOutlineKeyboardSnapshot()\n        let displayedRows = model.displayedOutlineRows",
+      "beforeUTF8Bytes": 91,
+      "afterUTF8Bytes": 158
+    },
+    {
+      "label": "capture actual rendered row before admission",
+      "before": "                        ForEach(displayedRows) { row in\n                            let search = PinkhaDocumentSectionSearchRenderedAction",
+      "after": "                        ForEach(displayedRows) { row in\n                            let keyboard = PinkhaOutlineKeyboardRenderedAction(sidebar: model,\n                                snapshot: keyboardSnapshot, rowID: row.id)\n                            let search = PinkhaDocumentSectionSearchRenderedAction",
+      "beforeUTF8Bytes": 138,
+      "afterUTF8Bytes": 308
+    },
+    {
+      "label": "bind real original title Button action",
+      "before": "                                Button { model.navigateDisplayedOutline(row.id, presentedBy: presentationID) } label: {",
+      "after": "                                Button(action: keyboard.selectionCallback(in: model)) {",
+      "beforeUTF8Bytes": 119,
+      "afterUTF8Bytes": 87
+    },
+    {
+      "label": "horizontal keys only on actual focused heading; original vertical helper and rotor exact",
+      "before": "                                .pinkhaSidebarKeyboardRow(id: row.id, orderedIDs: ids, focus: $keyboardFocusedID) {\n                                    proxy.scrollTo($0, anchor: .center)\n                                }\n                                .accessibilityRotorEntry(id: row.id, in: rotorNamespace)",
+      "after": "                                .pinkhaSidebarKeyboardRow(id: row.id, orderedIDs: ids, focus: $keyboardFocusedID) {\n                                    proxy.scrollTo($0, anchor: .center)\n                                }\n                                .onKeyPress(keys: [.leftArrow, .rightArrow], phases: [.down, .repeat]) { press in\n                                    guard press.modifiers.isEmpty,\n                                          let result = keyboard.performKey(in: model,\n                                            key: press.key == .leftArrow ? .left : .right,\n                                            direction: direction == .rightToLeft ? .rightToLeft : .leftToRight,\n                                            focusedID: keyboardFocusedID) else { return .ignored }\n                                    switch result {\n                                    case .focus(let target):\n                                        outlineKeyboardFocusReceipt = nil\n                                        keyboardFocusedID = target\n                                        proxy.scrollTo(target, anchor: .center)\n                                    case .disclosure(let receipt):\n                                        outlineKeyboardFocusReceipt = receipt\n                                    }\n                                    return .handled\n                                }\n                                .accessibilityRotorEntry(id: row.id, in: rotorNamespace)",
+      "beforeUTF8Bytes": 310,
+      "afterUTF8Bytes": 1482
+    },
+    {
+      "label": "actual lifecycle consumes rather than invents focus",
+      "before": "                .onAppear { model.retireOutlinePresentation(); restoreOutlineScroll(in: proxy) }\n                .onDisappear { model.retireOutlinePresentation() }\n                .onChange(of: model.outlineFocus.presentationID) { _, _ in",
+      "after": "                .onAppear {\n                    outlineKeyboardFocusReceipt = nil\n                    model.retireOutlinePresentation(); restoreOutlineScroll(in: proxy)\n                }\n                .onDisappear {\n                    outlineKeyboardFocusReceipt = nil\n                    model.retireOutlinePresentation()\n                }\n                .onChange(of: model.outlineFocus.presentationID) { previous, current in",
+      "beforeUTF8Bytes": 238,
+      "afterUTF8Bytes": 431
+    },
+    {
+      "label": "one-use matching presentation continuation",
+      "before": "                    model.cancelHeadingHierarchyReview(); model.cancelHeadingDestinationReview()\n                    keyboardFocusedID = nil\n                    restoreOutlineScroll(in: proxy)",
+      "after": "                    model.cancelHeadingHierarchyReview(); model.cancelHeadingDestinationReview()\n                    let retained = outlineKeyboardFocusReceipt?.consume(in: model,\n                        previousPresentation: previous, currentPresentation: current,\n                        focusedID: keyboardFocusedID)\n                    outlineKeyboardFocusReceipt = nil\n                    keyboardFocusedID = retained\n                    restoreOutlineScroll(in: proxy)",
+      "beforeUTF8Bytes": 192,
+      "afterUTF8Bytes": 474
+    },
+    {
+      "label": "no focus acquisition after stream replacement or another focused control",
+      "before": "                .onChange(of: model.activeHeadingID) { _, id in\n                    if let id, displayedRows.contains",
+      "after": "                .onChange(of: model.outlineKeyboardVisit) { _, _ in\n                    outlineKeyboardFocusReceipt = nil\n                    keyboardFocusedID = nil\n                }\n                .onChange(of: keyboardFocusedID) { _, current in\n                    if outlineKeyboardFocusReceipt?.retains(focusedID: current) != true {\n                        outlineKeyboardFocusReceipt = nil\n                    }\n                }\n                .onChange(of: model.activeHeadingID) { _, id in\n                    if let id, displayedRows.contains",
+      "beforeUTF8Bytes": 117,
+      "afterUTF8Bytes": 554
+    }
+  ],
+  "wholeForwardReplayedExact": true,
+  "wholeInverseReplayedExact": true,
+  "unchangedOriginalFunctions": [
+    {
+      "name": "prepareDocumentAssociation",
+      "declarationLine": 211,
+      "utf8Start": 10042,
+      "utf8End": 10623,
+      "bytes": 581,
+      "sha256": "2190542ea57e9963a292301585742418ed4b54d8551479771b827af7c757ccdd"
+    },
+    {
+      "name": "cancelSourceLocations",
+      "declarationLine": 224,
+      "utf8Start": 10725,
+      "utf8End": 10928,
+      "bytes": 203,
+      "sha256": "b44c81c2a545fc8674ceb087d9ec851e31c89ec961f622414535d0e5c6279988"
+    },
+    {
+      "name": "loadSourceLocations",
+      "declarationLine": 230,
+      "utf8Start": 10934,
+      "utf8End": 12906,
+      "bytes": 1972,
+      "sha256": "de6845d29658bf8a09ad0f1f2a64cf88376cae18b087a07df065ba9c613b83c9"
+    },
+    {
+      "name": "prepareSourceLocation",
+      "declarationLine": 265,
+      "utf8Start": 12912,
+      "utf8End": 13494,
+      "bytes": 582,
+      "sha256": "5dd6dd8b88ad71a0e095a881b3dd86dfa879feab6a720c8259478abfcfe0ef9e"
+    },
+    {
+      "name": "prepareBacklinks",
+      "declarationLine": 281,
+      "utf8Start": 13801,
+      "utf8End": 14334,
+      "bytes": 533,
+      "sha256": "3afdec803febd1496be0a4907670976a1559adcbe7012d85c8def7133aaf5c4d"
+    },
+    {
+      "name": "prepareLinkedDocument",
+      "declarationLine": 292,
+      "utf8Start": 14340,
+      "utf8End": 14938,
+      "bytes": 598,
+      "sha256": "12e9eb67ffa5b5c9580fb3c075d83092b2a03ed3e49f74492f546221c1d52c9a"
+    },
+    {
+      "name": "cancelLinkOccurrencesReview",
+      "declarationLine": 306,
+      "utf8Start": 15079,
+      "utf8End": 15394,
+      "bytes": 315,
+      "sha256": "cec26fae53466a4674374add17a5f6e84b2f9b95ee9e186bf0d340ab75d34345"
+    },
+    {
+      "name": "beginLinkOccurrencesReview",
+      "declarationLine": 314,
+      "utf8Start": 15400,
+      "utf8End": 16364,
+      "bytes": 964,
+      "sha256": "8aef5ea09f9d7b5afe4c4b3ee31b75fa006083824e246068f1f0cb79411c4f54"
+    },
+    {
+      "name": "performLinkOccurrenceAction",
+      "declarationLine": 334,
+      "utf8Start": 16370,
+      "utf8End": 19941,
+      "bytes": 3571,
+      "sha256": "834e378a8c6c14b1797c9e616ebad6d12b08859759cf9d4ace721f36be58dda3"
+    },
+    {
+      "name": "acceptsSectionLinkVisit",
+      "declarationLine": 395,
+      "utf8Start": 20100,
+      "utf8End": 20743,
+      "bytes": 643,
+      "sha256": "0548d57c87a20a3309dc14703d44e6932b7401f27541c3edc1ed5d57a3a6802d"
+    },
+    {
+      "name": "retireSectionLinkReview",
+      "declarationLine": 412,
+      "utf8Start": 21027,
+      "utf8End": 21205,
+      "bytes": 178,
+      "sha256": "78ffa962f92e851e0fa57db6183a9869d281926ea2d5afc5cd0b6b5db47d427f"
+    },
+    {
+      "name": "performSectionLinkAction",
+      "declarationLine": 418,
+      "utf8Start": 21211,
+      "utf8End": 22064,
+      "bytes": 853,
+      "sha256": "ee4dd345a95a96ccbe542deef68b13eb7a74dd25e518b2e72af8595a9bec73ca"
+    },
+    {
+      "name": "hasCurrentSectionLinkSnapshot",
+      "declarationLine": 434,
+      "utf8Start": 22078,
+      "utf8End": 22932,
+      "bytes": 854,
+      "sha256": "8769ab488892c642dac2d64b1b2ecc0e674666784ea08a3e02882d53f8d7293a"
+    },
+    {
+      "name": "beginSectionLinkReview",
+      "declarationLine": 449,
+      "utf8Start": 22946,
+      "utf8End": 24459,
+      "bytes": 1513,
+      "sha256": "41b70f290c087af491f29eecf7ea9ff7f3607a6e2cf8b08d1ed91dd97e595a5f"
+    },
+    {
+      "name": "performSectionLinkReviewAction",
+      "declarationLine": 476,
+      "utf8Start": 24473,
+      "utf8End": 28002,
+      "bytes": 3529,
+      "sha256": "6caf7dd81f0299379c5ddbeeef37c542ecd0368d6a5a02b039d569f349a58219"
+    },
+    {
+      "name": "currentLinkOccurrences",
+      "declarationLine": 535,
+      "utf8Start": 28016,
+      "utf8End": 29692,
+      "bytes": 1676,
+      "sha256": "ac7892e87538d2e0502887d7c9e5d1dbeb84f48de5fd303cdf78f8953d35693c"
+    },
+    {
+      "name": "prepareAttachmentPreview",
+      "declarationLine": 560,
+      "utf8Start": 29698,
+      "utf8End": 30351,
+      "bytes": 653,
+      "sha256": "30a03c29558d24c8899a0c6aa5b088b5d99a8d4f1fddaf0b7f1a9d3b3c7fe9b2"
+    },
+    {
+      "name": "headingStyleOptions",
+      "declarationLine": 584,
+      "utf8Start": 30968,
+      "utf8End": 31945,
+      "bytes": 977,
+      "sha256": "db477dda72836c8493f58a515fba609f0b9a57eab7c82ce9ed6cc84114defa14"
+    },
+    {
+      "name": "setHeadingStyle",
+      "declarationLine": 600,
+      "utf8Start": 31951,
+      "utf8End": 33588,
+      "bytes": 1637,
+      "sha256": "0b85ca8e929f68f4c7958182d77966506c91b01d64be8f9cb3801807f12ed985"
+    },
+    {
+      "name": "canPrepareHeadingMove",
+      "declarationLine": 633,
+      "utf8Start": 33754,
+      "utf8End": 34349,
+      "bytes": 595,
+      "sha256": "f746868b39bf9c5626d595057be1300193602c67aaf16fe3b13934c78d8c180c"
+    },
+    {
+      "name": "prepareHeadingMove",
+      "declarationLine": 645,
+      "utf8Start": 34508,
+      "utf8End": 36198,
+      "bytes": 1690,
+      "sha256": "87ab7b526723d34c4c6095fc26197eb4ffb091eacc029669ce36f90cbbe6fdaf"
+    },
+    {
+      "name": "cancelHeadingMoveReview",
+      "declarationLine": 678,
+      "utf8Start": 36204,
+      "utf8End": 36627,
+      "bytes": 423,
+      "sha256": "76c36a0885f9e794f37c7bc4df9a98e4adce43648a009c4890ea1355074bced9"
+    },
+    {
+      "name": "moveHeading",
+      "declarationLine": 688,
+      "utf8Start": 36633,
+      "utf8End": 38367,
+      "bytes": 1734,
+      "sha256": "b36477f0316487b6c985345e88bd697f1feaf287d1c5c9b08e6c7934b01484ad"
+    },
+    {
+      "name": "prepareHeadingParagraph",
+      "declarationLine": 723,
+      "utf8Start": 38530,
+      "utf8End": 40219,
+      "bytes": 1689,
+      "sha256": "b2ff154e6427df840fa3d43872c5a8ad91d69728c7db3cfb44173e591ea74012"
+    },
+    {
+      "name": "cancelHeadingParagraphReview",
+      "declarationLine": 753,
+      "utf8Start": 40225,
+      "utf8End": 40728,
+      "bytes": 503,
+      "sha256": "5189db8ef148c2a2d282b4930a6365375d498ef21b75b7d0093c446bfd7238b0"
+    },
+    {
+      "name": "insertHeadingParagraph",
+      "declarationLine": 764,
+      "utf8Start": 40734,
+      "utf8End": 42283,
+      "bytes": 1549,
+      "sha256": "c3ebb8f057651330e92141f2073801f80189206ebb0a0013965222258d001e55"
+    },
+    {
+      "name": "prepareHeadingHierarchy",
+      "declarationLine": 796,
+      "utf8Start": 42452,
+      "utf8End": 44182,
+      "bytes": 1730,
+      "sha256": "d5393fd85f756e300f499fd31b77112d0b0cb7ed2e5bd74dd01c7e5ff6a64416"
+    },
+    {
+      "name": "cancelHeadingHierarchyReview",
+      "declarationLine": 828,
+      "utf8Start": 44188,
+      "utf8End": 44628,
+      "bytes": 440,
+      "sha256": "289ae6ee1eab2d115ac86fde4138e79d9dcc52bff23e876cfd5f8706e58d7cfd"
+    },
+    {
+      "name": "changeHeadingParent",
+      "declarationLine": 838,
+      "utf8Start": 44634,
+      "utf8End": 46361,
+      "bytes": 1727,
+      "sha256": "3f80d8f4b174127140006456dc4faa9f41ed3094e809cfce5c10798182d9f636"
+    },
+    {
+      "name": "prepareHeadingDestination",
+      "declarationLine": 872,
+      "utf8Start": 46517,
+      "utf8End": 48043,
+      "bytes": 1526,
+      "sha256": "d20c89282cefbf3f51074308a85327c40ade7f06cddb433330619fce5ec0fcaf"
+    },
+    {
+      "name": "cancelHeadingDestinationReview",
+      "declarationLine": 901,
+      "utf8Start": 48049,
+      "utf8End": 48491,
+      "bytes": 442,
+      "sha256": "588e85ddd0f2dabc3e2b1486978c82b297e64ce248518ba9e36b36d1758ec5a0"
+    },
+    {
+      "name": "chooseHeadingDestination",
+      "declarationLine": 911,
+      "utf8Start": 48497,
+      "utf8End": 49972,
+      "bytes": 1475,
+      "sha256": "a574218e74434a93540c40f9a6480079bfd1fd4168d8e831255ba81a2a2a12a1"
+    },
+    {
+      "name": "chooseAnotherHeadingDestination",
+      "declarationLine": 937,
+      "utf8Start": 49978,
+      "utf8End": 50858,
+      "bytes": 880,
+      "sha256": "a9110ae7372ef87b1a079a278ffc97b2d08b3981afd8e802d8349a93376966d4"
+    },
+    {
+      "name": "moveHeadingToDestination",
+      "declarationLine": 956,
+      "utf8Start": 50864,
+      "utf8End": 52525,
+      "bytes": 1661,
+      "sha256": "f3843e0af09108962e8df5681bb11f10bbc6136ab887e5a4a2efeb9e70ce9c53"
+    },
+    {
+      "name": "setTaskCompletion",
+      "declarationLine": 987,
+      "utf8Start": 52531,
+      "utf8End": 53696,
+      "bytes": 1165,
+      "sha256": "713d73c3060d06588b2230c2ec1fa99286ea3bf8e3f61c628d436dad4d8bf466"
+    },
+    {
+      "name": "updateDocumentSearchQuery",
+      "declarationLine": 1010,
+      "utf8Start": 53702,
+      "utf8End": 53968,
+      "bytes": 266,
+      "sha256": "cf08c4daea0114728b4d5ca73a8af82bad8aca466e6a8cfaafb16a0366d8dcdb"
+    },
+    {
+      "name": "cancelDocumentSearch",
+      "declarationLine": 1018,
+      "utf8Start": 53974,
+      "utf8End": 54278,
+      "bytes": 304,
+      "sha256": "95959768347b1a98247011a13125fcad3d820c73493612e6611e6f1385feb037"
+    },
+    {
+      "name": "submitDocumentSearch",
+      "declarationLine": 1027,
+      "utf8Start": 54284,
+      "utf8End": 57640,
+      "bytes": 3356,
+      "sha256": "151eb99a84106f817df573df9cb8ee8b9247c0e736dd63cc6ed0db8902b012af"
+    },
+    {
+      "name": "navigateDocumentSearchMatch",
+      "declarationLine": 1097,
+      "utf8Start": 57646,
+      "utf8End": 58807,
+      "bytes": 1161,
+      "sha256": "cece00593a20210bfae0842011c4f444636a08d437974f766c30c2827453a82f"
+    },
+    {
+      "name": "acceptsDocumentSearchVisit",
+      "declarationLine": 1121,
+      "utf8Start": 58968,
+      "utf8End": 59469,
+      "bytes": 501,
+      "sha256": "a2e2afc9177500893c89db7c621127e606cfc0a54d5e074c1fa22978415815ff"
+    },
+    {
+      "name": "hasCurrentDocumentSearchSnapshot",
+      "declarationLine": 1143,
+      "utf8Start": 60225,
+      "utf8End": 61196,
+      "bytes": 971,
+      "sha256": "65a464bcaa46bae8387c06c91a6d3104ed67c45c8082d4e47f6a461b37835e6f"
+    },
+    {
+      "name": "retireChangedDocumentSearchSnapshot",
+      "declarationLine": 1161,
+      "utf8Start": 61210,
+      "utf8End": 61601,
+      "bytes": 391,
+      "sha256": "1cedeb90e24b969cb607214f698fbf4027160ceda0b6b713db191a652aec94cf"
+    },
+    {
+      "name": "updateRenderedDocumentSearchQuery",
+      "declarationLine": 1168,
+      "utf8Start": 61607,
+      "utf8End": 61820,
+      "bytes": 213,
+      "sha256": "b5b95c8d4431f4eadd15f766a3c2980a44ff08ba0ded2aa9da7b168381346d48"
+    },
+    {
+      "name": "retireDocumentSearchPresentation",
+      "declarationLine": 1173,
+      "utf8Start": 61826,
+      "utf8End": 62096,
+      "bytes": 270,
+      "sha256": "9a7aea22bcc7b6dbd3d0a5b10f115d214a9ea737ed0b9cdcec3caf313efbff85"
+    },
+    {
+      "name": "performSectionSearchAction",
+      "declarationLine": 1182,
+      "utf8Start": 62102,
+      "utf8End": 64361,
+      "bytes": 2259,
+      "sha256": "9202ae9d0128e22c0e72b63c771919e622651bdbaae198587e85de6087880671"
+    },
+    {
+      "name": "isDisplayedOutlineMatch",
+      "declarationLine": 1242,
+      "utf8Start": 65181,
+      "utf8End": 65313,
+      "bytes": 132,
+      "sha256": "1562817d3a6989cb1d50b274a810d7ceb5dbfb2a1aa05ba408a2e0dd4619b188"
+    },
+    {
+      "name": "isDisplayedOutlineCollapsed",
+      "declarationLine": 1246,
+      "utf8Start": 65319,
+      "utf8End": 65498,
+      "bytes": 179,
+      "sha256": "5f8697483ea815a1e9ece2744485b027ba0a5dfa5272018d30254f72cca6fa57"
+    },
+    {
+      "name": "displayedOutlineDepth",
+      "declarationLine": 1250,
+      "utf8Start": 65504,
+      "utf8End": 65648,
+      "bytes": 144,
+      "sha256": "c414603589697d45f2b5c637588841a40751b647d623a911cc7b75faf1cbecdb"
+    },
+    {
+      "name": "acceptsOutlinePresentation",
+      "declarationLine": 1254,
+      "utf8Start": 65662,
+      "utf8End": 65818,
+      "bytes": 156,
+      "sha256": "c0eefe63368dc3c31765a7e29af7f6d2e973997501130641527a58e4e164c325"
+    },
+    {
+      "name": "focusOutline",
+      "declarationLine": 1258,
+      "utf8Start": 65824,
+      "utf8End": 66361,
+      "bytes": 537,
+      "sha256": "a8360b25b3e69c8a16e5334195fdf6559221a93cfdd6b967f915e80eb5b0438b"
+    },
+    {
+      "name": "moveOutlineFocusUp",
+      "declarationLine": 1267,
+      "utf8Start": 66367,
+      "utf8End": 66610,
+      "bytes": 243,
+      "sha256": "5e6d6aee948ba91ba2fcd3aa23b81b1437f1fd7bac391b0f7044634b6741b015"
+    },
+    {
+      "name": "showFullOutline",
+      "declarationLine": 1272,
+      "utf8Start": 66616,
+      "utf8End": 66794,
+      "bytes": 178,
+      "sha256": "a2ec19275dbb9a3e0ebd3ffc6055df31494dcb63efdbfbd196caa5894ff6e27b"
+    },
+    {
+      "name": "updateDisplayedOutlineQuery",
+      "declarationLine": 1277,
+      "utf8Start": 66800,
+      "utf8End": 67125,
+      "bytes": 325,
+      "sha256": "a3d256ad16d265039c61617197c3e71c2bbff91048e2a79d2b9743c855738a35"
+    },
+    {
+      "name": "toggleDisplayedOutline",
+      "declarationLine": 1284,
+      "utf8Start": 67131,
+      "utf8End": 67546,
+      "bytes": 415,
+      "sha256": "7b55b302dd7c5db9294b66bf868e16c4f09ac6cf3f7a8f0eb364c2dc7a8998ec"
+    },
+    {
+      "name": "navigateDisplayedOutline",
+      "declarationLine": 1292,
+      "utf8Start": 67552,
+      "utf8End": 67944,
+      "bytes": 392,
+      "sha256": "feb5a55cc4930584afd6c222cc94306735e7c6c412efd5cf2ad0ec8f2f71cb99"
+    },
+    {
+      "name": "rememberDisplayedOutlineScrollAnchor",
+      "declarationLine": 1300,
+      "utf8Start": 67950,
+      "utf8End": 68318,
+      "bytes": 368,
+      "sha256": "84fbaa38b5607298c08600e38f8fd907c4ef0770b2cdac7128ce4e0ebab24e5f"
+    },
+    {
+      "name": "makeSectionContentsInput",
+      "declarationLine": 1333,
+      "utf8Start": 69364,
+      "utf8End": 69651,
+      "bytes": 287,
+      "sha256": "078c75698cd49a413cf737a439838f9260f3a721d4a3e4b28aecf153ead6ce39"
+    },
+    {
+      "name": "rebuildSectionContents",
+      "declarationLine": 1338,
+      "utf8Start": 69665,
+      "utf8End": 70018,
+      "bytes": 353,
+      "sha256": "943eca32657715e4c4d07decfc0d8d43968d0a9454e50f1d06ffae7fe92a0f21"
+    },
+    {
+      "name": "rebuildSectionContentsRows",
+      "declarationLine": 1346,
+      "utf8Start": 70032,
+      "utf8End": 70663,
+      "bytes": 631,
+      "sha256": "6bbda65279d38075065ff48f7a0a366eb57cf582d1b5abbfa75f1e2263ff360e"
+    },
+    {
+      "name": "reviewSectionContents",
+      "declarationLine": 1358,
+      "utf8Start": 70669,
+      "utf8End": 71702,
+      "bytes": 1033,
+      "sha256": "87b6b0562c8afc986cfc91652ec42334c48e7de49fec424db316b07b024a2568"
+    },
+    {
+      "name": "retireSectionContents",
+      "declarationLine": 1378,
+      "utf8Start": 71708,
+      "utf8End": 71887,
+      "bytes": 179,
+      "sha256": "b3331e4d2d1af0ed715e62866367b5119df9bee3173c1f9d94b8f83a82c118e6"
+    },
+    {
+      "name": "acceptsContentPresentation",
+      "declarationLine": 1385,
+      "utf8Start": 71901,
+      "utf8End": 72146,
+      "bytes": 245,
+      "sha256": "cf7311cb50c8efa51c7c776582ac8859d0743d8e15f8b12130796879e9eed2c1"
+    },
+    {
+      "name": "containsDisplayedContent",
+      "declarationLine": 1390,
+      "utf8Start": 72160,
+      "utf8End": 72624,
+      "bytes": 464,
+      "sha256": "11ca71ee8e15dc0969161cc052f695fff9f9cdd740d2a3568e7073716544ea6d"
+    },
+    {
+      "name": "showFullDocumentContents",
+      "declarationLine": 1399,
+      "utf8Start": 72630,
+      "utf8End": 72916,
+      "bytes": 286,
+      "sha256": "4ac7f83307be5ed8991bdbd8f29599335ebb5f9a4319176e3965312d3c63a07a"
+    },
+    {
+      "name": "showSectionContentsFacet",
+      "declarationLine": 1406,
+      "utf8Start": 72922,
+      "utf8End": 73300,
+      "bytes": 378,
+      "sha256": "ac138a42a39d5025f110a106e7b90e8904612f08d10b935677e68f8ad9ae825e"
+    },
+    {
+      "name": "displayedContentScrollAnchor",
+      "declarationLine": 1413,
+      "utf8Start": 73306,
+      "utf8End": 73854,
+      "bytes": 548,
+      "sha256": "c0a8d558ac1319266c01e2210074d62570688c3e9aed33f8881a106a60a647a1"
+    },
+    {
+      "name": "rememberDisplayedContentScrollAnchor",
+      "declarationLine": 1424,
+      "utf8Start": 73860,
+      "utf8End": 74372,
+      "bytes": 512,
+      "sha256": "12cecb65164768217b65928d1d97a673013b655b5ae0b59c3617921616d66fc8"
+    },
+    {
+      "name": "navigateDisplayedContent",
+      "declarationLine": 1433,
+      "utf8Start": 74378,
+      "utf8End": 74646,
+      "bytes": 268,
+      "sha256": "100c76bd5b1ad83cf99994d4638815ced2858229b997e648c8e436b5293dfe60"
+    },
+    {
+      "name": "setDisplayedTaskCompletion",
+      "declarationLine": 1439,
+      "utf8Start": 74652,
+      "utf8End": 75003,
+      "bytes": 351,
+      "sha256": "24c700262e314f1faa6bb38599c1e66db9e0cf43e5a4d0b882043cc1cc3b9c06"
+    },
+    {
+      "name": "prepareDisplayedAttachment",
+      "declarationLine": 1446,
+      "utf8Start": 75009,
+      "utf8End": 75477,
+      "bytes": 468,
+      "sha256": "b3fbcc09d73ac0e8b37db46e98b90af32109b6f998b4518eaa399232e92e089e"
+    },
+    {
+      "name": "prepareDisplayedLink",
+      "declarationLine": 1455,
+      "utf8Start": 75483,
+      "utf8End": 75911,
+      "bytes": 428,
+      "sha256": "5e3c0634f775363a810ecdc153db8d061875739cb04b56011e16e48b80774b35"
+    },
+    {
+      "name": "beginFullDocumentLinkOccurrencesReview",
+      "declarationLine": 1464,
+      "utf8Start": 75917,
+      "utf8End": 76295,
+      "bytes": 378,
+      "sha256": "7523ccf4446f5566708f0f8b9b47cdbe740b79d3082bbb03df274426afaa14e9"
+    },
+    {
+      "name": "updateOutlineQuery",
+      "declarationLine": 1473,
+      "utf8Start": 76302,
+      "utf8End": 76586,
+      "bytes": 284,
+      "sha256": "c0871d36c41b6f7e954128ed3d9a8738519471c4faa848c0d2343877d1bce9de"
+    },
+    {
+      "name": "rememberOutlineScrollAnchor",
+      "declarationLine": 1481,
+      "utf8Start": 76592,
+      "utf8End": 77241,
+      "bytes": 649,
+      "sha256": "7193e9d5db669e71f085ef2de82317238605b8fe82faf403bc6255413618ce04"
+    },
+    {
+      "name": "rebuildOutlineFilter",
+      "declarationLine": 1494,
+      "utf8Start": 77255,
+      "utf8End": 77992,
+      "bytes": 737,
+      "sha256": "710919bf70d6a8e6682e2e8e602fdefbe4531bff6ca2aadb2fad0ea5f7907fb9"
+    },
+    {
+      "name": "toggle",
+      "declarationLine": 1508,
+      "utf8Start": 77998,
+      "utf8End": 78421,
+      "bytes": 423,
+      "sha256": "1f877954093feab39d9984a543895a361c5f3bdbe19c59f01c9e488580672532"
+    },
+    {
+      "name": "navigate",
+      "declarationLine": 1516,
+      "utf8Start": 78427,
+      "utf8End": 79145,
+      "bytes": 718,
+      "sha256": "c68df7ec3c19ffa6bd94066c636f007fc6e0eb284c3f43b96a30499997ac775f"
+    },
+    {
+      "name": "rememberFacetScrollAnchor",
+      "declarationLine": 1531,
+      "utf8Start": 79151,
+      "utf8End": 79739,
+      "bytes": 588,
+      "sha256": "f84bd757483dc25eff3842b8c77cd7464c6fea3f24a5a1ea897c43d2e940b61e"
+    },
+    {
+      "name": "editorDidScroll",
+      "declarationLine": 1545,
+      "utf8Start": 79745,
+      "utf8End": 80017,
+      "bytes": 272,
+      "sha256": "55119ef578adcbcdb2e5d4ba499660546dbfe7b413e0d7ef7450a42fd2fc3a96"
+    },
+    {
+      "name": "setNativeChapter",
+      "declarationLine": 1554,
+      "utf8Start": 80087,
+      "utf8End": 80298,
+      "bytes": 211,
+      "sha256": "063ecf67d8c00ea3b60ae4d600bbd5609d5ba512c74e9bae198cb4b1c6dcf296"
+    },
+    {
+      "name": "reportNavigationFailure",
+      "declarationLine": 1560,
+      "utf8Start": 80304,
+      "utf8End": 80473,
+      "bytes": 169,
+      "sha256": "d113b2921da7dbd9b40218718a2d729fefc6713839688ba995c2f7531e853f58"
+    },
+    {
+      "name": "persist",
+      "declarationLine": 1705,
+      "utf8Start": 87690,
+      "utf8End": 87896,
+      "bytes": 206,
+      "sha256": "b33fd3182c7aa105fde29a26111d8dffdbeebc570ae2f54af91d12386145eb13"
+    },
+    {
+      "name": "text",
+      "declarationLine": 1713,
+      "utf8Start": 87941,
+      "utf8End": 88108,
+      "bytes": 167,
+      "sha256": "86d36c7f6c5ab4a3573166fbae74578090decd902d06c075d6428fd5045e71a5"
+    },
+    {
+      "name": "callback",
+      "declarationLine": 1736,
+      "utf8Start": 88948,
+      "utf8End": 89168,
+      "bytes": 220,
+      "sha256": "aafe15df3f35d2cd14b904f962a91393e2e62246bd5f64af3f143d594d091f5f"
+    },
+    {
+      "name": "withCurrentSidebar",
+      "declarationLine": 1745,
+      "utf8Start": 89331,
+      "utf8End": 89551,
+      "bytes": 220,
+      "sha256": "169deb27bbef07775ae7704cf65c5d3c5884ed3d53ea70fad781fd04703cf703"
+    },
+    {
+      "name": "isCurrent",
+      "declarationLine": 1751,
+      "utf8Start": 89565,
+      "utf8End": 90008,
+      "bytes": 443,
+      "sha256": "d49b20fea3d7f731ab489012729d6c0a7646fe943391efa5559452283b6192e2"
+    },
+    {
+      "name": "callback",
+      "declarationLine": 1786,
+      "utf8Start": 90947,
+      "utf8End": 91199,
+      "bytes": 252,
+      "sha256": "cae2490ba9aff5224fa71a475815e8511c9a056b385e7441115b7b5175a99767"
+    },
+    {
+      "name": "callback",
+      "declarationLine": 1818,
+      "utf8Start": 92057,
+      "utf8End": 92465,
+      "bytes": 408,
+      "sha256": "62df2b19123fbdf7ca72061de28431d9495112df8849128cd5b618f531625882"
+    },
+    {
+      "name": "libraryRecentActions",
+      "declarationLine": 1868,
+      "utf8Start": 94759,
+      "utf8End": 96051,
+      "bytes": 1292,
+      "sha256": "ab553654bff8bd53c48766231f131e90208deb0bb7ca15df9aa460e8d25b63b8"
+    },
+    {
+      "name": "headingDestinationControls",
+      "declarationLine": 2004,
+      "utf8Start": 101356,
+      "utf8End": 105871,
+      "bytes": 4515,
+      "sha256": "da9fa3dce753d35bb02d067649094ba4bb548575f4ebee99ed4551e04d87bcc9"
+    },
+    {
+      "name": "headingDestinationPlacementTitle",
+      "declarationLine": 2079,
+      "utf8Start": 105885,
+      "utf8End": 106375,
+      "bytes": 490,
+      "sha256": "93cae0498b10d4f00a9f5b34d9c6c630a8dd91848c2454789086f8c5bd78de6a"
+    },
+    {
+      "name": "headingHierarchyControls",
+      "declarationLine": 2087,
+      "utf8Start": 106389,
+      "utf8End": 109268,
+      "bytes": 2879,
+      "sha256": "1b5bb2514fb5c00616e3ceaca4c5253f96fb24d83eeda1c87539668887675daf"
+    },
+    {
+      "name": "headingParagraphControls",
+      "declarationLine": 2135,
+      "utf8Start": 109282,
+      "utf8End": 111040,
+      "bytes": 1758,
+      "sha256": "dce9001891963eaa7796906d9fb5a4201bed1e6d2d7832fc48e0d057ded121af"
+    },
+    {
+      "name": "headingMoveControls",
+      "declarationLine": 2168,
+      "utf8Start": 111054,
+      "utf8End": 113315,
+      "bytes": 2261,
+      "sha256": "2bfb9af1d16d9a208af32aa780b15dff831db59b1a25a0d77deac486528744ce"
+    },
+    {
+      "name": "searchExcerpt",
+      "declarationLine": 2504,
+      "utf8Start": 132554,
+      "utf8End": 132915,
+      "bytes": 361,
+      "sha256": "763f4d6666f5d5ff0cb88a4df09e3f9242cfcc64a28c85018e223e562fed83e5"
+    },
+    {
+      "name": "chapterLinkReview",
+      "declarationLine": 2701,
+      "utf8Start": 144711,
+      "utf8End": 146271,
+      "bytes": 1560,
+      "sha256": "21e3f1042f0454873810ac1e920343faef11f8a3f6ebc89ad8be0256e035cdd2"
+    },
+    {
+      "name": "chapterLinkDestinations",
+      "declarationLine": 2728,
+      "utf8Start": 146285,
+      "utf8End": 148116,
+      "bytes": 1831,
+      "sha256": "1282dc82701e71012b3ce07dc14c42cb9c49432905882b1664a3a720c46ff823"
+    },
+    {
+      "name": "chapterLinkDestination",
+      "declarationLine": 2760,
+      "utf8Start": 148130,
+      "utf8End": 152241,
+      "bytes": 4111,
+      "sha256": "bd0b81df1d1a2addcce7b3da21955b9490fcae7f51a4d5b515c4e6466a1c8b8a"
+    },
+    {
+      "name": "chapterLinkButton",
+      "declarationLine": 2820,
+      "utf8Start": 152255,
+      "utf8End": 153079,
+      "bytes": 824,
+      "sha256": "0db01a62aecbd7d23b20728319a0ad0a9b74fe8efe7651b236ef9dcb4a0cc10c"
+    },
+    {
+      "name": "chapterLinkState",
+      "declarationLine": 2838,
+      "utf8Start": 153093,
+      "utf8End": 153669,
+      "bytes": 576,
+      "sha256": "483abfb704de3c64e9909c2c1418d99567ba10380a5809e3a110d83622587edd"
+    },
+    {
+      "name": "linkTitle",
+      "declarationLine": 2962,
+      "utf8Start": 160514,
+      "utf8End": 160638,
+      "bytes": 124,
+      "sha256": "72ba431ec62e1c7f0a891ee51fff5ae375a342201d88ed3eab8ade9eaf2ff066"
+    },
+    {
+      "name": "linkStatus",
+      "declarationLine": 2966,
+      "utf8Start": 160652,
+      "utf8End": 161164,
+      "bytes": 512,
+      "sha256": "d8e6a32153b6f6a180d7a2625ed4869ecde5407912d7e9e97d40c8eaab863b1b"
+    },
+    {
+      "name": "linkAccessibilityLabel",
+      "declarationLine": 2976,
+      "utf8Start": 161178,
+      "utf8End": 161364,
+      "bytes": 186,
+      "sha256": "33a94b2c3debd779e93168a951db347d3603205c7adaeeec0e9a723d9abc9c91"
+    },
+    {
+      "name": "facetStatus",
+      "declarationLine": 2981,
+      "utf8Start": 161395,
+      "utf8End": 161681,
+      "bytes": 286,
+      "sha256": "330b61a763551c81e9ae2a21b725bb90524520e28d3b0bfa6a58dc6ac7ab8f3e"
+    },
+    {
+      "name": "attachmentTitle",
+      "declarationLine": 2989,
+      "utf8Start": 161695,
+      "utf8End": 162112,
+      "bytes": 417,
+      "sha256": "94f07e3334ed97fd1d78cc268f6cc537f4bd87dcff66b8ea23afcac1f44ea80e"
+    },
+    {
+      "name": "attachmentIcon",
+      "declarationLine": 2999,
+      "utf8Start": 162126,
+      "utf8End": 162371,
+      "bytes": 245,
+      "sha256": "894e1544af664385a49ff5879f3c56fa5580683a547e20420af6c245fd1e5775"
+    },
+    {
+      "name": "attachmentStatus",
+      "declarationLine": 3008,
+      "utf8Start": 162385,
+      "utf8End": 162680,
+      "bytes": 295,
+      "sha256": "49106b4f033662aed77756f0a7b242b631e78f506eafda9e46f94ba85beb1a67"
+    },
+    {
+      "name": "restoreOutlineScroll",
+      "declarationLine": 3262,
+      "utf8Start": 179591,
+      "utf8End": 180134,
+      "bytes": 543,
+      "sha256": "606344a4e97d0e14307a245f971eda9a523aa8a8dc4272d42fb3490795689d33"
+    },
+    {
+      "name": "text",
+      "declarationLine": 3274,
+      "utf8Start": 180148,
+      "utf8End": 180263,
+      "bytes": 115,
+      "sha256": "c39524a31f70512147c2fdb20db8131bcda6a05fbeaa80ee2382ccedfd9ef088"
+    },
+    {
+      "name": "appear",
+      "declarationLine": 3290,
+      "utf8Start": 180749,
+      "utf8End": 180886,
+      "bytes": 137,
+      "sha256": "ecf3117dcdc8a5ca6288350108539c78029bf5cd346e0dbd59294fdda9f60226"
+    },
+    {
+      "name": "dismiss",
+      "declarationLine": 3297,
+      "utf8Start": 180915,
+      "utf8End": 181060,
+      "bytes": 145,
+      "sha256": "4a94cef20d8fb17570c294052d8aaa7952bb6212d3c9ada72f41371f81f90af3"
+    }
+  ],
+  "explicitChangedOriginalFunctions": [
+    {
+      "name": "retireOutlinePresentation",
+      "declarationLine": 1309,
+      "utf8Start": 68324,
+      "utf8End": 68394,
+      "bytes": 70,
+      "sha256": "db31eed6be750628f1e3fa369af5de480dbaf748e68f02b122e07672f2cdfb12",
+      "source": "func retireOutlinePresentation() { outlineFocus.retirePresentation() }"
+    },
+    {
+      "name": "invalidate",
+      "declarationLine": 1565,
+      "utf8Start": 80479,
+      "utf8End": 81558,
+      "bytes": 1079,
+      "sha256": "8b107c5743dd7d54122db7c4c911b6f2b915758b254fc4d187b9057e528b540d",
+      "source": "func invalidate() {\n        libraryPresentationID = UUID()\n        documentSearchVisit = UUID()\n        sectionSearch.reset()\n        retireSectionContents()\n        cancelLinkOccurrencesReview()\n        cancelSourceLocations()\n        cancelDocumentSearch(clearQuery: true)\n        observing = false\n        cancelHeadingHierarchyReview()\n        cancelHeadingDestinationReview()\n        cancelHeadingMoveReview()\n        cancelHeadingParagraphReview()\n        headingMoveGeneration = UUID()\n        subscriptions.removeAll()\n        rows = []; activeHeadingID = nil; outline = nil\n        outlineQuery = \"\"; filteredOutlineScrollAnchorID = nil\n        outlineFocus.invalidate()\n        rebuildOutlineFilter()\n        nativeChapters = [:]; headingTraversal = nil; tasks = []; attachments = []; links = []\n        taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []\n        orderedBlockIDs = []; headingByBlockID = [:]; lastVisibleBlockID = nil\n        error = PinkhaAuthoringStrings.text(\"המסמך או החלון השתנו\", \"The document or window changed\")\n    }"
+    },
+    {
+      "name": "rebuild",
+      "declarationLine": 1590,
+      "utf8Start": 81572,
+      "utf8End": 87676,
+      "bytes": 6104,
+      "sha256": "4aef9920609445a24552cbd4ec8efb7db6ade266e184384e3c49abeecc38bab5",
+      "source": "func rebuild() {\n        // Retire before native validity and the equal-outline short circuit.\n        // Coalesced content-only changes invalidate accepted reads as well.\n        retireDocumentSearchPresentation()\n        cancelLinkOccurrencesReview()\n        // Retire this review even when a close/replacement notification can no\n        // longer rebuild an editable document.\n        cancelHeadingDestinationReview()\n        guard observing, isCurrent(), document.isOpened else {\n            outlineFocus.invalidate()\n            retireSectionContents()\n            sectionSearch.reset()\n            return\n        }\n        headingMoveGeneration = UUID()\n        cancelHeadingHierarchyReview()\n        cancelHeadingMoveReview()\n        cancelHeadingParagraphReview()\n        cancelSourceLocations()\n        cancelDocumentSearch()\n        let blocks: [BlockInformation]\n        let traversal: PinkhaNativeBlockTraversal\n        do {\n            traversal = try PinkhaNativeBlockTraversal(rootID: document.objectId,\n                container: document.infoContainer)\n            blocks = traversal.orderedBlocks\n        } catch {\n            rows = []; nativeChapters = [:]; headingTraversal = nil; tasks = []; attachments = []; links = []\n            taskBlockIDs = []; attachmentBlockIDs = []; linkBlockIDs = []\n            outline = nil; orderedBlockIDs = []; headingByBlockID = [:]; activeHeadingID = nil\n            rebuildSectionContents(outline: nil)\n            rebuildOutlineFilter()\n            self.error = PinkhaAuthoringMessages.message(for: error)\n            return\n        }\n        headingTraversal = traversal\n        orderedBlockIDs = blocks.map(\\.id)\n        let items = PinkhaNativeSidebarItems(blocks: blocks, linkLabel: { link in\n            // Use the same cached details and display rules as the original link\n            // block. The existing document sync stream refreshes these labels.\n            guard let details = document.detailsStorage.get(id: link.targetBlockID) else { return nil }\n            let state = BlockLinkState(details: details, blockLink: link)\n            return .init(title: state.titleText, archived: state.archived, deleted: state.deleted)\n        }) { targetID in\n            document.targetFileDetails(targetObjectId: targetID)?.name\n        }\n        taskBlockIDs = Set(items.tasks.map(\\.id))\n        attachmentBlockIDs = Set(items.attachments.map(\\.id))\n        linkBlockIDs = Set(items.links.map(\\.id))\n        if !tasks.elementsEqual(items.tasks, by: { PinkhaNativeTaskCompletion.sameTask($0, $1) }) { tasks = items.tasks }\n        if attachments != items.attachments { attachments = items.attachments }\n        if links != items.links { links = items.links }\n        let headings = blocks.compactMap { block -> PinkhaDocumentOutline.Heading? in\n            guard case .text(let text) = block.content else { return nil }\n            let level: Int\n            switch text.contentType {\n            case .header, .toggleHeader: level = 1\n            case .header2, .toggleHeader2: level = 2\n            case .header3, .toggleHeader3: level = 3\n            case .header4: level = 4\n            default: return nil\n            }\n            return .init(id: block.id, title: text.text.isEmpty ? Loc.untitled : text.text, level: level)\n        }\n        let headingIDs = Set(headings.map(\\.id))\n        let chapters = Dictionary(uniqueKeysWithValues: blocks.compactMap { block -> (String, Bool)? in\n            guard headingIDs.contains(block.id), block.content.isToggle, !block.childrenIds.isEmpty else { return nil }\n            return (block.id, block.isToggled)\n        })\n        if nativeChapters != chapters { nativeChapters = chapters }\n        do {\n            let updated = try PinkhaDocumentOutline(headings: headings)\n            var active: String?\n            var byBlock: [String: String] = [:]\n            byBlock.reserveCapacity(orderedBlockIDs.count)\n            // Active position follows the original visible native rows, while\n            // the outline above also retains headings inside closed chapters.\n            for id in document.children.map(\\.id) {\n                if headingIDs.contains(id) { active = id }\n                if let active { byBlock[id] = active }\n            }\n            headingByBlockID = byBlock\n            var reconciled = state\n            reconciled.reconcile(liveHeadingIDs: headingIDs, liveBlockIDs: Set(orderedBlockIDs),\n                liveTaskIDs: taskBlockIDs, liveAttachmentIDs: attachmentBlockIDs, liveLinkIDs: linkBlockIDs)\n            if reconciled != state { state = reconciled }\n            if let lastVisibleBlockID {\n                let active = byBlock[lastVisibleBlockID]\n                if activeHeadingID != active { activeHeadingID = active }\n            }\n            error = nil\n            // Tasks/files/links can change without any outline change. Accept\n            // their complete native snapshot before the original early return.\n            rebuildSectionContents(outline: updated)\n            // String equality folds canonical Unicode spellings. The focus and\n            // its callbacks must instead retain the current native ID/title bytes.\n            let sameOutlineBytes = zip(updated.rows, outline?.rows ?? []).allSatisfy { pair in\n                pair.0.id.utf8.elementsEqual(pair.1.id.utf8)\n                    && pair.0.heading.title.utf8.elementsEqual(pair.1.heading.title.utf8)\n            }\n            guard updated != outline || !sameOutlineBytes else { return }\n            outline = updated\n            rows = updated.visibleRows(collapsed: state.collapsedHeadingIDs)\n            rebuildOutlineFilter()\n            if let activeHeadingID, !headings.contains(where: { $0.id == activeHeadingID }) {\n                self.activeHeadingID = nil\n            }\n            error = nil\n        } catch {\n            outlineFocus.invalidate()\n            rebuildSectionContents(outline: nil)\n            self.error = PinkhaAuthoringStrings.text(\"לא ניתן להציג את תוכן העניינים\", \"Unable to display the outline\")\n        }\n    }"
+    }
+  ],
+  "fullOriginalBodiesAndProofCustody": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-outline-keyboard-navigation-r41/proof/COMPLETE_ORIGINAL_OUTLINE_KEYBOARD_WHOLE_INVERSE_AND_CONSERVATION_R41.json",
+    "bytes": 652496,
+    "sha256": "d45738a15a2830dcad0e389b1aa32fa3a17ded3ccaa360ebd3055e5309480531"
+  },
+  "interpretation": "These exact 15 ordered replacements reproduce the whole postimage and reverse to the whole original Sidebar. The full original/postimage and full old-method bodies are retained in the cited custody; the immutable Git base/current files bind both entire bodies.",
+  "runtime": "NOT_RUN; a lexical/mechanical inverse is not Swift compilation or runtime acceptance"
+}
