@@ -1,0 +1,440 @@
+{
+  "fixtures": [
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionLinkReviewTests.swift",
+      "target": "PinkhaKitTests",
+      "bytes": 20504,
+      "sha256": "2ee1b6e2b8c9f48cf7f09462e4760df193eab41d76bbe9e66eae4ffbdac2a113",
+      "methods": [
+        {
+          "name": "testChapterProjectionRetainsTheCompleteOriginalReviewAndFirstVisibleDestinationOrder",
+          "ordinal": 0,
+          "startUTF8": 247,
+          "endUTF8": 976,
+          "bytes": 729,
+          "sha256": "edf14d9ee809d71283d7d4e8bb0fe0e23250f48157af32316a6072f840510e3b"
+        },
+        {
+          "name": "testGroupSelectionMapsItsFirstVisibleOccurrencePastAnOutsideDocumentOccurrence",
+          "ordinal": 0,
+          "startUTF8": 978,
+          "endUTF8": 1675,
+          "bytes": 697,
+          "sha256": "08a8f68c79732935ed56b1abe4c0549f0f95bc5a4a888bc92801b96cab84a8a5"
+        },
+        {
+          "name": "testInternalOriginalGroupAndOccurrenceSelectionReadsTheCompleteInputOnce",
+          "ordinal": 0,
+          "startUTF8": 1677,
+          "endUTF8": 2317,
+          "bytes": 640,
+          "sha256": "9c889f088190bd3f55d99558ae666a93ddb56701e95c3b73e582665fb06eee76"
+        },
+        {
+          "name": "testDirectSelectionUsesTheOriginalOccurrenceIndexAndNeverChangesTheFullProjection",
+          "ordinal": 0,
+          "startUTF8": 2319,
+          "endUTF8": 2982,
+          "bytes": 663,
+          "sha256": "a1ab14ea989b998c22b0f5f29f5b9c4692a29959d60251196c3738958f7ffde0"
+        },
+        {
+          "name": "testPreviousNextDoNotWrapOrSkipAnUnavailableOriginalOccurrence",
+          "ordinal": 0,
+          "startUTF8": 2984,
+          "endUTF8": 3777,
+          "bytes": 793,
+          "sha256": "ac088d71d4bb7476e47d25f8751e8934110c4db28495fccb4fc292043adfba90"
+        },
+        {
+          "name": "testDestinationsReturnsToChapterGroupsWithoutEmittingANativeEffect",
+          "ordinal": 0,
+          "startUTF8": 3779,
+          "endUTF8": 4359,
+          "bytes": 580,
+          "sha256": "3ea95e4c33d9fbb3c6f56ed509da462674474bd6038b92595892e1cfacbe51f6"
+        },
+        {
+          "name": "testRevealAndOpenReturnTheExactOriginalSelectedOccurrence",
+          "ordinal": 0,
+          "startUTF8": 4361,
+          "endUTF8": 4986,
+          "bytes": 625,
+          "sha256": "ba547fc1f98e2b604f2dbe4cb8830a9d440cfd2943f2a2d998d15dab7ff37a45"
+        },
+        {
+          "name": "testEmptyTargetsStaySeparateAndArchivedDeletedStatesKeepOriginalOpenRules",
+          "ordinal": 0,
+          "startUTF8": 4988,
+          "endUTF8": 6173,
+          "bytes": 1185,
+          "sha256": "d77f18437531b7fb7bf1cd978b3ffa8e1092f7e6464ed692552be2b81d62c0e9"
+        },
+        {
+          "name": "testCanonicallyEquivalentTargetIDsRemainDistinctOriginalGroups",
+          "ordinal": 0,
+          "startUTF8": 6175,
+          "endUTF8": 6884,
+          "bytes": 709,
+          "sha256": "17d1a6501501e8696a2c39c6a069d92c72ee3532521b6d9c20b2bfabc396e78a"
+        },
+        {
+          "name": "testChapterIdentityUsesRawUTF8AndCannotAdmitAnotherSpelling",
+          "ordinal": 0,
+          "startUTF8": 6886,
+          "endUTF8": 7390,
+          "bytes": 504,
+          "sha256": "91d6b75b2a49ff9a1696de9c59c2c3276cde49ad7bd9c8287fae16a66e368c91"
+        },
+        {
+          "name": "testOriginalInvalidOccurrenceStateOutsideTheChapterIsStillRejected",
+          "ordinal": 0,
+          "startUTF8": 7392,
+          "endUTF8": 7767,
+          "bytes": 375,
+          "sha256": "88f39c9413398d8c350207c7d99c64b143131cc783263d34cc1e9414cecf8a40"
+        },
+        {
+          "name": "testFullOccurrenceOrderMustMatchTheOriginalContentsLinkProjection",
+          "ordinal": 0,
+          "startUTF8": 7769,
+          "endUTF8": 8306,
+          "bytes": 537,
+          "sha256": "728f6ad692c842562dcc86951999857a03916d466fec38da906642c325caf12c"
+        },
+        {
+          "name": "testChangedOutsideOccurrenceRetiresBothChapterAndOriginalReview",
+          "ordinal": 0,
+          "startUTF8": 8308,
+          "endUTF8": 8873,
+          "bytes": 565,
+          "sha256": "7e79d23fbfb9635c97c6f381d7dfb894bfe09a262ae48bfa6ef03c0abae31f96"
+        },
+        {
+          "name": "testChangedHiddenGroupStillFailsTheOriginalCompleteInputRead",
+          "ordinal": 0,
+          "startUTF8": 8875,
+          "endUTF8": 9496,
+          "bytes": 621,
+          "sha256": "dbb5b6e649b7f014856414727594e070bb29e66823082fcb0a1dd1ce06eb3f7e"
+        },
+        {
+          "name": "testCanonicalEquivalentOutsideTitleChangeIsNotHiddenByStringEquality",
+          "ordinal": 0,
+          "startUTF8": 9498,
+          "endUTF8": 10112,
+          "bytes": 614,
+          "sha256": "831b1a4148228fe66500a19b950123251f8db3628e1b93cce698c3bd7c0073ee"
+        },
+        {
+          "name": "testEveryOriginalSourceScopeAndGenerationChangeRejectsTheRetainedAction",
+          "ordinal": 0,
+          "startUTF8": 10114,
+          "endUTF8": 10936,
+          "bytes": 822,
+          "sha256": "137fa7fa5924986fa1518ba1f8a657b0e604bb2a97d02bf08260e80ee864e05f"
+        },
+        {
+          "name": "testChangedLogicalBoundaryRejectsEvenWhenAllLinkRowsAreIdentical",
+          "ordinal": 0,
+          "startUTF8": 10938,
+          "endUTF8": 11542,
+          "bytes": 604,
+          "sha256": "c3a6bf0c59fb7b20b21730e852e3dbf478974cc8d28cb24eeeedf3713ffe7357"
+        },
+        {
+          "name": "testChangedHeadingTitleBytesArePartOfTheFullChapterWitness",
+          "ordinal": 0,
+          "startUTF8": 11544,
+          "endUTF8": 12208,
+          "bytes": 664,
+          "sha256": "ac474fb40c405ef0d59ee74ee4e381c93fd6c70adca68ecf7c99c575a91c671b"
+        },
+        {
+          "name": "testOutsideNonLinkTraversalChangesInvalidateTheCompleteSectionInput",
+          "ordinal": 0,
+          "startUTF8": 12210,
+          "endUTF8": 12800,
+          "bytes": 590,
+          "sha256": "1862e6e8ebb71d02076347a68c1654b4e1386df0e2f64da3ea285d0342a3b233"
+        },
+        {
+          "name": "testSelectedChapterReplacementRejectsAnOtherwiseIdenticalDocument",
+          "ordinal": 0,
+          "startUTF8": 12802,
+          "endUTF8": 13238,
+          "bytes": 436,
+          "sha256": "4bcd4f9709216d6b2dc106bd1a6a590f518d1f1147386b1514e79831274c347b"
+        },
+        {
+          "name": "testReplayAndSiblingRenderedActionsCannotSampleCurrentInputAgain",
+          "ordinal": 0,
+          "startUTF8": 13240,
+          "endUTF8": 13925,
+          "bytes": 685,
+          "sha256": "b6c566b53b86a1ee563383024542ed0ab74a184b9d58b6aba9a8afeefbca20c1"
+        },
+        {
+          "name": "testAStaleActionCannotRetireItsReplacementReview",
+          "ordinal": 0,
+          "startUTF8": 13927,
+          "endUTF8": 14487,
+          "bytes": 560,
+          "sha256": "2498b03e8cbb250c34e2674ac61e6cc6b1dd176635cf8ddb3e3aae3db9ce2280"
+        },
+        {
+          "name": "testFailedCurrentReadRetiresBothAuthoritiesWithoutAnEffect",
+          "ordinal": 0,
+          "startUTF8": 14489,
+          "endUTF8": 15032,
+          "bytes": 543,
+          "sha256": "9839e6e892eaa9ac4a2950b1267ff6e229a1ca05bcf18abf673b85099d212d8e"
+        },
+        {
+          "name": "testExplicitRetirementRejectsBeforeReadingAnyCurrentInput",
+          "ordinal": 0,
+          "startUTF8": 15034,
+          "endUTF8": 15517,
+          "bytes": 483,
+          "sha256": "c6f1bbb5b1b00d4e75b852da30ebee8c3e4f0ec03bece450ec7afe9fe697bf43"
+        },
+        {
+          "name": "testEmptyChapterStillRetainsEveryOriginalDocumentOccurrence",
+          "ordinal": 0,
+          "startUTF8": 15519,
+          "endUTF8": 16283,
+          "bytes": 764,
+          "sha256": "db4068b1de90386b5d14077f28032d0eaf138a74c954d52a885cf498b448319a"
+        },
+        {
+          "name": "testNestedAndLastLogicalChaptersUseOriginalIntervals",
+          "ordinal": 0,
+          "startUTF8": 16285,
+          "endUTF8": 16975,
+          "bytes": 690,
+          "sha256": "5836ef9a11a1289a3708ff1b540bd460bfd74e42d1811120fa25064817693914"
+        },
+        {
+          "name": "testLargeCompleteOriginalProjectionDoesNotTruncateOrRegroupDestinations",
+          "ordinal": 0,
+          "startUTF8": 16977,
+          "endUTF8": 18150,
+          "bytes": 1173,
+          "sha256": "9b19dede60ea92f03cd919c38b48efe77f93174cb1c01f543bbbbd7a9c2d7a0a"
+        }
+      ],
+      "methodCount": 27,
+      "XCTAssert": 130,
+      "XCTUnwrap": 17,
+      "XCTFail": 0,
+      "runtime": "NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/PinkhaDocumentSectionLinkReviewPresentationTests.swift",
+      "target": "AnytypeTests",
+      "bytes": 26514,
+      "sha256": "64a1e1e5bbb0666aa13f66e226b2aa5b900260736ed33f679217af02ebcf4f4c",
+      "methods": [
+        {
+          "name": "testOriginalChapterKeepsAllNativeLinkOccurrencesIncludingFoldedChildren",
+          "ordinal": 0,
+          "startUTF8": 593,
+          "endUTF8": 1262,
+          "bytes": 669,
+          "sha256": "c7eaff694c98c904ea7f0a7778059eaa6696f0007d1c963832f2bd1df9b200e3"
+        },
+        {
+          "name": "testActualBeginCallbackConsumesBeforeTheOriginalNativeContextFailure",
+          "ordinal": 0,
+          "startUTF8": 1264,
+          "endUTF8": 1968,
+          "bytes": 704,
+          "sha256": "18b2866d1ea6e8fb61145b03f02b2ec4c0b98a8ad4cba5724d3183e60162bb48"
+        },
+        {
+          "name": "testSavedBeginCannotReplayAfterFailureButANewRenderedActionCanTryCurrentRead",
+          "ordinal": 0,
+          "startUTF8": 1970,
+          "endUTF8": 2470,
+          "bytes": 500,
+          "sha256": "75c30f62a30521529e13654596407fe6b6f7885a5755824c72eed755c9ad1a05"
+        },
+        {
+          "name": "testBeforeAdmissionCallbackCannotEnterAfterCloseAndReopen",
+          "ordinal": 0,
+          "startUTF8": 2472,
+          "endUTF8": 3063,
+          "bytes": 591,
+          "sha256": "8251909b6eb59273b15c806b021ff2105c4afe7b955384e4f190e366f8aa13cb"
+        },
+        {
+          "name": "testBeforeAdmissionCallbackCannotEnterANewLibraryRoundTripVisit",
+          "ordinal": 0,
+          "startUTF8": 3065,
+          "endUTF8": 3566,
+          "bytes": 501,
+          "sha256": "4f0fdc2d11126d1256e7a96fc56ce32508c7b9858697d5318a915e33d987bddb"
+        },
+        {
+          "name": "testBeforeAdmissionCallbackCannotEnterAfterFacetRoundTrip",
+          "ordinal": 0,
+          "startUTF8": 3568,
+          "endUTF8": 4049,
+          "bytes": 481,
+          "sha256": "308df8eff4ff9b0389320537dc889c0b396a86fac4f3623760a563a2c13f075c"
+        },
+        {
+          "name": "testSavedChapterCallbackCannotAdmitADifferentCurrentChapter",
+          "ordinal": 0,
+          "startUTF8": 4051,
+          "endUTF8": 4619,
+          "bytes": 568,
+          "sha256": "d3b9055363ca1ac5ae38408cd54ad6f405fd02fd163733d5bc0b6d186330c093"
+        },
+        {
+          "name": "testActualExplicitRetirementRejectsBeforeAnyDisappearCallback",
+          "ordinal": 0,
+          "startUTF8": 4621,
+          "endUTF8": 5105,
+          "bytes": 484,
+          "sha256": "207fb6f513ed9dc133a94160e9f9a1339741716a2721dd54aa5ebc2b0135fa5d"
+        },
+        {
+          "name": "testHiddenSidebarAndLostOwnerRejectBeforeSamplingAnyNativeContext",
+          "ordinal": 0,
+          "startUTF8": 5107,
+          "endUTF8": 5749,
+          "bytes": 642,
+          "sha256": "137717439304deeccde733035c82cfc5f5c38b23785327cae27d4408af24a32d"
+        },
+        {
+          "name": "testClosedOriginalDocumentRejectsBeforeItsPublisherDelivers",
+          "ordinal": 0,
+          "startUTF8": 5751,
+          "endUTF8": 6228,
+          "bytes": 477,
+          "sha256": "a66e10f1afc3b494c9ba25aed243a7df6aa7db65858f012a995efd15ac82d67b"
+        },
+        {
+          "name": "testMissingOriginalAccountOrWindowCannotAdmitTheRenderedAction",
+          "ordinal": 0,
+          "startUTF8": 6230,
+          "endUTF8": 6713,
+          "bytes": 483,
+          "sha256": "1cbb8c91a8ef4c8e7a394cdfe51187aed5aeaadce0d465544341f7080162ac47"
+        },
+        {
+          "name": "testMissingOriginalNativeContextNeverBecomesSyntheticReadAuthority",
+          "ordinal": 0,
+          "startUTF8": 6715,
+          "endUTF8": 7248,
+          "bytes": 533,
+          "sha256": "e8cf2d1f37da287cf41d231db7d2bbed3334652aeada411c852af4d5c16a1cf8"
+        },
+        {
+          "name": "testOutsideBodyEditBeforePublisherDeliveryInvalidatesAdmission",
+          "ordinal": 0,
+          "startUTF8": 7250,
+          "endUTF8": 7788,
+          "bytes": 538,
+          "sha256": "578740d0408da694fe52359b1081327d392dd54b05f88232b39dc0d13711248a"
+        },
+        {
+          "name": "testRawUTF8OutsideLinkRetargetIsRejectedBeforeNativeContextAdmission",
+          "ordinal": 0,
+          "startUTF8": 7790,
+          "endUTF8": 8600,
+          "bytes": 810,
+          "sha256": "391e6ef452afd912083d31d4f565a2847f755a70ec7a339d5637451ec9a02c1b"
+        },
+        {
+          "name": "testRawUTF8HeadingEditIsRejectedEvenWhenSwiftTitlesCompareEqual",
+          "ordinal": 0,
+          "startUTF8": 8602,
+          "endUTF8": 9390,
+          "bytes": 788,
+          "sha256": "76b9479c27abf06e16136cc32629f9312e38fb7201f73ad699e33fc59236fd86"
+        },
+        {
+          "name": "testCoalescedLinkReplacementWithEqualHeadingsRetiresTheOldRenderedButton",
+          "ordinal": 0,
+          "startUTF8": 9392,
+          "endUTF8": 10368,
+          "bytes": 976,
+          "sha256": "eef9eaed1f806395563b95c8e2b8a10f1e325b75783ac314fd6c0a9d2bead7d0"
+        },
+        {
+          "name": "testDemotedChapterDoesNotSilentlyBecomeAWholeDocumentReview",
+          "ordinal": 0,
+          "startUTF8": 10370,
+          "endUTF8": 11126,
+          "bytes": 756,
+          "sha256": "e25ab9cb325315fcbdaa9f64b19368de0be5214521ac0268c0c899537e49ebfa"
+        },
+        {
+          "name": "testBrokenOriginalHierarchyFailsBeforeAnyNativeReadOrJump",
+          "ordinal": 0,
+          "startUTF8": 11128,
+          "endUTF8": 11636,
+          "bytes": 508,
+          "sha256": "ce3de89d6f2d90c01667ae15605254f9e695e3ccf96de5720040d511b8fd8284"
+        },
+        {
+          "name": "testRetainedActualCallbackDoesNotKeepItsSidebarAlive",
+          "ordinal": 0,
+          "startUTF8": 11638,
+          "endUTF8": 12014,
+          "bytes": 376,
+          "sha256": "c41f82b23ed0c3b86e972eda8347549baa585000653c523e025673503252b0d2"
+        },
+        {
+          "name": "testOldModelCallbackCannotDispatchThroughAReplacementModel",
+          "ordinal": 0,
+          "startUTF8": 12016,
+          "endUTF8": 12674,
+          "bytes": 658,
+          "sha256": "57e357073500ade09bb0dbf449993e1a61dd5d8b62f57ab2279ae3e22607a670"
+        },
+        {
+          "name": "testOriginalNativeConverterAndSelectionKeepTheRealLayoutSpecificRoute",
+          "ordinal": 0,
+          "startUTF8": 12676,
+          "endUTF8": 14395,
+          "bytes": 1719,
+          "sha256": "faad319a6d6d6bad340a0eec7ddcdca1bf3c5b53a563c0c6a1dc039ff19ba04b"
+        },
+        {
+          "name": "testOriginalCompleteNativeInputRejectsRetargetingOutsideTheVisibleChapter",
+          "ordinal": 0,
+          "startUTF8": 14397,
+          "endUTF8": 15204,
+          "bytes": 807,
+          "sha256": "07b4782e45e9c6934863622d36911b59d1b938f469a587047b13033e444edd6e"
+        },
+        {
+          "name": "testOriginalKeyboardNavigationUsesOnlyMappedChapterOccurrencesInNativeOrder",
+          "ordinal": 0,
+          "startUTF8": 15206,
+          "endUTF8": 16367,
+          "bytes": 1161,
+          "sha256": "528e0b279cd1faa2996779ab28b65bdc0c75ae18c8bec860901f4a6aa9850957"
+        },
+        {
+          "name": "testFailureAndRetirementPreserveOutlineFocusSearchQueryAndExistingChapterScope",
+          "ordinal": 0,
+          "startUTF8": 16369,
+          "endUTF8": 17503,
+          "bytes": 1134,
+          "sha256": "73a44833a9e13e65436c43ee6ea32a5e5750880256c8e42788a47622b50f5083"
+        }
+      ],
+      "methodCount": 24,
+      "XCTAssert": 114,
+      "XCTUnwrap": 9,
+      "XCTFail": 2,
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "oldMethods": 210,
+  "runtime": "NOT_RUN"
+}
