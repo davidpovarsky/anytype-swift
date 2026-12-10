@@ -1952,3 +1952,24 @@ The production row, Return, Clear and Close factories retain the rendered index 
 This section is appended once after the complete 244,381-byte R76 register on commit 71ea9c97cbad2f9bcb7d9fee65803ccb1e38d4eb. Seventeen original protected bodies, all seven complete prior Core fixtures and their 76 methods, all 45 original named production function bodies, and the four original target configurations are preserved.
 
 New fixtures contain 25 Core and 31 App methods, including full hidden-payload validation, same-origin reentry, raw UTF-8 identity, actual saved callbacks and a controlled suspended-read boundary. All new and prior runtime results remain NOT_RUN. Source conservation and any subsequent independent source/publication review are separate from Swift, App, mounted, device and Native acceptance. Original producers, WorkspaceModel, reader/editor routes and repositories are not changed.
+
+
+## R91 — original TopicDocuments saved-capture review
+
+This continuation lets the user inspect a retained capture from the existing group-document review and return to that same accepted review. Actual source-status and connection-evidence buttons retain the rendered review, exact capture UUID, complete ordered group input and parent visit. A missing retained excerpt remains unavailable; no new edition, provider link query or substitute renderer is introduced.
+
+Original consumers extended:
+- Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift
+- Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift
+
+New genuine fixtures:
+- Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchTopicDocumentCaptureReviewTests.swift
+- AnytypeTests/PinkhaResearchTopicDocumentCaptureReviewLifetimeTests.swift
+
+Admission and return use the existing original collected-source and complete-group read APIs. The unchanged CollectedSourceReviewView renders the saved text, provenance and original reader action. A hide/retire request does not acknowledge dismissal. Only the matching actual sheet onDismiss, current visible parent and successful complete-group reread allow resumption; query, facet, overlap mode, selected sources, original records and coverage remain in their original accepted review. Failed or stale reads cannot relabel old link results as newly queried.
+
+The real action factories bind the rendered visit before admission. A retained Close, binding setter, dismissal, retry, parent action or renderer validation cannot adopt another capture or review. Renderer retry keeps its sheet identity while rotating the renderer token. Reader handoff consumes the local origin before the unchanged original callback; an embedded R54 entry consumes its native-open permission before the parent retires, preventing Study from resuming behind the native reader.
+
+All 14 protected complete source/configuration/fixture bodies and all 110 methods in six prior fixtures are preserved. The complete original Core prefix and both original View entry/overlap types remain byte-exact. Six original View functions change only for the authorized consumer integration; the remaining 47 named functions are exact. New fixtures contain 29 Core and 40 App methods using production factories, controllers and original hooks, including suspended read boundaries and saved Close A after return and admission B.
+
+This single appendix follows the complete 246,678-byte register prefix on actual base 956ea1d8cb009083ee6676b3708393bd6d4b18c2. Swift, Core, App, mounted UI, Native and device acceptance remain NOT_RUN. Static conservation and independent source/publication review do not establish runtime success. Workspace, SourceStudy, original renderer, native routing, repository, providers and SDK producers are unchanged.
