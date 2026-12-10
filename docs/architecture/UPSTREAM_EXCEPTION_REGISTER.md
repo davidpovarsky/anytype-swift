@@ -1597,3 +1597,58 @@ acceptance. Swift, Core tests, App tests, mounted nested sheets, iPhone/iPad,
 Hebrew/English layout, VoiceOver and original native routes are NOT_RUN here.
 A distinct independent source peer precedes shared integration; actual target
 execution remains a separate original-runner requirement.
+
+
+## R34 — chapter source review over the original complete location projection
+
+Source base: da897b349d0caa7dffaf83b5d13ed622edb99caf. This scoped consumer
+extension adds chapter source review to the existing Sources facet. It changes
+only PinkhaAuthoringSidebar.swift and PinkhaDocumentAssociationsView.swift,
+adds the original-package PinkhaDocumentSectionSourceReview value projection,
+and adds one Core and one App fixture in their existing targets.
+
+The user explicitly loads the complete original current-document locations,
+chooses a logical heading, reviews its source groups and occurrences, and
+transfers one exact occurrence to the existing whole-document review. The
+unchanged original Reveal button remains a separate explicit action. No new
+provider, source index, native renderer, anchor resolver, action engine,
+persistent state or ownership permission is introduced.
+
+A logical chapter includes its heading and native descendants until the next
+heading at the same or higher level, including content hidden by folding.
+Before-first-heading content remains reviewable. A semantic passage spanning
+chapters appears in each intersecting chapter, with an explicit warning that
+the unchanged original native reveal opens the first containing block, which
+may be outside the chosen chapter. Original full rows, DTOs, editions, raw
+kind/provider/canonical identities, preview limits and row order are retained.
+
+Unavailable occurrences are never placed using an old record.blockId. They
+remain visible in an Unassigned location bucket; a zero verified chapter count
+does not claim absence while these exist. Unavailable inspection grants no
+native Reveal. Whole-document properties, full source input and the existing
+all-occurrence list remain complete and unfiltered.
+
+Admission compares the complete original source-location Input, full native
+block order and raw heading witness, plus the exact live Sidebar, original
+Torah session, original Sidebar visit and original section presentation epoch.
+The View requires its rendered occurrence context to equal that live context.
+Captured controls cannot admit after chapter choice, close/reopen, facet
+departure/return, changed scope/content, replaced owner or cancelled task.
+Both value states are prepared first. Transfer consumes its local revision
+before assigning the actual original occurrence state and scrolling the View.
+It calls only the existing original focus/select methods, never a native route.
+
+All 119 original lexical func/init declarations in the two consumers are
+byte-exact. Whole-file forward/reverse proofs account for computed-property,
+View-body and new-type additions. All five retained original fixture files
+and their 96 methods, protected native actions/providers/Host, SourceLocations,
+SourceOccurrenceReview, SectionContents, Outline and target configuration
+bodies are unchanged. The 20 new Core and 24 new App methods exercise actual
+production projections/presentations, complete witness changes, cross-chapter
+passages, unavailable inspection, captured stale callbacks and one-use transfer.
+
+Swift compilation, Core/App execution, mounted SwiftUI behavior, device,
+accessibility/RTL and original native acceptance are NOT_RUN. Static checks
+and source publication do not replace the independent semantic source peer or
+the required runtime gates. Frozen R32/R33 products and native-control lanes
+remain separate; Root owns shared integration and any future runtime.
