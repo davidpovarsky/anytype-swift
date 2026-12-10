@@ -1597,3 +1597,54 @@ acceptance. Swift, Core tests, App tests, mounted nested sheets, iPhone/iPad,
 Hebrew/English layout, VoiceOver and original native routes are NOT_RUN here.
 A distinct independent source peer precedes shared integration; actual target
 execution remains a separate original-runner requirement.
+
+
+## R33 — selected citation occurrences, original comparison and verified return
+
+Source base: 5bb24941db0d0e5e1adc938864959ad205c20f7c. This bounded exception
+extends the existing CitationReview Core and View consumers and adds two
+fixtures in their original targets. It does not change the formatter, stored
+association DTO, WorkspaceModel, native owner, Comparison presentation,
+SourceComparison renderer, Pane, providers, cache, insertion or routing engine.
+
+The existing citation selection remains occurrence-based: two distinct array
+ordinals may refer to the same canonical reference or repeated record ID.
+The real Button captures the displayed Review UUID, both ordinals, locale,
+style and consumer visit. It rejects a stale callback before admitting a read,
+consumes that rendered visit before suspension, and checks the real current
+review again after the original Workspace read. The entire ordered record
+group, including unselected kinds, raw UTF8, unknown shadows and Date bits,
+remains the original Citation Input witness.
+
+The original DocumentReferenceComparison beginRead/completeRead/choose and
+beginCompare/completeCompare mechanisms produce the actual pair. No pair or
+saved excerpt is fabricated. Invalid semantic links remain displayable in the
+citation review but fail original comparison admission. The unchanged renderer
+retains its own single NavigationStack, provider reads, Close and reader action;
+the consumer adds only a direct return affordance.
+
+Before presenting the child, the old citation presentation is discarded. A nil
+binding is hide intent, not dismissal evidence. The exact child UUID remains
+held until matching actual onDismiss. A parent that actually disappeared must
+independently appear again. Return performs a fresh full original read, then
+constructs a new Citation Review UUID and restores the original two ordinals.
+No old Copy request is revived. The restoration is consumed before its View
+callback. Reader opening uses the original Comparison one-use dismissal and
+full-input checks, consumes the consumer continuation, then synchronously calls
+the unchanged Workspace native-owner validation/open method. An original Void
+navigation return is not a rendered-screen or durable-storage acknowledgement.
+
+Only the two original consumer files and two new fixture files change. All
+20 prior citation Core methods/two full fixtures are unchanged, as are the
+retained original comparison, Workspace, renderer and target configuration
+bodies. The 20 new Core and 26 new App methods exercise the actual adapter,
+production captured action and retained read task, including stale actions,
+hidden record changes, both dismissal/visibility orders, uncooperative reads,
+scope denial and reentrant return/native callbacks. The controlled read gates
+are released and actual Tasks joined; they supply no fake native owner/provider.
+
+All Swift compilation, Core/App execution, mounted nested-sheet behavior,
+device layout, RTL/VoiceOver and original native acceptance are NOT_RUN.
+Static source conservation and normal publication do not satisfy those gates.
+Separate independent semantic review precedes shared integration. The current
+R32 Study workflow, original controls and their runtime scopes remain separate.

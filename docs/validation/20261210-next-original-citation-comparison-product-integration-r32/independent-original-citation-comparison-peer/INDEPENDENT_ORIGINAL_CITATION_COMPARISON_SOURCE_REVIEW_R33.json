@@ -1,0 +1,419 @@
+{
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_CORE20_APP26_AND_NATIVE_ACCEPTANCE",
+  "summary": "The complete frozen R33 CitationReview continuation is source-clear. No actionable source defect remains after full four-body, 46-method, original-contract and complete publication review. The original author retains all source ownership. This verdict is not execution authority or a mounted/native acceptance result.",
+  "semanticReview": [
+    {
+      "area": "Original occurrence identity and complete input",
+      "finding": "ComparisonSelection captures the existing Review UUID, exactly two distinct original occurrence ordinals, raw UTF8 scope/locale identity, style and the complete original Review. Ordinals are sorted into original input order; repeated record IDs or canonical references are not collapsed. The full original ordered Input witness includes hidden kinds, unknown payload fields and Date bits. Both pre-admission and post-read checks use the same captured Review and selected occurrences."
+    },
+    {
+      "area": "Original comparison production",
+      "finding": "The feature constructs the pair by invoking the unchanged DocumentReferenceComparison Presentation beginRead/completeRead/choose/beginCompare/completeCompare sequence. It does not synthesize a pair, invent a saved excerpt, replace the provider or derive a fake native location. Invalid semantic references remain displayable as citations and are refused by original comparison admission."
+    },
+    {
+      "area": "Actual rendered action before admission",
+      "finding": "The View creates the actual Button action from the current Review, selection, locale/style and session visit. RenderedAction carries a weak owner and captured visit; begin requires the same owner/visit, visible parent, no retained child or active operation, and a noncancelled caller. It consumes the visit before suspension and validates the original Review again after the original read. This covers a retained callback from before a close/reopen or changed selection, rather than validating only requests already admitted."
+    },
+    {
+      "area": "Real read and parent retirement",
+      "finding": "The production session initializer uses the unchanged Workspace citation scope, full documentReferenceComparisonInput and openDocumentReferenceComparison methods. The old review remains blocked during pair validation. Only after complete input and pair validation does the actual prepareParent callback discard the old Citation presentation; a generation/visibility recheck handles reentrancy before child publication. Failure preserves no partially admitted child."
+    },
+    {
+      "area": "Actual child dismissal and parent visibility",
+      "finding": "The real sheet captures a child UUID. A nil Binding is hide intent and is not evidence of dismissal. Matching onDismiss is recorded once; a hidden parent must independently appear before the continuation reads or dispatches. Invalidation hides and retires data while holding the old child identity until its real dismissal, preventing replacement-sheet callbacks from satisfying a later visit."
+    },
+    {
+      "area": "Verified return and original copy",
+      "finding": "Return uses a fresh full original input and same scope, then creates a new original Citation Review UUID and restores the two original ordinals. Restoration is consumed before the View callback, so reentrant or repeated application cannot replay it. Existing copy actions retain their original full reread and final native-owner check. Old Copy requests are not revived; the original synchronous clipboard handoff is unchanged."
+    },
+    {
+      "area": "Reader one-use and original native handoff",
+      "finding": "The original renderer owns its NavigationStack, Close and validated source/Pane reader route. Its selected native value is captured into the original Comparison OpenRequest. After actual child dismissal, independent parent visibility and a fresh complete witness, the consumer obtains the original one-use reader selection and consumes its own continuation before synchronously calling the unchanged Workspace native-owner validated open method. The operation does not cancel itself before this call."
+    },
+    {
+      "area": "Cancellation and error lifetime",
+      "finding": "Late or uncooperative reads are fenced by operation generation, captured child/visit identity and current scope. Return cancellation while hidden does not prove native drain; the next actual parent appearance starts a newly scoped read only while the retained dismissed child is still current. Native callback failure is visible, has no automatic retry and does not synthesize a successful return. Reentrant callbacks cannot revive consumed state."
+    },
+    {
+      "area": "Genuine fixtures and original targets",
+      "finding": "All 20 new Core and 26 new App test bodies were read. Core tests call the real ComparisonSelection/original presentations. App tests call the actual session/rendered action, inject only the existing read/scope/native callback boundaries, retain actual Tasks, and release controlled continuation gates and join them. Tests cover callback-before-admission, changed hidden records, both parent/dismissal orders, blocked cancellation, failed and reentrant return/native dispatch. They do not claim a mounted SwiftUI or real native-provider run."
+    }
+  ],
+  "fixtureBoundary": {
+    "newCore20": [
+      "Original ordinal order and repeated identity",
+      "Complete raw-byte and hidden-record witness",
+      "Exact scope, Review UUID and formatting",
+      "Original pair admission and malformed semantic links",
+      "New Review return, old-copy rejection, reader one-use",
+      "Cancellation and large full-input group"
+    ],
+    "newApp26": [
+      "Actual retained Button callback before begin",
+      "Read suspension and stale current review/scope",
+      "Prepare-parent reentrancy",
+      "Real child ID versus hide intent and wrong dismissal",
+      "Both actual parent visibility/dismissal orderings",
+      "Return/read cancellation and replay fences",
+      "Consume-before-restoration/native callback",
+      "Native denial/failure without mutation retry"
+    ],
+    "originalCoreMethods": 20,
+    "additionalUnchangedReferenceAppMethods": 16,
+    "newAssertions": {
+      "XCTAssert": 241,
+      "XCTUnwrap": 38,
+      "XCTFail": 3
+    },
+    "frameworkExecution": "NOT_RUN"
+  },
+  "qualifiedNativeRoute": {
+    "question": "Does a visible Citation parent conflict with the original Workspace root modal's admitsDocumentReferenceReader guard?",
+    "disposition": "Resolved by the actual original injected native callback, not by treating those two guards as equivalent.",
+    "explanation": "The exact current Coordinator researchModel injects controller.openSource(selection, related:false). That controller calls its existing performAfterDismiss, which records its navigation generation, validates the original editor/document/account/scene owner, calls editor.dismiss(animated:completion:) and validates generation/owner again in the real dismissal completion before opening through the existing inspector session. The Workspace root comparison authorizeReader guard belongs to a different modal session. The new consumer does not impersonate that guard or invent a dismissal callback.",
+    "methodAnchors": [
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+        "method": "researchModel",
+        "lines": [
+          287,
+          318
+        ]
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+        "method": "openSource",
+        "lines": [
+          320,
+          326
+        ]
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+        "method": "authorizeRead",
+        "lines": [
+          200,
+          213
+        ]
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+        "method": "presentationDidDisappear",
+        "lines": [
+          607,
+          612
+        ]
+      },
+      {
+        "path": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+        "method": "performAfterDismiss",
+        "lines": [
+          620,
+          644
+        ]
+      }
+    ],
+    "runtimeLimit": "An original Void callback does not acknowledge a visibly presented reader. Actual nested UIKit/SwiftUI dismissal, native owner transitions and device behavior remain NOT_RUN.",
+    "wholeOriginalCoordinator": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-footnote-source-peer-r1/contracts/Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "bytes": 49737,
+      "sha256": "1024fa3f9040c95028e6c5521abb6634357e646870775b2ea11d3b87e02e6d59",
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Native/PinkhaAuthoringCoordinator.swift",
+      "gitBlob": "706f0b2404dd0c3a36aabcc8425e3a1ce0f97f7a",
+      "current493IdentityMatches": true,
+      "producerUnmodified": true
+    }
+  },
+  "currentR31Boundary": {
+    "currentSharedHead": "da897b349d0caa7dffaf83b5d13ed622edb99caf",
+    "incomingBase": "5bb24941db0d0e5e1adc938864959ad205c20f7c",
+    "finding": "All incoming Swift and protected original interface paths are disjoint from the already-qualified fourteen R31 changes. Current selected-input descriptors match the retained source preimages; no old base is substituted for the shared head.",
+    "register": "R31 already holds the full 206214-byte R30 prefix plus its 2739-byte appendix. Later Root composition must retain all 208953 bytes and append R33's exact 3261 bytes once, yielding 212214 bytes. The author's standalone 209475-byte register must not overwrite current R31.",
+    "integration": "Not performed or authorized by this source peer."
+  },
+  "checkerDiagnostic": {
+    "productFinding": false,
+    "explanation": "The first own static execution compared a declaration extractor that also counts == against the author's named-declaration count and stopped. The diagnostic and failed execution are retained. The successor checker distinguishes the author's 19→24 Core named declarations from the one additional original unchanged == operator. Independent totals are 20→25 including that operator; all 20 original declaration bodies remain exact. App12→31 has8 exact prior declarations and four explicitly scoped changes. No author source, fixtures, assertions or evidence was modified.",
+    "correctedExecution": "exit0; 0.689894651 seconds",
+    "retainedFiles": [
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-citation-comparison-peer-r33/private/ACTUAL_STATIC_PEER_CHECKER_EXECUTION_R1.json",
+        "bytes": 1383,
+        "sha256": "fbc95dc4a275c6f26b7c4d34601f1462b02a2045773864f46fdbb812be124acf"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-citation-comparison-peer-r33/private/DECLARATION_EXTRACTION_DIAGNOSTIC_R1.json",
+        "bytes": 10298,
+        "sha256": "5f4389c703b97ff9434f44d7253150851023991614c3a35b8ed612064ba02b5f"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-citation-comparison-peer-r33/private/OWN_CHECKER_EXPECTATION_CORRECTION_R1.json",
+        "bytes": 639,
+        "sha256": "4c689d5df62fd64f2281c4e40e1e6ff34ef5a9febe62c5a86bc9a9f16437cbd4"
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-citation-comparison-peer-r33/private/ACTUAL_STATIC_PEER_CHECKER_EXECUTION_R2.json",
+        "bytes": 1257,
+        "sha256": "ec409142334cdc70494e8769e0d521f7070adee9bd21a81f86a8a524d9d7db7f"
+      }
+    ]
+  },
+  "limits": [
+    "No Swift compilation, Core/App test execution, original controller, Mac, SSH, Native, CI or device operation.",
+    "All 46 new methods and prior acceptance gates remain NOT_RUN.",
+    "Mounted nested-sheet presentation, the real native reader screen, RTL, accessibility and device layouts require later original acceptance.",
+    "Cancellation fences results; it is not proof that arbitrary providers or native work drained.",
+    "No atomic native read transaction, idempotent write, storage acknowledgement or global ownership release is inferred.",
+    "No shared candidate/ref or Asana mutation was performed; all original producers, editor, native owner and renderer remain held."
+  ],
+  "remainingActionableSourceDefects": [],
+  "requestedAuthorCorrections": [],
+  "schema": "independent-original-citation-comparison-source-review-r33/1",
+  "atUTC": "2026-12-10T07:27:22.304129+00:00",
+  "reviewer": {
+    "agent": "agent-30674a23edc04dc3b3771c6d255c64dd",
+    "run": "chat-b7578f4c020e43849da5337f9fd906ab",
+    "grantSHA256": "10c1dad1e5574e58520f27d44779d5aa7a0269974c907fdd980c2a07f7768769"
+  },
+  "source": {
+    "commit": "ab89636382f5dd14f8a9c19964e17fb888bc9824",
+    "tree": "a624c9db75b09ca8c93dd9b81a186c12b3c94bfe",
+    "soleParent": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+  },
+  "final": {
+    "commit": "2e84ab7c1e6d11cb583679583a3cfb9e10fa1951",
+    "tree": "d864abf8f35fd75cd82010313cda579439553c86",
+    "soleParent": "04d057f216d8337f24395df5f283b288eed6c20e"
+  },
+  "fullOriginalFourSourceBodies": [
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchCitationReview.swift",
+      "bytes": 17268,
+      "sha256": "56bdf429c6c72ebf86ae929404e35b1da44042bffb387bd63368b184ab1d72c7",
+      "gitBlob": "6a0eaaf1a61fd8bbb74024fadf73f97c4fa6411a",
+      "mode": "100644",
+      "retainedCompleteConnectorBodyExact": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchCitationReviewView.swift",
+      "bytes": 36533,
+      "sha256": "b605401538256255b9235428ec65162550e151b225816e7b8042f58f1c83de49",
+      "gitBlob": "555afa494e181c329fbe6661bbfbc102275a3bcc",
+      "mode": "100644",
+      "retainedCompleteConnectorBodyExact": true
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationComparisonTests.swift",
+      "bytes": 19122,
+      "sha256": "d9a8e27325915bb0b02602eae939ab976389202f37cbf963192a29c884ee197f",
+      "gitBlob": "5364ebe77d33f497877f423710622d06b7d0ed70",
+      "mode": "100644",
+      "retainedCompleteConnectorBodyExact": true
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchCitationComparisonLifetimeTests.swift",
+      "bytes": 26172,
+      "sha256": "19049a5963b5ee93d2c12fbcf6a4759a477b5b7b1aeee710d36a08d51cecd29c",
+      "gitBlob": "cc086ab17b7ae1b067b4d07b535174e335397810",
+      "mode": "100644",
+      "retainedCompleteConnectorBodyExact": true
+    }
+  ],
+  "completeMechanicalProof": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-citation-comparison-peer-r33/safe/INDEPENDENT_COMPLETE_CITATION_COMPARISON_SOURCE_AND_PUBLICATION_PROOF_R33.json",
+    "bytes": 638846,
+    "sha256": "30a941fc895d0eccb9f30f94ebadef81949b35289f07d8b8d71d09316efe2fa6"
+  },
+  "originalProtectedBodies": [
+    {
+      "path": "AGENTS.md",
+      "bytes": 8646,
+      "sha256": "247407815e921f78444ef334b51d155b5d88b8000728f7af55edfd65b9081142",
+      "gitBlob": "4a4bb5bcb5f765f79e8b1ba94b7fb9eced11e2e7",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaDocumentReferenceComparisonView.swift",
+      "bytes": 26786,
+      "sha256": "7cf8c9a588c7cfbe943f94bf8b6c2e08fd5ac761de711b0821c24c9d9af1a254",
+      "gitBlob": "cb27d62397e1de44c96855fa296574c053bc3951",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchQuestionReviewView.swift",
+      "bytes": 42268,
+      "sha256": "eff9288d225de823f74b92a7a442535c201955f72e06c43466b1ebd7fc5fa244",
+      "gitBlob": "b4d76fa01a9d8b05ae617de19d5b43aa10f84a6f",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceModel.swift",
+      "bytes": 56972,
+      "sha256": "1c5c8e76b8336e7115f6cdde09b04cb0280877618d1f9b4f1f3c3a1c49e3485d",
+      "gitBlob": "0c4d83549f4db0432ab093e869edcc64b929d086",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "bytes": 59508,
+      "sha256": "c02f5a3df259f4a73a5ef393464d9d5b45bd21ff29d8e3cff4d9a716164a04d6",
+      "gitBlob": "789aaead5ca7f00a0a5630684e15808a4fada94a",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaSourceComparisonView.swift",
+      "bytes": 83584,
+      "sha256": "c73d538bbc32aea809ff71d28c82faddb608000e23f0dd47e2cfa56e6ffd8d91",
+      "gitBlob": "cf56f2174e460e31879ee935edd4f57f39939622",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchSourceStudyComparisonSessionTests.swift",
+      "bytes": 24224,
+      "sha256": "4209c090e9196be9b2282240d20dc43235687858c9a54f267e5fe3ec8275c9a6",
+      "gitBlob": "0dec6fe687dcc32098a0e61539fe5e97f2879a74",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaDocumentReferenceComparison.swift",
+      "bytes": 13766,
+      "sha256": "08215a15731e517d8e95896bab09a059ee888d1a3531996b871495af215da6a2",
+      "gitBlob": "305f3bb3980238506db9a81532bba8c1c682be2b",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationReviewTests.swift",
+      "bytes": 18135,
+      "sha256": "c4009dbf8a80a65ec543081da11ad68d23982a00e35ff4fcee4977e3c6e0d00a",
+      "gitBlob": "0c4100d4c15a53d8d90033a65b7a61f662b32ab7",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchCitationSelectionTests.swift",
+      "bytes": 20070,
+      "sha256": "24aa77ec8a04d8536cf79354fb4a44045540a75900c0065b205dc6db56825498",
+      "gitBlob": "b1361a41d36d8d683336207994d9ee06160f520a",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    },
+    {
+      "path": "docs/architecture/UPSTREAM_INTEGRITY_POLICY.md",
+      "bytes": 7960,
+      "sha256": "089408931f69cfd7845086df57c5d3052bc2720fe0d9a506ad16a38f719cc9c9",
+      "gitBlob": "fd8ffbf9f8ea203085b93f49c6fb6b83034f90db",
+      "mode": "100644",
+      "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+    }
+  ],
+  "wholeInverses": {
+    "counts": [
+      1,
+      15
+    ],
+    "CoreOriginalPrefix12044Exact": true
+  },
+  "originalTargetMembership": {
+    "Core": "PinkhaKitTests",
+    "App": "AnytypeTests",
+    "targetID": "03C5C53F22DFD90C00DD91DE",
+    "synchronizedGroup": "3D0DC0E12DFC9BC000E555FD",
+    "scheme": "Anytype",
+    "configuration": "Debug",
+    "newAppFixtureNotExcluded": true,
+    "configurations": [
+      {
+        "path": "Modules/PinkhaKit/Package.swift",
+        "bytes": 1374,
+        "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+        "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+        "mode": "100644",
+        "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+      },
+      {
+        "path": "Anytype.xcodeproj/project.pbxproj",
+        "bytes": 166737,
+        "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+        "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+        "mode": "100644",
+        "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+      },
+      {
+        "path": "AnytypeTests/AnytypeTests.xctestplan",
+        "bytes": 1173,
+        "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+        "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+        "mode": "100644",
+        "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+      },
+      {
+        "path": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+        "bytes": 3715,
+        "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+        "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+        "mode": "100644",
+        "fixedRef": "5bb24941db0d0e5e1adc938864959ad205c20f7c"
+      }
+    ],
+    "execution": "NOT_RUN"
+  },
+  "actualPublication": {
+    "sourceBodies": 5,
+    "sourceBytes": 308570,
+    "sourceActualTreeGETs": 38,
+    "docsBodies": 8,
+    "docsBytes": 230725,
+    "docsActualTreeGETs": 4,
+    "finalReceiptBytes": 8620,
+    "finalFreshRootGET": 1,
+    "fourFinalDerivedVectors": true,
+    "completeFinalRetainedBodies": 14,
+    "completeFinalRetainedBytes": 547915,
+    "peerMode": "Independent complete retained connector-body and canonical-vector verification. No new HTTP body/tree request by this reviewer."
+  },
+  "actualAuthorFinalHandoff": {
+    "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/native-next-original-product-r33/FINAL_ORIGINAL_CITATION_COMPARISON_DELIVERY_R33.json",
+    "bytes": 12637,
+    "sha256": "a7d74fc3d7cc38e3a16204c552f7b682d8ea8d7cad1f24bdb1eff88c7eb3f8bd"
+  }
+}
