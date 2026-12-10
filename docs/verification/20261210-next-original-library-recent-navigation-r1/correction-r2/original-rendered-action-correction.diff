@@ -1,0 +1,335 @@
+--- R1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift
++++ R2/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift
+@@ -282,33 +282,35 @@
+         return libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented)
+     }
+ 
+-    func openLibraryRecent(_ destination: RecentWidgetType) {
+-        guard !Task.isCancelled, scopeIsCurrent(), !inspectorPresented,
+-              mountedSidebar?.state.isPresented == true, let editor,
+-              let scope = currentLibraryScope(),
+-              libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented) else { return }
+-        do {
+-            // This is the original owner-bound Context, not a local UI UUID.
+-            let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly)
+-            try context.validate()
+-            guard let request = libraryNavigation.begin(destination: destination, scope: scope,
+-                                                        requiresOverlay: overlayPresented) else { return }
+-            navigationTask?.cancel(); navigationEpoch &+= 1
+-            pendingNavigation = nil; toolsAfterOverlayDismissal = false
+-            pendingAssociation = nil; pendingBacklinks = nil
+-            pendingLinkedDocument = nil; pendingAttachmentPreview = nil; pendingSourceLocation = nil
+-            libraryRequestContext = (request.id, navigationEpoch, context)
+-            if request.overlayID != nil {
+-                // Do not call the explicit-user-close action: this admitted request
+-                // owns the closing transition and still waits for real onDismiss.
+-                sidebarPresented = false
+-            } else {
+-                openLibraryRecentIfCurrent(id: request.id, dismissedOverlayID: nil)
+-            }
+-        } catch {
+-            retireLibraryNavigation()
+-            guard scopeIsCurrent(), !inspectorPresented else { return }
+-            mountedSidebar?.reportNavigationFailure(error)
++    func openLibraryRecent(_ action: PinkhaAuthoringLibraryRenderedAction) {
++        action.withCurrentSidebar(mountedSidebar) { destination in
++            guard !Task.isCancelled, scopeIsCurrent(), !inspectorPresented,
++                  mountedSidebar?.state.isPresented == true, let editor,
++                  let scope = currentLibraryScope(),
++                  libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented) else { return }
++            do {
++                // This is the original owner-bound Context, not a local UI UUID.
++                let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly)
++                try context.validate()
++                guard let request = libraryNavigation.begin(destination: destination, scope: scope,
++                                                            requiresOverlay: overlayPresented) else { return }
++                navigationTask?.cancel(); navigationEpoch &+= 1
++                pendingNavigation = nil; toolsAfterOverlayDismissal = false
++                pendingAssociation = nil; pendingBacklinks = nil
++                pendingLinkedDocument = nil; pendingAttachmentPreview = nil; pendingSourceLocation = nil
++                libraryRequestContext = (request.id, navigationEpoch, context)
++                if request.overlayID != nil {
++                    // Do not call the explicit-user-close action: this admitted request
++                    // owns the closing transition and still waits for real onDismiss.
++                    sidebarPresented = false
++                } else {
++                    openLibraryRecentIfCurrent(id: request.id, dismissedOverlayID: nil)
++                }
++            } catch {
++                retireLibraryNavigation()
++                guard scopeIsCurrent(), !inspectorPresented else { return }
++                mountedSidebar?.reportNavigationFailure(error)
++            }
+         }
+     }
+ 
+--- R1/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift
++++ R2/Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift
+@@ -1392,6 +1392,49 @@
+     }
+ }
+ 
++/// A rendered UI action retains its original local visit; it is not native
++/// account, document or presentation authority. The Host still validates its
++/// original Context before admission and after the real sheet dismissal.
++@MainActor
++final class PinkhaAuthoringLibraryRenderedAction {
++    let destination: RecentWidgetType
++    let libraryPresentationID: UUID
++    private let sidebarIdentity: ObjectIdentifier
++    private weak var renderedSidebar: PinkhaAuthoringSidebarModel?
++
++    init(sidebar: PinkhaAuthoringSidebarModel, destination: RecentWidgetType) {
++        self.destination = destination
++        libraryPresentationID = sidebar.libraryPresentationID
++        sidebarIdentity = ObjectIdentifier(sidebar)
++        renderedSidebar = sidebar
++    }
++
++    /// This exact captured closure is installed as the real Button action.
++    func callback(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> () -> Void {
++        { [self] in
++            guard isCurrent(for: renderedSidebar) else { return }
++            open(self)
++        }
++    }
++
++    /// Called by the actual Host before it samples native scope or begins a
++    /// request. A live old Sidebar cannot be rebound to another mounted model.
++    func withCurrentSidebar(_ sidebar: PinkhaAuthoringSidebarModel?,
++                            perform: (RecentWidgetType) -> Void) {
++        guard isCurrent(for: sidebar) else { return }
++        perform(destination)
++    }
++
++    private func isCurrent(for sidebar: PinkhaAuthoringSidebarModel?) -> Bool {
++        guard let sidebar, let renderedSidebar, renderedSidebar === sidebar,
++              ObjectIdentifier(sidebar) == sidebarIdentity,
++              sidebar.libraryPresentationID == libraryPresentationID,
++              sidebar.state.page == .library, sidebar.state.isPresented,
++              sidebar.supportsLibraryNavigation else { return false }
++        return true
++    }
++}
++
+ /// `library` is the original HomeWidgetsView/Space navigation supplied by the
+ /// native host. No parallel Home, hierarchy or object collection is created.
+ struct PinkhaAuthoringSidebarView<Library: View>: View {
+@@ -1408,7 +1451,7 @@
+     var openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?
+     var openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)?
+     var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?
+-    var openLibraryRecent: ((RecentWidgetType) -> Void)?
++    var openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)?
+     var libraryNavigationIsAvailable: Bool
+ 
+     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
+@@ -1417,7 +1460,7 @@
+          openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,
+          openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil,
+          openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,
+-         openLibraryRecent: ((RecentWidgetType) -> Void)? = nil,
++         openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)? = nil,
+          libraryNavigationIsAvailable: Bool = true,
+          @ViewBuilder library: () -> Library) {
+         self.model = model
+@@ -1433,15 +1476,17 @@
+         self.library = library()
+     }
+ 
+-    private func libraryRecentActions(_ open: @escaping (RecentWidgetType) -> Void) -> some View {
+-        VStack(alignment: .leading, spacing: 4) {
+-            Button { open(.recentOpen) } label: {
++    private func libraryRecentActions(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> some View {
++        let recentOpen = PinkhaAuthoringLibraryRenderedAction(sidebar: model, destination: .recentOpen)
++        let recentEdit = PinkhaAuthoringLibraryRenderedAction(sidebar: model, destination: .recentEdit)
++        return VStack(alignment: .leading, spacing: 4) {
++            Button(action: recentOpen.callback(open)) {
+                 Label(RecentWidgetType.recentOpen.title, systemImage: "clock")
+                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                     .contentShape(Rectangle())
+             }
+             .accessibilityIdentifier("pinkha.authoring.library.recent-open")
+-            Button { open(.recentEdit) } label: {
++            Button(action: recentEdit.callback(open)) {
+                 Label(RecentWidgetType.recentEdit.title, systemImage: "square.and.pencil")
+                     .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                     .contentShape(Rectangle())
+--- R1/AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationLifetimeTests.swift
++++ R2/AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationLifetimeTests.swift
+@@ -209,6 +209,175 @@
+         XCTAssertFalse(f.scope.hasRequiredIDs)
+         XCTAssertNil(state.begin(destination: .recentEdit, scope: f.scope, requiresOverlay: false))
+     }
++    func testRetainedProductionButtonCallbackCannotBeginAfterCoalescedCloseAndReopen() {
++        let f = LibraryVisitFixture()
++        defer { f.finish() }
++        var state = PinkhaAuthoringLibraryNavigation()
++        var admissions: [RecentWidgetType] = []
++        let rendered = PinkhaAuthoringLibraryRenderedAction(sidebar: f.model, destination: .recentOpen)
++        let retainedButton = rendered.callback { action in
++            action.withCurrentSidebar(f.model) { destination in
++                admissions.append(destination)
++                _ = state.begin(destination: destination, scope: f.scope, requiresOverlay: false)
++            }
++        }
++        // The real Button installs this callback. There is no begin or render
++        // between the original model's synchronous close/reopen writes.
++        f.model.state.isPresented = false
++        f.model.state.isPresented = true
++        XCTAssertNotEqual(rendered.libraryPresentationID, f.model.libraryPresentationID)
++        retainedButton()
++        XCTAssertTrue(admissions.isEmpty)
++        XCTAssertNil(state.pending)
++        XCTAssertTrue(f.model.supportsLibraryNavigation)
++    }
++
++    func testRetainedProductionButtonCallbackCannotBeginAfterLibraryDocumentLibrary() {
++        let f = LibraryVisitFixture()
++        defer { f.finish() }
++        var state = PinkhaAuthoringLibraryNavigation()
++        var admissions = 0
++        let rendered = PinkhaAuthoringLibraryRenderedAction(sidebar: f.model, destination: .recentEdit)
++        let retainedButton = rendered.callback { action in
++            action.withCurrentSidebar(f.model) { destination in
++                admissions += 1
++                _ = state.begin(destination: destination, scope: f.scope, requiresOverlay: false)
++            }
++        }
++        f.model.state.page = .document
++        f.model.state.page = .library
++        XCTAssertNotEqual(rendered.libraryPresentationID, f.model.libraryPresentationID)
++        retainedButton()
++        XCTAssertEqual(admissions, 0)
++        XCTAssertNil(state.pending)
++        XCTAssertEqual(f.model.state.page, .library)
++        XCTAssertTrue(f.model.state.isPresented)
++    }
++
++    func testRetainedProductionCallbackCannotBindAnotherLiveOriginalSidebar() throws {
++        let original = LibraryVisitFixture()
++        let replacement = LibraryVisitFixture()
++        defer { original.finish(); replacement.finish() }
++        var mountedSidebar = original.model
++        var state = PinkhaAuthoringLibraryNavigation()
++        var admissions: [RecentWidgetType] = []
++        let retainedButton = PinkhaAuthoringLibraryRenderedAction(
++            sidebar: original.model, destination: .recentOpen).callback { action in
++                action.withCurrentSidebar(mountedSidebar) { destination in
++                    admissions.append(destination)
++                    _ = state.begin(destination: destination, scope: replacement.scope, requiresOverlay: false)
++                }
++            }
++        mountedSidebar = replacement.model
++        XCTAssertTrue(original.model.supportsLibraryNavigation)
++        XCTAssertTrue(replacement.model.supportsLibraryNavigation)
++        XCTAssertFalse(original.model === mountedSidebar)
++        retainedButton()
++        XCTAssertTrue(admissions.isEmpty)
++        XCTAssertNil(state.pending)
++        let currentButton = PinkhaAuthoringLibraryRenderedAction(
++            sidebar: mountedSidebar, destination: .recentEdit).callback { action in
++                action.withCurrentSidebar(mountedSidebar) { destination in
++                    admissions.append(destination)
++                    _ = state.begin(destination: destination, scope: replacement.scope, requiresOverlay: false)
++                }
++            }
++        currentButton()
++        XCTAssertEqual(admissions, [.recentEdit])
++        let request = try XCTUnwrap(state.pending)
++        XCTAssertEqual(request.destination, .recentEdit)
++        XCTAssertEqual(request.scope, replacement.scope)
++    }
++
++    func testCurrentProductionCallbackAdmitsOnceAndWaitsForActualMatchingDismissal() throws {
++        let f = LibraryVisitFixture()
++        defer { f.finish() }
++        var state = PinkhaAuthoringLibraryNavigation()
++        let presentation = PinkhaAuthoringOverlayPresentation()
++        let presentationID = try XCTUnwrap(presentation.appear())
++        state.overlayDidPresent(presentationID)
++        var admitted: [UUID] = []
++        var opened: [ScreenData] = []
++        let navigation = PageNavigation(open: { opened.append($0) }, pushHome: {}, pop: {},
++            popToFirstInSpace: {}, replace: { _ in }, replaceHome: { _, _ in })
++        let currentButton = PinkhaAuthoringLibraryRenderedAction(
++            sidebar: f.model, destination: .recentOpen).callback { action in
++                action.withCurrentSidebar(f.model) { destination in
++                    guard let request = state.begin(destination: destination, scope: f.scope,
++                                                    requiresOverlay: true) else { return }
++                    admitted.append(request.id)
++                    f.model.state.isPresented = false
++                }
++            }
++        currentButton()
++        let request = try XCTUnwrap(state.pending)
++        currentButton()
++        XCTAssertEqual(admitted, [request.id])
++        XCTAssertTrue(opened.isEmpty)
++        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: presentationID))
++        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: UUID()))
++        let completed = try XCTUnwrap(presentation.dismiss())
++        XCTAssertTrue(state.overlayDidDismiss(completed))
++        let dispatch = try XCTUnwrap(state.take(id: request.id, currentScope: f.scope,
++                                                dismissedOverlayID: completed))
++        navigation.open(dispatch.screen)
++        XCTAssertNil(state.pending)
++        XCTAssertEqual(opened.count, 1)
++        guard case .editor(.recentOpen(let spaceID)) = opened[0] else {
++            return XCTFail("The original recent-open route must be retained")
++        }
++        XCTAssertTrue(spaceID.utf8.elementsEqual(f.document.spaceId.utf8))
++        currentButton()
++        XCTAssertEqual(admitted, [request.id])
++        XCTAssertNil(state.take(id: request.id, currentScope: f.scope, dismissedOverlayID: completed))
++        XCTAssertEqual(opened.count, 1)
++    }
++
++    func testProductionCallbackRejectsClosedNoncurrentAndRetiredOriginalModel() {
++        let f = LibraryVisitFixture()
++        defer { f.finish() }
++        var admissions = 0
++        let retainedButton = PinkhaAuthoringLibraryRenderedAction(
++            sidebar: f.model, destination: .recentEdit).callback { action in
++                action.withCurrentSidebar(f.model) { _ in admissions += 1 }
++            }
++        f.document.setOpened(false)
++        retainedButton()
++        XCTAssertEqual(admissions, 0)
++        f.document.setOpened(true)
++        f.authority.current = false
++        retainedButton()
++        XCTAssertEqual(admissions, 0)
++        f.authority.current = true
++        f.model.invalidate()
++        retainedButton()
++        XCTAssertEqual(admissions, 0)
++        XCTAssertFalse(f.model.supportsLibraryNavigation)
++    }
++
++    func testHostOriginGateRechecksTheCapturedVisitAfterCallbackForwarding() throws {
++        let f = LibraryVisitFixture()
++        defer { f.finish() }
++        var forwarded: PinkhaAuthoringLibraryRenderedAction?
++        let retainedButton = PinkhaAuthoringLibraryRenderedAction(
++            sidebar: f.model, destination: .recentOpen).callback { forwarded = $0 }
++        retainedButton()
++        let action = try XCTUnwrap(forwarded)
++        var state = PinkhaAuthoringLibraryNavigation()
++        var admissions = 0
++        f.model.state.isPresented = false
++        f.model.state.isPresented = true
++        // This is the same production gate called by Host before any Context
++        // or begin; the fixture does not fabricate native permission.
++        action.withCurrentSidebar(f.model) { destination in
++            admissions += 1
++            _ = state.begin(destination: destination, scope: f.scope, requiresOverlay: false)
++        }
++        XCTAssertEqual(admissions, 0)
++        XCTAssertNil(state.pending)
++        XCTAssertNotEqual(action.libraryPresentationID, f.model.libraryPresentationID)
++    }
++
+ }
+ 
+ @MainActor

@@ -1,0 +1,1558 @@
+{
+  "schema": "original-library-rendered-action-correction-conservation/2",
+  "comparedAgainstBlockedR1": "db8f11c10a0929962b11091325a2aab8b33e9ef1",
+  "comparisons": [
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "oldFunctionCount": 52,
+      "newFunctionCount": 52,
+      "wholeUnchanged": [
+        {
+          "name": "overlayDidPresent",
+          "signature": "mutating func overlayDidPresent(_ id: UUID)",
+          "bytes": 191,
+          "sha256": "1f29fe72964f346bd4630044ca3c448c10cceae78d022a0d50027e56427a5dea"
+        },
+        {
+          "name": "overlayDidDismiss",
+          "signature": "@discardableResult mutating func overlayDidDismiss(_ id: UUID) -> Bool",
+          "bytes": 226,
+          "sha256": "b069bef3ae3bd1fdf44c6e857b7db527dd782c22f36c7a4da2d87e64567fdada"
+        },
+        {
+          "name": "canBegin",
+          "signature": "func canBegin(scope: Scope, requiresOverlay: Bool) -> Bool",
+          "bytes": 226,
+          "sha256": "ad7aaad922893d952935ea78317808ba4059933e982fa2f5364fdaddd5006677"
+        },
+        {
+          "name": "begin",
+          "signature": "mutating func begin(destination: RecentWidgetType, scope: Scope, requiresOverlay: Bool) -> Request?",
+          "bytes": 385,
+          "sha256": "1176ee5e7f3eabbaccec514b2a8b8b14394a8ad837514662c92840ef9fa05fb5"
+        },
+        {
+          "name": "take",
+          "signature": "mutating func take(id: UUID, currentScope: Scope, dismissedOverlayID: UUID?) -> Request?",
+          "bytes": 691,
+          "sha256": "507a154824c4eb7efaf95308630bf31d5610f516cd0ea18b544d5b3079e236bc"
+        },
+        {
+          "name": "retire",
+          "signature": "mutating func retire()",
+          "bytes": 44,
+          "sha256": "a5452135aeb91a7d2bab804ae6ab433abcbf09e9deb5b01255443002a668f1f8"
+        },
+        {
+          "name": "detach",
+          "signature": "mutating func detach()",
+          "bytes": 147,
+          "sha256": "9c828a31bb7cac22511ce4cf50e3aabf2b8f98ea56b143c342cdaa4d0a0f6ae4"
+        },
+        {
+          "name": "init",
+          "signature": "init(accountStorage: any BasicUserInfoStorageProtocol = Container.shared.basicUserInfoStorage(), preferences: UserDefaults = .standard)",
+          "bytes": 240,
+          "sha256": "464420adf6f76d2a541f5fddac50751af7f8f3754dbcc4d66c00c3002d7d2035"
+        },
+        {
+          "name": "showSidebar",
+          "signature": "func showSidebar(page: PinkhaSidebarPage? = nil)",
+          "bytes": 227,
+          "sha256": "11d4e1bb777a90aa0d1605f8d7d5767974f90a2b837d080380e9d8d4320b00f1"
+        },
+        {
+          "name": "toggleSidebar",
+          "signature": "func toggleSidebar()",
+          "bytes": 54,
+          "sha256": "384bc29485299f4a8f4ced6820ef43f3b459bcfb12e5a7aa9e02a3f7af70f8f7"
+        },
+        {
+          "name": "hideSidebar",
+          "signature": "func hideSidebar()",
+          "bytes": 97,
+          "sha256": "277d298b8aac577642a3a258e72067830a99e3600c2899efd3cfd2e8df09702e"
+        },
+        {
+          "name": "appear",
+          "signature": "func appear()",
+          "bytes": 72,
+          "sha256": "c55bfc207523d75acb0e6c279c7a3b4effbe4ac4f57f20f0fb278a48cf85e3aa"
+        },
+        {
+          "name": "disappear",
+          "signature": "func disappear()",
+          "bytes": 70,
+          "sha256": "5a5e88698efee4a76dcd00b5514d035589b6685910406d76d8527bbdf5653c22"
+        },
+        {
+          "name": "receiveWindow",
+          "signature": "func receiveWindow(_ window: UIWindow?, editor: EditorPageController, navigation: PageNavigation)",
+          "bytes": 236,
+          "sha256": "247e92592564dfa14fb2449741d8767722af52cd7f6bb52009ad162973b01117"
+        },
+        {
+          "name": "overlayDidPresent",
+          "signature": "func overlayDidPresent()",
+          "bytes": 56,
+          "sha256": "58c326d3a8fe1f0b3be2bed2afa61580f4e9212ef3ab2372a2ca2e1170fbce5c"
+        },
+        {
+          "name": "overlayDidDismiss",
+          "signature": "func overlayDidDismiss()",
+          "bytes": 1756,
+          "sha256": "4b5b0e829e4d892108eeebe5890d8a566cc46067dee3b073bf43bc815b0f49b1"
+        },
+        {
+          "name": "currentLibraryScope",
+          "signature": "private func currentLibraryScope() -> PinkhaAuthoringLibraryNavigation.Scope?",
+          "bytes": 691,
+          "sha256": "1ac28afaa811aa19ce7af4ec7d4dabf857768c31aa63f047a0231a288fda513b"
+        },
+        {
+          "name": "openLibraryRecentIfCurrent",
+          "signature": "private func openLibraryRecentIfCurrent(id: UUID, dismissedOverlayID: UUID?)",
+          "bytes": 1406,
+          "sha256": "df6b648b1179025ef1959af884bd1eaac90dfe9901fd73fb70cacd325a0be343"
+        },
+        {
+          "name": "retireLibraryNavigation",
+          "signature": "private func retireLibraryNavigation()",
+          "bytes": 121,
+          "sha256": "7ebc46aa215ea93b96dd041aa5f01207aab589e272a866b9b839b2e589c3dd7a"
+        },
+        {
+          "name": "overlayDidPresent",
+          "signature": "func overlayDidPresent(_ presentationID: UUID)",
+          "bytes": 239,
+          "sha256": "4cb15b01987babd75ca1d80f6bfc2b34027d25c06d0934cd53b20f3d153cbf69"
+        },
+        {
+          "name": "overlayDidDismiss",
+          "signature": "func overlayDidDismiss(_ presentationID: UUID)",
+          "bytes": 380,
+          "sha256": "2056e70c2ec8c1d92acdfd1cb13437fab9bd84febd9f0d8439c58329485f8386"
+        },
+        {
+          "name": "openTools",
+          "signature": "func openTools()",
+          "bytes": 551,
+          "sha256": "b3f35ace8c42cca6f83af371a51127808fddd049d6133091b724e321ad28b2a6"
+        },
+        {
+          "name": "inspectorDidChange",
+          "signature": "func inspectorDidChange(_ presented: Bool)",
+          "bytes": 427,
+          "sha256": "67aa9d73dd5c913ffae499b381265c814dabc70d79e79d877788f5d9ebe5d752"
+        },
+        {
+          "name": "openDocumentAssociation",
+          "signature": "func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request)",
+          "bytes": 663,
+          "sha256": "6c635d69df2892063f2fc974d80de0ddba400fc27693a6b1152f6d031f78ac23"
+        },
+        {
+          "name": "openAssociationIfCurrent",
+          "signature": "private func openAssociationIfCurrent(_ request: PinkhaNativeDocumentAssociation.Request)",
+          "bytes": 455,
+          "sha256": "b50e772fb171b5fa6833bce2484d5557135789346b6597221ba2151b80d6b87b"
+        },
+        {
+          "name": "openBacklinks",
+          "signature": "func openBacklinks(_ request: PinkhaNativeBacklinks.Request)",
+          "bytes": 632,
+          "sha256": "d769fac33bb21604a8fd47de0f47d9ceecfe4bd9cef456023b6944b0f26892ce"
+        },
+        {
+          "name": "openBacklinksIfCurrent",
+          "signature": "private func openBacklinksIfCurrent(_ request: PinkhaNativeBacklinks.Request)",
+          "bytes": 443,
+          "sha256": "6334ff36c80b9855838e444020d8c4bfba58772e813db10cf7dd4d1394023db8"
+        },
+        {
+          "name": "openLinkedDocument",
+          "signature": "func openLinkedDocument(_ request: PinkhaNativeLinkedDocument.Request)",
+          "bytes": 652,
+          "sha256": "a8faa7fe7c36c174694c0d9c47836c467efa69274840e026eacd27727d633747"
+        },
+        {
+          "name": "openLinkedDocumentIfCurrent",
+          "signature": "private func openLinkedDocumentIfCurrent(_ request: PinkhaNativeLinkedDocument.Request)",
+          "bytes": 453,
+          "sha256": "acfad86b38c25e3cfbca13240706ec6fa2508e7aa59c5dbda0a25b5b4ce76b2e"
+        },
+        {
+          "name": "openSourceLocation",
+          "signature": "func openSourceLocation(_ request: PinkhaNativeSourceLocations.Request)",
+          "bytes": 705,
+          "sha256": "59da281ad35d4817ee1852cac9cc085bb9df6e604cfac9a6526d72217bbaf7fd"
+        },
+        {
+          "name": "openSourceLocationIfCurrent",
+          "signature": "private func openSourceLocationIfCurrent(_ request: PinkhaNativeSourceLocations.Request, epoch: UInt64)",
+          "bytes": 1302,
+          "sha256": "083e803de6973dfca7480787feaccde8d3b930c3d455f21c247afe2146beabf1"
+        },
+        {
+          "name": "openAttachmentPreview",
+          "signature": "func openAttachmentPreview(_ request: PinkhaNativeAttachmentPreview.Request)",
+          "bytes": 657,
+          "sha256": "b51546f1c89b0bff669caff9c7a04c8c20e03d0f4eb44d97106abdb55c9fae11"
+        },
+        {
+          "name": "openAttachmentPreviewIfCurrent",
+          "signature": "private func openAttachmentPreviewIfCurrent(_ request: PinkhaNativeAttachmentPreview.Request)",
+          "bytes": 459,
+          "sha256": "79c6427d42c5a395e1a3b553803b5fd799ab4917d501454b39249d60ead85638"
+        },
+        {
+          "name": "presentToolsIfCurrent",
+          "signature": "private func presentToolsIfCurrent()",
+          "bytes": 290,
+          "sha256": "9cd1b5ed35746e3fa62bfc7c7f08c7e3eb9d3b0d627cf2808543b47906fee260"
+        },
+        {
+          "name": "refreshMount",
+          "signature": "private func refreshMount()",
+          "bytes": 2508,
+          "sha256": "6aef9b29d6c71d0f3b716224d32f7a5a916696a4897f51c1bacc64696edcfe19"
+        },
+        {
+          "name": "refreshOpenedDocument",
+          "signature": "private func refreshOpenedDocument()",
+          "bytes": 2984,
+          "sha256": "92a27f766c0ec989cf9ebed6a231da0f7c4254afed506cac6eff6748c3e5fb7d"
+        },
+        {
+          "name": "scopeIsCurrent",
+          "signature": "private func scopeIsCurrent(requireOpened: Bool = true) -> Bool",
+          "bytes": 796,
+          "sha256": "6edb4dc97d87ee11657debf5520d4b13993493fb39660c356fc27e2baa7e2fec"
+        },
+        {
+          "name": "canNavigate",
+          "signature": "private func canNavigate(_ blockID: String) -> Bool",
+          "bytes": 139,
+          "sha256": "96784d83a427d4d8cf587a3aaf060e700316194757d1d219c12946d1c7a841bd"
+        },
+        {
+          "name": "reveal",
+          "signature": "private func reveal(_ blockID: String)",
+          "bytes": 91,
+          "sha256": "1f9cb4d84553127b27462a7f6afcd2a3b8760789a7567bed2b5e29773d59f9e6"
+        },
+        {
+          "name": "navigate",
+          "signature": "private func navigate(_ blockID: String, expanded: Bool?)",
+          "bytes": 990,
+          "sha256": "aeca2e0dfe9d1626f98dcc97964a165d8aefa31c440e696a225636ff6511a1ee"
+        },
+        {
+          "name": "startNavigation",
+          "signature": "private func startNavigation(_ request: NavigationRequest)",
+          "bytes": 1720,
+          "sha256": "bc21c6e4521f69a6f0db788168007ac6217f34b127632c9a2c7e191b0f7251ac"
+        },
+        {
+          "name": "updateActiveHeading",
+          "signature": "private func updateActiveHeading()",
+          "bytes": 1179,
+          "sha256": "43e3ddc319f6dc169dbdbf95076ccc0db8063e7f498a0a72ca00f140829f0bc0"
+        },
+        {
+          "name": "detach",
+          "signature": "private func detach()",
+          "bytes": 1152,
+          "sha256": "061f916295bbba6314bc548600384d0e3d86ec8e201b2ed8f43aafa1c69661ba"
+        },
+        {
+          "name": "sameBytes",
+          "signature": "private func sameBytes(_ lhs: String, _ rhs: String) -> Bool",
+          "bytes": 113,
+          "sha256": "a5f8450469ddc2d892b040701270b1b29eb25c74bb4d837d0b3087f624bf7678"
+        },
+        {
+          "name": "init",
+          "signature": "init(editor: EditorPageController, @ViewBuilder content: () -> Content)",
+          "bytes": 145,
+          "sha256": "27013adef8bb5ca8a382edce3644ab7488d9a1b8ed928d8eb6e600714369fff6"
+        },
+        {
+          "name": "makeUIView",
+          "signature": "func makeUIView(context: Context) -> ProbeView",
+          "bytes": 184,
+          "sha256": "0444163f26270ab57b48f348909257ac54d3520cca62652750a6ff38c1109ba0"
+        },
+        {
+          "name": "updateUIView",
+          "signature": "func updateUIView(_ view: ProbeView, context: Context)",
+          "bytes": 130,
+          "sha256": "c8a8aa462813bd28e3e4a70640e1b4b3bbac11c209531190d1f530ac66054cca"
+        },
+        {
+          "name": "dismantleUIView",
+          "signature": "static func dismantleUIView(_ view: ProbeView, coordinator: ())",
+          "bytes": 162,
+          "sha256": "e2efb46c06c71daf6799bae18f6a72646cf8b6af769f8b6fa703edf9eb03b881"
+        },
+        {
+          "name": "didMoveToWindow",
+          "signature": "override func didMoveToWindow()",
+          "bytes": 121,
+          "sha256": "d2d9ed40412a80dae274dff8e2d34a4883ece6cf7a5b8b112528a78da3b9a003"
+        },
+        {
+          "name": "layoutSubviews",
+          "signature": "override func layoutSubviews()",
+          "bytes": 119,
+          "sha256": "755f401acae707be5e43e050e0e8dd14d5c8c3330284af6677432b0204d5ba04"
+        },
+        {
+          "name": "scheduleObservation",
+          "signature": "func scheduleObservation()",
+          "bytes": 370,
+          "sha256": "012f2bd7602fd8c36d446eed39ca0aa45917b539792c3294f677216ef37c8148"
+        }
+      ],
+      "scopedChanged": [
+        {
+          "name": "openLibraryRecent",
+          "signature": "func openLibraryRecent(_ destination: RecentWidgetType)",
+          "bytes": 1739,
+          "sha256": "bcc914a1d1b112c5f290f72ef5ddda8879bd1d198a38840cc297cc9e07a9478c"
+        }
+      ]
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "oldFunctionCount": 96,
+      "newFunctionCount": 100,
+      "wholeUnchanged": [
+        {
+          "name": "init",
+          "signature": "init(value: PinkhaDocumentLinkOccurrences.Review, context: PinkhaNativeBlockNavigation.Context)",
+          "bytes": 170,
+          "sha256": "05254dd76597046ebb1d11f3c6426ab22ad9fe511fae4d24381a380913756fc1"
+        },
+        {
+          "name": "init",
+          "signature": "init(document: some BaseDocumentProtocol, accountID: String, windowID: String, preferences: UserDefaults = .standard, isCurrent: @escaping () -> Bool = { true }, canNavigate: @escaping (String) -> Bool = { _ in true }, makeSearchContext: (@MainActor () throws -> PinkhaNativeBlockNavigation.Context)? = nil, changeChapter: ((String, Bool) -> Void)? = nil, jump: @escaping (String) -> Void)",
+          "bytes": 1488,
+          "sha256": "184378e961e3e2912945ee8101849e07feee1c473e0e8a7fcca7eec480cff4d9"
+        },
+        {
+          "name": "prepareDocumentAssociation",
+          "signature": "func prepareDocumentAssociation(_ item: TorahAssociationItem) throws -> PinkhaNativeDocumentAssociation.Request",
+          "bytes": 585,
+          "sha256": "b33987b8d3eb1f8e51d1823cc673765663769366cc450602d330706bf095ecb3"
+        },
+        {
+          "name": "cancelSourceLocations",
+          "signature": "func cancelSourceLocations()",
+          "bytes": 207,
+          "sha256": "5f72806b4aca2da401e21d9b6ded1886398ea9d382841b702b6c0201fa52bddc"
+        },
+        {
+          "name": "loadSourceLocations",
+          "signature": "func loadSourceLocations(locale: Locale)",
+          "bytes": 1976,
+          "sha256": "a67fe2a52913d3d61e86fb01cf186248f7067c13a25e1aa33576869492fcd0bc"
+        },
+        {
+          "name": "prepareSourceLocation",
+          "signature": "func prepareSourceLocation(rowID: String) throws -> PinkhaNativeSourceLocations.Request",
+          "bytes": 586,
+          "sha256": "7030794e0ea6af4cf5e1cf879ceb604ddef5e58b0e081d32dc3e1c0775a8b501"
+        },
+        {
+          "name": "prepareBacklinks",
+          "signature": "func prepareBacklinks(propertyID: String) throws -> PinkhaNativeBacklinks.Request",
+          "bytes": 537,
+          "sha256": "1efb6bd819c83bd42bc2ab33bcac37cb38502fe6803385a5097ac7ccf3b360c8"
+        },
+        {
+          "name": "prepareLinkedDocument",
+          "signature": "func prepareLinkedDocument(_ item: PinkhaNativeSidebarItems.LinkItem) throws -> PinkhaNativeLinkedDocument.Request",
+          "bytes": 602,
+          "sha256": "a91b83dfd00f9c6d1bacba9c915d326f5af80037006e08b2eaa2c1a3613b4495"
+        },
+        {
+          "name": "cancelLinkOccurrencesReview",
+          "signature": "func cancelLinkOccurrencesReview()",
+          "bytes": 285,
+          "sha256": "799e17c16ef759073641614bb468b9e6ec0ef1cb746d7c445547138e74615f5f"
+        },
+        {
+          "name": "beginLinkOccurrencesReview",
+          "signature": "func beginLinkOccurrencesReview()",
+          "bytes": 968,
+          "sha256": "70a72350439dd525debb2c3175ac32315fa6dc00c966beb17e426f5a4ebf3388"
+        },
+        {
+          "name": "performLinkOccurrenceAction",
+          "signature": "func performLinkOccurrenceAction(_ action: PinkhaDocumentLinkOccurrences.Action, openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?)",
+          "bytes": 3575,
+          "sha256": "a0cae02af615ef7370a48580a983f346debc8d0598ed8306603df6fe2efa2eb0"
+        },
+        {
+          "name": "currentLinkOccurrences",
+          "signature": "private func currentLinkOccurrences(in context: PinkhaNativeBlockNavigation.Context) throws -> (input: PinkhaDocumentLinkOccurrences.Input, items: [PinkhaNativeSidebarItems.LinkItem], traversal: PinkhaNativeBlockTraversal)",
+          "bytes": 1688,
+          "sha256": "a0039cdce7f9155dd1890c1a09b7d4537a83a67e3418fc330cf362b49e620e96"
+        },
+        {
+          "name": "prepareAttachmentPreview",
+          "signature": "func prepareAttachmentPreview(_ item: PinkhaNativeSidebarItems.AttachmentItem) throws -> PinkhaNativeAttachmentPreview.Request",
+          "bytes": 657,
+          "sha256": "adec4c4ab2f2f2bb76ee9fa978451435e7e9e4fa38a33c23178459fad2cf4791"
+        },
+        {
+          "name": "headingStyleOptions",
+          "signature": "func headingStyleOptions(for row: PinkhaDocumentOutline.Row) -> (snapshot: PinkhaNativeHeadingStyle.Snapshot, levels: [Int], context: PinkhaNativeBlockNavigation.Context)?",
+          "bytes": 981,
+          "sha256": "8a9ced13755a8b96998cdc4e78164d1e716adca1e485fa4ea12084de5573ffef"
+        },
+        {
+          "name": "setHeadingStyle",
+          "signature": "func setHeadingStyle(_ snapshot: PinkhaNativeHeadingStyle.Snapshot, level: Int, in context: PinkhaNativeBlockNavigation.Context)",
+          "bytes": 1641,
+          "sha256": "1d382e165341a3383f970c38021c377d73dc568c809d99389f9acc89c802d2d5"
+        },
+        {
+          "name": "canPrepareHeadingMove",
+          "signature": "func canPrepareHeadingMove(for row: PinkhaDocumentOutline.Row) -> Bool",
+          "bytes": 599,
+          "sha256": "3464605cc7c689f273c8a0c19416f274d275159da638e1970c430a743addae83"
+        },
+        {
+          "name": "prepareHeadingMove",
+          "signature": "func prepareHeadingMove(for row: PinkhaDocumentOutline.Row)",
+          "bytes": 1694,
+          "sha256": "32012fb03e8068fdebfd78899e31ae3490d06d47dccb7ef59758777dd2ec1814"
+        },
+        {
+          "name": "cancelHeadingMoveReview",
+          "signature": "func cancelHeadingMoveReview(reviewID: UUID? = nil)",
+          "bytes": 427,
+          "sha256": "407a75fc8ffa893cc967ff9cfb58430206c9a3525173c3b13535c8554b27a09d"
+        },
+        {
+          "name": "moveHeading",
+          "signature": "func moveHeading(_ snapshot: PinkhaNativeHeadingMove.Snapshot, reviewID: UUID)",
+          "bytes": 1738,
+          "sha256": "40fd9414e4e73eabcc97536427aefca5691e31b91d26f89ee71c5941d78ec439"
+        },
+        {
+          "name": "prepareHeadingParagraph",
+          "signature": "func prepareHeadingParagraph(for row: PinkhaDocumentOutline.Row)",
+          "bytes": 1693,
+          "sha256": "fa21c6aafb7fc1d4e86ef48634fa71efcb640c6f5404dcf35c526167804a1989"
+        },
+        {
+          "name": "cancelHeadingParagraphReview",
+          "signature": "func cancelHeadingParagraphReview(reviewID: UUID? = nil)",
+          "bytes": 507,
+          "sha256": "8bc70552f086e4b29d47a2ffa5b67587de76939df3845d2e085b3e60bde56cd5"
+        },
+        {
+          "name": "insertHeadingParagraph",
+          "signature": "func insertHeadingParagraph(reviewID: UUID)",
+          "bytes": 1553,
+          "sha256": "4786d9c1ecd91d963e9e5fec4e2a21bf3ebae6ef448e3b1af17da9eeed731441"
+        },
+        {
+          "name": "prepareHeadingHierarchy",
+          "signature": "func prepareHeadingHierarchy(for row: PinkhaDocumentOutline.Row)",
+          "bytes": 1734,
+          "sha256": "f812d9f71b849fca7003b5a54048908008495368de3b5ab2c3dd606d58d4c933"
+        },
+        {
+          "name": "cancelHeadingHierarchyReview",
+          "signature": "func cancelHeadingHierarchyReview(reviewID: UUID? = nil)",
+          "bytes": 444,
+          "sha256": "f1c9d1a8133e9cce57e0665d57133efebb1f7e99397c5dacc5aaf947adf07f40"
+        },
+        {
+          "name": "changeHeadingParent",
+          "signature": "func changeHeadingParent(requestID: UUID, reviewID: UUID)",
+          "bytes": 1731,
+          "sha256": "f5fd8dd8b71a74c4b598085f71c572354ee6f5c5ecee501d2d3e20b4bb98884e"
+        },
+        {
+          "name": "prepareHeadingDestination",
+          "signature": "func prepareHeadingDestination(for row: PinkhaDocumentOutline.Row)",
+          "bytes": 1530,
+          "sha256": "daf09d62f0407c20995b2e6e76b4ebf52aa4ae51ba05605e1ba0a171c293f17f"
+        },
+        {
+          "name": "cancelHeadingDestinationReview",
+          "signature": "func cancelHeadingDestinationReview(reviewID: UUID? = nil)",
+          "bytes": 446,
+          "sha256": "a17363fde49fa6069e44cb95bdd232b6fe429f117253ff09dfbb5450c8f6a92d"
+        },
+        {
+          "name": "chooseHeadingDestination",
+          "signature": "func chooseHeadingDestination(targetID: String, reviewID: UUID)",
+          "bytes": 1479,
+          "sha256": "3bc1983609b8c29adeca73c60ad2c53ed8fdcabb52ce9d88b180944c740ec963"
+        },
+        {
+          "name": "chooseAnotherHeadingDestination",
+          "signature": "func chooseAnotherHeadingDestination(reviewID: UUID)",
+          "bytes": 884,
+          "sha256": "764bc2580cf6f33ec1908e6ece97ccb9b031eeb70a804827347e14300c3100cd"
+        },
+        {
+          "name": "moveHeadingToDestination",
+          "signature": "func moveHeadingToDestination(requestID: UUID, reviewID: UUID)",
+          "bytes": 1665,
+          "sha256": "73d814e5159557618c785aefcc1b0e902a175c5bf91beef03b9b8bc0ffd1e92d"
+        },
+        {
+          "name": "setTaskCompletion",
+          "signature": "func setTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem, checked: Bool)",
+          "bytes": 1169,
+          "sha256": "ff40ec6620bf19e8406ab030dad6ad9030c44269064731ee4df6a994361755c3"
+        },
+        {
+          "name": "updateDocumentSearchQuery",
+          "signature": "func updateDocumentSearchQuery(_ query: String)",
+          "bytes": 232,
+          "sha256": "a335861bdb18df81ae727da44497a2de5b12ea4e1b1b80bf7b175139843bdf5a"
+        },
+        {
+          "name": "cancelDocumentSearch",
+          "signature": "func cancelDocumentSearch(clearQuery: Bool = false)",
+          "bytes": 270,
+          "sha256": "43a732caf1ed8c1d17d11a8b692adbe252df7f48583b1d4212538140d5e5a29f"
+        },
+        {
+          "name": "submitDocumentSearch",
+          "signature": "func submitDocumentSearch()",
+          "bytes": 2292,
+          "sha256": "9ba23838eaa4003c484a10800c2c862cc3a98ff36e695e9dc187e7b1ab1190c1"
+        },
+        {
+          "name": "navigateDocumentSearchMatch",
+          "signature": "func navigateDocumentSearchMatch(_ id: String)",
+          "bytes": 1165,
+          "sha256": "3deae7b42038fc874c4ec48e602ef81f4565f414a72c9835bd49ceb3722b35e1"
+        },
+        {
+          "name": "isDisplayedOutlineMatch",
+          "signature": "func isDisplayedOutlineMatch(_ id: String) -> Bool",
+          "bytes": 136,
+          "sha256": "89717a62c26a61f5eab86f9fad0e43195b43975ba1f434b8e62ef69b4b08a1ff"
+        },
+        {
+          "name": "isDisplayedOutlineCollapsed",
+          "signature": "func isDisplayedOutlineCollapsed(_ id: String) -> Bool",
+          "bytes": 183,
+          "sha256": "1303985286b6ca32ffd636ef934adbc3124192c4ec60baef0bccf06bed17da74"
+        },
+        {
+          "name": "displayedOutlineDepth",
+          "signature": "func displayedOutlineDepth(_ row: PinkhaDocumentOutline.Row) -> Int",
+          "bytes": 148,
+          "sha256": "fd71d97b78deffe2e0e0b96733dc75a30026e633b63b48602c9a6d768677374c"
+        },
+        {
+          "name": "acceptsOutlinePresentation",
+          "signature": "private func acceptsOutlinePresentation(_ token: UUID) -> Bool",
+          "bytes": 168,
+          "sha256": "9c126b3c1cd2fd7f2ccafe885742a1a064cd09a7dd77a08fbcff6ed22eb1a045"
+        },
+        {
+          "name": "focusOutline",
+          "signature": "func focusOutline(on id: String, presentedBy token: UUID)",
+          "bytes": 541,
+          "sha256": "26c03a1cd55a383391a4c307a3409e2a393dd60ce8d110cbe1b52c3f972e9dc3"
+        },
+        {
+          "name": "moveOutlineFocusUp",
+          "signature": "func moveOutlineFocusUp(presentedBy token: UUID)",
+          "bytes": 247,
+          "sha256": "03dec133456e4cb862aae1d358c786e971e3c45e3d75977e9afe9e2f4214632c"
+        },
+        {
+          "name": "showFullOutline",
+          "signature": "func showFullOutline(presentedBy token: UUID)",
+          "bytes": 182,
+          "sha256": "05d5091a262fc2a1cc9ab43eb00d524fea1d052d35593f241b54ccbc14dc3367"
+        },
+        {
+          "name": "updateDisplayedOutlineQuery",
+          "signature": "func updateDisplayedOutlineQuery(_ query: String, presentedBy token: UUID)",
+          "bytes": 329,
+          "sha256": "773b3696d2acdb445471010e368084c62f953876cf26c2954d9a39fd382b8c3f"
+        },
+        {
+          "name": "toggleDisplayedOutline",
+          "signature": "func toggleDisplayedOutline(_ id: String, presentedBy token: UUID)",
+          "bytes": 419,
+          "sha256": "6a2bb1970fc9fda0d03ce85fa5cded4e63b44f5711a1e0c6145d99c455003a63"
+        },
+        {
+          "name": "navigateDisplayedOutline",
+          "signature": "func navigateDisplayedOutline(_ id: String, presentedBy token: UUID)",
+          "bytes": 396,
+          "sha256": "8bbd8f8d8a52e65f8b72b4994b38f47336c9db1c94d918285a17045bdc0619a1"
+        },
+        {
+          "name": "rememberDisplayedOutlineScrollAnchor",
+          "signature": "func rememberDisplayedOutlineScrollAnchor(_ id: String?, presentedBy token: UUID)",
+          "bytes": 372,
+          "sha256": "5d1f9118aa4e5a0c2716950530d977e39c68960ddb370c90ef1e7d2d978551f6"
+        },
+        {
+          "name": "retireOutlinePresentation",
+          "signature": "func retireOutlinePresentation()",
+          "bytes": 74,
+          "sha256": "42e7f82fdf4c221f16f1b6ba6bff8b8d40ef6ad9b74dbfa8206848246d5e9166"
+        },
+        {
+          "name": "makeSectionContentsInput",
+          "signature": "private func makeSectionContentsInput(outline: PinkhaDocumentOutline) throws -> PinkhaDocumentSectionContents.Input",
+          "bytes": 299,
+          "sha256": "418c4c123aded4e92a5144ac8a563c994d23f86f040003f5a58afaa81b9c6e37"
+        },
+        {
+          "name": "rebuildSectionContents",
+          "signature": "private func rebuildSectionContents(outline: PinkhaDocumentOutline?)",
+          "bytes": 272,
+          "sha256": "b586bd947252091447e20e208730fda449c157b2ce62e6d557665432daaedb5c"
+        },
+        {
+          "name": "rebuildSectionContentsRows",
+          "signature": "private func rebuildSectionContentsRows()",
+          "bytes": 643,
+          "sha256": "47643ed97569adff252076a9398e8c5aaf9bb9159bce733305f0056ae8062af7"
+        },
+        {
+          "name": "reviewSectionContents",
+          "signature": "func reviewSectionContents(on id: String, presentedBy outlineToken: UUID)",
+          "bytes": 1003,
+          "sha256": "4502a297f6f9c39cd0a1867f66164bc499581dfc6934c68ee546694a191bc616"
+        },
+        {
+          "name": "retireSectionContents",
+          "signature": "func retireSectionContents()",
+          "bytes": 149,
+          "sha256": "57e08137cee44451ce76554e7bbd51e09aec395032902436e0bff88298857f74"
+        },
+        {
+          "name": "acceptsContentPresentation",
+          "signature": "private func acceptsContentPresentation(_ token: UUID, facet: PinkhaSidebarDocumentFacet) -> Bool",
+          "bytes": 257,
+          "sha256": "873ed9eea70386e98fab8bc69a672d4c12736e74dffe4695ea0be6852c849a29"
+        },
+        {
+          "name": "containsDisplayedContent",
+          "signature": "private func containsDisplayedContent(_ id: String, facet: PinkhaSidebarDocumentFacet) -> Bool",
+          "bytes": 476,
+          "sha256": "e422e8a23967425e48fa8c6083f60894b7c073d05c79893b4b47ce564d7dc380"
+        },
+        {
+          "name": "showFullDocumentContents",
+          "signature": "func showFullDocumentContents(presentedBy token: UUID)",
+          "bytes": 256,
+          "sha256": "5bad94a7b782dc2388a3c1629a80d2e4b412fabf81749c423f5edbfa97fba9eb"
+        },
+        {
+          "name": "showSectionContentsFacet",
+          "signature": "func showSectionContentsFacet(_ facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID)",
+          "bytes": 382,
+          "sha256": "53fdd0b30380c4ffc0f0e5b4f80008b5d60598d317e9f14826c24e0b47bb8e21"
+        },
+        {
+          "name": "displayedContentScrollAnchor",
+          "signature": "func displayedContentScrollAnchor(facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID) -> String?",
+          "bytes": 552,
+          "sha256": "10aadbccd000936cde3bb4bfb569b481a0ccfde73a0eabf61a313fd7aa051475"
+        },
+        {
+          "name": "rememberDisplayedContentScrollAnchor",
+          "signature": "func rememberDisplayedContentScrollAnchor(_ id: String?, facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID)",
+          "bytes": 516,
+          "sha256": "21dc78b3d3742ceee416051d327657a191eaf3f06dd2c7c16d33b8cee0f17bbb"
+        },
+        {
+          "name": "navigateDisplayedContent",
+          "signature": "func navigateDisplayedContent(_ id: String, facet: PinkhaSidebarDocumentFacet, presentedBy token: UUID)",
+          "bytes": 272,
+          "sha256": "b205a30234cfa11590b48c94e2a3dd1a538a3f67763be724b4029d192fadce5b"
+        },
+        {
+          "name": "setDisplayedTaskCompletion",
+          "signature": "func setDisplayedTaskCompletion(_ item: PinkhaNativeSidebarItems.TaskItem, checked: Bool, presentedBy token: UUID)",
+          "bytes": 355,
+          "sha256": "daa1be6156ef886487d6a5751f932c0e4c1dce0e0df6685c9e2e2e0a653faf5d"
+        },
+        {
+          "name": "prepareDisplayedAttachment",
+          "signature": "func prepareDisplayedAttachment(_ item: PinkhaNativeSidebarItems.AttachmentItem, presentedBy token: UUID) throws -> PinkhaNativeAttachmentPreview.Request",
+          "bytes": 472,
+          "sha256": "ec624dd5419bf30702f46856bec5609530cbcd47addee32ab189f9a06d5976ff"
+        },
+        {
+          "name": "prepareDisplayedLink",
+          "signature": "func prepareDisplayedLink(_ item: PinkhaNativeSidebarItems.LinkItem, presentedBy token: UUID) throws -> PinkhaNativeLinkedDocument.Request",
+          "bytes": 432,
+          "sha256": "49aa5954f48292f4b8491a4bfe468c42f0ca9b2a18170ed1409889ca6fbba4ac"
+        },
+        {
+          "name": "beginFullDocumentLinkOccurrencesReview",
+          "signature": "func beginFullDocumentLinkOccurrencesReview(presentedBy token: UUID)",
+          "bytes": 382,
+          "sha256": "b4d3885ea76942c362b025e7a76206e95d2d85aa753e40195d120b8401b05575"
+        },
+        {
+          "name": "updateOutlineQuery",
+          "signature": "func updateOutlineQuery(_ query: String)",
+          "bytes": 288,
+          "sha256": "2d5f65168abaf49f93165b59c1bbc2a620f35119eacc750eeb017aba0d4152d4"
+        },
+        {
+          "name": "rememberOutlineScrollAnchor",
+          "signature": "func rememberOutlineScrollAnchor(_ id: String?, displayedQuery: String)",
+          "bytes": 653,
+          "sha256": "81364ce266da3258560c223bc2d04190b9956b0ef7042abaf1f815e19811926a"
+        },
+        {
+          "name": "rebuildOutlineFilter",
+          "signature": "private func rebuildOutlineFilter()",
+          "bytes": 749,
+          "sha256": "276eae5c2c30a2d86c6f7ec0c744242a7472e3cc6dc8033edf1ac8bc02f35e31"
+        },
+        {
+          "name": "toggle",
+          "signature": "func toggle(_ blockID: String)",
+          "bytes": 427,
+          "sha256": "f0e58d55589a1f75bee5fc7bcb18999d40280b93da6af67f960dd61b92d216be"
+        },
+        {
+          "name": "navigate",
+          "signature": "func navigate(_ blockID: String)",
+          "bytes": 722,
+          "sha256": "266de7f9906b47829b58bb35329c7df5f60534c92856624e91d293266a3d664d"
+        },
+        {
+          "name": "rememberFacetScrollAnchor",
+          "signature": "func rememberFacetScrollAnchor(_ blockID: String?, facet: PinkhaSidebarDocumentFacet)",
+          "bytes": 592,
+          "sha256": "9325cc28548adaa909fe9f15e00ec70ae5200f992a0b5643e55a348b30a155db"
+        },
+        {
+          "name": "editorDidScroll",
+          "signature": "func editorDidScroll(firstVisibleBlockID: String)",
+          "bytes": 276,
+          "sha256": "a7f76b777fa9dbff3da854dcdfdbd7ab504599cfa87c318fd0ab41fff023a2fa"
+        },
+        {
+          "name": "setNativeChapter",
+          "signature": "func setNativeChapter(_ blockID: String, expanded: Bool)",
+          "bytes": 215,
+          "sha256": "7ddeba212b2c3b1f6bf3b76da5307d5431127d547a014362fd97b3b5273290d8"
+        },
+        {
+          "name": "reportNavigationFailure",
+          "signature": "func reportNavigationFailure(_ failure: Error)",
+          "bytes": 173,
+          "sha256": "948d966efae671347b96330cf386db69ea5ac6ffddf9f40e1bce9da6a704d926"
+        },
+        {
+          "name": "invalidate",
+          "signature": "func invalidate()",
+          "bytes": 1016,
+          "sha256": "023b77ff70c4f73535112b29dc229b20568c03a0fcf629226002cb92ac03a78a"
+        },
+        {
+          "name": "rebuild",
+          "signature": "private func rebuild()",
+          "bytes": 5884,
+          "sha256": "4cff3c626cb5e028c4712fe92793d17756cd31be814ce3f70f144148c5e7dd82"
+        },
+        {
+          "name": "persist",
+          "signature": "private func persist()",
+          "bytes": 218,
+          "sha256": "63389cb28760f9b431dcc7e05a8854123bf31f0b1308ed9a91ad42538de3593e"
+        },
+        {
+          "name": "text",
+          "signature": "static func text(_ hebrew: String, _ english: String, locale: Locale = .current) -> String",
+          "bytes": 178,
+          "sha256": "821c51f40a872a1b94de271da91af29d4c1d8d43d8398b4ed8753b6b8e097322"
+        },
+        {
+          "name": "headingDestinationControls",
+          "signature": "private func headingDestinationControls(_ review: PinkhaAuthoringSidebarModel.HeadingDestinationReview) -> some View",
+          "bytes": 4527,
+          "sha256": "9b92649a0369ee20ba643921ecc18405ada944f4356f3cca737ae796f32d30e1"
+        },
+        {
+          "name": "headingDestinationPlacementTitle",
+          "signature": "private func headingDestinationPlacementTitle(_ placement: PinkhaHeadingDestinationIntent.Placement) -> String",
+          "bytes": 502,
+          "sha256": "fb90cf34461f678e81843631179ce896326f0c5f8985a9e6519ece6ea1a1c8eb"
+        },
+        {
+          "name": "headingHierarchyControls",
+          "signature": "private func headingHierarchyControls(_ review: PinkhaAuthoringSidebarModel.HeadingHierarchyReview) -> some View",
+          "bytes": 2891,
+          "sha256": "7e756dcf3ab13add1161ba26696b8281feb9d782f37cc1795e3d78c7c1d108e9"
+        },
+        {
+          "name": "headingParagraphControls",
+          "signature": "private func headingParagraphControls(_ review: PinkhaAuthoringSidebarModel.HeadingParagraphReview) -> some View",
+          "bytes": 1770,
+          "sha256": "5dfbd86c08fbed21895f8df6e510c3d84497dd2cd3d286c21d3be7c700f26d80"
+        },
+        {
+          "name": "headingMoveControls",
+          "signature": "private func headingMoveControls(_ review: PinkhaAuthoringSidebarModel.HeadingMoveReview) -> some View",
+          "bytes": 2273,
+          "sha256": "e1bd28b9c40cfa6f0f99dac7308fbd30e78a7063749ae1677314e916760812d5"
+        },
+        {
+          "name": "searchExcerpt",
+          "signature": "private func searchExcerpt(_ match: PinkhaDocumentSearchState.Match) -> AttributedString",
+          "bytes": 373,
+          "sha256": "2e3c6699a91d4161ede91c43b4585fbe4e1878a8c4848b8b881729b0fb9e69e0"
+        },
+        {
+          "name": "linkTitle",
+          "signature": "private func linkTitle(_ item: PinkhaNativeSidebarItems.LinkItem) -> String",
+          "bytes": 136,
+          "sha256": "d44393a3617dc6ec4c44766e9502040712ffd616b04756c4a9fb66a8b368a073"
+        },
+        {
+          "name": "linkStatus",
+          "signature": "private func linkStatus(_ state: PinkhaNativeSidebarItems.LinkItem.TargetState) -> String?",
+          "bytes": 524,
+          "sha256": "15be9c60268b7dbd3ac8f8f3a051c2353d52890a92fec3ae475e8c9105a452ac"
+        },
+        {
+          "name": "linkAccessibilityLabel",
+          "signature": "private func linkAccessibilityLabel(_ item: PinkhaNativeSidebarItems.LinkItem) -> String",
+          "bytes": 198,
+          "sha256": "2aa3300dfd244fc37c8ac7197bfba5c97c5aa638d6b18d5c50b9bc83076af9b3"
+        },
+        {
+          "name": "facetStatus",
+          "signature": "@ViewBuilder private func facetStatus(isEmpty: Bool, empty: String) -> some View",
+          "bytes": 315,
+          "sha256": "dfff0b714d4e95d6a3da613ab082bb22991b28892790885f3d580be784939098"
+        },
+        {
+          "name": "attachmentTitle",
+          "signature": "private func attachmentTitle(_ item: PinkhaNativeSidebarItems.AttachmentItem) -> String",
+          "bytes": 429,
+          "sha256": "18d8627e0d2fbc3351f893875348447fd1368e25ab2b8e36cfc84abab4cc0987"
+        },
+        {
+          "name": "attachmentIcon",
+          "signature": "private func attachmentIcon(_ type: FileContentType) -> String",
+          "bytes": 257,
+          "sha256": "f01654b78ed80d6660166d79cda85244508ff840d17e1dbb4a907c7230cd9941"
+        },
+        {
+          "name": "attachmentStatus",
+          "signature": "private func attachmentStatus(_ state: BlockFileState) -> String?",
+          "bytes": 307,
+          "sha256": "017b171da5ca23fd41e08575d3cfcc5be269e59aa42e2c2c18f36cb259932daf"
+        },
+        {
+          "name": "restoreOutlineScroll",
+          "signature": "private func restoreOutlineScroll(in proxy: ScrollViewProxy)",
+          "bytes": 555,
+          "sha256": "5229ba778fb34e9398ac3f2e85032cae347250bcc6e0d7d11ae1f88ed9b1be83"
+        },
+        {
+          "name": "text",
+          "signature": "private func text(_ he: String, _ en: String) -> String",
+          "bytes": 127,
+          "sha256": "74acf1975c14cc5b2a6a36772ceacca3da2947c3cfbbd2dc78498fc346ca0898"
+        },
+        {
+          "name": "appear",
+          "signature": "@discardableResult func appear() -> UUID?",
+          "bytes": 164,
+          "sha256": "723ed376f9be77851ec23a8be6af56350843cb7ce85b61ecb928b974683e9e63"
+        },
+        {
+          "name": "dismiss",
+          "signature": "@discardableResult func dismiss() -> UUID?",
+          "bytes": 172,
+          "sha256": "243b7f8a36481745220b4d71316ce30b67e351ae7afac2217e4afcd9450f3715"
+        },
+        {
+          "name": "init",
+          "signature": "init(sidebarPresented: Binding<Bool>, inspectorPresented: Bool, onOverlayPresented: (() -> Void)? = nil, onOverlayDismissed: (() -> Void)? = nil, onOverlayPresentedWithIdentity: ((UUID) -> Void)? = nil, onOverlayDismissedWithIdentity: ((UUID) -> Void)? = nil, @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder editor: () -> Editor)",
+          "bytes": 806,
+          "sha256": "dc68037ff2f5e0964eca9fc567798f84c1289659a2435de907dc8aa24722d0d1"
+        }
+      ],
+      "scopedChanged": [
+        {
+          "name": "init",
+          "signature": "init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil, openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil, openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil, openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil, openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil, openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil, openLibraryRecent: ((RecentWidgetType) -> Void)? = nil, libraryNavigationIsAvailable: Bool = true, @ViewBuilder library: () -> Library)",
+          "bytes": 1195,
+          "sha256": "461c8fcbc267852034b76e62ab14eaaf3c0481f990546c0b3678456c42a399cd"
+        },
+        {
+          "name": "libraryRecentActions",
+          "signature": "private func libraryRecentActions(_ open: @escaping (RecentWidgetType) -> Void) -> some View",
+          "bytes": 1057,
+          "sha256": "4ff084a2ccb928e6ca08b1dc046fb4602daa34b452c5a4abd06758f908db75a2"
+        }
+      ]
+    },
+    {
+      "repositoryPath": "AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationTests.swift",
+      "oldFunctionCount": 18,
+      "newFunctionCount": 18,
+      "wholeUnchanged": [
+        {
+          "name": "testRecentOpenDispatchUsesOriginalPageNavigationAndExactCapturedSpace",
+          "signature": "func testRecentOpenDispatchUsesOriginalPageNavigationAndExactCapturedSpace() throws",
+          "bytes": 1135,
+          "sha256": "5ea448de1befe3229caad1c79a73706600347541ce848c8b5f9998b3f773e9ff"
+        },
+        {
+          "name": "testRecentEditDispatchUsesOriginalNativeDestinationWithoutInferringAnObject",
+          "signature": "func testRecentEditDispatchUsesOriginalNativeDestinationWithoutInferringAnObject() throws",
+          "bytes": 888,
+          "sha256": "b9069a61bf5542862a4680a1628510ec0138f01999aecf8f7bf1f52326fed5c1"
+        },
+        {
+          "name": "testEachAbsentOriginalIdentityRejectsLocalAdmission",
+          "signature": "func testEachAbsentOriginalIdentityRejectsLocalAdmission()",
+          "bytes": 684,
+          "sha256": "f2d98de8a80c06289e3d1cd75f6009bff1f9d41864292f588119309dc69477db"
+        },
+        {
+          "name": "testCanonicalEquivalentAccountSpaceDocumentAndWindowAliasesRemainDifferentScopes",
+          "signature": "func testCanonicalEquivalentAccountSpaceDocumentAndWindowAliasesRemainDifferentScopes()",
+          "bytes": 834,
+          "sha256": "874aa97c4f028726d0794c5f4e5cda86239b3293ba5836027f27ed4d7867e3e5"
+        },
+        {
+          "name": "testReplacingAnyOriginalObjectIdentityRejectsTheRetainedIntent",
+          "signature": "func testReplacingAnyOriginalObjectIdentityRejectsTheRetainedIntent() throws",
+          "bytes": 862,
+          "sha256": "9ab8b83d70842a28ef71c5d346c8f6500838077c9121a50d1e26bd2958294776"
+        },
+        {
+          "name": "testCompactAdmissionRequiresAnActualPresentationIdentityAndWideAdmissionRejectsOne",
+          "signature": "func testCompactAdmissionRequiresAnActualPresentationIdentityAndWideAdmissionRejectsOne() throws",
+          "bytes": 882,
+          "sha256": "942c2665746b217fcbe70e9278d8c96ff8b8ffad88a0b5532c65c900f47ffb6d"
+        },
+        {
+          "name": "testKnowingTheExpectedDismissalUUIDCannotConsumeBeforeTheRealCompletion",
+          "signature": "func testKnowingTheExpectedDismissalUUIDCannotConsumeBeforeTheRealCompletion() throws",
+          "bytes": 1021,
+          "sha256": "355edff9e40f01f01698412e0b0c08014e0a4e5ef102e3992c393c5a83c21478"
+        },
+        {
+          "name": "testUnrelatedDismissalCannotRetireOrDispatchTheCurrentCompactRequest",
+          "signature": "func testUnrelatedDismissalCannotRetireOrDispatchTheCurrentCompactRequest() throws",
+          "bytes": 884,
+          "sha256": "c96977a0e27cba91c42d7718298c847e057be84d55a460602739fc035eeef52c"
+        },
+        {
+          "name": "testRepeatedAppearanceOfTheSameSheetDoesNotReplaceItsPendingIntent",
+          "signature": "func testRepeatedAppearanceOfTheSameSheetDoesNotReplaceItsPendingIntent() throws",
+          "bytes": 713,
+          "sha256": "f177ac5c5134553ee7115306897b641b712139d137f153bb7835422ad8ee37eb"
+        },
+        {
+          "name": "testNewActualSheetRetiresOldIntentAndOldDismissalCannotConsumeItsReplacement",
+          "signature": "func testNewActualSheetRetiresOldIntentAndOldDismissalCannotConsumeItsReplacement() throws",
+          "bytes": 1099,
+          "sha256": "c2b29b648f7e1fe0836ceb099ff2941a2ee3abe92ea8ca35ce3fbb3fbf3227e5"
+        },
+        {
+          "name": "testConsumptionPrecedesTheOriginalCallbackAndBlocksSynchronousReentrantDispatch",
+          "signature": "func testConsumptionPrecedesTheOriginalCallbackAndBlocksSynchronousReentrantDispatch() throws",
+          "bytes": 1198,
+          "sha256": "d26f001d815b0f109a46e33799db9522b000ef72ea17b99714882c758040fd7a"
+        },
+        {
+          "name": "testWrongRequestIdentifierCannotConsumeOrEraseTheCurrentRequest",
+          "signature": "func testWrongRequestIdentifierCannotConsumeOrEraseTheCurrentRequest() throws",
+          "bytes": 617,
+          "sha256": "96671f2cb95112a213cfe2344a79ac90a253aca51331e798d11ba2eec15a00d9"
+        },
+        {
+          "name": "testChangedRawSpaceAtActualDismissalDropsTheOldIntentWithoutRetargeting",
+          "signature": "func testChangedRawSpaceAtActualDismissalDropsTheOldIntentWithoutRetargeting() throws",
+          "bytes": 805,
+          "sha256": "92df1e9620a5a38393337c34cd6bae42b4631a680772652ec02e09450f829865"
+        },
+        {
+          "name": "testExplicitRetirementCannotBeRevivedByTheLateMatchingDismissal",
+          "signature": "func testExplicitRetirementCannotBeRevivedByTheLateMatchingDismissal() throws",
+          "bytes": 649,
+          "sha256": "ec7f40e616486e9f01a7b15c8327a137d55bac41e40108e2bd87cf076bf4e9a7"
+        },
+        {
+          "name": "testActualDetachDropsPendingAndCompletedPresentationState",
+          "signature": "func testActualDetachDropsPendingAndCompletedPresentationState() throws",
+          "bytes": 735,
+          "sha256": "b721ad3fb8a50ba2f6be4543cb4075a5aa600f48fd8d8f30d7d9623c606a1de6"
+        },
+        {
+          "name": "testOnlyANewLibraryVisitMayAdmitAnotherIntentAfterDispatch",
+          "signature": "func testOnlyANewLibraryVisitMayAdmitAnotherIntentAfterDispatch() throws",
+          "bytes": 885,
+          "sha256": "01337ab392208a50a6f3b7516e7e5ac894284feba33235501cd00446df3f56e9"
+        },
+        {
+          "name": "testWideIntentCannotBeConsumedThroughAnUnrelatedSheetCallback",
+          "signature": "func testWideIntentCannotBeConsumedThroughAnUnrelatedSheetCallback() throws",
+          "bytes": 622,
+          "sha256": "b3d417f7696a37c6df8add778aca89eecb8404c1be2f07da76583b6b3c08ea39"
+        },
+        {
+          "name": "scope",
+          "signature": "func scope(accountID: String = \"original-account\", spaceID: String = \"original-space\", objectID: String = \"original-document\", windowID: String = \"original-window\", editor: NSObject? = nil, model: NSObject? = nil, document: NSObject? = nil, window: NSObject? = nil, visit: UUID? = nil) -> PinkhaAuthoringLibraryNavigation.Scope",
+          "bytes": 813,
+          "sha256": "38dfd06a5ace2c5c378ede07597ae3fb1e0e0c8f3c33db2e909c6352185a395c"
+        }
+      ],
+      "scopedChanged": []
+    },
+    {
+      "repositoryPath": "AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationLifetimeTests.swift",
+      "oldFunctionCount": 22,
+      "newFunctionCount": 28,
+      "wholeUnchanged": [
+        {
+          "name": "testActualPresentationRetiresBeforeItsCompletionIsForwarded",
+          "signature": "func testActualPresentationRetiresBeforeItsCompletionIsForwarded() throws",
+          "bytes": 602,
+          "sha256": "60cf59f9a5bb72dc04b727c4d5adc37b0ed5f0f04b62edb22be9be9f2a94af4e"
+        },
+        {
+          "name": "testDismissalBeforeAppearanceStillRetiresTheOldActualPresentation",
+          "signature": "func testDismissalBeforeAppearanceStillRetiresTheOldActualPresentation()",
+          "bytes": 464,
+          "sha256": "0ef6818e01dd96fb7d8b5ce4a50ffff1e2c492fab2d1a8b041c2cfaeb66810dd"
+        },
+        {
+          "name": "testRepeatedContentAppearanceDoesNotCreateAnotherSheetIdentity",
+          "signature": "func testRepeatedContentAppearanceDoesNotCreateAnotherSheetIdentity() throws",
+          "bytes": 448,
+          "sha256": "40268bbfcac1abed3e046da58f70dd12a0353d3a023a2b5a8ee4899edcbd4ad0"
+        },
+        {
+          "name": "testActualOldPresentationCannotAcknowledgeANewLibraryRequest",
+          "signature": "func testActualOldPresentationCannotAcknowledgeANewLibraryRequest() throws",
+          "bytes": 1447,
+          "sha256": "677502febb8f6e908239e071cf893eed3d17066fa7ea6febdf5bf39ab9bc33d1"
+        },
+        {
+          "name": "testLibraryToDocumentAndBackRetiresTheCapturedVisitSynchronously",
+          "signature": "func testLibraryToDocumentAndBackRetiresTheCapturedVisitSynchronously() throws",
+          "bytes": 763,
+          "sha256": "ffe7121b81d421f6b63ccdcfe73071b538f7ae9faac91c677da28fdaf96b2c40"
+        },
+        {
+          "name": "testSamePageAndUnchangedStateAssignmentsDoNotCreateAReacceptLoop",
+          "signature": "func testSamePageAndUnchangedStateAssignmentsDoNotCreateAReacceptLoop()",
+          "bytes": 455,
+          "sha256": "f655c4abe61753fc281bf889baa85819350ba90a1db08d69aa68c93b75839e34"
+        },
+        {
+          "name": "testAdmittedCompactCloseKeepsTheVisitUntilActualDismissal",
+          "signature": "func testAdmittedCompactCloseKeepsTheVisitUntilActualDismissal() throws",
+          "bytes": 1035,
+          "sha256": "70a878ca795b5950b0dbb30eccb41f99cb6a40eec2fd3bb5f3ca9e7d7e39caa6"
+        },
+        {
+          "name": "testCoalescedCloseAndReopenStillInvalidatesTheOldVisitBeforeAnyRender",
+          "signature": "func testCoalescedCloseAndReopenStillInvalidatesTheOldVisitBeforeAnyRender() throws",
+          "bytes": 924,
+          "sha256": "e6cd7da38ce02e856513ba0c49932ceedf3c06d19e67d0f174f667e8b77452ae"
+        },
+        {
+          "name": "testOriginalModelLifetimeRefusesClosedOrRetiredDocumentAvailability",
+          "signature": "func testOriginalModelLifetimeRefusesClosedOrRetiredDocumentAvailability()",
+          "bytes": 894,
+          "sha256": "2218cfe01366171aa0cc47d74440e4a28d4d6fca3a668befb2a0921ba78ec11a"
+        },
+        {
+          "name": "testOriginalModelInvalidationRotatesTheVisitAndRejectsItsRetainedIntent",
+          "signature": "func testOriginalModelInvalidationRotatesTheVisitAndRejectsItsRetainedIntent() throws",
+          "bytes": 639,
+          "sha256": "01b822ca8c6d7b94f27f52c4034667ac1c13cf1a90c291dcdcf1991842a21dfd"
+        },
+        {
+          "name": "testUnrelatedDocumentFacetPreferenceDoesNotRelabelTheCurrentLibraryVisit",
+          "signature": "func testUnrelatedDocumentFacetPreferenceDoesNotRelabelTheCurrentLibraryVisit()",
+          "bytes": 490,
+          "sha256": "e7261e384a91e6091eaeecf8c37eb54aad70df1a0d7793a9e0111f14c377633d"
+        },
+        {
+          "name": "testRealCoalescedNativePublicationPreservesTheLibraryVisitAndUpdatesOriginalRows",
+          "signature": "func testRealCoalescedNativePublicationPreservesTheLibraryVisitAndUpdatesOriginalRows() async",
+          "bytes": 948,
+          "sha256": "2e1420682ac7b16160730205f666d0ec26b22a50ecf83b019b4e8e9075f2dd0c"
+        },
+        {
+          "name": "testLocalVisitUUIDCannotSupplyAbsentOriginalAccountOrWindowIdentity",
+          "signature": "func testLocalVisitUUIDCannotSupplyAbsentOriginalAccountOrWindowIdentity()",
+          "bytes": 726,
+          "sha256": "1e04a705999df12ed182d5fb7180cb5bbc329f168565af9f26fcffbee25298c5"
+        },
+        {
+          "name": "init",
+          "signature": "init(accountID: String = \"library-account\", windowID: String = \"library-window\")",
+          "bytes": 770,
+          "sha256": "0bc3f1467693b444d90c1a182e5b4635c4f03e43fe2fbd0dd0c37b9744fbc45f"
+        },
+        {
+          "name": "finish",
+          "signature": "func finish()",
+          "bytes": 111,
+          "sha256": "63417088349a54b4442057405703f967f4cf8cf4cbcc2543828a69cf9f036ac6"
+        },
+        {
+          "name": "init",
+          "signature": "init()",
+          "bytes": 53,
+          "sha256": "2a13bf447bf7ec2af95c3ad584b5c144f66367494a5bbab7fd6e72d0d1dc8231"
+        },
+        {
+          "name": "subscibeFor",
+          "signature": "func subscibeFor(update: [BaseDocumentUpdate]) -> AnyPublisher<[BaseDocumentUpdate], Never>",
+          "bytes": 344,
+          "sha256": "5a814f6a716f57c5212586b201f652d9b1ce8483045357be38b8bcf0d5a48417"
+        },
+        {
+          "name": "replaceHeading",
+          "signature": "func replaceHeading(_ id: String, emit: Bool = true)",
+          "bytes": 646,
+          "sha256": "bed52d53f65fe13ab016c3368c65ca5f1bf4226fae3e6fc245e3afd2c3537a42"
+        },
+        {
+          "name": "setOpened",
+          "signature": "func setOpened(_ value: Bool)",
+          "bytes": 70,
+          "sha256": "657bc305cd579358b6f9d32fddedfc8bafb4b373f27d43c66151d853cda4d367"
+        },
+        {
+          "name": "open",
+          "signature": "@MainActor func open() async throws",
+          "bytes": 59,
+          "sha256": "159c3c441a54470c9aee32081cb6a9327ed6e3551727657de2a6530f5267d6dd"
+        },
+        {
+          "name": "update",
+          "signature": "@MainActor func update() async throws",
+          "bytes": 71,
+          "sha256": "aa89024dc72d8e2edd98ad41148cbfb5c4c3c110535f974b379cc1214e749a25"
+        },
+        {
+          "name": "close",
+          "signature": "@MainActor func close() async throws",
+          "bytes": 88,
+          "sha256": "bdab203fd9583f801a9ebd3f2478bd26afa744b0ea420d3525e6c67b0b27317b"
+        }
+      ],
+      "scopedChanged": []
+    }
+  ],
+  "fixtures": [
+    {
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-library-recent-navigation-r1/correction-rendered-action-r2/source/AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationTests.swift",
+      "bytes": 15921,
+      "sha256": "450ccf32c8e5c62f573e4fe037c6ddd9a47a08495bfeb332550932c79ea32698",
+      "gitBlob": "044ae3199e3566e84b75d8c4342b9923aed86cea",
+      "repositoryPath": "AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationTests.swift",
+      "methods": [
+        {
+          "name": "testRecentOpenDispatchUsesOriginalPageNavigationAndExactCapturedSpace",
+          "signature": "func testRecentOpenDispatchUsesOriginalPageNavigationAndExactCapturedSpace() throws",
+          "bytes": 1135,
+          "sha256": "5ea448de1befe3229caad1c79a73706600347541ce848c8b5f9998b3f773e9ff",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 3,
+          "XCTFailCalls": 1,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testRecentEditDispatchUsesOriginalNativeDestinationWithoutInferringAnObject",
+          "signature": "func testRecentEditDispatchUsesOriginalNativeDestinationWithoutInferringAnObject() throws",
+          "bytes": 888,
+          "sha256": "b9069a61bf5542862a4680a1628510ec0138f01999aecf8f7bf1f52326fed5c1",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 2,
+          "XCTFailCalls": 1,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testEachAbsentOriginalIdentityRejectsLocalAdmission",
+          "signature": "func testEachAbsentOriginalIdentityRejectsLocalAdmission()",
+          "bytes": 684,
+          "sha256": "f2d98de8a80c06289e3d1cd75f6009bff1f9d41864292f588119309dc69477db",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testCanonicalEquivalentAccountSpaceDocumentAndWindowAliasesRemainDifferentScopes",
+          "signature": "func testCanonicalEquivalentAccountSpaceDocumentAndWindowAliasesRemainDifferentScopes()",
+          "bytes": 834,
+          "sha256": "874aa97c4f028726d0794c5f4e5cda86239b3293ba5836027f27ed4d7867e3e5",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testReplacingAnyOriginalObjectIdentityRejectsTheRetainedIntent",
+          "signature": "func testReplacingAnyOriginalObjectIdentityRejectsTheRetainedIntent() throws",
+          "bytes": 862,
+          "sha256": "9ab8b83d70842a28ef71c5d346c8f6500838077c9121a50d1e26bd2958294776",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testCompactAdmissionRequiresAnActualPresentationIdentityAndWideAdmissionRejectsOne",
+          "signature": "func testCompactAdmissionRequiresAnActualPresentationIdentityAndWideAdmissionRejectsOne() throws",
+          "bytes": 882,
+          "sha256": "942c2665746b217fcbe70e9278d8c96ff8b8ffad88a0b5532c65c900f47ffb6d",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 2,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testKnowingTheExpectedDismissalUUIDCannotConsumeBeforeTheRealCompletion",
+          "signature": "func testKnowingTheExpectedDismissalUUIDCannotConsumeBeforeTheRealCompletion() throws",
+          "bytes": 1021,
+          "sha256": "355edff9e40f01f01698412e0b0c08014e0a4e5ef102e3992c393c5a83c21478",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 3,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testUnrelatedDismissalCannotRetireOrDispatchTheCurrentCompactRequest",
+          "signature": "func testUnrelatedDismissalCannotRetireOrDispatchTheCurrentCompactRequest() throws",
+          "bytes": 884,
+          "sha256": "c96977a0e27cba91c42d7718298c847e057be84d55a460602739fc035eeef52c",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testRepeatedAppearanceOfTheSameSheetDoesNotReplaceItsPendingIntent",
+          "signature": "func testRepeatedAppearanceOfTheSameSheetDoesNotReplaceItsPendingIntent() throws",
+          "bytes": 713,
+          "sha256": "f177ac5c5134553ee7115306897b641b712139d137f153bb7835422ad8ee37eb",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testNewActualSheetRetiresOldIntentAndOldDismissalCannotConsumeItsReplacement",
+          "signature": "func testNewActualSheetRetiresOldIntentAndOldDismissalCannotConsumeItsReplacement() throws",
+          "bytes": 1099,
+          "sha256": "c2b29b648f7e1fe0836ceb099ff2941a2ee3abe92ea8ca35ce3fbb3fbf3227e5",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 2,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testConsumptionPrecedesTheOriginalCallbackAndBlocksSynchronousReentrantDispatch",
+          "signature": "func testConsumptionPrecedesTheOriginalCallbackAndBlocksSynchronousReentrantDispatch() throws",
+          "bytes": 1198,
+          "sha256": "d26f001d815b0f109a46e33799db9522b000ef72ea17b99714882c758040fd7a",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 2,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testWrongRequestIdentifierCannotConsumeOrEraseTheCurrentRequest",
+          "signature": "func testWrongRequestIdentifierCannotConsumeOrEraseTheCurrentRequest() throws",
+          "bytes": 617,
+          "sha256": "96671f2cb95112a213cfe2344a79ac90a253aca51331e798d11ba2eec15a00d9",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testChangedRawSpaceAtActualDismissalDropsTheOldIntentWithoutRetargeting",
+          "signature": "func testChangedRawSpaceAtActualDismissalDropsTheOldIntentWithoutRetargeting() throws",
+          "bytes": 805,
+          "sha256": "92df1e9620a5a38393337c34cd6bae42b4631a680772652ec02e09450f829865",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testExplicitRetirementCannotBeRevivedByTheLateMatchingDismissal",
+          "signature": "func testExplicitRetirementCannotBeRevivedByTheLateMatchingDismissal() throws",
+          "bytes": 649,
+          "sha256": "ec7f40e616486e9f01a7b15c8327a137d55bac41e40108e2bd87cf076bf4e9a7",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testActualDetachDropsPendingAndCompletedPresentationState",
+          "signature": "func testActualDetachDropsPendingAndCompletedPresentationState() throws",
+          "bytes": 735,
+          "sha256": "b721ad3fb8a50ba2f6be4543cb4075a5aa600f48fd8d8f30d7d9623c606a1de6",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testOnlyANewLibraryVisitMayAdmitAnotherIntentAfterDispatch",
+          "signature": "func testOnlyANewLibraryVisitMayAdmitAnotherIntentAfterDispatch() throws",
+          "bytes": 885,
+          "sha256": "01337ab392208a50a6f3b7516e7e5ac894284feba33235501cd00446df3f56e9",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 2,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testWideIntentCannotBeConsumedThroughAnUnrelatedSheetCallback",
+          "signature": "func testWideIntentCannotBeConsumedThroughAnUnrelatedSheetCallback() throws",
+          "bytes": 622,
+          "sha256": "b3d417f7696a37c6df8add778aca89eecb8404c1be2f07da76583b6b3c08ea39",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        }
+      ]
+    },
+    {
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-library-recent-navigation-r1/correction-rendered-action-r2/source/AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationLifetimeTests.swift",
+      "bytes": 22716,
+      "sha256": "84c228bc6a6cabd0721eced39c12aad46595fcf88f759fcb50b101f68a1f58a3",
+      "gitBlob": "0adab1c7cf5d9a7d48fb0c783e47a04e0ff3f5a5",
+      "repositoryPath": "AnytypeTests/Pinkha/Authoring/PinkhaAuthoringLibraryNavigationLifetimeTests.swift",
+      "methods": [
+        {
+          "name": "testActualPresentationRetiresBeforeItsCompletionIsForwarded",
+          "signature": "func testActualPresentationRetiresBeforeItsCompletionIsForwarded() throws",
+          "bytes": 602,
+          "sha256": "60cf59f9a5bb72dc04b727c4d5adc37b0ed5f0f04b62edb22be9be9f2a94af4e",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 2,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testDismissalBeforeAppearanceStillRetiresTheOldActualPresentation",
+          "signature": "func testDismissalBeforeAppearanceStillRetiresTheOldActualPresentation()",
+          "bytes": 464,
+          "sha256": "0ef6818e01dd96fb7d8b5ce4a50ffff1e2c492fab2d1a8b041c2cfaeb66810dd",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testRepeatedContentAppearanceDoesNotCreateAnotherSheetIdentity",
+          "signature": "func testRepeatedContentAppearanceDoesNotCreateAnotherSheetIdentity() throws",
+          "bytes": 448,
+          "sha256": "40268bbfcac1abed3e046da58f70dd12a0353d3a023a2b5a8ee4899edcbd4ad0",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testActualOldPresentationCannotAcknowledgeANewLibraryRequest",
+          "signature": "func testActualOldPresentationCannotAcknowledgeANewLibraryRequest() throws",
+          "bytes": 1447,
+          "sha256": "677502febb8f6e908239e071cf893eed3d17066fa7ea6febdf5bf39ab9bc33d1",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 6,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testLibraryToDocumentAndBackRetiresTheCapturedVisitSynchronously",
+          "signature": "func testLibraryToDocumentAndBackRetiresTheCapturedVisitSynchronously() throws",
+          "bytes": 763,
+          "sha256": "ffe7121b81d421f6b63ccdcfe73071b538f7ae9faac91c677da28fdaf96b2c40",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testSamePageAndUnchangedStateAssignmentsDoNotCreateAReacceptLoop",
+          "signature": "func testSamePageAndUnchangedStateAssignmentsDoNotCreateAReacceptLoop()",
+          "bytes": 455,
+          "sha256": "f655c4abe61753fc281bf889baa85819350ba90a1db08d69aa68c93b75839e34",
+          "XCTAssertCalls": 2,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testAdmittedCompactCloseKeepsTheVisitUntilActualDismissal",
+          "signature": "func testAdmittedCompactCloseKeepsTheVisitUntilActualDismissal() throws",
+          "bytes": 1035,
+          "sha256": "70a878ca795b5950b0dbb30eccb41f99cb6a40eec2fd3bb5f3ca9e7d7e39caa6",
+          "XCTAssertCalls": 6,
+          "XCTUnwrapCalls": 3,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testCoalescedCloseAndReopenStillInvalidatesTheOldVisitBeforeAnyRender",
+          "signature": "func testCoalescedCloseAndReopenStillInvalidatesTheOldVisitBeforeAnyRender() throws",
+          "bytes": 924,
+          "sha256": "e6cd7da38ce02e856513ba0c49932ceedf3c06d19e67d0f174f667e8b77452ae",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testOriginalModelLifetimeRefusesClosedOrRetiredDocumentAvailability",
+          "signature": "func testOriginalModelLifetimeRefusesClosedOrRetiredDocumentAvailability()",
+          "bytes": 894,
+          "sha256": "2218cfe01366171aa0cc47d74440e4a28d4d6fca3a668befb2a0921ba78ec11a",
+          "XCTAssertCalls": 7,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testOriginalModelInvalidationRotatesTheVisitAndRejectsItsRetainedIntent",
+          "signature": "func testOriginalModelInvalidationRotatesTheVisitAndRejectsItsRetainedIntent() throws",
+          "bytes": 639,
+          "sha256": "01b822ca8c6d7b94f27f52c4034667ac1c13cf1a90c291dcdcf1991842a21dfd",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testUnrelatedDocumentFacetPreferenceDoesNotRelabelTheCurrentLibraryVisit",
+          "signature": "func testUnrelatedDocumentFacetPreferenceDoesNotRelabelTheCurrentLibraryVisit()",
+          "bytes": 490,
+          "sha256": "e7261e384a91e6091eaeecf8c37eb54aad70df1a0d7793a9e0111f14c377633d",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testRealCoalescedNativePublicationPreservesTheLibraryVisitAndUpdatesOriginalRows",
+          "signature": "func testRealCoalescedNativePublicationPreservesTheLibraryVisitAndUpdatesOriginalRows() async",
+          "bytes": 948,
+          "sha256": "2e1420682ac7b16160730205f666d0ec26b22a50ecf83b019b4e8e9075f2dd0c",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testLocalVisitUUIDCannotSupplyAbsentOriginalAccountOrWindowIdentity",
+          "signature": "func testLocalVisitUUIDCannotSupplyAbsentOriginalAccountOrWindowIdentity()",
+          "bytes": 726,
+          "sha256": "1e04a705999df12ed182d5fb7180cb5bbc329f168565af9f26fcffbee25298c5",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testRetainedProductionButtonCallbackCannotBeginAfterCoalescedCloseAndReopen",
+          "signature": "func testRetainedProductionButtonCallbackCannotBeginAfterCoalescedCloseAndReopen()",
+          "bytes": 1144,
+          "sha256": "cef9cff388e7fd9ed2aeb1e25e6308286d01ea3f08bf1b74d8122516b580ded3",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testRetainedProductionButtonCallbackCannotBeginAfterLibraryDocumentLibrary",
+          "signature": "func testRetainedProductionButtonCallbackCannotBeginAfterLibraryDocumentLibrary()",
+          "bytes": 990,
+          "sha256": "3843da31b8cf0fc85f6c8d47131000808bf62f7763b774852290387ddf4964ec",
+          "XCTAssertCalls": 5,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testRetainedProductionCallbackCannotBindAnotherLiveOriginalSidebar",
+          "signature": "func testRetainedProductionCallbackCannotBindAnotherLiveOriginalSidebar() throws",
+          "bytes": 1805,
+          "sha256": "28a5db8189462909837f210d5e2142346f287435825dbbac0a5e4df5d31e660e",
+          "XCTAssertCalls": 8,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testCurrentProductionCallbackAdmitsOnceAndWaitsForActualMatchingDismissal",
+          "signature": "func testCurrentProductionCallbackAdmitsOnceAndWaitsForActualMatchingDismissal() throws",
+          "bytes": 2418,
+          "sha256": "1f43bd71a1334ec71625b1fa2a06a192110a3a0f572067937ba40ce880469a32",
+          "XCTAssertCalls": 11,
+          "XCTUnwrapCalls": 4,
+          "XCTFailCalls": 1,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testProductionCallbackRejectsClosedNoncurrentAndRetiredOriginalModel",
+          "signature": "func testProductionCallbackRejectsClosedNoncurrentAndRetiredOriginalModel()",
+          "bytes": 833,
+          "sha256": "d2b396e9d380735664de8989e74e378f6a7c449faaaaef83d9678381c63b5bc5",
+          "XCTAssertCalls": 4,
+          "XCTUnwrapCalls": 0,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        },
+        {
+          "name": "testHostOriginGateRechecksTheCapturedVisitAfterCallbackForwarding",
+          "signature": "func testHostOriginGateRechecksTheCapturedVisitAfterCallbackForwarding() throws",
+          "bytes": 1108,
+          "sha256": "617568ae94c520da917f3d679c3052b3adaade152213fd8e735b83db4fe82610",
+          "XCTAssertCalls": 3,
+          "XCTUnwrapCalls": 1,
+          "XCTFailCalls": 0,
+          "status": "NOT_RUN"
+        }
+      ]
+    }
+  ],
+  "old30WholeMethodsPreserved": true,
+  "original64And37ProtectedBodies": "Inherited exact R1 conservation3ddc and independent2f543995, no duplicate semantic review",
+  "methodCount": 36,
+  "assertionCalls": {
+    "XCTAssertCalls": 169,
+    "XCTUnwrapCalls": 45,
+    "XCTFailCalls": 3
+  },
+  "acceptance": "Swift/App/Native/mounted/CI/RTL NOT_RUN",
+  "lexicalAnalysisIsNotSwiftCompilation": true
+}

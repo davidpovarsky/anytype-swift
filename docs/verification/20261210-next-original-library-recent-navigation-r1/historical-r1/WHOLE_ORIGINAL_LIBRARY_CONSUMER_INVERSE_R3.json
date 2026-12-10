@@ -1,0 +1,194 @@
+{
+  "schema": "whole-original-library-two-consumer-inverse-v1",
+  "baseCommit": "1da0b5c97818fcb1f341c67c7db5f4ec4b2b3539",
+  "paths": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringNativeHost.swift",
+      "beforeBytes": 29514,
+      "beforeSHA256": "bc2cf2de1ef1253cadeadce1e66ac1ac0fb1b5c887baee8c59301de201f59470",
+      "afterBytes": 39324,
+      "afterSHA256": "a956889b8fb3cad104448ab8bd3106c3c19442a9eac664f377c343e5973e9ded",
+      "afterGitBlob": "2fcc2f1df9047c56dd292f9f4cc7ffe4e2c3d454",
+      "operations": [
+        {
+          "label": "original local one-use Library dispatch state",
+          "before": "/// Presentation lifetime only.",
+          "after": "/// Local presentation and dispatch bookkeeping only. Native account/owner,\n/// document and UIKit presentation authority are revalidated by the real Host.\nstruct PinkhaAuthoringLibraryNavigation {\n    struct Scope: Equatable {\n        let accountID: String\n        let spaceID: String\n        let objectID: String\n        let windowID: String\n        let editorIdentity: ObjectIdentifier\n        let modelIdentity: ObjectIdentifier\n        let documentIdentity: ObjectIdentifier\n        let windowIdentity: ObjectIdentifier\n        let libraryPresentationID: UUID\n\n        var hasRequiredIDs: Bool {\n            !accountID.isEmpty && !spaceID.isEmpty && !objectID.isEmpty && !windowID.isEmpty\n        }\n\n        static func == (lhs: Scope, rhs: Scope) -> Bool {\n            lhs.accountID.utf8.elementsEqual(rhs.accountID.utf8)\n                && lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8)\n                && lhs.objectID.utf8.elementsEqual(rhs.objectID.utf8)\n                && lhs.windowID.utf8.elementsEqual(rhs.windowID.utf8)\n                && lhs.editorIdentity == rhs.editorIdentity\n                && lhs.modelIdentity == rhs.modelIdentity\n                && lhs.documentIdentity == rhs.documentIdentity\n                && lhs.windowIdentity == rhs.windowIdentity\n                && lhs.libraryPresentationID == rhs.libraryPresentationID\n        }\n    }\n\n    struct Request {\n        let id = UUID()\n        let destination: RecentWidgetType\n        let scope: Scope\n        let overlayID: UUID?\n\n        var screen: ScreenData {\n            .editor(destination.editorScreenData(spaceId: scope.spaceID))\n        }\n    }\n\n    private(set) var pending: Request?\n    private(set) var activeOverlayID: UUID?\n    private(set) var completedOverlayID: UUID?\n    private var consumedScope: Scope?\n\n    mutating func overlayDidPresent(_ id: UUID) {\n        guard activeOverlayID != id else { return }\n        pending = nil\n        activeOverlayID = id\n        completedOverlayID = nil\n    }\n\n    /// Only the actual sheet's identity-bearing onDismiss calls this in the Host.\n    @discardableResult\n    mutating func overlayDidDismiss(_ id: UUID) -> Bool {\n        guard activeOverlayID == id else { return false }\n        activeOverlayID = nil\n        completedOverlayID = id\n        return true\n    }\n\n    func canBegin(scope: Scope, requiresOverlay: Bool) -> Bool {\n        scope.hasRequiredIDs && pending == nil && consumedScope != scope\n            && (requiresOverlay ? activeOverlayID != nil : activeOverlayID == nil)\n    }\n\n    mutating func begin(destination: RecentWidgetType, scope: Scope, requiresOverlay: Bool) -> Request? {\n        guard canBegin(scope: scope, requiresOverlay: requiresOverlay) else { return nil }\n        let request = Request(destination: destination, scope: scope,\n            overlayID: requiresOverlay ? activeOverlayID : nil)\n        pending = request\n        return request\n    }\n\n    /// Take before invoking PageNavigation. It returns a dispatch intent, never a\n    /// native completion, persistence acknowledgement or permission substitute.\n    mutating func take(id: UUID, currentScope: Scope, dismissedOverlayID: UUID?) -> Request? {\n        guard let request = pending, request.id == id else { return nil }\n        guard request.scope == currentScope, currentScope.hasRequiredIDs else {\n            pending = nil\n            return nil\n        }\n        guard activeOverlayID == nil else { return nil }\n        if let required = request.overlayID {\n            guard dismissedOverlayID == required, completedOverlayID == required else { return nil }\n        } else {\n            guard dismissedOverlayID == nil else { return nil }\n        }\n        pending = nil\n        consumedScope = request.scope\n        return request\n    }\n\n    mutating func retire() { pending = nil }\n\n    mutating func detach() {\n        pending = nil\n        activeOverlayID = nil\n        completedOverlayID = nil\n        consumedScope = nil\n    }\n}\n\n/// Presentation lifetime only."
+        },
+        {
+          "label": "Host stores original context separately from local intent",
+          "before": "    private var navigationEpoch: UInt64 = 0\n",
+          "after": "    private var navigationEpoch: UInt64 = 0\n    @Published private var libraryNavigation = PinkhaAuthoringLibraryNavigation()\n    private var libraryRequestContext: (id: UUID, epoch: UInt64, context: PinkhaNativeBlockNavigation.Context)?\n"
+        },
+        {
+          "label": "explicit presentation request retires prior Library intent",
+          "before": "    func showSidebar(page: PinkhaSidebarPage? = nil) {\n        guard let sidebar else { return }\n",
+          "after": "    func showSidebar(page: PinkhaSidebarPage? = nil) {\n        guard let sidebar else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "explicit close retires Library intent",
+          "before": "    func hideSidebar() { sidebarPresented = false }\n",
+          "after": "    func hideSidebar() {\n        retireLibraryNavigation()\n        sidebarPresented = false\n    }\n"
+        },
+        {
+          "label": "superseding original action func openTools() {",
+          "before": "    func openTools() {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n",
+          "after": "    func openTools() {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "superseding original action func inspectorDidChange(_ presented: Bool) {",
+          "before": "    func inspectorDidChange(_ presented: Bool) {\n        guard presented else { return }\n",
+          "after": "    func inspectorDidChange(_ presented: Bool) {\n        guard presented else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "superseding original action func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request) {",
+          "before": "    func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n",
+          "after": "    func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "superseding original action func openBacklinks(_ request: PinkhaNativeBacklinks.Request) {",
+          "before": "    func openBacklinks(_ request: PinkhaNativeBacklinks.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n",
+          "after": "    func openBacklinks(_ request: PinkhaNativeBacklinks.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "superseding original action func openLinkedDocument(_ request: PinkhaNativeLinkedDocument.Request) {",
+          "before": "    func openLinkedDocument(_ request: PinkhaNativeLinkedDocument.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n",
+          "after": "    func openLinkedDocument(_ request: PinkhaNativeLinkedDocument.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "superseding original action func openSourceLocation(_ request: PinkhaNativeSourceLocations.Request) {",
+          "before": "    func openSourceLocation(_ request: PinkhaNativeSourceLocations.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n",
+          "after": "    func openSourceLocation(_ request: PinkhaNativeSourceLocations.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "superseding original action func openAttachmentPreview(_ request: PinkhaNativeAttachmentPreview.Request) {",
+          "before": "    func openAttachmentPreview(_ request: PinkhaNativeAttachmentPreview.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n",
+          "after": "    func openAttachmentPreview(_ request: PinkhaNativeAttachmentPreview.Request) {\n        guard scopeIsCurrent(), !inspectorPresented else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "superseding original action private func navigate(_ blockID: String, expanded: Bool?) {",
+          "before": "    private func navigate(_ blockID: String, expanded: Bool?) {\n        guard canNavigate(blockID), let editor else { return }\n",
+          "after": "    private func navigate(_ blockID: String, expanded: Bool?) {\n        guard canNavigate(blockID), let editor else { return }\n        retireLibraryNavigation()\n"
+        },
+        {
+          "label": "actual source detach retires Library state",
+          "before": "    private func detach() {\n",
+          "after": "    private func detach() {\n        libraryRequestContext = nil\n        libraryNavigation.detach()\n"
+        },
+        {
+          "label": "original Host Library admission and actual dismissal handoff",
+          "before": "    func openTools() {\n",
+          "after": "    var canOpenLibraryRecent: Bool {\n        guard !inspectorPresented, let scope = currentLibraryScope(),\n              mountedSidebar?.state.isPresented == true else { return false }\n        return libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented)\n    }\n\n    func openLibraryRecent(_ destination: RecentWidgetType) {\n        guard !Task.isCancelled, scopeIsCurrent(), !inspectorPresented,\n              mountedSidebar?.state.isPresented == true, let editor,\n              let scope = currentLibraryScope(),\n              libraryNavigation.canBegin(scope: scope, requiresOverlay: overlayPresented) else { return }\n        do {\n            // This is the original owner-bound Context, not a local UI UUID.\n            let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .documentOnly)\n            try context.validate()\n            guard let request = libraryNavigation.begin(destination: destination, scope: scope,\n                                                        requiresOverlay: overlayPresented) else { return }\n            navigationTask?.cancel(); navigationEpoch &+= 1\n            pendingNavigation = nil; toolsAfterOverlayDismissal = false\n            pendingAssociation = nil; pendingBacklinks = nil\n            pendingLinkedDocument = nil; pendingAttachmentPreview = nil; pendingSourceLocation = nil\n            libraryRequestContext = (request.id, navigationEpoch, context)\n            if request.overlayID != nil {\n                // Do not call the explicit-user-close action: this admitted request\n                // owns the closing transition and still waits for real onDismiss.\n                sidebarPresented = false\n            } else {\n                openLibraryRecentIfCurrent(id: request.id, dismissedOverlayID: nil)\n            }\n        } catch {\n            retireLibraryNavigation()\n            guard scopeIsCurrent(), !inspectorPresented else { return }\n            mountedSidebar?.reportNavigationFailure(error)\n        }\n    }\n\n    private func currentLibraryScope() -> PinkhaAuthoringLibraryNavigation.Scope? {\n        guard scopeIsCurrent(), let sidebar = mountedSidebar, sidebar.state.page == .library,\n              let editor, let originalModel, let document, let window else { return nil }\n        return .init(accountID: accountID, spaceID: spaceID, objectID: objectID, windowID: windowID,\n            editorIdentity: ObjectIdentifier(editor), modelIdentity: ObjectIdentifier(originalModel),\n            documentIdentity: ObjectIdentifier(document), windowIdentity: ObjectIdentifier(window),\n            libraryPresentationID: sidebar.libraryPresentationID)\n    }\n\n    private func openLibraryRecentIfCurrent(id: UUID, dismissedOverlayID: UUID?) {\n        guard !Task.isCancelled, !inspectorPresented, let scope = currentLibraryScope(),\n              let retained = libraryRequestContext, retained.id == id,\n              retained.epoch == navigationEpoch, let editor, let navigation = pageNavigation else {\n            retireLibraryNavigation()\n            return\n        }\n        do {\n            try retained.context.validate()\n            let uncovered = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .uncovered)\n            try uncovered.validate()\n            guard let request = libraryNavigation.take(id: id, currentScope: scope,\n                                                       dismissedOverlayID: dismissedOverlayID) else {\n                retireLibraryNavigation()\n                return\n            }\n            // Consume before invoking the existing Void callback. Reentrancy cannot\n            // dispatch again; loading/Back/App completion remain native boundaries.\n            libraryRequestContext = nil\n            navigation.open(request.screen)\n        } catch {\n            retireLibraryNavigation()\n            guard scopeIsCurrent(), !inspectorPresented else { return }\n            mountedSidebar?.reportNavigationFailure(error)\n            if editor.presentedViewController == nil { showSidebar() }\n        }\n    }\n\n    private func retireLibraryNavigation() {\n        libraryRequestContext = nil\n        libraryNavigation.retire()\n    }\n\n    /// Identity comes from the original sheet's actual appearance, not a timer.\n    func overlayDidPresent(_ presentationID: UUID) {\n        if libraryNavigation.activeOverlayID != presentationID { retireLibraryNavigation() }\n        libraryNavigation.overlayDidPresent(presentationID)\n        overlayDidPresent()\n    }\n\n    /// Old or duplicate sheet callbacks cannot consume a newer presentation.\n    func overlayDidDismiss(_ presentationID: UUID) {\n        guard libraryNavigation.overlayDidDismiss(presentationID) else { return }\n        if let pending = libraryNavigation.pending {\n            overlayPresented = false\n            openLibraryRecentIfCurrent(id: pending.id, dismissedOverlayID: presentationID)\n        } else {\n            overlayDidDismiss()\n        }\n    }\n\n    func openTools() {\n"
+        },
+        {
+          "label": "Host binds actual sheet identity callbacks",
+          "before": "            onOverlayPresented: { model.overlayDidPresent() },\n            onOverlayDismissed: { model.overlayDidDismiss() }) {\n",
+          "after": "            onOverlayPresentedWithIdentity: { model.overlayDidPresent($0) },\n            onOverlayDismissedWithIdentity: { model.overlayDidDismiss($0) }) {\n"
+        },
+        {
+          "label": "original Library uses Host callback and admission state",
+          "before": "                        openSourceLocation: { model.openSourceLocation($0) }) {\n",
+          "after": "                        openSourceLocation: { model.openSourceLocation($0) },\n                        openLibraryRecent: { model.openLibraryRecent($0) },\n                        libraryNavigationIsAvailable: model.canOpenLibraryRecent) {\n"
+        },
+        {
+          "label": "retired original Sidebar model cannot admit or consume Library",
+          "before": "        guard scopeIsCurrent(), let sidebar = mountedSidebar, sidebar.state.page == .library,\n",
+          "after": "        guard scopeIsCurrent(), let sidebar = mountedSidebar, sidebar.state.page == .library,\n              sidebar.supportsLibraryNavigation,\n"
+        }
+      ],
+      "wholeInverseRestoresOriginal": true
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "beforeBytes": 141387,
+      "beforeSHA256": "61d41b2aba0e762b46db7c0fc2d195b1e6921694d1ea859986206d75ef193849",
+      "afterBytes": 145087,
+      "afterSHA256": "e090940de346338eb83d2f0a8b6acd43eab684d1bb13ee1b03910b39a720a11b",
+      "afterGitBlob": "cf401c4f2cc4d8fa6c48747d111a89af213b1050",
+      "operations": [
+        {
+          "label": "actual Library departure and reopening invalidate local request identity",
+          "before": "    @Published var state: PinkhaSidebarState {\n        willSet {\n",
+          "after": "    private(set) var libraryPresentationID = UUID()\n    @Published var state: PinkhaSidebarState {\n        willSet {\n            if newValue.page != state.page || (!state.isPresented && newValue.isPresented) {\n                libraryPresentationID = UUID()\n            }\n"
+        },
+        {
+          "label": "original Sidebar invalidation retires local Library identity",
+          "before": "    func invalidate() {\n",
+          "after": "    func invalidate() {\n        libraryPresentationID = UUID()\n"
+        },
+        {
+          "label": "optional native Library entry callback",
+          "before": "    var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?\n",
+          "after": "    var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?\n    var openLibraryRecent: ((RecentWidgetType) -> Void)?\n    var libraryNavigationIsAvailable: Bool\n"
+        },
+        {
+          "label": "source-compatible original Sidebar initializer",
+          "before": "         openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,\n         @ViewBuilder library: () -> Library) {\n",
+          "after": "         openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,\n         openLibraryRecent: ((RecentWidgetType) -> Void)? = nil,\n         libraryNavigationIsAvailable: Bool = true,\n         @ViewBuilder library: () -> Library) {\n"
+        },
+        {
+          "label": "retain actual host Library binding",
+          "before": "        self.openSourceLocation = openSourceLocation\n        self.library = library()\n",
+          "after": "        self.openSourceLocation = openSourceLocation\n        self.openLibraryRecent = openLibraryRecent\n        self.libraryNavigationIsAvailable = libraryNavigationIsAvailable\n        self.library = library()\n"
+        },
+        {
+          "label": "Library entries preserve complete original Home",
+          "before": "                if model.state.page == .library { library }\n",
+          "after": "                if model.state.page == .library {\n                    VStack(spacing: 0) {\n                        if let openLibraryRecent {\n                            libraryRecentActions(openLibraryRecent)\n                            Divider()\n                        }\n                        library\n                    }\n                }\n"
+        },
+        {
+          "label": "localized accessible real native destination entries",
+          "before": "struct PinkhaAuthoringSidebarView<Library: View>: View {\n    @ObservedObject var model: PinkhaAuthoringSidebarModel\n    @Environment(\\.locale) private var locale\n    @Environment(\\.layoutDirection) private var direction\n    @FocusState private var keyboardFocusedID: String?\n    @Namespace private var rotorNamespace\n    let library: Library\n    var openTools: (() -> Void)?\n    var close: (() -> Void)?\n    var openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)?\n    var openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)?\n    var openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?\n    var openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)?\n    var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?\n    var openLibraryRecent: ((RecentWidgetType) -> Void)?\n    var libraryNavigationIsAvailable: Bool\n\n    init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,\n         openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,\n         openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil,\n         openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,\n         openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil,\n         openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,\n         openLibraryRecent: ((RecentWidgetType) -> Void)? = nil,\n         libraryNavigationIsAvailable: Bool = true,\n         @ViewBuilder library: () -> Library) {\n        self.model = model\n        self.openTools = openTools\n        self.close = close\n        self.openAssociation = openAssociation\n        self.openBacklinks = openBacklinks\n        self.openLinkedDocument = openLinkedDocument\n        self.openAttachmentPreview = openAttachmentPreview\n        self.openSourceLocation = openSourceLocation\n        self.openLibraryRecent = openLibraryRecent\n        self.libraryNavigationIsAvailable = libraryNavigationIsAvailable\n        self.library = library()\n    }\n\n    var body: some View {\n",
+          "after": "struct PinkhaAuthoringSidebarView<Library: View>: View {\n    @ObservedObject var model: PinkhaAuthoringSidebarModel\n    @Environment(\\.locale) private var locale\n    @Environment(\\.layoutDirection) private var direction\n    @FocusState private var keyboardFocusedID: String?\n    @Namespace private var rotorNamespace\n    let library: Library\n    var openTools: (() -> Void)?\n    var close: (() -> Void)?\n    var openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)?\n    var openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)?\n    var openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?\n    var openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)?\n    var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?\n    var openLibraryRecent: ((RecentWidgetType) -> Void)?\n    var libraryNavigationIsAvailable: Bool\n\n    init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,\n         openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,\n         openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil,\n         openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,\n         openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil,\n         openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,\n         openLibraryRecent: ((RecentWidgetType) -> Void)? = nil,\n         libraryNavigationIsAvailable: Bool = true,\n         @ViewBuilder library: () -> Library) {\n        self.model = model\n        self.openTools = openTools\n        self.close = close\n        self.openAssociation = openAssociation\n        self.openBacklinks = openBacklinks\n        self.openLinkedDocument = openLinkedDocument\n        self.openAttachmentPreview = openAttachmentPreview\n        self.openSourceLocation = openSourceLocation\n        self.openLibraryRecent = openLibraryRecent\n        self.libraryNavigationIsAvailable = libraryNavigationIsAvailable\n        self.library = library()\n    }\n\n    private func libraryRecentActions(_ open: @escaping (RecentWidgetType) -> Void) -> some View {\n        VStack(alignment: .leading, spacing: 4) {\n            Button { open(.recentOpen) } label: {\n                Label(RecentWidgetType.recentOpen.title, systemImage: \"clock\")\n                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)\n                    .contentShape(Rectangle())\n            }\n            .accessibilityIdentifier(\"pinkha.authoring.library.recent-open\")\n            Button { open(.recentEdit) } label: {\n                Label(RecentWidgetType.recentEdit.title, systemImage: \"square.and.pencil\")\n                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)\n                    .contentShape(Rectangle())\n            }\n            .accessibilityIdentifier(\"pinkha.authoring.library.recent-edit\")\n        }\n        .buttonStyle(.plain)\n        .disabled(!libraryNavigationIsAvailable)\n        .padding(.horizontal, 12)\n        .padding(.vertical, 4)\n    }\n\n    var body: some View {\n"
+        },
+        {
+          "label": "identity of actual original sheet appearance and dismissal",
+          "before": "struct PinkhaAuthoringEditorLayout<Sidebar: View, Editor: View>: View {\n",
+          "after": "/// One actual sheet presentation. The View captures this object in both of\n/// that sheet's callbacks; retirement happens before any external callback.\n@MainActor\nfinal class PinkhaAuthoringOverlayPresentation {\n    let id = UUID()\n    private(set) var hasAppeared = false\n    private(set) var hasDismissed = false\n\n    @discardableResult\n    func appear() -> UUID? {\n        guard !hasAppeared, !hasDismissed else { return nil }\n        hasAppeared = true\n        return id\n    }\n\n    @discardableResult\n    func dismiss() -> UUID? {\n        guard hasAppeared, !hasDismissed else { return nil }\n        hasDismissed = true\n        return id\n    }\n}\n\nstruct PinkhaAuthoringEditorLayout<Sidebar: View, Editor: View>: View {\n"
+        },
+        {
+          "label": "capture one original sheet presentation",
+          "before": "    let onOverlayDismissed: (() -> Void)?\n    let sidebar: Sidebar\n",
+          "after": "    let onOverlayDismissed: (() -> Void)?\n    let onOverlayPresentedWithIdentity: ((UUID) -> Void)?\n    let onOverlayDismissedWithIdentity: ((UUID) -> Void)?\n    @State private var overlayPresentation = PinkhaAuthoringOverlayPresentation()\n    let sidebar: Sidebar\n"
+        },
+        {
+          "label": "source-compatible optional sheet identity callbacks",
+          "before": "         onOverlayPresented: (() -> Void)? = nil, onOverlayDismissed: (() -> Void)? = nil,\n         @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder editor: () -> Editor) {\n",
+          "after": "         onOverlayPresented: (() -> Void)? = nil, onOverlayDismissed: (() -> Void)? = nil,\n         onOverlayPresentedWithIdentity: ((UUID) -> Void)? = nil,\n         onOverlayDismissedWithIdentity: ((UUID) -> Void)? = nil,\n         @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder editor: () -> Editor) {\n"
+        },
+        {
+          "label": "bind actual sheet callbacks",
+          "before": "        self.onOverlayDismissed = onOverlayDismissed\n        self.sidebar = sidebar()\n",
+          "after": "        self.onOverlayDismissed = onOverlayDismissed\n        self.onOverlayPresentedWithIdentity = onOverlayPresentedWithIdentity\n        self.onOverlayDismissedWithIdentity = onOverlayDismissedWithIdentity\n        self.sidebar = sidebar()\n"
+        },
+        {
+          "label": "same presentation object captured by both actual sheet callbacks",
+          "before": "            let wide = PinkhaSidebarLayout.showsAlongsideEditor(\n                width: geometry.size.width, inspectorPresented: inspectorPresented)\n",
+          "after": "            let wide = PinkhaSidebarLayout.showsAlongsideEditor(\n                width: geometry.size.width, inspectorPresented: inspectorPresented)\n            let presentation = overlayPresentation\n"
+        },
+        {
+          "label": "actual sheet completion retires identity before original callbacks",
+          "before": "            ), onDismiss: { onOverlayDismissed?() }) {\n                sidebar.presentationDetents([.large])\n                    .onAppear { onOverlayPresented?() }\n",
+          "after": "            ), onDismiss: {\n                let completedID = presentation.dismiss()\n                if overlayPresentation === presentation {\n                    overlayPresentation = PinkhaAuthoringOverlayPresentation()\n                }\n                if let completedID { onOverlayDismissedWithIdentity?(completedID) }\n                onOverlayDismissed?()\n            }) {\n                sidebar.presentationDetents([.large])\n                    .onAppear {\n                        if let presentedID = presentation.appear() { onOverlayPresentedWithIdentity?(presentedID) }\n                        onOverlayPresented?()\n                    }\n"
+        },
+        {
+          "label": "original model lifetime read admission",
+          "before": "    var supportsDocumentSearch: Bool {\n",
+          "after": "    var supportsLibraryNavigation: Bool { observing && isCurrent() && document.isOpened }\n\n    var supportsDocumentSearch: Bool {\n"
+        },
+        {
+          "label": "live original model gates actual Library controls",
+          "before": "        .disabled(!libraryNavigationIsAvailable)\n",
+          "after": "        .disabled(!libraryNavigationIsAvailable || !model.supportsLibraryNavigation)\n"
+        },
+        {
+          "label": "actual dismissal also retires a presentation whose appearance was never delivered",
+          "before": "        guard hasAppeared, !hasDismissed else { return nil }\n        hasDismissed = true\n        return id\n",
+          "after": "        guard !hasDismissed else { return nil }\n        hasDismissed = true\n        return hasAppeared ? id : nil\n"
+        }
+      ],
+      "wholeInverseRestoresOriginal": true
+    }
+  ],
+  "runtime": "NOT_RUN"
+}
