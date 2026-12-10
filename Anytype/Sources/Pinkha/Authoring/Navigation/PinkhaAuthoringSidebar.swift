@@ -1783,8 +1783,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             .accessibilityIdentifier("pinkha.authoring.section.contents")
         } else if model.sectionContents.scopeWasRemoved {
             VStack(alignment: .leading, spacing: 6) {
-                Text(text("תחום הפרק אינו זמין עוד. מוצג כעת כל המסמך.",
-                          "The section is no longer available. The whole document is now shown."))
+                Text(text("תחום הפרק אינו זמין עוד. משימות, קבצים וקישורים מוצגים כעת מכל המסמך. המיקוד והסינון הקיימים בתוכן העניינים נשמרים.",
+                          "The section is no longer available. Tasks, files and links now cover the whole document. The outline keeps its existing focus and filter."))
                     .font(.caption).foregroundStyle(Color.Text.secondary)
                 Button(text("סגירת ההודעה", "Dismiss notice")) {
                     model.showFullDocumentContents(presentedBy: presentationID)
