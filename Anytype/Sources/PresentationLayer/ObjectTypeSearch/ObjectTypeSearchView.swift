@@ -41,6 +41,7 @@ struct ObjectTypeSearchView: View {
             SearchBar(text: $viewModel.searchText, focused: false, placeholder: Loc.search,
                       textFieldAccessibilityIdentifier: "pinkha-object-type-search-field")
             selectionStatus
+            managementStatus
             content
             pasteButton
         }
@@ -150,6 +151,73 @@ struct ObjectTypeSearchView: View {
         }
     }
 
+    @ViewBuilder
+    private var managementStatus: some View {
+        if let confirmation = viewModel.deleteConfirmation {
+            // Keep confirmation in this original screen. The button owns the
+            // exact token; no sheet-binding dismissal order can erase or
+            // accidentally authorize a retained destructive callback.
+            VStack(alignment: .leading, spacing: 8) {
+                AnytypeText(Loc.delete, style: .caption1Medium)
+                AnytypeText(confirmation.snapshot.type.displayName, style: .caption1Medium)
+                    .multilineTextAlignment(.leading)
+                HStack(spacing: 16) {
+                    Button(Loc.cancel) {
+                        viewModel.cancelTypeDeletion(id: confirmation.id)
+                    }
+                    .accessibilityIdentifier("pinkha-object-type-cancel-delete")
+                    Button(Loc.delete, role: .destructive) {
+                        viewModel.confirmTypeDeletion(confirmation)
+                    }
+                    .disabled(!viewModel.participantCanEdit)
+                    .accessibilityIdentifier("pinkha-object-type-confirm-delete")
+                }
+            }
+            .foregroundStyle(Color.Text.primary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .accessibilityIdentifier("pinkha-object-type-delete-confirmation")
+        }
+        if viewModel.isManagingType {
+            HStack(spacing: 8) {
+                ProgressView()
+                AnytypeText(Loc.loadingPleaseWait, style: .caption1Medium)
+                    .foregroundStyle(Color.Text.secondary)
+                Spacer()
+            }
+            .padding(.horizontal, 20)
+            .padding(.vertical, 12)
+            .accessibilityIdentifier("pinkha-object-type-management-progress")
+        }
+        if let failure = viewModel.managementFailure {
+            managementFailureView(failure)
+                .accessibilityIdentifier("pinkha-object-type-management-failure")
+        }
+        if let failure = viewModel.additionalManagementFailure {
+            managementFailureView(failure)
+                .accessibilityIdentifier("pinkha-object-type-additional-management-failure")
+        }
+    }
+
+    private func managementFailureView(_ failure: ObjectTypeSearchViewModel.ManagementFailure) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            AnytypeText(failure.action.title, style: .caption1Medium)
+            AnytypeText(failure.snapshot.type.displayName, style: .caption1Medium)
+            AnytypeText(failure.message, style: .caption1Medium)
+                .multilineTextAlignment(.leading)
+            // This remains a read action, including after a partially
+            // applied delete. It cannot clear the uncertain-target fence.
+            Button(Loc.search) { viewModel.retrySearch() }
+                .disabled(viewModel.isManagingType)
+                .accessibilityIdentifier("pinkha-object-type-management-read-refresh")
+        }
+        .foregroundStyle(Color.Text.primary)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.horizontal, 20)
+        .padding(.vertical, 12)
+    }
+
     private var content: some View {
         Group {
             switch viewModel.state {
@@ -242,7 +310,12 @@ struct ObjectTypeSearchView: View {
                 .contextMenu {
                     switch section {
                     case .pins, .objects, .lists:
-                        contextMenu(section: section, data: typeData)
+                        contextMenu(
+                            snapshot: ObjectTypeSearchViewModel.ManagementSnapshot(
+                                type: typeData.type, section: section,
+                                requestID: requestID, isDefault: typeData.isDefault
+                            )
+                        )
                     case .library:
                         EmptyView()
                     }
@@ -260,32 +333,34 @@ struct ObjectTypeSearchView: View {
     }
     
     @ViewBuilder
-    private func contextMenu(section: SectionType, data: ObjectTypeData) -> some View {
+    private func contextMenu(snapshot: ObjectTypeSearchViewModel.ManagementSnapshot) -> some View {
         if viewModel.settings.showPins {
-            if section == .pins {
-                Button(Loc.unpin) {
-                    viewModel.removePinedType(data.type)
-                }
-            } else {
-                Button(Loc.pinOnTop) {
-                    viewModel.addPinedType(data.type)
-                }
+            let action: ObjectTypeSearchViewModel.ManagementAction = snapshot.section == .pins ? .unpin : .pin
+            Button(action.title) {
+                viewModel.performTypeManagement(action, snapshot: snapshot)
             }
+            .disabled(!viewModel.canManageType(action, snapshot: snapshot))
+            .accessibilityIdentifier("pinkha-object-type-management-pin")
         }
-        
-        let isNotListLayout = data.type.recommendedLayout.flatMap { !$0.isList } ?? false
-        let canSetAsDefault = !data.isDefault && data.type.canCreateObjectOfThisType && isNotListLayout && !data.type.isChatType
-        
-        if  canSetAsDefault {
+
+        let isNotListLayout = snapshot.type.recommendedLayout.flatMap { !$0.isList } ?? false
+        let canSetAsDefault = !snapshot.isDefault && snapshot.type.canCreateObjectOfThisType
+            && isNotListLayout && !snapshot.type.isChatType
+
+        if canSetAsDefault {
             Button(Loc.setAsDefault) {
-                viewModel.setDefaultType(data.type)
+                viewModel.performTypeManagement(.setDefault, snapshot: snapshot)
             }
+            .disabled(!viewModel.canManageType(.setDefault, snapshot: snapshot))
+            .accessibilityIdentifier("pinkha-object-type-management-default")
         }
-        
-        if data.type.isDeletable {
+
+        if snapshot.type.isDeletable {
             Button(Loc.delete, role: .destructive) {
-                viewModel.deleteType(data.type)
+                viewModel.performTypeManagement(.delete, snapshot: snapshot)
             }
+            .disabled(!viewModel.canManageType(.delete, snapshot: snapshot))
+            .accessibilityIdentifier("pinkha-object-type-management-delete")
         }
     }
 }

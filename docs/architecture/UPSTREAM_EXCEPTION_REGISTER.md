@@ -1597,3 +1597,86 @@ acceptance. Swift, Core tests, App tests, mounted nested sheets, iPhone/iPad,
 Hebrew/English layout, VoiceOver and original native routes are NOT_RUN here.
 A distinct independent source peer precedes shared integration; actual target
 execution remains a separate original-runner requirement.
+
+
+## R4 — original Object Types management and retained deletion ownership
+
+Current source base: da897b349d0caa7dffaf83b5d13ed622edb99caf, tree
+5ba78479e34d9df8c931d7aaf1199434834b2b70. The upstream develop input was
+7f4faf14b1d14274564a182c223d408527ce028f at source intake. The original
+ObjectTypeSearch View, ViewModel and State are the only existing Swift files
+changed by this exception. Two dedicated original AnytypeTests fixtures are
+added. Root grant 29fc2da19e9716f3172213e39b246666d40758c558eced0978511684a2770370
+and the exact five-path claim authorize this downstream consumer successor.
+Original creation, services, provider, native RPC, SDK, authorization, DI and
+all other producer ownership remain unchanged.
+
+The original context menu previously launched deletion without retained UI
+ownership and discarded pin/unpin errors. Each current menu now captures its
+full rendered original type, section, completed-search request and default
+decoration. Admission checks the same current raw object and Space identity,
+whole type, request, display and original action eligibility. A retained menu
+cannot borrow a replacement row or a later search. Existing compatibility
+method signatures remain; only the actual rendered View entry establishes
+the captured presentation witness. This does not claim an exhaustive external
+caller inventory or a new native identity/revision.
+
+Deletion presents an explicit confirmation inside the existing screen. Actual
+Cancel/Delete buttons retain its matching token; search or departure retires
+that prompt, and a stale callback cannot confirm or cancel a later one. The
+consumer rechecks the original participant observation and original delete
+restriction at confirmation and before service entry. Original installed
+readonly selection and local pin/default preferences do not acquire an edit
+permission gate. Native authorization remains solely in its original producer.
+
+An admitted original delete Task is retained and never cancelled by view
+departure, reappearance or deinitialization. Pending management excludes
+duplicate operations, installation, selection, clipboard routing and creation.
+Before service entry, stale ownership prevents dispatch. After service entry,
+the original service is allowed to return: it awaits native ObjectListDelete
+and then removes a local pin. Either boundary may fail after deletion occurred.
+Only a returned success begins a new current original search; it does not
+optimistically remove a row, route a selection or claim durable persistence.
+
+A delete error, including a provider CancellationError in an uncancelled
+consumer, preserves a same-instance uncertain-target record. That target stays
+unavailable for selection/preferences, and further deletes are withheld.
+Changing the query, refreshing reads or reappearing cannot clear this record.
+Other installed readonly types and their local preferences remain usable; a
+later preference error is displayed separately without erasing the original
+deletion uncertainty. There is no automatic mutation retry, rollback, replay,
+new recovery API, cross-instance exclusion or authoritative-refresh claim.
+Original producer recovery and durable storage/reopen acceptance remain open.
+
+Pin/unpin still call the original synchronous local preference APIs. Default
+still calls the original Void provider with route.navigation. Real returned
+errors are visible; deliberate local preference retries are separate user
+actions. Their successful returns trigger the original read path, and original
+rows/default decoration are used only when that read returns. No Void result
+is represented as durable storage acknowledgement.
+
+The original renderer, search order, source names, native menu eligibility,
+creation and installed/library selection routes are retained. Existing Loc,
+AnytypeText, leading/trailing layout and accessibility primitives are used;
+Hebrew/mixed source names are preserved as data. The new confirmation, pending
+and error controls have accessibility identifiers. Actual mounted layout,
+focus, VoiceOver, RTL and device behavior require original App acceptance.
+
+The two new fixtures contain 39 actual methods (21 service/lifetime and
+18 presentation/identity). They exercise the original VM at existing protocol
+boundaries, exact retained menu/confirmation callbacks, permissions, duplicate
+admission, uncooperative deletion completion, release/reappearance, genuine
+errors, uncertainty, local preferences and readonly selection. Controlled
+service returns are not native, storage or rollback acceptance. All 49 original
+selector methods and 15 original creation methods and complete fixture bodies
+are preserved. The original synchronized AnytypeTests target includes the new
+fixtures without a project, package, test-plan or configuration change.
+
+Swift/compiler, App39, the preserved App64, Native, mounted UI, iPhone/iPad,
+Hebrew/RTL, keyboard, VoiceOver and persistent-storage tests are NOT_RUN here.
+Only source conservation, original contract inspection and actual immutable
+Git body/tree readback are reported. Removing the five authorized Swift delta
+and this appendix restores the exact source base; producer files need no
+rollback. The complete 208,953-byte register prefix
+(SHA256 e36141b75b1a2e9cf466fc2168e57886259e6bf42d7da12f4a4dd83803bfd498)
+is retained byte for byte before this appendix.
