@@ -256,3 +256,97 @@ public enum PinkhaResearchCitationReview {
         !value.isEmpty && value.utf8.count <= 1_024 && !value.contains("\0")
     }
 }
+
+
+// MARK: - Selected citation occurrences in the original comparison
+
+extension PinkhaResearchCitationReview {
+    /// Captures two displayed occurrences, including the entire original read.
+    /// This is a consumer continuation, not a source provider or a saved capture.
+    public struct ComparisonSelection: Sendable {
+        public let reviewID: UUID
+        public let selectedRowIDs: [Int]
+        public let localeIdentifier: String
+        public let style: TorahReferenceFormatStyle
+        private let expected: Review
+
+        public var scope: Scope { expected.input.scope }
+
+        public init(review: Review, selectedRowIDs: [Int], reviewID: UUID,
+                    currentScope: Scope, locale: Locale,
+                    style: TorahReferenceFormatStyle) throws {
+            guard review.id == reviewID, review.input.scope == currentScope,
+                  review.localeIdentifier.utf8.elementsEqual(locale.identifier.utf8),
+                  review.style == style else { throw Failure.changed }
+            guard selectedRowIDs.count == 2, Set(selectedRowIDs).count == 2 else {
+                throw PinkhaDocumentReferenceComparison.Failure.chooseTwo
+            }
+            let ids = selectedRowIDs.sorted()
+            guard ids.allSatisfy({ id in review.rows.contains { $0.id == id } }) else {
+                throw Failure.changed
+            }
+            self.reviewID = reviewID
+            self.selectedRowIDs = ids
+            localeIdentifier = review.localeIdentifier
+            self.style = style
+            expected = review
+        }
+
+        /// Used by the captured production Button immediately before admission
+        /// and again after its awaited original read.
+        public func validateRenderedReview(_ review: Review, selectedRowIDs: [Int],
+                                           currentScope: Scope, locale: Locale,
+                                           style: TorahReferenceFormatStyle) throws {
+            guard review.id == reviewID, scope == currentScope,
+                  selectedRowIDs.count == 2, Set(selectedRowIDs).count == 2,
+                  selectedRowIDs.sorted() == self.selectedRowIDs,
+                  expected.input.matches(review.input),
+                  localeIdentifier.utf8.elementsEqual(locale.identifier.utf8),
+                  review.localeIdentifier.utf8.elementsEqual(localeIdentifier.utf8),
+                  review.style == self.style, style == self.style else { throw Failure.changed }
+        }
+
+        public func validateCurrent(_ current: Input, currentScope: Scope) throws {
+            guard currentScope == scope, current.scope == scope,
+                  expected.input.matches(current) else { throw Failure.changed }
+        }
+
+        /// All original selection and pair checks still run. In particular, an
+        /// invalid semantic reference cannot become a comparison input merely
+        /// because the citation review could display its retained label.
+        public func comparisonPresentation(current: Input, currentScope: Scope,
+                                           reviewedAt: Date = Date()) throws
+            -> PinkhaDocumentReferenceComparison.Presentation {
+            try validateCurrent(current, currentScope: currentScope)
+            var comparison = PinkhaDocumentReferenceComparison.Presentation()
+            let read = try comparison.beginRead(scope: scope)
+            guard try comparison.completeRead(current, for: read, currentScope: currentScope,
+                                              reviewedAt: reviewedAt),
+                  let review = comparison.review else { throw Failure.changed }
+            try comparison.choose(.first, rowID: selectedRowIDs[0], reviewID: review.id,
+                                  currentScope: currentScope)
+            try comparison.choose(.second, rowID: selectedRowIDs[1], reviewID: review.id,
+                                  currentScope: currentScope)
+            let request = try comparison.beginCompare(reviewID: review.id, currentScope: currentScope)
+            guard try comparison.completeCompare(request, current: current, currentScope: currentScope),
+                  comparison.pair != nil else { throw Failure.changed }
+            return comparison
+        }
+
+        /// A verified return creates a new original Review UUID. Neither the old
+        /// Review nor its Copy requests are made current again.
+        public func restoredReview(current: Input, currentScope: Scope) throws
+            -> (presentation: Presentation, selectedRowIDs: [Int]) {
+            try validateCurrent(current, currentScope: currentScope)
+            var restored = Presentation()
+            let read = restored.beginRead(scope: scope, locale: Locale(identifier: localeIdentifier),
+                                          style: style)
+            guard try restored.completeRead(current.records, for: read, currentScope: currentScope),
+                  let review = restored.review, review.id != reviewID,
+                  selectedRowIDs.allSatisfy({ id in review.rows.contains { $0.id == id } }) else {
+                throw Failure.changed
+            }
+            return (restored, selectedRowIDs)
+        }
+    }
+}

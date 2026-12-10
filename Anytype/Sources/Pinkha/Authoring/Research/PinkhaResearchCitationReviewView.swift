@@ -1,4 +1,5 @@
 import SwiftUI
+import Observation
 import PinkhaKit
 import TorahInspectorCore
 
@@ -7,6 +8,12 @@ import TorahInspectorCore
 @MainActor
 struct PinkhaResearchCitationReviewView: View {
     @State var model: PinkhaResearchWorkspaceModel
+    @State private var comparison: PinkhaResearchCitationComparisonSession
+
+    init(model: PinkhaResearchWorkspaceModel) {
+        _model = State(initialValue: model)
+        _comparison = State(initialValue: PinkhaResearchCitationComparisonSession(model: model))
+    }
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State private var style = TorahReferenceFormatStyle.localized
@@ -19,10 +26,13 @@ struct PinkhaResearchCitationReviewView: View {
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
     private var currentScope: PinkhaResearchCitationReview.Scope? { try? model.citationReviewScope() }
-    private var isBusy: Bool { state.isLoading || state.isCopying }
+    private var isBusy: Bool {
+        state.isLoading || state.isCopying || comparison.blocksParent || !comparison.isParentVisible
+    }
 
     var body: some View {
         let scope = currentScope
+        let childID = comparison.retainedChildID
         NavigationStack {
             List {
                 Section {
@@ -47,7 +57,7 @@ struct PinkhaResearchCitationReviewView: View {
                         : tr("קריאה מחדש", "Read again")) { read() }
                         .disabled(scope == nil || isBusy)
                         .accessibilityIdentifier("pinkha-citation-read")
-                    if isBusy {
+                    if state.isLoading || state.isCopying {
                         ProgressView(state.isCopying
                             ? tr("מאמת את הרשומות לפני ההעתקה", "Checking records before copying")
                             : tr("קורא את מראי המקום", "Reading references"))
@@ -56,6 +66,13 @@ struct PinkhaResearchCitationReviewView: View {
                     }
                 }
                 if let error = state.error { errorRow(error) }
+                if let error = comparison.error { errorRow(error) }
+                if comparison.isChecking || comparison.isReturning {
+                    ProgressView(tr("מאמת את הרשומות המלאות להשוואה או לחזרה",
+                                    "Checking the complete records for comparison or return"))
+                    Button(tr("ביטול", "Cancel")) { retire() }
+                        .accessibilityIdentifier("pinkha-citation-comparison-cancel")
+                }
                 if scope == nil {
                     AnytypeText(tr("סביבת הקריאה אינה זמינה. טען את הלוח מחדש או פתח אותו שוב.",
                                    "The reading context is unavailable. Reload or reopen the study workspace."),
@@ -103,6 +120,20 @@ struct PinkhaResearchCitationReviewView: View {
                             }
                             .disabled(isBusy || selectedIDs(in: review).isEmpty)
                             .accessibilityIdentifier("pinkha-citation-copy-selected")
+                            let compareAction = comparison.renderedAction(review: review,
+                                selectedRowIDs: selectedIDs(in: review).sorted(), locale: locale, style: style,
+                                current: { currentComparisonContext() },
+                                prepareParent: { discardForComparison() })
+                            Button(tr("השוואת שני מראי המקום שנבחרו", "Compare the two selected references"),
+                                   systemImage: "rectangle.split.2x1") {
+                                compareAction?.invoke()
+                            }
+                            .disabled(isBusy || compareAction == nil)
+                            .accessibilityIdentifier("pinkha-citation-compare-selected")
+                            AnytypeText(tr("בחר שני מופעים. ההשוואה והחזרה מאמתות מחדש את רשומות המסמך; הפתיחה בקורא נשארת דרך ההשוואה המקורית.",
+                                           "Select two occurrences. Comparison and return recheck the document records; reader opening uses the original comparison."),
+                                        style: .caption1Regular)
+                                .foregroundStyle(Color.Text.secondary)
                         }
                         if let count = state.copiedCount {
                             AnytypeText(tr("נשלחו ללוח ההעתקה: ", "Sent to clipboard: ") + "\(count)",
@@ -160,9 +191,30 @@ struct PinkhaResearchCitationReviewView: View {
                     Button(tr("סיום", "Done")) { retire(); dismiss() }
                 }
             }
-            .onChange(of: state.review?.id) { _, _ in
-                selectionReviewID = nil
-                selectedRowIDs = []
+            .onChange(of: state.review?.id) { _, id in
+                if selectionReviewID != id {
+                    selectionReviewID = nil
+                    selectedRowIDs = []
+                }
+            }
+            .sheet(item: Binding(
+                get: { comparison.sheet },
+                set: { if $0 == nil, let childID { comparison.hide(childID) } }
+            ), onDismiss: {
+                if let childID { comparison.childDidDismiss(childID) }
+            }) { sheet in
+                PinkhaCitationSelectedComparisonView(sheet: sheet, session: comparison,
+                                                     repository: model.inspectorRepository)
+            }
+            .onChange(of: comparison.restoration?.id) { _, id in
+                guard let id else { return }
+                comparison.applyRestoration(id) { restored in
+                    generation = UUID()
+                    task?.cancel(); task = nil
+                    state = restored.presentation
+                    selectionReviewID = state.review?.id
+                    selectedRowIDs = Set(restored.selectedRowIDs)
+                }
             }
             .onChange(of: style) { _, _ in reformat() }
             .onChange(of: Data(locale.identifier.utf8)) { _, _ in reformat() }
@@ -174,7 +226,11 @@ struct PinkhaResearchCitationReviewView: View {
                       sender === model.inspectorRepository else { return }
                 retire(error: TorahRelatedDocumentsAccessError.invalidated)
             }
-            .onDisappear { retire() }
+            .onAppear { comparison.parentDidAppear() }
+            .onDisappear {
+                comparison.parentDidDisappear()
+                if !comparison.blocksParent { retire() }
+            }
             .accessibilityIdentifier("pinkha-citation-review")
         }
     }
@@ -208,6 +264,7 @@ struct PinkhaResearchCitationReviewView: View {
     }
 
     private func read() {
+        guard comparison.isParentVisible, !comparison.blocksParent else { return }
         retire()
         do {
             let request = state.beginRead(scope: try model.citationReviewScope(), locale: locale, style: style)
@@ -238,6 +295,7 @@ struct PinkhaResearchCitationReviewView: View {
     }
 
     private func copy(_ target: PinkhaResearchCitationReview.Target, reviewID: UUID) {
+        guard !isBusy else { return }
         do {
             let request = try state.beginCopy(target, reviewID: reviewID,
                 currentScope: model.citationReviewScope(), locale: locale, style: style)
@@ -264,9 +322,27 @@ struct PinkhaResearchCitationReviewView: View {
     }
 
     private func retire(error: Error? = nil) {
+        comparison.invalidate()
         generation = UUID()
         task?.cancel(); task = nil
         state.discard(error: error)
+    }
+
+    private func currentComparisonContext() -> PinkhaResearchCitationComparisonSession.Context? {
+        guard let review = state.review else { return nil }
+        // Only original read/copy activity belongs here. The comparison's own
+        // admitted check is already fenced by its operation generation.
+        return .init(review: review, selectedRowIDs: selectedIDs(in: review).sorted(),
+                     locale: locale, style: style,
+                     isBusy: state.isLoading || state.isCopying)
+    }
+
+    private func discardForComparison() {
+        generation = UUID()
+        task?.cancel(); task = nil
+        state.discard()
+        selectionReviewID = nil
+        selectedRowIDs = []
     }
 
     private func styleTitle(_ value: TorahReferenceFormatStyle) -> String {
@@ -302,6 +378,16 @@ struct PinkhaResearchCitationReviewView: View {
                 tr("חסרה תווית באחד ממראי המקום שנבחרו. לא בוצעה העתקה.",
                    "A selected reference has no label. Nothing was copied.")
             }
+        } else if let failure = error as? PinkhaDocumentReferenceComparison.Failure {
+            message = switch failure {
+            case .chooseTwo:
+                tr("בחר בדיוק שני מופעים להשוואה.", "Select exactly two occurrences to compare.")
+            case .invalidReference:
+                tr("אחד המופעים אינו ניתן לפתיחה בהשוואה המקורית.", "One occurrence cannot be opened by the original comparison.")
+            case .changed, .unavailable:
+                tr("הסקירה או סביבת הקריאה השתנו. קרא שוב לפני ההשוואה.",
+                   "The review or reading context changed. Read again before comparing.")
+            }
         } else if error is TorahRelatedDocumentsAccessError {
             message = tr("הגישה השתנתה. פתח את כלי הלימוד מחדש.",
                          "Access changed. Reopen the study tools.")
@@ -311,5 +397,323 @@ struct PinkhaResearchCitationReviewView: View {
         return AnytypeText(message, style: .bodyRegular)
             .foregroundStyle(Color.Text.secondary)
             .accessibilityIdentifier("pinkha-citation-error")
+    }
+}
+
+
+/// The real CitationReview consumer owns this continuation. The production
+/// initializer uses only the original Workspace scope/read/open methods; the
+/// per-instance initializer lets fixtures exercise this same state machine.
+@Observable @MainActor
+final class PinkhaResearchCitationComparisonSession {
+    typealias Citation = PinkhaResearchCitationReview
+    typealias Comparison = PinkhaDocumentReferenceComparison
+
+    struct Context {
+        let review: Citation.Review
+        let selectedRowIDs: [Int]
+        let locale: Locale
+        let style: TorahReferenceFormatStyle
+        let isBusy: Bool
+    }
+
+    @MainActor
+    struct RenderedAction {
+        fileprivate weak var owner: PinkhaResearchCitationComparisonSession?
+        fileprivate let visit: UUID
+        fileprivate let selection: Citation.ComparisonSelection
+        fileprivate let current: @MainActor () -> Context?
+        fileprivate let prepareParent: @MainActor () -> Void
+
+        /// This exact callback is captured by the production Button.
+        func invoke() { owner?.begin(self) }
+    }
+
+    struct Sheet: Identifiable {
+        let id: UUID
+        let pair: Comparison.Pair
+    }
+
+    struct Restoration: Identifiable {
+        let id = UUID()
+        let presentation: Citation.Presentation
+        let selectedRowIDs: [Int]
+        let scope: Citation.Scope
+    }
+
+    private(set) var sheet: Sheet?
+    private(set) var retainedChildID: UUID?
+    private(set) var isParentVisible = false
+    private(set) var isChecking = false
+    private(set) var isReturning = false
+    private(set) var restoration: Restoration?
+    private(set) var error: Error?
+    var blocksParent: Bool {
+        isChecking || isReturning || retainedChildID != nil || restoration != nil
+    }
+
+    private let currentScope: @MainActor () throws -> Citation.Scope
+    private let readInput: @MainActor (Citation.Scope) async throws -> Citation.Input
+    private let openReader: @MainActor (TorahInspectorSelection, Citation.Scope) throws -> Void
+    private var visit = UUID()
+    private var operation = UUID()
+    private var task: Task<Void, Never>?
+    // Read-only handle to the actual owned task, also used by finite fixtures.
+    var pendingRead: Task<Void, Never>? { task }
+    private var expected: Citation.ComparisonSelection?
+    private var comparison: Comparison.Presentation?
+    private var readerRequest: Comparison.OpenRequest?
+    private var observedDismissal = false
+
+    convenience init(model: PinkhaResearchWorkspaceModel) {
+        self.init(currentScope: { try model.citationReviewScope() },
+                  readInput: { try await model.documentReferenceComparisonInput($0) },
+                  openReader: { try model.openDocumentReferenceComparison($0, scope: $1) })
+    }
+
+    init(currentScope: @escaping @MainActor () throws -> Citation.Scope,
+         readInput: @escaping @MainActor (Citation.Scope) async throws -> Citation.Input,
+         openReader: @escaping @MainActor (TorahInspectorSelection, Citation.Scope) throws -> Void) {
+        self.currentScope = currentScope
+        self.readInput = readInput
+        self.openReader = openReader
+    }
+
+    func renderedAction(review: Citation.Review, selectedRowIDs: [Int], locale: Locale,
+                        style: TorahReferenceFormatStyle,
+                        current: @escaping @MainActor () -> Context?,
+                        prepareParent: @escaping @MainActor () -> Void) -> RenderedAction? {
+        guard isParentVisible, !blocksParent,
+              let scope = try? currentScope(),
+              let selection = try? Citation.ComparisonSelection(review: review,
+                selectedRowIDs: selectedRowIDs, reviewID: review.id, currentScope: scope,
+                locale: locale, style: style) else { return nil }
+        return RenderedAction(owner: self, visit: visit, selection: selection,
+                              current: current, prepareParent: prepareParent)
+    }
+
+    private func begin(_ action: RenderedAction) {
+        guard !Task.isCancelled, action.owner === self, action.visit == visit,
+              isParentVisible, !blocksParent else { return }
+        do {
+            try validate(action)
+            // Consume the rendered visit before the first suspension. A second
+            // invocation of this very same captured action cannot be admitted.
+            visit = UUID()
+            let id = UUID()
+            operation = id
+            expected = action.selection
+            error = nil
+            isChecking = true
+            task = Task { @MainActor [weak self] in
+                guard let self else { return }
+                defer { if operation == id { task = nil; isChecking = false } }
+                do {
+                    let current = try await readInput(action.selection.scope)
+                    try Task.checkCancellation()
+                    guard operation == id, isParentVisible, retainedChildID == nil else { return }
+                    try validate(action)
+                    let prepared = try action.selection.comparisonPresentation(
+                        current: current, currentScope: currentScope())
+                    guard let pair = prepared.pair else { throw Citation.Failure.changed }
+                    action.prepareParent()
+                    guard operation == id, isParentVisible, retainedChildID == nil else { return }
+                    comparison = prepared
+                    observedDismissal = false
+                    readerRequest = nil
+                    retainedChildID = prepared.id
+                    sheet = Sheet(id: prepared.id, pair: pair)
+                } catch {
+                    guard operation == id else { return }
+                    expected = nil
+                    comparison = nil
+                    if !(error is CancellationError) { self.error = error }
+                }
+            }
+        } catch { self.error = error }
+    }
+
+    private func validate(_ action: RenderedAction) throws {
+        guard let context = action.current(), !context.isBusy else { throw Citation.Failure.changed }
+        try action.selection.validateRenderedReview(context.review,
+            selectedRowIDs: context.selectedRowIDs, currentScope: currentScope(),
+            locale: context.locale, style: context.style)
+    }
+
+    func parentDidAppear() {
+        isParentVisible = true
+        visit = UUID()
+        finishIfReady()
+    }
+
+    func parentDidDisappear() {
+        isParentVisible = false
+        visit = UUID()
+        if retainedChildID == nil { invalidate(); return }
+        // A child covering the parent is not proof that the parent returned.
+        // Any in-progress return read loses its generation; a later real
+        // onAppear must start a fresh read rather than accept that completion.
+        if isReturning {
+            cancelRead()
+            isReturning = false
+        }
+    }
+
+    func hide(_ childID: UUID) {
+        guard retainedChildID == childID, sheet?.id == childID else { return }
+        sheet = nil
+        comparison?.hide(childID)
+    }
+
+    func requestReader(_ selection: TorahInspectorSelection, childID: UUID, pairID: UUID) {
+        guard !Task.isCancelled, retainedChildID == childID, sheet?.id == childID,
+              comparison?.pair?.id == pairID, !observedDismissal else { return }
+        do {
+            readerRequest = try comparison?.beginReaderOpen(selection, pairID: pairID,
+                                                            currentScope: currentScope())
+            guard readerRequest != nil else { throw Citation.Failure.changed }
+            hide(childID)
+        } catch { invalidate(error: error) }
+    }
+
+    /// Called only by the actual matching SwiftUI sheet onDismiss. Binding nil,
+    /// a stale callback, and a hidden parent cannot by themselves restore/open.
+    func childDidDismiss(_ childID: UUID) {
+        guard retainedChildID == childID, sheet == nil, !observedDismissal else { return }
+        observedDismissal = true
+        do {
+            if readerRequest != nil {
+                guard let request = try comparison?.didDismiss(childID, currentScope: currentScope()) else {
+                    throw Citation.Failure.changed
+                }
+                readerRequest = request
+            }
+            if expected == nil { consume(); return }
+            finishIfReady()
+        } catch { invalidate(error: error) }
+    }
+
+    private func finishIfReady() {
+        guard !Task.isCancelled, isParentVisible, let childID = retainedChildID, sheet == nil,
+              observedDismissal, !isReturning, let selection = expected else { return }
+        let id = UUID()
+        operation = id
+        isReturning = true
+        task = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { if operation == id { task = nil; isReturning = false } }
+            do {
+                let scope = try currentScope()
+                guard scope == selection.scope else { throw Citation.Failure.changed }
+                let current = try await readInput(scope)
+                try Task.checkCancellation()
+                guard operation == id, isParentVisible, retainedChildID == childID,
+                      observedDismissal, sheet == nil else { return }
+                try selection.validateCurrent(current, currentScope: currentScope())
+                if let request = readerRequest {
+                    guard let result = try comparison?.readerSelection(
+                        for: request, current: current, currentScope: currentScope()) else {
+                        throw Citation.Failure.changed
+                    }
+                    // Both the original comparison handoff and this consumer
+                    // continuation are consumed before a reentrant native call.
+                    consume()
+                    let consumed = operation
+                    do { try openReader(result, scope) }
+                    catch { if operation == consumed { self.error = error } }
+                } else {
+                    let restored = try selection.restoredReview(current: current, currentScope: currentScope())
+                    consume()
+                    restoration = Restoration(presentation: restored.presentation,
+                        selectedRowIDs: restored.selectedRowIDs, scope: scope)
+                }
+            } catch {
+                guard operation == id else { return }
+                consume()
+                if !(error is CancellationError) { self.error = error }
+            }
+        }
+    }
+
+    /// No retained Copy request is resumed. The View installs this new original
+    /// presentation synchronously; consumption precedes its callback.
+    func applyRestoration(_ id: UUID, apply: @MainActor (Restoration) -> Void) {
+        guard !Task.isCancelled, isParentVisible, let value = restoration, value.id == id else { return }
+        do {
+            guard try currentScope() == value.scope else { throw Citation.Failure.changed }
+            restoration = nil
+            visit = UUID()
+            apply(value)
+        } catch { invalidate(error: error) }
+    }
+
+    func invalidate(error: Error? = nil) {
+        visit = UUID()
+        cancelRead()
+        comparison?.retire()
+        expected = nil
+        readerRequest = nil
+        restoration = nil
+        sheet = nil
+        isChecking = false
+        isReturning = false
+        self.error = error
+        // Do not release a presented child's identity before its real dismiss.
+        if observedDismissal || retainedChildID == nil {
+            retainedChildID = nil
+            comparison = nil
+            observedDismissal = false
+        }
+    }
+
+    private func cancelRead() {
+        operation = UUID()
+        task?.cancel()
+        task = nil
+    }
+
+    private func consume() {
+        // The completed read task is allowed to return naturally. Do not mark
+        // the synchronous original reader callback as Task-cancelled.
+        operation = UUID()
+        task = nil
+        visit = UUID()
+        expected = nil
+        comparison = nil
+        readerRequest = nil
+        sheet = nil
+        retainedChildID = nil
+        observedDismissal = false
+        isChecking = false
+        isReturning = false
+        restoration = nil
+    }
+}
+
+@MainActor
+private struct PinkhaCitationSelectedComparisonView: View {
+    let sheet: PinkhaResearchCitationComparisonSession.Sheet
+    let session: PinkhaResearchCitationComparisonSession
+    let repository: TorahInspectorRepository
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let he = locale.language.languageCode?.identifier == "he"
+        // The unchanged renderer owns its original NavigationStack, Close and
+        // reader actions. This consumer adds only an explicit return affordance.
+        PinkhaSourceComparisonView(sources: sheet.pair.sources, repository: repository,
+            openSource: { selection in
+                session.requestReader(selection, childID: sheet.id, pairID: sheet.pair.id)
+            })
+            .id(sheet.pair.id)
+            .safeAreaInset(edge: .bottom) {
+                Button(he ? "חזרה לסקירת מראי המקום" : "Return to reference review") {
+                    session.hide(sheet.id)
+                }
+                .padding()
+                .frame(maxWidth: .infinity)
+                .background(Color.Background.primary)
+                .accessibilityIdentifier("pinkha-citation-comparison-return")
+            }
     }
 }
