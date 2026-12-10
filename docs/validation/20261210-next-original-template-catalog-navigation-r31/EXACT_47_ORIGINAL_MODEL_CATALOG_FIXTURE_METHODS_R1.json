@@ -1,0 +1,688 @@
+{
+  "schema": "pinkha-original-template-catalog-fixtures/1",
+  "fixtures": [
+    {
+      "path": "AnytypeTests/ObjectTypeTemplateCatalogNavigationTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/AnytypeTests/ObjectTypeTemplateCatalogNavigationTests.swift",
+      "bytes": 14867,
+      "sha256": "ab117b8b6b0120aaf000af16cd45f1fc3ab21879df4505ae250eea13d05ecee2",
+      "gitBlob": "739d61b587200997f430a117b9a5bfa5e89d064e",
+      "methods": [
+        {
+          "name": "testEmptyQueryPreservesOriginalOrderDefaultAndAddCard",
+          "bytes": 911,
+          "sha256": "6ec923a81190e1ef8319f427b902a936a751cee1a90a3b8fe7cdef1733563314"
+        },
+        {
+          "name": "testTrimmedCaseInsensitiveQueryFiltersOnlyLoadedTitles",
+          "bytes": 788,
+          "sha256": "c691635602660d797df4d35fd51dff49d5d4164cf9fb23be766bc2ee7dff46d2"
+        },
+        {
+          "name": "testHebrewDiacriticsAreMatchedWithoutChangingStoredTitles",
+          "bytes": 745,
+          "sha256": "e0dc9f153118c91574b3433d6f6fef797def4411076a7b93242d483a9e574c38"
+        },
+        {
+          "name": "testWhitespaceAndClearRestoreEveryOriginalPreviewValue",
+          "bytes": 875,
+          "sha256": "10f6fa29285c8579428a6059480c89015bbb58b3cf05b0383d2052006cf0677f"
+        },
+        {
+          "name": "testNoMatchKeepsExplicitAddWithoutStartingAnyMutation",
+          "bytes": 652,
+          "sha256": "09873a8ffd196bfd869458fe38b59fab43bb74c04097eb0b406833b22f0482b4"
+        },
+        {
+          "name": "testReadonlyCatalogSearchStillUsesOriginalInspectionRoute",
+          "bytes": 963,
+          "sha256": "2734e2d183ed5177e269f80502124641e7fd9d2084ac91e0d2790e79be2fc37f"
+        },
+        {
+          "name": "testDirectChoiceRequiresTheExactCurrentVisibleRow",
+          "bytes": 754,
+          "sha256": "ff2d216de9d4dcbe2196c75d43c055d6bd4c0368311590f821fba6c5ed7fac70"
+        },
+        {
+          "name": "testRetainedRowCallbackRejectsAChangedQuery",
+          "bytes": 657,
+          "sha256": "8e948d2e459397581ecfebfcad0a10c4b157a8ef2411b52e1452f63b1f6c970f"
+        },
+        {
+          "name": "testQueryABARejectsTheEarlierCapturedCatalogAction",
+          "bytes": 853,
+          "sha256": "71fbe679780a01ce2301062ab4f564edfdf89c101ab2816b24ad410c0022a820"
+        },
+        {
+          "name": "testReorderRejectsSavedCallbackAndCurrentCallbackKeepsIdentity",
+          "bytes": 1094,
+          "sha256": "a693956043a99779ca1bade4b1bdd3d210ab612d7c924fd7d981ffb2ed126493"
+        },
+        {
+          "name": "testSameIDTitleReplacementInvalidatesTheCapturedRow",
+          "bytes": 1018,
+          "sha256": "9fb7d16ec58686cfda07100e9627e296e40e003db65d3c550720916d5344d2f1"
+        },
+        {
+          "name": "testEquivalentCatalogReemissionStillRetiresTheEarlierCallback",
+          "bytes": 746,
+          "sha256": "d42b843e8ef745cf864bd079649f2ebd516481563afcb9cfac8d999ff77831c8"
+        },
+        {
+          "name": "testPermissionOnlyChangeKeepsReadonlySearchAndDefaultDecoration",
+          "bytes": 1274,
+          "sha256": "85937948ba602d4c38d7d750dee574b44e235a3e69ae18752a405ce6a5a52db5"
+        },
+        {
+          "name": "testSearchAndClearLeaveOriginalFailureAndRetryStateIntact",
+          "bytes": 910,
+          "sha256": "8c3f3fd691e9df8bbb07ed54b587c980fcf2362f6176e1ee8da2dd7783faf08e"
+        },
+        {
+          "name": "testRepeatedQueriesDoNotRestartTheOriginalSubscription",
+          "bytes": 754,
+          "sha256": "e708d2cc59fc85a3aad97f3a74f71909691d9383189444c6bc6d0ea383bf6c38"
+        },
+        {
+          "name": "testSearchIsUnavailableBeforeOriginalCatalogEmission",
+          "bytes": 693,
+          "sha256": "c4a3b196e2b7ffa4060b14e57957b2b25d763a4ea5d905ef8d9b982257aca828"
+        },
+        {
+          "name": "testCanonicallyEquivalentLookingIDsStayDistinctInProjection",
+          "bytes": 771,
+          "sha256": "0518c76de58fba473e19b3b82ad1363a9f53504d43704d56b979de48fb353f20"
+        }
+      ],
+      "count": 17,
+      "XCTAssertCalls": 62,
+      "XCTUnwrapCalls": 1,
+      "status": "AUTHORED_DURABLE_NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/TemplatePickerCatalogNavigationTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/AnytypeTests/TemplatePickerCatalogNavigationTests.swift",
+      "bytes": 14886,
+      "sha256": "da4dddea29dbd58c7425aaa0081c75b77373f990a3916cd386764dd63d561055",
+      "gitBlob": "fd1f5ebc9d4f7b99f29c859347674e50c6cc1ac3",
+      "methods": [
+        {
+          "name": "testDirectCatalogChoiceUsesOriginalSelectionAndCanonicalTarget",
+          "bytes": 783,
+          "sha256": "a93bfcc062d2ca8a15091b50d95c06cffc263383685d135dc5c61265c2110052"
+        },
+        {
+          "name": "testQueryPreservesOrderAndDoesNotRenderOrSelectAnotherTemplate",
+          "bytes": 908,
+          "sha256": "f3615007a3b2ab23ec16ffcc992cb31d7b1cce1499a5093b75e0abed766787c7"
+        },
+        {
+          "name": "testHebrewQueryLeavesOriginalTitlesAndCanonicalIdentityUntouched",
+          "bytes": 696,
+          "sha256": "14890759ad51b90fe0a5302346181af2587414dabeb3883d0b2265862e6e5a2c"
+        },
+        {
+          "name": "testClearQueryRestoresLoadedRowsWithoutMovingSelection",
+          "bytes": 856,
+          "sha256": "787d8e0061fe61f0852fd1e61694b15855ee1fe8a538a3ad5f8159ea1c1482a4"
+        },
+        {
+          "name": "testNoMatchRetainsSelectedPreviewAndOriginalApplyIntent",
+          "bytes": 829,
+          "sha256": "10577e63db8a3773eaddb12378d496bd25f191ef52ed76f3855a8fa2c248f346"
+        },
+        {
+          "name": "testRetainedCatalogCallbackCannotChooseAfterQueryChanges",
+          "bytes": 740,
+          "sha256": "09b0f39669ce66e5d2a056b19543c1adf81c4eadc23a14bc5dea9e2c11a9f7f6"
+        },
+        {
+          "name": "testQueryABADoesNotReadmitOldCatalogCallback",
+          "bytes": 730,
+          "sha256": "c06ebbbf6516ab890dc3b7ccfc3bc8026e39e172b6786f32eb6eea6bf45945d2"
+        },
+        {
+          "name": "testOneLiveSearchBindingAcceptsConsecutiveTypingWithoutReaderRestart",
+          "bytes": 648,
+          "sha256": "406b97be7231802299b33cdc1d1330428079ed5cc03490bfad0afa3f472eb1f1"
+        },
+        {
+          "name": "testCatalogReorderRequiresANewCapturedSnapshot",
+          "bytes": 725,
+          "sha256": "e18af91e750dd5d285e815b115d21863d1dffe074c3302e4e51a2cba76ed7dbe"
+        },
+        {
+          "name": "testRenamingTheSameIDInvalidatesTheRetainedCatalogAction",
+          "bytes": 1052,
+          "sha256": "fffb62e5f707fc8c90a35622fc2ffed1bcc54938a815adccf1725477d60b5702"
+        },
+        {
+          "name": "testMissingSelectionWaitsForAnExplicitFilteredChoice",
+          "bytes": 1063,
+          "sha256": "e0dda774f227d392c84ed4386d30b12039ebe831509431f8b1b5ee411ba866bb"
+        },
+        {
+          "name": "testIdenticalTitlesKeepRawDistinctCanonicalIDs",
+          "bytes": 807,
+          "sha256": "28d661c12ae668dede167409b10cdd821d24ab033b4efe330111faa641135a8d"
+        },
+        {
+          "name": "testReadonlyTypeRouteCanSearchAndChooseWithoutAWriteGate",
+          "bytes": 623,
+          "sha256": "ca6fb58b3dcc915bb3c6eec4dacf0a95ae56b22040a430cf9a469810c8f21aae"
+        },
+        {
+          "name": "testReadonlyObjectCanInspectSearchResultsButCannotApply",
+          "bytes": 675,
+          "sha256": "1fd3df2b0f41f31c14e6151c88cdacc863758bae9e1d20d3030b7312b1d65333"
+        },
+        {
+          "name": "testRejectedOriginalCatalogCannotBeUnlockedBySearch",
+          "bytes": 848,
+          "sha256": "15d4a86fdb203224c18ec907f47a35382a0920d80fd1158b1d5e968caaca0911"
+        },
+        {
+          "name": "testRendererMismatchKeepsOriginalPreviewsBlockedDuringSearch",
+          "bytes": 663,
+          "sha256": "5dfca9ae4b77176d886aea56b3d740579dbce88df163194e62798f9bb0053ba9"
+        },
+        {
+          "name": "testEmptyEmissionDoesNotInventMatchesOrConsumeInitialSelection",
+          "bytes": 723,
+          "sha256": "fcada4a78421cb800f62f1290b0c64a124417bff6a1f700d178d9dd023969953"
+        },
+        {
+          "name": "testQueriesAndDirectChoicesDoNotCreateOrRestartNativeReaders",
+          "bytes": 842,
+          "sha256": "285ed710f4654cf28e1499c60ea1398c73cf8b23d3a622e918f1c222d9a3a1e9"
+        }
+      ],
+      "count": 18,
+      "XCTAssertCalls": 85,
+      "XCTUnwrapCalls": 0,
+      "status": "AUTHORED_DURABLE_NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/TemplateCatalogNavigationLifetimeTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/original-template-catalog-navigation-r31/source/AnytypeTests/TemplateCatalogNavigationLifetimeTests.swift",
+      "bytes": 12880,
+      "sha256": "19e802a08d26d22125ace7227087567b0da1a954ecf47455db84646270ec0094",
+      "gitBlob": "6c2052b22a1d7cfb87ced9fd530dc99e4aa2fc22",
+      "methods": [
+        {
+          "name": "testOldTypeSearchBindingCannotChangeAReappearedPresentation",
+          "bytes": 1084,
+          "sha256": "102fd103a3044cb5b8c05dcba1398d49ad7f0775db8397401a7462820eb07389"
+        },
+        {
+          "name": "testOldTypeRowCallbackCannotActOnIdenticalRowsAfterRetirement",
+          "bytes": 1166,
+          "sha256": "410b7b38bd4c2b8ee10a56ed04b32e5e5f60ccf897ff67287cfc8d5974d84f0e"
+        },
+        {
+          "name": "testChangedOriginalTypeSpaceRejectsSavedSearchAndChoice",
+          "bytes": 827,
+          "sha256": "ee7af0e982cc9f877ca214a7683f3637dd92c6e1ad88ed9b61918b6ea9d31baa"
+        },
+        {
+          "name": "testTypeSearchCannotInterruptOrDuplicateARetainedCreate",
+          "bytes": 1182,
+          "sha256": "da9c4d99cb2a687973c5ce28251cf981f99c2089a1c5a496c7e9392f7418023f"
+        },
+        {
+          "name": "testCoveredActualApplicationHostCannotSearchOrChooseBehindItsChild",
+          "bytes": 951,
+          "sha256": "5e8f9cfff71ce6ad51d6580cad0efba58aa77906ce78f04d48e4fcb63575de83"
+        },
+        {
+          "name": "testOldApplicationReaderKeyCannotChangeAReappearedViewQuery",
+          "bytes": 926,
+          "sha256": "593f749a96aec8206ebdecc5369f3fd152dabccb59a3c1b2b54b98da99d1fe8d"
+        },
+        {
+          "name": "testRetiredApplicationModelRejectsBothCapturedCatalogControls",
+          "bytes": 757,
+          "sha256": "5109071469868a9200784ce5a6ad18e7751271cb75e94d875f029b132d9e8409"
+        },
+        {
+          "name": "testChangedActualDocumentTypeRejectsCatalogBeforeQueuedRefresh",
+          "bytes": 873,
+          "sha256": "d7350082566c315dc229df8966579a8fa4ea845f1fb6aba970b44e85a37fb053"
+        },
+        {
+          "name": "testRetainedApplyBlocksCatalogActionsAndItsUncertaintySurvivesLaterSearch",
+          "bytes": 1685,
+          "sha256": "47d21fc01cd9deef2cf3862ec58883535308b55565f7d6e700b7e1c7732b050d"
+        },
+        {
+          "name": "testOriginalVoidDefaultOutcomeRemainsUnknownAcrossCatalogNavigation",
+          "bytes": 1202,
+          "sha256": "97ec38081c4b143beed74f760e08959497bd39760d80a91e1fd2496b315935ae"
+        },
+        {
+          "name": "testLoadingSearchDoesNotCreateAnotherNativeStart",
+          "bytes": 891,
+          "sha256": "82821f092512a48d0ec952765ae7a24ec67d7035b1b38fb18a6c41184d9ed303"
+        },
+        {
+          "name": "testSearchCannotReactivateAnEndedOriginalCatalogReader",
+          "bytes": 953,
+          "sha256": "9b03aa581275fbddb1618a1b7e9d62a7bde3ae2699679b659c90014f94271945"
+        }
+      ],
+      "count": 12,
+      "XCTAssertCalls": 68,
+      "XCTUnwrapCalls": 0,
+      "status": "AUTHORED_DURABLE_NOT_RUN"
+    }
+  ],
+  "newMethods": 47,
+  "allNewMethodsNotRun": true,
+  "priorFixtureBodiesAnd108MethodsExact": true,
+  "oldFunctionConservation": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerView.swift",
+      "oldCompleteFunctions": [
+        {
+          "name": "tr",
+          "bytes": 66,
+          "sha256": "b58073419069b5d9d336876abfc7a62cd76f3dfe47f1aee8d4e0056561bbdd0d"
+        },
+        {
+          "name": "operationFailure",
+          "bytes": 1200,
+          "sha256": "1d3bec3291ddcaf9f387dde7b6e05b93bbe17f7eaa82b37a8ea8dabdf91a2b28"
+        },
+        {
+          "name": "failureTitle",
+          "bytes": 696,
+          "sha256": "59905d23ff98d910689c0ea42f43dfdfbde89f2f0b5cf01937afac1d10b45ada"
+        }
+      ],
+      "allOldCompleteFunctionBodiesExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerViewModel.swift",
+      "oldCompleteFunctions": [
+        {
+          "name": "onAppear",
+          "bytes": 577,
+          "sha256": "f288987164e6a80526890119e56b19dc27b404b37ed3e651dd66210d3243bce7"
+        },
+        {
+          "name": "onDisappear",
+          "bytes": 114,
+          "sha256": "4e737341675daa719ac46c5193339298ddf8ccbfc22e7a21fc67296b00ba0000"
+        },
+        {
+          "name": "setupSubscriptions",
+          "bytes": 846,
+          "sha256": "9cf933cbfdc409b8b833b5d124829705152f745d2069eeaf083459842848a38b"
+        },
+        {
+          "name": "onTemplateTap",
+          "bytes": 123,
+          "sha256": "e536adebb0a03d3f349353e163389503bb0653e3a3719dc41418ba4656109930"
+        },
+        {
+          "name": "onTemplateTap",
+          "bytes": 703,
+          "sha256": "2b750ad845aed5668599225fc330eb85db916a33adee9f7ddf1c30974f65f1cb"
+        },
+        {
+          "name": "onAddTemplateTap",
+          "bytes": 88,
+          "sha256": "7647fec6651de83fa16deb0e125f868c883cf307d263e83fd038abcf97206db7"
+        },
+        {
+          "name": "onAddTemplateTap",
+          "bytes": 196,
+          "sha256": "c8af1ba906473dc9fba7333827d15be9dec25626bf0eb0d517ea3d409d3748b1"
+        },
+        {
+          "name": "onEditTap",
+          "bytes": 74,
+          "sha256": "0fa15adfb1814ef8986a20a2bcd659804b316058e809699e3ff462611c57ce67"
+        },
+        {
+          "name": "onEditTap",
+          "bytes": 229,
+          "sha256": "b7d783c7b9ca35cfac4a94a48eb66f4b8d5e372bdaeccd64e54043878ff09949"
+        },
+        {
+          "name": "retryOperation",
+          "bytes": 256,
+          "sha256": "b50ce95ec5e129628a98f10bb99a753145e5b2804d9c441683a9f74fc76bd425"
+        },
+        {
+          "name": "dismissOperationFailure",
+          "bytes": 200,
+          "sha256": "62b606e9217aafa49870f9aa285ff0c3d73891e33be827693c98009ed926d9d9"
+        },
+        {
+          "name": "beginMutation",
+          "bytes": 2384,
+          "sha256": "3916168aa20a22788c5b5649783d2c74f15ab568f79179dccb274c91bb0c17c3"
+        },
+        {
+          "name": "admitsMutation",
+          "bytes": 959,
+          "sha256": "d9544c25372de6ed718345ceb48c856a7b426134a186c5ea5854567dd1ee229b"
+        },
+        {
+          "name": "isCurrentRow",
+          "bytes": 262,
+          "sha256": "cd8043135cac64ec2e5255120c316806ef9c12a2b09f3a00929ee80de46aa7ed"
+        },
+        {
+          "name": "finishMutationWithoutPublication",
+          "bytes": 225,
+          "sha256": "6b4e20c4f0702439171e63b49710e37def898414966651fb9ecab03bf57d8f3a"
+        },
+        {
+          "name": "completeMutation",
+          "bytes": 1764,
+          "sha256": "728c756dab9fbb17a305e73c4c63bd811d6a9df414e424dde2bdacb9e990c4d5"
+        },
+        {
+          "name": "failMutation",
+          "bytes": 531,
+          "sha256": "26e33b0282a8af24a169254116aa5f6cba3c314db7146921e81b7fb0114bd57f"
+        },
+        {
+          "name": "startSubscriptionIfNeeded",
+          "bytes": 1191,
+          "sha256": "2ff11e31517023067f293f6113b7d910d61eeb6367bb2a29470328f9585df638"
+        },
+        {
+          "name": "mayStart",
+          "bytes": 238,
+          "sha256": "03458a3b0e20904889ea7ef343b3a2afabe3d91301f69799a30d824abaef513d"
+        },
+        {
+          "name": "admitRead",
+          "bytes": 298,
+          "sha256": "3b0059c6d37c09783066b5ea552832421a992e846401e53cdf700db95adbb9f6"
+        },
+        {
+          "name": "installObservations",
+          "bytes": 1058,
+          "sha256": "4cc80fa6dd231a797ee8be2483c29cd8b5f113071d5f47b5c0e7b07e31beee06"
+        },
+        {
+          "name": "receiveTemplates",
+          "bytes": 448,
+          "sha256": "a0f908fb0fb363bad4627d0f653ce7bc5d626039526248b7f07b36ab91855332"
+        },
+        {
+          "name": "receivePermissions",
+          "bytes": 386,
+          "sha256": "4ded07f4532b7e11201621067ce465d0e1c94859c853fbc364c6d599d542087a"
+        },
+        {
+          "name": "subscriptionFinishedPublishing",
+          "bytes": 374,
+          "sha256": "e4a813644414d6d8efd56b1989189b409e2230794c0dd238ee027cf1cc5996c8"
+        },
+        {
+          "name": "removeObservations",
+          "bytes": 192,
+          "sha256": "1d40ee50b846fd6e7f5dc4604c2bbd88ecdd4660537be04ecf21a2dbe03f4aa5"
+        },
+        {
+          "name": "finishSubscription",
+          "bytes": 218,
+          "sha256": "7dccb14224d3313491fb8c5f8b661094ab3fe9d2cbb85f0c92558797085d5c0a"
+        },
+        {
+          "name": "retirePresentation",
+          "bytes": 811,
+          "sha256": "9425c9c214eb8f8794dba3ff87f0bc8a15959a7e3caa5c77b0f2c952180de3a1"
+        },
+        {
+          "name": "currentPresentation",
+          "bytes": 294,
+          "sha256": "6e100b0ab280e8f881e245db3b3564d8a1ee5047d46e17f317f86f51e6f26445"
+        },
+        {
+          "name": "isCurrent",
+          "bytes": 402,
+          "sha256": "f917353f9057f49bcfa5f2685926a87559f5f23ff0a2ec5e4a2d76551baffbb0"
+        },
+        {
+          "name": "buildTemplates",
+          "bytes": 1717,
+          "sha256": "bd11d2c3982c93a8dcc0f32cb8be67efb31eaca25dba28fcc8b3244973fe8e2b"
+        },
+        {
+          "name": "handleAnalytics",
+          "bytes": 841,
+          "sha256": "4fb2c2797f5d98a278154f1ddabfc309f6d75732490695bd988f754155b5ce69"
+        },
+        {
+          "name": "waitUntilRetired",
+          "bytes": 329,
+          "sha256": "7031df58867a16b6683b1a936583005f3a261a7e2e0904c11d04c24c8d8f64fc"
+        },
+        {
+          "name": "retire",
+          "bytes": 319,
+          "sha256": "6a77b71e93bb841dbd46fa4ce702d065878e5bcb0a06f6a3fb62af109f0a2ebc"
+        }
+      ],
+      "allOldCompleteFunctionBodiesExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerView.swift",
+      "oldCompleteFunctions": [
+        {
+          "name": "noticeView",
+          "bytes": 187,
+          "sha256": "b18fbf36b83387d4aefb413de36a8a2fec0b4f1f051850d4aedfe800d5c6f302"
+        },
+        {
+          "name": "storyIndicatorView",
+          "bytes": 264,
+          "sha256": "ea73c810b96e5aadbc59d8c9bf5497fe21bcebceb77d4cea1fb7a221c7ea96aa"
+        }
+      ],
+      "allOldCompleteFunctionBodiesExact": true
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerViewModel.swift",
+      "oldCompleteFunctions": [
+        {
+          "name": "retire",
+          "bytes": 85,
+          "sha256": "39eeeb8f229609e94aa99900e1234a08a544215b2a488cdd80dff9c6eb34181f"
+        },
+        {
+          "name": "text",
+          "bytes": 148,
+          "sha256": "4e12933078dfba5ce7e18c43b6882f813f797552673370a964b3990b68ebccd0"
+        },
+        {
+          "name": "documentIsCurrent",
+          "bytes": 556,
+          "sha256": "251eb717ecc130a060f9834d5f8bb82a844b09d01ba2c6be150c414f9ebe1039"
+        },
+        {
+          "name": "presentationDidAppear",
+          "bytes": 350,
+          "sha256": "4dd7778d3e246640fadbbb2561612a2301ea604aa57edbde0ad3d39e642626b8"
+        },
+        {
+          "name": "presentationDidDisappear",
+          "bytes": 249,
+          "sha256": "0ed204622fc9bce22bcd3fc49f40f7f29bf620965467767a52acf4c3a1191aae"
+        },
+        {
+          "name": "incomingModelDidChange",
+          "bytes": 113,
+          "sha256": "94c163991e6d110cae6f3724b0ac84bdfffa235225b5d89dee1687be77f90df9"
+        },
+        {
+          "name": "presentationStateDidChange",
+          "bytes": 514,
+          "sha256": "9128fda3c458114f3ab11fdc5162554488a3b6a8ae685730751cfc6f87f03f05"
+        },
+        {
+          "name": "sourceDidChange",
+          "bytes": 166,
+          "sha256": "f9139e290e784db2fd89886f4bf0d87cf2b0b4e67985bae5971cc41aec90cb4e"
+        },
+        {
+          "name": "retireInput",
+          "bytes": 289,
+          "sha256": "1abb6216f0a69081fde36e49273685d17c88f4033077e2b348bf3bb0069ac0e8"
+        },
+        {
+          "name": "selectedItem",
+          "bytes": 148,
+          "sha256": "a24f24527590cdbf0fbd8c8bfc3f9a4f9ef965bef21f0cbab6aab12e18a43a6b"
+        },
+        {
+          "name": "chooseTemplate",
+          "bytes": 379,
+          "sha256": "d20df6ae1e049e3974425dfea26e3226c8df0fa15bc548d3841b50d085f8c565"
+        },
+        {
+          "name": "reloadTemplates",
+          "bytes": 213,
+          "sha256": "bddd70cbfb5e03dac464b31844d3b18c22ec9476d278df5268c4591366df6b74"
+        },
+        {
+          "name": "startTemplateSubscription",
+          "bytes": 97,
+          "sha256": "7fdc55f5c36c936ea0bde3ff878e73000524708a263b12017ccd151051ca1a95"
+        },
+        {
+          "name": "startTemplateSubscription",
+          "bytes": 1705,
+          "sha256": "810a57282d505c9303ccb31f7f46abce440826536836f1a11a043f027ac51099"
+        },
+        {
+          "name": "consume",
+          "bytes": 573,
+          "sha256": "d6b8ff4060281f8221227f8cdeaf74de1d118a61efd10b407a82affbcb9de1d1"
+        },
+        {
+          "name": "readerDidFinish",
+          "bytes": 482,
+          "sha256": "b713522a91f3f96c1817216a2097f8f0d0603fa807d8892f9027d5f6172911d3"
+        },
+        {
+          "name": "updateItems",
+          "bytes": 2130,
+          "sha256": "b54c637e237bb0c36dd612481cd0b929d1bbf033a0c4f33cbc41fb6006eb0b2d"
+        },
+        {
+          "name": "rejectCatalog",
+          "bytes": 414,
+          "sha256": "835ce3eff1dc77ca8d6a4aa7a81790f835fa1398c8edf85568f8341887f39a58"
+        },
+        {
+          "name": "onApplyButton",
+          "bytes": 113,
+          "sha256": "2c24b986f18697719d6ec809352fa557c95cd03a63f4ee01eacac4d87d72a9a4"
+        },
+        {
+          "name": "onApplyButton",
+          "bytes": 2013,
+          "sha256": "cacbaea86f9698a5a46a971e03264c60647a64efa3aa9e5add92ebd38ac6de47"
+        },
+        {
+          "name": "recordSelection",
+          "bytes": 343,
+          "sha256": "e34a5b448f55e760c1d3fa4e5bcc7e0def3ebaae58542653246a9da823c0aa43"
+        },
+        {
+          "name": "onCloseButtonTap",
+          "bytes": 118,
+          "sha256": "5004cbd816203e808fefaca85da898791a848a203a293e3bc980cdc577a063e2"
+        },
+        {
+          "name": "resumeSuccessfulClose",
+          "bytes": 1281,
+          "sha256": "e6ca57fae263283734f91316d6b96f4f344a7d51324fb8a0f70ee460e401fcd5"
+        },
+        {
+          "name": "settingsKey",
+          "bytes": 131,
+          "sha256": "7693567c52787fc7f48d8e6c0f8cb1366b4a81a4fca03adaee47c59b1c9bbcb6"
+        },
+        {
+          "name": "settingsOutput",
+          "bytes": 549,
+          "sha256": "23970da3f8cb42f097415115531126abd9eb66963f554d6c4f72a41b502d44d9"
+        },
+        {
+          "name": "forwardSettings",
+          "bytes": 304,
+          "sha256": "8cb58eb7986b4b4a7124837723d1a95857042dc17a11f1a5323f4fe532b05ceb"
+        },
+        {
+          "name": "forwardDefault",
+          "bytes": 680,
+          "sha256": "57825f684183b230a94909ec731ab6a04aeb9ed7a8ea5a5e75056031f5a07db9"
+        },
+        {
+          "name": "permitsCurrentDefaultForward",
+          "bytes": 301,
+          "sha256": "d3ca5e85ab8ee46b7f9dc0e28b5dba7f0ac80a2044bef17d76add61e3d78e795"
+        },
+        {
+          "name": "closeEditor",
+          "bytes": 71,
+          "sha256": "c5228bc797121a0aa80b043d8c164799f9dc7f3a61349b0be520a4c57c805867"
+        },
+        {
+          "name": "showEditorScreen",
+          "bytes": 119,
+          "sha256": "2738c75edcf6f581f2275f37d40e483da4620dd3d6ff92d8ab0d6abab30afb29"
+        },
+        {
+          "name": "didCreateLinkToItself",
+          "bytes": 167,
+          "sha256": "7ebf8921800a439d71b2ec2f07635d1cd23cc5c79bab7cf413298c95301d85a7"
+        },
+        {
+          "name": "didCreateTemplate",
+          "bytes": 135,
+          "sha256": "88289c5b828a770f61702af66bed68283990464946acf7f68f67d2d0af1a2538"
+        },
+        {
+          "name": "didTapUseTemplateAsDefault",
+          "bytes": 112,
+          "sha256": "3c4ab2a5ae37d64f815847b8c19f15717002b7cab698b19f307f6d15c2abbc87"
+        },
+        {
+          "name": "didUndoRedo",
+          "bytes": 71,
+          "sha256": "f0dbe4e0744cbe828e5e463ea0ca82a7ea03f1520e376efcb048c7a70ffe7116"
+        },
+        {
+          "name": "versionRestored",
+          "bytes": 109,
+          "sha256": "4060b7f1d6588fa92b6ea326ee9968640aad3562dd0b92b7f9d3f00cb13618de"
+        },
+        {
+          "name": "showInviteMembers",
+          "bytes": 198,
+          "sha256": "91be8f48fe1729e84433b091741cae2786f9372b56397c7e44b498dc301d7d5c"
+        }
+      ],
+      "allOldCompleteFunctionBodiesExact": true
+    }
+  ],
+  "execution": {
+    "Swift": "NOT_RUN",
+    "App": "NOT_RUN",
+    "Native": "NOT_RUN",
+    "mounted": "NOT_RUN",
+    "RTL": "NOT_RUN",
+    "keyboard": "NOT_RUN",
+    "VoiceOver": "NOT_RUN",
+    "device": "NOT_RUN"
+  }
+}
