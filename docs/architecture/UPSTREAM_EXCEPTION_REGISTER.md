@@ -1489,3 +1489,48 @@ The existing Sidebar now offers an explicit contents review under a selected out
 The original native hierarchy, renderer, SDK/providers, completion/preview/open actions and persisted full-document preferences stay authoritative. New local generation checks reject stale UI callbacks without granting native permission or assuming save acknowledgement. Membership refresh runs before the original unchanged-outline early return. Close/current-owner/document invalidation clears local scope. This is a logical display section, not a new document container or writer.
 
 Exact scope: PinkhaAuthoringSidebar.swift; new PinkhaDocumentSectionContents.swift; its genuine PinkhaKit and AnytypeTests fixtures. Eleven protected original full bodies and all original OutlineFocus 13 Core/11 App methods remain exact. The new 18 Core and 22 App methods use original types, actual SidebarModel/InfoContainer and the original coalesced native stream; 241 XCTAssert and 16 XCTUnwrap are counted separately. Swift, all tests, native, mounted UI, RTL, VoiceOver and device gates remain NOT_RUN. Whole source/inverse proof and independent-review entry are in docs/validation/20261210-next-original-document-section-contents/.
+
+## 2026-12-10 — Original Library recent-document navigation
+
+Continue the same Research-owned Sidebar and NativeHost consumers from actual
+R28 1da0b5c97818fcb1f341c67c7db5f4ec4b2b3539. Root's exact four-path allocation
+cb984f63f4f6882ab9c6345a528c61bdf84635291890500128cc730ba4b2a83c retains the
+positive original SourceLocations Host allocation1221199181184444 and its
+byte-identical a623 consumer. Task1221363593450551 remains open.
+
+The existing Library gains original Recently Opened and Recently Edited
+destinations. They use RecentWidgetType.editorScreenData and the actual
+scene's PageNavigation.open; original Home, Recent views, service/filter/limit
+and native Back remain unchanged. No history registry, index or subscription
+is introduced. Dispatch is not a native loading or persistence acknowledgement.
+
+The real sheet captures one presentation object in its actual appearance and
+dismissal callbacks. It retires before forwarding completion, including a
+dismissal whose appearance was never delivered. The Host binds the matching
+identity to a one-use request, revalidates the original owner-bound Context
+and uncovered editor, and consumes before invoking PageNavigation. Raw UTF8
+account/Space/document/window, actual object identities and the current
+Library visit are fenced. Explicit departure, Inspector, another existing
+action and detach retire pending intent. Same-frame close/reopen and
+Library/Document/Library transitions rotate the real model's local visit
+identity synchronously; ordinary render/publication does not.
+
+Only Sidebar, NativeHost and two new canonical AnytypeTests files change.
+Legacy optional layout callbacks and existing Sidebar initializers remain
+source-compatible. Original editor hooks, Coordinator, native Context,
+providers, SDK, SectionContents, OutlineFocus and target configurations stay
+held and unchanged. Whole-body inverse proofs retain both complete consumer
+preimages and all64 existing Section/Outline fixture methods.
+
+Thirty new App methods cover original destinations, one-use admission,
+reentrancy, raw identity, actual presentation retirement, stale completion and
+the production Sidebar model's coalesced publication/lifetime. All30 are
+NOT_RUN. No Swift/App/Native/CI, mounted navigation, iPad/iPhone, RTL,
+accessibility or device acceptance is claimed by this source publication.
+
+
+### Pinkha original Library/Recent rendered-action correction (R2)
+
+The author-owned Library4 continuation retains the initial product db8f11c10a0929962b11091325a2aab8b33e9ef1 as SOURCE_BLOCKED after independent review found a pre-admission stale action. A retained Button callback could sample a replacement Library visit in the Host. The corrected original Sidebar captures its exact model identity and local visit when constructing the action; the original Host checks that provenance before entering its unchanged native Context and request admission flow. The local visit is never native account, owner, document or permission authority.
+
+The actual Button uses the production captured callback. Its production Host origin gate rejects close/reopen, Library/Document/Library and a different mounted Sidebar, including a second check after callback forwarding. Six new genuine App methods exercise those paths and the original matching sheet completion/native route dispatch. All thirty earlier method bodies and assertions, the original64 fixture methods, and original Context/Coordinator/Home/Recent/provider/configuration contracts remain unchanged. App36, Swift, mounted native, device, RTL and CI acceptance are NOT_RUN. The frozen R1 bodies and finding are retained; this is an explicit normal source successor, not an acceptance claim or producer replacement.

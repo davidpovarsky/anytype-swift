@@ -72,8 +72,12 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var filteredOutlineScrollAnchorID: String?
     @Published private(set) var outlineFocus = PinkhaDocumentOutlineFocus()
     @Published private(set) var sectionContents = PinkhaDocumentSectionContents()
+    private(set) var libraryPresentationID = UUID()
     @Published var state: PinkhaSidebarState {
         willSet {
+            if newValue.page != state.page || (!state.isPresented && newValue.isPresented) {
+                libraryPresentationID = UUID()
+            }
             if newValue.page != state.page || newValue.documentFacet != state.documentFacet {
                 cancelLinkOccurrencesReview()
                 retireOutlinePresentation()
@@ -149,6 +153,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
 
     deinit { searchTask?.cancel(); sourceLocationsTask?.cancel() }
+
+    var supportsLibraryNavigation: Bool { observing && isCurrent() && document.isOpened }
 
     var supportsDocumentSearch: Bool {
         makeSearchContext != nil && PinkhaNativeDocumentSearch.supports(document)
@@ -1240,6 +1246,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func invalidate() {
+        libraryPresentationID = UUID()
         retireSectionContents()
         cancelLinkOccurrencesReview()
         cancelSourceLocations()
@@ -1385,6 +1392,49 @@ enum PinkhaAuthoringStrings {
     }
 }
 
+/// A rendered UI action retains its original local visit; it is not native
+/// account, document or presentation authority. The Host still validates its
+/// original Context before admission and after the real sheet dismissal.
+@MainActor
+final class PinkhaAuthoringLibraryRenderedAction {
+    let destination: RecentWidgetType
+    let libraryPresentationID: UUID
+    private let sidebarIdentity: ObjectIdentifier
+    private weak var renderedSidebar: PinkhaAuthoringSidebarModel?
+
+    init(sidebar: PinkhaAuthoringSidebarModel, destination: RecentWidgetType) {
+        self.destination = destination
+        libraryPresentationID = sidebar.libraryPresentationID
+        sidebarIdentity = ObjectIdentifier(sidebar)
+        renderedSidebar = sidebar
+    }
+
+    /// This exact captured closure is installed as the real Button action.
+    func callback(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> () -> Void {
+        { [self] in
+            guard isCurrent(for: renderedSidebar) else { return }
+            open(self)
+        }
+    }
+
+    /// Called by the actual Host before it samples native scope or begins a
+    /// request. A live old Sidebar cannot be rebound to another mounted model.
+    func withCurrentSidebar(_ sidebar: PinkhaAuthoringSidebarModel?,
+                            perform: (RecentWidgetType) -> Void) {
+        guard isCurrent(for: sidebar) else { return }
+        perform(destination)
+    }
+
+    private func isCurrent(for sidebar: PinkhaAuthoringSidebarModel?) -> Bool {
+        guard let sidebar, let renderedSidebar, renderedSidebar === sidebar,
+              ObjectIdentifier(sidebar) == sidebarIdentity,
+              sidebar.libraryPresentationID == libraryPresentationID,
+              sidebar.state.page == .library, sidebar.state.isPresented,
+              sidebar.supportsLibraryNavigation else { return false }
+        return true
+    }
+}
+
 /// `library` is the original HomeWidgetsView/Space navigation supplied by the
 /// native host. No parallel Home, hierarchy or object collection is created.
 struct PinkhaAuthoringSidebarView<Library: View>: View {
@@ -1401,6 +1451,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     var openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)?
     var openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)?
     var openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)?
+    var openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)?
+    var libraryNavigationIsAvailable: Bool
 
     init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
          openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,
@@ -1408,6 +1460,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
          openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,
          openAttachmentPreview: ((PinkhaNativeAttachmentPreview.Request) -> Void)? = nil,
          openSourceLocation: ((PinkhaNativeSourceLocations.Request) -> Void)? = nil,
+         openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)? = nil,
+         libraryNavigationIsAvailable: Bool = true,
          @ViewBuilder library: () -> Library) {
         self.model = model
         self.openTools = openTools
@@ -1417,7 +1471,32 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         self.openLinkedDocument = openLinkedDocument
         self.openAttachmentPreview = openAttachmentPreview
         self.openSourceLocation = openSourceLocation
+        self.openLibraryRecent = openLibraryRecent
+        self.libraryNavigationIsAvailable = libraryNavigationIsAvailable
         self.library = library()
+    }
+
+    private func libraryRecentActions(_ open: @escaping (PinkhaAuthoringLibraryRenderedAction) -> Void) -> some View {
+        let recentOpen = PinkhaAuthoringLibraryRenderedAction(sidebar: model, destination: .recentOpen)
+        let recentEdit = PinkhaAuthoringLibraryRenderedAction(sidebar: model, destination: .recentEdit)
+        return VStack(alignment: .leading, spacing: 4) {
+            Button(action: recentOpen.callback(open)) {
+                Label(RecentWidgetType.recentOpen.title, systemImage: "clock")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("pinkha.authoring.library.recent-open")
+            Button(action: recentEdit.callback(open)) {
+                Label(RecentWidgetType.recentEdit.title, systemImage: "square.and.pencil")
+                    .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityIdentifier("pinkha.authoring.library.recent-edit")
+        }
+        .buttonStyle(.plain)
+        .disabled(!libraryNavigationIsAvailable || !model.supportsLibraryNavigation)
+        .padding(.horizontal, 12)
+        .padding(.vertical, 4)
     }
 
     var body: some View {
@@ -1446,7 +1525,15 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 model.state.page = next ? .document : .library
             })
             Group {
-                if model.state.page == .library { library }
+                if model.state.page == .library {
+                    VStack(spacing: 0) {
+                        if let openLibraryRecent {
+                            libraryRecentActions(openLibraryRecent)
+                            Divider()
+                        }
+                        library
+                    }
+                }
                 else { documentContents }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
@@ -2556,21 +2643,51 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
 
 /// This composition uses the scene's actual width, not device orientation.
 /// The native inspector owns presentation in compact scenes.
+/// One actual sheet presentation. The View captures this object in both of
+/// that sheet's callbacks; retirement happens before any external callback.
+@MainActor
+final class PinkhaAuthoringOverlayPresentation {
+    let id = UUID()
+    private(set) var hasAppeared = false
+    private(set) var hasDismissed = false
+
+    @discardableResult
+    func appear() -> UUID? {
+        guard !hasAppeared, !hasDismissed else { return nil }
+        hasAppeared = true
+        return id
+    }
+
+    @discardableResult
+    func dismiss() -> UUID? {
+        guard !hasDismissed else { return nil }
+        hasDismissed = true
+        return hasAppeared ? id : nil
+    }
+}
+
 struct PinkhaAuthoringEditorLayout<Sidebar: View, Editor: View>: View {
     @Binding var sidebarPresented: Bool
     let inspectorPresented: Bool
     let onOverlayPresented: (() -> Void)?
     let onOverlayDismissed: (() -> Void)?
+    let onOverlayPresentedWithIdentity: ((UUID) -> Void)?
+    let onOverlayDismissedWithIdentity: ((UUID) -> Void)?
+    @State private var overlayPresentation = PinkhaAuthoringOverlayPresentation()
     let sidebar: Sidebar
     let editor: Editor
 
     init(sidebarPresented: Binding<Bool>, inspectorPresented: Bool,
          onOverlayPresented: (() -> Void)? = nil, onOverlayDismissed: (() -> Void)? = nil,
+         onOverlayPresentedWithIdentity: ((UUID) -> Void)? = nil,
+         onOverlayDismissedWithIdentity: ((UUID) -> Void)? = nil,
          @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder editor: () -> Editor) {
         self._sidebarPresented = sidebarPresented
         self.inspectorPresented = inspectorPresented
         self.onOverlayPresented = onOverlayPresented
         self.onOverlayDismissed = onOverlayDismissed
+        self.onOverlayPresentedWithIdentity = onOverlayPresentedWithIdentity
+        self.onOverlayDismissedWithIdentity = onOverlayDismissedWithIdentity
         self.sidebar = sidebar()
         self.editor = editor()
     }
@@ -2579,6 +2696,7 @@ struct PinkhaAuthoringEditorLayout<Sidebar: View, Editor: View>: View {
         GeometryReader { geometry in
             let wide = PinkhaSidebarLayout.showsAlongsideEditor(
                 width: geometry.size.width, inspectorPresented: inspectorPresented)
+            let presentation = overlayPresentation
             HStack(spacing: 0) {
                 if sidebarPresented, wide {
                     sidebar.frame(width: min(320, geometry.size.width * 0.3))
@@ -2589,9 +2707,19 @@ struct PinkhaAuthoringEditorLayout<Sidebar: View, Editor: View>: View {
             .sheet(isPresented: Binding(
                 get: { sidebarPresented && !wide && !inspectorPresented },
                 set: { if !$0, !inspectorPresented { sidebarPresented = false } }
-            ), onDismiss: { onOverlayDismissed?() }) {
+            ), onDismiss: {
+                let completedID = presentation.dismiss()
+                if overlayPresentation === presentation {
+                    overlayPresentation = PinkhaAuthoringOverlayPresentation()
+                }
+                if let completedID { onOverlayDismissedWithIdentity?(completedID) }
+                onOverlayDismissed?()
+            }) {
                 sidebar.presentationDetents([.large])
-                    .onAppear { onOverlayPresented?() }
+                    .onAppear {
+                        if let presentedID = presentation.appear() { onOverlayPresentedWithIdentity?(presentedID) }
+                        onOverlayPresented?()
+                    }
             }
         }
     }
