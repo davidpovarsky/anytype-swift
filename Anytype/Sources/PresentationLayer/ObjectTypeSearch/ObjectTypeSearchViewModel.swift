@@ -11,7 +11,13 @@ enum TypeSelectionResult {
 @Observable
 final class ObjectTypeSearchViewModel {
     var state = State.loading
-    var searchText = ""
+    var searchText = "" {
+        didSet {
+            if !searchText.utf8.elementsEqual(oldValue.utf8) {
+                keyboardFocusID = nil
+            }
+        }
+    }
     var showPasteButton = false
     var newTypeInfo: CreationPresentation?
     var toastData: ToastBarData?
@@ -26,6 +32,7 @@ final class ObjectTypeSearchViewModel {
     private(set) var deleteConfirmation: DeletionConfirmation?
     private(set) var managementFailure: ManagementFailure?
     private(set) var additionalManagementFailure: ManagementFailure?
+    private(set) var keyboardFocusID: KeyboardRowID?
 
     @ObservationIgnored
     let settings: ObjectTypeSearchViewSettings
@@ -63,6 +70,8 @@ final class ObjectTypeSearchViewModel {
     private var managementTask: Task<Void, Never>?
     @ObservationIgnored
     private var pendingDeletion: DeletionRequest?
+    @ObservationIgnored
+    private var isHandlingKeyboardCommand = false
 
     private struct DeletionRequest {
         let id = UUID()
@@ -255,6 +264,137 @@ final class ObjectTypeSearchViewModel {
         search(text: searchText)
     }
 
+
+    // MARK: - Original result-region keyboard navigation
+
+    func keyboardSnapshot(renderedSections: [SectionData]) -> KeyboardSnapshot? {
+        guard let request = searchRequest, isCurrentSearch(request) else { return nil }
+        let snapshot = KeyboardSnapshot(
+            presentationID: request.presentationID, requestID: request.id,
+            query: request.text, spaceID: spaceId, sections: renderedSections
+        )
+        guard isCurrentKeyboardSnapshot(snapshot) else { return nil }
+        return snapshot
+    }
+
+    func keyboardFocusDidChange(isFocused: Bool, snapshot: KeyboardSnapshot?) {
+        guard !isFocused, let snapshot, isCurrentKeyboardSnapshot(snapshot) else { return }
+        keyboardFocusID = nil
+    }
+
+    /// The View and genuine fixtures call this same admission path. Focus and
+    /// scroll are presentation effects only; selection uses the original route.
+    @discardableResult
+    func handleKeyboardCommand(
+        _ command: KeyboardCommand,
+        snapshot: KeyboardSnapshot,
+        isFocused: () -> Bool,
+        scroll: (KeyboardRowID) -> Void
+    ) -> Bool {
+        // Reserve this synchronous input before calling any supplied focus or
+        // scroll closure. Reentrant key events cannot borrow the in-flight key.
+        guard !isHandlingKeyboardCommand else { return false }
+        isHandlingKeyboardCommand = true
+        defer { isHandlingKeyboardCommand = false }
+        guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot) else {
+            return false
+        }
+
+        if case .activate = command {
+            guard let focusID = keyboardFocusID,
+                  let row = snapshot.rows.first(where: { $0.id == focusID }),
+                  canSelectType(row.type, section: row.section, requestID: row.requestID) else {
+                return false
+            }
+            // Consume this focus target before the original synchronous parent
+            // callback or retained native install can reenter the presentation.
+            keyboardFocusID = nil
+            guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot),
+                  keyboardFocusID == nil,
+                  canSelectType(row.type, section: row.section, requestID: row.requestID) else {
+                return false
+            }
+            didSelectType(row.type, section: row.section, requestID: row.requestID)
+            return true
+        }
+
+        // The complete witness already establishes row membership. These cheap
+        // availability filters avoid an O(n²) containsCurrent scan across an
+        // entirely readonly library. canSelectType still admits the actual row.
+        let available = snapshot.rows.filter {
+            ($0.section != .library || participantCanEdit)
+                && !isUncertainDeletionTarget($0.type)
+        }
+        guard !available.isEmpty else { return false }
+        let oldIndex = available.firstIndex { $0.id == keyboardFocusID }
+        let index: Int
+        switch command {
+        case .next:
+            index = oldIndex.map { min($0 + 1, available.count - 1) } ?? 0
+        case .previous:
+            index = oldIndex.map { max($0 - 1, 0) } ?? (available.count - 1)
+        case .activate:
+            return false
+        }
+        let row = available[index]
+        guard canSelectType(row.type, section: row.section, requestID: row.requestID) else {
+            return false
+        }
+        if keyboardFocusID == row.id { return true }
+        keyboardFocusID = row.id
+        // Recheck after publication of focus. A synchronous observer or focus
+        // getter may retire this request before the native scroll effect.
+        return scrollKeyboardFocus(
+            row.id, snapshot: snapshot, isFocused: isFocused, scroll: scroll
+        )
+    }
+
+    /// A retained scroll callback is independently gated at its actual effect.
+    @discardableResult
+    func scrollKeyboardFocus(
+        _ id: KeyboardRowID,
+        snapshot: KeyboardSnapshot,
+        isFocused: () -> Bool,
+        scroll: (KeyboardRowID) -> Void
+    ) -> Bool {
+        guard isFocused(), canBeginSelection, isCurrentKeyboardSnapshot(snapshot),
+              keyboardFocusID == id,
+              let row = snapshot.rows.first(where: { $0.id == id }),
+              canSelectType(row.type, section: row.section, requestID: row.requestID) else {
+            return false
+        }
+        scroll(id)
+        return true
+    }
+
+    private func isCurrentKeyboardSnapshot(_ snapshot: KeyboardSnapshot) -> Bool {
+        guard let request = searchRequest, isCurrentSearch(request),
+              request.id == snapshot.requestID,
+              presentationID == snapshot.presentationID,
+              request.presentationID == snapshot.presentationID,
+              snapshot.queryUTF8.elementsEqual(request.text.utf8),
+              snapshot.ownerSpaceUTF8.elementsEqual(spaceId.utf8),
+              case .searchResults(let current) = state,
+              current.count == snapshot.sections.count,
+              !snapshot.rows.isEmpty else { return false }
+        for (rendered, actual) in zip(snapshot.sections, current) {
+            guard rendered.section == actual.section,
+                  rendered.requestID == request.id, actual.requestID == request.id,
+                  rendered.types.count == actual.types.count else { return false }
+            for (old, new) in zip(rendered.types, actual.types) {
+                guard old.isDefault == new.isDefault, old.type == new.type,
+                      old.type.id.utf8.elementsEqual(new.type.id.utf8),
+                      old.type.spaceId.utf8.elementsEqual(new.type.spaceId.utf8) else {
+                    return false
+                }
+            }
+        }
+        // Distinct sections may contain the same object. An ambiguous duplicate
+        // within a section keeps the existing touch UI but gets no new keyboard
+        // target; neither index nor normalized String equality chooses for it.
+        return Set(snapshot.rows.map(\.id)).count == snapshot.rows.count
+    }
+
     func canSelectType(_ type: ObjectType, section: SectionType, requestID: UUID) -> Bool {
         guard canBeginSelection, !isUncertainDeletionTarget(type),
               containsCurrent(type, section: section, requestID: requestID) else {
@@ -270,6 +410,7 @@ final class ObjectTypeSearchViewModel {
               let ownerID = presentationID else { return }
         if section != .library {
             hasCompletedSelection = true
+            keyboardFocusID = nil
             AnytypeAnalytics.instance().logTypeSearchResult()
             onSelect(.objectType(type: type))
             return
@@ -283,6 +424,7 @@ final class ObjectTypeSearchViewModel {
         )
         pendingInstall = request
         isInstalling = true
+        keyboardFocusID = nil
         installingTypeID = type.id
         selectionError = nil
         AnytypeAnalytics.instance().logTypeSearchResult()
@@ -321,6 +463,7 @@ final class ObjectTypeSearchViewModel {
 
             if !self.pasteboardHelper.isPasteboardEmpty { // No permission
                 self.hasCompletedSelection = true
+                self.keyboardFocusID = nil
                 self.onSelect(.createFromPasteboard)
             }
         }
@@ -369,6 +512,7 @@ final class ObjectTypeSearchViewModel {
               !hasCompletedSelection, !isInstalling,
               !type.id.isEmpty, type.spaceId.utf8.elementsEqual(spaceId.utf8) else { return }
         hasCompletedSelection = true
+        keyboardFocusID = nil
         onSelect(.objectType(type: type))
     }
 
@@ -425,6 +569,7 @@ final class ObjectTypeSearchViewModel {
         }
         let newType = ObjectType(details: details)
         hasCompletedSelection = true
+        keyboardFocusID = nil
         toastData = ToastBarData(Loc.ObjectType.addedToLibrary(request.sourceType.displayName))
         onSelect(.objectType(type: newType))
     }
@@ -439,6 +584,7 @@ final class ObjectTypeSearchViewModel {
 
     private func retireSearch() {
         searchRequest = nil
+        keyboardFocusID = nil
         searchTask?.cancel()
         searchTask = nil
     }
@@ -477,12 +623,14 @@ final class ObjectTypeSearchViewModel {
         guard canManageType(action, snapshot: snapshot) else { return }
         if action == .delete {
             deleteConfirmation = DeletionConfirmation(snapshot: snapshot)
+            keyboardFocusID = nil
             return
         }
 
         // Pin/default operations are original local preferences. Do not add a
         // native edit-permission gate or turn their Void return into durable ACK.
         isManagingType = true
+        keyboardFocusID = nil
         managingTypeID = snapshot.type.id
         if managementFailure?.deletionOutcomeIsUncertain != true { managementFailure = nil }
         additionalManagementFailure = nil
@@ -537,6 +685,7 @@ final class ObjectTypeSearchViewModel {
         let request = DeletionRequest(ownerID: ownerID, snapshot: snapshot)
         pendingDeletion = request
         isManagingType = true
+        keyboardFocusID = nil
         managingTypeID = snapshot.type.id
         managementFailure = nil
         additionalManagementFailure = nil

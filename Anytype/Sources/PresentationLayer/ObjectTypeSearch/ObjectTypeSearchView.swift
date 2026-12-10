@@ -16,6 +16,7 @@ struct ObjectTypeSearchView: View {
     let title: String
     let style: ObjectTypeSearchNavigationHeaderStyle
     @State private var viewModel: ObjectTypeSearchViewModel
+    @FocusState private var resultsAreFocused: Bool
 
     init(
         title: String,
@@ -65,7 +66,10 @@ struct ObjectTypeSearchView: View {
             async let pasteboard: Void = viewModel.handlePasteboard()
             _ = await (participant, pasteboard)
         }
-        .onDisappear { viewModel.onDisappear() }
+        .onDisappear {
+            viewModel.onDisappear()
+            resultsAreFocused = false
+        }
     }
     
     @ViewBuilder
@@ -254,16 +258,89 @@ struct ObjectTypeSearchView: View {
     }
     
     private func searchResults(sectionsData: [SectionData]) -> some View {
-        ScrollView {
-            LazyVStack(spacing: 0) {
-                ForEach(sectionsData) { sectionData in
-                    Section(header: sectionHeader(sectionData.section)) {
-                        typesView(section: sectionData.section, data: sectionData.types, requestID: sectionData.requestID)
+        // Capture precisely the rows rendered below, not later mutable results.
+        let snapshot = viewModel.keyboardSnapshot(renderedSections: sectionsData)
+        let focus = $resultsAreFocused
+        return ScrollViewReader { proxy in
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    ForEach(sectionsData) { sectionData in
+                        Section(header: sectionHeader(sectionData.section)) {
+                            typesView(section: sectionData.section, data: sectionData.types, requestID: sectionData.requestID)
+                        }
+                        .id(sectionData.id)
                     }
-                    .id(sectionData.id)
                 }
+                .padding(.bottom, 10)
             }
-            .padding(.bottom, 10)
+            .focusable(snapshot != nil && viewModel.canBeginSelection)
+            .focused($resultsAreFocused)
+            .onKeyPress(keys: [.upArrow, .downArrow, .return], phases: [.down, .repeat]) { event in
+                Self.handleKeyboardInput(
+                    key: event.key, phase: event.phase, modifiers: event.modifiers,
+                    snapshot: snapshot, model: viewModel,
+                    isFocused: { focus.wrappedValue },
+                    scroll: { proxy.scrollTo($0, anchor: .center) }
+                )
+            }
+            .onChange(of: resultsAreFocused) { _, _ in
+                // Read the current binding, not a retained onChange Boolean.
+                viewModel.keyboardFocusDidChange(
+                    isFocused: focus.wrappedValue, snapshot: snapshot
+                )
+            }
+            .accessibilityIdentifier("pinkha-object-type-keyboard-results")
+        }
+    }
+
+    /// This is the actual View adapter, exercised by the App fixtures.
+    /// Tab, text/IME input and modified commands are left to the original system.
+    @MainActor
+    static func handleKeyboardInput(
+        key: KeyEquivalent,
+        phase: KeyPress.Phases,
+        modifiers: EventModifiers,
+        snapshot: ObjectTypeSearchViewModel.KeyboardSnapshot?,
+        model: ObjectTypeSearchViewModel,
+        isFocused: () -> Bool,
+        scroll: (ObjectTypeSearchViewModel.KeyboardRowID) -> Void
+    ) -> KeyPress.Result {
+        guard modifiers.isEmpty, let snapshot else { return .ignored }
+        let command: ObjectTypeSearchViewModel.KeyboardCommand
+        switch key {
+        case .upArrow:
+            guard phase == .down || phase == .repeat else { return .ignored }
+            command = .previous
+        case .downArrow:
+            guard phase == .down || phase == .repeat else { return .ignored }
+            command = .next
+        case .return:
+            guard phase == .down else { return .ignored }
+            command = .activate
+        default:
+            return .ignored
+        }
+        return model.handleKeyboardCommand(
+            command, snapshot: snapshot, isFocused: isFocused, scroll: scroll
+        ) ? .handled : .ignored
+    }
+
+    private func keyboardFocusOutline(
+        _ type: ObjectTypeData, section: SectionType, requestID: UUID
+    ) -> some View {
+        let id = ObjectTypeSearchViewModel.KeyboardRowID(
+            type: type.type, section: section, requestID: requestID
+        )
+        return Group {
+            if resultsAreFocused, viewModel.keyboardFocusID == id,
+               viewModel.canSelectType(type.type, section: section, requestID: requestID) {
+                // Dashed inset focus is distinct from the original default mark.
+                RoundedRectangle(cornerRadius: 10, style: .continuous)
+                    .stroke(Color.Control.accent50, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                    .padding(3)
+                    .allowsHitTesting(false)
+                    .accessibilityHidden(true)
+            }
         }
     }
     
@@ -306,6 +383,17 @@ struct ObjectTypeSearchView: View {
                     lineWidth: shouldHighlightType(typeData) ? 2 : 1
                 )
                 .background(Color.Background.secondary)
+                .overlay { keyboardFocusOutline(typeData, section: section, requestID: requestID) }
+                .background {
+                    // Keep the original row ID and add a separate composite
+                    // scroll anchor; the same type may appear in two sections.
+                    Color.clear
+                        .id(ObjectTypeSearchViewModel.KeyboardRowID(
+                            type: typeData.type, section: section, requestID: requestID
+                        ))
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
                 .contentShape(.contextMenuPreview, RoundedRectangle(cornerRadius: 12, style: .continuous))
                 .contextMenu {
                     switch section {

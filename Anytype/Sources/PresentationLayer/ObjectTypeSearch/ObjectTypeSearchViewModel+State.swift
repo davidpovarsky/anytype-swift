@@ -80,6 +80,70 @@ extension ObjectTypeSearchViewModel {
         let deletionOutcomeIsUncertain: Bool
     }
 
+
+    /// Private presentation identity for focus/scroll only. Object IDs and the
+    /// original default-type indication retain their existing meanings.
+    struct KeyboardRowID: Hashable {
+        let requestID: UUID
+        let sectionIndex: Int
+        let typeIDUTF8: [UInt8]
+        let spaceIDUTF8: [UInt8]
+
+        init(type: ObjectType, section: SectionType, requestID: UUID) {
+            self.requestID = requestID
+            switch section {
+            case .pins: sectionIndex = 0
+            case .lists: sectionIndex = 1
+            case .objects: sectionIndex = 2
+            case .library: sectionIndex = 3
+            }
+            typeIDUTF8 = Array(type.id.utf8)
+            spaceIDUTF8 = Array(type.spaceId.utf8)
+        }
+    }
+
+    struct KeyboardRow {
+        let type: ObjectType
+        let section: SectionType
+        let requestID: UUID
+
+        var id: KeyboardRowID {
+            KeyboardRowID(type: type, section: section, requestID: requestID)
+        }
+    }
+
+    /// Constructed from the SAME SectionData array that the View renders.
+    /// It never substitutes the VM's later mutable rows for an old callback.
+    struct KeyboardSnapshot {
+        let presentationID: UUID
+        let requestID: UUID
+        let queryUTF8: [UInt8]
+        let ownerSpaceUTF8: [UInt8]
+        let sections: [SectionData]
+        let rows: [KeyboardRow]
+
+        init(presentationID: UUID, requestID: UUID, query: String,
+             spaceID: String, sections: [SectionData]) {
+            self.presentationID = presentationID
+            self.requestID = requestID
+            queryUTF8 = Array(query.utf8)
+            ownerSpaceUTF8 = Array(spaceID.utf8)
+            self.sections = sections
+            rows = sections.flatMap { section in
+                section.types.map {
+                    KeyboardRow(type: $0.type, section: section.section,
+                                requestID: section.requestID)
+                }
+            }
+        }
+    }
+
+    enum KeyboardCommand {
+        case previous
+        case next
+        case activate
+    }
+
     enum State {
         case loading
         case failed(query: String, message: String)
