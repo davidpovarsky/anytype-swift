@@ -1553,3 +1553,47 @@ The provider still exposes only its original limit 100, offset 0, added-date-des
 The inherited Hebrew/English copy and SwiftUI direction are used; labels, clear actions, keyboard submit and VoiceOver values are authored. The three new fixtures contain 47 actual methods (17 type catalog, 18 application catalog, 12 lifetime), using the original models, existing protocol-gate helpers and actual UIKit fixture edges. All 50 original type workflow methods and 58 original application methods and helper bodies are preserved. All App/Swift/Native/mounted/RTL/keyboard/VoiceOver/device/storage acceptance is NOT_RUN. Source publication and byte conservation do not close the task or establish runtime acceptance.
 
 This appendix preserves the complete 198,714-byte current R28 register prefix (SHA256 5d93cf48f46b54b2ae6f64b6b112f409de9c6a4c2a0df81e543ff8cc9dca3203). Ordinary isolated commits and complete body/tree readback provide the handoff; original provider and producer ownership remains held.
+
+
+## R32 — saved-source Study to original Questions and explicit fresh return
+
+Source base: 6f9412bfc0a15710bc97ba301d3bc95a5e578388. This exception adds the
+Questions action to the existing saved-excerpt Study consumer and presents the
+unchanged original SourceQuestions view for the exact rendered capture. The
+existing SourceQuestions, QuestionStudy, Workspace, repository, renderer, native
+Context and mutation suppliers retain their original authority and bytes.
+
+The actual Button captures the Study, card UUID, source UUID, consumer and visit
+before admission. Admission validates and retires that card before any awaited
+read. The original full-group snapshot/read and source-question input checks
+authorize the original child. Hidden, repeated, edition-specific and link-only
+captures remain in the complete ordered group witness.
+
+A nil child binding means hide intent only. Only its matching actual onDismiss
+records dismissal. A parent that disappeared must independently appear again;
+an outer close, replacement, native departure or access retirement cannot be
+repaired by that callback. No navigation or durable-write acknowledgement is
+invented from an original Void dispatch or mutation return.
+
+Return obtains a fresh current input and original authorized full-group read.
+The old group, raw UTF8 scope and every complete capture must still match. A
+question edit may reload the original model and change its source generation;
+only an explicitly new Study at the original saved UUID may then be created.
+Original Study.validate equality and all old card/request checks remain exact.
+The handoff is consumed before its synchronous restore callback; failed,
+cancelled, late or repeated results cannot rearm it. A failed return permits
+only an explicit fresh read, and an unavailable read is never an empty result.
+
+Exactly two existing consumer files and two new fixture files are in this
+exception. The complete 43 prior Core and 16 prior App methods/four fixture
+bodies remain unchanged. The new 20 Core and 23 App methods exercise the actual
+handoff and production captured-action/read boundary, including both real
+dismissal/parent appearance event orders, uncooperative reads released and
+joined by Task.value, generation changes, full-group changes, and stale
+callbacks. Package, Xcode project, scheme, test plan and pinned Kit are unchanged.
+
+Source-only authorship and static conservation are not compilation or runtime
+acceptance. Swift, Core tests, App tests, mounted nested sheets, iPhone/iPad,
+Hebrew/English layout, VoiceOver and original native routes are NOT_RUN here.
+A distinct independent source peer precedes shared integration; actual target
+execution remains a separate original-runner requirement.

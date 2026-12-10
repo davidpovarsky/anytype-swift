@@ -13,6 +13,7 @@ final class PinkhaResearchSourceStudySession: Identifiable {
     private(set) var state = PinkhaResearchSourceStudyState()
     private(set) var isClosed = false
     private(set) var comparison: PinkhaResearchSourceStudyComparisonSession?
+    private(set) var questions: PinkhaResearchSourceStudyQuestionsController?
     private let initialRequest: PinkhaResearchSourceStudyState.Request
     private var started = false
     private var loadTask: Task<Void, Never>?
@@ -26,6 +27,53 @@ final class PinkhaResearchSourceStudySession: Identifiable {
         var initialState = PinkhaResearchSourceStudyState()
         initialRequest = initialState.begin(study)
         state = initialState
+        questions = makeQuestionsController()
+    }
+
+    private func makeQuestionsController() -> PinkhaResearchSourceStudyQuestionsController {
+        PinkhaResearchSourceStudyQuestionsController(boundary: .init(
+            validateCard: { [weak self] study, presentation in
+                guard let self, !isClosed, let accepted = state.study,
+                      accepted.input == study.input,
+                      state.isCurrent(presentationID: presentation.id, sourceID: presentation.source.id) else {
+                    throw CancellationError()
+                }
+                try model.validateTopicDocumentsSnapshot(accepted.input)
+            },
+            retireCard: { [weak self] presentationID, sourceID in
+                guard let self, !isClosed,
+                      state.isCurrent(presentationID: presentationID, sourceID: sourceID) else { return false }
+                cancelLoad()
+                comparison?.retire()
+                comparison = nil
+                state.discard()
+                return true
+            },
+            validateSnapshot: { [model] in try model.validateTopicDocumentsSnapshot($0) },
+            read: { [model] in try await model.validateTopicDocumentsRead($0) },
+            currentInput: { [model] in try model.topicDocumentsInput() },
+            validateQuestionsSource: { [model] source in _ = try model.sourceQuestionsInput(for: source) },
+            restore: { [weak self] origin, current in
+                guard let self, !isClosed,
+                      questions?.handoff?.origin.id == origin.id,
+                      questions?.handoff?.isConsumed == true else { throw CancellationError() }
+                try model.validateTopicDocumentsSnapshot(current)
+                let request = try state.beginQuestionReturn(origin, current: current)
+                guard try state.complete(request, current: current) else { throw CancellationError() }
+            },
+            restorationFailed: { [weak self] error in self?.invalidate(error) }))
+    }
+
+    func questionAction(from presentation: PinkhaResearchSourceStudyState.Presentation,
+                        whileCurrent: @escaping @MainActor () -> Bool) -> PinkhaResearchSourceStudyQuestionAction? {
+        guard let study = state.study else { return nil }
+        return questions?.action(study: study, presentation: presentation, parentIsCurrent: whileCurrent)
+    }
+
+    func parentDidAppear() { _ = questions?.parentDidAppear() }
+
+    func parentDidDisappear() {
+        if questions?.parentDidDisappear() != true { retire() }
     }
 
     func start(whileCurrent: @escaping @MainActor () -> Bool) {
@@ -181,6 +229,7 @@ final class PinkhaResearchSourceStudySession: Identifiable {
 
     func invalidate(_ error: Error) {
         guard !isClosed else { return }
+        questions?.retire(error: error)
         comparison?.retire(error: error)
         comparison = nil
         state.discard(error: error)
@@ -191,6 +240,7 @@ final class PinkhaResearchSourceStudySession: Identifiable {
     /// Closing the sheet itself passes nil and retires the whole session.
     func retire(presentationID: UUID? = nil) {
         if let presentationID, state.presentation?.id != presentationID { return }
+        questions?.retire()
         comparison?.retire()
         comparison = nil
         state.discard()
@@ -409,8 +459,12 @@ struct PinkhaResearchSourceStudyView: View {
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
 
     var body: some View {
-        ZStack {
-            if let comparison = session.comparison {
+        let questionController = session.questions
+        let questionChildID = questionController?.handoff?.child?.id
+        return ZStack {
+            if let flow = questionController, flow.hasHandoff {
+                questionHandoff(flow)
+            } else if let comparison = session.comparison {
                 PinkhaResearchSourceStudyComparisonChooser(session: comparison,
                     repository: session.model.inspectorRepository,
                     closeStudy: { session.retire(); dismiss() })
@@ -468,6 +522,16 @@ struct PinkhaResearchSourceStudyView: View {
             }
         }
         .presentationDetents([.medium, .large])
+        .sheet(item: Binding(
+            get: { questionController?.presentedChild },
+            set: { value in
+                if case nil = value, let questionChildID { questionController?.hideChild(questionChildID) }
+            }), onDismiss: {
+                if let questionChildID { _ = questionController?.childDidDismiss(questionChildID) }
+            }) { child in
+                PinkhaResearchSourceQuestionsView(model: session.model, source: child.source)
+                    .id(child.id)
+            }
         .task { session.start(whileCurrent: isCurrent) }
         .onChange(of: session.state.indexPresentation?.id) { _, _ in indexQuery = "" }
         .onChange(of: session.model.sourceSnapshotID) { _, _ in session.validateSnapshot() }
@@ -481,8 +545,51 @@ struct PinkhaResearchSourceStudyView: View {
                 .flatMap(TorahRelatedDocumentsAccessError.init(rawValue:)) ?? .invalidated
             session.invalidate(error)
         }
-        .onDisappear { session.retire() }
+        .onAppear { session.parentDidAppear() }
+        .onDisappear { session.parentDidDisappear() }
         .accessibilityIdentifier("pinkha-source-study")
+    }
+
+
+    private func questionHandoff(_ flow: PinkhaResearchSourceStudyQuestionsController) -> some View {
+        NavigationStack {
+            List {
+                if let handoff = flow.handoff {
+                    Section {
+                        Text(handoff.origin.source.title(prefersHebrew: he))
+                        Text(tr("החזרה תשמור את המקום בקבוצת המקורות לאחר בדיקה עדכנית.",
+                                "Returning will keep your place after checking the current source group."))
+                            .foregroundStyle(.secondary)
+                    }
+                    if handoff.isLoading {
+                        ProgressView(handoff.child == nil
+                            ? tr("בודק את המקור לפני פתיחת הקושיות…", "Checking the source before opening its questions…")
+                            : tr("בודק מחדש את המקור לפני החזרה…", "Checking the source before returning…"))
+                    } else if let error = handoff.error {
+                        Text(PinkhaResearchErrorText.message(error, hebrew: he))
+                    } else if handoff.hasActuallyDismissed {
+                        Text(tr("ממתין לחזרת תצוגת הלימוד.", "Waiting for the study view to return."))
+                    } else if handoff.child != nil {
+                        Text(tr("הקושיות פתוחות בתצוגה המקורית.", "Questions are open in the original view."))
+                    }
+                    if flow.canRetryReturn {
+                        Button(tr("בדיקה וחזרה למקור", "Check and return to the source")) {
+                            _ = flow.retryReturn()
+                        }
+                        .accessibilityIdentifier("pinkha-source-study-question-return")
+                    }
+                }
+            }
+            .listStyle(.insetGrouped)
+            .navigationTitle(tr("קושיות המקור", "Questions for this source"))
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("סגירת הלימוד", "Close study")) { session.retire(); dismiss() }
+                }
+            }
+        }
+        .accessibilityIdentifier("pinkha-source-study-question-handoff")
     }
 
     private func captureIndex(_ index: PinkhaResearchSourceStudyState.IndexPresentation) -> some View {
@@ -595,7 +702,8 @@ struct PinkhaResearchSourceStudyView: View {
     }
 
     private func controls(_ presentation: PinkhaResearchSourceStudyState.Presentation) -> some View {
-        Section {
+        let questionAction = session.questionAction(from: presentation, whileCurrent: isCurrent)
+        return Section {
             Text(tr("קטע שמור \(presentation.index + 1) מתוך \(presentation.savedCount)",
                     "Saved excerpt \(presentation.index + 1) of \(presentation.savedCount)"))
                 .accessibilityIdentifier("pinkha-source-study-position")
@@ -607,6 +715,11 @@ struct PinkhaResearchSourceStudyView: View {
                 session.showComparison(from: presentation, whileCurrent: isCurrent)
             }
             .accessibilityIdentifier("pinkha-source-study-show-comparison")
+            Button(tr("קושיות המקור", "Questions for this source"), systemImage: "questionmark.bubble") {
+                _ = questionAction?.invoke()
+            }
+            .disabled(questionAction == nil)
+            .accessibilityIdentifier("pinkha-source-study-show-questions")
             HStack {
                 Button(tr("הקודם", "Previous"), systemImage: "chevron.backward") {
                     session.move(.previous, from: presentation, whileCurrent: isCurrent)
@@ -742,5 +855,224 @@ private struct PinkhaResearchSourceStudyComparisonChooser: View {
                     .onAppear { displayedChildID = pair.id }
             }
         .accessibilityIdentifier("pinkha-source-study-comparison-chooser")
+    }
+}
+
+
+/// Production boundary for the question handoff. It delegates exclusively to
+/// the existing Study/Workspace. Tests control this actual consumer's reads and
+/// callbacks without manufacturing a native owner or replacing its suppliers.
+@MainActor
+struct PinkhaResearchSourceStudyQuestionsBoundary {
+    let validateCard: @MainActor (PinkhaResearchSourceStudy,
+        PinkhaResearchSourceStudyState.Presentation) throws -> Void
+    let retireCard: @MainActor (UUID, UUID) -> Bool
+    let validateSnapshot: @MainActor (PinkhaResearchSourceStudy.Input) throws -> Void
+    let read: @MainActor (PinkhaResearchSourceStudy.Input) async throws -> Void
+    let currentInput: @MainActor () throws -> PinkhaResearchSourceStudy.Input
+    let validateQuestionsSource: @MainActor (PinkhaCollectedSource) throws -> Void
+    let restore: @MainActor (PinkhaResearchSourceStudyQuestionHandoff.Origin,
+        PinkhaResearchSourceStudy.Input) throws -> Void
+    let restorationFailed: @MainActor (Error) -> Void
+}
+
+/// This exact object is captured by the real Button. Its visit and card belong
+/// to the rendered presentation, not to whichever card exists when invoked.
+@MainActor
+final class PinkhaResearchSourceStudyQuestionAction {
+    fileprivate weak var controller: PinkhaResearchSourceStudyQuestionsController?
+    fileprivate let visit: UUID
+    fileprivate let study: PinkhaResearchSourceStudy
+    fileprivate let presentation: PinkhaResearchSourceStudyState.Presentation
+    fileprivate let parentIsCurrent: @MainActor () -> Bool
+
+    fileprivate init(controller: PinkhaResearchSourceStudyQuestionsController, visit: UUID,
+                     study: PinkhaResearchSourceStudy,
+                     presentation: PinkhaResearchSourceStudyState.Presentation,
+                     parentIsCurrent: @escaping @MainActor () -> Bool) {
+        self.controller = controller
+        self.visit = visit
+        self.study = study
+        self.presentation = presentation
+        self.parentIsCurrent = parentIsCurrent
+    }
+
+    @discardableResult
+    func invoke() -> Task<Void, Never>? { controller?.begin(self) }
+}
+
+@MainActor
+@Observable
+final class PinkhaResearchSourceStudyQuestionsController: Identifiable {
+    typealias State = PinkhaResearchSourceStudyQuestionHandoff
+    let id = UUID()
+    private(set) var handoff: State?
+    private(set) var parentIsVisible = false
+    private(set) var isRetired = false
+    private let boundary: PinkhaResearchSourceStudyQuestionsBoundary
+    private var visit = UUID()
+    private var operation = UUID()
+    private var parentIsCurrent: (@MainActor () -> Bool)?
+    private var task: Task<Void, Never>?
+
+    init(boundary: PinkhaResearchSourceStudyQuestionsBoundary) { self.boundary = boundary }
+
+    var hasHandoff: Bool { handoff != nil && !isRetired }
+    var presentedChild: State.Child? {
+        guard !isRetired, parentIsCurrent?() == true else { return nil }
+        return handoff?.presentedChild
+    }
+    var canRetryReturn: Bool {
+        !isRetired && parentIsVisible && parentIsCurrent?() == true
+            && handoff?.canRetryReturn == true
+    }
+
+    func action(study: PinkhaResearchSourceStudy,
+                presentation: PinkhaResearchSourceStudyState.Presentation,
+                parentIsCurrent: @escaping @MainActor () -> Bool) -> PinkhaResearchSourceStudyQuestionAction {
+        .init(controller: self, visit: visit, study: study,
+              presentation: presentation, parentIsCurrent: parentIsCurrent)
+    }
+
+    @discardableResult
+    func parentDidAppear() -> Task<Void, Never>? {
+        guard !isRetired else { return nil }
+        parentIsVisible = true
+        handoff?.parentDidAppear()
+        return beginReturnIfReady(explicitRetry: false)
+    }
+
+    /// Only a known child lifetime may cover the parent without closing Study.
+    /// The original outer sheet's close/replacement still calls retire().
+    @discardableResult
+    func parentDidDisappear() -> Bool {
+        let retainedChild = !isRetired && handoff?.holdsChildLifetime == true
+        parentIsVisible = false
+        visit = UUID()
+        cancelTask()
+        handoff?.parentDidDisappear()
+        if !retainedChild { retire() }
+        return retainedChild
+    }
+
+    @discardableResult
+    fileprivate func begin(_ action: PinkhaResearchSourceStudyQuestionAction) -> Task<Void, Never>? {
+        guard !Task.isCancelled, !isRetired, parentIsVisible, handoff == nil,
+              action.controller === self, action.visit == visit, action.parentIsCurrent() else { return nil }
+        do {
+            try boundary.validateCard(action.study, action.presentation)
+            var next = try State(study: action.study, presentation: action.presentation, parentIsVisible: true)
+            // No suspension between rendered-card validation and its retirement.
+            guard action.parentIsCurrent(),
+                  boundary.retireCard(action.presentation.id, action.presentation.source.id) else { return nil }
+            handoff = next
+            parentIsCurrent = action.parentIsCurrent
+            guard let request = next.beginEntry() else { return nil }
+            handoff = next
+            return perform(request)
+        } catch {
+            // A refused pre-admission action cannot replace or retire a new card.
+            return nil
+        }
+    }
+
+    func hideChild(_ childID: UUID) { handoff?.hide(childID) }
+
+    @discardableResult
+    func childDidDismiss(_ childID: UUID) -> Task<Void, Never>? {
+        guard !isRetired, parentIsCurrent?() == true else { retire(); return nil }
+        guard handoff?.didDismiss(childID) == true else { return nil }
+        return beginReturnIfReady(explicitRetry: false)
+    }
+
+    @discardableResult
+    func retryReturn() -> Task<Void, Never>? {
+        guard !Task.isCancelled, canRetryReturn else { return nil }
+        return beginReturnIfReady(explicitRetry: true)
+    }
+
+    func retire(error: Error? = nil) {
+        cancelTask()
+        visit = UUID()
+        parentIsVisible = false
+        isRetired = true
+        handoff?.retire(error: error)
+        parentIsCurrent = nil
+    }
+
+    private func beginReturnIfReady(explicitRetry: Bool) -> Task<Void, Never>? {
+        guard !Task.isCancelled, !isRetired, parentIsVisible,
+              parentIsCurrent?() == true,
+              let request = handoff?.beginReturn(explicitRetry: explicitRetry) else { return nil }
+        return perform(request)
+    }
+
+    private func admits(_ request: State.Request) -> Bool {
+        !isRetired && parentIsVisible && parentIsCurrent?() == true
+            && operation == request.id && handoff?.isCurrent(request) == true
+    }
+
+    @discardableResult
+    private func perform(_ request: State.Request) -> Task<Void, Never> {
+        cancelTask()
+        operation = request.id
+        let pending = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { if operation == request.id { task = nil } }
+            do {
+                try Task.checkCancellation()
+                guard admits(request), let origin = handoff?.origin else { throw CancellationError() }
+                let input: PinkhaResearchSourceStudy.Input
+                switch request.action {
+                case .enterQuestions:
+                    input = origin.study.input
+                    try boundary.validateSnapshot(input)
+                case .returnToSource:
+                    input = try boundary.currentInput()
+                    _ = try origin.replacementStudy(current: input)
+                    try boundary.validateSnapshot(input)
+                }
+                try await boundary.read(input)
+                try Task.checkCancellation()
+                guard admits(request) else { throw CancellationError() }
+                try boundary.validateSnapshot(input)
+                let current = try boundary.currentInput()
+                guard current == input else { throw PinkhaResearchError.missingItem }
+                switch request.action {
+                case .enterQuestions:
+                    try boundary.validateQuestionsSource(origin.source)
+                    guard admits(request) else { throw CancellationError() }
+                    _ = try handoff?.completeEntry(request, current: current)
+                case .returnToSource:
+                    guard let consumed = try handoff?.completeReturn(request, current: current) else {
+                        throw CancellationError()
+                    }
+                    // No await after consuming the handoff. A failure in this
+                    // original local restore callback must never replay it.
+                    guard !isRetired, parentIsVisible, parentIsCurrent?() == true,
+                          operation == request.id else { throw CancellationError() }
+                    try boundary.restore(consumed, current)
+                    handoff = nil
+                    parentIsCurrent = nil
+                }
+            } catch {
+                guard operation == request.id else { return }
+                guard !isRetired, parentIsCurrent?() == true else { retire(); return }
+                if handoff?.isConsumed == true {
+                    retire(error: error)
+                    boundary.restorationFailed(error)
+                } else {
+                    _ = handoff?.fail(request, error: error)
+                }
+            }
+        }
+        task = pending
+        return pending
+    }
+
+    private func cancelTask() {
+        operation = UUID()
+        task?.cancel()
+        task = nil
     }
 }

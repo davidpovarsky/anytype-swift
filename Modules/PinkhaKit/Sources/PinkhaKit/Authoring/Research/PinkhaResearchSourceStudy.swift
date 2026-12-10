@@ -508,3 +508,204 @@ public struct PinkhaResearchSourceStudyComparisonState {
         return request
     }
 }
+
+
+/// A saved-card handoff to the original source-question consumer. The old card
+/// is retired by its owner before entry starts. This value owns neither a
+/// repository nor an editor and cannot infer native navigation completion.
+public struct PinkhaResearchSourceStudyQuestionHandoff {
+    public typealias Study = PinkhaResearchSourceStudy
+
+    public struct Origin: Sendable {
+        public let id = UUID()
+        public let study: Study
+        public let presentationID: UUID
+        public let source: PinkhaCollectedSource
+        public let index: Int
+
+        public init(study: Study, presentation: PinkhaResearchSourceStudyState.Presentation) throws {
+            let source = try study.source(at: presentation.index)
+            guard source.id == presentation.source.id,
+                  try study.reviewInput(at: presentation.index) == presentation.input,
+                  presentation.savedCount == study.savedCount,
+                  presentation.totalCount == study.totalCount,
+                  presentation.linkOnlyCount == study.linkOnlyCount else {
+                throw Study.Failure.changedPresentation
+            }
+            self.study = study
+            presentationID = presentation.id
+            self.source = source
+            index = presentation.index
+        }
+
+        /// A question edit may reload the original model and change its source
+        /// generation. Do not complete an old Study request against that input.
+        /// A NEW Study is allowed only after the complete old source group and
+        /// raw scope match. The App separately authorizes the new input/read.
+        public func replacementStudy(current: Study.Input) throws -> Study {
+            try study.input.validateSources(current.sources, spaceID: current.spaceID,
+                objectID: current.objectID, group: current.group)
+            let replacement = try Study(input: current)
+            guard replacement.savedIndex(for: source.id) == index,
+                  try replacement.source(at: index).id == source.id else {
+                throw Study.Failure.changedPresentation
+            }
+            return replacement
+        }
+    }
+
+    public enum Action: Hashable, Sendable { case enterQuestions, returnToSource }
+
+    public struct Request: Hashable, Sendable {
+        public let id = UUID()
+        public let action: Action
+        fileprivate let generation: UUID
+    }
+
+    public struct Child: Identifiable, Sendable {
+        public let id = UUID()
+        public let source: PinkhaCollectedSource
+    }
+
+    public let origin: Origin
+    public private(set) var child: Child?
+    public private(set) var isPresented = false
+    public private(set) var hasActuallyDismissed = false
+    public private(set) var parentIsVisible: Bool
+    public private(set) var hasAttemptedReturn = false
+    public private(set) var isConsumed = false
+    public private(set) var isRetired = false
+    public private(set) var error: Error?
+    private var generation = UUID()
+    private var active: Request?
+    private var entryHasStarted = false
+
+    public init(study: Study, presentation: PinkhaResearchSourceStudyState.Presentation,
+                parentIsVisible: Bool) throws {
+        origin = try Origin(study: study, presentation: presentation)
+        self.parentIsVisible = parentIsVisible
+    }
+
+    public var isLoading: Bool { active != nil }
+    public var presentedChild: Child? {
+        !isRetired && !isConsumed && isPresented ? child : nil
+    }
+    public var holdsChildLifetime: Bool {
+        child != nil && !isRetired && !isConsumed
+    }
+    public var canRetryReturn: Bool {
+        hasActuallyDismissed && parentIsVisible && active == nil
+            && hasAttemptedReturn && !isRetired && !isConsumed
+    }
+
+    public func isCurrent(_ request: Request) -> Bool {
+        active == request && request.generation == generation && !isRetired && !isConsumed
+    }
+
+    public mutating func beginEntry() -> Request? {
+        guard !entryHasStarted, !isRetired, !isConsumed, parentIsVisible,
+              active == nil, child == nil else { return nil }
+        entryHasStarted = true
+        let request = Request(action: .enterQuestions, generation: generation)
+        active = request
+        error = nil
+        return request
+    }
+
+    @discardableResult
+    public mutating func completeEntry(_ request: Request, current: Study.Input) throws -> Bool {
+        guard isCurrent(request), request.action == .enterQuestions,
+              parentIsVisible, child == nil else { return false }
+        try origin.study.validate(current)
+        child = Child(source: origin.source)
+        isPresented = true
+        active = nil
+        error = nil
+        return true
+    }
+
+    /// A nil sheet binding is only a hide request. Retain the exact child until
+    /// its actual onDismiss, including while the parent is temporarily covered.
+    public mutating func hide(_ childID: UUID) {
+        guard child?.id == childID, !hasActuallyDismissed, !isRetired, !isConsumed else { return }
+        isPresented = false
+    }
+
+    @discardableResult
+    public mutating func didDismiss(_ childID: UUID) -> Bool {
+        guard child?.id == childID, !hasActuallyDismissed, !isRetired, !isConsumed else { return false }
+        isPresented = false
+        hasActuallyDismissed = true
+        return true
+    }
+
+    public mutating func parentDidAppear() {
+        guard !isRetired, !isConsumed else { return }
+        parentIsVisible = true
+    }
+
+    /// Disappearance never proves child dismissal. An in-flight read loses its
+    /// request token; a return that already began requires an explicit retry.
+    public mutating func parentDidDisappear() {
+        parentIsVisible = false
+        if let active {
+            self.active = nil
+            generation = UUID()
+            error = CancellationError()
+            if active.action == .enterQuestions { isRetired = true }
+        }
+    }
+
+    public mutating func beginReturn(explicitRetry: Bool = false) -> Request? {
+        guard hasActuallyDismissed, parentIsVisible, child != nil,
+              active == nil, !isRetired, !isConsumed,
+              !hasAttemptedReturn || explicitRetry else { return nil }
+        hasAttemptedReturn = true
+        let request = Request(action: .returnToSource, generation: generation)
+        active = request
+        error = nil
+        return request
+    }
+
+    /// Consume before the App's restore callback. A throwing or retiring callback
+    /// cannot rearm this original child or replay the completed return.
+    public mutating func completeReturn(_ request: Request, current: Study.Input) throws -> Origin? {
+        guard isCurrent(request), request.action == .returnToSource,
+              hasActuallyDismissed, parentIsVisible else { return nil }
+        _ = try origin.replacementStudy(current: current)
+        active = nil
+        isConsumed = true
+        isPresented = false
+        error = nil
+        return origin
+    }
+
+    @discardableResult
+    public mutating func fail(_ request: Request, error: Error) -> Bool {
+        guard isCurrent(request) else { return false }
+        active = nil
+        self.error = error
+        return true
+    }
+
+    public mutating func retire(error: Error? = nil) {
+        generation = UUID()
+        active = nil
+        isPresented = false
+        parentIsVisible = false
+        isRetired = true
+        self.error = error
+    }
+}
+
+public extension PinkhaResearchSourceStudyState {
+    /// This is an explicit NEW Study after an original authorized read. The old
+    /// immutable Study.validate equality and all old request tokens stay intact.
+    mutating func beginQuestionReturn(_ origin: PinkhaResearchSourceStudyQuestionHandoff.Origin,
+                                      current: PinkhaResearchSourceStudy.Input) throws -> Request {
+        let replacement = try origin.replacementStudy(current: current)
+        discard()
+        study = replacement
+        return request(index: origin.index)
+    }
+}
