@@ -4,6 +4,7 @@ struct TemplatePickerView: View {
     @StateObject var viewModel: TemplatePickerViewModel
     private let expectedModel: UUID
     @FocusState private var catalogSearchFocused: Bool
+    @FocusState private var catalogResultsFocused: Bool
 
     init(viewModel: TemplatePickerViewModel) {
         expectedModel = viewModel.identity
@@ -22,7 +23,10 @@ struct TemplatePickerView: View {
             AnytypeAnalytics.instance().logScreenTemplateSelector()
             viewModel.presentationDidAppear(expectedModel: expectedModel)
         }
-        .onDisappear { viewModel.presentationDidDisappear() }
+        .onDisappear {
+            viewModel.presentationDidDisappear()
+            catalogResultsFocused = false
+        }
         .onChange(of: expectedModel) {
             viewModel.incomingModelDidChange(expectedModel)
         }
@@ -117,6 +121,9 @@ struct TemplatePickerView: View {
         let key = viewModel.readerKey
         let snapshot = viewModel.catalogSnapshot
         let results = viewModel.catalogItems
+        let keyboard = viewModel.keyboardSnapshot(catalog: snapshot, renderedIDs: results.map(\.id))
+        let focus = $catalogResultsFocused
+        let search = $catalogSearchFocused
         return VStack(alignment: .leading, spacing: 8) {
             HStack(spacing: 8) {
                 Image(systemName: "magnifyingglass")
@@ -191,35 +198,63 @@ struct TemplatePickerView: View {
             }
 
             if !results.isEmpty {
-                ScrollView(.vertical) {
-                    LazyVStack(alignment: .leading, spacing: 0) {
-                        ForEach(results) { item in
-                            Button {
-                                viewModel.chooseCatalogTemplate(item.id, from: snapshot)
-                                catalogSearchFocused = false
-                            } label: {
-                                HStack(spacing: 8) {
-                                    AnytypeText(catalogTitle(item), style: .uxBodyRegular)
-                                        .frame(maxWidth: .infinity, alignment: .leading)
-                                    if item.id == viewModel.selectedTemplate {
-                                        Image(systemName: "checkmark")
+                ScrollViewReader { proxy in
+                    ScrollView(.vertical) {
+                        LazyVStack(alignment: .leading, spacing: 0) {
+                            ForEach(results) { item in
+                                Button {
+                                    viewModel.chooseCatalogTemplate(item.id, from: snapshot)
+                                    catalogSearchFocused = false
+                                } label: {
+                                    HStack(spacing: 8) {
+                                        AnytypeText(catalogTitle(item), style: .uxBodyRegular)
+                                            .frame(maxWidth: .infinity, alignment: .leading)
+                                        if item.id == viewModel.selectedTemplate {
+                                            Image(systemName: "checkmark")
+                                                .accessibilityHidden(true)
+                                        }
+                                    }
+                                    .frame(minHeight: 44)
+                                    .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(!viewModel.canChooseTemplate)
+                                .overlay {
+                                    if catalogResultsFocused, !catalogSearchFocused,
+                                       viewModel.keyboardFocusID == item.id {
+                                        RoundedRectangle(cornerRadius: 8)
+                                            .stroke(Color.Control.accent50, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                                            .allowsHitTesting(false)
                                             .accessibilityHidden(true)
                                     }
                                 }
-                                .frame(minHeight: 44)
-                                .contentShape(Rectangle())
+                                .id(item.id)
+                                .accessibilityValue(
+                                    item.id == viewModel.selectedTemplate
+                                        ? TemplatePickerViewModel.text("Selected", "נבחרה") : ""
+                                )
                             }
-                            .buttonStyle(.plain)
-                            .disabled(!viewModel.canChooseTemplate)
-                            .accessibilityValue(
-                                item.id == viewModel.selectedTemplate
-                                    ? TemplatePickerViewModel.text("Selected", "נבחרה") : ""
-                            )
                         }
                     }
+                    .focusable(keyboard != nil && viewModel.canChooseTemplate)
+                    .focused($catalogResultsFocused)
+                    .onKeyPress(keys: [.upArrow, .downArrow, .return], phases: [.down, .repeat]) { event in
+                        Self.handleKeyboardInput(
+                            key: event.key, phase: event.phase, modifiers: event.modifiers,
+                            snapshot: keyboard, model: viewModel,
+                            isFocused: { focus.wrappedValue && !search.wrappedValue },
+                            scroll: { proxy.scrollTo($0, anchor: .center) }
+                        )
+                    }
+                    .onChange(of: catalogResultsFocused) { _, _ in
+                        Self.handleKeyboardFocusChange(
+                            snapshot: keyboard, catalog: snapshot, model: viewModel,
+                            isFocused: { focus.wrappedValue }
+                        )
+                    }
+                    .frame(maxHeight: 144)
+                    .accessibilityIdentifier("original-template-catalog-results")
                 }
-                .frame(maxHeight: 144)
-                .accessibilityIdentifier("original-template-catalog-results")
             } else if viewModel.catalogIsCurrent && !viewModel.items.isEmpty && viewModel.catalogHasQuery {
                 AnytypeText(
                     TemplatePickerViewModel.text(
@@ -233,6 +268,45 @@ struct TemplatePickerView: View {
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 8)
+    }
+
+    /// A covered render may have no key-action witness while retaining its exact reader and catalog.
+    @MainActor
+    static func handleKeyboardFocusChange(
+        snapshot: TemplatePickerViewModel.KeyboardSnapshot?,
+        catalog: TemplatePickerViewModel.CatalogSnapshot,
+        model: TemplatePickerViewModel, isFocused: () -> Bool
+    ) {
+        model.keyboardFocusDidChange(isFocused: isFocused(), snapshot: snapshot, from: catalog)
+    }
+
+    /// This exact View adapter is also exercised by the App fixtures.
+    @MainActor
+    static func handleKeyboardInput(
+        key: KeyEquivalent, phase: KeyPress.Phases, modifiers: EventModifiers,
+        snapshot: TemplatePickerViewModel.KeyboardSnapshot?,
+        model: TemplatePickerViewModel,
+        isFocused: () -> Bool,
+        scroll: (TemplatePickerViewModel.TemplateID) -> Void
+    ) -> KeyPress.Result {
+        guard modifiers.isEmpty, let snapshot else { return .ignored }
+        let command: TemplatePickerViewModel.KeyboardCommand
+        switch key {
+        case .upArrow:
+            guard phase == .down || phase == .repeat else { return .ignored }
+            command = .previous
+        case .downArrow:
+            guard phase == .down || phase == .repeat else { return .ignored }
+            command = .next
+        case .return:
+            guard phase == .down else { return .ignored }
+            command = .activate
+        default:
+            return .ignored
+        }
+        return model.handleKeyboardCommand(
+            command, snapshot: snapshot, isFocused: isFocused, scroll: scroll
+        ) ? .handled : .ignored
     }
 
     private func catalogTitle(_ item: TemplatePickerViewModel.Item) -> String {
