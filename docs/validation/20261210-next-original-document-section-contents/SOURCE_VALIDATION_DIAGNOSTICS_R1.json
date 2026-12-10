@@ -1,0 +1,55 @@
+{
+  "schema": "retained-prepublication-and-checker-diagnostics",
+  "noRuntimeExecution": true,
+  "originalProducerInputsUnchanged": true,
+  "fixtureInspections": [
+    {
+      "reason": "Three throwing Core fixture helper calls received explicit try before publication. All18 methods/assertions retained.",
+      "retainedOriginal": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-contents-r1/private/drafts/initial-core-fixture-r1.swift"
+    },
+    {
+      "reason": "Unicode replacement App fixture also updates existing child parent metadata to the exact replacement native ID. All22 methods retained.",
+      "retainedOriginal": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-contents-r1/private/drafts/app-fixture-before-parent-identity-r1.swift"
+    }
+  ],
+  "checkerR1": {
+    "exit": 1,
+    "seconds": 0.36796405201312155,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-contents-r1/docs/verify-complete-original-section-contents-source-r1.py\", line 44, in <module>\n    assert set(changed)=={'invalidate#1','rebuild#1'},changed\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError: ['invalidate#1', 'rebuild#1', 'headingMoveControls#1']\n"
+  },
+  "checkerR2": {
+    "exit": 1,
+    "seconds": 0.2284657850395888,
+    "stdout": "",
+    "stderr": "Traceback (most recent call last):\n  File \"/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-contents-r1/docs/verify-complete-original-section-contents-source-r2.py\", line 98, in <module>\n    assert '03C5C53F22DFD90C00DD91DE' in plan and '03C5C53F22DFD90C00DD91DE' in scheme\n           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nAssertionError\n",
+    "checkerOnlyCorrection": "Function closing-line matcher no longer absorbs surrounding blank lines via whitespace class. Original producer and fixtures unchanged. First diagnostic retained.",
+    "originalCheckerSHA256": "1c121dacc6b9ce9f26e355cd1d448d40d129a03b6ba8ca1245e32dcd1c97e12e",
+    "correctedCheckerSHA256": "4ed5daea10521704398944dbe78f76e7e84ab6db7df6ca9d0d9c6d8c7b5e724c"
+  },
+  "checkerR3": {
+    "exit": 0,
+    "proof": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-contents-r1/docs/ACTUAL_COMPLETE_ORIGINAL_SOURCE_CHECKER_R3.json",
+      "bytes": 2923,
+      "sha256": "f4cd142a66c944a3b00a264ffcced05ca6c9f05d28d98192152585820e48307f",
+      "gitBlob": "070aa0de20123ca716f6c1926a41fc74f068b7b2"
+    }
+  },
+  "transport": [
+    {
+      "firstCombinedOutputChars": 118244,
+      "parseError": "Bad control character at70902; combined full output was not accepted or used for Git.",
+      "action": "Read exact original files in bounded character chunks; originals unchanged."
+    },
+    {
+      "interruption": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-document-section-contents-r1/publication/PRODUCT_PACKET_INTERRUPTION_RECOVERY_R1.json",
+        "bytes": 2713,
+        "sha256": "407e14cdcfa0d3b6e0e4d30dd579de9aea4bfce60e977e7a2038dcd7423bbfc2",
+        "gitBlob": "eca3a912136ebb1e33247e6e04bb2ce0e3ffedf0"
+      },
+      "result": "All five complete connector bodies and40 canonical trees retained; no Git mutation replay."
+    }
+  ]
+}
