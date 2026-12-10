@@ -65,6 +65,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     @Published private(set) var searchState = PinkhaDocumentSearchState()
     @Published private(set) var searchFailure: String?
+    @Published private(set) var sectionSearch = PinkhaDocumentSectionSearch()
+    private(set) var documentSearchVisit = UUID()
     @Published private(set) var sourceLocations = PinkhaDocumentSourceLocations.LoadState()
     @Published private(set) var sourceLocationFailure: String?
     @Published private(set) var outlineQuery = ""
@@ -75,6 +77,10 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private(set) var libraryPresentationID = UUID()
     @Published var state: PinkhaSidebarState {
         willSet {
+            if newValue.page != state.page || newValue.documentFacet != state.documentFacet
+                || newValue.isPresented != state.isPresented {
+                retireDocumentSearchPresentation(resetScope: newValue.page != .document || !newValue.isPresented)
+            }
             if newValue.page != state.page || (!state.isPresented && newValue.isPresented) {
                 libraryPresentationID = UUID()
             }
@@ -842,12 +848,14 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     func updateDocumentSearchQuery(_ query: String) {
         guard searchState.updateQuery(query) else { return }
+        sectionSearch.retireResults()
         searchTask?.cancel(); searchTask = nil
         displayedSearchContext = nil
         searchFailure = nil
     }
 
     func cancelDocumentSearch(clearQuery: Bool = false) {
+        sectionSearch.retireResults()
         searchTask?.cancel(); searchTask = nil
         displayedSearchContext = nil
         searchFailure = nil
@@ -856,12 +864,22 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     func submitDocumentSearch() {
-        guard observing, isCurrent(), document.isOpened else { return }
+        let visit = documentSearchVisit
+        guard acceptsDocumentSearchVisit(visit), state.documentFacet == .search,
+              sectionSearch.isAvailable else { return }
+        guard hasCurrentDocumentSearchSnapshot() else {
+            retireChangedDocumentSearchSnapshot()
+            return
+        }
         guard supportsDocumentSearch, let makeSearchContext else {
             searchFailure = PinkhaNativeDocumentSearch.Failure.unavailable.errorDescription
             return
         }
         guard let request = searchState.begin() else { return }
+        guard let ticket = sectionSearch.begin(request) else {
+            searchState.invalidateResults()
+            return
+        }
         searchTask?.cancel()
         displayedSearchContext = nil
         searchFailure = nil
@@ -874,22 +892,33 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                 do {
                     let response = try await PinkhaNativeDocumentSearch.search(
                         query: request.query, document: document, context: context)
-                    guard let self, self.searchState.isCurrent(request) else { return }
-                    guard self.observing, self.isCurrent(), document.isOpened else {
+                    guard let self, self.searchState.isCurrent(request),
+                          self.sectionSearch.isCurrent(ticket) else { return }
+                    guard self.acceptsDocumentSearchVisit(visit), self.state.documentFacet == .search else {
                         self.cancelDocumentSearch()
                         return
                     }
                     _ = try context.validate()
+                    guard self.hasCurrentDocumentSearchSnapshot() else {
+                        self.retireChangedDocumentSearchSnapshot()
+                        return
+                    }
                     if self.searchState.finish(request, candidates: response.candidates,
                                                liveTextBlockIDs: response.liveTextBlockIDs) {
+                        guard self.sectionSearch.complete(ticket, state: self.searchState) else {
+                            self.cancelDocumentSearch()
+                            return
+                        }
                         self.displayedSearchContext = context
                         self.searchTask = nil
                     }
                 } catch {
-                    guard let self, self.searchState.isCurrent(request) else { return }
+                    guard let self, self.searchState.isCurrent(request),
+                          self.sectionSearch.isCurrent(ticket) else { return }
+                    self.sectionSearch.retireResults()
                     self.searchTask = nil
                     self.displayedSearchContext = nil
-                    if error is CancellationError || !self.observing || !self.isCurrent() {
+                    if error is CancellationError || !self.acceptsDocumentSearchVisit(visit) {
                         self.searchState.invalidateResults()
                     } else if self.searchState.fail(request) {
                         self.searchFailure = PinkhaAuthoringMessages.message(for: error)
@@ -897,7 +926,10 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
                 }
             }
         } catch {
-            if searchState.fail(request) { searchFailure = PinkhaAuthoringMessages.message(for: error) }
+            if searchState.fail(request) {
+                sectionSearch.retireResults()
+                searchFailure = PinkhaAuthoringMessages.message(for: error)
+            }
         }
     }
 
@@ -920,6 +952,107 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         } catch {
             cancelDocumentSearch()
             searchFailure = PinkhaAuthoringMessages.message(for: error)
+        }
+    }
+
+    // The rendered visit fences UI callbacks before any native Context is
+    // sampled. It is local presentation identity, never native read authority.
+    func acceptsDocumentSearchVisit(_ visit: UUID) -> Bool {
+        guard observing, isCurrent(), document.isOpened, state.isPresented,
+              state.page == .document, visit == documentSearchVisit,
+              let preferenceKey else { return false }
+        return preferenceKey.utf8.elementsEqual(PinkhaSidebarState.preferenceKey(
+            accountID: linkOccurrencesAccountID, spaceID: document.spaceId,
+            objectID: document.objectId, windowID: linkOccurrencesWindowID).utf8)
+    }
+
+    var displayedDocumentSearchMatches: [PinkhaDocumentSearchState.Match] {
+        guard acceptsDocumentSearchVisit(documentSearchVisit), state.documentFacet == .search,
+              searchState.phase == .results, sectionSearch.accepts(query: searchState.query) else { return [] }
+        return sectionSearch.matches
+    }
+
+    var displayedDocumentSearchSection: PinkhaDocumentSectionContents.Projection? {
+        acceptsDocumentSearchVisit(documentSearchVisit) ? sectionSearch.section : nil
+    }
+
+    /// Compare the complete ORIGINAL traversal at an action/completion boundary.
+    /// This closes the interval before the coalesced publisher delivers an edit;
+    /// it creates no subscription, provider, index or native permission.
+    private func hasCurrentDocumentSearchSnapshot() -> Bool {
+        guard let previous = headingTraversal,
+              let current = try? PinkhaNativeBlockTraversal(rootID: document.objectId,
+                  container: document.infoContainer),
+              current.orderedBlocks.count == previous.orderedBlocks.count else { return false }
+        return zip(current.orderedBlocks, previous.orderedBlocks).allSatisfy { pair in
+            guard pair.0 == pair.1, pair.0.id.utf8.elementsEqual(pair.1.id.utf8),
+                  pair.0.childrenIds.count == pair.1.childrenIds.count,
+                  zip(pair.0.childrenIds, pair.1.childrenIds).allSatisfy({
+                      $0.0.utf8.elementsEqual($0.1.utf8)
+                  }) else { return false }
+            if case .text(let first) = pair.0.content, case .text(let second) = pair.1.content {
+                return first.text.utf8.elementsEqual(second.text.utf8)
+            }
+            return true
+        }
+    }
+
+    private func retireChangedDocumentSearchSnapshot() {
+        retireDocumentSearchPresentation()
+        sectionSearch.refresh(input: nil)
+        searchFailure = PinkhaAuthoringStrings.text("המסמך השתנה. המתן לרענון התצוגה וחפש שוב.",
+                                                    "The document changed. Wait for the view to refresh, then search again.")
+    }
+
+    func updateRenderedDocumentSearchQuery(_ query: String, visit: UUID) {
+        guard acceptsDocumentSearchVisit(visit), state.documentFacet == .search else { return }
+        updateDocumentSearchQuery(query)
+    }
+
+    func retireDocumentSearchPresentation(resetScope: Bool = false) {
+        documentSearchVisit = UUID()
+        cancelDocumentSearch()
+        if resetScope {
+            sectionSearch.reset()
+            sectionSearch.refresh(input: sectionContentsInput)
+        }
+    }
+
+    func performSectionSearchAction(_ action: PinkhaDocumentSectionSearchRenderedAction.Operation,
+                                    visit: UUID, presentation: UUID) {
+        guard acceptsDocumentSearchVisit(visit), presentation == sectionSearch.presentationID else { return }
+        switch action {
+        case .chapter(let id, let outlineToken):
+            guard hasCurrentDocumentSearchSnapshot() else { retireChangedDocumentSearchSnapshot(); return }
+            guard state.documentFacet == .outline, acceptsOutlinePresentation(outlineToken),
+                  displayedOutlineRows.contains(where: { $0.id.utf8.elementsEqual(id.utf8) }),
+                  sectionSearch.chooseChapter(id, presentedBy: presentation) else { return }
+            cancelDocumentSearch()
+            state.documentFacet = .search
+        case .section(let id, let contentToken):
+            guard hasCurrentDocumentSearchSnapshot() else { retireChangedDocumentSearchSnapshot(); return }
+            guard contentToken == sectionContents.presentationID,
+                  sectionContents.projection?.root.id.utf8.elementsEqual(id.utf8) == true,
+                  sectionSearch.chooseChapter(id, presentedBy: presentation) else { return }
+            cancelDocumentSearch()
+            state.documentFacet = .search
+        case .wholeDocument:
+            guard state.documentFacet == .search,
+                  sectionSearch.showWholeDocument(presentedBy: presentation) else { return }
+            cancelDocumentSearch()
+        case .submit:
+            guard state.documentFacet == .search else { return }
+            submitDocumentSearch()
+        case .clear:
+            guard state.documentFacet == .search else { return }
+            updateDocumentSearchQuery("")
+        case .match(let match):
+            guard hasCurrentDocumentSearchSnapshot() else { retireChangedDocumentSearchSnapshot(); return }
+            guard state.documentFacet == .search, searchState.phase == .results,
+                  sectionSearch.accepts(query: searchState.query),
+                  sectionSearch.select(match) else { return }
+            // This unchanged method owns Context, traversal and the real reveal.
+            navigateDocumentSearchMatch(match.match.id)
         }
     }
 
@@ -1044,6 +1177,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     private func rebuildSectionContents(outline: PinkhaDocumentOutline?) {
         sectionContentsInput = outline.flatMap { try? makeSectionContentsInput(outline: $0) }
         sectionContents.refresh(input: sectionContentsInput)
+        sectionSearch.refresh(input: sectionContentsInput)
         rebuildSectionContentsRows()
     }
 
@@ -1265,6 +1399,8 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
 
     func invalidate() {
         libraryPresentationID = UUID()
+        documentSearchVisit = UUID()
+        sectionSearch.reset()
         retireSectionContents()
         cancelLinkOccurrencesReview()
         cancelSourceLocations()
@@ -1287,6 +1423,9 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     }
 
     private func rebuild() {
+        // Retire before native validity and the equal-outline short circuit.
+        // Coalesced content-only changes invalidate accepted reads as well.
+        retireDocumentSearchPresentation()
         cancelLinkOccurrencesReview()
         // Retire this review even when a close/replacement notification can no
         // longer rebuild an editable document.
@@ -1294,6 +1433,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         guard observing, isCurrent(), document.isOpened else {
             outlineFocus.invalidate()
             retireSectionContents()
+            sectionSearch.reset()
             return
         }
         headingMoveGeneration = UUID()
@@ -1453,6 +1593,39 @@ final class PinkhaAuthoringLibraryRenderedAction {
     }
 }
 
+/// Captured by the actual chapter/submit/result Button before admission.
+/// A retained closure cannot sample a replacement Sidebar visit or search.
+@MainActor
+final class PinkhaDocumentSectionSearchRenderedAction {
+    enum Operation {
+        case chapter(String, outline: UUID)
+        case section(String, content: UUID)
+        case wholeDocument, submit, clear
+        case match(PinkhaDocumentSectionSearch.MatchAction)
+    }
+
+    private weak var sidebar: PinkhaAuthoringSidebarModel?
+    private let identity: ObjectIdentifier
+    private let visit: UUID
+    private let presentation: UUID
+    private let operation: Operation
+
+    init(sidebar: PinkhaAuthoringSidebarModel, operation: Operation) {
+        self.sidebar = sidebar
+        identity = ObjectIdentifier(sidebar)
+        visit = sidebar.documentSearchVisit
+        presentation = sidebar.sectionSearch.presentationID
+        self.operation = operation
+    }
+
+    func callback() -> () -> Void {
+        { [self] in
+            guard let sidebar, ObjectIdentifier(sidebar) == identity else { return }
+            sidebar.performSectionSearchAction(operation, visit: visit, presentation: presentation)
+        }
+    }
+}
+
 /// `library` is the original HomeWidgetsView/Space navigation supplied by the
 /// native host. No parallel Home, hierarchy or object collection is created.
 struct PinkhaAuthoringSidebarView<Library: View>: View {
@@ -1527,7 +1700,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .pickerStyle(.segmented)
                 .accessibilityIdentifier("pinkha.authoring.sidebar.page")
                 if let close {
-                    Button { model.retireSectionContents(); model.cancelLinkOccurrencesReview(); model.cancelHeadingDestinationReview(); close() } label: {
+                    Button { model.retireDocumentSearchPresentation(resetScope: true); model.retireSectionContents(); model.cancelLinkOccurrencesReview(); model.cancelHeadingDestinationReview(); close() } label: {
                         Image(systemName: "xmark").frame(width: 44, height: 44)
                     }
                         .buttonStyle(.plain)
@@ -1584,6 +1757,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         }
         .onDisappear {
             keyboardFocusedID = nil
+            model.retireDocumentSearchPresentation(resetScope: true)
             model.retireSectionContents()
             model.cancelLinkOccurrencesReview()
             model.cancelDocumentSearch()
@@ -1840,6 +2014,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     private var sectionContentsControls: some View {
         let presentationID = model.sectionContents.presentationID
         if let section = model.displayedSectionContents {
+            let search = PinkhaDocumentSectionSearchRenderedAction(sidebar: model,
+                operation: .section(section.root.id, content: presentationID))
             VStack(alignment: .leading, spacing: 8) {
                 Text(text("תוכן הפרק", "Section contents")).font(.headline)
                 Text(section.breadcrumbs.map(\.heading.title).joined(separator: " › "))
@@ -1866,8 +2042,14 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 .font(.subheadline)
                 .buttonStyle(.plain)
                 .frame(minHeight: 44, alignment: .leading)
-                Text(text("הסינון חל רק על משימות, קבצים וקישורים. תוכן העניינים שומר על המיקוד והסינון הקיימים. החיפוש, המקורות והקישורים החוזרים חלים על כל המסמך.",
-                          "This scope applies only to tasks, files and links. The outline keeps its existing focus and filter. Search, sources and backlinks cover the whole document."))
+                Button(action: search.callback()) {
+                    Label(text("חיפוש בפרק זה", "Search this chapter"), systemImage: "magnifyingglass")
+                }
+                .buttonStyle(.plain)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("pinkha.authoring.section.search")
+                Text(text("הסינון חל על משימות, קבצים וקישורים. אפשר לפתוח חיפוש נפרד בפרק זה. תוכן העניינים שומר על המיקוד והסינון הקיימים; למקורות ולקישורים החוזרים יש תחום משלהם.",
+                          "This scope applies to tasks, files and links. You can open a separate search in this chapter. The outline keeps its existing focus and filter; sources and backlinks have their own scope."))
                     .font(.caption).foregroundStyle(Color.Text.secondary)
                 HStack(spacing: 16) {
                     Button { model.showSectionContentsFacet(.outline, presentedBy: presentationID) } label: {
@@ -1943,41 +2125,51 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var documentSearch: some View {
-        let matches = model.searchState.matches
+        let matches = model.displayedDocumentSearchMatches
         let items = matches.map { PinkhaSidebarNavigationItem(id: $0.id, label: $0.excerpt) }
         let ids = items.map(\.id)
+        let visit = model.documentSearchVisit
+        let submit = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .submit)
+        let clear = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .clear)
         return VStack(spacing: 0) {
-            if model.supportsDocumentSearch {
+            if model.acceptsDocumentSearchVisit(visit) { documentSearchScopeControls }
+            if !model.acceptsDocumentSearchVisit(visit) {
+                Text(text("המסמך או התצוגה השתנו. פתח שוב את החיפוש.",
+                          "The document or view changed. Open search again."))
+                    .foregroundStyle(Color.Text.secondary).padding()
+            } else if model.supportsDocumentSearch {
                 HStack(spacing: 8) {
-                    TextField(text("חיפוש במסמך", "Search this document"), text: Binding(
+                    TextField(model.sectionSearch.isChapter ? text("חיפוש בפרק", "Search this chapter")
+                        : text("חיפוש במסמך", "Search this document"), text: Binding(
                         get: { model.searchState.query },
-                        set: { model.updateDocumentSearchQuery($0) }
+                        set: { model.updateRenderedDocumentSearchQuery($0, visit: visit) }
                     ))
                     .textFieldStyle(.roundedBorder)
                     .textInputAutocapitalization(.never)
                     .autocorrectionDisabled()
                     .submitLabel(.search)
-                    .onSubmit { model.submitDocumentSearch() }
+                    .onSubmit(submit.callback())
                     .accessibilityLabel(text("חיפוש במסמך", "Search this document"))
                     .accessibilityIdentifier("pinkha.authoring.search.query")
-                    Button { model.submitDocumentSearch() } label: {
+                    Button(action: submit.callback()) {
                         Image(systemName: model.searchState.phase == .refreshRequired ? "arrow.clockwise" : "magnifyingglass")
                             .frame(width: 44, height: 44)
                     }
-                    .disabled(!model.searchState.hasQuery || model.searchState.activeRequest != nil)
+                    .disabled(!model.searchState.hasQuery || model.searchState.activeRequest != nil
+                              || !model.sectionSearch.isAvailable)
                     .accessibilityLabel(model.searchState.phase == .refreshRequired
                         ? text("רענון החיפוש", "Refresh search") : text("חיפוש", "Search"))
                     .accessibilityIdentifier("pinkha.authoring.search.submit")
                     if !model.searchState.query.isEmpty {
-                        Button { model.updateDocumentSearchQuery("") } label: {
+                        Button(action: clear.callback()) {
                             Image(systemName: "xmark.circle").frame(width: 44, height: 44)
                         }
                         .accessibilityLabel(text("ניקוי החיפוש", "Clear search"))
                     }
                 }
                 .padding(.horizontal, 12)
-                Text(text("התוצאות משקפות את המסמך השמור. ייתכן שעריכות חדשות יופיעו לאחר זמן קצר.",
-                          "Results reflect the saved document. Recent changes may take time to appear."))
+                Text(text("מוצגים קטעים שהוחזרו מחיפוש במסמך השמור, ולא בהכרח כל המופעים. בחיפוש בפרק, הקטעים מסוננים לפי הבלוקים הנוכחיים שלו. ייתכן שעריכות חדשות טרם נכללו באינדקס.",
+                          "These are returned excerpts from the saved document, not necessarily every occurrence. Chapter search filters them by its current blocks. Recent edits may not yet be indexed."))
                     .font(.caption)
                     .foregroundStyle(Color.Text.secondary)
                     .frame(maxWidth: .infinity, alignment: .leading)
@@ -1988,7 +2180,9 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                         LazyVStack(spacing: 0) {
                             documentSearchStatus
                             ForEach(matches) { match in
-                                Button { model.navigateDocumentSearchMatch(match.id) } label: {
+                                if let value = model.sectionSearch.action(for: match.id) {
+                                let action = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .match(value))
+                                Button(action: action.callback()) {
                                     Text(searchExcerpt(match))
                                         .multilineTextAlignment(.leading)
                                         .foregroundStyle(Color.Text.primary)
@@ -2006,6 +2200,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                 }
                                 .accessibilityRotorEntry(id: match.id, in: rotorNamespace)
                                 .id(match.id)
+                                }
                             }
                         }
                     }
@@ -2023,9 +2218,63 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
     }
 
+    private var documentSearchScopeControls: some View {
+        let whole = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .wholeDocument)
+        return VStack(alignment: .leading, spacing: 8) {
+            Text(model.sectionSearch.isChapter ? text("חיפוש בפרק נבחר", "Selected chapter search")
+                                              : text("חיפוש בכל המסמך", "Whole document search"))
+                .font(.headline)
+            if let section = model.displayedDocumentSearchSection {
+                Text(section.breadcrumbs.map(\.heading.title).joined(separator: " › "))
+                    .font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                Text(text("עד הכותרת הבאה באותה רמה או מעליה, כולל תוכן מקופל.",
+                          "Up to the next heading at the same level or above, including folded content."))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+            }
+            if model.sectionSearch.isChapter {
+                Button(action: whole.callback()) {
+                    Label(text("חיפוש בכל המסמך", "Search whole document"), systemImage: "arrow.uturn.backward")
+                }
+                .buttonStyle(.plain)
+                .frame(minHeight: 44)
+                .accessibilityIdentifier("pinkha.authoring.search.whole-document")
+            } else {
+                Text(text("לבחירת פרק, פתח את פעולות הכותרת בתוכן העניינים ובחר חיפוש בפרק זה.",
+                          "To choose a chapter, open a heading's actions in the outline and choose Search this chapter."))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+            }
+            if model.sectionSearch.hasAcceptedResults, !model.displayedDocumentSearchMatches.isEmpty {
+                HStack {
+                    if let previous = model.sectionSearch.adjacentAction(offset: -1) {
+                        let action = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .match(previous))
+                        Button(action: action.callback()) { Text(text("הקודם", "Previous")) }
+                            .accessibilityIdentifier("pinkha.authoring.search.previous")
+                    }
+                    Text("\((model.sectionSearch.selectedIndex ?? 0) + 1) / \(model.displayedDocumentSearchMatches.count)")
+                        .accessibilityIdentifier("pinkha.authoring.search.position")
+                    if let next = model.sectionSearch.adjacentAction(offset: 1) {
+                        let action = PinkhaDocumentSectionSearchRenderedAction(sidebar: model, operation: .match(next))
+                        Button(action: action.callback()) { Text(text("הבא", "Next")) }
+                            .accessibilityIdentifier("pinkha.authoring.search.next")
+                    }
+                }
+                .buttonStyle(.plain)
+                .frame(minHeight: 44)
+            }
+        }
+        .padding(12)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("pinkha.authoring.search.scope")
+    }
+
     @ViewBuilder
     private var documentSearchStatus: some View {
-        if let failure = model.searchFailure ?? model.error {
+        if !model.sectionSearch.isAvailable {
+            Text(text("הפרק שנבחר אינו זמין עוד. בחר פרק מתוכן העניינים או עבור במפורש לכל המסמך.",
+                      "The selected chapter is no longer available. Choose a chapter from the outline or switch explicitly to the whole document."))
+                .foregroundStyle(Color.Text.secondary).padding()
+        } else if let failure = model.searchFailure ?? model.error {
             Text(failure).foregroundStyle(Color.Text.secondary).padding()
         } else {
             switch model.searchState.phase {
@@ -2039,9 +2288,12 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                           "The content or view changed. Refresh the search."))
                     .foregroundStyle(Color.Text.secondary).padding()
             case .results:
-                if model.searchState.matches.isEmpty {
-                    Text(text("לא הוחזרו קטעי טקסט עבור החיפוש הזה.",
-                              "No text excerpts were returned for this search."))
+                if model.displayedDocumentSearchMatches.isEmpty {
+                    Text(model.sectionSearch.isChapter
+                        ? text("לא הוחזרו קטעים השייכים לפרק זה. אין בכך הוכחה שהטקסט אינו מופיע בו.",
+                               "No returned excerpts belong to this chapter. This does not establish that the text is absent.")
+                        : text("לא הוחזרו קטעי טקסט עבור החיפוש הזה.",
+                               "No text excerpts were returned for this search."))
                         .foregroundStyle(Color.Text.secondary).padding()
                 }
             case .failed:
@@ -2424,6 +2676,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                                 .foregroundStyle(Color.Text.secondary).padding()
                         }
                         ForEach(displayedRows) { row in
+                            let search = PinkhaDocumentSectionSearchRenderedAction(sidebar: model,
+                                operation: .chapter(row.id, outline: presentationID))
                             HStack(spacing: 8) {
                                 if row.hasChildren && !isFiltering {
                                     Button { model.toggleDisplayedOutline(row.id, presentedBy: presentationID) } label: {
@@ -2473,6 +2727,10 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                             .padding(.trailing, 12)
                             .background(model.activeHeadingID == row.id ? Color.primary.opacity(0.06) : Color.clear)
                             .contextMenu {
+                                Button(action: search.callback()) {
+                                    Label(text("חיפוש בפרק זה", "Search this chapter"), systemImage: "magnifyingglass")
+                                }
+                                .accessibilityIdentifier("pinkha.authoring.heading.search.\(row.id)")
                                 if let options = model.headingStyleOptions(for: row) {
                                     Menu {
                                         ForEach(options.levels, id: \.self) { level in
