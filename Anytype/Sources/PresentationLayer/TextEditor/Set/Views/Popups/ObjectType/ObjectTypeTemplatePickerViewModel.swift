@@ -8,14 +8,19 @@ import AsyncAlgorithms
 @MainActor
 final class ObjectTypeTemplatePickerViewModel: ObservableObject {
     @Published var templates = [TemplatePreviewViewModel]() {
-        didSet { catalogRevision &+= 1 }
+        didSet {
+            catalogRevision &+= 1
+            keyboardFocus = nil
+        }
     }
     @Published private(set) var catalogQuery = ""
     private var catalogQueryRevision: UInt64 = 0
     private var catalogRevision: UInt64 = 0
     @Published var templatesCount = 0
     @Published var toastBarData: ToastBarData?
-    @Published var isEditing = false
+    @Published var isEditing = false {
+        didSet { if oldValue != isEditing { keyboardFocus = nil } }
+    }
     @Published private(set) var presentationID: UUID?
     @Published private(set) var isLoadingTemplates = false
     @Published private(set) var isPerformingOperation = false
@@ -300,6 +305,135 @@ final class ObjectTypeTemplatePickerViewModel: ObservableObject {
                   $0.id.utf8.elementsEqual(model.id.utf8) && $0.model == model
               }) else { return }
         onTemplateTap(model: model, presentationID: snapshot.presentationID)
+    }
+
+
+    // MARK: - Keyboard navigation of the original rendered catalog
+
+    enum KeyboardCommand { case previous, next, activate }
+    typealias KeyboardRowID = [UInt8]
+
+    struct KeyboardSnapshot: Equatable {
+        let owner: ObjectIdentifier
+        let catalog: CatalogSnapshot
+        let rows: [TemplatePreviewModel]
+    }
+
+    private struct KeyboardFocus: Equatable {
+        let snapshot: KeyboardSnapshot
+        let id: KeyboardRowID
+    }
+
+    @Published private var keyboardFocus: KeyboardFocus?
+    private var handlingKeyboardCommand = false
+
+    var canNavigateCatalogWithKeyboard: Bool { canSearchCatalog && !isEditing }
+
+    var keyboardFocusID: KeyboardRowID? {
+        guard let focus = keyboardFocus,
+              isCurrentKeyboardSnapshot(focus.snapshot),
+              let row = focus.snapshot.rows.first(where: { Array($0.id.utf8) == focus.id }),
+              keyboardRowIsAvailable(row) else { return nil }
+        return focus.id
+    }
+
+    func keyboardSnapshot(
+        catalog: CatalogSnapshot, renderedRows: [TemplatePreviewModel]
+    ) -> KeyboardSnapshot? {
+        let snapshot = KeyboardSnapshot(
+            owner: ObjectIdentifier(self), catalog: catalog, rows: renderedRows
+        )
+        return isCurrentKeyboardSnapshot(snapshot) ? snapshot : nil
+    }
+
+    func keyboardFocusDidChange(isFocused: Bool, snapshot: KeyboardSnapshot?) {
+        // The View reads its live focus binding. Clear only this exact witness,
+        // including while the original overlay is temporarily unable to act.
+        guard !isFocused, let snapshot, snapshot.owner == ObjectIdentifier(self),
+              keyboardFocus?.snapshot == snapshot else { return }
+        keyboardFocus = nil
+    }
+
+    /// Clearing a local target does not require native action admission. Its render must still be current.
+    func keyboardFocusDidChange(
+        isFocused: Bool, snapshot: KeyboardSnapshot?,
+        from catalog: CatalogSnapshot, owner: ObjectIdentifier
+    ) {
+        guard !isFocused, owner == ObjectIdentifier(self),
+              let renderedPresentation = catalog.presentationID,
+              renderedPresentation == presentationID, catalog == catalogSnapshot,
+              let focus = keyboardFocus, focus.snapshot.owner == owner,
+              focus.snapshot.catalog == catalog else { return }
+        if let snapshot, snapshot != focus.snapshot { return }
+        keyboardFocus = nil
+    }
+
+    @discardableResult
+    func handleKeyboardCommand(
+        _ command: KeyboardCommand, snapshot: KeyboardSnapshot,
+        isFocused: () -> Bool, scroll: (KeyboardRowID) -> Void
+    ) -> Bool {
+        guard !handlingKeyboardCommand else { return false }
+        handlingKeyboardCommand = true
+        defer { handlingKeyboardCommand = false }
+        guard isFocused(), isCurrentKeyboardSnapshot(snapshot) else { return false }
+
+        if case .activate = command {
+            guard let focus = keyboardFocus, focus.snapshot == snapshot,
+                  let row = snapshot.rows.first(where: { Array($0.id.utf8) == focus.id }),
+                  keyboardRowIsAvailable(row) else { return false }
+            // Consume before publication or the original output can reenter.
+            keyboardFocus = nil
+            guard isFocused(), isCurrentKeyboardSnapshot(snapshot),
+                  keyboardFocus == nil, keyboardRowIsAvailable(row) else { return false }
+            onCatalogTemplateTap(model: row, from: snapshot.catalog)
+            return true
+        }
+
+        let rows = snapshot.rows.filter { keyboardRowIsAvailable($0) }
+        guard !rows.isEmpty else { return false }
+        let old = keyboardFocus.flatMap { $0.snapshot == snapshot ? $0.id : nil }
+        let index = old.flatMap { target in rows.firstIndex { Array($0.id.utf8) == target } }
+        let next: Int
+        switch command {
+        case .next: next = index.map { min($0 + 1, rows.count - 1) } ?? 0
+        case .previous: next = index.map { max($0 - 1, 0) } ?? (rows.count - 1)
+        case .activate: return false
+        }
+        let id = Array(rows[next].id.utf8)
+        if old == id { return true }
+        keyboardFocus = KeyboardFocus(snapshot: snapshot, id: id)
+        return scrollKeyboardFocus(id, snapshot: snapshot, isFocused: isFocused, scroll: scroll)
+    }
+
+    @discardableResult
+    func scrollKeyboardFocus(
+        _ id: KeyboardRowID, snapshot: KeyboardSnapshot,
+        isFocused: () -> Bool, scroll: (KeyboardRowID) -> Void
+    ) -> Bool {
+        guard isFocused(), isCurrentKeyboardSnapshot(snapshot),
+              keyboardFocus?.snapshot == snapshot, keyboardFocus?.id == id,
+              let row = snapshot.rows.first(where: { Array($0.id.utf8) == id }),
+              keyboardRowIsAvailable(row) else { return false }
+        scroll(id)
+        return true
+    }
+
+    private func isCurrentKeyboardSnapshot(_ snapshot: KeyboardSnapshot) -> Bool {
+        guard canNavigateCatalogWithKeyboard, snapshot.owner == ObjectIdentifier(self),
+              snapshot.catalog == catalogSnapshot,
+              snapshot.rows == catalogTemplates.map(\.model),
+              snapshot.rows.map({ Array($0.id.utf8) }) == catalogTemplates.map({ Array($0.id.utf8) }),
+              !snapshot.rows.isEmpty else { return false }
+        let ids = snapshot.rows.map { Array($0.id.utf8) }
+        return ids.allSatisfy { !$0.isEmpty } && Set(ids).count == ids.count
+    }
+
+    private func keyboardRowIsAvailable(_ row: TemplatePreviewModel) -> Bool {
+        switch row.mode {
+        case .installed: return isCurrentRow(row)
+        case .addTemplate: return canEdit
+        }
     }
 
     // MARK: - Original operation admission

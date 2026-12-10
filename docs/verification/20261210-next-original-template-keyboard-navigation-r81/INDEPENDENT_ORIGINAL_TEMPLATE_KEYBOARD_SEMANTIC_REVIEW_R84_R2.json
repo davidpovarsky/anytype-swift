@@ -1,0 +1,137 @@
+{
+  "schema": "independent-original-template-keyboard-semantic-review/2",
+  "status": "SOURCE_CLEAR_PENDING_ORIGINAL_APP50_AND_NATIVE_ACCEPTANCE",
+  "fixedBaseCommit": "71ea9c97cbad2f9bcb7d9fee65803ccb1e38d4eb",
+  "fixedBaseTree": "8ac2c6fdf4136c173b57594d352ee6327c375b73",
+  "reviewedFrozenEntrySHA256": "888fbe895fc2341094cb0720748690c9b2179a2ddcda67e730b7d650892e319b",
+  "reviewedSource": [
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerView.swift",
+      "bytes": 13489,
+      "sha256": "aa2c087e42c729db101c95f779d5712c6a1d7f96ff5a3a26d3e6239565e98d5e",
+      "gitBlob": "e50ac6e1c2f3fb3227dd4f6b3f6753bc898432fe"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/TextEditor/Set/Views/Popups/ObjectType/ObjectTypeTemplatePickerViewModel.swift",
+      "bytes": 32808,
+      "sha256": "916d698878293485e9f35bab8bf0c51edfdfc588a0cc3abd8dc6d49f6b7b225a",
+      "gitBlob": "2a5314a8af6919f10f1ac53034803237b2d12ad7"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerView.swift",
+      "bytes": 18186,
+      "sha256": "eec82f8d6ec09ea2b0eeb0ed80347d5ae04180ca983a57de3bf073111d53a217",
+      "gitBlob": "a492db9520c69ab257ee8165f892b8250601e2ae"
+    },
+    {
+      "path": "Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Picker/TemplatePickerViewModel.swift",
+      "bytes": 34259,
+      "sha256": "3b7223d2b30c9dd30366d41cb8d64fdcbbc481561ba61588e6fa9d135a92b91f",
+      "gitBlob": "53fa88a319bcbd70ab20954aec4bd77dbc8a273f"
+    },
+    {
+      "path": "AnytypeTests/ObjectTypeTemplateKeyboardNavigationTests.swift",
+      "bytes": 14352,
+      "sha256": "022c03d0c4f1e9bd9e566410c6380726b20ec96393509fe0c69dff09de3fd5aa",
+      "gitBlob": "90469f5641303f5dcb63e2963e37a3a6f8598ae3"
+    },
+    {
+      "path": "AnytypeTests/TemplatePickerKeyboardNavigationTests.swift",
+      "bytes": 13523,
+      "sha256": "6da90a71f53a77df2e94868d03cbc6bb3a9299e2866bb825deb7e3d3bb87c5e8",
+      "gitBlob": "748be2acd113c72bf94b702b1086f0251a3dd455"
+    },
+    {
+      "path": "AnytypeTests/TemplateKeyboardSelectionLifetimeTests.swift",
+      "bytes": 29000,
+      "sha256": "a9d0368f8902e22ac176647aa00ce9dd774c20e7e2b4f2159c2c0ccefe41e704",
+      "gitBlob": "073ddb1a2faba085182975841eab6dd9de52cf9e"
+    }
+  ],
+  "reviewCoverage": [
+    {
+      "subject": "Actual keyboard adapters",
+      "finding": "Both actual Views route only their intended unmodified movement keys and initial Return through the production VM handlers. Type maps horizontal movement using layout direction; application uses vertical movement. Repeated Return, unrelated keys, text, Tab and modifiers are ignored."
+    },
+    {
+      "subject": "Search and IME boundary",
+      "finding": "The live result-focus getter and separate live search focus are checked by the actual adapters. Text-entry events are not consumed as navigation. Mounted IME behavior remains untested."
+    },
+    {
+      "subject": "Rendered identity",
+      "finding": "Type binds exact ObjectIdentifier, presentation, full catalog and ordered raw IDs/models. Application binds the original ReaderKey, SelectionSnapshot, complete catalog and raw query/result identities. Emissions and query changes retire the corresponding witness."
+    },
+    {
+      "subject": "Reentrancy and one-use selection",
+      "finding": "The existing synchronous keyboard reservation precedes focus callbacks. State is rechecked before scrolling and the local target is consumed before selection/output. Reentrant focus/scroll/output callbacks cannot reuse the same admission."
+    },
+    {
+      "subject": "Original Type actions",
+      "finding": "Return invokes only the existing selected row or Add handler. Read-only installed-row navigation, editing restrictions, pending-operation ownership, permission checks and original service outcomes remain unchanged."
+    },
+    {
+      "subject": "Original application actions",
+      "finding": "Return chooses a preview only through the original catalog/SelectionSnapshot path. It does not imply Apply, default change, close or acknowledgement. Reader lifetime, mayAct, uncertainty and pending/default barriers are unchanged."
+    },
+    {
+      "subject": "Captured focus-loss callbacks",
+      "finding": "R2 actual onChange adapters retain the full catalog independently of a nil key-action witness. Type also captures exact model identity. Both invoke live focus before current owner/catalog checks; only a matching local target may be cleared."
+    }
+  ],
+  "soleHistoricalFinding": {
+    "id": "R84-F1",
+    "historicalEntrySHA256": "f55aa2ef2012259eca10a3b6559cd6acdd47a89df4efeee53b1698a99529949f",
+    "historicalDisposition": "SOURCE_BLOCKED; unpublished, unchanged",
+    "cause": "An over-full-screen child or pending Type operation can deny key actions while retaining the same reader/presentation and catalog. A covered render supplies nil keyboard witness to the actual focus-loss callback. R1 returned early and could revive its old local target once action admission returned.",
+    "resolution": "R2 passes the complete rendered catalog separately, checks exact current owner/presentation or ReaderKey and catalog, and checks live focus before clearing the matching local target. Action admission was not widened.",
+    "currentDisposition": "CLOSED_IN_SOURCE"
+  },
+  "fiveAddedActualAdapterRegressions": [
+    {
+      "name": "testTypePendingOriginalWriteNilWitnessFocusLossCannotReviveAfterFailure",
+      "startLine": 359,
+      "endLine": 396,
+      "bytes": 1830,
+      "sha256": "a39dc23373e70a9286b62179dec024049c3e02ea21ab2fa04c5cccd42a5f318b"
+    },
+    {
+      "name": "testTypeNilWitnessFocusLossRejectsAnotherQueryAndRegainedLiveFocus",
+      "startLine": 398,
+      "endLine": 446,
+      "bytes": 2460,
+      "sha256": "cb6ff086faf04d6c438b86848df2241246dc862c44844b164c42f2cf2c460a16"
+    },
+    {
+      "name": "testCoveredRenderNilWitnessFocusLossUsesActualAdapterAndDoesNotReviveAfterUncover",
+      "startLine": 448,
+      "endLine": 489,
+      "bytes": 2072,
+      "sha256": "c6629ef47135626da26695632a84280b8fb1e649824f0dd06a10d761d45d62a8"
+    },
+    {
+      "name": "testCoveredNilWitnessFocusLossRejectsAnotherQueryAndRegainedLiveFocus",
+      "startLine": 491,
+      "endLine": 533,
+      "bytes": 2120,
+      "sha256": "639ca5415e636b476e39289d0fd18079571a7099bff3022ba608ca8bca794580"
+    },
+    {
+      "name": "testCoveredNilWitnessFocusLossCannotClearTheReplacementOriginalReaderTarget",
+      "startLine": 535,
+      "endLine": 573,
+      "bytes": 1988,
+      "sha256": "c094028611c48a448c472f9bb2ce530a70f3063b78e9242da3dd8704ad0d1920"
+    }
+  ],
+  "fixtureAssessment": "The complete original45 methods and five added regression bodies were read. The new cases drive actual View focus adapters with genuinely nil witnesses after original pending service entry or original UIKit cover; they also retain callbacks across query/reader changes and test regained live focus.",
+  "requestedCorrections": [],
+  "limits": [
+    "All Swift, App, Native and mounted UI execution remains NOT_RUN. This is source review, not original acceptance.",
+    "No mounted hardware-key, keyboard/IME composition, VoiceOver, RTL geometry or scroll-position behavior is claimed.",
+    "Original Type installed-row String equality remains unchanged. Canonically equivalent raw-distinct ambiguous IDs do not gain keyboard admission.",
+    "Original provider cap of100, swallowed subscription errors and Void/default acknowledgement limitations remain unchanged.",
+    "Pending writes, uncertain application and default-request state retain their original recovery barriers and ownership.",
+    "No actual R81 source or docs publication is qualified here. Normal author publication has a separate actual body/tree custody requirement."
+  ],
+  "runtime": "NOT_RUN"
+}

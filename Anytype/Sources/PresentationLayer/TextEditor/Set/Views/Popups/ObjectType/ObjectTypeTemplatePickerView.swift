@@ -4,6 +4,8 @@ struct ObjectTypeTemplatePickerView: View {
     @StateObject private var model: ObjectTypeTemplatePickerViewModel
     @Environment(\.locale) private var locale
     @FocusState private var catalogSearchFocused: Bool
+    @FocusState private var catalogResultsFocused: Bool
+    @Environment(\.layoutDirection) private var layoutDirection
 
     init(document: any BaseDocumentProtocol, output: any EditorSetModuleOutput) {
         _model = StateObject(
@@ -22,7 +24,10 @@ struct ObjectTypeTemplatePickerView: View {
                 await model.setupSubscriptions()
             }
             .onAppear { model.onAppear() }
-            .onDisappear { model.onDisappear() }
+            .onDisappear {
+                model.onDisappear()
+                catalogResultsFocused = false
+            }
             .snackbar(toastBarData: $model.toastBarData)
     }
 
@@ -200,22 +205,97 @@ struct ObjectTypeTemplatePickerView: View {
     private var templatesList: some View {
         let snapshot = model.catalogSnapshot
         let templates = model.catalogTemplates
-        return ScrollView(.horizontal, showsIndicators: false) {
-            LazyHStack {
-                ForEach(templates) { template in
-                    EditableView<TemplatePreview>(
-                        content: TemplatePreview(viewModel: template),
-                        onTap: {
-                            model.onCatalogTemplateTap(model: template.model, from: snapshot)
-                        },
-                        canBeEdited: model.canEdit && !model.isPerformingOperation && template.model.isEditable,
-                        isEditing: $model.isEditing
-                    )
-                    .disabled(model.isPerformingOperation)
+        let keyboard = model.keyboardSnapshot(catalog: snapshot, renderedRows: templates.map(\.model))
+        let keyboardOwner = ObjectIdentifier(model)
+        let focus = $catalogResultsFocused
+        let search = $catalogSearchFocused
+        return ScrollViewReader { proxy in
+            ScrollView(.horizontal, showsIndicators: false) {
+                LazyHStack {
+                    ForEach(templates) { template in
+                        EditableView<TemplatePreview>(
+                            content: TemplatePreview(viewModel: template),
+                            onTap: {
+                                model.onCatalogTemplateTap(model: template.model, from: snapshot)
+                            },
+                            canBeEdited: model.canEdit && !model.isPerformingOperation && template.model.isEditable,
+                            isEditing: $model.isEditing
+                        )
+                        .disabled(model.isPerformingOperation)
+                        .overlay {
+                            if catalogResultsFocused, !catalogSearchFocused,
+                               model.keyboardFocusID == Array(template.id.utf8) {
+                                RoundedRectangle(cornerRadius: 10)
+                                    .stroke(Color.Control.accent50, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                                    .padding(3)
+                                    .allowsHitTesting(false)
+                                    .accessibilityHidden(true)
+                            }
+                        }
+                        .id(Array(template.id.utf8))
+                    }
                 }
+                .padding(.horizontal, 16)
+                .frame(height: 232)
             }
-            .padding(.horizontal, 16)
-            .frame(height: 232)
+            .focusable(keyboard != nil && model.canNavigateCatalogWithKeyboard)
+            .focused($catalogResultsFocused)
+            .onKeyPress(keys: [.leftArrow, .rightArrow, .return], phases: [.down, .repeat]) { event in
+                Self.handleKeyboardInput(
+                    key: event.key, phase: event.phase, modifiers: event.modifiers,
+                    layoutDirection: layoutDirection, snapshot: keyboard, model: model,
+                    isFocused: { focus.wrappedValue && !search.wrappedValue },
+                    scroll: { proxy.scrollTo($0, anchor: .center) }
+                )
+            }
+            .onChange(of: catalogResultsFocused) { _, _ in
+                Self.handleKeyboardFocusChange(
+                    snapshot: keyboard, catalog: snapshot, owner: keyboardOwner, model: model,
+                    isFocused: { focus.wrappedValue }
+                )
+            }
+            .accessibilityIdentifier("original-type-template-keyboard-results")
         }
+    }
+
+    /// Focus retirement keeps its rendered identity even when an original gate denies key actions.
+    @MainActor
+    static func handleKeyboardFocusChange(
+        snapshot: ObjectTypeTemplatePickerViewModel.KeyboardSnapshot?,
+        catalog: ObjectTypeTemplatePickerViewModel.CatalogSnapshot,
+        owner: ObjectIdentifier, model: ObjectTypeTemplatePickerViewModel,
+        isFocused: () -> Bool
+    ) {
+        model.keyboardFocusDidChange(
+            isFocused: isFocused(), snapshot: snapshot, from: catalog, owner: owner
+        )
+    }
+
+    /// The actual result-region adapter; ordinary text/IME and modified keys remain system-owned.
+    @MainActor
+    static func handleKeyboardInput(
+        key: KeyEquivalent, phase: KeyPress.Phases, modifiers: EventModifiers,
+        layoutDirection: LayoutDirection,
+        snapshot: ObjectTypeTemplatePickerViewModel.KeyboardSnapshot?,
+        model: ObjectTypeTemplatePickerViewModel,
+        isFocused: () -> Bool,
+        scroll: (ObjectTypeTemplatePickerViewModel.KeyboardRowID) -> Void
+    ) -> KeyPress.Result {
+        guard modifiers.isEmpty, let snapshot else { return .ignored }
+        let command: ObjectTypeTemplatePickerViewModel.KeyboardCommand
+        switch key {
+        case .leftArrow, .rightArrow:
+            guard phase == .down || phase == .repeat else { return .ignored }
+            let forward = layoutDirection == .leftToRight ? key == .rightArrow : key == .leftArrow
+            command = forward ? .next : .previous
+        case .return:
+            guard phase == .down else { return .ignored }
+            command = .activate
+        default:
+            return .ignored
+        }
+        return model.handleKeyboardCommand(
+            command, snapshot: snapshot, isFocused: isFocused, scroll: scroll
+        ) ? .handled : .ignored
     }
 }

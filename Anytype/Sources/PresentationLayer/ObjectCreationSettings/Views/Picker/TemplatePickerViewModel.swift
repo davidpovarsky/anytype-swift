@@ -108,7 +108,9 @@ final class TemplatePickerViewModel: ObservableObject, OptionsItemProvider {
     let identity = UUID()
     let presentation: TemplatePickerPresentation
 
-    @Published private(set) var items = [Item]()
+    @Published private(set) var items = [Item]() {
+        didSet { keyboardFocus = nil }
+    }
     @Published private(set) var catalogQuery = ""
     private var catalogQueryRevision: UInt64 = 0
     @Published private(set) var selectedTemplate: TemplateID?
@@ -162,6 +164,108 @@ final class TemplatePickerViewModel: ObservableObject, OptionsItemProvider {
     private var objectService: any ObjectActionsServiceProtocol
     @Injected(\.templatesSubscription)
     private var templatesSubscriptionService: any TemplatesSubscriptionServiceProtocol
+
+
+    // MARK: - Keyboard navigation of the original rendered catalog
+
+    enum KeyboardCommand { case previous, next, activate }
+
+    struct KeyboardSnapshot: Equatable {
+        let catalog: CatalogSnapshot
+        let rows: [TemplateID]
+    }
+
+    private struct KeyboardFocus: Equatable {
+        let snapshot: KeyboardSnapshot
+        let id: TemplateID
+    }
+
+    @Published private var keyboardFocus: KeyboardFocus?
+    private var handlingKeyboardCommand = false
+
+    var keyboardFocusID: TemplateID? {
+        guard let focus = keyboardFocus,
+              isCurrentKeyboardSnapshot(focus.snapshot),
+              focus.snapshot.rows.contains(focus.id) else { return nil }
+        return focus.id
+    }
+
+    func keyboardSnapshot(catalog: CatalogSnapshot, renderedIDs: [TemplateID]) -> KeyboardSnapshot? {
+        let snapshot = KeyboardSnapshot(catalog: catalog, rows: renderedIDs)
+        return isCurrentKeyboardSnapshot(snapshot) ? snapshot : nil
+    }
+
+    func keyboardFocusDidChange(isFocused: Bool, snapshot: KeyboardSnapshot?) {
+        guard !isFocused, let snapshot,
+              snapshot.catalog.selection.reader.model == identity,
+              keyboardFocus?.snapshot == snapshot else { return }
+        keyboardFocus = nil
+    }
+
+    /// The original mayAct gate can be false during coverage without changing this reader.
+    func keyboardFocusDidChange(
+        isFocused: Bool, snapshot: KeyboardSnapshot?, from catalog: CatalogSnapshot
+    ) {
+        guard !isFocused, catalog.selection.reader.model == identity,
+              catalog.selection.reader == readerKey, catalog == catalogSnapshot,
+              let focus = keyboardFocus, focus.snapshot.catalog == catalog else { return }
+        if let snapshot, snapshot != focus.snapshot { return }
+        keyboardFocus = nil
+    }
+
+    @discardableResult
+    func handleKeyboardCommand(
+        _ command: KeyboardCommand, snapshot: KeyboardSnapshot,
+        isFocused: () -> Bool, scroll: (TemplateID) -> Void
+    ) -> Bool {
+        guard !handlingKeyboardCommand else { return false }
+        handlingKeyboardCommand = true
+        defer { handlingKeyboardCommand = false }
+        guard isFocused(), isCurrentKeyboardSnapshot(snapshot) else { return false }
+
+        if case .activate = command {
+            guard let focus = keyboardFocus, focus.snapshot == snapshot,
+                  snapshot.rows.contains(focus.id) else { return false }
+            keyboardFocus = nil
+            guard isFocused(), isCurrentKeyboardSnapshot(snapshot),
+                  keyboardFocus == nil else { return false }
+            // Preview choice only. The original ApplyIntent stays a separate action.
+            chooseCatalogTemplate(focus.id, from: snapshot.catalog)
+            return true
+        }
+
+        let old = keyboardFocus.flatMap { $0.snapshot == snapshot ? $0.id : nil }
+        let index = old.flatMap { snapshot.rows.firstIndex(of: $0) }
+        let next: Int
+        switch command {
+        case .next: next = index.map { min($0 + 1, snapshot.rows.count - 1) } ?? 0
+        case .previous: next = index.map { max($0 - 1, 0) } ?? (snapshot.rows.count - 1)
+        case .activate: return false
+        }
+        let id = snapshot.rows[next]
+        if old == id { return true }
+        keyboardFocus = KeyboardFocus(snapshot: snapshot, id: id)
+        return scrollKeyboardFocus(id, snapshot: snapshot, isFocused: isFocused, scroll: scroll)
+    }
+
+    @discardableResult
+    func scrollKeyboardFocus(
+        _ id: TemplateID, snapshot: KeyboardSnapshot,
+        isFocused: () -> Bool, scroll: (TemplateID) -> Void
+    ) -> Bool {
+        guard isFocused(), isCurrentKeyboardSnapshot(snapshot),
+              keyboardFocus?.snapshot == snapshot, keyboardFocus?.id == id,
+              snapshot.rows.contains(id) else { return false }
+        scroll(id)
+        return true
+    }
+
+    private func isCurrentKeyboardSnapshot(_ snapshot: KeyboardSnapshot) -> Bool {
+        guard canChooseTemplate, snapshot.catalog == catalogSnapshot,
+              snapshot.rows == catalogItems.map(\.id),
+              !snapshot.rows.isEmpty else { return false }
+        return Set(snapshot.rows).count == snapshot.rows.count
+    }
 
     // MARK: - Original OptionsItemProvider
 

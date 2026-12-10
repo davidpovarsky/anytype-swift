@@ -1,0 +1,459 @@
+{
+  "schema": "r81-r2-current-keyboard50-method-inventory/1",
+  "fixtures": [
+    {
+      "path": "AnytypeTests/ObjectTypeTemplateKeyboardNavigationTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-original-template-keyboard-navigation-r81/correction-covered-focus-loss-r2/source/AnytypeTests/ObjectTypeTemplateKeyboardNavigationTests.swift",
+      "bytes": 14352,
+      "sha256": "022c03d0c4f1e9bd9e566410c6380726b20ec96393509fe0c69dff09de3fd5aa",
+      "gitBlob": "90469f5641303f5dcb63e2963e37a3a6f8598ae3",
+      "methods": [
+        {
+          "name": "testMovementKeepsOriginalOrderDefaultAndAllNativeCallsUntouched",
+          "startLine": 11,
+          "endLine": 25,
+          "bytes": 863,
+          "sha256": "5e7f88b4624e5d70bd74ebe25593674f09c89a68ea824bd6a2fd23a142fd47fd",
+          "fullBodyUTF8": "    func testMovementKeepsOriginalOrderDefaultAndAllNativeCallsUntouched() async throws {\n        try await withTemplateWorkflowFixture { f in\n            f.document.setDefault(\"template-b\", emit: false)\n            try await f.load(rows: [f.template(\"b\"), f.template(\"a\")])\n            let rows = f.model.templates.map(\\.model)\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            for _ in 0..<3 { XCTAssertTrue(p.send(.rightArrow, snapshot: key)) }\n            XCTAssertEqual(p.scrolls, [\"template-b\", \"template-a\", \"Add template\"].map { Array($0.utf8) })\n            XCTAssertEqual(f.model.templates.map(\\.model), rows)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            let calls = await f.service.requestCount\n            XCTAssertEqual(calls, 0)\n        }\n    }"
+        },
+        {
+          "name": "testRTLLeftMovesForwardAndRightMovesBackwardWithoutChangingOrder",
+          "startLine": 27,
+          "endLine": 41,
+          "bytes": 888,
+          "sha256": "aa59e3ef0506d21e6581a5afabea6802ab0be3238059489798598a030223dfe2",
+          "fullBodyUTF8": "    func testRTLLeftMovesForwardAndRightMovesBackwardWithoutChangingOrder() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\"), f.template(\"b\")])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            p.direction = .rightToLeft\n            XCTAssertTrue(p.send(.leftArrow, snapshot: key))\n            XCTAssertTrue(p.send(.leftArrow, snapshot: key))\n            XCTAssertEqual(f.model.keyboardFocusID, Array(\"template-b\".utf8))\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            XCTAssertEqual(f.model.keyboardFocusID, Array(\"template-a\".utf8))\n            XCTAssertEqual(f.model.templates.map(\\.id), [\"template-a\", \"template-b\"])\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testPreviousBeginsAtLastAndRepeatedMovementClampsWithoutExtraScroll",
+          "startLine": 43,
+          "endLine": 55,
+          "bytes": 786,
+          "sha256": "eb436a39aafd3f96570ee78475807147bdafeb4dc308f7536e3dac0f53e48fe0",
+          "fullBodyUTF8": "    func testPreviousBeginsAtLastAndRepeatedMovementClampsWithoutExtraScroll() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\"), f.template(\"b\")])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.leftArrow, snapshot: key))\n            XCTAssertEqual(f.model.keyboardFocusID, Array(\"template-b\".utf8))\n            for _ in 0..<5 { XCTAssertTrue(p.send(.leftArrow, phase: .repeat, snapshot: key)) }\n            XCTAssertEqual(f.model.keyboardFocusID, Array(\"template-a\".utf8))\n            XCTAssertEqual(p.scrolls.count, 2)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testReadonlyReturnUsesTheOriginalInspectionRouteAndConsumesFocus",
+          "startLine": 57,
+          "endLine": 72,
+          "bytes": 859,
+          "sha256": "8734dfed5cef7a29cbc61f19c3c118d6202bd69f164e9f9a6b1ff520f739e84b",
+          "fullBodyUTF8": "    func testReadonlyReturnUsesTheOriginalInspectionRouteAndConsumesFocus() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\"), f.template(\"b\")])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.leftArrow, snapshot: key))\n            XCTAssertTrue(p.send(.return, snapshot: key))\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertEqual(f.output!.navigations, [.init(\n                objectID: f.document.objectId, spaceID: f.document.spaceId, templateID: \"template-b\"\n            )])\n            let calls = await f.service.requestCount\n            XCTAssertEqual(calls, 0)\n        }\n    }"
+        },
+        {
+          "name": "testAddCardRequiresExplicitReturnAndRetainsOriginalServiceReturn",
+          "startLine": 74,
+          "endLine": 96,
+          "bytes": 1297,
+          "sha256": "2206d8a32348eb017f4ef2018950cade4fa743c3f876b50b3824baeedcbb46bb",
+          "fullBodyUTF8": "    func testAddCardRequiresExplicitReturnAndRetainsOriginalServiceReturn() async throws {\n        try await withTemplateWorkflowFixture { f in\n            try await f.load()\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.leftArrow, snapshot: key))\n            XCTAssertEqual(f.model.keyboardFocusID, Array(\"Add template\".utf8))\n            let before = await f.service.requestCount\n            XCTAssertEqual(before, 0)\n            let attempt = f.capture { XCTAssertTrue(p.send(.return, snapshot: key)) }\n            _ = try await f.waitForMutation(0)\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertTrue(f.model.isPerformingOperation)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            try await f.service.complete(0, with: \"created-by-original-template-service\")\n            try await f.waitForAttempt(attempt)\n            XCTAssertEqual(f.output!.navigations.map(\\.templateID), [\"created-by-original-template-service\"])\n            let calls = await f.service.requestCount\n            let cancelled = await f.service.returnWasCancelled(0)\n            XCTAssertEqual(calls, 1)\n            XCTAssertEqual(cancelled, false)\n        }\n    }"
+        },
+        {
+          "name": "testEditingModeCannotBypassTheOriginalDisabledPreviewButton",
+          "startLine": 98,
+          "endLine": 115,
+          "bytes": 932,
+          "sha256": "3e28796788bfa88e8545ae80305275fc08ef849f2b592de74ff595660499e7f0",
+          "fullBodyUTF8": "    func testEditingModeCannotBypassTheOriginalDisabledPreviewButton() async throws {\n        try await withTemplateWorkflowFixture { f in\n            try await f.load()\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            f.model.onEditTap(presentationID: f.model.presentationID)\n            XCTAssertTrue(f.model.isEditing)\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            f.model.onEditTap(presentationID: f.model.presentationID)\n            XCTAssertFalse(f.model.isEditing)\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertEqual(p.scrolls.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testSearchAndIMEFocusLeaveDirectionAndReturnToTheOriginalTextField",
+          "startLine": 117,
+          "endLine": 132,
+          "bytes": 748,
+          "sha256": "7dc4b50e9f4178a5913382b9c1053bfc5bb6134d0ed280012dd6eed2a0f74cab",
+          "fullBodyUTF8": "    func testSearchAndIMEFocusLeaveDirectionAndReturnToTheOriginalTextField() async throws {\n        try await withTemplateWorkflowFixture { f in\n            try await f.load()\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            p.searchFocused = true\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            p.searchFocused = false\n            p.focused = false\n            XCTAssertFalse(p.send(.leftArrow, snapshot: key))\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertTrue(p.scrolls.isEmpty)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testTabTextModifiedKeysAndRepeatedReturnAreIgnored",
+          "startLine": 134,
+          "endLine": 151,
+          "bytes": 1060,
+          "sha256": "4cdd58c07569325229aa3dac6dbc1f1323f8d64068a819fcf26caae5906483a8",
+          "fullBodyUTF8": "    func testTabTextModifiedKeysAndRepeatedReturnAreIgnored() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load()\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertFalse(p.send(.tab, snapshot: key))\n            XCTAssertFalse(p.send(KeyEquivalent(\"א\"), snapshot: key))\n            XCTAssertFalse(p.send(.rightArrow, modifiers: .command, snapshot: key))\n            XCTAssertFalse(p.send(.leftArrow, modifiers: .shift, snapshot: key))\n            XCTAssertFalse(p.send(.downArrow, snapshot: key))\n            XCTAssertFalse(p.send(.rightArrow, phase: .up, snapshot: key))\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, phase: .repeat, snapshot: key))\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertEqual(f.model.keyboardFocusID, Array(\"template-a\".utf8))\n        }\n    }"
+        },
+        {
+          "name": "testEmptyReadonlyCatalogDoesNotInventAKeyboardTarget",
+          "startLine": 153,
+          "endLine": 166,
+          "bytes": 694,
+          "sha256": "0f5ed1eff63adaaa6210fae1a8f763d8a0b3ed470279920651a24a59a2995296",
+          "fullBodyUTF8": "    func testEmptyReadonlyCatalogDoesNotInventAKeyboardTarget() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [])\n            let p = TypeTemplateKeyboardProbe(f.model)\n            let key = f.model.keyboardSnapshot(catalog: f.model.catalogSnapshot, renderedRows: [])\n            XCTAssertNil(key)\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertTrue(p.scrolls.isEmpty)\n            let calls = await f.service.requestCount\n            XCTAssertEqual(calls, 0)\n        }\n    }"
+        },
+        {
+          "name": "testFilteringInvalidatesOnlyKeyboardFocusAndUsesFilteredOriginalRows",
+          "startLine": 168,
+          "endLine": 184,
+          "bytes": 1079,
+          "sha256": "b12210da4bc5a8e9a50bd3c6578d371cd01ed02e0c2176d77257f8bd82cd07c4",
+          "fullBodyUTF8": "    func testFilteringInvalidatesOnlyKeyboardFocusAndUsesFilteredOriginalRows() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\", title: \"Alpha\"), f.template(\"b\", title: \"Beta\")])\n            let old = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: old))\n            f.model.setCatalogQuery(\"Beta\", presentationID: f.model.presentationID)\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertFalse(p.send(.return, snapshot: old))\n            let current = try typeTemplateKeyboardSnapshot(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: current))\n            XCTAssertTrue(p.send(.return, snapshot: current))\n            XCTAssertEqual(f.output!.navigations.map(\\.templateID), [\"template-b\"])\n            XCTAssertEqual(f.model.templates.map(\\.id), [\"template-a\", \"template-b\"])\n            XCTAssertEqual(f.model.catalogQuery, \"Beta\")\n        }\n    }"
+        },
+        {
+          "name": "testRawDistinctIDsDoNotBypassOriginalAmbiguousInstalledRowAdmission",
+          "startLine": 186,
+          "endLine": 209,
+          "bytes": 1347,
+          "sha256": "978bb8b4a9255e940b3a7297c7eb9f4527bdfe3739d5e4c9699143a63278fa65",
+          "fullBodyUTF8": "    func testRawDistinctIDsDoNotBypassOriginalAmbiguousInstalledRowAdmission() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            let a = f.template(\"\\u{00e9}\", title: \"Same\")\n            let b = f.template(\"e\\u{0301}\", title: \"Same\")\n            try await f.load(rows: [a, b])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let ids = key.rows.map { Array($0.id.utf8) }\n            XCTAssertEqual(ids, [Array(a.id.utf8), Array(b.id.utf8)])\n            XCTAssertNotEqual(ids[0], ids[1])\n            XCTAssertNil(f.model.keyboardSnapshot(\n                catalog: key.catalog, renderedRows: Array(key.rows.reversed())\n            ))\n            let p = TypeTemplateKeyboardProbe(f.model)\n            // The original isCurrentRow uses String equality and rejects this\n            // ambiguous pair. Keyboard must not weaken that existing gate.\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            XCTAssertFalse(p.send(.leftArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            f.model.onCatalogTemplateTap(model: key.rows[0], from: key.catalog)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            XCTAssertTrue(p.scrolls.isEmpty)\n            XCTAssertNil(f.model.keyboardFocusID)\n        }\n    }"
+        },
+        {
+          "name": "testDuplicateRenderedIDsFailClosedWithoutChangingOriginalCatalog",
+          "startLine": 211,
+          "endLine": 223,
+          "bytes": 629,
+          "sha256": "0142fb69dddd92002d3b540e979d2210d8865a1dc626241883b891e1979b10e8",
+          "fullBodyUTF8": "    func testDuplicateRenderedIDsFailClosedWithoutChangingOriginalCatalog() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            let a = f.template(\"a\")\n            try await f.load(rows: [a, a])\n            let before = f.model.templates.map(\\.model)\n            let key = f.model.keyboardSnapshot(\n                catalog: f.model.catalogSnapshot, renderedRows: f.model.catalogTemplates.map(\\.model)\n            )\n            XCTAssertNil(key)\n            XCTAssertEqual(f.model.templates.map(\\.model), before)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testCapturedRenderedRowsMustMatchTheEntireOriginalCatalogProjection",
+          "startLine": 225,
+          "endLine": 233,
+          "bytes": 606,
+          "sha256": "a4f74bd27dc1d0ffaf76c2698d90aec6d5219ea7ec8605adfe932ee910a362c4",
+          "fullBodyUTF8": "    func testCapturedRenderedRowsMustMatchTheEntireOriginalCatalogProjection() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\"), f.template(\"b\")])\n            let rows = f.model.catalogTemplates.map(\\.model)\n            XCTAssertNil(f.model.keyboardSnapshot(catalog: f.model.catalogSnapshot, renderedRows: Array(rows.reversed())))\n            XCTAssertNil(f.model.keyboardSnapshot(catalog: f.model.catalogSnapshot, renderedRows: Array(rows.prefix(1))))\n            XCTAssertNil(f.model.keyboardFocusID)\n        }\n    }"
+        },
+        {
+          "name": "testLosingResultFocusClearsOnlyTheMatchingKeyboardWitness",
+          "startLine": 235,
+          "endLine": 247,
+          "bytes": 671,
+          "sha256": "a70b63a27e954d3af4ca97698d2974a8a40fc9a78cb84f41d1ae929affe4fae2",
+          "fullBodyUTF8": "    func testLosingResultFocusClearsOnlyTheMatchingKeyboardWitness() async throws {\n        try await withTemplateWorkflowFixture { f in\n            try await f.load()\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            f.model.keyboardFocusDidChange(isFocused: false, snapshot: key)\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertEqual(f.model.catalogSnapshot, key.catalog)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        }
+      ],
+      "methodCount": 14,
+      "preservedR1Methods": 14,
+      "XCTAssertCalls": 94,
+      "XCTUnwrapCalls": 1,
+      "status": "AUTHORED_DURABLE_NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/TemplatePickerKeyboardNavigationTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-original-template-keyboard-navigation-r81/correction-covered-focus-loss-r2/source/AnytypeTests/TemplatePickerKeyboardNavigationTests.swift",
+      "bytes": 13523,
+      "sha256": "6da90a71f53a77df2e94868d03cbc6bb3a9299e2866bb825deb7e3d3bb87c5e8",
+      "gitBlob": "748be2acd113c72bf94b702b1086f0251a3dd455",
+      "methods": [
+        {
+          "name": "testVerticalMovementPreservesOriginalSelectionPreviewAndApplyIntent",
+          "startLine": 9,
+          "endLine": 26,
+          "bytes": 1051,
+          "sha256": "572f315f8e298e2645fe8c8577d389fb2e01b88986edfcd6d64ff7a05093b8d7",
+          "fullBodyUTF8": "    func testVerticalMovementPreservesOriginalSelectionPreviewAndApplyIntent() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(object: true, defaultID: \"b\")) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            let selected = h.model.selectedTemplate\n            let apply = h.model.applyIntent\n            let objects = h.model.items.map(\\.object)\n            let renders = h.output.renders.count\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            XCTAssertEqual(p.scrolls.map(\\.object), [Array(\"a\".utf8), Array(\"b\".utf8)])\n            XCTAssertEqual(h.model.selectedTemplate, selected)\n            XCTAssertEqual(h.model.applyIntent, apply)\n            XCTAssertEqual(h.model.items.map(\\.object), objects)\n            XCTAssertEqual(h.output.renders.count, renders)\n            XCTAssertTrue(h.actions.calls.isEmpty)\n            XCTAssertEqual(h.output.closes, 0)\n        }\n    }"
+        },
+        {
+          "name": "testPreviousStartsAtLastAndClampsWithoutWrappingOrRepeatedScroll",
+          "startLine": 28,
+          "endLine": 39,
+          "bytes": 743,
+          "sha256": "196a292fbed670f6e2f61b64439ae62363588a06bac6ee4069c82183f8f548b0",
+          "fullBodyUTF8": "    func testPreviousStartsAtLastAndClampsWithoutWrappingOrRepeatedScroll() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            XCTAssertEqual(h.model.keyboardFocusID?.object, Array(\"b\".utf8))\n            for _ in 0..<5 { XCTAssertTrue(p.send(.upArrow, phase: .repeat, snapshot: key)) }\n            XCTAssertEqual(h.model.keyboardFocusID?.object, Array(\"a\".utf8))\n            XCTAssertEqual(p.scrolls.count, 2)\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testReturnChoosesExactOriginalPreviewWithoutApplyingOrClosing",
+          "startLine": 41,
+          "endLine": 57,
+          "bytes": 963,
+          "sha256": "94f41cf44df49c00b56f1c8a4d63a500cfdd8805e1536213bb8e8e9a72e750ad",
+          "fullBodyUTF8": "    func testReturnChoosesExactOriginalPreviewWithoutApplyingOrClosing() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(object: true)) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            let before = h.model.selectionSnapshot\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            XCTAssertTrue(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"b\")\n            XCTAssertEqual(h.model.selectionSnapshot, before)\n            XCTAssertEqual(h.model.applyIntent?.template.object, Array(\"b\".utf8))\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertTrue(h.actions.calls.isEmpty)\n            XCTAssertEqual(h.output.closes, 0)\n            XCTAssertTrue(h.output.defaults.isEmpty)\n            XCTAssertTrue(h.model.canApply)\n        }\n    }"
+        },
+        {
+          "name": "testHeldDirectionClampsAndRepeatedReturnCannotSelectOrApply",
+          "startLine": 59,
+          "endLine": 70,
+          "bytes": 722,
+          "sha256": "be624aeedb3fd97190882065c683ee8b63759a2769fe5bf24ba4e578ca8803c6",
+          "fullBodyUTF8": "    func testHeldDirectionClampsAndRepeatedReturnCannotSelectOrApply() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(object: true)) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            for _ in 0..<5 { XCTAssertTrue(p.send(.downArrow, phase: .repeat, snapshot: key)) }\n            XCTAssertEqual(p.scrolls.count, 2)\n            XCTAssertFalse(p.send(.return, phase: .repeat, snapshot: key))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertTrue(h.actions.calls.isEmpty)\n            XCTAssertEqual(h.output.closes, 0)\n        }\n    }"
+        },
+        {
+          "name": "testSearchIMEAndUnfocusedResultsIgnoreKeysWithoutSideEffects",
+          "startLine": 72,
+          "endLine": 86,
+          "bytes": 764,
+          "sha256": "463117ffdb6c44bc1d6389e2b1f2e17b8c146eb91c3dc19d292fc0e648968703",
+          "fullBodyUTF8": "    func testSearchIMEAndUnfocusedResultsIgnoreKeysWithoutSideEffects() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            p.searchFocused = true\n            XCTAssertFalse(p.send(.downArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            p.searchFocused = false\n            p.focused = false\n            XCTAssertFalse(p.send(.upArrow, snapshot: key))\n            XCTAssertTrue(p.scrolls.isEmpty)\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertEqual(h.model.catalogQuery, \"\")\n        }\n    }"
+        },
+        {
+          "name": "testModifiedTextTabAndHorizontalKeysRemainSystemOwned",
+          "startLine": 88,
+          "endLine": 102,
+          "bytes": 907,
+          "sha256": "fe6afb24a91b9089401295e2f3dc26b64bbda7b7441a90b4398a1ecce3b09fe8",
+          "fullBodyUTF8": "    func testModifiedTextTabAndHorizontalKeysRemainSystemOwned() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertFalse(p.send(.tab, snapshot: key))\n            XCTAssertFalse(p.send(KeyEquivalent(\"א\"), snapshot: key))\n            XCTAssertFalse(p.send(.leftArrow, snapshot: key))\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            XCTAssertFalse(p.send(.downArrow, modifiers: .command, snapshot: key))\n            XCTAssertFalse(p.send(.upArrow, modifiers: .shift, snapshot: key))\n            XCTAssertFalse(p.send(.return, phase: .up, snapshot: key))\n            XCTAssertTrue(p.scrolls.isEmpty)\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n        }\n    }"
+        },
+        {
+          "name": "testFilteredFocusUsesOriginalOrderAndDoesNotClearSelectedOutsideResults",
+          "startLine": 104,
+          "endLine": 125,
+          "bytes": 1286,
+          "sha256": "c81f2806f88ff99bc79b032372319680acffa98b52b00214bf310afaf61b5754",
+          "fullBodyUTF8": "    func testFilteredFocusUsesOriginalOrderAndDoesNotClearSelectedOutsideResults() async throws {\n        let h = TemplateFixtureHarness(object: true, defaultID: \"b\", initial: [\n            templateCatalogFixtureObject(\"a\", title: \"Alpha\"),\n            templateCatalogFixtureObject(\"b\", title: \"Beta\"),\n            templateCatalogFixtureObject(\"c\", title: \"Alpine\")\n        ])\n        try await withTemplateKeyboardApplicationFixture(h) { h, p in\n            h.model.setCatalogQuery(\"Al\", from: h.model.readerKey)\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            let intent = h.model.applyIntent\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            XCTAssertEqual(p.scrolls.map(\\.object), [Array(\"a\".utf8), Array(\"c\".utf8)])\n            XCTAssertTrue(h.model.selectedTemplateIsOutsideCatalogResults)\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"b\")\n            XCTAssertEqual(h.model.applyIntent, intent)\n            XCTAssertTrue(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"c\")\n            XCTAssertEqual(h.model.catalogQuery, \"Al\")\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testEmptyOrNoMatchCatalogDoesNotInventFocusOrChangeThePreview",
+          "startLine": 127,
+          "endLine": 146,
+          "bytes": 1170,
+          "sha256": "944f8593b867cdf8200e84a9febf8224f0911bf93153185473ef1253a5fad931",
+          "fullBodyUTF8": "    func testEmptyOrNoMatchCatalogDoesNotInventFocusOrChangeThePreview() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(object: true)) { h, p in\n            let selected = h.model.selectedTemplate\n            let intent = h.model.applyIntent\n            h.model.setCatalogQuery(\"no matching loaded title\", from: h.model.readerKey)\n            let key = h.model.keyboardSnapshot(catalog: h.model.catalogSnapshot, renderedIDs: [])\n            XCTAssertNil(key)\n            XCTAssertFalse(p.send(.downArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.model.selectedTemplate, selected)\n            XCTAssertEqual(h.model.applyIntent, intent)\n            XCTAssertTrue(p.scrolls.isEmpty)\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(initial: [])) { h, p in\n            XCTAssertNil(h.model.keyboardSnapshot(catalog: h.model.catalogSnapshot, renderedIDs: []))\n            XCTAssertNil(h.model.selectedTemplate)\n            XCTAssertTrue(p.scrolls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testRawCanonicalIDsWithEquivalentUnicodeSpellingStayDistinct",
+          "startLine": 148,
+          "endLine": 161,
+          "bytes": 884,
+          "sha256": "77f512794407f0ea360afda3022d4c5c924bf5b98980b9e8a7a504fec4e41cf9",
+          "fullBodyUTF8": "    func testRawCanonicalIDsWithEquivalentUnicodeSpellingStayDistinct() async throws {\n        let a = templateCatalogFixtureObject(\"\\u{00e9}\", title: \"Same\")\n        let b = templateCatalogFixtureObject(\"e\\u{0301}\", title: \"Same\")\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(initial: [a, b])) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            XCTAssertEqual(p.scrolls.map(\\.object), [Array(a.id.utf8), Array(b.id.utf8)])\n            XCTAssertNotEqual(p.scrolls[0], p.scrolls[1])\n            XCTAssertTrue(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.model.selectedTemplate?.object, Array(b.id.utf8))\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testReadonlyObjectKeyboardChoicePreservesTheOriginalWriteFence",
+          "startLine": 163,
+          "endLine": 176,
+          "bytes": 742,
+          "sha256": "a7faef87e80fe97ec94e993c719c93a625b9fcd60d8a9a18397b18229670b302",
+          "fullBodyUTF8": "    func testReadonlyObjectKeyboardChoicePreservesTheOriginalWriteFence() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(object: true)) { h, p in\n            h.document?.setPermission(false)\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            XCTAssertTrue(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"b\")\n            XCTAssertTrue(h.model.canChooseTemplate)\n            XCTAssertFalse(h.model.canApply)\n            h.model.onApplyButton()\n            XCTAssertTrue(h.actions.calls.isEmpty)\n            XCTAssertEqual(h.output.closes, 0)\n        }\n    }"
+        },
+        {
+          "name": "testVanishedSelectionRequiresExplicitKeyboardActivationOfCurrentPreview",
+          "startLine": 178,
+          "endLine": 192,
+          "bytes": 860,
+          "sha256": "21eebbd1dafe69bc32ae5bb2525d75b66098cef58250982f71a5b4307db5543d",
+          "fullBodyUTF8": "    func testVanishedSelectionRequiresExplicitKeyboardActivationOfCurrentPreview() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(defaultID: \"b\")) { h, p in\n            let selected = h.model.selectedTemplate\n            await h.emit([templateFixtureObject(\"c\")])\n            XCTAssertEqual(h.model.selectedTemplate, selected)\n            XCTAssertNil(h.model.selectedItem())\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            XCTAssertEqual(h.model.selectedTemplate, selected)\n            XCTAssertNil(h.model.selectedItem())\n            XCTAssertTrue(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"c\")\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testOnlyTheFullCurrentRenderedProjectionCanSupplyAKeyboardWitness",
+          "startLine": 194,
+          "endLine": 204,
+          "bytes": 699,
+          "sha256": "eebdc33ad92261e10c7b1995f99d4b75002b741731625bd0d388e6efbda60962",
+          "fullBodyUTF8": "    func testOnlyTheFullCurrentRenderedProjectionCanSupplyAKeyboardWitness() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let ids = h.model.catalogItems.map(\\.id)\n            XCTAssertNil(h.model.keyboardSnapshot(catalog: h.model.catalogSnapshot, renderedIDs: Array(ids.reversed())))\n            XCTAssertNil(h.model.keyboardSnapshot(catalog: h.model.catalogSnapshot, renderedIDs: Array(ids.prefix(1))))\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertTrue(p.scrolls.isEmpty)\n            XCTAssertEqual(h.service.starts.count, 1)\n            XCTAssertEqual(h.service.counter.active, 1)\n        }\n    }"
+        },
+        {
+          "name": "testLosingKeyboardFocusDoesNotChangeQuerySelectionOrOriginalReader",
+          "startLine": 206,
+          "endLine": 220,
+          "bytes": 835,
+          "sha256": "17cc365bfdbd6b314af8214b4c875b0f657b9e0e24652941afd540a15bc9f7e5",
+          "fullBodyUTF8": "    func testLosingKeyboardFocusDoesNotChangeQuerySelectionOrOriginalReader() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            let reader = h.model.readerKey\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            h.model.keyboardFocusDidChange(isFocused: false, snapshot: key)\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.model.readerKey, reader)\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertEqual(h.model.catalogQuery, \"\")\n            XCTAssertEqual(h.service.starts.count, 1)\n            XCTAssertEqual(h.service.stops, 0)\n        }\n    }"
+        }
+      ],
+      "methodCount": 13,
+      "preservedR1Methods": 13,
+      "XCTAssertCalls": 107,
+      "XCTUnwrapCalls": 1,
+      "status": "AUTHORED_DURABLE_NOT_RUN"
+    },
+    {
+      "path": "AnytypeTests/TemplateKeyboardSelectionLifetimeTests.swift",
+      "localPath": "/mnt/development/projects/evidence/pinkha-next-255b921a/types-original-template-keyboard-navigation-r81/correction-covered-focus-loss-r2/source/AnytypeTests/TemplateKeyboardSelectionLifetimeTests.swift",
+      "bytes": 29000,
+      "sha256": "a9d0368f8902e22ac176647aa00ce9dd774c20e7e2b4f2159c2c0ccefe41e704",
+      "gitBlob": "073ddb1a2faba085182975841eab6dd9de52cf9e",
+      "methods": [
+        {
+          "name": "testRetainedTypeHandlersCannotFocusScrollOrOpenAfterQueryChange",
+          "startLine": 11,
+          "endLine": 30,
+          "bytes": 1174,
+          "sha256": "76b3efee55c1b1538d754ce1603779cb729e28db3408c48628d7565a73d05290",
+          "fullBodyUTF8": "    func testRetainedTypeHandlersCannotFocusScrollOrOpenAfterQueryChange() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\", title: \"Alpha\"), f.template(\"b\", title: \"Beta\")])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            let move = { p.send(.rightArrow, snapshot: key) }\n            let activate = { p.send(.return, snapshot: key) }\n            f.model.setCatalogQuery(\"Beta\", presentationID: f.model.presentationID)\n            XCTAssertFalse(move())\n            XCTAssertFalse(activate())\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            let current = try typeTemplateKeyboardSnapshot(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: current))\n            XCTAssertTrue(p.send(.return, snapshot: current))\n            XCTAssertEqual(f.output!.navigations.map(\\.templateID), [\"template-b\"])\n        }\n    }"
+        },
+        {
+          "name": "testRetainedTypeHandlersCannotBorrowTheReorderedRowAtAnOldPosition",
+          "startLine": 32,
+          "endLine": 51,
+          "bytes": 1057,
+          "sha256": "3c41591d5fcafaeae95911ee24563e94fd5fbf9a53e088d3479be6d4e1063abd",
+          "fullBodyUTF8": "    func testRetainedTypeHandlersCannotBorrowTheReorderedRowAtAnOldPosition() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            let a = f.template(\"a\")\n            let b = f.template(\"b\")\n            try await f.load(rows: [a, b])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            let retained = { p.send(.return, snapshot: key) }\n            await f.subscription.publish(0, rows: [b, a])\n            try await f.waitUntil(\"original reordered keyboard catalog\") {\n                f.model.catalogSnapshot != key.catalog && f.model.templates.map(\\.id) == [\"template-b\", \"template-a\"]\n            }\n            XCTAssertFalse(retained())\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testRetainedTypeHandlerRejectsSameIDWithChangedFullPreview",
+          "startLine": 53,
+          "endLine": 67,
+          "bytes": 870,
+          "sha256": "127e522bfc21a0e4a72dbf24fa58f1287abb8e71aa4dd41841f63029df4aa9ab",
+          "fullBodyUTF8": "    func testRetainedTypeHandlerRejectsSameIDWithChangedFullPreview() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\", title: \"Before\")])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            let retained = { p.send(.return, snapshot: key) }\n            await f.subscription.publish(0, rows: [f.template(\"a\", title: \"After\")])\n            try await f.waitUntil(\"changed actual full preview\") { f.model.catalogSnapshot != key.catalog }\n            XCTAssertFalse(retained())\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            XCTAssertEqual(p.scrolls.count, 1)\n        }\n    }"
+        },
+        {
+          "name": "testOldTypePresentationCannotActAfterRealReaderRetirementAndReappearance",
+          "startLine": 69,
+          "endLine": 91,
+          "bytes": 1160,
+          "sha256": "8ef2100a198d78f5dbcf6554e239b4d546bba9ce5fdb28c4a92850a9f192bdf1",
+          "fullBodyUTF8": "    func testOldTypePresentationCannotActAfterRealReaderRetirementAndReappearance() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            let row = f.template(\"a\")\n            try await f.load(rows: [row])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            let retained = { p.send(.return, snapshot: key) }\n            f.model.onDisappear()\n            f.model.onAppear()\n            _ = f.startRead()\n            _ = try await f.waitForStart(1)\n            await f.subscription.publish(1, rows: [row])\n            try await f.waitUntil(\"real replacement type presentation ready\") {\n                !f.model.isLoadingTemplates && f.model.templatesCount == 1\n            }\n            XCTAssertNotEqual(f.model.presentationID, key.catalog.presentationID)\n            XCTAssertFalse(retained())\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testTypeWitnessCannotBeAppliedToAnotherRealModelWithSameInputIdentity",
+          "startLine": 93,
+          "endLine": 107,
+          "bytes": 881,
+          "sha256": "ad3729b122f6d3bf0e2a2e439d1798ef591a3dec8a48024bb32e7233bb4b3e02",
+          "fullBodyUTF8": "    func testTypeWitnessCannotBeAppliedToAnotherRealModelWithSameInputIdentity() async throws {\n        try await withTemplateWorkflowFixture(editable: false, objectID: \"same-type\", spaceID: \"same-space\") { first in\n            try await first.load()\n            let old = try typeTemplateKeyboardSnapshot(first.model)\n            try await withTemplateWorkflowFixture(editable: false, objectID: \"same-type\", spaceID: \"same-space\") { second in\n                try await second.load()\n                let p = TypeTemplateKeyboardProbe(second.model)\n                XCTAssertFalse(p.send(.rightArrow, snapshot: old))\n                XCTAssertFalse(p.send(.return, snapshot: old))\n                XCTAssertTrue(p.scrolls.isEmpty)\n                XCTAssertNil(second.model.keyboardFocusID)\n                XCTAssertTrue(second.output!.navigations.isEmpty)\n            }\n        }\n    }"
+        },
+        {
+          "name": "testTypeFocusGetterReentrancyRechecksBeforeAnyFocusOrScroll",
+          "startLine": 109,
+          "endLine": 122,
+          "bytes": 792,
+          "sha256": "933aad485cfda19db4fa5f7418662cded8864779a0aac59943dec3eb8fd0f4f9",
+          "fullBodyUTF8": "    func testTypeFocusGetterReentrancyRechecksBeforeAnyFocusOrScroll() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\", title: \"Alpha\"), f.template(\"b\", title: \"Beta\")])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            p.onFocus = { f.model.setCatalogQuery(\"Beta\", presentationID: f.model.presentationID) }\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            p.onFocus = nil\n            XCTAssertEqual(f.model.catalogQuery, \"Beta\")\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertTrue(p.scrolls.isEmpty)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testTypeScrollReentryCannotBorrowTheInFlightKey",
+          "startLine": 124,
+          "endLine": 138,
+          "bytes": 786,
+          "sha256": "40256407f7dfdd4a8f94cb46574c002391ad79db8f5dd8b1d9469411dba66699",
+          "fullBodyUTF8": "    func testTypeScrollReentryCannotBorrowTheInFlightKey() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load(rows: [f.template(\"a\"), f.template(\"b\")])\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            var nested: Bool?\n            p.onScroll = { nested = p.send(.rightArrow, snapshot: key) }\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            p.onScroll = nil\n            XCTAssertEqual(nested, false)\n            XCTAssertEqual(p.scrolls, [Array(\"template-a\".utf8)])\n            XCTAssertEqual(f.model.keyboardFocusID, Array(\"template-a\".utf8))\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testTypeOutputReentryCannotReplayConsumedActivationOrStartAnotherKey",
+          "startLine": 140,
+          "endLine": 158,
+          "bytes": 920,
+          "sha256": "7441228838a3d4d68ab3b557ca7c45948cb58aae600d8b2af2ef6c5b7a5527c8",
+          "fullBodyUTF8": "    func testTypeOutputReentryCannotReplayConsumedActivationOrStartAnotherKey() async throws {\n        try await withTemplateWorkflowFixture(editable: false) { f in\n            try await f.load()\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            var nested: [Bool] = []\n            f.output!.onNavigation = { _ in\n                nested.append(p.send(.return, snapshot: key))\n                nested.append(p.send(.rightArrow, snapshot: key))\n            }\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            XCTAssertTrue(p.send(.return, snapshot: key))\n            f.output!.onNavigation = nil\n            XCTAssertEqual(nested, [false, false])\n            XCTAssertEqual(f.output!.navigations.count, 1)\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertNil(f.model.keyboardFocusID)\n        }\n    }"
+        },
+        {
+          "name": "testRetainedTypeKeyCannotInterruptAdmittedCreateOrClearItsFailure",
+          "startLine": 160,
+          "endLine": 183,
+          "bytes": 1272,
+          "sha256": "4eebe2b54c977942a91f0a54f14877758c7bad4da8ac8adacd18307b4f5a87b3",
+          "fullBodyUTF8": "    func testRetainedTypeKeyCannotInterruptAdmittedCreateOrClearItsFailure() async throws {\n        try await withTemplateWorkflowFixture { f in\n            try await f.load()\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            let p = TypeTemplateKeyboardProbe(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            let attempt = f.capture { f.model.onAddTemplateTap() }\n            _ = try await f.waitForMutation(0)\n            XCTAssertFalse(p.send(.rightArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            try await f.service.fail(0)\n            try await f.waitForAttempt(attempt)\n            let error = try XCTUnwrap(f.model.operationFailure).id\n            let current = try typeTemplateKeyboardSnapshot(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: current))\n            XCTAssertEqual(f.model.operationFailure?.id, error)\n            XCTAssertTrue(f.model.canRetryOperation)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            let calls = await f.service.requestCount\n            let cancelled = await f.service.returnWasCancelled(0)\n            XCTAssertEqual(calls, 1)\n            XCTAssertEqual(cancelled, false)\n        }\n    }"
+        },
+        {
+          "name": "testApplicationRetainedKeysCannotChooseAfterQueryChangeAndRestoration",
+          "startLine": 185,
+          "endLine": 201,
+          "bytes": 993,
+          "sha256": "0bd6508e39b3046ebf7177417b592c530b17df3ee242a50cb7df9259d5307a64",
+          "fullBodyUTF8": "    func testApplicationRetainedKeysCannotChooseAfterQueryChangeAndRestoration() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            let retained = { p.send(.return, snapshot: key) }\n            h.model.setCatalogQuery(\"b\", from: h.model.readerKey)\n            h.model.setCatalogQuery(\"\", from: h.model.readerKey)\n            XCTAssertEqual(h.model.catalogSnapshot.results, key.catalog.results)\n            XCTAssertNotEqual(h.model.catalogSnapshot, key.catalog)\n            XCTAssertFalse(retained())\n            XCTAssertFalse(p.send(.downArrow, snapshot: key))\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testApplicationActualReorderedEmissionInvalidatesSavedScrollAndReturn",
+          "startLine": 203,
+          "endLine": 218,
+          "bytes": 889,
+          "sha256": "d079901516520e19536d5a93553156b1905f6a12df65504099823a0045aa6f0a",
+          "fullBodyUTF8": "    func testApplicationActualReorderedEmissionInvalidatesSavedScrollAndReturn() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            let savedScroll = {\n                h.model.scrollKeyboardFocus(key.rows[1], snapshot: key, isFocused: { true }) { p.scrolls.append($0) }\n            }\n            let retained = { p.send(.return, snapshot: key) }\n            await h.emit([templateFixtureObject(\"b\"), templateFixtureObject(\"a\")])\n            XCTAssertFalse(retained())\n            XCTAssertFalse(savedScroll())\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertNil(h.model.keyboardFocusID)\n        }\n    }"
+        },
+        {
+          "name": "testApplicationSameIDChangedTitleInvalidatesTheCompleteCatalogWitness",
+          "startLine": 220,
+          "endLine": 234,
+          "bytes": 883,
+          "sha256": "be813a4e71c8610c1041e9292bcba976e6021dc0e83f71c67eeb94ff9c4ff4cf",
+          "fullBodyUTF8": "    func testApplicationSameIDChangedTitleInvalidatesTheCompleteCatalogWitness() async throws {\n        let h = TemplateFixtureHarness(initial: [templateCatalogFixtureObject(\"a\", title: \"Before\")])\n        try await withTemplateKeyboardApplicationFixture(h) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            let retained = { p.send(.return, snapshot: key) }\n            await h.emit([templateCatalogFixtureObject(\"a\", title: \"After\")])\n            XCTAssertFalse(retained())\n            XCTAssertFalse(p.send(.downArrow, snapshot: key))\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertEqual(h.model.selectedItem()?.object.objectName, \"After\")\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testApplicationReappearedOriginalReaderRejectsTheSavedKeyboardAction",
+          "startLine": 236,
+          "endLine": 255,
+          "bytes": 1080,
+          "sha256": "c22bce8b6dce47381d480264cdb1651edcf06299cbe9cdbe9033e2e37871dab8",
+          "fullBodyUTF8": "    func testApplicationReappearedOriginalReaderRejectsTheSavedKeyboardAction() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            let retained = { p.send(.return, snapshot: key) }\n            h.model.presentationDidDisappear()\n            h.model.presentationDidAppear(expectedModel: h.model.identity)\n            h.startReader()\n            let ready = await templateEventually {\n                h.model.catalogIsCurrent && h.service.starts.count == 2 && h.service.counter.active == 1\n            }\n            XCTAssertTrue(ready)\n            XCTAssertNotEqual(h.model.readerKey, key.catalog.selection.reader)\n            XCTAssertFalse(retained())\n            XCTAssertFalse(p.send(.downArrow, snapshot: key))\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertEqual(h.service.maximumNative, 1)\n        }\n    }"
+        },
+        {
+          "name": "testActualChildOverlayBlocksSavedKeysAndFocusLossConsumesOnlyKeyboardTarget",
+          "startLine": 257,
+          "endLine": 278,
+          "bytes": 1245,
+          "sha256": "acb235fd3a9e3331444d3c432fdd0dd361d1c7f62a5fa98650fead047165dc29",
+          "fullBodyUTF8": "    func testActualChildOverlayBlocksSavedKeysAndFocusLossConsumesOnlyKeyboardTarget() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            let retained = { p.send(.return, snapshot: key) }\n            let cover = await h.cover()\n            XCTAssertTrue(h.host.presentedViewController === cover)\n            XCTAssertFalse(retained())\n            XCTAssertFalse(p.send(.downArrow, snapshot: key))\n            h.model.keyboardFocusDidChange(isFocused: false, snapshot: key)\n            await h.uncover(cover)\n            XCTAssertFalse(retained())\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            let current = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: current))\n            XCTAssertTrue(p.send(.return, snapshot: current))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"b\")\n            XCTAssertEqual(h.output.closes, 0)\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testPendingAndFailedOriginalApplyCannotBeRetriedOrClearedByKeyboard",
+          "startLine": 280,
+          "endLine": 307,
+          "bytes": 1580,
+          "sha256": "0ccb48e9ee8475142fdac821ea58fa6067a840318c29652e0b29538e1b357061",
+          "fullBodyUTF8": "    func testPendingAndFailedOriginalApplyCannotBeRetriedOrClearedByKeyboard() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(object: true)) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            h.actions.gate.manual = true\n            h.model.onApplyButton()\n            let entered = await templateEventually { h.actions.gate.active == 1 }\n            XCTAssertTrue(entered)\n            XCTAssertFalse(p.send(.upArrow, snapshot: key))\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.actions.calls.count, 1)\n            XCTAssertTrue(h.model.isApplying)\n            h.actions.gate.release(.failure(TemplateFixtureError.rejected))\n            let returned = await templateEventually { h.model.hasUncertainApply && !h.model.isApplying }\n            XCTAssertTrue(returned)\n            let error = h.model.applyError\n            let current = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: current))\n            XCTAssertTrue(p.send(.return, snapshot: current))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"b\")\n            XCTAssertTrue(h.model.hasUncertainApply)\n            XCTAssertEqual(h.model.applyError, error)\n            XCTAssertFalse(h.model.canApply)\n            h.model.onApplyButton()\n            XCTAssertEqual(h.actions.calls.count, 1)\n            XCTAssertEqual(h.actions.cancellation, [false, false])\n            XCTAssertEqual(h.output.closes, 0)\n        }\n    }"
+        },
+        {
+          "name": "testKeyboardPreviewChoicePreservesTheOriginalVoidDefaultUnknownOutcome",
+          "startLine": 309,
+          "endLine": 325,
+          "bytes": 1000,
+          "sha256": "051ca75daff0b20d6e9fb8acc9483a9420ba51fb2ebadf2e409eeeb743457ed2",
+          "fullBodyUTF8": "    func testKeyboardPreviewChoicePreservesTheOriginalVoidDefaultUnknownOutcome() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let item = try XCTUnwrap(h.model.selectedItem())\n            let output = try XCTUnwrap(h.model.settingsOutput(for: item))\n            output.didTapUseTemplateAsDefault(templateId: item.templateId)\n            XCTAssertTrue(h.model.parentDefaultRequestPending)\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            XCTAssertTrue(p.send(.return, snapshot: key))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"b\")\n            XCTAssertTrue(h.model.parentDefaultRequestPending)\n            XCTAssertFalse(h.model.canShowSettings)\n            XCTAssertEqual(h.output.defaults, [\"a\"])\n            XCTAssertTrue(h.actions.calls.isEmpty)\n            XCTAssertEqual(h.output.closes, 0)\n        }\n    }"
+        },
+        {
+          "name": "testApplicationFocusGetterRetirementPreventsPublicationAndScroll",
+          "startLine": 327,
+          "endLine": 339,
+          "bytes": 689,
+          "sha256": "2fb506c385faaca5c5b657298426088c83ac686db7bd7b1bfbd3cdd1f492c01b",
+          "fullBodyUTF8": "    func testApplicationFocusGetterRetirementPreventsPublicationAndScroll() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            p.onFocus = { h.model.incomingModelDidChange(UUID()) }\n            XCTAssertFalse(p.send(.downArrow, snapshot: key))\n            p.onFocus = nil\n            XCTAssertTrue(h.model.inputRetired)\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertTrue(p.scrolls.isEmpty)\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testApplicationScrollReentryCannotMoveOrActivateTheNewTargetTwice",
+          "startLine": 341,
+          "endLine": 357,
+          "bytes": 883,
+          "sha256": "f99a6ae5281877ca913cd2bca921fb318277311a7a2815d367ffdb240aed7bcc",
+          "fullBodyUTF8": "    func testApplicationScrollReentryCannotMoveOrActivateTheNewTargetTwice() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            var nested: [Bool] = []\n            p.onScroll = {\n                nested.append(p.send(.downArrow, snapshot: key))\n                nested.append(p.send(.return, snapshot: key))\n            }\n            XCTAssertTrue(p.send(.downArrow, snapshot: key))\n            p.onScroll = nil\n            XCTAssertEqual(nested, [false, false])\n            XCTAssertEqual(p.scrolls.map(\\.object), [Array(\"a\".utf8)])\n            XCTAssertEqual(h.model.keyboardFocusID?.object, Array(\"a\".utf8))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertTrue(h.actions.calls.isEmpty)\n        }\n    }"
+        },
+        {
+          "name": "testTypePendingOriginalWriteNilWitnessFocusLossCannotReviveAfterFailure",
+          "startLine": 359,
+          "endLine": 396,
+          "bytes": 1830,
+          "sha256": "a39dc23373e70a9286b62179dec024049c3e02ea21ab2fa04c5cccd42a5f318b",
+          "fullBodyUTF8": "    func testTypePendingOriginalWriteNilWitnessFocusLossCannotReviveAfterFailure() async throws {\n        try await withTemplateWorkflowFixture { f in\n            try await f.load()\n            let p = TypeTemplateKeyboardProbe(f.model)\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            let attempt = f.capture { f.model.onAddTemplateTap() }\n            _ = try await f.waitForMutation(0)\n            XCTAssertTrue(f.model.isPerformingOperation)\n            let rendered = f.model.catalogSnapshot\n            let owner = ObjectIdentifier(f.model)\n            let unavailable = f.model.keyboardSnapshot(\n                catalog: rendered, renderedRows: f.model.catalogTemplates.map(\\.model)\n            )\n            XCTAssertNil(unavailable)\n            XCTAssertEqual(rendered, key.catalog)\n            let retainedFocusLoss = {\n                ObjectTypeTemplatePickerView.handleKeyboardFocusChange(\n                    snapshot: unavailable, catalog: rendered, owner: owner, model: f.model,\n                    isFocused: { p.focused }\n                )\n            }\n            p.focused = false\n            retainedFocusLoss()\n            try await f.service.fail(0)\n            try await f.waitForAttempt(attempt)\n            XCTAssertFalse(f.model.isPerformingOperation)\n            XCTAssertEqual(f.model.catalogSnapshot, rendered)\n            XCTAssertNotNil(f.model.operationFailure)\n            p.focused = true\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertFalse(p.send(.return, snapshot: key))\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            let calls = await f.service.requestCount\n            XCTAssertEqual(calls, 1)\n        }\n    }"
+        },
+        {
+          "name": "testTypeNilWitnessFocusLossRejectsAnotherQueryAndRegainedLiveFocus",
+          "startLine": 398,
+          "endLine": 446,
+          "bytes": 2460,
+          "sha256": "cb6ff086faf04d6c438b86848df2241246dc862c44844b164c42f2cf2c460a16",
+          "fullBodyUTF8": "    func testTypeNilWitnessFocusLossRejectsAnotherQueryAndRegainedLiveFocus() async throws {\n        try await withTemplateWorkflowFixture { f in\n            try await f.load()\n            let p = TypeTemplateKeyboardProbe(f.model)\n            let key = try typeTemplateKeyboardSnapshot(f.model)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: key))\n            let attempt = f.capture { f.model.onAddTemplateTap() }\n            _ = try await f.waitForMutation(0)\n            let rendered = f.model.catalogSnapshot\n            let owner = ObjectIdentifier(f.model)\n            let unavailable = f.model.keyboardSnapshot(\n                catalog: rendered, renderedRows: f.model.catalogTemplates.map(\\.model)\n            )\n            XCTAssertNil(unavailable)\n            let retainedFocusLoss = {\n                ObjectTypeTemplatePickerView.handleKeyboardFocusChange(\n                    snapshot: unavailable, catalog: rendered, owner: owner, model: f.model,\n                    isFocused: { p.focused }\n                )\n            }\n            try await f.service.fail(0)\n            try await f.waitForAttempt(attempt)\n            f.model.setCatalogQuery(\"a\", presentationID: f.model.presentationID)\n            let current = try typeTemplateKeyboardSnapshot(f.model)\n            XCTAssertNotEqual(current.catalog, rendered)\n            XCTAssertTrue(p.send(.rightArrow, snapshot: current))\n            let target = try XCTUnwrap(f.model.keyboardFocusID)\n            p.focused = false\n            retainedFocusLoss()\n            XCTAssertEqual(f.model.keyboardFocusID, target)\n            p.focused = true\n            ObjectTypeTemplatePickerView.handleKeyboardFocusChange(\n                snapshot: current, catalog: current.catalog, owner: owner, model: f.model,\n                isFocused: { p.focused }\n            )\n            XCTAssertEqual(f.model.keyboardFocusID, target)\n            p.focused = false\n            ObjectTypeTemplatePickerView.handleKeyboardFocusChange(\n                snapshot: current, catalog: current.catalog, owner: owner, model: f.model,\n                isFocused: { p.focused }\n            )\n            XCTAssertNil(f.model.keyboardFocusID)\n            XCTAssertEqual(f.model.catalogQuery, \"a\")\n            XCTAssertNotNil(f.model.operationFailure)\n            XCTAssertTrue(f.output!.navigations.isEmpty)\n            let calls = await f.service.requestCount\n            XCTAssertEqual(calls, 1)\n        }\n    }"
+        },
+        {
+          "name": "testCoveredRenderNilWitnessFocusLossUsesActualAdapterAndDoesNotReviveAfterUncover",
+          "startLine": 448,
+          "endLine": 489,
+          "bytes": 2072,
+          "sha256": "c6629ef47135626da26695632a84280b8fb1e649824f0dd06a10d761d45d62a8",
+          "fullBodyUTF8": "    func testCoveredRenderNilWitnessFocusLossUsesActualAdapterAndDoesNotReviveAfterUncover() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness(object: true)) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            let reader = h.model.readerKey\n            let selected = h.model.selectedTemplate\n            let intent = h.model.applyIntent\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            let retainedReturn = { p.send(.return, snapshot: key) }\n            let cover = await h.cover()\n            let rendered = h.model.catalogSnapshot\n            let unavailable = h.model.keyboardSnapshot(\n                catalog: rendered, renderedIDs: h.model.catalogItems.map(\\.id)\n            )\n            XCTAssertNil(unavailable)\n            XCTAssertTrue(h.model.readerKey.mayRead)\n            XCTAssertEqual(h.model.readerKey, reader)\n            XCTAssertEqual(rendered, key.catalog)\n            let retainedFocusLoss = {\n                TemplatePickerView.handleKeyboardFocusChange(\n                    snapshot: unavailable, catalog: rendered, model: h.model,\n                    isFocused: { p.focused }\n                )\n            }\n            p.focused = false\n            retainedFocusLoss()\n            await h.uncover(cover)\n            p.focused = true\n            XCTAssertTrue(h.model.canChooseTemplate)\n            XCTAssertEqual(h.model.readerKey, reader)\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertFalse(retainedReturn())\n            XCTAssertEqual(h.model.selectedTemplate, selected)\n            XCTAssertEqual(h.model.applyIntent, intent)\n            XCTAssertEqual(h.model.catalogQuery, \"\")\n            XCTAssertFalse(h.model.parentDefaultRequestPending)\n            XCTAssertFalse(h.model.hasUncertainApply)\n            XCTAssertEqual(p.scrolls.count, 1)\n            XCTAssertTrue(h.actions.calls.isEmpty)\n            XCTAssertTrue(h.output.defaults.isEmpty)\n            XCTAssertEqual(h.output.closes, 0)\n        }\n    }"
+        },
+        {
+          "name": "testCoveredNilWitnessFocusLossRejectsAnotherQueryAndRegainedLiveFocus",
+          "startLine": 491,
+          "endLine": 533,
+          "bytes": 2120,
+          "sha256": "639ca5415e636b476e39289d0fd18079571a7099bff3022ba608ca8bca794580",
+          "fullBodyUTF8": "    func testCoveredNilWitnessFocusLossRejectsAnotherQueryAndRegainedLiveFocus() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            let cover = await h.cover()\n            let rendered = h.model.catalogSnapshot\n            let unavailable = h.model.keyboardSnapshot(\n                catalog: rendered, renderedIDs: h.model.catalogItems.map(\\.id)\n            )\n            XCTAssertNil(unavailable)\n            let retainedFocusLoss = {\n                TemplatePickerView.handleKeyboardFocusChange(\n                    snapshot: unavailable, catalog: rendered, model: h.model,\n                    isFocused: { p.focused }\n                )\n            }\n            await h.uncover(cover)\n            h.model.setCatalogQuery(\"a\", from: h.model.readerKey)\n            let current = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertNotEqual(current.catalog, rendered)\n            XCTAssertTrue(p.send(.downArrow, snapshot: current))\n            let target = try XCTUnwrap(h.model.keyboardFocusID)\n            p.focused = false\n            retainedFocusLoss()\n            XCTAssertEqual(h.model.keyboardFocusID, target)\n            p.focused = true\n            TemplatePickerView.handleKeyboardFocusChange(\n                snapshot: current, catalog: current.catalog, model: h.model,\n                isFocused: { p.focused }\n            )\n            XCTAssertEqual(h.model.keyboardFocusID, target)\n            p.focused = false\n            TemplatePickerView.handleKeyboardFocusChange(\n                snapshot: current, catalog: current.catalog, model: h.model,\n                isFocused: { p.focused }\n            )\n            XCTAssertNil(h.model.keyboardFocusID)\n            XCTAssertEqual(h.model.catalogQuery, \"a\")\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"a\")\n            XCTAssertTrue(h.actions.calls.isEmpty)\n            XCTAssertEqual(h.output.closes, 0)\n        }\n    }"
+        },
+        {
+          "name": "testCoveredNilWitnessFocusLossCannotClearTheReplacementOriginalReaderTarget",
+          "startLine": 535,
+          "endLine": 573,
+          "bytes": 1988,
+          "sha256": "c094028611c48a448c472f9bb2ce530a70f3063b78e9242da3dd8704ad0d1920",
+          "fullBodyUTF8": "    func testCoveredNilWitnessFocusLossCannotClearTheReplacementOriginalReaderTarget() async throws {\n        try await withTemplateKeyboardApplicationFixture(TemplateFixtureHarness()) { h, p in\n            let key = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertTrue(p.send(.upArrow, snapshot: key))\n            let cover = await h.cover()\n            let rendered = h.model.catalogSnapshot\n            let unavailable = h.model.keyboardSnapshot(\n                catalog: rendered, renderedIDs: h.model.catalogItems.map(\\.id)\n            )\n            XCTAssertNil(unavailable)\n            let retainedFocusLoss = {\n                TemplatePickerView.handleKeyboardFocusChange(\n                    snapshot: unavailable, catalog: rendered, model: h.model,\n                    isFocused: { p.focused }\n                )\n            }\n            await h.uncover(cover)\n            h.model.presentationDidDisappear()\n            h.model.presentationDidAppear(expectedModel: h.model.identity)\n            h.startReader()\n            let ready = await templateEventually {\n                h.model.catalogIsCurrent && h.service.starts.count == 2 && h.service.counter.active == 1\n            }\n            XCTAssertTrue(ready)\n            let current = try applicationTemplateKeyboardSnapshot(h.model)\n            XCTAssertNotEqual(current.catalog.selection.reader, rendered.selection.reader)\n            XCTAssertTrue(p.send(.upArrow, snapshot: current))\n            let target = try XCTUnwrap(h.model.keyboardFocusID)\n            p.focused = false\n            retainedFocusLoss()\n            XCTAssertEqual(h.model.keyboardFocusID, target)\n            p.focused = true\n            XCTAssertTrue(p.send(.return, snapshot: current))\n            XCTAssertEqual(h.model.selectedItem()?.templateId, \"b\")\n            XCTAssertEqual(h.service.maximumNative, 1)\n            XCTAssertTrue(h.actions.calls.isEmpty)\n            XCTAssertEqual(h.output.closes, 0)\n        }\n    }"
+        }
+      ],
+      "methodCount": 23,
+      "preservedR1Methods": 18,
+      "XCTAssertCalls": 197,
+      "XCTUnwrapCalls": 6,
+      "status": "AUTHORED_DURABLE_NOT_RUN"
+    }
+  ],
+  "newMethods": 50,
+  "historicalR1MethodsPreserved": 45,
+  "newCorrectionMethods": 5,
+  "oldMethodsPreserved": 155,
+  "productionAdapters": [
+    "ObjectTypeTemplatePickerView.handleKeyboardInput",
+    "TemplatePickerView.handleKeyboardInput",
+    "ObjectTypeTemplatePickerView.handleKeyboardFocusChange",
+    "TemplatePickerView.handleKeyboardFocusChange"
+  ],
+  "allMethods": "NOT_RUN",
+  "AppSwiftNativeCI": "NOT_RUN"
+}
