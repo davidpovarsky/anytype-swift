@@ -1,0 +1,154 @@
+{
+  "schema": "independent-original-source-occurrence-semantic-review-r2",
+  "reviewer": {
+    "agent": "agent-e6604d60d24c436c8a635beca4de9641",
+    "run": "chat-5ffd8605bd054ec092acbe84f5f2d7b9",
+    "conversation": "conv-255b921ab603498188a57fe1ea49dfdb"
+  },
+  "originalAuthor": "agent-30674a23edc04dc3b3771c6d255c64dd",
+  "verdict": "SOURCE_CLEAR_PENDING_ORIGINAL_CORE20_APP26_AND_NATIVE_ACCEPTANCE",
+  "fixedSource": "c096c5a89df40df101c4b8ac0dfb41b407d54dfb",
+  "fixedTree": "52bd958bdd175a389e3a840338439d31afdc21e0",
+  "finalAuthorLeaf": "6615198abd2580cc770f84594fbbf312200deabd",
+  "finalAuthorTree": "6657d348c9ac8ec3ff70171fd1529a95364f1b03",
+  "originalBase": "e191920acb2fc1569f5099dc9fa0e5a536a66f7b",
+  "originalTask": "1221368117698283",
+  "independentGrants": [
+    "878d63c1cc26cf48aecaa6f73615a1079c5275b8517d0bdb9615cf88b548756a",
+    "c0d15657149ef6357f5b603ba6fb0aa83d28bf0576bcb5edceb70a686cdfafa1"
+  ],
+  "historicalDisposition": {
+    "source": "106b4f307396a2826de2b9dc2cfb587bfcc650ce",
+    "leaf": "f8e76f332a09ad5ed42ab6d7c3cf33b216372d17",
+    "verdict": "SOURCE_BLOCKED",
+    "finding": "Load synchronously retired the local occurrence review, but the View observed only full Context equality. A loading-to-identical-ready update need not render a separate loading frame. The old and new ready Context could compare equal, so the production onChange callback need not reaccept the retired review.",
+    "evidence": {
+      "name": "CONFIRMED_ORIGINAL_SOURCE_OCCURRENCE_COALESCED_RELOAD_BLOCKER_R1.json",
+      "bytes": 3745,
+      "sha256": "593806f7f867d9d29affa698ef55c71264d45e7d7bdacbf549677f648586e680"
+    },
+    "oldFixtureLimit": "The original synchronous-retirement fixture manually called accept(ready), which did not establish that the actual View observation gate would run.",
+    "confirmation": "The original author confirmed that its retained parent contract provides no guaranteed separately rendered loading frame. Root accepted the finding and allocated the exact original View plus App fixture successor.",
+    "reproduction": "Source-level interleaving only; no executed SwiftUI or Native reproduction."
+  },
+  "correctedObservation": {
+    "actualView": "body computes observation = occurrenceReview.observation(current: context); onAppear accepts that captured observation and onChange observes the same Observation value, passing the current full occurrenceContext.",
+    "equality": "Observation includes local observationEpoch and full Context. Context retains original owner, exact raw scope, supported flag, failure bytes, phase, and complete original input witness.",
+    "explicitRetirement": "Load, Stop and actual onDisappear call retire synchronously. retire rotates only the local observation epoch and clears accepted review/tickets. It does not mint a native request, editor identity, write owner or permission.",
+    "acceptance": "accept(observed,current:) rejects a different epoch or full Context. The existing accept(Context) still checks cancellation and original ready/scope/support/failure acceptance. Invalid or failed acceptance clears data without rotating the observation epoch.",
+    "coalescing": "Identical ready Context after explicit Load has a changed Observation key, so the real equality gate is eligible to accept it. The old selected ticket remains retired. Acceptance leaves that key unchanged, avoiding an acceptance-induced observation loop.",
+    "originalLoadOrdering": "The protected Sidebar's admitted loadSourceLocations synchronously calls cancelSourceLocations, validates original context and calls original LoadState.begin before creating its async Task. Failure before task creation sets original failure; original Stop invalidates synchronously. The local epoch is not evidence that a native load succeeded.",
+    "staleInput": "Old observations cannot replace current failure or a different complete input because both current Context and epoch are checked. snapshot still hides unaccepted/foreign/stale rows before any onChange reconciliation, and every action retains its local generation/revision guard.",
+    "limitations": "Original parent lifetime and provider validation remain authoritative. No claim that arbitrary old snapshots become authoritative after reopening, and no claim of mounted SwiftUI event execution."
+  },
+  "fullSemanticCoverage": [
+    {
+      "area": "Exact source grouping",
+      "finding": "The new Core review groups by kind, providerID and canonicalKey using raw UTF-8/Data equality and hashing. Canonically equivalent Unicode spellings remain distinct. Full original row records, provider payloads, unknown fields and per-row availability remain retained; grouping does not replace original association identity or infer an edition."
+    },
+    {
+      "area": "Original occurrence order and unavailable entries",
+      "finding": "Each group retains original projection order. Direct selection and Previous/Next include unavailable rows; no wrap or invented initial selection is introduced. Duplicate row identities are rejected. Unavailable duplicate, invalid/missing/ambiguous anchor, missing block and root-block cases remain visible and cannot reveal."
+    },
+    {
+      "area": "Original input witness",
+      "finding": "All current input validation delegates to the original Input.matches, including raw scope, all records and unknown fields/date bits, all original block content/order. Hidden document tags, foreign records and internal-note witnesses still participate in freshness even when they are absent from the occurrence list."
+    },
+    {
+      "area": "Source-local review state",
+      "finding": "The review builds indexes once on acceptance. Focus, direct selection, moves and reveal use current generation/revision tickets. Unknown or out-of-group row IDs are rejected without replacing the active selection. Focus stays local to occurrence rows; original whole-document property groups remain unfiltered."
+    },
+    {
+      "area": "One-use reveal intent",
+      "finding": "takeReveal verifies the local ticket and original accepted input and consumes the review revision before immediately invoking the original synchronous reveal callback. It returns only an original row ID, not a fabricated native context or navigation acknowledgement. Missing/unavailable rows do not invoke reveal."
+    },
+    {
+      "area": "Whole-document property Open",
+      "finding": "The complete original 3,469-byte property Open section is byte-for-byte identical through the original View and R2. Original kind/title/icon/locationID/unavailableMessage/text helpers required by the conservation envelope remain exact. Existing property Open retains its original callback and original native request authority."
+    },
+    {
+      "area": "Original current-document source reader",
+      "finding": "The protected NativeSourceLocations implementation still performs the actual original repository reads, complete source and field witness checks, actual BaseDocument/write-owner validation, request generation checks and current native projection. The new UI neither bypasses it nor creates a provider/SDK replacement."
+    },
+    {
+      "area": "Original native navigation and sheet lifetime",
+      "finding": "Sidebar preparation retains actual loaded-request identity; NativeHost waits for actual overlay dismissal and fences pending navigation by epoch. The original Context validates account, object, Space, editor/model/document/write-owner identity, window and UIKit presentation edges. Reveal revalidates original records/source/fields and uses the existing block/table reveal route; cancellation and failures remain original."
+    },
+    {
+      "area": "Hebrew and accessibility",
+      "finding": "The View uses the original localized text helper, leading alignment, original keyboard row/rotor mechanisms, directional labels, explicit selection accessibility state and minimum original button dimensions. The source row preview bound and unavailable labels are preserved. RTL/VoiceOver/device acceptance has not been executed."
+    },
+    {
+      "area": "Performance boundaries",
+      "finding": "Core grouping and position indexes avoid repeated group rebuilding during local selection. The View still uses the original complete-input witness on rendering/actions. No measured latency, memory, scroll, export or large-document runtime performance result is claimed."
+    }
+  ],
+  "fixtureReview": {
+    "allBodiesFullyRead": true,
+    "Core": 20,
+    "App": 26,
+    "total": 46,
+    "old42MethodsByteExact": true,
+    "newApp": 4,
+    "oldOriginalProjectionMethods": 10,
+    "newRegressionNames": [
+      "testCoalescedLoadToIdenticalReadyUsesChangedProductionObservationKey",
+      "testInvalidObservationAcceptanceDoesNotGenerateAReacceptanceLoop",
+      "testOldReadyObservationCannotReadmitAfterCurrentFailureOrFullReplacement",
+      "testOldObserverAfterExplicitRetirementCannotAcceptEvenIdenticalReadyInput"
+    ],
+    "whyMeaningful": "The new fixtures use the actual production Presentation.Observation/current-context acceptance path and explicit equality gate. They require equal old/new ready Context but unequal observation keys after retirement, no cached rows until acceptance, changed ticket/cleared selection, rejection of old tickets/observers and unchanged observation key after valid or invalid acceptance.",
+    "scope": "NSObject supplies a UI identity only. Original projection/LoadState/records are used; no substitute editor, provider acknowledgement or native navigation authority is fabricated.",
+    "assertionCounts": {
+      "CoreXCTAssert": 113,
+      "CoreXCTUnwrap": 2,
+      "AppXCTAssert": 136,
+      "AppXCTUnwrap": 54,
+      "newFixtureXCTFail": 0,
+      "oldProjectionXCTAssert": 53
+    },
+    "runtime": "All46 new methods and10 preserved original methods NOT_RUN by this peer. No compilation or mounted-View execution claim."
+  },
+  "mechanicalReview": {
+    "original": "All four initial source bodies, eight protected originals/220,114 B, old original View, full property Open section and five conserved functions verified from complete retained original Git responses and frozen peer copies.",
+    "inverse": "Original View ten ordered replacements plus whole append and register append reversed exactly. R2 eight ordered View replacements and one four-method App insertion reversed exactly; all42 old method bodies unchanged.",
+    "publication": "Complete15 historical source/documentation/register bodies419,169 B and two corrected public bodies53,839 B were decoded and matched to full Git blob framing. All58 original/correction tree objects were rehashed canonically and complete changed paths were checked, preserving all unmodified siblings.",
+    "finalDocs": "Final nine safe correction docs plus two corrected source bodies144,107 B,26 retained actual tree vectors and one5,827-byte receipt are independently qualified. Five receipt-only canonical trees were derived from full parent vectors; their root matches independently fetched final6615198. No fresh GET for those five trees is claimed.",
+    "finalCustody": "All25 final retained/inherited/replaced source/register/doc bodies521,414 B are coupled through final canonical tree6657d348. No whole repository clone/check-out or runtime acceptance claim.",
+    "targets": "All four original Package.swift/pbxproj/test-plan/scheme bodies verified. Core tests remain under the actual PinkhaKitTests path; App tests are included by the original AnytypeTests synchronized group and are not excluded. No project/SDK/dependency/config edits.",
+    "ownExecution": "Independent byte/tree scripts each passed their first execution (0.449s and0.308s). Neither original author checker was rerun; no Swift or Native command executed.",
+    "proof": {
+      "name": "INDEPENDENT_FINAL_SOURCE_AND_PUBLICATION_CUSTODY_R2.json",
+      "bytes": 89240,
+      "sha256": "e791d1f45180de276fac6380c695b7e43d44c1a21da263c22915f4b565487034"
+    }
+  },
+  "remainingAcceptance": [
+    "Original Core20 and App26 compilation/execution on the authorized Apple route.",
+    "Mounted Sources-panel load, coalesced reload, Stop, failure, dismiss/reopen and stale-input interaction.",
+    "Actual original Open and source Reveal through compact sheet dismissal and wide sidebar, original account/document/window replacement.",
+    "Hebrew/RTL, keyboard and accessibility behavior on iPad/iPhone.",
+    "Original native anchor resolution, long-document performance and data-preservation acceptance."
+  ],
+  "integrationConstraints": [
+    "Consume exact corrected c096 four-body result; do not consume historical106b as source-clear.",
+    "Preserve full historical R1 blocker and exact normal successor chain through6615198.",
+    "Preserve original owners and all protected providers/navigation/editor/SDK bodies.",
+    "Original author's register is historical189559-byte prefix plus exact2047-byte appendix. Integration must retain the current Root register prefix and append the authorized original appendix without replacing it with the historical full register.",
+    "Root alone owns shared candidate integration and native acceptance; this peer performed no product/Git/Asana mutation."
+  ],
+  "findingCount": {
+    "historicalBlocking": 1,
+    "correctedRemainingBlocking": 0
+  },
+  "prohibitedClaims": [
+    "Native PASS",
+    "App PASS",
+    "Swift compile PASS",
+    "mounted UI PASS",
+    "durable provider acknowledgement",
+    "whole product complete"
+  ],
+  "authorCorrectionRequested": false,
+  "sealedAtUTC": "2026-12-10T01:24:28.077822+00:00"
+}
