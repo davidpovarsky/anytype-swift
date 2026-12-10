@@ -585,4 +585,43 @@ final class PinkhaResearchQuotePlanPresentationTests: XCTestCase {
         XCTAssertEqual(h.writes.count, 0)
         XCTAssertEqual(plan.confirmedCount, 0)
     }
+    func testRetainedProductionCloseCannotRetireAReplacementPreparationPlan() async throws {
+        let a = try source()
+        let h = Harness([a])
+        let first = try await reviewing(h)
+        let savedClose = h.presentation.closeAction(h.binding)
+        h.presentation.closeAction(h.binding)()
+        XCTAssertEqual(first.phase, .retired)
+        let replacement = try await prepared(h)
+        XCTAssertFalse(first === replacement)
+        XCTAssertEqual(replacement.phase, .selecting)
+        savedClose()
+        XCTAssertTrue(h.presentation.plan === replacement)
+        XCTAssertEqual(replacement.phase, .selecting)
+        XCTAssertEqual(h.writes.count, 0)
+    }
+
+    func testProductionCloseDuringAdmittedWriteRetiresOnlyUIAndRetainsReservationUntilACK() async throws {
+        let a = try source()
+        let h = Harness([a])
+        let plan = try await reviewing(h)
+        let close = h.presentation.closeAction(h.binding)
+        let gate = Gate()
+        h.writeHook = { _ in await gate.pause() }
+        h.action(.insert)()
+        let entered = await gate.waitUntilEntered()
+        XCTAssertTrue(entered)
+        close()
+        XCTAssertEqual(plan.phase, .retired)
+        XCTAssertTrue(plan.isBusy)
+        XCTAssertFalse(h.presentation.canStart)
+        XCTAssertEqual(h.writes.count, 1)
+        await gate.release()
+        let drained = await settled { !plan.isBusy && h.liveWrites == 0 }
+        XCTAssertTrue(drained)
+        XCTAssertEqual(plan.outcomes[a.id], .confirmed)
+        XCTAssertEqual(plan.phase, .retired)
+        XCTAssertEqual(h.writes.count, 1)
+    }
+
 }

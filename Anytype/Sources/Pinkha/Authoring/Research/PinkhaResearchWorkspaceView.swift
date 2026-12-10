@@ -795,7 +795,7 @@ struct PinkhaResearchWorkspaceView: View {
                             .accessibilityIdentifier("pinkha-quote-plan-stopped")
                     }
                 }
-                Button(tr("סגירת תכנית ההכנה", "Close preparation plan")) { quotePlan.retire() }
+                Button(tr("סגירת תכנית ההכנה", "Close preparation plan"), action: quotePlan.closeAction(binding))
                     .accessibilityIdentifier("pinkha-quote-plan-close")
             }
             if quotePlan.plan?.isBusy == true {
@@ -1565,6 +1565,21 @@ final class PinkhaResearchQuotePlanPresentation {
                     self.retire()
                 }
             }
+        }
+    }
+
+
+    /// A retained Close belongs to the rendered plan and visit. It remains
+    /// available during a real admitted operation, but cannot retire its successor.
+    func closeAction(_ binding: Binding) -> () -> Void {
+        let renderedPlan = plan
+        let renderedEpoch = epoch
+        let renderedOwner = binding.context().owner
+        return { [weak self, weak renderedPlan] in
+            guard let self, let renderedPlan, self.visible,
+                  self.plan === renderedPlan, self.epoch == renderedEpoch,
+                  binding.context().owner == renderedOwner else { return }
+            self.retire()
         }
     }
 
