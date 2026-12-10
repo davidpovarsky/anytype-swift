@@ -1,0 +1,358 @@
+{
+  "schema": "pinkha-r27-to-r28-original-section-contents-conservation/1",
+  "atUTC": "2026-12-10T02:52:08.615494+00:00",
+  "baseCommit": "506f70aaa01c3d9d1e3ecc47716e3227480d7d26",
+  "authorSource": "f5eaed4129ff95296706a3115224fc7e9c72b48f",
+  "authorSourceTree": "24ccb334155fcc44d9d7dee92e3fd46c3528eb2e",
+  "originalR1": "2aae9e665691bedf42701f41951a95dfb46aab11",
+  "intermediateR2": "78ff55699168c885a80ac14c445bf3be982fb4fe",
+  "independentSourcePeer": {
+    "bytes": 5644,
+    "sha256": "bc522be29114e547810247abee10a806af73c55f154049aafd5426dab91cc36c",
+    "disposition": "SOURCE_CLEAR_PENDING_ORIGINAL_NATIVE_ACCEPTANCE"
+  },
+  "exactFourOriginalPostimages": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "bytes": 141387,
+      "sha256": "61d41b2aba0e762b46db7c0fc2d195b1e6921694d1ea859986206d75ef193849",
+      "gitBlob": "919137e49504358e3906028986162c421bab2303",
+      "mode": "100644",
+      "sourceRef": "f5eaed4129ff95296706a3115224fc7e9c72b48f",
+      "sourceRole": "original-section-contents-final-r3",
+      "change": "exact existing original Sidebar replacement"
+    },
+    {
+      "path": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentSectionContents.swift",
+      "bytes": 8153,
+      "sha256": "4601af10db9e820b3bfdd06f5afd1361ef8c487fe635f643aad6ff493c379583",
+      "gitBlob": "9ac2c374faff1ae8e40662af465e6395345f158d",
+      "mode": "100644",
+      "sourceRef": "f5eaed4129ff95296706a3115224fc7e9c72b48f",
+      "sourceRole": "original-section-contents-final-r3",
+      "change": "new original source or fixture"
+    },
+    {
+      "path": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "bytes": 14646,
+      "sha256": "3bfda60c65f2ee89fe42cb268e995e7bf802fe87d7b785d668899dd25940436e",
+      "gitBlob": "68dabec93127ecf4e7b61a04ffd1650e39d941d8",
+      "mode": "100644",
+      "sourceRef": "f5eaed4129ff95296706a3115224fc7e9c72b48f",
+      "sourceRole": "original-section-contents-final-r3",
+      "change": "new original source or fixture"
+    },
+    {
+      "path": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionContentsTests.swift",
+      "bytes": 30869,
+      "sha256": "5cbd248c966756c09ab26ad4f08c6d5324e2f3cfa5a3218a84da02140331e9d9",
+      "gitBlob": "d498c94f8e5bfeafa039790212666c45830dc335",
+      "mode": "100644",
+      "sourceRef": "f5eaed4129ff95296706a3115224fc7e9c72b48f",
+      "sourceRole": "original-section-contents-final-r3",
+      "change": "new original source or fixture"
+    }
+  ],
+  "exactOriginalSidebarReplacement": {
+    "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+    "preimage": {
+      "bytes": 125204,
+      "sha256": "e9766f72de38d390e1a2f648610c89447313fcc7caf6cbb0ba047aa6287aeacc",
+      "gitBlob": "f6ecae1fef68b4ce9a96b006c9811ed2f9583aa2"
+    },
+    "postimage": {
+      "path": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaAuthoringSidebar.swift",
+      "bytes": 141387,
+      "sha256": "61d41b2aba0e762b46db7c0fc2d195b1e6921694d1ea859986206d75ef193849",
+      "gitBlob": "919137e49504358e3906028986162c421bab2303",
+      "mode": "100644",
+      "sourceRef": "f5eaed4129ff95296706a3115224fc7e9c72b48f",
+      "sourceRole": "original-section-contents-final-r3",
+      "change": "exact existing original Sidebar replacement"
+    },
+    "previouslyTracked": true
+  },
+  "allOther209PriorTrackedBindingsExact": true,
+  "allOther481PriorSelectedBindingsExact": true,
+  "all585PriorCoreMethodIDsExact": true,
+  "all651PriorAppMethodIDsExact": true,
+  "newCore18": {
+    "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentSectionContentsTests.swift",
+    "className": "PinkhaDocumentSectionContentsTests",
+    "methodNames": [
+      "testRootSectionUsesCompleteOriginalOrderAndStopsBeforeNextPeerHeading",
+      "testNestedSectionUsesOriginalDepthForSkippedLevelsAndExactBreadcrumbs",
+      "testLastSectionExtendsToTheActualEndOfTheCompleteTraversal",
+      "testCollapsedOutlineRowsDoNotTruncateLogicalSectionMembership",
+      "testHeadingWithNoFacetItemsStillHasAnHonestEmptyProjection",
+      "testRawHeadingAndFacetIdentityDoesNotAcceptCanonicalUnicodeAliases",
+      "testOriginalNativeDuplicateAndEmptyKeysFailBeforeAnyProjection",
+      "testMissingReorderedOrByteAliasedOutlineRowsCannotDefineASection",
+      "testFacetProjectionRejectsForeignDuplicateOutOfOrderAndCrossKindIDs",
+      "testUnknownHeadingAndRetiredSelectionCannotReplaceTheCurrentScope",
+      "testScopedScrollIsIndependentPerFacetAndRejectsNilForeignAndWrongKindRows",
+      "testSameOutlineRefreshChangesCountsRetiresOldCallbacksAndPrunesOnlyDeadAnchors",
+      "testRenameReparentAndReorderUseTheCurrentOriginalOutlineAndTraversal",
+      "testDeletionAndLossOfHeadingStyleRetireTheScopeWithAVisibleFallbackNotice",
+      "testCanonicalNativeHeadingReplacementDoesNotRebindThePreviousSection",
+      "testInvalidTraversalAndCurrentOwnerRetirementHaveDistinctPresentationOutcomes",
+      "testReturningToWholeDocumentConsumesTheCurrentPresentationAndClearsTransientState",
+      "testUnscopedNativeRefreshStillRetiresOldWholeDocumentPresentationTickets"
+    ],
+    "qualifiedMethodNames": [
+      "PinkhaDocumentSectionContentsTests.testRootSectionUsesCompleteOriginalOrderAndStopsBeforeNextPeerHeading",
+      "PinkhaDocumentSectionContentsTests.testNestedSectionUsesOriginalDepthForSkippedLevelsAndExactBreadcrumbs",
+      "PinkhaDocumentSectionContentsTests.testLastSectionExtendsToTheActualEndOfTheCompleteTraversal",
+      "PinkhaDocumentSectionContentsTests.testCollapsedOutlineRowsDoNotTruncateLogicalSectionMembership",
+      "PinkhaDocumentSectionContentsTests.testHeadingWithNoFacetItemsStillHasAnHonestEmptyProjection",
+      "PinkhaDocumentSectionContentsTests.testRawHeadingAndFacetIdentityDoesNotAcceptCanonicalUnicodeAliases",
+      "PinkhaDocumentSectionContentsTests.testOriginalNativeDuplicateAndEmptyKeysFailBeforeAnyProjection",
+      "PinkhaDocumentSectionContentsTests.testMissingReorderedOrByteAliasedOutlineRowsCannotDefineASection",
+      "PinkhaDocumentSectionContentsTests.testFacetProjectionRejectsForeignDuplicateOutOfOrderAndCrossKindIDs",
+      "PinkhaDocumentSectionContentsTests.testUnknownHeadingAndRetiredSelectionCannotReplaceTheCurrentScope",
+      "PinkhaDocumentSectionContentsTests.testScopedScrollIsIndependentPerFacetAndRejectsNilForeignAndWrongKindRows",
+      "PinkhaDocumentSectionContentsTests.testSameOutlineRefreshChangesCountsRetiresOldCallbacksAndPrunesOnlyDeadAnchors",
+      "PinkhaDocumentSectionContentsTests.testRenameReparentAndReorderUseTheCurrentOriginalOutlineAndTraversal",
+      "PinkhaDocumentSectionContentsTests.testDeletionAndLossOfHeadingStyleRetireTheScopeWithAVisibleFallbackNotice",
+      "PinkhaDocumentSectionContentsTests.testCanonicalNativeHeadingReplacementDoesNotRebindThePreviousSection",
+      "PinkhaDocumentSectionContentsTests.testInvalidTraversalAndCurrentOwnerRetirementHaveDistinctPresentationOutcomes",
+      "PinkhaDocumentSectionContentsTests.testReturningToWholeDocumentConsumesTheCurrentPresentationAndClearsTransientState",
+      "PinkhaDocumentSectionContentsTests.testUnscopedNativeRefreshStillRetiresOldWholeDocumentPresentationTickets"
+    ],
+    "methodCount": 18,
+    "lane": "Core",
+    "bytes": 14646,
+    "sha256": "3bfda60c65f2ee89fe42cb268e995e7bf802fe87d7b785d668899dd25940436e",
+    "gitBlob": "68dabec93127ecf4e7b61a04ffd1650e39d941d8",
+    "originalAuthorSource": "f5eaed4129ff95296706a3115224fc7e9c72b48f",
+    "sourceRole": "original-section-contents-final-r3",
+    "runtime": "NOT_RUN"
+  },
+  "newApp22": {
+    "repositoryPath": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentSectionContentsTests.swift",
+    "className": "PinkhaDocumentSectionContentsPresentationTests",
+    "methodNames": [
+      "testSelectionUsesCompleteNativeOrderAndKeepsWholeDocumentArraysUntouched",
+      "testFoldedNativeDescendantsAreCountedButOriginalVisibilityGateStillOwnsNavigation",
+      "testScopedFacetScrollNeverOverwritesOriginalWholeDocumentAnchors",
+      "testOldWholeDocumentAndOldSectionCallbacksCannotActInsideAReplacementScope",
+      "testFacetReplacementRetiresCallbacksAndLibraryDepartureClearsScopeTextAndRows",
+      "testExplicitViewRetirementRejectsCallbacksAndAllowsANewSelectionFromCurrentOriginalRows",
+      "testSameHeadingSnapshotStillRefreshesRealTaskTextAndCheckedStateBeforeEarlyReturn",
+      "testCoalescedContentOnlyReplacementUsesFinalLiveRowsAndDropsDeadScopedScroll",
+      "testOriginalFileStateAndLinkTargetRefreshWithoutAnOutlineChange",
+      "testRealRenameAndReparentUpdateBreadcrumbsWithoutChangingOriginalNavigationIdentity",
+      "testDemotedHeadingFallsBackVisiblyToFullNativeFacetLists",
+      "testDeletedSectionHeadingCannotRetainItsOldTitleOrSubset",
+      "testMalformedOriginalTraversalClearsTheScopeAndCannotDispatchOldRows",
+      "testCurrentOwnerLossImmediatelyHidesRowsAndTheRealUpdateClearsLocalScope",
+      "testClosedDocumentRetiresLocalTextWithoutInventingADeletedHeading",
+      "testCanonicalUnicodeAliasCannotSelectOrReplaceTheOriginalHeadingIdentity",
+      "testOriginalTaskCompletionFailureDoesNotOptimisticallyChangeTheNativeCheckbox",
+      "testScopedPreviewAndOpenRejectOldTicketsBeforeTheOriginalContextFactory",
+      "testLinksByDestinationExitsSectionBeforeCallingTheUnchangedWholeDocumentRoute",
+      "testOutlineQueryFocusAndWholeDocumentSourceSearchStateAreNotRewrittenByScope",
+      "testScopedKeyboardAndRotorInputsKeepExactNativeIDsAndOrder",
+      "testStaleOutlineSelectionCannotReenterAReplacementSection"
+    ],
+    "qualifiedMethodNames": [
+      "PinkhaDocumentSectionContentsPresentationTests.testSelectionUsesCompleteNativeOrderAndKeepsWholeDocumentArraysUntouched",
+      "PinkhaDocumentSectionContentsPresentationTests.testFoldedNativeDescendantsAreCountedButOriginalVisibilityGateStillOwnsNavigation",
+      "PinkhaDocumentSectionContentsPresentationTests.testScopedFacetScrollNeverOverwritesOriginalWholeDocumentAnchors",
+      "PinkhaDocumentSectionContentsPresentationTests.testOldWholeDocumentAndOldSectionCallbacksCannotActInsideAReplacementScope",
+      "PinkhaDocumentSectionContentsPresentationTests.testFacetReplacementRetiresCallbacksAndLibraryDepartureClearsScopeTextAndRows",
+      "PinkhaDocumentSectionContentsPresentationTests.testExplicitViewRetirementRejectsCallbacksAndAllowsANewSelectionFromCurrentOriginalRows",
+      "PinkhaDocumentSectionContentsPresentationTests.testSameHeadingSnapshotStillRefreshesRealTaskTextAndCheckedStateBeforeEarlyReturn",
+      "PinkhaDocumentSectionContentsPresentationTests.testCoalescedContentOnlyReplacementUsesFinalLiveRowsAndDropsDeadScopedScroll",
+      "PinkhaDocumentSectionContentsPresentationTests.testOriginalFileStateAndLinkTargetRefreshWithoutAnOutlineChange",
+      "PinkhaDocumentSectionContentsPresentationTests.testRealRenameAndReparentUpdateBreadcrumbsWithoutChangingOriginalNavigationIdentity",
+      "PinkhaDocumentSectionContentsPresentationTests.testDemotedHeadingFallsBackVisiblyToFullNativeFacetLists",
+      "PinkhaDocumentSectionContentsPresentationTests.testDeletedSectionHeadingCannotRetainItsOldTitleOrSubset",
+      "PinkhaDocumentSectionContentsPresentationTests.testMalformedOriginalTraversalClearsTheScopeAndCannotDispatchOldRows",
+      "PinkhaDocumentSectionContentsPresentationTests.testCurrentOwnerLossImmediatelyHidesRowsAndTheRealUpdateClearsLocalScope",
+      "PinkhaDocumentSectionContentsPresentationTests.testClosedDocumentRetiresLocalTextWithoutInventingADeletedHeading",
+      "PinkhaDocumentSectionContentsPresentationTests.testCanonicalUnicodeAliasCannotSelectOrReplaceTheOriginalHeadingIdentity",
+      "PinkhaDocumentSectionContentsPresentationTests.testOriginalTaskCompletionFailureDoesNotOptimisticallyChangeTheNativeCheckbox",
+      "PinkhaDocumentSectionContentsPresentationTests.testScopedPreviewAndOpenRejectOldTicketsBeforeTheOriginalContextFactory",
+      "PinkhaDocumentSectionContentsPresentationTests.testLinksByDestinationExitsSectionBeforeCallingTheUnchangedWholeDocumentRoute",
+      "PinkhaDocumentSectionContentsPresentationTests.testOutlineQueryFocusAndWholeDocumentSourceSearchStateAreNotRewrittenByScope",
+      "PinkhaDocumentSectionContentsPresentationTests.testScopedKeyboardAndRotorInputsKeepExactNativeIDsAndOrder",
+      "PinkhaDocumentSectionContentsPresentationTests.testStaleOutlineSelectionCannotReenterAReplacementSection"
+    ],
+    "methodCount": 22,
+    "lane": "App",
+    "bytes": 30869,
+    "sha256": "5cbd248c966756c09ab26ad4f08c6d5324e2f3cfa5a3218a84da02140331e9d9",
+    "gitBlob": "d498c94f8e5bfeafa039790212666c45830dc335",
+    "originalAuthorSource": "f5eaed4129ff95296706a3115224fc7e9c72b48f",
+    "sourceRole": "original-section-contents-final-r3",
+    "runtime": "NOT_RUN"
+  },
+  "same14OriginalSeparateAcceptanceBodies": [
+    "AnytypeTests/Services/QuickCaptureClearBusyLifetimeTests.swift",
+    "AnytypeTests/Services/QuickCaptureDiscoveryLifetimeTests.swift",
+    "AnytypeTests/Services/QuickCaptureSpaceActionLifetimeTests.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/AtomicStorage.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/HandlerKeyStorage.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedArray.swift",
+    "Modules/AnytypeCore/AnytypeCore/Utils/Synchronized colections/SynchronizedDictionary.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/AtomicStorageReleaseTests.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/HandlerKeyStorageRegistrationTests.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayReleaseTests.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedArrayThrowingIterationTests.swift",
+    "Modules/AnytypeCore/Tests/AnytypeCoreTests/SynchronizedDictionaryReleaseTests.swift",
+    "Modules/AsyncTools/Sources/AsyncTools/TaskStream.swift",
+    "Modules/AsyncTools/Tests/AsyncToolsTests/TaskStreamCompletionTests.swift"
+  ],
+  "originalElevenInputsAndFourConfigurationsUnchanged": [
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeSidebarItems.swift",
+      "bytes": 4072,
+      "sha256": "13b895c20597759363717df78bea7e3bad44646388086907ba41cc1e00516bdd",
+      "gitBlob": "72b23e54c54f1f7498af1b2ef8d64bd5694dc456",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockTraversal.swift",
+      "bytes": 3447,
+      "sha256": "97a1c6ca5ef4e0a137ba197839ea482bde28cc98befb9bea33ce8d9bd4a799fc",
+      "gitBlob": "4872b09f5dbfce4e0ad7b5656d3f75000a4f38ea",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeBlockNavigation.swift",
+      "bytes": 19111,
+      "sha256": "2b36b31e0a622b3146d619d622ecdc07c22639796fb1fd44582e5d393745a9c9",
+      "gitBlob": "b75dbecc98c70cd157ae9eeac275ab4bb2a743ae",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeTaskCompletion.swift",
+      "bytes": 4317,
+      "sha256": "a6894b8538ac22d4d30c5fae6c832c609aeba94c197d222cd5f8152410c87c78",
+      "gitBlob": "c67cdd28e4210211ad809baf17ed9f31c6d8b123",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeAttachmentPreview.swift",
+      "bytes": 6281,
+      "sha256": "3ab031d2fcde5b7b29408c88a23a414d4a48c6efde65647e3bd727b2e0588374",
+      "gitBlob": "1613e0441007ad1b435f72111fcac9ff4f6818a3",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Navigation/PinkhaNativeLinkedDocument.swift",
+      "bytes": 5907,
+      "sha256": "db4a0ed646cb57d4d6d56d210306500a63a81cc013243089e4162d274b107436",
+      "gitBlob": "5422cea90d366c8ddfd26e1d9f4a17570b222182",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+      "bytes": 8338,
+      "sha256": "6df1c23b812d92d05d040d2e783b4544946b7f7e6a6e1197b638d9da0ffe2d0f",
+      "gitBlob": "c7ace694eea3e7b845f945b91e27761a15a47c39",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutlineFocus.swift",
+      "bytes": 7701,
+      "sha256": "735e72e3d792ba2a2e7533bb3d53bf6edfe0c93e05e78e480793884725d3f349",
+      "gitBlob": "8a588c885d7b9081d5e9cdb2df263d7de2801759",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutlineFilter.swift",
+      "bytes": 2227,
+      "sha256": "a26e5ee0b9c9216213bba9ba10662eb85ed40fbe45de13feaae080e52eb224b2",
+      "gitBlob": "c74918bbddf0cfbb6498e30a8ef9e1b9ec7c44a8",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "AnytypeTests/Pinkha/Authoring/PinkhaDocumentOutlineFocusTests.swift",
+      "bytes": 18456,
+      "sha256": "5bb41f8cd290743c55e815c5daf593e210b992ef3b5b8e035aa8673e21f3c9ab",
+      "gitBlob": "42254e37b8eb970b2bb9fd08ec6c47f46c511471",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaDocumentOutlineFocusTests.swift",
+      "bytes": 15782,
+      "sha256": "c01ddab61cbee684299606e69c57cad664f52e4877abad04184d0f44d206fda2",
+      "gitBlob": "8dd86110c807a03ee7fa8bb387e0e8a626373717",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Package.swift",
+      "bytes": 1374,
+      "sha256": "66ec6f52a4b31f7666807fb5ecf6c69ab7d12ef5be7d678371377c88ac30d123",
+      "gitBlob": "17e64253dcb65f8f231f565511424edc6c2785ae",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/project.pbxproj",
+      "bytes": 166737,
+      "sha256": "16ea0510d7e29e5b35cb603e668d76697ae084ad0579e54828fc86a9d5ccdad6",
+      "gitBlob": "88772019f5aa881432cc6b1bea1fc4bb2a63c108",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "AnytypeTests/AnytypeTests.xctestplan",
+      "bytes": 1173,
+      "sha256": "cf1ae794248a66f594f7d0930b64a2d09222f1fdb61c0ad2464ca189f4cfb636",
+      "gitBlob": "e13d96dd74abdde06ee747ee5c496964101da477",
+      "unchangedOriginalInput": true
+    },
+    {
+      "repositoryPath": "Anytype.xcodeproj/xcshareddata/xcschemes/Anytype.xcscheme",
+      "bytes": 3715,
+      "sha256": "a6af0495e3f0aef0a90c4293019fb45c73e0872ab6106c756b8d78e018808c1d",
+      "gitBlob": "9196de621e7c3b17dcf84e76d91e8407cf3967f9",
+      "unchangedOriginalInput": true
+    }
+  ],
+  "originalExcerptFind10MethodCoverageQualification": {
+    "selectedCore565": "Exact old549 plus new16. This is not all package methods.",
+    "originalTenWholeSourcePreservedButNotInEitherOld549OrNew565MethodFilter": [
+      "PinkhaResearchExcerptFindTests.testEveryOccurrencePreservesOriginalCaptureOrderDuplicatesEditionsAndReview",
+      "PinkhaResearchExcerptFindTests.testUnicodeUTF16LiteralPhraseCaseAndDiacriticsUseUnmodifiedText",
+      "PinkhaResearchExcerptFindTests.testLinkOnlyEmptySavedAndLegacyEditionDoNotInventSearchTextOrReaderAuthority",
+      "PinkhaResearchExcerptFindTests.testFullGroupWitnessQueryLocaleScopeAndGenerationInvalidateRetainedResults",
+      "PinkhaResearchExcerptFindTests.testPreviousNextRefreshRetireEvenAnotherOccurrenceInTheSameCaptureBeforeRead",
+      "PinkhaResearchExcerptFindTests.testReaderHandoffConsumesOnceAndRejectsChangedGroupQueryOrSelectedCapture",
+      "PinkhaResearchExcerptFindTests.testFailuresCancellationAndLateCompletionsCannotReplaceNewSearch",
+      "PinkhaResearchExcerptFindTests.testHeldSearchCannotPublishAfterReplacementOrActualTaskCancellation",
+      "PinkhaResearchExcerptFindTests.testHeldReaderCannotOpenAfterNextQueryReplacementCloseOrCancellation",
+      "PinkhaResearchExcerptFindTests.testBoundedResultsReportOnlyObservedExtraHitAndKeepLongPreviewBounded"
+    ],
+    "remainingAcceptance": "Run these original10 as a separate required current-source gate or explicitly include them in an independently prepared future acceptance selection. No execution or selection is inferred from the body being in selected472.",
+    "currentSelectedCore585": "Exact565 selected IDs plus20 original SourceOccurrences; no Native execution implied.",
+    "originalExcerptFindTenStillOutside585": true,
+    "currentSelectedCore603": "Exact585 selected IDs plus18 original SectionContents; no Native execution implied.",
+    "originalExcerptFindTenStillOutside603": true,
+    "nativeR27CandidateUnchanged": "OriginalSource482/Native595 remains fixed506f; no control retarget or new runtime authorization."
+  },
+  "currentRegisterAndExactOriginalAppendix": {
+    "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+    "bytes": 198714,
+    "sha256": "5d93cf48f46b54b2ae6f64b6b112f409de9c6a4c2a0df81e543ff8cc9dca3203",
+    "gitBlob": "7de6955e3c5513e0d26e14c0efe8f6ca54cb32e4",
+    "mode": "100644",
+    "prefixBytes": 196609,
+    "prefixSHA256": "9907ab32dcd2355e999ebfd4daa2aee59d026c520dfd58aa51f8e7f0548d4de4",
+    "appendixBytes": 2105,
+    "appendixSHA256": "36ac142215347d94c046d6c652cd846c7c3d6d5f59ede8fc8cdbed76eb265c29",
+    "qualification": "All196609bytes of currentR27 retained; exact2105byte original SectionContents appendix added once. Original2aae and corrected78ff/f5ea provenance retained."
+  },
+  "retainedBehaviorLimits": [
+    "Logical section bounds use complete validated original traversal/outline; folded rows remain present.",
+    "Original task, file preview, linked document, permissions and mutation authority remain original.",
+    "All-document sources/search/backlinks/grouped links remain full canonical provider inputs; Outline keeps its existing focus/query.",
+    "Presentation tickets reject stale UI callbacks only; no native identity/ACK/save authority is created.",
+    "Both exact bilingual wording findings are resolved only by four strings; all89 function bodies and40 fixture bodies preserved versus2aae.",
+    "All SDK/engine/storage/journal/native/PDF/image/color/copy and device acceptance remains separately open.",
+    "R27 Source482/Native595 remains fixed506f; this successor source assembly grants no Native execution."
+  ],
+  "runtime": "ALL_NOT_RUN",
+  "GitWrites": 0
+}
