@@ -58,3 +58,42 @@ Xcode registers the existing `AnytypeTests` synchronized group. A case-sensitive
 checkout keeps the two directories separate, so this source check cannot
 establish that Xcode discovers tests in both. Native target discovery and
 product acceptance remain with the application owner.
+
+## Local Services tests after the correction
+
+A follow-up to `c2c596af` keeps all 32 files in `AnyTypeTests/Services`
+at their original paths. These include 16 inherited files and 16 fork
+additions. The opposite directory, `AnytypeTests/Services`, contained
+17 fork-added Swift test files. They now live in
+`AnytypeTests/ServiceLifecycle`, inside the same Xcode synchronized root.
+The tree contains three remaining case-folded directory groups, all inherited.
+The upstream path comparison and the case-sensitive checkout guidance above
+still apply.
+
+Git history records each of the 33 local additions individually. One file,
+`QuickCaptureSpaceConflictConfirmationTests.swift`, was first added in
+`881e13dd` and received its former path in `04937f65`. The follow-up keeps
+every moved blob and mode, Xcode project, scheme, test plan and app source
+unchanged. The 17 files have no whole-blob or six-consecutive-substantive-line
+match in the reviewed upstream history. The reference check covered 16,221
+repository paths, including build scripts, source, configuration and older
+evidence checkers. Historical checkers for specific source snapshots keep
+their original paths. No active loader or symbolic link needs an update.
+
+The application scheme selects the checked-in test plan. Its
+`AnytypeTests` target (ID `03C5C53F22DFD90C00DD91DE`) owns the
+`AnytypeTests` synchronized root. None of these files or directories is
+excluded or explicitly duplicated in the Sources phase. The membership check
+compares both case-sensitive and case-folded views. Apple Swift 6.4 on Xcode 27
+parsed the 17 files containing 363 test methods. Native parsing and static
+membership checks do not execute the application-hosted XCTest suite.
+
+The clean case-sensitive checkout verified 283 paths against Git. The
+synchronized Swift set retained 187 files with exact casing and 273 when
+projected onto a case-folding filesystem. On the first Xcode 27 Mac the
+decoded group, test plan, exceptions and 17 content hashes produced identical
+before and after records with SHA-256
+`f31025918b281807838097e6aed1fdb256b9eb16248cddd61a8e9de7564bfc54`.
+On the second Mac the Swift parse trees matched after normalizing the source
+directory and transient compiler addresses, with SHA-256
+`e541d87e7e36775c98eb31e45aa22831771c18ff5d84be976ad51c15291535cc`.
