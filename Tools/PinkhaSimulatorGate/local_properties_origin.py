@@ -30,7 +30,7 @@ INPUTS = (
     "Tools/PinkhaSimulatorGate/run_ui27.py",
     "Tools/PinkhaSimulatorGate/current_properties_products.py",
     "Tools/PinkhaSimulatorGate/type_preservation.py",
-    "AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift",
+    "AnytypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift",
     "Anytype/Sources/Pinkha/Diagnostics/PinkhaTypePreservationLaunchProof.swift",
 )
 

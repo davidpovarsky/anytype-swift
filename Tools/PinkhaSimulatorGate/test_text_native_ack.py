@@ -4,7 +4,7 @@ import unittest
 import text_native_ack as ack
 
 ROOT = Path(__file__).resolve().parents[2]
-SOURCE = ROOT / "AnyTypeTests/Pinkha/PinkhaNativeTextAcknowledgementTests.swift"
+SOURCE = ROOT / "AnytypeTests/Pinkha/PinkhaNativeTextAcknowledgementTests.swift"
 
 class TextNativeAcknowledgementControls(unittest.TestCase):
     def valid_result(self):

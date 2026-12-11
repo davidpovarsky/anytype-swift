@@ -34,8 +34,8 @@ def add(key,isa,**kw):i=uid(key);assert i not in objects;objects[i]={"isa":isa,*
 project=uid("project");main=uid("main-group");products=uid("products");model=uid("model-target");tests=uid("test-target")
 sources=[
  ("draft","Anytype/Sources/ServiceLayer/QuickCapture/QuickCaptureDraft.swift"),
- ("existing19","AnyTypeTests/Services/QuickCaptureDraftTests.swift"),
- ("preservation30","AnyTypeTests/Services/QuickCaptureMovePreservationTests.swift")]
+ ("existing19","AnytypeTests/Services/QuickCaptureDraftTests.swift"),
+ ("preservation30","AnytypeTests/Services/QuickCaptureMovePreservationTests.swift")]
 refs={}
 inputmap={}
 for name,path in sources:

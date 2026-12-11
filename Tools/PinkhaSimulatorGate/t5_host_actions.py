@@ -20,7 +20,7 @@ import shared_editor_existing_build as existing
 import owned_simulator_readiness as simulator
 
 SUITE = "TorahRelatedDocumentActionTests"
-SOURCE_PATH = "AnyTypeTests/Pinkha/TorahRelatedDocumentActionTests.swift"
+SOURCE_PATH = "AnytypeTests/Pinkha/TorahRelatedDocumentActionTests.swift"
 METHOD_COUNT = 11
 CASE_COUNT = 12
 PASS = "T5_HOST_ACTIONS_PASS"

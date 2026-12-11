@@ -140,9 +140,9 @@ def source_inputs(root):
     # documentation-only commits already reuse evidence without rerunning an app case.
     prefixes = ('Anytype/', 'Modules/', 'Dependencies/ProtobufMessages/', 'Anytype.xcodeproj/',
                 'PinkhaStage1Acceptance/', 'Tools/PinkhaSimulatorAcceptance/')
-    fixtures = {'AnyTypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift',
-                'AnyTypeTests/Pinkha/SimulatorAcceptancePreparationTests.swift',
-                'AnyTypeTests/Pinkha/TorahWave1IntegrationTests.swift'}
+    fixtures = {'AnytypeTests/Pinkha/TorahNativeDerivedProductIntegrationTests.swift',
+                'AnytypeTests/Pinkha/SimulatorAcceptancePreparationTests.swift',
+                'AnytypeTests/Pinkha/TorahWave1IntegrationTests.swift'}
     proof_inputs = {'Tools/PinkhaSimulatorGate/run_ui27.py', 'Tools/PinkhaSimulatorGate/preflight.py',
                     'Tools/PinkhaSimulatorGate/validate_release.py', 'Tools/PinkhaSimulatorGate/required-coverage.json',
                     'Tools/PinkhaSimulatorGate/simulator_identity.py',

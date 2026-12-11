@@ -40,7 +40,7 @@ jobs:
           if grep -R -n -E 'mutationOptIn|mutationGate|DISPOSABLE|disposableSpaceConfirmed|freshDocumentConfirmed|mutationIsAuthorized|Activate experimental writing|T2-L safety' \
             Anytype/Sources/Pinkha/Torah \
             Anytype/Sources/PresentationLayer/TextEditor/EditorPage \
-            AnyTypeTests/Pinkha; then
+            AnytypeTests/Pinkha; then
             echo 'Obsolete trial mutation gate remains in compiled feature code.' >&2
             exit 1
           fi
