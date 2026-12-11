@@ -221,6 +221,16 @@ public struct PinkhaEmbeddedAnyRootView: View {
         content = AnyView(AnyNativeRootView(session: session.session))
     }
 
+    /// The host provides its native settings content; the Any runtime does
+    /// not borrow the hidden Heart profile or duplicate engine state.
+    public init<SettingsContent: View>(session: PinkhaEmbeddedAnyPresentation,
+        onSettingsDismissed: @escaping @MainActor () -> Void,
+        @ViewBuilder settingsContent: @escaping @MainActor () -> SettingsContent) {
+        content = AnyView(AnyNativeRootView(session: session.session,
+            hostSettingsContent: { AnyView(settingsContent()) },
+            onHostSettingsDismissed: onSettingsDismissed))
+    }
+
     /// Reuses the real account/backup/Space presentation. The supplied session
     /// is initialized with managedWorkspace:true; ordinary Pinkha keeps its
     /// existing library when this overload is not selected.
