@@ -1,0 +1,700 @@
+{
+  "schema": "original-focused-question-study-genuine-method-inventory/1",
+  "Core": 32,
+  "App": 37,
+  "wholeMethods": [
+    {
+      "name": "testUnfocusedOriginalPreviousNextStillVisitEveryCapturedQuestion",
+      "declarationLine": 46,
+      "byteStart": 2353,
+      "byteEnd": 3294,
+      "bytes": 941,
+      "sha256": "3ec829e38e21db4711ffb14e7968c37d4a809e3cec2edb38e9050eee1af2cd82",
+      "body": "    func testUnfocusedOriginalPreviousNextStillVisitEveryCapturedQuestion() throws {\n        let questions = try [question(8), question(2), question(5)]\n        var value = try study(questions)\n        let original = value.entries\n        XCTAssertNil(value.focusedWorkingSet)\n        XCTAssertFalse(value.hasPrevious)\n        let next = try XCTUnwrap(value.begin(.next))\n        XCTAssertEqual(next.target.id, questions[1].id)\n        try next.validate(questions: questions, spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(value.accept(next))\n        XCTAssertTrue(value.hasPrevious)\n        XCTAssertTrue(value.hasNext)\n        let previous = try XCTUnwrap(value.begin(.previous))\n        XCTAssertEqual(previous.target.id, questions[0].id)\n        XCTAssertTrue(value.accept(previous))\n        XCTAssertEqual(value.entries, original)\n        XCTAssertEqual(value.index, 0)\n        XCTAssertNil(value.focusedWorkingSet)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testExplicitFocusAdoptsOnlyAfterOriginalFullInputReadAndKeepsMatchingCurrent",
+      "declarationLine": 66,
+      "byteStart": 3296,
+      "byteEnd": 4505,
+      "bytes": 1209,
+      "sha256": "fc8a1f460b6ff4121aafe70f536a4d2246fc063f9060f4e5e342053094ca0fe3",
+      "body": "    func testExplicitFocusAdoptsOnlyAfterOriginalFullInputReadAndKeepsMatchingCurrent() throws {\n        let a = try question(1, text: \"match\"), b = try question(2, text: \"hidden\")\n        let c = try question(3, text: \"match\")\n        var value = try study([a, b, c], at: c.id)\n        let outer = value.reviewID, entries = value.entries\n        let filter = Filter(query: \"match\")\n        let rendered = try projection(&value, filter: filter)\n        let request = try XCTUnwrap(try value.beginFocusedStudy(from: rendered, currentFilter: filter))\n        XCTAssertEqual(request.kind, .select(c.id))\n        XCTAssertEqual(value.phase, .checking)\n        XCTAssertNil(value.focusedWorkingSet)\n        XCTAssertEqual(value.current.id, c.id)\n        XCTAssertEqual(value.entries, entries)\n        try request.validate(questions: [c, b, a], spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(value.accept(request))\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id, c.id])\n        XCTAssertEqual(value.focusedWorkingSet?.capturedCount, 3)\n        XCTAssertEqual(value.current.id, c.id)\n        XCTAssertEqual(value.reviewID, outer)\n        XCTAssertFalse(value.accept(request))\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testExplicitFocusStartsAtFirstDisplayedOriginalUUIDWhenCurrentDoesNotMatch",
+      "declarationLine": 88,
+      "byteStart": 4507,
+      "byteEnd": 5208,
+      "bytes": 701,
+      "sha256": "23f0a374085b27b3aff2255589d943f02cb2d4cee55354c78c113d393b8fb34b",
+      "body": "    func testExplicitFocusStartsAtFirstDisplayedOriginalUUIDWhenCurrentDoesNotMatch() throws {\n        let a = try question(9, text: \"match\"), b = try question(1, text: \"outside\")\n        let c = try question(3, text: \"match\")\n        var value = try study([a, b, c], at: b.id)\n        let request = try focus(&value, filter: .init(query: \"match\"), questions: [a, b, c])\n        XCTAssertEqual(request.source.id, b.id)\n        XCTAssertEqual(request.target.id, a.id)\n        XCTAssertEqual(value.current.id, a.id)\n        XCTAssertEqual(value.index, 0)\n        XCTAssertEqual(value.entries.map(\\.id), [a.id, b.id, c.id])\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id, c.id])\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testFocusUsesOriginalBoardQueryKindStateAndAvailabilityWithoutReplacingEntries",
+      "declarationLine": 101,
+      "byteStart": 5210,
+      "byteEnd": 6631,
+      "bytes": 1421,
+      "sha256": "9239d410457340f88b4ec6fa31b4337ba85084cc8ac3ab58762d14e7bbfb8d1c",
+      "body": "    func testFocusUsesOriginalBoardQueryKindStateAndAvailabilityWithoutReplacingEntries() throws {\n        let a = try question(1, text: \"Café\", kind: .proofToCheck, resolution: \"proof אבג\")\n        let b = try question(2, text: \"CAFE proof\", kind: .proofToCheck, state: .resolved)\n        let c = try question(3, text: \"CAFE proof\", kind: .question)\n        let missing = try question(4, text: \"CAFE proof\", kind: .proofToCheck)\n        var value = try study([a, b, c, missing])\n        try refresh(&value, questions: [a, b, c])\n        let original = value.entries\n        let filter = Filter(query: \"cafe proof\", questionKind: .proofToCheck,\n                            includesResolved: false, availability: .available)\n        try focus(&value, filter: filter, questions: [a, b, c])\n        let board = PinkhaResearchBoardProjection(spaceID: \"space\", sources: [],\n            questions: original.map(\\.question), related: nil, query: filter.query,\n            includesResolved: filter.includesResolved, questionKind: filter.questionKind)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs,\n                       board.questions.filter { $0.id != missing.id }.map(\\.id))\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id])\n        XCTAssertEqual(value.entries, original)\n        XCTAssertEqual(value.focusedWorkingSet?.filter, filter)\n        XCTAssertEqual(value.missingCount, 1)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testDuplicateLookingTextKeepsDistinctUUIDsInCapturedOrder",
+      "declarationLine": 123,
+      "byteStart": 6633,
+      "byteEnd": 7247,
+      "bytes": 614,
+      "sha256": "3395e8c68e5c14da7df442f9f99b39aeeaa8ed56222cdf00b81dfee4403cb575",
+      "body": "    func testDuplicateLookingTextKeepsDistinctUUIDsInCapturedOrder() throws {\n        let a = try question(9, text: \"same\"), b = try question(2, text: \"same\")\n        let c = try question(7, text: \"same\")\n        var value = try study([a, b, c])\n        try focus(&value, filter: .init(query: \"same\"), questions: [c, a, b])\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id, b.id, c.id])\n        XCTAssertEqual(value.focusedWorkingSet?.position(of: b.id), 1)\n        XCTAssertEqual(value.position(of: c.id), 2)\n        XCTAssertEqual(Set(value.focusedWorkingSet?.questionIDs ?? []).count, 3)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testCanonicallyEquivalentQueryCannotBorrowAnotherRenderedFilterIdentity",
+      "declarationLine": 134,
+      "byteStart": 7249,
+      "byteEnd": 7913,
+      "bytes": 664,
+      "sha256": "3fefdc83f9fa24826bc4b2e91a2b420efdb9a4af0a57bdfea291fddc4b457c77",
+      "body": "    func testCanonicallyEquivalentQueryCannotBorrowAnotherRenderedFilterIdentity() throws {\n        let a = try question(1, text: \"Caf\\u{00e9}\")\n        var value = try study([a])\n        let displayed = Filter(query: \"Caf\\u{00e9}\")\n        let replacement = Filter(query: \"Cafe\\u{0301}\")\n        XCTAssertEqual(displayed.query, replacement.query)\n        XCTAssertNotEqual(displayed, replacement)\n        let rendered = try projection(&value, filter: displayed)\n        XCTAssertThrowsError(try value.beginFocusedStudy(from: rendered, currentFilter: replacement))\n        XCTAssertEqual(value.phase, .selecting)\n        XCTAssertNil(value.focusedWorkingSet)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testEmptyMatchesDoNotStartAReadOrInventAnInitialTarget",
+      "declarationLine": 147,
+      "byteStart": 7915,
+      "byteEnd": 8512,
+      "bytes": 597,
+      "sha256": "5ed3a3e8ba7f775cc3d4e4e51ac214492ae6902a7a9289cd10be7d7171e79d42",
+      "body": "    func testEmptyMatchesDoNotStartAReadOrInventAnInitialTarget() throws {\n        let a = try question(1, text: \"actual\")\n        var value = try study([a])\n        let filter = Filter(query: \"no match\")\n        let rendered = try projection(&value, filter: filter)\n        XCTAssertTrue(rendered.entries.isEmpty)\n        XCTAssertNil(try value.beginFocusedStudy(from: rendered, currentFilter: filter))\n        XCTAssertEqual(value.phase, .selecting)\n        XCTAssertEqual(value.current.id, a.id)\n        XCTAssertNil(value.focusedWorkingSet)\n        XCTAssertNotNil(value.navigationIndex)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testOldIndexProjectionCannotStartFocusAfterReturnAndReopen",
+      "declarationLine": 160,
+      "byteStart": 8514,
+      "byteEnd": 9180,
+      "bytes": 666,
+      "sha256": "6737d48792496ed0664e8f36d5a6f1f4f54e5ed791665eb9aae72c5463389fe1",
+      "body": "    func testOldIndexProjectionCannotStartFocusAfterReturnAndReopen() throws {\n        let a = try question(1)\n        var value = try study([a])\n        let old = try projection(&value, filter: .init())\n        let returning = try XCTUnwrap(value.beginSelection(a.id, from: old.index))\n        XCTAssertTrue(value.accept(returning))\n        let current = try projection(&value, filter: .init())\n        XCTAssertNotEqual(current.index.id, old.index.id)\n        XCTAssertThrowsError(try value.beginFocusedStudy(from: old, currentFilter: .init()))\n        XCTAssertEqual(value.navigationIndex?.id, current.index.id)\n        XCTAssertNil(value.focusedWorkingSet)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testFocusActivationValidatesHiddenFullPayloadNotJustDisplayedRows",
+      "declarationLine": 173,
+      "byteStart": 9182,
+      "byteEnd": 10071,
+      "bytes": 889,
+      "sha256": "1009abd56cfce6396e62ebd150eb798ed0648d5d206e3ed71e2ba61a465f1f4d",
+      "body": "    func testFocusActivationValidatesHiddenFullPayloadNotJustDisplayedRows() throws {\n        let a = try question(1, text: \"match\"), hidden = try question(2, text: \"hidden \\u{00e9}\")\n        var value = try study([a, hidden])\n        let filter = Filter(query: \"match\")\n        let rendered = try projection(&value, filter: filter)\n        let request = try XCTUnwrap(try value.beginFocusedStudy(from: rendered, currentFilter: filter))\n        var normalized = hidden\n        normalized.text = \"hidden e\\u{0301}\"\n        XCTAssertEqual(normalized.text, hidden.text)\n        XCTAssertThrowsError(try request.validate(questions: [a, normalized], spaceID: \"space\", objectID: \"document\"))\n        XCTAssertTrue(value.fail(request))\n        XCTAssertTrue(value.needsRefresh)\n        XCTAssertNil(value.focusedWorkingSet)\n        XCTAssertEqual(value.entries.map(\\.question), [a, hidden])\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testReappearingHiddenMissingQuestionInvalidatesFocusAdmission",
+      "declarationLine": 189,
+      "byteStart": 10073,
+      "byteEnd": 10788,
+      "bytes": 715,
+      "sha256": "0330cda926a4dba220909856fb2d29d2bc30ef587f40d27f31aac42bb4fb92ed",
+      "body": "    func testReappearingHiddenMissingQuestionInvalidatesFocusAdmission() throws {\n        let a = try question(1), absent = try question(2)\n        var value = try study([a, absent])\n        try refresh(&value, questions: [a])\n        let filter = Filter(availability: .available)\n        let rendered = try projection(&value, filter: filter)\n        XCTAssertEqual(rendered.entries.map(\\.id), [a.id])\n        let request = try XCTUnwrap(try value.beginFocusedStudy(from: rendered, currentFilter: filter))\n        XCTAssertThrowsError(try request.validate(questions: [a, absent], spaceID: \"space\", objectID: \"document\"))\n        XCTAssertNil(value.focusedWorkingSet)\n        XCTAssertTrue(value.fail(request))\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testFocusedNextAndPreviousSkipNonmatchesUsingOriginalIndices",
+      "declarationLine": 202,
+      "byteStart": 10790,
+      "byteEnd": 11921,
+      "bytes": 1131,
+      "sha256": "80be4bae36da98d398a5fa00c0026b89e1ccc03bec7c07e23e96b664d56ece28",
+      "body": "    func testFocusedNextAndPreviousSkipNonmatchesUsingOriginalIndices() throws {\n        let a = try question(1, text: \"yes\"), b = try question(2, text: \"no\")\n        let c = try question(3, text: \"yes\"), d = try question(4, text: \"no\")\n        let questions = [a, b, c, d]\n        var value = try study(questions)\n        try focus(&value, filter: .init(query: \"yes\"), questions: questions)\n        XCTAssertFalse(value.hasPrevious)\n        XCTAssertTrue(value.hasNext)\n        let next = try XCTUnwrap(value.begin(.next))\n        XCTAssertEqual(next.source.id, a.id)\n        XCTAssertEqual(next.target.id, c.id)\n        try next.validate(questions: questions, spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(value.accept(next))\n        XCTAssertEqual(value.index, 2)\n        XCTAssertFalse(value.hasNext)\n        XCTAssertNil(value.begin(.next))\n        let previous = try XCTUnwrap(value.begin(.previous))\n        XCTAssertEqual(previous.target.id, a.id)\n        XCTAssertTrue(value.accept(previous))\n        XCTAssertEqual(value.index, 0)\n        XCTAssertEqual(value.entries.map(\\.id), questions.map(\\.id))\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testFocusedNeighborAndOpenRequestsValidateEveryHiddenCapturedEntry",
+      "declarationLine": 225,
+      "byteStart": 11923,
+      "byteEnd": 13031,
+      "bytes": 1108,
+      "sha256": "71d9835b41e5eb368a0ae7ba61820b8bb99925001a7baae698af887b7b4798a0",
+      "body": "    func testFocusedNeighborAndOpenRequestsValidateEveryHiddenCapturedEntry() throws {\n        let a = try question(1, text: \"yes\"), hidden = try question(2, text: \"hidden\")\n        let c = try question(3, text: \"yes\")\n        let kinds: [Study.ActionKind] = [.next, .open, .edit]\n        for kind in kinds {\n            var value = try study([a, hidden, c])\n            try focus(&value, filter: .init(query: \"yes\"), questions: [a, hidden, c])\n            let request = try XCTUnwrap(value.begin(kind))\n            var changed = hidden\n            changed.resolution = \"a new hidden resolution\"\n            XCTAssertThrowsError(try request.validate(questions: [a, changed, c],\n                                                       spaceID: \"space\", objectID: \"document\"))\n            XCTAssertThrowsError(try request.validate(questions: [a, c],\n                                                       spaceID: \"space\", objectID: \"document\"))\n            XCTAssertEqual(request.source.id, a.id)\n            XCTAssertTrue(value.fail(request))\n            XCTAssertEqual(value.current.id, a.id)\n        }\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testFocusReadRejectsForeignScopeAndDuplicateHiddenUUID",
+      "declarationLine": 245,
+      "byteStart": 13033,
+      "byteEnd": 13782,
+      "bytes": 749,
+      "sha256": "5c8edf10348b4a185adec38d7c53cb5624a8116e24b01d85e11b05019ceb8ea1",
+      "body": "    func testFocusReadRejectsForeignScopeAndDuplicateHiddenUUID() throws {\n        let a = try question(1, text: \"yes\"), hidden = try question(2, text: \"hidden\")\n        var value = try study([a, hidden])\n        let filter = Filter(query: \"yes\")\n        let rendered = try projection(&value, filter: filter)\n        let request = try XCTUnwrap(try value.beginFocusedStudy(from: rendered, currentFilter: filter))\n        XCTAssertThrowsError(try request.validate(questions: [a, hidden], spaceID: \"other\", objectID: \"document\"))\n        XCTAssertThrowsError(try request.validate(questions: [a, hidden, hidden], spaceID: \"space\", objectID: \"document\"))\n        XCTAssertNil(value.focusedWorkingSet)\n        XCTAssertEqual(value.phase, .checking)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testAcceptedRefreshKeepsCurrentQuestionWhenItLeavesTheFocus",
+      "declarationLine": 257,
+      "byteStart": 13784,
+      "byteEnd": 14835,
+      "bytes": 1051,
+      "sha256": "4bbc5395c9dd38030d19623c9a4afcc76ac82284ac34c1e4e5cf860779029ff3",
+      "body": "    func testAcceptedRefreshKeepsCurrentQuestionWhenItLeavesTheFocus() throws {\n        let a = try question(1), b = try question(2), c = try question(3)\n        var value = try study([a, b, c], at: b.id)\n        try focus(&value, filter: .init(includesResolved: false), questions: [a, b, c])\n        let revision = value.focusRevision, oldCard = value.renderedCard\n        var resolved = b\n        resolved.state = .resolved\n        try refresh(&value, questions: [c, resolved, a])\n        XCTAssertEqual(value.current.id, b.id)\n        XCTAssertEqual(value.index, 1)\n        XCTAssertEqual(value.current.question.state, .resolved)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id, c.id])\n        XCTAssertFalse(try XCTUnwrap(value.focusedWorkingSet).contains(b.id))\n        XCTAssertNil(value.focusedWorkingSet?.position(of: b.id))\n        XCTAssertTrue(value.hasPrevious)\n        XCTAssertTrue(value.hasNext)\n        XCTAssertNotEqual(value.focusRevision, revision)\n        XCTAssertFalse(value.acceptsRenderedCard(oldCard))\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testZeroMatchesAfterRefreshRetainsCardAndOffersNoInventedNeighbor",
+      "declarationLine": 277,
+      "byteStart": 14837,
+      "byteEnd": 15745,
+      "bytes": 908,
+      "sha256": "2bc16c4acb180d1749000e185716e91c77c0ae4b7c8cd957f212d506723cb1bb",
+      "body": "    func testZeroMatchesAfterRefreshRetainsCardAndOffersNoInventedNeighbor() throws {\n        let a = try question(1), b = try question(2)\n        var value = try study([a, b], at: b.id)\n        try focus(&value, filter: .init(includesResolved: false), questions: [a, b])\n        var ra = a, rb = b\n        ra.state = .resolved\n        rb.state = .resolved\n        try refresh(&value, questions: [rb, ra])\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [])\n        XCTAssertEqual(value.focusedWorkingSet?.capturedCount, 2)\n        XCTAssertEqual(value.current.id, b.id)\n        XCTAssertEqual(value.entries.map(\\.id), [a.id, b.id])\n        XCTAssertFalse(value.hasPrevious)\n        XCTAssertFalse(value.hasNext)\n        XCTAssertNil(value.begin(.previous))\n        XCTAssertNil(value.begin(.next))\n        XCTAssertFalse(value.needsRefresh)\n        XCTAssertEqual(value.phase, .reviewing)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testOneMatchDoesNotWrapOrDropTheRestOfTheCapturedSet",
+      "declarationLine": 297,
+      "byteStart": 15747,
+      "byteEnd": 16422,
+      "bytes": 675,
+      "sha256": "5326b6612a01dde9ae1aa2b00e0e1e5cb73c75b002bd758a56c76a1daa91f456",
+      "body": "    func testOneMatchDoesNotWrapOrDropTheRestOfTheCapturedSet() throws {\n        let a = try question(1, text: \"no\"), b = try question(2, text: \"yes\"), c = try question(3, text: \"no\")\n        var value = try study([a, b, c])\n        try focus(&value, filter: .init(query: \"yes\"), questions: [a, b, c])\n        XCTAssertEqual(value.current.id, b.id)\n        XCTAssertEqual(value.index, 1)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [b.id])\n        XCTAssertFalse(value.hasPrevious)\n        XCTAssertFalse(value.hasNext)\n        XCTAssertNil(value.begin(.previous))\n        XCTAssertNil(value.begin(.next))\n        XCTAssertEqual(value.entries.count, 3)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testRefreshNeverAddsNewMatchingQuestionsOrReordersCapturedUUIDs",
+      "declarationLine": 311,
+      "byteStart": 16424,
+      "byteEnd": 17131,
+      "bytes": 707,
+      "sha256": "c11a7629e4c6b6ff61ec40ac4ca35da713adc79a57a4e8c55ac67677132d8851",
+      "body": "    func testRefreshNeverAddsNewMatchingQuestionsOrReordersCapturedUUIDs() throws {\n        let a = try question(8, text: \"match\"), b = try question(2, text: \"match\")\n        let newlyFound = try question(1, text: \"match\")\n        var value = try study([a, b])\n        try focus(&value, filter: .init(query: \"match\"), questions: [a, b])\n        try refresh(&value, questions: [newlyFound, b, a])\n        XCTAssertEqual(value.entries.map(\\.id), [a.id, b.id])\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id, b.id])\n        XCTAssertNil(value.position(of: newlyFound.id))\n        XCTAssertEqual(value.focusedWorkingSet?.capturedCount, 2)\n        XCTAssertEqual(value.current.id, a.id)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testMissingAvailabilityRecomputesFromAcceptedReadAndKeepsLastText",
+      "declarationLine": 324,
+      "byteStart": 17133,
+      "byteEnd": 17951,
+      "bytes": 818,
+      "sha256": "1321746df998109dcab3e3a229c83355ec1f5e659522ed0384694c47396e0fb9",
+      "body": "    func testMissingAvailabilityRecomputesFromAcceptedReadAndKeepsLastText() throws {\n        let a = try question(1, text: \"retained אבג\"), b = try question(2)\n        var value = try study([a, b])\n        try refresh(&value, questions: [b])\n        try focus(&value, filter: .init(availability: .missing), questions: [b])\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id])\n        XCTAssertTrue(value.current.isMissing)\n        XCTAssertEqual(value.current.question.text, a.text)\n        XCTAssertNil(value.begin(.open))\n        try refresh(&value, questions: [a, b])\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [])\n        XCTAssertFalse(value.current.isMissing)\n        XCTAssertEqual(value.current.id, a.id)\n        XCTAssertEqual(value.entries.map(\\.id), [a.id, b.id])\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testAvailableFocusKeepsRemovedCurrentOutsideMatchesAtItsOriginalPosition",
+      "declarationLine": 340,
+      "byteStart": 17953,
+      "byteEnd": 18869,
+      "bytes": 916,
+      "sha256": "ce2ec0093f230d46feb31c1e181deef87479d0601391aaacd4adfcfb78a9275e",
+      "body": "    func testAvailableFocusKeepsRemovedCurrentOutsideMatchesAtItsOriginalPosition() throws {\n        let a = try question(1), b = try question(2), c = try question(3)\n        var value = try study([a, b, c], at: b.id)\n        try focus(&value, filter: .init(availability: .available), questions: [a, b, c])\n        try refresh(&value, questions: [a, c])\n        XCTAssertTrue(value.current.isMissing)\n        XCTAssertEqual(value.current.question, b)\n        XCTAssertEqual(value.index, 1)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id, c.id])\n        XCTAssertTrue(value.hasPrevious)\n        XCTAssertTrue(value.hasNext)\n        XCTAssertNil(value.begin(.edit))\n        let next = try XCTUnwrap(value.begin(.next))\n        try next.validate(questions: [a, c], spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(value.accept(next))\n        XCTAssertEqual(value.current.id, c.id)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testFailedRefreshKeepsAcceptedFocusAndRequiresTheOriginalRetryRead",
+      "declarationLine": 358,
+      "byteStart": 18871,
+      "byteEnd": 19749,
+      "bytes": 878,
+      "sha256": "af4bf80c64a66114422392114f820c8542ddedb165cd4687cd3560d72c0b021e",
+      "body": "    func testFailedRefreshKeepsAcceptedFocusAndRequiresTheOriginalRetryRead() throws {\n        let a = try question(1), b = try question(2)\n        var value = try study([a, b])\n        try focus(&value, filter: .init(), questions: [a, b])\n        let old = try XCTUnwrap(value.focusedWorkingSet)\n        let entries = value.entries, snapshot = value.snapshotID\n        let read = try XCTUnwrap(value.beginRefresh())\n        XCTAssertTrue(value.fail(read))\n        XCTAssertTrue(value.needsRefresh)\n        XCTAssertEqual(value.focusedWorkingSet?.id, old.id)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, old.questionIDs)\n        XCTAssertEqual(value.entries, entries)\n        XCTAssertEqual(value.snapshotID, snapshot)\n        XCTAssertNil(value.begin(.next))\n        XCTAssertNil(value.beginNavigationIndex())\n        XCTAssertNotNil(value.beginRefresh())\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testRefreshScopeFailureCannotPartiallyReplaceFocusOrOriginalEntries",
+      "declarationLine": 376,
+      "byteStart": 19751,
+      "byteEnd": 20471,
+      "bytes": 720,
+      "sha256": "3f55944c390186942c014c2a3f9bdf546881bf80728963ab25bd2c887ea88b5f",
+      "body": "    func testRefreshScopeFailureCannotPartiallyReplaceFocusOrOriginalEntries() throws {\n        let a = try question(1)\n        var value = try study([a])\n        try focus(&value, filter: .init(), questions: [a])\n        let entries = value.entries, focusID = value.focusedWorkingSet?.id\n        let read = try XCTUnwrap(value.beginRefresh())\n        XCTAssertThrowsError(try value.complete(read, questions: [], snapshotID: UUID(),\n                                                 spaceID: \"foreign\", objectID: \"document\"))\n        XCTAssertEqual(value.entries, entries)\n        XCTAssertEqual(value.focusedWorkingSet?.id, focusID)\n        XCTAssertTrue(value.fail(read))\n        XCTAssertTrue(value.needsRefresh)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testRetirementRejectsPendingFocusSuccessAndFailureWithoutResurrection",
+      "declarationLine": 390,
+      "byteStart": 20473,
+      "byteEnd": 21137,
+      "bytes": 664,
+      "sha256": "98c380cb6779d6065d91a538146fa758785ce001df3b6781b92eb7337c37f0ff",
+      "body": "    func testRetirementRejectsPendingFocusSuccessAndFailureWithoutResurrection() throws {\n        let a = try question(1)\n        var value = try study([a])\n        let rendered = try projection(&value, filter: .init())\n        let request = try XCTUnwrap(try value.beginFocusedStudy(from: rendered, currentFilter: .init()))\n        value.retire()\n        try request.validate(questions: [a], spaceID: \"space\", objectID: \"document\")\n        XCTAssertFalse(value.accept(request))\n        XCTAssertFalse(value.fail(request))\n        XCTAssertNil(value.focusedWorkingSet)\n        XCTAssertEqual(value.phase, .retired)\n        XCTAssertNil(value.visibleReviewID)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testOldFocusActionCannotOverwriteARefreshedNewFocus",
+      "declarationLine": 404,
+      "byteStart": 21139,
+      "byteEnd": 22006,
+      "bytes": 867,
+      "sha256": "ea7c760b840636df8f77f6a2921f926625058b9bf0189f136946ad03d29c7f86",
+      "body": "    func testOldFocusActionCannotOverwriteARefreshedNewFocus() throws {\n        let a = try question(1, text: \"alpha\"), b = try question(2, text: \"beta\")\n        var value = try study([a, b])\n        let oldProjection = try projection(&value, filter: .init(query: \"alpha\"))\n        let old = try XCTUnwrap(try value.beginFocusedStudy(from: oldProjection, currentFilter: .init(query: \"alpha\")))\n        XCTAssertTrue(value.fail(old))\n        try refresh(&value, questions: [a, b])\n        try focus(&value, filter: .init(query: \"beta\"), questions: [a, b])\n        let latest = value.focusedWorkingSet?.id\n        XCTAssertFalse(value.accept(old))\n        XCTAssertFalse(value.fail(old))\n        XCTAssertEqual(value.focusedWorkingSet?.id, latest)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [b.id])\n        XCTAssertEqual(value.current.id, b.id)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testOriginalStateWriteAcknowledgementDoesNotRecomputeBeforeItsAcceptedRead",
+      "declarationLine": 420,
+      "byteStart": 22008,
+      "byteEnd": 23387,
+      "bytes": 1379,
+      "sha256": "989b5d3460ab888c927e373bd4658e950b68c1ebcd0d95af4f3a24cdb9a840d0",
+      "body": "    func testOriginalStateWriteAcknowledgementDoesNotRecomputeBeforeItsAcceptedRead() throws {\n        let a = try question(1), b = try question(2)\n        var value = try study([a, b])\n        try focus(&value, filter: .init(includesResolved: false), questions: [a, b])\n        let originalFocus = value.focusedWorkingSet?.id\n        let write = try XCTUnwrap(value.beginStateChange(from: value.reviewContentID))\n        try write.validate(questions: [a, b], spaceID: \"space\", objectID: \"document\")\n        let submitted = try XCTUnwrap(value.beginStateWrite(write, at: Date(timeIntervalSince1970: 999)))\n        XCTAssertEqual(submitted.state, .resolved)\n        XCTAssertEqual(value.current.question.state, .open)\n        XCTAssertEqual(value.focusedWorkingSet?.id, originalFocus)\n        let read = try XCTUnwrap(value.completeStateWrite(write))\n        XCTAssertEqual(value.focusedWorkingSet?.id, originalFocus)\n        XCTAssertEqual(value.current.id, a.id)\n        XCTAssertTrue(try value.complete(read, questions: [submitted, b], snapshotID: UUID(),\n                                         spaceID: \"space\", objectID: \"document\"))\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [b.id])\n        XCTAssertEqual(value.current.id, a.id)\n        XCTAssertEqual(value.index, 0)\n        XCTAssertFalse(value.hasPrevious)\n        XCTAssertTrue(value.hasNext)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testOriginalEditorRequiresActualDismissalAndRefreshBeforeUpdatingFocus",
+      "declarationLine": 443,
+      "byteStart": 23389,
+      "byteEnd": 24983,
+      "bytes": 1594,
+      "sha256": "1fefddf1bccef1d7ba8d12968b01bcc2412840268777d645d0e5152213c7e73e",
+      "body": "    func testOriginalEditorRequiresActualDismissalAndRefreshBeforeUpdatingFocus() throws {\n        let a = try question(1, text: \"match\"), b = try question(2, text: \"match\")\n        var value = try study([a, b])\n        try focus(&value, filter: .init(query: \"match\"), questions: [a, b])\n        let card = value.renderedCard, outer = value.reviewID\n        let edit = try XCTUnwrap(value.begin(.edit))\n        try edit.validate(questions: [a, b], spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(value.accept(edit))\n        XCTAssertNil(value.admitEditor(edit))\n        XCTAssertNil(value.reviewDidDismiss(UUID()))\n        let afterDismiss = try XCTUnwrap(value.reviewDidDismiss(outer))\n        XCTAssertEqual(afterDismiss.id, edit.id)\n        try afterDismiss.validate(questions: [a, b], spaceID: \"space\", objectID: \"document\")\n        let editor = try XCTUnwrap(value.admitEditor(afterDismiss))\n        XCTAssertEqual(editor.input.question, a)\n        XCTAssertNil(value.editorDidDismiss(UUID()))\n        let read = try XCTUnwrap(value.editorDidDismiss(editor.id))\n        var edited = a\n        edited.text = \"changed outside query\"\n        XCTAssertTrue(try value.complete(read, questions: [edited, b], snapshotID: UUID(),\n                                         spaceID: \"space\", objectID: \"document\"))\n        XCTAssertEqual(value.current.id, a.id)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [b.id])\n        XCTAssertNotEqual(value.reviewID, outer)\n        XCTAssertTrue(value.reviewIsVisible)\n        XCTAssertFalse(value.acceptsRenderedCard(card))\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testClearFocusPreservesCurrentOriginalPositionAndRetiresItsSavedCard",
+      "declarationLine": 471,
+      "byteStart": 24985,
+      "byteEnd": 25883,
+      "bytes": 898,
+      "sha256": "37083bd23114a8c54734b90bb7f70caa648c74c9c92063bb24fc727fc4ff76b3",
+      "body": "    func testClearFocusPreservesCurrentOriginalPositionAndRetiresItsSavedCard() throws {\n        let a = try question(1, text: \"no\"), b = try question(2, text: \"yes\"), c = try question(3, text: \"no\")\n        var value = try study([a, b, c])\n        try focus(&value, filter: .init(query: \"yes\"), questions: [a, b, c])\n        let card = value.renderedCard, entries = value.entries, outer = value.reviewID\n        XCTAssertTrue(value.clearFocusedWorkingSet(from: card))\n        XCTAssertNil(value.focusedWorkingSet)\n        XCTAssertEqual(value.current.id, b.id)\n        XCTAssertEqual(value.index, 1)\n        XCTAssertEqual(value.entries, entries)\n        XCTAssertEqual(value.reviewID, outer)\n        XCTAssertTrue(value.hasPrevious)\n        XCTAssertTrue(value.hasNext)\n        XCTAssertFalse(value.acceptsRenderedCard(card))\n        XCTAssertFalse(value.clearFocusedWorkingSet(from: card))\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testClearCannotInterruptAnAdmittedReadOrAdoptAReplacementFocus",
+      "declarationLine": 488,
+      "byteStart": 25885,
+      "byteEnd": 26670,
+      "bytes": 785,
+      "sha256": "e02d3e093a077e58b1a308dfd244ee8ecaea3465c770fc330f3532666023c4de",
+      "body": "    func testClearCannotInterruptAnAdmittedReadOrAdoptAReplacementFocus() throws {\n        let a = try question(1, text: \"alpha\"), b = try question(2, text: \"beta\")\n        var value = try study([a, b])\n        try focus(&value, filter: .init(), questions: [a, b])\n        let old = value.renderedCard\n        let read = try XCTUnwrap(value.begin(.next))\n        XCTAssertFalse(value.clearFocusedWorkingSet(from: old))\n        XCTAssertTrue(value.accept(read))\n        try focus(&value, filter: .init(query: \"beta\"), questions: [a, b])\n        let focusID = value.focusedWorkingSet?.id\n        XCTAssertFalse(value.clearFocusedWorkingSet(from: old))\n        XCTAssertEqual(value.focusedWorkingSet?.id, focusID)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [b.id])\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testRenderedCardRejectsAToBToAWhileOriginalContentIDContractIsPreserved",
+      "declarationLine": 503,
+      "byteStart": 26672,
+      "byteEnd": 27711,
+      "bytes": 1039,
+      "sha256": "bf109b3c52f6034017798ba95afe757e143f2c8dc22a464027a50dd63ecd2294",
+      "body": "    func testRenderedCardRejectsAToBToAWhileOriginalContentIDContractIsPreserved() throws {\n        let a = try question(1), b = try question(2)\n        var value = try study([a, b])\n        let saved = value.renderedCard, content = value.reviewContentID\n        let next = try XCTUnwrap(value.begin(.next))\n        XCTAssertFalse(value.acceptsRenderedCard(saved))\n        XCTAssertTrue(value.accept(next))\n        XCTAssertEqual(value.reviewContentID, content)\n        XCTAssertFalse(value.acceptsRenderedCard(saved))\n        let back = try XCTUnwrap(value.begin(.previous))\n        XCTAssertTrue(value.accept(back))\n        XCTAssertEqual(value.current.id, a.id)\n        XCTAssertEqual(value.snapshotID, saved.snapshotID)\n        XCTAssertEqual(value.reviewID, saved.reviewID)\n        XCTAssertEqual(value.reviewContentID, saved.contentID)\n        XCTAssertNotEqual(value.cardRevision, saved.cardRevision)\n        XCTAssertFalse(value.acceptsRenderedCard(saved))\n        XCTAssertTrue(value.acceptsRenderedCard(value.renderedCard))\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testAcceptedRemovalRefreshPreservesLegacyContentIDButRetiresRenderedSnapshot",
+      "declarationLine": 523,
+      "byteStart": 27713,
+      "byteEnd": 28525,
+      "bytes": 812,
+      "sha256": "548e7e89393aff23c40ac32492ee37846a96f32f2860cc7268bec18e7716363b",
+      "body": "    func testAcceptedRemovalRefreshPreservesLegacyContentIDButRetiresRenderedSnapshot() throws {\n        let a = try question(1), b = try question(2)\n        var value = try study([a, b])\n        let saved = value.renderedCard\n        let read = try XCTUnwrap(value.beginRefreshAfterRemoval(of: value.current, from: value.reviewContentID))\n        let legacyContent = value.reviewContentID\n        XCTAssertTrue(try value.complete(read, questions: [a, b], snapshotID: UUID(),\n                                         spaceID: \"space\", objectID: \"document\"))\n        XCTAssertEqual(value.reviewContentID, legacyContent)\n        XCTAssertNotEqual(value.snapshotID, saved.snapshotID)\n        XCTAssertFalse(value.acceptsRenderedCard(saved))\n        XCTAssertTrue(value.acceptsRenderedCard(value.renderedCard))\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testRenderedCardCannotTransferToAnotherSessionWithTheSameQuestion",
+      "declarationLine": 537,
+      "byteStart": 28527,
+      "byteEnd": 29183,
+      "bytes": 656,
+      "sha256": "c51e9a7180990d0ab807319910bcfdb90cdd500283ebf0f95afa563edfa0204e",
+      "body": "    func testRenderedCardCannotTransferToAnotherSessionWithTheSameQuestion() throws {\n        let a = try question(1)\n        let original = try study([a])\n        var replacement = try Study(questions: [a], spaceID: \"space\", objectID: \"document\",\n                                    snapshotID: original.snapshotID)\n        XCTAssertEqual(replacement.current.id, original.current.id)\n        XCTAssertFalse(replacement.acceptsRenderedCard(original.renderedCard))\n        let card = replacement.renderedCard\n        replacement.retire()\n        XCTAssertFalse(replacement.acceptsRenderedCard(card))\n        XCTAssertNil(replacement.focusedWorkingSet)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testOrdinaryIndexSelectionDoesNotSilentlyReplaceAnExistingFocus",
+      "declarationLine": 550,
+      "byteStart": 29185,
+      "byteEnd": 30301,
+      "bytes": 1116,
+      "sha256": "8f8d52e7305bc56e8330485c75bb4fbcff34ca1e5713acb304e196516e93e8c1",
+      "body": "    func testOrdinaryIndexSelectionDoesNotSilentlyReplaceAnExistingFocus() throws {\n        let a = try question(1, text: \"alpha\"), b = try question(2, text: \"beta\"), c = try question(3, text: \"alpha\")\n        var value = try study([a, b, c])\n        try focus(&value, filter: .init(query: \"alpha\"), questions: [a, b, c])\n        let focusID = value.focusedWorkingSet?.id\n        let rendered = try projection(&value, filter: .init(query: \"beta\"))\n        let selected = try rendered.target(.question(b.id), in: value, currentFilter: .init(query: \"beta\"))\n        let action = try XCTUnwrap(value.beginSelection(selected, from: rendered.index))\n        try action.validate(questions: [a, b, c], spaceID: \"space\", objectID: \"document\")\n        XCTAssertTrue(value.accept(action))\n        XCTAssertEqual(value.focusedWorkingSet?.id, focusID)\n        XCTAssertEqual(value.focusedWorkingSet?.filter.query, \"alpha\")\n        XCTAssertEqual(value.current.id, b.id)\n        XCTAssertEqual(value.focusedWorkingSet?.questionIDs, [a.id, c.id])\n        XCTAssertTrue(value.hasPrevious)\n        XCTAssertTrue(value.hasNext)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testFailedOriginalReadRetiresBothPriorAndBusyRenderedCardActions",
+      "declarationLine": 568,
+      "byteStart": 30303,
+      "byteEnd": 31299,
+      "bytes": 996,
+      "sha256": "024c642ba3cbf31d2eafeebdb7d33a699d05640fbbccbb958c87beb17f1e91ca",
+      "body": "    func testFailedOriginalReadRetiresBothPriorAndBusyRenderedCardActions() throws {\n        let a = try question(1), b = try question(2)\n        var value = try study([a, b])\n        let prior = value.renderedCard\n        let action = try XCTUnwrap(value.begin(.next))\n        let busy = value.renderedCard\n        XCTAssertNotEqual(prior.cardRevision, busy.cardRevision)\n        XCTAssertTrue(value.fail(action))\n        XCTAssertFalse(value.acceptsRenderedCard(prior))\n        XCTAssertFalse(value.acceptsRenderedCard(busy))\n        XCTAssertTrue(value.acceptsRenderedCard(value.renderedCard))\n        let errorCard = value.renderedCard\n        let read = try XCTUnwrap(value.beginRefresh())\n        let refreshing = value.renderedCard\n        XCTAssertTrue(value.fail(read))\n        XCTAssertFalse(value.acceptsRenderedCard(errorCard))\n        XCTAssertFalse(value.acceptsRenderedCard(refreshing))\n        XCTAssertTrue(value.needsRefresh)\n        XCTAssertEqual(value.current.id, a.id)\n    }",
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchQuestionStudyFocusedWorkingSetTests.swift"
+    },
+    {
+      "name": "testActualFocusButtonConsumesAdmissionBeforeTheOriginalReadBoundary",
+      "declarationLine": 188,
+      "byteStart": 8024,
+      "byteEnd": 8933,
+      "bytes": 909,
+      "sha256": "9f8b06f65ca118b993b75e83a55a87ebaadf845ce20a3b841ff1f91ff21b6707",
+      "body": "    func testActualFocusButtonConsumesAdmissionBeforeTheOriginalReadBoundary() throws {\n        let a = try question(1, text: \"match\"), b = try question(2, text: \"hidden\")\n        let h = try Harness([a, b])\n        let ticket = try h.openIndex()\n        h.setFilter(.init(query: \"match\"), ticket: ticket)\n        let rendered = try XCTUnwrap(h.index.projection)\n        let action = h.index.focusedStudyAction(from: rendered)\n        action()\n        action()\n        XCTAssertEqual(h.focusAttempts, 1)\n        XCTAssertTrue(h.boundarySawAdmission)\n        XCTAssertTrue(h.index.isAdmitting)\n        XCTAssertEqual(h.state.phase, .checking)\n        XCTAssertNil(h.state.focusedWorkingSet)\n        XCTAssertEqual(h.pending?.target.id, a.id)\n        XCTAssertEqual(h.ordinarySelections, 0)\n        XCTAssertTrue(try h.accept([a, b]))\n        XCTAssertEqual(h.state.focusedWorkingSet?.questionIDs, [a.id])\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testReentrantActualFocusCallbackCannotAdmitASecondRead",
+      "declarationLine": 208,
+      "byteStart": 8935,
+      "byteEnd": 9651,
+      "bytes": 716,
+      "sha256": "720bcc19512365e8c8eb6e7a583f80228386e02d0f2830109e6e420caafd10e9",
+      "body": "    func testReentrantActualFocusCallbackCannotAdmitASecondRead() throws {\n        let questions = try [question(1), question(2)]\n        let h = try Harness(questions)\n        _ = try h.openIndex()\n        let rendered = try XCTUnwrap(h.index.projection)\n        let second = h.index.focusedStudyAction(from: rendered)\n        h.reentrantFocus = second\n        h.index.focusedStudyAction(from: rendered)()\n        XCTAssertEqual(h.focusAttempts, 1)\n        XCTAssertTrue(h.boundarySawAdmission)\n        XCTAssertEqual(h.state.phase, .checking)\n        XCTAssertNotNil(h.pending)\n        XCTAssertTrue(try h.accept(questions))\n        XCTAssertEqual(h.state.focusedWorkingSet?.questionIDs, questions.map(\\.id))\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedFocusCannotAdoptAChangedQueryKindStateOrAvailability",
+      "declarationLine": 224,
+      "byteStart": 9653,
+      "byteEnd": 10718,
+      "bytes": 1065,
+      "sha256": "39af693823c101c90d891db016d4170b09887ebaaa79e68c2759bd65075aef41",
+      "body": "    func testSavedFocusCannotAdoptAChangedQueryKindStateOrAvailability() throws {\n        let questions = try [question(1, text: \"alpha\", kind: .proofToCheck),\n                             question(2, text: \"beta\")]\n        for change in 0..<4 {\n            let h = try Harness(questions)\n            let ticket = try h.openIndex()\n            let old = try XCTUnwrap(h.index.projection)\n            let saved = h.index.focusedStudyAction(from: old)\n            switch change {\n            case 0: h.index.queryChangeAction(in: ticket)(\"alpha\")\n            case 1: h.index.kindChangeAction(in: ticket)(.proofToCheck)\n            case 2: h.index.includesResolvedChangeAction(in: ticket)(false)\n            default: h.index.availabilityChangeAction(in: ticket)(.available)\n            }\n            saved()\n            XCTAssertEqual(h.focusAttempts, 0)\n            XCTAssertNil(h.pending)\n            XCTAssertFalse(h.index.isAdmitting)\n            XCTAssertNil(h.state.focusedWorkingSet)\n            XCTAssertNotEqual(h.index.projection?.id, old.id)\n        }\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testQueryABARoundTripAndResetDoNotReviveSavedFocusButton",
+      "declarationLine": 247,
+      "byteStart": 10720,
+      "byteEnd": 11480,
+      "bytes": 760,
+      "sha256": "11bf87755dfdf5511e4a8171ecbb92973986d4c29e33f9caa81ee80056a4cca4",
+      "body": "    func testQueryABARoundTripAndResetDoNotReviveSavedFocusButton() throws {\n        let h = try Harness([question(1, text: \"alpha\")])\n        let ticket = try h.openIndex()\n        let old = try XCTUnwrap(h.index.projection)\n        let saved = h.index.focusedStudyAction(from: old)\n        h.index.queryChangeAction(in: ticket)(\"alpha\")\n        let narrowed = try XCTUnwrap(h.index.projection)\n        h.index.resetAction(from: narrowed)()\n        XCTAssertEqual(h.index.filter, Filter())\n        XCTAssertNotEqual(h.index.projection?.id, old.id)\n        saved()\n        XCTAssertEqual(h.focusAttempts, 0)\n        let fresh = try XCTUnwrap(h.index.projection)\n        h.index.focusedStudyAction(from: fresh)()\n        XCTAssertEqual(h.focusAttempts, 1)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedFocusAfterIndexRetirementCannotAdoptTheNextVisit",
+      "declarationLine": 264,
+      "byteStart": 11482,
+      "byteEnd": 12284,
+      "bytes": 802,
+      "sha256": "4cf7904fc241f822ab991413e22dcb616915ea209b41254d78085fbd30b03f2c",
+      "body": "    func testSavedFocusAfterIndexRetirementCannotAdoptTheNextVisit() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        let oldTicket = try h.openIndex()\n        let old = try XCTUnwrap(h.index.projection)\n        let saved = h.index.focusedStudyAction(from: old)\n        h.index.selectionAction(.origin, from: old)()\n        XCTAssertTrue(try h.accept([a, b]))\n        h.index.retire(in: oldTicket)\n        let newTicket = try h.openIndex()\n        XCTAssertNotEqual(oldTicket.id, newTicket.id)\n        saved()\n        XCTAssertEqual(h.focusAttempts, 0)\n        XCTAssertEqual(h.state.navigationIndex?.id, newTicket.id)\n        h.index.focusedStudyAction(from: try XCTUnwrap(h.index.projection))()\n        XCTAssertEqual(h.focusAttempts, 1)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualEmptyMatchButtonDoesNotCallOriginalAdmission",
+      "declarationLine": 282,
+      "byteStart": 12286,
+      "byteEnd": 12848,
+      "bytes": 562,
+      "sha256": "ff38d08ab87e2aa2071712acde1fdefe822a595e2dec14bd691dc65130228016",
+      "body": "    func testActualEmptyMatchButtonDoesNotCallOriginalAdmission() throws {\n        let h = try Harness([question(1, text: \"present\")])\n        let ticket = try h.openIndex()\n        h.index.queryChangeAction(in: ticket)(\"absent\")\n        let rendered = try XCTUnwrap(h.index.projection)\n        XCTAssertTrue(rendered.entries.isEmpty)\n        h.index.focusedStudyAction(from: rendered)()\n        XCTAssertEqual(h.focusAttempts, 0)\n        XCTAssertNil(h.pending)\n        XCTAssertFalse(h.index.isAdmitting)\n        XCTAssertEqual(h.state.phase, .selecting)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testRefusedFocusAdmissionRemainsVisibleAndDoesNotClaimAReadSuccess",
+      "declarationLine": 295,
+      "byteStart": 12850,
+      "byteEnd": 13636,
+      "bytes": 786,
+      "sha256": "991aba87701712eda8a9db71d00212e707ec9176eca8ead9d32f0284f95ea066",
+      "body": "    func testRefusedFocusAdmissionRemainsVisibleAndDoesNotClaimAReadSuccess() throws {\n        let h = try Harness([question(1)])\n        _ = try h.openIndex()\n        h.refusesFocus = true\n        let action = h.index.focusedStudyAction(from: try XCTUnwrap(h.index.projection))\n        action()\n        XCTAssertEqual(h.focusAttempts, 1)\n        XCTAssertFalse(h.index.isAdmitting)\n        XCTAssertNotNil(h.index.error)\n        XCTAssertNil(h.state.focusedWorkingSet)\n        XCTAssertEqual(h.state.phase, .selecting)\n        h.refusesFocus = false\n        action()\n        XCTAssertEqual(h.focusAttempts, 1)\n        h.index.focusedStudyAction(from: try XCTUnwrap(h.index.projection))()\n        XCTAssertEqual(h.focusAttempts, 2)\n        XCTAssertEqual(h.state.phase, .checking)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testMissingOrStaleParentCannotAdmitFocusFromSavedOriginalButton",
+      "declarationLine": 314,
+      "byteStart": 13638,
+      "byteEnd": 14301,
+      "bytes": 663,
+      "sha256": "559827d17f3c888a26bb241df032d138f26136d8b5e4b39d1d8ee74c54c79c6b",
+      "body": "    func testMissingOrStaleParentCannotAdmitFocusFromSavedOriginalButton() throws {\n        for missing in [false, true] {\n            let h = try Harness([question(1)])\n            _ = try h.openIndex()\n            let saved = h.index.focusedStudyAction(from: try XCTUnwrap(h.index.projection))\n            if missing { h.present = false } else { h.current = false }\n            saved()\n            XCTAssertEqual(h.focusAttempts, 0)\n            XCTAssertNil(h.pending)\n            XCTAssertNil(h.state.focusedWorkingSet)\n            h.present = true\n            h.current = true\n            saved()\n            XCTAssertEqual(h.focusAttempts, 0)\n        }\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testCancelledActualFocusButtonNeverBeginsTheOriginalRead",
+      "declarationLine": 331,
+      "byteStart": 14303,
+      "byteEnd": 14885,
+      "bytes": 582,
+      "sha256": "74b86663bff71b6d1c62ed972cad8833f136c7032501a4cd1399e3a617c7b4d7",
+      "body": "    func testCancelledActualFocusButtonNeverBeginsTheOriginalRead() async throws {\n        let h = try Harness([question(1)])\n        _ = try h.openIndex()\n        let action = h.index.focusedStudyAction(from: try XCTUnwrap(h.index.projection))\n        let task = Task { @MainActor in\n            withUnsafeCurrentTask { $0?.cancel() }\n            action()\n        }\n        await task.value\n        XCTAssertEqual(h.focusAttempts, 0)\n        XCTAssertNil(h.pending)\n        XCTAssertEqual(h.state.phase, .selecting)\n        action()\n        XCTAssertEqual(h.focusAttempts, 0)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testFocusedPreviousNextButtonsUseOriginalFullActionAndCapturedOrder",
+      "declarationLine": 347,
+      "byteStart": 14887,
+      "byteEnd": 15896,
+      "bytes": 1009,
+      "sha256": "aa99517b3b5a67214b91a860f568e8697a5705a2440d7ff4ca651a4e3b908e9d",
+      "body": "    func testFocusedPreviousNextButtonsUseOriginalFullActionAndCapturedOrder() throws {\n        let a = try question(9, text: \"match\"), b = try question(1, text: \"hidden\")\n        let c = try question(7, text: \"match\")\n        let questions = [a, b, c]\n        let h = try Harness(questions)\n        try h.focus(.init(query: \"match\"), questions: questions)\n        let next = h.cards.action(.perform(.next), from: h.state.renderedCard)\n        next()\n        XCTAssertEqual(h.commands, [.next])\n        XCTAssertEqual(h.pending?.source.id, a.id)\n        XCTAssertEqual(h.pending?.target.id, c.id)\n        XCTAssertTrue(try h.accept(questions))\n        XCTAssertEqual(h.state.index, 2)\n        h.cards.action(.perform(.previous), from: h.state.renderedCard)()\n        XCTAssertEqual(h.pending?.target.id, a.id)\n        XCTAssertTrue(try h.accept(questions))\n        XCTAssertEqual(h.state.entries.map(\\.id), [a.id, b.id, c.id])\n        XCTAssertEqual(h.state.focusedWorkingSet?.questionIDs, [a.id, c.id])\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testEverySavedActualCardCallbackFromACannotOperateOnB",
+      "declarationLine": 367,
+      "byteStart": 15898,
+      "byteEnd": 16866,
+      "bytes": 968,
+      "sha256": "b8ee4a110139535a4b2c1e32bcd0b8102ba3af11017207853c19d4b784e65219",
+      "body": "    func testEverySavedActualCardCallbackFromACannotOperateOnB() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        let card = h.state.renderedCard\n        let commands: [Cards.Command] = [\n            .perform(.previous), .perform(.next), .perform(.open), .perform(.edit),\n            .refresh, .changeState, .showIndex, .removalCompleted(h.state.current), .clearFocus\n        ]\n        let saved = commands.map { h.cards.action($0, from: card) }\n        h.cards.action(.perform(.next), from: card)()\n        XCTAssertTrue(try h.accept([a, b]))\n        let count = h.totalCardCalls, current = h.state.current\n        saved.forEach { $0() }\n        XCTAssertEqual(h.totalCardCalls, count)\n        XCTAssertEqual(h.state.current, current)\n        XCTAssertEqual(h.state.current.id, b.id)\n        XCTAssertEqual(h.state.phase, .reviewing)\n        XCTAssertNil(h.pending)\n        XCTAssertNil(h.pendingRefresh)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedAActionDoesNotReviveAfterSuccessfulAToBToA",
+      "declarationLine": 388,
+      "byteStart": 16868,
+      "byteEnd": 17832,
+      "bytes": 964,
+      "sha256": "956204619874302cd1aa3c06c7b978aa0b42dc0cb26096827edc4fa2223a3c75",
+      "body": "    func testSavedAActionDoesNotReviveAfterSuccessfulAToBToA() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        let original = h.state.renderedCard\n        let savedOpen = h.cards.action(.perform(.open), from: original)\n        h.cards.action(.perform(.next), from: original)()\n        XCTAssertTrue(try h.accept([a, b]))\n        h.cards.action(.perform(.previous), from: h.state.renderedCard)()\n        XCTAssertTrue(try h.accept([a, b]))\n        XCTAssertEqual(h.state.current.id, a.id)\n        XCTAssertEqual(h.state.reviewContentID, original.contentID)\n        let count = h.totalCardCalls\n        savedOpen()\n        XCTAssertEqual(h.totalCardCalls, count)\n        let freshOpen = h.cards.action(.perform(.open), from: h.state.renderedCard)\n        freshOpen()\n        freshOpen()\n        XCTAssertEqual(h.commands, [.next, .previous, .open])\n        XCTAssertEqual(h.pending?.target.question, a)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedCardCannotActAfterAcceptedRefreshOfTheSameUUID",
+      "declarationLine": 409,
+      "byteStart": 17834,
+      "byteEnd": 18749,
+      "bytes": 915,
+      "sha256": "e1df2a1afce763843f88cdc983c1af2139e45d7d52773ab530acb18b68c3e5ed",
+      "body": "    func testSavedCardCannotActAfterAcceptedRefreshOfTheSameUUID() throws {\n        let a = try question(1)\n        let h = try Harness([a])\n        let card = h.state.renderedCard\n        let open = h.cards.action(.perform(.open), from: card)\n        let edit = h.cards.action(.perform(.edit), from: card)\n        let stateChange = h.cards.action(.changeState, from: card)\n        let showIndex = h.cards.action(.showIndex, from: card)\n        h.cards.action(.refresh, from: card)()\n        try h.completeRefresh([a])\n        XCTAssertEqual(h.state.current.id, card.questionID)\n        XCTAssertNotEqual(h.state.snapshotID, card.snapshotID)\n        let count = h.totalCardCalls\n        [open, edit, stateChange, showIndex].forEach { $0() }\n        XCTAssertEqual(h.totalCardCalls, count)\n        h.cards.action(.perform(.open), from: h.state.renderedCard)()\n        XCTAssertEqual(h.pending?.target.id, a.id)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedCardCannotActAfterRealEditorDismissalAndAcceptedReturn",
+      "declarationLine": 428,
+      "byteStart": 18751,
+      "byteEnd": 20129,
+      "bytes": 1378,
+      "sha256": "f71a53f8255609a9c937034b895d549e9ed0ccb538e6338e1dea5a43bd49b30f",
+      "body": "    func testSavedCardCannotActAfterRealEditorDismissalAndAcceptedReturn() throws {\n        let a = try question(1, text: \"match\"), b = try question(2, text: \"match\")\n        let h = try Harness([a, b])\n        try h.focus(.init(query: \"match\"), questions: [a, b])\n        let card = h.state.renderedCard\n        let staleOpen = h.cards.action(.perform(.open), from: card)\n        let staleRefresh = h.cards.action(.refresh, from: card)\n        h.cards.action(.perform(.edit), from: card)()\n        let edit = try XCTUnwrap(h.pending)\n        XCTAssertTrue(try h.accept([a, b]))\n        XCTAssertNil(h.state.admitEditor(edit))\n        let afterDismiss = try XCTUnwrap(h.state.reviewDidDismiss(card.reviewID))\n        try afterDismiss.validate(questions: [a, b], spaceID: \"space\", objectID: \"document\")\n        let editor = try XCTUnwrap(h.state.admitEditor(afterDismiss))\n        h.pendingRefresh = try XCTUnwrap(h.state.editorDidDismiss(editor.id))\n        try h.completeRefresh([a, b])\n        XCTAssertNotEqual(h.state.reviewID, card.reviewID)\n        let count = h.totalCardCalls\n        staleOpen()\n        staleRefresh()\n        XCTAssertEqual(h.totalCardCalls, count)\n        XCTAssertEqual(h.state.focusedWorkingSet?.questionIDs, [a.id, b.id])\n        h.cards.action(.perform(.open), from: h.state.renderedCard)()\n        XCTAssertEqual(h.pending?.target.id, a.id)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedCardCannotAdoptReplacementSessionWithSameScopeUUIDAndSnapshot",
+      "declarationLine": 454,
+      "byteStart": 20131,
+      "byteEnd": 20767,
+      "bytes": 636,
+      "sha256": "d1451734103263f450a4b93b8f6b6b86f33d17a9389eb543c1ee2c1050a4e13b",
+      "body": "    func testSavedCardCannotAdoptReplacementSessionWithSameScopeUUIDAndSnapshot() throws {\n        let a = try question(1)\n        let h = try Harness([a])\n        let card = h.state.renderedCard\n        let saved = h.cards.action(.perform(.open), from: card)\n        h.state = try Study(questions: [a], spaceID: \"space\", objectID: \"document\", snapshotID: card.snapshotID)\n        saved()\n        XCTAssertTrue(h.commands.isEmpty)\n        XCTAssertNil(h.pending)\n        XCTAssertNotEqual(h.state.id, card.sessionID)\n        h.cards.action(.perform(.open), from: h.state.renderedCard)()\n        XCTAssertEqual(h.commands, [.open])\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualIndexRoundTripRetiresCardActionsEvenForTheSameQuestion",
+      "declarationLine": 468,
+      "byteStart": 20769,
+      "byteEnd": 21646,
+      "bytes": 877,
+      "sha256": "2d8707f819ef0a69faa5e601139c59ede25838f595214a9e4659e07c5ea5abd1",
+      "body": "    func testActualIndexRoundTripRetiresCardActionsEvenForTheSameQuestion() throws {\n        let a = try question(1)\n        let h = try Harness([a])\n        let old = h.state.renderedCard\n        let saved = h.cards.action(.changeState, from: old)\n        h.cards.action(.showIndex, from: old)()\n        let ticket = try XCTUnwrap(h.state.navigationIndex)\n        h.index.activate(ticket)\n        let rendered = try XCTUnwrap(h.index.projection)\n        h.index.selectionAction(.origin, from: rendered)()\n        XCTAssertTrue(try h.accept([a]))\n        h.index.retire(in: ticket)\n        saved()\n        XCTAssertEqual(h.stateChangeCalls, 0)\n        XCTAssertEqual(h.state.current.id, a.id)\n        XCTAssertNotEqual(h.state.reviewContentID, old.contentID)\n        h.cards.action(.changeState, from: h.state.renderedCard)()\n        XCTAssertEqual(h.stateChangeCalls, 1)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualClearKeepsCurrentQuestionAndRestoresOriginalNeighborsOnce",
+      "declarationLine": 488,
+      "byteStart": 21648,
+      "byteEnd": 22452,
+      "bytes": 804,
+      "sha256": "2bb003959a03fa28e2aa095c0b16acbabdf0e191833824a1f3fc416cc81c2419",
+      "body": "    func testActualClearKeepsCurrentQuestionAndRestoresOriginalNeighborsOnce() throws {\n        let a = try question(1, text: \"no\"), b = try question(2, text: \"yes\"), c = try question(3, text: \"no\")\n        let h = try Harness([a, b, c])\n        try h.focus(.init(query: \"yes\"), questions: [a, b, c])\n        let entries = h.state.entries, card = h.state.renderedCard\n        let clear = h.cards.action(.clearFocus, from: card)\n        clear()\n        clear()\n        XCTAssertEqual(h.clearCalls, 1)\n        XCTAssertNil(h.state.focusedWorkingSet)\n        XCTAssertEqual(h.state.current.id, b.id)\n        XCTAssertEqual(h.state.entries, entries)\n        XCTAssertTrue(h.state.hasPrevious)\n        XCTAssertTrue(h.state.hasNext)\n        XCTAssertNil(h.pending)\n        XCTAssertNil(h.pendingRefresh)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedClearCannotClearASecondFocusAfterOriginalIndexTransition",
+      "declarationLine": 506,
+      "byteStart": 22454,
+      "byteEnd": 23152,
+      "bytes": 698,
+      "sha256": "25ecaf5548911ba4f6d254b446d964c492acce859d83804ca8ab8313e7c6a1b3",
+      "body": "    func testSavedClearCannotClearASecondFocusAfterOriginalIndexTransition() throws {\n        let a = try question(1, text: \"alpha\"), b = try question(2, text: \"beta\")\n        let h = try Harness([a, b])\n        try h.focus(.init(query: \"alpha\"), questions: [a, b])\n        let clear = h.cards.action(.clearFocus, from: h.state.renderedCard)\n        try h.focus(.init(query: \"beta\"), questions: [a, b])\n        let second = h.state.focusedWorkingSet?.id\n        clear()\n        XCTAssertEqual(h.clearCalls, 0)\n        XCTAssertEqual(h.state.focusedWorkingSet?.id, second)\n        XCTAssertEqual(h.state.focusedWorkingSet?.filter.query, \"beta\")\n        XCTAssertEqual(h.state.current.id, b.id)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testBusyActualCardCallbacksCannotChangeFocusOrStartAnotherOperation",
+      "declarationLine": 520,
+      "byteStart": 23154,
+      "byteEnd": 24014,
+      "bytes": 860,
+      "sha256": "17386f64f65398d39d1dea3504b40e14a812541db30b149fefbc98aeddd15ff1",
+      "body": "    func testBusyActualCardCallbacksCannotChangeFocusOrStartAnotherOperation() throws {\n        let questions = try [question(1), question(2)]\n        let h = try Harness(questions)\n        try h.focus(.init(), questions: questions)\n        let card = h.state.renderedCard\n        let next = h.cards.action(.perform(.next), from: card)\n        let clear = h.cards.action(.clearFocus, from: card)\n        let refresh = h.cards.action(.refresh, from: card)\n        let change = h.cards.action(.changeState, from: card)\n        next()\n        clear()\n        refresh()\n        change()\n        XCTAssertEqual(h.commands, [.next])\n        XCTAssertEqual(h.clearCalls, 0)\n        XCTAssertEqual(h.refreshCalls, 0)\n        XCTAssertEqual(h.stateChangeCalls, 0)\n        XCTAssertEqual(h.state.phase, .checking)\n        XCTAssertNotNil(h.state.focusedWorkingSet)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSeparatelyRenderedSameCardActionsCannotDoubleAdmitBeforeAwait",
+      "declarationLine": 541,
+      "byteStart": 24016,
+      "byteEnd": 24630,
+      "bytes": 614,
+      "sha256": "572857b47f61f04f5b9a0b4988668f362a8507dc60c2d2d7cdf83322c8d16f2c",
+      "body": "    func testSeparatelyRenderedSameCardActionsCannotDoubleAdmitBeforeAwait() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        let card = h.state.renderedCard\n        let first = h.cards.action(.perform(.next), from: card)\n        let second = h.cards.action(.perform(.open), from: card)\n        first()\n        second()\n        XCTAssertEqual(h.commands, [.next])\n        XCTAssertEqual(h.pending?.target.id, b.id)\n        XCTAssertTrue(try h.accept([a, b]))\n        second()\n        XCTAssertEqual(h.commands, [.next])\n        XCTAssertNil(h.pending)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testReadOnlyBlocksActualEditAndStateWriteButPreservesOriginalOpen",
+      "declarationLine": 557,
+      "byteStart": 24632,
+      "byteEnd": 25500,
+      "bytes": 868,
+      "sha256": "4f5ca3f432384c56526b2327879eec90c78f24601d3fade44226ec1e0bd760f1",
+      "body": "    func testReadOnlyBlocksActualEditAndStateWriteButPreservesOriginalOpen() throws {\n        let a = try question(1)\n        let h = try Harness([a])\n        h.editable = false\n        let card = h.state.renderedCard\n        let edit = h.cards.action(.perform(.edit), from: card)\n        let change = h.cards.action(.changeState, from: card)\n        edit()\n        change()\n        XCTAssertTrue(h.commands.isEmpty)\n        XCTAssertEqual(h.stateChangeCalls, 0)\n        h.cards.action(.perform(.open), from: card)()\n        XCTAssertEqual(h.commands, [.open])\n        XCTAssertTrue(try h.accept([a]))\n        h.editable = true\n        edit()\n        change()\n        XCTAssertEqual(h.commands, [.open])\n        XCTAssertEqual(h.stateChangeCalls, 0)\n        h.cards.action(.changeState, from: h.state.renderedCard)()\n        XCTAssertEqual(h.stateChangeCalls, 1)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testStaleAuthorityBlocksCardAdmissionButAllowsOriginalRefreshRequest",
+      "declarationLine": 580,
+      "byteStart": 25502,
+      "byteEnd": 26446,
+      "bytes": 944,
+      "sha256": "78752e3498f2a1b834cb170149451881e49815a10eb007be0d4d0c4bd301570f",
+      "body": "    func testStaleAuthorityBlocksCardAdmissionButAllowsOriginalRefreshRequest() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        h.current = false\n        let card = h.state.renderedCard\n        let savedOpen = h.cards.action(.perform(.open), from: card)\n        savedOpen()\n        h.cards.action(.showIndex, from: card)()\n        h.cards.action(.changeState, from: card)()\n        XCTAssertTrue(h.commands.isEmpty)\n        XCTAssertEqual(h.indexCalls, 0)\n        XCTAssertEqual(h.stateChangeCalls, 0)\n        h.cards.action(.refresh, from: card)()\n        XCTAssertEqual(h.refreshCalls, 1)\n        XCTAssertEqual(h.state.phase, .refreshing)\n        h.current = true\n        try h.completeRefresh([a, b])\n        savedOpen()\n        XCTAssertTrue(h.commands.isEmpty)\n        h.cards.action(.perform(.open), from: h.state.renderedCard)()\n        XCTAssertEqual(h.commands, [.open])\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testCancelledNewCardCommandDoesNotStartAnOperation",
+      "declarationLine": 603,
+      "byteStart": 26448,
+      "byteEnd": 26934,
+      "bytes": 486,
+      "sha256": "80e71bcc090f060ac37e064b84b3ff374c597cfe69b6461075be403a21c0c053",
+      "body": "    func testCancelledNewCardCommandDoesNotStartAnOperation() async throws {\n        let h = try Harness([question(1)])\n        let action = h.cards.action(.perform(.open), from: h.state.renderedCard)\n        let task = Task { @MainActor in\n            withUnsafeCurrentTask { $0?.cancel() }\n            action()\n        }\n        await task.value\n        XCTAssertTrue(h.commands.isEmpty)\n        XCTAssertNil(h.pending)\n        action()\n        XCTAssertTrue(h.commands.isEmpty)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testOriginalAcknowledgedRemovalIsNotReinterpretedAsCancellation",
+      "declarationLine": 617,
+      "byteStart": 26936,
+      "byteEnd": 27766,
+      "bytes": 830,
+      "sha256": "2c70262d65f9fd5b03d438d6873dd97c6eed82b25695912d0b93bb9782c765b0",
+      "body": "    func testOriginalAcknowledgedRemovalIsNotReinterpretedAsCancellation() async throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        let action = h.cards.action(.removalCompleted(h.state.current), from: h.state.renderedCard)\n        let task = Task { @MainActor in\n            withUnsafeCurrentTask { $0?.cancel() }\n            action()\n        }\n        await task.value\n        XCTAssertEqual(h.removalCallbacks, 1)\n        XCTAssertNotNil(h.pendingRefresh)\n        XCTAssertEqual(h.state.phase, .refreshing)\n        XCTAssertEqual(h.state.entries.map(\\.question), [a, b])\n        try h.completeRefresh([b])\n        XCTAssertTrue(h.state.current.isMissing)\n        XCTAssertEqual(h.state.current.id, a.id)\n        action()\n        XCTAssertEqual(h.removalCallbacks, 1)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedAcknowledgementCannotRefreshANewerAcceptedCard",
+      "declarationLine": 637,
+      "byteStart": 27768,
+      "byteEnd": 28297,
+      "bytes": 529,
+      "sha256": "26272bee0b860850b43ae694ce9f69b41815db3d65be0cc25fb50d584de73d38",
+      "body": "    func testSavedAcknowledgementCannotRefreshANewerAcceptedCard() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        let old = h.cards.action(.removalCompleted(h.state.current), from: h.state.renderedCard)\n        h.cards.action(.perform(.next), from: h.state.renderedCard)()\n        XCTAssertTrue(try h.accept([a, b]))\n        old()\n        XCTAssertEqual(h.removalCallbacks, 0)\n        XCTAssertNil(h.pendingRefresh)\n        XCTAssertEqual(h.state.current.id, b.id)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualCardFactoryRejectsDepartureWithoutSamplingAReplacementParent",
+      "declarationLine": 649,
+      "byteStart": 28299,
+      "byteEnd": 28789,
+      "bytes": 490,
+      "sha256": "0aa7b420c58eb8d30945928f2b36fa20787399e224f5219996fb55c8dc8c6984",
+      "body": "    func testActualCardFactoryRejectsDepartureWithoutSamplingAReplacementParent() throws {\n        let h = try Harness([question(1)])\n        let saved = h.cards.action(.perform(.open), from: h.state.renderedCard)\n        h.present = false\n        saved()\n        h.present = true\n        saved()\n        XCTAssertTrue(h.commands.isEmpty)\n        XCTAssertNil(h.pending)\n        h.cards.action(.perform(.open), from: h.state.renderedCard)()\n        XCTAssertEqual(h.commands, [.open])\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualShowIndexRestoresAcceptedFocusCriteriaInOriginalPresentation",
+      "declarationLine": 662,
+      "byteStart": 28791,
+      "byteEnd": 29636,
+      "bytes": 845,
+      "sha256": "c098b09d464db0da53e1669140759b231d80de407da89b12ace5c663b4f58e2a",
+      "body": "    func testActualShowIndexRestoresAcceptedFocusCriteriaInOriginalPresentation() throws {\n        let a = try question(1, text: \"alpha\", kind: .proofToCheck)\n        let b = try question(2, text: \"beta\")\n        let filter = Filter(query: \"alpha\", questionKind: .proofToCheck,\n                            includesResolved: false, availability: .available)\n        let h = try Harness([a, b])\n        try h.focus(filter, questions: [a, b])\n        h.cards.action(.showIndex, from: h.state.renderedCard)()\n        let ticket = try XCTUnwrap(h.state.navigationIndex)\n        h.index.activate(ticket)\n        XCTAssertEqual(h.index.filter, filter)\n        XCTAssertEqual(h.index.projection?.entries.map(\\.id), [a.id])\n        XCTAssertEqual(h.index.projection?.capturedCount, 2)\n        XCTAssertEqual(h.state.entries.map(\\.id), [a.id, b.id])\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualOrdinaryRowSelectionKeepsFocusInsteadOfSilentlyStudyingNewMatches",
+      "declarationLine": 678,
+      "byteStart": 29638,
+      "byteEnd": 30506,
+      "bytes": 868,
+      "sha256": "301dbb447f23e76e9873eee46d7f66846c164c99abea76f661494d061ed03df4",
+      "body": "    func testActualOrdinaryRowSelectionKeepsFocusInsteadOfSilentlyStudyingNewMatches() throws {\n        let a = try question(1, text: \"alpha\"), b = try question(2, text: \"beta\")\n        let h = try Harness([a, b])\n        try h.focus(.init(query: \"alpha\"), questions: [a, b])\n        let focusID = h.state.focusedWorkingSet?.id\n        let ticket = try h.openIndex()\n        h.index.queryChangeAction(in: ticket)(\"beta\")\n        let rendered = try XCTUnwrap(h.index.projection)\n        h.index.selectionAction(.question(b.id), from: rendered)()\n        XCTAssertTrue(try h.accept([a, b]))\n        XCTAssertEqual(h.ordinarySelections, 1)\n        XCTAssertEqual(h.focusAttempts, 1)\n        XCTAssertEqual(h.state.focusedWorkingSet?.id, focusID)\n        XCTAssertEqual(h.state.focusedWorkingSet?.questionIDs, [a.id])\n        XCTAssertEqual(h.state.current.id, b.id)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualRefreshLeavesZeroMatchesHonestAndClearKeepsTheCurrentQuestion",
+      "declarationLine": 695,
+      "byteStart": 30508,
+      "byteEnd": 31478,
+      "bytes": 970,
+      "sha256": "2f7011d2e5f572e2432f0925dfee4bf0b3a748ea4371325aff93513de5d55014",
+      "body": "    func testActualRefreshLeavesZeroMatchesHonestAndClearKeepsTheCurrentQuestion() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b], at: b.id)\n        try h.focus(.init(includesResolved: false), questions: [a, b])\n        var ra = a, rb = b\n        ra.state = .resolved\n        rb.state = .resolved\n        h.cards.action(.refresh, from: h.state.renderedCard)()\n        try h.completeRefresh([ra, rb])\n        XCTAssertEqual(h.state.current.id, b.id)\n        XCTAssertEqual(h.state.focusedWorkingSet?.questionIDs, [])\n        XCTAssertFalse(h.state.hasPrevious)\n        XCTAssertFalse(h.state.hasNext)\n        XCTAssertFalse(h.state.needsRefresh)\n        h.cards.action(.clearFocus, from: h.state.renderedCard)()\n        XCTAssertNil(h.state.focusedWorkingSet)\n        XCTAssertEqual(h.state.current.id, b.id)\n        XCTAssertTrue(h.state.hasPrevious)\n        XCTAssertEqual(h.state.entries.map(\\.id), [a.id, b.id])\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualStateWriteUsesOriginalReadWriteAcknowledgementAndRefreshBoundaries",
+      "declarationLine": 716,
+      "byteStart": 31480,
+      "byteEnd": 32739,
+      "bytes": 1259,
+      "sha256": "0804b590da1fa42cf5b3ec232a6e97ab874f7cc8b68586b4ebbfc773a9e3e346",
+      "body": "    func testActualStateWriteUsesOriginalReadWriteAcknowledgementAndRefreshBoundaries() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        try h.focus(.init(includesResolved: false), questions: [a, b])\n        let before = h.state.focusedWorkingSet?.id\n        let change = h.cards.action(.changeState, from: h.state.renderedCard)\n        change()\n        let request = try XCTUnwrap(h.pending)\n        XCTAssertEqual(request.kind, .changeState)\n        try request.validate(questions: [a, b], spaceID: \"space\", objectID: \"document\")\n        let updated = try XCTUnwrap(h.state.beginStateWrite(request, at: Date(timeIntervalSince1970: 555)))\n        XCTAssertEqual(h.state.focusedWorkingSet?.id, before)\n        XCTAssertEqual(h.state.current.question.state, .open)\n        h.pendingRefresh = try XCTUnwrap(h.state.completeStateWrite(request))\n        XCTAssertEqual(h.state.focusedWorkingSet?.id, before)\n        try h.completeRefresh([updated, b])\n        XCTAssertEqual(h.state.current.id, a.id)\n        XCTAssertEqual(h.state.current.question.state, .resolved)\n        XCTAssertEqual(h.state.focusedWorkingSet?.questionIDs, [b.id])\n        change()\n        XCTAssertEqual(h.stateChangeCalls, 1)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSuspendedActualFocusReadRejectsRetirementBeforeLateSuccess",
+      "declarationLine": 739,
+      "byteStart": 32741,
+      "byteEnd": 33705,
+      "bytes": 964,
+      "sha256": "b2aaa7f8bd01bd588f91173a047fa12579188e0ad1a5d8a4139a63aa5111398d",
+      "body": "    func testSuspendedActualFocusReadRejectsRetirementBeforeLateSuccess() async throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        _ = try h.openIndex()\n        h.index.focusedStudyAction(from: try XCTUnwrap(h.index.projection))()\n        let request = try XCTUnwrap(h.pending)\n        let gate = SuspendedRead()\n        let operation = Task { @MainActor in\n            let rows = await gate.read()\n            try request.validate(questions: rows, spaceID: \"space\", objectID: \"document\")\n            try Task.checkCancellation()\n            return h.state.accept(request)\n        }\n        await gate.waitUntilStarted()\n        h.state.retire()\n        await gate.resume([a, b])\n        let accepted = try await operation.value\n        XCTAssertFalse(accepted)\n        XCTAssertEqual(h.state.phase, .retired)\n        XCTAssertNil(h.state.focusedWorkingSet)\n        XCTAssertNil(h.state.visibleReviewID)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSuspendedFocusReadChecksHiddenPayloadBeforeAdoptingDisplayedTarget",
+      "declarationLine": 762,
+      "byteStart": 33707,
+      "byteEnd": 35065,
+      "bytes": 1358,
+      "sha256": "41e05ba47ab6adb7a654ec8d63eabbe955f6fdf020ef17ae391e6e1499e6f2fb",
+      "body": "    func testSuspendedFocusReadChecksHiddenPayloadBeforeAdoptingDisplayedTarget() async throws {\n        let a = try question(1, text: \"match\"), hidden = try question(2, text: \"hidden\")\n        let h = try Harness([a, hidden])\n        let ticket = try h.openIndex()\n        h.index.queryChangeAction(in: ticket)(\"match\")\n        h.index.focusedStudyAction(from: try XCTUnwrap(h.index.projection))()\n        let request = try XCTUnwrap(h.pending)\n        let gate = SuspendedRead()\n        let operation = Task { @MainActor in\n            let rows = await gate.read()\n            do {\n                try request.validate(questions: rows, spaceID: \"space\", objectID: \"document\")\n                try Task.checkCancellation()\n                return h.state.accept(request)\n            } catch {\n                _ = h.state.fail(request)\n                return false\n            }\n        }\n        await gate.waitUntilStarted()\n        var changed = hidden\n        changed.resolution = \"new native payload outside the focus\"\n        await gate.resume([a, changed])\n        let accepted = await operation.value\n        XCTAssertFalse(accepted)\n        XCTAssertTrue(h.state.needsRefresh)\n        XCTAssertNil(h.state.focusedWorkingSet)\n        XCTAssertEqual(h.state.current.question, a)\n        XCTAssertEqual(h.state.entries.map(\\.question), [a, hidden])\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testCancelledAdmittedFocusReadDoesNotClaimAcceptance",
+      "declarationLine": 793,
+      "byteStart": 35067,
+      "byteEnd": 36128,
+      "bytes": 1061,
+      "sha256": "7fb274261d72d9c0b6220ed763b8342aedf77f93659b96955a91fd08ece63805",
+      "body": "    func testCancelledAdmittedFocusReadDoesNotClaimAcceptance() async throws {\n        let a = try question(1)\n        let h = try Harness([a])\n        _ = try h.openIndex()\n        h.index.focusedStudyAction(from: try XCTUnwrap(h.index.projection))()\n        let request = try XCTUnwrap(h.pending)\n        let gate = SuspendedRead()\n        let operation = Task { @MainActor in\n            let rows = await gate.read()\n            do {\n                try request.validate(questions: rows, spaceID: \"space\", objectID: \"document\")\n                try Task.checkCancellation()\n                return h.state.accept(request)\n            } catch {\n                _ = h.state.fail(request)\n                return false\n            }\n        }\n        await gate.waitUntilStarted()\n        operation.cancel()\n        await gate.resume([a])\n        let accepted = await operation.value\n        XCTAssertFalse(accepted)\n        XCTAssertTrue(h.state.needsRefresh)\n        XCTAssertNil(h.state.focusedWorkingSet)\n        XCTAssertEqual(h.state.phase, .reviewing)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testActualIndexCloseWhileFocusReadIsPendingRetiresOnlyItsMatchingVisit",
+      "declarationLine": 821,
+      "byteStart": 36130,
+      "byteEnd": 37305,
+      "bytes": 1175,
+      "sha256": "256d4c944a55ed89bd428d6b75d59716903f719c64af697a69a28b20e779a553",
+      "body": "    func testActualIndexCloseWhileFocusReadIsPendingRetiresOnlyItsMatchingVisit() async throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        _ = try h.openIndex()\n        let rendered = try XCTUnwrap(h.index.projection)\n        var dismissals = 0\n        let close = h.index.closeAction(from: rendered) {\n            dismissals += 1\n            h.state.hideReview(h.state.reviewID)\n        }\n        h.index.focusedStudyAction(from: rendered)()\n        let request = try XCTUnwrap(h.pending)\n        let gate = SuspendedRead()\n        let operation = Task { @MainActor in\n            let rows = await gate.read()\n            try request.validate(questions: rows, spaceID: \"space\", objectID: \"document\")\n            return h.state.accept(request)\n        }\n        await gate.waitUntilStarted()\n        close()\n        close()\n        XCTAssertEqual(dismissals, 1)\n        XCTAssertTrue(h.index.isRetired)\n        XCTAssertEqual(h.state.phase, .retired)\n        await gate.resume([a, b])\n        let accepted = try await operation.value\n        XCTAssertFalse(accepted)\n        XCTAssertNil(h.state.focusedWorkingSet)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedIndexCloseCannotDismissAReplacementFocusedIndex",
+      "declarationLine": 851,
+      "byteStart": 37307,
+      "byteEnd": 38184,
+      "bytes": 877,
+      "sha256": "ff709e2bccd2710f1ee43eff5cd227f11c8659938fd8438e5023c0fba0986e8e",
+      "body": "    func testSavedIndexCloseCannotDismissAReplacementFocusedIndex() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        let first = try h.openIndex()\n        let rendered = try XCTUnwrap(h.index.projection)\n        var dismissals = 0\n        let savedClose = h.index.closeAction(from: rendered) { dismissals += 1 }\n        h.index.focusedStudyAction(from: rendered)()\n        XCTAssertTrue(try h.accept([a, b]))\n        h.index.retire(in: first)\n        let second = try h.openIndex()\n        savedClose()\n        XCTAssertEqual(dismissals, 0)\n        XCTAssertFalse(h.index.isRetired)\n        XCTAssertEqual(h.state.navigationIndex?.id, second.id)\n        let currentClose = h.index.closeAction(from: try XCTUnwrap(h.index.projection)) { dismissals += 1 }\n        currentClose()\n        XCTAssertEqual(dismissals, 1)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSuspendedFocusedNeighborCannotAcceptIntoAReplacementOriginalSession",
+      "declarationLine": 871,
+      "byteStart": 38186,
+      "byteEnd": 39448,
+      "bytes": 1262,
+      "sha256": "53880c6bb4a553bf4d0888efcfe8aea1dc1707e1e533799f217f848d69ecb280",
+      "body": "    func testSuspendedFocusedNeighborCannotAcceptIntoAReplacementOriginalSession() async throws {\n        let a = try question(1, text: \"match\"), hidden = try question(2, text: \"hidden\")\n        let b = try question(3, text: \"match\")\n        let questions = [a, hidden, b]\n        let h = try Harness(questions)\n        try h.focus(.init(query: \"match\"), questions: questions)\n        h.cards.action(.perform(.next), from: h.state.renderedCard)()\n        let request = try XCTUnwrap(h.pending)\n        let gate = SuspendedRead()\n        let operation = Task { @MainActor in\n            let rows = await gate.read()\n            try request.validate(questions: rows, spaceID: \"space\", objectID: \"document\")\n            return h.state.accept(request)\n        }\n        await gate.waitUntilStarted()\n        h.state = try Study(questions: questions, spaceID: \"space\", objectID: \"document\", snapshotID: UUID())\n        let replacement = h.state.id\n        await gate.resume(questions)\n        let accepted = try await operation.value\n        XCTAssertFalse(accepted)\n        XCTAssertEqual(h.state.id, replacement)\n        XCTAssertEqual(h.state.current.id, a.id)\n        XCTAssertNil(h.state.focusedWorkingSet)\n        XCTAssertEqual(h.state.phase, .reviewing)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    },
+    {
+      "name": "testSavedPriorAndBusyRefreshCallbacksCannotBorrowTheFailedReadCard",
+      "declarationLine": 897,
+      "byteStart": 39450,
+      "byteEnd": 40340,
+      "bytes": 890,
+      "sha256": "8119c65f2e1ba973480437a6fcae894d6d17114cf40ec7ce064c731f6d0b85db",
+      "body": "    func testSavedPriorAndBusyRefreshCallbacksCannotBorrowTheFailedReadCard() throws {\n        let a = try question(1), b = try question(2)\n        let h = try Harness([a, b])\n        let oldRefresh = h.cards.action(.refresh, from: h.state.renderedCard)\n        h.cards.action(.perform(.next), from: h.state.renderedCard)()\n        let request = try XCTUnwrap(h.pending)\n        let busyRefresh = h.cards.action(.refresh, from: h.state.renderedCard)\n        XCTAssertTrue(h.state.fail(request))\n        h.pending = nil\n        oldRefresh()\n        busyRefresh()\n        XCTAssertEqual(h.refreshCalls, 0)\n        XCTAssertTrue(h.state.needsRefresh)\n        h.cards.action(.refresh, from: h.state.renderedCard)()\n        XCTAssertEqual(h.refreshCalls, 1)\n        try h.completeRefresh([a, b])\n        XCTAssertFalse(h.state.needsRefresh)\n        XCTAssertEqual(h.state.current.id, a.id)\n    }",
+      "repositoryPath": "AnytypeTests/PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests.swift"
+    }
+  ],
+  "prior132MethodBodiesUnchanged": true,
+  "boundary": "Actual original Core transitions and actual production FilterPresentation/CardActions factories; controlled read boundary, not native execution.",
+  "runtime": "NOT_RUN"
+}
