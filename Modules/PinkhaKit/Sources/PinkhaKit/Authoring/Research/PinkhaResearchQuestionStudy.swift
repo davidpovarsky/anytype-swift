@@ -54,6 +54,8 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         fileprivate let epoch: UUID
         fileprivate let targetIndex: Int
         fileprivate let capturedEntries: [Entry]?
+        // A pending focus is adopted only after this original full-input read.
+        fileprivate var focusedSelection: FocusedWorkingSet? = nil
 
         /// Full original payload checks happen at explicit action time, including
         /// after the real review dismissal before the original editor is opened.
@@ -112,6 +114,9 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     public private(set) var editor: Editor?
     public private(set) var navigationIndex: NavigationIndex?
     public private(set) var reviewContentID = UUID()
+    public private(set) var focusedWorkingSet: FocusedWorkingSet?
+    public private(set) var focusRevision = UUID()
+    public private(set) var cardRevision = UUID()
     // Captured membership/order never changes, even when refresh marks missing
     // rows. UUID lookup is independent of text, kind and current array content.
     private let indexByQuestionID: [UUID: Int]
@@ -148,8 +153,14 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     }
 
     public var current: Entry { entries[index] }
-    public var hasPrevious: Bool { index > 0 }
-    public var hasNext: Bool { index + 1 < entries.count }
+    public var hasPrevious: Bool {
+        if let focus = focusedWorkingSet { return focus.previousIndex(before: index) != nil }
+        return index > 0
+    }
+    public var hasNext: Bool {
+        if let focus = focusedWorkingSet { return focus.nextIndex(after: index) != nil }
+        return index + 1 < entries.count
+    }
     public var missingCount: Int { entries.lazy.filter(\.isMissing).count }
     public var visibleReviewID: UUID? { reviewIsVisible && phase != .retired ? reviewID : nil }
 
@@ -210,6 +221,7 @@ public struct PinkhaResearchQuestionStudy: Sendable {
                              target: current, epoch: epoch, targetIndex: index,
                              capturedEntries: entries)
         action = request
+        cardRevision = UUID()
         phase = .checking
         return request
     }
@@ -242,10 +254,10 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         switch kind {
         case .previous:
             guard hasPrevious else { return nil }
-            targetIndex = index - 1
+            targetIndex = focusedWorkingSet?.previousIndex(before: index) ?? index - 1
         case .next:
             guard hasNext else { return nil }
-            targetIndex = index + 1
+            targetIndex = focusedWorkingSet?.nextIndex(after: index) ?? index + 1
         case .open, .edit:
             guard !current.isMissing else { return nil }
             targetIndex = index
@@ -255,8 +267,10 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         }
         let request = Action(id: UUID(), sessionID: id, snapshotID: snapshotID,
                              scope: scope, kind: kind, source: current, target: entries[targetIndex],
-                             epoch: epoch, targetIndex: targetIndex, capturedEntries: nil)
+                             epoch: epoch, targetIndex: targetIndex,
+                             capturedEntries: focusedWorkingSet == nil ? nil : entries)
         action = request
+        cardRevision = UUID()
         phase = .checking
         return request
     }
@@ -268,6 +282,13 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         guard phase == .checking, request.kind != .changeState, matches(request) else { return false }
         index = request.targetIndex
         navigationIndex = nil
+        if let focusedSelection = request.focusedSelection {
+            focusedWorkingSet = focusedSelection
+            focusRevision = UUID()
+        }
+        // Retire earlier rendered actions without changing the original
+        // content-ID contract used by removal and state-write continuations.
+        cardRevision = UUID()
         if request.kind == .edit {
             phase = .dismissingReview
             reviewIsVisible = false
@@ -285,6 +306,7 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         action = nil
         navigationIndex = nil
         needsRefresh = true
+        cardRevision = UUID()
         phase = .reviewing
         if !reviewIsVisible { showReview() }
         return true
@@ -387,6 +409,17 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         }
         entries = refreshed
         self.snapshotID = snapshotID
+        if let focus = focusedWorkingSet {
+            focusedWorkingSet = FocusedWorkingSet(
+                filter: focus.filter,
+                matchingEntries: focus.filter.matchingEntries(in: refreshed, scope: scope),
+                capturedEntries: refreshed)
+            focusRevision = UUID()
+        }
+        // Keep the original content-ID/removal continuation contract. The
+        // accepted snapshot and local card revision retire old rendered actions.
+        // Becoming hidden never auto-advances the original full position.
+        cardRevision = UUID()
         needsRefresh = false
         epoch = UUID()
         refresh = nil
@@ -399,6 +432,7 @@ public struct PinkhaResearchQuestionStudy: Sendable {
     public mutating func fail(_ request: Refresh) -> Bool {
         guard phase == .refreshing, matches(request) else { return false }
         refresh = nil
+        cardRevision = UUID()
         phase = .reviewing
         if !reviewIsVisible { showReview() }
         return true
@@ -413,6 +447,9 @@ public struct PinkhaResearchQuestionStudy: Sendable {
         refresh = nil
         navigationIndex = nil
         reviewContentID = UUID()
+        focusedWorkingSet = nil
+        focusRevision = UUID()
+        cardRevision = UUID()
         epoch = UUID()
     }
 
@@ -421,6 +458,7 @@ public struct PinkhaResearchQuestionStudy: Sendable {
                               originatingReviewID: reviewIsVisible ? reviewID : nil)
         refresh = request
         needsRefresh = true
+        cardRevision = UUID()
         phase = .refreshing
         return request
     }
@@ -515,22 +553,7 @@ extension PinkhaResearchQuestionStudy {
             capturedMissingCount = study.entries.lazy.filter(\.isMissing).count
             reviewID = study.reviewID
 
-            // The existing board supplies the actual query/type/state matching.
-            // Build it once per accepted input/filter, never once for each row.
-            let matches = PinkhaResearchBoardProjection(
-                spaceID: study.scope.spaceID, sources: [],
-                questions: study.entries.map(\.question), related: nil,
-                query: filter.query, includesResolved: filter.includesResolved,
-                questionKind: filter.questionKind)
-            let matchingIDs = Set(matches.questions.map(\.id))
-            entries = study.entries.filter { entry in
-                guard matchingIDs.contains(entry.id) else { return false }
-                switch filter.availability {
-                case .all: return true
-                case .available: return !entry.isMissing
-                case .missing: return entry.isMissing
-                }
-            }
+            entries = filter.matchingEntries(in: study.entries, scope: study.scope)
             visibleIDs = Set(entries.map(\.id))
         }
 
@@ -565,5 +588,112 @@ extension PinkhaResearchQuestionStudy {
                 return index.originQuestionID
             }
         }
+    }
+}
+
+
+// MARK: - Sustained focused study with complete captured authority
+
+extension PinkhaResearchQuestionStudy.NavigationFilter {
+    /// Shared by the original index and the accepted focused view. The original
+    /// board performs query/kind/state matching once per accepted input/filter.
+    fileprivate func matchingEntries(
+        in entries: [PinkhaResearchQuestionStudy.Entry],
+        scope: PinkhaResearchQuestionStudy.Scope
+    ) -> [PinkhaResearchQuestionStudy.Entry] {
+        let matches = PinkhaResearchBoardProjection(
+            spaceID: scope.spaceID, sources: [],
+            questions: entries.map(\.question), related: nil,
+            query: query, includesResolved: includesResolved,
+            questionKind: questionKind)
+        let matchingIDs = Set(matches.questions.map(\.id))
+        return entries.filter { entry in
+            guard matchingIDs.contains(entry.id) else { return false }
+            switch availability {
+            case .all: return true
+            case .available: return !entry.isMissing
+            case .missing: return entry.isMissing
+            }
+        }
+    }
+}
+
+extension PinkhaResearchQuestionStudy {
+    /// A local navigation subset, never a replacement authority input. Its
+    /// indices always refer to the complete captured entries in original order.
+    public struct FocusedWorkingSet: Sendable, Identifiable {
+        public let id = UUID()
+        public let filter: NavigationFilter
+        public let questionIDs: [UUID]
+        public let capturedCount: Int
+        private let indices: [Int]
+        private let membership: Set<UUID>
+
+        fileprivate init(filter: NavigationFilter, matchingEntries: [Entry],
+                         capturedEntries: [Entry]) {
+            let matchingIDs = Set(matchingEntries.map(\.id))
+            let positions = capturedEntries.indices.filter { matchingIDs.contains(capturedEntries[$0].id) }
+            self.filter = filter
+            membership = matchingIDs
+            indices = positions
+            questionIDs = positions.map { capturedEntries[$0].id }
+            capturedCount = capturedEntries.count
+        }
+
+        public func contains(_ questionID: UUID) -> Bool { membership.contains(questionID) }
+        public func position(of questionID: UUID) -> Int? { questionIDs.firstIndex(of: questionID) }
+
+        fileprivate func previousIndex(before index: Int) -> Int? { indices.last { $0 < index } }
+        fileprivate func nextIndex(after index: Int) -> Int? { indices.first { $0 > index } }
+    }
+
+    /// Captured when the actual review actions are rendered, before admission.
+    /// This is local presentation identity; native authorization stays original.
+    public struct RenderedCard: Equatable, Sendable {
+        public let sessionID: UUID
+        public let questionID: UUID
+        public let snapshotID: UUID
+        public let reviewID: UUID
+        public let contentID: UUID
+        public let focusRevision: UUID
+        public let cardRevision: UUID
+    }
+
+    public var renderedCard: RenderedCard {
+        .init(sessionID: id, questionID: current.id, snapshotID: snapshotID,
+              reviewID: reviewID, contentID: reviewContentID,
+              focusRevision: focusRevision, cardRevision: cardRevision)
+    }
+
+    public func acceptsRenderedCard(_ card: RenderedCard) -> Bool {
+        phase == .reviewing && reviewIsVisible && navigationIndex == nil
+            && card == renderedCard
+    }
+
+    /// Explicitly studies the displayed matches. A current matching question is
+    /// retained; otherwise the first actual displayed UUID is the initial target.
+    /// The existing Action checks every captured payload before focus acceptance.
+    public mutating func beginFocusedStudy(
+        from projection: FilteredNavigationIndex, currentFilter: NavigationFilter
+    ) throws -> Action? {
+        try projection.validate(in: self, currentFilter: currentFilter)
+        guard let first = projection.entries.first else { return nil }
+        let target = projection.entries.contains { $0.id == current.id } ? current.id : first.id
+        guard var request = beginSelection(target, from: projection.index) else { return nil }
+        request.focusedSelection = FocusedWorkingSet(
+            filter: currentFilter, matchingEntries: projection.entries, capturedEntries: entries)
+        action = request
+        return request
+    }
+
+    /// Clearing a focus is a local display change. It keeps the current accepted
+    /// question, full UUID order and any refresh requirement; it is not a read ACK.
+    @discardableResult
+    public mutating func clearFocusedWorkingSet(from card: RenderedCard) -> Bool {
+        guard acceptsRenderedCard(card), focusedWorkingSet != nil else { return false }
+        focusedWorkingSet = nil
+        focusRevision = UUID()
+        reviewContentID = UUID()
+        return true
     }
 }

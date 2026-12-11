@@ -114,6 +114,32 @@ final class PinkhaResearchQuestionStudySession {
             return
         }
         guard let request = state.beginSelection(questionID, from: ticket) else { return }
+        checkSelection(request)
+    }
+
+    /// Explicit focus admission uses the same original asynchronous native read
+    /// as an ordinary index selection. A filter never becomes native authority.
+    @discardableResult
+    func beginFocusedStudy(_ projection: PinkhaResearchQuestionStudy.FilteredNavigationIndex,
+                           filter: PinkhaResearchQuestionStudy.NavigationFilter) -> Bool {
+        guard state.navigationIndex?.id == projection.index.id else { return false }
+        guard isCurrent else {
+            if state.invalidateNavigationIndex(projection.index) { error = PinkhaResearchError.missingItem }
+            return false
+        }
+        do {
+            guard let request = try state.beginFocusedStudy(from: projection, currentFilter: filter) else {
+                return false
+            }
+            checkSelection(request)
+            return true
+        } catch {
+            self.error = error
+            return false
+        }
+    }
+
+    private func checkSelection(_ request: PinkhaResearchQuestionStudy.Action) {
         error = nil
         taskID = request.id
         task = Task {
@@ -130,6 +156,24 @@ final class PinkhaResearchQuestionStudySession {
                 if state.fail(request) { self.error = error }
             }
         }
+    }
+
+    /// Used by every actual card Button/acknowledgement closure. Capture the
+    /// rendered card before admission instead of sampling whichever card is now
+    /// current when a retained callback eventually runs.
+    func reviewAction(_ command: PinkhaResearchQuestionStudyCardActions.Command,
+                      from card: PinkhaResearchQuestionStudy.RenderedCard) -> @MainActor () -> Void {
+        PinkhaResearchQuestionStudyCardActions(boundary: .init(
+            study: { [weak self] in self?.state },
+            isCurrent: { [weak self] in self?.isCurrent == true },
+            canEdit: { [weak self] in self?.model.canEdit() == true },
+            perform: { [weak self] kind, content in self?.performFromReview(kind, contentID: content) },
+            refresh: { [weak self] content in self?.refreshFromReview(contentID: content) },
+            changeState: { [weak self] content in self?.changeStateFromReview(contentID: content) },
+            showIndex: { [weak self] content in self?.showIndex(from: content) },
+            removalCompleted: { [weak self] entry, content in self?.removalCompleted(entry, contentID: content) },
+            clearFocus: { [weak self] rendered in _ = self?.state.clearFocusedWorkingSet(from: rendered) }
+        )).action(command, from: card)
     }
 
     private func acceptsReviewCallback(_ contentID: UUID) -> Bool {
@@ -231,6 +275,10 @@ struct PinkhaResearchQuestionStudyControls {
 
 struct PinkhaResearchQuestionStudyView: View {
     let session: PinkhaResearchQuestionStudySession
+    @Environment(\.locale) private var locale
+
+    private var he: Bool { locale.language.languageCode?.identifier == "he" }
+    private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
 
     private struct ContentID: Hashable {
         let question: UUID
@@ -242,30 +290,85 @@ struct PinkhaResearchQuestionStudyView: View {
         let state = session.state
         let contentID = state.reviewContentID
         let entry = state.current
+        let card = state.renderedCard
         Group {
             if let ticket = state.navigationIndex {
                 PinkhaResearchQuestionStudyIndexView(session: session, ticket: ticket)
                     .id(ticket.id)
             } else {
-                PinkhaResearchQuestionReviewView(model: session.model, question: state.current.question,
+                VStack(spacing: 0) {
+                    if let focus = state.focusedWorkingSet {
+                        focusedSummary(focus, state: state, card: card)
+                    }
+                    PinkhaResearchQuestionReviewView(model: session.model, question: state.current.question,
                     study: .init(position: state.index + 1, count: state.entries.count,
                                  missingCount: state.missingCount, isMissing: state.current.isMissing,
                                  isCurrent: session.isCurrent, isBusy: session.isBusy,
                                  hasPrevious: state.hasPrevious, hasNext: state.hasNext, error: session.error,
-                                 previous: { session.performFromReview(.previous, contentID: contentID) },
-                                 next: { session.performFromReview(.next, contentID: contentID) },
-                                 open: { session.performFromReview(.open, contentID: contentID) },
-                                 edit: { session.performFromReview(.edit, contentID: contentID) },
-                                 refresh: { session.refreshFromReview(contentID: contentID) },
-                                 showIndex: { session.showIndex(from: contentID) },
-                                 removalCompleted: { session.removalCompleted(entry, contentID: contentID) },
-                                 changeState: { session.changeStateFromReview(contentID: contentID) },
+                                 previous: session.reviewAction(.perform(.previous), from: card),
+                                 next: session.reviewAction(.perform(.next), from: card),
+                                 open: session.reviewAction(.perform(.open), from: card),
+                                 edit: session.reviewAction(.perform(.edit), from: card),
+                                 refresh: session.reviewAction(.refresh, from: card),
+                                 showIndex: session.reviewAction(.showIndex, from: card),
+                                 removalCompleted: session.reviewAction(.removalCompleted(entry), from: card),
+                                 changeState: session.reviewAction(.changeState, from: card),
                                  isSavingState: state.phase == .savingState))
                     .id(ContentID(question: state.current.id, snapshot: state.snapshotID,
                                   reviewContent: contentID))
+                }
             }
         }
         .accessibilityIdentifier("pinkha-question-study")
+    }
+
+    private func focusedSummary(_ focus: PinkhaResearchQuestionStudy.FocusedWorkingSet,
+                                state: PinkhaResearchQuestionStudy,
+                                card: PinkhaResearchQuestionStudy.RenderedCard) -> some View {
+        VStack(alignment: .leading, spacing: 6) {
+            AnytypeText(tr("לימוד ממוקד: \(focus.questionIDs.count) מתוך \(focus.capturedCount)",
+                           "Focused study: \(focus.questionIDs.count) of \(focus.capturedCount)"),
+                        style: .caption1Regular)
+                .accessibilityIdentifier("pinkha-question-study-focus-count")
+            if let position = focus.position(of: state.current.id) {
+                AnytypeText(tr("קושיה \(position + 1) בתוצאות הסינון",
+                               "Question \(position + 1) in the matches"), style: .caption1Regular)
+            } else {
+                AnytypeText(focus.questionIDs.isEmpty
+                    ? tr("אין התאמות בקריאה האחרונה. הקושיה הנוכחית והסבב המלא נשמרו.",
+                         "No matches in the last accepted read. The current question and full working set are retained.")
+                    : tr("הקושיה הנוכחית אינה תואמת לסינון. הקודם והבא עוברים להתאמות בסדר המקורי.",
+                         "This question no longer matches. Previous and Next use matching questions in the original order."),
+                    style: .caption1Regular)
+                    .accessibilityIdentifier("pinkha-question-study-focus-outside")
+            }
+            AnytypeText(focusDescription(focus.filter), style: .caption1Regular)
+                .foregroundStyle(Color.Text.secondary)
+                .accessibilityIdentifier("pinkha-question-study-focus-criteria")
+            Button(tr("חזרה לסבב המלא", "Return to full working set"),
+                   action: session.reviewAction(.clearFocus, from: card))
+                .disabled(session.isBusy || !session.isCurrent)
+                .accessibilityIdentifier("pinkha-question-study-focus-clear")
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding()
+    }
+
+    private func focusDescription(_ filter: PinkhaResearchQuestionStudy.NavigationFilter) -> String {
+        var parts: [String] = []
+        if filter.query.contains(where: { !$0.isWhitespace }) { parts.append(filter.query) }
+        if let kind = filter.questionKind {
+            parts.append(PinkhaResearchQuestionKindText.label(kind, hebrew: he))
+        } else { parts.append(tr("כל הסוגים", "All kinds")) }
+        parts.append(filter.includesResolved
+            ? tr("כולל קושיות שנפתרו", "Including resolved questions")
+            : tr("קושיות פתוחות בלבד", "Open questions only"))
+        switch filter.availability {
+        case .all: parts.append(tr("כולל קושיות חסרות", "Including absent questions"))
+        case .available: parts.append(tr("קיימות בקריאה האחרונה", "Present in the last read"))
+        case .missing: parts.append(tr("חסרות בקריאה האחרונה", "Absent from the last read"))
+        }
+        return parts.joined(separator: " · ")
     }
 }
 
@@ -283,6 +386,7 @@ final class PinkhaResearchQuestionStudyFilterPresentation {
         let isCurrent: @MainActor () -> Bool
         /// True means the original session entered checking, not read acceptance.
         let select: @MainActor (UUID, Study.NavigationIndex) -> Bool
+        var beginFocusedStudy: @MainActor (Projection, Filter) -> Bool = { _, _ in false }
     }
 
     private let boundary: Boundary
@@ -306,6 +410,7 @@ final class PinkhaResearchQuestionStudyFilterPresentation {
         isRetired = false
         isAdmitting = false
         error = nil
+        if let focus = study.focusedWorkingSet { filter = focus.filter }
         rebuild(index, study: study)
     }
 
@@ -364,6 +469,31 @@ final class PinkhaResearchQuestionStudyFilterPresentation {
                 // begins its real authorized asynchronous read.
                 self.isAdmitting = true
                 if !self.boundary.select(id, rendered.index) {
+                    self.isAdmitting = false
+                    self.error = PinkhaResearchError.missingItem
+                }
+            } catch {
+                if self.accepts(rendered, visit: visit) { self.error = error }
+            }
+        }
+    }
+
+    /// This exact factory supplies the explicit Study these matches Button.
+    /// Ordinary row selection and Return retain their previous behavior.
+    func focusedStudyAction(from rendered: Projection) -> @MainActor () -> Void {
+        let visit = visitID
+        var used = false
+        return { [weak self] in
+            guard !used else { return }
+            used = true
+            guard !Task.isCancelled, let self,
+                  self.accepts(rendered, visit: visit), self.canEditFilter,
+                  !rendered.entries.isEmpty, let study = self.boundary.study() else { return }
+            do {
+                try rendered.validate(in: study, currentFilter: self.filter)
+                self.error = nil
+                self.isAdmitting = true
+                if !self.boundary.beginFocusedStudy(rendered, self.filter) {
                     self.isAdmitting = false
                     self.error = PinkhaResearchError.missingItem
                 }
@@ -466,6 +596,9 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
                 session.select(id, from: index)
                 return session.state.phase == .checking
                     && session.state.navigationIndex?.id == index.id
+            },
+            beginFocusedStudy: { [weak session] projection, filter in
+                session?.beginFocusedStudy(projection, filter: filter) == true
             })))
     }
 
@@ -488,6 +621,10 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
                                     style: .caption1Regular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-question-study-filter-count")
+                        Button(tr("לימוד תוצאות הסינון", "Study these matches"),
+                               action: navigation.focusedStudyAction(from: rendered))
+                            .disabled(!canSelect || rendered.entries.isEmpty)
+                            .accessibilityIdentifier("pinkha-question-study-focus-begin")
                     }
                     if !session.isCurrent {
                         AnytypeText(tr("הרשימה השתנתה או אינה זמינה. חזור לקושיה ורענן את הסבב.",
@@ -618,5 +755,73 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
         .onDisappear { navigation.retire(in: ticket) }
         .presentationDetents([.medium, .large])
         .accessibilityIdentifier("pinkha-question-study-index-list")
+    }
+}
+
+
+/// Production callback factory used by the original Session and actual card
+/// controls. A value boundary retains weak session closures, not a replacement
+/// model or editor. Tests exercise this exact admission path with original Core.
+@MainActor
+struct PinkhaResearchQuestionStudyCardActions {
+    typealias Study = PinkhaResearchQuestionStudy
+
+    enum Command {
+        case perform(Study.ActionKind), refresh, changeState, showIndex
+        case removalCompleted(Study.Entry), clearFocus
+    }
+
+    struct Boundary {
+        let study: @MainActor () -> Study?
+        let isCurrent: @MainActor () -> Bool
+        let canEdit: @MainActor () -> Bool
+        let perform: @MainActor (Study.ActionKind, UUID) -> Void
+        let refresh: @MainActor (UUID) -> Void
+        let changeState: @MainActor (UUID) -> Void
+        let showIndex: @MainActor (UUID) -> Void
+        let removalCompleted: @MainActor (Study.Entry, UUID) -> Void
+        let clearFocus: @MainActor (Study.RenderedCard) -> Void
+    }
+
+    private let boundary: Boundary
+    init(boundary: Boundary) { self.boundary = boundary }
+
+    func action(_ command: Command, from card: Study.RenderedCard) -> @MainActor () -> Void {
+        let boundary = boundary
+        var used = false
+        return {
+            guard !used else { return }
+            used = true
+            guard let study = boundary.study(), study.acceptsRenderedCard(card) else { return }
+            if case .removalCompleted(let expected) = command {
+                // This is the existing successful write callback, not a new
+                // request. Cancellation never rewrites an acknowledged result.
+                guard study.current == expected else { return }
+                boundary.removalCompleted(expected, card.contentID)
+                return
+            }
+            guard !Task.isCancelled else { return }
+            if case .refresh = command {
+                // A stale snapshot must still be able to request its real read.
+                boundary.refresh(card.contentID)
+                return
+            }
+            guard boundary.isCurrent(),
+                  boundary.study()?.acceptsRenderedCard(card) == true else { return }
+            switch command {
+            case .perform(let kind):
+                guard kind != .edit || boundary.canEdit() else { return }
+                boundary.perform(kind, card.contentID)
+            case .changeState:
+                guard boundary.canEdit() else { return }
+                boundary.changeState(card.contentID)
+            case .showIndex:
+                boundary.showIndex(card.contentID)
+            case .clearFocus:
+                boundary.clearFocus(card)
+            case .refresh, .removalCompleted:
+                break
+            }
+        }
     }
 }
