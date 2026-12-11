@@ -315,7 +315,7 @@ struct PinkhaFootnoteNavigatorView: View {
         guard let failure = error as? PinkhaFootnoteNavigator.Failure else {
             return PinkhaAuthoringMessages.message(for: error)
         }
-        switch failure {
+        return switch failure {
         case .wrongDocument: tr("זהות המסמך השתנתה. פתח מחדש את הנווט.", "The document identity changed. Reopen the navigator.")
         case .missingRow, .hiddenRow: tr("ההערה אינה נמצאת עוד ברשימה הנבחרת.", "The note is no longer in the selected list.")
         case .changedSource: tr("המסמך השתנה. רענן לפני פתיחת ההערה.", "The document changed. Refresh before opening the note.")
