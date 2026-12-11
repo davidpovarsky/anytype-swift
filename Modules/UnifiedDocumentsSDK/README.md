@@ -37,7 +37,7 @@ Call `read(selection)`, let the user choose from `snapshot.editableBlockIDs`, th
 call `editorProjection(in: snapshot, blockID: selectedID)` on that adapter.
 Keep the typed reference, revision and opaque state together. The adapter uses
 its original owner checks and returns its existing snapshot and projection.
-Reopen the reference after changing owners. Saving stays in the host.
+Reopen the reference after changing owners.
 
 The standalone package also provides `UnifiedEditableBlocks.ordered`, the same
 ordered traversal the native snapshot uses. Supply key paths into the original
@@ -54,8 +54,32 @@ swiftc -swift-version 6 -emit-module -module-name CatalogConsumer -I "$bin" -I "
   Tests/UnifiedDocumentsSDKTests/CatalogConsumer.swift -o "$scratch/CatalogConsumer.swiftmodule"
 ```
 
-With the complete original host dependencies, run `swift test --filter DocumentCatalogTests`
+With the complete original host dependencies, run `swift test --filter DocumentCatalog`
 to exercise the same picker through the real adapter and the existing test backend.
+
+## Text-only saves from a standalone consumer
+
+A host can inject its existing adapter as `UnifiedDocumentTextEditing` for a
+consumer that needs to submit text edits. A reader or listing requires no
+write methods. The [consumer example](Tests/UnifiedDocumentsSDKTests/CatalogConsumer.swift)
+compiles with only the catalog package.
+
+1. Keep the original typed projection, or restore its exact opaque bytes with
+   `editorProjection(opaqueState:)` and match the document, block and revision
+   to the user's selection.
+2. Use `UnifiedTextEditInput.accepts(_:operationID:)` for local input feedback.
+   Only the host can prepare and dispatch the edit. Call
+   `prepareTextEdit(from:source:operationID:)` with the original projection and
+   a stable operation UUID. Retain that same edit for the operation.
+3. Call `apply(_:)` once. If the outcome is uncertain, pass the retained edit
+   to `reconcileTextEdit(_:)` where supported. Leave unsupported or unresolved
+   writes pending for the owner. Never silently replay or refresh the revision.
+4. Preserve the original acknowledgement and its strength. The optional
+   current snapshot may contain a later edit. Historical acceptance alone
+   cannot confirm the current text or peer convergence.
+
+The host retains the native store, current permissions, conflict checks and
+offline journal. Title changes and combined saves remain separate.
 
 ## Attach and read
 

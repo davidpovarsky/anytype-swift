@@ -15,3 +15,8 @@ extension UnifiedDocumentSnapshot: UnifiedCatalogSnapshot {
 
 extension UnifiedEditorProjection: UnifiedCatalogProjection {}
 extension ManagedDocumentsAdapter: UnifiedDocumentReading {}
+
+extension UnifiedTextEdit: UnifiedCatalogTextEdit {}
+extension UnifiedAcknowledgement: UnifiedCatalogAcknowledgement {}
+extension UnifiedEditResult: UnifiedCatalogEditResult {}
+extension ManagedDocumentsAdapter: UnifiedDocumentTextEditing {}

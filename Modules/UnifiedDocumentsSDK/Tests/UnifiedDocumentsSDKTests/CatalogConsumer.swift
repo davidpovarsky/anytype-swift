@@ -1,4 +1,5 @@
 // This file also compiles in isolation, with only the catalog package available.
+import Foundation
 import UnifiedDocumentCatalog
 
 struct DocumentPicker<Source: UnifiedDocumentListing> {
@@ -20,5 +21,23 @@ extension DocumentPicker where Source: UnifiedDocumentReading {
 
     func projection(in snapshot: Source.Snapshot, blockID: String) throws -> Source.Projection {
         try source.editorProjection(in: snapshot, blockID: blockID)
+    }
+}
+
+extension DocumentPicker where Source: UnifiedDocumentTextEditing {
+    func restore(_ opaqueState: Data) throws -> Source.Projection {
+        try source.editorProjection(opaqueState: opaqueState)
+    }
+
+    func prepare(_ projection: Source.Projection, source text: String, operationID: UUID) throws -> Source.TextEdit {
+        try source.prepareTextEdit(from: projection, source: text, operationID: operationID)
+    }
+
+    func submit(_ edit: Source.TextEdit) async throws -> Source.EditResult {
+        try await source.apply(edit)
+    }
+
+    func reconcile(_ edit: Source.TextEdit) async throws -> Source.EditResult {
+        try await source.reconcileTextEdit(edit)
     }
 }

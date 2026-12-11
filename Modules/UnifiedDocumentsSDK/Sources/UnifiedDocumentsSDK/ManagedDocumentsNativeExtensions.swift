@@ -1,5 +1,6 @@
 import Foundation
 import PinkhaAnyEngine
+import UnifiedDocumentCatalog
 
 public struct UnifiedMetadataPatch: Codable, Sendable, Equatable {
     public let name: String?
@@ -141,11 +142,10 @@ extension ManagedDocumentsAdapter {
     /// It intentionally retains the original version/run instead of current ones.
     func originalTextMutationRequest(_ edit: UnifiedTextEdit) throws -> AnyJSON {
         try requireScope(edit.original.reference)
-        guard edit.operationID != UUID(uuid: (0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)),
+        guard UnifiedTextEditInput.accepts(edit.text, operationID: edit.operationID),
               UnifiedDocumentScope.validComponent(edit.blockID),
               !edit.original.nativeVersion.isEmpty, edit.original.nativeVersion.utf8.count <= 1024,
               !edit.original.engineStartedAt.isEmpty, edit.original.engineStartedAt.utf8.count <= 128,
-              edit.text.utf8.count <= 65_536, !edit.text.utf8.contains(0),
               edit.original.editableTextBlocks.contains(where: { $0.id == edit.blockID }) else {
             throw UnifiedDocumentFailure.invalidInput("original text mutation")
         }
