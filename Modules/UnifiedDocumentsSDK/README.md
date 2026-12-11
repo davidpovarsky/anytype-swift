@@ -1,4 +1,4 @@
-# UnifiedDocumentsSDK 0.1.2
+# UnifiedDocumentsSDK 0.1.6
 
 A Swift package over the existing Any/Anytype native engine, consumed by Notebook,
 Pinkha and Otzaria. It creates no document database, account, runtime or UI.
@@ -11,11 +11,41 @@ Pinkha and Otzaria. It creates no document database, account, runtime or UI.
   when attaching the offline queue.
 - Treat managed content and assets as server readable. Account, TLS, signatures,
   ACL, current native run admission and existing OS protection stay active.
-- Package version is `UnifiedDocumentsContract.version == "0.1.2"`. Pin the
+- Package version is `UnifiedDocumentsContract.version == "0.1.6"`. Pin the
   delivered experimental Git commit; release merging belongs to PRO-03.
 
 See [CONTRACT.md](CONTRACT.md) for guarantees and [INTEGRATION.md](INTEGRATION.md)
 for Notebook/Otzaria mapping.
+
+## Read-only document pickers
+
+A picker can depend on the nested [UnifiedDocumentCatalog](UnifiedDocumentCatalog)
+Swift package alone. Add that directory as a local package and import
+`UnifiedDocumentCatalog`. Pin the same source revision in the host and picker.
+The [standalone picker example](Tests/UnifiedDocumentsSDKTests/CatalogConsumer.swift)
+lists active documents, displays legacy rows without enabling selection and
+returns the original typed reference and continuation cursor.
+
+The host still links `UnifiedDocumentsSDK` and injects its existing
+`ManagedDocumentsAdapter` as the picker's `UnifiedDocumentListing`. The adapter
+forwards to the existing active query and returns its original page unchanged.
+Retain filters byte-for-byte across pages. Only a nil cursor ends pagination.
+Pass a selected reference back to the owning adapter for a validated read.
+Listing confers no access to document content, changes, migration or storage.
+Those operations and native owner checks remain in the original host graph.
+
+To check the picker without resolving Pinkha, run these commands from this directory.
+
+```sh
+scratch=$(mktemp -d)
+swift build --package-path UnifiedDocumentCatalog --scratch-path "$scratch"
+bin=$(swift build --package-path UnifiedDocumentCatalog --scratch-path "$scratch" --show-bin-path)
+swiftc -swift-version 6 -emit-module -module-name CatalogConsumer -I "$bin/Modules" \
+  Tests/UnifiedDocumentsSDKTests/CatalogConsumer.swift -o "$scratch/CatalogConsumer.swiftmodule"
+```
+
+With the complete original host dependencies, run `swift test --filter DocumentCatalogTests`
+to exercise the same picker through the real adapter and the existing test backend.
 
 ## Attach and read
 
