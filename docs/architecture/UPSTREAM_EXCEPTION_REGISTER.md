@@ -2058,3 +2058,28 @@ changing its order.
 The remaining host updates keep existing behavior while using the typed
 pasteboard options, the original HomePath equality, and a hash for the
 footnote identity. Property rows keep their existing actions and layout.
+
+
+## R107 physical iPad — original settings-only host chrome (2026-12-11)
+
+Owner instruction and screenshots: Asana 1221413952052883.
+Release source 6ac226ffc77bf46097418965706367df25ee847c; upstream develop observed
+7f4faf14b1d14274564a182c223d408527ce028f; pinned Hanlin
+73ff7415a09fa4884ac7dc7447e9a76a6b5c8548.
+Explicit owner request removes always-present engine/AI controls, retains the
+live-only SDK strip and uses native SettingsSectionItemView rows for engine
+selection and AI connection.
+
+Downstream-owned: PinkhaEngineSceneView, PinkhaEngineHost facade,
+PinkhaAnyNative root, PinkhaAnyUI library, PinkhaMigration localization.
+Narrow original host exceptions: SpaceHubCoordinatorView replaces topInset
+settings chrome with the existing SDK status strip and original settings
+routing; SettingsView mounts the SDK's existing settings form from a native row.
+No editor, engine, bridge protocol, permission, signing, migration writer,
+persistence or account contract changes. Requests are consumed after dismissal
+of the originating settings surface with scene/engine and migration source
+checks. Any mode reuses the same settings rows without reading the inactive
+Heart profile. Existing migration actions remain available.
+Rollback: revert the isolated commit including this appendix. Real App/Native
+compilation, UI, iPad/iPhone, HE/EN, live/inactive bridge, both engine
+directions, migration and TestFlight acceptance remain pending.

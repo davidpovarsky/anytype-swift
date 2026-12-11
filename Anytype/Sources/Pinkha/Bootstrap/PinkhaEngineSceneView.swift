@@ -515,6 +515,24 @@ final class PinkhaEngineSceneOwner {
         await drainCallbackSelection()
     }
 
+    /// Requests from Settings are consumed after its real dismissal.
+    func performSettingsRequest(_ request: PinkhaEngineSettingsRequest, for scene: String) async {
+        guard request.matches(engine: engine, scene: scene), visibleScenes.contains(scene),
+              !switching, engine != .any || anyWindow == scene else { return }
+        switch request.action {
+        case .select(let selected):
+            guard selected != engine else { return }
+            await select(selected, for: scene)
+        case .reviewMigrationSource:
+            guard engine == .heart, let expected = request.source,
+                  Self.sameSource(expected, PinkhaHeartSourceSelection.current()) else { return }
+            await captureSource(for: scene)
+        case .importedDocuments:
+            guard engine == .any else { return }
+            await showSavedImports(for: scene)
+        }
+    }
+
     func select(_ selected: PinkhaAppEngine, for scene: String) async {
         // An explicit user selection supersedes only the queued navigation.
         // Original MiniApps results remain retained by their existing owners.
@@ -650,25 +668,146 @@ final class PinkhaEngineSceneOwner {
     }
 }
 
+enum PinkhaEngineSettingsAction: Equatable {
+    case select(PinkhaAppEngine)
+    case reviewMigrationSource
+    case importedDocuments
+}
+
+struct PinkhaEngineSettingsRequest {
+    let origin: PinkhaAppEngine
+    let scene: String
+    let action: PinkhaEngineSettingsAction
+    let source: PinkhaHeartSourceSelection?
+
+    func matches(engine: PinkhaAppEngine, scene: String) -> Bool {
+        !scene.isEmpty && self.scene == scene && origin == engine
+    }
+}
+
+@MainActor
+struct PinkhaEngineSettingsContext {
+    let owner: PinkhaEngineSceneOwner
+    let scene: String
+
+    func request(_ action: PinkhaEngineSettingsAction) -> PinkhaEngineSettingsRequest {
+        .init(origin: owner.engine, scene: scene, action: action,
+              source: action == .reviewMigrationSource ? owner.currentSource : nil)
+    }
+
+    func perform(_ request: PinkhaEngineSettingsRequest) async {
+        await owner.performSettingsRequest(request, for: scene)
+    }
+}
+
+extension EnvironmentValues {
+    @Entry var pinkhaEngineSettingsContext: PinkhaEngineSettingsContext? = nil
+    @Entry var pinkhaEngineSettingsRequestHandler: (@MainActor (PinkhaEngineSettingsRequest) -> Void)? = nil
+}
+
+/// Use the existing Anytype settings row and keep selectors out of app chrome.
+@MainActor
+struct PinkhaEngineSettingsRows: View {
+    let context: PinkhaEngineSettingsContext
+    let onRequest: @MainActor (PinkhaEngineSettingsRequest) -> Void
+    @State private var choosesEngine = false
+
+    var body: some View {
+        SettingsSectionItemView(
+            name: PinkhaMigrationText.text("Engine"),
+            imageAsset: .Settings.spaces,
+            decoration: .arrow(text: context.owner.engine.name),
+            onTap: { choosesEngine = true }
+        )
+        .accessibilityIdentifier("pinkha.engine.selector")
+        .accessibilityValue(context.owner.engine.name)
+        .disabled(context.owner.switching)
+        .confirmationDialog(PinkhaMigrationText.text("Engine"), isPresented: $choosesEngine,
+                            titleVisibility: .visible) {
+            ForEach(PinkhaAppEngine.allCases) { engine in
+                Button(engine.name) { onRequest(context.request(.select(engine))) }
+                    .accessibilityIdentifier("pinkha.engine.select." + engine.rawValue)
+                    .disabled(engine == context.owner.engine)
+            }
+            Button(PinkhaMigrationText.text("Cancel"), role: .cancel) {}
+        }
+        if context.owner.engine == .heart {
+            SettingsSectionItemView(
+                name: PinkhaMigrationText.text("Review migration source"),
+                imageAsset: .Settings.fileStorage,
+                onTap: { onRequest(context.request(.reviewMigrationSource)) }
+            )
+            .accessibilityIdentifier("pinkha.engine.migration.review-source")
+            .disabled(context.owner.currentSource == nil || context.owner.sourceClosing || context.owner.switching)
+        } else {
+            SettingsSectionItemView(
+                name: PinkhaMigrationText.text("Imported documents"),
+                imageAsset: .Settings.fileStorage,
+                onTap: { onRequest(context.request(.importedDocuments)) }
+            )
+            .accessibilityIdentifier("pinkha.engine.migration.imported-documents")
+            .disabled(context.owner.anyWindow != context.scene || context.owner.migrationRunning ||
+                      context.owner.sourceClosing || context.owner.switching)
+        }
+    }
+}
+
+/// The embedded Any account remains independent. Reuse the original settings
+/// components without reading the inactive Heart profile.
+@MainActor
+private struct PinkhaEmbeddedEngineSettingsView: View {
+    @Environment(\.dismiss) private var dismiss
+    let context: PinkhaEngineSettingsContext
+    let onRequest: @MainActor (PinkhaEngineSettingsRequest) -> Void
+
+    var body: some View {
+        NavigationStack {
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 0) {
+                    SectionHeaderView(title: Loc.application)
+                    PinkhaEngineSettingsRows(context: context) { request in
+                        onRequest(request)
+                        dismiss()
+                    }
+                }
+                .padding(.horizontal, 20)
+            }
+            .background(Color.Background.primary)
+            .navigationTitle(Loc.settings)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) {
+                    Button(PinkhaMigrationText.text("Close")) { dismiss() }
+                }
+            }
+        }
+    }
+}
+
 @MainActor
 struct PinkhaEngineSceneView<HeartContent: View>: View {
     @State private var owner = PinkhaEngineSceneOwner.shared
     @Environment(\.scenePhase) private var scenePhase
     @SceneStorage("pinkha.app.engine-window.v1") private var scene = UUID().uuidString
+    @State private var pendingAnySettingsRequest: PinkhaEngineSettingsRequest?
     private let heart: HeartContent
+    private var settingsContext: PinkhaEngineSettingsContext { .init(owner: owner, scene: scene) }
+
+    private func anySettingsDidDismiss() {
+        guard let request = pendingAnySettingsRequest else { return }
+        pendingAnySettingsRequest = nil
+        let context = settingsContext
+        Task { await context.perform(request) }
+    }
 
     init(@ViewBuilder heart: () -> HeartContent) { self.heart = heart() }
 
     var body: some View {
-        // A physical row keeps the shared selector outside each engine's real
-        // UIKit navigation bar. A safe-area overlay at the common ZStack root
-        // lets embedded navigation bars keep their window-top coordinates.
+        // Restore the native window chrome. Only a deliberately active
+        // migration can occupy a contextual row above the original content.
         VStack(spacing: 0) {
-            engineBar
             migrationBar
             engineContent
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
-                .clipped()
         }
         .disabled(owner.switching)
         .sheet(isPresented: Binding(
@@ -841,13 +980,19 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
             // Keeping this subtree mounted preserves the original app's coordinator,
             // navigation, editor drafts and live native account while it is hidden.
             heart
+                .environment(\.pinkhaEngineSettingsContext, settingsContext)
                 .opacity(owner.engine == .heart ? 1 : 0)
                 .allowsHitTesting(owner.engine == .heart && !owner.switching)
                 .accessibilityHidden(owner.engine != .heart)
             if owner.engine == .any {
                 if owner.anyWindow == scene, let presentation = owner.anyPresentation {
-                    PinkhaEmbeddedAnyRootView(session: presentation)
-                        .environment(\.anyNativeImportedPropertiesResolver, owner.importedPropertiesResolver(for: scene))
+                    PinkhaEmbeddedAnyRootView(session: presentation, onSettingsDismissed: anySettingsDidDismiss) {
+                        PinkhaEmbeddedEngineSettingsView(context: settingsContext) { request in
+                            guard pendingAnySettingsRequest == nil else { return }
+                            pendingAnySettingsRequest = request
+                        }
+                    }
+                    .environment(\.anyNativeImportedPropertiesResolver, owner.importedPropertiesResolver(for: scene))
                 } else {
                     ContentUnavailableView {
                         Label(PinkhaMigrationText.text("This Space is open in another window"), systemImage: "rectangle.on.rectangle")
@@ -860,47 +1005,5 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
         }
     }
 
-    private var engineBar: some View {
-        HStack {
-            Text("Pinkha").font(.headline)
-            Spacer()
-            if owner.switching { ProgressView() }
-            Menu {
-                ForEach(PinkhaAppEngine.allCases) { engine in
-                    Button {
-                        Task { await owner.select(engine, for: scene) }
-                    } label: {
-                        Label(engine.name, systemImage: owner.engine == engine ? "checkmark.circle.fill" : "circle")
-                    }
-                    .accessibilityIdentifier("pinkha.engine.select." + engine.rawValue)
-                }
-                if owner.engine == .any {
-                    Divider()
-                    Button(PinkhaMigrationText.text("Imported documents"), systemImage: "tray.full") {
-                        Task { await owner.showSavedImports(for: scene) }
-                    }
-                    .disabled(owner.anyWindow != scene || owner.migrationRunning || owner.sourceClosing)
-                    .accessibilityIdentifier("pinkha.engine.migration.imported-documents")
-                }
-                if owner.engine == .heart {
-                    Divider()
-                    Button(PinkhaMigrationText.text("Review migration source"), systemImage: "doc.text.magnifyingglass") {
-                        Task { await owner.captureSource(for: scene) }
-                    }
-                    .accessibilityIdentifier("pinkha.engine.migration.review-source")
-                    .disabled(owner.currentSource == nil || owner.sourceClosing)
-                }
-            } label: {
-                Label(owner.engine.name, systemImage: "arrow.triangle.2.circlepath")
-            }
-            .accessibilityLabel(PinkhaMigrationText.text("Engine"))
-            .accessibilityValue(owner.engine.name)
-            .accessibilityIdentifier("pinkha.engine.selector")
-            .disabled(owner.switching)
-        }
-        .padding(.horizontal)
-        .frame(minHeight: 44)
-        .background(.ultraThinMaterial)
-    }
 }
 #endif

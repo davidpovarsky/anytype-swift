@@ -12,6 +12,11 @@ struct SpaceHubCoordinatorView: View {
     
     @State private var model: SpaceHubCoordinatorViewModel
     private let bridgeOwner: PinkhaHanlinBridgeWindowOwner
+    private enum SettingsSurface: Equatable { case application, profile }
+    #if PINKHA_DUAL_ENGINE_RUNTIME
+    @Environment(\.pinkhaEngineSettingsContext) private var engineSettingsContext
+    @State private var pendingEngineSettingsRequest: (surface: SettingsSurface, request: PinkhaEngineSettingsRequest)?
+    #endif
 
     /// Production passes the owner retained ABOVE this replaceable Home. The
     /// default remains useful for an unconfigured Preview without native auth.
@@ -30,8 +35,14 @@ struct SpaceHubCoordinatorView: View {
     @Namespace private var namespace
     
     var body: some View {
-        content
-            .hanlinBridgeHost(bridgeOwner.scene, settingsPlacement: .topInset)
+        // The SDK status strip owns live-lease visibility. Its inactive
+        // state has no content. A real row avoids overlaying UIKit controls.
+        VStack(spacing: 0) {
+            HanlinBridgeStatusStrip(snapshot: bridgeOwner.scene.snapshot,
+                                   openSettings: { model.onSelectAppSettings() })
+            content.frame(maxWidth: .infinity, maxHeight: .infinity)
+        }
+            .task(id: ObjectIdentifier(bridgeOwner.scene)) { await bridgeOwner.scene.observe() }
             .environment(\.pinkhaHanlinBridgeWindowOwner, bridgeOwner)
             .onChange(of: bridgeSource) { _, _ in bridgeOwner.suspend() }
             .task(id: bridgeSource) {
@@ -79,9 +90,8 @@ struct SpaceHubCoordinatorView: View {
             .anytypeSheet(isPresented: $model.showObjectIsNotAvailableAlert) {
                 ObjectIsNotAvailableAlert()
             }
-            .anytypeSheet(item: $model.profileData) {
-                ProfileView(info: $0)
-                    .pageNavigation(model.pageNavigation)
+            .anytypeSheet(item: $model.profileData, onDismiss: { finishEngineSettingsRequest(.profile) }) { data in
+                settingsHost(ProfileView(info: data).pageNavigation(model.pageNavigation), surface: .profile)
             }
             .anytypeSheet(item: $model.spaceProfileData) {
                 SpaceProfileView(info: $0)
@@ -115,9 +125,8 @@ struct SpaceHubCoordinatorView: View {
             .sheet(isPresented: $model.showSharingExtension) {
                 SharingExtensionCoordinatorView()
             }
-            .sheet(isPresented: $model.showAppSettings) {
-                SettingsCoordinatorView()
-                    .pageNavigation(model.pageNavigation)
+            .sheet(isPresented: $model.showAppSettings, onDismiss: { finishEngineSettingsRequest(.application) }) {
+                settingsHost(SettingsCoordinatorView().pageNavigation(model.pageNavigation), surface: .application)
             }
             .sheet(isPresented: $model.showQuickCapture, onDismiss: { model.quickCaptureDidDismiss() }) {
                 if let captureModel = model.quickCaptureModel {
@@ -173,6 +182,39 @@ struct SpaceHubCoordinatorView: View {
             }
     }
     
+    @ViewBuilder
+    private func settingsHost<Content: View>(_ content: Content, surface: SettingsSurface) -> some View {
+        #if PINKHA_DUAL_ENGINE_RUNTIME
+        content
+            .environment(\.pinkhaHanlinBridgeWindowOwner, bridgeOwner)
+            .environment(\.pinkhaEngineSettingsContext, engineSettingsContext)
+            .environment(\.pinkhaEngineSettingsRequestHandler, { request in
+                guard pendingEngineSettingsRequest == nil else { return }
+                switch surface {
+                case .application:
+                    guard model.showAppSettings else { return }
+                    pendingEngineSettingsRequest = (surface, request)
+                    model.showAppSettings = false
+                case .profile:
+                    guard model.profileData != nil else { return }
+                    pendingEngineSettingsRequest = (surface, request)
+                    model.profileData = nil
+                }
+            })
+        #else
+        content.environment(\.pinkhaHanlinBridgeWindowOwner, bridgeOwner)
+        #endif
+    }
+
+    private func finishEngineSettingsRequest(_ surface: SettingsSurface) {
+        #if PINKHA_DUAL_ENGINE_RUNTIME
+        guard let pending = pendingEngineSettingsRequest, pending.surface == surface else { return }
+        pendingEngineSettingsRequest = nil
+        guard let context = engineSettingsContext else { return }
+        Task { await context.perform(pending.request) }
+        #endif
+    }
+
     private func searchOverlayHost(for item: some Hashable, @ViewBuilder content: () -> some View) -> some View {
         SearchOverlayHost(model: model, item: AnyHashable(item), content: content())
     }
