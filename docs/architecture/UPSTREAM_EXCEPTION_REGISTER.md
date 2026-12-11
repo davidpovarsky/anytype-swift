@@ -2008,3 +2008,34 @@ The existing rendered-card callback finding is corrected at the real Study contr
 Current original base is R106 92b01f063e32b757eac3e9870750bca252abbb0b, preserving its ordered faa8 + 5f508 ancestry and complete 254449-byte register prefix. The two source preimages and both new fixture absences are joined to its complete current canonical vectors. This is one author appendix; previous R89 and R91 entries are preserved exactly once.
 
 All 23 protected whole bodies and all 132 prior fixture methods (101 Core / 31 App) are retained unchanged. The new meaningful fixtures contain 32 Core and 37 App methods covering the actual Core transitions and production action factories, full hidden-input validation, A→B→A stale callbacks, original editor/ACK/refresh continuation, and suspended read retirement. No fixture count is a runtime result. Swift compilation, Core/App tests, mounted UI, Native and device acceptance remain **NOT_RUN**. Source publication and independent source review do not replace those acceptance gates.
+
+
+## Pinkha TestFlight without local peer discovery — 2026-12-11
+
+Release base: Pinkha 7e721162456b89bf057a46d27f1ad1b1d3eaea97.
+This reapplies the previously reviewed release overlay from
+dfed8b31e11e0358d8199032fb2fc2fc14a541ac, whose upstream baseline
+was 7f4faf14b1d14274564a182c223d408527ce028f. The Release
+configuration supplies the local discovery switch. The two original host
+hooks read that switch while assembling global services before account
+startup and while constructing the existing Account.Select request.
+Account.Create already suppresses automatic discovery. The original
+bootstrap and RPC remain responsible for cloud and custom server settings.
+
+The separate Pinkha proxy occupies the existing platform discovery slot
+and performs no peer discovery. An entitlement-only change or skipping the
+existing Bonjour service would leave Heart free to fall back to zeroconf.
+The compiled Heart input's discovery selector and provider match the
+published originals byte for byte. Exact Account.Select source was read
+from the original carrier at SHA-256
+814b9c0a857df43032bf96c3fd1869570db2abfa5b25f0ceca6b798db3ed8dbd.
+The source keeps network mode, configured server path, storage root,
+credential and preferred-Space arguments intact. The Go framework is reused.
+
+The Release overlay also selects the existing distribution profiles for
+the application and its three extensions. Its Info.plist omits the inherited
+export-exemption value pending an accurate Apple compliance determination.
+Validation evidence belongs to this release checkpoint. Reverting the
+operative overlay and this entry restores the previous source and signing
+configuration. The original checkout and on-device data are outside this
+isolated release workspace.

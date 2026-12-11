@@ -101,7 +101,7 @@ final class AuthMiddleService: AuthMiddleServiceProtocol {
             let response = try await ClientCommands.accountSelect(.with {
                 $0.id = id
                 $0.rootPath = rootPath
-                $0.disableLocalNetworkSync = false
+                $0.disableLocalNetworkSync = Bundle.main.object(forInfoDictionaryKey: "PinkhaDisableLocalPeerDiscovery") as? String == "YES"
                 $0.networkMode = networkMode
                 $0.networkCustomConfigFilePath = configPath ?? ""
                 $0.joinStreamURL = joinStreamUrl

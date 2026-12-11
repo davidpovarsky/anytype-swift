@@ -22,7 +22,9 @@ final class GlobalServicesConfiguration: AppConfiguratorProtocol {
 
     func configure() {
         // Before any account starts: middleware picks native discovery or its zeroconf fallback at account start
-        if FeatureFlags.nativeLocalDiscovery {
+        if Bundle.main.object(forInfoDictionaryKey: "PinkhaDisableLocalPeerDiscovery") as? String == "YES" {
+            DiscoveryProxyAdapter.shared.install(PinkhaDisabledLocalDiscovery())
+        } else if FeatureFlags.nativeLocalDiscovery {
             DiscoveryProxyAdapter.shared.install(bonjourDiscoveryService)
             bonjourDiscoveryService.start()
         }
