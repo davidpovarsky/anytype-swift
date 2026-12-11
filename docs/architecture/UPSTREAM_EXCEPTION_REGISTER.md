@@ -2039,3 +2039,22 @@ Validation evidence belongs to this release checkpoint. Reverting the
 operative overlay and this entry restores the previous source and signing
 configuration. The original checkout and on-device data are outside this
 isolated release workspace.
+
+
+## R107 internal archive compiler repairs
+
+The ccd94b8f release candidate reached Anytype compilation on Xcode 27.2.
+The existing native row lookup now has module scope so the original Pinkha
+navigation and table reveal can use the editor’s snapshot. Its lookup,
+identity and nil handling are unchanged. Reverting this exception moves
+the method back to the private extension.
+
+The release target matches the C++ interoperability of the Hanlin and
+Pinkha engine modules it imports. Main actor annotations follow the
+isolation of the existing editor and UI state. The remaining repairs
+unwrap the original conversion result, compare complete document type
+identifiers, and split the existing SwiftUI modifier chain without
+changing its order.
+The remaining host updates keep existing behavior while using the typed
+pasteboard options, the original HomePath equality, and a hash for the
+footnote identity. Property rows keep their existing actions and layout.

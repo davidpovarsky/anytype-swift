@@ -99,7 +99,7 @@ enum PinkhaLinkedWriting {
                             }
                             let targetDetails = try ObjectDetails(protobufStruct: targetRow.details)
                             guard exact(targetDetails.spaceId, spaceID), !targetDetails.isDeleted,
-                                  !targetDetails.isArchived, targetDetails.type.contains(where: { supported.contains($0) }) else {
+                                  !targetDetails.isArchived, supported.contains(where: { exact($0, targetDetails.type) }) else {
                                 throw Failure.wrongType
                             }
                             // Take the insertion destination from the current native

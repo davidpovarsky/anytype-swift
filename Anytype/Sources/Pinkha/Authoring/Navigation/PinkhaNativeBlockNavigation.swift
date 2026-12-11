@@ -39,6 +39,7 @@ enum PinkhaNativeBlockNavigationError: Error, LocalizedError {
 enum PinkhaNativeBlockNavigation {
     /// A bounded operation's original UI identity, reusable across an earlier
     /// asynchronous anchor lookup. It grants no additional document authority.
+    @MainActor
     final class Context {
         enum PresentationRequirement: Equatable {
             /// A retained request awaiting its own sheet's actual dismissal.

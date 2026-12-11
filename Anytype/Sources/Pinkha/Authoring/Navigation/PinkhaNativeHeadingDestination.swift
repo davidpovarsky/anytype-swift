@@ -18,6 +18,7 @@ enum PinkhaNativeHeadingDestination {
 
     /// One selected-heading read. The destination list stores lightweight native
     /// headings, not a complete ancestor path or serialized subtree per row.
+    @MainActor
     struct Catalog {
         let blockID: String
         let title: String

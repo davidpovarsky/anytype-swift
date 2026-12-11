@@ -24,12 +24,14 @@ struct SelectPropertyListView: View {
             isClearAvailable: viewModel.canClear,
             isCreateAvailable: viewModel.canMutate,
             listContent: {
-                workflowStatus
-                ForEach(viewModel.options) { option in
-                    optionRow(with: option)
+                Group {
+                    workflowStatus
+                    ForEach(viewModel.options) { option in
+                        optionRow(with: option)
+                    }
+                    .onDelete { viewModel.onOptionDelete(with: $0) }
+                    .deleteDisabled(!viewModel.canMutate)
                 }
-                .onDelete { viewModel.onOptionDelete(with: $0) }
-                .deleteDisabled(!viewModel.canMutate)
             },
             onCreate: { viewModel.onCreate(with: $0) },
             onClear: { _ = viewModel.onClear() }

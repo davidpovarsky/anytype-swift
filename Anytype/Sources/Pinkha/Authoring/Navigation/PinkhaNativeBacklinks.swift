@@ -49,6 +49,7 @@ enum PinkhaNativeBacklinks {
         return property
     }
 
+    @MainActor
     final class Request {
         private let context: PinkhaNativeBlockNavigation.Context
         private let propertyID: String

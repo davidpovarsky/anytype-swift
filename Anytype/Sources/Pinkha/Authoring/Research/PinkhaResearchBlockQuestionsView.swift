@@ -159,7 +159,7 @@ final class PinkhaResearchBlockQuestionsSession {
             }
     }
 
-    deinit { readTask?.cancel() }
+    isolated deinit { readTask?.cancel() }
 
     var canInteract: Bool {
         !isRetired && !isBusy && presentation.child == nil && presentation.studySessionID == nil

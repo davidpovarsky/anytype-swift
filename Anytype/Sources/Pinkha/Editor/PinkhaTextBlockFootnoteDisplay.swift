@@ -4,13 +4,18 @@ import PinkhaKit
 
 /// The original row's document identity, carried by its normal configuration.
 /// A drawing offset is deliberately not part of this context.
-struct PinkhaTextBlockFootnoteContext: Sendable, Equatable {
+struct PinkhaTextBlockFootnoteContext: Sendable, Hashable {
     let spaceID: String
     let objectID: String
 
     nonisolated static func == (lhs: Self, rhs: Self) -> Bool {
         lhs.spaceID.utf8.elementsEqual(rhs.spaceID.utf8) &&
             lhs.objectID.utf8.elementsEqual(rhs.objectID.utf8)
+    }
+
+    nonisolated func hash(into hasher: inout Hasher) {
+        hasher.combine(spaceID)
+        hasher.combine(objectID)
     }
 }
 

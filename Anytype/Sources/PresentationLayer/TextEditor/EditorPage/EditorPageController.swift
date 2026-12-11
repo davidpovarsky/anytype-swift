@@ -745,17 +745,6 @@ private extension EditorPageController {
 #endif
     }
 
-    func dataSourceItem(for blockId: String) -> EditorItem? {
-        dataSource.snapshot().itemIdentifiers.first {
-            switch $0 {
-            case let .block(block):
-                return block.info.id == blockId
-            case .header, .system:
-                return false
-            }
-        }
-    }
-    
     @objc
     func tapOnListViewGestureRecognizerHandler() {
         guard collectionView.isEditing && !collectionView.isLocked && dividerCursorController.movingMode != .drum else { return }
@@ -934,4 +923,17 @@ private extension EditorPageController {
 
 private enum Constants {
     static let shakeUndoTriggerDuration: CGFloat = 1
+}
+
+extension EditorPageController {
+    func dataSourceItem(for blockId: String) -> EditorItem? {
+        dataSource.snapshot().itemIdentifiers.first {
+            switch $0 {
+            case let .block(block):
+                return block.info.id == blockId
+            case .header, .system:
+                return false
+            }
+        }
+    }
 }

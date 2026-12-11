@@ -502,8 +502,8 @@ enum PinkhaNativeExportSnapshot {
             throw Failure.invalidStructure
         }
         guard case .text = block.content else { return nil }
-        let raw = BlockInformationConverter.convert(information: block)
-        guard case .some(.text(let text)) = raw.content else { throw Failure.invalidStructure }
+        guard let raw = BlockInformationConverter.convert(information: block),
+              case .some(.text(let text)) = raw.content else { throw Failure.invalidStructure }
         return try textProjection(text, links: [:], spaceID: spaceID, objectID: objectID,
             forNavigation: true, requireExportSupport: { _ in }).0
     }

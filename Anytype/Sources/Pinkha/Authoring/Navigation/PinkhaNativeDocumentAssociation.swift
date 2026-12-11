@@ -31,6 +31,7 @@ enum PinkhaNativeDocumentAssociation {
         return session
     }
 
+    @MainActor
     final class Request {
         private let context: PinkhaNativeBlockNavigation.Context
         private weak var originalSession: TorahEditorSession?

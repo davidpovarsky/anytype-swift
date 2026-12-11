@@ -49,7 +49,7 @@ struct PinkhaResearchWorkspaceView: View {
         let documentComparisonSession = documentReferenceComparison
         let documentComparisonDismissalID = documentComparisonSession?.id
         NavigationStack {
-            VStack(spacing: 0) {
+            let board = VStack(spacing: 0) {
                 Picker(tr("תצוגה", "View"), selection: $tab) {
                     Text(tr("לוח סוגיה", "Study board")).tag(0)
                     Text(tr("מקורות", "Sources")).tag(1)
@@ -151,6 +151,8 @@ struct PinkhaResearchWorkspaceView: View {
                     .accessibilityIdentifier("pinkha-research-add")
                 }
             }
+
+            let questionSheets = board
             .sheet(isPresented: $showsSourcePicker) {
                 sourcePicker
             }
@@ -173,6 +175,8 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(item: $reviewingQuestion, onDismiss: { Task { await model.reload() } }) { question in
                 PinkhaResearchQuestionReviewView(model: model, question: question)
             }
+
+            let sourceSheets = questionSheets
             .sheet(item: $sourceForQuestions, onDismiss: { Task { await model.reload() } }) { source in
                 PinkhaResearchSourceQuestionsView(model: model, source: source)
             }
@@ -208,6 +212,8 @@ struct PinkhaResearchWorkspaceView: View {
             .sheet(item: $groupingSource) { source in
                 PinkhaResearchGroupEditor(model: model, source: source)
             }
+
+            let referenceSheets = sourceSheets
             .sheet(item: Binding(
                 get: { documentReferenceComparison?.presentation },
                 set: { value in
@@ -245,6 +251,8 @@ struct PinkhaResearchWorkspaceView: View {
                                               document: $1, segment: $2, context: $3) },
                                           insertPassage: { try await model.insertComparisonPassage($0) })
             }
+
+            referenceSheets
             .sheet(item: $model.pendingSourceCapture, onDismiss: {
                 model.sourceDropCaptureDidDismiss(sourceDropDismissalID)
             }) { review in

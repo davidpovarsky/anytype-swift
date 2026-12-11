@@ -56,6 +56,7 @@ enum PinkhaNativeLinkedDocument {
         }
     }
 
+    @MainActor
     final class Request {
         private let context: PinkhaNativeBlockNavigation.Context
         private let selection: Selection

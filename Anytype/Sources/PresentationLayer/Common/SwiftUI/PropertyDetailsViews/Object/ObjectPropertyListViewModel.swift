@@ -238,7 +238,7 @@ final class ObjectPropertyListWorkflow {
         }
     }
 
-    static func text(_ english: String, _ hebrew: String) -> String {
+    nonisolated static func text(_ english: String, _ hebrew: String) -> String {
         Locale.preferredLanguages.first?.hasPrefix("he") == true ? hebrew : english
     }
 

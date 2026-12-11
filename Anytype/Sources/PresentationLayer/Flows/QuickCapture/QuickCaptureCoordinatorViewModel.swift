@@ -682,7 +682,7 @@ final class QuickCaptureCoordinatorViewModel {
             defer {
                 finishSpaceDraftOperation(generation: operation.generation, operationId: operation.id)
             }
-            func isCurrentSource() -> Bool {
+            @MainActor func isCurrentSource() -> Bool {
                 isCurrentSpaceDraftOperation(generation: operation.generation, operationId: operation.id) &&
                     matchesSource(source)
             }

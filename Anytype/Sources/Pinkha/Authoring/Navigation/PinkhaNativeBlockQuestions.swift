@@ -130,6 +130,7 @@ enum PinkhaNativeBlockQuestions {
         return originalAuthorization()
     }
 
+    @MainActor
     final class CapturedBlock {
         let snapshot: Snapshot
         var scope: PinkhaResearchBlockQuestions.Scope { snapshot.scope }
@@ -166,7 +167,7 @@ enum PinkhaNativeBlockQuestions {
             }
         }
 
-        deinit { observations.forEach { $0.cancel() } }
+        isolated deinit { observations.forEach { $0.cancel() } }
 
         var isCurrent: Bool { (try? validate()) != nil }
 

@@ -21,9 +21,9 @@ struct SpaceHubCoordinatorView: View {
         self.bridgeOwner = bridgeOwner
     }
 
-    private struct BridgeSource: Hashable {
+    private struct BridgeSource: Equatable {
         let space: String?
-        let path: [AnyHashable]
+        let path: HomePath
     }
     private var bridgeSource: BridgeSource { .init(space: model.currentSpaceId, path: model.navigationPath) }
     
