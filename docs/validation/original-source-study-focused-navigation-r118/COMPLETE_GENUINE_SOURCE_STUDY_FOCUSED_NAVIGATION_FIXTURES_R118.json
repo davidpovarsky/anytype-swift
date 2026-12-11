@@ -1,0 +1,649 @@
+{
+  "schema": "original-focused-source-study-genuine-fixtures-r118/1",
+  "Core": 32,
+  "App": 32,
+  "wholeMethods": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testUnfocusedNavigationPreservesOriginalSavedOrderAndCounts",
+      "declarationLine": 71,
+      "byteStart": 3838,
+      "byteEnd": 4666,
+      "bytes": 828,
+      "sha256": "55120719f71c7910406d9e38c439f682015d877d18776cf0cf23c2a1f24b634c",
+      "body": "    func testUnfocusedNavigationPreservesOriginalSavedOrderAndCounts() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try prepared(accepted)\n        let first = try XCTUnwrap(state.presentation)\n        XCTAssertEqual(first.index, 0)\n        XCTAssertEqual(first.navigationIndex, 0)\n        XCTAssertEqual(first.savedCount, 4)\n        XCTAssertEqual(first.navigationCount, 4)\n        XCTAssertEqual(first.totalCount, 5)\n        XCTAssertEqual(first.linkOnlyCount, 1)\n        XCTAssertNil(first.focusedQuery)\n        let next = try XCTUnwrap(state.move(.next, from: first.id))\n        XCTAssertTrue(try state.complete(next, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, sources[1].id)\n        XCTAssertEqual(state.study?.input, accepted)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testFocusReusesOriginalBoardMatchingAndKeepsFullPayloadWitness",
+      "declarationLine": 89,
+      "byteStart": 4668,
+      "byteEnd": 5661,
+      "bytes": 993,
+      "sha256": "060c3340dfeafc77c3782eebc232fe8a70f1d3d11e86d9764a78876a81b9eb72",
+      "body": "    func testFocusReusesOriginalBoardMatchingAndKeepsFullPayloadWitness() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        let original = try Study(input: accepted)\n        let focus = try XCTUnwrap(original.focusing(matching: \"needle\"))\n        let board = PinkhaResearchBoardProjection(spaceID: accepted.spaceID,\n            sources: sources, questions: [], related: nil, query: \"needle\")\n        XCTAssertEqual(original.indexSources(matching: \"needle\").map(\\.id), board.sources.map(\\.id))\n        XCTAssertEqual(focus.navigationSourceIDs, [sources[0].id, sources[3].id])\n        XCTAssertEqual(focus.savedSourceIDs, original.savedSourceIDs)\n        XCTAssertEqual(focus.input, accepted)\n        XCTAssertEqual(try bytes(focus.input.sources), try bytes(sources))\n        XCTAssertEqual(focus.totalCount, 5)\n        XCTAssertEqual(focus.savedCount, 4)\n        XCTAssertEqual(focus.linkOnlyCount, 1)\n        XCTAssertNil(original.focusedQuery)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testBlankQueryDoesNotStartFocusOrConsumeIndex",
+      "declarationLine": 107,
+      "byteStart": 5663,
+      "byteEnd": 6175,
+      "bytes": 512,
+      "sha256": "6d61ee12d402058c011d4985ecc9889415f56bd9476d110875d7f149560eb6a5",
+      "body": "    func testBlankQueryDoesNotStartFocusOrConsumeIndex() throws {\n        let accepted = try input(mixed())\n        var state = try prepared(accepted)\n        let card = try XCTUnwrap(state.presentation)\n        let index = try XCTUnwrap(state.beginIndex(from: card.id))\n        for query in [\"\", \" \", \"\\n\\t\"] {\n            XCTAssertNil(state.focus(matching: query, from: index.id))\n            XCTAssertTrue(state.isCurrent(indexID: index.id))\n            XCTAssertNil(state.study?.focusedQuery)\n        }\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testZeroMatchesLeaveOriginalIndexAndOriginIntact",
+      "declarationLine": 119,
+      "byteStart": 6177,
+      "byteEnd": 6717,
+      "bytes": 540,
+      "sha256": "3735924f4f04bd57170cd47cc7cafd78082fb05dcb869d541ea8702ef086709a",
+      "body": "    func testZeroMatchesLeaveOriginalIndexAndOriginIntact() throws {\n        let accepted = try input(mixed())\n        var state = try prepared(accepted, at: 1)\n        let card = try XCTUnwrap(state.presentation)\n        let index = try XCTUnwrap(state.beginIndex(from: card.id))\n        XCTAssertNil(state.focus(matching: \"absent-token\", from: index.id))\n        XCTAssertTrue(state.isCurrent(indexID: index.id))\n        XCTAssertEqual(state.indexPresentation?.originSourceID, card.source.id)\n        XCTAssertFalse(state.isLoading)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testOnlyMatchingLinksCannotCreateSavedTextOrConsumeIndex",
+      "declarationLine": 130,
+      "byteStart": 6719,
+      "byteEnd": 7448,
+      "bytes": 729,
+      "sha256": "d457dc049344334ad2e2ed8f6aff07f09dd4fbdc2a3a1c65c72a9a0f26b8883d",
+      "body": "    func testOnlyMatchingLinksCannotCreateSavedTextOrConsumeIndex() throws {\n        let sources = try [source(0, text: \"other\"), source(1, saved: false, label: \"only-link\")]\n        let accepted = try input(sources)\n        var state = try prepared(accepted)\n        let index = try XCTUnwrap(state.beginIndex(from: try XCTUnwrap(state.presentation).id))\n        XCTAssertEqual(state.study?.indexSources(matching: \"only-link\").map(\\.id), [sources[1].id])\n        XCTAssertEqual(state.study?.matchingSavedSourceIDs(\"only-link\"), [])\n        XCTAssertNil(state.focus(matching: \"only-link\", from: index.id))\n        XCTAssertTrue(state.isCurrent(indexID: index.id))\n        XCTAssertEqual(state.study?.input.sources.count, 2)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testExplicitFocusKeepsMatchingOriginAtItsOriginalOffset",
+      "declarationLine": 142,
+      "byteStart": 7450,
+      "byteEnd": 7946,
+      "bytes": 496,
+      "sha256": "6bdaf8350155adfe46c73b737f569670f2cc74e7901a72611497b8d83b7471bf",
+      "body": "    func testExplicitFocusKeepsMatchingOriginAtItsOriginalOffset() throws {\n        let sources = try mixed()\n        let state = try focused(input(sources), at: 2)\n        let card = try XCTUnwrap(state.presentation)\n        XCTAssertEqual(card.source.id, sources[3].id)\n        XCTAssertEqual(card.index, 2)\n        XCTAssertEqual(card.navigationIndex, 1)\n        XCTAssertEqual(card.navigationCount, 2)\n        XCTAssertTrue(card.canMovePrevious)\n        XCTAssertFalse(card.canMoveNext)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testExplicitFocusFromNonmatchStartsFirstMatchingCapture",
+      "declarationLine": 154,
+      "byteStart": 7948,
+      "byteEnd": 8339,
+      "bytes": 391,
+      "sha256": "9519ccbb644e2c18bb81c1d3640d18ca45efe6f82cdd4b6aa935a098b708a7c3",
+      "body": "    func testExplicitFocusFromNonmatchStartsFirstMatchingCapture() throws {\n        let sources = try mixed()\n        let state = try focused(input(sources), at: 1)\n        XCTAssertEqual(state.presentation?.source.id, sources[0].id)\n        XCTAssertEqual(state.presentation?.navigationIndex, 0)\n        XCTAssertEqual(state.study?.navigationSourceIDs, [sources[0].id, sources[3].id])\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testNextAndPreviousSkipNonmatchesAndLinkOnlyRowsByOriginalUUID",
+      "declarationLine": 162,
+      "byteStart": 8341,
+      "byteEnd": 9243,
+      "bytes": 902,
+      "sha256": "73decfdf9ca7cdb52f3986301d0803622eedfd1545288d94946d89b2081de0f0",
+      "body": "    func testNextAndPreviousSkipNonmatchesAndLinkOnlyRowsByOriginalUUID() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let first = try XCTUnwrap(state.presentation)\n        let next = try XCTUnwrap(state.move(.next, from: first.id))\n        XCTAssertEqual(next.index, 2)\n        XCTAssertNil(state.presentation)\n        XCTAssertTrue(try state.complete(next, current: accepted))\n        let second = try XCTUnwrap(state.presentation)\n        XCTAssertEqual(second.source.id, sources[3].id)\n        XCTAssertEqual(second.index, 2)\n        let previous = try XCTUnwrap(state.move(.previous, from: second.id))\n        XCTAssertTrue(try state.complete(previous, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, sources[0].id)\n        XCTAssertNotEqual(state.presentation?.id, first.id)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testFocusedBoundsDoNotRetireOrReplaceCurrentCard",
+      "declarationLine": 180,
+      "byteStart": 9245,
+      "byteEnd": 9913,
+      "bytes": 668,
+      "sha256": "3f48a8e66eadcb8b2365ed17952ce984c1e244c224b052fb81a2a6232410ebee",
+      "body": "    func testFocusedBoundsDoNotRetireOrReplaceCurrentCard() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted)\n        let first = try XCTUnwrap(state.presentation)\n        XCTAssertNil(state.move(.previous, from: first.id))\n        XCTAssertEqual(state.presentation?.id, first.id)\n        let next = try XCTUnwrap(state.move(.next, from: first.id))\n        XCTAssertTrue(try state.complete(next, current: accepted))\n        let last = try XCTUnwrap(state.presentation)\n        XCTAssertNil(state.move(.next, from: last.id))\n        XCTAssertEqual(state.presentation?.id, last.id)\n        XCTAssertFalse(state.isLoading)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testFocusConsumesIndexBeforeReadAndOldIndexCannotSelect",
+      "declarationLine": 194,
+      "byteStart": 9915,
+      "byteEnd": 10684,
+      "bytes": 769,
+      "sha256": "15a65d5a59c870b41c4515a42096425f73b7feec9fdcc6e43b01c363925aa575",
+      "body": "    func testFocusConsumesIndexBeforeReadAndOldIndexCannotSelect() throws {\n        let accepted = try input(mixed())\n        var state = try prepared(accepted)\n        let card = try XCTUnwrap(state.presentation)\n        let index = try XCTUnwrap(state.beginIndex(from: card.id))\n        let request = try XCTUnwrap(state.focus(matching: \"needle\", from: index.id))\n        XCTAssertTrue(state.isLoading)\n        XCTAssertNil(state.presentation)\n        XCTAssertNil(state.indexPresentation)\n        XCTAssertNil(state.select(sourceID: card.source.id, from: index.id))\n        XCTAssertNil(state.focus(matching: \"needle\", from: index.id))\n        XCTAssertNil(state.move(.next, from: card.id))\n        XCTAssertTrue(try state.complete(request, current: accepted))\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testReturnToAllPreservesCurrentCaptureAndRequiresFreshRead",
+      "declarationLine": 209,
+      "byteStart": 10686,
+      "byteEnd": 11577,
+      "bytes": 891,
+      "sha256": "b20cd08ad22c87fa76049c5abf972d70a96c4e73c30ee19482f96ba1b9125d8a",
+      "body": "    func testReturnToAllPreservesCurrentCaptureAndRequiresFreshRead() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted, at: 2)\n        let card = try XCTUnwrap(state.presentation)\n        let request = try XCTUnwrap(state.includeAllSavedSources(from: card.id))\n        XCTAssertEqual(request.index, 2)\n        XCTAssertTrue(state.isLoading)\n        XCTAssertNil(state.presentation)\n        XCTAssertNil(state.study?.focusedQuery)\n        XCTAssertTrue(try state.complete(request, current: accepted))\n        let restored = try XCTUnwrap(state.presentation)\n        XCTAssertEqual(restored.source.id, sources[3].id)\n        XCTAssertEqual(restored.index, 2)\n        XCTAssertEqual(restored.navigationIndex, 2)\n        XCTAssertEqual(restored.navigationCount, 4)\n        XCTAssertNotEqual(restored.id, card.id)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testReturnToAllFromIndexKeepsItsOrigin",
+      "declarationLine": 228,
+      "byteStart": 11579,
+      "byteEnd": 12199,
+      "bytes": 620,
+      "sha256": "751066603e26061e48b6ad431267a25cbfc2f0590e701897262325de7bc9fc15",
+      "body": "    func testReturnToAllFromIndexKeepsItsOrigin() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted, at: 2)\n        let card = try XCTUnwrap(state.presentation)\n        let index = try XCTUnwrap(state.beginIndex(from: card.id))\n        let request = try XCTUnwrap(state.includeAllSavedSources(fromIndex: index.id))\n        XCTAssertTrue(try state.complete(request, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, card.source.id)\n        XCTAssertNil(state.presentation?.focusedQuery)\n        XCTAssertEqual(state.presentation?.navigationCount, 4)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testSelectingOutsideFocusedSetIsHonestAndNeverAutoJumps",
+      "declarationLine": 240,
+      "byteStart": 12201,
+      "byteEnd": 13388,
+      "bytes": 1187,
+      "sha256": "70a6c9a2324f4a4289706f93b06372870953b0263d548ba002ae201da47eee48",
+      "body": "    func testSelectingOutsideFocusedSetIsHonestAndNeverAutoJumps() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let card = try XCTUnwrap(state.presentation)\n        let index = try XCTUnwrap(state.beginIndex(from: card.id))\n        let request = try XCTUnwrap(state.select(sourceID: sources[1].id, from: index.id))\n        XCTAssertTrue(try state.complete(request, current: accepted))\n        let outside = try XCTUnwrap(state.presentation)\n        XCTAssertEqual(outside.source.id, sources[1].id)\n        XCTAssertNil(outside.navigationIndex)\n        XCTAssertEqual(outside.focusedQuery, \"needle\")\n        XCTAssertFalse(outside.canMovePrevious)\n        XCTAssertFalse(outside.canMoveNext)\n        XCTAssertNil(state.move(.next, from: outside.id))\n        XCTAssertEqual(state.presentation?.id, outside.id)\n        let all = try XCTUnwrap(state.includeAllSavedSources(from: outside.id))\n        XCTAssertTrue(try state.complete(all, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, sources[1].id)\n        XCTAssertTrue(try XCTUnwrap(state.presentation).canMoveNext)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testReturningFromIndexKeepsFocusedNavigationAndFreshensCard",
+      "declarationLine": 262,
+      "byteStart": 13390,
+      "byteEnd": 14084,
+      "bytes": 694,
+      "sha256": "efbdc95f4c136b2fb4d0c6ff0b8cabd7a082943d0b57f49620322b3634f4a488",
+      "body": "    func testReturningFromIndexKeepsFocusedNavigationAndFreshensCard() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted, at: 2)\n        let card = try XCTUnwrap(state.presentation)\n        let index = try XCTUnwrap(state.beginIndex(from: card.id))\n        let request = try XCTUnwrap(state.returnFromIndex(index.id))\n        XCTAssertTrue(try state.complete(request, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, card.source.id)\n        XCTAssertEqual(state.presentation?.navigationIndex, 1)\n        XCTAssertEqual(state.presentation?.focusedQuery, \"needle\")\n        XCTAssertNotEqual(state.presentation?.id, card.id)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testRefreshKeepsFocusAndExactOriginalCapture",
+      "declarationLine": 275,
+      "byteStart": 14086,
+      "byteEnd": 14685,
+      "bytes": 599,
+      "sha256": "e2244013d546721a36ea12475e0386e86454726993d1ef6c27644b18e090d5c3",
+      "body": "    func testRefreshKeepsFocusAndExactOriginalCapture() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted, at: 2)\n        let card = try XCTUnwrap(state.presentation)\n        let request = try XCTUnwrap(state.refresh(from: card.id))\n        XCTAssertTrue(try state.complete(request, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, card.source.id)\n        XCTAssertEqual(state.presentation?.focusedQuery, \"needle\")\n        XCTAssertEqual(state.study?.input, accepted)\n        XCTAssertNotEqual(state.presentation?.id, card.id)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testGenericFailureRetryKeepsFocusedTargetWithoutRearmingOldCard",
+      "declarationLine": 287,
+      "byteStart": 14687,
+      "byteEnd": 15574,
+      "bytes": 887,
+      "sha256": "9a99eaf641c20fbca2b85635322a9e43651384f76c560d313eedb5462d04400f",
+      "body": "    func testGenericFailureRetryKeepsFocusedTargetWithoutRearmingOldCard() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let card = try XCTUnwrap(state.presentation)\n        let next = try XCTUnwrap(state.move(.next, from: card.id))\n        XCTAssertTrue(state.fail(ReadFailure.offline, for: next))\n        XCTAssertTrue(state.canRetry)\n        XCTAssertNil(state.presentation)\n        XCTAssertNil(state.move(.next, from: card.id))\n        let retry = try XCTUnwrap(state.retry())\n        XCTAssertEqual(retry.index, 2)\n        XCTAssertFalse(try state.complete(next, current: accepted))\n        XCTAssertTrue(try state.complete(retry, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, sources[3].id)\n        XCTAssertEqual(state.presentation?.focusedQuery, \"needle\")\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testCancellationDiscardsFocusedAuthority",
+      "declarationLine": 305,
+      "byteStart": 15576,
+      "byteEnd": 16103,
+      "bytes": 527,
+      "sha256": "a872b2886c69c6b79056bffd6eb73ed28a3793f9d73b33bb31ee2129ce3eee88",
+      "body": "    func testCancellationDiscardsFocusedAuthority() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted)\n        let card = try XCTUnwrap(state.presentation)\n        let request = try XCTUnwrap(state.move(.next, from: card.id))\n        XCTAssertTrue(state.fail(CancellationError(), for: request))\n        XCTAssertNil(state.study)\n        XCTAssertNil(state.presentation)\n        XCTAssertFalse(state.canRetry)\n        XCTAssertFalse(try state.complete(request, current: accepted))\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testAccessFailureDiscardsFocusedAuthority",
+      "declarationLine": 317,
+      "byteStart": 16105,
+      "byteEnd": 16583,
+      "bytes": 478,
+      "sha256": "f990366bc19a0dee4099c84accfca3fd81d148771d6dba6503e6ce78603701eb",
+      "body": "    func testAccessFailureDiscardsFocusedAuthority() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted)\n        let card = try XCTUnwrap(state.presentation)\n        let request = try XCTUnwrap(state.move(.next, from: card.id))\n        XCTAssertTrue(state.fail(TorahRelatedDocumentsAccessError.invalidated, for: request))\n        XCTAssertNil(state.study)\n        XCTAssertNotNil(state.error)\n        XCTAssertFalse(state.canRetry)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testChangedHiddenLinkPayloadStillRejectsFocusedRead",
+      "declarationLine": 328,
+      "byteStart": 16585,
+      "byteEnd": 17208,
+      "bytes": 623,
+      "sha256": "2108f47ab177aec7baeffd38c982191c0c255e07ef6f39b13ab367d78188192f",
+      "body": "    func testChangedHiddenLinkPayloadStillRejectsFocusedRead() throws {\n        var sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let request = try XCTUnwrap(state.move(.next, from: try XCTUnwrap(state.presentation).id))\n        sources[2] = try source(2, id: sources[2].id, saved: false, label: \"changed hidden link\")\n        let current = try input(sources, generation: accepted.sourceSnapshotID)\n        XCTAssertThrowsError(try state.complete(request, current: current))\n        XCTAssertNil(state.study)\n        XCTAssertNil(state.presentation)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testChangedNonmatchingSavedPayloadStillRejectsFocusedRead",
+      "declarationLine": 340,
+      "byteStart": 17210,
+      "byteEnd": 17768,
+      "bytes": 558,
+      "sha256": "669656c8ee1d504652d698df94f7410ad43423db9554442972768d5794061604",
+      "body": "    func testChangedNonmatchingSavedPayloadStillRejectsFocusedRead() throws {\n        var sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let request = try XCTUnwrap(state.move(.next, from: try XCTUnwrap(state.presentation).id))\n        sources[1] = try source(1, id: sources[1].id, text: \"changed hidden payload\")\n        XCTAssertThrowsError(try state.complete(request,\n            current: try input(sources, generation: accepted.sourceSnapshotID)))\n        XCTAssertNil(state.study)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testChangedOriginalOrderIsNotAcceptedAsSameMatchingSubset",
+      "declarationLine": 351,
+      "byteStart": 17770,
+      "byteEnd": 18278,
+      "bytes": 508,
+      "sha256": "1ae95541319f2608e393b71da7e6c36bab000658274f82174c14f41d1fbad906",
+      "body": "    func testChangedOriginalOrderIsNotAcceptedAsSameMatchingSubset() throws {\n        var sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let request = try XCTUnwrap(state.move(.next, from: try XCTUnwrap(state.presentation).id))\n        sources.swapAt(1, 4)\n        XCTAssertThrowsError(try state.complete(request,\n            current: try input(sources, generation: accepted.sourceSnapshotID)))\n        XCTAssertNil(state.presentation)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testOrdinaryMoveDoesNotAcceptNewSnapshotGeneration",
+      "declarationLine": 362,
+      "byteStart": 18280,
+      "byteEnd": 18694,
+      "bytes": 414,
+      "sha256": "53208c0cb73f2a55334b4d5e0b7756d98d9a1f636baa37e9c2fff41483a4c9b6",
+      "body": "    func testOrdinaryMoveDoesNotAcceptNewSnapshotGeneration() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let request = try XCTUnwrap(state.move(.next, from: try XCTUnwrap(state.presentation).id))\n        XCTAssertThrowsError(try state.complete(request, current: try input(sources)))\n        XCTAssertNil(state.study)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testForeignScopeCannotReturnToAllEvenWhenCapturesMatch",
+      "declarationLine": 371,
+      "byteStart": 18696,
+      "byteEnd": 19257,
+      "bytes": 561,
+      "sha256": "ed76980b2d4390174ef816bfdca972bf96816de26ddbc97f4d4cefb0f7ff24bc",
+      "body": "    func testForeignScopeCannotReturnToAllEvenWhenCapturesMatch() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let request = try XCTUnwrap(state.includeAllSavedSources(from: try XCTUnwrap(state.presentation).id))\n        let foreign = try input(sources, generation: accepted.sourceSnapshotID, space: \"other-space\")\n        XCTAssertThrowsError(try state.complete(request, current: foreign))\n        XCTAssertNil(state.study)\n        XCTAssertNil(state.presentation)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testQuestionChildActualReturnKeepsFocusAcrossAuthorizedGenerationChange",
+      "declarationLine": 382,
+      "byteStart": 19259,
+      "byteEnd": 20836,
+      "bytes": 1577,
+      "sha256": "6d4188539280d9a9a1669006e4f89af378c7c82a0de941159b6424526e9cb31a",
+      "body": "    func testQuestionChildActualReturnKeepsFocusAcrossAuthorizedGenerationChange() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted, at: 2)\n        let study = try XCTUnwrap(state.study)\n        let card = try XCTUnwrap(state.presentation)\n        var child = try PinkhaResearchSourceStudyQuestionHandoff(study: study, presentation: card,\n                                                               parentIsVisible: true)\n        state.discard()\n        let entry = try XCTUnwrap(child.beginEntry())\n        XCTAssertTrue(try child.completeEntry(entry, current: accepted))\n        let id = try XCTUnwrap(child.child?.id)\n        child.parentDidDisappear()\n        child.hide(id)\n        XCTAssertNil(child.beginReturn())\n        XCTAssertTrue(child.didDismiss(id))\n        XCTAssertNil(child.beginReturn())\n        child.parentDidAppear()\n        let request = try XCTUnwrap(child.beginReturn())\n        let current = try input(accepted.sources)\n        let origin = try XCTUnwrap(child.completeReturn(request, current: current))\n        let restored = try state.beginQuestionReturn(origin, current: current)\n        XCTAssertTrue(try state.complete(restored, current: current))\n        XCTAssertEqual(state.presentation?.source.id, card.source.id)\n        XCTAssertEqual(state.presentation?.focusedQuery, \"needle\")\n        XCTAssertEqual(state.presentation?.navigationIndex, 1)\n        XCTAssertEqual(state.study?.input.sourceSnapshotID, current.sourceSnapshotID)\n        XCTAssertNil(child.beginReturn(explicitRetry: true))\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testDocumentChildActualReturnKeepsFocusAndExactCapture",
+      "declarationLine": 411,
+      "byteStart": 20838,
+      "byteEnd": 22205,
+      "bytes": 1367,
+      "sha256": "61744038a30f9779ea98b86648e8cb2f4c1d70d1002614ff7826645a45d71e16",
+      "body": "    func testDocumentChildActualReturnKeepsFocusAndExactCapture() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted, at: 2)\n        let card = try XCTUnwrap(state.presentation)\n        var child = try PinkhaResearchSourceStudyDocumentHandoff(study: try XCTUnwrap(state.study),\n                                                               presentation: card, parentIsVisible: true)\n        state.discard()\n        let entry = try XCTUnwrap(child.beginEntry())\n        XCTAssertTrue(try child.completeEntry(entry, current: accepted))\n        let id = try XCTUnwrap(child.child?.id)\n        child.hide(id)\n        XCTAssertNil(child.beginReturn())\n        XCTAssertFalse(child.didDismiss(UUID()))\n        XCTAssertTrue(child.didDismiss(id))\n        let request = try XCTUnwrap(child.beginReturn())\n        let current = try input(accepted.sources)\n        let origin = try XCTUnwrap(child.completeReturn(request, current: current))\n        let restored = try state.beginDocumentReturn(origin, current: current)\n        XCTAssertTrue(try state.complete(restored, current: current))\n        XCTAssertEqual(state.presentation?.source.id, card.source.id)\n        XCTAssertEqual(state.presentation?.focusedQuery, \"needle\")\n        XCTAssertEqual(state.presentation?.navigationCount, 2)\n        XCTAssertTrue(child.isConsumed)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testChildReplacementRejectsChangedHiddenMembersDespiteSameFocusMatches",
+      "declarationLine": 436,
+      "byteStart": 22207,
+      "byteEnd": 23024,
+      "bytes": 817,
+      "sha256": "3c500eb540121820191e67b018b098735ebe7eda1734ea6513b68df496f7ff76",
+      "body": "    func testChildReplacementRejectsChangedHiddenMembersDespiteSameFocusMatches() throws {\n        var sources = try mixed()\n        let accepted = try input(sources)\n        let state = try focused(accepted)\n        let study = try XCTUnwrap(state.study)\n        let card = try XCTUnwrap(state.presentation)\n        let question = try PinkhaResearchSourceStudyQuestionHandoff.Origin(study: study, presentation: card)\n        let document = try PinkhaResearchSourceStudyDocumentHandoff.Origin(study: study, presentation: card)\n        sources[4] = try source(4, id: sources[4].id, text: \"different hidden payload\")\n        let current = try input(sources)\n        XCTAssertThrowsError(try question.replacementStudy(current: current))\n        XCTAssertThrowsError(try document.replacementStudy(current: current))\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testComparisonStillOffersOutsideFocusAndRestoresFocusedOrigin",
+      "declarationLine": 450,
+      "byteStart": 23026,
+      "byteEnd": 24329,
+      "bytes": 1303,
+      "sha256": "f8b200882c79d9ef874fdb363a9c960c21fd063f97fb7404e3799ce5ecf723e0",
+      "body": "    func testComparisonStillOffersOutsideFocusAndRestoresFocusedOrigin() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let study = try XCTUnwrap(state.study)\n        let card = try XCTUnwrap(state.presentation)\n        let origin = try XCTUnwrap(state.beginComparison(from: card.id))\n        var child = try PinkhaResearchSourceStudyComparisonState(study: study, origin: origin)\n        XCTAssertTrue(child.candidates(matching: \"\").contains { $0.id == sources[1].id })\n        let compare = try XCTUnwrap(child.beginCompare(partnerID: sources[1].id))\n        XCTAssertTrue(try child.completeCompare(compare, current: accepted))\n        let pair = try XCTUnwrap(child.pair)\n        XCTAssertEqual(pair.sources.map(\\.id), [sources[0].id, sources[1].id])\n        child.hide(pair.id)\n        let returned = try XCTUnwrap(child.didDismiss(pair.id))\n        XCTAssertTrue(try child.completeReturn(returned, current: accepted))\n        XCTAssertTrue(try state.completeComparisonReturn(origin.id, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, card.source.id)\n        XCTAssertEqual(state.presentation?.focusedQuery, \"needle\")\n        XCTAssertEqual(state.presentation?.navigationCount, 2)\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testOriginalReaderConsumesFocusedCardOnceWithCompleteWitness",
+      "declarationLine": 472,
+      "byteStart": 24331,
+      "byteEnd": 24836,
+      "bytes": 505,
+      "sha256": "818caf920d84400eafdfdf748cf0e8db089d6e50990fda3160292cd8f097328f",
+      "body": "    func testOriginalReaderConsumesFocusedCardOnceWithCompleteWitness() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted)\n        let card = try XCTUnwrap(state.presentation)\n        XCTAssertTrue(try state.consumeReader(from: card.id, current: accepted, selected: card.input))\n        XCTAssertNil(state.study)\n        XCTAssertNil(state.presentation)\n        XCTAssertFalse(try state.consumeReader(from: card.id, current: accepted, selected: card.input))\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testLateFocusedCompletionCannotReplaceNewOrdinaryStudy",
+      "declarationLine": 482,
+      "byteStart": 24838,
+      "byteEnd": 25476,
+      "bytes": 638,
+      "sha256": "c0cbff0c48581044ebea242343ac624bb700352ccb802dc957a46f228c25f1af",
+      "body": "    func testLateFocusedCompletionCannotReplaceNewOrdinaryStudy() throws {\n        let accepted = try input(mixed())\n        var state = try focused(accepted)\n        let old = try XCTUnwrap(state.move(.next, from: try XCTUnwrap(state.presentation).id))\n        let fresh = state.begin(try Study(input: accepted))\n        XCTAssertFalse(try state.complete(old, current: accepted))\n        XCTAssertTrue(try state.complete(fresh, current: accepted))\n        XCTAssertNil(state.presentation?.focusedQuery)\n        XCTAssertEqual(state.presentation?.navigationCount, 4)\n        XCTAssertFalse(state.fail(ReadFailure.offline, for: old))\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testRawUnicodeQueryBytesSurviveFocusedNavigationAndReturn",
+      "declarationLine": 494,
+      "byteStart": 25478,
+      "byteEnd": 26332,
+      "bytes": 854,
+      "sha256": "68b1ba283dc44ab4f17e60d6ef6cdfe4058bafae9603ec9a9822801c8927a694",
+      "body": "    func testRawUnicodeQueryBytesSurviveFocusedNavigationAndReturn() throws {\n        let sources = try [source(0, text: \"café\"), source(1, text: \"other\"), source(2, text: \"CAFE\")]\n        let accepted = try input(sources)\n        let raw = \"  cafe\\u{0301}  \"\n        var state = try focused(accepted, query: raw)\n        XCTAssertEqual(state.presentation?.focusedQuery.map { Data($0.utf8) }, Data(raw.utf8))\n        XCTAssertEqual(state.study?.navigationSourceIDs, [sources[0].id, sources[2].id])\n        let next = try XCTUnwrap(state.move(.next, from: try XCTUnwrap(state.presentation).id))\n        XCTAssertTrue(try state.complete(next, current: accepted))\n        XCTAssertEqual(state.presentation?.focusedQuery.map { Data($0.utf8) }, Data(raw.utf8))\n        XCTAssertEqual(try bytes(state.study?.input.sources), try bytes(Optional(sources)))\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testRepeatedReferenceAndDifferentEditionsRemainSeparateCaptures",
+      "declarationLine": 507,
+      "byteStart": 26334,
+      "byteEnd": 27199,
+      "bytes": 865,
+      "sha256": "3e47282690539f7cb35ac8ce29120858d30e009185d4ae2f16f4441dbbae3e3d",
+      "body": "    func testRepeatedReferenceAndDifferentEditionsRemainSeparateCaptures() throws {\n        let sources = try [source(0, text: \"needle\", edition: \"edition-A\"),\n                           source(1, text: \"needle\", edition: \"edition-B\"),\n                           source(2, text: \"needle\", edition: \"edition-A\")]\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        XCTAssertEqual(state.study?.navigationSourceIDs, sources.map(\\.id))\n        XCTAssertEqual(state.study?.navigationCount, 3)\n        let next = try XCTUnwrap(state.move(.next, from: try XCTUnwrap(state.presentation).id))\n        XCTAssertTrue(try state.complete(next, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, sources[1].id)\n        XCTAssertEqual(try bytes(try XCTUnwrap(state.presentation?.source)), try bytes(sources[1]))\n    }"
+    },
+    {
+      "repositoryPath": "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Research/PinkhaResearchSourceStudyFocusedNavigationTests.swift",
+      "name": "testNewExplicitFocusReplacesOnlyNavigationAndKeepsFullInput",
+      "declarationLine": 521,
+      "byteStart": 27201,
+      "byteEnd": 27974,
+      "bytes": 773,
+      "sha256": "4c08fc69343c3438f4b34d15bbc0ddce65dceea2fc526ff0fb1c44a7d25f1902",
+      "body": "    func testNewExplicitFocusReplacesOnlyNavigationAndKeepsFullInput() throws {\n        let sources = try mixed()\n        let accepted = try input(sources)\n        var state = try focused(accepted)\n        let index = try XCTUnwrap(state.beginIndex(from: try XCTUnwrap(state.presentation).id))\n        let request = try XCTUnwrap(state.focus(matching: \"elsewhere\", from: index.id))\n        XCTAssertTrue(try state.complete(request, current: accepted))\n        XCTAssertEqual(state.presentation?.source.id, sources[4].id)\n        XCTAssertEqual(state.presentation?.navigationCount, 1)\n        XCTAssertEqual(state.presentation?.focusedQuery, \"elsewhere\")\n        XCTAssertEqual(state.study?.input, accepted)\n        XCTAssertEqual(state.study?.savedSourceIDs.count, 4)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testActualProjectionIncludesMatchingLinkButOnlySavedUUIDsAreSelectable",
+      "declarationLine": 220,
+      "byteStart": 10805,
+      "byteEnd": 11560,
+      "bytes": 755,
+      "sha256": "4e209760b2ddf41e0337b940269e3a3b53af275bbbc90747941ab0e18a93b538",
+      "body": "    func testActualProjectionIncludesMatchingLinkButOnlySavedUUIDsAreSelectable() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        XCTAssertEqual(world.navigation.sources.map(\\.id),\n                       [world.accepted.sources[0].id, world.accepted.sources[2].id, world.accepted.sources[3].id])\n        XCTAssertEqual(world.navigation.matchingSavedIDs,\n                       [world.accepted.sources[0].id, world.accepted.sources[3].id])\n        XCTAssertNil(world.action(.select(world.accepted.sources[2].id), index: index))\n        XCTAssertNotNil(world.action(.select(world.accepted.sources[3].id), index: index))\n        XCTAssertEqual(world.parent.study?.input.sources.count, 5)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testForeignAndFilteredOutRowsCannotAcquireActualActions",
+      "declarationLine": 232,
+      "byteStart": 11562,
+      "byteEnd": 11939,
+      "bytes": 377,
+      "sha256": "ee2078428decce5a971f8afe1acf6eb1c7f1c612ad437efbf2f6a5d809dc673f",
+      "body": "    func testForeignAndFilteredOutRowsCannotAcquireActualActions() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        XCTAssertNil(world.action(.select(UUID()), index: index))\n        XCTAssertNil(world.action(.select(world.accepted.sources[1].id), index: index))\n        XCTAssertTrue(world.commands.isEmpty)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testEmptyAndOnlyLinkMatchesDisableFocusFactory",
+      "declarationLine": 240,
+      "byteStart": 11941,
+      "byteEnd": 12542,
+      "bytes": 601,
+      "sha256": "b9dc760332a0309c4f5bdd292c149f30cd57cb349c8c080c935318d54122aaab",
+      "body": "    func testEmptyAndOnlyLinkMatchesDisableFocusFactory() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"unmatched\")\n        XCTAssertTrue(world.navigation.sources.isEmpty)\n        XCTAssertNil(world.action(.focusMatches, index: index))\n        world.navigation.setQuery(\"link\", from: index.id)\n        XCTAssertEqual(world.navigation.sources.count, 1)\n        XCTAssertTrue(world.navigation.matchingSavedIDs.isEmpty)\n        XCTAssertNil(world.action(.focusMatches, index: index))\n        XCTAssertTrue(world.parent.isCurrent(indexID: index.id))\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testWhitespaceSearchRemainsOrdinaryFullIndexWithoutFocusAction",
+      "declarationLine": 252,
+      "byteStart": 12544,
+      "byteEnd": 12981,
+      "bytes": 437,
+      "sha256": "0c84ea27961d451f4e05419ff83536ef1bd6187b615456d3d7e4de35c17b2e6e",
+      "body": "    func testWhitespaceSearchRemainsOrdinaryFullIndexWithoutFocusAction() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \" \\n\\t\")\n        XCTAssertEqual(world.navigation.sources.count, 5)\n        XCTAssertEqual(world.navigation.matchingSavedIDs.count, 4)\n        XCTAssertNil(world.action(.focusMatches, index: index))\n        XCTAssertNotNil(world.action(.clearQuery, index: index))\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testActualFocusCallbackReceivesRawQueryAndFullInputOnce",
+      "declarationLine": 261,
+      "byteStart": 12983,
+      "byteEnd": 13668,
+      "bytes": 685,
+      "sha256": "6ba09a72861e3e5b2fe32841b21182b7fb7876ae2486c9dc7e6d0a7a8d999ccb",
+      "body": "    func testActualFocusCallbackReceivesRawQueryAndFullInputOnce() throws {\n        let world = try World(mixed())\n        let raw = \" NEEDLE  \"\n        let index = try world.showIndex(query: raw)\n        let action = try XCTUnwrap(world.action(.focusMatches, index: index))\n        XCTAssertTrue(action.invoke())\n        XCTAssertFalse(action.invoke())\n        XCTAssertEqual(world.commands.count, 1)\n        XCTAssertEqual(world.commands.first?.0, .focusMatches)\n        XCTAssertEqual(world.commands.first.map { Data($0.1.utf8) }, Data(raw.utf8))\n        XCTAssertEqual(world.checkedInputs, [world.accepted])\n        XCTAssertEqual(world.checkedInputs.first?.sources.count, 5)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testActionIsConsumedBeforeReentrantProductionCallback",
+      "declarationLine": 275,
+      "byteStart": 13670,
+      "byteEnd": 14196,
+      "bytes": 526,
+      "sha256": "b30b82690326faaea3a850d147326b7619d90bad4825fce96ec2c8f677eda744",
+      "body": "    func testActionIsConsumedBeforeReentrantProductionCallback() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        var action: PinkhaResearchSourceStudyIndexAction?\n        var reentrant: Bool?\n        action = world.action(.focusMatches, index: index) { _, _ in reentrant = action?.invoke() }\n        XCTAssertTrue(try XCTUnwrap(action).invoke())\n        XCTAssertEqual(reentrant, false)\n        XCTAssertEqual(world.commands.count, 1)\n        action = nil\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testRetainedFocusRejectsChangedQueryBeforeAdmission",
+      "declarationLine": 287,
+      "byteStart": 14198,
+      "byteEnd": 14708,
+      "bytes": 510,
+      "sha256": "24195d66a3bd630f5f24b8fae1adbe7046fbfb76d12020713ba93024efdf691e",
+      "body": "    func testRetainedFocusRejectsChangedQueryBeforeAdmission() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let old = try XCTUnwrap(world.action(.focusMatches, index: index))\n        world.navigation.setQuery(\"elsewhere\", from: index.id)\n        XCTAssertFalse(old.invoke())\n        XCTAssertTrue(world.commands.isEmpty)\n        XCTAssertTrue(world.checkedInputs.isEmpty)\n        XCTAssertTrue(world.parent.isCurrent(indexID: index.id))\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testQueryABAStillRejectsPreviouslyRenderedAction",
+      "declarationLine": 298,
+      "byteStart": 14710,
+      "byteEnd": 15248,
+      "bytes": 538,
+      "sha256": "c95f95bd2e2ee62da1ff20d6de32ae38aa80808c565f94db8882d13d7418d6b6",
+      "body": "    func testQueryABAStillRejectsPreviouslyRenderedAction() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let old = try XCTUnwrap(world.action(.focusMatches, index: index))\n        world.navigation.setQuery(\"other\", from: index.id)\n        world.navigation.setQuery(\"needle\", from: index.id)\n        XCTAssertFalse(old.invoke())\n        XCTAssertTrue(try XCTUnwrap(world.action(.focusMatches, index: index)).invoke())\n        XCTAssertEqual(world.commands.count, 1)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testCanonicallyEquivalentQueryBytesAreDistinctRenderedRevisions",
+      "declarationLine": 309,
+      "byteStart": 15250,
+      "byteEnd": 15995,
+      "bytes": 745,
+      "sha256": "efc2c7dd0af184950f6a1849ab0bb91b3b5e44bd411bc8e76309b773ef633f0f",
+      "body": "    func testCanonicallyEquivalentQueryBytesAreDistinctRenderedRevisions() throws {\n        let accepted = try input([source(0, text: \"café\"), source(1, text: \"other\")])\n        let world = try World(accepted)\n        let index = try world.showIndex(query: \"café\")\n        let old = try XCTUnwrap(world.action(.focusMatches, index: index))\n        world.navigation.setQuery(\"cafe\\u{0301}\", from: index.id)\n        XCTAssertEqual(world.navigation.matchingSavedIDs, [accepted.sources[0].id])\n        XCTAssertFalse(old.invoke())\n        let fresh = try XCTUnwrap(world.action(.focusMatches, index: index))\n        XCTAssertTrue(fresh.invoke())\n        XCTAssertEqual(world.commands.first.map { Data($0.1.utf8) }, Data(\"cafe\\u{0301}\".utf8))\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testIdenticalRawQueryAssignmentDoesNotInvalidateDisplayedAction",
+      "declarationLine": 322,
+      "byteStart": 15997,
+      "byteEnd": 16407,
+      "bytes": 410,
+      "sha256": "72f933b5cb2135ea5034594f13ebb609d1a16ba06f8a8f181454ef3b05115626",
+      "body": "    func testIdenticalRawQueryAssignmentDoesNotInvalidateDisplayedAction() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let action = try XCTUnwrap(world.action(.focusMatches, index: index))\n        world.navigation.setQuery(\"needle\", from: index.id)\n        XCTAssertTrue(action.invoke())\n        XCTAssertEqual(world.commands.count, 1)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testRetainedRowCannotAdoptSameUUIDAfterQueryRevision",
+      "declarationLine": 331,
+      "byteStart": 16409,
+      "byteEnd": 17017,
+      "bytes": 608,
+      "sha256": "61c8428b8bfc07ee04bb130cf33124e4ccff4d7d577089ff9d3fa5c9810ebeb4",
+      "body": "    func testRetainedRowCannotAdoptSameUUIDAfterQueryRevision() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let id = world.accepted.sources[0].id\n        let old = try XCTUnwrap(world.action(.select(id), index: index))\n        world.navigation.setQuery(\"NEEDLE\", from: index.id)\n        XCTAssertTrue(world.navigation.matchingSavedIDs.contains(id))\n        XCTAssertFalse(old.invoke())\n        XCTAssertTrue(try XCTUnwrap(world.action(.select(id), index: index)).invoke())\n        XCTAssertEqual(world.commands.first?.0, .select(id))\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testStaleClearCannotEraseNewQueryAndFreshClearUsesOriginalProjection",
+      "declarationLine": 343,
+      "byteStart": 17019,
+      "byteEnd": 17745,
+      "bytes": 726,
+      "sha256": "6af3e2ccb957463dc3cf3838ed8187ef2d1c4d32e94ddede2612994be1a7d947",
+      "body": "    func testStaleClearCannotEraseNewQueryAndFreshClearUsesOriginalProjection() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let old = try XCTUnwrap(world.action(.clearQuery, index: index))\n        world.navigation.setQuery(\"elsewhere\", from: index.id)\n        XCTAssertFalse(old.invoke())\n        XCTAssertEqual(world.navigation.query, \"elsewhere\")\n        let fresh = try XCTUnwrap(world.action(.clearQuery, index: index))\n        XCTAssertTrue(fresh.invoke())\n        XCTAssertEqual(world.navigation.query, \"\")\n        XCTAssertEqual(world.navigation.sources.map(\\.id), world.accepted.sources.map(\\.id))\n        XCTAssertTrue(world.commands.isEmpty)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testRetainedReturnCannotActOnReplacementIndex",
+      "declarationLine": 357,
+      "byteStart": 17747,
+      "byteEnd": 18253,
+      "bytes": 506,
+      "sha256": "cc7e69631394dd0ddc582efbe382550ae2060ebc7d1ee85a2071b73160a2108b",
+      "body": "    func testRetainedReturnCannotActOnReplacementIndex() throws {\n        let world = try World(mixed())\n        let first = try world.showIndex()\n        let old = try XCTUnwrap(world.action(.returnToOrigin, index: first))\n        try world.returnToCard(first)\n        let second = try world.showIndex()\n        XCTAssertNotEqual(first.id, second.id)\n        XCTAssertFalse(old.invoke())\n        XCTAssertTrue(world.parent.isCurrent(indexID: second.id))\n        XCTAssertTrue(world.commands.isEmpty)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testSavedCloseACannotCloseIndexBAfterReturningToSameCapture",
+      "declarationLine": 369,
+      "byteStart": 18255,
+      "byteEnd": 19094,
+      "bytes": 839,
+      "sha256": "35286966ffee8e018bb596dca99d87e96eb1be68c4f8ad59a57fbe57bed1a44f",
+      "body": "    func testSavedCloseACannotCloseIndexBAfterReturningToSameCapture() throws {\n        let world = try World(mixed())\n        let first = try world.showIndex()\n        var closes = 0\n        let old = try XCTUnwrap(world.action(.close, index: first) { _, _ in closes += 1 })\n        try world.returnToCard(first)\n        let second = try world.showIndex()\n        XCTAssertFalse(old.invoke())\n        XCTAssertEqual(closes, 0)\n        XCTAssertTrue(world.parent.isCurrent(indexID: second.id))\n        let fresh = try XCTUnwrap(world.action(.close, index: second) { _, _ in\n            world.parent.discard()\n            world.navigation.retire()\n            closes += 1\n        })\n        XCTAssertTrue(fresh.invoke())\n        XCTAssertFalse(fresh.invoke())\n        XCTAssertEqual(closes, 1)\n        XCTAssertNil(world.parent.study)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testClosedParentCannotAdmitFreshlyRenderedAction",
+      "declarationLine": 390,
+      "byteStart": 19096,
+      "byteEnd": 19523,
+      "bytes": 427,
+      "sha256": "433ea80ac027721a2480a6d743d92b68f708a60bccb3e0cbf8921fe830fec635",
+      "body": "    func testClosedParentCannotAdmitFreshlyRenderedAction() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let action = try XCTUnwrap(world.action(.focusMatches, index: index))\n        world.live = false\n        XCTAssertFalse(action.invoke())\n        world.live = true\n        XCTAssertFalse(action.invoke())\n        XCTAssertTrue(world.commands.isEmpty)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testOriginalSnapshotRefusalCannotDispatchAnIndexCommand",
+      "declarationLine": 401,
+      "byteStart": 19525,
+      "byteEnd": 20055,
+      "bytes": 530,
+      "sha256": "fa114aa217f1f04c54d7d17753e0e2143b1463ae59e075173bd9c972b48d0578",
+      "body": "    func testOriginalSnapshotRefusalCannotDispatchAnIndexCommand() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let action = try XCTUnwrap(world.action(.select(world.accepted.sources[0].id), index: index))\n        world.snapshotAllowed = false\n        XCTAssertFalse(action.invoke())\n        XCTAssertEqual(world.checkedInputs, [world.accepted])\n        XCTAssertTrue(world.commands.isEmpty)\n        XCTAssertTrue(world.parent.isCurrent(indexID: index.id))\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testRetirementClearsCapturedRowsAndRejectsSavedActions",
+      "declarationLine": 412,
+      "byteStart": 20057,
+      "byteEnd": 20604,
+      "bytes": 547,
+      "sha256": "a9c8b8bd66fd3fd520cc26f6bfd4391dddc42ae9e412592fa6e2bb1919fe2045",
+      "body": "    func testRetirementClearsCapturedRowsAndRejectsSavedActions() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let action = try XCTUnwrap(world.action(.focusMatches, index: index))\n        world.navigation.retire()\n        XCTAssertEqual(world.navigation.query, \"\")\n        XCTAssertTrue(world.navigation.sources.isEmpty)\n        XCTAssertTrue(world.navigation.matchingSavedIDs.isEmpty)\n        XCTAssertNil(world.navigation.indexID)\n        XCTAssertFalse(action.invoke())\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testRetainedSearchBindingCannotEditAnotherIndexVisit",
+      "declarationLine": 424,
+      "byteStart": 20606,
+      "byteEnd": 21054,
+      "bytes": 448,
+      "sha256": "56105d87300bc376df1156bf065538649b08f6434c7b794349b46d620927ca38",
+      "body": "    func testRetainedSearchBindingCannotEditAnotherIndexVisit() throws {\n        let world = try World(mixed())\n        let first = try world.showIndex(query: \"needle\")\n        try world.returnToCard(first)\n        let second = try world.showIndex(query: \"other\")\n        world.navigation.setQuery(\"elsewhere\", from: first.id)\n        XCTAssertEqual(world.navigation.query, \"other\")\n        XCTAssertEqual(world.navigation.indexID, second.id)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testRepeatedAppearanceOfSameIndexDoesNotResetQueryOrActions",
+      "declarationLine": 434,
+      "byteStart": 21056,
+      "byteEnd": 21500,
+      "bytes": 444,
+      "sha256": "ef14d6bd0dac1d5a8c55b85bbd868053b1d2da3eb2be15226117a0e9154552ce",
+      "body": "    func testRepeatedAppearanceOfSameIndexDoesNotResetQueryOrActions() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let action = try XCTUnwrap(world.action(.focusMatches, index: index))\n        world.navigation.present(study: try XCTUnwrap(world.parent.study), index: index)\n        XCTAssertEqual(world.navigation.query, \"needle\")\n        XCTAssertTrue(action.invoke())\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testReopenedFocusedIndexStartsWithExactActiveQuery",
+      "declarationLine": 443,
+      "byteStart": 21502,
+      "byteEnd": 21921,
+      "bytes": 419,
+      "sha256": "b0d7e75fac55de091ec99b1c4e55f57041fc799e932ec1864c4a87569603b298",
+      "body": "    func testReopenedFocusedIndexStartsWithExactActiveQuery() throws {\n        let world = try World(mixed(), focused: true)\n        let index = try world.showIndex()\n        XCTAssertEqual(world.navigation.query, \"needle\")\n        XCTAssertEqual(world.navigation.matchingSavedIDs.count, 2)\n        XCTAssertNotNil(world.action(.includeAll, index: index))\n        XCTAssertEqual(world.navigation.sources.count, 3)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testIncludeAllActionExistsOnlyForActualFocusedStudy",
+      "declarationLine": 452,
+      "byteStart": 21923,
+      "byteEnd": 22966,
+      "bytes": 1043,
+      "sha256": "ca497c132f03683a91f132ca04a075b52959481b6dc46970e4b9585d96cf2a0e",
+      "body": "    func testIncludeAllActionExistsOnlyForActualFocusedStudy() throws {\n        let ordinary = try World(mixed())\n        let index = try ordinary.showIndex(query: \"needle\")\n        XCTAssertNil(ordinary.action(.includeAll, index: index))\n        let focused = try World(mixed(), focused: true)\n        let focusedIndex = try focused.showIndex()\n        let action = try XCTUnwrap(focused.action(.includeAll, index: focusedIndex))\n        var request: Parent.Request?\n        let actual = try XCTUnwrap(focused.action(.includeAll, index: focusedIndex) { _, _ in\n            request = focused.parent.includeAllSavedSources(fromIndex: focusedIndex.id)\n            focused.navigation.retire()\n        })\n        XCTAssertTrue(actual.invoke())\n        XCTAssertFalse(action.invoke())\n        XCTAssertTrue(try focused.parent.complete(try XCTUnwrap(request), current: focused.accepted))\n        XCTAssertEqual(focused.parent.presentation?.source.id, focusedIndex.originSourceID)\n        XCTAssertNil(focused.parent.presentation?.focusedQuery)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testFocusActionRetiresIndexBeforeControlledReadCompletion",
+      "declarationLine": 471,
+      "byteStart": 22968,
+      "byteEnd": 24285,
+      "bytes": 1317,
+      "sha256": "b249733039ff9f453a56890ddb90e366dc0273fccea774e2b128d85ac0bc85b1",
+      "body": "    func testFocusActionRetiresIndexBeforeControlledReadCompletion() async throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        let gate = Gate()\n        var request: Parent.Request?\n        let oldClose = try XCTUnwrap(world.action(.close, index: index))\n        let action = try XCTUnwrap(world.action(.focusMatches, index: index) { _, query in\n            request = world.parent.focus(matching: query, from: index.id)\n            world.navigation.retire()\n        })\n        XCTAssertTrue(action.invoke())\n        let admitted = try XCTUnwrap(request)\n        XCTAssertNil(world.parent.presentation)\n        XCTAssertTrue(world.parent.isLoading)\n        XCTAssertFalse(oldClose.invoke())\n        let task = Task { @MainActor in\n            try await gate.read()\n            return try world.parent.complete(admitted, current: world.accepted)\n        }\n        await gate.waitUntilEntered()\n        XCTAssertNil(world.parent.presentation)\n        gate.finish()\n        let completed = try await task.value\n        XCTAssertTrue(completed)\n        XCTAssertEqual(world.parent.presentation?.focusedQuery, \"needle\")\n        XCTAssertEqual(world.parent.presentation?.navigationCount, 2)\n        XCTAssertEqual(world.parent.study?.input.sources.count, 5)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testLateControlledFocusCompletionCannotReplaceNewStudy",
+      "declarationLine": 500,
+      "byteStart": 24287,
+      "byteEnd": 25489,
+      "bytes": 1202,
+      "sha256": "c80bed56fd7f5bef41a8adbba766af0cf1672eca66555d99b116c353fdfbd5c4",
+      "body": "    func testLateControlledFocusCompletionCannotReplaceNewStudy() async throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        var request: Parent.Request?\n        let action = try XCTUnwrap(world.action(.focusMatches, index: index) { _, query in\n            request = world.parent.focus(matching: query, from: index.id)\n            world.navigation.retire()\n        })\n        XCTAssertTrue(action.invoke())\n        let admitted = try XCTUnwrap(request)\n        let gate = Gate()\n        let task = Task { @MainActor in\n            try await gate.read()\n            return try world.parent.complete(admitted, current: world.accepted)\n        }\n        await gate.waitUntilEntered()\n        let replacement = world.parent.begin(try Study(input: world.accepted))\n        XCTAssertTrue(try world.parent.complete(replacement, current: world.accepted))\n        let newCard = try XCTUnwrap(world.parent.presentation)\n        gate.finish()\n        let accepted = try await task.value\n        XCTAssertFalse(accepted)\n        XCTAssertEqual(world.parent.presentation?.id, newCard.id)\n        XCTAssertNil(world.parent.presentation?.focusedQuery)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testFullReadRefusesHiddenMemberLossAfterAcceptedFocusAction",
+      "declarationLine": 526,
+      "byteStart": 25491,
+      "byteEnd": 26314,
+      "bytes": 823,
+      "sha256": "259c625a6621721752715964e224a97e5b41426e304961bc2db2dd0ddb786603",
+      "body": "    func testFullReadRefusesHiddenMemberLossAfterAcceptedFocusAction() throws {\n        let world = try World(mixed())\n        let index = try world.showIndex(query: \"needle\")\n        var request: Parent.Request?\n        let action = try XCTUnwrap(world.action(.focusMatches, index: index) { _, query in\n            request = world.parent.focus(matching: query, from: index.id)\n            world.navigation.retire()\n        })\n        XCTAssertTrue(action.invoke())\n        let current = try input([world.accepted.sources[0], world.accepted.sources[3]],\n                                generation: world.accepted.sourceSnapshotID)\n        XCTAssertThrowsError(try world.parent.complete(try XCTUnwrap(request), current: current))\n        XCTAssertNil(world.parent.study)\n        XCTAssertNil(world.parent.presentation)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testClearSearchDoesNotSilentlyChangeActiveFocusedSet",
+      "declarationLine": 542,
+      "byteStart": 26316,
+      "byteEnd": 26856,
+      "bytes": 540,
+      "sha256": "c524a0e107dd6b006d6891c82517155c2ffead422e02c3c075f3576886184ef5",
+      "body": "    func testClearSearchDoesNotSilentlyChangeActiveFocusedSet() throws {\n        let world = try World(mixed(), focused: true)\n        let index = try world.showIndex()\n        let clear = try XCTUnwrap(world.action(.clearQuery, index: index))\n        XCTAssertTrue(clear.invoke())\n        XCTAssertEqual(world.navigation.sources.count, 5)\n        XCTAssertEqual(world.parent.study?.focusedQuery, \"needle\")\n        XCTAssertEqual(world.parent.study?.navigationCount, 2)\n        XCTAssertTrue(world.parent.isCurrent(indexID: index.id))\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testDirectSelectionOutsideFocusKeepsExplicitOutsideState",
+      "declarationLine": 553,
+      "byteStart": 26858,
+      "byteEnd": 27861,
+      "bytes": 1003,
+      "sha256": "72aa7a158e9f9eae4638bf45816ca73001853e58bdc56a2e9a382185348da810",
+      "body": "    func testDirectSelectionOutsideFocusKeepsExplicitOutsideState() throws {\n        let world = try World(mixed(), focused: true)\n        let index = try world.showIndex()\n        XCTAssertTrue(try XCTUnwrap(world.action(.clearQuery, index: index)).invoke())\n        let outsideID = world.accepted.sources[1].id\n        var request: Parent.Request?\n        let action = try XCTUnwrap(world.action(.select(outsideID), index: index) { _, _ in\n            request = world.parent.select(sourceID: outsideID, from: index.id)\n            world.navigation.retire()\n        })\n        XCTAssertTrue(action.invoke())\n        XCTAssertTrue(try world.parent.complete(try XCTUnwrap(request), current: world.accepted))\n        let card = try XCTUnwrap(world.parent.presentation)\n        XCTAssertEqual(card.source.id, outsideID)\n        XCTAssertNil(card.navigationIndex)\n        XCTAssertFalse(card.canMoveNext)\n        XCTAssertFalse(card.canMovePrevious)\n        XCTAssertEqual(card.focusedQuery, \"needle\")\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testQuestionsControllerRestoresFocusOnlyAfterActualDismissAndParentVisibility",
+      "declarationLine": 573,
+      "byteStart": 27863,
+      "byteEnd": 29374,
+      "bytes": 1511,
+      "sha256": "4a5fc018d6d26812e7e62162ee630e91a025e47abb6946d8c85e8ef00f04bc00",
+      "body": "    func testQuestionsControllerRestoresFocusOnlyAfterActualDismissAndParentVisibility() async throws {\n        let world = try ReturnWorld(mixed())\n        let originalID = try XCTUnwrap(world.parent.presentation?.source.id)\n        let controller = world.makeQuestions()\n        let action = controller.action(study: try XCTUnwrap(world.parent.study),\n            presentation: try XCTUnwrap(world.parent.presentation), parentIsCurrent: { world.live })\n        let entry = try XCTUnwrap(action.invoke())\n        XCTAssertNil(world.parent.study)\n        await entry.value\n        let childID = try XCTUnwrap(controller.presentedChild?.id)\n        XCTAssertTrue(controller.parentDidDisappear())\n        controller.hideChild(childID)\n        XCTAssertNil(controller.parentDidAppear())\n        XCTAssertEqual(world.restorations, 0)\n        _ = controller.parentDidDisappear()\n        XCTAssertNil(controller.childDidDismiss(childID))\n        world.current = try input(world.current.sources)\n        let returned = try XCTUnwrap(controller.parentDidAppear())\n        await returned.value\n        XCTAssertEqual(world.restorations, 1)\n        XCTAssertTrue(world.consumedBeforeRestore)\n        XCTAssertEqual(world.parent.presentation?.source.id, originalID)\n        XCTAssertEqual(world.parent.presentation?.focusedQuery, \"needle\")\n        XCTAssertEqual(world.parent.presentation?.navigationIndex, 1)\n        XCTAssertEqual(world.reads.map { $0.sources.count }, [5, 5])\n        XCTAssertNil(action.invoke())\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testDocumentsControllerRestoresFocusThroughOriginalEntryAndExactDismiss",
+      "declarationLine": 601,
+      "byteStart": 29376,
+      "byteEnd": 30769,
+      "bytes": 1393,
+      "sha256": "723addd8e892542368a6d23247622235adf069caf8e1aa90a7f9923570d8cc57",
+      "body": "    func testDocumentsControllerRestoresFocusThroughOriginalEntryAndExactDismiss() async throws {\n        let world = try ReturnWorld(mixed())\n        let originalID = try XCTUnwrap(world.parent.presentation?.source.id)\n        let controller = world.makeDocuments()\n        let action = controller.action(study: try XCTUnwrap(world.parent.study),\n            presentation: try XCTUnwrap(world.parent.presentation), parentIsCurrent: { world.live })\n        let entry = try XCTUnwrap(action.invoke())\n        await entry.value\n        let childID = try XCTUnwrap(controller.presentedChild?.id)\n        XCTAssertEqual(controller.embeddedEntry?.input.sources.count, 5)\n        controller.hideChild(childID)\n        XCTAssertNil(controller.childDidDismiss(UUID()))\n        XCTAssertNil(world.parent.presentation)\n        world.current = try input(world.current.sources)\n        let returned = try XCTUnwrap(controller.childDidDismiss(childID))\n        await returned.value\n        XCTAssertEqual(world.restorations, 1)\n        XCTAssertTrue(world.consumedBeforeRestore)\n        XCTAssertEqual(world.parent.presentation?.source.id, originalID)\n        XCTAssertEqual(world.parent.presentation?.focusedQuery, \"needle\")\n        XCTAssertEqual(world.parent.presentation?.navigationCount, 2)\n        XCTAssertNil(controller.embeddedEntry)\n        XCTAssertNil(controller.childDidDismiss(childID))\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testSuspendedQuestionReturnCannotPublishAfterControllerRetirement",
+      "declarationLine": 626,
+      "byteStart": 30771,
+      "byteEnd": 31667,
+      "bytes": 896,
+      "sha256": "d7cbd6107c32b070b232fc086974dbdb6fdb9f9f0ec782fea82249969d0689b3",
+      "body": "    func testSuspendedQuestionReturnCannotPublishAfterControllerRetirement() async throws {\n        let world = try ReturnWorld(mixed())\n        let controller = world.makeQuestions()\n        let action = controller.action(study: try XCTUnwrap(world.parent.study),\n            presentation: try XCTUnwrap(world.parent.presentation), parentIsCurrent: { world.live })\n        let entry = try XCTUnwrap(action.invoke())\n        await entry.value\n        let childID = try XCTUnwrap(controller.presentedChild?.id)\n        let gate = Gate()\n        world.gate = gate\n        let returned = try XCTUnwrap(controller.childDidDismiss(childID))\n        await gate.waitUntilEntered()\n        controller.retire()\n        gate.finish()\n        await returned.value\n        XCTAssertEqual(world.restorations, 0)\n        XCTAssertNil(world.parent.presentation)\n        XCTAssertTrue(controller.isRetired)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testSuspendedDocumentReturnCannotPublishAfterOwnerLoss",
+      "declarationLine": 646,
+      "byteStart": 31669,
+      "byteEnd": 32553,
+      "bytes": 884,
+      "sha256": "beb8993424776f6672d65a38de04c1b422824fe33997fb659ce36206bc95b9b0",
+      "body": "    func testSuspendedDocumentReturnCannotPublishAfterOwnerLoss() async throws {\n        let world = try ReturnWorld(mixed())\n        let controller = world.makeDocuments()\n        let action = controller.action(study: try XCTUnwrap(world.parent.study),\n            presentation: try XCTUnwrap(world.parent.presentation), parentIsCurrent: { world.live })\n        let entry = try XCTUnwrap(action.invoke())\n        await entry.value\n        let childID = try XCTUnwrap(controller.presentedChild?.id)\n        let gate = Gate()\n        world.gate = gate\n        let returned = try XCTUnwrap(controller.childDidDismiss(childID))\n        await gate.waitUntilEntered()\n        world.live = false\n        gate.finish()\n        await returned.value\n        XCTAssertEqual(world.restorations, 0)\n        XCTAssertNil(world.parent.presentation)\n        XCTAssertTrue(controller.isRetired)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testFailedDocumentReturnRequiresExplicitRetryAndPreservesFocusedOrigin",
+      "declarationLine": 666,
+      "byteStart": 32555,
+      "byteEnd": 33871,
+      "bytes": 1316,
+      "sha256": "1884bdb274b470526beba80ac9b7384e8b58fa9c5b167a06fbc2005053addb2d",
+      "body": "    func testFailedDocumentReturnRequiresExplicitRetryAndPreservesFocusedOrigin() async throws {\n        let world = try ReturnWorld(mixed())\n        let originalID = try XCTUnwrap(world.parent.presentation?.source.id)\n        let controller = world.makeDocuments()\n        let action = controller.action(study: try XCTUnwrap(world.parent.study),\n            presentation: try XCTUnwrap(world.parent.presentation), parentIsCurrent: { world.live })\n        let entry = try XCTUnwrap(action.invoke())\n        await entry.value\n        let childID = try XCTUnwrap(controller.presentedChild?.id)\n        let gate = Gate()\n        world.gate = gate\n        let returned = try XCTUnwrap(controller.childDidDismiss(childID))\n        await gate.waitUntilEntered()\n        gate.finish(.failure(ReadFailure.offline))\n        await returned.value\n        XCTAssertEqual(world.restorations, 0)\n        XCTAssertTrue(controller.canRetryReturn)\n        XCTAssertNil(controller.parentDidAppear())\n        let retry = try XCTUnwrap(controller.retryReturn())\n        await retry.value\n        XCTAssertEqual(world.restorations, 1)\n        XCTAssertEqual(world.parent.presentation?.source.id, originalID)\n        XCTAssertEqual(world.parent.presentation?.focusedQuery, \"needle\")\n        XCTAssertFalse(controller.canRetryReturn)\n    }"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PinkhaResearchSourceStudyFocusedNavigationLifetimeTests.swift",
+      "name": "testChangedHiddenGroupPreventsQuestionRestoreDespiteMatchingVisibleCaptures",
+      "declarationLine": 692,
+      "byteStart": 33873,
+      "byteEnd": 34828,
+      "bytes": 955,
+      "sha256": "f95b0da994c11fea64d0afc74f2e07e419772afa2f651eb5d4bae5e965b3e77d",
+      "body": "    func testChangedHiddenGroupPreventsQuestionRestoreDespiteMatchingVisibleCaptures() async throws {\n        let world = try ReturnWorld(mixed())\n        let controller = world.makeQuestions()\n        let action = controller.action(study: try XCTUnwrap(world.parent.study),\n            presentation: try XCTUnwrap(world.parent.presentation), parentIsCurrent: { world.live })\n        let entry = try XCTUnwrap(action.invoke())\n        await entry.value\n        let childID = try XCTUnwrap(controller.presentedChild?.id)\n        world.current = try input([world.current.sources[0], world.current.sources[3]])\n        let returned = try XCTUnwrap(controller.childDidDismiss(childID))\n        await returned.value\n        XCTAssertEqual(world.restorations, 0)\n        XCTAssertNil(world.parent.presentation)\n        XCTAssertNotNil(controller.handoff?.error)\n        XCTAssertEqual(world.reads.count, 1)\n        XCTAssertTrue(controller.canRetryReturn)\n    }"
+    }
+  ],
+  "boundary": "Production Core transitions; actual IndexNavigation actions consumed by View; original question/document controllers with suspended actual read closures. No replacement query, repository or native ACK.",
+  "runtime": "NOT_RUN"
+}
