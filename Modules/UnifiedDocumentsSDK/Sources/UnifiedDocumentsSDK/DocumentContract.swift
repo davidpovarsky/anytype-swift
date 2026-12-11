@@ -1,6 +1,7 @@
 import Foundation
 import PinkhaAnyEngine
 import PinkhaAnyHost
+import UnifiedDocumentCatalog
 
 public enum UnifiedDocumentFailure: Error, Equatable, Sendable {
     case invalidReference
@@ -253,22 +254,10 @@ public struct UnifiedDocumentSnapshot: Sendable {
 
     /// Unknown ancestors remain opaque. We do not edit a child inside an unknown object.
     public var editableTextBlocks: [AnyEditorBlock] {
-        let children = Dictionary(grouping: blocks, by: \.parentID)
-        var stack = Array((children[""] ?? []).reversed())
-        var visited = Set<String>(), result: [AnyEditorBlock] = []
-        while let block = stack.popLast() {
-            guard Self.textKinds.contains(block.type), visited.insert(block.id).inserted else { continue }
-            result.append(block)
-            if block.type != "code" && block.type != "table" {
-                stack.append(contentsOf: (children[block.id] ?? []).reversed())
-            }
-        }
-        return result
+        UnifiedEditableBlocks.ordered(blocks, id: \.id, parentID: \.parentID, type: \.type)
     }
 
-    static let textKinds: Set<String> = [
-        "paragraph", "heading", "list_item", "check_list_item", "code", "quote", "table"
-    ]
+    static let textKinds = UnifiedEditableBlocks.textKinds
 }
 
 public struct UnifiedDocumentSummary: Sendable {

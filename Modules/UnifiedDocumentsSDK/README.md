@@ -30,15 +30,25 @@ The host still links `UnifiedDocumentsSDK` and injects its existing
 `ManagedDocumentsAdapter` as the picker's `UnifiedDocumentListing`. The adapter
 forwards to the existing active query and returns its original page unchanged.
 Retain filters byte-for-byte across pages. Only a nil cursor ends pagination.
-Pass a selected reference back to the owning adapter for a validated read.
-Listing confers no access to document content, changes, migration or storage.
-Those operations and native owner checks remain in the original host graph.
+Listing alone grants no content access.
+
+For a Notebook-style read, inject the same adapter as `UnifiedDocumentReading`.
+Call `read(selection)`, let the user choose from `snapshot.editableBlockIDs`, then
+call `editorProjection(in: snapshot, blockID: selectedID)` on that adapter.
+Keep the typed reference, revision and opaque state together. The adapter uses
+its original owner checks and returns its existing snapshot and projection.
+Reopen the reference after changing owners. Saving stays in the host.
+
+The standalone package also provides `UnifiedEditableBlocks.ordered`, the same
+ordered traversal the native snapshot uses. Supply key paths into the original
+blocks to retain their types and values. This traversal only selects blocks.
+It cannot authenticate a reference, load storage or authorize a write.
 
 To check the picker without resolving Pinkha, run these commands from this directory.
 
 ```sh
 scratch=$(mktemp -d)
-swift build --package-path UnifiedDocumentCatalog --scratch-path "$scratch"
+swift test --package-path UnifiedDocumentCatalog --scratch-path "$scratch"
 bin=$(swift build --package-path UnifiedDocumentCatalog --scratch-path "$scratch" --show-bin-path)
 swiftc -swift-version 6 -emit-module -module-name CatalogConsumer -I "$bin" -I "$bin/Modules" \
   Tests/UnifiedDocumentsSDKTests/CatalogConsumer.swift -o "$scratch/CatalogConsumer.swiftmodule"

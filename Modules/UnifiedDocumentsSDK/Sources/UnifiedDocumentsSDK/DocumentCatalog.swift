@@ -8,3 +8,10 @@ extension ManagedDocumentsAdapter: UnifiedDocumentListing {
         try await list(.init(text: text, tags: tags, afterCursor: afterCursor, state: .active))
     }
 }
+
+extension UnifiedDocumentSnapshot: UnifiedCatalogSnapshot {
+    public var editableBlockIDs: [String] { editableTextBlocks.map(\.id) }
+}
+
+extension UnifiedEditorProjection: UnifiedCatalogProjection {}
+extension ManagedDocumentsAdapter: UnifiedDocumentReading {}

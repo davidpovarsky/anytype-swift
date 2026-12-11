@@ -12,3 +12,13 @@ struct DocumentPicker<Source: UnifiedDocumentListing> {
                 page.nextCursor)
     }
 }
+
+extension DocumentPicker where Source: UnifiedDocumentReading {
+    func open(_ selection: Reference) async throws -> Source.Snapshot {
+        try await source.read(selection)
+    }
+
+    func projection(in snapshot: Source.Snapshot, blockID: String) throws -> Source.Projection {
+        try source.editorProjection(in: snapshot, blockID: blockID)
+    }
+}
