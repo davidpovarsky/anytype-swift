@@ -40,7 +40,7 @@ To check the picker without resolving Pinkha, run these commands from this direc
 scratch=$(mktemp -d)
 swift build --package-path UnifiedDocumentCatalog --scratch-path "$scratch"
 bin=$(swift build --package-path UnifiedDocumentCatalog --scratch-path "$scratch" --show-bin-path)
-swiftc -swift-version 6 -emit-module -module-name CatalogConsumer -I "$bin/Modules" \
+swiftc -swift-version 6 -emit-module -module-name CatalogConsumer -I "$bin" -I "$bin/Modules" \
   Tests/UnifiedDocumentsSDKTests/CatalogConsumer.swift -o "$scratch/CatalogConsumer.swiftmodule"
 ```
 
