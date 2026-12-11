@@ -472,3 +472,213 @@ public struct PinkhaResearchTopicDocumentOverlap: Sendable {
         return documents.filter { visible.contains($0.id) }
     }
 }
+
+
+/// One saved capture opened from an already accepted document review. This owns
+/// presentation identity only. The caller still performs the original native
+/// capture read and the complete original group validation.
+public struct PinkhaResearchTopicDocumentCaptureReview {
+    public struct Origin: Sendable {
+        public let id = UUID()
+        public let review: PinkhaResearchTopicDocuments
+        public let source: PinkhaCollectedSource
+        public let captureInput: PinkhaCollectedSourceReview.Input
+
+        public init(review: PinkhaResearchTopicDocuments, sourceID: UUID) throws {
+            guard let source = review.input.source(for: sourceID) else {
+                throw PinkhaResearchError.missingItem
+            }
+            self.review = review
+            self.source = source
+            captureInput = try .init(source: source, spaceID: review.input.spaceID,
+                objectID: review.input.objectID, sourceSnapshotID: review.input.sourceSnapshotID)
+        }
+
+        /// A new union with identical visible rows is still another review.
+        /// Keep the complete ordered input, including every hidden capture.
+        public func validate(_ current: PinkhaResearchTopicDocuments) throws {
+            guard current.id == review.id, current.input == review.input else {
+                throw PinkhaResearchError.writeConflict
+            }
+            _ = try captureInput.source(in: current.input.sources,
+                spaceID: current.input.spaceID, objectID: current.input.objectID)
+        }
+
+        public func validate(_ current: PinkhaCollectedSourceReview) throws {
+            guard current.input == captureInput else { throw PinkhaResearchError.writeConflict }
+        }
+    }
+
+    public struct Child: Identifiable, Sendable {
+        public let id: UUID
+        public let originID: UUID
+        public let rendererID: UUID
+        public let source: PinkhaCollectedSource
+        public let input: PinkhaCollectedSourceReview.Input
+
+        fileprivate init(origin: Origin, source: PinkhaCollectedSource,
+                         id: UUID = UUID(), rendererID: UUID = UUID()) {
+            self.id = id
+            originID = origin.id
+            self.rendererID = rendererID
+            self.source = source
+            input = origin.captureInput
+        }
+    }
+
+    public struct Request: Equatable, Sendable {
+        public enum Action: Equatable, Sendable { case enterCapture, returnToDocuments }
+        public let id = UUID()
+        public let action: Action
+        fileprivate let originID: UUID
+    }
+
+    public let origin: Origin
+    public private(set) var child: Child?
+    public private(set) var parentIsVisible: Bool
+    public private(set) var hasActuallyDismissed = false
+    public private(set) var isConsumed = false
+    public private(set) var isRetired = false
+    public private(set) var error: Error?
+    private var childIsPresented = false
+    private var active: Request?
+
+    public init(review: PinkhaResearchTopicDocuments, sourceID: UUID,
+                parentIsVisible: Bool) throws {
+        origin = try Origin(review: review, sourceID: sourceID)
+        self.parentIsVisible = parentIsVisible
+    }
+
+    public var isLoading: Bool { active != nil }
+    public var presentedChild: Child? {
+        !isConsumed && !isRetired && childIsPresented ? child : nil
+    }
+    public var holdsChildLifetime: Bool {
+        !isConsumed && !isRetired && child != nil && !hasActuallyDismissed
+    }
+    public var canRetry: Bool {
+        !isConsumed && !isRetired && parentIsVisible && active == nil && error != nil
+            && (child == nil || hasActuallyDismissed)
+    }
+
+    public func isCurrent(_ request: Request) -> Bool {
+        !isConsumed && !isRetired && parentIsVisible
+            && active == request && request.originID == origin.id
+    }
+
+    public func isCurrent(childID: UUID, rendererID: UUID) -> Bool {
+        !isConsumed && !isRetired && childIsPresented && !hasActuallyDismissed
+            && child?.id == childID && child?.rendererID == rendererID
+    }
+
+    public mutating func beginEntry(explicitRetry: Bool = false) -> Request? {
+        guard !isConsumed, !isRetired, parentIsVisible, active == nil, child == nil,
+              error == nil || explicitRetry else { return nil }
+        let request = Request(action: .enterCapture, originID: origin.id)
+        active = request
+        error = nil
+        return request
+    }
+
+    @discardableResult
+    public mutating func completeEntry(_ request: Request,
+                                      current: PinkhaResearchTopicDocuments,
+                                      capture: PinkhaCollectedSourceReview) throws -> Bool {
+        guard isCurrent(request), request.action == .enterCapture else { return false }
+        try origin.validate(current)
+        try origin.validate(capture)
+        child = Child(origin: origin, source: capture.source)
+        childIsPresented = true
+        active = nil
+        error = nil
+        return true
+    }
+
+    /// Hiding or the renderer's retire hook is a request, not a dismissal receipt.
+    @discardableResult
+    public mutating func hide(_ childID: UUID) -> Bool {
+        guard !isConsumed, !isRetired, child?.id == childID,
+              !hasActuallyDismissed, childIsPresented else { return false }
+        childIsPresented = false
+        return true
+    }
+
+    @discardableResult
+    public mutating func didDismiss(_ childID: UUID) -> Bool {
+        guard !isConsumed, !isRetired, child?.id == childID,
+              !hasActuallyDismissed else { return false }
+        childIsPresented = false
+        hasActuallyDismissed = true
+        return true
+    }
+
+    public mutating func parentDidAppear() { parentIsVisible = true }
+
+    /// Only the lifetime of this actual child can cover the parent. Losing the
+    /// parent while admitting or restoring retires that pending operation.
+    public mutating func parentDidDisappear() {
+        parentIsVisible = false
+        if !holdsChildLifetime { retire() }
+    }
+
+    public mutating func beginReturn(explicitRetry: Bool = false) -> Request? {
+        guard !isConsumed, !isRetired, parentIsVisible, hasActuallyDismissed,
+              child != nil, active == nil, error == nil || explicitRetry else { return nil }
+        let request = Request(action: .returnToDocuments, originID: origin.id)
+        active = request
+        error = nil
+        return request
+    }
+
+    /// The caller invokes this only after the original complete group read
+    /// returned successfully. Its Void result is not a new provider snapshot.
+    public mutating func completeReturn(_ request: Request,
+                                       current: PinkhaResearchTopicDocuments) throws -> Origin? {
+        guard isCurrent(request), request.action == .returnToDocuments else { return nil }
+        try origin.validate(current)
+        isConsumed = true
+        active = nil
+        childIsPresented = false
+        error = nil
+        return origin
+    }
+
+    /// Explicit renderer retry keeps the same sheet and exact capture. Its new
+    /// renderer token prevents the old renderer's onDisappear from closing it.
+    @discardableResult
+    public mutating func retryRenderer(childID: UUID, rendererID: UUID) -> Bool {
+        guard isCurrent(childID: childID, rendererID: rendererID), let old = child else { return false }
+        child = Child(origin: origin, source: old.source, id: old.id)
+        return true
+    }
+
+    @discardableResult
+    public mutating func consumeReader(childID: UUID, rendererID: UUID,
+                                      input: PinkhaCollectedSourceReview.Input,
+                                      current: PinkhaResearchTopicDocuments) throws -> Bool {
+        guard isCurrent(childID: childID, rendererID: rendererID) else { return false }
+        try origin.validate(current)
+        guard input == origin.captureInput else { throw PinkhaResearchError.writeConflict }
+        // Consume before an external callback can reenter this controller.
+        isConsumed = true
+        active = nil
+        childIsPresented = false
+        return true
+    }
+
+    @discardableResult
+    public mutating func fail(_ request: Request, error: Error) -> Bool {
+        guard isCurrent(request) else { return false }
+        active = nil
+        self.error = error
+        return true
+    }
+
+    public mutating func retire() {
+        isRetired = true
+        active = nil
+        childIsPresented = false
+        child = nil
+        error = nil
+    }
+}

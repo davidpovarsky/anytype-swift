@@ -1,0 +1,283 @@
+{
+  "schema": "whole-original-topic-document-capture-review-source-inverse/1",
+  "baseCommit": "956ea1d8cb009083ee6676b3708393bd6d4b18c2",
+  "baseTree": "ece0b4483c47cfd21d045026b1606ef63e585b2d",
+  "offsetConvention": "UTF-8 byte offsets; apply splices in descending source offset; reverse in descending postimage offset.",
+  "chains": [
+    {
+      "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-capture-review-r91/preimages/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+        "bytes": 21704,
+        "sha256": "09cd4e18071c15474fd4a85967b4d03d6c8046fff392f146c53d8082543c7132",
+        "gitBlob": "97e7bd05ba5225e08a91a84a7d5af02109eefc96",
+        "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-capture-review-r91/source/Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift",
+        "bytes": 30255,
+        "sha256": "d3d07b542a42c0f7f29affc4002881af8383b1069bef542b122e887613d88fad",
+        "gitBlob": "c2107382feca31e8be1d076c29d5d3b2f4346a3d",
+        "repositoryPath": "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Research/PinkhaResearchTopicDocuments.swift"
+      },
+      "operations": [
+        {
+          "kind": "insert",
+          "beforeByteStart": 21704,
+          "beforeByteEnd": 21704,
+          "afterByteStart": 21704,
+          "afterByteEnd": 30255,
+          "before": "",
+          "after": "\n\n/// One saved capture opened from an already accepted document review. This owns\n/// presentation identity only. The caller still performs the original native\n/// capture read and the complete original group validation.\npublic struct PinkhaResearchTopicDocumentCaptureReview {\n    public struct Origin: Sendable {\n        public let id = UUID()\n        public let review: PinkhaResearchTopicDocuments\n        public let source: PinkhaCollectedSource\n        public let captureInput: PinkhaCollectedSourceReview.Input\n\n        public init(review: PinkhaResearchTopicDocuments, sourceID: UUID) throws {\n            guard let source = review.input.source(for: sourceID) else {\n                throw PinkhaResearchError.missingItem\n            }\n            self.review = review\n            self.source = source\n            captureInput = try .init(source: source, spaceID: review.input.spaceID,\n                objectID: review.input.objectID, sourceSnapshotID: review.input.sourceSnapshotID)\n        }\n\n        /// A new union with identical visible rows is still another review.\n        /// Keep the complete ordered input, including every hidden capture.\n        public func validate(_ current: PinkhaResearchTopicDocuments) throws {\n            guard current.id == review.id, current.input == review.input else {\n                throw PinkhaResearchError.writeConflict\n            }\n            _ = try captureInput.source(in: current.input.sources,\n                spaceID: current.input.spaceID, objectID: current.input.objectID)\n        }\n\n        public func validate(_ current: PinkhaCollectedSourceReview) throws {\n            guard current.input == captureInput else { throw PinkhaResearchError.writeConflict }\n        }\n    }\n\n    public struct Child: Identifiable, Sendable {\n        public let id: UUID\n        public let originID: UUID\n        public let rendererID: UUID\n        public let source: PinkhaCollectedSource\n        public let input: PinkhaCollectedSourceReview.Input\n\n        fileprivate init(origin: Origin, source: PinkhaCollectedSource,\n                         id: UUID = UUID(), rendererID: UUID = UUID()) {\n            self.id = id\n            originID = origin.id\n            self.rendererID = rendererID\n            self.source = source\n            input = origin.captureInput\n        }\n    }\n\n    public struct Request: Equatable, Sendable {\n        public enum Action: Equatable, Sendable { case enterCapture, returnToDocuments }\n        public let id = UUID()\n        public let action: Action\n        fileprivate let originID: UUID\n    }\n\n    public let origin: Origin\n    public private(set) var child: Child?\n    public private(set) var parentIsVisible: Bool\n    public private(set) var hasActuallyDismissed = false\n    public private(set) var isConsumed = false\n    public private(set) var isRetired = false\n    public private(set) var error: Error?\n    private var childIsPresented = false\n    private var active: Request?\n\n    public init(review: PinkhaResearchTopicDocuments, sourceID: UUID,\n                parentIsVisible: Bool) throws {\n        origin = try Origin(review: review, sourceID: sourceID)\n        self.parentIsVisible = parentIsVisible\n    }\n\n    public var isLoading: Bool { active != nil }\n    public var presentedChild: Child? {\n        !isConsumed && !isRetired && childIsPresented ? child : nil\n    }\n    public var holdsChildLifetime: Bool {\n        !isConsumed && !isRetired && child != nil && !hasActuallyDismissed\n    }\n    public var canRetry: Bool {\n        !isConsumed && !isRetired && parentIsVisible && active == nil && error != nil\n            && (child == nil || hasActuallyDismissed)\n    }\n\n    public func isCurrent(_ request: Request) -> Bool {\n        !isConsumed && !isRetired && parentIsVisible\n            && active == request && request.originID == origin.id\n    }\n\n    public func isCurrent(childID: UUID, rendererID: UUID) -> Bool {\n        !isConsumed && !isRetired && childIsPresented && !hasActuallyDismissed\n            && child?.id == childID && child?.rendererID == rendererID\n    }\n\n    public mutating func beginEntry(explicitRetry: Bool = false) -> Request? {\n        guard !isConsumed, !isRetired, parentIsVisible, active == nil, child == nil,\n              error == nil || explicitRetry else { return nil }\n        let request = Request(action: .enterCapture, originID: origin.id)\n        active = request\n        error = nil\n        return request\n    }\n\n    @discardableResult\n    public mutating func completeEntry(_ request: Request,\n                                      current: PinkhaResearchTopicDocuments,\n                                      capture: PinkhaCollectedSourceReview) throws -> Bool {\n        guard isCurrent(request), request.action == .enterCapture else { return false }\n        try origin.validate(current)\n        try origin.validate(capture)\n        child = Child(origin: origin, source: capture.source)\n        childIsPresented = true\n        active = nil\n        error = nil\n        return true\n    }\n\n    /// Hiding or the renderer's retire hook is a request, not a dismissal receipt.\n    @discardableResult\n    public mutating func hide(_ childID: UUID) -> Bool {\n        guard !isConsumed, !isRetired, child?.id == childID,\n              !hasActuallyDismissed, childIsPresented else { return false }\n        childIsPresented = false\n        return true\n    }\n\n    @discardableResult\n    public mutating func didDismiss(_ childID: UUID) -> Bool {\n        guard !isConsumed, !isRetired, child?.id == childID,\n              !hasActuallyDismissed else { return false }\n        childIsPresented = false\n        hasActuallyDismissed = true\n        return true\n    }\n\n    public mutating func parentDidAppear() { parentIsVisible = true }\n\n    /// Only the lifetime of this actual child can cover the parent. Losing the\n    /// parent while admitting or restoring retires that pending operation.\n    public mutating func parentDidDisappear() {\n        parentIsVisible = false\n        if !holdsChildLifetime { retire() }\n    }\n\n    public mutating func beginReturn(explicitRetry: Bool = false) -> Request? {\n        guard !isConsumed, !isRetired, parentIsVisible, hasActuallyDismissed,\n              child != nil, active == nil, error == nil || explicitRetry else { return nil }\n        let request = Request(action: .returnToDocuments, originID: origin.id)\n        active = request\n        error = nil\n        return request\n    }\n\n    /// The caller invokes this only after the original complete group read\n    /// returned successfully. Its Void result is not a new provider snapshot.\n    public mutating func completeReturn(_ request: Request,\n                                       current: PinkhaResearchTopicDocuments) throws -> Origin? {\n        guard isCurrent(request), request.action == .returnToDocuments else { return nil }\n        try origin.validate(current)\n        isConsumed = true\n        active = nil\n        childIsPresented = false\n        error = nil\n        return origin\n    }\n\n    /// Explicit renderer retry keeps the same sheet and exact capture. Its new\n    /// renderer token prevents the old renderer's onDisappear from closing it.\n    @discardableResult\n    public mutating func retryRenderer(childID: UUID, rendererID: UUID) -> Bool {\n        guard isCurrent(childID: childID, rendererID: rendererID), let old = child else { return false }\n        child = Child(origin: origin, source: old.source, id: old.id)\n        return true\n    }\n\n    @discardableResult\n    public mutating func consumeReader(childID: UUID, rendererID: UUID,\n                                      input: PinkhaCollectedSourceReview.Input,\n                                      current: PinkhaResearchTopicDocuments) throws -> Bool {\n        guard isCurrent(childID: childID, rendererID: rendererID) else { return false }\n        try origin.validate(current)\n        guard input == origin.captureInput else { throw PinkhaResearchError.writeConflict }\n        // Consume before an external callback can reenter this controller.\n        isConsumed = true\n        active = nil\n        childIsPresented = false\n        return true\n    }\n\n    @discardableResult\n    public mutating func fail(_ request: Request, error: Error) -> Bool {\n        guard isCurrent(request) else { return false }\n        active = nil\n        self.error = error\n        return true\n    }\n\n    public mutating func retire() {\n        isRetired = true\n        active = nil\n        childIsPresented = false\n        child = nil\n        error = nil\n    }\n}\n"
+        }
+      ],
+      "operationCount": 1,
+      "forwardExact": true,
+      "reverseExact": true
+    },
+    {
+      "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+      "before": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-capture-review-r91/preimages/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+        "bytes": 42149,
+        "sha256": "560977fbb1b13b84ee40898f98e1242dfd998417ba78579c733d208d03451f0c",
+        "gitBlob": "4bebd54705a5afa32c6c025d5b3498975931c39b",
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift"
+      },
+      "after": {
+        "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-capture-review-r91/source/Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift",
+        "bytes": 63573,
+        "sha256": "f90f2028be413e910ad3b4e0b985bc518d838d6574b2bcb2402752bfed90a5cb",
+        "gitBlob": "fc8cf045adf27ae9da8271f87354e456849d5585",
+        "repositoryPath": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchTopicDocumentsView.swift"
+      },
+      "operations": [
+        {
+          "kind": "insert",
+          "beforeByteStart": 866,
+          "beforeByteEnd": 866,
+          "afterByteStart": 866,
+          "afterByteEnd": 952,
+          "before": "",
+          "after": "    @State private var captureReview = PinkhaResearchTopicDocumentCaptureController()\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 3233,
+          "beforeByteEnd": 3342,
+          "afterByteStart": 3319,
+          "afterByteEnd": 3490,
+          "before": "                                  || load.hasPendingReads || isOpening || embeddedEntry?.isCurrent == false)\n",
+          "after": "                                  || load.hasPendingReads || isOpening || captureReview.hasHandoff\n                                  || embeddedEntry?.isCurrent == false)\n"
+        },
+        {
+          "kind": "insert",
+          "beforeByteStart": 4069,
+          "beforeByteEnd": 4069,
+          "afterByteStart": 4217,
+          "afterByteEnd": 4254,
+          "before": "",
+          "after": "                captureHandoffStatus\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 8891,
+          "beforeByteEnd": 8976,
+          "afterByteStart": 9076,
+          "afterByteEnd": 9189,
+          "before": "                                        .disabled(isOpening || load.hasPendingReads)\n",
+          "after": "                                        .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff)\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 10268,
+          "beforeByteEnd": 10487,
+          "afterByteStart": 10481,
+          "afterByteEnd": 10785,
+          "before": "                           action: PinkhaResearchTopicDocumentsStudyEntry.closeAction(for: embeddedEntry) {\n                               retire()\n                               dismiss()\n                           })\n",
+          "after": "                           action: captureReview.closeParentAction(perform:\n                               PinkhaResearchTopicDocumentsStudyEntry.closeAction(for: embeddedEntry) {\n                                   retire()\n                                   dismiss()\n                               }))\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 11382,
+          "beforeByteEnd": 11420,
+          "afterByteStart": 11680,
+          "afterByteEnd": 11851,
+          "before": "            .onDisappear { retire() }\n",
+          "after": "            .onAppear { _ = captureReview.parentDidAppear() }\n            .onDisappear {\n                if !captureReview.parentDidDisappear() { retire() }\n            }\n"
+        },
+        {
+          "kind": "insert",
+          "beforeByteStart": 11493,
+          "beforeByteEnd": 11493,
+          "afterByteStart": 11924,
+          "afterByteEnd": 18395,
+          "before": "",
+          "after": "        .sheet(item: captureSheetBinding, onDismiss: captureReview.dismissAction()) { child in\n            if let hooks = captureReview.hooks(for: child, controls: AnyView(captureChildControls(child))) {\n                PinkhaCollectedSourceReviewView(model: model, source: child.source, presentation: hooks)\n                    .id(child.rendererID)\n            }\n        }\n    }\n\n\n    private var captureSheetBinding: Binding<PinkhaResearchTopicDocumentCaptureReview.Child?> {\n        let hide = captureReview.hideAction()\n        return Binding(get: { captureReview.presentedChild }, set: { value in\n            if case nil = value { hide() }\n        })\n    }\n\n    @ViewBuilder\n    private func captureReviewButton(_ source: PinkhaCollectedSource,\n                                     review: PinkhaResearchTopicDocuments) -> some View {\n        if source.excerpt != nil {\n            let action = captureAction(source, review: review)\n            Button(tr(\"סקירת הלכידה השמורה\", \"Review saved capture\")) { _ = action.invoke() }\n                .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff)\n                .accessibilityIdentifier(\"pinkha-topic-capture-review-\\(source.id.uuidString)\")\n        } else {\n            AnytypeText(tr(\"טקסט שמור לא נאסף עבור לכידה זו.\", \"No retained text was collected for this capture.\"),\n                        style: .caption1Regular)\n                .foregroundStyle(Color.Text.secondary)\n                .accessibilityIdentifier(\"pinkha-topic-capture-unavailable-\\(source.id.uuidString)\")\n        }\n    }\n\n    private func captureAction(_ source: PinkhaCollectedSource,\n                               review: PinkhaResearchTopicDocuments) -> PinkhaResearchTopicDocumentCaptureAction {\n        let renderedGeneration = generation\n        let renderedModel = model\n        let entry = embeddedEntry\n        return captureReview.action(review: review, sourceID: source.id,\n            parentIsCurrent: {\n                model === renderedModel && generation == renderedGeneration\n                    && load.review?.id == review.id && !load.hasPendingReads && !isOpening\n                    && contextIsCurrent\n            },\n            boundary: .init(\n                currentReview: {\n                    guard model === renderedModel, generation == renderedGeneration,\n                          let current = load.review else { throw CancellationError() }\n                    return current\n                },\n                validateSnapshot: { input in\n                    try entry?.validate(input)\n                    try renderedModel.validateTopicDocumentsSnapshot(input)\n                },\n                readCapture: { input in try await renderedModel.collectedSourceReview(for: input) },\n                validateGroup: { input in\n                    try entry?.validate(input)\n                    try await renderedModel.validateTopicDocumentsRead(input)\n                    try entry?.validate(input)\n                },\n                beforeNativeOpen: { input in\n                    try renderedModel.validateTopicDocumentsSnapshot(input)\n                    try entry?.consumeNativeOpen(input)\n                },\n                retireParent: { error in\n                    // A late old boundary may never clear a replacement review.\n                    guard model === renderedModel, generation == renderedGeneration,\n                          load.review?.id == review.id else { return }\n                    retire(error: error)\n                }))\n    }\n\n    private func captureChildControls(_ child: PinkhaResearchTopicDocumentCaptureReview.Child) -> some View {\n        Section {\n            AnytypeText(tr(\"לכידה מתוך סקירת מסמכי הקבוצה\", \"Capture from the group-document review\"),\n                        style: .bodyRegular)\n            AnytypeText(tr(\n                \"הסגירה תחזור לאותה סקירת קשרים לאחר בדיקת קבוצת המקורות. פתיחה בקורא המקורי תסיים סקירה זו.\",\n                \"Closing returns to the same link review after checking the source group. Opening the original reader ends this review.\"),\n                style: .caption1Regular)\n                .foregroundStyle(Color.Text.secondary)\n        }\n        .accessibilityIdentifier(\"pinkha-topic-capture-origin-\\(child.id.uuidString)\")\n    }\n\n    @ViewBuilder\n    private var captureHandoffStatus: some View {\n        if let state = captureReview.handoff {\n            Section {\n                AnytypeText(sourceTitle(state.origin.source), style: .bodyRegular)\n                if state.isLoading {\n                    ProgressView(state.child == nil\n                        ? tr(\"בודק את הלכידה השמורה…\", \"Checking saved capture…\")\n                        : tr(\"בודק מחדש את הקבוצה לפני החזרה…\", \"Checking the group before returning…\"))\n                } else if let error = state.error {\n                    errorRow(error)\n                } else if state.hasActuallyDismissed {\n                    AnytypeText(tr(\"ממתין לחזרת סקירת המסמכים.\", \"Waiting for the document review to return.\"),\n                                style: .caption1Regular)\n                } else {\n                    AnytypeText(tr(\"הלכידה השמורה פתוחה.\", \"The saved capture is open.\"),\n                                style: .caption1Regular)\n                }\n                if captureReview.canRetry {\n                    Button(tr(\"בדיקה חוזרת\", \"Check again\"), action: captureReview.retryAction())\n                        .accessibilityIdentifier(\"pinkha-topic-capture-retry\")\n                }\n                Button(tr(\"ביטול סקירה זו\", \"Discard this review\"), action: captureReview.discardAction())\n                    .accessibilityIdentifier(\"pinkha-topic-capture-discard\")\n            }\n            .accessibilityIdentifier(\"pinkha-topic-capture-handoff\")\n        }\n    }\n\n    private func parentValueAction<Value>(_ action: @escaping @MainActor (Value) -> Void)\n        -> @MainActor (Value) -> Void {\n        let renderedGeneration = generation\n        let renderedModel = model\n        return captureReview.valueAction(whileCurrent: {\n            model === renderedModel && generation == renderedGeneration && embeddedEntry?.isCurrent != false\n        }, perform: action)\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 11752,
+          "beforeByteEnd": 11826,
+          "afterByteStart": 18654,
+          "afterByteEnd": 18746,
+          "before": "                set: { _ = overlap.setMode($0, reviewID: review.id) })) {\n",
+          "after": "                set: parentValueAction { _ = overlap.setMode($0, reviewID: review.id) })) {\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 12495,
+          "beforeByteEnd": 12602,
+          "afterByteStart": 19415,
+          "afterByteEnd": 19540,
+          "before": "                        set: { _ = overlap.setSelected($0, sourceID: source.id, reviewID: review.id) })) {\n",
+          "after": "                        set: parentValueAction { _ = overlap.setSelected($0, sourceID: source.id, reviewID: review.id) })) {\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 14981,
+          "beforeByteEnd": 15067,
+          "afterByteStart": 21919,
+          "afterByteEnd": 22033,
+          "before": "        .disabled(isOpening || load.hasPendingReads || !overlap.isCurrent(review.id))\n",
+          "after": "        .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff || !overlap.isCurrent(review.id))\n"
+        },
+        {
+          "kind": "insert",
+          "beforeByteStart": 19365,
+          "beforeByteEnd": 19365,
+          "afterByteStart": 26331,
+          "afterByteEnd": 26423,
+          "before": "",
+          "after": "                            captureReviewButton(observation.capture.source, review: review)\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 20934,
+          "beforeByteEnd": 21000,
+          "afterByteStart": 27992,
+          "afterByteEnd": 28058,
+          "before": "                        .accessibilityElement(children: .combine)\n",
+          "after": "                        .accessibilityElement(children: .contain)\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 21771,
+          "beforeByteEnd": 21832,
+          "afterByteStart": 28829,
+          "afterByteEnd": 28918,
+          "before": "                .disabled(isOpening || load.hasPendingReads)\n",
+          "after": "                .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff)\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 22434,
+          "beforeByteEnd": 22478,
+          "afterByteStart": 29520,
+          "afterByteEnd": 29628,
+          "before": "                      text: $documentQuery)\n",
+          "after": "                      text: Binding(get: { documentQuery }, set: parentValueAction { documentQuery = $0 }))\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 22685,
+          "beforeByteEnd": 22783,
+          "afterByteStart": 29835,
+          "afterByteEnd": 30019,
+          "before": "            Picker(tr(\"מקור שנאסף\", \"Collected source\"), selection: $documentSourceID) {\n",
+          "after": "            Picker(tr(\"מקור שנאסף\", \"Collected source\"),\n                   selection: Binding(get: { documentSourceID }, set: parentValueAction { documentSourceID = $0 })) {\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 24488,
+          "beforeByteEnd": 24541,
+          "afterByteStart": 31724,
+          "afterByteEnd": 31805,
+          "before": "        .disabled(isOpening || load.hasPendingReads)\n",
+          "after": "        .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff)\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 25848,
+          "beforeByteEnd": 25913,
+          "afterByteStart": 33112,
+          "afterByteEnd": 33205,
+          "before": "                    .disabled(load.hasPendingReads || isOpening)\n",
+          "after": "                    .disabled(load.hasPendingReads || isOpening || captureReview.hasHandoff)\n"
+        },
+        {
+          "kind": "insert",
+          "beforeByteStart": 26061,
+          "beforeByteEnd": 26061,
+          "afterByteStart": 33353,
+          "afterByteEnd": 33469,
+          "before": "",
+          "after": "            }\n            if let review = load.review {\n                captureReviewButton(source, review: review)\n"
+        },
+        {
+          "kind": "replace",
+          "beforeByteStart": 27533,
+          "beforeByteEnd": 27695,
+          "afterByteStart": 34941,
+          "afterByteEnd": 35273,
+          "before": "        return PinkhaResearchTopicDocumentsStudyEntry.action(for: embeddedEntry,\n            whileCurrent: { generation == renderedGeneration }, perform: action)\n",
+          "after": "        let renderedModel = model\n        return captureReview.parentAction(whileCurrent: {\n            model === renderedModel && generation == renderedGeneration\n        }, perform: PinkhaResearchTopicDocumentsStudyEntry.action(for: embeddedEntry,\n            whileCurrent: { generation == renderedGeneration }, perform: action))\n"
+        },
+        {
+          "kind": "insert",
+          "beforeByteStart": 32033,
+          "beforeByteEnd": 32033,
+          "afterByteStart": 39611,
+          "afterByteEnd": 39642,
+          "before": "",
+          "after": "        captureReview.retire()\n"
+        },
+        {
+          "kind": "insert",
+          "beforeByteStart": 42149,
+          "beforeByteEnd": 42149,
+          "afterByteStart": 49758,
+          "afterByteEnd": 63573,
+          "before": "",
+          "after": "\n\n/// Original native/read boundaries supplied by the actual TopicDocuments View.\n/// Fixtures suspend these same consumer closures; they provide no replacement\n/// repository, link query, renderer or native ownership contract.\n@MainActor\nstruct PinkhaResearchTopicDocumentCaptureBoundary {\n    let currentReview: @MainActor () throws -> PinkhaResearchTopicDocuments\n    let validateSnapshot: @MainActor (PinkhaResearchTopicDocuments.Input) throws -> Void\n    let readCapture: @MainActor (PinkhaCollectedSourceReview.Input) async throws -> PinkhaCollectedSourceReview\n    let validateGroup: @MainActor (PinkhaResearchTopicDocuments.Input) async throws -> Void\n    let beforeNativeOpen: @MainActor (PinkhaResearchTopicDocuments.Input) throws -> Void\n    let retireParent: @MainActor (Error?) -> Void\n}\n\n/// The real row Button retains this action before admission. It cannot sample a\n/// replacement review or a later visit when eventually invoked.\n@MainActor\nstruct PinkhaResearchTopicDocumentCaptureAction {\n    fileprivate weak var controller: PinkhaResearchTopicDocumentCaptureController?\n    fileprivate let visit: UUID\n    fileprivate let review: PinkhaResearchTopicDocuments\n    fileprivate let sourceID: UUID\n    fileprivate let parentIsCurrent: @MainActor () -> Bool\n    fileprivate let boundary: PinkhaResearchTopicDocumentCaptureBoundary\n\n    @discardableResult\n    func invoke() -> Task<Void, Never>? { controller?.begin(self) }\n}\n\n@MainActor\n@Observable\nfinal class PinkhaResearchTopicDocumentCaptureController {\n    typealias State = PinkhaResearchTopicDocumentCaptureReview\n\n    private(set) var handoff: State?\n    private(set) var parentIsVisible = false\n    private var visit = UUID()\n    private var operation = UUID()\n    private var boundary: PinkhaResearchTopicDocumentCaptureBoundary?\n    private var parentIsCurrent: (@MainActor () -> Bool)?\n    private var task: Task<Void, Never>?\n\n    var hasHandoff: Bool { handoff != nil }\n    var presentedChild: State.Child? {\n        guard parentIsCurrent?() == true else { return nil }\n        return handoff?.presentedChild\n    }\n    var canRetry: Bool {\n        parentIsCurrent?() == true && handoff?.canRetry == true\n    }\n\n    func action(review: PinkhaResearchTopicDocuments, sourceID: UUID,\n                parentIsCurrent: @escaping @MainActor () -> Bool,\n                boundary: PinkhaResearchTopicDocumentCaptureBoundary) -> PinkhaResearchTopicDocumentCaptureAction {\n        .init(controller: self, visit: visit, review: review, sourceID: sourceID,\n              parentIsCurrent: parentIsCurrent, boundary: boundary)\n    }\n\n    /// Used by original parent controls as well as text/facet bindings. Disabled\n    /// appearance alone cannot reject a retained callback while a child owns it.\n    func parentAction(whileCurrent: @escaping @MainActor () -> Bool,\n                      perform: @escaping @MainActor () -> Void) -> @MainActor () -> Void {\n        let renderedVisit = visit\n        return { [weak self] in\n            guard let self, parentIsVisible, handoff == nil, visit == renderedVisit,\n                  whileCurrent() else { return }\n            perform()\n        }\n    }\n\n    func valueAction<Value>(whileCurrent: @escaping @MainActor () -> Bool,\n                            perform: @escaping @MainActor (Value) -> Void) -> @MainActor (Value) -> Void {\n        let renderedVisit = visit\n        return { [weak self] value in\n            guard let self, parentIsVisible, handoff == nil, visit == renderedVisit,\n                  whileCurrent() else { return }\n            perform(value)\n        }\n    }\n\n    /// Done may cancel an in-flight entry, but a Done callback from a prior\n    /// parent visit cannot close a later presentation.\n    func closeParentAction(perform: @escaping @MainActor () -> Void) -> @MainActor () -> Void {\n        let renderedVisit = visit\n        return { [weak self] in\n            guard let self, parentIsVisible, visit == renderedVisit else { return }\n            retire()\n            perform()\n        }\n    }\n\n    @discardableResult\n    func parentDidAppear() -> Task<Void, Never>? {\n        parentIsVisible = true\n        handoff?.parentDidAppear()\n        return beginReturnIfReady()\n    }\n\n    @discardableResult\n    func parentDidDisappear() -> Bool {\n        let holdsChild = handoff?.holdsChildLifetime == true\n        parentIsVisible = false\n        visit = UUID()\n        cancelTask()\n        handoff?.parentDidDisappear()\n        if !holdsChild { retire() }\n        return holdsChild\n    }\n\n    fileprivate func begin(_ action: PinkhaResearchTopicDocumentCaptureAction) -> Task<Void, Never>? {\n        guard !Task.isCancelled, action.controller === self, visit == action.visit,\n              parentIsVisible, handoff == nil, action.parentIsCurrent() else { return nil }\n        do {\n            var state = try State(review: action.review, sourceID: action.sourceID, parentIsVisible: true)\n            try state.origin.validate(action.boundary.currentReview())\n            try action.boundary.validateSnapshot(action.review.input)\n            guard action.parentIsCurrent(), let request = state.beginEntry() else { return nil }\n            // Invalidate every rendered parent action before the first await.\n            visit = UUID()\n            boundary = action.boundary\n            parentIsCurrent = action.parentIsCurrent\n            handoff = state\n            return perform(request)\n        } catch {\n            // Rejected stale/unavailable rows own no replacement presentation.\n            return nil\n        }\n    }\n\n    /// The actual Binding setter and onDismiss each retain the child that was\n    /// rendered. A delayed A receipt cannot adopt the current child B.\n    func hideAction() -> @MainActor () -> Void {\n        let originID = handoff?.origin.id\n        let childID = handoff?.child?.id\n        return { [weak self] in\n            guard let self, let originID, let childID, handoff?.origin.id == originID else { return }\n            _ = handoff?.hide(childID)\n        }\n    }\n\n    func dismissAction() -> @MainActor () -> Void {\n        let originID = handoff?.origin.id\n        let childID = handoff?.child?.id\n        return { [weak self] in\n            guard let self, let originID, let childID, handoff?.origin.id == originID else { return }\n            _ = childDidDismiss(childID)\n        }\n    }\n\n    @discardableResult\n    func childDidDismiss(_ id: UUID) -> Task<Void, Never>? {\n        guard parentIsCurrent?() == true else { retire(); return nil }\n        guard handoff?.didDismiss(id) == true else { return nil }\n        return beginReturnIfReady()\n    }\n\n    func retryAction() -> @MainActor () -> Void {\n        let originID = handoff?.origin.id\n        let renderedVisit = visit\n        return { [weak self] in\n            guard let self, let originID, visit == renderedVisit,\n                  handoff?.origin.id == originID, canRetry else { return }\n            if handoff?.child == nil {\n                guard let request = handoff?.beginEntry(explicitRetry: true) else { return }\n                _ = perform(request)\n            } else {\n                _ = beginReturnIfReady(explicitRetry: true)\n            }\n        }\n    }\n\n    func discardAction() -> @MainActor () -> Void {\n        let originID = handoff?.origin.id\n        let renderedVisit = visit\n        return { [weak self] in\n            guard let self, let originID, visit == renderedVisit,\n                  handoff?.origin.id == originID, parentIsVisible else { return }\n            let original = boundary\n            let ownsParent = parentIsCurrent?() == true\n            retire()\n            if ownsParent { original?.retireParent(nil) }\n        }\n    }\n\n    func hooks(for child: State.Child, controls: AnyView) -> PinkhaCollectedSourceReviewView.PresentationHooks? {\n        guard childIsCurrent(child) else { return nil }\n        return .init(\n            controls: controls,\n            isCurrent: { [weak self] in self?.childIsCurrent(child) == true },\n            validate: { [weak self] in\n                guard let self else { throw CancellationError() }\n                try await validateChild(child)\n            },\n            readerWillOpen: { [weak self] input in\n                guard let self else { throw CancellationError() }\n                try consumeReader(child, input: input)\n            },\n            retry: { [weak self] in\n                guard let self, childIsCurrent(child) else { return }\n                _ = handoff?.retryRenderer(childID: child.id, rendererID: child.rendererID)\n            },\n            retire: { [weak self] in\n                guard let self, handoff?.origin.id == child.originID,\n                      handoff?.isCurrent(childID: child.id, rendererID: child.rendererID) == true else { return }\n                _ = handoff?.hide(child.id)\n            })\n    }\n\n    func retire() {\n        cancelTask()\n        visit = UUID()\n        handoff?.retire()\n        handoff = nil\n        boundary = nil\n        parentIsCurrent = nil\n    }\n\n    private func childIsCurrent(_ child: State.Child) -> Bool {\n        parentIsCurrent?() == true && handoff?.origin.id == child.originID\n            && handoff?.isCurrent(childID: child.id, rendererID: child.rendererID) == true\n    }\n\n    private func validateChild(_ child: State.Child) async throws {\n        guard childIsCurrent(child), let boundary, let origin = handoff?.origin else {\n            throw CancellationError()\n        }\n        try boundary.validateSnapshot(origin.review.input)\n        try origin.validate(boundary.currentReview())\n        try await boundary.validateGroup(origin.review.input)\n        try Task.checkCancellation()\n        guard childIsCurrent(child) else { throw CancellationError() }\n        try boundary.validateSnapshot(origin.review.input)\n        try origin.validate(boundary.currentReview())\n    }\n\n    private func consumeReader(_ child: State.Child, input: PinkhaCollectedSourceReview.Input) throws {\n        guard childIsCurrent(child), let boundary, let origin = handoff?.origin else {\n            throw CancellationError()\n        }\n        try boundary.validateSnapshot(origin.review.input)\n        guard try handoff?.consumeReader(childID: child.id, rendererID: child.rendererID,\n            input: input, current: boundary.currentReview()) == true else { throw CancellationError() }\n        do {\n            // Local one-use consumption precedes the original R54 entry and\n            // parent-retirement callbacks. The unchanged renderer opens next.\n            try boundary.beforeNativeOpen(origin.review.input)\n            boundary.retireParent(nil)\n            retire()\n        } catch {\n            boundary.retireParent(error)\n            retire()\n            throw error\n        }\n    }\n\n    private func beginReturnIfReady(explicitRetry: Bool = false) -> Task<Void, Never>? {\n        guard !Task.isCancelled, parentIsVisible, parentIsCurrent?() == true,\n              let request = handoff?.beginReturn(explicitRetry: explicitRetry) else { return nil }\n        return perform(request)\n    }\n\n    private func admits(_ request: State.Request) -> Bool {\n        parentIsVisible && parentIsCurrent?() == true && operation == request.id\n            && handoff?.isCurrent(request) == true\n    }\n\n    private func perform(_ request: State.Request) -> Task<Void, Never> {\n        cancelTask()\n        operation = request.id\n        let result = Task { @MainActor [weak self] in\n            guard let self else { return }\n            defer { if operation == request.id { task = nil } }\n            do {\n                try Task.checkCancellation()\n                guard admits(request), let boundary, let origin = handoff?.origin else {\n                    throw CancellationError()\n                }\n                try boundary.validateSnapshot(origin.review.input)\n                try origin.validate(boundary.currentReview())\n                let capture: PinkhaCollectedSourceReview?\n                if request.action == .enterCapture {\n                    capture = try await boundary.readCapture(origin.captureInput)\n                    try Task.checkCancellation()\n                    guard admits(request) else { throw CancellationError() }\n                } else {\n                    capture = nil\n                }\n                // The complete group, including hidden captures, is re-read\n                // after the capture read and again on actual child return.\n                try await boundary.validateGroup(origin.review.input)\n                try Task.checkCancellation()\n                guard admits(request) else { throw CancellationError() }\n                try boundary.validateSnapshot(origin.review.input)\n                let current = try boundary.currentReview()\n                if request.action == .enterCapture {\n                    guard let capture,\n                          try handoff?.completeEntry(request, current: current, capture: capture) == true else {\n                        throw CancellationError()\n                    }\n                } else {\n                    guard try handoff?.completeReturn(request, current: current) != nil else {\n                        throw CancellationError()\n                    }\n                    handoff = nil\n                    self.boundary = nil\n                    parentIsCurrent = nil\n                    visit = UUID()\n                }\n            } catch {\n                guard operation == request.id else { return }\n                guard parentIsCurrent?() == true else { retire(); return }\n                _ = handoff?.fail(request, error: error)\n            }\n        }\n        task = result\n        return result\n    }\n\n    private func cancelTask() {\n        operation = UUID()\n        task?.cancel()\n        task = nil\n    }\n}\n"
+        }
+      ],
+      "operationCount": 21,
+      "forwardExact": true,
+      "reverseExact": true
+    }
+  ],
+  "completeForwardAndReverse": "PASS",
+  "coreOriginalPrefixByteExact": true,
+  "originalViewEntryAndOverlapTail": {
+    "bytes": 6332,
+    "sha256": "7ad1c7b9e3b11fb8e5afbd80ab4c57169338eb9247f1fb410a9c6445c000c5bf",
+    "byteExact": true
+  },
+  "register": {
+    "before": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-capture-review-r91/preimages/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 246678,
+      "sha256": "98aa733f65a2d062b4016f2f40c31f498453771eacbc859adce811f89e6f5e0c",
+      "gitBlob": "76279292a3830226530858b1409a01fbaa9b8977",
+      "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md"
+    },
+    "after": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-capture-review-r91/source/docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "bytes": 249567,
+      "sha256": "1818b3f24d6b14ff0d9e072478e85d13bbbf93b24675ebe6179fc9ea3bd3b541",
+      "gitBlob": "5e273cd52b41420614131bd8681e2f7f7d6ea490",
+      "repositoryPath": "docs/architecture/UPSTREAM_EXCEPTION_REGISTER.md",
+      "mode": "100644",
+      "type": "blob"
+    },
+    "appendix": {
+      "path": "/mnt/development/projects/evidence/pinkha-next-255b921a/research-original-topic-document-capture-review-r91/private/EXACT_OWN_REGISTER_APPENDIX_R91.md",
+      "bytes": 2889,
+      "sha256": "b24a8a34c410e39a432800766add12211492f4ddeb644d3b332741c8dc988964",
+      "gitBlob": "dcc088eb24aa359b186a4dce913c718129d718cd"
+    },
+    "fullPrefixPreserved": true,
+    "appendixOccurrences": 1
+  }
+}
