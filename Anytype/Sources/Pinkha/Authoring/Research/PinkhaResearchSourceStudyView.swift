@@ -3,6 +3,114 @@ import Observation
 import PinkhaKit
 import TorahInspectorCore
 
+/// Original index actions capture the displayed visit and raw query revision.
+/// Matching runs once per accepted query; the full read witness is unchanged.
+@MainActor
+final class PinkhaResearchSourceStudyIndexAction {
+    private var consumed = false
+    private let admits: @MainActor () -> Bool
+    private let perform: @MainActor () -> Void
+
+    init(admits: @escaping @MainActor () -> Bool, perform: @escaping @MainActor () -> Void) {
+        self.admits = admits
+        self.perform = perform
+    }
+
+    @discardableResult
+    func invoke() -> Bool {
+        guard !consumed else { return false }
+        consumed = true
+        guard !Task.isCancelled, admits() else { return false }
+        perform()
+        return true
+    }
+}
+
+@MainActor
+@Observable
+final class PinkhaResearchSourceStudyIndexNavigation {
+    enum Command: Equatable {
+        case select(UUID), focusMatches, includeAll, returnToOrigin, clearQuery, close
+    }
+
+    private(set) var query = ""
+    private(set) var sources: [PinkhaCollectedSource] = []
+    private(set) var matchingSavedIDs: [UUID] = []
+    private(set) var indexID: UUID?
+    private var study: PinkhaResearchSourceStudy?
+    private var revision = UUID()
+    private var matchingSavedSet = Set<UUID>()
+
+    func present(study: PinkhaResearchSourceStudy,
+                 index: PinkhaResearchSourceStudyState.IndexPresentation) {
+        guard indexID != index.id else { return }
+        self.study = study
+        indexID = index.id
+        query = study.focusedQuery ?? ""
+        revision = UUID()
+        rebuildMatches()
+    }
+
+    func setQuery(_ value: String, from indexID: UUID) {
+        guard self.indexID == indexID, study != nil,
+              !query.utf8.elementsEqual(value.utf8) else { return }
+        query = value
+        revision = UUID()
+        rebuildMatches()
+    }
+
+    private func rebuildMatches() {
+        guard let study else { return }
+        sources = study.indexSources(matching: query)
+        matchingSavedIDs = sources.compactMap { study.savedIndex(for: $0.id) == nil ? nil : $0.id }
+        matchingSavedSet = Set(matchingSavedIDs)
+    }
+
+    func action(_ command: Command, from index: PinkhaResearchSourceStudyState.IndexPresentation,
+                isCurrent: @escaping @MainActor (PinkhaResearchSourceStudy.Input) -> Bool,
+                perform: @escaping @MainActor (Command, String) -> Void) -> PinkhaResearchSourceStudyIndexAction? {
+        guard indexID == index.id, let study else { return nil }
+        switch command {
+        case .select(let sourceID):
+            guard matchingSavedSet.contains(sourceID) else { return nil }
+        case .focusMatches:
+            guard query.contains(where: { !$0.isWhitespace }), !matchingSavedIDs.isEmpty else { return nil }
+        case .includeAll:
+            guard study.focusedQuery != nil else { return nil }
+        case .clearQuery:
+            guard !query.isEmpty else { return nil }
+        case .returnToOrigin, .close:
+            break
+        }
+        let capturedIndex = index.id
+        let capturedRevision = revision
+        let capturedQuery = query
+        let input = study.input
+        return .init(admits: { [weak self] in
+            guard let self, indexID == capturedIndex, revision == capturedRevision,
+                  query.utf8.elementsEqual(capturedQuery.utf8) else { return false }
+            return isCurrent(input)
+        }, perform: { [weak self] in
+            guard let self else { return }
+            if command == .clearQuery {
+                setQuery("", from: capturedIndex)
+            } else {
+                perform(command, capturedQuery)
+            }
+        })
+    }
+
+    func retire() {
+        revision = UUID()
+        indexID = nil
+        study = nil
+        query = ""
+        sources = []
+        matchingSavedIDs = []
+        matchingSavedSet = []
+    }
+}
+
 /// One sheet, one immutable original group, and one current saved capture.
 /// Authorized reads remain in the original workspace Model.
 @MainActor
@@ -11,6 +119,7 @@ final class PinkhaResearchSourceStudySession: Identifiable {
     let id = UUID()
     let model: PinkhaResearchWorkspaceModel
     private(set) var state = PinkhaResearchSourceStudyState()
+    let indexNavigation = PinkhaResearchSourceStudyIndexNavigation()
     private(set) var isClosed = false
     private(set) var comparison: PinkhaResearchSourceStudyComparisonSession?
     private(set) var questions: PinkhaResearchSourceStudyQuestionsController?
@@ -189,10 +298,56 @@ final class PinkhaResearchSourceStudySession: Identifiable {
 
     func showIndex(from presentation: PinkhaResearchSourceStudyState.Presentation,
                    whileCurrent: @MainActor () -> Bool) {
-        guard isCurrent(presentation, whileCurrent: whileCurrent),
-              state.beginIndex(from: presentation.id) != nil else { return }
+        guard isCurrent(presentation, whileCurrent: whileCurrent), let study = state.study,
+              let index = state.beginIndex(from: presentation.id) else { return }
         // Old card/reader callbacks have already lost authority synchronously.
         cancelLoad()
+        indexNavigation.present(study: study, index: index)
+    }
+
+    func updateIndexQuery(_ query: String, from index: PinkhaResearchSourceStudyState.IndexPresentation,
+                          whileCurrent: @MainActor () -> Bool) {
+        guard isCurrent(index, whileCurrent: whileCurrent) else { return }
+        indexNavigation.setQuery(query, from: index.id)
+    }
+
+    /// Every actual index button, including Close, uses this rendered factory.
+    func indexAction(_ command: PinkhaResearchSourceStudyIndexNavigation.Command,
+                     from index: PinkhaResearchSourceStudyState.IndexPresentation,
+                     whileCurrent: @escaping @MainActor () -> Bool,
+                     closeStudy: @escaping @MainActor () -> Void = {}) -> PinkhaResearchSourceStudyIndexAction? {
+        indexNavigation.action(command, from: index, isCurrent: { [weak self] input in
+            guard let self, state.study?.input == input else { return false }
+            return isCurrent(index, whileCurrent: whileCurrent)
+        }, perform: { [weak self] command, query in
+            guard let self else { return }
+            switch command {
+            case .select(let sourceID):
+                select(sourceID: sourceID, from: index, whileCurrent: whileCurrent)
+            case .focusMatches:
+                guard isCurrent(index, whileCurrent: whileCurrent),
+                      let request = state.focus(matching: query, from: index.id) else { return }
+                read(request, whileCurrent: whileCurrent)
+            case .includeAll:
+                guard isCurrent(index, whileCurrent: whileCurrent),
+                      let request = state.includeAllSavedSources(fromIndex: index.id) else { return }
+                read(request, whileCurrent: whileCurrent)
+            case .returnToOrigin:
+                returnFromIndex(index, whileCurrent: whileCurrent)
+            case .close:
+                retire()
+                closeStudy()
+            case .clearQuery:
+                break
+            }
+        })
+    }
+
+    func includeAllSavedSources(from presentation: PinkhaResearchSourceStudyState.Presentation,
+                                whileCurrent: @escaping @MainActor () -> Bool) {
+        guard isCurrent(presentation, whileCurrent: whileCurrent),
+              let request = state.includeAllSavedSources(from: presentation.id) else { return }
+        read(request, whileCurrent: whileCurrent)
     }
 
     func select(sourceID: UUID, from index: PinkhaResearchSourceStudyState.IndexPresentation,
@@ -290,6 +445,7 @@ final class PinkhaResearchSourceStudySession: Identifiable {
         comparison?.retire(error: error)
         comparison = nil
         state.discard(error: error)
+        indexNavigation.retire()
         cancelLoad()
     }
 
@@ -302,6 +458,7 @@ final class PinkhaResearchSourceStudySession: Identifiable {
         comparison?.retire()
         comparison = nil
         state.discard()
+        indexNavigation.retire()
         isClosed = true
         cancelLoad()
     }
@@ -310,6 +467,7 @@ final class PinkhaResearchSourceStudySession: Identifiable {
                       whileCurrent: @escaping @MainActor () -> Bool) {
         cancelLoad()
         guard !isClosed, state.isCurrent(request), let input = state.study?.input else { return }
+        indexNavigation.retire()
         loadRequestID = request.id
         loadTask = Task {
             defer {
@@ -511,7 +669,6 @@ struct PinkhaResearchSourceStudyView: View {
     let isCurrent: @MainActor () -> Bool
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
-    @State private var indexQuery = ""
 
     private var he: Bool { locale.language.languageCode?.identifier == "he" }
     private func tr(_ hebrew: String, _ english: String) -> String { he ? hebrew : english }
@@ -607,7 +764,6 @@ struct PinkhaResearchSourceStudyView: View {
                 }
             }
         .task { session.start(whileCurrent: isCurrent) }
-        .onChange(of: session.state.indexPresentation?.id) { _, _ in indexQuery = "" }
         .onChange(of: session.model.sourceSnapshotID) { _, _ in session.validateSnapshot() }
         .onChange(of: Data(session.model.groupFilter.utf8)) { _, _ in session.validateSnapshot() }
         .onChange(of: session.model.isLoading) { _, _ in session.validateSnapshot() }
@@ -712,26 +868,63 @@ struct PinkhaResearchSourceStudyView: View {
     }
 
     private func captureIndex(_ index: PinkhaResearchSourceStudyState.IndexPresentation) -> some View {
-        NavigationStack {
+        let navigation = session.indexNavigation
+        let query = navigation.query
+        let returnAction = session.indexAction(.returnToOrigin, from: index, whileCurrent: isCurrent)
+        let closeAction = session.indexAction(.close, from: index, whileCurrent: isCurrent) { dismiss() }
+        return NavigationStack {
             ScrollViewReader { proxy in
                 List {
                     if let study = session.state.study {
-                        let sources = study.indexSources(matching: indexQuery)
+                        let sources = navigation.sources
+                        let focusAction = session.indexAction(.focusMatches, from: index, whileCurrent: isCurrent)
+                        let clearAction = session.indexAction(.clearQuery, from: index, whileCurrent: isCurrent)
+                        let allAction = session.indexAction(.includeAll, from: index, whileCurrent: isCurrent)
                         Section {
                             Text(tr("\(study.savedCount) קטעים שמורים מתוך \(study.totalCount) מקורות. בחירה תבדוק מחדש את הקבוצה ואת הרשאת הקריאה.",
                                     "\(study.savedCount) saved excerpts among \(study.totalCount) sources. Selecting one checks the group and read access again."))
                                 .foregroundStyle(Color.Text.secondary)
+                            if let focusedQuery = study.focusedQuery {
+                                Text(tr("הלימוד ממוקד ב־\(study.navigationCount) קטעים עבור: \(focusedQuery)",
+                                        "Studying \(study.navigationCount) matching captures for: \(focusedQuery)"))
+                                    .accessibilityIdentifier("pinkha-source-study-index-active-focus")
+                                Button(tr("חזרה לכל הקטעים השמורים", "Return to all saved captures")) {
+                                    _ = allAction?.invoke()
+                                }
+                                .disabled(allAction == nil)
+                                .accessibilityIdentifier("pinkha-source-study-index-include-all")
+                            }
                         }
-                        if indexQuery.contains(where: { !$0.isWhitespace }) {
+                        if query.contains(where: { !$0.isWhitespace }) {
                             Section {
                                 Text(tr("\(sources.count) מתוך \(study.totalCount) מקורות",
                                         "\(sources.count) of \(study.totalCount) sources"))
                                     .accessibilityIdentifier("pinkha-source-study-search-count")
-                                Button(tr("ניקוי החיפוש", "Clear search")) { indexQuery = "" }
+                                Text(tr("\(navigation.matchingSavedIDs.count) התאמות כוללות טקסט שמור",
+                                        "\(navigation.matchingSavedIDs.count) matches contain saved text"))
+                                    .accessibilityIdentifier("pinkha-source-study-matching-saved-count")
+                                Button(tr("לימוד הקטעים התואמים", "Study these matching captures")) {
+                                    _ = focusAction?.invoke()
+                                }
+                                .disabled(focusAction == nil)
+                                .accessibilityIdentifier("pinkha-source-study-focus-matches")
+                                Button(tr("ניקוי החיפוש", "Clear search")) { _ = clearAction?.invoke() }
                                     .accessibilityIdentifier("pinkha-source-study-search-clear")
+                                if !sources.isEmpty && navigation.matchingSavedIDs.isEmpty {
+                                    Text(tr("התוצאות הן קישורים ללא טקסט שמור; אין קטע שמור שאפשר ללמוד מתוך חיפוש זה.",
+                                            "These matches are links without saved text; this search has no saved capture to study."))
+                                        .accessibilityIdentifier("pinkha-source-study-matches-link-only")
+                                }
                             } footer: {
-                                Text(tr("החיפוש כולל את שמות המקורות, המהדורות והטקסט שנשמר בקבוצה.",
-                                        "Search includes source names, editions and text saved in this group."))
+                                VStack(alignment: .leading, spacing: 4) {
+                                    Text(tr("החיפוש כולל את שמות המקורות, המהדורות והטקסט שנשמר בקבוצה.",
+                                            "Search includes source names, editions and text saved in this group."))
+                                    if !navigation.matchingSavedIDs.isEmpty
+                                        && !navigation.matchingSavedIDs.contains(index.originSourceID) {
+                                        Text(tr("לימוד ההתאמות יתחיל בקטע השמור הראשון שתואם לחיפוש.",
+                                                "Studying these matches starts at the first matching saved capture."))
+                                    }
+                                }
                             }
                         }
                         Section {
@@ -741,17 +934,15 @@ struct PinkhaResearchSourceStudyView: View {
                                     .foregroundStyle(Color.Text.secondary)
                                     .accessibilityIdentifier("pinkha-source-study-search-empty")
                             } else {
-                                // Filtering preserves original UUIDs and saved positions.
-                                // Selection still reads the complete unfiltered group.
                                 ForEach(sources) { source in
                                     let position = study.savedIndex(for: source.id)
-                                    Button {
-                                        session.select(sourceID: source.id, from: index, whileCurrent: isCurrent)
-                                    } label: {
+                                    let selectAction = session.indexAction(.select(source.id), from: index,
+                                                                          whileCurrent: isCurrent)
+                                    Button { _ = selectAction?.invoke() } label: {
                                         indexRow(source, savedIndex: position,
                                                  isOrigin: source.id == index.originSourceID)
                                     }
-                                    .disabled(position == nil)
+                                    .disabled(position == nil || selectAction == nil)
                                     .accessibilityIdentifier(position == nil
                                         ? "pinkha-source-study-link-only-\(source.id.uuidString)"
                                         : "pinkha-source-study-select-\(source.id.uuidString)")
@@ -763,8 +954,10 @@ struct PinkhaResearchSourceStudyView: View {
                     }
                 }
                 .listStyle(.insetGrouped)
-                .searchable(text: $indexQuery, placement: .navigationBarDrawer(displayMode: .always),
-                            prompt: tr("שם מקור, מהדורה או טקסט שמור", "Source, edition or saved text"))
+                .searchable(text: Binding(get: { navigation.query },
+                    set: { session.updateIndexQuery($0, from: index, whileCurrent: isCurrent) }),
+                    placement: .navigationBarDrawer(displayMode: .always),
+                    prompt: tr("שם מקור, מהדורה או טקסט שמור", "Source, edition or saved text"))
                 .onAppear {
                     if session.state.isCurrent(indexID: index.id) {
                         proxy.scrollTo(index.originSourceID, anchor: .center)
@@ -775,16 +968,11 @@ struct PinkhaResearchSourceStudyView: View {
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("חזרה לקטע", "Return to excerpt")) {
-                        session.returnFromIndex(index, whileCurrent: isCurrent)
-                    }
-                    .accessibilityIdentifier("pinkha-source-study-index-return")
+                    Button(tr("חזרה לקטע", "Return to excerpt")) { _ = returnAction?.invoke() }
+                        .accessibilityIdentifier("pinkha-source-study-index-return")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(tr("סגירה", "Close")) {
-                        session.retire()
-                        dismiss()
-                    }
+                    Button(tr("סגירה", "Close")) { _ = closeAction?.invoke() }
                 }
             }
         }
@@ -827,6 +1015,21 @@ struct PinkhaResearchSourceStudyView: View {
             Text(tr("קטע שמור \(presentation.index + 1) מתוך \(presentation.savedCount)",
                     "Saved excerpt \(presentation.index + 1) of \(presentation.savedCount)"))
                 .accessibilityIdentifier("pinkha-source-study-position")
+            if let query = presentation.focusedQuery {
+                if let position = presentation.navigationIndex {
+                    Text(tr("התאמה \(position + 1) מתוך \(presentation.navigationCount) — \(query)",
+                            "Match \(position + 1) of \(presentation.navigationCount) — \(query)"))
+                        .accessibilityIdentifier("pinkha-source-study-focused-position")
+                } else {
+                    Text(tr("הקטע הנוכחי אינו בקבוצת הלימוד הממוקדת. בחר התאמה או חזור לכל הקטעים.",
+                            "This capture is outside the focused study. Choose a match or return to all captures."))
+                        .accessibilityIdentifier("pinkha-source-study-outside-focus")
+                }
+                Button(tr("חזרה לכל הקטעים השמורים", "Return to all saved captures")) {
+                    session.includeAllSavedSources(from: presentation, whileCurrent: isCurrent)
+                }
+                .accessibilityIdentifier("pinkha-source-study-include-all")
+            }
             Button(tr("בחירת קטע מהקבוצה", "Choose an excerpt from the group"), systemImage: "list.bullet") {
                 session.showIndex(from: presentation, whileCurrent: isCurrent)
             }
