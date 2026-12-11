@@ -187,13 +187,15 @@ private struct PinkhaHanlinSettingsScreen: View {
     @Environment(\.locale) private var locale
 
     var body: some View {
+        let scene = owner.scene
         NavigationStack {
-            HanlinBridgeSettingsView(snapshot: owner.scene.snapshot, scope: owner.scene.scope,
-                                     actions: owner.scene.settingsActions)
+            HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
+                                     actions: scene.settingsActions)
+                .id(ObjectIdentifier(scene))
                 .safeAreaInset(edge: .top, spacing: 0) {
-                    if owner.scene.lastCleanupError != nil {
+                    if scene.lastCleanupError != nil {
                         notice("Connection cleanup has not been confirmed.")
-                    } else if !owner.scene.hasConnectionSetup && !owner.scene.isConfigured {
+                    } else if !scene.hasConnectionSetup && !scene.isConfigured {
                         notice("Connection setup is not available for this account.")
                     }
                 }

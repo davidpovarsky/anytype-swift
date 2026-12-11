@@ -40,6 +40,7 @@ struct SpaceHubCoordinatorView: View {
         VStack(spacing: 0) {
             HanlinBridgeStatusStrip(snapshot: bridgeOwner.scene.snapshot,
                                    openSettings: { model.onSelectAppSettings() })
+                .fixedSize(horizontal: false, vertical: true)
             content.frame(maxWidth: .infinity, maxHeight: .infinity)
         }
             .task(id: ObjectIdentifier(bridgeOwner.scene)) { await bridgeOwner.scene.observe() }
@@ -189,7 +190,7 @@ struct SpaceHubCoordinatorView: View {
             .environment(\.pinkhaHanlinBridgeWindowOwner, bridgeOwner)
             .environment(\.pinkhaEngineSettingsContext, engineSettingsContext)
             .environment(\.pinkhaEngineSettingsRequestHandler, { request in
-                guard pendingEngineSettingsRequest == nil else { return }
+                guard pendingEngineSettingsRequest == nil, request.origin == .heart else { return }
                 switch surface {
                 case .application:
                     guard model.showAppSettings else { return }

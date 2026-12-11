@@ -77,6 +77,7 @@ final class PinkhaEngineSceneOwner {
     private(set) var anyWindow: String?
     private(set) var anyPresentation: PinkhaEmbeddedAnyPresentation?
     private(set) var switching = false
+    private(set) var settingsGeneration = UUID()
     var problem: String?
     private var restored = false
     private var visibleScenes = Set<String>()
@@ -517,7 +518,8 @@ final class PinkhaEngineSceneOwner {
 
     /// Requests from Settings are consumed after its real dismissal.
     func performSettingsRequest(_ request: PinkhaEngineSettingsRequest, for scene: String) async {
-        guard request.matches(engine: engine, scene: scene), visibleScenes.contains(scene),
+        guard request.matches(engine: engine, scene: scene, generation: settingsGeneration),
+              visibleScenes.contains(scene),
               !switching, engine != .any || anyWindow == scene else { return }
         switch request.action {
         case .select(let selected):
@@ -564,6 +566,7 @@ final class PinkhaEngineSceneOwner {
                         retainingSource: UUID?) async {
         guard !switching, !scene.isEmpty,
               selected != engine || (selected == .any && anyWindow != scene) || problem != nil else { return }
+        settingsGeneration = UUID()
         switching = true
         var completed = false
         defer { finishEngineTransition(succeeded: completed) }
@@ -677,11 +680,12 @@ enum PinkhaEngineSettingsAction: Equatable {
 struct PinkhaEngineSettingsRequest {
     let origin: PinkhaAppEngine
     let scene: String
+    let generation: UUID
     let action: PinkhaEngineSettingsAction
     let source: PinkhaHeartSourceSelection?
 
-    func matches(engine: PinkhaAppEngine, scene: String) -> Bool {
-        !scene.isEmpty && self.scene == scene && origin == engine
+    func matches(engine: PinkhaAppEngine, scene: String, generation: UUID) -> Bool {
+        !scene.isEmpty && self.scene == scene && origin == engine && self.generation == generation
     }
 }
 
@@ -691,7 +695,7 @@ struct PinkhaEngineSettingsContext {
     let scene: String
 
     func request(_ action: PinkhaEngineSettingsAction) -> PinkhaEngineSettingsRequest {
-        .init(origin: owner.engine, scene: scene, action: action,
+        .init(origin: owner.engine, scene: scene, generation: owner.settingsGeneration, action: action,
               source: action == .reviewMigrationSource ? owner.currentSource : nil)
     }
 
@@ -988,7 +992,7 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
                 if owner.anyWindow == scene, let presentation = owner.anyPresentation {
                     PinkhaEmbeddedAnyRootView(session: presentation, onSettingsDismissed: anySettingsDidDismiss) {
                         PinkhaEmbeddedEngineSettingsView(context: settingsContext) { request in
-                            guard pendingAnySettingsRequest == nil else { return }
+                            guard pendingAnySettingsRequest == nil, request.origin == .any else { return }
                             pendingAnySettingsRequest = request
                         }
                     }
