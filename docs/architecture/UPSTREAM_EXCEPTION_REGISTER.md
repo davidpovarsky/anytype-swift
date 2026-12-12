@@ -2033,3 +2033,63 @@ Original comparison, source-question and linked-document handoffs preserve the c
 Whole forward/inverse evidence covers eight Core and eleven App edits. All 27 protected complete bodies and all 212 existing fixture methods (124 Core / 88 App) remain exact. The 64 new meaningful methods (32 Core / 32 App) cover original navigation, full hidden-input conservation, raw query and stale-action lifetime, explicit outside-focus state, late completion, and actual original question/document controller return boundaries. Controlled fixture boundaries do not manufacture a Workspace owner or mounted native lifecycle.
 
 The entire latest Root-qualified register prefix is preserved, followed by this one author appendix. Exact publication parent and full byte/tree readback are recorded with the source delivery. Compilation, Core/App tests, Native, mounted UI and device acceptance remain **NOT_RUN**. Source review and publication do not substitute for original runtime acceptance.
+
+## Original Property selection keyboard navigation — R136
+
+Original author: e660 / 5ffd. OPEN child: 1221401150902432 under
+1221014094580415. Isolated source implementation uses actual R118 final
+7cac3b6c802de4b2786cd4c94371c83ae9302938, with its complete register prefix.
+Only the four original Object/File and Status/Tag list View/ViewModel consumers
+and two new AnytypeTests fixture files are changed. Original producers,
+services, Coordinators, SearchBar, PropertyListContainerView, SDK and existing
+fixture files are preserved.
+
+The actual existing result Buttons bind typed native FocusState identities.
+Unmodified Up/Down moves among eligible current rendered actions without
+selecting or writing. Return uses the original focused select/open/unlink/remove
+callback once, consuming local keyboard state before focus effects or action
+dispatch. Recognized Return remains handled when a stale or repeated callback
+is refused. Search text, IME, Tab, Escape, Space, Delete and modified commands
+retain their original path; no key handler is installed on the SearchBar or
+its container and no operating-system keyboard preference is changed.
+
+Each action checks its complete rendered snapshot, raw identifiers/Space where
+present, current query/mode/presentation/model, original operation barrier and
+live focus. Local focus retirement has a nonoptional context independent of
+operation admission, including covered or pending states. Reentrant focus
+effects are followed by a current-state check before scroll or action. Selected
+reviews retain full original membership and explicit unavailable targets.
+Opening and unlinking are separate Object/File focus roles; unlink is not
+archive/Delete. Ambiguous duplicate catalog IDs are left in the original list
+and receive no ambiguous native keyboard focus binding.
+
+The original write/API-return, optimistic publication, uncertainty, actual
+child-dismissal and replacement-VM continuation rules remain authoritative.
+Keyboard cleanup neither acknowledges a write nor clears pending/unknown
+outcomes. Native keyboard-navigation policy controls Button reachability;
+tapping a Button is not claimed to give it native keyboard focus.
+
+Thirty-eight new App-source methods (18 navigation, 20 lifetime) exercise the
+same View adapters and original consumer factories, including controlled
+pending producer returns. All 243 existing relevant whole methods are retained
+without edits. Full source inverses and complete original contracts are retained
+for independent review. App38, compiler, mounted keyboard, text/IME, RTL,
+iPad/iPhone and Native acceptance are NOT_RUN. No whole-product catalogue or
+runtime candidate is retargeted by this source-only change.
+
+### R136 independent review correction — F1
+
+The independent source review found that canonically equivalent Swift String
+membership can replace opaque UTF8 identifiers without retiring keyboard state.
+The Select consumer now retires its local keyboard token on a raw membership
+change before its unchanged canonical membership and label-read guard. Original
+selection semantics and producer completion rules remain unchanged.
+
+One new lifetime fixture publishes A → canonically equivalent B → A through
+the original selected-options publisher and checks that a retained Return
+cannot invoke the producer. The original 38 methods are preserved; the corrected
+R136 inventory contains 39 App-source methods (18 navigation, 21 lifetime).
+Independent review of R136 and separate review of the F1 delta are source-clear.
+Compiler, App39, mounted keyboard, text/IME, RTL, iPad/iPhone and Native
+acceptance remain NOT_RUN. This isolated source publication does not retarget
+a runtime candidate or satisfy a release gate.

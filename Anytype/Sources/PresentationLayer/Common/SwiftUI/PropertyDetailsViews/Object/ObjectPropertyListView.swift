@@ -4,6 +4,7 @@ import WrappingHStack
 struct ObjectPropertyListView: View {
 
     @State var viewModel: ObjectPropertyListViewModel
+    @FocusState private var keyboardFocus: ObjectPropertyListViewModel.KeyboardTarget?
     private let input: ObjectPropertyListInput
 
     init(
@@ -16,6 +17,8 @@ struct ObjectPropertyListView: View {
     }
     
     var body: some View {
+        let keyboard = viewModel.keyboardSnapshot
+        return ScrollViewReader { proxy in
         PropertyListContainerView(
             searchText: $viewModel.searchText,
             title: viewModel.configuration.title,
@@ -24,13 +27,26 @@ struct ObjectPropertyListView: View {
             isClearAvailable: viewModel.canClear,
             isCreateAvailable: false,
             listContent: {
-                listContent
+                listContent(keyboard: keyboard) { target in
+                    proxy.scrollTo(ObjectPropertyListViewModel.KeyboardScrollTarget(target: target), anchor: .center)
+                }
             },
             onCreate: { _ in },
             onClear: {
                 viewModel.onClear()
             }
         )
+        .onChange(of: keyboardFocus) {
+            _ = Self.keyboardFocusDidChange(
+                snapshot: keyboard, model: viewModel, actualFocus: { keyboardFocus }
+            )
+        }
+        .onChange(of: keyboard) {
+            _ = Self.keyboardInputsDidChange(
+                snapshot: keyboard, model: viewModel,
+                actualFocus: { keyboardFocus }, setFocus: { keyboardFocus = $0 }
+            )
+        }
         .onAppear {
             viewModel.workflow.inputDidChange(input)
             viewModel.presentationDidAppear()
@@ -45,6 +61,7 @@ struct ObjectPropertyListView: View {
         .task(id: viewModel.searchKey) {
             let key = viewModel.searchKey
             await viewModel.searchTextChanged(key)
+        }
         }
     }
     
@@ -92,18 +109,21 @@ struct ObjectPropertyListView: View {
         }
     }
 
-    private var listContent: some View {
-        let snapshot = viewModel.deletionSnapshot
-        let review = viewModel.selectionReviewSnapshot
+    private func listContent(
+        keyboard: ObjectPropertyListViewModel.KeyboardSnapshot,
+        scroll: @escaping (ObjectPropertyListViewModel.KeyboardTarget) -> Void
+    ) -> some View {
+        let snapshot = keyboard.inputs.catalog
+        let review = keyboard.inputs.review
         return Group {
             workflowStatus
             reviewModeSelector
             if viewModel.reviewMode == .selected, viewModel.supportsSelectionReview {
-                selectionReviewContent(review)
+                selectionReviewContent(review, keyboard: keyboard, scroll: scroll)
             } else {
                 header
                 ForEach(snapshot.options) { option in
-                    optionRow(with: option)
+                    optionRow(with: option, keyboard: keyboard, scroll: scroll)
                         .deleteDisabled(option.disableDeletion || !viewModel.canChangeOptions)
                 }
                 .if(viewModel.configuration.isEditable, transform: {
@@ -147,7 +167,9 @@ struct ObjectPropertyListView: View {
 
     @ViewBuilder
     private func selectionReviewContent(
-        _ snapshot: ObjectPropertyListViewModel.SelectionReviewSnapshot
+        _ snapshot: ObjectPropertyListViewModel.SelectionReviewSnapshot,
+        keyboard: ObjectPropertyListViewModel.KeyboardSnapshot,
+        scroll: @escaping (ObjectPropertyListViewModel.KeyboardTarget) -> Void
     ) -> some View {
         AnytypeText(viewModel.selectionReviewSummary, style: .uxBodyRegular)
             .foregroundStyle(Color.Text.secondary)
@@ -165,7 +187,7 @@ struct ObjectPropertyListView: View {
             .padding(.bottom, 8)
         }
         ForEach(snapshot.visibleRows) { row in
-            selectionReviewRow(row, snapshot: snapshot)
+            selectionReviewRow(row, snapshot: snapshot, keyboard: keyboard, scroll: scroll)
         }
         if let message = viewModel.selectionReviewEmptyMessage {
             AnytypeText(message, style: .uxBodyRegular)
@@ -177,7 +199,9 @@ struct ObjectPropertyListView: View {
 
     private func selectionReviewRow(
         _ row: ObjectPropertyListViewModel.SelectionReviewRow,
-        snapshot: ObjectPropertyListViewModel.SelectionReviewSnapshot
+        snapshot: ObjectPropertyListViewModel.SelectionReviewSnapshot,
+        keyboard: ObjectPropertyListViewModel.KeyboardSnapshot,
+        scroll: @escaping (ObjectPropertyListViewModel.KeyboardTarget) -> Void
     ) -> some View {
         let actions = viewModel.selectionReviewActions(for: row, snapshot: snapshot)
         let position = (snapshot.rows.firstIndex { $0.id.utf8.elementsEqual(row.id.utf8) } ?? 0) + 1
@@ -187,6 +211,10 @@ struct ObjectPropertyListView: View {
                     ObjectPropertyOptionView(option: option)
                         .frame(maxWidth: .infinity, alignment: .leading)
                 }
+                .modifier(keyboardButton(
+                    keyboard.targets.first { $0.role == .open && $0.rawID == Array(row.id.utf8) },
+                    snapshot: keyboard, scroll: scroll
+                ))
                 .disabled(!actions.canOpen)
                 .accessibilityHint(ObjectPropertyListWorkflow.text(
                     "Open the linked object or file", "פתיחת האובייקט או הקובץ המקושר"
@@ -200,6 +228,10 @@ struct ObjectPropertyListView: View {
             Button(ObjectPropertyListWorkflow.text(
                 "Remove link from this property", "ניתוק הקשר מהמאפיין הזה"
             ), action: actions.unlink)
+            .modifier(keyboardButton(
+                keyboard.targets.first { $0.role == .unlink && $0.rawID == Array(row.id.utf8) },
+                snapshot: keyboard, scroll: scroll
+            ))
             .disabled(!actions.canUnlink)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -227,7 +259,78 @@ struct ObjectPropertyListView: View {
         }
     }
     
-    private func optionRow(with option: ObjectPropertyOption) -> some View {
+
+    /// This is the exact adapter installed only on the original result Buttons.
+    /// A recognized Return is consumed even when current authority refuses it;
+    /// native Button dispatch must not retry the same key as a second action.
+    @MainActor
+    static func handleKeyboardInput(
+        key: KeyEquivalent,
+        phase: KeyPress.Phases,
+        modifiers: EventModifiers,
+        source: ObjectPropertyListViewModel.KeyboardTarget,
+        snapshot: ObjectPropertyListViewModel.KeyboardSnapshot,
+        model: ObjectPropertyListViewModel,
+        actualFocus: () -> ObjectPropertyListViewModel.KeyboardTarget?,
+        setFocus: (ObjectPropertyListViewModel.KeyboardTarget?) -> Void,
+        scroll: (ObjectPropertyListViewModel.KeyboardTarget) -> Void
+    ) -> KeyPress.Result {
+        guard modifiers.isEmpty, phase == .down || phase == .repeat else { return .ignored }
+        let command: ObjectPropertyListViewModel.KeyboardCommand
+        switch key {
+        case .upArrow: command = .previous
+        case .downArrow: command = .next
+        case .return:
+            guard phase == .down else { return .handled }
+            command = .activate
+        default: return .ignored
+        }
+        _ = model.handleKeyboardCommand(
+            command, source: source, snapshot: snapshot,
+            actualFocus: actualFocus, setFocus: setFocus, scroll: scroll
+        )
+        return .handled
+    }
+
+    @MainActor
+    @discardableResult
+    static func keyboardFocusDidChange(
+        snapshot: ObjectPropertyListViewModel.KeyboardSnapshot,
+        model: ObjectPropertyListViewModel,
+        actualFocus: () -> ObjectPropertyListViewModel.KeyboardTarget?
+    ) -> Bool {
+        model.keyboardFocusDidChange(from: snapshot, actualFocus: actualFocus)
+    }
+
+    @MainActor
+    @discardableResult
+    static func keyboardInputsDidChange(
+        snapshot: ObjectPropertyListViewModel.KeyboardSnapshot,
+        model: ObjectPropertyListViewModel,
+        actualFocus: () -> ObjectPropertyListViewModel.KeyboardTarget?,
+        setFocus: (ObjectPropertyListViewModel.KeyboardTarget?) -> Void
+    ) -> Bool {
+        model.keyboardInputsDidChange(
+            from: snapshot, actualFocus: actualFocus, setFocus: setFocus
+        )
+    }
+
+    private func keyboardButton(
+        _ target: ObjectPropertyListViewModel.KeyboardTarget?,
+        snapshot: ObjectPropertyListViewModel.KeyboardSnapshot,
+        scroll: @escaping (ObjectPropertyListViewModel.KeyboardTarget) -> Void
+    ) -> ObjectPropertyKeyboardButton {
+        ObjectPropertyKeyboardButton(
+            model: viewModel, snapshot: snapshot, target: target,
+            focus: $keyboardFocus, scroll: scroll
+        )
+    }
+
+    private func optionRow(
+        with option: ObjectPropertyOption,
+        keyboard: ObjectPropertyListViewModel.KeyboardSnapshot,
+        scroll: @escaping (ObjectPropertyListViewModel.KeyboardTarget) -> Void
+    ) -> some View {
         Button {
             viewModel.optionSelected(option)
         } label: {
@@ -254,6 +357,10 @@ struct ObjectPropertyListView: View {
                 }
             }
         }
+        .modifier(keyboardButton(
+            keyboard.targets.first { $0.role == .catalog && $0.rawID == Array(option.id.utf8) },
+            snapshot: keyboard, scroll: scroll
+        ))
         .frame(height: 72)
         .newDivider()
         .padding(.horizontal, 20)
@@ -278,6 +385,52 @@ struct ObjectPropertyListView: View {
                 }
             }
         })
+    }
+}
+
+
+/// No key handler is installed on PropertyListContainerView or its SearchBar.
+/// Native Button focus keeps Tab, editing, IME and platform keyboard policy intact.
+@MainActor
+private struct ObjectPropertyKeyboardButton: ViewModifier {
+    let model: ObjectPropertyListViewModel
+    let snapshot: ObjectPropertyListViewModel.KeyboardSnapshot
+    let target: ObjectPropertyListViewModel.KeyboardTarget?
+    let focus: FocusState<ObjectPropertyListViewModel.KeyboardTarget?>.Binding
+    let scroll: (ObjectPropertyListViewModel.KeyboardTarget) -> Void
+
+    @ViewBuilder
+    func body(content: Content) -> some View {
+        if let target {
+            content
+                .focused(focus, equals: target)
+                .background {
+                    Color.clear
+                        .id(ObjectPropertyListViewModel.KeyboardScrollTarget(target: target))
+                        .allowsHitTesting(false)
+                        .accessibilityHidden(true)
+                }
+                .overlay {
+                    if focus.wrappedValue == target {
+                        RoundedRectangle(cornerRadius: 8)
+                            .stroke(Color.Control.accent50, style: StrokeStyle(lineWidth: 2, dash: [4, 3]))
+                            .padding(3)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                }
+                .onKeyPress(keys: [.upArrow, .downArrow, .return], phases: [.down, .repeat]) { press in
+                    ObjectPropertyListView.handleKeyboardInput(
+                        key: press.key, phase: press.phase, modifiers: press.modifiers,
+                        source: target, snapshot: snapshot, model: model,
+                        actualFocus: { focus.wrappedValue },
+                        setFocus: { focus.wrappedValue = $0 },
+                        scroll: scroll
+                    )
+                }
+        } else {
+            content
+        }
     }
 }
 

@@ -60,6 +60,210 @@ final class SelectPropertyListViewModel {
         let catalog: @MainActor (CatalogAction) -> Bool
     }
 
+
+    enum KeyboardRole: Hashable {
+        case catalog
+        case remove
+    }
+
+    enum KeyboardCommand: Equatable {
+        case previous
+        case next
+        case activate
+    }
+
+    struct KeyboardContext: Hashable {
+        let ownerID: UUID
+        let revision: UUID
+        let readerID: UUID?
+        let parentID: UUID?
+        let query: [UInt8]
+        let selectedOnly: Bool
+    }
+
+    struct KeyboardTarget: Hashable {
+        let context: KeyboardContext
+        let position: Int
+        let rawID: [UInt8]
+        let role: KeyboardRole
+    }
+
+    /// This separate anchor leaves the original ForEach and delete identities intact.
+    struct KeyboardScrollTarget: Hashable {
+        let target: KeyboardTarget
+    }
+
+    struct KeyboardInputs: Equatable {
+        let review: SelectionReviewSnapshot
+        let rawSelectedIDs: [[UInt8]]
+        let rawCatalogIDs: [[UInt8]]
+        let rawRowIDs: [[UInt8]]
+        let mayMutate: Bool
+        let isLoadingLabels: Bool
+        let labelsFailed: Bool
+        let parentVisible: Bool
+        let outcomeUnconfirmed: Bool
+    }
+
+    struct KeyboardSnapshot: Equatable {
+        let context: KeyboardContext
+        let inputs: KeyboardInputs
+        let targets: [KeyboardTarget]
+    }
+
+    @ObservationIgnored private let keyboardOwnerID = UUID()
+    private var keyboardRevision = UUID()
+    private(set) var keyboardTarget: KeyboardTarget?
+    @ObservationIgnored private var acceptedKeyboardSnapshot: KeyboardSnapshot?
+
+    private var keyboardContext: KeyboardContext {
+        KeyboardContext(
+            ownerID: keyboardOwnerID, revision: keyboardRevision,
+            readerID: readerID, parentID: workflow.parentID,
+            query: Array(searchText.utf8), selectedOnly: isShowingSelected
+        )
+    }
+
+    var keyboardSnapshot: KeyboardSnapshot {
+        let context = keyboardContext
+        let review = selectionReviewSnapshot
+        let inputs = KeyboardInputs(
+            review: review,
+            rawSelectedIDs: review.selectedIDs.map { Array($0.utf8) },
+            rawCatalogIDs: review.catalogOptions.map { Array($0.id.utf8) },
+            rawRowIDs: review.rows.map { Array($0.optionID.utf8) },
+            mayMutate: canMutate,
+            isLoadingLabels: isLoadingSelectedLabels,
+            labelsFailed: selectedLabelsFailed,
+            parentVisible: workflow.parentVisible,
+            outcomeUnconfirmed: workflow.outcomeUnconfirmed
+        )
+        let ambiguousCatalogIDs = Set(Dictionary(grouping: review.catalogOptions, by: {
+            Array($0.id.utf8)
+        }).filter { $0.value.count != 1 }.map { $0.key })
+        var targets: [KeyboardTarget] = []
+        if context.selectedOnly {
+            for row in review.rows where canRemoveSelectedOption(row, from: review) {
+                targets.append(KeyboardTarget(
+                    context: context, position: row.id, rawID: Array(row.optionID.utf8), role: .remove
+                ))
+            }
+        } else if inputs.mayMutate {
+            for (position, option) in review.catalogOptions.enumerated()
+                where !option.id.isEmpty && !ambiguousCatalogIDs.contains(Array(option.id.utf8)) {
+                targets.append(KeyboardTarget(
+                    context: context, position: position, rawID: Array(option.id.utf8), role: .catalog
+                ))
+            }
+        }
+        return KeyboardSnapshot(context: context, inputs: inputs, targets: targets)
+    }
+
+    /// Retire only local keyboard state. Original selection, pending operations,
+    /// uncertainty and native acknowledgements are not modified here.
+    private func invalidateKeyboardNavigation() {
+        keyboardRevision = UUID()
+        keyboardTarget = nil
+        acceptedKeyboardSnapshot = nil
+    }
+
+    /// The actual View supplies a nonoptional rendered context even while its
+    /// operation gate is closed. A covered/pending render can therefore retire
+    /// focus without an optional admission witness or a stale VM callback.
+    @discardableResult
+    func keyboardFocusDidChange(
+        from snapshot: KeyboardSnapshot,
+        actualFocus: () -> KeyboardTarget?
+    ) -> Bool {
+        guard snapshot.context == keyboardContext else { return false }
+        guard let focus = actualFocus() else {
+            if keyboardTarget != nil || acceptedKeyboardSnapshot != nil {
+                invalidateKeyboardNavigation()
+            }
+            return true
+        }
+        guard snapshot == keyboardSnapshot, snapshot.targets.contains(focus) else { return false }
+        keyboardTarget = focus
+        acceptedKeyboardSnapshot = snapshot
+        return true
+    }
+
+    @discardableResult
+    func keyboardInputsDidChange(
+        from snapshot: KeyboardSnapshot,
+        actualFocus: () -> KeyboardTarget?,
+        setFocus: (KeyboardTarget?) -> Void
+    ) -> Bool {
+        guard snapshot == keyboardSnapshot else { return false }
+        guard let focus = actualFocus() else {
+            return keyboardFocusDidChange(from: snapshot, actualFocus: actualFocus)
+        }
+        guard focus.context.ownerID == keyboardOwnerID else { return false }
+        if snapshot.targets.contains(focus),
+           acceptedKeyboardSnapshot == nil || acceptedKeyboardSnapshot == snapshot {
+            return true
+        }
+        // A current render may clear only this model's still-current native
+        // binding; a delayed render or a different model may not clear it.
+        invalidateKeyboardNavigation()
+        if actualFocus() == focus { setFocus(nil) }
+        return true
+    }
+
+    @discardableResult
+    func handleKeyboardCommand(
+        _ command: KeyboardCommand,
+        source: KeyboardTarget,
+        snapshot: KeyboardSnapshot,
+        actualFocus: () -> KeyboardTarget?,
+        setFocus: (KeyboardTarget?) -> Void,
+        scroll: (KeyboardTarget) -> Void
+    ) -> Bool {
+        guard !Task.isCancelled, snapshot == keyboardSnapshot,
+              acceptedKeyboardSnapshot == snapshot,
+              keyboardTarget == source, actualFocus() == source,
+              let index = snapshot.targets.firstIndex(of: source) else { return false }
+        switch command {
+        case .previous, .next:
+            let next = command == .previous ? index - 1 : index + 1
+            guard snapshot.targets.indices.contains(next) else { return true }
+            let target = snapshot.targets[next]
+            keyboardTarget = target
+            setFocus(target)
+            // Changing native focus can synchronously replace the presentation,
+            // query or rows. Never scroll from the obsolete render after that.
+            guard snapshot == keyboardSnapshot, acceptedKeyboardSnapshot == snapshot,
+                  keyboardTarget == target, actualFocus() == target else { return false }
+            scroll(target)
+            return true
+        case .activate:
+            let actions = selectionReviewActions(for: snapshot.inputs.review)
+            let activate: () -> Void
+            switch source.role {
+            case .catalog:
+                guard snapshot.inputs.review.catalogOptions.indices.contains(source.position) else { return false }
+                let option = snapshot.inputs.review.catalogOptions[source.position]
+                guard Array(option.id.utf8) == source.rawID else { return false }
+                activate = { _ = actions.catalog(.select(option)) }
+            case .remove:
+                guard let row = snapshot.inputs.review.rows.first(where: {
+                    $0.id == source.position && Array($0.optionID.utf8) == source.rawID
+                }), canRemoveSelectedOption(row, from: snapshot.inputs.review) else { return false }
+                activate = { _ = actions.remove(row) }
+            }
+            // Consume before calling either a native-focus effect or an original
+            // action. A retained/repeated Return cannot reuse this render.
+            invalidateKeyboardNavigation()
+            let retiredContext = keyboardContext
+            if actualFocus() == source { setFocus(nil) }
+            guard retiredContext == keyboardContext,
+                  snapshot.inputs == keyboardSnapshot.inputs,
+                  actualFocus() == nil else { return false }
+            activate()
+            return true
+        }
+    }
+
     private(set) var selectedOptionsIds: [String] = []
     private(set) var options: [SelectPropertyOption] = []
     private(set) var hasSelectedSnapshot = false
@@ -69,6 +273,7 @@ final class SelectPropertyListViewModel {
     private(set) var readerID: UUID?
     var searchText = "" {
         didSet {
+            if !searchText.utf8.elementsEqual(oldValue.utf8) { invalidateKeyboardNavigation() }
             if searchText != oldValue { invalidateSearch() }
         }
     }
@@ -160,6 +365,7 @@ final class SelectPropertyListViewModel {
 
     func onAppear() {
         guard readerID == nil else { return }
+        invalidateKeyboardNavigation()
         workflow.parentDidAppear()
         readerID = UUID()
         hasSelectedSnapshot = false
@@ -170,6 +376,7 @@ final class SelectPropertyListViewModel {
     }
 
     func onDisappear() {
+        invalidateKeyboardNavigation()
         readerID = nil
         retireSelectedLabelRead()
         selectionReaderStartID = nil
@@ -184,6 +391,7 @@ final class SelectPropertyListViewModel {
 
     func startSelectedOptionsSubscription(readerID requestedID: UUID?) async {
         guard let requestedID, currentReader(requestedID), !Task.isCancelled else { return }
+        invalidateKeyboardNavigation()
         // Claim replacement ownership before awaiting the preceding owner. Two
         // same-readerID starts must not both install after that owner drains.
         let startID = UUID()
@@ -235,6 +443,7 @@ final class SelectPropertyListViewModel {
     func searchTextChanged(request: SearchRequest) async {
         guard let requestedID = request.readerID, currentReader(requestedID),
               request == searchRequest, !Task.isCancelled else { return }
+        invalidateKeyboardNavigation()
         let query = searchText
         let searchID = UUID()
         activeSearchID = searchID
@@ -398,6 +607,7 @@ final class SelectPropertyListViewModel {
     ) -> Bool {
         guard canMutate, let parentID = workflow.parentID,
               let admission = workflow.reserveParent(parentID) else { return false }
+        invalidateKeyboardNavigation()
         // Unstructured and retained: cancellation of a SwiftUI read task or child
         // cover does not cancel the original native operation after entry.
         mutationTask = Task { @MainActor [self] in
@@ -507,6 +717,7 @@ final class SelectPropertyListViewModel {
     func loadSelectedLabels(request: SelectionReviewRequest?) async {
         guard let request, request == selectionReviewRequest,
               !Task.isCancelled else { return }
+        invalidateKeyboardNavigation()
         let readID = UUID()
         activeSelectedLabelReadID = readID
         isLoadingSelectedLabels = !request.optionIDs.isEmpty
@@ -552,6 +763,7 @@ final class SelectPropertyListViewModel {
     private func setSelectedOnly(_ selectedOnly: Bool, from snapshot: SelectionReviewSnapshot) -> Bool {
         guard currentSelectionReviewSnapshot(snapshot),
               isShowingSelected != selectedOnly else { return false }
+        invalidateKeyboardNavigation()
         isShowingSelected = selectedOnly
         selectionReviewRevision &+= 1
         retireSelectedLabelRead()
@@ -625,6 +837,12 @@ final class SelectPropertyListViewModel {
     }
 
     private func selectionMembershipWillChange(to ids: [String]) {
+        // Keyboard witnesses retain the producer's exact bytes. Canonically
+        // equivalent String values may still replace an opaque selected ID.
+        if !hasSelectedSnapshot
+            || ids.map({ Array($0.utf8) }) != selectedOptionsIds.map({ Array($0.utf8) }) {
+            invalidateKeyboardNavigation()
+        }
         guard !hasSelectedSnapshot || ids != selectedOptionsIds else { return }
         selectedMembershipRevision &+= 1
         retireSelectedLabelRead()

@@ -355,10 +355,232 @@ final class ObjectPropertyListViewModel {
         }
     }
 
+
+    enum KeyboardRole: Hashable {
+        case catalog
+        case open
+        case unlink
+    }
+
+    enum KeyboardCommand: Equatable {
+        case previous
+        case next
+        case activate
+    }
+
+    struct KeyboardContext: Hashable {
+        let ownerID: UUID
+        let revision: UUID
+        let readerID: UUID?
+        let parentID: UUID?
+        let query: [UInt8]
+        let selectedOnly: Bool
+    }
+
+    struct KeyboardTarget: Hashable {
+        let context: KeyboardContext
+        let position: Int
+        let rawID: [UInt8]
+        let role: KeyboardRole
+    }
+
+    /// This separate anchor leaves the original ForEach and delete identities intact.
+    struct KeyboardScrollTarget: Hashable {
+        let target: KeyboardTarget
+    }
+
+    struct KeyboardInputs: Equatable {
+        let reader: ReaderKey
+        let catalog: DeletionSnapshot
+        let review: SelectionReviewSnapshot
+        let selectedIDs: [[UInt8]]
+        let maySelect: Bool
+        let mayReadOnlyOpen: Bool
+    }
+
+    struct KeyboardSnapshot: Equatable {
+        let context: KeyboardContext
+        let inputs: KeyboardInputs
+        let targets: [KeyboardTarget]
+    }
+
+    @ObservationIgnored private let keyboardOwnerID = UUID()
+    private var keyboardRevision = UUID()
+    private(set) var keyboardTarget: KeyboardTarget?
+    @ObservationIgnored private var acceptedKeyboardSnapshot: KeyboardSnapshot?
+
+    private var keyboardContext: KeyboardContext {
+        KeyboardContext(
+            ownerID: keyboardOwnerID, revision: keyboardRevision,
+            readerID: presentationID, parentID: nil,
+            query: Array(searchText.utf8), selectedOnly: reviewMode == .selected && supportsSelectionReview
+        )
+    }
+
+    var keyboardSnapshot: KeyboardSnapshot {
+        let context = keyboardContext
+        let catalog = deletionSnapshot
+        let review = selectionReviewSnapshot
+        let inputs = KeyboardInputs(
+            reader: readerKey, catalog: catalog, review: review,
+            selectedIDs: selectedOptionsIds.map { Array($0.utf8) },
+            maySelect: canChangeOptions,
+            mayReadOnlyOpen: !configuration.isEditable && isVisible
+                && configurationMatches && workflow.canPublish
+        )
+        let ambiguousCatalogIDs = Set(Dictionary(grouping: catalog.options, by: {
+            Array($0.id.utf8)
+        }).filter { $0.value.count != 1 }.map { $0.key })
+        let ambiguousReviewIDs = Set(Dictionary(grouping: review.visibleRows, by: {
+            Array($0.id.utf8)
+        }).filter { $0.value.count != 1 }.map { $0.key })
+        var targets: [KeyboardTarget] = []
+        if context.selectedOnly {
+            for (position, row) in review.visibleRows.enumerated()
+                where !ambiguousReviewIDs.contains(Array(row.id.utf8)) {
+                let actions = selectionReviewActions(for: row, snapshot: review)
+                if actions.canOpen {
+                    targets.append(KeyboardTarget(
+                        context: context, position: position, rawID: Array(row.id.utf8), role: .open
+                    ))
+                }
+                if actions.canUnlink {
+                    targets.append(KeyboardTarget(
+                        context: context, position: position, rawID: Array(row.id.utf8), role: .unlink
+                    ))
+                }
+            }
+        } else {
+            for (position, option) in catalog.options.enumerated()
+                where !option.id.isEmpty && !ambiguousCatalogIDs.contains(Array(option.id.utf8))
+                    && (inputs.maySelect || (inputs.mayReadOnlyOpen && output != nil && canOpen(option))) {
+                targets.append(KeyboardTarget(
+                    context: context, position: position, rawID: Array(option.id.utf8), role: .catalog
+                ))
+            }
+        }
+        return KeyboardSnapshot(context: context, inputs: inputs, targets: targets)
+    }
+
+    /// Retire only local keyboard state. Original selection, pending operations,
+    /// uncertainty and native acknowledgements are not modified here.
+    private func invalidateKeyboardNavigation() {
+        keyboardRevision = UUID()
+        keyboardTarget = nil
+        acceptedKeyboardSnapshot = nil
+    }
+
+    /// The actual View supplies a nonoptional rendered context even while its
+    /// operation gate is closed. A covered/pending render can therefore retire
+    /// focus without an optional admission witness or a stale VM callback.
+    @discardableResult
+    func keyboardFocusDidChange(
+        from snapshot: KeyboardSnapshot,
+        actualFocus: () -> KeyboardTarget?
+    ) -> Bool {
+        guard snapshot.context == keyboardContext else { return false }
+        guard let focus = actualFocus() else {
+            if keyboardTarget != nil || acceptedKeyboardSnapshot != nil {
+                invalidateKeyboardNavigation()
+            }
+            return true
+        }
+        guard snapshot == keyboardSnapshot, snapshot.targets.contains(focus) else { return false }
+        keyboardTarget = focus
+        acceptedKeyboardSnapshot = snapshot
+        return true
+    }
+
+    @discardableResult
+    func keyboardInputsDidChange(
+        from snapshot: KeyboardSnapshot,
+        actualFocus: () -> KeyboardTarget?,
+        setFocus: (KeyboardTarget?) -> Void
+    ) -> Bool {
+        guard snapshot == keyboardSnapshot else { return false }
+        guard let focus = actualFocus() else {
+            return keyboardFocusDidChange(from: snapshot, actualFocus: actualFocus)
+        }
+        guard focus.context.ownerID == keyboardOwnerID else { return false }
+        if snapshot.targets.contains(focus),
+           acceptedKeyboardSnapshot == nil || acceptedKeyboardSnapshot == snapshot {
+            return true
+        }
+        // A current render may clear only this model's still-current native
+        // binding; a delayed render or a different model may not clear it.
+        invalidateKeyboardNavigation()
+        if actualFocus() == focus { setFocus(nil) }
+        return true
+    }
+
+    @discardableResult
+    func handleKeyboardCommand(
+        _ command: KeyboardCommand,
+        source: KeyboardTarget,
+        snapshot: KeyboardSnapshot,
+        actualFocus: () -> KeyboardTarget?,
+        setFocus: (KeyboardTarget?) -> Void,
+        scroll: (KeyboardTarget) -> Void
+    ) -> Bool {
+        guard !Task.isCancelled, snapshot == keyboardSnapshot,
+              acceptedKeyboardSnapshot == snapshot,
+              keyboardTarget == source, actualFocus() == source,
+              let index = snapshot.targets.firstIndex(of: source) else { return false }
+        switch command {
+        case .previous, .next:
+            let next = command == .previous ? index - 1 : index + 1
+            guard snapshot.targets.indices.contains(next) else { return true }
+            let target = snapshot.targets[next]
+            keyboardTarget = target
+            setFocus(target)
+            // Changing native focus can synchronously replace the presentation,
+            // query or rows. Never scroll from the obsolete render after that.
+            guard snapshot == keyboardSnapshot, acceptedKeyboardSnapshot == snapshot,
+                  keyboardTarget == target, actualFocus() == target else { return false }
+            scroll(target)
+            return true
+        case .activate:
+            let activate: () -> Void
+            switch source.role {
+            case .catalog:
+                guard snapshot.inputs.catalog.options.indices.contains(source.position) else { return false }
+                let option = snapshot.inputs.catalog.options[source.position]
+                guard Array(option.id.utf8) == source.rawID else { return false }
+                activate = { [self] in optionSelected(option) }
+            case .open, .unlink:
+                guard snapshot.inputs.review.visibleRows.indices.contains(source.position) else { return false }
+                let row = snapshot.inputs.review.visibleRows[source.position]
+                guard Array(row.id.utf8) == source.rawID else { return false }
+                let actions = selectionReviewActions(for: row, snapshot: snapshot.inputs.review)
+                if source.role == .open {
+                    guard actions.canOpen else { return false }
+                    activate = actions.open
+                } else {
+                    guard actions.canUnlink else { return false }
+                    activate = actions.unlink
+                }
+            }
+            // Consume before calling either a native-focus effect or an original
+            // action. A retained/repeated Return cannot reuse this render.
+            invalidateKeyboardNavigation()
+            let retiredContext = keyboardContext
+            if actualFocus() == source { setFocus(nil) }
+            guard retiredContext == keyboardContext,
+                  snapshot.inputs == keyboardSnapshot.inputs,
+                  actualFocus() == nil else { return false }
+            activate()
+            return true
+        }
+    }
+
     private(set) var selectedOptionsIds: [String] = []
     private(set) var options: [ObjectPropertyOption] = []
     private(set) var isEmpty = false
-    var searchText = ""
+    var searchText = "" {
+        didSet {
+            if !searchText.utf8.elementsEqual(oldValue.utf8) { invalidateKeyboardNavigation() }
+        }
+    }
     private(set) var isVisible = false
     private(set) var isSearching = false
     private(set) var searchError: String?
@@ -482,6 +704,7 @@ final class ObjectPropertyListViewModel {
 
     func presentationDidAppear() {
         guard configurationMatches, !workflow.isRetired else { return }
+        invalidateKeyboardNavigation()
         isVisible = true
         presentationID = UUID()
         if !workflow.managedByCoordinator {
@@ -495,6 +718,7 @@ final class ObjectPropertyListViewModel {
     }
 
     func presentationDidDisappear() {
+        invalidateKeyboardNavigation()
         isVisible = false
         presentationID = nil
         readerStartID = nil
@@ -518,6 +742,7 @@ final class ObjectPropertyListViewModel {
 
     func startSelectedOptionsSubscription(_ key: ReaderKey) async {
         guard key.mayRead, key == readerKey, !Task.isCancelled else { return }
+        invalidateKeyboardNavigation()
         let start = UUID()
         readerStartID = start
         hasSelectionSnapshot = false
@@ -542,7 +767,10 @@ final class ObjectPropertyListViewModel {
                     || self.selectedOptionsIds.map { Array($0.utf8) } != ids.map { Array($0.utf8) }
                 self.selectedOptionsIds = ids
                 self.hasSelectionSnapshot = true
-                if changed { self.selectionRevision &+= 1 }
+                if changed {
+                    self.invalidateKeyboardNavigation()
+                    self.selectionRevision &+= 1
+                }
             }
         }
         readerTask = task
@@ -571,6 +799,7 @@ final class ObjectPropertyListViewModel {
 
     func searchTextChanged(_ key: SearchKey) async {
         guard key.mayRead, key == searchKey, !Task.isCancelled else { return }
+        invalidateKeyboardNavigation()
         let id = UUID()
         searchID = id
         if reviewMode == .selected, supportsSelectionReview {
@@ -644,6 +873,7 @@ final class ObjectPropertyListViewModel {
 
     func setReviewMode(_ mode: ReviewMode) {
         guard !Task.isCancelled, canChangeReviewMode, reviewMode != mode else { return }
+        invalidateKeyboardNavigation()
         reviewMode = mode
         searchID = nil
         qualifiedSearch = nil
@@ -970,6 +1200,7 @@ final class ObjectPropertyListViewModel {
         guard configurationMatches, configuration.isEditable, preloadedReadOnlyOptions == nil,
               !Task.isCancelled, mutationTask == nil,
               let id = workflow.beginOperation(kind, confirmation: confirmation) else { return }
+        invalidateKeyboardNavigation()
         interactionError = nil
         if kind == .unlink, let unlinkID { workflow.recordUnlink(unlinkID, operation: id) }
         let service = serviceOverride ?? objectActionsService
