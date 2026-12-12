@@ -178,6 +178,8 @@ def main():
         from relink_verified_simulator import ensure_accepted_commit
         ensure_accepted_commit(app,evidence,accepted_sha)
         changed=git(app,'diff','--name-only',accepted_sha,'--','Anytype/Sources','Modules',
+            'AnytypeTests/Pinkha/TorahNativeUIParityTests.swift',
+            'AnytypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift',
             'AnyTypeTests/Pinkha/TorahNativeUIParityTests.swift',
             'AnyTypeTests/Pinkha/TorahAssociationNativeRepositoryTests.swift',
             '*.xcconfig','Anytype.xcodeproj').splitlines()
