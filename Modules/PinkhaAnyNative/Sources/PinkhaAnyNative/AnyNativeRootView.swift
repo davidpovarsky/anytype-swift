@@ -187,6 +187,9 @@ public struct AnyNativeRootView: View {
     @Environment(\.scenePhase) private var scenePhase
     private let isActive: Bool
     private let workspaceContent: (@MainActor (AnyNativeManagedWorkspace) -> AnyView)?
+    private let hostSettingsContent: (@MainActor () -> AnyView)?
+    private let onHostSettingsDismissed: (@MainActor () -> Void)?
+    @State private var showsHostSettings = false
 
     public init(application: AnyNativeApplication, network: AnyEmbeddedNetwork = .official,
                 managedWorkspace: Bool = false,
@@ -209,12 +212,18 @@ public struct AnyNativeRootView: View {
                                    sharedHanlinConversationForDocument: sharedHanlinConversationForDocument))
         isActive = true
         workspaceContent = nil
+        hostSettingsContent = nil
+        onHostSettingsDismissed = nil
     }
 
-    public init(session: AnyNativePresentationSession, isActive: Bool = true) {
+    public init(session: AnyNativePresentationSession, isActive: Bool = true,
+                hostSettingsContent: (@MainActor () -> AnyView)? = nil,
+                onHostSettingsDismissed: (@MainActor () -> Void)? = nil) {
         _model = State(initialValue: session.model)
         self.isActive = isActive
         workspaceContent = nil
+        self.hostSettingsContent = hostSettingsContent
+        self.onHostSettingsDismissed = onHostSettingsDismissed
     }
 
     /// The presentation must be created with managedWorkspace:true. Account,
@@ -224,6 +233,8 @@ public struct AnyNativeRootView: View {
         _model = State(initialValue: session.model)
         self.isActive = isActive
         self.workspaceContent = { AnyView(workspaceContent($0)) }
+        hostSettingsContent = nil
+        onHostSettingsDismissed = nil
     }
 
     public var body: some View {
@@ -249,7 +260,8 @@ public struct AnyNativeRootView: View {
                    library.session === owner.session, library.lifetime === lifetime {
                     AnyNativeLibraryView(presentation: library,
                         onRequestClose: { await model.closeWorkspace(expectedSession: owner.session) },
-                        onManageMembers: { model.showMembers() })
+                        onManageMembers: { model.showMembers() },
+                        onOpenSettings: hostSettingsAction)
                         .safeAreaInset(edge: .bottom) {
                             if let managed = model.managedWorkspace, managed.isCurrent {
                                 AnyNativeSharedLibraryEntry(workspace: managed, library: library)
@@ -279,6 +291,9 @@ public struct AnyNativeRootView: View {
             PinkhaJoinSpaceView(join: { invitation in
                 try await model.joinSpace(invitation: invitation)
             })
+        }
+        .sheet(isPresented: $showsHostSettings, onDismiss: { onHostSettingsDismissed?() }) {
+            if let hostSettingsContent { hostSettingsContent() }
         }
         .task(id: isActive) {
             if isActive { model.resume() }
@@ -355,6 +370,9 @@ public struct AnyNativeRootView: View {
                 } footer: {
                     Text(AnyUIErrorText.text("שחזור החשבון פותח את הזהות שלך. העברת מסמכים מהגרסה הקודמת נעשית בתהליך ייבוא נפרד.", "Restoring your account restores access to your identity. Documents from the previous version are transferred through a separate import process."))
                 }
+                if hostSettingsContent != nil {
+                    Section { hostSettingsRow }
+                }
             }
             .navigationTitle("Pinkha")
         }
@@ -418,9 +436,24 @@ public struct AnyNativeRootView: View {
                     Button(AnyUIErrorText.text("יציאה מהחשבון", "Sign out"), role: .destructive) { model.signOut() }
                         .accessibilityIdentifier("any-native-account-sign-out")
                 }
+                if hostSettingsContent != nil {
+                    Section { hostSettingsRow }
+                }
             }
             .navigationTitle(AnyUIErrorText.text("המרחבים שלי", "My Spaces"))
         }
+    }
+
+    private var hostSettingsAction: (@MainActor () -> Void)? {
+        guard hostSettingsContent != nil else { return nil }
+        return { showsHostSettings = true }
+    }
+
+    private var hostSettingsRow: some View {
+        Button { showsHostSettings = true } label: {
+            Label(AnyUIErrorText.text("הגדרות", "Settings"), systemImage: "gearshape")
+        }
+        .accessibilityIdentifier("pinkha.native.settings")
     }
 }
 

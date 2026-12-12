@@ -1,9 +1,17 @@
 import SwiftUI
 import AnytypeCore
+import HanlinExternalBridgeUI
 
 struct SettingsView: View {
 
     @State private var model: SettingsViewModel
+    @Environment(\.locale) private var locale
+    @Environment(\.pinkhaHanlinBridgeWindowOwner) private var hanlinBridgeOwner
+    @State private var showsHanlinSettings = false
+    #if PINKHA_DUAL_ENGINE_RUNTIME
+    @Environment(\.pinkhaEngineSettingsContext) private var engineSettingsContext
+    @Environment(\.pinkhaEngineSettingsRequestHandler) private var engineSettingsRequestHandler
+    #endif
 
     init(output: some SettingsModuleOutput) {
         _model = State(initialValue: SettingsViewModel(output: output))
@@ -25,7 +33,24 @@ struct SettingsView: View {
                     )
                     
                     SectionHeaderView(title: Loc.application)
-                    
+
+                    if hanlinBridgeOwner != nil {
+                        SettingsSectionItemView(
+                            name: String(localized: "AI connection", table: "PinkhaMigration",
+                                         bundle: .main, locale: locale),
+                            imageAsset: .X24.experimentalFeatures,
+                            onTap: { showsHanlinSettings = true }
+                        )
+                        .accessibilityIdentifier("hanlin.bridge.settings")
+                    }
+
+                    #if PINKHA_DUAL_ENGINE_RUNTIME
+                    if let engineSettingsContext, let engineSettingsRequestHandler {
+                        PinkhaEngineSettingsRows(context: engineSettingsContext,
+                                                 onRequest: engineSettingsRequestHandler)
+                    }
+                    #endif
+
                     SettingsSectionItemView(
                         name: Loc.appearance,
                         imageAsset: .Settings.appearance,
@@ -106,6 +131,11 @@ struct SettingsView: View {
             }
             .padding(.horizontal, 20)
         }
+        .sheet(isPresented: $showsHanlinSettings) {
+            if let hanlinBridgeOwner {
+                PinkhaHanlinSettingsScreen(owner: hanlinBridgeOwner)
+            }
+        }
         .onAppear {
             model.onAppear()
         }
@@ -148,3 +178,41 @@ struct SettingsView: View {
     }
 }
 
+
+/// Keep the SDK's original connection and grant UI inside native Settings.
+@MainActor
+private struct PinkhaHanlinSettingsScreen: View {
+    let owner: PinkhaHanlinBridgeWindowOwner
+    @Environment(\.dismiss) private var dismiss
+    @Environment(\.locale) private var locale
+
+    var body: some View {
+        let scene = owner.scene
+        NavigationStack {
+            HanlinBridgeSettingsView(snapshot: scene.snapshot, scope: scene.scope,
+                                     actions: scene.settingsActions)
+                .id(ObjectIdentifier(scene))
+                .safeAreaInset(edge: .top, spacing: 0) {
+                    if scene.lastCleanupError != nil {
+                        notice("Connection cleanup has not been confirmed.")
+                    } else if !scene.hasConnectionSetup && !scene.isConfigured {
+                        notice("Connection setup is not available for this account.")
+                    }
+                }
+                .toolbar {
+                    ToolbarItem(placement: .confirmationAction) {
+                        Button(Loc.done) { dismiss() }
+                    }
+                }
+        }
+    }
+
+    private func notice(_ key: String.LocalizationValue) -> some View {
+        Text(String(localized: key, table: "PinkhaMigration", bundle: .main, locale: locale))
+            .font(.callout)
+            .foregroundStyle(Color.Text.secondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding()
+            .accessibilityIdentifier("hanlin.bridge.hostNotice")
+    }
+}
