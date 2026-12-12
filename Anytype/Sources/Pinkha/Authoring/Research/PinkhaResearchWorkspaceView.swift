@@ -8,6 +8,7 @@ import UniformTypeIdentifiers
 struct PinkhaResearchWorkspaceView: View {
     @State var model: PinkhaResearchWorkspaceModel
     @State private var quotePlan = PinkhaResearchQuotePlanPresentation()
+    @State private var studyQuotePreparation = PinkhaResearchSourceStudyQuoteHandoff()
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var tab = 0
@@ -102,6 +103,7 @@ struct PinkhaResearchWorkspaceView: View {
                 }
                 .searchable(text: $model.searchText, prompt: tr("חיפוש בלוח", "Search this board"))
                 .onDrop(of: [UTType.torahSource.identifier], isTargeted: nil) { providers in
+                    studyQuotePreparation.retire()
                     quotePlan.retire()
                     sourceStudy?.retire()
                     excerptFind?.retire()
@@ -185,12 +187,16 @@ struct PinkhaResearchWorkspaceView: View {
                     if case nil = value, sourceStudy === sourceStudySession {
                         sourceStudySession?.retire()
                     }
-                }), onDismiss: {
-                    guard sourceStudy === sourceStudySession else { return }
-                    sourceStudySession?.retire()
-                    sourceStudy = nil
-                }) { session in
-                    PinkhaResearchSourceStudyView(session: session) { admitsSourceStudy(session) }
+                }), onDismiss: studyQuotePreparation.outerDismissAction(
+                    study: sourceStudySession, studyID: sourceStudySession?.id,
+                    currentStudy: { sourceStudy }, retire: { sourceStudySession?.retire() },
+                    clear: { sourceStudy = nil }, presentation: quotePlan, binding: quotePlanBinding)) { session in
+                    PinkhaResearchSourceStudyView(session: session,
+                        quotePreparationStage: studyQuotePreparation.stageAction(
+                            study: session, studyID: session.id, presentation: quotePlan,
+                            binding: quotePlanBinding, isCurrentStudy: { admitsSourceStudy(session) })) {
+                        admitsSourceStudy(session)
+                    }
                 }
             .sheet(item: Binding(
                 get: { excerptFind?.presentation },
@@ -255,8 +261,17 @@ struct PinkhaResearchWorkspaceView: View {
             }), onDismiss: { quotePlan.previewDidDismiss(quotePlanDismissalID, binding: quotePlanBinding) }) { child in
                 quotePlanReview(child)
             }
-            .onAppear { quotePlan.appear(quotePlanBinding) }
-            .onChange(of: quotePlanContext) { _, context in quotePlan.observe(context) }
+            .onAppear {
+                quotePlan.appear(quotePlanBinding)
+                studyQuotePreparation.observe(quotePlanContext, study: sourceStudy, studyID: sourceStudy?.id)
+            }
+            .onChange(of: quotePlanContext) { _, context in
+                quotePlan.observe(context)
+                studyQuotePreparation.observe(context, study: sourceStudy, studyID: sourceStudy?.id)
+            }
+            .onChange(of: sourceStudy?.id) { _, _ in
+                studyQuotePreparation.observe(quotePlanContext, study: sourceStudy, studyID: sourceStudy?.id)
+            }
             .task { await model.reload() }
             .task(id: model.relatedSelectionIdentity) { await model.reloadRelated() }
             .task(id: model.questionTopicInput) { await model.reloadQuestionTopics() }
@@ -265,6 +280,7 @@ struct PinkhaResearchWorkspaceView: View {
                 model.questionTopicsAccessDidChange($0)
                 model.sourceDropAccessDidChange()
                 if let sender = $0.object as? TorahInspectorRepository, sender === model.inspectorRepository {
+                    studyQuotePreparation.retire()
                     quotePlan.retire()
                     questionStudy?.retire()
                     documentReferenceComparison?.retire()
@@ -273,6 +289,7 @@ struct PinkhaResearchWorkspaceView: View {
                 }
             }
             .onDisappear {
+                studyQuotePreparation.retire()
                 quotePlan.disappear()
                 relatedRetryTask?.cancel()
                 relatedRetryTask = nil
@@ -306,6 +323,7 @@ struct PinkhaResearchWorkspaceView: View {
     /// New workspace actions also retire a pending saved-source reader before
     /// presenting another original route.
     private func retireDocumentReferenceComparison() {
+        studyQuotePreparation.retire()
         quotePlan.retire()
         documentReferenceComparison?.retire()
         sourceStudy?.retire()
@@ -432,6 +450,7 @@ struct PinkhaResearchWorkspaceView: View {
     }
 
     private func refreshBoard() async {
+        studyQuotePreparation.retire()
         quotePlan.retire()
         sourceStudy?.retire()
         excerptFind?.retire()
@@ -530,6 +549,7 @@ struct PinkhaResearchWorkspaceView: View {
         return Section {
             if !model.groups.isEmpty {
                 Picker(tr("סוגיה", "Topic"), selection: Binding(get: { model.groupFilter }, set: {
+                    studyQuotePreparation.retire()
                     quotePlan.retire()
                     sourceStudy?.retire()
                     excerptFind?.retire()
@@ -672,7 +692,7 @@ struct PinkhaResearchWorkspaceView: View {
               modalFree: (tab == 0 || tab == 1) && !showsSourcePicker && !showsQuestionEditor
                 && questionStudyEditor == nil && reviewingQuestion == nil && groupingSource == nil
                 && sourceForQuestions == nil && reviewingCollectedSource == nil
-                && sourceStudy?.presentation == nil && excerptFind?.presentation == nil
+                && sourceStudy == nil && excerptFind?.presentation == nil
                 && documentReferenceComparison?.presentation == nil
                 && !showsComparison && !showsCitationReview && !showsSharedDocuments
                 && !showsTopicDocuments && !showsTopicQuestions && model.pendingSourceCapture == nil
@@ -692,6 +712,7 @@ struct PinkhaResearchWorkspaceView: View {
     private var quotePlanSection: some View {
         let binding = quotePlanBinding
         Section {
+            if let error = studyQuotePreparation.error { researchError(error) }
             if quotePlan.isPreparing {
                 ProgressView(tr("בודק את קבוצת המקורות…", "Checking the collected group…"))
             } else if quotePlan.plan?.phase == .retired || quotePlan.plan == nil {
@@ -710,6 +731,12 @@ struct PinkhaResearchWorkspaceView: View {
                         "\(plan.eligibleCount) of \(plan.input.sources.count) captures in this group can be prepared."))
                     .font(.caption).foregroundStyle(Color.Text.secondary)
                 if plan.phase == .selecting {
+                    if !quotePlan.preparationRequestedIDs.isEmpty {
+                        Text(tr("מלימוד המקור הועברו \(quotePlan.preparationRequestedIDs.count) לכידות; \(quotePlan.unavailablePreparationIDs.count) אינן כשירות להכנסה ונשארות מזוהות ברשימה.",
+                                "\(quotePlan.preparationRequestedIDs.count) captures were requested from source study; \(quotePlan.unavailablePreparationIDs.count) are unavailable for insertion and remain identified below."))
+                            .font(.caption).foregroundStyle(Color.Text.secondary)
+                            .accessibilityIdentifier("pinkha-quote-plan-study-selection")
+                    }
                     ForEach(plan.input.sources) { source in
                         Button(action: quotePlan.action(.toggle(source.id), binding: binding)) {
                             HStack(alignment: .top) {
@@ -719,6 +746,12 @@ struct PinkhaResearchWorkspaceView: View {
                         }
                         .disabled(!quotePlan.canAct || !plan.canSelect(source.id))
                         .accessibilityIdentifier("pinkha-quote-plan-choice-\(source.id.uuidString)")
+                        if quotePlan.unavailablePreparationIDs.contains(source.id) {
+                            Text(tr("הלכידה הזאת הועברה מלימוד המקור אך לא נבחרה להכנסה.",
+                                    "This requested study capture could not be selected for insertion."))
+                                .font(.caption).foregroundStyle(Color.Text.secondary)
+                                .accessibilityIdentifier("pinkha-quote-plan-study-unavailable-\(source.id.uuidString)")
+                        }
                         if !plan.canSelect(source.id) {
                             Text(tr("אין לכידה עם זהות מהדורה המתאימה להכנסה.",
                                     "No retained capture with a qualified edition is available for insertion."))
@@ -1304,6 +1337,8 @@ final class PinkhaResearchQuotePlanPresentation {
     }
 
     private(set) var plan: Plan?
+    private(set) var preparationRequestedIDs: [UUID] = []
+    private(set) var unavailablePreparationIDs: [UUID] = []
     private(set) var isPreparing = false
     private(set) var error: Error?
     private(set) var preview: Preview?
@@ -1326,6 +1361,15 @@ final class PinkhaResearchQuotePlanPresentation {
         visible && current?.ready == true && !isBusy && !hasPreview && !hasUnconfirmedInsertion
             && (plan == nil || plan?.phase == .retired || plan?.phase == .stopped)
     }
+    /// The actual Study is still retained here. Its outer dismissal is required
+    /// before canStart or the shared original preparation path can be admitted.
+    func canStageStudyPreparation(_ context: Context) -> Bool {
+        visible && !isActive && !isBusy && !hasPreview && !hasUnconfirmedInsertion
+            && context.canEdit && !context.isLoading && !context.isSaving
+            && context.snapshotID != nil && current?.sameScope(as: context) == true
+            && current?.snapshotID == context.snapshotID
+    }
+
     var canAct: Bool {
         visible && current?.ready == true && !isBusy && !hasPreview
             && plan?.phase != .retired && plan?.phase != .stopped
@@ -1364,6 +1408,8 @@ final class PinkhaResearchQuotePlanPresentation {
         readTask?.cancel()
         readTask = nil
         plan?.retire()
+        preparationRequestedIDs = []
+        unavailablePreparationIDs = []
         if let preview {
             pendingPreview = preview
             dismissingPreviewID = preview.id
@@ -1373,7 +1419,8 @@ final class PinkhaResearchQuotePlanPresentation {
         // until the actual operation returns. UI cancellation is not a drain.
     }
 
-    func prepareAction(_ binding: Binding) -> () -> Void {
+    func prepareAction(_ binding: Binding,
+                       origin: PinkhaResearchSourceStudyQuotePreparation? = nil) -> () -> Void {
         let renderedEpoch = epoch
         let renderedContext = binding.context()
         return { [weak self] in
@@ -1383,6 +1430,7 @@ final class PinkhaResearchQuotePlanPresentation {
             do {
                 input = try binding.input()
                 try binding.validateSnapshot(input)
+                try origin?.validate(input)
                 guard input.sourceSnapshotID == renderedContext.snapshotID else { return }
             } catch {
                 self.error = error
@@ -1395,6 +1443,8 @@ final class PinkhaResearchQuotePlanPresentation {
             self.prepareID = requestID
             self.isPreparing = true
             self.error = nil
+            self.preparationRequestedIDs = []
+            self.unavailablePreparationIDs = []
             self.readTask = Task { @MainActor [weak self] in
                 defer {
                     if let self, self.prepareID == requestID {
@@ -1411,7 +1461,23 @@ final class PinkhaResearchQuotePlanPresentation {
                           self.prepareID == requestID,
                           binding.context() == renderedContext else { return }
                     try binding.validateSnapshot(input)
-                    self.plan = Plan(input: input)
+                    if let origin { try origin.validate(try binding.input()) }
+                    let prepared = Plan(input: input)
+                    var unavailable: [UUID] = []
+                    if let origin {
+                        for sourceID in origin.requestedIDs {
+                            if prepared.canSelect(sourceID) {
+                                guard prepared.toggle(prepared.action(for: sourceID)) else {
+                                    throw Plan.Failure.staleAction
+                                }
+                            } else {
+                                unavailable.append(sourceID)
+                            }
+                        }
+                    }
+                    self.plan = prepared
+                    self.preparationRequestedIDs = origin?.requestedIDs ?? []
+                    self.unavailablePreparationIDs = unavailable
                     self.current = binding.context()
                 } catch {
                     if let self, self.epoch == admittedEpoch, self.prepareID == requestID {
@@ -1593,5 +1659,142 @@ final class PinkhaResearchQuotePlanPresentation {
         try binding.validateSnapshot(child.input)
         retire()
         // The unchanged renderer immediately calls its original model.openSource.
+    }
+}
+
+
+/// Only the original outer Study onDismiss calls outerDismissAction. A nil
+/// presentation, child return or disappearing card is not a preparation receipt.
+@Observable
+@MainActor
+final class PinkhaResearchSourceStudyQuoteHandoff {
+    typealias Origin = PinkhaResearchSourceStudyQuotePreparation
+    typealias Presentation = PinkhaResearchQuotePlanPresentation
+
+    private struct Observation: Equatable {
+        let context: Presentation.Context
+        let study: ObjectIdentifier?
+        let studyID: UUID?
+    }
+
+    private struct Pending {
+        let origin: Origin
+        let study: ObjectIdentifier
+        let studyID: UUID
+        let context: Presentation.Context
+    }
+
+    private var epoch = UUID()
+    private var observation: Observation?
+    private var pending: Pending?
+    private(set) var error: Error?
+
+    var pendingID: UUID? { pending?.origin.id }
+    var pendingRequestedIDs: [UUID] { pending?.origin.requestedIDs ?? [] }
+
+    func observe(_ context: Presentation.Context, study: AnyObject?, studyID: UUID?) {
+        let next = Observation(context: context, study: study.map(ObjectIdentifier.init), studyID: studyID)
+        // A newly retained Study already has its own captured instance/UUID gate.
+        // Do not invalidate its first rendered action merely for observing entry.
+        if let observation, observation.study == next.study, observation.studyID == next.studyID,
+           observation.context != next.context {
+            epoch = UUID()
+        }
+        observation = next
+        if let pending, pending.study != next.study || pending.studyID != next.studyID
+            || pending.context != next.context {
+            self.pending = nil
+            error = Presentation.Plan.Failure.staleAction
+        }
+    }
+
+    func retire() {
+        epoch = UUID()
+        pending = nil
+        observation = nil
+        error = nil
+    }
+
+    /// This is the parent half of the same actual source-card Button factory.
+    /// It accepts an intent before retirement and never starts a read or write.
+    func stageAction(study: AnyObject, studyID: UUID, presentation: Presentation,
+                     binding: Presentation.Binding,
+                     isCurrentStudy: @escaping @MainActor () -> Bool)
+        -> PinkhaResearchSourceStudyQuoteAction.Stage {
+        let renderedEpoch = epoch
+        let renderedContext = binding.context()
+        let renderedStudy = ObjectIdentifier(study)
+        var consumed = false
+        return { [weak self, weak study, weak presentation] origin, retireCard in
+            guard !consumed else { return false }
+            consumed = true
+            guard let self, let study, let presentation, !Task.isCancelled,
+                  epoch == renderedEpoch, pending == nil, ObjectIdentifier(study) == renderedStudy,
+                  isCurrentStudy(), binding.context() == renderedContext, !renderedContext.modalFree,
+                  presentation.canStageStudyPreparation(renderedContext) else { return false }
+            do {
+                let current = try binding.input()
+                try binding.validateSnapshot(current)
+                try origin.validate(current)
+                guard current.sourceSnapshotID == renderedContext.snapshotID else { return false }
+            } catch {
+                self.error = error
+                return false
+            }
+            pending = Pending(origin: origin, study: renderedStudy, studyID: studyID, context: renderedContext)
+            error = nil
+            epoch = UUID()
+            guard retireCard() else {
+                if pending?.origin.id == origin.id { pending = nil }
+                return false
+            }
+            return true
+        }
+    }
+
+    /// The real outer callback retains its rendered Study. Ordinary Close still
+    /// retires/clears that Study; it creates no plan when no intent was accepted.
+    func outerDismissAction(study: AnyObject?, studyID: UUID?,
+                            currentStudy: @escaping @MainActor () -> AnyObject?,
+                            retire: @escaping @MainActor () -> Void,
+                            clear: @escaping @MainActor () -> Void,
+                            presentation: Presentation, binding: Presentation.Binding) -> () -> Void {
+        return { [weak self, weak study, weak presentation] in
+            guard let study, currentStudy() === study else { return }
+            retire()
+            clear()
+            guard let self, let studyID, let presentation else { return }
+            completeDismissal(study: study, studyID: studyID, currentStudy: currentStudy(),
+                              presentation: presentation, binding: binding)
+        }
+    }
+
+    private func completeDismissal(study: AnyObject, studyID: UUID, currentStudy: AnyObject?,
+                                   presentation: Presentation, binding: Presentation.Binding) {
+        guard let pending, pending.study == ObjectIdentifier(study), pending.studyID == studyID else { return }
+        self.pending = nil
+        epoch = UUID()
+        let context = binding.context()
+        guard currentStudy == nil, context.ready, context.sameScope(as: pending.context),
+              context.snapshotID == pending.context.snapshotID,
+              presentation.canStageStudyPreparation(context) else {
+            error = Presentation.Plan.Failure.staleAction
+            return
+        }
+        do {
+            let current = try binding.input()
+            try binding.validateSnapshot(current)
+            try pending.origin.validate(current)
+        } catch {
+            self.error = error
+            return
+        }
+        presentation.observe(context)
+        guard presentation.canStart else {
+            error = Presentation.Plan.Failure.staleAction
+            return
+        }
+        error = nil
+        presentation.prepareAction(binding, origin: pending.origin)()
     }
 }

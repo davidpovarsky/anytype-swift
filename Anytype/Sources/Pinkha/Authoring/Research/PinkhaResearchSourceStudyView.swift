@@ -179,6 +179,23 @@ final class PinkhaResearchSourceStudySession: Identifiable {
             restorationFailed: { [weak self] error in self?.invalidate(error) }))
     }
 
+    /// A rendered quote action can retire only this exact card, and only after
+    /// the original parent has accepted its matching pending preparation intent.
+    func quotePreparationAction(_ selection: PinkhaResearchSourceStudyQuotePreparation.Selection,
+                                from presentation: PinkhaResearchSourceStudyState.Presentation,
+                                whileCurrent: @escaping @MainActor () -> Bool,
+                                stage: @escaping PinkhaResearchSourceStudyQuoteAction.Stage)
+        -> PinkhaResearchSourceStudyQuoteAction? {
+        .make(selection, from: presentation, state: { [weak self] in self?.state },
+            isCurrent: { [weak self] in
+                self?.isCurrent(presentation, whileCurrent: whileCurrent) == true
+            }, retire: { [weak self] in
+                guard let self, isCurrent(presentation, whileCurrent: whileCurrent) else { return false }
+                retire(presentationID: presentation.id)
+                return isClosed
+            }, stage: stage)
+    }
+
     func questionAction(from presentation: PinkhaResearchSourceStudyState.Presentation,
                         whileCurrent: @escaping @MainActor () -> Bool) -> PinkhaResearchSourceStudyQuestionAction? {
         guard let study = state.study else { return nil }
@@ -667,6 +684,15 @@ final class PinkhaResearchSourceStudyComparisonSession: Identifiable {
 struct PinkhaResearchSourceStudyView: View {
     let session: PinkhaResearchSourceStudySession
     let isCurrent: @MainActor () -> Bool
+    let quotePreparationStage: PinkhaResearchSourceStudyQuoteAction.Stage?
+
+    init(session: PinkhaResearchSourceStudySession,
+         quotePreparationStage: PinkhaResearchSourceStudyQuoteAction.Stage? = nil,
+         isCurrent: @escaping @MainActor () -> Bool) {
+        self.session = session
+        self.quotePreparationStage = quotePreparationStage
+        self.isCurrent = isCurrent
+    }
     @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
 
@@ -1011,6 +1037,12 @@ struct PinkhaResearchSourceStudyView: View {
     private func controls(_ presentation: PinkhaResearchSourceStudyState.Presentation) -> some View {
         let questionAction = session.questionAction(from: presentation, whileCurrent: isCurrent)
         let documentAction = session.documentAction(from: presentation, whileCurrent: isCurrent)
+        let currentQuoteAction = quotePreparationStage.flatMap {
+            session.quotePreparationAction(.currentCapture, from: presentation, whileCurrent: isCurrent, stage: $0)
+        }
+        let focusedQuoteAction = quotePreparationStage.flatMap {
+            session.quotePreparationAction(.focusedCaptures, from: presentation, whileCurrent: isCurrent, stage: $0)
+        }
         return Section {
             Text(tr("קטע שמור \(presentation.index + 1) מתוך \(presentation.savedCount)",
                     "Saved excerpt \(presentation.index + 1) of \(presentation.savedCount)"))
@@ -1048,6 +1080,25 @@ struct PinkhaResearchSourceStudyView: View {
             }
             .disabled(documentAction == nil)
             .accessibilityIdentifier("pinkha-source-study-show-documents")
+            if quotePreparationStage != nil {
+                Button(tr("הכנת הקטע הנוכחי לציטוט", "Prepare this capture for quotation"),
+                       systemImage: "text.badge.checkmark") {
+                    if currentQuoteAction?.invoke() == true { dismiss() }
+                }
+                .disabled(currentQuoteAction == nil)
+                .accessibilityIdentifier("pinkha-source-study-prepare-current-quote")
+                if presentation.focusedQuery != nil {
+                    Button(tr("הכנת \(presentation.navigationCount) ההתאמות לציטוט",
+                              "Prepare \(presentation.navigationCount) matching captures")) {
+                        if focusedQuoteAction?.invoke() == true { dismiss() }
+                    }
+                    .disabled(focusedQuoteAction == nil)
+                    .accessibilityIdentifier("pinkha-source-study-prepare-focused-quotes")
+                }
+                Text(tr("סגירת הלימוד תחזיר להכנת הציטוטים. קטעים שאינם כשירים יסומנו; כל הכנסה למסמך תדרוש פעולה נפרדת.",
+                        "Closing Study returns to quotation preparation. Unavailable captures are identified; each insertion needs a separate action."))
+                    .font(.caption).foregroundStyle(Color.Text.secondary)
+            }
             HStack {
                 Button(tr("הקודם", "Previous"), systemImage: "chevron.backward") {
                     session.move(.previous, from: presentation, whileCurrent: isCurrent)
@@ -1649,5 +1700,54 @@ final class PinkhaResearchSourceStudyDocumentsController: Identifiable {
         operation = UUID()
         task?.cancel()
         task = nil
+    }
+}
+
+
+/// The actual Study Buttons and lifetime fixtures invoke this one-use factory.
+/// A true result is only a local accepted handoff/retirement, never a native ACK
+/// or proof that the sheet has finished dismissing.
+@MainActor
+final class PinkhaResearchSourceStudyQuoteAction {
+    typealias Origin = PinkhaResearchSourceStudyQuotePreparation
+    typealias Stage = @MainActor (Origin, @MainActor () -> Bool) -> Bool
+
+    let origin: Origin
+    private let admits: @MainActor () -> Bool
+    private let perform: @MainActor (Origin) -> Bool
+    private(set) var hasBeenInvoked = false
+
+    static func make(_ selection: Origin.Selection,
+                     from presentation: PinkhaResearchSourceStudyState.Presentation,
+                     state: @escaping @MainActor () -> PinkhaResearchSourceStudyState?,
+                     isCurrent: @escaping @MainActor () -> Bool,
+                     retire: @escaping @MainActor () -> Bool,
+                     stage: @escaping Stage) -> PinkhaResearchSourceStudyQuoteAction? {
+        guard !Task.isCancelled, isCurrent(), let current = state(),
+              let origin = Origin(state: current, from: presentation.id, selection: selection) else { return nil }
+        return .init(origin: origin, admits: {
+            guard let current = state() else { return false }
+            return origin.isCurrent(in: current) && isCurrent()
+        }, perform: { origin in
+            stage(origin, {
+                guard let current = state(), origin.isCurrent(in: current), isCurrent() else { return false }
+                return retire()
+            })
+        })
+    }
+
+    init(origin: Origin, admits: @escaping @MainActor () -> Bool,
+         perform: @escaping @MainActor (Origin) -> Bool) {
+        self.origin = origin
+        self.admits = admits
+        self.perform = perform
+    }
+
+    @discardableResult
+    func invoke() -> Bool {
+        guard !hasBeenInvoked else { return false }
+        hasBeenInvoked = true
+        guard !Task.isCancelled, admits() else { return false }
+        return perform(origin)
     }
 }

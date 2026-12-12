@@ -1003,3 +1003,66 @@ public extension PinkhaResearchSourceStudyState {
         return request(index: origin.index)
     }
 }
+
+
+/// An explicit preparation intent from one actual saved-source card. This value
+/// is not read, write or dismissal authority; the original App must validate its
+/// parent and consume the matching outer sheet dismissal before preparing.
+public struct PinkhaResearchSourceStudyQuotePreparation: Sendable {
+    public enum Selection: Equatable, Sendable { case currentCapture, focusedCaptures }
+
+    public let id = UUID()
+    public let input: PinkhaResearchSourceStudy.Input
+    public let cardID: UUID
+    public let sourceID: UUID
+    public let savedIndex: Int
+    public let selection: Selection
+    public let focusedQuery: String?
+    public let requestedIDs: [UUID]
+
+    public init?(state: PinkhaResearchSourceStudyState, from cardID: UUID,
+                 selection: Selection) {
+        guard let card = state.presentation, let study = state.study,
+              state.isCurrent(presentationID: cardID, sourceID: card.source.id),
+              study.savedIndex(for: card.source.id) == card.index else { return nil }
+        let ids: [UUID]
+        switch selection {
+        case .currentCapture:
+            ids = [card.source.id]
+        case .focusedCaptures:
+            guard study.focusedQuery != nil else { return nil }
+            ids = study.navigationSourceIDs
+        }
+        guard !ids.isEmpty, Set(ids).count == ids.count,
+              ids.allSatisfy({ study.savedIndex(for: $0) != nil }) else { return nil }
+        input = study.input
+        self.cardID = cardID
+        sourceID = card.source.id
+        savedIndex = card.index
+        self.selection = selection
+        focusedQuery = study.focusedQuery
+        requestedIDs = ids
+    }
+
+    /// Revalidate the rendered card, explicit working set and complete input.
+    /// A canonical reference or a visible row position is never capture identity.
+    public func isCurrent(in state: PinkhaResearchSourceStudyState) -> Bool {
+        guard let study = state.study,
+              state.isCurrent(presentationID: cardID, sourceID: sourceID),
+              study.input == input, study.savedIndex(for: sourceID) == savedIndex,
+              study.focusedQuery.map({ Data($0.utf8) }) == focusedQuery.map({ Data($0.utf8) }) else {
+            return false
+        }
+        switch selection {
+        case .currentCapture:
+            return requestedIDs == [sourceID]
+        case .focusedCaptures:
+            return study.focusedQuery != nil && requestedIDs == study.navigationSourceIDs
+        }
+    }
+
+    /// Includes hidden, unselected and link-only members and the real generation.
+    public func validate(_ current: PinkhaResearchSourceStudy.Input) throws {
+        guard current == input else { throw PinkhaResearchSourceStudy.Failure.changedInput }
+    }
+}
