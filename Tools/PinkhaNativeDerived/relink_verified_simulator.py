@@ -30,7 +30,7 @@ def relink(app, derived, evidence, heart):
     baseline = accepted['accepted_swift_source_sha']
     ensure_accepted_commit(app, evidence, baseline)
     changed = git(app, 'diff', '--name-only', baseline, 'HEAD', '--', 'Anytype', 'Modules',
-                  'AnyTypeTests', 'Anytype.xcodeproj', 'Configurations', 'Libraryfile').splitlines()
+                  'AnyTypeTests', 'AnytypeTests', 'Anytype.xcodeproj', 'Configurations', 'Libraryfile').splitlines()
     if changed:
         raise RuntimeError('Compiled Swift/app/test inputs changed: '+', '.join(changed))
     cached = json.loads((derived/'Build/PinkhaSourceInputs.json').read_text())
