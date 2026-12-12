@@ -1,0 +1,74 @@
+{
+  "schema": "original-property-keyboard-source-boundaries-r136-f1",
+  "sourceBase": "7cac3b6c802de4b2786cd4c94371c83ae9302938",
+  "task": "1221401150902432",
+  "sources": [
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListView.swift",
+      "bytes": 19381,
+      "sha256": "6e5dd29169e7fa554bd3dc8144d3eb957fd2502094ccd58a307085fb2367378b",
+      "gitBlob": "c56289f87a92166b83274740900777752f2bee59"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Object/ObjectPropertyListViewModel.swift",
+      "bytes": 51868,
+      "sha256": "53dad6425f9d046b78c5618029dfbe01c9a71648ac08172ab1f7dfda5b10bb44",
+      "gitBlob": "fb39d99e45fe5da505e75eff59ad4d1036edddcd"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListView.swift",
+      "bytes": 18315,
+      "sha256": "6ecdd23eeed4099317b4eddfa5f54d02f1f5b670275fdb0b089451fefe6bec5d",
+      "gitBlob": "9b8878cf33f3cdd56db6d64c16ec1fe88db35905"
+    },
+    {
+      "repositoryPath": "Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select/SelectPropertyListViewModel.swift",
+      "bytes": 37980,
+      "sha256": "c247fb63b9e926cbb68f33bc567adc2eb91bf2184a1c5fd4c04bc7d14070cb9d",
+      "gitBlob": "fc9ffe6cbac67826791222a7dfa50b4f849f33df"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "bytes": 21280,
+      "sha256": "4a3631ed78c36ca1c37404fb5505dc7bdbc58e9c174f698ab552a0bf72bdd30c",
+      "gitBlob": "a6a7c4f7c15551fcbb66a1b1e339781d7ee96c23"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "bytes": 24447,
+      "sha256": "1a7a7ebfed954ec4342d3244e881ac6e9768ebe9ccf974333c66a99a62b0b6df",
+      "gitBlob": "f882a7ac21aebd36c87375d837ca5208527e3692"
+    }
+  ],
+  "oldMethodsPreserved": 243,
+  "newAppMethods": 39,
+  "protectedOriginalBodies": 61,
+  "semanticBoundaries": {
+    "scope": "actual original Button focus/key adapters only",
+    "actualNativeFocus": "FocusState<KeyboardTarget?>.Binding; no global input layer or system-preference mutation",
+    "queryIME": "PropertyListContainerView/SearchBar body and callbacks unchanged; no key handler attached to their ancestor",
+    "recognizedReturn": "unmodified down/repeat consumed as handled even on VM refusal; repeat does not invoke an original action",
+    "arrows": "current eligible ordered actions only; bounds do not wrap; original selection unchanged",
+    "fullWitness": "nonoptional rendered KeyboardSnapshot, original full catalog/review and raw identity vectors plus model/reader/query/mode/local revision",
+    "retirement": "local generation/target only; callback validates context before a live focus read; admission is not required to retire nil focus",
+    "reentrancy": "focus callback followed by current full witness and live focus checks before scroll/action",
+    "originalWriters": "original action factories/optionSelected/onOpen; no rollback/retry/native ACK fabricated",
+    "limits": [
+      "Source review and Python byte conservation are not Swift compilation or App test execution.",
+      "Native Button reachability and actual focus/scroll behavior still require original mounted acceptance under platform keyboard-navigation policy.",
+      "No new recovery contract or durable producer acknowledgment."
+    ]
+  },
+  "runtime": "NOT_RUN",
+  "independentPeer": "SOURCE_CLEAR after R136-F1 correction; original semantic peer by Ido and isolated F1 delta review by Yael",
+  "peerCorrection": {
+    "finding": "R136-F1",
+    "problem": "Canonically equivalent Swift String values may carry different raw UTF8 membership. An A-B-A publisher sequence must retire a retained keyboard Return token.",
+    "correction": "Retire only local keyboard state on raw UTF8 membership changes before the unchanged original canonical membership guard.",
+    "newFixture": "testCanonicallyEquivalentRawMembershipABARetiresRetainedKeyboardReturn",
+    "previous38Methods": "Preserved without edits; one genuine publisher fixture appended.",
+    "compiler": "NOT_RUN",
+    "App39": "NOT_RUN",
+    "mountedKeyboardTextIMERTLAndDeviceAcceptance": "NOT_RUN"
+  }
+}

@@ -2044,3 +2044,81 @@ The entire latest Root-qualified register prefix is preserved, followed by this 
 - Workspace modal readiness now requires the original Study object to have been cleared by its matching outer dismissal. The shared original asynchronous full-group read is revalidated before local preparation. The existing QuotePlan/Request decides eligibility, preserves requested eligible order and exposes requested unavailable capture identities. Each insertion still requires the original explicit per-item user action and ACK; no automatic insertion, native block ordering, cursor chaining or uncertain retry is introduced.
 - Full forward/inverse chains preserve all changes to the three consumers. All 33 protected bodies and all 331 prior complete fixture methods remain byte-exact. There are 22 new Core and 32 new App methods, using actual production factories, retained presentation identities and controlled original read/write closures.
 - Source is frozen pending the distinct source review and actual publication custody. Swift compilation, every new and prior runtime test, mounted UI, original Native and device acceptance remain NOT_RUN. These fixtures do not fabricate an editor, SDK provider, native owner, dismissal ACK or persistence result. Original QuotePlan, insertion, WorkspaceModel, repository, renderer and provider sources are unchanged.
+
+## Original Property selection keyboard navigation — R136
+
+Original author: e660 / 5ffd. OPEN child: 1221401150902432 under
+1221014094580415. Isolated source implementation uses actual R118 final
+7cac3b6c802de4b2786cd4c94371c83ae9302938, with its complete register prefix.
+Only the four original Object/File and Status/Tag list View/ViewModel consumers
+and two new AnytypeTests fixture files are changed. Original producers,
+services, Coordinators, SearchBar, PropertyListContainerView, SDK and existing
+fixture files are preserved.
+
+The actual existing result Buttons bind typed native FocusState identities.
+Unmodified Up/Down moves among eligible current rendered actions without
+selecting or writing. Return uses the original focused select/open/unlink/remove
+callback once, consuming local keyboard state before focus effects or action
+dispatch. Recognized Return remains handled when a stale or repeated callback
+is refused. Search text, IME, Tab, Escape, Space, Delete and modified commands
+retain their original path; no key handler is installed on the SearchBar or
+its container and no operating-system keyboard preference is changed.
+
+Each action checks its complete rendered snapshot, raw identifiers/Space where
+present, current query/mode/presentation/model, original operation barrier and
+live focus. Local focus retirement has a nonoptional context independent of
+operation admission, including covered or pending states. Reentrant focus
+effects are followed by a current-state check before scroll or action. Selected
+reviews retain full original membership and explicit unavailable targets.
+Opening and unlinking are separate Object/File focus roles; unlink is not
+archive/Delete. Ambiguous duplicate catalog IDs are left in the original list
+and receive no ambiguous native keyboard focus binding.
+
+The original write/API-return, optimistic publication, uncertainty, actual
+child-dismissal and replacement-VM continuation rules remain authoritative.
+Keyboard cleanup neither acknowledges a write nor clears pending/unknown
+outcomes. Native keyboard-navigation policy controls Button reachability;
+tapping a Button is not claimed to give it native keyboard focus.
+
+Thirty-eight new App-source methods (18 navigation, 20 lifetime) exercise the
+same View adapters and original consumer factories, including controlled
+pending producer returns. All 243 existing relevant whole methods are retained
+without edits. Full source inverses and complete original contracts are retained
+for independent review. App38, compiler, mounted keyboard, text/IME, RTL,
+iPad/iPhone and Native acceptance are NOT_RUN. No whole-product catalogue or
+runtime candidate is retargeted by this source-only change.
+
+### R136 independent review correction — F1
+
+The independent source review found that canonically equivalent Swift String
+membership can replace opaque UTF8 identifiers without retiring keyboard state.
+The Select consumer now retires its local keyboard token on a raw membership
+change before its unchanged canonical membership and label-read guard. Original
+selection semantics and producer completion rules remain unchanged.
+
+One new lifetime fixture publishes A → canonically equivalent B → A through
+the original selected-options publisher and checks that a retained Return
+cannot invoke the producer. The original 38 methods are preserved; the corrected
+R136 inventory contains 39 App-source methods (18 navigation, 21 lifetime).
+Independent review of R136 and separate review of the F1 delta are source-clear.
+Compiler, App39, mounted keyboard, text/IME, RTL, iPad/iPhone and Native
+acceptance remain NOT_RUN. This isolated source publication does not retarget
+a runtime candidate or satisfy a release gate.
+
+## Yael NEXT recovery source integration — 2026-12-12
+
+This isolated source handoff preserves both published component histories:
+R129 e148df2febb718d747ae2be9e33b81a598f0c040 and
+R136 f23fc2b75931e7c9d2f1aa98225963cd445a3048, from common base
+7cac3b6c802de4b2786cd4c94371c83ae9302938. Component source bytes are
+unchanged by integration. Both appendices above and the complete base register
+prefix are retained. R139's original source review is clear; R136's independent
+review and separate F1 correction review are clear. The historical R129
+publication-pending wording above records its earlier freeze, not this status.
+
+At integration, Core22 and App32 for R129 and App39 for R136 remain NOT_RUN.
+The previous R138/R137 reviews are preserved as source evidence, without
+retargeting their historical native cohorts or claiming runtime acceptance.
+The regression owner's PR #5 and original settings, engine host, space hub
+and library UI are not changed. This branch is a component handoff for the
+active integration owner, not an approved release or TestFlight candidate.
