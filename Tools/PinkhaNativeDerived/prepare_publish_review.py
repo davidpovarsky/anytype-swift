@@ -14,7 +14,7 @@ new=git('ls-files','--others','--exclude-standard').splitlines()
 for path in new:
     if path=='Modules/PinkhaKit/Package.resolved':continue
     if '__pycache__' in path or '/.build/' in path:continue
-    relevant=path.startswith(('Anytype/Sources/Pinkha/','AnyTypeTests/Pinkha/TorahNativeDerived',
+    relevant=path.startswith(('Anytype/Sources/Pinkha/','AnytypeTests/Pinkha/TorahNativeDerived',
         'Modules/PinkhaHeart/','Tools/PinkhaNativeDerived/','Tools/TorahNativeDerivedSpike/'))
     relevant=relevant or path in [
         '.github/workflows/pinkha-native-derived.yml',

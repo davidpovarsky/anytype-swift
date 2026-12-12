@@ -117,7 +117,7 @@ class PendingAccountRetryControls(unittest.TestCase):
         self.assertEqual(result["original_source_sha"], pending.RETAINED_SOURCE)
         with tempfile.TemporaryDirectory() as temporary:
             app = Path(temporary)
-            source = app / "AnyTypeTests/Pinkha/TorahT5NativePaginationTests.swift"
+            source = app / "AnytypeTests/Pinkha/TorahT5NativePaginationTests.swift"
             report = app / pending.RETAINED_REPORT
             source.parent.mkdir(parents=True); report.parent.mkdir(parents=True)
             source.write_bytes((root / source.relative_to(app)).read_bytes())
@@ -128,7 +128,7 @@ class PendingAccountRetryControls(unittest.TestCase):
 
     def test_observation_inverse_rejects_changed_native_value_or_original_assertion(self):
         root = Path(__file__).resolve().parents[2]
-        raw = (root / "AnyTypeTests/Pinkha/TorahT5NativePaginationTests.swift").read_bytes()
+        raw = (root / "AnytypeTests/Pinkha/TorahT5NativePaginationTests.swift").read_bytes()
         for changed in [raw.replace(b"nativeSnippet: value.snippet", b"nativeSnippet: value.name"),
                         b"X" + raw[1:]]:
             with self.assertRaises(RuntimeError):
@@ -206,7 +206,7 @@ class CorrectedPendingRuntimeControls(unittest.TestCase):
 
     def test_pending_swift_and_workflow_use_current_artifact_without_native_rebuild(self):
         root = Path(__file__).resolve().parents[2]
-        source = (root / "AnyTypeTests/Pinkha/TorahT5NativePaginationTests.swift").read_text(encoding="utf8")
+        source = (root / "AnytypeTests/Pinkha/TorahT5NativePaginationTests.swift").read_text(encoding="utf8")
         fixture = source.split("fileprivate func prepareStoppedAccountRetryFixture()", 1)[1]
         selected = fixture.split('case "r15-attachment-v1":', 1)[1].split('case ', 1)[0]
         self.assertIn("expectedVersion = T5NativeRelatedLookupCapability.correctedRuntimeVersion", selected)
