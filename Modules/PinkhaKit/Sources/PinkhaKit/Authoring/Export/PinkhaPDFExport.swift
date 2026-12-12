@@ -522,6 +522,7 @@ public enum PinkhaPDFExport {
                 let generatedRoot = generatedRootPrefix(text, paragraphSpacing: paragraphSpacing)
                 let scalars = Array(text.string.unicodeScalars)
                 var sawLetter = false, attachedToBase = false
+                var hasHebrewPunctuation = false
                 for (index, scalar) in scalars.enumerated() {
                     // This prefix is ASCII, so its scalar and UTF-16 lengths
                     // coincide. The source body keeps every original filter.
@@ -531,6 +532,13 @@ public enum PinkhaPDFExport {
                         sawLetter = true; attachedToBase = true
                     case 0x0591...0x05BD, 0x05BF, 0x05C1...0x05C2, 0x05C4...0x05C5, 0x05C7:
                         guard attachedToBase else { return false }
+                    case 0x05BE, 0x05C0, 0x05C3, 0x05F3, 0x05F4:
+                        // These five punctuation scalars have strong RTL bidi
+                        // direction; they are not bases for combining marks.
+                        // Keep this extension on the plain body12/8/3 profile.
+                        guard paragraphSpacing == 8 else { return false }
+                        hasHebrewPunctuation = true
+                        attachedToBase = false
                     case 0x20, 0x2E:
                         attachedToBase = false
                     case 0x0A where index == scalars.count - 1:
@@ -556,6 +564,7 @@ public enum PinkhaPDFExport {
                 ]
                 guard CTFontGetSize(font) == fontSize,
                       originalFonts.contains(where: { CFEqual(font, $0) }) else { return false }
+                if hasHebrewPunctuation, !CFEqual(font, originalFonts[0]) { return false }
                 var direction = CTWritingDirection.natural
                 var alignment = CTTextAlignment.natural
                 guard CTParagraphStyleGetValueForSpecifier(style, .baseWritingDirection,
@@ -586,6 +595,8 @@ public enum PinkhaPDFExport {
                           let nextFont = values[fontKey] as AnyObject?,
                           CFGetTypeID(nextFont) == CTFontGetTypeID(),
                           originalFonts.contains(where: { CFEqual(nextFont, $0) }),
+                          (!hasHebrewPunctuation || CFEqual(nextFont, originalFonts[0])),
+                          (!hasHebrewPunctuation || (values[.underlineStyle] == nil && values[.strikethroughStyle] == nil)),
                           let nextStyle = values[paragraphKey] as AnyObject?,
                           CFGetTypeID(nextStyle) == CTParagraphStyleGetTypeID(), CFEqual(nextStyle, style),
                           values[indentationKey] as? NSNumber == originalIndent,
