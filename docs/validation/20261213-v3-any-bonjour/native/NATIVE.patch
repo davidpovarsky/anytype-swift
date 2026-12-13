@@ -1,0 +1,857 @@
+diff --git a/any/internal/platformdiscovery/driver.go b/any/internal/platformdiscovery/driver.go
+new file mode 100644
+index 0000000..cf5bb6c
+--- /dev/null
++++ b/any/internal/platformdiscovery/driver.go
+@@ -0,0 +1,252 @@
++// Package platformdiscovery adapts the SDK's announce/browse lifetime to one
++// native DNS-SD session. The mobile package supplies the flat gomobile surface.
++package platformdiscovery
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"net"
++	"strconv"
++	"strings"
++	"sync"
++)
++
++// ServiceType is the original Any SDK service, distinct from Heart's network.
++const ServiceType = "_any._tcp"
++
++var (
++	ErrHostMissing         = errors.New("Any native local discovery host is not installed")
++	ErrHostRejected        = errors.New("Any native local discovery host did not open a session")
++	ErrAlreadyRunning      = errors.New("Any native local discovery operation is already running")
++	ErrInvalidAnnouncement = errors.New("invalid Any local discovery announcement")
++	ErrUnsupportedService  = errors.New("unsupported Any local discovery service type")
++)
++
++// Proxy opens a distinct native session for this observer. Open must return
++// promptly; it may deliver callbacks synchronously. It must never return a
++// shared process-wide close handle. A nil result is an error, not a no-op.
++type Proxy interface {
++	Open(Observer) Session
++}
++
++// Session closes every registration, browse, resolution, scheduled retry and
++// lifecycle observation it owns. Close returns after its discovery queue has
++// drained. It must not close another account's or Heart's session.
++type Session interface {
++	Close()
++}
++
++// Observer is the internal form of the existing mobile discovery contract.
++// Addresses is a comma-separated list because gomobile cannot carry []string.
++type Observer interface {
++	PeerId() string
++	Port() int
++	ServiceType() string
++	ObserveChange(peerId, addresses string, port int)
++	ObserveLost(peerId string)
++	ObserveError(code int, message string)
++}
++
++// Driver owns one SDK instance. The SDK calls Announce and Browse concurrently
++// with one session context, joins both, then starts its next network generation.
++// Each pair owns a distinct native handle; a late close cannot stop a successor.
++type Driver struct {
++	proxy    Proxy
++	mu       sync.Mutex
++	announce *operation
++	browse   *operation
++}
++
++type operation struct {
++	ctx    context.Context
++	done   chan struct{}
++	err    error
++	paired bool
++	peerId string
++	port   int
++	found  func(string, []string)
++	lost   func(string)
++}
++
++// New creates a platform-backed driver without changing any process globals.
++func New(proxy Proxy) *Driver { return &Driver{proxy: proxy} }
++
++func (d *Driver) Announce(ctx context.Context, peerId string, port int, serviceType string) error {
++	if serviceType != ServiceType {
++		return ErrUnsupportedService
++	}
++	if peerId == "" || port < 1 || port > 65535 {
++		return ErrInvalidAnnouncement
++	}
++	return d.run(&operation{ctx: ctx, done: make(chan struct{}), peerId: peerId, port: port}, true)
++}
++
++func (d *Driver) Browse(ctx context.Context, serviceType string, found func(string, []string), lost func(string)) error {
++	if serviceType != ServiceType {
++		return ErrUnsupportedService
++	}
++	if found == nil || lost == nil {
++		return errors.New("Any native local discovery callbacks are missing")
++	}
++	return d.run(&operation{ctx: ctx, done: make(chan struct{}), found: found, lost: lost}, false)
++}
++
++func (d *Driver) run(op *operation, isAnnounce bool) error {
++	if d.proxy == nil {
++		return ErrHostMissing
++	}
++	if op.ctx.Err() != nil {
++		return cancellation(op.ctx)
++	}
++	d.mu.Lock()
++	slot := &d.browse
++	if isAnnounce {
++		slot = &d.announce
++	}
++	if *slot != nil {
++		d.mu.Unlock()
++		return ErrAlreadyRunning
++	}
++	*slot = op
++	if d.announce != nil && d.browse != nil && !d.announce.paired && !d.browse.paired {
++		a, b := d.announce, d.browse
++		a.paired, b.paired = true, true
++		go d.serve(a, b)
++	}
++	d.mu.Unlock()
++	select {
++	case <-op.done:
++	case <-op.ctx.Done():
++		d.mu.Lock()
++		// Before a pair exists there is no native resource to close. Once
++		// paired, serve owns completion, including a late Open result.
++		if !op.paired && *slot == op {
++			*slot = nil
++			op.err = cancellation(op.ctx)
++			close(op.done)
++		}
++		d.mu.Unlock()
++		<-op.done
++	}
++	return op.err
++}
++
++func cancellation(ctx context.Context) error {
++	if err := ctx.Err(); err != nil && !errors.Is(err, context.Canceled) {
++		return err
++	}
++	return nil
++}
++
++func (d *Driver) serve(a, b *operation) {
++	o := &observer{announce: a, browse: b, failed: make(chan error, 1)}
++	var result error
++	var session Session
++	if a.ctx.Err() != nil {
++		result = cancellation(a.ctx)
++	} else if b.ctx.Err() != nil {
++		result = cancellation(b.ctx)
++	} else {
++		session = d.proxy.Open(o)
++		if session == nil {
++			result = ErrHostRejected
++		} else {
++			select {
++			case <-a.ctx.Done():
++				result = cancellation(a.ctx)
++			case <-b.ctx.Done():
++				result = cancellation(b.ctx)
++			case result = <-o.failed:
++			}
++		}
++	}
++	// Retire callbacks before asking the host to drain. No callback can
++	// reach the SDK after retirement, even from an old resolved address.
++	o.retire()
++	if session != nil {
++		session.Close()
++	}
++	d.mu.Lock()
++	if d.announce == a {
++		d.announce = nil
++	}
++	if d.browse == b {
++		d.browse = nil
++	}
++	a.err, b.err = result, result
++	close(a.done)
++	close(b.done)
++	d.mu.Unlock()
++}
++
++type observer struct {
++	announce *operation
++	browse   *operation
++	failed   chan error
++	mu       sync.Mutex
++	retired  bool
++}
++
++func (o *observer) PeerId() string    { return o.announce.peerId }
++func (o *observer) Port() int         { return o.announce.port }
++func (*observer) ServiceType() string { return ServiceType }
++
++func (o *observer) active() bool {
++	return !o.retired && o.announce.ctx.Err() == nil && o.browse.ctx.Err() == nil
++}
++
++func (o *observer) retire() {
++	o.mu.Lock()
++	o.retired = true
++	o.mu.Unlock()
++}
++
++func (o *observer) ObserveChange(peerId, addresses string, port int) {
++	if peerId == "" || peerId == o.announce.peerId || port < 1 || port > 65535 {
++		return
++	}
++	var endpoints []string
++	for _, raw := range strings.Split(addresses, ",") {
++		ip := net.ParseIP(raw)
++		// The original dnssdDriver consumes IPv4 only, matching the
++		// SDK's udp4 listener. The host retains per-interface resolution.
++		if ip4 := ip.To4(); ip4 != nil {
++			endpoints = append(endpoints, net.JoinHostPort(ip4.String(), strconv.Itoa(port)))
++		}
++	}
++	if len(endpoints) == 0 {
++		return
++	}
++	o.mu.Lock()
++	defer o.mu.Unlock()
++	if o.active() {
++		o.browse.found(peerId, endpoints)
++	}
++}
++
++func (o *observer) ObserveLost(peerId string) {
++	if peerId == "" || peerId == o.announce.peerId {
++		return
++	}
++	o.mu.Lock()
++	defer o.mu.Unlock()
++	if o.active() {
++		o.browse.lost(peerId)
++	}
++}
++
++func (o *observer) ObserveError(code int, message string) {
++	if code == 0 {
++		return
++	} // registration succeeded; discovery stays running
++	o.mu.Lock()
++	defer o.mu.Unlock()
++	if !o.active() {
++		return
++	}
++	select {
++	case o.failed <- fmt.Errorf("Any native local discovery: platform error %d: %s", code, message):
++	default:
++	}
++}
+diff --git a/any/internal/platformdiscovery/driver_test.go b/any/internal/platformdiscovery/driver_test.go
+new file mode 100644
+index 0000000..f408fa9
+--- /dev/null
++++ b/any/internal/platformdiscovery/driver_test.go
+@@ -0,0 +1,427 @@
++package platformdiscovery
++
++import (
++	"context"
++	"errors"
++	"reflect"
++	"strings"
++	"sync"
++	"sync/atomic"
++	"testing"
++	"time"
++)
++
++type fakeSession struct {
++	closed     chan struct{}
++	closeCalls atomic.Int32
++	closeWait  <-chan struct{}
++}
++
++func (s *fakeSession) Close() {
++	if s.closeWait != nil {
++		<-s.closeWait
++	}
++	if s.closeCalls.Add(1) == 1 {
++		close(s.closed)
++	}
++}
++
++type opening struct {
++	observer Observer
++	session  *fakeSession
++}
++type fakeProxy struct {
++	opened    chan opening
++	openWait  <-chan struct{}
++	closeWait <-chan struct{}
++	reject    bool
++}
++
++func (p *fakeProxy) Open(o Observer) Session {
++	s := &fakeSession{closed: make(chan struct{}), closeWait: p.closeWait}
++	p.opened <- opening{o, s}
++	if p.openWait != nil {
++		<-p.openWait
++	}
++	if p.reject {
++		return nil
++	}
++	return s
++}
++
++func receive[T any](t *testing.T, channel <-chan T) T {
++	t.Helper()
++	select {
++	case value := <-channel:
++		return value
++	case <-time.After(2 * time.Second):
++		t.Fatal("timed out waiting for the actual driver event")
++	}
++	var zero T
++	return zero
++}
++
++func waitPending(t *testing.T, d *Driver, announce bool) {
++	t.Helper()
++	deadline := time.Now().Add(2 * time.Second)
++	for time.Now().Before(deadline) {
++		d.mu.Lock()
++		ready := d.browse != nil
++		if announce {
++			ready = d.announce != nil
++		}
++		d.mu.Unlock()
++		if ready {
++			return
++		}
++		time.Sleep(time.Millisecond)
++	}
++	t.Fatal("driver did not accept the first operation")
++}
++
++func begin(t *testing.T, d *Driver, ctx context.Context, found func(string, []string), lost func(string)) (<-chan error, <-chan error) {
++	t.Helper()
++	a, b := make(chan error, 1), make(chan error, 1)
++	go func() { a <- d.Announce(ctx, "own-peer", 42519, ServiceType) }()
++	go func() { b <- d.Browse(ctx, ServiceType, found, lost) }()
++	return a, b
++}
++
++func ignoreFound(string, []string) {}
++func ignoreLost(string)            {}
++
++func TestNativeSessionRequiresBothOriginalOperations(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	a, b := make(chan error, 1), make(chan error, 1)
++	go func() { a <- d.Announce(ctx, "literal-peer", 42519, ServiceType) }()
++	waitPending(t, d, true)
++	select {
++	case <-p.opened:
++		t.Fatal("announce alone opened a combined session")
++	default:
++	}
++	go func() { b <- d.Browse(ctx, ServiceType, ignoreFound, ignoreLost) }()
++	opened := receive(t, p.opened)
++	if opened.observer.PeerId() != "literal-peer" || opened.observer.Port() != 42519 || opened.observer.ServiceType() != ServiceType {
++		t.Fatal("original announcement fields changed")
++	}
++	cancel()
++	if receive(t, a) != nil || receive(t, b) != nil {
++		t.Fatal("normal cancellation failed")
++	}
++	if opened.session.closeCalls.Load() != 1 {
++		t.Fatal("native session was not closed exactly once")
++	}
++}
++
++func TestBrowseMayArriveBeforeAnnounce(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	b := make(chan error, 1)
++	go func() { b <- d.Browse(ctx, ServiceType, ignoreFound, ignoreLost) }()
++	waitPending(t, d, false)
++	select {
++	case <-p.opened:
++		t.Fatal("browse alone opened a session")
++	default:
++	}
++	a := make(chan error, 1)
++	go func() { a <- d.Announce(ctx, "own-peer", 42519, ServiceType) }()
++	opened := receive(t, p.opened)
++	cancel()
++	receive(t, a)
++	receive(t, b)
++	if opened.session.closeCalls.Load() != 1 {
++		t.Fatal("native session leaked")
++	}
++}
++
++func TestOriginalIPv4ResultAndLostCallback(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	type result struct {
++		peer      string
++		addresses []string
++	}
++	found, lost := make(chan result, 2), make(chan string, 2)
++	a, b := begin(t, d, ctx, func(id string, addresses []string) { found <- result{id, addresses} }, func(id string) { lost <- id })
++	o := receive(t, p.opened).observer
++	o.ObserveChange("remote-peer", "192.168.10.4,fe80::a%en0,2001:db8::5,invalid,10.0.0.7", 47123)
++	want := result{"remote-peer", []string{"192.168.10.4:47123", "10.0.0.7:47123"}}
++	if got := receive(t, found); !reflect.DeepEqual(got, want) {
++		t.Fatalf("result = %#v; want %#v", got, want)
++	}
++	o.ObserveLost("remote-peer")
++	if receive(t, lost) != "remote-peer" {
++		t.Fatal("lost identity changed")
++	}
++	o.ObserveChange("own-peer", "192.168.10.4", 47123)
++	o.ObserveChange("remote-peer", "2001:db8::5", 47123)
++	o.ObserveChange("remote-peer", "192.168.10.4", 0)
++	o.ObserveChange("remote-peer", "192.168.10.4", 65536)
++	select {
++	case <-found:
++		t.Fatal("invalid/self/non-IPv4 result reached the SDK")
++	default:
++	}
++	cancel()
++	receive(t, a)
++	receive(t, b)
++}
++
++func TestCancellationRetiresCallbacksAndRestartGetsIndependentHandle(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 2)}
++	d := New(p)
++	ctx1, cancel1 := context.WithCancel(context.Background())
++	defer cancel1()
++	var events atomic.Int32
++	a1, b1 := begin(t, d, ctx1, func(string, []string) { events.Add(1) }, func(string) { events.Add(1) })
++	old := receive(t, p.opened)
++	cancel1()
++	receive(t, a1)
++	receive(t, b1)
++	ctx2, cancel2 := context.WithCancel(context.Background())
++	defer cancel2()
++	a2, b2 := begin(t, d, ctx2, func(string, []string) { events.Add(1) }, func(string) { events.Add(1) })
++	current := receive(t, p.opened)
++	old.observer.ObserveChange("late", "10.0.0.5", 12345)
++	old.observer.ObserveLost("late")
++	old.observer.ObserveError(-65570, "late denial")
++	current.observer.ObserveChange("current", "10.0.0.6", 12345)
++	if events.Load() != 1 || current.session.closeCalls.Load() != 0 {
++		t.Fatal("retired session affected its successor")
++	}
++	cancel2()
++	receive(t, a2)
++	receive(t, b2)
++	if old.session == current.session || old.session.closeCalls.Load() != 1 || current.session.closeCalls.Load() != 1 {
++		t.Fatal("session ownership was shared")
++	}
++}
++
++func TestCancellationWaitsForLateOpenAndItsPhysicalClose(t *testing.T) {
++	openGate, closeGate := make(chan struct{}), make(chan struct{})
++	p := &fakeProxy{opened: make(chan opening, 1), openWait: openGate, closeWait: closeGate}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	a, b := begin(t, d, ctx, ignoreFound, ignoreLost)
++	opened := receive(t, p.opened)
++	cancel()
++	select {
++	case <-a:
++		t.Fatal("returned before late host Open completed")
++	default:
++	}
++	close(openGate)
++	select {
++	case <-a:
++		t.Fatal("returned before native Close completed")
++	default:
++	}
++	close(closeGate)
++	receive(t, a)
++	receive(t, b)
++	if opened.session.closeCalls.Load() != 1 {
++		t.Fatal("late handle was not closed")
++	}
++}
++
++func TestCancellationDrainsAnInFlightCallback(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	entered, release := make(chan struct{}), make(chan struct{})
++	a, b := begin(t, d, ctx, func(string, []string) { close(entered); <-release }, ignoreLost)
++	opened := receive(t, p.opened)
++	callbackDone := make(chan struct{})
++	go func() { opened.observer.ObserveChange("peer", "10.0.0.3", 12345); close(callbackDone) }()
++	receive(t, entered)
++	cancel()
++	select {
++	case <-a:
++		t.Fatal("returned with an active callback")
++	default:
++	}
++	close(release)
++	receive(t, callbackDone)
++	receive(t, a)
++	receive(t, b)
++	if opened.session.closeCalls.Load() != 1 {
++		t.Fatal("drained callback did not close the session")
++	}
++}
++
++func TestOneCancelledHalfClosesBothMethods(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	actx, acancel := context.WithCancel(context.Background())
++	defer acancel()
++	bctx, bcancel := context.WithCancel(context.Background())
++	defer bcancel()
++	a, b := make(chan error, 1), make(chan error, 1)
++	go func() { a <- d.Announce(actx, "self", 42519, ServiceType) }()
++	go func() { b <- d.Browse(bctx, ServiceType, ignoreFound, ignoreLost) }()
++	opened := receive(t, p.opened)
++	acancel()
++	if receive(t, a) != nil || receive(t, b) != nil {
++		t.Fatal("cancellation did not return both operations")
++	}
++	if bctx.Err() != nil {
++		t.Fatal("driver cancelled a context it does not own")
++	}
++	if opened.session.closeCalls.Load() != 1 {
++		t.Fatal("one-half cancellation leaked native resources")
++	}
++}
++
++func TestPlatformFailureIsAnErrorAndHealthyRegistrationDoesNotComplete(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	a, b := begin(t, d, ctx, ignoreFound, ignoreLost)
++	opened := receive(t, p.opened)
++	opened.observer.ObserveError(0, "")
++	select {
++	case <-a:
++		t.Fatal("healthy registration ended discovery")
++	default:
++	}
++	opened.observer.ObserveError(-65570, "browse denied")
++	for _, ch := range []<-chan error{a, b} {
++		err := receive(t, ch)
++		if err == nil || !strings.Contains(err.Error(), "-65570") {
++			t.Fatalf("platform error became success: %v", err)
++		}
++	}
++	if opened.session.closeCalls.Load() != 1 {
++		t.Fatal("platform failure leaked the host session")
++	}
++}
++
++func TestMissingAndRejectedHostNeverReturnSuccess(t *testing.T) {
++	if err := New(nil).Announce(context.Background(), "peer", 12345, ServiceType); !errors.Is(err, ErrHostMissing) {
++		t.Fatalf("missing host: %v", err)
++	}
++	p := &fakeProxy{opened: make(chan opening, 1), reject: true}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	a, b := begin(t, d, ctx, ignoreFound, ignoreLost)
++	receive(t, p.opened)
++	if !errors.Is(receive(t, a), ErrHostRejected) || !errors.Is(receive(t, b), ErrHostRejected) {
++		t.Fatal("nil native session became success")
++	}
++}
++
++func TestPendingCancellationDoesNotOpenOrPoisonNextSession(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	a := make(chan error, 1)
++	go func() { a <- d.Announce(ctx, "old", 12345, ServiceType) }()
++	waitPending(t, d, true)
++	cancel()
++	receive(t, a)
++	select {
++	case <-p.opened:
++		t.Fatal("unpaired cancellation opened a host session")
++	default:
++	}
++	ctx2, cancel2 := context.WithCancel(context.Background())
++	defer cancel2()
++	a2, b2 := begin(t, d, ctx2, ignoreFound, ignoreLost)
++	opened := receive(t, p.opened)
++	if opened.observer.PeerId() != "own-peer" {
++		t.Fatal("cancelled announcement survived into next pair")
++	}
++	cancel2()
++	receive(t, a2)
++	receive(t, b2)
++}
++
++func TestSeparateSDKInstancesCannotCloseEachOther(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 2)}
++	d1, d2 := New(p), New(p)
++	ctx1, cancel1 := context.WithCancel(context.Background())
++	defer cancel1()
++	ctx2, cancel2 := context.WithCancel(context.Background())
++	defer cancel2()
++	a1, b1 := begin(t, d1, ctx1, ignoreFound, ignoreLost)
++	first := receive(t, p.opened)
++	a2, b2 := begin(t, d2, ctx2, ignoreFound, ignoreLost)
++	second := receive(t, p.opened)
++	cancel1()
++	receive(t, a1)
++	receive(t, b1)
++	if first.session.closeCalls.Load() != 1 || second.session.closeCalls.Load() != 0 {
++		t.Fatal("SDK instances shared close ownership")
++	}
++	cancel2()
++	receive(t, a2)
++	receive(t, b2)
++}
++
++func TestRestrictedServiceAndAnnouncementValidation(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	for _, service := range []string{"", "_services._dns-sd._udp", "_anytype._tcp", ServiceType + ".local."} {
++		if !errors.Is(d.Announce(context.Background(), "peer", 12345, service), ErrUnsupportedService) {
++			t.Fatalf("unexpected announce service admitted: %s", service)
++		}
++		if !errors.Is(d.Browse(context.Background(), service, ignoreFound, ignoreLost), ErrUnsupportedService) {
++			t.Fatalf("unexpected browse service admitted: %s", service)
++		}
++	}
++	for _, port := range []int{-1, 0, 65536} {
++		if !errors.Is(d.Announce(context.Background(), "peer", port, ServiceType), ErrInvalidAnnouncement) {
++			t.Fatalf("port %d admitted", port)
++		}
++	}
++	if !errors.Is(d.Announce(context.Background(), "", 12345, ServiceType), ErrInvalidAnnouncement) {
++		t.Fatal("empty instance name admitted")
++	}
++	select {
++	case <-p.opened:
++		t.Fatal("invalid input opened a host session")
++	default:
++	}
++}
++
++func TestConcurrentCallbacksAreDrainedOnCancellation(t *testing.T) {
++	p := &fakeProxy{opened: make(chan opening, 1)}
++	d := New(p)
++	ctx, cancel := context.WithCancel(context.Background())
++	defer cancel()
++	var callbacks atomic.Int32
++	a, b := begin(t, d, ctx, func(string, []string) { callbacks.Add(1) }, func(string) { callbacks.Add(1) })
++	opened := receive(t, p.opened)
++	var wg sync.WaitGroup
++	for range 16 {
++		wg.Add(1)
++		go func() {
++			defer wg.Done()
++			for range 16 {
++				opened.observer.ObserveChange("peer", "10.0.0.3", 12345)
++				opened.observer.ObserveLost("peer")
++			}
++		}()
++	}
++	cancel()
++	receive(t, a)
++	receive(t, b)
++	atReturn := callbacks.Load()
++	wg.Wait()
++	if callbacks.Load() != atReturn {
++		t.Fatal("callback was delivered after physical session return")
++	}
++}
+diff --git a/any/mobile/android/discovery.go b/any/mobile/android/discovery.go
+new file mode 100644
+index 0000000..5c22e7f
+--- /dev/null
++++ b/any/mobile/android/discovery.go
+@@ -0,0 +1,132 @@
++//go:build android || gomobile
++
++package mobile
++
++import (
++	"context"
++	"errors"
++	"fmt"
++	"runtime"
++	"sync"
++
++	sdkp2p "github.com/anyproto/any-sync-sdk/p2p"
++	"github.com/anyproto/any/internal/embedded"
++	"github.com/anyproto/any/internal/platformdiscovery"
++)
++
++// DiscoveryProxy is the host's original native DNS-SD implementation. Each
++// OpenSession returns a distinct close handle, including across account changes.
++// Only _any._tcp is requested. Heart keeps its separate discovery proxy.
++type DiscoveryProxy interface {
++	OpenSession(observer DiscoveryObserver) DiscoverySession
++}
++
++// DiscoverySession owns native registration, browse and resolution resources.
++// Close drains them synchronously; it does not remove another session.
++type DiscoverySession interface{ Close() }
++
++type ObservationResult interface {
++	Port() int
++	Ip() string
++	PeerId() string
++}
++
++type DiscoveryObserver interface {
++	Port() int
++	PeerId() string
++	ServiceType() string
++	ObserveChange(result ObservationResult)
++	ObserveLost(peerId string)
++	ObserveError(code int, message string)
++}
++
++var nativeDiscoveryHost struct {
++	sync.Mutex
++	proxy DiscoveryProxy
++}
++
++func init() {
++	if runtime.GOOS == "ios" {
++		// iOS must not silently select SDK dnssdDriver when its host is
++		// missing. A missing proxy is also rejected by both start routes.
++		installNativeDiscoveryFactory()
++	}
++}
++
++// SetDiscoveryProxy installs the native host once, before the embedded server
++// starts. It never changes the Linux/macOS default unless explicitly called.
++func SetDiscoveryProxy(proxy DiscoveryProxy) error {
++	if proxy == nil {
++		return platformdiscovery.ErrHostMissing
++	}
++	nativeDiscoveryHost.Lock()
++	defer nativeDiscoveryHost.Unlock()
++	if nativeDiscoveryHost.proxy != nil {
++		return errors.New("Any native local discovery host is already installed")
++	}
++	nativeDiscoveryHost.proxy = proxy
++	installNativeDiscoveryFactory()
++	return nil
++}
++
++func installNativeDiscoveryFactory() {
++	sdkp2p.SetDriverFactory(func() sdkp2p.Driver {
++		nativeDiscoveryHost.Lock()
++		proxy := nativeDiscoveryHost.proxy
++		nativeDiscoveryHost.Unlock()
++		var host platformdiscovery.Proxy
++		if proxy != nil {
++			host = discoveryProxy{proxy: proxy}
++		}
++		return &nativeDiscoveryDriver{driver: platformdiscovery.New(host)}
++	})
++}
++
++func requireNativeDiscoveryHost() error {
++	if runtime.GOOS != "ios" {
++		return nil
++	}
++	nativeDiscoveryHost.Lock()
++	installed := nativeDiscoveryHost.proxy != nil
++	nativeDiscoveryHost.Unlock()
++	if !installed {
++		return fmt.Errorf("%w: %w", embedded.ErrBadOptions, platformdiscovery.ErrHostMissing)
++	}
++	return nil
++}
++
++type nativeDiscoveryDriver struct{ driver *platformdiscovery.Driver }
++
++func (d *nativeDiscoveryDriver) Announce(ctx context.Context, a sdkp2p.Announcement) error {
++	return d.driver.Announce(ctx, a.PeerId, a.Port, a.ServiceType)
++}
++
++func (d *nativeDiscoveryDriver) Browse(ctx context.Context, serviceType string, found func(sdkp2p.DiscoveredPeer), lost func(string)) error {
++	if found == nil || lost == nil {
++		return errors.New("Any native local discovery callbacks are missing")
++	}
++	return d.driver.Browse(ctx, serviceType, func(peerId string, addresses []string) {
++		found(sdkp2p.DiscoveredPeer{PeerId: peerId, Addrs: addresses})
++	}, lost)
++}
++
++type discoveryProxy struct{ proxy DiscoveryProxy }
++
++func (p discoveryProxy) Open(observer platformdiscovery.Observer) platformdiscovery.Session {
++	return p.proxy.OpenSession(&discoveryObserver{observer: observer})
++}
++
++type discoveryObserver struct{ observer platformdiscovery.Observer }
++
++func (o *discoveryObserver) Port() int           { return o.observer.Port() }
++func (o *discoveryObserver) PeerId() string      { return o.observer.PeerId() }
++func (o *discoveryObserver) ServiceType() string { return o.observer.ServiceType() }
++func (o *discoveryObserver) ObserveChange(result ObservationResult) {
++	if result != nil {
++		o.observer.ObserveChange(result.PeerId(), result.Ip(), result.Port())
++	}
++}
++func (o *discoveryObserver) ObserveLost(peerId string) { o.observer.ObserveLost(peerId) }
++func (o *discoveryObserver) ObserveError(code int, message string) {
++	o.observer.ObserveError(code, message)
++}
+diff --git a/any/mobile/android/mobile.go b/any/mobile/android/mobile.go
+index bb9e4d1..aae2cff 100644
+--- a/any/mobile/android/mobile.go
++++ b/any/mobile/android/mobile.go
+@@ -84,6 +84,9 @@ func StartWithResult(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, m
+ // start is the one call into the core. The index policy (FTS on, no
+ // embedder) is not a bind parameter.
+ func start(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken string) (string, error) {
++	if err := requireNativeDiscoveryHost(); err != nil {
++		return "", err
++	}
+ 	return embedded.Start(embedded.Options{
+ 		DataDir:      dataDir,
+ 		ListenAddr:   listenAddr,
+diff --git a/any/mobile/android/network_binding.go b/any/mobile/android/network_binding.go
+index 5a95756..da1dd10 100644
+--- a/any/mobile/android/network_binding.go
++++ b/any/mobile/android/network_binding.go
+@@ -17,6 +17,9 @@ type BoundStartResult struct {
+ // StartBoundWithResult captures network identity inside the same native call
+ // that starts this listener. It retains the exact original seven host inputs.
+ func StartBoundWithResult(dataDir, listenAddr, nodeconfYAML, pushPeerId, pushAddrs, mode, controlToken string) *BoundStartResult {
++	if err := requireNativeDiscoveryHost(); err != nil {
++		return &BoundStartResult{Code: embedded.Code(err), Message: err.Error()}
++	}
+ 	result, err := embedded.StartBound(embedded.Options{
+ 		DataDir:      dataDir,
+ 		ListenAddr:   listenAddr,

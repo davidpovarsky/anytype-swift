@@ -5,6 +5,8 @@ import ProtobufMessages
 protocol BonjourDiscoveryServiceProtocol: LocalDiscoveryProxy {
     @MainActor
     func start()
+    /// Stops the owned session and drains its DNS-SD queue.
+    func stop()
 }
 
 /// Middleware's discovery proxy on iOS. Feeds the engine middleware's observer (from any thread)
@@ -13,6 +15,7 @@ final class BonjourDiscoveryService: BonjourDiscoveryServiceProtocol {
 
     private let queue: DispatchQueue
     private let engine: BonjourDiscoveryEngine
+    private let queueIdentity = BonjourDiscoveryQueueIdentity()
 
     init() {
         let queue = DispatchQueue(label: "io.anytype.localdiscovery")
@@ -21,6 +24,7 @@ final class BonjourDiscoveryService: BonjourDiscoveryServiceProtocol {
             client: DNSServiceClient(queue: queue),
             scheduler: DispatchQueueLocalDiscoveryScheduler(queue: queue)
         )
+        queue.setSpecific(key: queueIdentity.key, value: true)
     }
 
     // MARK: - BonjourDiscoveryServiceProtocol
@@ -52,6 +56,22 @@ final class BonjourDiscoveryService: BonjourDiscoveryServiceProtocol {
         }
         if isForeground {
             willEnterForeground()
+        }
+    }
+
+    /// Used by owned Any sessions. Heart's process-wide service is unchanged.
+    /// Removing the observer prevents late lifecycle callbacks from reopening
+    /// DNS operations, and the queue barrier drains already-enqueued callbacks.
+    func stop() {
+        NotificationCenter.default.removeObserver(self)
+        let finish = { [engine] in
+            engine.removeObserver()
+            engine.setForeground(false)
+        }
+        if DispatchQueue.getSpecific(key: queueIdentity.key) == true {
+            finish()
+        } else {
+            queue.sync(execute: finish)
         }
     }
 
@@ -117,4 +137,9 @@ private final class BonjourDiscoveryBackgroundTask {
         UIApplication.shared.endBackgroundTask(identifier)
         identifier = .invalid
     }
+}
+
+/// The key is immutable and accessed only through Dispatch's queue-local API.
+private final class BonjourDiscoveryQueueIdentity: @unchecked Sendable {
+    let key = DispatchSpecificKey<Bool>()
 }
