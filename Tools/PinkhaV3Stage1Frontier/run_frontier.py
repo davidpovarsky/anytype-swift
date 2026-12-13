@@ -15,6 +15,7 @@ import uuid
 
 sys.dont_write_bytecode = True
 import frontier
+import inspector
 
 
 def execute(args):
@@ -32,7 +33,10 @@ def execute(args):
             and base.get("buildConfiguration") == "Debug-Anytype",
             "Current a8fed/c34 App and UI producer admission required")
     scope = frontier.load_scope()
-    selected = frontier.select(scope, args.lane)
+    inspector_lane = args.lane in inspector.LANES
+    selected = inspector.select(scope, args.lane) if inspector_lane else frontier.select(scope, args.lane)
+    require(inspector_lane == (args.current49d_originals is not None),
+            "Only Inspector lanes require their exact original current49d native inputs")
     require(base.get("appLanguage") in ({"en", "he"} if args.lane == "editor-remainder" else {"en"})
             and base.get("appearance") in {"light", "dark"}
             and base.get("deviceFamily") in {"iphone", "ipad"},
@@ -43,6 +47,7 @@ def execute(args):
             and not api.git(source, "status", "--porcelain", "--untracked-files=no").strip(),
             "Clean actual current App source required")
     tools = frontier.verify_tools(api, source, args.tool_commit)
+    tools["inspectorExtension"] = inspector.verify_tool(api, source, args.tool_commit)
     limits_raw = api.raw(args.resource_limits)
     require(api.sha(limits_raw) == args.resource_limits_sha256, "Actual resource budget bytes changed")
     limits = api.validate_limits(api.decode(limits_raw))
@@ -82,7 +87,7 @@ def execute(args):
         "currentSourceQualification": transition, "sourceMapSHA256": frontier.MAP_SHA,
         "appBuilds": 0, "uiBuilds": 0, "releaseAccepted": False, "fullMatrixAccepted": False,
         "physicalDevice": "NOT_RUN", "visualReview": "PENDING", "historicalIntakeModified": False}
-    built, consumer = {}, None
+    built, consumer, runtime_binding = {}, None, None
     directory = evidence / "lanes" / args.lane
     previous_signals = {s: signal.getsignal(s) for s in (signal.SIGINT, signal.SIGTERM)}
     def interrupted(number, _frame):
@@ -129,7 +134,7 @@ def execute(args):
         result["actualConfiguration"] = {"runtime": runtimes[0], "device": devices[0]}
         read, original_pins = frontier.original_reader(api, source, scope, root / "frontier-originals")
         wave = frontier.original_wave(read)
-        selected = frontier.validate_lane(scope, args.lane, wave)
+        selected = inspector.validate_lane(scope, args.lane, wave) if inspector_lane else frontier.validate_lane(scope, args.lane, wave)
         helpers["run_wave15_acceptance"] = wave
         startup_profile = frontier.authoring_startup(startup, read(frontier.STARTUP), wave) if selected["startupLane"] == "authoring" else startup
         preservation = frontier.original_preservation(read) if args.lane == "properties-set" else None
@@ -148,6 +153,12 @@ def execute(args):
         for name in ("raw", "sha", "decode", "digest", "write", "write_bytes"):
             setattr(shared, name, getattr(api, name))
         consumer.shared_module = shared
+        observers, live = None, None
+        if inspector_lane:
+            runtime_binding = inspector.bind_runtime(api, consumer, args.current49d_originals, result["dependencies"])
+            result["inspectorRuntimeInputs"] = runtime_binding
+            result["additionalInspectorScope"] = tools["inspectorExtension"]
+            observers = inspector.original_observers(api, consumer, read)
         directory.mkdir(parents=True, mode=0o700)
         lane = selected["startupLane"]
         udid, language = consumer.create(lane, directory, editor=lane == "editor")
@@ -175,6 +186,11 @@ def execute(args):
         if canonical:
             additions, console = canonical(consumer, lane, directory, prep, prep_path, fixture)
             environment.update(additions)
+        if observers:
+            commands.capacity()
+            live = observers.prelaunch(consumer, lane, directory, udid)
+            result["inspectorPrelaunch"] = live
+            environment["PINKHA_UI27_EXPECTED_APP_PID"] = str(live["pid"])
         frozen = preservation.freeze(container, directory / "private", bound, fixture, udid) if preservation else None
         environment = startup_profile.startup_environment(
             lane=lane, fixture_raw=fixture_raw, ui_environment=environment,
@@ -184,8 +200,12 @@ def execute(args):
             code_carriers_sha256=consumer.carriers["sha256"], canonical_console_raw=console)
         api.write(directory / "startup-controller-binding.json", api.decode(environment["PINKHA_UI27_STARTUP_BINDING_JSON"]))
         wave.source_methods(source, selected["selectors"])
-        ui, _ = consumer.stage(directory, "ui", udid, selected["selectors"], environment, target=api.UI)
+        ui, ui_path = consumer.stage(directory, "ui", udid, selected["selectors"], environment, target=api.UI)
         result.update(preparation=prep, ui=ui, fixtureSHA256=api.sha(fixture_raw))
+        if observers:
+            commands.capacity()
+            result["originalInspectorProcessContinuity"] = observers.continuity(
+                consumer, lane, ui_path, live, selected["selectors"])
         if preservation:
             preservation.require_ui_passed(ui, selected["selectors"])
             current = consumer.container(udid, "data", "properties-set-postflight-container")
@@ -237,6 +257,9 @@ def execute(args):
                     "App source changed during execution")
             for ref in transition["inputs"]:
                 api.pinned(ref)
+            if runtime_binding:
+                for ref in runtime_binding["inputs"]:
+                    api.pinned(ref)
         except BaseException as error:
             errors.append({"phase": "current-inputs", **shared.error(error)})
         if errors or result["ownedGroups"]["status"] != "PASS":
@@ -255,7 +278,8 @@ def main():
     parser.add_argument("--tool-commit", required=True)
     parser.add_argument("--base-admission", type=Path, required=True)
     parser.add_argument("--base-admission-sha256", required=True)
-    parser.add_argument("--lane", choices=frontier.CORE_LANES, required=True)
+    parser.add_argument("--lane", choices=frontier.CORE_LANES + inspector.LANES, required=True)
+    parser.add_argument("--current49d-originals", type=Path)
     parser.add_argument("--resource-limits", type=Path, required=True)
     parser.add_argument("--resource-limits-sha256", required=True)
     parser.add_argument("--root", type=Path, required=True)
