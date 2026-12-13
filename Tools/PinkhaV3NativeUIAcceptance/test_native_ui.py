@@ -222,5 +222,38 @@ class NativeAdmissionControls(unittest.TestCase):
             self.assertEqual(observe.call_count, 2)
 
 
+class NativeCatalogSuccessorControls(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.original = original_bytes(native.INPUTS[2])
+        cls.candidate = (Path(native.__file__).resolve().parents[2] / native.INPUTS[2]).read_bytes()
+
+    def test_catalog_successor_preserves_all_original_methods_and_fixtures(self):
+        value = native.qualify_native_source(self.original, self.candidate)
+        self.assertEqual(value["originalMethodBodiesUnchanged"], 28)
+        self.assertEqual(value["additionalMethods"], 1)
+        self.assertTrue(value["originalFixturesAndAssertionsUnchanged"])
+        self.assertEqual(value["activeStripAcceptance"], "NOT_COVERED")
+        self.assertEqual(set(native.reviewed_selectors()), set(native.SELECTORS) | {"hanlin-original-settings"})
+
+    def test_original_fixture_or_test_body_mutation_is_rejected_independently_of_pin(self):
+        changed = self.candidate.replace(b'XCTAssertEqual(blocks.count, 2)', b'XCTAssertEqual(blocks.count, 1)', 1)
+        self.assertNotEqual(changed, self.candidate)
+        with patch.object(native, "CANDIDATE_LAUNCH_SHA256", current.sha(changed)):
+            with self.assertRaises(ValueError): native.qualify_native_source(self.original, changed)
+
+    def test_unreviewed_original_catalog_helper_is_rejected(self):
+        changed = self.candidate.replace(b'key.tap(); key.typeText(fixture.providerKey)', b'key.tap()', 1)
+        self.assertNotEqual(changed, self.candidate)
+        with self.assertRaises(ValueError): native.qualify_native_source(self.original, changed)
+
+    def test_duplicate_added_scope_is_rejected_even_if_pin_is_changed(self):
+        start = self.candidate.index(b'    // BEGIN_HANLIN_ORIGINAL_SETTINGS_UI_V3')
+        end = self.candidate.index(b'    // END_HANLIN_ORIGINAL_SETTINGS_UI_V3', start)
+        changed = self.candidate + self.candidate[start:end]
+        with patch.object(native, "CANDIDATE_LAUNCH_SHA256", current.sha(changed)):
+            with self.assertRaises(ValueError): native.qualify_native_source(self.original, changed)
+
+
 if __name__ == "__main__":
     unittest.main(verbosity=2)

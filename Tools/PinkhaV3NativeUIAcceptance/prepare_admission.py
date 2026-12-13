@@ -21,7 +21,7 @@ def main():
     parser.add_argument("--base-admission-sha256", required=True)
     parser.add_argument("--native-ui-build", type=Path, required=True)
     parser.add_argument("--ui-source", required=True)
-    parser.add_argument("--stage", choices=sorted(native.SELECTORS), required=True)
+    parser.add_argument("--stage", choices=sorted(native.reviewed_selectors()), required=True)
     parser.add_argument("--appearance", choices=("light", "dark"), required=True)
     parser.add_argument("--resource-limits", type=Path, required=True)
     parser.add_argument("--output", type=Path, required=True)

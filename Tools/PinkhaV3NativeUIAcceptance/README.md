@@ -1,8 +1,10 @@
 # Original NativeApp UI on current Pinkha V3
 
-This is a source and producer adapter for the existing NativeApp tests. It does
-not replace the tests, fixture protocol, App, SDK, historical receipt, signature
-check, timeout or result parser. It builds the separate runner once and admits
+This is a source and producer adapter for the existing NativeApp tests. The current
+UI successor replaces one obsolete catalog preparation helper and adds one
+Settings scope; all 28 original method bodies and fixture declarations remain
+byte-exact. It preserves the fixture protocol, App, SDK, historical receipts,
+signature checks, timeouts and result parser. It builds the separate runner once and admits
 only a successful actual App build plus a successful actual runner build.
 
 ## Source and coverage
@@ -10,13 +12,15 @@ only a successful actual App build plus a successful actual runner build.
 The current paired App source is `c821f0c60a640cb2f6e8771919edcc700461caa9`.
 The exact unchanged original NativeApp inputs were first bound at
 `e4554f355bd062902f730e4f0b230305b7902f1d`; current Git bytes still match
-all original source pins below. The explicit general-guard BASE is
+all original source pins below. The runner copies the explicitly pinned successor
+NativeLaunch file from the adapter commit, after proving that restoring one helper
+and removing the added Settings block reconstructs the entire original file. The explicit general-guard BASE is
 `c0480dad97545594ac4c92a7f2afd57c6e562b66`, preserving d2 and the combined App ancestry.
 Stage1-specific startup, fixture and test selection are not reused as NativeApp acceptance.
 
 | Original input | SHA256 | Scope |
 | --- | --- | --- |
-| NativeApp/UITests/NativeLaunchTests.swift | `0a1072e809afbd6ac560930447ff36fc040507f950cb55ba8d67ca4e9fedd4d2` | All 28 methods, helpers and fixtures copied byte for byte |
+| NativeApp/UITests/NativeLaunchTests.swift | `0a1072e809afbd6ac560930447ff36fc040507f950cb55ba8d67ca4e9fedd4d2` | Frozen App baseline; all 28 method bodies and fixtures preserved in the reviewed UI successor |
 | NativeApp/UITests/NativeHistoryTests.swift | `2772d790979de88a3b622f17453a91ca792114292016f01e31386de7f4f614ca` | One original saved-history journey copied byte for byte |
 | Original native projection | `3c666726a42f9e42b481f82e45d90362079c0c0ff062192e4b5c3461ea1f02ec` | Original `project_bytes` and `scheme_bytes` |
 | Original descriptor source | `44d78ead1e0fc37e444187360844a77c079e552f80fa1c47a9e8f14a259d7fde` | Original `bind`, without historical main/intake |
@@ -24,20 +28,22 @@ Stage1-specific startup, fixture and test selection are not reused as NativeApp 
 | Original XCTest parser source | `af126a59d47fec07b0d465c0077c812fb5f52cfcadf71a2da22cebb969e21b91` | Actual xcresult cases; no stdout-derived PASS |
 
 `METHOD_MAP.json` lists every method and the original additional requirements.
-Compilation of all 29 methods is not execution or acceptance of all 29.
+The compiled successor contains those 29 original methods plus one additional
+Settings method. Compilation of these 30 methods is not runtime acceptance.
 The runner target is `PinkhaAnyNativeUITests`; the generated project is
 `AnyNativeTransitionUI.xcodeproj`; its scheme is `PinkhaAnyNativeTransitionUI`.
 Its only build product is the UI runner, using the original Debug configuration.
 The tested App is the separately built Debug-Anytype `io.anytype.app`.
 
-Two selectors are executable through this focused adapter:
+Three separately admitted selectors are executable through this focused adapter:
 
 | Stage | Exact selector | Original contract |
 | --- | --- | --- |
 | `hanlin-consent` | `PinkhaAnyNativeUITests/NativeLaunchTests/testCreateEditHanlinConsentBackgroundAndColdReopen` | Real account/document/edit; cancel/allow read consent; background and cold reopen; one native body retained |
 | `hanlin-selected-context` | `PinkhaAnyNativeUITests/NativeLaunchTests/testHanlinSelectedContextAndSeparateCreateConsentSurviveColdReopen` | Original finite trusted loopback HTTPS fixture; selected Unicode content; denial/allow read; separate denial/allow create; exact fixture verification; cold reopen |
+| `hanlin-original-settings` | `PinkhaAnyNativeUITests/NativeLaunchTests/testHanlinCatalogSettingsStayInsideOriginalAnySettings` | Additional scope: original Any root Settings, one Models/Providers row each, original loaded panels and dismissal, Any engine retained, no strip during idle states |
 
-Both use the original 600-second Hanlin execution allowance and original
+All use the original 600-second Hanlin execution allowance and original
 enumeration/command budgets. One method runs per invocation. The existing
 original launch helper routes the unified host through Heart's original Settings
 and checks that the root engine selector is absent. On the fresh simulator the
@@ -46,12 +52,18 @@ required Heart account, verifies its actual enumeration/xcresult and reads its
 private native fixture receipt. This preparation is recorded separately from
 NativeLaunch acceptance. No engine preference or NativeLaunch fixture is injected.
 
-**Neither of these two methods explicitly accepts the active-only activity strip
-or AI settings inside original App Settings.** Those remain separate UI work.
-The selected-context method configures endpoint/model/key through existing Hanlin
-surface fields. This must not be reported as acceptance of their App Settings
-placement. The adapter always reports `activeOnlyStripAccepted=false` and
-`originalAISettingsAccepted=false`.
+The original two methods still do not accept Settings placement or the activity
+strip. The selected-context helper now creates a provider through the original
+secure form/Keychain writer, creates an online model with tools enabled, and
+selects it through the original picker. It sends no capability probes and
+preserves the exact original six-request HTTPS/SSE fixture.
+
+Only an actual successful additional `hanlin-original-settings` invocation may
+set `originalAISettingsAccepted=true`; the receipt narrows that claim to the Any
+root Settings route, not a retained mounted editor. The producer and source
+checks never set that flag. `activeOnlyStripAccepted` remains false: the original
+consent form uses modal accessibility, and the original fixture flushes quickly.
+Positive active-run observation requires a separate real held-stream scope.
 
 The original Bookmark method rejects unified hosts. MiniApps requires a real
 qualified companion; accessibility/VoiceOver require their original signed
@@ -75,8 +87,9 @@ which the original generator removes completely. The adapter proves equality of
 all selected objects after precisely that original removal, and of the original
 project header/trailer. It then executes the unchanged generator on its exact
 historical input. No original hash constant is changed; no generated object is
-patched. Both current test files and the original current scheme are copied
-intact. Four empty workspace directories created by Xcode are staged before the
+patched. The original History file and scheme are copied intact. The NativeLaunch
+successor is copied from the exact adapter commit with its full-file pin and
+byte reconstruction proof; no generated project object is patched. Four empty workspace directories created by Xcode are staged before the
 full input inventory, just as in the V3 general producer; no changed input is
 ignored afterward.
 
@@ -100,8 +113,9 @@ the original managed App producer with separately observed Xcode child,
 mac-storage source, running lease, environment and closure evidence. A wrapper
 process is not relabeled as a direct Xcode process. The App producer must still
 finish successfully and provide its actual signed Products and descriptor;
-BFT07's exit 65 remains a failure. NativeLaunch/History source, original
-preparation, selectors, fixtures and result requirements are unchanged.
+BFT07's exit 65 remains a failure. History, original App preparation, all original method bodies, fixtures and
+result requirements are unchanged. NativeLaunch changes only through the exact
+catalog helper / additional Settings scope admitted above.
 
 Before cloning any App products, the original `bind_dependency_producer`
 joins the observed SDK/Heart inventories and marker to that same successful
@@ -166,9 +180,10 @@ The execution checks current original SDK marker and complete installed
 inventory, original Heart receipt/inventory, current source versus actual App
 producer inventories, original code signatures, exact produced xctestrun,
 private APFS product copies and original/copy integrity afterward. It accepts
-the current 27,533-entry SDK inventory only when the actual current marker and
-both retained dependency captures bind those bytes; it does not synthesize or
-rewrite installer/native receipts. It invokes the unchanged SDK `--check`.
+only the actual current SDK inventory when its verified marker and both retained
+dependency captures bind the same bytes. The historical SDK502 count27,533 is
+not an expected count for SDK58. It does not synthesize or rewrite installer/native
+receipts. It invokes the unchanged SDK `--check`.
 
 Runtime remains the original iOS 27.0 / build 24A434, arm64, original iPad Pro
 13-inch M5 12GB type. Each invocation creates a fresh owned simulator, installs
@@ -206,16 +221,26 @@ reject changed project/scheme, wrong app/target/selector, skips, duplicate/wrong
 results, wrong device, failed producer, live producer groups, extra build
 settings and provider-identity reacquisition. They do not run Swift or Xcode.
 
-## Current source pairing and known positive-journey gap
+## Current catalog helper and Settings successor
 
-APP_C821_PAIRING.json records the exact current Git pairing. No native build,
-simulator or test ran during this source update. All 28 NativeLaunch bodies,
-History, fixture, original projection, binder and parser remain byte-identical.
+The frozen App remains c821. The separate Native UI successor replaces only
+`configureHanlinThroughNormalFields` plus its new private UI helpers, and adds
+`testHanlinCatalogSettingsStayInsideOriginalAnySettings`. The original 28 methods,
+all fixture declarations, History, projection, binder and parser remain intact.
+`CATALOG_SETTINGS_SCOPE.json` records the full-file SHA and exact reconstruction.
+The original endpoint/model/key legacy view remains unmounted and untouched.
 
-Source inspection found that the selected-context helper still looks for the
-legacy connection endpoint/model/key fields, while the current production chat
-uses the original Hanlin catalog. The private legacy view is no longer mounted.
-The selected-context runtime gate therefore remains open pending a separate
-reviewed helper adaptation through the current original provider/model UI. No
-legacy product UI is restored and no native success is inferred here. Explicit
-active-only strip and original App Settings assertions remain separate scope.
+Provider/model configuration uses the actual original forms, secure credential
+control, saved original provider choice, tools switch and original model picker.
+Capability probes are never invoked against the original six-round fixture.
+A missing, ambiguous or unreachable native control is a failure. Native keyboard,
+picker and sheet reachability remain runtime gates, not source-review results.
+
+The added Settings method verifies the existing Any root route and original
+Models/Providers panels, one original dismiss action per panel, and idle-only
+strip absence. It does not claim retained mounted editor or positive activity.
+A separate held-stream P0 scope is required for positive activity; no modal
+accessibility tree is treated as proof of the strip behind the consent form.
+
+All Swift compilation, Native UI build and runtime results for this successor
+are **NOT_RUN** until their original Apple producers execute successfully.

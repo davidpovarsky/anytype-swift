@@ -1198,27 +1198,231 @@ final class NativeLaunchTests: XCTestCase {
             format: "label == %@ OR label == %@", "בחירת בלוק", "Select block")).firstMatch)
     }
 
+    // BEGIN_HANLIN_ORIGINAL_SETTINGS_UI_V3
+    /// This additional scope proves the real root Settings route. It does not
+    /// claim that leaving an open editor preserves its mounted document.
+    func testHanlinCatalogSettingsStayInsideOriginalAnySettings() throws {
+        XCTAssertEqual(ProcessInfo.processInfo.environment["PINKHA_NATIVE_UI_UNIFIED_HOST"], "1")
+        let app = makeApplication()
+        app.launch()
+        defer { app.terminate() }
+        createOwnedWorkspace(app, spaceName: "Hanlin Settings " + UUID().uuidString)
+        waitUntilEnabled(app.buttons["any-native-new-document"], timeout: 60)
+        let settings = app.buttons["pinkha.native.settings"]
+        waitUntilEnabled(settings)
+        let selector = app.buttons["pinkha.engine.selector"]
+        let models = app.descendants(matching: .any).matching(identifier: "pinkha.hanlin.settings.models")
+        let providers = app.descendants(matching: .any).matching(identifier: "pinkha.hanlin.settings.providers")
+        XCTAssertFalse(selector.exists)
+        XCTAssertFalse(models.firstMatch.exists)
+        XCTAssertFalse(providers.firstMatch.exists)
+        requireNoHanlinActivity(app)
+        settings.tap()
+        waitFor(NSPredicate(format: "exists == true AND value == %@", "Any"), object: selector, timeout: 30)
+        XCTAssertEqual(models.count, 1, "The original Settings must contain one Models row.")
+        XCTAssertEqual(providers.count, 1, "The original Settings must contain one Providers row.")
+        try requireOneHanlinControl(models, purpose: "original Settings Models row").tap()
+        let done = app.buttons["hanlin-models-done"]
+        waitUntilEnabled(done)
+        XCTAssertEqual(app.buttons.matching(identifier: "hanlin-models-done").count, 1)
+        XCTAssertFalse(app.buttons["pinkha.hanlin.settings.close"].exists,
+                       "Models must use its original Done toolbar, without a second host header.")
+        XCTAssertTrue(app.descendants(matching: .any).matching(identifier: "hanlin-models-list").firstMatch.exists)
+        requireNoHanlinActivity(app)
+        done.tap()
+        waitUntilEnabled(selector)
+        XCTAssertEqual(selector.value as? String, "Any")
+        try requireOneHanlinControl(providers, purpose: "original Settings Providers row").tap()
+        let close = app.buttons["pinkha.hanlin.settings.close"]
+        waitUntilEnabled(close)
+        XCTAssertEqual(app.buttons.matching(identifier: "pinkha.hanlin.settings.close").count, 1)
+        XCTAssertFalse(done.exists)
+        let bars = app.navigationBars.containing(.button, identifier: "pinkha.hanlin.settings.close")
+        let providerBar = try requireOneHanlinControl(bars, purpose: "original provider Settings navigation")
+        XCTAssertTrue(["Model Vendors", "ספקי מודלים", "模型厂商"].contains(providerBar.identifier)
+            || ["Model Vendors", "ספקי מודלים", "模型厂商"].contains(providerBar.label))
+        // A loaded original provider toolbar has its real Add action. A host
+        // loading/error screen with only Close must not satisfy this scope.
+        _ = try requireOneHanlinControl(providerBar.buttons.matching(NSPredicate(
+            format: "identifier != %@", "pinkha.hanlin.settings.close")), purpose: "original provider add action")
+        requireNoHanlinActivity(app)
+        close.tap()
+        waitUntilEnabled(selector)
+        XCTAssertEqual(selector.value as? String, "Any")
+        // PinkhaEmbeddedEngineSettingsView has one original Close toolbar item.
+        try requireOneHanlinControl(app.navigationBars.buttons, purpose: "original Any Settings close").tap()
+        waitUntilEnabled(settings)
+        waitUntilEnabled(app.buttons["any-native-new-document"])
+        XCTAssertFalse(selector.exists)
+        XCTAssertFalse(models.firstMatch.exists)
+        XCTAssertFalse(providers.firstMatch.exists)
+        requireNoHanlinActivity(app)
+        let proof = XCTAttachment(string: "Original Any Settings: Models/Providers visited and closed; Any engine retained; no activity during root/settings/catalog idle states. No mounted-editor or active-run claim.")
+        proof.name = "hanlin-original-settings-route-observed"
+        proof.lifetime = .keepAlways
+        add(proof)
+    }
+
+    private func requireNoHanlinActivity(_ app: XCUIApplication,
+                                        file: StaticString = #filePath, line: UInt = #line) {
+        XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "hanlin.local.activityStrip").firstMatch.exists,
+                       "An idle local catalog must not display an activity strip.", file: file, line: line)
+        XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "hanlin.bridge.statusStrip").firstMatch.exists,
+                       "An unconnected external bridge must not display a status strip.", file: file, line: line)
+    }
+    // END_HANLIN_ORIGINAL_SETTINGS_UI_V3
+
+    // BEGIN_ORIGINAL_HANLIN_CATALOG_UI_V3
+    // The original application catalog owns provider metadata, protected key
+    // storage and model selection. No legacy connection form is mounted.
     private func configureHanlinThroughNormalFields(_ app: XCUIApplication,
                                                     fixture: HanlinMountedFixtureClient) throws {
-        let endpoint = app.textFields["pinkha.hanlin.connection.endpoint"]
-        let model = app.textFields["pinkha.hanlin.connection.model"]
-        let key = app.secureTextFields["pinkha.hanlin.connection.credential"]
-        waitUntilEnabled(endpoint)
-        XCTAssertTrue(["כתובת API מסוג HTTPS", "HTTPS API endpoint"].contains(endpoint.label))
-        endpoint.tap()
-        endpoint.typeKey("a", modifierFlags: .command)
-        endpoint.typeText(fixture.providerURL.absoluteString)
-        XCTAssertEqual(endpoint.value as? String, fixture.providerURL.absoluteString)
-        waitUntilEnabled(model)
-        XCTAssertTrue(["מזהה המודל", "Model identifier"].contains(model.label))
-        model.tap(); model.typeText(fixture.model)
-        XCTAssertEqual(model.value as? String, fixture.model)
-        waitUntilEnabled(key)
-        XCTAssertTrue(["מפתח API", "API key"].contains(key.label))
+        let suffix = UUID().uuidString
+        let providerName = "Pinkha UI Provider " + suffix
+        let modelName = "Pinkha UI Model " + suffix
+        // The original custom-provider form stores a complete request URL.
+        // HanlinAISDKProviderFactory normalizes this back to the fixture's /v1
+        // base URL; the original fixture still validates every wire request.
+        let requestURL = fixture.providerURL.appendingPathComponent("chat/completions").absoluteString
+        try openOriginalHanlinCatalog(app, panel: "providers")
+        let providerClose = app.buttons["pinkha.hanlin.settings.close"]
+        waitUntilEnabled(providerClose)
+        let bars = app.navigationBars.containing(.button, identifier: "pinkha.hanlin.settings.close")
+        let providerBar = try requireOneHanlinControl(bars, purpose: "original provider navigation")
+        // APIKeysView has one original '+' action beside the host's Close.
+        // Refuse an ambiguous toolbar instead of selecting by index or position.
+        let addProvider = try requireOneHanlinControl(providerBar.buttons.matching(
+            NSPredicate(format: "identifier != %@", "pinkha.hanlin.settings.close")),
+            purpose: "original add-provider action")
+        addProvider.tap()
+        let name = try requireOneHanlinControl(app.textFields.matching(NSPredicate(format: "label IN %@", [
+            "Please enter the supplier name.", "请输入供应商名称"
+        ])), purpose: "original provider name")
+        name.tap(); name.typeText(providerName)
+        XCTAssertEqual(name.value as? String, providerName)
+        let endpoint = try requireOneHanlinControl(app.textFields.matching(NSPredicate(format: "label IN %@", [
+            "Please enter the request URLs", "请输入请求地址"
+        ])), purpose: "original provider endpoint")
+        endpoint.tap(); endpoint.typeText(requestURL)
+        XCTAssertEqual(endpoint.value as? String, requestURL)
+        let key = try requireOneHanlinControl(app.secureTextFields.matching(NSPredicate(format: "label IN %@", [
+            "Please enter the API key.", "נא להזין API Key.", "请输入 API 密钥"
+        ])), purpose: "original protected provider credential")
+        XCTAssertEqual(key.elementType, .secureTextField)
         key.tap(); key.typeText(fixture.providerKey)
-        tapWhenEnabled(app.buttons["pinkha.hanlin.connect"])
+        // Never read, compare, capture or attach the secure value.
+        try originalHanlinSave(app).tap()
+        XCTAssertTrue(name.waitForNonExistence(timeout: 30), "The original provider form did not save and dismiss.")
+        tapWhenEnabled(providerClose)
+
+        try openOriginalHanlinCatalog(app, panel: "models")
+        tapWhenEnabled(app.buttons["hanlin-models-add-menu"])
+        try requireOneHanlinControl(app.buttons.matching(NSPredicate(format: "label IN %@", [
+            "Add Online Model", "הוספת מודל מקוון", "添加在线模型"
+        ])), purpose: "original add-online-model action").tap()
+        let wireModel = try requireOneHanlinControl(app.textFields.matching(NSPredicate(format: "label IN %@", [
+            "System Name (For API Requests, Refer to Official API)",
+            "שם מערכת (עבור בקשות API, עיין ב-API הרשמי)", "系统名称（用于API请求，参考官方API）"
+        ])), purpose: "original wire-model field")
+        wireModel.tap(); wireModel.typeText(fixture.model)
+        XCTAssertEqual(wireModel.value as? String, fixture.model)
+        let displayName = try requireOneHanlinControl(app.textFields.matching(NSPredicate(format: "label IN %@", [
+            "Display Name (Custom)", "שם תצוגה (מותאם אישית)", "显示名称（自定义）"
+        ])), purpose: "original model display name")
+        displayName.tap(); displayName.typeText(modelName)
+        XCTAssertEqual(displayName.value as? String, modelName)
+        try requireOneHanlinControl(app.buttons.matching(NSPredicate(format: "label IN %@", [
+            "Model Vendors", "ספקי מודלים", "模型厂商"
+        ])), purpose: "original model provider picker").tap()
+        try requireOneHanlinControl(app.buttons.matching(NSPredicate(format: "label == %@", providerName)),
+                                   purpose: "created original provider option").tap()
+        // The original new-model form defaults tools to false. Enable the
+        // visible switch; never run capability probes against this six-round fixture.
+        let toolLabels = ["Support Tool Usage", "支持工具使用"]
+        let toolRows = app.switches.matching(NSPredicate(format: "label IN %@", toolLabels))
+        let scrollDeadline = ProcessInfo.processInfo.systemUptime + 30
+        for _ in 0..<6 {
+            if toolRows.allElementsBoundByAccessibilityElement.contains(where: { $0.isHittable }) { break }
+            guard ProcessInfo.processInfo.systemUptime < scrollDeadline else {
+                throw HanlinOriginalCatalogUIError.controlUnavailable("original tool capability switch")
+            }
+            app.swipeUp()
+        }
+        var switches: [XCUIElement] = []
+        for row in toolRows.allElementsBoundByAccessibilityElement {
+            let descendants = row.descendants(matching: .switch).allElementsBoundByAccessibilityElement
+            for control in descendants.isEmpty ? [row] : descendants {
+                if control.descendants(matching: .switch).count == 0,
+                   control.isEnabled, control.isHittable,
+                   !switches.contains(where: { $0.isEqual(control) }) { switches.append(control) }
+            }
+        }
+        guard switches.count == 1, let toolSwitch = switches.first else {
+            throw HanlinOriginalCatalogUIError.ambiguousControl("original tool capability control")
+        }
+        XCTAssertEqual(toolSwitch.value as? String, "0")
+        toolSwitch.tap()
+        waitFor(NSPredicate(format: "value == %@", "1"), object: toolSwitch, timeout: 15)
+        try originalHanlinSave(app).tap()
+        XCTAssertTrue(wireModel.waitForNonExistence(timeout: 30), "The original model form did not save and dismiss.")
+        tapWhenEnabled(app.buttons["hanlin-models-done"])
+
+        let choose = app.buttons["pinkha.hanlin.choose-model"]
+        tapWhenEnabled(choose)
+        tapWhenEnabled(app.buttons["hanlin-model-picker-all-models-button"])
+        let search = try requireOneHanlinControl(app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ AND (elementType == %d OR elementType == %d)",
+            "hanlin-model-picker-search", XCUIElement.ElementType.textField.rawValue,
+            XCUIElement.ElementType.searchField.rawValue)), purpose: "original model search")
+        search.tap(); search.typeText(modelName)
+        let options = app.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@ AND label CONTAINS %@", "hanlin-model-picker-option-", modelName))
+        try requireOneHanlinControl(options, purpose: "created original model option").tap()
+        waitFor(NSPredicate(format: "exists == true AND label CONTAINS %@", modelName), object: choose, timeout: 30)
+        XCTAssertTrue(search.waitForNonExistence(timeout: 30))
         waitUntilEnabled(hanlinComposerInput(app))
+        XCTAssertFalse(app.textFields["pinkha.hanlin.connection.endpoint"].exists)
+        XCTAssertFalse(app.buttons["pinkha.hanlin.connect"].exists)
     }
+
+    private enum HanlinOriginalCatalogUIError: Error {
+        case controlUnavailable(String), ambiguousControl(String), unsupportedPanel
+    }
+
+    private func requireOneHanlinControl(_ query: XCUIElementQuery, purpose: String,
+                                         timeout: TimeInterval = 30) throws -> XCUIElement {
+        let ready = NSPredicate { _, _ in
+            query.allElementsBoundByAccessibilityElement.contains { $0.exists && $0.isEnabled && $0.isHittable }
+        }
+        guard XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: query)],
+                            timeout: timeout) == .completed else {
+            throw HanlinOriginalCatalogUIError.controlUnavailable(purpose)
+        }
+        let controls = query.allElementsBoundByAccessibilityElement.filter { $0.exists && $0.isEnabled && $0.isHittable }
+        guard controls.count == 1, let control = controls.first else {
+            throw HanlinOriginalCatalogUIError.ambiguousControl(purpose)
+        }
+        return control
+    }
+
+    private func originalHanlinSave(_ app: XCUIApplication) throws -> XCUIElement {
+        try requireOneHanlinControl(app.navigationBars.buttons.matching(NSPredicate(format: "label IN %@", [
+            "Save", "שמירה", "保存"
+        ])), purpose: "original catalog save")
+    }
+
+    private func openOriginalHanlinCatalog(_ app: XCUIApplication, panel: String) throws {
+        let labels: [String]
+        switch panel {
+        case "providers": labels = ["Providers", "ספקים"]
+        case "models": labels = ["Models", "מודלים"]
+        default: throw HanlinOriginalCatalogUIError.unsupportedPanel
+        }
+        tapWhenEnabled(app.buttons["pinkha.hanlin.catalog-settings"])
+        try requireOneHanlinControl(app.buttons.matching(NSPredicate(format: "label IN %@", labels)),
+                                   purpose: "original catalog panel action").tap()
+    }
+    // END_ORIGINAL_HANLIN_CATALOG_UI_V3
 
     private func hanlinComposerInput(_ app: XCUIApplication) -> XCUIElement {
         // The wrapper identifies the canonical composer as a whole. SwiftUI may

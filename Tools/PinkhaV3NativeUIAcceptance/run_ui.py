@@ -28,7 +28,7 @@ def execute(admission, admission_raw, root, admission_only=False):
                     and admission.get("producerKind") == "PINKHA_SHIRA_V3"
                     and admission.get("buildConfiguration") == "Debug-Anytype", "current NativeApp admission required")
     stage = admission.get("stage")
-    current.require(stage in native.SELECTORS, "one reviewed original Hanlin selector required")
+    current.require(stage in native.reviewed_selectors(), "one reviewed original Hanlin selector required")
     current.require(admission.get("deviceType") == "com.apple.CoreSimulator.SimDeviceType.iPad-Pro-13-inch-M5-12GB"
                     and admission.get("deviceFamily") == "ipad" and admission.get("appLanguage") == "he"
                     and admission.get("appearance") in {"light", "dark"}, "explicit original native iPad/Hebrew scope required")
@@ -130,7 +130,7 @@ def execute(admission, admission_raw, root, admission_only=False):
             runtime_root = Path(current.raw(log, 4096).decode().strip())
             current.require(runtime_root.is_absolute() and runtime_root.resolve() == runtime_root and runtime_root.is_dir(),
                             "actual simulator runtime root required")
-            selector = native.SELECTORS[stage]
+            selector = native.reviewed_selectors()[stage]
             template = current.raw(built["ui"]["descriptor"])
             configured, binding = original["bind"](plistlib.loads(template), built["ui"]["products"], app, selector, runtime_root)
             descriptor = directory / "Selected.xctestrun"
@@ -211,7 +211,7 @@ def execute(admission, admission_raw, root, admission_only=False):
             result["observedCounts"] = {key: values["summary"].get(key) for key in (
                 "totalTestCount", "passedTests", "failedTests", "skippedTests")}
             result["testsExecuted"] = result["observedCounts"]["totalTestCount"]
-            result["originalResult"] = native.qualify_result(values["summary"], values["tests"], native.SELECTORS[stage], udid,
+            result["originalResult"] = native.qualify_result(values["summary"], values["tests"], native.reviewed_selectors()[stage], udid,
                                                               original["test_cases"])
         attempt("actual-original-result", actual_result)
         if fixture_config is not None and fixture_config.is_file():
@@ -247,7 +247,12 @@ def execute(admission, admission_raw, root, admission_only=False):
         if errors or result.get("firstFailure") or not result.get("ownedGroups") or result["ownedGroups"]["status"] != "PASS":
             result["status"] = "FAIL"
         elif not admission_only and result.get("executionCommandPassed") is True and result.get("originalResult"):
-            result["status"] = "PASS_ONE_ORIGINAL_NATIVE_HANLIN_METHOD"
+            if stage == "hanlin-original-settings":
+                result["status"] = "PASS_ADDITIONAL_ORIGINAL_SETTINGS_UI_SCOPE"
+                result["originalAISettingsAccepted"] = True
+                result["originalAISettingsScope"] = "Any root Settings: one Models/Providers row each, original panels/dismissal, idle strip absent; no mounted-editor or active-run claim"
+            else:
+                result["status"] = "PASS_ONE_ORIGINAL_NATIVE_HANLIN_METHOD"
         try:
             current.write(evidence / "RESULT.json", result)
         finally:

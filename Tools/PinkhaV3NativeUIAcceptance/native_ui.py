@@ -56,6 +56,52 @@ SELECTORS = {
 }
 ALLOWANCE = 600  # Original unified Hanlin invocation budget.
 
+# Explicit successor test source; App/product code and original fixture inputs
+# remain at the separately admitted frozen App commit.
+CANDIDATE_LAUNCH_SHA256 = "df347aeac21f516a183a7bbaeb94e60b0c8e4b6c138dff4d1b264eb561552adb"
+CANDIDATE_SELECTORS = {
+    "hanlin-original-settings": "NativeLaunchTests/testHanlinCatalogSettingsStayInsideOriginalAnySettings",
+}
+
+
+def reviewed_selectors():
+    return {**SELECTORS, **CANDIDATE_SELECTORS}
+
+
+def qualify_native_source(original, candidate):
+    current.require(current.sha(original) == SOURCE_PINS[INPUTS[2]], "original NativeLaunch baseline differs")
+    current.require(current.sha(candidate) == CANDIDATE_LAUNCH_SHA256, "unreviewed NativeLaunch successor")
+    first = b"    private func configureHanlinThroughNormalFields("
+    next_method = b"    private func hanlinComposerInput("
+    current.require(original.count(first) == original.count(next_method) == 1, "one original catalog preparation seam required")
+    start, finish = original.index(first), original.index(next_method)
+    restored = candidate
+    blocks = []
+    for key, replacement in (
+        ("HANLIN_ORIGINAL_SETTINGS_UI_V3", b""),
+        ("ORIGINAL_HANLIN_CATALOG_UI_V3", original[start:finish]),
+    ):
+        begin = ("    // BEGIN_" + key + "\n").encode()
+        end = ("    // END_" + key + "\n\n").encode()
+        current.require(restored.count(begin) == restored.count(end) == 1, "one reviewed Native UI source block required")
+        a, b = restored.index(begin), restored.index(end) + len(end)
+        current.require(a < b, "Native UI source block ordering differs")
+        blocks.append({"name": key, "bytes": b - a, "sha256": current.sha(restored[a:b])})
+        restored = restored[:a] + replacement + restored[b:]
+    current.require(restored == original, "NativeLaunch changed outside the reviewed catalog helper and added Settings scope")
+    original_methods = re.findall(rb"func (test[A-Za-z0-9_]+)[(]", original)
+    candidate_methods = re.findall(rb"func (test[A-Za-z0-9_]+)[(]", candidate)
+    extra = [value.split("/")[1].encode() for value in CANDIDATE_SELECTORS.values()]
+    current.require(len(original_methods) == len(set(original_methods)) == 28
+                    and len(candidate_methods) == len(set(candidate_methods)) == 29
+                    and set(candidate_methods) == set(original_methods) | set(extra),
+                    "all 28 original Native methods plus the reviewed Settings method required")
+    return {"originalSHA256": current.sha(original), "candidateSHA256": current.sha(candidate),
+            "reviewedBlocks": blocks, "originalMethodBodiesUnchanged": 28, "additionalMethods": 1,
+            "originalFixturesAndAssertionsUnchanged": True, "replacedPreparationHelpers": 1,
+            "compiledNativeLaunchMethods": 29, "activeStripAcceptance": "NOT_COVERED"}
+
+
 
 def pin(path):
     value = current.raw(path)
@@ -70,7 +116,7 @@ def assert_adapter(source, app_commit, tool_commit):
     current.validate_ui_pairing(source, app_commit, source, BASE)
     current.git(source, "merge-base", "--is-ancestor", BASE, tool_commit)
     changed = current.git(source, "diff", "--name-only", BASE, tool_commit).decode().splitlines()
-    current.require(all(name.startswith((PREFIX, "docs/validation/20261213-v3-native-ui/")) for name in changed),
+    current.require(all(name == INPUTS[2] or name.startswith((PREFIX, "docs/validation/20261213-v3-native-ui/")) for name in changed),
                     "NativeApp adapter branch changed another owner's source")
     current.require(current.raw(Path(current.__file__).resolve()) == current.git(
         source, "show", BASE + ":Tools/PinkhaV3UIAcceptance/current_ui.py"),
@@ -78,13 +124,18 @@ def assert_adapter(source, app_commit, tool_commit):
     for name in ("native_ui.py", "produce_ui.py", "run_ui.py", "prepare_admission.py", "original-native-project.pbxproj"):
         current.require(current.raw(Path(__file__).resolve().with_name(name)) == current.git(
             source, "show", tool_commit + ":" + PREFIX + name), "adapter code differs: " + name)
+    native_scope = None
     for name, expected in {**SOURCE_PINS, **ORIGINAL_PINS}.items():
         value = current.tracked_bytes(source, app_commit, name)
-        current.require(current.sha(value) == expected and value == current.git(source, "show", tool_commit + ":" + name),
-                        "original NativeApp input changed: " + name)
+        current.require(current.sha(value) == expected, "original compiled App input changed: " + name)
+        tool_value = current.git(source, "show", tool_commit + ":" + name)
+        if name == INPUTS[2]:
+            native_scope = qualify_native_source(value, tool_value)
+        else:
+            current.require(value == tool_value, "original NativeApp input changed: " + name)
     return {"appSource": app_commit, "adapterSource": tool_commit, "generalGuardSource": BASE,
-            "pythonRuntime": python_runtime,
-            "changedPaths": changed, "nativeSourceChanged": False, "applicationSourceChanged": False}
+            "pythonRuntime": python_runtime, "nativeUISourceScope": native_scope,
+            "changedPaths": changed, "nativeSourceChanged": True, "applicationSourceChanged": False}
 
 
 def original_apis(source, commit, output):
@@ -168,6 +219,9 @@ def prepare_copy(source, app_commit, tool_commit, destination, projection, inven
     values = {name: current.tracked_bytes(source, app_commit, name) for name in INPUTS}
     for name, value in values.items():
         current.require(current.sha(value) == SOURCE_PINS[name], "exact NativeApp test source required")
+    candidate = current.git(source, "show", tool_commit + ":" + INPUTS[2])
+    native_scope = qualify_native_source(values[INPUTS[2]], candidate)
+    values[INPUTS[2]] = candidate
     historical = current.raw(Path(__file__).resolve().with_name("original-native-project.pbxproj"))
     project, scheme, proof = project_projection(projection, historical, values[INPUTS[0]], values[INPUTS[1]])
     files = {
@@ -185,6 +239,8 @@ def prepare_copy(source, app_commit, tool_commit, destination, projection, inven
     value = capture_copy(destination, inventory)
     value.update(source=tool_commit, appSource=app_commit, generatedProject=str(project_root), projection=proof,
                  originalMethodCounts={"NativeLaunchTests": 28, "NativeHistoryTests": 1},
+                 compiledMethodCounts={"NativeLaunchTests": 29, "NativeHistoryTests": 1},
+                 nativeUISourceScope=native_scope,
                  applicationBuilds=0, nativeLibraryBuilds=0, changedOriginalAssertions=0)
     return value
 
