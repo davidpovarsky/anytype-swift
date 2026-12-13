@@ -266,6 +266,26 @@ public struct ManagedDocumentsAdapter: UnifiedDocumentsStore {
             name: name, mime: mime, consent: serverReadableConsent)
     }
 
+    /// Status of the identical original attachment, not a new attachment or a
+    /// refreshed CAS. A nil result means this owner's protected journal has no
+    /// matching operation; it does not authorize retrying with a new UUID.
+    public func reconcileAssetAttachment(to snapshot: UnifiedDocumentSnapshot, operationID: UUID,
+                                         fileURL: URL, name: String, mime: String,
+                                         serverReadableConsent: Bool) async throws -> AnyManagedAssetReference? {
+        try requireCurrentOwner(snapshot)
+        guard try await resolve(nativeObjectID: snapshot.reference.nativeObjectID) == snapshot.reference else {
+            throw UnifiedDocumentFailure.invalidReference
+        }
+        try await requireManaged(snapshot.reference.nativeObjectID)
+        try await backend.validate()
+        let asset = try await backend.reconcileAssetAttachment(objectID: snapshot.reference.nativeObjectID,
+            ifVersion: snapshot.nativeVersion, mutationID: operationID, fileURL: fileURL,
+            name: name, mime: mime, consent: serverReadableConsent)
+        try await backend.validate()
+        try Task.checkCancellation()
+        return asset
+    }
+
     public func readAsset(_ asset: AnyManagedAssetReference, in document: UnifiedDocumentReference) async throws -> Data {
         try requireScope(document)
         guard asset.objectID.utf8.elementsEqual(document.nativeObjectID.utf8),

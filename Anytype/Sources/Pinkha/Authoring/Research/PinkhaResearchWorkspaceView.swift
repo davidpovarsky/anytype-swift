@@ -1679,7 +1679,7 @@ final class PinkhaResearchSourceStudyQuoteHandoff {
     typealias Origin = PinkhaResearchSourceStudyQuotePreparation
     typealias Presentation = PinkhaResearchQuotePlanPresentation
 
-    private struct Observation: Equatable {
+    private struct StudyObservation: Equatable {
         let context: Presentation.Context
         let study: ObjectIdentifier?
         let studyID: UUID?
@@ -1693,7 +1693,7 @@ final class PinkhaResearchSourceStudyQuoteHandoff {
     }
 
     private var epoch = UUID()
-    private var observation: Observation?
+    private var observation: StudyObservation?
     private var pending: Pending?
     private(set) var error: Error?
 
@@ -1701,7 +1701,7 @@ final class PinkhaResearchSourceStudyQuoteHandoff {
     var pendingRequestedIDs: [UUID] { pending?.origin.requestedIDs ?? [] }
 
     func observe(_ context: Presentation.Context, study: AnyObject?, studyID: UUID?) {
-        let next = Observation(context: context, study: study.map(ObjectIdentifier.init), studyID: studyID)
+        let next = StudyObservation(context: context, study: study.map(ObjectIdentifier.init), studyID: studyID)
         // A newly retained Study already has its own captured instance/UUID gate.
         // Do not invalidate its first rendered action merely for observing entry.
         if let observation, observation.study == next.study, observation.studyID == next.studyID,

@@ -2,7 +2,7 @@
 """Run exact current focus23/39 through original current App/lifecycle gates.
 
 The source-bound original22/34 contract remains unchanged. This explicit current
-scope uses the actual c821 App producer, a new owned iPad and the original full
+scope uses the actual e1f2 App producer, a new owned iPad and the original full
 focus-suite enumeration/result/argument predicates and300/600-second allowances.
 """
 from __future__ import annotations
@@ -36,12 +36,12 @@ def execute(args):
             and base.get("producerKind") == "PINKHA_SHIRA_V3"
             and base.get("executionEnvironment") == "SentinelX-owned-Mac"
             and base.get("buildConfiguration") == "Debug-Anytype",
-            "Actual current c821 App admission required")
+            "Actual current e1f2 App admission required")
     source, root = Path(base["sourceRoot"]), args.root
     require(source.is_absolute() and source.resolve() == source
             and api.git(source, "rev-parse", "HEAD").decode().strip() == focus.APP
             and not api.git(source, "status", "--porcelain", "--untracked-files=no").strip(),
-            "Current clean physical c821 App source required")
+            "Current clean physical e1f2 App source required")
     tool_proof = focus.verify_tools(api, source, args.tool_commit)
     scope = focus.load_scope()
     limits_raw = api.raw(args.resource_limits)
@@ -55,9 +55,13 @@ def execute(args):
     actual_build = api.validate_terminal_build(process, terminal, commit=focus.APP, kind="app")
     require(not root.is_relative_to(Path(actual_build["derivedData"])),
             "Focus evidence must not modify retained build Products")
+    transition = focus.load_source_transition(api).validate(
+        api, source, Path(row["process"]["path"]).parent, process, terminal)
+    require(base.get("currentSourceQualification") == transition,
+            "Current focus admission must retain the actual e1f2 SDK consumer transition")
     admission = {name: copy.deepcopy(base[name]) for name in
                  ("sourceRoot", "sourceCommit", "producerKind", "executionEnvironment",
-                  "buildConfiguration", "toolchain", "dependencies", "build")}
+                  "buildConfiguration", "toolchain", "dependencies", "build", "currentSourceQualification")}
     admission.update(schema="pinkha-v3-current-focus-admission-v1", profile=scope["profile"],
                      toolCommit=args.tool_commit, sourceMapSHA256=focus.MAP_SHA,
                      resourceLimits=limits, deviceFamily="ipad", deviceType=args.device_type,
@@ -77,6 +81,7 @@ def execute(args):
         "schema": "pinkha-v3-current-focus-execution-v1", "status": "FAIL", "profile": scope["profile"],
         "sourceCommit": focus.APP, "sourceMapSHA256": focus.MAP_SHA,
         "expectedMethods": 23, "expectedArgumentCases": 39,
+        "currentSourceQualification": transition,
         "historical22x34Modified": False, "appBuilds": 0, "uiBuilds": 0,
         "releaseAccepted": False, "fullMatrixAccepted": False, "physicalDevice": "NOT_RUN",
     }

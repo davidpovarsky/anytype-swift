@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Explicit c821 focus23/39 profile using unchanged original validators.
+"""Explicit e1f2 focus23/39 profile using unchanged original validators.
 
 The historical focus22/34 module is read, pinned and preserved. Its validator
 functions run in this profile's private namespace with the current source map.
@@ -18,10 +18,11 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-APP = "c821f0c60a640cb2f6e8771919edcc700461caa9"
-UI = "c0480dad97545594ac4c92a7f2afd57c6e562b66"
+APP = "e1f2ad9c880860df873379aac8c264428bffcc95"
+UI = "32017f43ab8b8c659c3834c63e5f04ddfeb47f80"
 API_SHA = "b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88"
-MAP_SHA = "e8b8df8dd1c2d6849f102227be93b482520e25eb59ad584e0e8406b786ae18f3"
+MAP_SHA = "72c764ba6e2b5516283c330797757358dabca7510d4de348e891abc5790bf45f"
+SOURCE_TRANSITION_SHA = "9ae1581f1beb138ccc416c7cf1fadf166ee8ef3efc26eeecf0cab593ea4ac22b"
 HOST_PATH = "Tools/CurrentAppleValidation/combined_heart_semantics/build14/combined_host_acceptance_current.py"
 HOST_SHA = "d6c3e0f9109f548216ab7e8a9986f77cb7839b6279bc27c8648da8cb0259bd3b"
 PREFIX = "Tools/PinkhaV3FocusAcceptance/"
@@ -53,12 +54,23 @@ def load_api(path):
     require(path.is_absolute() and path.resolve() == path and path.is_file(),
             "Unaliased original current API required")
     raw = path.read_bytes()
-    require(sha(raw) == API_SHA, "Exact c048 current API required")
-    api = types.ModuleType("pinkha_focus_original_c048_api")
+    require(sha(raw) == API_SHA, "Exact 32017 current API required")
+    api = types.ModuleType("pinkha_focus_original_32017_api")
     api.__file__ = str(path)
     exec(compile(raw, str(path), "exec"), api.__dict__)
     api.require_current_python()
     return api
+
+
+def load_source_transition(api):
+    path = Path(__file__).resolve().with_name("sdk_source_transition.py")
+    raw = api.raw(path)
+    require(sha(raw) == SOURCE_TRANSITION_SHA,
+            "Exact reviewed e1f2 SDK source-transition module required")
+    module = types.ModuleType("pinkha_focus_e1f2_sdk_transition")
+    module.__file__ = str(path)
+    exec(compile(raw, str(path), "exec"), module.__dict__)
+    return module
 
 
 def declarations(raw, names, namespace, label):
@@ -106,7 +118,7 @@ def create_profile(scope, read):
     require(all(scope["methods"].get(name) == row for name, row in old_values["METHODS"].items())
             and set(scope["methods"]) - set(old_values["METHODS"]) == {"keyboardBindingDoesNotSurviveRetiredInput"},
             "Original method/argument declarations were omitted or changed")
-    profile = types.ModuleType("pinkha_v3_current_focus23_c821")
+    profile = types.ModuleType("pinkha_v3_current_focus23_e1f2")
     profile.__file__ = __file__
     profile.__dict__.update(
         core=core, host=host, existing=types.SimpleNamespace(enumerated_identifiers=enum_ns["enumerated_identifiers"]),
@@ -121,7 +133,7 @@ def create_profile(scope, read):
 
 def current_contract(scope, profile, raw):
     require(len(raw) == scope["source"]["bytes"] and sha(raw) == scope["source"]["sha256"],
-            "Exact c821 current focus test source required")
+            "Exact e1f2 current focus test source required")
     require(profile.core.inspect_declarations(raw.decode("utf-8")) == scope["methods"],
             "Current focus declaration or literal case changed")
     identifiers = sorted(scope["target"] + "/" + scope["suite"] + "/" + name + "("
@@ -170,10 +182,10 @@ def verify_tools(api, source, tool_commit):
     changed = api.git(source, "diff", "--name-only", APP, tool_commit).decode().splitlines()
     require(changed and all(path.startswith((PREFIX, DOC_PREFIX)) for path in changed),
             "Current focus tool source changed another scope")
-    for name in ("current_focus.py", "run_focus.py", "SOURCE_MAP.json"):
+    for name in ("current_focus.py", "run_focus.py", "SOURCE_MAP.json", "sdk_source_transition.py"):
         raw = api.raw(Path(__file__).with_name(name))
         require(raw == api.git(source, "show", tool_commit + ":" + PREFIX + name),
                 "Running current focus file differs from its committed source: " + name)
     require(api.raw(Path(api.__file__)) == api.git(source, "show", UI + ":Tools/PinkhaV3UIAcceptance/current_ui.py"),
-            "Current product-admission API differs from c048")
+            "Current product-admission API differs from 32017")
     return {"toolCommit": tool_commit, "changedPaths": changed, "sourceMapSHA256": MAP_SHA}

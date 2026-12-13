@@ -18,4 +18,15 @@ extension AnyNativeManagedWorkspace {
     public func readManagedAsset(_ asset: AnyManagedAssetReference) async throws -> Data {
         try await perform { service in try await service.readManagedAsset(asset) }
     }
+
+    /// Reuses the original presentation/owner cancellation slot and journal.
+    /// Absence never reserves or dispatches a new attachment.
+    public func reconcileManagedAssetAttachment(objectID: String, ifVersion: String, mutationID: UUID,
+        fileURL: URL, name: String, mime: String, consent: Bool
+    ) async throws -> AnyManagedAssetReference? {
+        try await perform { service in
+            try await service.reconcileManagedAssetAttachment(objectID: objectID, ifVersion: ifVersion,
+                mutationID: mutationID, fileURL: fileURL, name: name, mime: mime, consent: consent)
+        }
+    }
 }
