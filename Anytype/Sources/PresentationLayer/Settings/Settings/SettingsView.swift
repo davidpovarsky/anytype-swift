@@ -198,7 +198,7 @@ struct PinkhaHanlinLocalSettingsRows: View {
             .accessibilityIdentifier("pinkha.hanlin.settings." + destination.rawValue)
         }
         .sheet(item: $panel) { destination in
-            PinkhaHanlinCatalogSettingsView(panel: destination, onDone: { panel = nil })
+            PinkhaHanlinCatalogSettingsView(panel: destination)
         }
     }
 }

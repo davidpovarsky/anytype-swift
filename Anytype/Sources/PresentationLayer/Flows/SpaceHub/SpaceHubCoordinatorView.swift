@@ -39,6 +39,7 @@ struct SpaceHubCoordinatorView: View {
         // state has no content. A real row avoids overlaying UIKit controls.
         VStack(spacing: 0) {
             HanlinBridgeStatusStrip(snapshot: bridgeOwner.scene.snapshot,
+                                   indicatorOnly: true,
                                    openSettings: { model.onSelectAppSettings() })
                 .fixedSize(horizontal: false, vertical: true)
             content.frame(maxWidth: .infinity, maxHeight: .infinity)

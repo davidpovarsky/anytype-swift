@@ -61,19 +61,16 @@ public enum PinkhaHanlinCatalogSettingsPanel: String, CaseIterable, Identifiable
 @MainActor
 public struct PinkhaHanlinCatalogSettingsView: View {
     private let panel: PinkhaHanlinCatalogSettingsPanel
-    private let onDone: @MainActor () -> Void
+    @Environment(\.dismiss) private var dismiss
     @State private var catalog: HanlinApplicationContext?
     @State private var loadFailed = false
 
-    public init(panel: PinkhaHanlinCatalogSettingsPanel,
-                onDone: @escaping @MainActor () -> Void) {
-        self.init(panel: panel, catalog: nil, onDone: onDone)
+    public init(panel: PinkhaHanlinCatalogSettingsPanel) {
+        self.init(panel: panel, catalog: nil)
     }
 
-    init(panel: PinkhaHanlinCatalogSettingsPanel, catalog: HanlinApplicationContext?,
-         onDone: @escaping @MainActor () -> Void) {
+    init(panel: PinkhaHanlinCatalogSettingsPanel, catalog: HanlinApplicationContext?) {
         self.panel = panel
-        self.onDone = onDone
         _catalog = State(initialValue: catalog)
     }
 
@@ -81,12 +78,10 @@ public struct PinkhaHanlinCatalogSettingsView: View {
         Group {
             if let catalog {
                 if panel == .models {
-                    // ModelsView already owns its NavigationStack. Keep its
-                    // original navigation while supplying host dismissal.
-                    VStack(spacing: 0) {
-                        closeHeader
-                        HanlinApplicationPanelView(context: catalog, panel: .models)
-                    }
+                    // ModelsView owns both its NavigationStack and its original
+                    // sheet Done button. No additional host header is needed.
+                    HanlinApplicationPanelView(context: catalog, panel: .models,
+                                               isPresentedInSheet: true)
                 } else {
                     NavigationStack {
                         HanlinApplicationPanelView(context: catalog, panel: .providers)
@@ -98,17 +93,24 @@ public struct PinkhaHanlinCatalogSettingsView: View {
                     }
                 }
             } else {
-                VStack(spacing: 16) {
-                    closeHeader
-                    if loadFailed {
-                        Text(PinkhaHanlinStrings.configurationFailed)
-                            .foregroundStyle(.secondary)
-                        Button(PinkhaHanlinStrings.retryCatalog, action: loadCatalog)
-                            .accessibilityIdentifier("pinkha.hanlin.settings.retry")
-                    } else {
-                        ProgressView()
+                NavigationStack {
+                    VStack(spacing: 16) {
+                        if loadFailed {
+                            Text(PinkhaHanlinStrings.configurationFailed)
+                                .foregroundStyle(.secondary)
+                            Button(PinkhaHanlinStrings.retryCatalog, action: loadCatalog)
+                                .accessibilityIdentifier("pinkha.hanlin.settings.retry")
+                        } else {
+                            ProgressView()
+                        }
                     }
-                    Spacer()
+                    .padding()
+                    .navigationTitle(panel.title)
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) {
+                            closeButton
+                        }
+                    }
                 }
             }
         }
@@ -116,15 +118,8 @@ public struct PinkhaHanlinCatalogSettingsView: View {
         .task { loadCatalog() }
     }
 
-    private var closeHeader: some View {
-        HStack {
-            Spacer()
-            closeButton
-        }.padding()
-    }
-
     private var closeButton: some View {
-        Button(PinkhaHanlinStrings.close, action: onDone)
+        Button(PinkhaHanlinStrings.close) { dismiss() }
             .accessibilityIdentifier("pinkha.hanlin.settings.close")
     }
 

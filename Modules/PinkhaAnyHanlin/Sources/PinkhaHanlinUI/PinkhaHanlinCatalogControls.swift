@@ -67,8 +67,7 @@ struct PinkhaHanlinCatalogControls: View {
                     } else {
                         PinkhaHanlinCatalogSettingsView(
                             panel: destination == .models ? .models : .providers,
-                            catalog: catalog,
-                            onDone: { route = nil })
+                            catalog: catalog)
                     }
                 }
                 .environment(\.locale, Locale(identifier: presentation.session.context.localeIdentifier))

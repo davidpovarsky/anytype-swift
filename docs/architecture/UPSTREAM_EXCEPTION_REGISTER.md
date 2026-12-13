@@ -2332,3 +2332,14 @@ Two original SettingsSectionItemView rows open the existing Hanlin model and pro
 SettingsView receives only the original rows and their sheet; PinkhaEngineSceneView receives one row-group call. Existing Anytype layout, external connection Settings, engine/account/Space lifetime handling and all historical appendices remain. Semantic accessibility IDs identify the two real destinations, dismissal and retry.
 
 Ayala independently reviewed all four product deltas against3be: SOURCE_CLEAR. Source integrity and diff checks are recorded in docs/validation/20261213-v3-local-hanlin-settings/. Apple compilation, actual native Settings/provider/model behavior, credential-generation behavior, activity strip, RTL/accessibility and TestFlight remain NOT_RUN for this candidate. No source check is product acceptance.
+
+
+## Pinkha V3 — original local activity and single Settings navigation (2026-12-13)
+
+Noga under Shira; parentbe8f2266e6c24959ffda5f9b192f5fd9f7c65f7d retains the initial Settings handoff. This successor consumes canonical Hanlin SDK58a3ade7353cc083263124730e246560eeb14daa. The application-source contract changes its revision only; all original source/manifest/bootstrap/native-artifact checks and runtimeAcceptance=false remain.
+
+The original ModelsView already has sheet Done/dismiss; the SDK facade now exposes its existing isPresentedInSheet flag with defaultfalse. Pinkha removes its extra Close header and callback. Models retain exactly one original NavigationStack/toolbar; providers/loading/error retain one navigation toolbar and sheet environment dismissal. Settings remains in the original Application section in both engines.
+
+A single original HanlinLocalActivityStrip is placed in normal layout above the local host NavigationStack. It reads the existing agent/currentRunID/streaming/stopping state and validates the exact existing installation; no chat-open/configured state is treated as activity. The original run, Stop/drain, account, Space and editor lifetime code is unchanged. The existing SpaceHub external strip uses indicatorOnly=true, preserving its original live-lease and expiry guard while removing the extra44-point button row. Neither line overlays native controls or creates another Settings route.
+
+Shira and Ayala reviewed these deltas: SOURCE_CLEAR only. All165 Package/lock files and363 PinkhaKit paths remain unchanged. The SDK's26 manifest inputs,643 application source path names, pbx/lock, original generator, root Package and graph are source-bound and unchanged from502. The generator invokes native Swift dump-package and is platform-sensitive; current Apple generation/check is NOT_RUN and must execute through the original installer before BFT. No fake dump or Linux graph was used. See docs/validation/20261213-v3-local-hanlin-activity/ for exact conservation and required native acceptance.
