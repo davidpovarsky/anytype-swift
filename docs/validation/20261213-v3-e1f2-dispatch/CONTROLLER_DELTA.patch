@@ -1,0 +1,238 @@
+--- ayala-c821-dispatch-work/Tools/PinkhaV3UIAcceptance/create_app_build_row.py
++++ Tools/PinkhaV3Dispatch/e1f2/create_app_build_row.py
+@@ -1,5 +1,5 @@
+ #!/usr/bin/env python3
+-"""Create a current App build row from actual closed BFT11 evidence.
++"""Create a current App build row from actual closed e1f2 BFT evidence.
+ 
+ This only captures an input row for original admit_build. It never builds,
+ clones Products, verifies signatures, creates a simulator or executes tests.
+@@ -16,10 +16,11 @@
+ import types
+ 
+ sys.dont_write_bytecode = True
+-APP_COMMIT = "c821f0c60a640cb2f6e8771919edcc700461caa9"
+-UI_COMMIT = "c0480dad97545594ac4c92a7f2afd57c6e562b66"
++APP_COMMIT = "e1f2ad9c880860df873379aac8c264428bffcc95"
++UI_COMMIT = "32017f43ab8b8c659c3834c63e5f04ddfeb47f80"
+ API_SHA256 = "b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88"
+ SDK_COMMIT = "58a3ade7353cc083263124730e246560eeb14daa"
++SOURCE_TRANSITION_SHA256 = '9ae1581f1beb138ccc416c7cf1fadf166ee8ef3efc26eeecf0cab593ea4ac22b'
+ DEVELOPER = "/Applications/Xcode_27.2.app/Contents/Developer"
+ INPUTS = {
+     "process": "process.json",
+@@ -37,12 +38,23 @@
+         raise ValueError("Unaliased actual current UI API path required")
+     value = path.read_bytes()
+     if hashlib.sha256(value).hexdigest() != API_SHA256:
+-        raise ValueError("Current c048 API bytes differ")
+-    api = types.ModuleType("pinkha_c048_row_api")
++        raise ValueError("Current 32017 API bytes differ")
++    api = types.ModuleType("pinkha_32017_row_api")
+     api.__file__ = str(path)
+     exec(compile(value, str(path), "exec"), api.__dict__)
+     api.require_current_python()
+     return api
++
++
++def load_source_transition(api):
++    path = Path(__file__).resolve().with_name("sdk_source_transition.py")
++    value = api.raw(path)
++    api.require(api.sha(value) == SOURCE_TRANSITION_SHA256,
++                "Exact e1f2 source-transition controller required")
++    module = types.ModuleType("pinkha_e1f2_source_transition")
++    module.__file__ = str(path)
++    exec(compile(value, str(path), "exec"), module.__dict__)
++    return module
+ 
+ 
+ def create(args):
+@@ -59,10 +71,10 @@
+     require(not root.is_relative_to(source), "Row output must not modify the App source")
+     require(api.git(source, "rev-parse", "HEAD").decode().strip() == APP_COMMIT
+             and not api.git(source, "status", "--porcelain", "--untracked-files=no").strip(),
+-            "The actual compiled App checkout must remain clean c821")
++            "The actual compiled App checkout must remain clean e1f2")
+     require(api.raw(args.api) == api.git(
+         source, "show", UI_COMMIT + ":Tools/PinkhaV3UIAcceptance/current_ui.py"),
+-        "Current API does not match the admitted c048 Git object")
++        "Current API does not match the admitted 32017 Git object")
+     pairing = api.validate_ui_pairing(source, APP_COMMIT, source, UI_COMMIT)
+ 
+     captured = {key: api.raw(bft / name) for key, name in INPUTS.items()}
+@@ -74,7 +86,7 @@
+     require(b"** TEST BUILD SUCCEEDED **" in captured["log"], "Actual successful BFT stdout required")
+     require(terminal.get("ownedCompilerReturnComplete") is True
+             and terminal.get("ownedCompilerObservations") == [[], []]
+-            and terminal.get("closureReadErrors") == [], "Final BFT11 physical return required")
++            and terminal.get("closureReadErrors") == [], "Final current BFT physical return required")
+     require(terminal.get("sourceInventoryMatched") is True
+             and terminal.get("sdkInventoryMatched") is True
+             and terminal.get("heartInventoryMatched") is True
+@@ -83,21 +95,10 @@
+             "All final producer input captures must be unchanged")
+     require(terminal.get("sourceInventoryBeforeSHA") == row["sourceBefore"]["sha256"]
+             and terminal.get("sourceInventoryAfterSHA") == row["sourceAfter"]["sha256"],
+-            "Final BFT11 does not bind these managed input captures")
++            "Final current BFT does not bind these managed input captures")
+ 
+-    qualification_path = bft / "sdk-qualification-binding.json"
+-    qualification_raw = api.raw(qualification_path)
+-    qualification = api.decode(qualification_raw)
+-    require(process.get("sdkQualificationBindingSHA256") == api.sha(qualification_raw)
+-            and qualification.get("source") == APP_COMMIT
+-            and qualification.get("sdkRevision") == SDK_COMMIT,
+-            "BFT11 must bind its actual SDK58 qualification")
+-    require(all(qualification.get(key) is True for key in
+-                ("originalInstallerPassed", "originalCheckPassed",
+-                 "physicalReturnQualified", "sealedNativeMetadataQualified")),
+-            "Original SDK qualification is not complete")
+-    qualification_pin = {"path": str(qualification_path), "bytes": len(qualification_raw),
+-                         "sha256": api.sha(qualification_raw)}
++    source_transition = load_source_transition(api).validate(api, source, bft, process, terminal)
++    qualification_pin = source_transition["qualification"]
+ 
+     derived = Path(actual["derivedData"])
+     require(derived.is_absolute() and derived.resolve() == derived and derived.is_dir(),
+@@ -113,7 +114,7 @@
+     require(products.is_dir() and descriptor.is_absolute() and descriptor.resolve() == descriptor
+             and descriptor.parent == products and descriptor.suffix == ".xctestrun"
+             and str(descriptor) in terminal["xctestrun"],
+-            "Descriptor must be an actual Products-root file emitted by BFT11")
++            "Descriptor must be an actual Products-root file emitted by current BFT")
+     descriptor_raw = api.raw(descriptor)
+     require((products / "Debug-Anytype-iphonesimulator/Anytype.app").is_dir(),
+             "Actual App product absent")
+@@ -136,7 +137,7 @@
+     )
+ 
+     # Do not attach an earlier read if any actual receipt changed during capture.
+-    for pin in [*row.values(), qualification_pin]:
++    for pin in [*row.values(), *source_transition["inputs"]]:
+         if isinstance(pin, dict):
+             api.pinned(pin)
+     require(api.raw(descriptor) == descriptor_raw, "Produced descriptor changed during capture")
+@@ -147,7 +148,7 @@
+     api.write(row_path, row)
+     row_raw = api.raw(row_path)
+     result = {
+-        "schema": "pinkha-v3-actual-app-row-creation-v1",
++        "schema": "pinkha-v3-current-consumer-app-row-creation-v1",
+         "status": "ROW_CREATED_NOT_ADMITTED",
+         "sourceCommit": APP_COMMIT,
+         "uiSourceCommit": UI_COMMIT,
+@@ -157,6 +158,7 @@
+         "sourcePairing": pairing,
+         "producerProvenance": provenance,
+         "sdkQualificationBinding": qualification_pin,
++        "currentSourceQualification": source_transition,
+         "productInventoryAPI": "original shared.inventory",
+         "originalProductAdmission": "NOT_RUN",
+         "signatureVerification": "NOT_RUN",
+--- ayala-v3-dispatch-work/Tools/PinkhaV3Dispatch/bind_admission.py
++++ Tools/PinkhaV3Dispatch/e1f2/bind_admission.py
+@@ -18,14 +18,15 @@
+ import types
+ 
+ sys.dont_write_bytecode = True
+-APP = "c821f0c60a640cb2f6e8771919edcc700461caa9"
+-UI = "c0480dad97545594ac4c92a7f2afd57c6e562b66"
++APP = "e1f2ad9c880860df873379aac8c264428bffcc95"
++UI = "32017f43ab8b8c659c3834c63e5f04ddfeb47f80"
+ SDK = "58a3ade7353cc083263124730e246560eeb14daa"
+ API_PATH = "Tools/PinkhaV3UIAcceptance/current_ui.py"
+ API_SHA = "b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88"
+ CAPTURE_PATH = "Tools/PinkhaV3UIAcceptance/capture_dependencies.py"
+ CAPTURE_SHA = "911ffb8b7148be19b3897a329249703a5b634de96c033928dde37f1bd2370cde"
+-PLAN_SHA = "b65259190eedaa7af981f87b084713b12c3d75282e542e52981e06f64a98740d"
++PLAN_SHA = "d120f46e04a1887f7d8b26eda1aff314f888a112b06e742075a320c3b0d865a2"
++SOURCE_TRANSITION_SHA256 = '9ae1581f1beb138ccc416c7cf1fadf166ee8ef3efc26eeecf0cab593ea4ac22b'
+ DEVELOPER = "/Applications/Xcode_27.2.app/Contents/Developer"
+ CONFIGS = {
+     "app174": ("iphone", "en", "light"),
+@@ -47,7 +48,7 @@
+         raise ValueError("Unaliased absolute current API required")
+     raw = path.read_bytes()
+     if hashlib.sha256(raw).hexdigest() != API_SHA:
+-        raise ValueError("Exact c048 current API required")
++        raise ValueError("Exact 32017 current API required")
+     module = types.ModuleType("pinkha_v3_dispatch_current_api")
+     module.__file__ = str(path)
+     exec(compile(raw, str(path), "exec"), module.__dict__)
+@@ -123,6 +124,17 @@
+     return process, result, actual
+ 
+ 
++def load_source_transition(api):
++    path = Path(__file__).resolve().with_name("sdk_source_transition.py")
++    value = api.raw(path)
++    api.require(api.sha(value) == SOURCE_TRANSITION_SHA256,
++                "Exact e1f2 source-transition controller required")
++    module = types.ModuleType("pinkha_e1f2_source_transition")
++    module.__file__ = str(path)
++    exec(compile(value, str(path), "exec"), module.__dict__)
++    return module
++
++
+ def bind(args):
+     api = load_api(args.api)
+     source, output = args.source_root, args.root
+@@ -130,13 +142,13 @@
+                 "Actual unaliased App source required")
+     api.require(api.git(source, "rev-parse", "HEAD").decode().strip() == APP
+                 and not api.git(source, "status", "--porcelain", "--untracked-files=no").strip(),
+-                "Actual App must remain clean c821")
++                "Actual App must remain clean e1f2")
+     api.require(api.raw(args.api) == api.git(source, "show", UI + ":" + API_PATH)
+                 and api.sha(api.git(source, "show", UI + ":" + CAPTURE_PATH)) == CAPTURE_SHA,
+                 "Original current API/dependency capture source differs")
+     pairing = api.validate_ui_pairing(source, APP, source, UI)
+     creation, creation_ref = read_input(api, args.app_row_creation, args.app_row_creation_sha256)
+-    api.require(creation.get("schema") == "pinkha-v3-actual-app-row-creation-v1"
++    api.require(creation.get("schema") == "pinkha-v3-current-consumer-app-row-creation-v1"
+                 and creation.get("status") == "ROW_CREATED_NOT_ADMITTED"
+                 and creation.get("sourceCommit") == APP and creation.get("uiSourceCommit") == UI
+                 and creation.get("capturePhase") == "AFTER_ACTUAL_BFT_RETURN",
+@@ -148,13 +160,11 @@
+     for key in ROW_FILES.keys() - {"productInventory"}:
+         api.require(Path(app_row[key]["path"]) == args.bft_root / ROW_FILES[key],
+                     "App row belongs to another BFT root: " + key)
+-    qualification = api.decode(api.pinned(creation["sdkQualificationBinding"]))
+-    api.require(qualification.get("source") == APP and qualification.get("sdkRevision") == SDK
+-                and all(qualification.get(key) is True for key in (
+-                    "originalInstallerPassed", "originalCheckPassed", "physicalReturnQualified",
+-                    "sealedNativeMetadataQualified"))
+-                and app_process.get("sdkQualificationBindingSHA256") == creation["sdkQualificationBinding"]["sha256"],
+-                "Original current SDK qualification/producer binding required")
++    source_transition = load_source_transition(api).validate(
++        api, source, args.bft_root, app_process, app_result)
++    api.require(creation.get("sdkQualificationBinding") == source_transition["qualification"]
++                and creation.get("currentSourceQualification") == source_transition,
++                "Current App row must bind this exact SDK consumer transition")
+ 
+     capture, capture_ref = read_input(api, args.dependency_capture, args.dependency_capture_sha256)
+     api.require(capture.get("schema") == "pinkha-v3-dependency-input-observation-v1"
+@@ -192,6 +202,7 @@
+         "toolchain": {"developerDirectory": DEVELOPER, "xcodeVersion": "27.2"},
+         "appLanguage": language, "appearance": appearance, "deviceFamily": family,
+         "deviceType": args.device_type, "resourceLimits": limits, "dependencies": dependencies,
++        "currentSourceQualification": source_transition,
+     }
+     ui_row, ui_actual, plan_ref = None, None, None
+     if args.configuration == "app174":
+@@ -224,6 +235,7 @@
+                 "Fresh private output root outside source and build products required")
+     observed_refs = [creation_ref, creation["row"], creation["sdkQualificationBinding"],
+                      capture_ref, runtime_ref, limits_ref]
++    observed_refs.extend(source_transition["inputs"])
+     if plan_ref:
+         observed_refs.append(plan_ref)
+     for row in [app_row] + ([ui_row] if ui_row else []):
+@@ -241,6 +253,7 @@
+     receipt = {
+         "schema": "pinkha-v3-current-admission-composition-v1",
+         "status": "COMPOSED_NOT_ADMITTED", "configuration": args.configuration,
++        "currentSourceQualification": source_transition,
+         "admission": pin(api, output / "admission.json"), "sourcePairing": pairing,
+         "inputs": observed_refs, "dependencyProducerBinding": producer_binding,
+         "runtimeObservation": runtime, "runtimeReobservedByConsumerRequired": True,
