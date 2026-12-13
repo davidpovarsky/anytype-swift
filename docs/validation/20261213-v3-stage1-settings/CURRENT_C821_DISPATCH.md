@@ -137,17 +137,24 @@ fixture IDs, preparation results and startup binding must be produced live by
 the original lifecycle; none are input placeholders.
 
 For each completed, canonical admission, preserve its exact bytes and SHA256.
-Run current_ui.py with:
+Run current_ui.py directly with:
 --admission <actual file> --admission-sha256 <actual SHA256>
---root <fresh admission-only root> --admission-only.
+--root <fresh actual execution root>, without --admission-only.
 
-This gate clones private Products and checks source, producer, dependencies,
-descriptor inverse, code signatures and the installed runtime. It creates no
-simulator. PASS_CURRENT_SOURCE_PRODUCTS_NOT_ACCEPTANCE is not a test result.
+The actual execute() call unconditionally validates both terminal producers,
+toolchain, source pairing, physical dependencies and their producer binding,
+both original admit_build calls, private Products/descriptor integrity, UI source
+replay, code signatures, original SDK check and the installed runtime. Only
+after all these guards does it branch on admission_only. Direct actual execution
+therefore preserves every guard and avoids a second private clone/hash pass.
+No successful admission-only receipt is a prerequisite in the original code.
 
-After physical return and current capacity, run the same exact admission through
-current_ui.py with a second fresh --root and without --admission-only. Execute
-the four configurations sequentially. Existing consumer.create(editor=True)
+The separate --admission-only mode remains available for a concrete diagnostic
+need, on its own fresh root; PASS_CURRENT_SOURCE_PRODUCTS_NOT_ACCEPTANCE is not
+a test result. It is not part of the default four-configuration dispatch.
+
+Execute the four configurations sequentially, observing physical return and
+current capacity between them. Existing consumer.create(editor=True)
 creates the owned simulator, observes opposite device language and appearance,
 installs the actual App and UI runner, and runs the original preparation.
 startup_environment then binds the real fixture bytes, invocation/result,

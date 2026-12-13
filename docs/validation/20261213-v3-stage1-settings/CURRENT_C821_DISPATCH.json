@@ -251,7 +251,7 @@
     "Actual c048 UI BFT process/result/inputs/Products/descriptor/provenance and physical return",
     "Original shared.inventory Products snapshots and explicit descriptors emitted by each actual BFT",
     "Actual simctl runtime/build/device type observation; no preselected or invented simulator UUID",
-    "Original current_ui admission-only succeeds, followed by a new fresh execution root"
+    "The actual current_ui invocation completes all original admission/signature/dependency gates before simulator creation; a separate admission-only invocation is optional diagnostic work"
   ],
   "buildRowKeys": [
     "process",
@@ -475,7 +475,8 @@
     "preparationStageSeconds": 600,
     "wholeExecutionResourceBudget": null
   },
-  "executionOrder": "Sequential configurations; physical return and live capacity must be observed between phases",
+  "executionOrder": "Direct actual invocation for each sequential configuration; physical return and live capacity must be observed between phases",
+  "separateAdmissionOnlyRequired": false,
   "noApplicationOrFixtureSourceDelta": true,
   "newProductChanges": [],
   "historicalReceiptRewrites": [],
