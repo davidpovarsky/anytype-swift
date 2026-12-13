@@ -1,0 +1,484 @@
+{
+  "schema": "pinkha-v3-ui-current-dispatch-draft-v1",
+  "runnable": false,
+  "status": "SOURCE_PREPARED_ONLY",
+  "appSource": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+  "uiSource": "c0480dad97545594ac4c92a7f2afd57c6e562b66",
+  "sdkSource": "58a3ade7353cc083263124730e246560eeb14daa",
+  "sourceRoot": "/Users/m1/builds/pinkha-shira-v3-49d39a71/source",
+  "plannedPrivateRoot": "/Users/m1/builds/pinkha-v3-ayala-ui-49d39a71-c0480dad",
+  "privateRootExists": "NOT_OBSERVED",
+  "actualAppBuild": "NOT_RUN",
+  "actualC048UIBuild": "NOT_RUN",
+  "actualUIExecution": "NOT_RUN",
+  "historicalD2Evidence": {
+    "commit": "d2c9635dcc570e3c37bbf18f7b0516087b9417ce",
+    "useForCurrentAdmission": false
+  },
+  "originalSourcePairing": {
+    "appCommit": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+    "uiCommit": "c0480dad97545594ac4c92a7f2afd57c6e562b66",
+    "changedPaths": [
+      "PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift",
+      "PinkhaStage1Acceptance/Tests/HanlinSaveMessageSetupUITests.swift",
+      "PinkhaStage1Acceptance/Tests/PinkhaAuthoringAcceptanceUITests.swift",
+      "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+      "Tools/PinkhaV3UIAcceptance/README.md",
+      "Tools/PinkhaV3UIAcceptance/capture_dependencies.py",
+      "Tools/PinkhaV3UIAcceptance/current_ui.py",
+      "Tools/PinkhaV3UIAcceptance/prepare_ui.py",
+      "Tools/PinkhaV3UIAcceptance/produce_ui.py",
+      "Tools/PinkhaV3UIAcceptance/test_current_ui.py",
+      "docs/validation/20261213-v3-stage1-settings/DEPENDENCY_PRODUCER_BINDING_CONTROLS.json",
+      "docs/validation/20261213-v3-stage1-settings/MANAGED_PRODUCER_CONTROLS.json",
+      "docs/validation/20261213-v3-stage1-settings/ORIGINAL_UI_EXECUTION.md",
+      "docs/validation/20261213-v3-stage1-settings/PORTABLE_CONTROLS.json",
+      "docs/validation/20261213-v3-stage1-settings/PYTHON_RUNTIME_CONTROLS.json",
+      "docs/validation/20261213-v3-stage1-settings/SOURCE_SCOPE.json"
+    ],
+    "originalStartupGuardUnchanged": true,
+    "productSourceDelta": [],
+    "compilerSetupScope": {
+      "changed": true,
+      "testBodiesUnchanged": true,
+      "pureNonisolatedHelpers": [
+        "require",
+        "setupError"
+      ]
+    },
+    "compilerGeometryScope": {
+      "changed": true,
+      "geometryAndCancellationGatesUnchanged": true,
+      "replacement": "NSCoder.string(for:)"
+    },
+    "compilerAuthoringScope": {
+      "changed": true,
+      "evidenceAndTestBodiesUnchanged": true,
+      "hook": "@MainActor tearDown() async throws"
+    }
+  },
+  "sourceFiles": {
+    "commit": "c0480dad97545594ac4c92a7f2afd57c6e562b66",
+    "tree": "39f0e75167453c137715d7141d03a2ceb69e53eb",
+    "count": 15,
+    "files": [
+      {
+        "path": "PinkhaStage1Acceptance/PinkhaStage1Acceptance.xcodeproj/project.pbxproj",
+        "mode": "100644",
+        "blob": "2f37c372ed5746fdb4633f20ed99051ce1df4247",
+        "bytes": 17274,
+        "sha256": "d850a472a67695601e8fc4302d0a34ce1d329de8ac09ff17e4e206b2a628df1f"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/PinkhaStage1Acceptance.xcodeproj/xcshareddata/xcschemes/PinkhaStage1Acceptance.xcscheme",
+        "mode": "100644",
+        "blob": "ce50094813430dbbbbd8b6693380c2d180f5708c",
+        "bytes": 3429,
+        "sha256": "43660974b215776ef4539c961a4ef75a7da8e1a21a08c4f0b1a12538e33fb845"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/PinkhaStage1Acceptance.xcworkspace/contents.xcworkspacedata",
+        "mode": "100644",
+        "blob": "6d9abb53cf71c455bfac865401bbe9c8bb6201cb",
+        "bytes": 212,
+        "sha256": "17b4ed6582438e8376a50ca2f3787169d25f07f46b60563a46230e1ff9a6ba46"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "e9b6ba1d371e7ad0af54d64f61bb48f110d5c780",
+        "bytes": 78854,
+        "sha256": "d97e077094539e87bff8d8353eb4038256911cbfbead5706c11cef9ba17e43c2"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/HanlinNativeAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "6cded2ba5f1b3a568094b73d884e2da619441349",
+        "bytes": 26662,
+        "sha256": "8af3eea788ab5383d754bd8fdd8ca8443e9cbf44cde34eb5ae2323bd90849824"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/HanlinSaveMessageAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "6e923be96d7b4d2f4d88cc5263c08a582ca4d836",
+        "bytes": 21950,
+        "sha256": "5e692b4d5e09004add0dc8b4e882af620381cd61d830e54e2d6e60ae23704512"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/HanlinSaveMessageSetupUITests.swift",
+        "mode": "100644",
+        "blob": "66d938c57a3dc4effdc101728b40222cbc6dbcca",
+        "bytes": 5804,
+        "sha256": "4af593bc615a6d9c6e136f97dc87c62a5a41e53812ba22bcce0b492f0a0d321f"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/HanlinSelectionAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "9c026676965d86f425aa0e9a372ded25454e9294",
+        "bytes": 13939,
+        "sha256": "5136113b10452d86ed5befcf46cb35b7262fc123268b6249421441aa6209cb61"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/HeartSourceCaptureAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "f9575e98c11bd7a7f1832227441deaef355962f5",
+        "bytes": 16081,
+        "sha256": "d8296d08ce03c4756c43e821116f244d4b26c26988134c8457f8dc4c55f6f03d"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/MiniAppsNativeAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "206c8472bdebbe996acf75db1c3a7f6c03d0bfbb",
+        "bytes": 76600,
+        "sha256": "634e077779b5222069388be45f40a81adfffeb1e9e4c06fbdc0a31c7b728b5b7"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaAuthoringAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "40064b1791ae0a5d762d9fbb88fce8a392673442",
+        "bytes": 33206,
+        "sha256": "0a0d7906f93502f1f9a3b852fe9da1fcf049a4b5cdb4188f54e8cfd41c236d59"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "d8ea089588323ee74cdd8f87a47bf3800e7d5906",
+        "bytes": 109801,
+        "sha256": "6294e42fd67d6b41216cc5f30a5239362044f1500126dc7f0a91c0cd8868ded4"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaT5NativeAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "ca8b7cb767ec7913131be8b6346f3cd6fc2b883f",
+        "bytes": 38096,
+        "sha256": "2a71529b40bd0ae074bd891ad6b7705cf6372c17ef499b01b00ba2312f51c1a1"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/PinkhaTorahQuoteAcceptanceUITests.swift",
+        "mode": "100644",
+        "blob": "1d4abf8ff2ae2afbb9369f2f9b72173fe19c9a70",
+        "bytes": 18333,
+        "sha256": "66c18c084ed66baf9b58d45b094e985127e77f8b627fc924f67be7201125f219"
+      },
+      {
+        "path": "PinkhaStage1Acceptance/Tests/SemanticAnchorPage154MountedUITests.swift",
+        "mode": "100644",
+        "blob": "02b43ee8331da6875d19055314ef61d0be2ad5af",
+        "bytes": 46056,
+        "sha256": "8834541f5a47da80b460ecb96b20c930813b743d94f285fc1efba8a93f65ee4d"
+      }
+    ]
+  },
+  "tools": [
+    {
+      "path": "Tools/PinkhaV3UIAcceptance/README.md",
+      "bytes": 20062,
+      "sha256": "241ed8ba02552c0ed5b517fda8c58dd0ef7126cbc0d520e7bb9ba517a3377330"
+    },
+    {
+      "path": "Tools/PinkhaV3UIAcceptance/capture_dependencies.py",
+      "bytes": 2613,
+      "sha256": "911ffb8b7148be19b3897a329249703a5b634de96c033928dde37f1bd2370cde"
+    },
+    {
+      "path": "Tools/PinkhaV3UIAcceptance/current_ui.py",
+      "bytes": 66732,
+      "sha256": "b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88"
+    },
+    {
+      "path": "Tools/PinkhaV3UIAcceptance/prepare_ui.py",
+      "bytes": 2108,
+      "sha256": "7f7212d70a68191eda5e3603d66fedfdce0a979ee17ae8d7f1d0a6af046721ce"
+    },
+    {
+      "path": "Tools/PinkhaV3UIAcceptance/produce_ui.py",
+      "bytes": 10361,
+      "sha256": "10144b8603fb2288781a2ec0f186c6ff8a2b317de2a74695f068139ccb15f3a3"
+    },
+    {
+      "path": "Tools/PinkhaV3UIAcceptance/test_current_ui.py",
+      "bytes": 42311,
+      "sha256": "1d1a3153211c386f68ab4d47a62e6d1454b5549b10ef93b2b47aaf472b53b404"
+    },
+    {
+      "path": "docs/validation/20261213-v3-stage1-settings/DEPENDENCY_PRODUCER_BINDING_CONTROLS.json",
+      "bytes": 6976,
+      "sha256": "6a0532c60c5626bbebe138a6c69c6b37a06180d014ae41f3d09a8a5597effacf"
+    },
+    {
+      "path": "docs/validation/20261213-v3-stage1-settings/MANAGED_PRODUCER_CONTROLS.json",
+      "bytes": 5827,
+      "sha256": "476424f58293b5689ca6b921da42b91307b612a6e15f1f0229d61b6aa374332b"
+    },
+    {
+      "path": "docs/validation/20261213-v3-stage1-settings/ORIGINAL_UI_EXECUTION.md",
+      "bytes": 13558,
+      "sha256": "d56ebcbefaf366d73f2ad362b074770be222b32885aea8b45e06b91b2d8989bd"
+    },
+    {
+      "path": "docs/validation/20261213-v3-stage1-settings/PORTABLE_CONTROLS.json",
+      "bytes": 4638,
+      "sha256": "7fa99f666f24cd8572c3e867c76aab79178763493885d409bba4088bb7678927"
+    },
+    {
+      "path": "docs/validation/20261213-v3-stage1-settings/PYTHON_RUNTIME_CONTROLS.json",
+      "bytes": 6376,
+      "sha256": "c900ce54dfc31fd8269c51d7b8b037e315202b168ca45fdd7cd21b757c0e7c3c"
+    },
+    {
+      "path": "docs/validation/20261213-v3-stage1-settings/SOURCE_SCOPE.json",
+      "bytes": 375,
+      "sha256": "5a7783d04c6c5d7c0b093ae75a59761a8e7443d44e3ca2e4dc829a7355aa49be"
+    }
+  ],
+  "toolchain": {
+    "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer",
+    "xcodeVersion": "27.2"
+  },
+  "originalRuntime": {
+    "identifier": "com.apple.CoreSimulator.SimRuntime.iOS-27-0",
+    "version": "27.0",
+    "build": "24A434",
+    "deviceType": null,
+    "ownedSimulatorUUID": null
+  },
+  "originalPreparation": "AnytypeTests/PinkhaStage1AcceptancePreparationTests/prepareRealApplicationState()",
+  "requiredInputsBeforeDispatch": [
+    "Root actual SDK58 original installer/check/sealed metadata qualification and physical return",
+    "BFT11 actual terminal exit0 with complete producer source/dependency/A2UI and physical-return captures",
+    "Actual c821 clean Mac checkout; c048 Git objects; copied UI tools exact against their Git blobs",
+    "Fresh resource observations and peer allocations for each separately admitted phase",
+    "Actual c048 UI BFT process/result/inputs/Products/descriptor/provenance and physical return",
+    "Original shared.inventory Products snapshots and explicit descriptors emitted by each actual BFT",
+    "Actual simctl runtime/build/device type observation; no preselected or invented simulator UUID",
+    "Original current_ui admission-only succeeds, followed by a new fresh execution root"
+  ],
+  "buildRowKeys": [
+    "process",
+    "result",
+    "log",
+    "sourceBefore",
+    "sourceAfter",
+    "productInventory",
+    "producerCode",
+    "environment",
+    "descriptorRelativePath",
+    "descriptorSHA256"
+  ],
+  "dependencyRowKeys": {
+    "sdk": [
+      "before",
+      "after",
+      "receipt"
+    ],
+    "heart": [
+      "before",
+      "after",
+      "receipt"
+    ]
+  },
+  "uiBuildCommand": {
+    "argv": [
+      "/opt/homebrew/opt/python@3.12/libexec/bin/python3",
+      "-B",
+      "/Users/m1/builds/pinkha-v3-ayala-ui-49d39a71-c0480dad/control/Tools/PinkhaV3UIAcceptance/produce_ui.py",
+      "--source-root",
+      "/Users/m1/builds/pinkha-shira-v3-49d39a71/source",
+      "--app-source",
+      "c821f0c60a640cb2f6e8771919edcc700461caa9",
+      "--ui-source",
+      "c0480dad97545594ac4c92a7f2afd57c6e562b66",
+      "--root",
+      "/Users/m1/builds/pinkha-v3-ayala-ui-49d39a71-c0480dad/attempt01",
+      "--resource-limits",
+      "/Users/m1/builds/pinkha-v3-ayala-ui-49d39a71-c0480dad/control/ui-build-resource-limits.json",
+      "--jobs",
+      "1",
+      "--developer-dir",
+      "/Applications/Xcode_27.2.app/Contents/Developer",
+      "--xcode-version",
+      "27.2"
+    ],
+    "resourceLimits": null,
+    "entered": false
+  },
+  "appRowCreator": {
+    "path": "Tools/PinkhaV3UIAcceptance/create_app_build_row.py",
+    "actualDescriptor": null,
+    "outputRoot": null,
+    "executed": false,
+    "originalAdmission": "NOT_RUN"
+  },
+  "configurations": [
+    {
+      "name": "iphone-en-light",
+      "runnable": false,
+      "admissionTemplate": {
+        "schema": "pinkha-combined-host-acceptance-admission-v1",
+        "executionEnvironment": "SentinelX-owned-Mac",
+        "producerKind": "PINKHA_SHIRA_V3",
+        "buildConfiguration": "Debug-Anytype",
+        "sourceRoot": "/Users/m1/builds/pinkha-shira-v3-49d39a71/source",
+        "sourceCommit": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+        "uiSourceCommit": "c0480dad97545594ac4c92a7f2afd57c6e562b66",
+        "toolchain": {
+          "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer",
+          "xcodeVersion": "27.2"
+        },
+        "appLanguage": "en",
+        "appearance": "light",
+        "deviceFamily": "iphone",
+        "deviceType": null,
+        "methods": [
+          "testAppWideDirectionPersistenceAndInteractiveBack",
+          "testMultiBlockEnterCreationAndTypingLifecycle",
+          "testDocumentSourcesEntryOpensExistingSearch",
+          "testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen"
+        ],
+        "resourceLimits": null,
+        "builds": {
+          "app": null,
+          "ui": null
+        },
+        "dependencies": {
+          "sdk": null,
+          "heart": null
+        }
+      },
+      "admissionSHA256": null,
+      "actualResult": null,
+      "executionRoot": null
+    },
+    {
+      "name": "iphone-he-dark",
+      "runnable": false,
+      "admissionTemplate": {
+        "schema": "pinkha-combined-host-acceptance-admission-v1",
+        "executionEnvironment": "SentinelX-owned-Mac",
+        "producerKind": "PINKHA_SHIRA_V3",
+        "buildConfiguration": "Debug-Anytype",
+        "sourceRoot": "/Users/m1/builds/pinkha-shira-v3-49d39a71/source",
+        "sourceCommit": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+        "uiSourceCommit": "c0480dad97545594ac4c92a7f2afd57c6e562b66",
+        "toolchain": {
+          "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer",
+          "xcodeVersion": "27.2"
+        },
+        "appLanguage": "he",
+        "appearance": "dark",
+        "deviceFamily": "iphone",
+        "deviceType": null,
+        "methods": [
+          "testAppWideDirectionPersistenceAndInteractiveBack",
+          "testMultiBlockEnterCreationAndTypingLifecycle",
+          "testDocumentSourcesEntryOpensExistingSearch",
+          "testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen"
+        ],
+        "resourceLimits": null,
+        "builds": {
+          "app": null,
+          "ui": null
+        },
+        "dependencies": {
+          "sdk": null,
+          "heart": null
+        }
+      },
+      "admissionSHA256": null,
+      "actualResult": null,
+      "executionRoot": null
+    },
+    {
+      "name": "ipad-en-light",
+      "runnable": false,
+      "admissionTemplate": {
+        "schema": "pinkha-combined-host-acceptance-admission-v1",
+        "executionEnvironment": "SentinelX-owned-Mac",
+        "producerKind": "PINKHA_SHIRA_V3",
+        "buildConfiguration": "Debug-Anytype",
+        "sourceRoot": "/Users/m1/builds/pinkha-shira-v3-49d39a71/source",
+        "sourceCommit": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+        "uiSourceCommit": "c0480dad97545594ac4c92a7f2afd57c6e562b66",
+        "toolchain": {
+          "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer",
+          "xcodeVersion": "27.2"
+        },
+        "appLanguage": "en",
+        "appearance": "light",
+        "deviceFamily": "ipad",
+        "deviceType": null,
+        "methods": [
+          "testAppWideDirectionPersistenceAndInteractiveBack",
+          "testMultiBlockEnterCreationAndTypingLifecycle",
+          "testDocumentSourcesEntryOpensExistingSearch",
+          "testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen"
+        ],
+        "resourceLimits": null,
+        "builds": {
+          "app": null,
+          "ui": null
+        },
+        "dependencies": {
+          "sdk": null,
+          "heart": null
+        }
+      },
+      "admissionSHA256": null,
+      "actualResult": null,
+      "executionRoot": null
+    },
+    {
+      "name": "ipad-he-dark",
+      "runnable": false,
+      "admissionTemplate": {
+        "schema": "pinkha-combined-host-acceptance-admission-v1",
+        "executionEnvironment": "SentinelX-owned-Mac",
+        "producerKind": "PINKHA_SHIRA_V3",
+        "buildConfiguration": "Debug-Anytype",
+        "sourceRoot": "/Users/m1/builds/pinkha-shira-v3-49d39a71/source",
+        "sourceCommit": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+        "uiSourceCommit": "c0480dad97545594ac4c92a7f2afd57c6e562b66",
+        "toolchain": {
+          "developerDirectory": "/Applications/Xcode_27.2.app/Contents/Developer",
+          "xcodeVersion": "27.2"
+        },
+        "appLanguage": "he",
+        "appearance": "dark",
+        "deviceFamily": "ipad",
+        "deviceType": null,
+        "methods": [
+          "testAppWideDirectionPersistenceAndInteractiveBack",
+          "testMultiBlockEnterCreationAndTypingLifecycle",
+          "testDocumentSourcesEntryOpensExistingSearch",
+          "testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen"
+        ],
+        "resourceLimits": null,
+        "builds": {
+          "app": null,
+          "ui": null
+        },
+        "dependencies": {
+          "sdk": null,
+          "heart": null
+        }
+      },
+      "admissionSHA256": null,
+      "actualResult": null,
+      "executionRoot": null
+    }
+  ],
+  "expectedSelectedUICountIfAllConfigurationsPass": 16,
+  "expectedOriginalPreparationsIfAllPass": 4,
+  "originalUITiming": {
+    "perMethodSeconds": 300,
+    "selectedUIStageSeconds": 1500,
+    "preparationStageSeconds": 600,
+    "wholeExecutionResourceBudget": null
+  },
+  "executionOrder": "Sequential configurations; physical return and live capacity must be observed between phases",
+  "noApplicationOrFixtureSourceDelta": true,
+  "newProductChanges": [],
+  "historicalReceiptRewrites": [],
+  "releaseAccepted": false,
+  "fullMatrixAccepted": false
+}
