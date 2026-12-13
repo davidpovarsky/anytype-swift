@@ -44,7 +44,7 @@ final class PinkhaResearchQuestionStudyFocusedWorkingSetLifetimeTests: XCTestCas
 
         var isCurrent: Bool { current && !state.needsRefresh && state.phase != .retired }
 
-        lazy var index = Index(boundary: .init(
+        lazy var index: Index = Index(boundary: .init(
             study: { [weak self] in
                 guard let self, self.present else { return nil }
                 return self.state
