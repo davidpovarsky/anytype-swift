@@ -7,7 +7,7 @@ let combinedRuntime = ["verified-unified-v1", "verified-unified-managed-v1", "ve
 
 // Same package identity and exact revision used by PinkhaTorahPresentation and
 // the canonical HanlinSDK export. The existing source materializer must provide
-// Dependencies/Hanlin at f74bf45fc848674b0c647d832364959ed4bff66f or its reviewed successor.
+// Dependencies/Hanlin at 367c298e60f0a3c1564d7c1d370c0bd912b5a188 or its reviewed successor.
 let inspectorDependency: Package.Dependency
 if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_ROOT"] {
     guard inspectorRoot.hasPrefix("/"), FileManager.default.fileExists(atPath: inspectorRoot + "/Package.swift") else {
@@ -39,7 +39,7 @@ let package = Package(
         .package(url: "https://github.com/swiftlang/swift-markdown.git",
                  exact: "0.7.3"),
         .package(url: "https://github.com/davidpovarsky/hanlin-streaming-markdown",
-                 revision: "3ab0999269666f68b0721a90fe2a7996a359dd8f")
+                 revision: "20a6794a85595a1265ed6e59f0f7fa787ab851e8")
     ],
     targets: [
         .target(name: "PinkhaHanlinCore", dependencies: [
