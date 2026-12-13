@@ -263,3 +263,12 @@ The full generated-project inventory, including every directory and any file,
 is still compared exactly before/after, against physical files and against an
 independent original-generator replay. No added file or symlink is ignored.
 The failed attempt remains retained; a later native build is separate evidence.
+
+The second real attempt (`219e770d`) passed the full before/after input match
+and the pure-helper compilation, then exposed the next SDK 27.2 diagnostic:
+`NSStringFromCGRect` was replaced by `NSCoder.string(for:)`. The existing
+`dismissChangedQueryPicker` helper now uses exactly that compiler-prescribed
+formatter. The `Set` of frames, uniqueness requirement, geometry checks, original
+dismissal gesture and cancellation deadline remain unchanged. Pairing admits only
+that one expression rename in `AnytypeComprehensiveAcceptanceUITests.swift`; a
+modified uniqueness or cancellation gate is rejected by focused controls.

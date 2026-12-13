@@ -56,6 +56,7 @@ HOST = "Tools/CurrentAppleValidation/combined_heart_semantics/build14/combined_h
 STARTUP = "Tools/CurrentAppleValidation/combined_heart_semantics/wave2/torah_ui_profile.py"
 STAGE1 = "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift"
 COMPILER_SETUP = "PinkhaStage1Acceptance/Tests/HanlinSaveMessageSetupUITests.swift"
+COMPILER_GEOMETRY = "PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift"
 XCODE_WORKSPACE_DIRECTORIES = (
     "project.xcworkspace", "project.xcworkspace/xcshareddata",
     "project.xcworkspace/xcshareddata/swiftpm",
@@ -353,11 +354,23 @@ def validate_compiler_setup_scope(original, selected):
     return {"changed": True, "testBodiesUnchanged": True, "pureNonisolatedHelpers": ["require", "setupError"]}
 
 
+def validate_compiler_geometry_scope(original, selected):
+    """Admit the SDK-identified CGRect formatter rename with every gate intact."""
+    if selected == original:
+        return {"changed": False, "geometryAndCancellationGatesUnchanged": True}
+    before, after = b"NSStringFromCGRect($0.frame)", b"NSCoder.string(for: $0.frame)"
+    require(original.count(before) == 1
+            and selected == original.replace(before, after, 1),
+            "UI geometry helper changed beyond SDK formatter rename")
+    return {"changed": True, "geometryAndCancellationGatesUnchanged": True,
+            "replacement": "NSCoder.string(for:)"}
+
+
 def validate_ui_pairing(app_source, app_commit, ui_source, ui_commit):
     require(git(ui_source, "merge-base", "--is-ancestor", app_commit, ui_commit) == b"", "UI source must preserve App ancestry")
     changed = git(ui_source, "diff", "--name-only", app_commit, ui_commit).decode().splitlines()
     allowed_prefixes = ("Tools/PinkhaV3UIAcceptance/", "docs/validation/20261213-v3-stage1-settings/")
-    require(all(name in {STAGE1, COMPILER_SETUP} or name.startswith(allowed_prefixes) for name in changed),
+    require(all(name in {STAGE1, COMPILER_SETUP, COMPILER_GEOMETRY} or name.startswith(allowed_prefixes) for name in changed),
             "UI-only pairing contains an App/fixture/dependency change")
     original = git(app_source, "show", app_commit + ":" + STAGE1)
     selected = git(ui_source, "show", ui_commit + ":" + STAGE1)
@@ -369,9 +382,13 @@ def validate_ui_pairing(app_source, app_commit, ui_source, ui_commit):
         git(app_source, "show", app_commit + ":" + COMPILER_SETUP),
         git(ui_source, "show", ui_commit + ":" + COMPILER_SETUP),
     )
+    geometry_scope = validate_compiler_geometry_scope(
+        git(app_source, "show", app_commit + ":" + COMPILER_GEOMETRY),
+        git(ui_source, "show", ui_commit + ":" + COMPILER_GEOMETRY),
+    )
     return {"appCommit": app_commit, "uiCommit": ui_commit, "changedPaths": changed,
             "originalStartupGuardUnchanged": True, "productSourceDelta": [],
-            "compilerSetupScope": setup_scope}
+            "compilerSetupScope": setup_scope, "compilerGeometryScope": geometry_scope}
 
 
 def validate_limits(value):

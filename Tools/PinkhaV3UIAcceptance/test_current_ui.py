@@ -262,6 +262,16 @@ class ExactOriginalAdapterTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "beyond pure-helper isolation"):
                 current.validate_compiler_setup_scope(original, changed)
 
+    def test_sdk_geometry_rename_cannot_change_ambiguity_or_cancel_gates(self):
+        original = current.git(SOURCE, "show", BASE + ":" + current.COMPILER_GEOMETRY)
+        selected = original.replace(b"NSStringFromCGRect($0.frame)", b"NSCoder.string(for: $0.frame)", 1)
+        proof = current.validate_compiler_geometry_scope(original, selected)
+        self.assertTrue(proof["geometryAndCancellationGatesUnchanged"])
+        for changed in (selected + b"\n", selected.replace(b"frames.count == 1", b"frames.count >= 1"),
+                        selected.replace(b"timeout: 20", b"timeout: 2")):
+            with self.assertRaisesRegex(ValueError, "beyond SDK formatter rename"):
+                current.validate_compiler_geometry_scope(original, changed)
+
     def test_workspace_directories_are_captured_before_build_and_files_remain_forbidden(self):
         destination = self.root / "workspace-directory-control"
         before = current.prepare_ui_copy(SOURCE, BASE, self.ui_commit, destination,
