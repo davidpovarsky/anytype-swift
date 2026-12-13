@@ -1,15 +1,13 @@
 name: Pinkha Current Heart Native
 
 on:
-  push:
-    branches: [codex/chatgpt-wave15-final-20261125]
-    paths: [Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/request.json]
+  workflow_dispatch:
 
 permissions:
   contents: read
 
 concurrency:
-  group: pinkha-current-heart-native-${{ github.ref }}
+  group: pinkha-v3-unified-native-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -31,10 +29,10 @@ jobs:
       - name: Build the current native source once
         env:
           GITHUB_TOKEN: ${{ github.token }}
-          NATIVE_REQUEST: ${{ github.workspace }}/Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/request.json
+          NATIVE_REQUEST: ${{ github.workspace }}/Tools/AnyEngineValidation/v3_unified_native_20261213/request.json
         run: |
           REQUEST_SHA="$(python3 -I -c 'import hashlib,os,pathlib; p=pathlib.Path(os.environ["NATIVE_REQUEST"]); print(hashlib.sha256(p.read_bytes()).hexdigest())')"
-          python3 -I Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/hosted_native_job.py --request "$NATIVE_REQUEST" --request-sha "$REQUEST_SHA"
+          python3 -I Tools/AnyEngineValidation/v3_unified_native_20261213/hosted_native_job.py --request "$NATIVE_REQUEST" --request-sha "$REQUEST_SHA"
       - name: Retain every original phase and terminal
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9
