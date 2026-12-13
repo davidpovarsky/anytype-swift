@@ -19,8 +19,8 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-APP_SOURCE = "e1f2ad9c880860df873379aac8c264428bffcc95"
-MAP_SHA256 = "1294debf6a9396d067d321721c6b8d1bd644bc8fafad593e6a1b4bb59dab2495"
+APP_SOURCE = "a8fed5eafe7cf4095d087ed4ef913debdba51c3f"
+MAP_SHA256 = "0a1359a6251295b54740b4ca6e667b806400924767585cd34764442b718baaf1"
 PREFIX = "Tools/PinkhaV3OwnershipAcceptance/"
 DOC_PREFIX = "docs/validation/20261213-v3-ownership16/"
 PROFILE = "ownership16-current"

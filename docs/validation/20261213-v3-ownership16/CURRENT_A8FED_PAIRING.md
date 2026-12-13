@@ -1,0 +1,7 @@
+# Ownership16 source pairing for a8fed
+
+App source: `a8fed5eafe7cf4095d087ed4ef913debdba51c3f`. The normal merge retains both the previous Ownership source and the new App source. Historical e1f2/c821 evidence remains unchanged.
+
+All 117 package files, five original contracts and sixteen ownership methods are byte and mode identical to the preceding App source. The package tree remains `afde076160db61054c5e03043cc48851f913eca4`. The only executable verifier changes are APP_SOURCE and its source-map digest; inverse replacement restores the preceding verifier exactly. The map changes only its explicit App source. Nine existing portable controls pass on the new mapping. A preliminary zero-test failure due to the sparse checkout missing the original reader is preserved; the successful invocation uses the original test input variable with five exact Git contracts. No reader or test was edited.
+
+This is source mapping, not an Apple build or test result. The actual external producer must bind the current App source, every physical and transitive compile input, current SDK/Heart, compiler command, compiled sixteen-method selection, owned simulator, strict original xcresult and process return. The former e1f2 SDK transition is not evidence for a8fed. A new actual consumer check and its published source-transition contract are required by the current App producer. No historical installer or result is relabeled. `fullAcceptance` remains false.
