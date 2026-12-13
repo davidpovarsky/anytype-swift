@@ -111,6 +111,9 @@ public final class PinkhaEmbeddedAnyPresentation {
 
     public func resume() { session.resume() }
 
+    /// Forward the same native UI lifetime; no second account or engine state.
+    public var settingsGeneration: UUID { session.settingsGeneration }
+
     public func selectedDestination() async throws -> PinkhaEmbeddedAnyDestinationSelection {
         let selected = try await session.selectedDestination()
         return .init(accountID: selected.accountID, spaceID: selected.spaceID,
