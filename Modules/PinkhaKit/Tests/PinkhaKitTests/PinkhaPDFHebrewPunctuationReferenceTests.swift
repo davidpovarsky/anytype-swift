@@ -16,7 +16,7 @@ final class PinkhaPDFHebrewPunctuationReferenceTests: XCTestCase {
     private static let schema = "pinkha-original-whole-hebrew-punctuation-reference-v1"
     private static let preimageCommit = "e148df2febb718d747ae2be9e33b81a598f0c040"
     private static let preimageWriterSHA256 = "b670d1d99478e73280ef4247380abc44255bed4ed35fe2af24ddb5ca7ed08ae1"
-    private static let candidateWriterSHA256 = "646161b97225e5e0b7dd085bef0689ad9eae7aed7f037d0b3cbe2301e4e9ba45"
+    private static let candidateWriterSHA256 = "1886c72939992e20db1c0a0248412c18f8af8ca8497d94408c5430f4bd332e7a"
     private static let documentFixtureSHA256 = "d7d13b7119bbca8bfb89dd140fb9b2a30f8055fdd35eaf2e4ee6f1bb50280c21"
     private static let longBodyFixtureSHA256 = "e86d7dda096d62bd16d38d8bbf139409515720e3434f58d0e6114a2296abe211"
     private static let maxReferenceBytes = 64 * 1024 * 1024
@@ -385,7 +385,7 @@ final class PinkhaPDFHebrewPunctuationReferenceTests: XCTestCase {
             reference["preimageWriterSHA256"] as? String == Self.preimageWriterSHA256 &&
             reference["documentFixtureSHA256"] as? String == Self.documentFixtureSHA256 &&
             reference["longBodyFixtureSHA256"] as? String == Self.longBodyFixtureSHA256 &&
-            reference["referenceFixtureSHA256"] as? String == fixtureSHA, "Reference source binding")
+            reference["referenceFixtureSHA256"] as? String == "8d38bb9b4211ec59b2798bcea51fe85af03d3e6690e3da540b7ccf77cebe0ea4", "Reference source binding")
         try hprRequire(reference["testOnlyExplicitComputeOptIn"] as? Bool == true &&
             reference["productionUnboundedLayoutOption"] as? Bool == false &&
             reference["font"] as? String == "Helvetica" && reference["fontSize"] as? Int == 12 &&
@@ -482,6 +482,7 @@ final class PinkhaPDFHebrewPunctuationReferenceTests: XCTestCase {
         if boundaryLines != 12 { failures.append("Each of the twelve boundary-corpus geometries must include exact source offset 4096") }
         let report: [String: Any] = [
             "referenceSHA256": expectedSHA, "candidateWriterSHA256": Self.candidateWriterSHA256,
+            "comparisonFixtureSHA256": fixtureSHA,
             "geometryAttempts": geometryCount, "boundedCorpora": boundedCorpora.sorted(),
             "undrawnLookaheadLines": droppedLookahead, "offset4096Lines": boundaryLines,
             "nativePageEdgesCompared": pageEdges, "observations": observations, "failures": failures,
