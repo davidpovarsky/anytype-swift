@@ -196,6 +196,92 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         attachEvidence("authoring-footnote-redone-cold-reopen")
     }
 
+    /// A separate successor selector; the original six-test authoring lane is
+    /// unchanged. Requires the actual app with the original host bridge wired.
+    func testFootnoteNavigatorBodyReferenceCloseAndColdRelaunch() throws {
+        try launchSourceDocument()
+        let anchorText = "Navigator reference " + UUID().uuidString
+        let anchorID = try createBody(anchorText)
+        body(anchorID).doubleTap()
+        try openTool("footnotes")
+        let noteText = "שָׁלוֹם — Navigator note " + UUID().uuidString
+        let editor = app.textViews["pinkha.footnotes.body"]
+        try require(editor.waitForExistence(timeout: 20) && editor.isHittable,
+                    "The original note creation form is missing")
+        editor.tap(); editor.typeText(noteText)
+        try tap("pinkha.footnotes.create")
+        let displayed = app.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", noteText))
+        try require(displayed.firstMatch.waitForExistence(timeout: 40),
+                    "The original native save did not project the new note")
+        let prefix = "pinkha.footnotes.note."
+        let originalRows = app.descendants(matching: .any)
+            .matching(NSPredicate(format: "identifier BEGINSWITH %@", prefix))
+            .allElementsBoundByIndex.filter {
+                $0.label.contains(noteText)
+                    || $0.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", noteText)).firstMatch.exists
+            }
+        let identities = Set(originalRows.map(\.identifier))
+        try require(identities.count == 1, "The saved note must expose one original canonical anchor")
+        let originalID = try XCTUnwrap(identities.first)
+        let anchorUUID = String(originalID.dropFirst(prefix.count))
+        try require(UUID(uuidString: anchorUUID)?.uuidString == anchorUUID,
+                    "The original anchor identifier is not canonical")
+        let rowID = "pinkha-footnote-navigator-row-" + anchorUUID
+        let bar = app.navigationBars["Footnote navigator"]
+        try closeTool(title: "Footnotes")
+
+        try openTool("footnoteNavigator")
+        try tap(rowID)
+        try require(element("pinkha-footnote-navigator-detail").waitForExistence(timeout: 30),
+                    "The new entry did not present the selected original note")
+        attachEvidence("authoring-footnote-navigator-original-row")
+        try tap("pinkha-footnote-navigator-open-body-0")
+        try require(bar.waitForNonExistence(timeout: 30), "Body navigation did not dismiss its actual sheet")
+        try requireCurrentDocument()
+        let bodies = bodyRows(noteText)
+        try require(bodies.firstMatch.waitForExistence(timeout: 30) && bodies.count == 1 && bodies.firstMatch.isHittable,
+                    "The navigator did not reveal the one original native note body")
+        let noteBodyID = bodies.firstMatch.identifier
+        try require(noteBodyID != anchorID, "The note body was replaced by its reference block")
+        try requireBody(anchorID, text: anchorText)
+        attachEvidence("authoring-footnote-navigator-body-handoff")
+
+        try openTool("footnoteNavigator")
+        try tap(rowID)
+        try tap("pinkha-footnote-navigator-open-reference")
+        try require(bar.waitForNonExistence(timeout: 30), "Reference navigation did not dismiss its actual sheet")
+        try requireCurrentDocument()
+        try requireBody(anchorID, text: anchorText, hittable: true)
+        try requireBody(noteBodyID, text: noteText)
+        attachEvidence("authoring-footnote-navigator-reference-handoff")
+
+        try openTool("footnoteNavigator")
+        try tap(rowID)
+        try tap("pinkha-footnote-navigator-close")
+        try require(bar.waitForNonExistence(timeout: 20), "Explicit Close did not retire the navigator sheet")
+        try closeAuthoring()
+        try openTool("footnoteNavigator")
+        try require(element("pinkha-footnote-navigator-select-prompt").waitForExistence(timeout: 30)
+                    && !element("pinkha-footnote-navigator-detail").exists,
+                    "Reopening retained the closed session's selection")
+        try tap(rowID)
+        try tap("pinkha-footnote-navigator-close")
+        try require(bar.waitForNonExistence(timeout: 20), "The replacement navigator did not close")
+        try closeAuthoring()
+
+        try launchSourceDocument()
+        try requireBody(anchorID, text: anchorText)
+        try requireBody(noteBodyID, text: noteText)
+        try openTool("footnoteNavigator")
+        try tap(rowID)
+        try tap("pinkha-footnote-navigator-open-body-0")
+        try require(bar.waitForNonExistence(timeout: 30), "Cold-reopened body navigation did not finish dismissal")
+        try requireCurrentDocument()
+        try requireBody(noteBodyID, text: noteText, hittable: true)
+        try requireBody(anchorID, text: anchorText)
+        attachEvidence("authoring-footnote-navigator-cold-original-identities")
+    }
+
     func testOriginalQuickCaptureDraftSurvivesColdRelaunch() throws {
         try launchSourceDocument()
         try openTool("quickIdeas")
