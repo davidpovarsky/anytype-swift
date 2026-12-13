@@ -272,6 +272,17 @@ class ExactOriginalAdapterTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "beyond SDK formatter rename"):
                 current.validate_compiler_geometry_scope(original, changed)
 
+    def test_async_authoring_teardown_retains_the_original_evidence_call(self):
+        original = current.git(SOURCE, "show", BASE + ":" + current.COMPILER_AUTHORING)
+        selected = original.replace(b"    override func tearDownWithError() throws {",
+                                    b"    @MainActor\n    override func tearDown() async throws {", 1)
+        proof = current.validate_compiler_authoring_scope(original, selected)
+        self.assertTrue(proof["evidenceAndTestBodiesUnchanged"])
+        for changed in (selected.replace(b'attachEvidence("authoring-final-state")', b'return'),
+                        selected.replace(b"timeout: 30", b"timeout: 3"), selected + b"\n"):
+            with self.assertRaisesRegex(ValueError, "beyond MainActor async teardown"):
+                current.validate_compiler_authoring_scope(original, changed)
+
     def test_workspace_directories_are_captured_before_build_and_files_remain_forbidden(self):
         destination = self.root / "workspace-directory-control"
         before = current.prepare_ui_copy(SOURCE, BASE, self.ui_commit, destination,

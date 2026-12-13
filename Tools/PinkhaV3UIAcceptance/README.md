@@ -272,3 +272,13 @@ formatter. The `Set` of frames, uniqueness requirement, geometry checks, origina
 dismissal gesture and cancellation deadline remain unchanged. Pairing admits only
 that one expression rename in `AnytypeComprehensiveAcceptanceUITests.swift`; a
 modified uniqueness or cancellation gate is rejected by focused controls.
+
+The third native attempt (`f856ab57`) compiled both prior repairs and preserved
+all input inventories, then diagnosed an actor hop in Authoring's synchronous
+`tearDownWithError`: its `attachEvidence` method observes the UI on MainActor.
+Only that lifecycle declaration becomes `@MainActor tearDown() async throws`;
+the original evidence call and every test body are byte-identical. XCTest awaits
+its asynchronous teardown after each method. No detached task, skipped evidence,
+`assumeIsolated`, `unchecked Sendable`, or relaxed concurrency mode is introduced.
+Pairing checks the complete file against this one exact hook change. This uses
+Apple's documented [MainActor asynchronous XCTest teardown](https://developer.apple.com/documentation/xctest/set-up-and-tear-down-state-in-your-tests).

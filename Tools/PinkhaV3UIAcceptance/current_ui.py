@@ -57,6 +57,7 @@ STARTUP = "Tools/CurrentAppleValidation/combined_heart_semantics/wave2/torah_ui_
 STAGE1 = "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift"
 COMPILER_SETUP = "PinkhaStage1Acceptance/Tests/HanlinSaveMessageSetupUITests.swift"
 COMPILER_GEOMETRY = "PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift"
+COMPILER_AUTHORING = "PinkhaStage1Acceptance/Tests/PinkhaAuthoringAcceptanceUITests.swift"
 XCODE_WORKSPACE_DIRECTORIES = (
     "project.xcworkspace", "project.xcworkspace/xcshareddata",
     "project.xcworkspace/xcshareddata/swiftpm",
@@ -366,11 +367,23 @@ def validate_compiler_geometry_scope(original, selected):
             "replacement": "NSCoder.string(for:)"}
 
 
+def validate_compiler_authoring_scope(original, selected):
+    """Keep the original evidence body on XCTest's MainActor async teardown."""
+    if selected == original:
+        return {"changed": False, "evidenceAndTestBodiesUnchanged": True}
+    before = b'    override func tearDownWithError() throws {\n        attachEvidence("authoring-final-state")\n    }'
+    after = b'    @MainActor\n    override func tearDown() async throws {\n        attachEvidence("authoring-final-state")\n    }'
+    require(original.count(before) == 1 and selected == original.replace(before, after, 1),
+            "UI authoring lifecycle changed beyond MainActor async teardown")
+    return {"changed": True, "evidenceAndTestBodiesUnchanged": True,
+            "hook": "@MainActor tearDown() async throws"}
+
+
 def validate_ui_pairing(app_source, app_commit, ui_source, ui_commit):
     require(git(ui_source, "merge-base", "--is-ancestor", app_commit, ui_commit) == b"", "UI source must preserve App ancestry")
     changed = git(ui_source, "diff", "--name-only", app_commit, ui_commit).decode().splitlines()
     allowed_prefixes = ("Tools/PinkhaV3UIAcceptance/", "docs/validation/20261213-v3-stage1-settings/")
-    require(all(name in {STAGE1, COMPILER_SETUP, COMPILER_GEOMETRY} or name.startswith(allowed_prefixes) for name in changed),
+    require(all(name in {STAGE1, COMPILER_SETUP, COMPILER_GEOMETRY, COMPILER_AUTHORING} or name.startswith(allowed_prefixes) for name in changed),
             "UI-only pairing contains an App/fixture/dependency change")
     original = git(app_source, "show", app_commit + ":" + STAGE1)
     selected = git(ui_source, "show", ui_commit + ":" + STAGE1)
@@ -386,9 +399,14 @@ def validate_ui_pairing(app_source, app_commit, ui_source, ui_commit):
         git(app_source, "show", app_commit + ":" + COMPILER_GEOMETRY),
         git(ui_source, "show", ui_commit + ":" + COMPILER_GEOMETRY),
     )
+    authoring_scope = validate_compiler_authoring_scope(
+        git(app_source, "show", app_commit + ":" + COMPILER_AUTHORING),
+        git(ui_source, "show", ui_commit + ":" + COMPILER_AUTHORING),
+    )
     return {"appCommit": app_commit, "uiCommit": ui_commit, "changedPaths": changed,
             "originalStartupGuardUnchanged": True, "productSourceDelta": [],
-            "compilerSetupScope": setup_scope, "compilerGeometryScope": geometry_scope}
+            "compilerSetupScope": setup_scope, "compilerGeometryScope": geometry_scope,
+            "compilerAuthoringScope": authoring_scope}
 
 
 def validate_limits(value):
