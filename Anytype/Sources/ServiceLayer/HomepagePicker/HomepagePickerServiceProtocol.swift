@@ -1,7 +1,8 @@
 import Foundation
 import Services
 
-/// The original object creation returned, but setting Home did not return success.
+/// The original object creation returned, but no successful Home result followed.
+/// The object must qualify for the requested Space before setting Home is attempted.
 /// This is retained response information, not a durable outcome or permission to retry.
 struct HomepageCreationFailure: LocalizedError {
     let spaceId: String
@@ -16,7 +17,8 @@ protocol HomepagePickerServiceProtocol: Sendable {
     func setHomepage(spaceId: String, homepage: SpaceHomepage) async throws
 
     /// Creates the homepage object (if needed) and sets it as homepage.
-    /// Throws HomepageCreationFailure when creation returned an object but the
-    /// original setHomepage call threw. Creation errors are propagated unchanged.
+    /// Throws HomepageCreationFailure when the returned object does not qualify
+    /// for this Space or the original setHomepage call threw. Creation errors are
+    /// propagated unchanged.
     func createHomepage(spaceId: String, option: HomepagePickerOption) async throws -> HomepageValue
 }

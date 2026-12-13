@@ -36,6 +36,13 @@ final class HomepagePickerService: HomepagePickerServiceProtocol {
                 createdInContextRef: ""
             )
             do {
+                // Validate the returned object before a second native write.
+                // The creation response does not itself bind its Space to the
+                // request, and an empty object ID is the raw empty Home value.
+                guard !details.id.isEmpty, !spaceId.isEmpty,
+                      details.spaceId.utf8.elementsEqual(spaceId.utf8) else {
+                    throw HomepagePickerServiceError.unexpectedCreatedObject
+                }
                 try await setHomepage(spaceId: spaceId, homepage: .object(objectId: details.id))
             } catch {
                 // The original creation returned this object. A later failure
@@ -47,6 +54,10 @@ final class HomepagePickerService: HomepagePickerServiceProtocol {
             return .object(details: details)
         }
     }
+}
+
+private enum HomepagePickerServiceError: Error {
+    case unexpectedCreatedObject
 }
 
 private extension ObjectHomepageType {

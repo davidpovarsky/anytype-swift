@@ -112,6 +112,81 @@ final class HomepagePickerServiceOutcomeTests: XCTestCase {
         XCTAssertEqual(calls.homepages.map(\.value), [SpaceHomepage.widgets.rawValue])
     }
 
+    func testMissingCreatedIdentityNeverWritesHomepage() async {
+        let original = details()
+        let incomplete = [
+            ObjectDetails(id: "", values: original.values),
+            ObjectDetails(id: original.id, values: original.values.filter { $0.key != "spaceId" })
+        ]
+        for object in incomplete {
+            await assertRejectedCreatedObject(object, requestSpace: "space-A")
+        }
+    }
+
+    func testForeignOrNormalizedEquivalentSpaceNeverWritesHomepage() async {
+        await assertRejectedCreatedObject(details(space: "space-B"), requestSpace: "space-A")
+        let requested = "space-\u{E9}"
+        let returned = "space-e\u{301}"
+        XCTAssertEqual(requested, returned, "Swift String equality normalizes these distinct identifiers")
+        XCTAssertNotEqual(Array(requested.utf8), Array(returned.utf8))
+        await assertRejectedCreatedObject(details(space: returned), requestSpace: requested)
+    }
+
+    func testOriginalConsumerRetainsUnqualifiedReturnWithoutCompletingHome() async {
+        let object = details(space: "space-B")
+        let probe = HomepageOriginalServicesProbe(details: object)
+        let service = HomepagePickerService(objectActionsService: probe, workspaceService: probe)
+        var completions = 0
+        let model = HomepageCreatePickerViewModel(spaceId: "space-A", service: service) { _ in
+            completions += 1
+        }
+        model.selectedOption = .object(.page)
+        model.presentationDidAppear()
+        do {
+            try await model.onCreate()
+            XCTFail("A foreign creation return must not complete Home")
+        } catch let failure as HomepageCreationFailure {
+            XCTAssertEqual(failure.createdObject, object)
+        } catch {
+            XCTFail("The original creation return was discarded: \(error)")
+        }
+        XCTAssertEqual(model.phase, .uncertain)
+        XCTAssertEqual(model.notice, .unexpectedResult)
+        XCTAssertEqual(model.creationFailure?.createdObject, object)
+        XCTAssertNil(model.actualResult)
+        XCTAssertEqual(completions, 0)
+        XCTAssertFalse(model.dismiss)
+        XCTAssertFalse(model.canSubmit)
+        try? await model.onCreate()
+        try? await model.onNotNow()
+        model.closeWithoutChangingHomepage()
+        XCTAssertTrue(model.dismiss)
+        let calls = await probe.snapshot()
+        XCTAssertEqual(calls.events, ["create"])
+        XCTAssertEqual(calls.creates.count, 1)
+        XCTAssertTrue(calls.homepages.isEmpty)
+        XCTAssertEqual(completions, 0)
+    }
+
+    private func assertRejectedCreatedObject(_ object: ObjectDetails, requestSpace: String) async {
+        let probe = HomepageOriginalServicesProbe(details: object)
+        let service = HomepagePickerService(objectActionsService: probe, workspaceService: probe)
+        do {
+            _ = try await service.createHomepage(spaceId: requestSpace, option: .object(.page))
+            XCTFail("An unqualified creation return must not reach the Home write")
+        } catch let failure as HomepageCreationFailure {
+            XCTAssertEqual(failure.createdObject, object)
+            XCTAssertEqual(Array(failure.spaceId.utf8), Array(requestSpace.utf8))
+        } catch {
+            XCTFail("The original creation return was discarded: \(error)")
+        }
+        let calls = await probe.snapshot()
+        XCTAssertEqual(calls.events, ["create"])
+        XCTAssertEqual(calls.creates.count, 1)
+        XCTAssertEqual(calls.creates.first?.space, requestSpace)
+        XCTAssertTrue(calls.homepages.isEmpty)
+    }
+
     private func details(space: String = "space-A") -> ObjectDetails {
         ObjectDetails(id: "created-home", values: [
             "spaceId": Google_Protobuf_Value(stringValue: space),
