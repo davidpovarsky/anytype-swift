@@ -82,7 +82,9 @@ final class SetObjectCreationSettingsInteractor: SetObjectCreationSettingsIntera
         self.dataView = setDocument.view(by: viewId)
         self.defaultTemplateId = dataView.defaultTemplateID ?? ""
         
-        let defaultObjectType = try? setDocument.defaultObjectTypeForActiveView()
+        // The sheet keeps the requested view even if the document changes its
+        // active view before SwiftUI constructs this interactor.
+        let defaultObjectType = try? setDocument.defaultObjectTypeForView(dataView)
         let defaultObjectTypeID = defaultObjectType?.id ?? ""
         if defaultObjectTypeID.isEmpty {
             anytypeAssertionFailure("Couldn't find default object type", info: ["setId": setDocument.objectId])
