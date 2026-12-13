@@ -316,6 +316,26 @@ change. The suite now contains 12 distinct controls; the original 11-result
 run and this focused successor run are recorded separately, without claiming
 that the full suite or any Mac phase ran a second time.
 
+Noga completed an independent source review of the final mode
+`09a31b79073a533831f0105ae82ac178c82cfed8d537bee9a0e43c96292832c6`
+and runner `f16e322ba383949ef6609969ee374689f24f662dff0e318ab9ce5645a3cb12c6`.
+She compared the current graph adapter with the complete original checkout
+method, checked the two closed package-path projections and relative local
+package mapping, and compared the reused actual-toolchain and public-approval
+bodies with their originals. She also reviewed the phase projection,
+`application_mode` wiring and explicit Git-link custody. She found no concrete
+blocking source issue in that scope. Her result is **SOURCE_CLEAR**, not native
+execution or activation. Root's separate review covers the explicit local CMS
+proof/admission/preflight and the corrected memory binding. Both reviews retain
+the actual missing Main grant and the current disabled-LAN product gap.
+
+The executable source and both inactive templates were published without
+modifying any old file in commit
+`f789e8dd8be4a874cc1f563ab244edbad8907405`, parent
+`c5ccfee24fe155b7e44e2dc1d3fa298f78575415`. The remote branch readback matched the
+new commit and the worktree was clean. This later peer-review record is a
+documentation-only follower; it does not change those executable bytes.
+
 ```text
 python3 -B Tools/OwnerRelease/tests/test_v3_release_mode.py
   --original-source exact-original-App-source
