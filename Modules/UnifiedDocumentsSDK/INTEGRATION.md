@@ -111,6 +111,62 @@ full macOS/iOS execution, release approvals, and reversible migration acceptance
 Native engine/HTTP/network test evidence is coordinated by the PRO-02 root.
 The SDK fixture tests do not qualify those separate product gates.
 
+## Explicit managed attachment recovery
+
+After `attachAsset(to:operationID:fileURL:name:mime:serverReadableConsent:)`
+has an uncertain outcome, retain its original snapshot, operation UUID, file
+bytes, name, MIME and consent. Call the additive, explicitly selected API:
+
+```swift
+let originalReceipt = try await adapter.reconcileAssetAttachment(
+    to: originalSnapshot,
+    operationID: originalOperationID,
+    fileURL: originalSelectedFile,
+    name: originalName,
+    mime: originalMIME,
+    serverReadableConsent: true
+)
+```
+
+This is an API on `ManagedDocumentsAdapter`, matching its existing attachment
+entry. It does not change `UnifiedDocumentsStore`, introduce a native capability
+bit, or add a second attachment journal. The original Host service and native
+workspace facade expose `reconcileManagedAssetAttachment` with the corresponding
+object ID, original `ifVersion`, mutation UUID and selection arguments. The
+facade keeps that operation inside the existing presentation cancellation slot.
+Consumers must adopt the producer commit containing these APIs; an older SDK
+pin cannot be inferred to provide them.
+
+The original protected `fileAttachment` journal owns the operation. The original
+domain/key and fingerprint still bind the account/Space, operation UUID, object,
+version, exact filename bytes, MIME, byte count and content SHA-256. The selected
+file is read through the original bounded, non-symlink source reader. A changed
+selection under the same UUID is a conflict, including a refreshed version.
+Consent must still be present before the file is opened.
+
+If the journal has no identical operation, the method returns `nil` without
+reserving an intention or sending any attachment request. Nil is not permission
+to retry with a new UUID. An existing intention sends the original request with
+`reconcileOnly: true`; an absent or unresolved native receipt remains an error.
+There is no fallback to fresh dispatch. A returned receipt has passed the
+original file ID/metadata binding and download size/digest verification.
+
+The document may have a newer editor version, because status does not write the
+current document. The original snapshot must still match the selected account,
+workspace, Space, owner generation, native run and signed logical identity.
+Revoked or replaced owners are rejected; this entry does not authorize replay
+across an owner replacement. The original `attachAsset` method continues to
+require its current snapshot CAS for a fresh attachment. Consumers explicitly
+choose recovery after an uncertain outcome and must not treat historical asset
+status as an acknowledgement of a new editor write or remote peer convergence.
+
+Focused acceptance is separated: Host tests use the actual protected journal,
+file source and application lease with controlled transport replies; SDK tests
+cover the adapter's stale-version and current-owner boundaries. The public API
+compile fixture proves external visibility only. Native storage/HTTP, mounted
+Notebook behavior and whole-application acceptance require their original
+runtime fixtures and are not established by those focused tests.
+
 ## 0.1.1 external text recovery
 
 After `apply(edit)` becomes uncertain, retain that exact `UnifiedTextEdit` and call

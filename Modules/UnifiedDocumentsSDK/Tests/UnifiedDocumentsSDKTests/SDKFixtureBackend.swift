@@ -17,6 +17,10 @@ actor SDKFixtureState {
     var loseNext = false
     var writes = 0
     var assetReads = 0
+    var assetAttachmentCalls: [SDKAssetAttachmentCall] = []
+    var assetRecoveryCalls: [SDKAssetAttachmentCall] = []
+    var recoveredAsset: AnyManagedAssetReference?
+    var revokeAfterAssetRecovery = false
     var sent: [AnyJSON] = []
     var mutations: [String: AnyJSON] = [:]
     var mutationRequests: [String: AnyJSON] = [:]
@@ -207,6 +211,22 @@ actor SDKFixtureState {
     }
 
     func readAsset() throws -> Data { try validate(); assetReads += 1; return Data("asset".utf8) }
+
+    func configureAssetRecovery(_ asset: AnyManagedAssetReference?, revokeAfter: Bool = false) {
+        recoveredAsset = asset; revokeAfterAssetRecovery = revokeAfter
+    }
+    func assetCalls() -> (attach: [SDKAssetAttachmentCall], recover: [SDKAssetAttachmentCall]) {
+        (assetAttachmentCalls, assetRecoveryCalls)
+    }
+    func attachAsset(_ call: SDKAssetAttachmentCall) throws -> AnyManagedAssetReference {
+        try validate(); assetAttachmentCalls.append(call)
+        throw UnifiedDocumentFailure.unsupported(.attachAsset)
+    }
+    func reconcileAssetAttachment(_ call: SDKAssetAttachmentCall) throws -> AnyManagedAssetReference? {
+        try validate(); assetRecoveryCalls.append(call)
+        if revokeAfterAssetRecovery { allow = false }
+        return recoveredAsset
+    }
 }
 
 struct SDKFixtureBackend: ManagedDocumentsBackend {
@@ -239,7 +259,13 @@ struct SDKFixtureBackend: ManagedDocumentsBackend {
     func listAssets(objectID: String, after: String?) async throws -> UnifiedAssetPage { .init(assets: [], nextCursor: nil) }
     func attachAsset(objectID: String, ifVersion: String, mutationID: UUID, fileURL: URL,
                      name: String, mime: String, consent: Bool) async throws -> AnyManagedAssetReference {
-        throw UnifiedDocumentFailure.unsupported(.attachAsset)
+        try await state.attachAsset(.init(objectID: objectID, ifVersion: ifVersion, mutationID: mutationID,
+            fileURL: fileURL, name: name, mime: mime, consent: consent))
+    }
+    func reconcileAssetAttachment(objectID: String, ifVersion: String, mutationID: UUID, fileURL: URL,
+                                   name: String, mime: String, consent: Bool) async throws -> AnyManagedAssetReference? {
+        try await state.reconcileAssetAttachment(.init(objectID: objectID, ifVersion: ifVersion,
+            mutationID: mutationID, fileURL: fileURL, name: name, mime: mime, consent: consent))
     }
     func readAsset(_ asset: AnyManagedAssetReference) async throws -> Data { try await state.readAsset() }
     func unifiedCapabilities() async throws -> AnyJSON { try await state.capabilities() }

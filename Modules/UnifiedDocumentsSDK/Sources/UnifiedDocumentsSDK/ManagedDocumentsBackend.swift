@@ -28,6 +28,8 @@ protocol ManagedDocumentsBackend: Sendable {
     func listAssets(objectID: String, after: String?) async throws -> UnifiedAssetPage
     func attachAsset(objectID: String, ifVersion: String, mutationID: UUID, fileURL: URL,
                      name: String, mime: String, consent: Bool) async throws -> AnyManagedAssetReference
+    func reconcileAssetAttachment(objectID: String, ifVersion: String, mutationID: UUID, fileURL: URL,
+                                   name: String, mime: String, consent: Bool) async throws -> AnyManagedAssetReference?
     func readAsset(_ asset: AnyManagedAssetReference) async throws -> Data
     func editorMode(objectID: String) async throws -> AnyManagedDocumentEditorModeObservation
     func unifiedCapabilities() async throws -> AnyJSON
@@ -81,11 +83,21 @@ struct OriginalManagedDocumentsBackend: ManagedDocumentsBackend {
     func readAsset(_ asset: AnyManagedAssetReference) async throws -> Data {
         try await service.readManagedAsset(asset)
     }
+
+    func reconcileAssetAttachment(objectID: String, ifVersion: String, mutationID: UUID, fileURL: URL,
+                                   name: String, mime: String, consent: Bool) async throws -> AnyManagedAssetReference? {
+        try await service.reconcileManagedAssetAttachment(objectID: objectID, ifVersion: ifVersion,
+            mutationID: mutationID, fileURL: fileURL, name: name, mime: mime, consent: consent)
+    }
 }
 
 extension ManagedDocumentsBackend {
     // Old test seams have no native network authority and cannot admit source-v1.
     var nativeNetworkID: String? { nil }
+    func reconcileAssetAttachment(objectID: String, ifVersion: String, mutationID: UUID, fileURL: URL,
+                                   name: String, mime: String, consent: Bool) async throws -> AnyManagedAssetReference? {
+        throw UnifiedDocumentFailure.unsupported(.attachAsset)
+    }
     func editorMode(objectID: String) async throws -> AnyManagedDocumentEditorModeObservation {
         throw UnifiedDocumentFailure.unsupported(.read)
     }
