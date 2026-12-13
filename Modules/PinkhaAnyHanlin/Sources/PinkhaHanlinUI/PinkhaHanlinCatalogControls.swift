@@ -49,37 +49,26 @@ struct PinkhaHanlinCatalogControls: View {
         .sheet(item: $route) { destination in
             if let catalog = presentation.applicationCatalog {
                 Group {
-                    if destination == .models {
-                        // The original ModelsView already owns its NavigationStack.
-                        // The host supplies dismissal without nesting another stack.
-                        VStack(spacing: 0) {
-                            HStack {
-                                Spacer()
-                                Button(PinkhaHanlinStrings.close) { route = nil }
-                            }.padding()
-                            HanlinApplicationPanelView(context: catalog, panel: .models)
-                        }
-                    } else {
+                    if destination == .picker {
                         NavigationStack {
-                            Group {
-                                if destination == .picker {
-                                    HanlinModelPickerView(context: catalog,
-                                        selection: Binding(get: { presentation.selectedCatalogModel?.id },
-                                                           set: { _ in }),
-                                        onSelect: { selected in
-                                            presentation.selectCatalogModel(selected)
-                                            route = nil
-                                        })
-                                } else {
-                                    HanlinApplicationPanelView(context: catalog, panel: .providers)
-                                }
-                            }
+                            HanlinModelPickerView(context: catalog,
+                                selection: Binding(get: { presentation.selectedCatalogModel?.id },
+                                                   set: { _ in }),
+                                onSelect: { selected in
+                                    presentation.selectCatalogModel(selected)
+                                    route = nil
+                                })
                             .toolbar {
                                 ToolbarItem(placement: .cancellationAction) {
                                     Button(PinkhaHanlinStrings.close) { route = nil }
                                 }
                             }
                         }
+                    } else {
+                        PinkhaHanlinCatalogSettingsView(
+                            panel: destination == .models ? .models : .providers,
+                            catalog: catalog,
+                            onDone: { route = nil })
                     }
                 }
                 .environment(\.locale, Locale(identifier: presentation.session.context.localeIdentifier))

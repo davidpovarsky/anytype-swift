@@ -2321,3 +2321,14 @@ producer remains an explicit deployment/contract P0. See
 - Concrete source gap: ObjectDetails protobuf conversion validates ID but not the requested Space. createHomepage used the returned ID for a second native Home write before its original consumer validated the result. An incomplete or foreign returned object could therefore reach that write. The native ID parser already rejects missing IDs; the service protocol can also return manually constructed ObjectDetails. No native reproduction is claimed.
 - The service now checks nonempty returned ID and request Space plus exact raw UTF8 Space equality before setHomepage. It retains the original returned details and request in HomepageCreationFailure on rejection. Existing consumer unexpectedResult/uncertainty and duplicate suppression apply; no Home success, second write, rollback, automatic retry, navigation, new store or durable recovery is added.
 - Three new genuine App methods cover missing ID/Space, foreign/canonically-equivalent Space, and the original service-to-ViewModel path. The prior five service methods and both complete original lifecycle fixture files remain unchanged: Home total is 8 + 36 + 44 = 88 authored methods. Swift/App/native/UI/device execution is NOT_RUN. Source checks and exact contract hashes are in docs/validation/20261213-v3-home-return-scope/.
+
+
+## Pinkha V3 — original local Hanlin Settings (2026-12-13)
+
+Owner: Noga under Shira, conversation conv-49d39a71127443fc99200a3cd6820598. Isolated base3be47afe643dfcc997013db4bd225c1f2226cbd0.
+
+Two original SettingsSectionItemView rows open the existing Hanlin model and provider panels from the Application section in Heart and embedded Any. Both use the original shared HanlinApplicationContext, its application catalog and original provider Keychain/UI. Chat catalog management reuses the same panel presentation. Model picker behavior, source validation and chat/session authority remain unchanged. ExternalBridge OAuth is a separate configuration contract and is not a prerequisite for the local catalog. No new credential UI, storage, registry, endpoint, grant or transport is introduced.
+
+SettingsView receives only the original rows and their sheet; PinkhaEngineSceneView receives one row-group call. Existing Anytype layout, external connection Settings, engine/account/Space lifetime handling and all historical appendices remain. Semantic accessibility IDs identify the two real destinations, dismissal and retry.
+
+Ayala independently reviewed all four product deltas against3be: SOURCE_CLEAR. Source integrity and diff checks are recorded in docs/validation/20261213-v3-local-hanlin-settings/. Apple compilation, actual native Settings/provider/model behavior, credential-generation behavior, activity strip, RTL/accessibility and TestFlight remain NOT_RUN for this candidate. No source check is product acceptance.

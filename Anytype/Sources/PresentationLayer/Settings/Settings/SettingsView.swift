@@ -1,6 +1,7 @@
 import SwiftUI
 import AnytypeCore
 import HanlinExternalBridgeUI
+import PinkhaHanlinUI
 
 struct SettingsView: View {
 
@@ -33,6 +34,8 @@ struct SettingsView: View {
                     )
                     
                     SectionHeaderView(title: Loc.application)
+
+                    PinkhaHanlinLocalSettingsRows()
 
                     if hanlinBridgeOwner != nil {
                         SettingsSectionItemView(
@@ -174,6 +177,28 @@ struct SettingsView: View {
                     .frame(width: NavigationHeaderConstants.buttonSize, height: NavigationHeaderConstants.buttonSize)
             }
             .glassEffectInteractiveIOS26(in: Circle())
+        }
+    }
+}
+
+
+/// The original Hanlin panels are destinations of native Settings in either
+/// engine. No active editor, external OAuth connection or new key store is needed.
+@MainActor
+struct PinkhaHanlinLocalSettingsRows: View {
+    @State private var panel: PinkhaHanlinCatalogSettingsPanel?
+
+    var body: some View {
+        ForEach(PinkhaHanlinCatalogSettingsPanel.allCases) { destination in
+            SettingsSectionItemView(
+                name: destination.title,
+                imageAsset: destination == .providers ? .Settings.keychainPhrase : .X24.experimentalFeatures,
+                onTap: { panel = destination }
+            )
+            .accessibilityIdentifier("pinkha.hanlin.settings." + destination.rawValue)
+        }
+        .sheet(item: $panel) { destination in
+            PinkhaHanlinCatalogSettingsView(panel: destination, onDone: { panel = nil })
         }
     }
 }
