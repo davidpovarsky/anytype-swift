@@ -1,0 +1,129 @@
+{
+  "AppleCompilation": "NOT_RUN",
+  "allOtherPlistValuesIdentical": true,
+  "appTestMethods": 4,
+  "appTests": "NOT_RUN",
+  "bonjourServicesAfter": [
+    "_anytype._tcp",
+    "_any._tcp",
+    "_pulse._tcp"
+  ],
+  "bonjourServicesBefore": [
+    "_anytype._tcp",
+    "_pulse._tcp"
+  ],
+  "deviceLAN": "NOT_RUN",
+  "nativeCommit": "16c5d90bd3393dd19eac8e6f1a69875ea12e45d1",
+  "newABI": "NOT_RUN",
+  "old49dAndCurrentMulticastGatePreserved": true,
+  "originalRegisterPrefix": {
+    "bytes": 291664,
+    "sha256": "fed568194b19802dff635a38f3bf25672f5c14eec92c6555794638b2d62c2fb2",
+    "unchanged": true
+  },
+  "parent": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+  "portableCore": {
+    "exitCode": 0,
+    "passed": 13,
+    "race": true,
+    "resultSHA256": "2fb52b06db85f5eee78887323d577bfa49fcfd29a2dff14cb89059834f2f477d",
+    "scope": "stdlib product-core package only",
+    "tests": 13
+  },
+  "preserved": {
+    "allOtherExistingPaths": true,
+    "entitlementsAndReleaseFlagsChanged": false,
+    "newNativeBinarySelected": false,
+    "originalBonjourEngineChanged": false,
+    "originalSDKContract": {
+      "blob": "b6af897668b02527bbb7832289c73b0266dc2d0e",
+      "kind": "blob",
+      "mode": "100644"
+    },
+    "packageAndLockFiles": 165,
+    "pinkhaKitFiles": 363
+  },
+  "products": {
+    "Anytype/Sources/ApplicationLayer/AppConfigurators/Configurators/GlobalServicesConfiguration.swift": {
+      "after": {
+        "bytes": 2279,
+        "gitBlob": "7adcb413690bb3f0489be89912ee75783b61906d",
+        "mode": "100644",
+        "sha256": "fa3fb90b4ba1e90c2497b1ad8178845599aeaec52b3b8612c19a58224cdb8278"
+      },
+      "before": {
+        "blob": "bb828f5a149e60a2a8df6f9f43001c07a42a8413",
+        "bytes": 1798,
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "d5540dbbbba5ceaf16f75a18bca51314d5e1f704a04f455731141c484ef6ab79"
+      }
+    },
+    "Anytype/Sources/ServiceLayer/LocalDiscovery/AnyBonjourDiscoveryHost.swift": {
+      "after": {
+        "bytes": 2310,
+        "gitBlob": "8e8bfdd20b93adf8d3e864c380d4bdd21ee20d74",
+        "mode": "100644",
+        "sha256": "c853ed85d195139d4ab3f6e21408ca64643db62264ff61187b515d49f6e69101"
+      },
+      "before": null
+    },
+    "Anytype/Sources/ServiceLayer/LocalDiscovery/BonjourDiscoveryService.swift": {
+      "after": {
+        "bytes": 4667,
+        "gitBlob": "29b9d98233e2866cd65c40b3cc94b4df8231a5e7",
+        "mode": "100644",
+        "sha256": "623a64915b85ced88076011a4ff19260fc63623ba3e40bc29ccc1b59214a5d92"
+      },
+      "before": {
+        "blob": "52e3dc1916c119ae71caa93ca2cdf4a89f97b3e9",
+        "bytes": 3666,
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "2fc4f7a5e0d59f0b5965ab128f683c6330619181af52dbfff28eead11c523338"
+      }
+    },
+    "Anytype/Supporting files/Info.plist": {
+      "after": {
+        "bytes": 6428,
+        "gitBlob": "1e67d8852ababb67404997e977206355260bff3d",
+        "mode": "100644",
+        "sha256": "1edcf9ba255fb6d23c69c7c428d9af0a4e82deba9423a69ee2a639474132d80a"
+      },
+      "before": {
+        "blob": "6863974b8141ee67caa432a53412c678c935ac43",
+        "bytes": 6399,
+        "kind": "blob",
+        "mode": "100644",
+        "sha256": "52573c9db7ce3aec220715a844287081b494c665d9fa0a947eeeb5c783feacee"
+      }
+    },
+    "AnytypeTests/AnyBonjourDiscoveryLifetimeTests.swift": {
+      "after": {
+        "bytes": 5119,
+        "gitBlob": "f8426913e43ac5b1805d7fdc84a05518edae8f26",
+        "mode": "100644",
+        "sha256": "931d4a0ecae8a43eddd49a36f25c65fa70275ed0fd2bbddabbd486377cf4cfc1"
+      },
+      "before": null
+    },
+    "Modules/ProtobufMessages/Sources/AnyDiscoveryProxyAdapter.swift": {
+      "after": {
+        "bytes": 4057,
+        "gitBlob": "7508b95bd0c21057bdbab48025798ecdb1e53eea",
+        "mode": "100644",
+        "sha256": "ffdc170514a1abe079932323399eb4894c1612dd27c368db5e7afa1d04e011e2"
+      },
+      "before": null
+    }
+  },
+  "requiredCommonSQCExport": "ServiceAccountGlobalP2PSet",
+  "reviews": {
+    "AyalaGo": "SOURCE_CLEAR; missing nil callbacks corrected before publication",
+    "AyalaSwift": "SOURCE_CLEAR; queue/lifetime/bootstrap/Info and four tests; actual Mobile ABI not generated"
+  },
+  "schema": "pinkha-any-bonjour-source-checks-v1",
+  "sourceOnly": true,
+  "sourcePreparation01": "Failed before Git mutation: verifier incorrectly required new service at array end. Original relative order and sole new item now checked; product bytes unchanged.",
+  "whitespaceScope": "All App paths except the byte-exact embedded native Git patch; original native source diff is checked independently. Patch context-space followed by Go tab is evidence syntax, preserved unchanged."
+}

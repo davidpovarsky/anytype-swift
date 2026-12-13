@@ -1,0 +1,76 @@
+{
+  "base": "75d80ae8e6246b8313dbf5f10270a7a621618efe",
+  "commit": "16c5d90bd3393dd19eac8e6f1a69875ea12e45d1",
+  "tree": "12119f50833c54dc13e5e153b1a98f901771f393",
+  "branch": "codex/pinkha-v3-noga-ios-discovery-20261213",
+  "gitDirectory": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71.git",
+  "scope": "native source candidate only; no live source or native artifact changed",
+  "sourcePaths": [
+    {
+      "path": "any/internal/platformdiscovery/driver.go",
+      "mode": "100644",
+      "gitBlob": "cf5bb6cfdd6ff6a13dd377e9039aff5ad9a35693",
+      "bytes": 6735,
+      "sha256": "2e23c7ecb4ff1cc25b1888194f24a4c4999a5b2838919ca363d0fd5843520b50"
+    },
+    {
+      "path": "any/internal/platformdiscovery/driver_test.go",
+      "mode": "100644",
+      "gitBlob": "f408fa9b52c83c87cea4dd376ee3db31d74b4e5b",
+      "bytes": 12758,
+      "sha256": "9c3d822828218c4aeda62474df78bb41ab1df2615e07ae1064a7bb159642a5fe"
+    },
+    {
+      "path": "any/mobile/android/discovery.go",
+      "mode": "100644",
+      "gitBlob": "5c22e7f607e4ecb7309c00e2f515a4e038f51016",
+      "bytes": 4093,
+      "sha256": "407d906734bd40df34450672c94cfd82a2dcd32dee886fc00bfd374dbbca702c"
+    },
+    {
+      "path": "any/mobile/android/mobile.go",
+      "mode": "100644",
+      "gitBlob": "aae2cff878fd11a6344c70fbe65cce63a3814367",
+      "bytes": 5529,
+      "sha256": "7bf7aa3cdfd41cff4f629ffd350dcea0ea395aec4dc427442a47a1d1a9251d7b"
+    },
+    {
+      "path": "any/mobile/android/network_binding.go",
+      "mode": "100644",
+      "gitBlob": "da1dd10a86b6ac91dbdfd29fc582bbd2ed903505",
+      "bytes": 1269,
+      "sha256": "11419b658e26413459efcfcd71c30d5d8b82272424a0f44d5927398d6c7ed1ba"
+    }
+  ],
+  "unchangedOriginalManifestFiles": 5131,
+  "modifiedOriginalManifestFiles": [
+    "any/mobile/android/mobile.go",
+    "any/mobile/android/network_binding.go"
+  ],
+  "addedManifestFiles": [
+    "any/internal/platformdiscovery/driver.go",
+    "any/internal/platformdiscovery/driver_test.go",
+    "any/mobile/android/discovery.go"
+  ],
+  "inventory": {
+    "path": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/native-source-publication/NATIVE-SOURCE-INVENTORY.json",
+    "bytes": 865094,
+    "sha256": "fdf2109fc128ef77ff20ef529c9a8e1e140d1b3695694ad5f18235496feb64d0"
+  },
+  "bundle": {
+    "path": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/native-source-publication/Pinkha_Native_Any_Bonjour.bundle",
+    "bytes": 8160,
+    "sha256": "4a5bbdb55e3eb4fbd9f4fe2257f466e693758b8b66d49814b6739ebb8f56c3b5",
+    "verifyExit": 0,
+    "prerequisite": "75d80ae8e6246b8313dbf5f10270a7a621618efe"
+  },
+  "portableCoreTest": {
+    "path": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/core-test-attempt02/RESULT.json",
+    "sha256": "2fb52b06db85f5eee78887323d577bfa49fcfd29a2dff14cb89059834f2f477d",
+    "pass": true,
+    "tests": 13,
+    "race": true,
+    "scope": "std-library platformdiscovery package, not full SDK/gomobile or Apple"
+  },
+  "peerReview": "Ayala SOURCE_CLEAR for Go callback/cancel/lifetime after nil callback guard; no independent native claim"
+}

@@ -1,0 +1,285 @@
+{
+  "additiveNativeRequirements": {
+    "complete49dPublicAPIInventoryComparison": true,
+    "functions": [
+      "MobileSetDiscoveryProxy",
+      "ServiceAccountGlobalP2PSet"
+    ],
+    "generatedInterfaces": [
+      "MobileDiscoveryProxyProtocol",
+      "MobileDiscoverySessionProtocol",
+      "MobileDiscoveryObserverProtocol",
+      "MobileObservationResultProtocol"
+    ],
+    "interfaceNamesStatus": "EXPECTED_GOMOBILE_NAMES_REQUIRING_ACTUAL_GENERATION_AND_SWIFT_TYPECHECK",
+    "singleGoRuntime": true
+  },
+  "applicationBuilds": 0,
+  "builderParameters": {
+    "deploymentTarget": "18.4",
+    "gomobileModule": "golang.org/x/mobile",
+    "gomobileVersion": "v0.0.0-20260508232728-bebd421c7fa8",
+    "packages": [
+      "github.com/anyproto/anytype-heart/clientlibrary/service",
+      "github.com/anyproto/anytype-heart/core",
+      "github.com/anyproto/any/mobile/android"
+    ],
+    "tags": [
+      "mobile",
+      "nogrpcserver",
+      "gomobile",
+      "nowatchdog",
+      "nosigar",
+      "nomutexdeadlockdetector",
+      "timetzdata",
+      "rasterizesvg",
+      "pinkha_loaded_account_witness"
+    ],
+    "targets": [
+      "iossimulator/arm64",
+      "ios/arm64"
+    ],
+    "toolchain": "go1.27.4"
+  },
+  "consumerBase": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+  "currentMulticastGate": "REMAINS_BINDING_FOR_SELECTED_49d_ARTIFACT",
+  "liveAppAndSDKChanged": false,
+  "nativeCandidate": {
+    "bundleSHA256": "4a5bbdb55e3eb4fbd9f4fe2257f466e693758b8b66d49814b6739ebb8f56c3b5",
+    "commit": "16c5d90bd3393dd19eac8e6f1a69875ea12e45d1",
+    "fileCount": 5136,
+    "inventorySHA256": "fdf2109fc128ef77ff20ef529c9a8e1e140d1b3695694ad5f18235496feb64d0",
+    "parent": "75d80ae8e6246b8313dbf5f10270a7a621618efe",
+    "tree": "12119f50833c54dc13e5e153b1a98f901771f393"
+  },
+  "originalAdmission": {
+    "actualCIIdentityRequired": true,
+    "concurrentGrowthReserveBytes": 536870912,
+    "developerDir": "/Applications/Xcode_27.app/Contents/Developer",
+    "goJobs": 2,
+    "minimumFreeBytesBeforeNative": 25769803776,
+    "newPaidRunnerRequested": false,
+    "platform": "Darwin arm64",
+    "python": "3.12",
+    "sdkVersion": "27.0",
+    "xcode": "Xcode 27.0\nBuild version 27A266a"
+  },
+  "originalInputAssets": {
+    "baseArchive": {
+      "artifact": {
+        "bytes": 26130845,
+        "sha256": "c70592e4ae160cbb5cb8eda3cb1caed08f727476a5c9fac7c207593cd9315830",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/809872854"
+      },
+      "relativePath": "source/native-source.tar.gz"
+    },
+    "baseManifest": {
+      "artifact": {
+        "bytes": 818991,
+        "sha256": "8ac407e75a4bfb42c359a2f72b3822c44990caedf2351d00d78315de5c96a04b",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/809873505"
+      },
+      "relativePath": "source/base-manifest.json"
+    },
+    "currentDeltaArchive": {
+      "artifact": {
+        "bytes": 2272966,
+        "sha256": "a4ae3d6ea0e35c3e85d1a0cbfcd7492fea6d56e186fbd71eac6e09bcc6fb547c",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/809873662"
+      },
+      "relativePath": "source/current-delta.tar.gz"
+    },
+    "e305Manifest": {
+      "artifact": {
+        "bytes": 850421,
+        "sha256": "e30582913f15cecee4732b9cc41ad23662c8d38832b97389ea991ad17d01fb07",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/809873822"
+      },
+      "relativePath": "source/e305-manifest.json"
+    },
+    "e305Overlay": {
+      "artifact": {
+        "bytes": 1395090,
+        "sha256": "38028c6869f6654989dd0033d7311241b29571928efcccca9f6231a64c5d6bf1",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/809873911"
+      },
+      "relativePath": "source/e305-overlay.json"
+    },
+    "goArchive": {
+      "artifact": {
+        "bytes": 68231011,
+        "sha256": "91a44a2b8a716600ad94a4f143e156116620db8828086a6e3602291be9bd0bb4",
+        "url": "https://go.dev/dl/go1.27.4.darwin-arm64.tar.gz"
+      },
+      "relativePath": "toolchains/go1.27.4.darwin-arm64.tar.gz"
+    },
+    "nativeDependenciesArchive": {
+      "artifact": {
+        "bytes": 55038316,
+        "sha256": "a20d84bcffa31bab35909ad0555142ec5b1f54f07c1482fb023675ad81309159",
+        "url": "https://api.github.com/repos/davidpovarsky/anytype-swift/releases/assets/809874068"
+      },
+      "relativePath": "native/native-dependencies.tar.gz"
+    }
+  },
+  "originalProducer": {
+    "caller": {
+      "bytes": 29814,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/hosted_native_job.py",
+      "sha256": "353cb1ec2b8b91dfaf7b6d09956761419ef8673bf8ce3d3a0a5b0571ca7fd1ad"
+    },
+    "currentRunnerAvailability": "NOT_VERIFIED",
+    "head": "6f857df53f1c3541a813ddce0b2d615740d8c62a",
+    "jobId": 141511502422,
+    "observedExistingLabel": "xcode-27",
+    "observedRunner": "GitHub Actions 1000027591",
+    "originalControls": {
+      "assemble_current_native.py": {
+        "bytes": 16477,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/assemble_current_native.py",
+        "sha256": "76181160641ee53fcf69ffe5167da438a27e9348aea85418fadb0dabd1f92956"
+      },
+      "collect_current_originals.py": {
+        "bytes": 11587,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/collect_current_originals.py",
+        "sha256": "3a961cbbe4f58dd51ea5d4fbfd4232c9777e9307b969f000a7e0a26c72c17387"
+      },
+      "current_native_graph.py": {
+        "bytes": 11433,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/current_native_graph.py",
+        "sha256": "ccbdc807aeff72cce47266818c1fc900f12a5954181a661074e2e4fdbdb3e8b0"
+      },
+      "hosted_native_inputs.py": {
+        "bytes": 26097,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/hosted_native_inputs.py",
+        "sha256": "565c546496be63e4bd69730be6aaedac781da0034a765141dc68cc8065aab7f1"
+      },
+      "native_dependencies.py": {
+        "bytes": 6023,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/native_dependencies.py",
+        "sha256": "0c817669ad5c5868d3ad81ce9e8e19d5b308591a1763781b6ed3960cefb1811d"
+      },
+      "native_gateway.py": {
+        "bytes": 12686,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/native_gateway.py",
+        "sha256": "99e24a1af934b56212f56fa235b87d1b64bce0936c367b94f4cc26beb9155f5a"
+      },
+      "native_resource_budget.py": {
+        "bytes": 22378,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/native_resource_budget.py",
+        "sha256": "b00ad6a6bf9117b3124bc38cc531394b333ab0fef73ea2e40b5eb7d5dbe1391a"
+      },
+      "owned73bb.py": {
+        "bytes": 63344,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/owned73bb.py",
+        "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+      },
+      "run_current_native.py": {
+        "bytes": 32456,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/run_current_native.py",
+        "sha256": "65ad6f5fbe5bdad44c8025062ce5cf687c30426675a988662ae7f2c2cf4230d4"
+      },
+      "runtime18_commands.py": {
+        "bytes": 8946,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/runtime18_commands.py",
+        "sha256": "5af2849c631281b7cc2378d19e783d2cdb3a315e0cdd472e20ccd6fde0bf3cc3"
+      },
+      "runtime_go.py": {
+        "bytes": 12982,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/runtime_go.py",
+        "sha256": "3ce877cee83c3fe94f28c0bb67386ca46c891b391973abda3e781b0798febac2"
+      },
+      "runtime_identity.py": {
+        "bytes": 10849,
+        "mode": 420,
+        "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/controls/runtime_identity.py",
+        "sha256": "780bf72cf3c3671351261e25f8f7325f1853aea60e4d1e714e86bf925579aa48"
+      }
+    },
+    "originalRequest": {
+      "historicalOnly": true,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/request.json",
+      "sha256": "3676d03745f5883a69f39953eb0e51f147d895555831c9683e271f2d769299cc"
+    },
+    "repository": "davidpovarsky/anytype-swift",
+    "runId": 46315551122,
+    "workflow": ".github/workflows/pinkha-current-heart-native.yml"
+  },
+  "originalRepositoryInputs": {
+    "currentDeltaIndex": {
+      "bytes": 153756,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-delta-index.json",
+      "relativePath": "source/current-delta-index.json",
+      "sha256": "ad6aa99088514bdbdae5414c53bc8fb0a7ba6bd9cf44f40167106011b76aa183"
+    },
+    "currentManifest": {
+      "bytes": 890148,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-manifest.json",
+      "relativePath": "source/current-manifest.json",
+      "sha256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
+    },
+    "currentModes": {
+      "bytes": 297546,
+      "mode": 420,
+      "path": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-modes.json",
+      "relativePath": "source/current-modes.json",
+      "sha256": "3fd4ab804dbeaf0538deaa23a3bbe97b773edbca7d872461626628ea5e135239"
+    }
+  },
+  "preservedRequiredExports": [
+    "ServicePinkhaCaptureLoadedAccountSource",
+    "ServicePinkhaCancelLoadedAccountSourceCapture",
+    "ServicePinkhaValidateLoadedAccountSourceCapture",
+    "ServicePinkhaReleaseLoadedAccountSourceCapture",
+    "ServicePinkhaTorahAuthorizedOperationRead",
+    "ServicePinkhaSemanticAnchorCapture",
+    "MobileStartWithResult",
+    "MobileStartBoundWithResult",
+    "MobileStopNow",
+    "MobileVersion",
+    "ServiceAnnotationSchemaRegister",
+    "ServiceAnnotationImport",
+    "ServiceAnnotationImportCancel",
+    "ServicePinkhaTorahOperationsAppend",
+    "ServicePinkhaTorahOperationsReadTarget",
+    "ServicePinkhaTorahCutoverSourceRead",
+    "ServicePinkhaTorahCutoverRead",
+    "ServicePinkhaTorahCutoverAppend",
+    "ServicePinkhaTorahCutoverImport",
+    "ServicePinkhaTorahCutoverAssociationAppend"
+  ],
+  "purpose": "SOURCE_AND_COMMAND_MAP_NOT_A_PRODUCER_REQUEST",
+  "readyToExecute": false,
+  "remainingInputs": [
+    "Actual SQC common Heart source with GlobalP2P implementation and generated ABI",
+    "Reviewed successor source/controls/request contract retaining original mechanics and custody",
+    "Actual current existing CI runner/toolchain and assigned finite capacity",
+    "Common manifest/modes/source delta and authenticated graph",
+    "Both real Apple slice products and Swift/App compile",
+    "Physical-device discovery and sync parity in both engines"
+  ],
+  "requiredCommonSQCSource": {
+    "consumerCommit": "ab7b3e69e00ce8595e4287d3a8d09ce0b000a839",
+    "nativeSourceCommit": null,
+    "preserveBothEnginesAndAll49dAPIs": true,
+    "requiredSymbol": "ServiceAccountGlobalP2PSet",
+    "status": "NOT_PROVIDED_NOT_GUESSED"
+  },
+  "runtimeAcceptance": false,
+  "schema": "pinkha-next-unified-native-preparation-v1",
+  "signingActions": 0
+}

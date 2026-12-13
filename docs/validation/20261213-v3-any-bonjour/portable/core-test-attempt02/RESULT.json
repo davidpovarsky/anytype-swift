@@ -1,0 +1,57 @@
+{
+  "scope": "original product platformdiscovery package only; portable Linux race tests, not SDK/gomobile/App/Apple build",
+  "command": [
+    "/mnt/development/projects/evidence/pinkha-shira-v3-49d39a71/noga-native-lan-toolchain/go/bin/go",
+    "test",
+    "-race",
+    "-count=1",
+    "-timeout=15s",
+    "-v",
+    "."
+  ],
+  "cwd": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/any/internal/platformdiscovery",
+  "environment": {
+    "GO111MODULE": "off",
+    "GOWORK": "off",
+    "GOTOOLCHAIN": "local",
+    "GOCACHE": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/go-build-cache",
+    "GOMAXPROCS": "4"
+  },
+  "goVersion": "go version go1.27.4 linux/amd64",
+  "goBinarySHA256": "de0ae3e082ce7599eae4fb69fa2ef1e43b8f31ffd3fce62cdf81930aa9005050",
+  "exitCode": 0,
+  "timedOut": false,
+  "seconds": 6.465043306350708,
+  "passed": 13,
+  "failed": 0,
+  "sourceBefore": [
+    {
+      "path": "any/internal/platformdiscovery/driver.go",
+      "bytes": 6735,
+      "sha256": "2e23c7ecb4ff1cc25b1888194f24a4c4999a5b2838919ca363d0fd5843520b50"
+    },
+    {
+      "path": "any/internal/platformdiscovery/driver_test.go",
+      "bytes": 12758,
+      "sha256": "9c3d822828218c4aeda62474df78bb41ab1df2615e07ae1064a7bb159642a5fe"
+    }
+  ],
+  "sourceAfter": [
+    {
+      "path": "any/internal/platformdiscovery/driver.go",
+      "bytes": 6735,
+      "sha256": "2e23c7ecb4ff1cc25b1888194f24a4c4999a5b2838919ca363d0fd5843520b50"
+    },
+    {
+      "path": "any/internal/platformdiscovery/driver_test.go",
+      "bytes": 12758,
+      "sha256": "9c3d822828218c4aeda62474df78bb41ab1df2615e07ae1064a7bb159642a5fe"
+    }
+  ],
+  "sourceMatched": true,
+  "processGroupAfter": [],
+  "pass": true,
+  "stdoutSHA256": "24dd1387dad7fcfa5eda3ac48f217bf6f1cba55928c1d583461acd1c64d498aa",
+  "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "attempt01": "retained; test output exists but parent wait status was not captured"
+}
