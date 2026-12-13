@@ -9,6 +9,13 @@ It does not create a document database, Go engine, account, session or credentia
 
 ## Typed complete reads in 0.1.4
 
+The additive `readNativeRichDocument(_:epochCID:)` reads through the already
+selected original owner without a writable Store or structural journal. It
+requires the separate read capability, signed document identity, current
+managed-object read permission and native account/run throughout delivery.
+The typed `requireSameWindow(AnyStructuralRichReadObservation)` overload also
+compares the original complete style rows when staging an export.
+
 `nativeRichReadCapabilities(_:)` discovers the separate original native
 `pinkha-structural-editor-complete-rich-read-v1` service. `Store.readRich()` returns
 the unchanged complete quote-aware window plus `pinkha-structural-rich-style-v1`
@@ -22,7 +29,7 @@ scope and `requireSameWindow(observation.current)` before evaluating exact
 operation-specific readback. A raced read must retain the original receipt and
 unresolved state, without a saved callback. This check alone does not prove remote
 delivery or replace native signed outcome verification. The protected journal,
-native engine and application session remain shared. Rich admission requires both
+native engine and application session remain shared. Writable rich admission requires both
 the explicit read declaration and the independently qualified write capabilities.
 
 The separate DEBUG rich fixture SPI is compiled only with the explicit rich
