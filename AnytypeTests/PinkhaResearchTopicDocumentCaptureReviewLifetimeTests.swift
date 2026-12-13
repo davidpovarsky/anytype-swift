@@ -784,7 +784,7 @@ final class PinkhaResearchTopicDocumentCaptureReviewLifetimeTests: XCTestCase {
         let child = try await present(h)
         let renderer = try hooks(h, child)
         try await renderer.validate()
-        h.beforeNativeReentry = {
+        h.beforeNativeReentry = { () -> Void in
             XCTAssertThrowsError(try renderer.readerWillOpen(child.input))
             XCTAssertTrue(h.controller.handoff?.isConsumed == true)
         }
