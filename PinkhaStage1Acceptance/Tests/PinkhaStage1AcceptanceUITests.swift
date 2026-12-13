@@ -1068,28 +1068,40 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         XCTAssertTrue(editor.exists)
         attachScreenshot(named: "unified-heart-before-switch")
 
+        try openOriginalSettingsOverMountedDocument()
         let selector = app.buttons["pinkha.engine.selector"]
-        XCTAssertTrue(selector.waitForExistence(timeout: 20), "The real combined scene host must be mounted")
+        XCTAssertTrue(selector.exists && selector.isEnabled && selector.isHittable, "The actual engine selector must be inside the original Settings")
         XCTAssertEqual(app.buttons.matching(identifier: "pinkha.engine.selector").count, 1)
         XCTAssertEqual(selector.value as? String, "Heart")
         selector.tap()
         let anyChoice = app.buttons["pinkha.engine.select.any"]
         XCTAssertTrue(anyChoice.waitForExistence(timeout: 10))
         anyChoice.tap()
+        XCTAssertTrue(selector.waitForNonExistence(timeout: 20),
+                      "The original Settings must dismiss before the engine transition.")
 
         let nativeAccount = app.buttons["any-native-account-create"]
         XCTAssertTrue(nativeAccount.waitForExistence(timeout: 90), "Any must start through the actual embedded runtime")
         expectation(for: NSPredicate(format: "enabled == true"), evaluatedWith: nativeAccount)
         waitForExpectations(timeout: 45)
-        XCTAssertEqual(selector.value as? String, "Any")
+        XCTAssertFalse(selector.exists, "No root engine selector may remain outside Settings.")
         XCTAssertFalse(written.isHittable, "The retained Heart editor must not accept input while Any is active")
         attachScreenshot(named: "unified-any-runtime-ready")
 
+        let nativeSettings = app.buttons["pinkha.native.settings"]
+        XCTAssertTrue(nativeSettings.waitForExistence(timeout: 20))
+        XCTAssertTrue(nativeSettings.isEnabled && nativeSettings.isHittable)
+        nativeSettings.tap()
+        XCTAssertTrue(selector.waitForExistence(timeout: 20))
+        XCTAssertEqual(selector.value as? String, "Any")
         selector.tap()
         let heartChoice = app.buttons["pinkha.engine.select.heart"]
         XCTAssertTrue(heartChoice.waitForExistence(timeout: 10))
         heartChoice.tap()
-        expectation(for: NSPredicate(format: "value == %@ AND enabled == true", "Heart"), evaluatedWith: selector)
+        let returned = NSPredicate { _, _ in
+            !selector.exists && !nativeAccount.exists && editor.exists && editor.isHittable
+        }
+        expectation(for: returned, evaluatedWith: app)
         waitForExpectations(timeout: 60)
 
         // Do not navigate or recreate the document here: switching must reveal
@@ -1108,10 +1120,101 @@ final class PinkhaStage1AcceptanceUITests: XCTestCase {
         XCTAssertTrue(reopened.waitForExistence(timeout: 60))
         XCTAssertEqual(reopened.identifier, blockIdentifier)
         XCTAssertTrue(app.otherElements[editorIdentifier].isHittable)
-        XCTAssertEqual(app.buttons["pinkha.engine.selector"].value as? String, "Heart")
+        XCTAssertFalse(nativeAccount.exists)
+        XCTAssertFalse(selector.exists)
         assertRuntimeDirection(on: reopened, document: .pinkha, content: marker)
         attachScreenshot(named: "unified-heart-cold-reopen")
+        try openOriginalSettingsOverMountedDocument()
+        XCTAssertEqual(app.buttons["pinkha.engine.selector"].value as? String, "Heart")
+        attachScreenshot(named: "unified-heart-cold-original-settings")
     }
+
+    /// Open the original owner Settings as sheets over the mounted document.
+    /// Creator/last-modified-by are readonly native participant properties. Their
+    /// option opens .alert(.spaceMember), so SpaceHub keeps the existing HomePath.
+    /// The account name comes from the unchanged original preparation method.
+    private func openOriginalSettingsOverMountedDocument() throws {
+        let deadline = ProcessInfo.processInfo.systemUptime + 20
+        func remaining() -> TimeInterval {
+            max(0, deadline - ProcessInfo.processInfo.systemUptime)
+        }
+        func ready(_ element: XCUIElement) -> Bool {
+            let expectation = XCTNSPredicateExpectation(
+                predicate: NSPredicate(format: "exists == true AND enabled == true AND hittable == true"),
+                object: element
+            )
+            return XCTWaiter.wait(for: [expectation], timeout: remaining()) == .completed
+        }
+
+        XCTAssertFalse(app.buttons["pinkha.engine.selector"].exists,
+                       "The engine selector belongs inside the original Settings.")
+        let more = app.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "More", "x24/More"
+        )).firstMatch
+        guard ready(more) else {
+            XCTFail("The original document More button is unavailable.")
+            throw NSError(domain: "OriginalDocumentSettingsRoute", code: 1)
+        }
+        more.tap()
+        let properties = app.buttons[expectsRTL ? "מאפיינים" : "Properties"].firstMatch
+        guard ready(properties) else {
+            XCTFail("The original document Properties action is unavailable.")
+            throw NSError(domain: "OriginalDocumentSettingsRoute", code: 2)
+        }
+        properties.tap()
+
+        let ownerName = "Pinkha Stage 1 Acceptance"
+        let ownerProperty = app.scrollViews.buttons.matching(
+            NSPredicate(format: "label CONTAINS %@", ownerName)
+        ).firstMatch
+        let hidden = app.buttons.matching(NSPredicate(
+            format: "label CONTAINS %@", expectsRTL ? "מוסתר" : "Hidden"
+        )).firstMatch
+        var expandedHidden = false
+        // Reveal only the existing readonly property. This does not change its
+        // visibility setting, its value, the document, or the navigation stack.
+        for _ in 0..<8 {
+            if ownerProperty.exists && ownerProperty.isEnabled && ownerProperty.isHittable { break }
+            guard remaining() > 0 else { break }
+            if !expandedHidden && hidden.exists && hidden.isHittable {
+                hidden.tap()
+                expandedHidden = true
+            } else {
+                guard let list = app.scrollViews.allElementsBoundByIndex.first(where: {
+                    $0.exists && $0.isHittable
+                }) else { break }
+                list.swipeUp()
+            }
+        }
+        guard ready(ownerProperty) else {
+            XCTFail("The unchanged native fixture did not expose its owner participant property.")
+            throw NSError(domain: "OriginalDocumentSettingsRoute", code: 3)
+        }
+        ownerProperty.tap()
+
+        // PropertyListContainerView uses the original PlainList/List. Restrict
+        // the next tap to its cell so it cannot repeat the Properties value tap.
+        let ownerOption = app.cells.buttons.matching(
+            NSPredicate(format: "label CONTAINS %@", ownerName)
+        ).firstMatch
+        guard ready(ownerOption) else {
+            XCTFail("The readonly native participant option did not appear.")
+            throw NSError(domain: "OriginalDocumentSettingsRoute", code: 4)
+        }
+        ownerOption.tap()
+        let ownerSettings = app.buttons["x32/Edit"].firstMatch
+        guard ready(ownerSettings) else {
+            XCTFail("The original owner Profile Settings action did not appear.")
+            throw NSError(domain: "OriginalDocumentSettingsRoute", code: 5)
+        }
+        ownerSettings.tap()
+        guard ready(app.buttons["pinkha.engine.selector"]) else {
+            XCTFail("The original Settings sheet did not expose the engine selector.")
+            throw NSError(domain: "OriginalDocumentSettingsRoute", code: 6)
+        }
+        attachScreenshot(named: "unified-original-owner-settings")
+    }
+
 
     private func exerciseMultiBlockEnterLifecycle(_ kind: DocumentKind) throws {
         openDocumentIfNeeded(kind)

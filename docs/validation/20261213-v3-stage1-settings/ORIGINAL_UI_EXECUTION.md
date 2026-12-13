@@ -1,5 +1,20 @@
 # V3 UI execution handoff — source-supported commands and remaining routes
 
+## Current V3 execution update
+
+The preserved original helper defaults below are source references. The actual
+current Mac2 producer selects /Applications/Xcode_27.2.app/Contents/Developer;
+Xcode.app on that host names 27.0. The new current controller requires explicit
+toolchain identity and checks the actual tool output, without rewriting the old
+controller or receipts. The current source/SDK binding, UI-only producer,
+before/after inventories and original fixture execution are implemented in
+Tools/PinkhaV3UIAcceptance/README.md and its Python tools. Appc241f4f5 incorporates
+the canonical static-persistence SDK448b6851. Its BFT04 failed at the linkage
+graph; no product acceptance is inferred. A subsequent canonical contract can
+be integrated normally before selecting that App/UI pair. Runtime27.0 remains
+separate from the current Xcode/SDK27.2 compiler.
+
+
 Observed source: 3c232feb1853b3dbe1ee8e47b6eaaf9dacae3915.
 Prepared by Ayala on 2026-12-13 for Shira's original Apple lane.
 No Apple command, simulator preparation, UI test, compiler, or release operation was run by this handoff.

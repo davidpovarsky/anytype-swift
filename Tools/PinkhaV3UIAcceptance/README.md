@@ -1,0 +1,245 @@
+# Current V3 UI acceptance
+
+This is a new current producer/consumer. It reuses the original Stage1 preparation,
+test methods, startup binding, descriptor transformation, enumeration and result
+validators. It does not edit a historical controller, pin, fixture or receipt.
+
+The current App candidate supplied by Shira is
+c241f4f5cbe6ceb000fc27efbca46218b99b78bd, including canonical Hanlin source
+448b6851d7b83d477d22b842830e3e4f8061d28c. The UI-only commit must be a descendant
+with no App, fixture, dependency, native-engine or SDK-contract delta. The intake
+checks that condition; it is not a configurable exception list for product changes.
+
+## Actual toolchain and runtime
+
+The App producer uses
+/Applications/Xcode_27.2.app/Contents/Developer. Xcode.app on this host names an
+older toolchain, so the current producer and consumer require an explicit
+developerDirectory and xcodeVersion. They run xcodebuild -version and
+xcrun --find xcodebuild under that recorded environment and compare the actual
+version and binary location. Both build-environment receipts must match that
+same directory. Historical API source is retained byte-for-byte; only the new
+current Commands subclass supplies the selected environment.
+
+The original consumer's device/result validator remains iOS 27.0 / build 24A434,
+arm64, iOS Simulator. The installed runtime and device type are observed before
+any simulator is created. Xcode/SDK 27.2 and simulator runtime 27.0 are separate
+identities. No installed simulator UUID or GitHub run ID is invented.
+
+## 1. Produce the UI runner separately
+
+Read the actual fresh resource observations and choose the explicit limits and
+job count in the existing parent resource allocation. The five required integer
+limits are maximumElapsedSeconds, minimumFreeDiskBytes, maximumNewDiskBytes,
+minimumHostFreeRAMBytes and maximumOwnedProcessRSSBytes. The original minimum
+2 GiB disk floor cannot be reduced. RAM observation is the vm_stat sum of free,
+inactive and speculative pages multiplied by the actual page size; owned RSS is
+the sum for only this controller's process groups. The owner must include peer
+reservations and operating-system margin when choosing these limits.
+
+Copy the Python tools from the exact UI commit into an owned directory. Keep the
+App checkout at its compiled commit. Source and UI commits are explicit:
+
+    python3 -B /OWNED/Tools/PinkhaV3UIAcceptance/produce_ui.py \
+      --source-root /Users/m1/builds/pinkha-shira-v3-49d39a71/source \
+      --app-source APP_COMMIT --ui-source UI_COMMIT \
+      --root /OWNED/NEW_UI_PRODUCER_ROOT \
+      --resource-limits /OWNED/LIVE_UI_BUILD_LIMITS.json --jobs ADMITTED_JOBS \
+      --developer-dir /Applications/Xcode_27.2.app/Contents/Developer \
+      --xcode-version 27.2
+
+The uppercase command operands are required actual inputs, not example receipts.
+Do not run this command through a shell variable expansion that interprets the
+literal inherited Swift flag. The tool builds an argv list directly.
+
+The producer reads all 15 tracked PinkhaStage1Acceptance files from Git, reads
+back the bytes, and calls the unchanged
+Tools/PinkhaNativeDerived/rerun_original_ui.py:ui_only_project. Its UI DerivedData
+is separate from App DerivedData. It never builds Anytype, installs an app, or
+creates a simulator. It records the current producer source, toolchain,
+environment, original command start/result, before/after source copies, log,
+Products inventory, descriptors and two actual owned-group observations.
+PASS_UI_BUILD_ONLY is not UI acceptance.
+
+For an existing parent UI-build supervisor, prepare_ui.py provides the same
+preparation and after-capture operations without running xcodebuild. Pass
+--capture on the second invocation and a new --receipt path. It never changes
+App HEAD. The consumer regenerates the project independently and compares the
+copy and generated project to the original generator output.
+
+## 2. Preserve actual App producer inputs
+
+Every file below is passed as an explicit pin:
+
+    {"path": "/absolute/unaliased/file", "bytes": ACTUAL_BYTE_COUNT,
+     "sha256": "ACTUAL_SHA256"}
+
+The consumer does not impose a basename on these App inputs.
+
+App process.json contains the original pid/pgid, source, command and started,
+plus producerCodeSHA256 and environmentSHA256. Preserve exact producer.py and
+the following environment object before Popen:
+
+    {
+      "schema": "pinkha-v3-build-environment-v1",
+      "source": "ACTUAL_APP_SOURCE_SHA",
+      "capturedAt": ACTUAL_TIME_BEFORE_POPEN,
+      "capturePhase": "BEFORE_POPEN",
+      "values": {
+        "DEVELOPER_DIR": "/Applications/Xcode_27.2.app/Contents/Developer",
+        "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1",
+        "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"
+      }
+    }
+
+The original producer terminal receipt must contain exit=0, stopReason=null,
+headUnchanged=true, trackedClean=true, groupObservations=[[],[]],
+nonempty actual xctestrun paths, and appExists=true. A successful original BFT
+terminal marker is also required. BFT01–03 exit65, empty descriptors and
+appExists=false are failures; a new wrapper does not change their result.
+
+App sourceBefore/sourceAfter use Shira's actual
+pinkha-v3-tracked-source-inventory-v1 schema:
+source, created, count, bytes and entries[{path,mode,blob,sha256,size}].
+Gitlinks retain kind:gitlink. Capture times may differ; entries must be exactly
+equal. Every managed Git input is required, including noncompiler files.
+The consumer rechecks mode, Git blob, SHA256 and physical content against the
+compiled commit. Ignored dependencies are not silently included or excluded
+through this source proof.
+
+RESULT also binds sourceInventoryBeforeSHA, sourceInventoryAfterSHA,
+sourceInventoryMatched=true and sourceInventoryFiles. Product inventory is the
+unchanged original shared inventory(Products) output. Preserve the original
+xctestrun and choose its actual Products-root relative filename/hash.
+
+## 3. SDK and Heart provenance
+
+Before and after BFT, capture SDK inputs with the original
+Tools/Hanlin/application_source.py:installed_inventory function. This preserves
+the original tracked-input rule and only its existing metadata exclusions.
+The consumer requires before == after == actual physical inventory ==
+the current application marker's inventory. It checks schema
+pinkha-hanlin-original-application-source-v2, current contract SHA/revision and
+the marker bytes, then runs the unchanged original command:
+
+    python3 Tools/Hanlin/prepare_sdk.py --mode application-v1 --check
+
+This is the full application profile, not packages-v1.
+
+The Heart input map is {pathRelativeToLibXCFramework:{bytes,sha256}}. Its before
+and after values must match every physical file and the original
+native-heart-copy.json files list (paths relative to App source). That receipt's
+original at/source/donor fields are retained, never rewritten. Shira's current
+original copy has 19 files; the code verifies the complete actual inventory,
+rather than accepting a count as proof.
+
+capture_dependencies.py writes new observations through those exact APIs:
+
+    python3 -B /OWNED/Tools/PinkhaV3UIAcceptance/capture_dependencies.py \
+      --source-root ACTUAL_APP_CHECKOUT --source-commit APP_COMMIT \
+      --heart-receipt ORIGINAL_NATIVE_HEART_COPY_RECEIPT \
+      --root NEW_BEFORE_OR_AFTER_OBSERVATION_DIRECTORY
+
+This only captures physical input evidence. It does not accept SDK/native tests
+and must not be relabeled as an earlier pre-build observation if run later.
+
+## 4. Current admission
+
+The consumer admission has these top-level fields:
+
+- schema: pinkha-combined-host-acceptance-admission-v1
+- executionEnvironment: SentinelX-owned-Mac
+- producerKind: PINKHA_SHIRA_V3
+- buildConfiguration: Debug-Anytype
+- sourceRoot, sourceCommit, uiSourceCommit
+- toolchain: {developerDirectory: actual absolute path, xcodeVersion: "27.2"}
+- appLanguage: en or he; appearance: light or dark; deviceFamily: iphone or ipad
+- deviceType: an identifier returned by the actual simctl inventory
+- methods: a nonempty distinct subset of the original editor methods below
+- resourceLimits: the five actual current limits described above
+- builds: {app: BUILD_ROW, ui: BUILD_ROW}
+- dependencies: {sdk: INPUT_ROW, heart: INPUT_ROW}
+
+Each BUILD_ROW contains file pins named process, result, log, sourceBefore,
+sourceAfter, productInventory, producerCode and environment, plus
+descriptorRelativePath and descriptorSHA256. The UI source before/after receipts
+use pinkha-v3-ui-source-copy-v1 generated by produce_ui.py or prepare_ui.py.
+Each INPUT_ROW contains file pins before, after and receipt.
+
+The four supported original methods are:
+
+- testAppWideDirectionPersistenceAndInteractiveBack
+- testMultiBlockEnterCreationAndTypingLifecycle
+- testDocumentSourcesEntryOpensExistingSearch
+- testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen
+
+First use --admission-only:
+
+    python3 -B /OWNED/Tools/PinkhaV3UIAcceptance/current_ui.py \
+      --admission ACTUAL_ADMISSION_JSON --admission-sha256 ACTUAL_ADMISSION_SHA256 \
+      --root FRESH_ADMISSION_ROOT --admission-only
+
+It validates current source, dependency receipts, compiler, signed Products,
+original descriptor inverse and installed runtime. It does not create, install
+or launch a simulator. Its status explicitly says NOT_ACCEPTANCE.
+
+Then run the same command with a different fresh root and without
+--admission-only. It creates one owned fresh original-style editor simulator,
+sets the original opposite device language, installs actual signed App/runner,
+and invokes only the unchanged
+AnytypeTests/PinkhaStage1AcceptancePreparationTests/prepareRealApplicationState().
+That creates the real disposable account/Space/objects and original fixture.
+
+The unchanged startup_environment API binds the actual fixture bytes, actual
+preparation command/result, source/admission, installed code carriers and newly
+observed simulator. The local run identity is explicitly a unique local receipt
+identity, not a GitHub Actions identity. It invokes the actual selected original
+UI methods, requiring exact enumeration/counts/methods/device/runtime with zero
+skips. It preserves original private witnesses and only shuts down its own new
+simulator. It checks owned groups and cloned Products again on return.
+
+The result claims only the named methods/configuration that actually passed.
+It never claims release, TestFlight, full device/language matrix, physical-device
+acceptance, Hanlin strip behavior, or other UI suites from this editor selection.
+
+## Mounted Settings route
+
+Only testUnifiedEngineSwitchRetainsHeartDocumentAndColdReopen and its new
+test-only navigation helper change. The original preparation, all other test
+methods, typed markers, exact block/editor identity assertions, cold reopen and
+entire PinkhaDisposableStartupWarning suffix remain unchanged.
+
+The source-supported original route is:
+
+1. Document More → Properties → the existing readonly owner participant value.
+2. PropertyValueCoordinator → readonly ObjectPropertyListView native List row.
+3. ObjectPropertyOption.screenData → participant alert/spaceMember.
+4. PropertiesListCoordinator → ObjectSettingsCoordinator → EditorRouter →
+   EditorPageCoordinator → pageNavigation.open.
+5. SpaceHub's alert path dismisses presentations and sets profileData without
+   pushing or popping HomePath. Its existing settingsHost wraps ProfileView.
+6. ProfileView's owner x32/Edit button presents the original SettingsCoordinator.
+7. Any returns through the original pinkha.native.settings button and selector.
+
+The fixture account name is the existing preparation's "Pinkha Stage 1 Acceptance".
+The helper waits for the native List cell before the participant tap and for the
+original owner profile edit action. It never injects engine preferences, navigates
+Back to SpaceHub, creates an extra account, or recreates the document.
+
+The source proves the route, while actual AX labels/hit points and Swift/UI
+compilation still require the real current Apple run. A missing/hit-test-failing
+original action is a test failure with retained evidence, not a fallback to a
+different document or fabricated test-only route.
+
+## Portable verification
+
+test_current_ui.py validates current input rejection, exact original adapter
+loading, real temporary Git source identity, SDK/Heart physical drift, original
+UI project generation, selection/enumeration guards and unchanged byte pins.
+Its temporary in-memory build/SDK/native values are explicitly unit controls;
+they are never product, fixture, native or UI receipts.
+
+    python3 -B Tools/PinkhaV3UIAcceptance/test_current_ui.py
+
+Apple compile, signed App, original fixture execution and actual UI results are
+separate evidence. None was performed by Ayala on the GCP source worktree.
