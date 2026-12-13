@@ -30,7 +30,7 @@ def execute(args):
             and base.get("executionEnvironment") == "SentinelX-owned-Mac"
             and base.get("sourceCommit") == frontier.APP and base.get("uiSourceCommit") == frontier.UI
             and base.get("buildConfiguration") == "Debug-Anytype",
-            "Current e1f2/32017 App and UI producer admission required")
+            "Current a8fed/c34 App and UI producer admission required")
     scope = frontier.load_scope()
     selected = frontier.select(scope, args.lane)
     require(base.get("appLanguage") in ({"en", "he"} if args.lane == "editor-remainder" else {"en"})
@@ -131,7 +131,7 @@ def execute(args):
         wave = frontier.original_wave(read)
         selected = frontier.validate_lane(scope, args.lane, wave)
         helpers["run_wave15_acceptance"] = wave
-        startup_profile = frontier.authoring_startup(startup, read(frontier.STARTUP), wave) if args.lane == "authoring" else startup
+        startup_profile = frontier.authoring_startup(startup, read(frontier.STARTUP), wave) if selected["startupLane"] == "authoring" else startup
         preservation = frontier.original_preservation(read) if args.lane == "properties-set" else None
         canonical = frontier.canonical_environment(read, api) if args.lane == "canonical-properties" else None
         api.write(evidence / "frontier-original-declarations.json", original_pins)
@@ -167,7 +167,7 @@ def execute(args):
                                                 language["device_language"] if language else None)
         environment.update(PINKHA_UI27_APP_LANGUAGE=admission["appLanguage"],
                            PINKHA_UI27_SELECTION_SCOPE="WAVE15_ACCEPTANCE")
-        if args.lane == "authoring":
+        if lane == "authoring":
             require(container.is_dir() and container.resolve(strict=True) == container,
                     "Original observed disposable app container required")
             environment["PINKHA_AUTHORING_APP_DATA_CONTAINER"] = str(container)

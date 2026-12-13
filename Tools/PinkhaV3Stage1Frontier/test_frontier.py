@@ -143,6 +143,21 @@ class CurrentFrontierControls(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Type-switch fixture has an unknown schema"):
             self.wave.fixture_environment("properties", fixture, "en")
 
+    def test_new_footnote_selector_does_not_replace_the_original_authoring_six(self):
+        original = frontier.validate_lane(self.scope, "authoring", self.wave)
+        added = frontier.validate_lane(self.scope, "footnote-navigation", self.wave)
+        self.assertEqual(original["selectors"], [self.wave.LANES["authoring"]["suite"] + "/" + name
+                         for name in self.wave.LANES["authoring"]["methods"]])
+        self.assertEqual(len(original["selectors"]), 6)
+        self.assertEqual(len(added["selectors"]), 1)
+        self.assertTrue(set(original["selectors"]).isdisjoint(added["selectors"]))
+        self.assertEqual(added["preparation"], original["preparation"])
+        self.assertEqual(added["fixture"], original["fixture"])
+        changed = copy.deepcopy(self.scope)
+        changed["executableLanes"]["footnote-navigation"]["selectors"] = original["selectors"][:1]
+        with self.assertRaises(ValueError):
+            frontier.validate_lane(changed, "footnote-navigation", self.wave)
+
     def test_original_preservation_imports_and_binding_remain_available(self):
         module = frontier.original_preservation(self.read)
         binding = module.binding(frontier.APP, "101", "1", nonce="a" * 32)

@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
-"""Current e1f2 Stage1 frontier; original sources and acceptance predicates stay whole.
+"""Current a8fed Stage1 frontier; original sources and acceptance predicates stay whole.
 
-This version supplies executable paths for fifteen remaining methods. The complete
-49-method census also records the other paths, without treating an unavailable
+This version supplies executable paths for sixteen remaining methods. The complete
+50-method census also records the other paths, without treating an unavailable
 adapter, setup method, or diagnostic as a successful product acceptance.
 """
 from __future__ import annotations
@@ -18,11 +18,11 @@ import sys
 import types
 
 sys.dont_write_bytecode = True
-APP = "e1f2ad9c880860df873379aac8c264428bffcc95"
-UI = "32017f43ab8b8c659c3834c63e5f04ddfeb47f80"
+APP = "a8fed5eafe7cf4095d087ed4ef913debdba51c3f"
+UI = "c34cde781f0d0d548450fb801d646d6d2bfc7c94"
 API_SHA = "b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88"
-TRANSITION_SHA = "9ae1581f1beb138ccc416c7cf1fadf166ee8ef3efc26eeecf0cab593ea4ac22b"
-MAP_SHA = "b36e161dce1da8bcbf61794f60e2333cde28aee3856ffb7dc7068ba3b135a6a9"
+TRANSITION_SHA = "902582278d2f10a1901cd14a66ce1bad8829ac891ef1ab73f9691313313b7d18"
+MAP_SHA = "ccfb857a98419642f1469b0507a97843a15dd23a8457bb5def4e35a134b3d5ca"
 PREFIX = "Tools/PinkhaV3Stage1Frontier/"
 DOC_PREFIX = "docs/validation/20261213-v3-stage1-frontier/"
 WAVE = "Tools/PinkhaSimulatorGate/run_wave15_acceptance.py"
@@ -30,7 +30,7 @@ UI27 = "Tools/PinkhaSimulatorGate/run_ui27.py"
 STARTUP = "Tools/CurrentAppleValidation/combined_heart_semantics/wave2/torah_ui_profile.py"
 TORAH = "Tools/CurrentAppleValidation/combined_heart_semantics/wave2/torah_ui_consumer.py"
 CORE_LANES = ("editor-remainder", "authoring", "quote-drop", "properties",
-              "canonical-properties", "properties-set")
+              "canonical-properties", "properties-set", "footnote-navigation")
 
 
 def require(value, reason):
@@ -54,8 +54,8 @@ def load_api(path):
     require(path.is_absolute() and path.resolve() == path and path.is_file(),
             "Unaliased original current API required")
     raw = path.read_bytes()
-    require(sha(raw) == API_SHA, "Exact UI32017 controller required")
-    module = types.ModuleType("pinkha_stage1_frontier_original_32017")
+    require(sha(raw) == API_SHA, "Exact UIc34 controller required")
+    module = types.ModuleType("pinkha_stage1_frontier_original_c34")
     module.__file__ = str(path)
     exec(compile(raw, str(path), "exec"), module.__dict__)
     module.require_current_python()
@@ -67,17 +67,17 @@ def load_scope():
     raw = path.read_bytes()
     require(sha(raw) == MAP_SHA, "Exact versioned Stage1 source map required")
     value = json.loads(raw)
-    require(value.get("schema") == "pinkha-v3-current-stage1-frontier-source-v1"
+    require(value.get("schema") == "pinkha-v3-current-stage1-frontier-source-v2"
             and value.get("appSource") == APP and value.get("uiSource") == UI
-            and value.get("declarationCount") == 49 and value.get("remainingCount") == 45
-            and value.get("executableRemainingCount") == 15
+            and value.get("declarationCount") == 50 and value.get("remainingCount") == 46
+            and value.get("executableRemainingCount") == 16
             and tuple(value.get("executableLanes", {})) == CORE_LANES,
-            "Complete current49/remaining45/executable15 scope required")
+            "Complete current50/remaining46/executable16 scope required")
     methods = [m["class"] + "/" + m["method"] for row in value["inputs"] for m in row["methods"]]
-    require(len(value["inputs"]) == 15 and len(methods) == len(set(methods)) == 49,
+    require(len(value["inputs"]) == 15 and len(methods) == len(set(methods)) == 50,
             "Current Stage1 declaration census changed")
     selected = [method for row in value["executableLanes"].values() for method in row["selectors"]]
-    require(len(selected) == len(set(selected)) == 15 and set(selected) <= set(methods)
+    require(len(selected) == len(set(selected)) == 16 and set(selected) <= set(methods)
             and set(selected).isdisjoint(value["firstFour"]),
             "Executable remaining selection overlaps or omits its reviewed methods")
     require(set(methods) == set(value["routes"]) and len(value["firstFour"]) == 4,
@@ -108,7 +108,7 @@ def verify_tools(api, source, commit):
                 "Frontier executable differs from its immutable source: " + name)
         rows[name] = {"bytes": len(value), "sha256": sha(value)}
     require(rows["sdk_source_transition.py"]["sha256"] == TRANSITION_SHA,
-            "Reviewed e1f2 SDK transition helper changed")
+            "Reviewed a8fed SDK transition helper changed")
     return {"commit": commit, "files": rows, "productSourceChanged": False}
 
 
@@ -116,7 +116,7 @@ def load_transition(api):
     path = Path(__file__).with_name("sdk_source_transition.py")
     raw = api.raw(path)
     require(sha(raw) == TRANSITION_SHA, "Exact current SDK transition helper required")
-    module = types.ModuleType("pinkha_stage1_frontier_e1f2_transition")
+    module = types.ModuleType("pinkha_stage1_frontier_a8fed_transition")
     module.__file__ = str(path)
     exec(compile(raw, str(path), "exec"), module.__dict__)
     return module
@@ -138,7 +138,7 @@ def verify_sources(api, source, scope):
         require(tree[row["path"]] == (row["mode"], row["blob"])
                 and len(raw) == row["bytes"] and sha(raw) == row["sha256"],
                 "Current Stage1 bytes/modes/blob differ: " + row["path"])
-    return {"pairing": pairing, "inputs": scope["inputs"], "methodDeclarations": 49,
+    return {"pairing": pairing, "inputs": scope["inputs"], "methodDeclarations": 50,
             "runtimeAccepted": False}
 
 
@@ -243,7 +243,12 @@ def validate_lane(scope, lane, wave):
             and selected["fixture"] == spec["fixture"]
             and selected["preparationEnvironment"] == spec["preparation_environment"],
             "Current lane replaced its original preparation or fixture")
-    if lane != "editor-remainder":
+    if lane == "footnote-navigation":
+        require(selected["selectors"] == [
+            "PinkhaAuthoringAcceptanceUITests/testFootnoteNavigatorBodyReferenceCloseAndColdRelaunch"]
+                and selected.get("newOriginalSelectorSource") == APP,
+                "Exact new original Footnote selector requires its current App source")
+    elif lane != "editor-remainder":
         require(selected["selectors"] == [spec["suite"] + "/" + n for n in spec["methods"]],
                 "Current lane silently omitted an original selected method")
     else:

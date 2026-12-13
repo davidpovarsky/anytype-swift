@@ -1,11 +1,11 @@
 {
-  "schema": "pinkha-v3-current-stage1-frontier-source-v1",
-  "profile": "e1f2-ui32017-original-frontier-v1",
-  "appSource": "e1f2ad9c880860df873379aac8c264428bffcc95",
-  "uiSource": "32017f43ab8b8c659c3834c63e5f04ddfeb47f80",
-  "declarationCount": 49,
-  "remainingCount": 45,
-  "executableRemainingCount": 15,
+  "schema": "pinkha-v3-current-stage1-frontier-source-v2",
+  "profile": "a8fed-uic34-original-frontier-v2",
+  "appSource": "a8fed5eafe7cf4095d087ed4ef913debdba51c3f",
+  "uiSource": "c34cde781f0d0d548450fb801d646d6d2bfc7c94",
+  "declarationCount": 50,
+  "remainingCount": 46,
+  "executableRemainingCount": 16,
   "fullMatrixAccepted": false,
   "historicalSourceModified": false,
   "firstFour": [
@@ -220,9 +220,9 @@
     {
       "path": "PinkhaStage1Acceptance/Tests/PinkhaAuthoringAcceptanceUITests.swift",
       "mode": "100644",
-      "blob": "40064b1791ae0a5d762d9fbb88fce8a392673442",
-      "bytes": 33206,
-      "sha256": "0a0d7906f93502f1f9a3b852fe9da1fcf049a4b5cdb4188f54e8cfd41c236d59",
+      "blob": "4f9c2c8a8a78325d7c7908b9cafa9f020a96f5fd",
+      "bytes": 38174,
+      "sha256": "bb0a1c844be6792a8ff58c4c94b640afa80dfdaebd400d0baa33fb0465b3eb4f",
       "methods": [
         {
           "class": "PinkhaAuthoringAcceptanceUITests",
@@ -241,18 +241,23 @@
         },
         {
           "class": "PinkhaAuthoringAcceptanceUITests",
+          "method": "testFootnoteNavigatorBodyReferenceCloseAndColdRelaunch",
+          "line": 201
+        },
+        {
+          "class": "PinkhaAuthoringAcceptanceUITests",
           "method": "testOriginalQuickCaptureDraftSurvivesColdRelaunch",
-          "line": 199
+          "line": 285
         },
         {
           "class": "PinkhaAuthoringAcceptanceUITests",
           "method": "testNativeExportFilesAndShareControls",
-          "line": 227
+          "line": 313
         },
         {
           "class": "PinkhaAuthoringAcceptanceUITests",
           "method": "testNativeLockDisablesResearchWrites",
-          "line": 278
+          "line": 364
         }
       ]
     },
@@ -547,6 +552,25 @@
       ],
       "nativePostflight": "TorahStage2TypePreservationTests/verifyExistingTypeRoundtrip()",
       "status": "NOT_RUN"
+    },
+    "footnote-navigation": {
+      "startupLane": "authoring",
+      "suite": "PinkhaAuthoringAcceptanceUITests",
+      "preparation": "SimulatorAcceptancePreparationTests/prepareRealUIFixture",
+      "preparationEnvironment": {
+        "PINKHA_SIMULATOR_ACCEPTANCE_PREPARATION": "1",
+        "PINKHA_SIMULATOR_UI_DISPOSABLE": "1"
+      },
+      "fixture": "pinkha-simulator-ui27-fixture.json",
+      "selectors": [
+        "PinkhaAuthoringAcceptanceUITests/testFootnoteNavigatorBodyReferenceCloseAndColdRelaunch"
+      ],
+      "supportedAppLanguages": [
+        "en"
+      ],
+      "nativePostflight": null,
+      "status": "NOT_RUN",
+      "newOriginalSelectorSource": "a8fed5eafe7cf4095d087ed4ef913debdba51c3f"
     }
   },
   "routes": {
@@ -952,6 +976,14 @@
       "currentAdapter": "PENDING",
       "requiredCurrentBinding": "Original actual current mounted native request/artifact and separate source-link/unlink scopes.",
       "status": "NOT_RUN"
+    },
+    "PinkhaAuthoringAcceptanceUITests/testFootnoteNavigatorBodyReferenceCloseAndColdRelaunch": {
+      "kind": "feature",
+      "wholeSource": "PinkhaStage1Acceptance/Tests/PinkhaAuthoringAcceptanceUITests.swift",
+      "dispatcher": "Tools/PinkhaV3Stage1Frontier/run_frontier.py",
+      "lane": "footnote-navigation",
+      "status": "CURRENT_SOURCE_ADAPTER_NOT_NATIVE_RUN",
+      "originalAuthoringSixUnchanged": true
     }
   }
 }
