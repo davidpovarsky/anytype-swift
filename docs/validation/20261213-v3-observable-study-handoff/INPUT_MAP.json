@@ -1,0 +1,81 @@
+{
+  "schema": "pinkha-v3-observable-study-handoff-source-fix-v1",
+  "baseCommit": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+  "product": {
+    "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+    "mode": "100644",
+    "before": {
+      "bytes": 100387,
+      "sha256": "797055df424cca471d0de38f81c3199e7c353a966e1d3bf12e181cc8f1db1af1",
+      "gitBlob": "332f7e87c065ca929bfd23c40654c239b57aac99"
+    },
+    "after": {
+      "bytes": 100402,
+      "sha256": "05a99e916f8c6a3d0015e4354fb5367a67cf301f3928d49e8633cc74cb0bc1b7",
+      "gitBlob": "fdafba60adeab62038f1c1867650dc277b24b58f"
+    }
+  },
+  "change": {
+    "oldPrivateName": "Observation",
+    "newPrivateName": "StudyObservation",
+    "identifierOccurrencesChanged": 3,
+    "inverseRenameRestoresOriginalBytes": true,
+    "remainingObservationTokens": [
+      "import Observation"
+    ],
+    "oldNameAliasAdded": false,
+    "publicAPIChanged": false,
+    "lifecycleLogicChanged": false
+  },
+  "tests": {
+    "path": "AnytypeTests/PinkhaResearchSourceStudyQuotePreparationLifetimeTests.swift",
+    "bytes": 39445,
+    "sha256": "642118cf35ec16f80cd6230c47208a11d49f98c2b53eab060264781d51a10b03",
+    "gitBlob": "73d58add1c2d91b6d7ab41ec42bffe47ccbc74bd",
+    "byteIdentical": true,
+    "methodCount": 32,
+    "nativeExecution": "NOT_RUN"
+  },
+  "allExecutableSourceTypeUses": [
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "line": 11,
+      "kind": "state owner construction"
+    },
+    {
+      "path": "Anytype/Sources/Pinkha/Authoring/Research/PinkhaResearchWorkspaceView.swift",
+      "line": 1678,
+      "kind": "observable type declaration"
+    },
+    {
+      "path": "AnytypeTests/PinkhaResearchSourceStudyQuotePreparationLifetimeTests.swift",
+      "line": 16,
+      "kind": "test-only Handoff alias"
+    }
+  ],
+  "peer": {
+    "reviewer": "Noga",
+    "result": "SOURCE_CLEAR",
+    "scope": "Read all three changed identifiers; private type remains in same scope; no alias shadows module; no compile/runtime claim"
+  },
+  "failureEvidence": {
+    "reportedBy": "Shira",
+    "attempt": "bft-attempt13",
+    "source": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+    "diagnostic": "type 'PinkhaResearchSourceStudyQuoteHandoff.Observation' has no member 'ObservationRegistrar'",
+    "diagnosticReadFromOriginalLogByAyala": false
+  },
+  "productPatch": {
+    "path": "docs/validation/20261213-v3-observable-study-handoff/product.patch",
+    "bytes": 1692,
+    "sha256": "26cf46234579ea01e0fe30264d25e180087da654fcd17698f7acb4460ea19434"
+  },
+  "validation": {
+    "sourceInverse": "PASS",
+    "usageSearch": "PASS",
+    "oldTestsPreserved": "PASS",
+    "nativeBuild": "NOT_RUN",
+    "nativeTests": "NOT_RUN",
+    "appOrLiveMacSourceChanged": false
+  }
+}
