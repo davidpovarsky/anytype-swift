@@ -1,0 +1,80 @@
+{
+  "schema": "pinkha-native-a8fed-pairing-source-v1",
+  "appSource": "a8fed5eafe7cf4095d087ed4ef913debdba51c3f",
+  "uiBase": "c34cde781f0d0d548450fb801d646d6d2bfc7c94",
+  "normalMerge": "7e264446f3f856485169d1d26951b3dd4441a94a",
+  "normalMergeParents": [
+    "34f781188f4349811626ebb9596af45fc11dfcc8",
+    "c34cde781f0d0d548450fb801d646d6d2bfc7c94"
+  ],
+  "checks": {
+    "NativeApp/UITests/NativeLaunchTests.swift": {
+      "bytes": 371006,
+      "sha256": "7c47ad6f3d85b6678451d08a91b330fa7ddea4e63a778107390bb32b5d03385e",
+      "priorExact": true
+    },
+    "NativeApp/UITests/NativeHistoryTests.swift": {
+      "bytes": 19529,
+      "sha256": "2772d790979de88a3b622f17453a91ca792114292016f01e31386de7f4f614ca",
+      "priorExact": true
+    },
+    "Tools/PinkhaV3UIAcceptance/current_ui.py": {
+      "bytes": 66732,
+      "sha256": "b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88",
+      "priorExact": true
+    }
+  },
+  "binder": {
+    "source": "c4d0dd3cf46d639d5fb5752c47f4271fa807c58c",
+    "path": "Tools/PinkhaV3FootnoteAcceptance/a8fed/sdk_source_transition.py",
+    "bytes": 13786,
+    "sha256": "902582278d2f10a1901cd14a66ce1bad8829ac891ef1ab73f9691313313b7d18"
+  },
+  "portableControls": 33,
+  "allPriorToolBodiesExceptExplicitPairingAndBinderExact": true,
+  "nativeExecution": false,
+  "nativeAcceptance": false,
+  "originalPairing": {
+    "appCommit": "a8fed5eafe7cf4095d087ed4ef913debdba51c3f",
+    "uiCommit": "c34cde781f0d0d548450fb801d646d6d2bfc7c94",
+    "changedPaths": [
+      "PinkhaStage1Acceptance/Tests/AnytypeComprehensiveAcceptanceUITests.swift",
+      "PinkhaStage1Acceptance/Tests/HanlinSaveMessageSetupUITests.swift",
+      "PinkhaStage1Acceptance/Tests/PinkhaAuthoringAcceptanceUITests.swift",
+      "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift",
+      "Tools/PinkhaV3UIAcceptance/README.md",
+      "Tools/PinkhaV3UIAcceptance/capture_dependencies.py",
+      "Tools/PinkhaV3UIAcceptance/current_ui.py",
+      "Tools/PinkhaV3UIAcceptance/prepare_ui.py",
+      "Tools/PinkhaV3UIAcceptance/produce_ui.py",
+      "Tools/PinkhaV3UIAcceptance/test_current_ui.py",
+      "docs/validation/20261213-v3-stage1-settings/DEPENDENCY_PRODUCER_BINDING_CONTROLS.json",
+      "docs/validation/20261213-v3-stage1-settings/MANAGED_PRODUCER_CONTROLS.json",
+      "docs/validation/20261213-v3-stage1-settings/ORIGINAL_UI_EXECUTION.md",
+      "docs/validation/20261213-v3-stage1-settings/PORTABLE_CONTROLS.json",
+      "docs/validation/20261213-v3-stage1-settings/PYTHON_RUNTIME_CONTROLS.json",
+      "docs/validation/20261213-v3-stage1-settings/SOURCE_SCOPE.json"
+    ],
+    "originalStartupGuardUnchanged": true,
+    "productSourceDelta": [],
+    "compilerSetupScope": {
+      "changed": true,
+      "testBodiesUnchanged": true,
+      "pureNonisolatedHelpers": [
+        "require",
+        "setupError"
+      ]
+    },
+    "compilerGeometryScope": {
+      "changed": true,
+      "geometryAndCancellationGatesUnchanged": true,
+      "replacement": "NSCoder.string(for:)"
+    },
+    "compilerAuthoringScope": {
+      "changed": true,
+      "evidenceAndTestBodiesUnchanged": true,
+      "hook": "@MainActor tearDown() async throws"
+    }
+  },
+  "nativeAdapterInversePairingExact": true
+}
