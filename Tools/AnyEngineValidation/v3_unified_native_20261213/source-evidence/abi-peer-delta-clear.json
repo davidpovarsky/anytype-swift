@@ -1,0 +1,19 @@
+{
+  "helper_sha256": "2be90e8609c0e7cb7dbb9bd53d6f6dea4c066a61a706b88c2b73e6bec83b3e1c",
+  "mac_action": false,
+  "native_claim": false,
+  "positive_original_header": {
+    "addedBlocks": [],
+    "addedExports": [],
+    "oldExports": 9,
+    "oldPublicBlocks": 2,
+    "oldPublicMembers": 13,
+    "oldTopLevelDeclarations": 12
+  },
+  "previous_finding_sha256": "d4fcbb4b5b0b45d61985c5f35cd0be9e4febe48a4b4c0a0d0db9fd0dfbf17031",
+  "producer_invocation": false,
+  "read_scope": "preprocessor, surface, compare and their call context; old whole qualifier read previously",
+  "reasoning": "Exactly one original outer header guard; unchanged directive sequence; all includes before API; no conditions or hidden directives inside declarations or blocks. Original declarations, members, export symbols and actual two-adapter compile obligations remain.",
+  "review": "SOURCE_CLEAR for original-gobind preprocessor closure delta",
+  "same_previous_negative_rejected": "no_conditional_or_directive_inside_public_api"
+}

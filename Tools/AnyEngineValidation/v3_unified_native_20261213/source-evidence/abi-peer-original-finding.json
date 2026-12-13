@@ -1,0 +1,15 @@
+{
+  "helper_sha256": "a59ba25010b5aa83d2f977d30fba4df631d5043723286bd7914b21f17a8df168",
+  "mutation": "Wrap exactly original MobileAddress declaration in inactive preprocessor condition; original native symbol Counter unchanged.",
+  "original_header_sha256": "215d79a3e53ac08c1d7c366dbda7c1e609728681b14f2b598b3deb7f75fe21a6",
+  "reason": "surface removes preprocessor lines; compare only requires original directive multiset as subset. An inactive original declaration is treated as preserved; two chosen consumer adapters need not reference every old API.",
+  "scope": "Local pure compare negative probe only, no producer/Apple/SDK changes",
+  "unexpected_compare_acceptance": {
+    "addedBlocks": [],
+    "addedExports": [],
+    "oldExports": 9,
+    "oldPublicBlocks": 2,
+    "oldPublicMembers": 13,
+    "oldTopLevelDeclarations": 12
+  }
+}
