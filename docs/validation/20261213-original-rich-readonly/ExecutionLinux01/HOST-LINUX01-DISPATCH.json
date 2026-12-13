@@ -1,0 +1,20 @@
+{
+  "unit": "notebook-rich-read-host9-daniel-3ebed39c-01",
+  "controllerSHA256": "8a46874f56963ae835275bc814c16285191dd9f9ca36a7916bf457e4a0a147c7",
+  "command": [
+    "systemd-run",
+    "--unit=notebook-rich-read-host9-daniel-3ebed39c-01",
+    "--uid=999",
+    "--property=MemoryMax=1879048192",
+    "--property=MemorySwapMax=0",
+    "--property=TasksMax=256",
+    "--property=RuntimeMaxSec=430",
+    "--property=KillMode=control-group",
+    "--property=TimeoutStopSec=10",
+    "/usr/bin/python3",
+    "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01-controller.py"
+  ],
+  "rc": 0,
+  "stdout": "",
+  "stderr": "Running as unit: notebook-rich-read-host9-daniel-3ebed39c-01.service; invocation ID: d5005785ecc341359dce437bf6267a7a\n"
+}

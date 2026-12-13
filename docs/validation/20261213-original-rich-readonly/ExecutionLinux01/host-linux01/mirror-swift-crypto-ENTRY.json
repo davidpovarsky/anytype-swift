@@ -1,0 +1,26 @@
+{
+  "label": "mirror-swift-crypto",
+  "argv": [
+    "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+    "package",
+    "--package-path",
+    "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/source91ec/Modules/PinkhaAnyHost",
+    "--scratch-path",
+    "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/scratch",
+    "--cache-path",
+    "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/cache",
+    "--config-path",
+    "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/configuration",
+    "--security-path",
+    "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/security",
+    "config",
+    "set-mirror",
+    "--original",
+    "https://github.com/apple/swift-crypto.git",
+    "--mirror",
+    "file:///mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/mirrors/swift-crypto.git"
+  ],
+  "pid": 1326903,
+  "pgid": 1326903,
+  "at": "2026-12-13T21:55:32.993413+00:00"
+}

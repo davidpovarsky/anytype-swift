@@ -1,0 +1,233 @@
+{
+  "status": "FAILED",
+  "entry": {
+    "at": "2026-12-13T21:55:31.961959+00:00",
+    "pid": 1326884,
+    "pgid": 1326884,
+    "birthTicks": 8827747,
+    "source": "74af11991e595e39188e835d03ab8c62fec77bf7",
+    "ownRAMBytes": 2147483648,
+    "ownNewBytes": 1073741824,
+    "osDiskMarginBytes": 2147483648,
+    "timeoutSeconds": 420,
+    "availableRAMBytes": 7792685056,
+    "freeDiskBytes": 5093089280,
+    "unit": null
+  },
+  "scope": "original production package client/decoder tests on Linux; no native storage or Apple",
+  "error": "AssertionError(('COMMAND_FAILED', 'host9', 1, None, 'diates.noindex/PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahSourceJSONGuard.o -o /mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/scratch/out/Intermediates.noindex/PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahSpaceNotesProjection.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/T5NativeRelatedLookupCapability.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/T5NoteCreationFlow.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/T5SpaceRelatedDocumentsQuery.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahAssociationIdentity.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahAssociationInspectorSelection.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahAssociationModels.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahAssociationPayloadCodec.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahAssociationRepository.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahAuthorizedOperationRead.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahCanonicalAssociations.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahDerivedQueryProjection.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahDocumentPropertyProjection.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahImmutableAssociationPolicy.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahInspectorRepositoryFactory.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahLegacyAssociationCutoverPlan.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahNoteSourceIdentity.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahProviderModels.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahProviderProtocols.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahProviderRegistry.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahReferenceUtil.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahSemanticAnchorAssociation.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahSourceJSONGuard.o -index-unit-output-path /PinkhaKit.build/Debug-linux-x86_64/PinkhaKit-t.build/Objects-normal/x86_64/TorahSpaceNotesProjection.o -index-store-path /mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/scratch/out -index-system-modules\\n[475\\u2009/\\u2009538] PinkhaKit\\nerror: Build failed\\nerror: fatalError\\n'))",
+  "at": "2026-12-13T21:57:52.497863+00:00",
+  "commands": [
+    {
+      "label": "mirror-swift-crypto",
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "package",
+        "--package-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/source91ec/Modules/PinkhaAnyHost",
+        "--scratch-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/scratch",
+        "--cache-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/cache",
+        "--config-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/configuration",
+        "--security-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/security",
+        "config",
+        "set-mirror",
+        "--original",
+        "https://github.com/apple/swift-crypto.git",
+        "--mirror",
+        "file:///mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/mirrors/swift-crypto.git"
+      ],
+      "pid": 1326903,
+      "pgid": 1326903,
+      "at": "2026-12-13T21:55:32.993413+00:00",
+      "rc": 0,
+      "elapsedSeconds": 2.402764443992055,
+      "stopReason": null,
+      "post": [
+        {
+          "at": "2026-12-13T21:55:34.996093+00:00",
+          "groupPresent": false
+        },
+        {
+          "at": "2026-12-13T21:55:35.196281+00:00",
+          "groupPresent": false
+        }
+      ],
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mirror-swift-asn1",
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "package",
+        "--package-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/source91ec/Modules/PinkhaAnyHost",
+        "--scratch-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/scratch",
+        "--cache-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/cache",
+        "--config-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/configuration",
+        "--security-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/security",
+        "config",
+        "set-mirror",
+        "--original",
+        "https://github.com/apple/swift-asn1.git",
+        "--mirror",
+        "file:///mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/mirrors/swift-asn1.git"
+      ],
+      "pid": 1326929,
+      "pgid": 1326929,
+      "at": "2026-12-13T21:55:35.400110+00:00",
+      "rc": 0,
+      "elapsedSeconds": 2.4027488050051033,
+      "stopReason": null,
+      "post": [
+        {
+          "at": "2026-12-13T21:55:37.402783+00:00",
+          "groupPresent": false
+        },
+        {
+          "at": "2026-12-13T21:55:37.602954+00:00",
+          "groupPresent": false
+        }
+      ],
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "mirror-TorahInspectorKit",
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "package",
+        "--package-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/source91ec/Modules/PinkhaAnyHost",
+        "--scratch-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/scratch",
+        "--cache-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/cache",
+        "--config-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/configuration",
+        "--security-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/security",
+        "config",
+        "set-mirror",
+        "--original",
+        "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "--mirror",
+        "file:///mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/mirrors/TorahInspectorKit.git"
+      ],
+      "pid": 1326946,
+      "pgid": 1326946,
+      "at": "2026-12-13T21:55:37.806047+00:00",
+      "rc": 0,
+      "elapsedSeconds": 2.4013504029862816,
+      "stopReason": null,
+      "post": [
+        {
+          "at": "2026-12-13T21:55:39.807373+00:00",
+          "groupPresent": false
+        },
+        {
+          "at": "2026-12-13T21:55:40.007530+00:00",
+          "groupPresent": false
+        }
+      ],
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "label": "resolve",
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "package",
+        "--package-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/source91ec/Modules/PinkhaAnyHost",
+        "--scratch-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/scratch",
+        "--cache-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/cache",
+        "--config-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/configuration",
+        "--security-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/security",
+        "resolve",
+        "--skip-update"
+      ],
+      "pid": 1326980,
+      "pgid": 1326980,
+      "at": "2026-12-13T21:55:40.211031+00:00",
+      "rc": 0,
+      "elapsedSeconds": 16.58773775800364,
+      "stopReason": null,
+      "post": [
+        {
+          "at": "2026-12-13T21:55:56.398769+00:00",
+          "groupPresent": false
+        },
+        {
+          "at": "2026-12-13T21:55:56.598955+00:00",
+          "groupPresent": false
+        }
+      ],
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "06da7cf8a18f7488cb7e049278440d0bfa572fcf97012499815acfa5e7121212"
+    },
+    {
+      "label": "host9",
+      "argv": [
+        "/mnt/development/tools/swift-6.4.3-RELEASE-ubuntu24.04/usr/bin/swift",
+        "test",
+        "--package-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/source91ec/Modules/PinkhaAnyHost",
+        "--scratch-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/scratch",
+        "--cache-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/cache",
+        "--config-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/configuration",
+        "--security-path",
+        "/mnt/development/projects/notebook-native-rich-readonly-daniel-3ebed39c/host-linux01/security",
+        "--skip-update",
+        "--jobs",
+        "2",
+        "--filter",
+        "AnyManagedRichReadTests|AnyStructuralRichReadTests.testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow"
+      ],
+      "pid": 1327671,
+      "pgid": 1327671,
+      "at": "2026-12-13T21:55:56.802307+00:00",
+      "rc": 1,
+      "elapsedSeconds": 115.10160025100049,
+      "stopReason": null,
+      "post": [
+        {
+          "at": "2026-12-13T21:57:51.503777+00:00",
+          "groupPresent": false
+        },
+        {
+          "at": "2026-12-13T21:57:51.704000+00:00",
+          "groupPresent": false
+        }
+      ],
+      "stdoutSHA256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderrSHA256": "1f9b48409f17429259201fb14d490433a45129f1ea5993811245ba94b927a210"
+    }
+  ],
+  "sourceUnchanged": true,
+  "knownGroups": [
+    1326903,
+    1326929,
+    1326946,
+    1326980,
+    1327671
+  ],
+  "ownedGroupsClosed": true,
+  "newBytes": 197568138,
+  "freeDiskBytes": 4774744064
+}
