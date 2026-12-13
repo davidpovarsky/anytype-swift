@@ -78,6 +78,14 @@ final class PinkhaEngineSceneOwner {
     private(set) var anyPresentation: PinkhaEmbeddedAnyPresentation?
     private(set) var switching = false
     private(set) var settingsGeneration = UUID()
+
+    /// Routing identity only; never native authority or a persisted account.
+    var settingsHeartAccount: Data? {
+        guard engine == .heart else { return nil }
+        let account = Container.shared.accountManager().account
+        guard account.status == .active, !account.id.isEmpty else { return nil }
+        return Data(account.id.utf8)
+    }
     var problem: String?
     private var restored = false
     private var visibleScenes = Set<String>()
@@ -467,6 +475,8 @@ final class PinkhaEngineSceneOwner {
     // Called by the original authentication decorator before its native account
     // mutation. Stream observation below also invalidates externally changed UI.
     func prepareHeartAccountChange() async throws {
+        // Revoke deferred Settings actions before native account work can suspend.
+        if engine == .heart { settingsGeneration = UUID() }
         try await endSourceReview(.accountChanged)
     }
 
@@ -479,6 +489,11 @@ final class PinkhaEngineSceneOwner {
 
     func refreshSourceSelection() async {
         let current = PinkhaHeartSourceSelection.current()
+        if engine == .heart,
+           currentSource.map({ Data($0.accountID.utf8) }) != current.map({ Data($0.accountID.utf8) }) ||
+           currentSource.map({ Data($0.spaceID.utf8) }) != current.map({ Data($0.spaceID.utf8) }) {
+            settingsGeneration = UUID()
+        }
         currentSource = current
         guard let bound = sourceBinding, !Self.sameSource(bound, current) else { return }
         do { try await endSourceReview(.accountChanged) }
@@ -518,7 +533,9 @@ final class PinkhaEngineSceneOwner {
 
     /// Requests from Settings are consumed after its real dismissal.
     func performSettingsRequest(_ request: PinkhaEngineSettingsRequest, for scene: String) async {
-        guard request.matches(engine: engine, scene: scene, generation: settingsGeneration),
+        guard request.matches(engine: engine, scene: scene, generation: settingsGeneration,
+                              heartAccount: settingsHeartAccount,
+                              nativeGeneration: engine == .any ? anyPresentation?.settingsGeneration : nil),
               visibleScenes.contains(scene),
               !switching, engine != .any || anyWindow == scene else { return }
         switch request.action {
@@ -681,11 +698,16 @@ struct PinkhaEngineSettingsRequest {
     let origin: PinkhaAppEngine
     let scene: String
     let generation: UUID
+    let heartAccount: Data?
+    let nativeGeneration: UUID?
     let action: PinkhaEngineSettingsAction
     let source: PinkhaHeartSourceSelection?
 
-    func matches(engine: PinkhaAppEngine, scene: String, generation: UUID) -> Bool {
+    func matches(engine: PinkhaAppEngine, scene: String, generation: UUID,
+                 heartAccount: Data? = nil, nativeGeneration: UUID? = nil) -> Bool {
         !scene.isEmpty && self.scene == scene && origin == engine && self.generation == generation
+            && self.heartAccount == heartAccount && self.nativeGeneration == nativeGeneration
+            && (origin != .any || nativeGeneration != nil)
     }
 }
 
@@ -695,7 +717,10 @@ struct PinkhaEngineSettingsContext {
     let scene: String
 
     func request(_ action: PinkhaEngineSettingsAction) -> PinkhaEngineSettingsRequest {
-        .init(origin: owner.engine, scene: scene, generation: owner.settingsGeneration, action: action,
+        .init(origin: owner.engine, scene: scene, generation: owner.settingsGeneration,
+              heartAccount: owner.settingsHeartAccount,
+              nativeGeneration: owner.engine == .any ? owner.anyPresentation?.settingsGeneration : nil,
+              action: action,
               source: action == .reviewMigrationSource ? owner.currentSource : nil)
     }
 

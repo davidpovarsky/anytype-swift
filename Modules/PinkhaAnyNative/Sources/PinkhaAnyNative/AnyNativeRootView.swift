@@ -57,6 +57,10 @@ public final class AnyNativePresentationSession {
 
     public func resume() { model.resume() }
 
+    /// The original owner invalidates deferred host Settings actions before
+    /// account/Space changes or suspension. This value grants no native access.
+    public var settingsGeneration: UUID { model.settingsGeneration }
+
     public func selectedDestination() async throws -> AnyNativeDestinationSelection {
         try await model.selectedDestination()
     }
@@ -540,6 +544,7 @@ fileprivate final class AnyNativeRootModel {
     private var emergency: AnyEmbeddedEmergencyStop?
     private var backgroundTask = UIBackgroundTaskIdentifier.invalid
     private var epoch = UUID()
+    private(set) var settingsGeneration = UUID()
 
     init(application: AnyNativeApplication, network: AnyEmbeddedNetwork,
          managedWorkspace: Bool = false,
@@ -1137,6 +1142,7 @@ fileprivate final class AnyNativeRootModel {
               operation == nil, suspension == nil, joining == nil else {
             throw AnyNativeApplicationError.busy
         }
+        settingsGeneration = UUID()
         let ticket = epoch
         let work = Task { @MainActor in
             let result = try await application.joinSpace(invitation: invitation)
@@ -1250,6 +1256,7 @@ fileprivate final class AnyNativeRootModel {
     }
 
     func suspend() {
+        settingsGeneration = UUID()
         wantsForeground = false
         recoveryText = ""
         restorePhrase = ""
@@ -1303,6 +1310,7 @@ fileprivate final class AnyNativeRootModel {
     @discardableResult
     private func execute(_ action: @escaping @MainActor () async throws -> Void) -> Task<Void, Never>? {
         guard operation == nil, suspension == nil, joining == nil else { return nil }
+        settingsGeneration = UUID()
         busy = true
         let ticket = epoch
         let task = Task {
