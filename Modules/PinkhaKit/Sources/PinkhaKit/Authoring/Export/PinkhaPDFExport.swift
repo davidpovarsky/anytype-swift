@@ -673,12 +673,21 @@ public enum PinkhaPDFExport {
                     rootParagraphStyle(firstLineIndent: 0, continuationIndent: continuation))
             }
 
+            /// Continuations use boundaries selected by an actual native line.
+            /// Plain-body Hebrew maqaf can end that line without a following
+            /// space. Artificial context windows still end at ordinary spaces.
+            private func admitsNativeContinuation(at offset: Int) -> Bool {
+                guard offset > 0, offset <= text.length else { return false }
+                let previous = (text.string as NSString).character(at: offset - 1)
+                return previous == 0x20 || (paragraphSpacing == 8 && previous == 0x05BE)
+            }
+
             private func window(from start: Int) throws -> Window {
                 if let saved = recent.first(where: { $0.range.location == start }) { return saved }
                 try Task.checkCancellation()
                 let string = text.string as NSString
                 guard start >= 0, start < text.length,
-                      start == 0 || string.character(at: start - 1) == 0x20 else {
+                      start == 0 || admitsNativeContinuation(at: start) else {
                     throw PinkhaDocumentExportError.unsupportedBlock("The original paragraph has no proved bounded context boundary.")
                 }
                 var end = min(text.length, start + Self.limit)
@@ -726,10 +735,9 @@ public enum PinkhaPDFExport {
             private func lineEnd(_ line: CTLine, window: Window) throws -> Int {
                 let range = CTLineGetStringRange(line)
                 let end = window.range.location + range.location + range.length
-                let string = text.string as NSString
                 guard range.location >= 0, range.length > 0, end > window.range.location,
                       end <= NSMaxRange(window.range),
-                      end == text.length || string.character(at: end - 1) == 0x20 else {
+                      end == text.length || admitsNativeContinuation(at: end) else {
                     throw PinkhaDocumentExportError.unsupportedBlock("A native line would split unproved original paragraph context.")
                 }
                 return end
