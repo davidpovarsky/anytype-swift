@@ -13,6 +13,7 @@ import copy
 from datetime import datetime
 from decimal import Decimal
 import hashlib
+import io
 import json
 import os
 from pathlib import Path, PurePosixPath
@@ -583,6 +584,37 @@ def validate_toolchain(value):
     return value
 
 
+def require_current_python():
+    """Observe the interpreter already executing this current controller."""
+    require(sys.version_info >= (3, 11), "current controller requires Python 3.11 or newer")
+    require(callable(getattr(hashlib, "file_digest", None)),
+            "current Python lacks the original SDK installer's hashlib.file_digest")
+    executable = Path(sys.executable)
+    require(executable.is_absolute() and executable.is_file(),
+            "actual current Python executable is unavailable")
+    probe = b"Pinkha original SDK installer Python capability"
+    try:
+        observed = hashlib.file_digest(io.BytesIO(probe), "sha256").hexdigest()
+    except (AttributeError, OSError, TypeError, ValueError) as error:
+        raise ValueError("current Python hashlib.file_digest is unusable") from error
+    require(observed == hashlib.sha256(probe).hexdigest(),
+            "current Python hashlib.file_digest produced a different digest")
+    return {"schema": "pinkha-v3-current-python-runtime-v1", "observedAt": time.time(),
+            "controllerPID": os.getpid(), "executable": str(executable),
+            "resolvedExecutable": str(executable.resolve()), "version": sys.version,
+            "versionInfo": list(sys.version_info[:3]), "implementation": platform.python_implementation(),
+            "hashlibFileDigest": True, "capabilityProbeSHA256": observed}
+
+
+def check_original_sdk(commands, source):
+    """Run the unchanged installer with this observed, capable interpreter."""
+    runtime = require_current_python()
+    _, outcome = commands.run(
+        [runtime["executable"], "-B", str(source / "Tools/Hanlin/prepare_sdk.py"),
+         "--mode", "application-v1", "--check"], "original-sdk-check", 120)
+    return {**outcome, "pythonRuntime": runtime}
+
+
 def observe_toolchain(commands, configuration):
     expected = validate_toolchain(configuration)
     version_log, _ = commands.run(["xcodebuild", "-version"], "actual-xcode-version", 30)
@@ -813,6 +845,31 @@ def validate_dependency_files(admission, source, helpers):
     return proof
 
 
+def bind_dependency_producer(proof, producer_result):
+    """Join the physical dependency proof to this actual App producer's result."""
+    require(isinstance(proof, dict) and set(proof) == {"sdk", "heart"},
+            "complete physical SDK/Heart proof required for producer binding")
+    require(producer_result.get("sdkInventoryMatched") is True
+            and producer_result.get("heartInventoryMatched") is True
+            and producer_result.get("dependencyInventoryError") is None,
+            "actual App producer did not retain unchanged SDK/Heart inputs")
+    hashes = {}
+    for kind in ("sdk", "heart"):
+        for phase in ("before", "after"):
+            key = kind + "-inventory-" + phase + ".jsonSHA256"
+            expected = proof[kind][phase + "SHA256"]
+            require(isinstance(expected, str) and re.fullmatch(r"[0-9a-f]{64}", expected)
+                    and producer_result.get(key) == expected,
+                    "App producer dependency capture differs: " + key)
+            hashes[key] = expected
+    marker = proof["sdk"]["originalReceiptSHA256"]
+    require(isinstance(marker, str) and re.fullmatch(r"[0-9a-f]{64}", marker)
+            and producer_result.get("sdkMarkerSHA256") == marker,
+            "App producer SDK marker differs from the current original receipt")
+    return {"sdkInventoryMatched": True, "heartInventoryMatched": True,
+            "inventorySHA256": hashes, "sdkMarkerSHA256": marker}
+
+
 def prepare_ui_copy(git_root, app_commit, ui_commit, destination, ui_generator, inventory):
     """Copy actual Git Stage1 bytes and run the exact original project generator."""
     require(destination.is_absolute() and not destination.exists()
@@ -894,6 +951,7 @@ def validate_ui_copy(row, git_root, app_commit, ui_commit, output, ui_generator,
 
 def execute(admission, admission_raw, root, admission_only=False):
     require(platform.system() == "Darwin" and platform.machine() == "arm64", "actual Apple Silicon Mac required")
+    require_current_python()
     require(admission.get("schema") == "pinkha-combined-host-acceptance-admission-v1"
             and admission.get("executionEnvironment") == "SentinelX-owned-Mac"
             and admission.get("producerKind") == "PINKHA_SHIRA_V3"
@@ -935,6 +993,8 @@ def execute(admission, admission_raw, root, admission_only=False):
         result["actualToolchain"] = observe_toolchain(commands, toolchain)
         result["pairing"] = validate_ui_pairing(source, commit, ui_source, ui_commit)
         result["dependencies"] = validate_dependency_files(admission, source, helpers)
+        result["dependencyProducerBinding"] = bind_dependency_producer(
+            result["dependencies"], decode(pinned(admission["builds"]["app"]["result"])))
         for kind, src, head in (("app", source, commit), ("ui", ui_source, ui_commit)):
             built[kind] = admit_build(admission["builds"][kind], kind=kind, source=src, commit=head,
                                      shared=shared, commands=commands, root=root)
@@ -956,9 +1016,7 @@ def execute(admission, admission_raw, root, admission_only=False):
         for kind, bundle in (("app", app), ("ui", runner)):
             commands.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(bundle)],
                          "verify-" + kind + "-signature", 120)
-        result["installedSDKCheck"] = commands.run(
-            ["/usr/bin/python3", str(source / "Tools/Hanlin/prepare_sdk.py"), "--mode", "application-v1", "--check"],
-            "original-sdk-check", 120)[1]
+        result["installedSDKCheck"] = check_original_sdk(commands, source)
         log, _ = commands.run(["xcrun", "simctl", "list", "--json"], "actual-simulator-inventory", 60)
         inventory = decode(raw(log))
         runtimes = [r for r in inventory["runtimes"] if r.get("identifier") == RUNTIME]

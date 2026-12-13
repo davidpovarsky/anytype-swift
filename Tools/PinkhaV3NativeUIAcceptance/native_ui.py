@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "PinkhaV3UIAcceptan
 import current_ui as current
 
 TARGET = "PinkhaAnyNativeUITests"
-BASE = "36d7adfc253b705d54357e30e02cc1f7bab08e04"
+BASE = "d2c9635dcc570e3c37bbf18f7b0516087b9417ce"
 PREFIX = "Tools/PinkhaV3NativeUIAcceptance/"
 INPUTS = (
     "NativeApp/AnyNative.xcodeproj/project.pbxproj",
@@ -63,6 +63,7 @@ def pin(path):
 
 
 def assert_adapter(source, app_commit, tool_commit):
+    python_runtime = current.require_current_python()
     current.require(current.git(source, "rev-parse", "HEAD").decode().strip() == app_commit
                     and not current.git(source, "status", "--porcelain", "--untracked-files=no").strip(),
                     "clean compiled App checkout must remain frozen")
@@ -73,7 +74,7 @@ def assert_adapter(source, app_commit, tool_commit):
                     "NativeApp adapter branch changed another owner's source")
     current.require(current.raw(Path(current.__file__).resolve()) == current.git(
         source, "show", BASE + ":Tools/PinkhaV3UIAcceptance/current_ui.py"),
-        "general V3 guards differ from the explicit 36d7adfc source")
+        "general V3 guards differ from the explicit d2c9635d source")
     for name in ("native_ui.py", "produce_ui.py", "run_ui.py", "prepare_admission.py", "original-native-project.pbxproj"):
         current.require(current.raw(Path(__file__).resolve().with_name(name)) == current.git(
             source, "show", tool_commit + ":" + PREFIX + name), "adapter code differs: " + name)
@@ -82,6 +83,7 @@ def assert_adapter(source, app_commit, tool_commit):
         current.require(current.sha(value) == expected and value == current.git(source, "show", tool_commit + ":" + name),
                         "original NativeApp input changed: " + name)
     return {"appSource": app_commit, "adapterSource": tool_commit, "generalGuardSource": BASE,
+            "pythonRuntime": python_runtime,
             "changedPaths": changed, "nativeSourceChanged": False, "applicationSourceChanged": False}
 
 

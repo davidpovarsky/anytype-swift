@@ -15,6 +15,7 @@ current = native.current
 
 
 def main():
+    current.require_current_python()
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--base-admission", type=Path, required=True)
     parser.add_argument("--base-admission-sha256", required=True)

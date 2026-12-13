@@ -88,11 +88,14 @@ actual App Git object store must contain the adapter commit; source reads use
 that commit without checking it out over the App.
 
 The explicit paired UI source is
-`36d7adfc253b705d54357e30e02cc1f7bab08e04`, the normal merge of general-guard
-source `2248a34717298a01d6ecead37b4f10a4e06dcbda` with current App
-`6d0e25e0cb187f8b7f2cca46aa4d48d95dcf63b5`. The imported `current_ui.py` must
+`d2c9635dcc570e3c37bbf18f7b0516087b9417ce`, the normal merge of the original
+Python/runtime and dependency-binding successor
+`44b5c97c6304676148f54c378bbe75e2e3a806b2` with current App
+`3be47afe643dfcc997013db4bd225c1f2226cbd0`. It retains managed producer source
+`2248a34717298a01d6ecead37b4f10a4e06dcbda` and the previously paired
+`36d7adfc253b705d54357e30e02cc1f7bab08e04`. The imported `current_ui.py` must
 equal its committed bytes (SHA256
-`65cb1e28da4e413f5ec7d12347eb757384cbff449c632b2a4e182ca8e2d19e78`).
+`b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88`).
 This successor preserves the direct NativeApp UI producer and adds admission of
 the original managed App producer with separately observed Xcode child,
 mac-storage source, running lease, environment and closure evidence. A wrapper
@@ -100,6 +103,19 @@ process is not relabeled as a direct Xcode process. The App producer must still
 finish successfully and provide its actual signed Products and descriptor;
 BFT07's exit 65 remains a failure. NativeLaunch/History source, original
 preparation, selectors, fixtures and result requirements are unchanged.
+
+Before cloning any App products, the original `bind_dependency_producer`
+joins the observed SDK/Heart inventories and marker to that same successful
+App BFT result: all four before/after hashes, both unchanged flags and the
+original SDK marker must match. The later physical dependency readback remains
+required; an unrelated inventory or successful build cannot satisfy this join.
+
+Python 3.11 or newer with a working `hashlib.file_digest` is required before
+source work. The same checked interpreter (`sys.executable -B`) runs the
+unchanged original SDK checker through `current.check_original_sdk`, preserving
+its arguments and 120-second allowance. The observed Python runtime is recorded
+in source pairing and the SDK-check receipt. A system Python 3.9 is rejected;
+the original installer is not patched to accommodate it.
 
 After the build owner allocates an actual Apple host and budgets:
 

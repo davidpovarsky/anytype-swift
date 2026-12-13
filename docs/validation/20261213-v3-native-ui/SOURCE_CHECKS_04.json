@@ -1,0 +1,67 @@
+{
+  "schema": "pinkha-v3-native-ui-source-checks-v4",
+  "at": "2026-12-13T16:25:23.389119+00:00",
+  "appSource": "3be47afe643dfcc997013db4bd225c1f2226cbd0",
+  "priorAdapterSource": "a3d82c49952d9736b039659c0ef6830f6d58af78",
+  "generalGuardSource": "d2c9635dcc570e3c37bbf18f7b0516087b9417ce",
+  "generalGuardSHA256": "b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88",
+  "portableControls": {
+    "count": 24,
+    "exit": 0,
+    "rawLogSHA256": "3a1aac130d703995d93c66378216fa55bb0fe14cd5569d52b6a766514797b196",
+    "inputRoot": "/mnt/development/projects/pinkha-v3-noga-native-pairing3be-49d39a71"
+  },
+  "priorPortableAttempt": {
+    "status": "FAILED_INPUT_PREPARATION",
+    "tests": 0,
+    "reason": "sparse adapter checkout omitted original Tools/AnyEnginePort inputs; unchanged originals now read from separate clean App3be worktree",
+    "rawLogSHA256": "b7cc421d26fcc7b75ab0cf2c4fbf8e4309bfbabc91f9096acd96e0aa66f6cc56"
+  },
+  "preservedInputs": {
+    "NativeApp/UITests/NativeLaunchTests.swift": {
+      "bytes": 329356,
+      "sha256": "0a1072e809afbd6ac560930447ff36fc040507f950cb55ba8d67ca4e9fedd4d2"
+    },
+    "NativeApp/UITests/NativeHistoryTests.swift": {
+      "bytes": 19529,
+      "sha256": "2772d790979de88a3b622f17453a91ca792114292016f01e31386de7f4f614ca"
+    },
+    "NativeApp/AnyNative.xcodeproj/project.pbxproj": {
+      "bytes": 27072,
+      "sha256": "cc85388245bab917f0fecf4fa9be2a1001be390d11e0ea1959fed8515483e0be"
+    },
+    "NativeApp/AnyNative.xcodeproj/xcshareddata/xcschemes/PinkhaAnyNativeApp.xcscheme": {
+      "bytes": 2107,
+      "sha256": "f208c605b78e849e18defc7c759f3588dc9ab9b3f3bdd7502257c605da9db308"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/test_native_ui.py": {
+      "bytes": 12975,
+      "sha256": "cec6c0ee4ad9eba9401c54b25e262646c901640f033cd120e52d00f3267e3065"
+    }
+  },
+  "changes": [
+    {
+      "path": "Tools/PinkhaV3NativeUIAcceptance/native_ui.py",
+      "bytes": 21568,
+      "sha256": "ca3a6bb5e806708bf24e5277b5bae26b657a8b434e71fe6bba4f3d0a15fa9993"
+    },
+    {
+      "path": "Tools/PinkhaV3NativeUIAcceptance/run_ui.py",
+      "bytes": 20333,
+      "sha256": "5ef729ac5bdedb021213d7fd8e357bfe4f7c3940f751916669e651f50d06fd9d"
+    },
+    {
+      "path": "Tools/PinkhaV3NativeUIAcceptance/prepare_admission.py",
+      "bytes": 4137,
+      "sha256": "c8875064706612775486ca9514e30b2b3fb512e187409d4a7eff715fb0a158fa"
+    },
+    {
+      "path": "Tools/PinkhaV3NativeUIAcceptance/README.md",
+      "bytes": 12767,
+      "sha256": "fe4ef6b5f77c2c09bc7b9ea7aca0c2fa8ca6377278b8f60e785a00debcc4c1af"
+    }
+  ],
+  "sourcePairing": "Run after commit against a distinct clean App3be sparse worktree; receipt external.",
+  "nativeExecution": "NOT_RUN",
+  "fullAcceptance": false
+}

@@ -70,6 +70,8 @@ def execute(admission, admission_raw, root, admission_only=False):
                                     current.decode(current.pinned(ui_row["result"])), tool_commit)
         result["actualToolchain"] = current.observe_toolchain(commands, toolchain)
         result["dependencies"] = current.validate_dependency_files(admission, source, helpers)
+        result["dependencyProducerBinding"] = current.bind_dependency_producer(
+            result["dependencies"], current.decode(current.pinned(app_row["result"])))
         built["app"] = current.admit_build(app_row, kind="app", source=source, commit=commit,
                                            shared=shared, commands=commands, root=root)
         app_process = current.decode(current.pinned(app_row["process"]))
@@ -83,9 +85,7 @@ def execute(admission, admission_raw, root, admission_only=False):
                         "actual original App/NativeApp runner identities differ")
         for label, bundle in (("app", app), ("native-ui", runner)):
             commands.run(["/usr/bin/codesign", "--verify", "--deep", "--strict", str(bundle)], "verify-" + label + "-signature", 120)
-        result["installedSDKCheck"] = commands.run(
-            ["/usr/bin/python3", str(source / "Tools/Hanlin/prepare_sdk.py"), "--mode", "application-v1", "--check"],
-            "original-sdk-check", 120)[1]
+        result["installedSDKCheck"] = current.check_original_sdk(commands, source)
         log, _ = commands.run(["xcrun", "simctl", "list", "--json"], "actual-simulator-inventory", 60)
         observed = current.decode(current.raw(log))
         runtimes = [r for r in observed["runtimes"] if r.get("identifier") == current.RUNTIME]
