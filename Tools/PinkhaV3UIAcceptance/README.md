@@ -131,6 +131,16 @@ xctestrun and choose its actual Products-root relative filename/hash.
 
 ## 3. SDK and Heart provenance
 
+After the physical check, `bind_dependency_producer(proof, producer_result)`
+also joins both dependency proofs to the pinned result of the same App BFT.
+It requires the original `sdkInventoryMatched` and `heartInventoryMatched`
+booleans to be true, no dependency-capture error, all four original
+`sdk/heart-inventory-before/after.jsonSHA256` result fields to match the supplied
+file pins, and `sdkMarkerSHA256` to match the current original SDK receipt.
+The field labels are the existing producer contract; supplied file paths remain
+explicit and need not use those basenames. A failed producer capture cannot be
+replaced by a later matching inventory. This join occurs before Product cloning.
+
 Before and after BFT, capture SDK inputs with the original
 Tools/Hanlin/application_source.py:installed_inventory function. This preserves
 the original tracked-input rule and only its existing metadata exclusions.

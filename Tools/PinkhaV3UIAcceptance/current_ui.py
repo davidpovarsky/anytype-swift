@@ -845,6 +845,31 @@ def validate_dependency_files(admission, source, helpers):
     return proof
 
 
+def bind_dependency_producer(proof, producer_result):
+    """Join the physical dependency proof to this actual App producer's result."""
+    require(isinstance(proof, dict) and set(proof) == {"sdk", "heart"},
+            "complete physical SDK/Heart proof required for producer binding")
+    require(producer_result.get("sdkInventoryMatched") is True
+            and producer_result.get("heartInventoryMatched") is True
+            and producer_result.get("dependencyInventoryError") is None,
+            "actual App producer did not retain unchanged SDK/Heart inputs")
+    hashes = {}
+    for kind in ("sdk", "heart"):
+        for phase in ("before", "after"):
+            key = kind + "-inventory-" + phase + ".jsonSHA256"
+            expected = proof[kind][phase + "SHA256"]
+            require(isinstance(expected, str) and re.fullmatch(r"[0-9a-f]{64}", expected)
+                    and producer_result.get(key) == expected,
+                    "App producer dependency capture differs: " + key)
+            hashes[key] = expected
+    marker = proof["sdk"]["originalReceiptSHA256"]
+    require(isinstance(marker, str) and re.fullmatch(r"[0-9a-f]{64}", marker)
+            and producer_result.get("sdkMarkerSHA256") == marker,
+            "App producer SDK marker differs from the current original receipt")
+    return {"sdkInventoryMatched": True, "heartInventoryMatched": True,
+            "inventorySHA256": hashes, "sdkMarkerSHA256": marker}
+
+
 def prepare_ui_copy(git_root, app_commit, ui_commit, destination, ui_generator, inventory):
     """Copy actual Git Stage1 bytes and run the exact original project generator."""
     require(destination.is_absolute() and not destination.exists()
@@ -968,6 +993,8 @@ def execute(admission, admission_raw, root, admission_only=False):
         result["actualToolchain"] = observe_toolchain(commands, toolchain)
         result["pairing"] = validate_ui_pairing(source, commit, ui_source, ui_commit)
         result["dependencies"] = validate_dependency_files(admission, source, helpers)
+        result["dependencyProducerBinding"] = bind_dependency_producer(
+            result["dependencies"], decode(pinned(admission["builds"]["app"]["result"])))
         for kind, src, head in (("app", source, commit), ("ui", ui_source, ui_commit)):
             built[kind] = admit_build(admission["builds"][kind], kind=kind, source=src, commit=head,
                                      shared=shared, commands=commands, root=root)

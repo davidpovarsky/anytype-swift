@@ -104,6 +104,59 @@ class CurrentPythonRuntimeTests(unittest.TestCase):
             self.assertEqual(script.read_bytes(), original)
 
 
+class DependencyProducerBindingTests(unittest.TestCase):
+    @staticmethod
+    def control():
+        # In-memory contract controls, never actual SDK/Heart or producer receipts.
+        proof = {"sdk": {"beforeSHA256": "1" * 64, "afterSHA256": "2" * 64,
+                         "originalReceiptSHA256": "5" * 64},
+                 "heart": {"beforeSHA256": "3" * 64, "afterSHA256": "4" * 64}}
+        result = {"sdkInventoryMatched": True, "heartInventoryMatched": True,
+                  "sdk-inventory-before.jsonSHA256": "1" * 64,
+                  "sdk-inventory-after.jsonSHA256": "2" * 64,
+                  "heart-inventory-before.jsonSHA256": "3" * 64,
+                  "heart-inventory-after.jsonSHA256": "4" * 64,
+                  "sdkMarkerSHA256": "5" * 64}
+        return proof, result
+
+    def test_binds_all_four_captures_and_marker_without_rewriting_the_proof(self):
+        proof, result = self.control()
+        before = copy.deepcopy(proof)
+        binding = current.bind_dependency_producer(proof, result)
+        self.assertEqual(binding["inventorySHA256"], {
+            key: value for key, value in result.items() if key.endswith(".jsonSHA256")})
+        self.assertEqual(binding["sdkMarkerSHA256"], result["sdkMarkerSHA256"])
+        self.assertTrue(binding["sdkInventoryMatched"])
+        self.assertTrue(binding["heartInventoryMatched"])
+        self.assertEqual(proof, before)
+
+    def test_producer_dependency_failure_cannot_be_replaced_by_current_matching_files(self):
+        for key in ("sdkInventoryMatched", "heartInventoryMatched"):
+            for replacement in (False, None, 1):
+                with self.subTest(key=key, replacement=replacement):
+                    proof, result = self.control()
+                    result[key] = replacement
+                    with self.assertRaisesRegex(ValueError, "did not retain unchanged"):
+                        current.bind_dependency_producer(proof, result)
+        proof, result = self.control()
+        result["dependencyInventoryError"] = "original capture failed"
+        with self.assertRaisesRegex(ValueError, "did not retain unchanged"):
+            current.bind_dependency_producer(proof, result)
+
+    def test_missing_or_rebound_original_capture_and_marker_are_rejected(self):
+        _, original = self.control()
+        for key in (key for key in original if key.endswith("SHA256")):
+            for missing in (False, True):
+                with self.subTest(key=key, missing=missing):
+                    proof, result = self.control()
+                    if missing:
+                        del result[key]
+                    else:
+                        result[key] = "f" * 64
+                    with self.assertRaises(ValueError):
+                        current.bind_dependency_producer(proof, result)
+
+
 class TerminalProducerTests(unittest.TestCase):
     def test_actual_failed_bft_shape_is_rejected_before_products(self):
         process, result = build_control()
