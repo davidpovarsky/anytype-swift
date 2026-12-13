@@ -8,7 +8,7 @@ final class TemplateEditingViewController: UIViewController {
     private let objectId: String
     private let spaceId: String
     private weak var output: (any ObjectSettingsCoordinatorOutput)?
-    private var settingsMenuView: UIView?
+    private var settingsMenuViewController: UIViewController?
     
     private lazy var keyboardHelper = KeyboardEventsListnerHelper(
         didShowAction: { [weak selectTemplateButton] _ in
@@ -67,7 +67,7 @@ final class TemplateEditingViewController: UIViewController {
             let menuContainer = ObjectSettingsMenuContainer(objectId: objectId, spaceId: spaceId, output: output)
             let hostingController = UIHostingController(rootView: menuContainer)
             hostingController.view.backgroundColor = .clear
-            self.settingsMenuView = hostingController.view
+            self.settingsMenuViewController = hostingController
         }
     }
     
@@ -85,11 +85,13 @@ final class TemplateEditingViewController: UIViewController {
             $0.centerY.equal(to: fakeNavigationView.centerYAnchor)
         }
         
-        if let settingsMenuView {
-            fakeNavigationView.addSubview(settingsMenuView) {
+        if let settingsMenuViewController {
+            addChild(settingsMenuViewController)
+            fakeNavigationView.addSubview(settingsMenuViewController.view) {
                 $0.trailing.equal(to: fakeNavigationView.trailingAnchor, constant: -20)
                 $0.centerY.equal(to: fakeNavigationView.centerYAnchor)
             }
+            settingsMenuViewController.didMove(toParent: self)
         }
 
         embedChild(editorViewController, into: view)

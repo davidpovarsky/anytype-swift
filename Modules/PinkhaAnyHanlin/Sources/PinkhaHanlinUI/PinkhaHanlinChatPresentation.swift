@@ -76,6 +76,16 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     }
     public var hasSource: Bool { session.context.objectReference != nil }
 
+    /// Presentation of the original owned run, including its Stop/drain. Merely
+    /// opening a chat or configuring a model never claims local activity.
+    var hasActiveLocalRun: Bool {
+        guard !closed, agent != nil, currentRunID != nil, isStreaming || isStopping else { return false }
+        do {
+            try validateInstallation(for: session)
+            return true
+        } catch { return false }
+    }
+
     public convenience init(host: any PinkhaHanlinPresentationHost, presenter: UIViewController,
                 appearance: PinkhaHanlinAppearance = .system,
                 hooks: PinkhaHanlinPresentationHooks = .init()) throws {

@@ -1,7 +1,7 @@
 # Current original Ownership16 acceptance
 
 This directory binds the existing UIKit-conditional ownership tests to current
-App `3be47afe643dfcc997013db4bd225c1f2226cbd0`. It introduces no product code,
+App `c821f0c60a640cb2f6e8771919edcc700461caa9`. It introduces no product code,
 replacement test, fixture, Swift package or native runner. Native execution is
 **NOT_RUN** at source publication. Source or portable controls do not establish
 Apple acceptance.
@@ -70,7 +70,7 @@ object store must contain that tool commit. Then run:
 
 ```sh
 python3 -B verify_ownership.py \
-  --source-root '<ACTUAL_APP_3be_ROOT>' \
+  --source-root '<ACTUAL_APP_C821_ROOT>' \
   --tool-commit '<EXACT_OWNERSHIP_TOOL_COMMIT>' \
   --source-only \
   --output '<FRESH_ABSOLUTE_SOURCE_RESULT>'
@@ -81,7 +81,7 @@ tree and compiled flat enumeration, with independently captured SHA256 pins:
 
 ```sh
 python3 -B verify_ownership.py \
-  --source-root '<ACTUAL_APP_3be_ROOT>' \
+  --source-root '<ACTUAL_APP_C821_ROOT>' \
   --tool-commit '<EXACT_OWNERSHIP_TOOL_COMMIT>' \
   --summary '<ORIGINAL_SUMMARY_JSON>' --summary-sha256 '<ACTUAL_SHA256>' \
   --tests '<ORIGINAL_TEST_TREE_JSON>' --tests-sha256 '<ACTUAL_SHA256>' \

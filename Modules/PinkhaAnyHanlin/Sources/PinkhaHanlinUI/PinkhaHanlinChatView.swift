@@ -4,6 +4,7 @@ import UIKit
 import HanlinChatUI
 import HanlinScriptUI
 import HanlinPresentationKit
+import HanlinExternalBridgeUI
 
 /// Layout composition only. Message rendering, input and send control are canonical Hanlin UI.
 public struct PinkhaHanlinChatView: View {
@@ -14,42 +15,47 @@ public struct PinkhaHanlinChatView: View {
     public init(presentation: PinkhaHanlinChatPresentation) { self.presentation = presentation }
 
     public var body: some View {
-        NavigationStack {
-            VStack(spacing: 0) {
-                if presentation.hasSource {
-                    Button(action: presentation.requestContextReadConsent) {
-                        presentation.appearance.label(presentation.readAllowed ? PinkhaHanlinStrings.contextShared : PinkhaHanlinStrings.shareContext,
-                                    .body)
-                    }
-                    .disabled(presentation.isStreaming || presentation.isStopping || presentation.readAllowed)
-                    .accessibilityIdentifier("pinkha.hanlin.share-context")
-                    .padding()
-                }
-                if let error = presentation.errorMessage {
-                    HanlinChatErrorBanner(errorMessage: error)
-                }
-                PinkhaHanlinCatalogControls(presentation: presentation)
-                if presentation.isConfigured {
-                    chat
-                } else {
-                    Spacer()
-                }
-            }
-            .navigationTitle(PinkhaHanlinStrings.title)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(action: presentation.invalidate) {
-                        presentation.appearance.label(PinkhaHanlinStrings.close, .body)
-                    }
-                    .accessibilityIdentifier("pinkha.hanlin.close")
-                }
-                if presentation.hasSource {
-                    ToolbarItem(placement: .primaryAction) {
-                        Button(action: presentation.returnToSource) {
-                            presentation.appearance.label(PinkhaHanlinStrings.returnToSource, .body)
+        VStack(spacing: 0) {
+            HanlinLocalActivityStrip(isActive: presentation.hasActiveLocalRun,
+                activityLabel: Text(presentation.isStopping
+                    ? PinkhaHanlinStrings.stopping : PinkhaHanlinStrings.thinking))
+            NavigationStack {
+                VStack(spacing: 0) {
+                    if presentation.hasSource {
+                        Button(action: presentation.requestContextReadConsent) {
+                            presentation.appearance.label(presentation.readAllowed ? PinkhaHanlinStrings.contextShared : PinkhaHanlinStrings.shareContext,
+                                        .body)
                         }
-                        .disabled(presentation.isReturningToSource)
-                        .accessibilityIdentifier("pinkha.hanlin.return-to-source")
+                        .disabled(presentation.isStreaming || presentation.isStopping || presentation.readAllowed)
+                        .accessibilityIdentifier("pinkha.hanlin.share-context")
+                        .padding()
+                    }
+                    if let error = presentation.errorMessage {
+                        HanlinChatErrorBanner(errorMessage: error)
+                    }
+                    PinkhaHanlinCatalogControls(presentation: presentation)
+                    if presentation.isConfigured {
+                        chat
+                    } else {
+                        Spacer()
+                    }
+                }
+                .navigationTitle(PinkhaHanlinStrings.title)
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button(action: presentation.invalidate) {
+                            presentation.appearance.label(PinkhaHanlinStrings.close, .body)
+                        }
+                        .accessibilityIdentifier("pinkha.hanlin.close")
+                    }
+                    if presentation.hasSource {
+                        ToolbarItem(placement: .primaryAction) {
+                            Button(action: presentation.returnToSource) {
+                                presentation.appearance.label(PinkhaHanlinStrings.returnToSource, .body)
+                            }
+                            .disabled(presentation.isReturningToSource)
+                            .accessibilityIdentifier("pinkha.hanlin.return-to-source")
+                        }
                     }
                 }
             }
