@@ -1,0 +1,32 @@
+{
+  "schema": "pinkha-native49d-original-full-source-readback-v1",
+  "app": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+  "manifestPath": "Tools/AnyEngineValidation/w3_current_heart_native_hosted_20261129/inputs/current-manifest.json",
+  "manifestSHA256": "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35",
+  "repository": "/mnt/development/projects/pro02-native-network-20261201",
+  "sourceCommit": "75d80ae8e6246b8313dbf5f10270a7a621618efe",
+  "tree": "060aa5e3f2138c8bafa349799d165ee8b929e137",
+  "expectedFiles": 5133,
+  "filesRead": 5133,
+  "bytesRead": 92867688,
+  "different": [],
+  "allManifestFilesExact": true,
+  "driverFactoryNonTestReferences": [
+    {
+      "path": "any/.runtime-artifacts/sdk-source/p2p/driver.go",
+      "exact49d": true,
+      "gitBlob": "104e15cea26f8159b9990f1a78d992059b5527b0",
+      "bytes": 6422,
+      "sha256": "3548609357cc0ff824f6892115b0ae80ad984399bd6cbb9fb5c186767cc2c358",
+      "lines": {
+        "21": "// where in-process multicast is unreliable) via SetDriverFactory.",
+        "81": "// SetDriverFactory installs a custom discovery-driver factory, called",
+        "83": "func SetDriverFactory(f func() Driver) {",
+        "86": "\tdriverFactory = f"
+      }
+    }
+  ],
+  "seconds": 7.874028499994893,
+  "sourceWrites": false,
+  "nativeRun": false
+}
