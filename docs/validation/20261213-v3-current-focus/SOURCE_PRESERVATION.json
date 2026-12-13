@@ -1,0 +1,286 @@
+{
+  "byteIdenticalOriginalBodies": 20,
+  "current": {
+    "bytes": 48798,
+    "local": "current/TextBlockFocusLifecycleTests.swift",
+    "path": "AnytypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+    "revision": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+    "sha256": "ba693b31c9b059513c352eaae1b2276d8fb9247f24ffef6495165e6476decaa4"
+  },
+  "extendedOriginalBodies": [
+    "reusedCellDoesNotPreserveDifferentPendingOwner",
+    "sameInputOwnerSurvivesForkAndExplicitReplacementEndsComposition"
+  ],
+  "historical": {
+    "bytes": 44681,
+    "local": "historical/TextBlockFocusLifecycleTests.swift",
+    "path": "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+    "revision": "2fbc3e1a4a0e4dfa2f20e49f5c649900632bf764",
+    "sha256": "2b1d3dbe3ad8c1e6e262eeea15a99e0c292dd693118f926c893f7bf9dfc8ac0b"
+  },
+  "insertions": [
+    {
+      "bytes": 161,
+      "currentStartLine": 29,
+      "lineCount": 2,
+      "originalLineOffset": 28,
+      "sha256": "00203824ca208f106b4c1bd6615560dd262e5d2563bb781dc8f971827b26e474"
+    },
+    {
+      "bytes": 705,
+      "currentStartLine": 45,
+      "lineCount": 10,
+      "originalLineOffset": 42,
+      "sha256": "d5f27c01914d7268e28cbdb8b42538219025f132bb380b3de7a0671dddbf99c1"
+    },
+    {
+      "bytes": 153,
+      "currentStartLine": 74,
+      "lineCount": 2,
+      "originalLineOffset": 61,
+      "sha256": "a0ef6051222fa5c078aa85974c7c5dd0790793b2ed2b0846241561694a5fca50"
+    },
+    {
+      "bytes": 224,
+      "currentStartLine": 83,
+      "lineCount": 3,
+      "originalLineOffset": 68,
+      "sha256": "00bdd98ec8d50954f523216d653a4617d6040ad5a01b61bf770cdec7778da834"
+    },
+    {
+      "bytes": 2874,
+      "currentStartLine": 97,
+      "lineCount": 54,
+      "originalLineOffset": 79,
+      "sha256": "07ce0fdc10f0fc67cf7ba6ae6532f0397bd1603132c784a57698d1fb15d67805"
+    }
+  ],
+  "inverseRestoresHistoricalSHA256": "2b1d3dbe3ad8c1e6e262eeea15a99e0c292dd693118f926c893f7bf9dfc8ac0b",
+  "nativeExecution": "NOT_RUN",
+  "newMethods": {
+    "keyboardBindingDoesNotSurviveRetiredInput": {
+      "argument_collections": [
+        [
+          "detach",
+          "nonediting",
+          "locked",
+          "editorContext",
+          "refocus"
+        ]
+      ],
+      "case_count": 5,
+      "parameters": [
+        {
+          "name": "change",
+          "type": "String"
+        }
+      ]
+    }
+  },
+  "originalArgumentCases": 34,
+  "originalBodies": [
+    {
+      "byteIdentical": false,
+      "currentBytes": 2505,
+      "currentSHA256": "c45b6a508780e20ee7ae21ac4efc8b7b75bd0f52ff3d27949967e6cc3685967d",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "reusedCellDoesNotPreserveDifferentPendingOwner",
+      "originalBytes": 1639,
+      "originalSHA256": "9c5f7d0df1b6c5017d3297487638844552a7f624f2b13b57f21c783ba59d3a5a"
+    },
+    {
+      "byteIdentical": false,
+      "currentBytes": 2550,
+      "currentSHA256": "b5b4e9c44d7d775eb10a8e1c1ba83b498ed66f2045a4b07b0a600ed2680d9354",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "sameInputOwnerSurvivesForkAndExplicitReplacementEndsComposition",
+      "originalBytes": 1876,
+      "originalSHA256": "69e135834c25746e474cf45d1b07d19dffd7caf2e8c17f96ac36cd1b8b520444"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1415,
+      "currentSHA256": "2d810b5519a9a3fde1a431167f5c63413eb92cd764a1610c712399ecaf8861c3",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "pendingLocalTextSurvivesNativeReconfiguration",
+      "originalBytes": 1415,
+      "originalSHA256": "2d810b5519a9a3fde1a431167f5c63413eb92cd764a1610c712399ecaf8861c3"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1380,
+      "currentSHA256": "3c4a09c21793776f6beaca445e11036420504e0d35f7afd0127a078b3fc92ed7",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "completedLocalTextAcceptsRemoteReplacement",
+      "originalBytes": 1380,
+      "originalSHA256": "3c4a09c21793776f6beaca445e11036420504e0d35f7afd0127a078b3fc92ed7"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 3606,
+      "currentSHA256": "69fb9221d4f982f73eb9720ddb6ce0c8ae203c63e6a0ecd622c804a2c2eefeb5",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "nativeFocusObservationDistinguishesOutcomes",
+      "originalBytes": 3606,
+      "originalSHA256": "69fb9221d4f982f73eb9720ddb6ce0c8ae203c63e6a0ecd622c804a2c2eefeb5"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1917,
+      "currentSHA256": "4bdf3e6185587d4fc05a856455bcfa524945bd4f8c87dcf10ea8292074f52046",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "insertedCellUsesCurrentEditingBeforeFocus",
+      "originalBytes": 1917,
+      "originalSHA256": "4bdf3e6185587d4fc05a856455bcfa524945bd4f8c87dcf10ea8292074f52046"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 2470,
+      "currentSHA256": "0febe7784d4d9f428ab7c8f053dc9cab901640e66bf392cc376758448f951a29",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "reusedCellUsesCurrentLockBeforeFocus",
+      "originalBytes": 2470,
+      "originalSHA256": "0febe7784d4d9f428ab7c8f053dc9cab901640e66bf392cc376758448f951a29"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1204,
+      "currentSHA256": "dca1ce4d9147a5ca217704c21765784d06783eee971162e7e634651859bdd22a",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "initialFocusWaitsForAttachment",
+      "originalBytes": 1204,
+      "originalSHA256": "dca1ce4d9147a5ca217704c21765784d06783eee971162e7e634651859bdd22a"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1799,
+      "currentSHA256": "bab808f12c364ac98ed20096f028016f0502f5382daa842988fa899a1d0ce109",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "pendingFocusWaitsForVisibleLayout",
+      "originalBytes": 1799,
+      "originalSHA256": "bab808f12c364ac98ed20096f028016f0502f5382daa842988fa899a1d0ce109"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 2310,
+      "currentSHA256": "71627f01c93b655954848a699edbabd6558fd52f5421c62e0fa63a6f7f4e360f",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "collectionPresentationResumesOnlyCurrentUnattemptedFocus",
+      "originalBytes": 2310,
+      "originalSHA256": "71627f01c93b655954848a699edbabd6558fd52f5421c62e0fa63a6f7f4e360f"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 2049,
+      "currentSHA256": "392dd1f454447c82af66fd39a2773b90bff4f749bd0b6c9f4f35ff3742a6b7b6",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "collectionLayoutResumesOnlyCurrentUnattemptedFocus",
+      "originalBytes": 2049,
+      "originalSHA256": "392dd1f454447c82af66fd39a2773b90bff4f749bd0b6c9f4f35ff3742a6b7b6"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1141,
+      "currentSHA256": "19051bbf4f0584bded359d9251d2e064cf36918e106504135e131251adae004e",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "collectionPresentationDoesNotReplayNativeRefusal",
+      "originalBytes": 1141,
+      "originalSHA256": "19051bbf4f0584bded359d9251d2e064cf36918e106504135e131251adae004e"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 953,
+      "currentSHA256": "0ac927ca97c2ce16dc1a182fb1a8352878ea1df4e2e184fcc240a2ba84f2c157",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "visibleLayoutsDoNotRetryNativeRefusal",
+      "originalBytes": 953,
+      "originalSHA256": "0ac927ca97c2ce16dc1a182fb1a8352878ea1df4e2e184fcc240a2ba84f2c157"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 901,
+      "currentSHA256": "23f9f5f6aa5dd054ad380eaf2932319243dc60a002670962ba1193ffc3acf1d3",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "pendingFocusWaitsForKeyWindow",
+      "originalBytes": 901,
+      "originalSHA256": "23f9f5f6aa5dd054ad380eaf2932319243dc60a002670962ba1193ffc3acf1d3"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1465,
+      "currentSHA256": "0d087e575afeccd39558ce4e708f56564241fdb0fcded758bd409a1c6d1a5dc1",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "refusedFocusWaitsForWindowReadiness",
+      "originalBytes": 1465,
+      "originalSHA256": "0d087e575afeccd39558ce4e708f56564241fdb0fcded758bd409a1c6d1a5dc1"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 825,
+      "currentSHA256": "1fe4a8ade67a3293624cb1ce34d9e0d3e921b977ef848ba5a5d670d964f3a6c0",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "explicitHandoffDoesNotReplayInitialCaret",
+      "originalBytes": 825,
+      "originalSHA256": "1fe4a8ade67a3293624cb1ce34d9e0d3e921b977ef848ba5a5d670d964f3a6c0"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 2298,
+      "currentSHA256": "bcad935cb93dfeacb28ebf70c6c8ef625804232d2282b120e7156660b9b30921",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "staleFocusDoesNotSurviveRowLifetime",
+      "originalBytes": 2298,
+      "originalSHA256": "bcad935cb93dfeacb28ebf70c6c8ef625804232d2282b120e7156660b9b30921"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1334,
+      "currentSHA256": "9a9932e687570b049bbf4647e626f6d26cdf3da03e86a4f542a8cb036f08fad9",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "laterFocusSupersedesDetachedRequest",
+      "originalBytes": 1334,
+      "originalSHA256": "9a9932e687570b049bbf4647e626f6d26cdf3da03e86a4f542a8cb036f08fad9"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 883,
+      "currentSHA256": "fd981144e5db5639ee16b29c744c1f70f286fb2a82e08c49c347afa33ecbb0e0",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "editingDenialCancelsPendingFocus",
+      "originalBytes": 883,
+      "originalSHA256": "fd981144e5db5639ee16b29c744c1f70f286fb2a82e08c49c347afa33ecbb0e0"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 816,
+      "currentSHA256": "e68f6ffc115cd0e440ea56927180390d5e5cbc58d2b2c4519e31bd49257cd4e8",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "focusedTextViewDoesNotReplayResponderAcquisition",
+      "originalBytes": 816,
+      "originalSHA256": "e68f6ffc115cd0e440ea56927180390d5e5cbc58d2b2c4519e31bd49257cd4e8"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1552,
+      "currentSHA256": "531aaba1af105a60f108b650af9de8d0b6579ab4cbaa128df120083eddb74083",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "consumedAndNewerFocusSurviveOldCallbacks",
+      "originalBytes": 1552,
+      "originalSHA256": "531aaba1af105a60f108b650af9de8d0b6579ab4cbaa128df120083eddb74083"
+    },
+    {
+      "byteIdentical": true,
+      "currentBytes": 1630,
+      "currentSHA256": "0f5c0daa6b98e9f62a4495d889e225bdf3a1b9642dc5ba2d2cbfd8bf11c442ca",
+      "declarationAndArgumentCasesUnchanged": true,
+      "method": "requestIdentityParticipatesInCellConfigurationEquality",
+      "originalBytes": 1630,
+      "originalSHA256": "0f5c0daa6b98e9f62a4495d889e225bdf3a1b9642dc5ba2d2cbfd8bf11c442ca"
+    }
+  ],
+  "originalDeclarationsAndArgumentCasesUnchanged": true,
+  "originalMethodDeclarations": 22,
+  "schema": "pinkha-v3-current-focus-source-preservation-v1",
+  "testSourceChangedByThisWork": false,
+  "wholeFileChanges": "INSERTIONS_ONLY"
+}

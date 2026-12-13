@@ -1,0 +1,50 @@
+{
+  "at": "2026-12-13T20:32:17.324481+00:00",
+  "command": [
+    "/usr/bin/python3",
+    "-B",
+    "-m",
+    "unittest",
+    "-v",
+    "test_current_focus"
+  ],
+  "exit": 0,
+  "nativeExecution": "NOT_RUN",
+  "schema": "pinkha-v3-current-focus-portable-controls-v1",
+  "seconds": 0.3441569660062669,
+  "sourceFiles": [
+    {
+      "bytes": 9645,
+      "path": "Tools/PinkhaV3FocusAcceptance/SOURCE_MAP.json",
+      "sha256": "e8b8df8dd1c2d6849f102227be93b482520e25eb59ad584e0e8406b786ae18f3"
+    },
+    {
+      "bytes": 9396,
+      "path": "Tools/PinkhaV3FocusAcceptance/current_focus.py",
+      "sha256": "2388f8ccbe5d932977335a2c097506ff249aa122e474e6188898707bd124d4be"
+    },
+    {
+      "bytes": 12309,
+      "path": "Tools/PinkhaV3FocusAcceptance/run_focus.py",
+      "sha256": "acb56e378518f02a64ced810d98bed26b301fe4a57f566dbc323421be6da2889"
+    },
+    {
+      "bytes": 8344,
+      "path": "Tools/PinkhaV3FocusAcceptance/test_current_focus.py",
+      "sha256": "58acac2904f70ad6fea693daa049b4ab5da3b4c22551a9aef1be99e097f28b93"
+    },
+    {
+      "bytes": 11336,
+      "path": "docs/validation/20261213-v3-current-focus/SOURCE_PRESERVATION.json",
+      "sha256": "430430c1551534fc9400bc7a24b619c35e0a80be4bd920b6e0c566eecaccc995"
+    },
+    {
+      "bytes": 6000,
+      "path": "docs/validation/20261213-v3-current-focus/historical22-current23.diff",
+      "sha256": "449764eb4dd2d810f32328020fe62a76a4d8f6f283416afb21c03d4237f088b7"
+    }
+  ],
+  "stderr": "test_argument_omission_duplicate_skip_and_unknown_schema_are_rejected (test_current_focus.CurrentFocusControls.test_argument_omission_duplicate_skip_and_unknown_schema_are_rejected) ... ok\ntest_changed_assertion_cannot_be_accepted_by_method_count (test_current_focus.CurrentFocusControls.test_changed_assertion_cannot_be_accepted_by_method_count) ... ok\ntest_changed_original_validator_is_rejected_before_loading (test_current_focus.CurrentFocusControls.test_changed_original_validator_is_rejected_before_loading) ... ok\ntest_compiled_enumeration_rejects_omission_extra_duplicate_and_disabled (test_current_focus.CurrentFocusControls.test_compiled_enumeration_rejects_omission_extra_duplicate_and_disabled) ... ok\ntest_current_source_retains_original_declarations_and_all39_cases (test_current_focus.CurrentFocusControls.test_current_source_retains_original_declarations_and_all39_cases) ... ok\ntest_full_control_tree_and_missing_current_method_are_distinct (test_current_focus.CurrentFocusControls.test_full_control_tree_and_missing_current_method_are_distinct) ... ok\ntest_historical_source_cannot_be_relabelled_current (test_current_focus.CurrentFocusControls.test_historical_source_cannot_be_relabelled_current) ... ok\ntest_original_ipad_device_and_zero_failure_rules_remain (test_current_focus.CurrentFocusControls.test_original_ipad_device_and_zero_failure_rules_remain) ... ok\ntest_private_original_host_binding_cannot_silently_omit_current_method (test_current_focus.CurrentFocusControls.test_private_original_host_binding_cannot_silently_omit_current_method) ... ok\n\n----------------------------------------------------------------------\nRan 9 tests in 0.215s\n\nOK\n",
+  "stdout": "",
+  "syntheticDictionaries": "VALIDATOR_CONTROLS_ONLY_NOT_RUNTIME_EVIDENCE"
+}

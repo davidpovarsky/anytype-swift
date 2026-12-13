@@ -1,0 +1,323 @@
+{
+  "acceptance": "NOT_RUN",
+  "appSource": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+  "caseCount": 39,
+  "compiledIdentifiers": [
+    "AnytypeTests/TextBlockFocusLifecycleTests/collectionLayoutResumesOnlyCurrentUnattemptedFocus(superseded:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/collectionPresentationDoesNotReplayNativeRefusal()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/collectionPresentationResumesOnlyCurrentUnattemptedFocus(superseded:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/completedLocalTextAcceptsRemoteReplacement()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/consumedAndNewerFocusSurviveOldCallbacks()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/editingDenialCancelsPendingFocus(locked:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/explicitHandoffDoesNotReplayInitialCaret()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/focusedTextViewDoesNotReplayResponderAcquisition()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/initialFocusWaitsForAttachment()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/insertedCellUsesCurrentEditingBeforeFocus(editing:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/keyboardBindingDoesNotSurviveRetiredInput(change:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/laterFocusSupersedesDetachedRequest(useNativeEditing:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/nativeFocusObservationDistinguishesOutcomes(outcome:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/pendingFocusWaitsForKeyWindow()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/pendingFocusWaitsForVisibleLayout(superseded:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/pendingLocalTextSurvivesNativeReconfiguration()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/refusedFocusWaitsForWindowReadiness()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/requestIdentityParticipatesInCellConfigurationEquality()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/reusedCellDoesNotPreserveDifferentPendingOwner(composing:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/reusedCellUsesCurrentLockBeforeFocus(newLocked:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/sameInputOwnerSurvivesForkAndExplicitReplacementEndsComposition()",
+    "AnytypeTests/TextBlockFocusLifecycleTests/staleFocusDoesNotSurviveRowLifetime(change:)",
+    "AnytypeTests/TextBlockFocusLifecycleTests/visibleLayoutsDoNotRetryNativeRefusal()"
+  ],
+  "historicalProfile": {
+    "bytes": 6213,
+    "local": "apis/focus_lifecycle_profile.py",
+    "path": "Tools/CurrentAppleValidation/combined_heart_semantics/build16/focus_lifecycle_profile.py",
+    "revision": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+    "sha256": "c495985b9afc278c13ec8900049f9835cee5fd74fc368e2e7b264ecf718c5812"
+  },
+  "historicalProfileModified": false,
+  "historicalSource": {
+    "bytes": 44681,
+    "local": "historical/TextBlockFocusLifecycleTests.swift",
+    "path": "AnyTypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+    "revision": "2fbc3e1a4a0e4dfa2f20e49f5c649900632bf764",
+    "sha256": "2b1d3dbe3ad8c1e6e262eeea15a99e0c292dd693118f926c893f7bf9dfc8ac0b"
+  },
+  "methodCount": 23,
+  "methods": {
+    "collectionLayoutResumesOnlyCurrentUnattemptedFocus": {
+      "argument_collections": [
+        [
+          false,
+          true
+        ]
+      ],
+      "case_count": 2,
+      "parameters": [
+        {
+          "name": "superseded",
+          "type": "Bool"
+        }
+      ]
+    },
+    "collectionPresentationDoesNotReplayNativeRefusal": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "collectionPresentationResumesOnlyCurrentUnattemptedFocus": {
+      "argument_collections": [
+        [
+          false,
+          true
+        ]
+      ],
+      "case_count": 2,
+      "parameters": [
+        {
+          "name": "superseded",
+          "type": "Bool"
+        }
+      ]
+    },
+    "completedLocalTextAcceptsRemoteReplacement": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "consumedAndNewerFocusSurviveOldCallbacks": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "editingDenialCancelsPendingFocus": {
+      "argument_collections": [
+        [
+          false,
+          true
+        ]
+      ],
+      "case_count": 2,
+      "parameters": [
+        {
+          "name": "locked",
+          "type": "Bool"
+        }
+      ]
+    },
+    "explicitHandoffDoesNotReplayInitialCaret": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "focusedTextViewDoesNotReplayResponderAcquisition": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "initialFocusWaitsForAttachment": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "insertedCellUsesCurrentEditingBeforeFocus": {
+      "argument_collections": [
+        [
+          false,
+          true
+        ]
+      ],
+      "case_count": 2,
+      "parameters": [
+        {
+          "name": "editing",
+          "type": "Bool"
+        }
+      ]
+    },
+    "keyboardBindingDoesNotSurviveRetiredInput": {
+      "argument_collections": [
+        [
+          "detach",
+          "nonediting",
+          "locked",
+          "editorContext",
+          "refocus"
+        ]
+      ],
+      "case_count": 5,
+      "parameters": [
+        {
+          "name": "change",
+          "type": "String"
+        }
+      ]
+    },
+    "laterFocusSupersedesDetachedRequest": {
+      "argument_collections": [
+        [
+          false,
+          true
+        ]
+      ],
+      "case_count": 2,
+      "parameters": [
+        {
+          "name": "useNativeEditing",
+          "type": "Bool"
+        }
+      ]
+    },
+    "nativeFocusObservationDistinguishesOutcomes": {
+      "argument_collections": [
+        [
+          "ineligible",
+          "refused",
+          "accepted"
+        ]
+      ],
+      "case_count": 3,
+      "parameters": [
+        {
+          "name": "outcome",
+          "type": "String"
+        }
+      ]
+    },
+    "pendingFocusWaitsForKeyWindow": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "pendingFocusWaitsForVisibleLayout": {
+      "argument_collections": [
+        [
+          false,
+          true
+        ]
+      ],
+      "case_count": 2,
+      "parameters": [
+        {
+          "name": "superseded",
+          "type": "Bool"
+        }
+      ]
+    },
+    "pendingLocalTextSurvivesNativeReconfiguration": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "refusedFocusWaitsForWindowReadiness": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "requestIdentityParticipatesInCellConfigurationEquality": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "reusedCellDoesNotPreserveDifferentPendingOwner": {
+      "argument_collections": [
+        [
+          false,
+          true
+        ]
+      ],
+      "case_count": 2,
+      "parameters": [
+        {
+          "name": "composing",
+          "type": "Bool"
+        }
+      ]
+    },
+    "reusedCellUsesCurrentLockBeforeFocus": {
+      "argument_collections": [
+        [
+          false,
+          true
+        ]
+      ],
+      "case_count": 2,
+      "parameters": [
+        {
+          "name": "newLocked",
+          "type": "Bool"
+        }
+      ]
+    },
+    "sameInputOwnerSurvivesForkAndExplicitReplacementEndsComposition": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    },
+    "staleFocusDoesNotSurviveRowLifetime": {
+      "argument_collections": [
+        [
+          "rebind",
+          "detach",
+          "editorContext"
+        ]
+      ],
+      "case_count": 3,
+      "parameters": [
+        {
+          "name": "change",
+          "type": "String"
+        }
+      ]
+    },
+    "visibleLayoutsDoNotRetryNativeRefusal": {
+      "argument_collections": [],
+      "case_count": 1,
+      "parameters": []
+    }
+  },
+  "originalAPIs": [
+    {
+      "bytes": 39409,
+      "local": "apis/run_host_tests.py",
+      "path": "Tools/Hanlin/run_host_tests.py",
+      "revision": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+      "sha256": "106d40df8594c067fdcc389d0ac93e3055a01247d431b13563f9d6e0d1c3403d"
+    },
+    {
+      "bytes": 7868,
+      "local": "apis/wave15_core_profile.py",
+      "path": "Tools/Hanlin/wave15_core_profile.py",
+      "revision": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+      "sha256": "f544619607be0d25e74cff541ac66418b76df11abcd9c15c0ca774d6cbd5d96a"
+    },
+    {
+      "bytes": 22871,
+      "local": "apis/shared_editor_existing_build.py",
+      "path": "Tools/PinkhaSimulatorGate/shared_editor_existing_build.py",
+      "revision": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+      "sha256": "b4573d61a6fadad7e266dfb88f7f6c25683d05552d99ab70acf86e7ef9715ae6"
+    }
+  ],
+  "originalTiming": {
+    "perMethodSeconds": 300,
+    "wholeSuiteSeconds": 600
+  },
+  "profile": "current-focus23-c821-v1",
+  "runtime": {
+    "architecture": "arm64",
+    "deviceFamily": "ipad",
+    "osBuildNumber": "24A434",
+    "osVersion": "27.0",
+    "platform": "iOS Simulator"
+  },
+  "schema": "pinkha-v3-current-focus-source-v1",
+  "source": {
+    "bytes": 48798,
+    "local": "current/TextBlockFocusLifecycleTests.swift",
+    "path": "AnytypeTests/Pinkha/TextBlockFocusLifecycleTests.swift",
+    "revision": "c821f0c60a640cb2f6e8771919edcc700461caa9",
+    "sha256": "ba693b31c9b059513c352eaae1b2276d8fb9247f24ffef6495165e6476decaa4"
+  },
+  "suite": "TextBlockFocusLifecycleTests",
+  "target": "AnytypeTests"
+}
