@@ -170,7 +170,8 @@ final class PinkhaHanlinBridgeWindowOwner {
             $0.nativeAccountID.utf8.elementsEqual(account.utf8) ? $0 : nil
         }
         let key = PinkhaHanlinExternalSceneKey(accountID: account, windowID: windowID,
-            sourceOwner: nativeOwner.map(ObjectIdentifier.init), configurationGeneration: configuration?.generation)
+            sourceOwner: nativeOwner.map(ObjectIdentifier.init), configurationGeneration: configuration?.generation,
+            sourceEditor: editor.map(ObjectIdentifier.init), sourceAttachment: sourceAttachment)
         guard requested != key || (transition == nil && lifetime.currentScene(matching: key) == nil) else { return }
         requested = key
         let ticket = UUID()
