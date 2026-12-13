@@ -55,6 +55,12 @@ SHARED = "Tools/CurrentAppleValidation/combined_heart_semantics/build14/combined
 HOST = "Tools/CurrentAppleValidation/combined_heart_semantics/build14/combined_host_acceptance_current.py"
 STARTUP = "Tools/CurrentAppleValidation/combined_heart_semantics/wave2/torah_ui_profile.py"
 STAGE1 = "PinkhaStage1Acceptance/Tests/PinkhaStage1AcceptanceUITests.swift"
+COMPILER_SETUP = "PinkhaStage1Acceptance/Tests/HanlinSaveMessageSetupUITests.swift"
+XCODE_WORKSPACE_DIRECTORIES = (
+    "project.xcworkspace", "project.xcworkspace/xcshareddata",
+    "project.xcworkspace/xcshareddata/swiftpm",
+    "project.xcworkspace/xcshareddata/swiftpm/configuration",
+)
 
 
 def require(value, reason):
@@ -333,11 +339,25 @@ def source_inventory(source, commit, before, after):
             "managedFiles": len(entries), "bytes": total,
             "entriesSHA256": sha(json.dumps(entries, sort_keys=True).encode())}
 
+def validate_compiler_setup_scope(original, selected):
+    """Permit only isolation annotations on the two existing pure helpers."""
+    if selected == original:
+        return {"changed": False, "testBodiesUnchanged": True}
+    expected = original
+    for name in (b"require", b"setupError"):
+        before = b"    private func " + name + b"("
+        after = b"    nonisolated private func " + name + b"("
+        require(expected.count(before) == 1, "original pure setup helper is ambiguous")
+        expected = expected.replace(before, after, 1)
+    require(selected == expected, "UI compiler setup changed beyond pure-helper isolation")
+    return {"changed": True, "testBodiesUnchanged": True, "pureNonisolatedHelpers": ["require", "setupError"]}
+
+
 def validate_ui_pairing(app_source, app_commit, ui_source, ui_commit):
     require(git(ui_source, "merge-base", "--is-ancestor", app_commit, ui_commit) == b"", "UI source must preserve App ancestry")
     changed = git(ui_source, "diff", "--name-only", app_commit, ui_commit).decode().splitlines()
     allowed_prefixes = ("Tools/PinkhaV3UIAcceptance/", "docs/validation/20261213-v3-stage1-settings/")
-    require(all(name == STAGE1 or name.startswith(allowed_prefixes) for name in changed),
+    require(all(name in {STAGE1, COMPILER_SETUP} or name.startswith(allowed_prefixes) for name in changed),
             "UI-only pairing contains an App/fixture/dependency change")
     original = git(app_source, "show", app_commit + ":" + STAGE1)
     selected = git(ui_source, "show", ui_commit + ":" + STAGE1)
@@ -345,8 +365,13 @@ def validate_ui_pairing(app_source, app_commit, ui_source, ui_commit):
     require(original.count(marker) == selected.count(marker) == 1
             and original.split(marker, 1)[1] == selected.split(marker, 1)[1],
             "original disposable startup guard changed")
+    setup_scope = validate_compiler_setup_scope(
+        git(app_source, "show", app_commit + ":" + COMPILER_SETUP),
+        git(ui_source, "show", ui_commit + ":" + COMPILER_SETUP),
+    )
     return {"appCommit": app_commit, "uiCommit": ui_commit, "changedPaths": changed,
-            "originalStartupGuardUnchanged": True, "productSourceDelta": []}
+            "originalStartupGuardUnchanged": True, "productSourceDelta": [],
+            "compilerSetupScope": setup_scope}
 
 
 def validate_limits(value):
@@ -624,6 +649,14 @@ def prepare_ui_copy(git_root, app_commit, ui_commit, destination, ui_generator, 
         copied.append({"path": name, "mode": row["mode"], "blob": row["blob"],
                        "sha256": sha(value), "size": len(value)})
     generated = ui_generator(destination)
+    # Xcode 27.2 creates these four empty workspace directories during BFT.
+    # Stage them before the input snapshot; retain exact full inventory checks.
+    # No generated/source file, scheme, compiler setting or fixture is modified.
+    for relative in XCODE_WORKSPACE_DIRECTORIES:
+        directory = generated / relative
+        require(not directory.exists() and not directory.is_symlink(),
+                "unexpected preexisting generated workspace path")
+        directory.mkdir(mode=0o700)
     return {"schema": "pinkha-v3-ui-source-copy-v1", "source": ui_commit, "appSource": app_commit,
             "created": time.time(), "copiedFiles": copied, "generatedProject": str(generated),
             "generatedProjectInventory": inventory(generated)}

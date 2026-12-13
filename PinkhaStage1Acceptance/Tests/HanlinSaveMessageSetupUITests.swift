@@ -97,11 +97,11 @@ final class HanlinSaveMessageSetupUITests: XCTestCase {
             && buttons.count == 1, "the unique original control is unavailable: " + identifier)
     }
 
-    private func require(_ condition: Bool, _ message: String) throws {
+    nonisolated private func require(_ condition: Bool, _ message: String) throws {
         if !condition { throw setupError(message) }
     }
 
-    private func setupError(_ message: String) -> NSError {
+    nonisolated private func setupError(_ message: String) -> NSError {
         NSError(domain: "HanlinSaveMessageSetupOnly", code: 1,
             userInfo: [NSLocalizedDescriptionKey: message])
     }

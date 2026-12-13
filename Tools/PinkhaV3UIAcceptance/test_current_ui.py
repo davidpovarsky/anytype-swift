@@ -248,6 +248,41 @@ class ExactOriginalAdapterTests(unittest.TestCase):
             current.validate_ui_copy(row, SOURCE, BASE, self.ui_commit, self.root / "reject-replay",
                                       self.generator, self.shared.inventory)
 
+    def test_pure_setup_helpers_are_the_only_admitted_compile_change(self):
+        original = current.git(SOURCE, "show", BASE + ":" + current.COMPILER_SETUP)
+        selected = original
+        for name in (b"require", b"setupError"):
+            selected = selected.replace(b"    private func " + name + b"(",
+                                        b"    nonisolated private func " + name + b"(", 1)
+        proof = current.validate_compiler_setup_scope(original, selected)
+        self.assertTrue(proof["testBodiesUnchanged"])
+        self.assertEqual(proof["pureNonisolatedHelpers"], ["require", "setupError"])
+        for changed in (selected + b"\n", selected.replace(b"timeout: 15", b"timeout: 1"),
+                        selected.replace(b"app.state == .runningForeground", b"true")):
+            with self.assertRaisesRegex(ValueError, "beyond pure-helper isolation"):
+                current.validate_compiler_setup_scope(original, changed)
+
+    def test_workspace_directories_are_captured_before_build_and_files_remain_forbidden(self):
+        destination = self.root / "workspace-directory-control"
+        before = current.prepare_ui_copy(SOURCE, BASE, self.ui_commit, destination,
+                                          self.generator, self.shared.inventory)
+        generated = Path(before["generatedProject"])
+        for name in current.XCODE_WORKSPACE_DIRECTORIES:
+            self.assertEqual(before["generatedProjectInventory"][name],
+                             {"kind": "directory", "mode": 0o700})
+        after = current.capture_ui_copy(SOURCE, BASE, self.ui_commit, destination, self.shared.inventory)
+        self.assertEqual(before["generatedProjectInventory"], after["generatedProjectInventory"])
+        left, right = self.root / "workspace-before.json", self.root / "workspace-after.json"
+        current.write(left, before)
+        current.write(right, after)
+        row = dict(sourceBefore=pin(left), sourceAfter=pin(right))
+        current.validate_ui_copy(row, SOURCE, BASE, self.ui_commit, self.root / "workspace-replay",
+                                 self.generator, self.shared.inventory)
+        (generated / current.XCODE_WORKSPACE_DIRECTORIES[-1] / "new-input.json").write_text("{}")
+        with self.assertRaisesRegex(ValueError, "differs from exact Git copy"):
+            current.validate_ui_copy(row, SOURCE, BASE, self.ui_commit,
+                                     self.root / "workspace-reject-replay", self.generator, self.shared.inventory)
+
     def test_original_fixture_environment_requires_real_distinct_ids_and_opposite_language(self):
         # Synthetic function contract control, never written as a native fixture.
         value = dict(spaceId="control-space", pinkhaObjectId="one", noteObjectId="two", pageObjectId="three")

@@ -243,3 +243,23 @@ they are never product, fixture, native or UI receipts.
 
 Apple compile, signed App, original fixture execution and actual UI results are
 separate evidence. None was performed by Ayala on the GCP source worktree.
+
+## Actual Xcode 27.2 runner repair, 2026-12-13
+
+The first real UI-only build (`faf27d94` paired with App `e4554f35`) failed with
+Swift region-isolation diagnostics in the existing
+`HanlinSaveMessageSetupUITests.setUpWithError`. Its two pure helpers `require` and
+`setupError` read no actor-owned state; both now explicitly declare `nonisolated`.
+All setup statements, test bodies, assertions, deadlines and fixtures remain
+byte-identical. Current pairing accepts only those two exact annotations in that
+additional file and rejects any other edit there. This does not disable Swift
+concurrency checking or change compiler flags.
+
+The same attempt observed four new empty directories beneath the generated
+project: `project.xcworkspace/xcshareddata/swiftpm/configuration` and its parents.
+Current UI preparation creates those empty directories with mode `0700` before
+the initial snapshot. Original project and scheme file bytes stay unchanged.
+The full generated-project inventory, including every directory and any file,
+is still compared exactly before/after, against physical files and against an
+independent original-generator replay. No added file or symlink is ignored.
+The failed attempt remains retained; a later native build is separate evidence.
