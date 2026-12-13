@@ -1,0 +1,60 @@
+name: Notebook original rich read-only Host9 and SDK3
+
+on:
+  push:
+    branches:
+      - validate/notebook-rich-readonly12-daniel-20261213
+
+permissions:
+  contents: read
+
+concurrency:
+  group: notebook-rich-readonly12-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  original-rich-readonly12:
+    if: github.ref == 'refs/heads/validate/notebook-rich-readonly12-daniel-20261213' && github.event.repository.private == false && github.run_attempt == 1
+    runs-on: xcode-27
+    timeout-minutes: 30
+    env:
+      DEVELOPER_DIR: /Applications/Xcode_27.0.app/Contents/Developer
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - name: Checkout the frozen original package inputs and reviewed controls
+        id: checkout
+        uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          fetch-depth: 4
+          persist-credentials: false
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /Modules/PinkhaAnyEngine/
+            /Modules/PinkhaAnyHost/
+            /Modules/PinkhaAnyIntegration/
+            /Modules/PinkhaKit/
+            /Modules/UnifiedDocumentsSDK/
+            /Tools/Validation/NotebookRichReadOnly12/
+            /.github/workflows/notebook-rich-readonly12.yml
+
+      - name: Build the original targets and execute exactly the twelve new cases
+        timeout-minutes: 22
+        run: python3 -B Tools/Validation/NotebookRichReadOnly12/ci.py run
+
+      - name: Verify the original process return and source custody independently
+        timeout-minutes: 2
+        if: always() && steps.checkout.outcome == 'success'
+        run: python3 -B Tools/Validation/NotebookRichReadOnly12/ci.py close
+
+      - name: Retain original streams, exact inputs, sealed XCTest bundles and closure
+        if: always() && steps.checkout.outcome == 'success'
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: notebook-rich-readonly12-${{ github.run_id }}-${{ github.run_attempt }}
+          path: |
+            ${{ runner.temp }}/notebook-rich-readonly12-74af11991e59-${{ github.run_id }}-${{ github.run_attempt }}/
+            !${{ runner.temp }}/notebook-rich-readonly12-74af11991e59-${{ github.run_id }}-${{ github.run_attempt }}/private-cache/**
+          include-hidden-files: true
+          if-no-files-found: warn
+          retention-days: 1
+          compression-level: 0

@@ -1,0 +1,193 @@
+--- original/run_component19_v4.py
++++ run_rich_readonly12.py
+@@ -1,7 +1,8 @@
+-"""Run the committed original SwiftPM targets, selecting only new recovery tests.
+-
+-This is component acceptance with controlled transports. It is not native storage,
+-HTTP, iOS facade type checking, full application or release acceptance.
++"""Original Lilach component controller bound to the new rich-read-only twelve.
++
++Host8 + one original-decoder regression + SDK3 use original package targets.
++Controlled transport/decoder and SDK admission; no native storage, HTTP, UI,
++Notebook application, engine, synchronization or release acceptance.
+ """
+ import collections
+ import fcntl
+@@ -19,22 +20,30 @@
+ import component_process_core as core
+ import owned_return
+ 
+-SOURCE = '3f00685fb75d7b2bee07c2792637ac5c33a227ce'
+-MANIFEST_SHA = 'e1f79bd29dd4c6946732a0e1ae9fe9dcf9d588dbf0a355657bc23cea9a661598'
+-AGENT = 'agent-d1a2e56698344f0e8178fc40d4a58621'
+-CONVERSATION = 'conv-49d39a71127443fc99200a3cd6820598'
+-RUN = 'chat-f8f8b3c7abf0435ba3e60f43c8ac7f5c'
++SOURCE = '74af11991e595e39188e835d03ab8c62fec77bf7'
++MANIFEST_SHA = 'c7fef75712e034d0d4cb6112da3da8ef9429033be6000536f13fe10ea1b046ba'
++AGENT = 'agent-c46aa53883d943cba57c7588e09e625b'
++CONVERSATION = 'conv-3ebed39c804c4c5e8b9c540ddfb68003'
++RUN = 'chat-7d3b01e94e094ab8ae15fd19b16bada8'
+ GIB = 1024 ** 3
+ SUITES = [
+-    ('PinkhaAnyHost', 'AnyManagedAssetAttachmentRecoveryTests', 12,
+-     'Tests/PinkhaAnyHostTests/AnyManagedAssetAttachmentRecoveryTests.swift',
+-     '3c1da416aa72c9d0156748c65a96701dda71ddbf48d11cebf545d1e106ba376b'),
+-    ('UnifiedDocumentsSDK', 'ManagedAssetRecoveryTests', 7,
+-     'Tests/UnifiedDocumentsSDKTests/ManagedAssetRecoveryTests.swift',
+-     '436463ab37f68937e2a615bc31a4219bd175b174a227d59a806fa3f0d5657f2f'),
++    ('PinkhaAnyHost', 'AnyManagedRichReadTests', 8,
++     'Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift',
++     'e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01'),
++    ('PinkhaAnyHost', 'AnyStructuralRichReadTests', 1,
++     'Tests/PinkhaAnyHostTests/AnyStructuralRichReadTests.swift',
++     'd8840d064a476346b4a7907f71505de65d1c14b93dc8b0a830cada1d8bfcd870'),
++    ('UnifiedDocumentsSDK', 'NativeRichReadAdmissionTests', 3,
++     'Tests/UnifiedDocumentsSDKTests/NativeRichReadAdmissionTests.swift',
++     '9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647'),
+ ]
+-COMPILE_FIXTURE = 'Tests/UnifiedDocumentsSDKPublicAPITests/AssetRecoveryCompileFixture.swift'
+-COMPILE_SHA = '3c785cb7e0c408219a0e47a40dd82feedb8ce5a9db13c1d1d606329b7b893af0'
++SELECTED_METHODS = {
++    'AnyStructuralRichReadTests': [
++        'testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow'
++    ]
++}
++COMPILE_FIXTURE = 'Tests/UnifiedDocumentsSDKPublicAPITests/RichReadOnlyCompileFixture.swift'
++COMPILE_SHA = 'efa1d2022896dfce257e60393b327057a4e778bd7d08c39d1182fee4e7445b51'
+ 
+ 
+ def file_record(path, dependency=False):
+@@ -184,7 +193,7 @@
+ def main():
+     config_path = Path(sys.argv[1]).resolve()
+     config = json.loads(config_path.read_bytes())
+-    assert config['source'] == SOURCE and config['phase'] == 'managed-asset-recovery-19'
++    assert config['source'] == SOURCE and config['phase'] == 'rich-readonly-12'
+     assert config['own_peak_ram_bytes'] <= 3 * GIB and config['own_new_bytes'] <= 4 * GIB
+     assert config['work_seconds'] <= 1200 and config['work_seconds'] > 0
+     assert config['disk_reserve_bytes'] >= 1.5 * GIB and config['ram_reserve_bytes'] >= 1.5 * GIB
+@@ -193,7 +202,10 @@
+     assert config['authorization'] and config['coordination'] and time.time() < config['start_by_epoch']
+     assert core.query(['/bin/hostname']) == config['hostname']
+     root = Path(config['root']).resolve()
+-    assert root.parent == Path('/Users/m1/builds') and root.name.startswith('pinkha-managed-asset-recovery-lilach-49d39a71')
++    assert os.environ.get('GITHUB_ACTIONS') == 'true' and os.environ.get('RUNNER_OS') == 'macOS'
++    assert os.environ.get('RUNNER_ARCH') == 'ARM64' and os.environ.get('GITHUB_RUN_ATTEMPT') == '1'
++    assert root.parent == Path(os.environ['RUNNER_TEMP']).resolve()
++    assert root.name == 'notebook-rich-readonly12-74af11991e59-' + os.environ['GITHUB_RUN_ID'] + '-1'
+     assert root.is_dir() and (root / '.storage-pin').is_file()
+     assert core.digest(root / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
+     manifest = json.loads((root / 'SOURCE-MANIFEST.json').read_bytes())
+@@ -206,7 +218,7 @@
+                'config': config, 'config_sha256': core.digest(config_path), 'steps': [], 'suites': [],
+                'peak_rss_bytes': 0, 'peak_allocated_bytes': 0, 'peak_logical_bytes': 0,
+                'component_pass': False, 'entered': False,
+-               'boundary': 'Original committed macOS SwiftPM targets; 12 real journal/lease tests with controlled transport replies and 7 adapter boundary tests. Public API fixture typecheck. iOS native facade grammar only; no HTTP/native storage/signed history/full app/device/TestFlight acceptance.'}
++               'boundary': 'Original committed macOS SwiftPM targets: Host8 original owner/lease/ACL and controlled transport read tests, one original-decoder style-only drift test, SDK3 admission tests and public API compile. No HTTP/native engine/storage/UI/Notebook host/synchronization/full app/device/TestFlight acceptance.'}
+     lock = None
+     runtime = None
+     dep_baseline = None
+@@ -224,13 +236,27 @@
+             source = root / 'source/Modules' / package / fixture
+             assert core.digest(source) == fixture_sha
+             names = re.findall(r'\bfunc (test\w+)\(', source.read_text())
+-            assert len(names) == len(set(names)) == count
+-            expected[suite] = names
++            assert len(names) == len(set(names))
++            if suite in SELECTED_METHODS:
++                selected = SELECTED_METHODS[suite]
++                assert all(name in names for name in selected)
++                assert len(selected) == len(set(selected)) == count
++                expected[suite] = selected
++            else:
++                assert len(names) == count
++                expected[suite] = names
+         assert core.digest(root / 'source/Modules/UnifiedDocumentsSDK' / COMPILE_FIXTURE) == COMPILE_SHA
+-        plan = json.loads(core.query(['/Users/m1/.local/bin/mac-storage', 'plan', '--workspace', str(root),
+-                                      '--project', 'Pinkha', '--profile', 'asset-recovery-19-' + config['attempt']]))
++        # The isolated GitHub VM owns a private state directory. No shared
++        # mac-storage plan/maintenance/global lease is invoked or claimed.
++        state = root / 'owned-state'
++        (state / 'locks').mkdir(parents=True, mode=0o700)
++        (state / 'leases').mkdir(mode=0o700)
++        key = hashlib.sha256(str(root).encode()).hexdigest()
++        plan = {'workspace': str(root), 'workspace_lock_key': key + '.lock',
++                'job_key': 'rich-readonly12-' + os.environ['GITHUB_RUN_ID'] + '-1',
++                'project': 'Notebook', 'profile': 'original-rich-readonly12',
++                'state_root': str(state), 'isolation': 'one fresh GitHub job private scope'}
+         core.atomic(out / 'storage-plan.json', plan)
+-        state = Path('/Users/m1/.local/state/mac-storage')
+         lock = (state / 'locks' / plan['workspace_lock_key']).open('a')
+         fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+         lease_path = state / 'leases' / (plan['job_key'] + '.json')
+@@ -282,20 +308,19 @@
+             assert core.execute(cmd, label, out / (label + '.log'), 30, runtime) == 0
+             actual = (out / (label + '.log')).read_text().strip()
+             assert actual == config['toolchain'][label], 'original toolchain changed: ' + label
+-        native = root / 'source/Modules/PinkhaAnyNative/Sources/PinkhaAnyNative/AnyNativeManagedWorkspaceAssets.swift'
+-        assert core.execute(['/usr/bin/xcrun', 'swiftc', '-frontend', '-parse', str(native)],
+-                            'native-facade-grammar-only', out / 'native-facade-grammar-only.log', 30, runtime) == 0
+-        receipt['native_facade_grammar_only'] = True
+         for package, suite, count, fixture, fixture_sha in SUITES:
+             base = root / 'source/Modules' / package
+             args = ['--package-path', str(base), '--scratch-path', str(scratch), '--cache-path', str(cache / 'downloads'),
+                     '--config-path', str(cache / 'configuration'), '--security-path', str(cache / 'security')]
+             resolve = ['/usr/bin/xcrun', 'swift', 'package', *args, 'resolve', '--force-resolved-versions']
+-            assert core.execute(resolve, package + '-resolve', out / (package + '-resolve.log'), 240, runtime) == 0
+-            active_package = package
+-            state_raw = (scratch / 'workspace-state.json').read_bytes()
+-            with (out / (package + '-workspace-state.before.json')).open('xb') as handle:
+-                handle.write(state_raw)
++            # Both Host selectors share the same original already-resolved
++            # package. Resolve each package once; never rerun an accepted test.
++            if active_package != package:
++                assert core.execute(resolve, package + '-resolve', out / (package + '-resolve.log'), 240, runtime) == 0
++                active_package = package
++                state_raw = (scratch / 'workspace-state.json').read_bytes()
++                with (out / (package + '-workspace-state.before.json')).open('xb') as handle:
++                    handle.write(state_raw)
+             dep = dependency_check(root, scratch, active_package)
+             if dep_baseline is None:
+                 dep_baseline = dep
+@@ -303,8 +328,12 @@
+             else:
+                 assert dep == dep_baseline, 'package switch changed original dependency sources'
+             assert source_check(root, manifest) == before
++            selector = suite
++            if suite in SELECTED_METHODS:
++                assert len(SELECTED_METHODS[suite]) == 1
++                selector = suite + '/' + SELECTED_METHODS[suite][0]
+             command = ['/usr/bin/xcrun', 'swift', 'test', '--build-system', 'native', *args,
+-                       '--disable-automatic-resolution', '--jobs', '1', '--filter', suite]
++                       '--disable-automatic-resolution', '--jobs', '1', '--filter', selector]
+             code = core.execute(command, suite, out / (suite + '.log'), config['work_seconds'], runtime)
+             stdout = (out / (suite + '.log')).read_bytes()
+             stderr = (out / (suite + '.stderr.log')).read_bytes()
+@@ -323,13 +352,15 @@
+             assert max(usage['allocated_bytes'], usage['logical_bytes']) + reserve <= runtime['disk_ceiling_bytes']
+             assert shutil.disk_usage(root).free >= config['disk_reserve_bytes'] + config['peer_new_bytes'] + reserve
+             sealed = out / (package + 'PackageTests.xctest')
+-            shutil.copytree(bundle, sealed, symlinks=True)
++            if not sealed.exists():
++                shutil.copytree(bundle, sealed, symlinks=True)
++                core.atomic(out / (package + '-binary-manifest.json'), records)
++            # The second Host selector must retain the exact same built bundle.
+             assert tree_record(sealed) == records == tree_record(bundle)
+-            core.atomic(out / (package + '-binary-manifest.json'), records)
+             tests['binary'] = {'original': str(bundle), 'sealed': str(sealed),
+                                'manifest_sha256': core.digest(out / (package + '-binary-manifest.json'))}
+             if package == 'UnifiedDocumentsSDK':
+-                objects = [p for p in scratch.rglob('AssetRecoveryCompileFixture.swift.o') if p.is_file()]
++                objects = [p for p in scratch.rglob('RichReadOnlyCompileFixture.swift.o') if p.is_file()]
+                 filelists = [p for p in scratch.rglob('sources')
+                              if p.is_file() and p.parent.name == 'UnifiedDocumentsSDKPublicAPITests.build']
+                 assert len(objects) == len(filelists) == 1
+@@ -384,7 +415,7 @@
+         receipt['component_pass'] = bool(receipt.get('acceptance_complete') and not receipt.get('error')
+             and not errors and receipt.get('source_unchanged') and receipt.get('dependency_unchanged')
+             and receipt['physical_return'] and receipt.get('disk_within_cap') and receipt['control_unchanged']
+-            and receipt.get('public_api_compile') and len(receipt['suites']) == 2)
++            and receipt.get('public_api_compile') and len(receipt['suites']) == 3)
+         receipt['finished_at'] = core.utc()
+         core.atomic(out / 'RESULT.json', receipt)
+         print(json.dumps({'component_pass': receipt['component_pass'], 'entered': receipt['entered'],
