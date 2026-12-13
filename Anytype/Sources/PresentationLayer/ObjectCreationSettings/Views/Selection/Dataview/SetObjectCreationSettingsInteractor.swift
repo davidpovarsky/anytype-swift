@@ -169,6 +169,7 @@ final class SetObjectCreationSettingsInteractor: SetObjectCreationSettingsIntera
                 incudeNotForCreation: false,
                 spaceId: setDocument.spaceId
             ).map { ObjectType(details: $0) }
+            updateTypeDefaultTemplateId()
         }
     }
     

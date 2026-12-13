@@ -2333,3 +2333,13 @@ producer remains an explicit deployment/contract P0. See
 - Preserved: Type Set filteredSetOf override, page fallback API, all other source bytes, writes, subscription lifecycle, permissions, original tests/fixtures and Hanlin/SDK pins.
 - Verification: literal product inverse and whole register-prefix preservation; four genuine AnytypeTests methods authored, NOT_RUN; Noga source review CLEAR. No compiler, mounted UI, device or persistence acceptance claimed.
 - Handoff and rollback: docs/validation/20261213-v3-set-view-scope; normal isolated commit/revert, no user-data transformation.
+
+
+## 2026-12-13 V3: refresh the original Set type-template default after catalog return
+
+- Scope: one synchronous updateTypeDefaultTemplateId() call after the original objectTypes assignment in SetObjectCreationSettingsInteractor.swift; source successor of 220464251ab7d4cf41bf5e1ed53389852a3ac42e.
+- Authority and upstream classification: same original consumer and explicit owner V3 authorization as the preceding captured-view exception. No new provider, SDK/API, renderer, UI, request, writer or migration.
+- Defect: provider sync invoked the default projection before the asynchronous type read returned. When previews arrived first, catalog return updated objectTypes but not the separately published typeDefaultTemplateId, leaving its original card state stale until another notification.
+- Fix: recompute the existing projection in the same MainActor turn after successful catalog assignment. Existing view-specific default precedence and all original failure/lifecycle behavior remain.
+- Verification: literal one-call inverse, complete 284674B register prefix and all four220 test method bodies preserved. Four additional real App methods control the two original read orders, view override and later default change. Noga SOURCE_CLEAR; all eight App methods NOT_RUN, no compiler/mounted/native acceptance.
+- Evidence: docs/validation/20261213-v3-set-view-scope/CATALOG_DEFAULT.md and CATALOG_SOURCE_CHECKS.json. Normal separate commit/revert preserves the previous captured-view correction.
