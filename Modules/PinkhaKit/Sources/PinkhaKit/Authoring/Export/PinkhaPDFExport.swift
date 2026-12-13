@@ -683,21 +683,28 @@ public enum PinkhaPDFExport {
             }
 
             private func window(from start: Int) throws -> Window {
-                if let saved = recent.first(where: { $0.range.location == start }) { return saved }
                 try Task.checkCancellation()
                 let string = text.string as NSString
                 guard start >= 0, start < text.length,
                       start == 0 || admitsNativeContinuation(at: start) else {
                     throw PinkhaDocumentExportError.unsupportedBlock("The original paragraph has no proved bounded context boundary.")
                 }
-                var end = min(text.length, start + Self.limit)
-                if end < text.length {
-                    while end > start, string.character(at: end - 1) != 0x20 { end -= 1 }
+                // A native line may end after maqaf within a compound. Keep
+                // that compound's original prefix as shaping context, while
+                // the native frame starts at the actual continuation offset.
+                var contextStart = start
+                while contextStart > 0, string.character(at: contextStart - 1) != 0x20 {
+                    contextStart -= 1
                 }
-                guard end > start, end - start <= Self.limit else {
+                if let saved = recent.first(where: { $0.range.location == contextStart }) { return saved }
+                var end = min(text.length, contextStart + Self.limit)
+                if end < text.length {
+                    while end > contextStart, string.character(at: end - 1) != 0x20 { end -= 1 }
+                }
+                guard end > start, end - contextStart <= Self.limit else {
                     throw PinkhaDocumentExportError.unsupportedBlock("The original paragraph has no safe bounded ordinary-space context.")
                 }
-                let range = NSRange(location: start, length: end - start)
+                let range = NSRange(location: contextStart, length: end - contextStart)
                 let substring = text.attributedSubstring(from: range)
                 let original: NSAttributedString
                 if start > 0,
@@ -750,13 +757,15 @@ public enum PinkhaPDFExport {
                 while cursor < text.length, top < box.maxY {
                     try Task.checkCancellation()
                     let context = try window(from: cursor)
+                    let localStart = cursor - context.range.location
                     let remaining = CGRect(x: box.minX, y: top, width: box.width, height: box.maxY - top)
                     let path = CGRect(x: remaining.minX, y: pageHeight - remaining.maxY,
                                       width: remaining.width, height: remaining.height)
-                    let frame = CTFramesetterCreateFrame(context.setter, CFRange(location: 0, length: 0),
+                    let frame = CTFramesetterCreateFrame(context.setter, CFRange(location: localStart, length: 0),
                                                          CGPath(rect: path, transform: nil), nil)
                     let visible = CTFrameGetVisibleStringRange(frame)
-                    guard visible.location == 0, visible.length >= 0, visible.length <= context.text.length else {
+                    guard visible.location == localStart, visible.length >= 0,
+                          visible.length <= context.text.length - localStart else {
                         throw PinkhaDocumentExportError.exportFailed
                     }
                     if visible.length == 0 { break }
@@ -769,7 +778,7 @@ public enum PinkhaPDFExport {
                             throw PinkhaDocumentExportError.unsupportedBlock("Bounded native paragraph baselines do not continue exactly.")
                         }
                     }
-                    let artificialEnd = NSMaxRange(context.range) < text.length && visible.length == context.text.length
+                    let artificialEnd = NSMaxRange(context.range) < text.length && visible.location + visible.length == context.text.length
                     let count = lines.count - (artificialEnd ? 1 : 0)
                     guard count > 0 else {
                         throw PinkhaDocumentExportError.unsupportedBlock("Bounded paragraph context has no complete line before lookahead.")
@@ -797,7 +806,7 @@ public enum PinkhaPDFExport {
                         continue
                     }
                     if cursor == text.length {
-                        let height = try ParagraphLayout.usedHeight(frame, setter: context.setter, localStart: 0,
+                        let height = try ParagraphLayout.usedHeight(frame, setter: context.setter, localStart: localStart,
                             visibleLength: visible.length, in: remaining, paragraphSpacing: paragraphSpacing,
                             precedingHeight: top - box.minY)
                         return Page(frames: frames, range: CFRange(location: start, length: cursor - start),
@@ -817,15 +826,16 @@ public enum PinkhaPDFExport {
                 while cursor < text.length {
                     try Task.checkCancellation()
                     let context = try window(from: cursor)
+                    let localStart = cursor - context.range.location
                     let size = CTFramesetterSuggestFrameSizeWithConstraints(context.setter,
-                        CFRange(location: 0, length: 0), nil,
+                        CFRange(location: localStart, length: 0), nil,
                         CGSize(width: width, height: .greatestFiniteMagnitude), nil)
                     guard size.height.isFinite, size.height > 0 else { throw PinkhaDocumentExportError.exportFailed }
                     let height = max(pageHeight, ceil(size.height + paragraphSpacing + 1))
                     let path = CGPath(rect: CGRect(x: 0, y: 0, width: width, height: height), transform: nil)
-                    let frame = CTFramesetterCreateFrame(context.setter, CFRange(location: 0, length: 0), path, nil)
+                    let frame = CTFramesetterCreateFrame(context.setter, CFRange(location: localStart, length: 0), path, nil)
                     let visible = CTFrameGetVisibleStringRange(frame)
-                    guard visible.location == 0, visible.length == context.text.length else {
+                    guard visible.location == localStart, visible.length == context.text.length - localStart else {
                         throw PinkhaDocumentExportError.exportFailed
                     }
                     let lines = CTFrameGetLines(frame) as! [CTLine]
