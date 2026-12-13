@@ -23,7 +23,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "PinkhaV3UIAcceptan
 import current_ui as current
 
 TARGET = "PinkhaAnyNativeUITests"
-BASE = "c0480dad97545594ac4c92a7f2afd57c6e562b66"
+BASE = "32017f43ab8b8c659c3834c63e5f04ddfeb47f80"
+APP_SOURCE = "e1f2ad9c880860df873379aac8c264428bffcc95"
+SDK_BINDER_SOURCE = "fa9a48bc6a61f8adacc67677fd5ec784113b61f9"
+SDK_BINDER_PATH = "Tools/PinkhaV3Dispatch/e1f2/sdk_source_transition.py"
+SDK_BINDER_SHA256 = "9ae1581f1beb138ccc416c7cf1fadf166ee8ef3efc26eeecf0cab593ea4ac22b"
 PREFIX = "Tools/PinkhaV3NativeUIAcceptance/"
 INPUTS = (
     "NativeApp/AnyNative.xcodeproj/project.pbxproj",
@@ -132,6 +136,7 @@ def pin(path):
 
 def assert_adapter(source, app_commit, tool_commit):
     python_runtime = current.require_current_python()
+    current.require(app_commit == APP_SOURCE, "the explicit e1f2 App pairing is required")
     current.require(current.git(source, "rev-parse", "HEAD").decode().strip() == app_commit
                     and not current.git(source, "status", "--porcelain", "--untracked-files=no").strip(),
                     "clean compiled App checkout must remain frozen")
@@ -142,8 +147,8 @@ def assert_adapter(source, app_commit, tool_commit):
                     "NativeApp adapter branch changed another owner's source")
     current.require(current.raw(Path(current.__file__).resolve()) == current.git(
         source, "show", BASE + ":Tools/PinkhaV3UIAcceptance/current_ui.py"),
-        "general V3 guards differ from the explicit c0480dad source")
-    for name in ("native_ui.py", "produce_ui.py", "run_ui.py", "prepare_admission.py", "activity_fixture.py", "original-native-project.pbxproj"):
+        "general V3 guards differ from the explicit 32017f43 source")
+    for name in ("native_ui.py", "produce_ui.py", "run_ui.py", "prepare_admission.py", "activity_fixture.py", "sdk_source_transition.py", "original-native-project.pbxproj"):
         current.require(current.raw(Path(__file__).resolve().with_name(name)) == current.git(
             source, "show", tool_commit + ":" + PREFIX + name), "adapter code differs: " + name)
     native_scope = None
@@ -158,6 +163,20 @@ def assert_adapter(source, app_commit, tool_commit):
     return {"appSource": app_commit, "adapterSource": tool_commit, "generalGuardSource": BASE,
             "pythonRuntime": python_runtime, "nativeUISourceScope": native_scope,
             "changedPaths": changed, "nativeSourceChanged": True, "applicationSourceChanged": False}
+
+
+def bind_current_sdk_source(source, app_row):
+    """Use the published current-source proof without relabeling the installer."""
+    value = current.raw(Path(__file__).resolve().with_name("sdk_source_transition.py"))
+    current.require(current.sha(value) == SDK_BINDER_SHA256 and value == current.git(
+        source, "show", SDK_BINDER_SOURCE + ":" + SDK_BINDER_PATH),
+        "the exact published e1f2 SDK source binder is required")
+    binder = types.ModuleType("original_e1f2_sdk_source_transition")
+    exec(compile(value, SDK_BINDER_SOURCE + ":" + SDK_BINDER_PATH, "exec"), binder.__dict__)
+    process = current.decode(current.pinned(app_row["process"]))
+    terminal = current.decode(current.pinned(app_row["result"]))
+    current.validate_terminal_build(process, terminal, commit=APP_SOURCE, kind="app")
+    return binder.validate(current, source, Path(app_row["result"]["path"]).parent, process, terminal)
 
 
 def original_apis(source, commit, output):

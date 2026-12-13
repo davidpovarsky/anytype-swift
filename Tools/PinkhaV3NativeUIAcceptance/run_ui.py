@@ -69,6 +69,7 @@ def execute(admission, admission_raw, root, admission_only=False):
                                         current.decode(current.pinned(app_row["result"])), commit=commit, kind="app")
         native.validate_ui_terminal(current.decode(current.pinned(ui_row["process"])),
                                     current.decode(current.pinned(ui_row["result"])), tool_commit)
+        result["currentSDKSourceBinding"] = native.bind_current_sdk_source(source, app_row)
         result["actualToolchain"] = current.observe_toolchain(commands, toolchain)
         result["dependencies"] = current.validate_dependency_files(admission, source, helpers)
         result["dependencyProducerBinding"] = current.bind_dependency_producer(
@@ -264,6 +265,10 @@ def execute(admission, admission_raw, root, admission_only=False):
         attempt("frozen-App-after", lambda: native.assert_adapter(source, commit, tool_commit))
         attempt("dependency-after", lambda: current.require(
             current.validate_dependency_files(admission, source, helpers) == result.get("dependencies"), "SDK/Heart changed during native acceptance"))
+        if "currentSDKSourceBinding" in result:
+            attempt("current-sdk-source-binding-after", lambda: current.require(
+                native.bind_current_sdk_source(source, admission["builds"]["app"])
+                == result["currentSDKSourceBinding"], "current SDK source proof changed during native acceptance"))
         result["cleanupErrors"], result["finishedAt"] = errors, time.time()
         if errors or result.get("firstFailure") or not result.get("ownedGroups") or result["ownedGroups"]["status"] != "PASS":
             result["status"] = "FAIL"
