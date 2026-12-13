@@ -14,9 +14,22 @@ public final class PinkhaSourceComparisonInsertion {
         private let payload: Data
 
         public init(source: PinkhaCollectedSource) throws {
-            // The original captured-source contract alone decides whether an
-            // excerpt has a qualified transfer; fetched text is never extracted.
+            // Preserve the original captured transfer. Sefaria requests also
+            // require the edition contract used by the original exact reader;
+            // retained legacy captures remain available through the source API.
             let transfer = try source.transferForInsertion()
+            if transfer.providerID.utf8.elementsEqual("sefaria".utf8) {
+                do {
+                    guard let context = transfer.sourceContext else {
+                        throw PinkhaResearchError.sourceEditionUnavailable
+                    }
+                    let edition = try JSONDecoder().decode(SefariaTextEdition.self,
+                        from: Data(context.editionID.utf8))
+                    try edition.validate()
+                } catch {
+                    throw PinkhaResearchError.sourceEditionUnavailable
+                }
+            }
             self.id = UUID()
             self.sourceID = source.id
             self.transfer = transfer

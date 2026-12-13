@@ -71,7 +71,7 @@ def validate_retained_source(app, *, runtime_binding=None):
     require(counts.get("actual_search_calls") == 36 and counts.get("observations") == 10
             and report.get("bindings", {}).get("runtime_source_run") == "44393343388",
             "Retained pagination scope/runtime source differs")
-    original = (app / "AnyTypeTests/Pinkha/TorahT5NativePaginationTests.swift").read_bytes().replace(b"\r\n", b"\n")
+    original = (app / "AnytypeTests/Pinkha/TorahT5NativePaginationTests.swift").read_bytes().replace(b"\r\n", b"\n")
     restore_original_pagination_source(original)
     pending = original.decode().split("struct TorahT5NativeAccountRetryPendingTests {", 1)
     require(len(pending) == 2, "Exact pending-only suite missing")

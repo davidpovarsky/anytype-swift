@@ -2083,3 +2083,133 @@ Heart profile. Existing migration actions remain available.
 Rollback: revert the isolated commit including this appendix. Real App/Native
 compilation, UI, iPad/iPhone, HE/EN, live/inactive bridge, both engine
 directions, migration and TestFlight acceptance remain pending.
+
+## Original Status/Tags selected-value review — R116 (2026-12-11)
+
+- **Original ownership:** agent-e6604d60d24c436c8a635beca4de9641 / run chat-5ffd8605bd054ec092acbe84f5f2d7b9, Root R116 positive product continuation, original Status/Tags task 1221359189976854 and grant 7f0ab251. Own child 1221399243304272 stays OPEN.
+- **Exact exception:** extend the original SelectPropertyListViewModel.swift and SelectPropertyListView.swift in Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select. Add only AnytypeTests/SelectPropertySelectionReviewTests.swift and SelectPropertySelectionReviewLifetimeTests.swift. No selected-options producer, PropertiesService, SearchService, Coordinator, project target or original fixture is replaced.
+- **User behavior:** the original Status/Tags sheet can show every current selected ID in publisher order, independently of catalog query results. Original searchRelationOptions(optionIds:spaceId:) supplies optional labels; missing, partial or ambiguous results stay explicit original identifiers. Local query filtering changes only the displayed projection and preserves the full membership witness, user text and original RTL/status/tag rendering.
+- **Explicit deselection:** Remove from field invokes only original removeRelationOptionFromSelectedIfNeeded(_:) for the exact captured selected ID. Original global Delete, clear, selection, creation and editing remain distinct original routes. No guessed deletion, toggle retry, rollback, persistence acknowledgement or producer recovery is added.
+- **Lifetime:** actual View callbacks capture model/reader/parent, original query generation, full selected membership and review generation. Disabled rendered callbacks cannot acquire mutation authority later; admitted removal consumes its rendered callback. Late label reads and stale membership/query/mode/parent callbacks cannot publish or write. Original retained mutation and shared uncertainty rules remain authoritative, including replacement before API return.
+- **Conservation:** all 79 original Status/Tags App methods and all 33 other original protected source/contract/fixture bodies are preserved. New meaningful consumer fixtures use the original VM/workflow and actual rendered-action factory with controlled original protocol completions; no alternate app, renderer or native harness.
+- **Parent:** preserve the complete 257,067-byte register at actual R107 final 7e721162456b89bf057a46d27f1ad1b1d3eaea97 (SHA256 edf95bf36487fd46cfa75ff57c26d0751943cff63c39983e8f82377eb707e835), appending this entry once. Current original sources were read at 92b and joined unchanged to that successor.
+- **Acceptance:** source and genuine fixture authoring only. Swift compilation, App tests, mounted sheets, native persistence/reopen, RTL/keyboard/device acceptance remain NOT_RUN. The original acceptance baseline is source 7e721162456b89bf057a46d27f1ad1b1d3eaea97, Source529/Native886 and App1313 before R116. This change adds 38 App methods, without claiming their execution or replacing the full original App test plan. The recorded R122 Source attempt returned NO_DISPATCH; it is not a successful freeze or Native run. No Mac/SSH/Swift/Native/CI execution is authorized by this exception.
+
+
+
+## Original SourceStudy focused capture navigation — R118
+
+The existing saved-source Study now offers an explicit **Study these matching captures** action in its original searchable index. Matching remains the original BoardProjection query. Only the ordered navigation UUID list is focused; the full original Input, saved offsets, complete ordered group, hidden/link-only captures and original scope/snapshot authority remain intact. The active focus and matching position are visible. **Return to all saved captures** checks the same original capture again. If an ordinary index selection is outside the focus, that capture remains current and the UI explains the state rather than silently moving it.
+
+The two original SourceStudy Core/View consumers and two genuine fixtures are the only four product paths changed. Actual index buttons capture the rendered index visit, raw query bytes and query revision, consume their local intent before admission, and cannot adopt a later visit or query. This includes row selection, focus, return to all, return to origin, clearing search and Close. The existing Session retires the index before its original authorized full-group read. No native action, provider, query implementation, storage layer, editor or renderer is replaced.
+
+Original comparison, source-question and linked-document handoffs preserve the complete original group. Their real child dismissal, visibility and return validation remain authoritative. A new authorized source snapshot generation preserves focus only after the original complete ordered-group and scope validation succeeds. The original reader remains one-use; local callback admission is not a native acknowledgement.
+
+Whole forward/inverse evidence covers eight Core and eleven App edits. All 27 protected complete bodies and all 212 existing fixture methods (124 Core / 88 App) remain exact. The 64 new meaningful methods (32 Core / 32 App) cover original navigation, full hidden-input conservation, raw query and stale-action lifetime, explicit outside-focus state, late completion, and actual original question/document controller return boundaries. Controlled fixture boundaries do not manufacture a Workspace owner or mounted native lifecycle.
+
+The entire latest Root-qualified register prefix is preserved, followed by this one author appendix. Exact publication parent and full byte/tree readback are recorded with the source delivery. Compilation, Core/App tests, Native, mounted UI and device acceptance remain **NOT_RUN**. Source review and publication do not substitute for original runtime acceptance.
+
+
+## R129 — Original SourceStudy quotation preparation through the existing QuotePlan
+
+- Original author: agent-30674a23edc04dc3b3771c6d255c64dd; own OPEN task 1221400678200387. Exact five-path grant SHA256 35f5a678c6d5b661ad47bf73c61a073e6f15fbba9c13c10a56fbaf31261cb059.
+- Current source/document parent: 7cac3b6c802de4b2786cd4c94371c83ae9302938, with original R118 source 8020eaf717613607258ebfc7a4324a6df24efa91. The entire 262,921-byte exception-register prefix is preserved once before this appendix.
+- Original consumers: PinkhaResearchSourceStudy.swift, PinkhaResearchSourceStudyView.swift and PinkhaResearchWorkspaceView.swift. New canonical fixtures: PinkhaResearchSourceStudyQuotePreparationTests.swift and PinkhaResearchSourceStudyQuotePreparationLifetimeTests.swift.
+- A rendered current-capture or explicitly focused-capture action preserves the complete ordered original group, payloads, raw scope, snapshot, card and Study visit. The parent stages one intent before retiring the card. Only the matching actual outer Study onDismiss may consume that intent and enter the existing QuotePlan preparation path. Nil presentation, a disappearing card and child dismissal confer no replacement authority.
+- Workspace modal readiness now requires the original Study object to have been cleared by its matching outer dismissal. The shared original asynchronous full-group read is revalidated before local preparation. The existing QuotePlan/Request decides eligibility, preserves requested eligible order and exposes requested unavailable capture identities. Each insertion still requires the original explicit per-item user action and ACK; no automatic insertion, native block ordering, cursor chaining or uncertain retry is introduced.
+- Full forward/inverse chains preserve all changes to the three consumers. All 33 protected bodies and all 331 prior complete fixture methods remain byte-exact. There are 22 new Core and 32 new App methods, using actual production factories, retained presentation identities and controlled original read/write closures.
+- Source is frozen pending the distinct source review and actual publication custody. Swift compilation, every new and prior runtime test, mounted UI, original Native and device acceptance remain NOT_RUN. These fixtures do not fabricate an editor, SDK provider, native owner, dismissal ACK or persistence result. Original QuotePlan, insertion, WorkspaceModel, repository, renderer and provider sources are unchanged.
+
+## Original Property selection keyboard navigation — R136
+
+Original author: e660 / 5ffd. OPEN child: 1221401150902432 under
+1221014094580415. Isolated source implementation uses actual R118 final
+7cac3b6c802de4b2786cd4c94371c83ae9302938, with its complete register prefix.
+Only the four original Object/File and Status/Tag list View/ViewModel consumers
+and two new AnytypeTests fixture files are changed. Original producers,
+services, Coordinators, SearchBar, PropertyListContainerView, SDK and existing
+fixture files are preserved.
+
+The actual existing result Buttons bind typed native FocusState identities.
+Unmodified Up/Down moves among eligible current rendered actions without
+selecting or writing. Return uses the original focused select/open/unlink/remove
+callback once, consuming local keyboard state before focus effects or action
+dispatch. Recognized Return remains handled when a stale or repeated callback
+is refused. Search text, IME, Tab, Escape, Space, Delete and modified commands
+retain their original path; no key handler is installed on the SearchBar or
+its container and no operating-system keyboard preference is changed.
+
+Each action checks its complete rendered snapshot, raw identifiers/Space where
+present, current query/mode/presentation/model, original operation barrier and
+live focus. Local focus retirement has a nonoptional context independent of
+operation admission, including covered or pending states. Reentrant focus
+effects are followed by a current-state check before scroll or action. Selected
+reviews retain full original membership and explicit unavailable targets.
+Opening and unlinking are separate Object/File focus roles; unlink is not
+archive/Delete. Ambiguous duplicate catalog IDs are left in the original list
+and receive no ambiguous native keyboard focus binding.
+
+The original write/API-return, optimistic publication, uncertainty, actual
+child-dismissal and replacement-VM continuation rules remain authoritative.
+Keyboard cleanup neither acknowledges a write nor clears pending/unknown
+outcomes. Native keyboard-navigation policy controls Button reachability;
+tapping a Button is not claimed to give it native keyboard focus.
+
+Thirty-eight new App-source methods (18 navigation, 20 lifetime) exercise the
+same View adapters and original consumer factories, including controlled
+pending producer returns. All 243 existing relevant whole methods are retained
+without edits. Full source inverses and complete original contracts are retained
+for independent review. App38, compiler, mounted keyboard, text/IME, RTL,
+iPad/iPhone and Native acceptance are NOT_RUN. No whole-product catalogue or
+runtime candidate is retargeted by this source-only change.
+
+### R136 independent review correction — F1
+
+The independent source review found that canonically equivalent Swift String
+membership can replace opaque UTF8 identifiers without retiring keyboard state.
+The Select consumer now retires its local keyboard token on a raw membership
+change before its unchanged canonical membership and label-read guard. Original
+selection semantics and producer completion rules remain unchanged.
+
+One new lifetime fixture publishes A → canonically equivalent B → A through
+the original selected-options publisher and checks that a retained Return
+cannot invoke the producer. The original 38 methods are preserved; the corrected
+R136 inventory contains 39 App-source methods (18 navigation, 21 lifetime).
+Independent review of R136 and separate review of the F1 delta are source-clear.
+Compiler, App39, mounted keyboard, text/IME, RTL, iPad/iPhone and Native
+acceptance remain NOT_RUN. This isolated source publication does not retarget
+a runtime candidate or satisfy a release gate.
+
+## Yael NEXT recovery source integration — 2026-12-12
+
+This isolated source handoff preserves both published component histories:
+R129 e148df2febb718d747ae2be9e33b81a598f0c040 and
+R136 f23fc2b75931e7c9d2f1aa98225963cd445a3048, from common base
+7cac3b6c802de4b2786cd4c94371c83ae9302938. Component source bytes are
+unchanged by integration. Both appendices above and the complete base register
+prefix are retained. R139's original source review is clear; R136's independent
+review and separate F1 correction review are clear. The historical R129
+publication-pending wording above records its earlier freeze, not this status.
+
+At integration, Core22 and App32 for R129 and App39 for R136 remain NOT_RUN.
+The previous R138/R137 reviews are preserved as source evidence, without
+retargeting their historical native cohorts or claiming runtime acceptance.
+The regression owner's PR #5 and original settings, engine host, space hub
+and library UI are not changed. This branch is a component handoff for the
+active integration owner, not an approved release or TestFlight candidate.
+
+
+## Shira V3 UI and NEXT source integration - 2026-12-13
+
+This merge preserves UI 0aa686549de73e285c40c1ef8793a58d97b45ab7 and NEXT
+e16c4ddffa7b6e594e50a2296b36556398c902c3 as real parents, including the
+Sefaria edition qualification fix and the synchronized source layout.
+The original Select property container keeps its compiler-required Group
+around the complete current selected-value and keyboard content. The
+Research workspace keeps the UI compiler chain split and the NEXT source
+study quotation handoff. The Object property workflow retains nonisolated
+localized text access and the NEXT keyboard lifetime logic. Both complete
+exception-register appendices and their common prefix remain unchanged.
+Source integration does not imply compilation, native, device or release
+acceptance. The original failed Core22 evidence and pending Native52 and
+App71 gates remain explicit; physical UI and TestFlight are owned by Shira.

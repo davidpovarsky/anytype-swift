@@ -151,8 +151,8 @@ public struct ManagedDocumentsAdapter: UnifiedDocumentsStore {
     public func prepareTextEdit(in snapshot: UnifiedDocumentSnapshot, blockID: String,
                                 text: String, operationID: UUID) throws -> UnifiedTextEdit {
         try requireCurrentOwner(snapshot)
-        guard text.utf8.count <= 65_536, !text.utf8.contains(0),
-              operationID != UUID(uuid: (0,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0)) else {
+        guard UnifiedTextEditInput.acceptsText(text),
+              UnifiedTextEditInput.acceptsOperationID(operationID) else {
             throw UnifiedDocumentFailure.invalidInput("text edit")
         }
         guard snapshot.editableTextBlocks.contains(where: { $0.id == blockID }) else {
