@@ -2343,3 +2343,36 @@ The original ModelsView already has sheet Done/dismiss; the SDK facade now expos
 A single original HanlinLocalActivityStrip is placed in normal layout above the local host NavigationStack. It reads the existing agent/currentRunID/streaming/stopping state and validates the exact existing installation; no chat-open/configured state is treated as activity. The original run, Stop/drain, account, Space and editor lifetime code is unchanged. The existing SpaceHub external strip uses indicatorOnly=true, preserving its original live-lease and expiry guard while removing the extra44-point button row. Neither line overlays native controls or creates another Settings route.
 
 Shira and Ayala reviewed these deltas: SOURCE_CLEAR only. All165 Package/lock files and363 PinkhaKit paths remain unchanged. The SDK's26 manifest inputs,643 application source path names, pbx/lock, original generator, root Package and graph are source-bound and unchanged from502. The generator invokes native Swift dump-package and is platform-sensitive; current Apple generation/check is NOT_RUN and must execute through the original installer before BFT. No fake dump or Linux graph was used. See docs/validation/20261213-v3-local-hanlin-activity/ for exact conservation and required native acceptance.
+
+
+## 2026-12-13 V3: original Set creation settings retain the requested view
+
+- Scope: one read in `Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Selection/Dataview/SetObjectCreationSettingsInteractor.swift`, plus four new App tests and source handoff.
+- Authority: explicit owner V3 development/publication authorization, reaffirmed by current root AGENTS.md; Shira assigned independent original document/navigation fixes. Historical per-file approval waits are superseded.
+- Upstream-owned preimage: official Anytype 7f4faf14b1d14274564a182c223d408527ce028f and current App 3be47afe643dfcc997013db4bd225c1f2226cbd0 are identical, 7790B/SHA256 f5c664fab0ab967cecc2dc0fb318f6333272f0d2c21bd28aa6daf8fad9d73d11. Fresh official develop ref observation 0279aeecd250132be946f815311cc5dad3a794f6 is not a whole-tree comparison/adoption claim.
+- Defect: initialization resolved the default object type from the document's mutable active view after capturing a separate requested view. Its initial template reader could therefore use another view's type, whereas the existing update path resolves the captured dataView.
+- Narrow fix: call the original defaultObjectTypeForView(dataView) during initialization. No replacement UI, new provider, API, persistence or migration. A downstream wrapper cannot correct this private initializer's provider argument without replacing the original consumer.
+- Preserved: Type Set filteredSetOf override, page fallback API, all other source bytes, writes, subscription lifecycle, permissions, original tests/fixtures and Hanlin/SDK pins.
+- Verification: literal product inverse and whole register-prefix preservation; four genuine AnytypeTests methods authored, NOT_RUN; Noga source review CLEAR. No compiler, mounted UI, device or persistence acceptance claimed.
+- Handoff and rollback: docs/validation/20261213-v3-set-view-scope; normal isolated commit/revert, no user-data transformation.
+
+
+## 2026-12-13 V3: refresh the original Set type-template default after catalog return
+
+- Scope: one synchronous updateTypeDefaultTemplateId() call after the original objectTypes assignment in SetObjectCreationSettingsInteractor.swift; source successor of 220464251ab7d4cf41bf5e1ed53389852a3ac42e.
+- Authority and upstream classification: same original consumer and explicit owner V3 authorization as the preceding captured-view exception. No new provider, SDK/API, renderer, UI, request, writer or migration.
+- Defect: provider sync invoked the default projection before the asynchronous type read returned. When previews arrived first, catalog return updated objectTypes but not the separately published typeDefaultTemplateId, leaving its original card state stale until another notification.
+- Fix: recompute the existing projection in the same MainActor turn after successful catalog assignment. Existing view-specific default precedence and all original failure/lifecycle behavior remain.
+- Verification: literal one-call inverse, complete 284674B register prefix and all four220 test method bodies preserved. Four additional real App methods control the two original read orders, view override and later default change. Noga SOURCE_CLEAR; all eight App methods NOT_RUN, no compiler/mounted/native acceptance.
+- Evidence: docs/validation/20261213-v3-set-view-scope/CATALOG_DEFAULT.md and CATALOG_SOURCE_CHECKS.json. Normal separate commit/revert preserves the previous captured-view correction.
+
+
+## 2026-12-13 V3: original template menu hosting-controller containment
+
+- Scope: retain and contain the existing settings UIHostingController in TemplateEditingViewController.swift; two new App component tests and exact source handoff. Base 153fcbb2 preserves both preceding Set corrections.
+- Authority: explicit owner V3 development/publication instruction and Shira's original document/navigation assignment; current root AGENTS.md supersedes historical per-file approval waits.
+- Original preimage: all 4,006B are identical in official Anytype 7f4faf14b1d14274564a182c223d408527ce028f and current base 153fcbb2a14245324580f768e23dad255dd2fe05, SHA256 22613437a5a93a16b28feb45c428817e7846004ac2cf1cc7f606a092717b5653.
+- Defect: setupView retained only hostingController.view, while setupLayout inserted that view without a child-controller relationship. The original embedded editor was properly contained, but the original settings-menu controller was not. This is source evidence, not a device-observed sheet failure.
+- Fix: retain the existing controller, addChild before original view insertion, then didMove(toParent:). Original menu implementation, sheet routes, constraints, editor, selection control and weak output remain unchanged. A wrapper cannot reach this private locally-created controller without replacing the original screen.
+- Verification: literal inverse restores every preimage byte; all 286,175B of the prior register remain. Two actual UIKit component methods check child/view relationships, repeated load and the original released-output path. Both NOT_RUN; no native sheet/lifetime-after-dismissal or visual acceptance. Focused peer review requested separately.
+- Handoff: docs/validation/20261213-v3-template-menu-containment. No SDK/pins, acceptance controllers, original fixtures, Mac checkout or simulator changes. Revert the isolated commit for rollback; no data transformation.
