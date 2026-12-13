@@ -45,6 +45,65 @@ def build_control(kind="app"):
     return process, result
 
 
+class CurrentPythonRuntimeTests(unittest.TestCase):
+    def test_unsupported_python_is_rejected_before_the_original_command(self):
+        class UnenteredCommands:
+            def run(self, *args, **kwargs):
+                raise AssertionError("Unsupported interpreter must not enter the installer")
+        for version in ((3, 9, 6), (3, 10, 16)):
+            with self.subTest(version=version), patch.object(current.sys, "version_info", version):
+                with self.assertRaisesRegex(ValueError, "Python 3.11 or newer"):
+                    current.check_original_sdk(UnenteredCommands(), Path("/unit/not-executed"))
+
+    def test_missing_or_nonworking_file_digest_cannot_enter_the_installer(self):
+        class UnenteredCommands:
+            def run(self, *args, **kwargs):
+                raise AssertionError("Unqualified capability must not enter the installer")
+        with patch.object(current.hashlib, "file_digest", None):
+            with self.assertRaisesRegex(ValueError, "lacks.*hashlib.file_digest"):
+                current.check_original_sdk(UnenteredCommands(), Path("/unit/not-executed"))
+        wrong = current.types.SimpleNamespace(hexdigest=lambda: "0" * 64)
+        with patch.object(current.hashlib, "file_digest", return_value=wrong):
+            with self.assertRaisesRegex(ValueError, "different digest"):
+                current.check_original_sdk(UnenteredCommands(), Path("/unit/not-executed"))
+
+    def test_actual_current_interpreter_executes_the_unmodified_check_arguments(self):
+        # A temporary argv-observation script is only a portable process control,
+        # never an installed SDK, original fixture or product acceptance receipt.
+        with tempfile.TemporaryDirectory(prefix="pinkha-python-runtime-control-") as temporary:
+            root = Path(temporary).resolve()
+            script = root / "Tools/Hanlin/prepare_sdk.py"
+            script.parent.mkdir(parents=True)
+            original = ("import json,sys\nprint(json.dumps({'argv':sys.argv[1:],"
+                        "'executable':sys.executable,'version':list(sys.version_info[:3]),"
+                        "'dontWriteBytecode':sys.dont_write_bytecode}))\n").encode()
+            script.write_bytes(original)
+            class RecordedCommands:
+                def run(self, argv, label, timeout):
+                    self.argv, self.label, self.timeout = argv, label, timeout
+                    result = subprocess.run(argv, capture_output=True, timeout=timeout, check=True)
+                    self.observation = json.loads(result.stdout)
+                    log = root / "observation.json"
+                    log.write_bytes(result.stdout)
+                    return log, {"argv": argv, "exitCode": result.returncode, "status": "PASS_COMMAND"}
+            commands = RecordedCommands()
+            result = current.check_original_sdk(commands, root)
+            observed = commands.observation
+            self.assertEqual(observed["argv"], ["--mode", "application-v1", "--check"])
+            self.assertEqual(observed["executable"], sys.executable)
+            self.assertEqual(observed["version"], list(sys.version_info[:3]))
+            self.assertTrue(observed["dontWriteBytecode"])
+            self.assertEqual(commands.argv[:3], [sys.executable, "-B", str(script)])
+            self.assertEqual(commands.label, "original-sdk-check")
+            self.assertEqual(commands.timeout, 120)
+            self.assertEqual(result["exitCode"], 0)
+            self.assertEqual(result["pythonRuntime"]["controllerPID"], os.getpid())
+            self.assertEqual(result["pythonRuntime"]["resolvedExecutable"], str(Path(sys.executable).resolve()))
+            self.assertEqual(result["pythonRuntime"]["versionInfo"], observed["version"])
+            self.assertTrue(result["pythonRuntime"]["hashlibFileDigest"])
+            self.assertEqual(script.read_bytes(), original)
+
+
 class TerminalProducerTests(unittest.TestCase):
     def test_actual_failed_bft_shape_is_rejected_before_products(self):
         process, result = build_control()

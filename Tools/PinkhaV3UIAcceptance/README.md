@@ -12,6 +12,23 @@ checks that condition; it is not a configurable exception list for product chang
 
 ## Actual toolchain and runtime
 
+Run the current controller with Python3.11 or newer. It verifies the live
+`hashlib.file_digest` capability required by the unchanged Hanlin installer
+before creating its evidence root. The shared `check_original_sdk(commands,
+source)` helper uses `sys.executable -B` and records that actual controller
+interpreter's executable/resolved path, full version, implementation, PID and
+successful capability probe beside the original check command's receipt. It
+retains the installer's `--mode application-v1 --check` arguments and its120s
+budget. No original installer source, dependency receipt or SDK pin changes.
+
+This repairs an observed Mac2 failure: `/usr/bin/python3` is3.9 and the original
+check failed in `native_artifacts.py` because `hashlib.file_digest` was absent.
+The available Python3.12.16 interpreter is explicit at invocation time:
+`/opt/homebrew/opt/python@3.12/libexec/bin/python3`. The controller does not
+silently select a different binary from PATH or treat an interpreter check as
+SDK/build/UI acceptance. Older UI build receipts remain unchanged; a successor
+controller requires its own actual source pairing and runner build receipt.
+
 The App producer uses
 /Applications/Xcode_27.2.app/Contents/Developer. Xcode.app on this host names an
 older toolchain, so the current producer and consumer require an explicit
