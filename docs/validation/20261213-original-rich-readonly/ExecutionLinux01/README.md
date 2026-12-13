@@ -8,7 +8,7 @@ Original Host package dependency resolution **passed** (16.5877 s). The original
 
 Toolchain: existing Swift6.4.3 Linux. The new methods/fixtures separately passed syntax parse only. No manifest, CryptoKit import, production source or SDK dependency was substituted to manufacture success. Apple package acceptance is still required.
 
-The full production package manifests were used, with supported SwiftPM mirrors scoped to this private package invocation. All three original dependencies are exact: swift-crypto3.12.3/e8d6eba1fef23ae5b359c46b03f7d94be2f41fed, swift-asn1 1.7.6/811e7af3a1829600a9bc34e03ff70d2e849c28c7, TorahInspectorKit fc4b0aca347e6ad9f9172231b3f06d0fba184fea. All1547 dependency files were independently checked against their original Git blob/mode/bytes. All814 materialized tracked module inputs remained unchanged.
+The full production package manifests were used, with supported SwiftPM mirrors scoped to this private package invocation. All three original dependencies are exact: swift-crypto3.12.3/e8d6eba1fef23ae5b359c46b03f7d94be2f41fed, swift-asn1 1.7.6/811e7af3a1829600a9bc34e03ff70d2e849c28c7, TorahInspectorKit fc4b0aca347e6ad9f9172231b3f06d0fba184fea. All1547 dependency files were independently checked against their original Git blob/mode/bytes. All817 materialized tracked module inputs remained unchanged.
 
 ## Source and lifetime evidence
 
