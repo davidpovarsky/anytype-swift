@@ -1,0 +1,43 @@
+{
+  "reviewer": "Lilach",
+  "agent_id": "agent-d1a2e56698344f0e8178fc40d4a58621",
+  "conversation_id": "conv-49d39a71127443fc99200a3cd6820598",
+  "at": "2026-12-13T16:31:30.055025+00:00",
+  "scope": "Ownership16 named source/case gate only",
+  "status": "SOURCE_CLEAR_IN_DECLARED_SCOPE",
+  "inputs": {
+    "verify_ownership.py": {
+      "bytes": 13133,
+      "sha256": "b54c0c3ad81971d0e52398a9e0d8fb625cd801b1d633d35a3804e3f418d372a6"
+    },
+    "README.md": {
+      "bytes": 5259,
+      "sha256": "d5ae1d1432d5a5ef8e79ad6cca53df03abb65b35d57633ba3f386468b700b719"
+    },
+    "SOURCE_MAP.json": {
+      "bytes": 41949,
+      "sha256": "270bd0dbff28c05f9183a032b979c0aa694ac484c9451568532aba231ca4e0bd"
+    },
+    "test_verify_ownership.py": {
+      "bytes": 5385,
+      "sha256": "252c98470d969820a4908fe4c57e1f0e308f532cd7ef729244c867074fb049cb"
+    }
+  },
+  "original_app": "3be47afe643dfcc997013db4bd225c1f2226cbd0",
+  "original_result_reader_sha256": "af126a59d47fec07b0d465c0077c812fb5f52cfcadf71a2da22cebb969e21b91",
+  "original_enumerator_sha256": "42d56e2193643fde5ae6f329b63a123fee89a2ef22d858e3bea8aeb94cd0d3d5",
+  "performed": [
+    "Read complete adapter, README, map and portable controls.",
+    "Read original pinned Git helper declarations from 3be in shared GCP bare repository and verified full-file byte counts/hashes.",
+    "Checked exact16 integer counts, Passed cases, duplicate/extra/missing case rejection, exact compiled enabled selection and UUID/runtime binding.",
+    "Checked immutable source/tool pins and before/after input reread, create-only result, unchanged original declaration extraction.",
+    "Checked completeNativeAcceptance/fullAcceptance remain false and external producer/toolchain/transitive/compiler/binary/device/physical-closure evidence remains required."
+  ],
+  "blocking_findings": [],
+  "boundary": [
+    "No Mac action, build, simulator, producer or XCTest was run in this review.",
+    "Portable9 reported by source author was not rerun or relabeled as native acceptance.",
+    "verify_source binds the117 tracked original package files plus named contracts; the external native producer still must independently bind all consumed physical/transitive inputs, including any untracked compile inputs.",
+    "Supplied result hashes qualify named-case parsing only; they cannot independently prove producer or compiled artifact provenance. The adapter advertises that limitation explicitly."
+  ]
+}
