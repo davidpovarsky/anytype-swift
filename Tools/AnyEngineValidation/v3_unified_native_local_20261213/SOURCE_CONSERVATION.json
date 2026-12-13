@@ -1,0 +1,378 @@
+{
+  "schema": "pinkha-native-local-source-conservation-v1",
+  "originalCICommit": "7e04c733082198ff9d473f41e7948f46e0730b5d",
+  "originalControlCount": 13,
+  "byteExactControls": 7,
+  "declaredIdentityMetadataReplacements": {
+    "producerSourceCommit": "workflowSourceCommit",
+    "sameOwnedLocalRun": "sameHostedRun",
+    "pinkha-current-local-native-phase-receipt-v1": "pinkha-current-hosted-native-phase-receipt-v1",
+    "owned-local-apple-host": "genuine-github-actions",
+    "actual_original_local_xcode27": "actual_original_hosted_xcode27",
+    "pinkha-current-local-two-arm-native-products-v1": "pinkha-current-hosted-two-arm-native-products-v1",
+    "pinkha-current-local-native-original-collection-v1": "pinkha-current-hosted-native-original-collection-v1",
+    "/Applications/Xcode.app/Contents/Developer": "/Applications/Xcode_27.app/Contents/Developer",
+    "exact_local_xcode27_developer_directory": "exact_original_hosted_xcode27_developer_directory",
+    "actual_local_owner_uid": "actual_hosted_owner_uid",
+    "native-cold-local-bounded-resource-policy-v1": "native-cold-hosted-bounded-resource-policy-v1",
+    "whole_local_owner_deadline": "whole_hosted_owner_deadline"
+  },
+  "controls": [
+    {
+      "name": "assemble_current_native.py",
+      "original": {
+        "bytes": 17321,
+        "sha256": "1d6f347f47f67f96fb926cede3428d76ac538bc1cb30a486e853728abfbf27c9"
+      },
+      "current": {
+        "bytes": 17320,
+        "sha256": "a4181da719509501120e757b2b74593a363875fb838f63454de5d0755d536046"
+      },
+      "byteExact": false,
+      "originalFunctionCount": 12,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "assemble",
+        "digest",
+        "input_slice",
+        "inventory",
+        "metadata",
+        "read_bound",
+        "require",
+        "resource_check",
+        "simple",
+        "verify_collection",
+        "verify_original_source",
+        "write"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "collect_current_originals.py",
+      "original": {
+        "bytes": 11601,
+        "sha256": "4340bb56470cb20b89acf444a220d8270ef20d1fe7b63e8c49172b4c99c17f60"
+      },
+      "current": {
+        "bytes": 11600,
+        "sha256": "3df97fe57ad0214c012db83160ffdc44c79ace3e3968f546ddf08a601e2a4fea"
+      },
+      "byteExact": false,
+      "originalFunctionCount": 6,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "BoundedArchiveOutput",
+        "collect",
+        "command_joins",
+        "require",
+        "simple",
+        "verify"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "current_native_graph.py",
+      "original": {
+        "bytes": 11433,
+        "sha256": "ccbdc807aeff72cce47266818c1fc900f12a5954181a661074e2e4fdbdb3e8b0"
+      },
+      "current": {
+        "bytes": 11433,
+        "sha256": "ccbdc807aeff72cce47266818c1fc900f12a5954181a661074e2e4fdbdb3e8b0"
+      },
+      "byteExact": true,
+      "originalFunctionCount": 7,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "authenticate",
+        "cache_file",
+        "graph_rows",
+        "require",
+        "selection",
+        "stream",
+        "verify_preparation_authentication"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "hosted_native_inputs.py",
+      "original": {
+        "bytes": 26557,
+        "sha256": "f9d2c53d103e235e071f262a1027683a11f2b33fcd31b098f12936f7c7887105"
+      },
+      "current": {
+        "bytes": 27898,
+        "sha256": "e7530e96d6d07fb0655529c8e32011351a110edc0ac1813ec8b351359b0968c7"
+      },
+      "byteExact": false,
+      "originalFunctionCount": 15,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "copy_ref",
+        "decode",
+        "file_ref",
+        "identity",
+        "materialize",
+        "physical_directory",
+        "read_ref",
+        "relative",
+        "require",
+        "source_contract",
+        "unique",
+        "verify_source",
+        "write_bytes",
+        "write_json"
+      ],
+      "changedExecutableFunctionBodies": [
+        "admit"
+      ],
+      "addedLocalAdmissionFunctions": [
+        "validate_local_lease"
+      ]
+    },
+    {
+      "name": "native_abi.py",
+      "original": {
+        "bytes": 9732,
+        "sha256": "3e3d88ddf0983a94b3b4a2b66d43f03ed6112498fe8ed604aae5b7b77393b85f"
+      },
+      "current": {
+        "bytes": 9732,
+        "sha256": "3e3d88ddf0983a94b3b4a2b66d43f03ed6112498fe8ed604aae5b7b77393b85f"
+      },
+      "byteExact": true,
+      "originalFunctionCount": 9,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "compare",
+        "member_key",
+        "preprocessor",
+        "qualify",
+        "require",
+        "sha",
+        "surface",
+        "tokens",
+        "uncomment"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "native_dependencies.py",
+      "original": {
+        "bytes": 6023,
+        "sha256": "0c817669ad5c5868d3ad81ce9e8e19d5b308591a1763781b6ed3960cefb1811d"
+      },
+      "current": {
+        "bytes": 6023,
+        "sha256": "0c817669ad5c5868d3ad81ce9e8e19d5b308591a1763781b6ed3960cefb1811d"
+      },
+      "byteExact": true,
+      "originalFunctionCount": 3,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "digest",
+        "prepare",
+        "require"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "native_gateway.py",
+      "original": {
+        "bytes": 12686,
+        "sha256": "99e24a1af934b56212f56fa235b87d1b64bce0936c367b94f4cc26beb9155f5a"
+      },
+      "current": {
+        "bytes": 12686,
+        "sha256": "99e24a1af934b56212f56fa235b87d1b64bce0936c367b94f4cc26beb9155f5a"
+      },
+      "byteExact": true,
+      "originalFunctionCount": 5,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "digest",
+        "qualify",
+        "require",
+        "reuse_standalone",
+        "write"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "native_resource_budget.py",
+      "original": {
+        "bytes": 22378,
+        "sha256": "b00ad6a6bf9117b3124bc38cc531394b333ab0fef73ea2e40b5eb7d5dbe1391a"
+      },
+      "current": {
+        "bytes": 22374,
+        "sha256": "429f19e70ecf69c88e39c072ff7b5e9d1cfb0d39da1eeb8ec7d26c579ac2f64c"
+      },
+      "byteExact": false,
+      "originalFunctionCount": 7,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "NativeResourceBudget",
+        "configure",
+        "directory_identity",
+        "open_directory",
+        "require",
+        "snapshot",
+        "validate_policy"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "owned73bb.py",
+      "original": {
+        "bytes": 63344,
+        "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+      },
+      "current": {
+        "bytes": 63344,
+        "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
+      },
+      "byteExact": true,
+      "originalFunctionCount": 24,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "Commands",
+        "admit_and_clone_products",
+        "app_file",
+        "bind_descriptor",
+        "continuation_native",
+        "continuation_ui",
+        "decode",
+        "digest",
+        "error",
+        "inventory",
+        "main",
+        "pinned",
+        "preserve_final_sandbox",
+        "product_integrity",
+        "qualify_enumeration",
+        "qualify_execution",
+        "qualify_external_producer",
+        "raw",
+        "require",
+        "sha",
+        "source_admission",
+        "stage",
+        "write",
+        "write_bytes"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "run_current_native.py",
+      "original": {
+        "bytes": 32748,
+        "sha256": "a58bd6e1118350f46fc994294a02dbbf4f390e82ca7a52cc8df5dfe2baedbaa0"
+      },
+      "current": {
+        "bytes": 32749,
+        "sha256": "eeb3701ab2070a77b5d51902f9985aca2f59ccd6e7fef9ddf01a71e12ed8c478"
+      },
+      "byteExact": false,
+      "originalFunctionCount": 16,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "bootstrap",
+        "build_slice",
+        "current_bridge_policy",
+        "current_source",
+        "digest",
+        "directories",
+        "environment_for",
+        "generated_current_entry",
+        "generated_swift_entry",
+        "go_extract",
+        "main",
+        "preparation_products",
+        "read_prepared",
+        "require",
+        "toolchain",
+        "write"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "runtime18_commands.py",
+      "original": {
+        "bytes": 8946,
+        "sha256": "5af2849c631281b7cc2378d19e783d2cdb3a315e0cdd472e20ccd6fde0bf3cc3"
+      },
+      "current": {
+        "bytes": 8933,
+        "sha256": "0560a5768fd50d9be16321497a047ef26639a0a3f68e5bfbcad6124f622d1bf1"
+      },
+      "byteExact": false,
+      "originalFunctionCount": 5,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "NativeCommands",
+        "digest",
+        "error",
+        "exclusive_json",
+        "require"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "runtime_go.py",
+      "original": {
+        "bytes": 12982,
+        "sha256": "3ce877cee83c3fe94f28c0bb67386ca46c891b391973abda3e781b0798febac2"
+      },
+      "current": {
+        "bytes": 12982,
+        "sha256": "3ce877cee83c3fe94f28c0bb67386ca46c891b391973abda3e781b0798febac2"
+      },
+      "byteExact": true,
+      "originalFunctionCount": 8,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "canonical_graph_module",
+        "digest",
+        "main",
+        "qualify_omitted_checksum",
+        "read_authentication",
+        "read_policy",
+        "require",
+        "stream_json"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    },
+    {
+      "name": "runtime_identity.py",
+      "original": {
+        "bytes": 10849,
+        "sha256": "3aa481a9ba9813bf3c5bf1963fbafe6cc1a7b4ba005ff1a200f35df026a64c0f"
+      },
+      "current": {
+        "bytes": 10849,
+        "sha256": "3aa481a9ba9813bf3c5bf1963fbafe6cc1a7b4ba005ff1a200f35df026a64c0f"
+      },
+      "byteExact": true,
+      "originalFunctionCount": 12,
+      "functionsEqualAfterDeclaredIdentityMetadata": [
+        "IdentityError",
+        "identity",
+        "linker_bindings",
+        "linker_flags",
+        "qualify_application",
+        "qualify_bind_command",
+        "qualify_consumer",
+        "qualify_slice",
+        "replacing_swift_profile",
+        "require",
+        "sha",
+        "swift_profile"
+      ],
+      "changedExecutableFunctionBodies": [],
+      "addedLocalAdmissionFunctions": []
+    }
+  ],
+  "sourceConservation": "PASS",
+  "AppleCompiler": "NOT_RUN",
+  "Mac": "NOT_ENTERED"
+}
