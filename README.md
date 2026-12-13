@@ -107,3 +107,6 @@ Follow us on [GitHub](https://github.com/anyproto) and join the [Contributors Co
 Made by [Any](https://anytype.io) — a Swiss association 🇨🇭
 
 Licensed under [Any Source Available License 1.0](./LICENSE.md).
+
+
+[מפת הקוד · Project code atlas](CODE_ATLAS.md)
