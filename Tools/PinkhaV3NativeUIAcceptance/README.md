@@ -7,11 +7,12 @@ only a successful actual App build plus a successful actual runner build.
 
 ## Source and coverage
 
-The admitted App inputs are from `e4554f355bd062902f730e4f0b230305b7902f1d`.
-The adapter branch starts at `219e770dc713b89003b04c53fcdd9119b64dfcea`, which
-preserves that App ancestry and supplies the existing V3 general source,
-dependency, product, process and resource guards. Stage1-specific startup,
-fixture and test selection are not reused as NativeApp acceptance.
+The current paired App source is `c821f0c60a640cb2f6e8771919edcc700461caa9`.
+The exact unchanged original NativeApp inputs were first bound at
+`e4554f355bd062902f730e4f0b230305b7902f1d`; current Git bytes still match
+all original source pins below. The explicit general-guard BASE is
+`c0480dad97545594ac4c92a7f2afd57c6e562b66`, preserving d2 and the combined App ancestry.
+Stage1-specific startup, fixture and test selection are not reused as NativeApp acceptance.
 
 | Original input | SHA256 | Scope |
 | --- | --- | --- |
@@ -88,12 +89,10 @@ actual App Git object store must contain the adapter commit; source reads use
 that commit without checking it out over the App.
 
 The explicit paired UI source is
-`d2c9635dcc570e3c37bbf18f7b0516087b9417ce`, the normal merge of the original
-Python/runtime and dependency-binding successor
-`44b5c97c6304676148f54c378bbe75e2e3a806b2` with current App
-`3be47afe643dfcc997013db4bd225c1f2226cbd0`. It retains managed producer source
-`2248a34717298a01d6ecead37b4f10a4e06dcbda` and the previously paired
-`36d7adfc253b705d54357e30e02cc1f7bab08e04`. The imported `current_ui.py` must
+`c0480dad97545594ac4c92a7f2afd57c6e562b66`, the normal merge of the unchanged general guard
+source `d2c9635dcc570e3c37bbf18f7b0516087b9417ce` with App `c821f0c60a640cb2f6e8771919edcc700461caa9`.
+All historical d2/36d/2248 producer and dependency contracts remain intact.
+The imported `current_ui.py` must
 equal its committed bytes (SHA256
 `b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88`).
 This successor preserves the direct NativeApp UI producer and adds admission of
@@ -206,3 +205,17 @@ result parser against source bytes pinned to the App commit. Negative controls
 reject changed project/scheme, wrong app/target/selector, skips, duplicate/wrong
 results, wrong device, failed producer, live producer groups, extra build
 settings and provider-identity reacquisition. They do not run Swift or Xcode.
+
+## Current source pairing and known positive-journey gap
+
+APP_C821_PAIRING.json records the exact current Git pairing. No native build,
+simulator or test ran during this source update. All 28 NativeLaunch bodies,
+History, fixture, original projection, binder and parser remain byte-identical.
+
+Source inspection found that the selected-context helper still looks for the
+legacy connection endpoint/model/key fields, while the current production chat
+uses the original Hanlin catalog. The private legacy view is no longer mounted.
+The selected-context runtime gate therefore remains open pending a separate
+reviewed helper adaptation through the current original provider/model UI. No
+legacy product UI is restored and no native success is inferred here. Explicit
+active-only strip and original App Settings assertions remain separate scope.
