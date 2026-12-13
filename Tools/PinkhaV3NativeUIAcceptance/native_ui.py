@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Current admission for the original NativeApp runner; no replacement fixtures.
+"""Current admission for the original NativeApp runner and explicit added scopes.
 
 The original project generator, descriptor binder, enumeration and result parser
 are loaded unchanged from the admitted App. General custody/resource/source
@@ -55,12 +55,25 @@ SELECTORS = {
     "hanlin-selected-context": "NativeLaunchTests/testHanlinSelectedContextAndSeparateCreateConsentSurviveColdReopen",
 }
 ALLOWANCE = 600  # Original unified Hanlin invocation budget.
+PROVIDER_SOURCE_ROOT = "Tools/AnyEngineValidation/HanlinProviderFixture"
+PROVIDER_SOURCE_PINS = {
+    PROVIDER_SOURCE_ROOT + "/fixture.py": "d0ca3d250d2dba3555b8cc65c48d0ffc8d95ae9b015b9da30e094f3bbb1e0d81",
+    PROVIDER_SOURCE_ROOT + "/protocol.py": "7f43edc55926c177c68e86a515b98cd7ddd0d90d090c43bc3cebf61ecadc6476",
+}
+ACTIVITY_SOURCE_ENV = "PINKHA_ACTIVITY_ORIGINAL_FIXTURE_ROOT"
+ACTIVITY_STAGES = {
+    "hanlin-local-activity-completion": "completion",
+    "hanlin-local-activity-cancel": "cancel",
+}
+CATALOG_SOURCE_SHA256 = "df347aeac21f516a183a7bbaeb94e60b0c8e4b6c138dff4d1b264eb561552adb"
 
 # Explicit successor test source; App/product code and original fixture inputs
 # remain at the separately admitted frozen App commit.
-CANDIDATE_LAUNCH_SHA256 = "df347aeac21f516a183a7bbaeb94e60b0c8e4b6c138dff4d1b264eb561552adb"
+CANDIDATE_LAUNCH_SHA256 = "7c47ad6f3d85b6678451d08a91b330fa7ddea4e63a778107390bb32b5d03385e"
 CANDIDATE_SELECTORS = {
     "hanlin-original-settings": "NativeLaunchTests/testHanlinCatalogSettingsStayInsideOriginalAnySettings",
+    "hanlin-local-activity-completion": "NativeLaunchTests/testHanlinActualHeldStreamStripThenCompletion",
+    "hanlin-local-activity-cancel": "NativeLaunchTests/testHanlinActualHeldStreamStripThenOriginalStop",
 }
 
 
@@ -75,8 +88,16 @@ def qualify_native_source(original, candidate):
     next_method = b"    private func hanlinComposerInput("
     current.require(original.count(first) == original.count(next_method) == 1, "one original catalog preparation seam required")
     start, finish = original.index(first), original.index(next_method)
-    restored = candidate
-    blocks = []
+    begin = b"// BEGIN_HANLIN_ACTUAL_HELD_STREAM_UI_V3\n"
+    end = b"// END_HANLIN_ACTUAL_HELD_STREAM_UI_V3\n\n"
+    current.require(candidate.count(begin) == candidate.count(end) == 1, "one explicit held-stream scope block required")
+    a, b = candidate.index(begin), candidate.index(end) + len(end)
+    current.require(a < b, "held-stream block ordering differs")
+    catalog = candidate[:a] + candidate[b:]
+    current.require(current.sha(catalog) == CATALOG_SOURCE_SHA256,
+                    "the 29 prior Native methods/catalog/fixture code must remain byte-exact")
+    restored = catalog
+    blocks = [{"name": "HANLIN_ACTUAL_HELD_STREAM_UI_V3", "bytes": b - a, "sha256": current.sha(candidate[a:b])}]
     for key, replacement in (
         ("HANLIN_ORIGINAL_SETTINGS_UI_V3", b""),
         ("ORIGINAL_HANLIN_CATALOG_UI_V3", original[start:finish]),
@@ -93,13 +114,14 @@ def qualify_native_source(original, candidate):
     candidate_methods = re.findall(rb"func (test[A-Za-z0-9_]+)[(]", candidate)
     extra = [value.split("/")[1].encode() for value in CANDIDATE_SELECTORS.values()]
     current.require(len(original_methods) == len(set(original_methods)) == 28
-                    and len(candidate_methods) == len(set(candidate_methods)) == 29
+                    and len(candidate_methods) == len(set(candidate_methods)) == 31
                     and set(candidate_methods) == set(original_methods) | set(extra),
-                    "all 28 original Native methods plus the reviewed Settings method required")
+                    "all 28 original Native methods, prior Settings method and two separate activity scopes required")
     return {"originalSHA256": current.sha(original), "candidateSHA256": current.sha(candidate),
-            "reviewedBlocks": blocks, "originalMethodBodiesUnchanged": 28, "additionalMethods": 1,
+            "reviewedBlocks": blocks, "originalMethodBodiesUnchanged": 28, "additionalMethods": 3,
+            "priorCatalogSourceSHA256": current.sha(catalog), "priorNativeMethodBodiesUnchanged": 29,
             "originalFixturesAndAssertionsUnchanged": True, "replacedPreparationHelpers": 1,
-            "compiledNativeLaunchMethods": 29, "activeStripAcceptance": "NOT_COVERED"}
+            "compiledNativeLaunchMethods": 31, "activeStripAcceptance": "TWO_ADDITIONAL_SCOPES_NOT_RUN"}
 
 
 
@@ -121,11 +143,11 @@ def assert_adapter(source, app_commit, tool_commit):
     current.require(current.raw(Path(current.__file__).resolve()) == current.git(
         source, "show", BASE + ":Tools/PinkhaV3UIAcceptance/current_ui.py"),
         "general V3 guards differ from the explicit c0480dad source")
-    for name in ("native_ui.py", "produce_ui.py", "run_ui.py", "prepare_admission.py", "original-native-project.pbxproj"):
+    for name in ("native_ui.py", "produce_ui.py", "run_ui.py", "prepare_admission.py", "activity_fixture.py", "original-native-project.pbxproj"):
         current.require(current.raw(Path(__file__).resolve().with_name(name)) == current.git(
             source, "show", tool_commit + ":" + PREFIX + name), "adapter code differs: " + name)
     native_scope = None
-    for name, expected in {**SOURCE_PINS, **ORIGINAL_PINS}.items():
+    for name, expected in {**SOURCE_PINS, **ORIGINAL_PINS, **PROVIDER_SOURCE_PINS}.items():
         value = current.tracked_bytes(source, app_commit, name)
         current.require(current.sha(value) == expected, "original compiled App input changed: " + name)
         tool_value = current.git(source, "show", tool_commit + ":" + name)
@@ -239,7 +261,7 @@ def prepare_copy(source, app_commit, tool_commit, destination, projection, inven
     value = capture_copy(destination, inventory)
     value.update(source=tool_commit, appSource=app_commit, generatedProject=str(project_root), projection=proof,
                  originalMethodCounts={"NativeLaunchTests": 28, "NativeHistoryTests": 1},
-                 compiledMethodCounts={"NativeLaunchTests": 29, "NativeHistoryTests": 1},
+                 compiledMethodCounts={"NativeLaunchTests": 31, "NativeHistoryTests": 1},
                  nativeUISourceScope=native_scope,
                  applicationBuilds=0, nativeLibraryBuilds=0, changedOriginalAssertions=0)
     return value
@@ -350,6 +372,26 @@ def qualify_result(summary, tree, selector, udid, original_test_cases):
                     and device.get("osBuildNumber") == current.OS_BUILD,
                     "actual XCTest destination or runtime differs")
     return {"counts": counts, "cases": cases, "device": device}
+
+
+
+def run_fixture_command(commands, source, stage, arguments, label, timeout, **options):
+    """Keep timing-entrypoint source context out of XCTest/App environments."""
+    current.require(stage == "hanlin-selected-context" or stage in ACTIVITY_STAGES,
+                    "this stage has no owned provider fixture")
+    current.require(ACTIVITY_SOURCE_ENV not in commands.environment,
+                    "activity source context was already injected")
+    original_root = source / PROVIDER_SOURCE_ROOT
+    if stage in ACTIVITY_STAGES:
+        fixture = Path(__file__).resolve().with_name("activity_fixture.py")
+        commands.environment[ACTIVITY_SOURCE_ENV] = str(original_root)
+    else:
+        fixture = original_root / "fixture.py"
+    try:
+        return commands.run([sys.executable, "-B", str(fixture), *arguments], label, timeout, **options)
+    finally:
+        if stage in ACTIVITY_STAGES:
+            commands.environment.pop(ACTIVITY_SOURCE_ENV, None)
 
 
 def attach_fixture_budget(commands, config_path, config, fixture, limit):

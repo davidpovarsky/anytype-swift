@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the original 28 NativeLaunch + History runner, never the App or SDK."""
+"""Build the declared NativeLaunch and History UI runner, never the App or SDK."""
 from pathlib import Path
 import argparse
 import os

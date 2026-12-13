@@ -2,7 +2,8 @@
 
 This is a source and producer adapter for the existing NativeApp tests. The current
 UI successor replaces one obsolete catalog preparation helper and adds one
-Settings scope; all 28 original method bodies and fixture declarations remain
+Settings scope plus two separate real-stream activity scopes; all 28 original
+method bodies and fixture declarations remain
 byte-exact. It preserves the fixture protocol, App, SDK, historical receipts,
 signature checks, timeouts and result parser. It builds the separate runner once and admits
 only a successful actual App build plus a successful actual runner build.
@@ -14,7 +15,9 @@ The exact unchanged original NativeApp inputs were first bound at
 `e4554f355bd062902f730e4f0b230305b7902f1d`; current Git bytes still match
 all original source pins below. The runner copies the explicitly pinned successor
 NativeLaunch file from the adapter commit, after proving that restoring one helper
-and removing the added Settings block reconstructs the entire original file. The explicit general-guard BASE is
+and removing the added Settings block reconstructs the entire original file.
+Removing the separate held-stream block first reconstructs the exact published
+0eaf catalog file, proving that all 29 prior NativeLaunch methods are unchanged. The explicit general-guard BASE is
 `c0480dad97545594ac4c92a7f2afd57c6e562b66`, preserving d2 and the combined App ancestry.
 Stage1-specific startup, fixture and test selection are not reused as NativeApp acceptance.
 
@@ -28,20 +31,23 @@ Stage1-specific startup, fixture and test selection are not reused as NativeApp 
 | Original XCTest parser source | `af126a59d47fec07b0d465c0077c812fb5f52cfcadf71a2da22cebb969e21b91` | Actual xcresult cases; no stdout-derived PASS |
 
 `METHOD_MAP.json` lists every method and the original additional requirements.
-The compiled successor contains those 29 original methods plus one additional
-Settings method. Compilation of these 30 methods is not runtime acceptance.
+The compiled successor contains those 29 original methods (28 NativeLaunch and
+one History), the prior added Settings method and two activity methods: 31
+NativeLaunch plus one History. Compilation of these 32 methods is not runtime acceptance.
 The runner target is `PinkhaAnyNativeUITests`; the generated project is
 `AnyNativeTransitionUI.xcodeproj`; its scheme is `PinkhaAnyNativeTransitionUI`.
 Its only build product is the UI runner, using the original Debug configuration.
 The tested App is the separately built Debug-Anytype `io.anytype.app`.
 
-Three separately admitted selectors are executable through this focused adapter:
+Five separately admitted selectors are executable through this focused adapter:
 
 | Stage | Exact selector | Original contract |
 | --- | --- | --- |
 | `hanlin-consent` | `PinkhaAnyNativeUITests/NativeLaunchTests/testCreateEditHanlinConsentBackgroundAndColdReopen` | Real account/document/edit; cancel/allow read consent; background and cold reopen; one native body retained |
 | `hanlin-selected-context` | `PinkhaAnyNativeUITests/NativeLaunchTests/testHanlinSelectedContextAndSeparateCreateConsentSurviveColdReopen` | Original finite trusted loopback HTTPS fixture; selected Unicode content; denial/allow read; separate denial/allow create; exact fixture verification; cold reopen |
 | `hanlin-original-settings` | `PinkhaAnyNativeUITests/NativeLaunchTests/testHanlinCatalogSettingsStayInsideOriginalAnySettings` | Additional scope: original Any root Settings, one Models/Providers row each, original loaded panels and dismissal, Any engine retained, no strip during idle states |
+| `hanlin-local-activity-completion` | `PinkhaAnyNativeUITests/NativeLaunchTests/testHanlinActualHeldStreamStripThenCompletion` | Additional scope: actual original first SSE event held for at most 30 seconds, visible 3-pixel line above the original navigation, all six original rounds and native assertions, no strip after completion/drain |
+| `hanlin-local-activity-cancel` | `PinkhaAnyNativeUITests/NativeLaunchTests/testHanlinActualHeldStreamStripThenOriginalStop` | Additional scope: actual held original stream, original Stop action, real peer transport close, idle/drained strip absent, exact source document retained and cold reopened; never six-round completion |
 
 All use the original 600-second Hanlin execution allowance and original
 enumeration/command budgets. One method runs per invocation. The existing
@@ -63,7 +69,10 @@ set `originalAISettingsAccepted=true`; the receipt narrows that claim to the Any
 root Settings route, not a retained mounted editor. The producer and source
 checks never set that flag. `activeOnlyStripAccepted` remains false: the original
 consent form uses modal accessibility, and the original fixture flushes quickly.
-Positive active-run observation requires a separate real held-stream scope.
+The two separately named held-stream scopes below supply positive local activity
+coverage only after actual successful UI execution. Each result has its own
+completion/cancellation flag; neither alone closes all activity, external lease,
+appearance or P0 requirements.
 
 The original Bookmark method rejects unified hosts. MiniApps requires a real
 qualified companion; accessibility/VoiceOver require their original signed
@@ -115,7 +124,7 @@ process is not relabeled as a direct Xcode process. The App producer must still
 finish successfully and provide its actual signed Products and descriptor;
 BFT07's exit 65 remains a failure. History, original App preparation, all original method bodies, fixtures and
 result requirements are unchanged. NativeLaunch changes only through the exact
-catalog helper / additional Settings scope admitted above.
+catalog helper / additional Settings and activity scopes admitted above.
 
 Before cloning any App products, the original `bind_dependency_producer`
 joins the observed SDK/Heart inventories and marker to that same successful
@@ -192,8 +201,10 @@ NativeApp runner, observes installed code carriers, retains
 private native data, then shuts down and confirms only its own simulator. It
 does not delete another simulator or reuse an already active one.
 
-For selected-context only, the original `HanlinProviderFixture/fixture.py` starts
-its finite loopback HTTPS provider. The exact original runner environment has
+For the original selected-context method, `HanlinProviderFixture/fixture.py` starts
+its unchanged finite loopback HTTPS provider. The two activity methods instead
+start `activity_fixture.py`, which pins and reuses that original module/protocol
+and changes only timing in a separately declared test-owned subclass. The exact original runner environment has
 five fixture keys; the certificate is installed only in the new owned simulator.
 Actual App credentials are not used. Provider values stay in the 0700 private
 directory. Public binding records contain names/fingerprints, never tokens.
@@ -239,8 +250,72 @@ picker and sheet reachability remain runtime gates, not source-review results.
 The added Settings method verifies the existing Any root route and original
 Models/Providers panels, one original dismiss action per panel, and idle-only
 strip absence. It does not claim retained mounted editor or positive activity.
-A separate held-stream P0 scope is required for positive activity; no modal
+The separate held-stream scopes below cover positive activity; no modal
 accessibility tree is treated as proof of the strip behind the consent form.
 
 All Swift compilation, Native UI build and runtime results for this successor
 are **NOT_RUN** until their original Apple producers execute successfully.
+
+## Separate actual-stream activity scopes
+
+`activity_fixture.py` does not replace the existing fixture files or change the
+App. It pins original `fixture.py` d0ca3d25 and `protocol.py` 7f43edc5 from the
+frozen App. It reuses the original function code objects and class inheritance,
+with explicit module-context binding to the actual wrapper entrypoint for
+spawn, child receipt and stop identity. The original listener, TLS, credentials,
+private config, request validation, six-round `Protocol`, response bytes and
+stop/closure functions remain original. The activity subclass adds only three
+authenticated control routes on the same owned listener: arm, status and release.
+Its original-source context environment is scoped to provider commands, restored
+on success/failure and explicitly excluded before invoking XCTest. The original
+five runner-only fixture keys remain exact; no App launch flag is added.
+
+Arm is one-time, before the first request, after the original scenario is
+registered. The first original SSE event is flushed on the actual TLS socket
+before the provider reports `held`. The hold is bounded by a fixed 30-second
+monotonic deadline and cannot be reset. The completion scope can release once;
+the cancel scope has no release override. Cancellation requires actual peer EOF,
+TLS close or TCP reset while the owned provider is not being stopped. Generic
+read errors, timeout, owned cleanup and unexpected client input fail. The
+application must perform its original Stop action and complete its drain.
+
+The additional Swift methods assert exactly one non-button local activity line,
+three physical pixels using the actual screenshot-to-application scale, above
+the original chat navigation, without overlap with original Stop/Close controls.
+The real controls must remain hittable. Geometry, safe provider state and actual
+owned screenshots are attached. No consent modal is used for positive AX proof.
+Idle and completed/drained states must have neither the line nor Stop.
+
+Completion retains every step/assertion of the original six-round selected-
+context method, including denied/allowed read, separate cancelled/approved
+creation, native receipt, exact Unicode/object identities and cold reopen.
+`verify-activity-completion` first runs the original full six-round verifier.
+Cancellation uses `verify-activity-cancel`; it preserves the original raw
+`response_delivery_failed` / phase 1 / zero delivered responses and requires a
+separate real client-close witness. That failure is not rewritten as original
+completion. Native XCTest must still pass the distinct cancellation method.
+Both provider and actual xcresult must pass, and owned cleanup/inventory checks
+must close, before the matching local-activity flag can be set.
+
+Run either new stage with the same producer/admission commands above, substituting
+only its explicit stage name and fresh owner-provided evidence root. Both need
+new NativeApp UI build output from this exact adapter commit; the prior 0eaf
+runner cannot supply these compiled selectors. App c821 and SDK58 remain frozen.
+There are no additional App/SDK builds in this adapter. The 600-second original
+method allowance, original 2 GiB free-disk floor and owner-provided total resource
+caps remain enforced, including the witnessed provider process RSS.
+
+Portable timing checks use actual owned loopback TLS and original CLI child
+start/stop, including full original six-round body equality and cancellation
+separation. They are not Native or Apple results:
+
+```bash
+PINKHA_ACTIVITY_ORIGINAL_FIXTURE_ROOT="$ACTUAL_APP_SOURCE/Tools/AnyEngineValidation/HanlinProviderFixture" \
+  python3 -B Tools/PinkhaV3NativeUIAcceptance/test_activity_fixture.py
+```
+
+`HELD_ACTIVITY_SCOPE.json`, `HELD_ACTIVITY_CONTROLS.json` and accompanying raw logs
+under `docs/validation/20261213-v3-native-ui/` record the exact source and actual
+portable results. Historical catalog receipts remain unchanged. The current
+Swift compilation, UI build, live AX/geometry and both runtime methods remain
+**NOT_RUN** until the original Apple producer and runtime gates succeed.

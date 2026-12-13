@@ -3052,6 +3052,495 @@ final class NativeLaunchTests: XCTestCase {
 }
 
 
+// BEGIN_HANLIN_ACTUAL_HELD_STREAM_UI_V3
+import UIKit
+
+extension NativeLaunchTests {
+    func testHanlinActualHeldStreamStripThenCompletion() async throws {
+        let fixture = try HanlinMountedFixtureClient(environment: ProcessInfo.processInfo.environment)
+        defer { fixture.close() }
+        // This is an ordinary trusted HTTPS request. A missing fixture or untrusted
+        // certificate fails before onboarding; there is no trust override or skip.
+        try await fixture.requireReady()
+
+        let scope = UUID(), suffix = String(scope.uuidString.prefix(8))
+        let app = makeApplication(scope: scope)
+        let spaceName = "Hanlin UI Space " + suffix
+        let documentName = "Hanlin source " + suffix
+        let cancelledTitle = "Hanlin cancelled " + suffix
+        let approvedTitle = "Hanlin approved " + suffix
+        let selectedText = "ש\u{05B8}\u{05C1}לו\u{05B9}ם 👩🏽‍💻 A " + suffix
+        let unselectedText = "UNSELECTED_CANARY_" + scope.uuidString
+        app.launch()
+        defer { app.terminate() }
+        createOwnedWorkspace(app, spaceName: spaceName)
+        try createNamedItemWithObservedTransition(app, action: "any-native-new-document", title: documentName)
+
+        tapWhenEnabled(app.buttons["any-native-add-paragraph"], timeout: 60)
+        let blocks = app.textViews.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "any-native-block-"))
+        let first = blocks.firstMatch
+        waitUntilEnabled(first)
+        let selectedIdentifier = first.identifier
+        XCTAssertTrue(selectedIdentifier.hasPrefix("any-native-block-"))
+        first.tap(); first.typeText(selectedText)
+        tapWhenEnabled(app.buttons["any-native-editor-done"])
+        waitForHanlinSourceSave(app)
+        requireExactHanlinText(first, expected: selectedText)
+
+        tapWhenEnabled(app.buttons["any-native-document-options"])
+        tapWhenEnabled(app.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "הוספת פסקה", "Add paragraph")).firstMatch)
+        let second = blocks.matching(NSPredicate(
+            format: "identifier != %@", selectedIdentifier)).firstMatch
+        waitUntilEnabled(second, timeout: 60)
+        let unselectedIdentifier = second.identifier
+        XCTAssertNotEqual(unselectedIdentifier, selectedIdentifier)
+        second.tap(); second.typeText(unselectedText)
+        tapWhenEnabled(app.buttons["any-native-editor-done"])
+        waitForHanlinSourceSave(app)
+        requireExactHanlinText(second, expected: unselectedText)
+        XCTAssertEqual(blocks.count, 2)
+
+        // Cold opening removes prior in-memory typing/selection ownership. The
+        // real Select block menu below, not a launch flag, establishes selection.
+        reopenOwnedWorkspace(app, spaceName: spaceName)
+        let sourceRow = app.buttons[documentName].firstMatch
+        waitUntilEnabled(sourceRow, timeout: 60)
+        let objectPrefix = "any-native-hierarchy-row-"
+        XCTAssertTrue(sourceRow.identifier.hasPrefix(objectPrefix))
+        let objectID = String(sourceRow.identifier.dropFirst(objectPrefix.count))
+        XCTAssertFalse(objectID.isEmpty)
+        sourceRow.tap()
+        let selected = app.textViews[selectedIdentifier]
+        let unselected = app.textViews[unselectedIdentifier]
+        waitUntilEnabled(selected, timeout: 60)
+        requireExactHanlinText(selected, expected: selectedText)
+        requireExactHanlinText(unselected, expected: unselectedText)
+        XCTAssertEqual(blocks.count, 2)
+        let options = app.buttons["any-native-document-options"]
+        waitFor(NSPredicate(format: "value == %@ OR value == %@",
+                            "אין בלוק נבחר", "No block selected"), object: options, timeout: 15)
+        try selectHanlinBlockFromNativeMenu(app, textView: selected)
+        waitFor(NSPredicate(format: "value == %@ OR value == %@",
+                            "העיצוב השמור: כיוון אוטומטי, יישור טבעי",
+                            "Saved style: Automatic direction, alignment Natural"),
+                object: options, timeout: 15)
+
+        let scenario = HanlinMountedFixtureScenario(
+            selectedBlockID: String(selectedIdentifier.dropFirst("any-native-block-".count)),
+            selectedText: selectedText, unselectedText: unselectedText,
+            documentTitle: documentName, cancelledTitle: cancelledTitle,
+            approvedTitle: approvedTitle, objectReference: objectID)
+        try await fixture.register(scenario)
+
+        tapWhenEnabled(app.buttons["any-native-hanlin"])
+        try configureHanlinThroughNormalFields(app, fixture: fixture)
+        let share = app.buttons["pinkha.hanlin.share-context"]
+        tapWhenEnabled(share)
+        tapWhenEnabled(app.buttons["pinkha.hanlin.consent.read-context.cancel"])
+        waitUntilEnabled(share)
+        requireNoHanlinActivity(app)
+        _ = try await fixture.armHeldActivity(mode: "completion")
+        sendHanlinPrompt(app, text: "Check the available actions without reading source text.")
+        let held = try await fixture.waitForHeldActivity(state: "held", mode: "completion")
+        try requireActualHanlinActivityStrip(app, status: held, phase: "completion-held")
+        _ = try await fixture.releaseHeldActivity()
+        let denied = try await fixture.waitForPhase(1)
+        XCTAssertEqual(denied.checks["denied_read_catalog_omits_read_tool"], true)
+        XCTAssertEqual(denied.checks["denied_read_has_no_source_text"], true)
+        waitForHanlinMarker(app, text: "PINKHA_HANLIN_DENIED_READ_CHECKED")
+        try requireEndedHanlinActivity(app, phase: "pinkha_hanlin_denied_read_checked")
+
+        tapWhenEnabled(share)
+        tapWhenEnabled(app.buttons["pinkha.hanlin.consent.read-context.allow"])
+        waitFor(NSPredicate(format: "exists == true AND enabled == false"),
+                object: share, timeout: 20)
+        sendHanlinPrompt(app, text: "Read only the selected block, then offer the cancelled draft page.")
+        let read = try await fixture.waitForPhase(3)
+        XCTAssertEqual(read.checks["selected_payload_exact_block_and_text"], true)
+        XCTAssertEqual(read.checks["unselected_text_never_disclosed"], true)
+        XCTAssertTrue(read.registeredObjectCompared)
+        XCTAssertEqual(read.observedObjectSHA256, hanlinSHA256(objectID))
+        let observedSpaceHash = try XCTUnwrap(read.observedSpaceSHA256)
+        let cancelSpace = try requireHanlinCreationPrompt(app, title: cancelledTitle)
+        XCTAssertEqual(hanlinSHA256(cancelSpace), observedSpaceHash)
+        tapWhenEnabled(app.buttons["pinkha.hanlin.consent.create-page.cancel"])
+        let cancelled = try await fixture.waitForPhase(4)
+        XCTAssertEqual(cancelled.checks["cancel_creation_refused"], true)
+        waitForHanlinMarker(app, text: "PINKHA_HANLIN_CANCELLED_CREATE_CHECKED")
+        try requireEndedHanlinActivity(app, phase: "pinkha_hanlin_cancelled_create_checked")
+
+        sendHanlinPrompt(app, text: "Offer the separately approved draft page.")
+        let offered = try await fixture.waitForPhase(5)
+        XCTAssertEqual(offered.checks["allowed_creation_new_exact_call"], true)
+        let approvedSpace = try requireHanlinCreationPrompt(app, title: approvedTitle)
+        XCTAssertEqual(approvedSpace, cancelSpace)
+        XCTAssertEqual(hanlinSHA256(approvedSpace), observedSpaceHash)
+        tapWhenEnabled(app.buttons["pinkha.hanlin.consent.create-page.allow"])
+        let completed = try await fixture.waitForPhase(6)
+        try completed.requireComplete()
+        let activity = try await fixture.heldActivityStatus(mode: "completion")
+        try activity.requireCompletion()
+        try recordHeldActivityStatus(activity, phase: "completion-provider-final")
+        waitForHanlinMarker(app, text: "PINKHA_HANLIN_APPROVED_CREATE_CHECKED")
+        try requireEndedHanlinActivity(app, phase: "pinkha_hanlin_approved_create_checked")
+        try requireHanlinCreatedReceipt(app)
+        let metadata = XCTAttachment(data: try JSONEncoder().encode(completed),
+                                     uniformTypeIdentifier: "public.json")
+        metadata.name = "hanlin-mounted-provider-sanitized-status"
+        metadata.lifetime = .keepAlways
+        add(metadata)
+        tapWhenEnabled(app.buttons["pinkha.hanlin.close"])
+        requireNoHanlinActivity(app)
+        waitUntilEnabled(selected, timeout: 30)
+        requireExactHanlinText(selected, expected: selectedText)
+        requireExactHanlinText(unselected, expected: unselectedText)
+        XCTAssertEqual(blocks.count, 2)
+
+        // Native Hanlin pages are ordinary Pages, without Wiki membership. Use
+        // the real All documents list and never invent an ID from the empty
+        // successful model-facing tool result.
+        reopenOwnedWorkspace(app, spaceName: spaceName)
+        tapWhenEnabled(app.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "כל המסמכים", "All documents")).firstMatch,
+            timeout: 60)
+        let approvedRows = app.buttons.matching(NSPredicate(format: "label == %@", approvedTitle))
+        waitUntilEnabled(approvedRows.firstMatch, timeout: 60)
+        waitUntilEnabled(app.buttons[documentName].firstMatch, timeout: 60)
+        XCTAssertEqual(approvedRows.count, 1)
+        XCTAssertFalse(app.buttons.matching(NSPredicate(format: "label == %@", cancelledTitle)).firstMatch.exists)
+        approvedRows.firstMatch.tap()
+        waitUntilEnabled(app.buttons["any-native-add-paragraph"], timeout: 60)
+        XCTAssertTrue(app.navigationBars[approvedTitle].exists)
+        XCTAssertEqual(blocks.count, 0, "Title-only creation must not copy the selected source into the new page.")
+
+        reopenOwnedWorkspace(app, spaceName: spaceName)
+        let reopenedSource = app.buttons[documentName].firstMatch
+        waitUntilEnabled(reopenedSource, timeout: 60)
+        XCTAssertEqual(reopenedSource.identifier, objectPrefix + objectID)
+        reopenedSource.tap()
+        waitUntilEnabled(selected, timeout: 60)
+        requireExactHanlinText(selected, expected: selectedText)
+        requireExactHanlinText(unselected, expected: unselectedText)
+        XCTAssertEqual(blocks.count, 2)
+    }
+
+    func testHanlinActualHeldStreamStripThenOriginalStop() async throws {
+        let fixture = try HanlinMountedFixtureClient(environment: ProcessInfo.processInfo.environment)
+        defer { fixture.close() }
+        // This is an ordinary trusted HTTPS request. A missing fixture or untrusted
+        // certificate fails before onboarding; there is no trust override or skip.
+        try await fixture.requireReady()
+
+        let scope = UUID(), suffix = String(scope.uuidString.prefix(8))
+        let app = makeApplication(scope: scope)
+        let spaceName = "Hanlin UI Space " + suffix
+        let documentName = "Hanlin source " + suffix
+        let cancelledTitle = "Hanlin cancelled " + suffix
+        let approvedTitle = "Hanlin approved " + suffix
+        let selectedText = "ש\u{05B8}\u{05C1}לו\u{05B9}ם 👩🏽‍💻 A " + suffix
+        let unselectedText = "UNSELECTED_CANARY_" + scope.uuidString
+        app.launch()
+        defer { app.terminate() }
+        createOwnedWorkspace(app, spaceName: spaceName)
+        try createNamedItemWithObservedTransition(app, action: "any-native-new-document", title: documentName)
+
+        tapWhenEnabled(app.buttons["any-native-add-paragraph"], timeout: 60)
+        let blocks = app.textViews.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "any-native-block-"))
+        let first = blocks.firstMatch
+        waitUntilEnabled(first)
+        let selectedIdentifier = first.identifier
+        XCTAssertTrue(selectedIdentifier.hasPrefix("any-native-block-"))
+        first.tap(); first.typeText(selectedText)
+        tapWhenEnabled(app.buttons["any-native-editor-done"])
+        waitForHanlinSourceSave(app)
+        requireExactHanlinText(first, expected: selectedText)
+
+        tapWhenEnabled(app.buttons["any-native-document-options"])
+        tapWhenEnabled(app.buttons.matching(NSPredicate(
+            format: "label == %@ OR label == %@", "הוספת פסקה", "Add paragraph")).firstMatch)
+        let second = blocks.matching(NSPredicate(
+            format: "identifier != %@", selectedIdentifier)).firstMatch
+        waitUntilEnabled(second, timeout: 60)
+        let unselectedIdentifier = second.identifier
+        XCTAssertNotEqual(unselectedIdentifier, selectedIdentifier)
+        second.tap(); second.typeText(unselectedText)
+        tapWhenEnabled(app.buttons["any-native-editor-done"])
+        waitForHanlinSourceSave(app)
+        requireExactHanlinText(second, expected: unselectedText)
+        XCTAssertEqual(blocks.count, 2)
+
+        // Cold opening removes prior in-memory typing/selection ownership. The
+        // real Select block menu below, not a launch flag, establishes selection.
+        reopenOwnedWorkspace(app, spaceName: spaceName)
+        let sourceRow = app.buttons[documentName].firstMatch
+        waitUntilEnabled(sourceRow, timeout: 60)
+        let objectPrefix = "any-native-hierarchy-row-"
+        XCTAssertTrue(sourceRow.identifier.hasPrefix(objectPrefix))
+        let objectID = String(sourceRow.identifier.dropFirst(objectPrefix.count))
+        XCTAssertFalse(objectID.isEmpty)
+        sourceRow.tap()
+        let selected = app.textViews[selectedIdentifier]
+        let unselected = app.textViews[unselectedIdentifier]
+        waitUntilEnabled(selected, timeout: 60)
+        requireExactHanlinText(selected, expected: selectedText)
+        requireExactHanlinText(unselected, expected: unselectedText)
+        XCTAssertEqual(blocks.count, 2)
+        let options = app.buttons["any-native-document-options"]
+        waitFor(NSPredicate(format: "value == %@ OR value == %@",
+                            "אין בלוק נבחר", "No block selected"), object: options, timeout: 15)
+        try selectHanlinBlockFromNativeMenu(app, textView: selected)
+        waitFor(NSPredicate(format: "value == %@ OR value == %@",
+                            "העיצוב השמור: כיוון אוטומטי, יישור טבעי",
+                            "Saved style: Automatic direction, alignment Natural"),
+                object: options, timeout: 15)
+
+        let scenario = HanlinMountedFixtureScenario(
+            selectedBlockID: String(selectedIdentifier.dropFirst("any-native-block-".count)),
+            selectedText: selectedText, unselectedText: unselectedText,
+            documentTitle: documentName, cancelledTitle: cancelledTitle,
+            approvedTitle: approvedTitle, objectReference: objectID)
+        try await fixture.register(scenario)
+
+        tapWhenEnabled(app.buttons["any-native-hanlin"])
+        try configureHanlinThroughNormalFields(app, fixture: fixture)
+        let share = app.buttons["pinkha.hanlin.share-context"]
+        tapWhenEnabled(share)
+        tapWhenEnabled(app.buttons["pinkha.hanlin.consent.read-context.cancel"])
+        waitUntilEnabled(share)
+        requireNoHanlinActivity(app)
+        _ = try await fixture.armHeldActivity(mode: "cancel")
+        sendHanlinPrompt(app, text: "Check the available actions without reading source text.")
+        let held = try await fixture.waitForHeldActivity(state: "held", mode: "cancel")
+        try requireActualHanlinActivityStrip(app, status: held, phase: "cancel-held")
+        // This is the original Hanlin composer Stop action. There is no
+        // control endpoint that can fabricate client transport cancellation.
+        tapWhenEnabled(app.buttons["hanlin-chat-stop"])
+        try requireEndedHanlinActivity(app, phase: "cancel-drained")
+        let cancelled = try await fixture.waitForHeldActivity(state: "client-closed", mode: "cancel")
+        try cancelled.requireCancellation()
+        try recordHeldActivityStatus(cancelled, phase: "cancel-provider-final")
+        XCTAssertFalse(app.buttons["pinkha.hanlin.consent.create-page.allow"].exists)
+        XCTAssertFalse(app.buttons["pinkha.hanlin.consent.create-page.cancel"].exists)
+        tapWhenEnabled(app.buttons["pinkha.hanlin.close"])
+        requireNoHanlinActivity(app)
+        waitUntilEnabled(selected, timeout: 30)
+        requireExactHanlinText(selected, expected: selectedText)
+        requireExactHanlinText(unselected, expected: unselectedText)
+        XCTAssertEqual(blocks.count, 2)
+        reopenOwnedWorkspace(app, spaceName: spaceName)
+        let reopenedSource = app.buttons[documentName].firstMatch
+        waitUntilEnabled(reopenedSource, timeout: 60)
+        XCTAssertEqual(reopenedSource.identifier, objectPrefix + objectID)
+        reopenedSource.tap()
+        waitUntilEnabled(selected, timeout: 60)
+        requireExactHanlinText(selected, expected: selectedText)
+        requireExactHanlinText(unselected, expected: unselectedText)
+        XCTAssertEqual(blocks.count, 2)
+        requireNoHanlinActivity(app)
+    }
+
+    private func requireActualHanlinActivityStrip(_ app: XCUIApplication,
+                                                  status: HanlinHeldActivityStatus,
+                                                  phase: String) throws {
+        try status.requireHeld()
+        let strips = app.descendants(matching: .any).matching(identifier: "hanlin.local.activityStrip")
+        let strip = strips.firstMatch
+        waitFor(NSPredicate(format: "exists == true"), object: strip, timeout: 10)
+        XCTAssertEqual(strips.count, 1, "One real local run must expose exactly one activity line.")
+        XCTAssertFalse(app.buttons["hanlin.local.activityStrip"].exists,
+                       "The activity line must not add a settings button or a 44-point row.")
+        XCTAssertFalse(app.descendants(matching: .any).matching(identifier: "hanlin.bridge.statusStrip").firstMatch.exists)
+        XCTAssertFalse(app.buttons["pinkha.hanlin.consent.create-page.allow"].exists,
+                       "This proof must observe the real stream before a modal consent sheet.")
+        let close = app.buttons["pinkha.hanlin.close"]
+        let stop = app.buttons["hanlin-chat-stop"]
+        XCTAssertTrue(close.isHittable && stop.isHittable && stop.isEnabled)
+        let bars = app.navigationBars.containing(.button, identifier: "pinkha.hanlin.close")
+        let bar = try requireOneHanlinControl(bars, purpose: "active Hanlin original navigation")
+        let image = app.screenshot()
+        let pixels = try XCTUnwrap(image.image.cgImage)
+        let appFrame = app.frame, line = strip.frame, navigation = bar.frame
+        XCTAssertTrue(appFrame.width > 0 && appFrame.height > 0 && line.width > 0 && line.height > 0)
+        let xScale = CGFloat(pixels.width) / appFrame.width
+        let yScale = CGFloat(pixels.height) / appFrame.height
+        XCTAssertTrue(xScale.isFinite && yScale.isFinite && xScale >= 1 && yScale >= 1)
+        XCTAssertEqual(xScale, yScale, accuracy: 0.01, "The actual screenshot and application coordinate scales must agree.")
+        XCTAssertEqual(line.height * yScale, 3, accuracy: 1,
+                       "The real strip must occupy three physical pixels, not an extra toolbar row.")
+        XCTAssertEqual(line.minX, navigation.minX, accuracy: 1)
+        XCTAssertEqual(line.width, navigation.width, accuracy: 1)
+        XCTAssertLessThanOrEqual(line.maxY, navigation.minY + 1 / yScale)
+        XCTAssertLessThanOrEqual(navigation.minY - line.maxY, 4)
+        XCTAssertFalse(line.intersects(close.frame) || line.intersects(stop.frame),
+                       "The activity line must not cover original navigation or composer controls.")
+        let geometry = HanlinHeldActivityGeometry(phase: phase, providerRunID: status.runID,
+            actualProviderPhase: status.originalPhase, actualResponsesDelivered: status.originalResponsesDelivered,
+            firstSSEEventSHA256: try XCTUnwrap(status.firstEventSHA256),
+            strip: .init(line), navigation: .init(navigation), application: .init(appFrame),
+            screenshotPixelWidth: pixels.width, screenshotPixelHeight: pixels.height,
+            observedPixelsPerPoint: Double(yScale), stopHittable: stop.isHittable, closeHittable: close.isHittable)
+        let attachment = XCTAttachment(data: try JSONEncoder().encode(geometry), uniformTypeIdentifier: "public.json")
+        attachment.name = "hanlin-real-activity-geometry-" + phase
+        attachment.lifetime = .keepAlways
+        add(attachment)
+        let screenshot = XCTAttachment(screenshot: image)
+        screenshot.name = "hanlin-real-activity-visible-" + phase
+        screenshot.lifetime = .keepAlways
+        add(screenshot)
+        try recordHeldActivityStatus(status, phase: phase)
+    }
+
+    private func requireEndedHanlinActivity(_ app: XCUIApplication, phase: String) throws {
+        let deadline = ProcessInfo.processInfo.systemUptime + 30
+        let strip = app.descendants(matching: .any).matching(identifier: "hanlin.local.activityStrip").firstMatch
+        let stop = app.buttons["hanlin-chat-stop"]
+        XCTAssertTrue(strip.waitForNonExistence(timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime)))
+        XCTAssertTrue(stop.waitForNonExistence(timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime)))
+        requireNoHanlinActivity(app)
+        XCTAssertTrue(app.buttons["pinkha.hanlin.close"].isHittable)
+        let proof = XCTAttachment(string: "Actual original stream ended/drained; local line and original Stop are absent; navigation remains hittable. phase=" + phase)
+        proof.name = "hanlin-real-activity-ended-" + phase
+        proof.lifetime = .keepAlways
+        add(proof)
+    }
+
+    private func recordHeldActivityStatus(_ status: HanlinHeldActivityStatus, phase: String) throws {
+        let attachment = XCTAttachment(data: try JSONEncoder().encode(status), uniformTypeIdentifier: "public.json")
+        attachment.name = "hanlin-real-activity-provider-" + phase
+        attachment.lifetime = .keepAlways
+        add(attachment)
+    }
+}
+
+private struct HanlinHeldActivityGeometry: Codable {
+    struct Box: Codable {
+        let x: Double, y: Double, width: Double, height: Double
+        init(_ frame: CGRect) {
+            x = Double(frame.minX); y = Double(frame.minY)
+            width = Double(frame.width); height = Double(frame.height)
+        }
+    }
+    let phase: String, providerRunID: String
+    let actualProviderPhase: Int, actualResponsesDelivered: Int
+    let firstSSEEventSHA256: String
+    let strip: Box, navigation: Box, application: Box
+    let screenshotPixelWidth: Int, screenshotPixelHeight: Int
+    let observedPixelsPerPoint: Double
+    let stopHittable: Bool, closeHittable: Bool
+}
+
+private struct HanlinHeldActivityStatus: Codable, Sendable {
+    let schema: Int
+    let contract: String
+    let runID: String
+    let state: String
+    let mode: String?
+    let holdLimitSeconds: Int
+    let heldAtMonotonic: Double?
+    let finishedAtMonotonic: Double?
+    let firstEventSHA256: String?
+    let forwardedEvents: Int
+    let forwardedBytes: Int
+    let forwardedBodySHA256: String
+    let handlerReturned: Bool
+    let failure: String?
+    let originalPhase: Int
+    let originalProviderRequests: Int
+    let originalResponsesDelivered: Int
+    let originalComplete: Bool
+    let originalState: String
+    let originalFailureCode: String?
+    let secretMaterialRecorded: Bool
+    let applicationFlags: [String]
+
+    func validate(run: String, mode expectedMode: String) throws {
+        guard schema == 1, contract == "pinkha-owned-real-stream-activity-v1", runID == run,
+              mode == expectedMode, holdLimitSeconds == 30, failure == nil,
+              !secretMaterialRecorded, applicationFlags.isEmpty,
+              (0...6).contains(originalPhase), (0...6).contains(originalProviderRequests),
+              (0...6).contains(originalResponsesDelivered), (0...3).contains(forwardedEvents),
+              forwardedBytes >= 0, forwardedBodySHA256.count == 64 else {
+            throw HanlinMountedFixtureError.incompleteProof
+        }
+    }
+
+    func requireHeld() throws {
+        guard state == "held", originalState == "running", originalPhase == 1,
+              originalProviderRequests == 1, originalResponsesDelivered == 0,
+              !originalComplete, !handlerReturned, firstEventSHA256?.count == 64,
+              forwardedEvents == 1, forwardedBytes > 0, heldAtMonotonic != nil,
+              finishedAtMonotonic == nil else { throw HanlinMountedFixtureError.incompleteProof }
+    }
+
+    func requireCompletion() throws {
+        guard state == "forwarded", mode == "completion", originalComplete,
+              originalPhase == 6, originalProviderRequests == 6, originalResponsesDelivered == 6,
+              forwardedEvents == 3, handlerReturned, originalFailureCode == nil,
+              let start = heldAtMonotonic, let end = finishedAtMonotonic,
+              start.isFinite, end.isFinite, end >= start, end - start < 30 else {
+            throw HanlinMountedFixtureError.incompleteProof
+        }
+    }
+
+    func requireCancellation() throws {
+        guard state == "client-closed", mode == "cancel", !originalComplete,
+              originalPhase == 1, originalProviderRequests == 1, originalResponsesDelivered == 0,
+              forwardedEvents == 1, handlerReturned, originalState == "failed",
+              originalFailureCode == "response_delivery_failed",
+              let start = heldAtMonotonic, let end = finishedAtMonotonic,
+              start.isFinite, end.isFinite, end >= start, end - start < 30 else {
+            throw HanlinMountedFixtureError.incompleteProof
+        }
+    }
+}
+
+private extension HanlinMountedFixtureClient {
+    func heldActivityStatus(mode: String) async throws -> HanlinHeldActivityStatus {
+        guard let run = registeredRunID else { throw HanlinMountedFixtureError.wrongFixtureContract }
+        let value: HanlinHeldActivityStatus = try await request("activity/status", method: "GET", body: nil,
+                                                              authenticated: true, status: 200)
+        try value.validate(run: run, mode: mode)
+        return value
+    }
+
+    func armHeldActivity(mode: String) async throws -> HanlinHeldActivityStatus {
+        struct Arm: Encodable { let phase = 1; let mode: String }
+        guard let run = registeredRunID else { throw HanlinMountedFixtureError.wrongFixtureContract }
+        let value: HanlinHeldActivityStatus = try await request("activity/arm", method: "POST",
+            body: try JSONEncoder().encode(Arm(mode: mode)), authenticated: true, status: 200)
+        try value.validate(run: run, mode: mode)
+        guard value.state == "armed", value.originalPhase == 0, value.originalProviderRequests == 0,
+              value.originalResponsesDelivered == 0 else { throw HanlinMountedFixtureError.incompleteProof }
+        return value
+    }
+
+    func releaseHeldActivity() async throws -> HanlinHeldActivityStatus {
+        guard let run = registeredRunID else { throw HanlinMountedFixtureError.wrongFixtureContract }
+        let value: HanlinHeldActivityStatus = try await request("activity/release", method: "POST",
+            body: Data("{}".utf8), authenticated: true, status: 200)
+        try value.validate(run: run, mode: "completion")
+        guard ["released", "forwarded"].contains(value.state), value.originalPhase == 1,
+              value.originalProviderRequests == 1 else { throw HanlinMountedFixtureError.incompleteProof }
+        return value
+    }
+
+    func waitForHeldActivity(state: String, mode: String) async throws -> HanlinHeldActivityStatus {
+        let deadline = Date().addingTimeInterval(10)
+        while Date() < deadline {
+            try Task.checkCancellation()
+            let value = try await heldActivityStatus(mode: mode)
+            if value.state == state && (state != "client-closed" || value.handlerReturned) { return value }
+            guard value.state != "failed" else { throw HanlinMountedFixtureError.incompleteProof }
+            try await Task.sleep(for: .seconds(1))
+        }
+        throw HanlinMountedFixtureError.incompleteProof
+    }
+}
+// END_HANLIN_ACTUAL_HELD_STREAM_UI_V3
+
 /// The existing native flows may run against the standalone acceptance app or
 /// the original combined app. The latter switches through its original Settings
 /// and proves the transition on the real Any controls after the sheet dismisses.

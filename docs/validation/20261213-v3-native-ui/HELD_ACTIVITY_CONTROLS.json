@@ -1,0 +1,165 @@
+{
+  "MacScopes": [],
+  "nativeRuntime": "NOT_RUN",
+  "nativeUIBuild": "NOT_RUN",
+  "newAdapterControlMethods": 5,
+  "originalAdmissionControlMethodsUnchanged": 24,
+  "priorCatalogControlShapeExpectationUpdated": 1,
+  "runs": [
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/8c97b899117e/noga-recovery/nativeapp-held-activity-work/Tools/PinkhaV3NativeUIAcceptance/test_native_ui.py"
+      ],
+      "elapsedSeconds": 0.46839123900281265,
+      "environment": {
+        "PINKHA_NATIVE_UI_TEST_INPUTS": "/workspace/scratch/8c97b899117e/noga-recovery/nativeapp-ui-inputs-219e770/app-e455"
+      },
+      "exitCode": 0,
+      "failed": 0,
+      "passed": 33,
+      "scope": "native",
+      "skipped": 0,
+      "startedUTC": "2026-12-13T18:25:51.881001+00:00",
+      "stderr": {
+        "bytes": 5022,
+        "sha256": "1fd82feeed4b3c3c6a0c5e579127a586bc495247d157f4338062101d40360ef9"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tests": 33
+    },
+    {
+      "command": [
+        "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+        "-B",
+        "/workspace/scratch/8c97b899117e/noga-recovery/nativeapp-held-activity-work/Tools/PinkhaV3NativeUIAcceptance/test_activity_fixture.py"
+      ],
+      "elapsedSeconds": 8.855269555999257,
+      "environment": {
+        "PINKHA_ACTIVITY_ORIGINAL_FIXTURE_ROOT": "/workspace/scratch/8c97b899117e/noga-recovery/hanlin-activity-original-c821"
+      },
+      "exitCode": 0,
+      "failed": 0,
+      "passed": 14,
+      "scope": "fixture",
+      "skipped": 0,
+      "startedUTC": "2026-12-13T18:25:52.349860+00:00",
+      "stderr": {
+        "bytes": 2327,
+        "sha256": "31009a1b02a6e94968aff55be2ec3bc69a50164f8319ffe7cf47cfa74680b182"
+      },
+      "stdout": {
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "tests": 14
+    }
+  ],
+  "runtime": {
+    "executable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3",
+    "machine": "x86_64",
+    "openssl": "OpenSSL 3.5.10 1 Dec 2026 (Library: OpenSSL 3.5.10 1 Dec 2026)",
+    "platform": "Linux-6.18.64-x86_64-with-glibc2.41",
+    "resolvedExecutable": "/opt/codex/runtimes/codex-primary-runtime/dependencies/python/bin/python3.12",
+    "version": "3.12.16 (main, Oct 26 2026, 14:08:45) [Clang 23.1.3 ]"
+  },
+  "sourceAfter": {
+    "NativeApp/UITests/NativeLaunchTests.swift": {
+      "bytes": 371006,
+      "sha256": "7c47ad6f3d85b6678451d08a91b330fa7ddea4e63a778107390bb32b5d03385e"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/METHOD_MAP.json": {
+      "bytes": 19926,
+      "sha256": "535578f8b9fa7b870894452ea7376ad3cb9ca3b402f3674295e01aeb945c2203"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/README.md": {
+      "bytes": 21221,
+      "sha256": "a44a902da0bd0846ee2925dc3a9244ab5dc437749ca81f630fcc0c01e001c61f"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/activity_fixture.py": {
+      "bytes": 17078,
+      "sha256": "6efd07cc66a852e0c9c68083d3947159ba1882ed4f0f6f9e0626916d1ae81e4e"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/native_ui.py": {
+      "bytes": 27647,
+      "sha256": "fe765ba8943e922de86986d8361d67b0d19c248a35813c7d0944f8177b164721"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/original-native-project.pbxproj": {
+      "bytes": 23165,
+      "sha256": "7282befe3104df28a3e0f5feef05a018bc515c68cf443307de65dbe977e33532"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/prepare_admission.py": {
+      "bytes": 4148,
+      "sha256": "da68ebf1d2f5e4c1ecced61f5dba5e949b28a3fccd9fbcb855638d4e5729b723"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/produce_ui.py": {
+      "bytes": 9647,
+      "sha256": "dac246a84c50e8fcfdd57980223ee11b1015aed55b37407a28f24bc0e1327348"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/run_ui.py": {
+      "bytes": 23201,
+      "sha256": "0fd6ad85e1568ac781f69a0ffe7732f92e3fa30aad84e0715990e0b3f09dd6d6"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/test_activity_fixture.py": {
+      "bytes": 20037,
+      "sha256": "c7e6202f0db975c5b636d8544ffb02de1ee7f540220a473beb6c73d0e5905557"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/test_native_ui.py": {
+      "bytes": 18591,
+      "sha256": "758fb9872f54812021f97e2cad7efd8824436ed94de87b1706588fb0f1d02578"
+    }
+  },
+  "sourceBefore": {
+    "NativeApp/UITests/NativeLaunchTests.swift": {
+      "bytes": 371006,
+      "sha256": "7c47ad6f3d85b6678451d08a91b330fa7ddea4e63a778107390bb32b5d03385e"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/METHOD_MAP.json": {
+      "bytes": 19926,
+      "sha256": "535578f8b9fa7b870894452ea7376ad3cb9ca3b402f3674295e01aeb945c2203"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/README.md": {
+      "bytes": 21221,
+      "sha256": "a44a902da0bd0846ee2925dc3a9244ab5dc437749ca81f630fcc0c01e001c61f"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/activity_fixture.py": {
+      "bytes": 17078,
+      "sha256": "6efd07cc66a852e0c9c68083d3947159ba1882ed4f0f6f9e0626916d1ae81e4e"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/native_ui.py": {
+      "bytes": 27647,
+      "sha256": "fe765ba8943e922de86986d8361d67b0d19c248a35813c7d0944f8177b164721"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/original-native-project.pbxproj": {
+      "bytes": 23165,
+      "sha256": "7282befe3104df28a3e0f5feef05a018bc515c68cf443307de65dbe977e33532"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/prepare_admission.py": {
+      "bytes": 4148,
+      "sha256": "da68ebf1d2f5e4c1ecced61f5dba5e949b28a3fccd9fbcb855638d4e5729b723"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/produce_ui.py": {
+      "bytes": 9647,
+      "sha256": "dac246a84c50e8fcfdd57980223ee11b1015aed55b37407a28f24bc0e1327348"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/run_ui.py": {
+      "bytes": 23201,
+      "sha256": "0fd6ad85e1568ac781f69a0ffe7732f92e3fa30aad84e0715990e0b3f09dd6d6"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/test_activity_fixture.py": {
+      "bytes": 20037,
+      "sha256": "c7e6202f0db975c5b636d8544ffb02de1ee7f540220a473beb6c73d0e5905557"
+    },
+    "Tools/PinkhaV3NativeUIAcceptance/test_native_ui.py": {
+      "bytes": 18591,
+      "sha256": "758fb9872f54812021f97e2cad7efd8824436ed94de87b1706588fb0f1d02578"
+    }
+  },
+  "sourceUnchanged": true,
+  "status": "PASS_PORTABLE_CONTROLS_ONLY",
+  "swiftCompilation": "NOT_RUN"
+}

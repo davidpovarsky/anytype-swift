@@ -231,10 +231,12 @@ class NativeCatalogSuccessorControls(unittest.TestCase):
     def test_catalog_successor_preserves_all_original_methods_and_fixtures(self):
         value = native.qualify_native_source(self.original, self.candidate)
         self.assertEqual(value["originalMethodBodiesUnchanged"], 28)
-        self.assertEqual(value["additionalMethods"], 1)
+        self.assertEqual(value["additionalMethods"], 3)
+        self.assertEqual(value["priorNativeMethodBodiesUnchanged"], 29)
+        self.assertEqual(value["priorCatalogSourceSHA256"], native.CATALOG_SOURCE_SHA256)
         self.assertTrue(value["originalFixturesAndAssertionsUnchanged"])
-        self.assertEqual(value["activeStripAcceptance"], "NOT_COVERED")
-        self.assertEqual(set(native.reviewed_selectors()), set(native.SELECTORS) | {"hanlin-original-settings"})
+        self.assertEqual(value["activeStripAcceptance"], "TWO_ADDITIONAL_SCOPES_NOT_RUN")
+        self.assertEqual(set(native.reviewed_selectors()), set(native.SELECTORS) | {"hanlin-original-settings"} | set(native.ACTIVITY_STAGES))
 
     def test_original_fixture_or_test_body_mutation_is_rejected_independently_of_pin(self):
         changed = self.candidate.replace(b'XCTAssertEqual(blocks.count, 2)', b'XCTAssertEqual(blocks.count, 1)', 1)
@@ -253,6 +255,61 @@ class NativeCatalogSuccessorControls(unittest.TestCase):
         changed = self.candidate + self.candidate[start:end]
         with patch.object(native, "CANDIDATE_LAUNCH_SHA256", current.sha(changed)):
             with self.assertRaises(ValueError): native.qualify_native_source(self.original, changed)
+
+    def test_prior_settings_scope_cannot_be_weakened_by_an_activity_pin(self):
+        changed = self.candidate.replace(b'XCTAssertEqual(models.count, 1,', b'XCTAssertEqual(models.count, 0,', 1)
+        self.assertNotEqual(changed, self.candidate)
+        with patch.object(native, "CANDIDATE_LAUNCH_SHA256", current.sha(changed)):
+            with self.assertRaises(ValueError): native.qualify_native_source(self.original, changed)
+
+
+class NativeActivityInvocationControls(unittest.TestCase):
+    def commands(self, failure=False):
+        calls = []
+        commands = types.SimpleNamespace(environment={"DEVELOPER_DIR": "/actual/compiler"})
+        def run(argv, label, timeout, **options):
+            calls.append({"argv": argv, "environment": dict(commands.environment), "options": options})
+            if failure: raise RuntimeError("controlled provider command failure")
+            return "captured", {"exitCode": 0}
+        commands.run = run
+        return commands, calls
+
+    def test_activity_source_context_is_provider_only_and_removed_after_command(self):
+        commands, calls = self.commands()
+        native.run_fixture_command(commands, Path("/actual/source"), "hanlin-local-activity-completion",
+                                   ["start"], "start-owned", 90)
+        self.assertEqual(calls[0]["environment"][native.ACTIVITY_SOURCE_ENV],
+                         "/actual/source/" + native.PROVIDER_SOURCE_ROOT)
+        self.assertEqual(Path(calls[0]["argv"][2]).name, "activity_fixture.py")
+        self.assertNotIn(native.ACTIVITY_SOURCE_ENV, commands.environment)
+        self.assertEqual(commands.environment, {"DEVELOPER_DIR": "/actual/compiler"})
+
+    def test_activity_source_context_is_removed_after_failure(self):
+        commands, calls = self.commands(failure=True)
+        with self.assertRaises(RuntimeError):
+            native.run_fixture_command(commands, Path("/actual/source"), "hanlin-local-activity-cancel",
+                                       ["stop"], "stop-owned", 60, capacity=False)
+        self.assertEqual(calls[0]["options"], {"capacity": False})
+        self.assertNotIn(native.ACTIVITY_SOURCE_ENV, commands.environment)
+
+    def test_existing_fixture_cannot_silently_gain_timing_context(self):
+        commands, calls = self.commands()
+        native.run_fixture_command(commands, Path("/actual/source"), "hanlin-selected-context",
+                                   ["verify"], "verify-original", 60)
+        self.assertEqual(calls[0]["argv"][2], "/actual/source/" + native.PROVIDER_SOURCE_ROOT + "/fixture.py")
+        self.assertNotIn(native.ACTIVITY_SOURCE_ENV, calls[0]["environment"])
+        commands.environment[native.ACTIVITY_SOURCE_ENV] = "/unexpected/context"
+        with self.assertRaises(ValueError):
+            native.run_fixture_command(commands, Path("/actual/source"), "hanlin-selected-context",
+                                       ["verify"], "verify-original", 60)
+        self.assertEqual(len(calls), 1)
+
+    def test_settings_stage_cannot_start_a_provider(self):
+        commands, calls = self.commands()
+        with self.assertRaises(ValueError):
+            native.run_fixture_command(commands, Path("/actual/source"), "hanlin-original-settings",
+                                       ["start"], "start-owned", 90)
+        self.assertFalse(calls)
 
 
 if __name__ == "__main__":

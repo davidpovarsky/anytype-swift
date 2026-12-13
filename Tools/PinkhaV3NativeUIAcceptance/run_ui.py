@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
-"""Execute one original Hanlin NativeApp journey against actual V3 products.
+"""Execute one declared Hanlin NativeApp scope against actual V3 products.
 
-No compilation, source mutation, credential injection into the App, receipt
-rewrite, test skip or fixture substitution occurs. The original HTTPS fixture is
-used only by its original selected-context method and is stopped by its own
-PID/birth/port ownership validator. Its private tokens never enter public logs.
+Original methods retain their original HTTPS fixture. The two separately named
+activity methods use a bounded timing subclass over the same pinned fixture and
+six-round protocol. All use original TLS/authentication, private runner-only
+credentials and PID/birth/port stop ownership. No App flag is introduced.
 """
 from pathlib import Path
 import argparse
@@ -47,6 +47,7 @@ def execute(admission, admission_raw, root, admission_only=False):
     result = {"status": "FAIL", "sourceCommit": commit, "uiSourceCommit": tool_commit, "stage": stage,
               "appBuilds": 0, "uiBuilds": 0, "sdkBuilds": 0, "fullMatrixAccepted": False, "releaseAccepted": False,
               "activeOnlyStripAccepted": False, "originalAISettingsAccepted": False,
+              "localActivityCompletionAccepted": False, "localActivityCancellationAccepted": False,
               "applicationFixtureOverrides": False, "historicalIntakeModified": False,
               "testCommandIssued": False, "testsExecuted": 0, "pairing": pairing}
     built, consumer, fixture_config, fixture_environment, udid = {}, None, None, {}, None
@@ -138,14 +139,17 @@ def execute(admission, admission_raw, root, admission_only=False):
             binding.update(originalSHA256=current.sha(template), selectedSHA256=current.digest(descriptor),
                            sourceCommit=commit, uiSourceCommit=tool_commit)
             current.write(directory / "descriptor-binding.json", binding)
-            fixture = source / "Tools/AnyEngineValidation/HanlinProviderFixture/fixture.py"
-            if stage == "hanlin-selected-context":
+            fixture = source / native.PROVIDER_SOURCE_ROOT / "fixture.py"
+            if stage in native.ACTIVITY_STAGES:
+                fixture = Path(native.__file__).resolve().with_name("activity_fixture.py")
+            if stage == "hanlin-selected-context" or stage in native.ACTIVITY_STAGES:
                 # The original source inventory has already bound the fixture and
                 # its protocol. Keys remain in 0700 private-provider, not evidence.
                 private = root / "private-provider"
                 fixture_config = private / "private-config.json"
-                commands.run([sys.executable, "-B", str(fixture), "start", "--private-dir", str(private),
-                              "--safe-result", str(evidence / "provider-start.json")], "start-original-provider", 90)
+                native.run_fixture_command(commands, source, stage,
+                    ["start", "--private-dir", str(private), "--safe-result", str(evidence / "provider-start.json")],
+                    "start-owned-provider", 90)
                 conf = current.decode(current.raw(fixture_config))
                 ca = private / "root-ca.pem"
                 current.require(current.sha(ssl.PEM_cert_to_DER_cert(current.raw(ca).decode())) == conf["rootCAFingerprintSHA256"],
@@ -159,7 +163,12 @@ def execute(admission, admission_raw, root, admission_only=False):
                     commands, fixture_config, conf, fixture, admission["resourceLimits"]["maximumOwnedProcessRSSBytes"])
                 commands.run(["xcrun", "simctl", "keychain", udid, "add-root-cert", str(ca)], "owned-simulator-provider-trust", 60)
                 current.write(evidence / "provider-environment-binding.json", {
-                    "originalFixtureSHA256": current.digest(fixture), "rootCAFingerprintSHA256": conf["rootCAFingerprintSHA256"],
+                    "originalFixtureSHA256": current.digest(source / native.PROVIDER_SOURCE_ROOT / "fixture.py"),
+                    "originalProtocolSHA256": current.digest(source / native.PROVIDER_SOURCE_ROOT / "protocol.py"),
+                    "actualEntrypointSHA256": current.digest(fixture),
+                    "timingScope": native.ACTIVITY_STAGES.get(stage),
+                    "activityContextPassedToXCTest": False,
+                    "rootCAFingerprintSHA256": conf["rootCAFingerprintSHA256"],
                     "keys": sorted(keys), "privateValuesLogged": False, "applicationEnvironmentModified": False,
                     "ownedSimulator": udid,
                 })
@@ -170,6 +179,8 @@ def execute(admission, admission_raw, root, admission_only=False):
                     "-only-testing:" + native.TARGET + "/" + selector, "-collect-test-diagnostics", "never",
                     "ARCHS=arm64", "ONLY_ACTIVE_ARCH=YES", "CODE_SIGN_IDENTITY=-", "CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_REQUIRED=YES"]
             enumeration = directory / "enumeration.json"
+            current.require(native.ACTIVITY_SOURCE_ENV not in commands.environment,
+                            "provider-only source context must not reach XCTest")
             commands.environment.update(fixture_environment)
             try:
                 commands.run(plan + ["-enumerate-tests", "-test-enumeration-style", "flat", "-test-enumeration-format", "json",
@@ -189,8 +200,18 @@ def execute(admission, admission_raw, root, admission_only=False):
                 for key in fixture_environment:
                     commands.environment.pop(key, None)
             if fixture_config is not None:
-                commands.run([sys.executable, "-B", str(fixture), "verify", "--private-config", str(fixture_config),
-                              "--safe-result", str(evidence / "provider-contract.json")], "verify-original-provider", 60)
+                verification = ("verify-activity-" + native.ACTIVITY_STAGES[stage]
+                                if stage in native.ACTIVITY_STAGES else "verify")
+                native.run_fixture_command(commands, source, stage,
+                    [verification, "--private-config", str(fixture_config),
+                     "--safe-result", str(evidence / "provider-contract.json")], "verify-owned-provider", 60)
+                result["providerAcceptance"] = {
+                    "command": verification, "result": native.pin(evidence / "provider-contract.json"),
+                    "originalSixRoundAcceptance": stage != "hanlin-local-activity-cancel",
+                    "cancellationIsSeparateScope": stage == "hanlin-local-activity-cancel",
+                }
+                if stage in native.ACTIVITY_STAGES:
+                    result["providerAcceptance"]["originalRawResult"] = native.pin(evidence / "provider-contract.original.json")
             result["executionCommandPassed"] = True
     except BaseException as error:
         result["firstFailure"] = shared.error(error)
@@ -215,9 +236,9 @@ def execute(admission, admission_raw, root, admission_only=False):
                                                               original["test_cases"])
         attempt("actual-original-result", actual_result)
         if fixture_config is not None and fixture_config.is_file():
-            attempt("original-provider-stop", lambda: commands.run(
-                [sys.executable, "-B", str(source / "Tools/AnyEngineValidation/HanlinProviderFixture/fixture.py"),
-                 "stop", "--private-config", str(fixture_config)], "stop-original-provider", 60, capacity=False))
+            attempt("original-provider-stop", lambda: native.run_fixture_command(
+                commands, source, stage, ["stop", "--private-config", str(fixture_config)],
+                "stop-owned-provider", 60, capacity=False))
         if consumer:
             for device in consumer.devices:
                 def retain(device=device):
@@ -251,6 +272,18 @@ def execute(admission, admission_raw, root, admission_only=False):
                 result["status"] = "PASS_ADDITIONAL_ORIGINAL_SETTINGS_UI_SCOPE"
                 result["originalAISettingsAccepted"] = True
                 result["originalAISettingsScope"] = "Any root Settings: one Models/Providers row each, original panels/dismissal, idle strip absent; no mounted-editor or active-run claim"
+            elif stage in native.ACTIVITY_STAGES:
+                result["status"] = "PASS_ONE_REAL_LOCAL_ACTIVITY_UI_SCOPE"
+                result["localActivityCompletionAccepted"] = stage == "hanlin-local-activity-completion"
+                result["localActivityCancellationAccepted"] = stage == "hanlin-local-activity-cancel"
+                result["localActivityScope"] = {
+                    "mode": native.ACTIVITY_STAGES[stage], "actualHeldStreamAndVisibleGeometry": True,
+                    "idleAndDrainedStripAbsent": True, "originalStopUsed": stage == "hanlin-local-activity-cancel",
+                    "originalSixRoundProtocolAccepted": stage == "hanlin-local-activity-completion",
+                    "externalBridgeLeaseTested": False, "otherActivityScopeStillRequired": True,
+                }
+                # A single invocation never claims both scopes, external lease
+                # behavior, all appearances or complete P0/release acceptance.
             else:
                 result["status"] = "PASS_ONE_ORIGINAL_NATIVE_HANLIN_METHOD"
         try:
