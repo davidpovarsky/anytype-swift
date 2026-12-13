@@ -2213,3 +2213,36 @@ exception-register appendices and their common prefix remain unchanged.
 Source integration does not imply compilation, native, device or release
 acceptance. The original failed Core22 evidence and pending Native52 and
 App71 gates remain explicit; physical UI and TestFlight are owned by Shira.
+
+
+## 2026-12-13 — Retain original Home creation after an unconfirmed homepage update
+
+Original source finding: `HomepagePickerService.createHomepage` discarded the
+complete object returned by its original `createObject` call if the following
+original workspace `setHomepage` call threw. The original R3 consumer then had
+only an unknown outcome, although creation had already returned an identity.
+
+The bounded continuation retains that returned object, exact request Space,
+and underlying error in `HomepageCreationFailure`. The original picker keeps
+it separate from a successful homepage result. The original coordinator retains
+it by the admitted presentation identity through actual dismissal, closing the
+completion slot after the first terminal response. Existing retry barriers,
+Space qualification, original navigation, services, SDK and Factory defaults
+remain in force. No replacement writer, automatic retry, new screen, durable
+journal or assertion of native outcome is added.
+
+Product paths:
+- `Anytype/Sources/ServiceLayer/HomepagePicker/HomepagePickerService.swift`
+- `Anytype/Sources/ServiceLayer/HomepagePicker/HomepagePickerServiceProtocol.swift`
+- `Anytype/Sources/PresentationLayer/Modules/HomepagePicker/HomepageCreatePickerViewModel.swift`
+- `Anytype/Sources/PresentationLayer/Flows/HomeWidgetsCoordinator/HomeWidgetsCoordinatorViewModel.swift`
+
+Acceptance: all 73 original Home test method bodies are retained and 12 methods
+are added across the original App target's service, picker and coordinator
+tests. Source preservation and diff checks pass. App compilation, all 85 Home
+methods, mounted original UI, Hebrew/RTL, devices and release acceptance remain
+NOT_RUN for this continuation. Original producer recovery across application
+or coordinator lifetimes remains OPEN; response retention is not native
+idempotence, rollback or an authoritative outcome query.
+
+Details: `docs/validation/20261213-v3-homepage-outcome/SOURCE_HANDOFF.md`.

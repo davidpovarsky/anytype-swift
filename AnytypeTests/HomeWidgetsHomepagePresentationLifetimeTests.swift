@@ -544,6 +544,115 @@ final class HomeWidgetsHomepagePresentationLifetimeTests: XCTestCase {
         await stopped(h)
     }
 
+
+    func testLatePartialCreationRemainsRetainedAfterActualSheetDismissal() async throws {
+        let h = HomeHomepageHarness()
+        let service = HomepageParentServiceProbe()
+        defer { service.failIfPending(); h.emergencyStop() }
+        h.start()
+        let id = try await ready(h)
+        let child = HomepageCreatePickerViewModel(
+            spaceId: "space-A", service: service, workflow: h.model.homepageWorkflow(id: id)
+        ) { result in try h.model.stageHomepagePickerResult(result, id: id) }
+        child.presentationDidAppear()
+        let operation = Task { try await child.onCreate() }
+        defer { operation.cancel() }
+        guard await waitFor({ service.pending }) else { return }
+        h.spaces.send([HomeHomepageHarness.record(permission: .reader)])
+        guard await waitFor({ !h.model.showHomepagePicker }) else { return }
+        child.presentationDidDisappear()
+        h.model.homepagePickerDidDismiss(id: id)
+        XCTAssertNil(h.model.homepagePresentationID)
+        let object = ObjectDetails(id: "created-before-setting-failed", values: [
+            "spaceId": Google_Protobuf_Value(stringValue: "space-A")
+        ])
+        XCTAssertTrue(service.fail(HomepageCreationFailure(
+            spaceId: "space-A", createdObject: object, underlyingError: HomepageParentFixtureError.failed
+        )))
+        do { try await operation.value; XCTFail("Expected partial creation error") }
+        catch { XCTAssertTrue(error is HomepageCreationFailure) }
+        XCTAssertEqual(child.creationFailure?.createdObject, object)
+        XCTAssertEqual(h.model.homepageCreationFailure?.createdObject, object)
+        XCTAssertTrue(h.model.homepageOutcomeUncertain)
+        XCTAssertTrue(h.model.homepageMutationAttempted)
+        XCTAssertFalse(h.model.homepageWorkflow(id: id).admit())
+        XCTAssertEqual(h.navigationCount, 0)
+        XCTAssertFalse(service.pending)
+        await stopped(h)
+    }
+
+    func testPartialCreationCallbackCannotClaimAnotherPresentation() async throws {
+        let h = HomeHomepageHarness()
+        defer { h.emergencyStop() }
+        h.start()
+        let id = try await ready(h)
+        let flow = h.model.homepageWorkflow(id: id)
+        let foreign = h.model.homepageWorkflow(id: UUID())
+        let failure = HomepageCreationFailure(
+            spaceId: "space-A", createdObject: ObjectDetails(id: "original-object"),
+            underlyingError: HomepageParentFixtureError.failed
+        )
+        flow.didRetainCreation?(failure)
+        XCTAssertNil(h.model.homepageCreationFailure)
+        XCTAssertFalse(h.model.homepageOutcomeUncertain)
+        XCTAssertTrue(flow.admit())
+        foreign.didRetainCreation?(failure)
+        XCTAssertNil(h.model.homepageCreationFailure)
+        flow.didRetainCreation?(failure)
+        XCTAssertEqual(h.model.homepageCreationFailure?.createdObject, failure.createdObject)
+        XCTAssertEqual(h.navigationCount, 0)
+        await stopped(h)
+    }
+
+    func testPartialObjectSurvivesCloseWithoutBecomingHomepageSuccess() async throws {
+        let h = HomeHomepageHarness()
+        defer { h.emergencyStop() }
+        h.start()
+        let id = try await ready(h)
+        let flow = h.model.homepageWorkflow(id: id)
+        XCTAssertTrue(flow.admit())
+        let failure = HomepageCreationFailure(
+            spaceId: "space-A", createdObject: ObjectDetails(id: "retained-object"),
+            underlyingError: HomepageParentFixtureError.failed
+        )
+        flow.didRetainCreation?(failure)
+        flow.didSettle(nil)
+        XCTAssertThrowsError(try h.model.stageHomepagePickerResult(HomeHomepageHarness.result(), id: id))
+        flow.close()
+        h.model.homepagePickerDidDismiss(id: id)
+        h.model.homepageParentDidAppear(info: h.info)
+        h.spaces.send([HomeHomepageHarness.record()])
+        XCTAssertEqual(h.model.homepageCreationFailure?.createdObject, failure.createdObject)
+        XCTAssertNil(h.model.homepagePresentationID)
+        XCTAssertFalse(h.model.showHomepagePicker)
+        XCTAssertFalse(flow.admit())
+        XCTAssertTrue(h.model.homepageOutcomeUncertain)
+        XCTAssertEqual(h.navigationCount, 0)
+        await stopped(h)
+    }
+
+
+    func testPartialCreationCannotReplaceASettledOriginalSuccess() async throws {
+        let h = HomeHomepageHarness()
+        defer { h.emergencyStop() }
+        h.start()
+        let id = try await ready(h)
+        let flow = h.model.homepageWorkflow(id: id)
+        XCTAssertTrue(flow.admit())
+        let result = HomeHomepageHarness.result()
+        flow.didSettle(result)
+        flow.didRetainCreation?(HomepageCreationFailure(
+            spaceId: "space-A", createdObject: ObjectDetails(id: "stale-partial"),
+            underlyingError: HomepageParentFixtureError.failed
+        ))
+        XCTAssertNil(h.model.homepageCreationFailure)
+        XCTAssertFalse(h.model.homepageOutcomeUncertain)
+        try h.model.stageHomepagePickerResult(result, id: id)
+        h.model.homepagePickerDidDismiss(id: id)
+        assertOriginalNavigation(h)
+        await stopped(h)
+    }
+
     // Pure presentation cases call the real consumer callbacks with original
     // typed returns; the integrated case above also exercises the actual child VM.
     private func stage(_ h: HomeHomepageHarness, id: UUID) throws {
@@ -834,6 +943,12 @@ private final class HomepageParentServiceProbe: HomepagePickerServiceProtocol, @
         current?.resume(returning: .object(details: ObjectDetails(id: "created-home", values: [
             "spaceId": Google_Protobuf_Value(stringValue: "space-A")
         ])))
+        return current != nil
+    }
+
+    func fail(_ error: any Error) -> Bool {
+        let current = locked { let old = continuation; continuation = nil; return old }
+        current?.resume(throwing: error)
         return current != nil
     }
 

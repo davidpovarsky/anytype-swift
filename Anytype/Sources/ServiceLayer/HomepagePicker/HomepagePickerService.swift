@@ -8,9 +8,12 @@ final class HomepagePickerService: HomepagePickerServiceProtocol {
     private let objectActionsService: any ObjectActionsServiceProtocol
     private let workspaceService: any WorkspaceServiceProtocol
 
-    init() {
-        self.objectActionsService = Container.shared.objectActionsService()
-        self.workspaceService = Container.shared.workspaceService()
+    init(
+        objectActionsService: (any ObjectActionsServiceProtocol)? = nil,
+        workspaceService: (any WorkspaceServiceProtocol)? = nil
+    ) {
+        self.objectActionsService = objectActionsService ?? Container.shared.objectActionsService()
+        self.workspaceService = workspaceService ?? Container.shared.workspaceService()
     }
 
     func setHomepage(spaceId: String, homepage: SpaceHomepage) async throws {
@@ -32,7 +35,15 @@ final class HomepagePickerService: HomepagePickerServiceProtocol {
                 createdInContext: "",
                 createdInContextRef: ""
             )
-            try await setHomepage(spaceId: spaceId, homepage: .object(objectId: details.id))
+            do {
+                try await setHomepage(spaceId: spaceId, homepage: .object(objectId: details.id))
+            } catch {
+                // The original creation returned this object. A later failure
+                // must not discard it or imply that setting Home was rolled back.
+                throw HomepageCreationFailure(
+                    spaceId: spaceId, createdObject: details, underlyingError: error
+                )
+            }
             return .object(details: details)
         }
     }

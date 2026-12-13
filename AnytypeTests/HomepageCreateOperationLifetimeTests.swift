@@ -457,6 +457,95 @@ final class HomepageCreateOperationLifetimeTests: XCTestCase {
         XCTAssertEqual(service.activeCount, 0)
     }
 
+
+    func testPartialCreationRetainsObjectWithoutSuccessOrRecreation() async throws {
+        let service = HomepageCreationServiceProbe()
+        var events: [String] = []
+        var retained: HomepageCreationFailure?
+        var flow = workflow(settle: { result in
+            XCTAssertNil(result)
+            events.append("settle")
+        })
+        flow.didRetainCreation = { failure in retained = failure; events.append("retain") }
+        let model = makeModel(service, workflow: flow) { _ in XCTFail("Partial creation must not finish") }
+        let task = Task { try await model.onCreate() }
+        defer { service.failAll(); task.cancel() }
+        guard await waitFor({ service.calls.count == 1 }) else { return }
+        let failure = HomepageCreationFailure(
+            spaceId: "space-A", createdObject: details(), underlyingError: HomepageCreationProbeError.failed
+        )
+        XCTAssertTrue(service.failCreate(failure))
+        await expectFailure { try await task.value }
+        XCTAssertEqual(model.creationFailure?.createdObject, failure.createdObject)
+        XCTAssertEqual(retained?.createdObject, failure.createdObject)
+        XCTAssertEqual(events, ["retain", "settle"])
+        XCTAssertNil(model.actualResult)
+        XCTAssertEqual(model.phase, .uncertain)
+        XCTAssertEqual(model.notice, .homepageUnconfirmed)
+        XCTAssertFalse(model.dismiss)
+        XCTAssertFalse(model.canSubmit)
+        try await model.onCreate()
+        try await model.onNotNow()
+        XCTAssertEqual(service.calls.map(\.kind), ["create"])
+        XCTAssertEqual(service.activeCount, 0)
+    }
+
+    func testPartialCreationSurvivesOriginalPickerRetirement() async {
+        let service = HomepageCreationServiceProbe()
+        var retained: HomepageCreationFailure?
+        var flow = workflow()
+        flow.didRetainCreation = { retained = $0 }
+        let model = makeModel(service, workflow: flow) { _ in XCTFail("Retired picker cannot finish") }
+        let task = Task { try await model.onCreate() }
+        defer { service.failAll(); task.cancel() }
+        guard await waitFor({ service.calls.count == 1 }) else { return }
+        model.presentationDidDisappear()
+        let failure = HomepageCreationFailure(
+            spaceId: "space-A", createdObject: details(), underlyingError: CancellationError()
+        )
+        XCTAssertTrue(service.failCreate(failure))
+        await expectFailure { try await task.value }
+        XCTAssertEqual(retained?.createdObject, failure.createdObject)
+        XCTAssertEqual(model.creationFailure?.createdObject, failure.createdObject)
+        XCTAssertNil(model.actualResult)
+        XCTAssertFalse(model.dismiss)
+        XCTAssertFalse(model.canSubmit)
+        XCTAssertEqual(service.cancellationAtReturn, [false])
+        XCTAssertEqual(service.activeCount, 0)
+    }
+
+    func testPartialCreationRejectsWrongEmptyOrNormalizedScope() async {
+        let decomposed = "space-e\u{301}"
+        let cases: [(String, String, ObjectDetails)] = [
+            ("space-A", "wrong-request", details()),
+            ("space-A", "space-A", details(space: "wrong-object-space")),
+            ("space-A", "space-A", details(id: "")),
+            (decomposed, "space-\u{e9}", details(space: decomposed)),
+            (decomposed, decomposed, details(space: "space-\u{e9}"))
+        ]
+        for (space, requestSpace, object) in cases {
+            let service = HomepageCreationServiceProbe()
+            let model = HomepageCreatePickerViewModel(spaceId: space, service: service) { _ in
+                XCTFail("Unqualified partial return must not navigate")
+            }
+            model.presentationDidAppear()
+            let task = Task { try await model.onCreate() }
+            defer { service.failAll(); task.cancel() }
+            guard await waitFor({ service.calls.count == 1 }) else { return }
+            XCTAssertTrue(service.failCreate(HomepageCreationFailure(
+                spaceId: requestSpace, createdObject: object, underlyingError: HomepageCreationProbeError.failed
+            )))
+            await expectFailure { try await task.value }
+            XCTAssertEqual(model.creationFailure?.createdObject, object)
+            XCTAssertEqual(model.notice, .unexpectedResult)
+            XCTAssertEqual(model.phase, .uncertain)
+            XCTAssertNil(model.actualResult)
+            XCTAssertFalse(model.dismiss)
+            XCTAssertFalse(model.canSubmit)
+            XCTAssertEqual(service.activeCount, 0)
+        }
+    }
+
     // These fixtures use the actual production VM and original service protocol.
     // Continuations control responses only; no replacement producer is installed.
     private func makeModel(
