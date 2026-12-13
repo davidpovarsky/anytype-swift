@@ -30,7 +30,7 @@ final class PinkhaResearchQuestionStudyFilterLifetimeTests: XCTestCase {
         var reentrantAdmission: (() -> Void)?
         var boundarySawAdmission = false
 
-        lazy var presentation = Presentation(boundary: .init(
+        lazy var presentation: Presentation = Presentation(boundary: .init(
             study: { [weak self] in self?.state },
             isCurrent: { [weak self] in self?.current == true },
             select: { [weak self] id, index in
