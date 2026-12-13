@@ -21,7 +21,7 @@ let package = Package(
     dependencies: [
         .package(path: "../PinkhaKit"),
         .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-            revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"),
+            revision: "dca6d251c1d54a96d2275b8e51eb0420d8275a56"),
         corpus,
     ],
     targets: [
