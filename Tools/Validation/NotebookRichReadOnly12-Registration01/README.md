@@ -1,0 +1,9 @@
+# Original rich read-only Apple trigger: registration checkpoint
+
+This evidence records one guarded push of frozen control `f988149c523168442acfe8d7ea389fd6be235814`, on product source `74af11991e595e39188e835d03ab8c62fec77bf7`, to `validate/notebook-rich-readonly12-daniel-20261213`. The new ref was read back exactly. No matching GitHub Actions run has been observed at the timestamp in SUMMARY.json. There is no Apple job, build, Host9/SDK3 result or public consumer compile result. This is not a queued-runner or compiler failure.
+
+The source-only root review and Lilach review remain scoped source reviews. The four check suites seen in the initial diagnosis belong to other services on the earlier ci branch; they are not GitHub Actions runs. No CI-skip directive was found in the exact commit message. Actions permissions and workflow syntax observations do not establish a cause. Current authenticated API actor and recognized credential-helper kind are recorded without credential values; the historical push actor was not independently observed. The independent connector observation likewise found no matching run. No causal claim follows from the latest-five repository run dates.
+
+The original single bounded metadata observer was still active at this checkpoint. WATCH-ENTRY, WATCH-REQUEST, its exact script, and a timestamped discovery snapshot are retained. This commit does not claim its physical return and does not start another observer. A later terminal receipt must remain separately dated.
+
+No second push, repository setting change, default-branch change, test rerun, producer pin change or SDK installation was performed here. The original Linux CryptoKit failure and physical return are retained in the preceding evidence commit. The frozen Apple control and product branches remain unchanged.

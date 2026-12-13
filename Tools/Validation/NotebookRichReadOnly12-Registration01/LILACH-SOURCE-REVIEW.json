@@ -1,0 +1,84 @@
+{
+  "schema": "pinkha-v3-source-peer-review-v1",
+  "reviewer": "לילך",
+  "source": "74af11991e595e39188e835d03ab8c62fec77bf7",
+  "parent": "91ec1fff80ed53b190d859998f49735e3240f564",
+  "createdAtUTC": "2026-12-13T22:46:23.228Z",
+  "status": "SOURCE_CLEAR_IN_REVIEWED_SCOPE",
+  "files": [
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyManagedWorkspaceRichScope.swift",
+      "bytes": 5709,
+      "sha256": "7fe47fb7ad9f6037d8068eee54a80b551db20f0e7f59288507d578b50c974d7b"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyStructuralRichRead.swift",
+      "bytes": 6835,
+      "sha256": "c24331fe753e640119f9603e6186c496cefaf0a1ccec5340ef375884bc67269d"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "bytes": 18850,
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "path": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralRichReadTests.swift",
+      "bytes": 11785,
+      "sha256": "d8840d064a476346b4a7907f71505de65d1c14b93dc8b0a830cada1d8bfcd870"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsSDK/CONTRACT.md",
+      "bytes": 11798,
+      "sha256": "605d912d74299445e8e912e1314ce69d247a5ef78007ea731baca469e53727f7"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/NativeRichDocument.swift",
+      "bytes": 4575,
+      "sha256": "4006c9a25f0faa431985dcbd8918294c484483082fe5605ed0c907d92336d21a"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/RichReadOnlyCompileFixture.swift",
+      "bytes": 530,
+      "sha256": "efa1d2022896dfce257e60393b327057a4e778bd7d08c39d1182fee4e7445b51"
+    },
+    {
+      "path": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/NativeRichReadAdmissionTests.swift",
+      "bytes": 2911,
+      "sha256": "9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647"
+    },
+    {
+      "path": "docs/validation/20261213-original-rich-readonly/PARSE-02.json",
+      "bytes": 2177,
+      "sha256": "78d4ad26c0e1f6bde7fdf15769f44f0e5561a478d16f44655fa620e442d2da96"
+    },
+    {
+      "path": "docs/validation/20261213-original-rich-readonly/README.md",
+      "bytes": 3485,
+      "sha256": "4ec74a024037c89df70a212eef110b2beadf5ce0b20a55d50011052e2e64c2d2"
+    }
+  ],
+  "reviewedScope": [
+    "Complete AnyManagedWorkspaceRichScope.swift and original AnyApplicationSession/requireManagedObject/structural HTTP transport delivery checks",
+    "Complete AnyStructuralRichRead.swift; new typed requireSameWindow overload compared with original window comparison",
+    "Complete NativeRichDocument.swift and original adapter scope/resolve/native backend route",
+    "Complete 8-method AnyManagedRichReadTests controlled transport fixture",
+    "New style-only-drift test and its typed comparison dependency",
+    "Complete 3-method NativeRichReadAdmissionTests and public API compile fixture",
+    "CONTRACT.md additive read-only delta"
+  ],
+  "findings": [],
+  "conclusions": [
+    "Read-only path retains the existing owner, generation, account/space and native account-run binding before request and delivery.",
+    "Read capabilities are separate from writable Store/journal qualification; new code does not create a mutable Store, reserve an operation, activate an epoch, or use a mutation route.",
+    "Managed object classification and caller authorization are rechecked after the original typed read; the owner session also validates delivery and cancellation.",
+    "Typed-to-typed requireSameWindow compares both the complete original editor window and complete original style rows, including unsupported raw rows.",
+    "8 controlled Host methods plus 1 style-only comparison and 3 SDK admission methods exercise meaningful proposed source cases; the external fixture is a compile witness only."
+  ],
+  "limits": [
+    "No Swift compilation or native execution performed by this reviewer.",
+    "Controlled HTTP fixtures are not a live native engine, storage, authorization-server or full App acceptance.",
+    "CI controller f988149c523168442acfe8d7ea389fd6be235814 was not reviewed here.",
+    "PARSE-02.json and README.md were only hash-bound as source inventory, not treated as test evidence.",
+    "Historical Native19 remains separate; no rerun or new attribution."
+  ]
+}
