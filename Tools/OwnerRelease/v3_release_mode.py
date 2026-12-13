@@ -25,6 +25,8 @@ MODE = "application-v3"
 CURRENT_PATH = "Tools/PinkhaV3UIAcceptance/current_ui.py"
 CURRENT_SHA = "b7c415ecc61179f45837444db31e3e8eba6e309e134deb3b3488738a39a40c88"
 CONTRACTS_SHA = "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59"
+PROFILE_CONTRACTS_SHA = "63bbaa81f86fa5e67e16c552859b06fc1ecbbf46a7c9caafdebca3a9f90219b5"
+PROFILE_VERIFIER_KIND = "associated-domains-scalar-wildcard-v1"
 OWNER_SIGNING_SHA = "9676deff98252a367a15c0bbcb27e335889d8834ca75b657ba391df9824a5b40"
 APPLICATION_SHA = "12e5128b926870453fc34097185aa6d16d7c8e82d33deadaf0a40f44cfe45fb2"
 HELPER_SHA = "f005662be106c377b2c28df25854b45469fb52226b04b4ea9339d905c315cf74"
@@ -36,7 +38,7 @@ UI_CONFIGURATIONS = {
     "ipad-en-light": ("ipad", "en", "light"),
     "ipad-he-dark": ("ipad", "he", "dark"),
 }
-CONTEXT_FIELDS = ("sourceMode", "toolchain", "releaseApplication", "controls", "ownerProof", "productScope", "v3MemoryLimits")
+CONTEXT_FIELDS = ("sourceMode", "toolchain", "releaseApplication", "controls", "ownerProof", "productScope", "v3MemoryLimits", "profileVerifier")
 
 
 def require(value, message):
@@ -49,6 +51,21 @@ def context(request):
     return {key: copy.deepcopy(request[key]) for key in CONTEXT_FIELDS}
 
 
+def profile_verifier_identity(request):
+    """A new semantic verifier is an explicit hashed input, never old proof."""
+    selected = request.get("profileVerifier")
+    require(isinstance(selected, dict) and set(selected) == {"kind", "contracts", "originalContractsSHA256"}
+            and selected["kind"] == PROFILE_VERIFIER_KIND
+            and selected["originalContractsSHA256"] == CONTRACTS_SHA
+            and isinstance(selected["contracts"], dict)
+            and set(selected["contracts"]) == {"path", "bytes", "sha256"}
+            and selected["contracts"].get("sha256") == PROFILE_CONTRACTS_SHA
+            and selected["contracts"].get("bytes") == 42225,
+            "Explicit reviewed V3 profile-verifier selection required")
+    return {"kind": PROFILE_VERIFIER_KIND, "sha256": PROFILE_CONTRACTS_SHA,
+            "originalContractsSHA256": CONTRACTS_SHA}
+
+
 def validate_request(runner, application, request):
     K = runner.K
     K.ready_request(request)
@@ -56,6 +73,7 @@ def validate_request(runner, application, request):
     require(request.get("sourceMode") == MODE and request.get("toolchain") == application.TOOLCHAIN,
             "Explicit current V3 input mode and unchanged original device toolchain required")
     require(request.get("productScope") == "full-current-product", "Explicit complete product scope required")
+    profile_verifier_identity(request)
     products = request.get("qualifiedProducts")
     require(isinstance(products, dict) and set(products) == {"contract", "v3Context"}
             and products["v3Context"] == context(request),
@@ -80,11 +98,11 @@ def validate_request(runner, application, request):
 
 def validate_local_profile_claim(K, claim, request, app_commit):
     """A failed current Apple observation can never become a local grant."""
-    require(claim.get("schema") == "pinkha-v3-current-apple-profile-qualification-v1"
+    require(claim.get("schema") == "pinkha-v3-current-apple-profile-qualification-v2"
             and claim.get("source") == app_commit and claim.get("passed") is True
             and claim.get("executionKind") == "existing-pinned-SSH-normal-m1"
             and claim.get("githubRunID") is None
-            and claim.get("originalProfileCheckSHA256") == CONTRACTS_SHA
+            and claim.get("profileVerifier") == profile_verifier_identity(request)
             and claim.get("sourceFilesChanged") is False and claim.get("profileMutation") is False
             and claim.get("identityExit") == 0 and claim.get("expectedIdentityPresent") is True,
             "Complete actual current local Apple qualification is absent or failed")
@@ -96,7 +114,8 @@ def validate_local_profile_claim(K, claim, request, app_commit):
     require(claim.get("owner") == owner and set(claim.get("profiles", {})) == set(K.TARGETS),
             "All four actual owner profile identities must agree")
     for target, row in claim["profiles"].items():
-        require(row.get("source") == app_commit and row.get("status") == "PASS_ORIGINAL_PROFILE_CHECK"
+        require(row.get("source") == app_commit and row.get("status") == "PASS_V3_PROFILE_CHECK"
+                and row.get("profileVerifier") == profile_verifier_identity(request)
                 and row.get("decoderExit") == 0 and "error" not in row
                 and row.get("installedCMS") == request["profiles"][target]["installedCMS"]
                 and isinstance(row.get("actualEntitlements"), dict)
@@ -105,9 +124,9 @@ def validate_local_profile_claim(K, claim, request, app_commit):
                 "Original successful per-target CMS proof required: " + target)
         required = K.required_entitlements(owner, target)
         grants = row["actualEntitlements"]
-        require(all(key in grants and K.permits(grants[key], value) for key, value in required.items()),
+        require(all(key in grants and K.permits_entitlement(key, grants[key], value) for key, value in required.items()),
                 "Current local CMS omits an original required grant: " + target)
-        check = row.get("originalCheck", {})
+        check = row.get("profileCheck", {})
         selected = request["profiles"][target]
         require(check.get("uuid", "").lower() == selected["uuid"].lower()
                 and check.get("name") == selected["name"]
@@ -116,7 +135,7 @@ def validate_local_profile_claim(K, claim, request, app_commit):
                 and check.get("capabilities") == required
                 and check.get("certificateSHA1") == K.CERTIFICATE
                 and check.get("profileKind") == "IOS_APP_STORE",
-                "Actual original profile_check result differs: " + target)
+                "Actual selected V3 profile_check result differs: " + target)
     return claim
 
 
@@ -614,10 +633,10 @@ def admit(runner, execution, request):
     require(Path(contract_ref["path"]) == execution.source / "Tools/OwnerRelease/current-owner-local-proof.json",
             "Explicit committed local owner-proof source follower required")
     source_contract = K.json_ref(contract_ref, pulse, 4*MIB)
-    require(source_contract == {"schema": "pinkha-v3-local-owner-proof-source-v1",
+    require(source_contract == {"schema": "pinkha-v3-local-owner-proof-source-v2",
             "kind": request["ownerProof"]["kind"], "qualifiedAppCommit": commit,
             "qualification": request["ownerProof"]["qualification"], "owner": claim["owner"],
-            "originalProfileCheckSHA256": CONTRACTS_SHA},
+            "profileVerifier": profile_verifier_identity(request)},
             "Local owner-proof source contract differs from the actual grant receipt")
     relative = "Tools/OwnerRelease/current-owner-local-proof.json"
     require(K.read(contract_ref["path"], 4*MIB, pulse) == current.git(execution.source, "show",
@@ -665,14 +684,15 @@ def preflight(runner, execution, request):
     for index, target in enumerate(K.TARGETS):
         row = claim["profiles"][target]
         profile = plistlib.loads(K.read(execution.root / "private-profile-plists" / (str(index) + ".plist"), 2*MIB, pulse))
-        require(fresh[target] == row["originalCheck"]
+        require(fresh[target] == row["profileCheck"]
                 and profile["Entitlements"] == row["actualEntitlements"]
                 and [hashlib.sha1(value).hexdigest().upper() for value in profile["DeveloperCertificates"]] == row["certificateSHA1"],
                 "Fresh original CMS grants differ from the explicitly qualified local source proof")
     runner.write(execution.root / "current-local-owner-grant-binding.json", {
         "schema": "pinkha-v3-fresh-owner-grant-binding-v1", "sourceMode": MODE,
-        "qualification": request["ownerProof"]["qualification"], "originalFreshPreflight": reference,
-        "allFourOriginalProfileChecksPassed": True, "githubRunID": None,
+        "qualification": request["ownerProof"]["qualification"], "selectedVerifierFreshPreflight": reference,
+        "profileVerifier": profile_verifier_identity(request),
+        "allFourV3ProfileChecksPassed": True, "githubRunID": None,
         "profileMutation": False, "ownerDeclarationRewritten": False})
     return reference
 

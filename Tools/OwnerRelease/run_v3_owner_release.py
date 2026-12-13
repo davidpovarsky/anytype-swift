@@ -3,7 +3,8 @@
 
 No old runner/template is modified. The exact original run_phase body is used
 with only its sourceMode label changed; its original helpers and all device,
-profile, signature, archive/export, IPA and ASC checks remain authoritative.
+profile lifecycle, signature, archive/export, IPA and ASC checks remain authoritative.
+The V3-only profile matcher is explicitly selected and independently pinned.
 """
 from __future__ import annotations
 
@@ -25,7 +26,7 @@ import types
 sys.dont_write_bytecode = True
 ORIGINAL_SHA = "2124a8bd0b835e05e7872c0b0d30e8adae1565e59608610dbcee8ceee0ddf1a7"
 CONTRACTS_SHA = "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59"
-MODE_SHA = "09a31b79073a533831f0105ae82ac178c82cfed8d537bee9a0e43c96292832c6"
+MODE_SHA = "e011ac390bfecce809ea520d0a3ab1b8ecc229426afee0a3e6a648c168fb6a03"
 MIB, GIB = 1024**2, 1024**3
 
 
@@ -52,6 +53,22 @@ def original_module(path):
     result.__file__ = str(path)
     exec(compile(value, str(path), "exec"), result.__dict__)
     return result
+
+
+def selected_profile_contracts(original, mode, request):
+    """Select only the reviewed V3 successor; keep the original module intact."""
+    original_contracts = original.K
+    identity = mode.profile_verifier_identity(request)
+    reference = request["profileVerifier"]["contracts"]
+    path = Path(__file__).resolve().with_name("v3_release_contracts.py")
+    original_contracts.exact_ref(reference, maximum=2*MIB)
+    original.require(Path(reference["path"]) == path,
+                     "Actual explicit V3 profile-verifier file must be selected")
+    selected = original.module(path, identity["sha256"], "v3_selected_release_contracts")
+    original.require(selected.ORIGINAL_CONTRACTS_SHA256 == CONTRACTS_SHA
+                     and selected.PROFILE_VERIFIER_KIND == identity["kind"],
+                     "Selected V3 verifier parent or semantics differ")
+    return selected
 
 
 def execution_types(original, mode, current):
@@ -97,13 +114,16 @@ def main():
     original = original_module(args.original_source / "Tools/OwnerRelease/run_owner_release.py")
     K = original.module(args.original_source / "Tools/OwnerRelease/release_contracts.py", CONTRACTS_SHA,
                         "v3_original_release_contracts")
-    original.K = K  # The same normal binding performed by original main().
+    original_contracts = K
+    original.K = K
     request_raw = K.read(K.physical(args.request), 32*MIB)
     original.require(hashlib.sha256(request_raw).hexdigest() == args.request_sha256,
                      "Exact current activation request differs")
     request = K.ready_request(json.loads(request_raw))  # ready=false refuses before output/locks/children.
     mode_path = Path(__file__).resolve().with_name("v3_release_mode.py")
     mode = original.module(mode_path, MODE_SHA, "pinkha_explicit_v3_release_mode")
+    K = selected_profile_contracts(original, mode, request)
+    original.K = K  # Explicit V3 selection; no original module or caller is patched.
     application = original.module(args.original_source / "Tools/OwnerRelease/release_application_inputs.py",
                                   mode.APPLICATION_SHA, "v3_original_application_methods")
     mode.validate_request(original, application, request)
@@ -160,7 +180,10 @@ def main():
         "testFlightProcessingAccepted": False, "publicAppStoreSubmission": False, "sourceUnchanged": False, "commands": []}
     receipt["request"] = original.write(root / "request.original.json", request_raw)
     receipt["controller"] = original.write(root / "run_v3_owner_release.original.py", K.read(Path(__file__), 2*MIB))
-    receipt["contracts"] = original.write(root / "release_contracts.original.py", K.read(Path(K.__file__), 2*MIB))
+    receipt["contracts"] = original.write(root / "v3_release_contracts.selected.py", K.read(Path(K.__file__), 2*MIB))
+    receipt["originalContracts"] = original.write(root / "release_contracts.original.py",
+        K.read(Path(original_contracts.__file__), 2*MIB))
+    receipt["profileVerifier"] = mode.profile_verifier_identity(request)
     receipt["originalOwnerRunner"] = original.write(root / "run_owner_release.original.py", K.read(Path(original.__file__), 2*MIB))
     receipt["currentInputMode"] = original.write(root / "v3_release_mode.original.py", K.read(mode_path, 2*MIB))
     receipt["originalPhaseProjection"] = projection

@@ -41,14 +41,14 @@
       "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
     },
     "releaseRunner": {
-      "bytes": 14114,
+      "bytes": 15429,
       "path": null,
-      "sha256": "f16e322ba383949ef6609969ee374689f24f662dff0e318ab9ce5645a3cb12c6"
+      "sha256": "0eaff96d39d2b06ab871b96e74ce8aa3126ccc99ec0f1315faf85ab0cad3deed"
     },
     "v3Mode": {
-      "bytes": 47533,
+      "bytes": 48802,
       "path": null,
-      "sha256": "09a31b79073a533831f0105ae82ac178c82cfed8d537bee9a0e43c96292832c6"
+      "sha256": "e011ac390bfecce809ea520d0a3ab1b8ecc229426afee0a3e6a648c168fb6a03"
     }
   },
   "effectiveInputs": {
@@ -103,7 +103,8 @@
     "The whole committed 80-pin graph and observed actual managed package root feed the original checkout verifier. SDK relocation is restricted to four original literal paths, with all generated/receipt bytes preserved.",
     "Existing public package approvals, pinned normal-m1 SSH, Xcode27.2/27B52 and the original device toolchain/profile/signature gates are unchanged. No automatic provisioning, package trust mutation, source mutation or automatic version selection is available.",
     "All four phases bind the same qualifiedProducts.v3Context inside the unchanged original Archive and ASC binding functions. Recompute that explicit mirror after a reviewed actual input change.",
-    "No credentials, private keys or decoded private profile contents belong in this request."
+    "No credentials, private keys or decoded private profile contents belong in this request.",
+    "V3 explicitly selects v3_release_contracts.py for the observed associated-domains scalar wildcard. Obtain a fresh qualification-v2 receipt naming this actual verifier SHA. Historical 73ba results and the failed Main Multicast grant never become a successful successor qualification."
   ],
   "outputRoot": null,
   "ownerDecision": {
@@ -128,6 +129,15 @@
   "priorPhase": null,
   "productScope": "full-current-product",
   "profileMutation": false,
+  "profileVerifier": {
+    "contracts": {
+      "bytes": 42225,
+      "path": null,
+      "sha256": "63bbaa81f86fa5e67e16c552859b06fc1ecbbf46a7c9caafdebca3a9f90219b5"
+    },
+    "kind": "associated-domains-scalar-wildcard-v1",
+    "originalContractsSHA256": "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59"
+  },
   "profiles": {
     "Anytype": {
       "bundleID": null,
@@ -202,14 +212,14 @@
           "sha256": "73bb6a4f6dde58faa723c38fddd322b6a6ff356fbbee44ecdeb949a77d358e1a"
         },
         "releaseRunner": {
-          "bytes": 14114,
+          "bytes": 15429,
           "path": null,
-          "sha256": "f16e322ba383949ef6609969ee374689f24f662dff0e318ab9ce5645a3cb12c6"
+          "sha256": "0eaff96d39d2b06ab871b96e74ce8aa3126ccc99ec0f1315faf85ab0cad3deed"
         },
         "v3Mode": {
-          "bytes": 47533,
+          "bytes": 48802,
           "path": null,
-          "sha256": "09a31b79073a533831f0105ae82ac178c82cfed8d537bee9a0e43c96292832c6"
+          "sha256": "e011ac390bfecce809ea520d0a3ab1b8ecc229426afee0a3e6a648c168fb6a03"
         }
       },
       "ownerProof": {
@@ -218,6 +228,15 @@
         "sourceContract": null
       },
       "productScope": "full-current-product",
+      "profileVerifier": {
+        "contracts": {
+          "bytes": 42225,
+          "path": null,
+          "sha256": "63bbaa81f86fa5e67e16c552859b06fc1ecbbf46a7c9caafdebca3a9f90219b5"
+        },
+        "kind": "associated-domains-scalar-wildcard-v1",
+        "originalContractsSHA256": "73ba567963ebc07caa4e4438e6bbb6fb434847d7bb1d13966ba87296e3f58a59"
+      },
       "releaseApplication": {
         "markerRelocation": null,
         "packageApprovalFiles": {
