@@ -2343,3 +2343,14 @@ producer remains an explicit deployment/contract P0. See
 - Fix: recompute the existing projection in the same MainActor turn after successful catalog assignment. Existing view-specific default precedence and all original failure/lifecycle behavior remain.
 - Verification: literal one-call inverse, complete 284674B register prefix and all four220 test method bodies preserved. Four additional real App methods control the two original read orders, view override and later default change. Noga SOURCE_CLEAR; all eight App methods NOT_RUN, no compiler/mounted/native acceptance.
 - Evidence: docs/validation/20261213-v3-set-view-scope/CATALOG_DEFAULT.md and CATALOG_SOURCE_CHECKS.json. Normal separate commit/revert preserves the previous captured-view correction.
+
+
+## 2026-12-13 V3: original template menu hosting-controller containment
+
+- Scope: retain and contain the existing settings UIHostingController in TemplateEditingViewController.swift; two new App component tests and exact source handoff. Base 153fcbb2 preserves both preceding Set corrections.
+- Authority: explicit owner V3 development/publication instruction and Shira's original document/navigation assignment; current root AGENTS.md supersedes historical per-file approval waits.
+- Original preimage: all 4,006B are identical in official Anytype 7f4faf14b1d14274564a182c223d408527ce028f and current base 153fcbb2a14245324580f768e23dad255dd2fe05, SHA256 22613437a5a93a16b28feb45c428817e7846004ac2cf1cc7f606a092717b5653.
+- Defect: setupView retained only hostingController.view, while setupLayout inserted that view without a child-controller relationship. The original embedded editor was properly contained, but the original settings-menu controller was not. This is source evidence, not a device-observed sheet failure.
+- Fix: retain the existing controller, addChild before original view insertion, then didMove(toParent:). Original menu implementation, sheet routes, constraints, editor, selection control and weak output remain unchanged. A wrapper cannot reach this private locally-created controller without replacing the original screen.
+- Verification: literal inverse restores every preimage byte; all 286,175B of the prior register remain. Two actual UIKit component methods check child/view relationships, repeated load and the original released-output path. Both NOT_RUN; no native sheet/lifetime-after-dismissal or visual acceptance. Focused peer review requested separately.
+- Handoff: docs/validation/20261213-v3-template-menu-containment. No SDK/pins, acceptance controllers, original fixtures, Mac checkout or simulator changes. Revert the isolated commit for rollback; no data transformation.
