@@ -105,8 +105,26 @@ def execute(admission, admission_raw, root, admission_only=False):
             consumer.binding = {"sourceSHA": commit, "runID": str(time.time_ns() // 1000), "runAttempt": "1", "nonce": uuid.uuid4().hex}
             consumer.carriers = helpers["run_ui27"].code_carriers(app)
             consumer.devices, consumer.invoked_devices, consumer.current = [], set(), None
-            # No Stage1 fixture/preparation is substituted for NativeLaunch.
-            udid, _ = consumer.create("native", directory, editor=False)
+            # The unchanged NativeLaunch helper requires an existing original
+            # Heart account before it can reach original Settings. Prepare it
+            # through the original compiled App method, with its own actual
+            # enumeration, xcresult and private receipt. No engine preference or
+            # NativeLaunch fixture is injected by this preparation.
+            udid, language = consumer.create("native", directory, editor=True)
+            preparation, preparation_path = consumer.stage(
+                directory, "heart-preparation", udid, [current.PREPARATION + "()"], {})
+            fixture_raw, _ = consumer.read_private(
+                udid, Path("Library/Application Support") / current.FIXTURE,
+                directory / "private-preparation", "native-heart-fixture", 65536)
+            helpers["run_wave15_acceptance"].fixture_environment(
+                "editor", current.decode(fixture_raw), admission["appLanguage"], language["device_language"])
+            result["originalHeartPreparation"] = {
+                "selector": current.NATIVE + "/" + current.PREPARATION,
+                "resultSHA256": current.digest(preparation_path / "result.json"),
+                "fixtureSHA256": current.sha(fixture_raw), "fixtureBytes": len(fixture_raw),
+                "status": preparation["status"], "enginePreferenceInjected": False,
+                "nativeLaunchFixtureReplaced": False,
+            }
             commands.run(["xcrun", "simctl", "install", udid, str(runner)], "install-native-ui-runner", 120)
             log, _ = commands.run(["xcrun", "simctl", "getenv", udid, "SIMULATOR_ROOT"], "actual-runtime-root", 30)
             runtime_root = Path(current.raw(log, 4096).decode().strip())

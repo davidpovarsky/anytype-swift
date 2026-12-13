@@ -286,7 +286,11 @@ def qualify_result(summary, tree, selector, udid, original_test_cases):
     current.require(isinstance(devices, list) and len(devices) == 1, "one actual test destination required")
     device = devices[0].get("device", {})
     current.require(str(device.get("deviceId", "")).upper() == udid.upper()
-                    and device.get("architecture") == "arm64", "actual XCTest destination differs")
+                    and device.get("architecture") == "arm64"
+                    and device.get("platform") == "iOS Simulator"
+                    and device.get("osVersion") == current.OS_VERSION
+                    and device.get("osBuildNumber") == current.OS_BUILD,
+                    "actual XCTest destination or runtime differs")
     return {"counts": counts, "cases": cases, "device": device}
 
 

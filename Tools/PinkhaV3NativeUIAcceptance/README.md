@@ -39,8 +39,11 @@ Two selectors are executable through this focused adapter:
 Both use the original 600-second Hanlin execution allowance and original
 enumeration/command budgets. One method runs per invocation. The existing
 original launch helper routes the unified host through Heart's original Settings
-and checks that the root engine selector is absent. There is no Stage1 fixture
-preparation or hidden engine-selection argument.
+and checks that the root engine selector is absent. On the fresh simulator the
+adapter first runs the original compiled App preparation method to create the
+required Heart account, verifies its actual enumeration/xcresult and reads its
+private native fixture receipt. This preparation is recorded separately from
+NativeLaunch acceptance. No engine preference or NativeLaunch fixture is injected.
 
 **Neither of these two methods explicitly accepts the active-only activity strip
 or AI settings inside original App Settings.** Those remain separate UI work.
@@ -140,7 +143,8 @@ rewrite installer/native receipts. It invokes the unchanged SDK `--check`.
 
 Runtime remains the original iOS 27.0 / build 24A434, arm64, original iPad Pro
 13-inch M5 12GB type. Each invocation creates a fresh owned simulator, installs
-the admitted App and NativeApp runner, observes installed code carriers, retains
+the admitted App, completes the original Heart preparation, installs the
+NativeApp runner, observes installed code carriers, retains
 private native data, then shuts down and confirms only its own simulator. It
 does not delete another simulator or reuse an already active one.
 
@@ -154,7 +158,8 @@ own original stop routine verifies child exit and closed listener. Generic
 cleanup does not acquire signal authority over that detached provider.
 
 Execution requires exact original compiled enumeration, one matching method in
-actual xcresult, 1 passed / 0 failed / 0 skipped, and the same owned arm64 device.
+actual xcresult, 1 passed / 0 failed / 0 skipped, and the same owned arm64 device
+with the exact original iOS Simulator platform, OS version and OS build.
 Incomplete results, resource stops, missing provenance, mutated source/products,
 SDK mismatch, signature failure or cleanup failure remain failures. Raw results
 are retained even when another phase failed. No full suite, visual-parity,

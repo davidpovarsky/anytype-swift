@@ -133,7 +133,8 @@ class NativeAdmissionControls(unittest.TestCase):
 
     def summary(self):
         return {"totalTestCount": 1, "passedTests": 1, "failedTests": 0, "skippedTests": 0,
-                "devicesAndConfigurations": [{"device": {"deviceId": "OWNED-UUID", "architecture": "arm64"}}]}
+                "devicesAndConfigurations": [{"device": {"deviceId": "OWNED-UUID", "architecture": "arm64",
+                    "platform": "iOS Simulator", "osVersion": current.OS_VERSION, "osBuildNumber": current.OS_BUILD}}]}
 
     def tree(self, selector=None):
         return {"children": [{"nodeType": "Test Case", "nodeIdentifier": (selector or native.SELECTORS["hanlin-consent"]) + "()", "result": "Passed"}]}
@@ -159,6 +160,12 @@ class NativeAdmissionControls(unittest.TestCase):
     def test_result_cannot_come_from_another_device(self):
         summary = self.summary(); summary["devicesAndConfigurations"][0]["device"]["deviceId"] = "OTHER"
         with self.assertRaises(ValueError): self.qualify(summary=summary)
+
+    def test_result_cannot_come_from_another_runtime_or_platform(self):
+        for key, value in (("platform", "iOS"), ("osVersion", "26.0"), ("osBuildNumber", "OTHER")):
+            with self.subTest(key=key):
+                summary = self.summary(); summary["devicesAndConfigurations"][0]["device"][key] = value
+                with self.assertRaises(ValueError): self.qualify(summary=summary)
 
     def producer(self):
         process = {"source": "a" * 40, "pid": 123, "pgid": 123, "command": [
