@@ -1,0 +1,22 @@
+{
+  "announce": {
+    "TXT": "No entries supplied",
+    "domain": "local",
+    "host": "Announcement.PeerId",
+    "instance": "Announcement.PeerId",
+    "port": "Announcement.Port",
+    "serviceType": "Announcement.ServiceType"
+  },
+  "appleHostDifference": "Existing DNSService host assigns host records; instance, service type, port and IPv4 discovery result are retained. Device parity/multiple-instance/name-conflict/interface-transition acceptance remains required.",
+  "blob": "9cb052a7d342cebed6809bbad48c79382f5c9b09",
+  "browse": {
+    "addressFamily": "IPv4 only, matching original udp4 QUIC listener",
+    "cancellation": "context.Canceled returns nil",
+    "lost": "lost(e.Name)",
+    "query": "serviceType + .local.",
+    "result": "PeerId=e.Name; Addrs=JoinHostPort(eachIPv4,e.Port)"
+  },
+  "commit": "75d80ae8e6246b8313dbf5f10270a7a621618efe",
+  "path": "any/.runtime-artifacts/sdk-source/internal/p2p/dnssd_driver.go",
+  "sha256": "bd0c5285fb25c1cb3a26f836b5c4869359057d74b33cecb530c23f153489cb5b"
+}

@@ -1,0 +1,224 @@
+{
+  "actualAdditions": [
+    "clientlibrary/service/service.pb.go.ClientCommands.rpc:AccountGlobalP2PSet",
+    "pb/commands.pb.go.Rpc.Account.Create.Request.field:globalP2P:12",
+    "pb/commands.pb.go.Rpc.Account.Select.Request.field:globalP2P:12",
+    "pb/commands.pb.go.Rpc.Account.enum:GlobalP2PPreference",
+    "pb/commands.pb.go.Rpc.Account.message:GlobalP2PSet",
+    "pb/events.pb.go.Event.P2PStatus.Update.field:irohPeerIds:5",
+    "pb/events.pb.go.Event.P2PStatus.Update.field:localDiscoveryPeerIds:4",
+    "pb/service/service.pb.go.ClientCommands.rpc:AccountGlobalP2PSet"
+  ],
+  "expectedAdditions": [
+    "clientlibrary/service/service.pb.go.ClientCommands.rpc:AccountGlobalP2PSet",
+    "pb/commands.pb.go.Rpc.Account.Create.Request.field:globalP2P:12",
+    "pb/commands.pb.go.Rpc.Account.Select.Request.field:globalP2P:12",
+    "pb/commands.pb.go.Rpc.Account.enum:GlobalP2PPreference",
+    "pb/commands.pb.go.Rpc.Account.message:GlobalP2PSet",
+    "pb/events.pb.go.Event.P2PStatus.Update.field:irohPeerIds:5",
+    "pb/events.pb.go.Event.P2PStatus.Update.field:localDiscoveryPeerIds:4",
+    "pb/service/service.pb.go.ClientCommands.rpc:AccountGlobalP2PSet"
+  ],
+  "files": {
+    "clientlibrary/service/service.pb.go": {
+      "additions": [
+        {
+          "Path": "clientlibrary/service/service.pb.go.ClientCommands.rpc:AccountGlobalP2PSet",
+          "Descriptor": {
+            "name": "AccountGlobalP2PSet",
+            "input_type": ".anytype.Rpc.Account.GlobalP2PSet.Request",
+            "output_type": ".anytype.Rpc.Account.GlobalP2PSet.Response"
+          }
+        }
+      ],
+      "candidateDescriptorSHA256": "c23e48c1b746b85890844373b1ae38ca53082eedd4245ad762668e9b12f0aa1d",
+      "candidateSourceSHA256": "0bd46ed130bf6baad02917ee3f4431537ff36b3f17ea5bf32bfa556f18262c0e",
+      "newRPC": 359,
+      "oldRPC": 358,
+      "originalDescriptorSHA256": "82e7e2b7cd83a50106914cfa0ab7ea60b6dfbe439b5027d85ed5ce2835572e0d",
+      "originalSourceSHA256": "e3dab1013887ee45b4f4d42127ec6663298960a77806a479e9ee8dcecd57cd34"
+    },
+    "pb/commands.pb.go": {
+      "additions": [
+        {
+          "Path": "pb/commands.pb.go.Rpc.Account.Create.Request.field:globalP2P:12",
+          "Descriptor": {
+            "name": "globalP2P",
+            "number": 12,
+            "label": 1,
+            "type": 14,
+            "type_name": ".anytype.Rpc.Account.GlobalP2PPreference",
+            "json_name": "globalP2P"
+          }
+        },
+        {
+          "Path": "pb/commands.pb.go.Rpc.Account.Select.Request.field:globalP2P:12",
+          "Descriptor": {
+            "name": "globalP2P",
+            "number": 12,
+            "label": 1,
+            "type": 14,
+            "type_name": ".anytype.Rpc.Account.GlobalP2PPreference",
+            "json_name": "globalP2P"
+          }
+        },
+        {
+          "Path": "pb/commands.pb.go.Rpc.Account.message:GlobalP2PSet",
+          "Descriptor": {
+            "name": "GlobalP2PSet",
+            "nested_type": [
+              {
+                "name": "Request",
+                "field": [
+                  {
+                    "name": "enabled",
+                    "number": 1,
+                    "label": 1,
+                    "type": 8,
+                    "json_name": "enabled"
+                  }
+                ]
+              },
+              {
+                "name": "Response",
+                "field": [
+                  {
+                    "name": "error",
+                    "number": 2,
+                    "label": 1,
+                    "type": 11,
+                    "type_name": ".anytype.Rpc.Account.GlobalP2PSet.Response.Error",
+                    "json_name": "error"
+                  }
+                ],
+                "nested_type": [
+                  {
+                    "name": "Error",
+                    "field": [
+                      {
+                        "name": "code",
+                        "number": 1,
+                        "label": 1,
+                        "type": 14,
+                        "type_name": ".anytype.Rpc.Account.GlobalP2PSet.Response.Error.Code",
+                        "json_name": "code"
+                      },
+                      {
+                        "name": "description",
+                        "number": 2,
+                        "label": 1,
+                        "type": 9,
+                        "json_name": "description"
+                      }
+                    ],
+                    "enum_type": [
+                      {
+                        "name": "Code",
+                        "value": [
+                          {
+                            "name": "NULL",
+                            "number": 0
+                          },
+                          {
+                            "name": "UNKNOWN_ERROR",
+                            "number": 1
+                          },
+                          {
+                            "name": "BAD_INPUT",
+                            "number": 2
+                          },
+                          {
+                            "name": "ACCOUNT_IS_NOT_RUNNING",
+                            "number": 4
+                          }
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "Path": "pb/commands.pb.go.Rpc.Account.enum:GlobalP2PPreference",
+          "Descriptor": {
+            "name": "GlobalP2PPreference",
+            "value": [
+              {
+                "name": "GlobalP2PUseSaved",
+                "number": 0
+              },
+              {
+                "name": "GlobalP2PEnabled",
+                "number": 1
+              },
+              {
+                "name": "GlobalP2PDisabled",
+                "number": 2
+              }
+            ]
+          }
+        }
+      ],
+      "candidateDescriptorSHA256": "095248d076d6c2b7d2a69eeff0418272a1be4a3ee527da91673e8bcd2dacb3e6",
+      "candidateSourceSHA256": "eea72baae711b02b0b23ebfdc8335df0c6c1a39a92cceeab1e61586b63e175fd",
+      "newRPC": 0,
+      "oldRPC": 0,
+      "originalDescriptorSHA256": "1ad1b372df27e11337d4711902adce507eeacc9709e8ccbdc90f7754df8f9c47",
+      "originalSourceSHA256": "8b6cf207c1d4e39214559c89e12ab286ac9ae957f302977229f5205f5a820cba"
+    },
+    "pb/events.pb.go": {
+      "additions": [
+        {
+          "Path": "pb/events.pb.go.Event.P2PStatus.Update.field:localDiscoveryPeerIds:4",
+          "Descriptor": {
+            "name": "localDiscoveryPeerIds",
+            "number": 4,
+            "label": 3,
+            "type": 9,
+            "json_name": "localDiscoveryPeerIds"
+          }
+        },
+        {
+          "Path": "pb/events.pb.go.Event.P2PStatus.Update.field:irohPeerIds:5",
+          "Descriptor": {
+            "name": "irohPeerIds",
+            "number": 5,
+            "label": 3,
+            "type": 9,
+            "json_name": "irohPeerIds"
+          }
+        }
+      ],
+      "candidateDescriptorSHA256": "a3cbea6124559f5c9a3ebf488d4cda58865c35de4ff9794aafef2f89a05a7cdf",
+      "candidateSourceSHA256": "976a22b5c2db3edba615cb43e72a9eb9e25e929cf6f4d2a4d2950c17c6b60dab",
+      "newRPC": 0,
+      "oldRPC": 0,
+      "originalDescriptorSHA256": "cbc1083a4f2e7b887db81e6bf7e0669d7c5a0ffa4828ce69778b217b20733168",
+      "originalSourceSHA256": "193176bcb802bf4ddee2184d32db05d51d9adcc6fc3965c84da0da8419b20e2e"
+    },
+    "pb/service/service.pb.go": {
+      "additions": [
+        {
+          "Path": "pb/service/service.pb.go.ClientCommands.rpc:AccountGlobalP2PSet",
+          "Descriptor": {
+            "name": "AccountGlobalP2PSet",
+            "input_type": ".anytype.Rpc.Account.GlobalP2PSet.Request",
+            "output_type": ".anytype.Rpc.Account.GlobalP2PSet.Response"
+          }
+        }
+      ],
+      "candidateDescriptorSHA256": "c23e48c1b746b85890844373b1ae38ca53082eedd4245ad762668e9b12f0aa1d",
+      "candidateSourceSHA256": "33ccb7468f9ceab96032867597ba5297c6be843714bf88e4f2a0abb56f22fa5e",
+      "newRPC": 359,
+      "oldRPC": 358,
+      "originalDescriptorSHA256": "82e7e2b7cd83a50106914cfa0ab7ea60b6dfbe439b5027d85ed5ce2835572e0d",
+      "originalSourceSHA256": "40dd161912ebcba2af7bfb6bb90b3d3348914b05d3a6ca1da33b7b1fbc67ac67"
+    }
+  },
+  "newRPCPerService": 359,
+  "oldRPCPerService": 358,
+  "pass": true,
+  "scope": "Every existing descriptor definition/options/field number/type/RPC exact; known upstream additions only. Apple binary ABI/runtime NOT_RUN."
+}

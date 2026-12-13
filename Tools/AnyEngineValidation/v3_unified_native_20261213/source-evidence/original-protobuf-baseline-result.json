@@ -1,0 +1,221 @@
+{
+  "apple_compile_runtime": "NOT_RUN",
+  "baselineByteExact": false,
+  "commands": [
+    {
+      "argv": [
+        "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/bin/protoc",
+        "-I=.",
+        "-I=/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/include",
+        "--gogofaster_out=Mgoogle/protobuf/timestamp.proto=github.com/gogo/protobuf/types,Mgoogle/protobuf/struct.proto=github.com/gogo/protobuf/types,Mpkg/lib/pb/model/protos/models.proto=github.com/anyproto/anytype-heart/pkg/lib/pb/model,Mpkg/lib/pb/model/protos/export_report.proto=github.com/anyproto/anytype-heart/pkg/lib/pb/model,Mpkg/lib/pb/model/protos/localstore.proto=github.com/anyproto/anytype-heart/pkg/lib/pb/model,Mgoogle/protobuf/descriptor.proto=github.com/gogo/protobuf/protoc-gen-gogo/descriptor:.",
+        "pb/protos/commands.proto",
+        "pb/protos/events.proto"
+      ],
+      "environment": {
+        "GOGO_EXPORT_ONEOF_INTERFACE": "1",
+        "GOGO_NO_UNDERSCORE": "1",
+        "PATH": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/bin:/usr/bin:/bin"
+      },
+      "exitCode": 0,
+      "label": "messages",
+      "seconds": 6.266648821008857,
+      "stderr": {
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/bin/protoc",
+        "-I=.",
+        "-I=/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/include",
+        "--gogofaster_out=Mgoogle/protobuf/timestamp.proto=github.com/gogo/protobuf/types,Mgoogle/protobuf/struct.proto=github.com/gogo/protobuf/types,Mpkg/lib/pb/model/protos/models.proto=github.com/anyproto/anytype-heart/pkg/lib/pb/model,Mpkg/lib/pb/model/protos/export_report.proto=github.com/anyproto/anytype-heart/pkg/lib/pb/model,Mpb/protos/commands.proto=github.com/anyproto/anytype-heart/pb,Mpb/protos/events.proto=github.com/anyproto/anytype-heart/pb,Mgoogle/protobuf/descriptor.proto=github.com/gogo/protobuf/protoc-gen-gogo/descriptor,Mpb/protos/pinkha_authorized_operation_read.proto=github.com/anyproto/anytype-heart/pb,Mpb/protos/pinkha_torah_cutover.proto=github.com/anyproto/anytype-heart/pb/cutoverpb,plugins=grpc:.",
+        "pb/protos/service/service.proto"
+      ],
+      "environment": {
+        "GOGO_EXPORT_ONEOF_INTERFACE": "1",
+        "GOGO_GRPC_SERVER_METHOD_NO_ERROR": "1",
+        "GOGO_NO_UNDERSCORE": "1",
+        "PACKAGE_PATH": "github.com/anyproto/anytype-heart/pb",
+        "PATH": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/bin:/usr/bin:/bin"
+      },
+      "exitCode": 0,
+      "label": "server",
+      "seconds": 1.0327726780087687,
+      "stderr": {
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    },
+    {
+      "argv": [
+        "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/bin/protoc",
+        "-I=.",
+        "-I=/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/include",
+        "--gogofaster_out=Mgoogle/protobuf/timestamp.proto=github.com/gogo/protobuf/types,Mgoogle/protobuf/struct.proto=github.com/gogo/protobuf/types,Mpkg/lib/pb/model/protos/models.proto=github.com/anyproto/anytype-heart/pkg/lib/pb/model,Mpkg/lib/pb/model/protos/export_report.proto=github.com/anyproto/anytype-heart/pkg/lib/pb/model,Mpkg/lib/pb/model/protos/localstore.proto=github.com/anyproto/anytype-heart/pkg/lib/pb/model,Mpb/protos/commands.proto=github.com/anyproto/anytype-heart/pb,Mpb/protos/events.proto=github.com/anyproto/anytype-heart/pb,Mgoogle/protobuf/descriptor.proto=github.com/gogo/protobuf/protoc-gen-gogo/descriptor,Mpb/protos/pinkha_authorized_operation_read.proto=github.com/anyproto/anytype-heart/pb,Mpb/protos/pinkha_torah_cutover.proto=github.com/anyproto/anytype-heart/pb/cutoverpb,plugins=gomobile:.",
+        "pb/protos/service/service.proto"
+      ],
+      "environment": {
+        "GOGO_EXPORT_ONEOF_INTERFACE": "1",
+        "GOGO_GOMOBILE_WITH_CONTEXT": "1",
+        "GOGO_NO_UNDERSCORE": "1",
+        "PACKAGE_PATH": "github.com/anyproto/anytype-heart/pb",
+        "PATH": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/proto-original-baseline-attempt02/bin:/usr/bin:/bin"
+      },
+      "exitCode": 0,
+      "label": "mobile",
+      "seconds": 0.9571716219943482,
+      "stderr": {
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      },
+      "stdout": {
+        "blob": "e69de29bb2d1d6434b8b29ae775ad8c2e48c5391",
+        "bytes": 0,
+        "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+      }
+    }
+  ],
+  "fork": "6e325cf0ac38961052ccb19ed44d3917621eaf99",
+  "generated_pass": true,
+  "includes": {
+    "descriptor.proto": {
+      "blob": "4a08905a56fbf8c723c774b159a9662a305fc0cd",
+      "bytes": 36633,
+      "sha256": "8de7af7b06b2b6e06e2c29809dbff636bc675e719de795de369447bfdc5f7dfc"
+    },
+    "struct.proto": {
+      "blob": "9db0771592921fce7dc58ad28855826cfba46cf6",
+      "bytes": 3736,
+      "sha256": "4350be18392fde79e5e647a5ddf25c17e3a5b4374a0083b6659749e5a9d76760"
+    },
+    "timestamp.proto": {
+      "blob": "0ebe36ea732e2eb32b1ea73204203a79a6bb2825",
+      "bytes": 6162,
+      "sha256": "b95e3cadb57135cedc0d61782686e978c8036f14975df1eb364d49fbeb40091b"
+    }
+  },
+  "inputSelectorScope": "Only changed commands/events plus service, with the original gogo flags and complete transitive input closure.",
+  "inputs": {
+    "pb/protos/commands.proto": {
+      "blob": "16488b9813ff57c161c36a84f75c7c3dbb930aa6",
+      "bytes": 326253,
+      "sha256": "39c462c6f28e2b741291c7a4e10cbc685b4f1b7c5effe3eafa229b5e3a6857ee"
+    },
+    "pb/protos/events.proto": {
+      "blob": "1472026cf360db186cf65c454af8879f6f8d2507",
+      "bytes": 52690,
+      "sha256": "f866e0c4320d7f4b7ac49f86e2b42fdc891f116ae4d3be411361022a51bc67ed"
+    },
+    "pb/protos/pinkha_authorized_operation_read.proto": {
+      "blob": "874e8622a5d3ac0598ae692f2c6998063e6df53f",
+      "bytes": 2462,
+      "sha256": "bcb8a183809bb4c668e0ae287bc1ca18941e5e42f868150e94729ca53ed31c9a"
+    },
+    "pb/protos/pinkha_torah_cutover.proto": {
+      "blob": "af5ce953b0a4931a16e2996cd7620095c7441a71",
+      "bytes": 6237,
+      "sha256": "e858be46d913b6ef209dfe2e86e839bf4d4b13dcd38757476c7990c8dc96e333"
+    },
+    "pb/protos/service/service.proto": {
+      "blob": "91e9eaad63f0413f7dc6033ad970908634244145",
+      "bytes": 49210,
+      "sha256": "66041f96d9b9c7713dc2cd4322573d814f15a2b143a7f636d628539d209d2baf"
+    },
+    "pkg/lib/pb/model/protos/export_report.proto": {
+      "blob": "a6be823345eb09f6a9559f6a19d6b4249da32d49",
+      "bytes": 1317,
+      "sha256": "8b8c40a3664feeb122fcc83f6d1fcde74637f7ec56e89d7041ce44d12f168813"
+    },
+    "pkg/lib/pb/model/protos/localstore.proto": {
+      "blob": "099d1e01f50fc0889ccb0628bad610a401a21f99",
+      "bytes": 2354,
+      "sha256": "f86a00c309bc4a989f407d2a01bfc03f1d4033d1a2eefe58d8ead67f2718d223"
+    },
+    "pkg/lib/pb/model/protos/models.proto": {
+      "blob": "1d56550bab8b2813fef419309ed6f6c3bc4f4171",
+      "bytes": 56622,
+      "sha256": "c80b86f9680e1f25cf5e4fcbdb8f317a1273afdab5b2934bb3d9510742f0da31"
+    }
+  },
+  "native": "16c5d90bd3393dd19eac8e6f1a69875ea12e45d1",
+  "outputs": {
+    "clientlibrary/service/service.pb.go": {
+      "blob": "0774a473bc4417cbe6d9d071bcb3fcd7e6e0beac",
+      "bytes": 617849,
+      "native": {
+        "blob": "6353d9082a33e15109cf09d65b0ef11d1a4a8ab2",
+        "bytes": 618006,
+        "sha256": "e3dab1013887ee45b4f4d42127ec6663298960a77806a479e9ee8dcecd57cd34"
+      },
+      "nativeByteExact": false,
+      "sha256": "874944453a036a2a0a9ba2a5097ecced42e5919f8241ada93272b55a39e6c5d5"
+    },
+    "pb/commands.pb.go": {
+      "blob": "05062dfa49ac9c4bd8d1be486e17182867d60602",
+      "bytes": 8839043,
+      "native": {
+        "blob": "12c2ced9314b61bdd905fe1dad97bfcf24abc36b",
+        "bytes": 8840666,
+        "sha256": "8b6cf207c1d4e39214559c89e12ab286ac9ae957f302977229f5205f5a820cba"
+      },
+      "nativeByteExact": false,
+      "sha256": "c126c725129ca9a769fec9055df08c679f1a0577a2be4599af4006eeab44f1d1"
+    },
+    "pb/events.pb.go": {
+      "blob": "dbc877782eae795a797472e9548a53cee80ef4f9",
+      "bytes": 1744689,
+      "native": {
+        "blob": "2279b7f113129da32a137326c449db4defe78b03",
+        "bytes": 1745048,
+        "sha256": "193176bcb802bf4ddee2184d32db05d51d9adcc6fc3965c84da0da8419b20e2e"
+      },
+      "nativeByteExact": false,
+      "sha256": "a3e8346618af7a56e3df1e03737d057794e9411e2ba6de933fdd84fa36d777e4"
+    },
+    "pb/service/service.pb.go": {
+      "blob": "ca71df61c8b76b5fb11558b8014e8cacd4221e17",
+      "bytes": 646565,
+      "native": {
+        "blob": "407441a342a28bf680a8ba708c224c122bb06a54",
+        "bytes": 646722,
+        "sha256": "40dd161912ebcba2af7bfb6bb90b3d3348914b05d3a6ca1da33b7b1fbc67ac67"
+      },
+      "nativeByteExact": false,
+      "sha256": "c1608179695b4b56c317bef6736d3acf9dcda73ea59f59badb79bf867ee20bfe"
+    }
+  },
+  "phase": "baseline",
+  "producer": {
+    "blob": "8e1793d161a694b549b6f130400de0dd42bc1db6",
+    "bytes": 8103,
+    "sha256": "441e9970208cb280b26b39ff2ffa7fb8923d7f6d28927286e045a70b07443c3c"
+  },
+  "tools": {
+    "protoc": {
+      "blob": "dad8be88e13f1c64e4029b9f42f84f90f23bf641",
+      "bytes": 10300328,
+      "original": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/protobuf-tools-source01/bin/protoc",
+      "sha256": "855eca120edab40ed611f2b3a5da25a654d22fa4c757de128c7e1dfb70c4d4e7"
+    },
+    "protoc-gen-gogofaster": {
+      "blob": "c65a12a71f45c0b75f332dd86729252d939d8996",
+      "bytes": 7597713,
+      "original": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/protobuf-tools-source01/bin/protoc-gen-gogofaster",
+      "sha256": "b629afe949cf1c66786c7a268329760c2f50f7b7eb582570e038f9c828c6becb"
+    }
+  }
+}

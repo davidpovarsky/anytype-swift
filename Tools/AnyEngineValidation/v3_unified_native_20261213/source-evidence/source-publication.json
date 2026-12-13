@@ -1,0 +1,1439 @@
+{
+  "additions": 63,
+  "allOtherRefsUnchanged": true,
+  "baselineRawByteExact": false,
+  "baselineSourceEquivalentSHA256": "c8814d4a7fc5ba0438188401378788c496ee56270cd0046b4291f76a0240d018",
+  "branch": "refs/heads/codex/pinkha-v3-noga-unified-p2p-20261213",
+  "bundle": {
+    "bytes": 428037,
+    "path": "/mnt/development/projects/pinkha-noga-native-lan-49d39a71/evidence/upstream-composition/native-publication01/Pinkha_Unified_Heart_Any_GlobalP2P.bundle",
+    "sha256": "759de1c78e6c433bf2d0a23438302c30e671753886e920ea19b317abaf05bf64"
+  },
+  "changed": 158,
+  "commit": "de1ac2132439604a3e62fe141f8a1f781181afc5",
+  "commonAncestorWithUpstreamAsserted": false,
+  "componentCounts": {
+    "any": 1745,
+    "heart": 2871,
+    "sync": 581,
+    "workspace": 2
+  },
+  "deletions": 0,
+  "feature": "5e5c5ab0c93df687d2781c7c4de0af2016ca8a36",
+  "featureComparisonBase": "5ffd2854e89ccd723fee0106d8d2b6719f019481",
+  "files": 5199,
+  "lateOriginalFixes": [
+    "840697460588f3d2cf43ec6d5b878bdcc6fa0b5c",
+    "0ba57a410ead5db57d3af4ed118f60392e84ea00"
+  ],
+  "legacyGeneratedDocumentation": {
+    "disposition": "Retain original native reference byte-exact; full documentation generator not run in this source build. New canonical schema, generated Go API and original docs/AccountDeviceP2P.md carry the feature.",
+    "path": "heart/docs/proto.md"
+  },
+  "parent": "16c5d90bd3393dd19eac8e6f1a69875ea12e45d1",
+  "postimages": {
+    "heart/clientlibrary/service/service.pb.go": {
+      "before": {
+        "blob": "6353d9082a33e15109cf09d65b0ef11d1a4a8ab2",
+        "mode": "100644"
+      },
+      "blob": "23e666bcbeeb8e50c89410d1f4502633e6d8e87e",
+      "bytes": 619522,
+      "mode": "100644",
+      "sha256": "0bd46ed130bf6baad02917ee3f4431537ff36b3f17ea5bf32bfa556f18262c0e"
+    },
+    "heart/core/account.go": {
+      "before": {
+        "blob": "980260c9050a902ef8111edd5a4ddb4e6c610412",
+        "mode": "100644"
+      },
+      "blob": "ed1a682a3a066a554d44f98399cb79b981d932fd",
+      "bytes": 25843,
+      "mode": "100644",
+      "sha256": "72a5dea36cc06c9bcada2a3a0ec0bdb9986e87c94ff68e56450210d4af887dbc"
+    },
+    "heart/core/anytype/bootstrap.go": {
+      "before": {
+        "blob": "d6fa867869a7f71926619faca021ab7b8f5882d5",
+        "mode": "100644"
+      },
+      "blob": "d0992d625714e9e6dba6c57b933b530780c657f9",
+      "bytes": 16976,
+      "mode": "100644",
+      "sha256": "a9207a974009b49805927966083c79a792cbe2da5cf6e64f18d630d160a1cd80"
+    },
+    "heart/core/anytype/config/accountcreation.go": {
+      "before": null,
+      "blob": "b3916230cd39379deab6107e739fd538b42dfe51",
+      "bytes": 3431,
+      "mode": "100644",
+      "sha256": "6da1f97bc5ad2c741589b4e6a104a842d976fddb0aeafa6582d06e2f69b4ab0f"
+    },
+    "heart/core/anytype/config/accountcreation_test.go": {
+      "before": null,
+      "blob": "58a6143a3a13df61b5e27a36b5f93aed54d62506",
+      "bytes": 5663,
+      "mode": "100644",
+      "sha256": "6acc2c4ad8297f3ef5351d6a893d1e94d1fc5727f1204f2136d160b661e2c480"
+    },
+    "heart/core/anytype/config/config.go": {
+      "before": {
+        "blob": "f7929708f6b8a5ac3c3ee0f37dad60709d81fa9e",
+        "mode": "100644"
+      },
+      "blob": "f9f340cebd641fc418186f728b06fa5e652813bb",
+      "bytes": 21531,
+      "mode": "100644",
+      "sha256": "9506406d6797dcae5b2ddf9454118eff92752c74b7034c3fae8f871ba88ef888"
+    },
+    "heart/core/anytype/config/globalp2p.go": {
+      "before": null,
+      "blob": "018ce740a391e66a83dd1012aa891a17c5da14e5",
+      "bytes": 13885,
+      "mode": "100644",
+      "sha256": "7f15dc267221bfbbc6523db71635071cc938e0bec26b4da0686eaff640066979"
+    },
+    "heart/core/anytype/config/globalp2p_test.go": {
+      "before": null,
+      "blob": "33151acbf94678e3f10c9136a76612bd0e56e010",
+      "bytes": 15960,
+      "mode": "100644",
+      "sha256": "59b11d89908eb2bdf4efa54139db85ef1b5a890ce3c598e87c9fd989a19adc07"
+    },
+    "heart/core/anytype/config/markerfile.go": {
+      "before": null,
+      "blob": "aa409c2afa6cd826d6285dfbc84bdd86ab5f638f",
+      "bytes": 3815,
+      "mode": "100644",
+      "sha256": "e67240495fc17b028eb8a93b5ca61a45c8d774fbc529d30255afd9c764f74ded"
+    },
+    "heart/core/anytype/config/nodes/production.yml": {
+      "before": {
+        "blob": "cb0bc529fa93bb16a256ddaa2dc494379227314d",
+        "mode": "100644"
+      },
+      "blob": "831035ed8d4479b3079c6ded037386bf7070d9e7",
+      "bytes": 8110,
+      "mode": "100644",
+      "sha256": "03c447f07864c7e2c4f655296157f93edc34f3623c253ae9989339dd0a562c79"
+    },
+    "heart/core/anytype/config/nodes_cusom.go": {
+      "before": {
+        "blob": "3ea9170d5572d530ce39c64c67b050c040f0a7d5",
+        "mode": "100644"
+      },
+      "blob": "d576fa1a5b8e5e640c0d6614fa448d6e7768d856",
+      "bytes": 154,
+      "mode": "100644",
+      "sha256": "663966983e9dc855b1d4a0f152fd8942d71321c935c682ef053ba22bd094eb0f"
+    },
+    "heart/core/anytype/config/nodes_production.go": {
+      "before": {
+        "blob": "9f5e9212603bc896bd63b8ce9bbc0bcbb251bb7a",
+        "mode": "100644"
+      },
+      "blob": "640cae8f0b29fb482abaf0b20fece9089b1fbda1",
+      "bytes": 158,
+      "mode": "100644",
+      "sha256": "17eba5b55112bd2695a2794f300dbac95c09fbfeb3fefe4acf27a98ddd096730"
+    },
+    "heart/core/application/account_create.go": {
+      "before": {
+        "blob": "f37d02dd21df133ed35d563e96951ebed9948786",
+        "mode": "100644"
+      },
+      "blob": "0658f640945154dde99ff0631e7678ba511ff29e",
+      "bytes": 5794,
+      "mode": "100644",
+      "sha256": "3b32575bc8919f62f805a6cf64351eb80b7832cda8edd7c83b1cfa4ee4b509d3"
+    },
+    "heart/core/application/account_global_p2p.go": {
+      "before": null,
+      "blob": "5ac3d7229e8b23367daad9d4f151b9f30c1e994c",
+      "bytes": 1286,
+      "mode": "100644",
+      "sha256": "30c07e5979dd01d2493fc019d5d3a7f5f7cdf6d283db557c8d0fea64d6f17613"
+    },
+    "heart/core/application/account_select.go": {
+      "before": {
+        "blob": "2b2bfeeee3a9a37a0d7e1e72aba522c1727c08af",
+        "mode": "100644"
+      },
+      "blob": "fb65fe8e67764a92c7fd4f2427e4dfd32d59c45c",
+      "bytes": 6796,
+      "mode": "100644",
+      "sha256": "4b3e1a91a9542d61feec4b7060c5721413e3d70bc8a301160f58aa2d732a1b0a"
+    },
+    "heart/core/application/account_stop.go": {
+      "before": {
+        "blob": "dd1a43aea8c64134016941fb7e8bf2289ac591cc",
+        "mode": "100644"
+      },
+      "blob": "d8ae7694ae090d405cd87e8d8ecf896d35a795e1",
+      "bytes": 5494,
+      "mode": "100644",
+      "sha256": "183b95ba2af8ebaf1e6c191f46002bec61a6adda7e5bd532ba2ba92ee88bdec8"
+    },
+    "heart/core/block/editor/accountobject/accountobject.go": {
+      "before": {
+        "blob": "d74592fc15fdb5f05e13a18347a09d6bded2edbf",
+        "mode": "100644"
+      },
+      "blob": "5ca5d6bbc8d721c8924766b111503a5b8d4ef3f6",
+      "bytes": 12597,
+      "mode": "100644",
+      "sha256": "da2c491f94a72edb15d5e3ec38a0780b61760ee462852822b2ec3ecfb0d88f9e"
+    },
+    "heart/core/block/editor/accountobject/accountobject_test.go": {
+      "before": {
+        "blob": "a556539118cbd74f4fed73d2a0994e0ac7a9f5ad",
+        "mode": "100644"
+      },
+      "blob": "a33f92cb33b18a3f87a539176a4ad785fba829f0",
+      "bytes": 8983,
+      "mode": "100644",
+      "sha256": "11b35ec0fcbd3119e4491cabaee820734c6a16c745714a35d044ac2c709cc23a"
+    },
+    "heart/core/block/editor/fileobject/fileobject.go": {
+      "before": {
+        "blob": "7ffba19198624d2ed87f8f99941efeb0d55eb07a",
+        "mode": "100644"
+      },
+      "blob": "9f96e8b01ea10ef4effe789e46ef6a1d3746033c",
+      "bytes": 2523,
+      "mode": "100644",
+      "sha256": "b232f35a6534470fe56b5392cd3a269e34c16c8acdbe1c6cc70182c955e0e6eb"
+    },
+    "heart/core/block/editor/fileobject/fileobject_test.go": {
+      "before": null,
+      "blob": "8287cec1fa689511e9cf620292af408ee4e98ed5",
+      "bytes": 1054,
+      "mode": "100644",
+      "sha256": "1f77097f1916bbffbcf9c55e4599d27bb63e5a55331c481b27ae21af112d9d36"
+    },
+    "heart/core/block/editor/files.go": {
+      "before": {
+        "blob": "fab4e460b959435a96f6dd753178bea8d1a52deb",
+        "mode": "100644"
+      },
+      "blob": "bdf217ec056de3338874405bd97097434eae569e",
+      "bytes": 6715,
+      "mode": "100644",
+      "sha256": "af6cda47b8862f39063f2f9f896879e67cceb58b432dd0a1ab34190d28614278"
+    },
+    "heart/core/block/object/treemanager/treemanager.go": {
+      "before": {
+        "blob": "9a69612b94f9d16df85a1076d83be960fff44a19",
+        "mode": "100644"
+      },
+      "blob": "08d1a7755161544bcf568c7add7f645866c0bc2a",
+      "bytes": 5579,
+      "mode": "100644",
+      "sha256": "8173e2fc372f1a9e0210dae648b2bee10ee7d8981a54e5ff6134adf2f155bb0b"
+    },
+    "heart/core/block/object/treemanager/treemanager_test.go": {
+      "before": null,
+      "blob": "37f9b3d5c9386a8c48b2600605f024ecd0dace00",
+      "bytes": 2462,
+      "mode": "100644",
+      "sha256": "11a8b539628a6cf7c6c58b76f1144d029ce1e9c81fb04454aa7b83094996203b"
+    },
+    "heart/core/block/object/treesyncer/treesyncer.go": {
+      "before": {
+        "blob": "26cf90a4865fcaeca269c8efa1fd879f2fc6cd55",
+        "mode": "100644"
+      },
+      "blob": "2fde9459c7359d0d4fe11dd88b29c895ff2b0c57",
+      "bytes": 12505,
+      "mode": "100644",
+      "sha256": "7274b135ab32d50406679afd322854a7392f39c7274d00be7eb894caa8eb88bd"
+    },
+    "heart/core/block/object/treesyncer/treesyncer_test.go": {
+      "before": {
+        "blob": "1d396826c1ec8fb8d3f68effaf7d4e113f602a82",
+        "mode": "100644"
+      },
+      "blob": "1311e961534d809010cca388655029e23e3417fa",
+      "bytes": 16843,
+      "mode": "100644",
+      "sha256": "6bc65c6fe2ee5fb3115e0aa52f009edbf7aada7ed3623fc902502dd8636accb9"
+    },
+    "heart/core/core.go": {
+      "before": {
+        "blob": "09f84d0e45e1653616cec08f4ef238ccac8b49a7",
+        "mode": "100644"
+      },
+      "blob": "ba80a105911a40315b32380e5c44ed5fb6e970e1",
+      "bytes": 4064,
+      "mode": "100644",
+      "sha256": "68249fe12c1684588565bbf398b5d22a4fc5b5eefba1e65b01101d0d2092499f"
+    },
+    "heart/core/device/networkstate.go": {
+      "before": {
+        "blob": "ce364b129dd8b195ebf895994cd97aaa05b55eac",
+        "mode": "100644"
+      },
+      "blob": "40624cce9171e9058199aad53a5c143692e2c8e3",
+      "bytes": 23410,
+      "mode": "100644",
+      "sha256": "ed71efaa8d3d0c55258e730e23415b3daf290c2a62d618fc5ecd8cc9483ee36c"
+    },
+    "heart/core/device/networkstate_test.go": {
+      "before": {
+        "blob": "c35b4759f0c249c663ae9fbf09763c879764a740",
+        "mode": "100644"
+      },
+      "blob": "4e1496fe9377f648451c2a51f7895deedfce2ddb",
+      "bytes": 86167,
+      "mode": "100644",
+      "sha256": "223114ebf17d4869240e4fb597710b47050957744dca9f1ac5a5880faca89164"
+    },
+    "heart/core/device/networktype_carry_test.go": {
+      "before": null,
+      "blob": "5ac62c9acbe2222b2887ca667e3aeeb9f00523b6",
+      "bytes": 2651,
+      "mode": "100644",
+      "sha256": "29b64b1f2d9093a34e1004b115af485df5d47c5d51cc8491e6e42619a6084a25"
+    },
+    "heart/core/files/backupstate_test.go": {
+      "before": null,
+      "blob": "82c476b7e422e3135b0e87e5443c18bc07bafa30",
+      "bytes": 3416,
+      "mode": "100644",
+      "sha256": "4be217dc5cbe2ab5d0cb7c0a944057eaac779f2d4e9f71a24e9d6a71599a601e"
+    },
+    "heart/core/files/file.go": {
+      "before": {
+        "blob": "fe275f4ee2eb6e52df7477b87b2dbee476a5a94e",
+        "mode": "100644"
+      },
+      "blob": "469422737cb26fad347bc3746976d152e5380035",
+      "bytes": 6832,
+      "mode": "100644",
+      "sha256": "ac83033820835efbc5294f9217f6a14777f6a5464adff5b115685a56955ad7de"
+    },
+    "heart/core/files/filedownloader/service.go": {
+      "before": {
+        "blob": "1e3c502b64ca168303c0421d5053ef0f6d7a7367",
+        "mode": "100644"
+      },
+      "blob": "6b2185f99bd01766eac33c6d34fee281e6d32184",
+      "bytes": 10011,
+      "mode": "100644",
+      "sha256": "333f62defdb4f2ae40fb9d0a247e7128623016fa7f7899434336b38d4690c737"
+    },
+    "heart/core/files/filedownloader/service_test.go": {
+      "before": {
+        "blob": "e65f575b1d60cb6eac542d47ac9bfcfeddb12497",
+        "mode": "100644"
+      },
+      "blob": "4becfc84506ede75de46dcff986a8c1b1f75135f",
+      "bytes": 10067,
+      "mode": "100644",
+      "sha256": "277a3aab9cfb16d530a9cee0700b708e227d841831b0800b530246754e84362c"
+    },
+    "heart/core/files/fileobject/fileindex.go": {
+      "before": {
+        "blob": "8927f3214cccbf1133ac23b438e7a254f93b58ff",
+        "mode": "100644"
+      },
+      "blob": "697bc1c4fbcdad522dea8a84e72ef466a3586c4b",
+      "bytes": 8998,
+      "mode": "100644",
+      "sha256": "3e73ecaaea8ef46d9cc9d8f670221776af33d5fdefa40183e31ca2e496adc1e8"
+    },
+    "heart/core/files/filestorage/blockread_default.go": {
+      "before": null,
+      "blob": "e0e3fd1d00279e543257036dc59637d246b2947b",
+      "bytes": 123,
+      "mode": "100644",
+      "sha256": "75f1056a1db22fdd129aaface791de11639afb8bdbc2a01a074939a66ce518aa"
+    },
+    "heart/core/files/filestorage/blockread_integration.go": {
+      "before": null,
+      "blob": "0a406b91eac57ac2dd84076a63eab751ee448385",
+      "bytes": 356,
+      "mode": "100644",
+      "sha256": "8b4f88fdf6d2a45810c95443b77f658db20ad4a7074a0f472bb91a813926bc68"
+    },
+    "heart/core/files/filestorage/fileservice.go": {
+      "before": {
+        "blob": "4c9ee36f34f617ca0a7b0433b86c0d41d60c33a9",
+        "mode": "100644"
+      },
+      "blob": "d1bef1ae3579cbc2037b0357c6a35f21ea24357d",
+      "bytes": 5785,
+      "mode": "100644",
+      "sha256": "9dfccd3747b2de4790682ff835a18d81ccdaf5dc15a4bf0fb7001ccaa9139dec"
+    },
+    "heart/core/files/filestorage/rpchandler.go": {
+      "before": {
+        "blob": "fea29ee92eb5fd531da4c651b37d0127006989aa",
+        "mode": "100644"
+      },
+      "blob": "0f9da8b1789521356527218114de7b7964e4ba68",
+      "bytes": 4934,
+      "mode": "100644",
+      "sha256": "e8169b9c19cb6d21197ad4dfc891f2bc1a59383d507a049bae8c64e94f57f312"
+    },
+    "heart/core/files/filestorage/rpchandler_test.go": {
+      "before": null,
+      "blob": "53538e661cfa720fc246c0fb86a9d3b6af72adc9",
+      "bytes": 3334,
+      "mode": "100644",
+      "sha256": "a29f4bc173eadf6c4dabd9d940094655bdbbdf33f190d92dd7fa509bb0264c6c"
+    },
+    "heart/core/files/filestorage/rpcstore/devices.go": {
+      "before": null,
+      "blob": "72064919db3ec3730a02cb864d6ef2a8e87f350e",
+      "bytes": 6038,
+      "mode": "100644",
+      "sha256": "751b430ae3924e75da76cbee28792cdb6c2325fcb9fc7c7358ec9ea12a040dd5"
+    },
+    "heart/core/files/filestorage/rpcstore/devices_test.go": {
+      "before": null,
+      "blob": "9131fd9f878a515307cfdde3f1bfd3dd3b4a0a60",
+      "bytes": 10230,
+      "mode": "100644",
+      "sha256": "674033096845a391e711e7ae5fcb5206454a904d9e0234bd84921703356c441a"
+    },
+    "heart/core/files/filestorage/rpcstore/service.go": {
+      "before": {
+        "blob": "bc4c06c7efebac15463ec6533444970e2788db8b",
+        "mode": "100644"
+      },
+      "blob": "d3791cd45eb4eb0aaa287fd4e1796957c6e263f4",
+      "bytes": 1227,
+      "mode": "100644",
+      "sha256": "b5d7abf8fc7ba3857a659e46abdab6e75c831846b166dda2db5f4d54a0741972"
+    },
+    "heart/core/files/filestorage/rpcstore/store.go": {
+      "before": {
+        "blob": "3adb93ba5ded70100bbc137ffaa4012c17803285",
+        "mode": "100644"
+      },
+      "blob": "6836fa4b91061dfd0cac49a662929f2337bddd50",
+      "bytes": 32386,
+      "mode": "100644",
+      "sha256": "2e5f6daff31b19d62bf7929aef3089de0c884e41270cd7402fca9e0af0e78c71"
+    },
+    "heart/core/files/filestorage/rpcstore/store_local_test.go": {
+      "before": {
+        "blob": "ba3aa12a7d41bc7f8b57363bc4bedfd5c15b1fca",
+        "mode": "100644"
+      },
+      "blob": "174e1323c725800001f98cf1440e5ac428c390ac",
+      "bytes": 77173,
+      "mode": "100644",
+      "sha256": "6d6caa3bc8a93eceffee1a8aa9fcbeda32eff742da020f2eff1b3e219acf9c17"
+    },
+    "heart/core/files/image.go": {
+      "before": {
+        "blob": "ce339633268c3733bb3d90ebc79a1eb504020621",
+        "mode": "100644"
+      },
+      "blob": "ab0686b2c27ab7922d0d2450dd350e1376ee142e",
+      "bytes": 7809,
+      "mode": "100644",
+      "sha256": "31f3f0fddd10d611410e81b1c15be63bb8cc576c06c62e290dc7d7b72363f201"
+    },
+    "heart/core/peerstatus/devices_test.go": {
+      "before": null,
+      "blob": "e049e15ac4977005893fa5d5ef2b0b085ead5841",
+      "bytes": 4234,
+      "mode": "100644",
+      "sha256": "1411028756a5eaaa4b8d6e86d191456382275d5b5035b43f2eeac057b9987363"
+    },
+    "heart/core/peerstatus/status.go": {
+      "before": {
+        "blob": "ad6b0e1a1674a84d128d06728b58f68b125a6132",
+        "mode": "100644"
+      },
+      "blob": "18faa300d0c976331dc51c284d224fa93e9725ba",
+      "bytes": 11142,
+      "mode": "100644",
+      "sha256": "d83b3ca2019a81edb69e93901b73f200adbee2fc0c92b37781419b4ecddb1d36"
+    },
+    "heart/core/peerstatus/status_test.go": {
+      "before": {
+        "blob": "3cb933222cbc8bd4db39f38623dd17ab494e8bb7",
+        "mode": "100644"
+      },
+      "blob": "c1125cd406b9b6e582003f9f74ee0b572b197df1",
+      "bytes": 16151,
+      "mode": "100644",
+      "sha256": "aac03b9266c8e5f050f469e6e3a7b482f6d5eb9b03e5aa8062efb2379cb41da9"
+    },
+    "heart/docs/AccountDeviceP2P.md": {
+      "before": null,
+      "blob": "5504931651d399442402cc312d5d6849c21b30f2",
+      "bytes": 54503,
+      "mode": "100644",
+      "sha256": "f3e7eb31f3ab871df7f889285fc2cca272209d60976e76e43b9cedf2ab79d301"
+    },
+    "heart/go.mod": {
+      "before": {
+        "blob": "fe4d5d916544c1020eef2139107e94c85a86beba",
+        "mode": "100644"
+      },
+      "blob": "3cbfed17a1df877b8ff1bf40405dc28684acb1e0",
+      "bytes": 16507,
+      "mode": "100644",
+      "sha256": "399edd130f8931d729a1f132a276e5ccafd0822916688bd04439addc1e84ad09"
+    },
+    "heart/go.sum": {
+      "before": {
+        "blob": "650c5217d646052dafaecbb4f2c5fe78399e1850",
+        "mode": "100644"
+      },
+      "blob": "8ffb6a996d4b322db765e9105128252d41b86bbe",
+      "bytes": 142193,
+      "mode": "100644",
+      "sha256": "186ec37d1171b26fb9d0779c87c2d3e4a4ccb30ba73baa3da621992994b5ee28"
+    },
+    "heart/net/accountp2p/LICENSE-sdk.md": {
+      "before": null,
+      "blob": "0e17a2e4d3adf45379906050727d538e74bc3d1a",
+      "bytes": 1071,
+      "mode": "100644",
+      "sha256": "35f1ad54b34dffa2f34179178bc5e0781c7be05724fc7a37f2fbecdf4bc74dd9"
+    },
+    "heart/net/accountp2p/NOTICE.md": {
+      "before": null,
+      "blob": "746dda4ce04fdceacafdd4ce078df0b46eca24a7",
+      "bytes": 621,
+      "mode": "100644",
+      "sha256": "bbe98b507236d2c868af1d41b4ce6328bf4968e3c5ac1e9d43586ca591c7fed9"
+    },
+    "heart/net/accountp2p/accountlayer.go": {
+      "before": null,
+      "blob": "bab46a14ad312d9ff2f5dd3074091d5355338067",
+      "bytes": 19168,
+      "mode": "100644",
+      "sha256": "93caf0e7fc1305528e2ecb06d528d682c8824d248f397643d406ae7281124b44"
+    },
+    "heart/net/accountp2p/accountlayer_test.go": {
+      "before": null,
+      "blob": "6283e97796b74d9df6574e4ff909f0a4e6d1dafd",
+      "bytes": 19778,
+      "mode": "100644",
+      "sha256": "96d88d7f6db28354770d416ba916c7909dac06364c87154661303d4cc0b5fd01"
+    },
+    "heart/net/accountp2p/addrbook.go": {
+      "before": null,
+      "blob": "9bc4e0333abdab2267f9de664520ea472fa587d5",
+      "bytes": 6541,
+      "mode": "100644",
+      "sha256": "b4b66587052e92508dcf1c4831b5b3dab6139f79f2543a5a750714532d798128"
+    },
+    "heart/net/accountp2p/admission.go": {
+      "before": null,
+      "blob": "dcb840d9cb24ca387af20dda8a83b91ab0e426f8",
+      "bytes": 5099,
+      "mode": "100644",
+      "sha256": "668dcf69096a0daf7e1f6eaa73cbbbad7e3dd8b98930c398e84b610e593d6164"
+    },
+    "heart/net/accountp2p/connector.go": {
+      "before": null,
+      "blob": "dfcd60b2c38fbbb63a10558de3b0bfc633fa4013",
+      "bytes": 36732,
+      "mode": "100644",
+      "sha256": "6fac051e35dfaa2b7dfd9da8b8074db63aa356fdc9ccb350d7de7645d8e54f92"
+    },
+    "heart/net/accountp2p/headsyncstats.go": {
+      "before": null,
+      "blob": "7a879e00f1dfd886cad854d66fd39cbe01fccae7",
+      "bytes": 9642,
+      "mode": "100644",
+      "sha256": "c766113cbb6b99bcf79847e1ca532b7bbab4e0ffa233af7ef87f7b2cffdd127f"
+    },
+    "heart/net/accountp2p/integration.go": {
+      "before": null,
+      "blob": "6b2ff565257186d4f17fadf277955f5417b0a92d",
+      "bytes": 245,
+      "mode": "100644",
+      "sha256": "a9c792c0bb207800c55b55aed7182505f83eacca347eeca5e5cc4b3fe58ac28c"
+    },
+    "heart/net/accountp2p/internal/account/account_test.go": {
+      "before": null,
+      "blob": "6466f3ee41e03a1d251923ff3c0e94587c33e649",
+      "bytes": 13941,
+      "mode": "100644",
+      "sha256": "6d98ddbacfcedeb0eae68e4a02348621928604bcfa03cb16e7b72e26c0944330"
+    },
+    "heart/net/accountp2p/internal/account/client.go": {
+      "before": null,
+      "blob": "d600ea6a1eec33074b17627debef4a89333281d9",
+      "bytes": 6457,
+      "mode": "100644",
+      "sha256": "f2710b1531a37ae56fc32afa3eaafe660fb43254129fc537ad0e1a2895736067"
+    },
+    "heart/net/accountp2p/internal/account/record.go": {
+      "before": null,
+      "blob": "136b3cca5eb0966d4a9e97539a9aa1769fe18808",
+      "bytes": 14489,
+      "mode": "100644",
+      "sha256": "1cc0417536b859e3aa265814aa56c651b109df9e43f8f9ca45b43c5b3fe48e40"
+    },
+    "heart/net/accountp2p/internal/account/testdata/heart.pkarr": {
+      "before": null,
+      "blob": "ef72648ed5ad1ef6e281ed40da3920182bc5a4a0",
+      "bytes": 537,
+      "mode": "100644",
+      "sha256": "f288ab84871620ff7a1b84e539c1639d95b428eca31f8dd8b3c210a88327613c"
+    },
+    "heart/net/accountp2p/refusalwindow_test.go": {
+      "before": null,
+      "blob": "2f6f047a9eaa4e9ebd19eac0572d0391fc7e5877",
+      "bytes": 5091,
+      "mode": "100644",
+      "sha256": "3579bc7a0e0d8e1a74e3f437d134c877388d865ba82980360fe1a31dd5613f53"
+    },
+    "heart/net/accountp2p/review_test.go": {
+      "before": null,
+      "blob": "7a9a8792bd59ed8989409e9eedc4d76e507a8eda",
+      "bytes": 18026,
+      "mode": "100644",
+      "sha256": "74393e9b1b16105340bbcca6b03100cb3d1b45fd7eeeb72475e378676928d8aa"
+    },
+    "heart/net/accountp2p/round2_test.go": {
+      "before": null,
+      "blob": "89ffefa18476a5852c7fb227da44e215186d7e03",
+      "bytes": 37621,
+      "mode": "100644",
+      "sha256": "c41279b2298a897823bf9dd8dc36dc4bbc1a55baf656a0f5b44e2b48f89aa0c2"
+    },
+    "heart/net/accountp2p/service.go": {
+      "before": null,
+      "blob": "e36bc1f15f57443e42a61167dbb6e3854dfe173e",
+      "bytes": 20295,
+      "mode": "100644",
+      "sha256": "4bb32b6126fe3683467bae87ee4575e728d08f5c664e06fcaaabedd6755acd96"
+    },
+    "heart/net/accountp2p/service_test.go": {
+      "before": null,
+      "blob": "08f9f2f7621984f50e45848f30848774d51234d7",
+      "bytes": 30592,
+      "mode": "100644",
+      "sha256": "8e03ec5207eb1cc3a7e39bd092d0e4d00a3afae53f03f10804ff3634f637d7d6"
+    },
+    "heart/net/accountp2p/transport.go": {
+      "before": null,
+      "blob": "07a32afb9e0d23ce1949639a47a1c2a044b08ed2",
+      "bytes": 7040,
+      "mode": "100644",
+      "sha256": "b0a01acdc92a6338d30f31c312f7be6d615af9eaeeffd2446d31859c7d5e6352"
+    },
+    "heart/net/accountp2p/transport_test.go": {
+      "before": null,
+      "blob": "9f378ab0295f2bc4298dd7caa4897db6424162f7",
+      "bytes": 8833,
+      "mode": "100644",
+      "sha256": "d28a8a9c92f029652a267054ee215df6092ddb2c133047bf84ea26198fc2be55"
+    },
+    "heart/pb/commands.pb.go": {
+      "before": {
+        "blob": "12c2ced9314b61bdd905fe1dad97bfcf24abc36b",
+        "mode": "100644"
+      },
+      "blob": "c7d684bf7be77fb2a25002f272fbc02d781e3049",
+      "bytes": 8860808,
+      "mode": "100644",
+      "sha256": "eea72baae711b02b0b23ebfdc8335df0c6c1a39a92cceeab1e61586b63e175fd"
+    },
+    "heart/pb/events.pb.go": {
+      "before": {
+        "blob": "2279b7f113129da32a137326c449db4defe78b03",
+        "mode": "100644"
+      },
+      "blob": "eec9d217fd194ae32e0bdd9040a4fa9674dfc571",
+      "bytes": 1747887,
+      "mode": "100644",
+      "sha256": "976a22b5c2db3edba615cb43e72a9eb9e25e929cf6f4d2a4d2950c17c6b60dab"
+    },
+    "heart/pb/protos/commands.proto": {
+      "before": {
+        "blob": "16488b9813ff57c161c36a84f75c7c3dbb930aa6",
+        "mode": "100644"
+      },
+      "blob": "e8e63bc1cffe337890199cf283b7eb602c2561f1",
+      "bytes": 327497,
+      "mode": "100644",
+      "sha256": "b65638fc6bebfb8376785e16ea4f17d6570c1f43b95df7b4015749e73060907b"
+    },
+    "heart/pb/protos/events.proto": {
+      "before": {
+        "blob": "1472026cf360db186cf65c454af8879f6f8d2507",
+        "mode": "100644"
+      },
+      "blob": "9256e2f6aaddedcf0cbd5bed9986c8c8b3860d01",
+      "bytes": 52977,
+      "mode": "100644",
+      "sha256": "4c60b52033c9c2314ecc2461a8c19dbedf20c3ccbe3b0cbbddbd7652a7168361"
+    },
+    "heart/pb/protos/service/service.proto": {
+      "before": {
+        "blob": "91e9eaad63f0413f7dc6033ad970908634244145",
+        "mode": "100644"
+      },
+      "blob": "c913141fb88923f2fdba8aa69afb6afd484b3811",
+      "bytes": 49334,
+      "mode": "100644",
+      "sha256": "0250e4d09b30d88c87efb7d009f835243acd915d3d047ba556707751041afe1b"
+    },
+    "heart/pb/service/service.pb.go": {
+      "before": {
+        "blob": "407441a342a28bf680a8ba708c224c122bb06a54",
+        "mode": "100644"
+      },
+      "blob": "141f890cd58215262cc9386b2116c515c68a6f89",
+      "bytes": 648302,
+      "mode": "100644",
+      "sha256": "33ccb7468f9ceab96032867597ba5297c6be843714bf88e4f2a0abb56f22fa5e"
+    },
+    "heart/pkg/lib/core/wallet.go": {
+      "before": {
+        "blob": "42f5db1beb2cb9be717af990ac005b75d51f69b8",
+        "mode": "100644"
+      },
+      "blob": "5a56a1f6d94f48b86cf2f58f71138c957166f0b9",
+      "bytes": 3890,
+      "mode": "100644",
+      "sha256": "eaffdd11300a0f1db0fd919b4b79076436e2a1ca875ec784eeedfc380671762c"
+    },
+    "heart/pkg/lib/core/wallet_newrepo_test.go": {
+      "before": null,
+      "blob": "6b9927d8a75667a324340b2f1eeb8912bd653f4e",
+      "bytes": 1869,
+      "mode": "100644",
+      "sha256": "05b46486790a41c647c49b024cfbaba30c2af1dd436c2e7081b0400de4b044fe"
+    },
+    "heart/space/init.go": {
+      "before": {
+        "blob": "ae166f565a53adde04620ed83639646356b00f0b",
+        "mode": "100644"
+      },
+      "blob": "1e31cb9469b3729c8604b674d766ad2170020367",
+      "bytes": 2663,
+      "mode": "100644",
+      "sha256": "5ffa4f471720cd7415a0a3eeb9be4e426ad4be4abb9ba400624be1ce2ed39ded"
+    },
+    "heart/space/service.go": {
+      "before": {
+        "blob": "485696711c2b02ecc6f1dcf425970e3d6a5b48f7",
+        "mode": "100644"
+      },
+      "blob": "491dbbb641c71f6f60d18a76eb921a3020ea4305",
+      "bytes": 44790,
+      "mode": "100644",
+      "sha256": "863af816045768b401a6c6ab72794843d154270bce40d4bb2525a807ed2fba93"
+    },
+    "heart/space/service_test.go": {
+      "before": {
+        "blob": "32d27d70f55cf63bae146dcda10e048566efa63d",
+        "mode": "100644"
+      },
+      "blob": "903a66f024cd15f30b9f0d09a8dfc2fd6346f72e",
+      "bytes": 50228,
+      "mode": "100644",
+      "sha256": "29ecdb9e02f85a60602c0793bda4a6d8f40da3b368f5271cf2e6826efd18698e"
+    },
+    "heart/space/spacecore/accountpeers.go": {
+      "before": {
+        "blob": "e4b9a27bb2c935bbce0b7355a698dd78d8416094",
+        "mode": "100644"
+      },
+      "blob": "e64aac7d4b87a676b0562a5c65f6b0b8cc085b16",
+      "bytes": 9827,
+      "mode": "100644",
+      "sha256": "6b1a99c5ccb43fb27a1d63b429086750be876e0bfb421e0b22da510b795f38cb"
+    },
+    "heart/space/spacecore/accountpeers_test.go": {
+      "before": {
+        "blob": "e63e181659eebcc4f0c604a722e0302ceb859bd9",
+        "mode": "100644"
+      },
+      "blob": "10b6d67e3fb788042b2c86b7a45e0032218ac468",
+      "bytes": 14107,
+      "mode": "100644",
+      "sha256": "7c469dc7857c3959b05bc4d2bde6b7dcb49953cd47b4e65a51b010433c3712d1"
+    },
+    "heart/space/spacecore/devicepeers.go": {
+      "before": null,
+      "blob": "32e45efbdc43540be337a5fdfada32bd0ae5978d",
+      "bytes": 13026,
+      "mode": "100644",
+      "sha256": "af6b9f47506c5772caa5d84d9f6dde219922ed02b71b7c5ab475714d6cb5d9dc"
+    },
+    "heart/space/spacecore/devicepeers_test.go": {
+      "before": null,
+      "blob": "dad88be309e3fe9ef0cff99771c5e1877c7c779e",
+      "bytes": 19329,
+      "mode": "100644",
+      "sha256": "aabf48bae239c934b912c818abae9c506b62fb5bd51df7fed57d809ae97b7f53"
+    },
+    "heart/space/spacecore/mock_spacecore/mock_SpaceCoreService.go": {
+      "before": {
+        "blob": "eba073ecae45e3f6131ec03883540c448ffde1f2",
+        "mode": "100644"
+      },
+      "blob": "f103d7321bd4c69c431ac4b854ac289f33d4ac7b",
+      "bytes": 24752,
+      "mode": "100644",
+      "sha256": "ecdc4d1a7f52a0940f68ed70541541471a67bc2a73f1523aa51fb3d8391d49a2"
+    },
+    "heart/space/spacecore/peer.go": {
+      "before": {
+        "blob": "9a8d68623092688a3d345d889daee7f590e55ba2",
+        "mode": "100644"
+      },
+      "blob": "85d7181661518badd393b6c5f2b187c431f58a7d",
+      "bytes": 11884,
+      "mode": "100644",
+      "sha256": "9a2ec2658143c142c763613151e5b75cfcf1ccc387b0cdf4eaf05bbc829b7a26"
+    },
+    "heart/space/spacecore/peermanager/devices.go": {
+      "before": null,
+      "blob": "6352b5b6d33ec1d45888af8f31b79a4d72006bdf",
+      "bytes": 11464,
+      "mode": "100644",
+      "sha256": "d0d87b92e22ffaf16aa5c09fbdee04816c877c3689e891947871c18f83230e69"
+    },
+    "heart/space/spacecore/peermanager/devices_test.go": {
+      "before": null,
+      "blob": "56d3800b91fade682a8dbab726b90be0380e3e12",
+      "bytes": 23537,
+      "mode": "100644",
+      "sha256": "6252b256c993b66e9fbe0e78fda4df9b6ec8178f577ca1b8ffd405990932d163"
+    },
+    "heart/space/spacecore/peermanager/leases.go": {
+      "before": null,
+      "blob": "4de342e8709dc8a4b39ff488c2a566a614df3540",
+      "bytes": 14634,
+      "mode": "100644",
+      "sha256": "55d06b75f954e94dbb7431031ba5ae12f54b5951b7f8ed3feffefd7ac6123c98"
+    },
+    "heart/space/spacecore/peermanager/leases_test.go": {
+      "before": null,
+      "blob": "b0b9b5ace7c9d456b04272e401c9b878b5d3a93e",
+      "bytes": 15207,
+      "mode": "100644",
+      "sha256": "1b180e29cefbfb9c6d5b1965e9e47ea713e104d87f537d4a9612923421dd29a2"
+    },
+    "heart/space/spacecore/peermanager/manager.go": {
+      "before": {
+        "blob": "8e3c1ae524335f0fff7de664b4c5f3a14788a403",
+        "mode": "100644"
+      },
+      "blob": "98d810da0dbf66c5fd09e4b2dacf54ea09e10778",
+      "bytes": 30294,
+      "mode": "100644",
+      "sha256": "1335ae41880ccce67da08ea967946c04ca0118e6d199654309e5e8c187d9d362"
+    },
+    "heart/space/spacecore/peermanager/provider.go": {
+      "before": {
+        "blob": "bd6cdc70f875a8d07c4f7907020233c9d32f6c9b",
+        "mode": "100644"
+      },
+      "blob": "f8a1e6a2d5a2eae624b4aba2e90b4d64ee780b07",
+      "bytes": 9316,
+      "mode": "100644",
+      "sha256": "aeca34bb00e774082eb9893e8b09cf9d54bf7121d06dd4e8c0f2c85e21a8c5d0"
+    },
+    "heart/space/spacecore/peerstore/peerstore.go": {
+      "before": {
+        "blob": "b981291c46d5477b52a54aa8ce1816ce8e2d5856",
+        "mode": "100644"
+      },
+      "blob": "303e009f0e1c819e228972ce7504290945482c22",
+      "bytes": 7432,
+      "mode": "100644",
+      "sha256": "05432dabff952b94b9d3350dfc14d46221245b00b036d6b373b16d0a6637d16c"
+    },
+    "heart/space/spacecore/pulltracker.go": {
+      "before": null,
+      "blob": "dcc21601f86107e4e7f1f1e8bf9fd492c0cb5c6f",
+      "bytes": 3301,
+      "mode": "100644",
+      "sha256": "28250ef22925a9bffefc2de31f46ccd76afa720e10ba503ee348f0d1803ba0bf"
+    },
+    "heart/space/spacecore/pulltracker_test.go": {
+      "before": null,
+      "blob": "08884b909fce1d53fb6e7282094b5a75646240b7",
+      "bytes": 2917,
+      "mode": "100644",
+      "sha256": "ddcd351067b71f4c3ce5815b25f22bf9ac9d3dbc93d996386627057f0a808900"
+    },
+    "heart/space/spacecore/reexchange.go": {
+      "before": {
+        "blob": "896af6b579f0e3e50159cba65cc4c87093bf6f32",
+        "mode": "100644"
+      },
+      "blob": "ad2d5fd6404026b2c066336b420573cb70331248",
+      "bytes": 4064,
+      "mode": "100644",
+      "sha256": "ff228ff8380e21c5537b34e6bbf95d475357ff024209106b8b88e492229f58c3"
+    },
+    "heart/space/spacecore/rpchandler.go": {
+      "before": {
+        "blob": "2eef8d820a8291abf999f8f9b9b0ceb9ccd1a7b7",
+        "mode": "100644"
+      },
+      "blob": "bc68580f5507504a991f219b0a0c82744ba1be4c",
+      "bytes": 10866,
+      "mode": "100644",
+      "sha256": "d93f10cb119670bc1ff0b4c3b708e73c37f54fff0862d62d65bb55313e3781fc"
+    },
+    "heart/space/spacecore/service.go": {
+      "before": {
+        "blob": "1e9e4d24579d99371a093b6b73d822f179082273",
+        "mode": "100644"
+      },
+      "blob": "c36eddfa65f4ff999ffdbf2f0c2d81e388ace6b4",
+      "bytes": 17788,
+      "mode": "100644",
+      "sha256": "57fc650e07d643185daf32cf849bfa6cb477f751924a588c9ef0dcc0d6f74074"
+    },
+    "heart/space/spacecore/spaceexchange.go": {
+      "before": {
+        "blob": "508ae024e2d578239db57c90a8e5645e33f53901",
+        "mode": "100644"
+      },
+      "blob": "872678641f2af26f10b9221157a5144b070119ed",
+      "bytes": 2951,
+      "mode": "100644",
+      "sha256": "04c7c955fb33efdfbbe5dc3e985f87a9e2b847fe8b86cee2b9a50b9a44da6c5e"
+    },
+    "heart/space/spacecore/spaceid_test.go": {
+      "before": null,
+      "blob": "4198150900ba9bcb67468ca2bcfcf38b33dae15a",
+      "bytes": 1820,
+      "mode": "100644",
+      "sha256": "f7151b0e8c2a61c8e9299f27a271a2da6ccb4c9af4ccd514b51c98123c2b27a6"
+    },
+    "heart/space/spacecore/storage/anystorage/expectedspace_test.go": {
+      "before": null,
+      "blob": "e91ac318f1ab4104d64ce345f90f0ecc304906e8",
+      "bytes": 3051,
+      "mode": "100644",
+      "sha256": "f4367089e7367b19e6f53c8ed4e648492d9869f4a57c7b57978def6216e82c6b"
+    },
+    "heart/space/spacecore/storage/anystorage/storageservice.go": {
+      "before": {
+        "blob": "0423d4b45be09ef98bdee276da2c22312dba1b82",
+        "mode": "100644"
+      },
+      "blob": "dc04e569533d0ce92d4f50bf0bb87edf27bac3ed",
+      "bytes": 24987,
+      "mode": "100644",
+      "sha256": "382706b33b9614aa501ee2702a2986231a01074e959c2d58a861a1b0b22db232"
+    },
+    "heart/space/spacecore/streamopener.go": {
+      "before": {
+        "blob": "38088b51c661de0b840613857810ff07cdaddaae",
+        "mode": "100644"
+      },
+      "blob": "5fdc9127f25aead6ef9ed0d09371563694d4a812",
+      "bytes": 6223,
+      "mode": "100644",
+      "sha256": "d360becd4fdffe54d9e965a6d562172a41d4eb7d4557b6c6e1ddc39a0f7ba5f4"
+    },
+    "heart/space/spacecore/streamopener_test.go": {
+      "before": null,
+      "blob": "df94072993db8f4b76bd238568491c85ed207a3b",
+      "bytes": 10006,
+      "mode": "100644",
+      "sha256": "6f50cd54fdacd31cab2b56dcbd82b0e0d4b79170b7519c6e66adba1778155bc3"
+    },
+    "heart/space/spacedomain/spaceid.go": {
+      "before": null,
+      "blob": "8b9bc2870af131825ba7b603e247c0a9b4066150",
+      "bytes": 914,
+      "mode": "100644",
+      "sha256": "57cdb860f3fad9f45dd42e0012a61f2cc8d6d2111ef757f3833d7f85d0887873"
+    },
+    "heart/space/spacedomain/spaceid_test.go": {
+      "before": null,
+      "blob": "acfb1b7670f548443df84710c114e1f01bb7993b",
+      "bytes": 904,
+      "mode": "100644",
+      "sha256": "e8176965c6cf589392aa07064d0db18fe2123bb4dfb3985553a0c7978d9ec15f"
+    },
+    "heart/space/spacefactory/spacefactory.go": {
+      "before": {
+        "blob": "927bd5423fee2e5a677673488c4a24f5445fff76",
+        "mode": "100644"
+      },
+      "blob": "c837c38f5174beb835532fdc06e762ab3049b861",
+      "bytes": 16928,
+      "mode": "100644",
+      "sha256": "f6cb3d14213dfd7de8db474fe69cc4b6b6d4d52f067c9a472296cec01bd6d915"
+    },
+    "heart/space/spacefactory/techspace_test.go": {
+      "before": null,
+      "blob": "7a33f6220ef2f3f2027d8ee4da65a4a434ebde9b",
+      "bytes": 1613,
+      "mode": "100644",
+      "sha256": "a3deb6c53c945a5de34a827b76a8d31caa1ad112ef1f082d9bc51f2e3f456fe8"
+    },
+    "heart/space/techspace/accountobject_test.go": {
+      "before": null,
+      "blob": "961406f1778e2a4d9feeb8415b604caca39163b5",
+      "bytes": 16368,
+      "mode": "100644",
+      "sha256": "332c7a961b931a71f22bb65560f9803e3b740dc6b59507bb9e938a5231732da7"
+    },
+    "heart/space/techspace/mock_techspace/mock_TechSpace.go": {
+      "before": {
+        "blob": "48ff7b881433c55c64b60176f9e2087e24d4add8",
+        "mode": "100644"
+      },
+      "blob": "3761b85efa41e3dfcba30356fe7214bec6066a73",
+      "bytes": 31375,
+      "mode": "100644",
+      "sha256": "154246bf65c986f5857ef3fa1a105e497cb7baf539177515b150aa18eabb482f"
+    },
+    "heart/space/techspace/techspace.go": {
+      "before": {
+        "blob": "c3f586f2bb027266680ea10ea30f3eede6787e97",
+        "mode": "100644"
+      },
+      "blob": "d56c9565dd236771de4204e4e6e35001fb5897b5",
+      "bytes": 23346,
+      "mode": "100644",
+      "sha256": "5c0cd2f25928244678fbaabd9d98cbfece06bd22f845874a6efd04ae2eee722d"
+    },
+    "heart/space/techspace/techspace_test.go": {
+      "before": {
+        "blob": "2689ce99518c7620421c956bfb22b0bfa5bbf514",
+        "mode": "100644"
+      },
+      "blob": "055bfc5940613f1bf69b2f21368147df0acf40cd",
+      "bytes": 10284,
+      "mode": "100644",
+      "sha256": "387d1b3fdbc647d2fc37ce090b98259eb25b56d764f4702569361efca9193138"
+    },
+    "heart/tests/accountp2p/README.md": {
+      "before": null,
+      "blob": "734e27d3f8ef5796f75bfa00a8486f7002b1214a",
+      "bytes": 3270,
+      "mode": "100644",
+      "sha256": "4f4ca163c56d7d109173d8159b2c572c384bff723817e6b1b0914e551084967c"
+    },
+    "heart/tests/accountp2p/harness_test.go": {
+      "before": null,
+      "blob": "b2b1ddd605f04017f81a077170e936cc523a091a",
+      "bytes": 18387,
+      "mode": "100644",
+      "sha256": "c212269e45825bcb1afe7deae3f24bbc645a59bed55f81a2253e75c092f2db91"
+    },
+    "heart/tests/accountp2p/lan_test.go": {
+      "before": null,
+      "blob": "46e5a63abd92bc6aec29f95b74760403c0f65b78",
+      "bytes": 1763,
+      "mode": "100644",
+      "sha256": "b0db8b9fe9cad8088700548b3a9640daf134964d202358a2af7fd46e74d52415"
+    },
+    "heart/tests/accountp2p/node_test.go": {
+      "before": null,
+      "blob": "ffa10efb19b1aab69b76a0d25a844d5c94ff06a1",
+      "bytes": 5554,
+      "mode": "100644",
+      "sha256": "82d3200206d4ea9842aef691bc59066b7332172a977442256fbb916f0ba75f60"
+    },
+    "heart/tests/accountp2p/scenarios_test.go": {
+      "before": null,
+      "blob": "bd7ab9bb135e2f30b9eed7ecac28b2782a70b492",
+      "bytes": 10009,
+      "mode": "100644",
+      "sha256": "c9af0700385ab15772d4643191eca95579691d525d22ce18e09173fe77f76485"
+    },
+    "heart/util/privatefile/file_test.go": {
+      "before": null,
+      "blob": "3fd2701a83278d6ff474f8dadb6e65f5a4a39abf",
+      "bytes": 518,
+      "mode": "100644",
+      "sha256": "312cecaabeecd0ea917607bcf707d40be376008ae11f06a88678134ed09fe776"
+    },
+    "heart/util/privatefile/file_unix.go": {
+      "before": null,
+      "blob": "59295a6c226d80a92d6e9ae1ca4d23a139da8d64",
+      "bytes": 1856,
+      "mode": "100644",
+      "sha256": "ff47e7d0d28334dea977015f20eff17ea3473a2dafc4d83354289e6f607c9e54"
+    },
+    "heart/util/privatefile/file_unix_test.go": {
+      "before": null,
+      "blob": "df47e53f3a603a572b99006d3063d61b303cd701",
+      "bytes": 2219,
+      "mode": "100644",
+      "sha256": "9e56014c48c9b21c44a26ddf51f766e3920b91f64fdfb7a334938b568eb79ebc"
+    },
+    "heart/util/privatefile/file_windows.go": {
+      "before": null,
+      "blob": "e1fbb5b31229a817f804cd09a75060b88e77453d",
+      "bytes": 2233,
+      "mode": "100644",
+      "sha256": "5342f14ce26a4213a1f32e75112da2aab502ebce4532af5d0952770a4b820f27"
+    },
+    "sync/acl/acl.go": {
+      "before": {
+        "blob": "132a48fd9a8eb34f417a39a2e8fe7d2d77fc6437",
+        "mode": "100644"
+      },
+      "blob": "151908ef51820849f9d4c28db34139deafe42612",
+      "bytes": 6809,
+      "mode": "100644",
+      "sha256": "036161f5a24211b5ce2c34d75c4f6680a71282e0e827cde68bcf2bff1ac66cc5"
+    },
+    "sync/acl/acl_test.go": {
+      "before": {
+        "blob": "108ced6a7838f9c3c2909df0e844a57d9010f56d",
+        "mode": "100644"
+      },
+      "blob": "dad3cd1dfe4651d637c1ca4dd134957eb9e96c3c",
+      "bytes": 9851,
+      "mode": "100644",
+      "sha256": "5609ef9f5f4d622f686eb8b00ac44c42277a353b603ef6f229238c213a21e0c7"
+    },
+    "sync/app/ldiff/diff.go": {
+      "before": {
+        "blob": "da719aaea30ae23692eeca906b67eaab2618ebff",
+        "mode": "100644"
+      },
+      "blob": "fca777c4ca48ccee4ff1b8d73a7e1b133086922c",
+      "bytes": 12666,
+      "mode": "100644",
+      "sha256": "692d693af206c2eb922321d8880530a6966b5386517045ad5502513d165c3903"
+    },
+    "sync/app/ldiff/diff_test.go": {
+      "before": {
+        "blob": "9e651526616b3891980ab4455d83b5a1dd70a8dc",
+        "mode": "100644"
+      },
+      "blob": "a3e25f36e79a3d39101248b5acd26a8bdac6cc89",
+      "bytes": 19804,
+      "mode": "100644",
+      "sha256": "9a57d08b8b3dcfc3480064dee2197674f11c1b8ae777079ffd2b3e0cce58e5ac"
+    },
+    "sync/app/ldiff/hashrange.go": {
+      "before": {
+        "blob": "879344e7d7df8b79fdea69ddad3079aefad7f007",
+        "mode": "100644"
+      },
+      "blob": "c6e1030fc9ffb2953000a8c1baee4c11ff8d16d5",
+      "bytes": 6100,
+      "mode": "100644",
+      "sha256": "619899938c9f960b8e23064bb22fe8196bf9aacc1fc3bf95b8820afc6b3330fe"
+    },
+    "sync/app/ldiff/hashrange_test.go": {
+      "before": null,
+      "blob": "8df7add598bad1ffd4278743674b1f9b9404df85",
+      "bytes": 13591,
+      "mode": "100644",
+      "sha256": "480f27f07f9f0678531422322d70cd622f0bf0f66df6bf0e7e066268cc307ffa"
+    },
+    "sync/app/ldiff/mock_ldiff/mock_ldiff.go": {
+      "before": {
+        "blob": "b4113335d3870320d80e26df23234da8bd3b9f57",
+        "mode": "100644"
+      },
+      "blob": "3d4bc8baf5e9d1e4afe4fb5997fa5afb52015a1f",
+      "bytes": 7638,
+      "mode": "100644",
+      "sha256": "594a2c71db73f536bea0cb19c56ef47fbd8d24d574856feb192c132bba5e818a"
+    },
+    "sync/app/logger/log.go": {
+      "before": {
+        "blob": "77668ad45826227e7165b04626539afa38b3f1c7",
+        "mode": "100644"
+      },
+      "blob": "581f0a9a439635b0d43aa288a205884f79bb7617",
+      "bytes": 3165,
+      "mode": "100644",
+      "sha256": "4e05430352c6ee4a2904847673281c76c96d12216a1640a67f361d0143ee577e"
+    },
+    "sync/commonfile/fileproto/fileprotov2/filev2.pb.go": {
+      "before": {
+        "blob": "fd252132d0006837fe1df5a329c5df3bb467c38a",
+        "mode": "100644"
+      },
+      "blob": "9417de8eae11a265b1186af0150dc53d45ecf844",
+      "bytes": 50830,
+      "mode": "100644",
+      "sha256": "e3c4b63419443c21dd5cbcf635ff2fc3235f8775dc31a1935c216b5a7e2a5e88"
+    },
+    "sync/commonfile/fileproto/fileprotov2/protos/filev2.proto": {
+      "before": {
+        "blob": "67dcf3d1a2630ac9b5bc11327b0e3a39cf56a275",
+        "mode": "100644"
+      },
+      "blob": "a5d209fc1720e22e01e8597f856f682357527da4",
+      "bytes": 10991,
+      "mode": "100644",
+      "sha256": "0ce51c8f2dff987a178cf56c7546f0a30abfde8551f2415a8fbb5539727bbbe2"
+    },
+    "sync/commonspace/deletionstate/deletionstate.go": {
+      "before": {
+        "blob": "c37251b0e8464ca4277c801a1fe46917a2f80e26",
+        "mode": "100644"
+      },
+      "blob": "2be6b6ad6c5f1ba1ad1b1e4d94093715e38297bc",
+      "bytes": 6910,
+      "mode": "100644",
+      "sha256": "2a6556c4946f6a7c458faf8f8371de02bf97d3a47c322727fbc8e46f3ef5a5d8"
+    },
+    "sync/commonspace/deletionstate/deletionstate_test.go": {
+      "before": {
+        "blob": "45cf4ad872f14a858ddc6a2e4bcf3b38933c8472",
+        "mode": "100644"
+      },
+      "blob": "26a6fa77d4324b587872c018d50263684929c77f",
+      "bytes": 16821,
+      "mode": "100644",
+      "sha256": "d40de1f6e396d78976084d40d7e54b957b43ce788136c8b72ed9df5f76b3f313"
+    },
+    "sync/commonspace/headsync/diffmanager.go": {
+      "before": {
+        "blob": "8c85539a2467b243c925eb3dd8cf97d2fc3bcac2",
+        "mode": "100644"
+      },
+      "blob": "52225542309331ec773d133c720c13fea52a4e1e",
+      "bytes": 4998,
+      "mode": "100644",
+      "sha256": "ee7126cd2382701f604e8067ec95d1d990b253f2ed4f8ff977d92a972fe5488e"
+    },
+    "sync/commonspace/headsync/diffmanager_test.go": {
+      "before": {
+        "blob": "94e1984ec46e01dabd7b94deb46a0c86b24625ab",
+        "mode": "100644"
+      },
+      "blob": "3d6baa7622d45c646cc2b2f8ed84ec8c97e6b173",
+      "bytes": 18995,
+      "mode": "100644",
+      "sha256": "0f4663c720836377f814084ec108fbcfd8c7ffea947fcbe70917649536f51df5"
+    },
+    "sync/commonspace/headsync/diffsyncer_test.go": {
+      "before": {
+        "blob": "54fea011cfdaf5d8042716b4bf0330120daf4e29",
+        "mode": "100644"
+      },
+      "blob": "23f0197558eabf529e7a48b7ee3e347b5ad9f9c2",
+      "bytes": 16936,
+      "mode": "100644",
+      "sha256": "8600c83f9a7c6365e57113ff09eda564fa655e9498047b69f1c1c1401d59b258"
+    },
+    "sync/commonspace/headsync/headstorage/headstorage.go": {
+      "before": {
+        "blob": "fb2e52085d867704aadceb2557bd1120bac00d1b",
+        "mode": "100644"
+      },
+      "blob": "111708bfe9380c885d31df90d7b74ab5eba495cd",
+      "bytes": 8557,
+      "mode": "100644",
+      "sha256": "0058a12c20f8d14845b7e0dc9300ac87121e31e4f165901c9b5b8024e9b3e3d4"
+    },
+    "sync/commonspace/headsync/headstorage/headstorage_test.go": {
+      "before": {
+        "blob": "c30d47957420828d0084ee9a37a9cac99d023d2b",
+        "mode": "100644"
+      },
+      "blob": "1bda6a4639fbac10c5353b6b1634f924936c1e7e",
+      "bytes": 5214,
+      "mode": "100644",
+      "sha256": "0d71ce4f8f50eacaef2496fde4e10575f638d601805d6f8e419347d548760475"
+    },
+    "sync/commonspace/headsync/headstorage/mock_headstorage/mock_headstorage.go": {
+      "before": {
+        "blob": "25ddaff288930fa4493e8993e6d75a50ababcb66",
+        "mode": "100644"
+      },
+      "blob": "de4c832a67889bebfb2f562a52ace59a3498741f",
+      "bytes": 6791,
+      "mode": "100644",
+      "sha256": "81cb52cb03abb349835a4335b9478a73f7d244adc4179d4b24a69ff5c91977dd"
+    },
+    "sync/commonspace/object/tree/objecttree/storage.go": {
+      "before": {
+        "blob": "550289c524dc2ae67c52dbe2fcb39d9141a3ee98",
+        "mode": "100644"
+      },
+      "blob": "ade7b040bd8253d93196a72e7fd86237b927030d",
+      "bytes": 13170,
+      "mode": "100644",
+      "sha256": "fb80edbf7d4f84e1d42d5bbb71456ef23f0ba8915fb3c86bff27235a03913bad"
+    },
+    "sync/commonspace/object/tree/objecttree/storage_test.go": {
+      "before": {
+        "blob": "0e566a14e18833aab705dfd3b4d0a444785b76c9",
+        "mode": "100644"
+      },
+      "blob": "ffadde2893dbe67e944d50bfd342a73b13050701",
+      "bytes": 6958,
+      "mode": "100644",
+      "sha256": "6ba1ea37c29ee17a4e03166a8ae351e0b1311d170c0f1e98bdfcacf9e6f169cc"
+    },
+    "sync/commonspace/object/tree/synctree/synchandler.go": {
+      "before": {
+        "blob": "7c62954c60528541bed881b7599307b537a1c7d4",
+        "mode": "100644"
+      },
+      "blob": "2f457aad39931d76f9de42291fbeaf339801c0b3",
+      "bytes": 8196,
+      "mode": "100644",
+      "sha256": "1afeb7b3dea3997052f67535ee11d220813e85fb9dcc74658b618472d88a0986"
+    },
+    "sync/commonspace/object/tree/synctree/synchandler_test.go": {
+      "before": {
+        "blob": "caa3d039e30663e90fc5fd44a4756543481d989d",
+        "mode": "100644"
+      },
+      "blob": "bdf5bbefc62e89931c66c49e86051bb9d63f7f64",
+      "bytes": 30831,
+      "mode": "100644",
+      "sha256": "eba7b6b4a3aa00ee4a715f7641da7d271f155878fd3249fba1250e0d49ab475f"
+    },
+    "sync/coordinator/coordinatorproto/coordinator.pb.go": {
+      "before": {
+        "blob": "e26f56f45742f4448251638346859446950db884",
+        "mode": "100644"
+      },
+      "blob": "24485c2ff5f44b98467be845f804249c05f04e5f",
+      "bytes": 150872,
+      "mode": "100644",
+      "sha256": "ade920fb67ba8a13a0272ee962ca29e2995052e14ffa168e04263e80c7cf769f"
+    },
+    "sync/coordinator/coordinatorproto/coordinator_vtproto.pb.go": {
+      "before": {
+        "blob": "b5cafeb01850882b538c135a7048a0bf43d95daa",
+        "mode": "100644"
+      },
+      "blob": "f4c65a086fe0ab4345e5d7b4dbb89081047d2936",
+      "bytes": 239862,
+      "mode": "100644",
+      "sha256": "ef67aa68ad95a151ef64ca5cb7d76e1e77d76807c0bb597df5b28721453ee67d"
+    },
+    "sync/coordinator/coordinatorproto/protos/coordinator.proto": {
+      "before": {
+        "blob": "90d2047ddc95edae57560585e4eb429db68b9f27",
+        "mode": "100644"
+      },
+      "blob": "5e08a75061cffb2ae65bcf07f3ff45e57016153e",
+      "bytes": 18611,
+      "mode": "100644",
+      "sha256": "58569a499c12c5f9ff5dad665fa12b64b20f0386de2c1e6e761051d8cb474ed6"
+    },
+    "sync/go.mod": {
+      "before": {
+        "blob": "42e071ae9491eec7b150859f609dc1d87c81f5e4",
+        "mode": "100644"
+      },
+      "blob": "cfcf96da80ce80df746f040888fa8e213533df7f",
+      "bytes": 4924,
+      "mode": "100644",
+      "sha256": "c196e92c4fc43577ea1ef0efd409052131e8e3999de347fba6fe1626edd15690"
+    },
+    "sync/go.sum": {
+      "before": {
+        "blob": "049d6f8b2b072c9f7e564398256e7a8b21d963e2",
+        "mode": "100644"
+      },
+      "blob": "028d31c568e9ddfeb194e16d7f8ae4a136df4f7f",
+      "bytes": 31431,
+      "mode": "100644",
+      "sha256": "58d4602dae2a7f44d49b934b2086971792b42147ba369f54f6a46c7ed496ddc4"
+    },
+    "sync/net/secureservice/config.go": {
+      "before": {
+        "blob": "7d5eb3ae451df6a5173e1c8c4848c04774b4fb24",
+        "mode": "100644"
+      },
+      "blob": "cb3fb05fdb402afd9b81eff15b338d4318303bde",
+      "bytes": 1149,
+      "mode": "100644",
+      "sha256": "50ccf9bad4658719fb049dae3f90c7126bffdb934b7554b86bc6057f4fd4a68d"
+    },
+    "sync/net/secureservice/secureservice.go": {
+      "before": {
+        "blob": "cff4aceeca23545f4289bb53d4220e37211f2925",
+        "mode": "100644"
+      },
+      "blob": "21d1e53517d11726784a8e5a7bcd3f86709ae0a1",
+      "bytes": 8414,
+      "mode": "100644",
+      "sha256": "72925653fc383b6173e071f91f67bf129d053e6c612f1d8fce10c5f88a540745"
+    },
+    "sync/net/secureservice/secureservice_test.go": {
+      "before": {
+        "blob": "bc4dea2dcb28880b25cc11ad2dcb7c1a3a0bc121",
+        "mode": "100644"
+      },
+      "blob": "0f22ca8cd20591bd90c9327c54dcc36a3eaaf4c1",
+      "bytes": 6562,
+      "mode": "100644",
+      "sha256": "b4d9320d5bdc219322e71d07e0850fea7a1e988eb4bf3350f1d1509b72719180"
+    },
+    "sync/net/transport/quic/quic.go": {
+      "before": {
+        "blob": "80b7e27ed11da468612ea48fba9213023d11347e",
+        "mode": "100644"
+      },
+      "blob": "9e2563694c6b406347e060348788c7d6dc961958",
+      "bytes": 6476,
+      "mode": "100644",
+      "sha256": "a26c63ac3f2c5fefb04bc193dfe7814f561a667fee68bdf7b76b22f042034ef9"
+    },
+    "sync/net/transport/quic/quic_test.go": {
+      "before": {
+        "blob": "5d5b299582b53cdbeaaeb69349188c82ae79715b",
+        "mode": "100644"
+      },
+      "blob": "70aeff10d4103c16a3421f4d32e30e7a272926b4",
+      "bytes": 12692,
+      "mode": "100644",
+      "sha256": "89f48adee7e981a55e1de56662e1abc6f087a263dab7693cd8524f1e9d89321e"
+    },
+    "sync/net/transport/webtransport/webtransport_native.go": {
+      "before": {
+        "blob": "ad1440b4f909b71b693e1d02089f1e4bddf36664",
+        "mode": "100644"
+      },
+      "blob": "0b9578c2d2bc2b655db4cccea64bf42b8a4d93cc",
+      "bytes": 8565,
+      "mode": "100644",
+      "sha256": "bdd4afc0cc9addd067b3b2f902d494eb93e99414c48b19dc2402dae500a8616b"
+    },
+    "sync/net/transport/yamux/yamux.go": {
+      "before": {
+        "blob": "ef921ad7a0da55fe997f2c71841d62db8ab64504",
+        "mode": "100644"
+      },
+      "blob": "38e0c67642f5f6a7969fbcbe57519e9e6d81ab86",
+      "bytes": 5600,
+      "mode": "100644",
+      "sha256": "3a189472ffb87bacb439ebb39af5dceac1ebf472a64506641748f86b38b04d34"
+    },
+    "sync/net/transport/yamux/yamux_test.go": {
+      "before": {
+        "blob": "b27a28363835ce4b9545ef89dd222b22c99267c0",
+        "mode": "100644"
+      },
+      "blob": "4bb140497800ba4684c5e4404c057452cf890dc8",
+      "bytes": 8815,
+      "mode": "100644",
+      "sha256": "13fd532d43576b00776443b23fd60d6aa88916cc499e231b8edf241638139d76"
+    }
+  },
+  "preservedAny": 1745,
+  "preservedWitnesses": 27,
+  "producerSHA256": "a94b2eafd3c787c5f971c372987c996e4483732bcfc7a723d3bc934b36baa46a",
+  "protocolPreservationSHA256": "69e566a99ec58a8f6a1dbe5e9f0017935aa84c7196a49a68a6021dbf75000672",
+  "retained": 5041,
+  "schema": "pinkha-unified-native-source-publication-v1",
+  "scope": "Source composed and generated. Native Apple compilation/full ABI/LAN/runtime not run.",
+  "syncOriginalComparison": [
+    "5d71ccad5db77997df2d2426011ebae4e7600d98",
+    "cac06e198520da81c8c7c17a4a0cb4c4f1a74626"
+  ],
+  "tree": "fe4adb1ab95c5134fbc895e2a8c849374a1ac85e"
+}
