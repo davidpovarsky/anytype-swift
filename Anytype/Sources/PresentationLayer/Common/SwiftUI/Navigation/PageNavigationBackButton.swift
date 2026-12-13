@@ -36,6 +36,7 @@ struct PageNavigationBackButton: View {
             $0.hidden()
         })
         .accessibilityLabel(Loc.back)
+        .accessibilityIdentifier("pinkha.heart.navigation.back")
     }
 }
 

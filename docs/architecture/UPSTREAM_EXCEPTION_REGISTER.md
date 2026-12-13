@@ -2246,3 +2246,47 @@ or coordinator lifetimes remains OPEN; response retention is not native
 idempotence, rollback or an authoritative outcome query.
 
 Details: `docs/validation/20261213-v3-homepage-outcome/SOURCE_HANDOFF.md`.
+
+
+## Shira V3 original Settings acceptance route - 2026-12-13
+
+Authority: AGENTS.md standing owner authorization (2026-11-19), the direct
+PINKHA-SHIRA-FULL-EXECUTION-V3-PRO instruction and Shira's delegated request
+to repair the original Settings acceptance helper. This is scoped source
+work by Ayala; Shira owns Apple execution and release.
+
+Source base: 127cc9b7a883cc26642394d94c4a669249200e88.
+Fresh read-only upstream/develop observation:
+0279aeecd250132be946f815311cc5dad3a794f6 (git ls-remote, 2026-12-13).
+
+Narrow upstream-owned metadata hooks:
+- Anytype/Sources/PresentationLayer/Modules/SpaceHub/Subviews/SpaceHubToolbar.swift:
+  the existing Settings Button receives the original localized Settings
+  accessibility label and one stable identifier, on both existing OS branches.
+- Anytype/Sources/PresentationLayer/Common/SwiftUI/Navigation/PageNavigationBackButton.swift:
+  the existing Back Button receives one stable identifier; its label, tap,
+  long-press and navigation behavior remain unchanged.
+
+These are five modifier lines in total. A downstream wrapper cannot identify
+the anonymous inner native Buttons without copying or replacing their
+original composition. No visible control, toolbar, storage, account or
+navigation action is added, and no engine switch is moved out of Settings.
+
+The downstream NativeApp/UITests/NativeLaunchTests.swift routing helper now
+opens that original Settings route, selects the real Any menu action and
+requires sheet dismissal plus a visible original Any native control. A cold
+reopen already in Any is observed without a redundant switch. Startup,
+readiness, menu and transition retain the original wait budgets. All 28
+original test methods, fixtures and the strict empty-Heart Debug disclosure
+guard remain byte-exact; the historical Tools snapshot is not rewritten.
+
+Source checks pass. Swift/app/UI execution for this change is NOT_RUN;
+the actual compiled app, original disposable preparation and device UI
+remain required. A clean Heart onboarding screen has no Settings route;
+the helper reports this preparation requirement and does not manufacture
+an account, rewrite preferences, skip or turn it into acceptance.
+
+Rollback is the exact inverse of this scoped commit; it leaves the earlier
+settings-lifetime fix and all original journeys intact. See
+docs/validation/20261213-v3-settings-acceptance/SOURCE_HANDOFF.md and
+SOURCE_CHECKS.json for exact checks and the original preparation entry.

@@ -2849,39 +2849,125 @@ final class NativeLaunchTests: XCTestCase {
 
 
 /// The existing native flows may run against the standalone acceptance app or
-/// the original combined app. The latter uses its real, visible engine selector.
+/// the original combined app. The latter switches through its original Settings
+/// and proves the transition on the real Any controls after the sheet dismisses.
 @MainActor
 final class NativeApplicationUnderTest: XCUIApplication {
     override func launch() {
         super.launch()
         guard ProcessInfo.processInfo.environment["PINKHA_NATIVE_UI_UNIFIED_HOST"] == "1" else { return }
+
         let selector = buttons["pinkha.engine.selector"]
-        guard selector.waitForExistence(timeout: 60) else {
-            XCTFail("The real combined-host engine selector did not appear.")
+        let settings = buttons["pinkha.heart.settings"]
+        let back = buttons["pinkha.heart.navigation.back"]
+        let originalRoute = buttons.matching(NSPredicate(format: "identifier IN %@", [
+            "pinkha.heart.settings", "pinkha.heart.navigation.back"
+        ])).firstMatch
+        let startup = NSPredicate { _, _ in
+            (self.visibleNativeAnyControl != nil) || originalRoute.exists || self.alerts.firstMatch.exists
+        }
+        guard XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: startup, object: self)],
+                            timeout: 60) == .completed else {
+            XCTFail("The combined host did not expose its original Settings route or a real Any surface. Complete the existing isolated Heart onboarding fixture; no engine preference was injected.")
             return
         }
-        guard acknowledgeEmptyHeartDebugDisclosureIfPresent(selector) else { return }
-        if selector.value as? String != "Any" {
-            let ready = XCTNSPredicateExpectation(
-                predicate: NSPredicate(format: "exists == true AND enabled == true AND hittable == true"),
-                object: selector)
-            guard XCTWaiter.wait(for: [ready], timeout: 60) == .completed else {
-                XCTFail("The real combined-host engine selector is not ready.")
-                return
-            }
-            selector.tap()
-            let chooseAny = buttons["pinkha.engine.select.any"]
-            guard chooseAny.waitForExistence(timeout: 15), chooseAny.isHittable else {
-                XCTFail("The actual Any engine menu item is unavailable.")
-                return
-            }
-            chooseAny.tap()
+        guard acknowledgeEmptyHeartDebugDisclosureIfPresent(visibleNativeAnyControl ?? originalRoute) else { return }
+        // Navigation and the selector share the original 60-second readiness
+        // budget; the new route does not extend the acceptance allowance.
+        let routeDeadline = ProcessInfo.processInfo.systemUptime + 60
+        let mounted = NSPredicate { _, _ in
+            (self.visibleNativeAnyControl != nil)
+                || (originalRoute.exists && originalRoute.isEnabled && originalRoute.isHittable)
         }
-        let selected = XCTNSPredicateExpectation(
-            predicate: NSPredicate(format: "exists == true AND value == %@", "Any"),
-            object: selector)
-        XCTAssertEqual(XCTWaiter.wait(for: [selected], timeout: 60), .completed,
-                       "The original host did not complete the actual Any engine transition.")
+        guard XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: mounted, object: self)],
+                            timeout: remaining(until: routeDeadline)) == .completed else {
+            XCTFail("No original Settings route or native Any control became ready after startup. Complete the existing isolated Heart onboarding fixture.")
+            return
+        }
+
+        // A cold reopen of a previously selected Any engine keeps its native
+        // account and destination. Do not open Settings or repeat a transition.
+        if visibleNativeAnyControl != nil {
+            XCTAssertFalse(selector.exists, "The engine selector must remain inside Settings.")
+            XCTAssertFalse(originalRoute.exists, "Inactive Heart controls must not remain accessible.")
+            return
+        }
+
+        guard !selector.exists else {
+            XCTFail("A root engine selector was found outside the original Settings.")
+            return
+        }
+
+        // Return only through the original navigation action. A missing route
+        // (including fresh Heart onboarding) is a fixture/preparation failure,
+        // never permission to create an account or rewrite the engine preference.
+        for _ in 0..<8 {
+            if settings.waitForExistence(timeout: min(2, remaining(until: routeDeadline))),
+               settings.isEnabled, settings.isHittable { break }
+            guard remaining(until: routeDeadline) > 0, back.exists, back.isEnabled, back.isHittable else {
+                XCTFail("Original Heart Settings is unavailable. Complete the existing isolated onboarding fixture before this combined-host journey.")
+                return
+            }
+            back.tap()
+        }
+        guard waitUntilReady(settings, timeout: remaining(until: routeDeadline)) else {
+            XCTFail("The original SpaceHub Settings button is not ready.")
+            return
+        }
+        settings.tap()
+
+        guard waitUntilReady(selector, timeout: remaining(until: routeDeadline)),
+              selector.value as? String == "Heart" else {
+            XCTFail("The original Settings did not expose the active Heart engine.")
+            return
+        }
+        selector.tap()
+        let chooseAny = buttons["pinkha.engine.select.any"]
+        guard waitUntilReady(chooseAny, timeout: 15) else {
+            XCTFail("The actual Any engine menu item is unavailable inside Settings.")
+            return
+        }
+        chooseAny.tap()
+
+        // Sheet dismissal and actual Any readiness share the original
+        // 60-second transition budget.
+        let transitionDeadline = ProcessInfo.processInfo.systemUptime + 60
+        guard selector.waitForNonExistence(timeout: remaining(until: transitionDeadline)) else {
+            XCTFail("The original Settings sheet did not dismiss before the Any transition.")
+            return
+        }
+        let selected = NSPredicate { _, _ in
+            !selector.exists && !originalRoute.exists && (self.visibleNativeAnyControl != nil)
+        }
+        XCTAssertEqual(
+            XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: selected, object: self)],
+                           timeout: remaining(until: transitionDeadline)),
+            .completed,
+            "The original host did not complete the actual Any engine transition after dismissing Settings."
+        )
+    }
+
+    /// These identifiers belong to the real native account, backup, Space,
+    /// library and editor controls. No label, preference or test-only marker
+    /// substitutes for an accessible native surface.
+    private var visibleNativeAnyControl: XCUIElement? {
+        let controls = buttons.matching(NSPredicate(format: "identifier IN %@", [
+            "any-native-account-create", "any-managed-account-create",
+            "any-native-backup-continue", "any-native-space-create",
+            "any-native-close-workspace", "any-native-document-properties"
+        ]))
+        return controls.allElementsBoundByIndex.first { $0.exists && $0.isHittable }
+    }
+
+    private func remaining(until deadline: TimeInterval) -> TimeInterval {
+        max(0, deadline - ProcessInfo.processInfo.systemUptime)
+    }
+
+    private func waitUntilReady(_ element: XCUIElement, timeout: TimeInterval) -> Bool {
+        let ready = XCTNSPredicateExpectation(
+            predicate: NSPredicate(format: "exists == true AND enabled == true AND hittable == true"),
+            object: element)
+        return XCTWaiter.wait(for: [ready], timeout: timeout) == .completed
     }
 
     /// The original Debug Heart startup disclosure is real UI. A fresh isolated
