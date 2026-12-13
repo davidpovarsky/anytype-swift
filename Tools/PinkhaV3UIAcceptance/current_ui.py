@@ -10,6 +10,8 @@ from __future__ import annotations
 import argparse
 import ast
 import copy
+from datetime import datetime
+from decimal import Decimal
 import hashlib
 import json
 import os
@@ -63,6 +65,12 @@ XCODE_WORKSPACE_DIRECTORIES = (
     "project.xcworkspace/xcshareddata/swiftpm",
     "project.xcworkspace/xcshareddata/swiftpm/configuration",
 )
+MANAGED_LAUNCHERS = {"/opt/homebrew/bin/mac-storage", "/Users/m1/.local/bin/mac-storage"}
+MANAGED_SOURCE = "/Users/m1/.local/share/mac-storage/mac_storage.py"
+MANAGED_SOURCE_BYTES = 33379
+MANAGED_SOURCE_SHA256 = "612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9"
+MANAGED_LEASES = Path("/Users/m1/.local/state/mac-storage/leases")
+MANAGED_CACHE = Path("/Users/m1/caches/managed")
 
 
 def require(value, reason):
@@ -224,6 +232,123 @@ def original_apis(source, commit, output):
     return shared, helpers, host, startup, generator["ui_only_project"]
 
 
+def validate_managed_producer(process, result):
+    """Bind the original wrapper to its separately observed live Xcode child.
+
+    This is the current BFT07 contract. A wrapper argv/PID never becomes an
+    invented direct producer. Its original command, source snapshot and running
+    lease remain evidence, alongside the KERN_PROCARGS2 child capture.
+    """
+    wrapper = process["command"]
+    require(wrapper[0] in MANAGED_LAUNCHERS and wrapper.count("--") == 1,
+            "explicit original managed wrapper required")
+    split = wrapper.index("--")
+    head, arguments = wrapper[:split], wrapper[split + 1:]
+    require(len(head) == 12 and head[1] == "build"
+            and head[2::2] == ["--workspace", "--project", "--profile", "--need-gib", "--margin-gib"]
+            and all(head[index] for index in (3, 5, 7, 9, 11))
+            and arguments and arguments[0] == "build-for-testing",
+            "unreviewed managed wrapper invocation")
+    for name in ("-derivedDataPath", "-clonedSourcePackagesDirPath", "-packageCachePath"):
+        require(not any(value == name or value.startswith(name + "=") for value in arguments),
+                "managed wrapper must own cache arguments")
+    for number in (head[9], head[11]):
+        require(re.fullmatch(r"(?:0|[1-9]\d*)(?:\.\d+)?", number) is not None,
+                "finite original managed resource estimate required")
+    need, margin = Decimal(head[9]), Decimal(head[11])
+    for name in ("estimateNewGiB", "maximumNewGiB", "osMarginGiB", "peerReservedGiB", "maximumOwnedRSSGiB"):
+        require(type(process.get(name)) in (int, float) and process[name] >= 0,
+                "managed resource declaration missing: " + name)
+    require(need > 0 and margin >= 2
+            and Decimal(str(process["estimateNewGiB"])) == Decimal(str(process["maximumNewGiB"])) == need
+            and Decimal(str(process["osMarginGiB"])) + Decimal(str(process["peerReservedGiB"])) == margin
+            and process["maximumOwnedRSSGiB"] > 0
+            and type(process.get("secondsLimit")) is int and process["secondsLimit"] > 0,
+            "managed resource declaration differs from the original wrapper")
+
+    capture_pin = process.get("actualXcodebuild")
+    capture = decode(pinned(capture_pin))
+    require(capture.get("schema") == "pinkha-v3-managed-xcodebuild-identity-v1"
+            and capture.get("method") == "Darwin sysctl KERN_PROCARGS2",
+            "actual live managed child observation required")
+    require(result.get("actualXcodebuildCaptured") is True
+            and result.get("actualXcodebuild") == {key: capture_pin[key] for key in ("path", "sha256")}
+            and result.get("ownedCompilerReturnComplete") is True
+            and result.get("ownedCompilerObservations") == [[], []],
+            "managed producer child binding or compiler closure differs")
+    require(type(capture.get("pid")) is int and capture["pid"] > 0 and capture["pid"] != process["pid"]
+            and all(type(capture.get(key)) is int and capture[key] == process["pid"]
+                    for key in ("ppid", "pgid", "wrapperPID"))
+            and capture.get("wrapperCommand") == wrapper,
+            "managed child is not the captured wrapper's child/group")
+    require(isinstance(capture.get("started"), str)
+            and re.fullmatch(r"(?:Mon|Tue|Wed|Thu|Fri|Sat|Sun) (?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec) \d{1,2} \d{2}:\d{2}:\d{2} \d{4}", capture["started"]) is not None,
+            "managed child process birth observation missing")
+    require(all(type(value) in (int, float) for value in
+                (process.get("started"), capture.get("capturedAt"), result.get("finished")))
+            and process["started"] <= capture["capturedAt"] <= result["finished"],
+            "managed child capture is outside its actual producer lifetime")
+
+    code = capture.get("wrapperSource")
+    require(isinstance(code, dict) and set(code) == {"path", "snapshot", "bytes", "sha256"}
+            and code["path"] == MANAGED_SOURCE and code["bytes"] == MANAGED_SOURCE_BYTES
+            and code["sha256"] == MANAGED_SOURCE_SHA256,
+            "unreviewed original mac-storage source")
+    source_pin = {key: code[key] for key in ("path", "bytes", "sha256")}
+    require(pinned(source_pin) == pinned(dict(source_pin, path=code["snapshot"])),
+            "original managed wrapper source/snapshot differs")
+    lease_path, snapshot = Path(capture["leasePath"]), Path(capture["leaseSnapshot"])
+    require(snapshot.is_absolute() and snapshot.resolve() == snapshot,
+            "unaliased original managed lease snapshot required")
+    lease_raw = raw(snapshot, 1024**2)
+    require(sha(lease_raw) == capture["leaseSHA256"], "original running lease snapshot changed")
+    lease = decode(lease_raw)
+    require(re.fullmatch(r"[0-9a-f]{24}", lease.get("job_key", "")) is not None
+            and re.fullmatch(r"[0-9a-f]{24}", lease.get("package_key", "")) is not None
+            and lease_path == MANAGED_LEASES / (lease["job_key"] + ".json")
+            and lease.get("state") == "running" and lease.get("ephemeral") is False
+            and type(lease.get("pid")) is int and lease["pid"] == process["pid"]
+            and type(lease.get("child_pid")) is int and lease["child_pid"] == capture["pid"]
+            and lease.get("workspace") == head[3] and lease.get("project") == head[5]
+            and lease.get("profile") == head[7]
+            and type(lease.get("estimate_incremental_bytes")) is int
+            and lease["estimate_incremental_bytes"] == int(need * 1024**3)
+            and type(lease.get("before_bytes")) is int and lease["before_bytes"] >= int((need + margin) * 1024**3),
+            "running managed lease differs from the captured wrapper/child")
+    try:
+        lease_time = datetime.fromisoformat(lease["started"])
+    except (KeyError, TypeError, ValueError) as error:
+        raise ValueError("original managed lease timestamp missing") from error
+    require(lease_time.tzinfo is not None
+            and process["started"] <= lease_time.timestamp() <= capture["capturedAt"],
+            "managed lease was not captured during this producer lifetime")
+    for name, directory, key in (("derived", "derived", "job_key"), ("sources", "sources", "job_key"),
+                                 ("packages", "packages", "package_key")):
+        require(lease.get(name) == str(MANAGED_CACHE / directory / lease[key]),
+                "original managed cache binding differs: " + name)
+    directory = Path(capture["developerDirectory"])
+    executable = str(directory / "usr/bin/xcodebuild")
+    require(directory.is_absolute() and directory.resolve() == directory and directory.name == "Developer"
+            and capture.get("executable") == executable,
+            "managed child is outside the captured Developer directory")
+    expected = [executable, *arguments, "-derivedDataPath", lease["derived"],
+                "-clonedSourcePackagesDirPath", lease["sources"], "-packageCachePath", lease["packages"]]
+    require(capture.get("argv") == expected, "actual managed xcodebuild differs from original wrapper expansion")
+    require(expected.count("-project") == 1 and expected.index("-project") + 1 < len(expected)
+            and Path(expected[expected.index("-project") + 1]).parent == Path(head[3]),
+            "managed build project escaped its original workspace")
+    return expected, {
+        "kind": "original-mac-storage-with-observed-xcodebuild", "wrapperPID": process["pid"],
+        "wrapperPGID": process["pgid"], "wrapperCommand": wrapper, "actualXcodebuild": capture_pin,
+        "childPID": capture["pid"], "childPPID": capture["ppid"], "childPGID": capture["pgid"],
+        "childBirthObservation": capture["started"], "capturedAt": capture["capturedAt"],
+        "captureMethod": capture["method"], "developerDirectory": str(directory),
+        "wrapperSource": code, "leaseSnapshot": {"path": str(snapshot), "bytes": len(lease_raw), "sha256": sha(lease_raw)},
+        "workspace": head[3], "cachePaths": {key: lease[key] for key in ("derived", "sources", "packages")},
+        "wrapperIdentityRewritten": False,
+    }
+
+
 def validate_terminal_build(process, result, *, commit, kind):
     """The actual V3 process.json / RESULT.json contract, never a synthetic PASS."""
     require(kind in {"app", "ui"}, "one actual build kind required")
@@ -241,7 +366,13 @@ def validate_terminal_build(process, result, *, commit, kind):
     require(result.get("appExists") is True, "producer has no actual app/runner")
     argv = process.get("command")
     require(isinstance(argv, list) and argv and all(isinstance(a, str) for a in argv), "actual build argv missing")
-    require(argv[0] in {"xcodebuild", "/usr/bin/xcodebuild"} and argv.count("build-for-testing") == 1,
+    managed = None
+    if argv[0] in MANAGED_LAUNCHERS:
+        require(kind == "app", "managed producer admission is explicit for App only")
+        argv, managed = validate_managed_producer(process, result)
+    else:
+        require("actualXcodebuild" not in process, "direct producer cannot borrow a managed child receipt")
+    require((managed is not None or argv[0] in {"xcodebuild", "/usr/bin/xcodebuild"}) and argv.count("build-for-testing") == 1,
             "original build-for-testing command required")
     def argument(name):
         require(argv.count(name) == 1 and argv.index(name) + 1 < len(argv), "one build argument required: " + name)
@@ -262,8 +393,11 @@ def validate_terminal_build(process, result, *, commit, kind):
     if kind == "app":
         require("-onlyUsePackageVersionsFromResolvedFile" in argv and "-disableAutomaticPackageResolution" in argv,
                 "source-pinned dependency resolution required")
-    return {"argv": argv, "derivedData": argument("-derivedDataPath"),
-            "project": argument("-project"), "resultBundle": argument("-resultBundlePath")}
+    observed = {"argv": argv, "derivedData": argument("-derivedDataPath"),
+                "project": argument("-project"), "resultBundle": argument("-resultBundlePath")}
+    if managed is not None:
+        observed["managedProducer"] = managed
+    return observed
 
 
 def tracked_tree(source, commit, *paths):
@@ -537,6 +671,16 @@ def validate_build_provenance(row, process, commit, developer_directory):
     require(process.get("producerCodeSHA256") == sha(producer_raw)
             and process.get("environmentSHA256") == sha(environment_raw),
             "producer process receipt does not bind its original code/environment")
+    if "actualXcodebuild" in process:
+        capture = decode(pinned(process["actualXcodebuild"]))
+        require(capture.get("developerDirectory") == developer_directory,
+                "observed managed child used another producer Developer directory")
+    if "ancillaryValues" in environment:
+        ancillary = environment["ancillaryValues"]
+        require(isinstance(ancillary, dict) and set(ancillary) == {"PATH", "PYTHONDONTWRITEBYTECODE"}
+                and ancillary["PYTHONDONTWRITEBYTECODE"] == "1"
+                and isinstance(ancillary["PATH"], str) and ancillary["PATH"] and "\0" not in ancillary["PATH"],
+                "unreviewed producer ancillary environment")
     return {"producerCodeSHA256": sha(producer_raw), "environmentSHA256": sha(environment_raw),
             "capturePhase": environment["capturePhase"], "values": expected}
 
@@ -546,6 +690,9 @@ def admit_build(row, *, kind, source, commit, shared, commands, root):
     process, result = decode(process_raw), decode(result_raw)
     observed = validate_terminal_build(process, result, commit=commit, kind=kind)
     provenance = validate_build_provenance(row, process, commit, commands.environment["DEVELOPER_DIR"])
+    if "managedProducer" in observed:
+        require(observed["managedProducer"]["workspace"] == str(source),
+                "managed wrapper used another frozen App source")
     require(b"** TEST BUILD SUCCEEDED **" in log, "actual successful BFT stdout missing")
     before_raw, after_raw = pinned(row["sourceBefore"]), pinned(row["sourceAfter"])
     if kind == "app":

@@ -88,6 +88,188 @@ class TerminalProducerTests(unittest.TestCase):
                     current.validate_terminal_build(process, result, commit=BASE, kind="app")
 
 
+class ManagedProducerTests(unittest.TestCase):
+    """Synthetic schema controls only; these files are never App receipts."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory(prefix="pinkha-managed-unit-only-")
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name).resolve()
+        self.code = self.root / "unit-wrapper-source.py"
+        self.snapshot = self.root / "unit-wrapper-snapshot.py"
+        body = b"# synthetic source for unit controls; not mac-storage; never executed\n"
+        self.code.write_bytes(body)
+        self.snapshot.write_bytes(body)
+        self.leases, self.cache = self.root / "leases", self.root / "cache"
+        constants = patch.multiple(current, MANAGED_SOURCE=str(self.code), MANAGED_SOURCE_BYTES=len(body),
+                                   MANAGED_SOURCE_SHA256=current.sha(body), MANAGED_LEASES=self.leases,
+                                   MANAGED_CACHE=self.cache)
+        constants.start()
+        self.addCleanup(constants.stop)
+        self.lease_file, self.capture_file = self.root / "lease-control.json", self.root / "child-control.json"
+
+    def state(self):
+        process, result = build_control()
+        arguments = list(process["command"][1:])
+        position = arguments.index("-derivedDataPath")
+        del arguments[position:position + 2]
+        command = ["/opt/homebrew/bin/mac-storage", "build", "--workspace", "/unit", "--project", "Pinkha",
+                   "--profile", "unit-control", "--need-gib", "1", "--margin-gib", "2", "--", *arguments]
+        process.update(command=command, started=1000.0, estimateNewGiB=1, maximumNewGiB=1,
+                       osMarginGiB=2, peerReservedGiB=0, maximumOwnedRSSGiB=0.5, secondsLimit=300)
+        result.update(finished=1003.0, actualXcodebuildCaptured=True,
+                      ownedCompilerReturnComplete=True, ownedCompilerObservations=[[], []])
+        job, package = "a" * 24, "b" * 24
+        lease = dict(workspace="/unit", project="Pinkha", profile="unit-control", job_key=job, package_key=package,
+                     derived=str(self.cache / "derived" / job), sources=str(self.cache / "sources" / job),
+                     packages=str(self.cache / "packages" / package), state="running", ephemeral=False,
+                     pid=100, child_pid=101, started="1970-01-01T00:16:41+00:00",
+                     estimate_incremental_bytes=1024**3, before_bytes=8 * 1024**3)
+        developer = "/Applications/Xcode_27.2.app/Contents/Developer"
+        child = dict(schema="pinkha-v3-managed-xcodebuild-identity-v1", pid=101, ppid=100, pgid=100,
+                     wrapperPID=100, wrapperCommand=command, method="Darwin sysctl KERN_PROCARGS2",
+                     started="Thu Jan 1 00:16:41 1970", capturedAt=1002.0, developerDirectory=developer,
+                     executable=developer + "/usr/bin/xcodebuild",
+                     wrapperSource=dict(path=str(self.code), snapshot=str(self.snapshot),
+                                        bytes=self.code.stat().st_size, sha256=current.digest(self.code)),
+                     leasePath=str(self.leases / (job + ".json")), leaseSnapshot=str(self.lease_file))
+        self.expand(process, child, lease)
+        return process, result, child, lease
+
+    @staticmethod
+    def expand(process, child, lease):
+        child["wrapperCommand"] = copy.deepcopy(process["command"])
+        child["argv"] = [child["executable"], *process["command"][process["command"].index("--") + 1:],
+                         "-derivedDataPath", lease["derived"], "-clonedSourcePackagesDirPath", lease["sources"],
+                         "-packageCachePath", lease["packages"]]
+
+    def bind(self, process, result, child, lease):
+        self.lease_file.write_text(json.dumps(lease))
+        child["leaseSHA256"] = current.digest(self.lease_file)
+        self.capture_file.write_text(json.dumps(child))
+        process["actualXcodebuild"] = pin(self.capture_file)
+        result["actualXcodebuild"] = {key: process["actualXcodebuild"][key] for key in ("path", "sha256")}
+
+    def test_original_wrapper_and_kernel_child_remain_distinct_identities(self):
+        process, result, child, lease = self.state()
+        self.bind(process, result, child, lease)
+        retained = copy.deepcopy(process)
+        observed = current.validate_terminal_build(process, result, commit=BASE, kind="app")
+        self.assertEqual(process, retained)
+        self.assertEqual(observed["argv"], child["argv"])
+        self.assertEqual(observed["derivedData"], lease["derived"])
+        proof = observed["managedProducer"]
+        self.assertEqual((proof["wrapperPID"], proof["childPID"], proof["childPPID"], proof["childPGID"]), (100, 101, 100, 100))
+        self.assertFalse(proof["wrapperIdentityRewritten"])
+
+    def test_rejects_foreign_child_or_unobserved_capture_and_terminal_binding(self):
+        changes = [("pid", 100), ("ppid", 999), ("pgid", 999), ("wrapperPID", True),
+                   ("started", ""), ("capturedAt", 999.0), ("capturedAt", 1004.0),
+                   ("method", "inferred from wrapper argv"), ("executable", "/usr/bin/xcodebuild")]
+        for key, value in changes:
+            with self.subTest(key=key, value=value):
+                process, result, child, lease = self.state()
+                child[key] = value
+                self.bind(process, result, child, lease)
+                with self.assertRaises(ValueError):
+                    current.validate_terminal_build(process, result, commit=BASE, kind="app")
+        for key, value in [("actualXcodebuildCaptured", False), ("ownedCompilerReturnComplete", False),
+                           ("ownedCompilerObservations", [[101], []]), ("actualXcodebuild", {})]:
+            process, result, child, lease = self.state()
+            self.bind(process, result, child, lease)
+            result[key] = value
+            with self.assertRaises(ValueError):
+                current.validate_terminal_build(process, result, commit=BASE, kind="app")
+
+    def test_rejects_rebound_lease_owner_workspace_caches_or_lifetime(self):
+        for key, value in [("state", "finished"), ("ephemeral", True), ("pid", 200), ("child_pid", 300),
+                           ("workspace", "/other"), ("profile", "other"), ("job_key", "c" * 24),
+                           ("derived", "/foreign/derived"), ("sources", "/foreign/sources"),
+                           ("packages", "/foreign/packages"), ("estimate_incremental_bytes", 2 * 1024**3),
+                           ("before_bytes", 1), ("started", "1970-01-01T00:16:43+00:00")]:
+            with self.subTest(key=key):
+                process, result, child, lease = self.state()
+                lease[key] = value
+                self.bind(process, result, child, lease)
+                with self.assertRaises(ValueError):
+                    current.validate_terminal_build(process, result, commit=BASE, kind="app")
+
+    def test_kernel_argv_and_original_compile_flags_cannot_be_relaxed(self):
+        for old, new in [("Debug-Anytype", "Release-Anytype"), ("CODE_SIGNING_ALLOWED=YES", "CODE_SIGNING_ALLOWED=NO"),
+                         ("-D DEBUG ", "-D UNRELATED "), ("-disableAutomaticPackageResolution", "-resolvePackageDependencies")]:
+            with self.subTest(old=old):
+                process, result, child, lease = self.state()
+                process["command"] = [value.replace(old, new) for value in process["command"]]
+                self.expand(process, child, lease)
+                self.bind(process, result, child, lease)
+                with self.assertRaises(ValueError):
+                    current.validate_terminal_build(process, result, commit=BASE, kind="app")
+        process, result, child, lease = self.state()
+        child["argv"].append("INVENTED_SETTING=YES")
+        self.bind(process, result, child, lease)
+        with self.assertRaisesRegex(ValueError, "wrapper expansion"):
+            current.validate_terminal_build(process, result, commit=BASE, kind="app")
+
+    def test_rejects_unreviewed_wrapper_bytes_or_changed_running_lease_snapshot(self):
+        process, result, child, lease = self.state()
+        self.bind(process, result, child, lease)
+        self.lease_file.write_text('{}')
+        with self.assertRaisesRegex(ValueError, "lease snapshot changed"):
+            current.validate_terminal_build(process, result, commit=BASE, kind="app")
+        self.bind(process, result, child, lease)
+        self.snapshot.write_bytes(b"changed synthetic wrapper")
+        with self.assertRaises(ValueError):
+            current.validate_terminal_build(process, result, commit=BASE, kind="app")
+        self.snapshot.write_bytes(self.code.read_bytes())
+        child["wrapperSource"]["sha256"] = "0" * 64
+        self.bind(process, result, child, lease)
+        with self.assertRaisesRegex(ValueError, "unreviewed original mac-storage source"):
+            current.validate_terminal_build(process, result, commit=BASE, kind="app")
+
+    def test_rejects_cache_injection_and_unbound_resource_estimates(self):
+        for key, value in [("maximumNewGiB", 2), ("peerReservedGiB", 1), ("maximumOwnedRSSGiB", 0), ("secondsLimit", False)]:
+            process, result, child, lease = self.state()
+            process[key] = value
+            self.bind(process, result, child, lease)
+            with self.assertRaises(ValueError):
+                current.validate_terminal_build(process, result, commit=BASE, kind="app")
+        process, result, child, lease = self.state()
+        process["command"].append("-derivedDataPath=/foreign")
+        self.expand(process, child, lease)
+        self.bind(process, result, child, lease)
+        with self.assertRaisesRegex(ValueError, "wrapper must own cache"):
+            current.validate_terminal_build(process, result, commit=BASE, kind="app")
+
+    def test_direct_ui_path_cannot_borrow_managed_evidence(self):
+        process, result, child, lease = self.state()
+        self.bind(process, result, child, lease)
+        with self.assertRaisesRegex(ValueError, "App only"):
+            current.validate_terminal_build(process, result, commit=BASE, kind="ui")
+        process["command"] = build_control("ui")[0]["command"]
+        with self.assertRaisesRegex(ValueError, "direct producer cannot borrow"):
+            current.validate_terminal_build(process, result, commit=BASE, kind="ui")
+
+    def test_observed_child_toolchain_must_equal_precaptured_environment(self):
+        process, result, child, lease = self.state()
+        self.bind(process, result, child, lease)
+        producer, environment = self.root / "unit-producer.py", self.root / "unit-environment.json"
+        producer.write_text("# synthetic producer control, never executed\n")
+        developer = child["developerDirectory"]
+        payload = dict(schema="pinkha-v3-build-environment-v1", source=BASE, capturedAt=999.0,
+                       capturePhase="BEFORE_POPEN", values={"DEVELOPER_DIR": developer,
+                       "PINKHA_ANY_NATIVE_ARTIFACT": "verified-unified-v1", "PINKHA_NATIVE_T2_AUTHORIZED_READ_V1": "1"},
+                       ancillaryValues={"PATH": "/usr/bin", "PYTHONDONTWRITEBYTECODE": "1"})
+        environment.write_text(json.dumps(payload))
+        process.update(producerCodeSHA256=current.digest(producer), environmentSHA256=current.digest(environment))
+        current.validate_build_provenance({"producerCode": pin(producer), "environment": pin(environment)}, process, BASE, developer)
+        wrong = "/Applications/Xcode.app/Contents/Developer"
+        payload["values"]["DEVELOPER_DIR"] = wrong
+        environment.write_text(json.dumps(payload))
+        process["environmentSHA256"] = current.digest(environment)
+        with self.assertRaisesRegex(ValueError, "another producer Developer"):
+            current.validate_build_provenance({"producerCode": pin(producer), "environment": pin(environment)}, process, BASE, wrong)
+
+
 class EvidenceBoundaryTests(unittest.TestCase):
     def test_rejects_ambiguous_json(self):
         for raw in (b'{"source":1,"source":2}', b'{"seconds":NaN}', b'{"seconds":Infinity}'):
