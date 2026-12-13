@@ -2290,3 +2290,25 @@ Rollback is the exact inverse of this scoped commit; it leaves the earlier
 settings-lifetime fix and all original journeys intact. See
 docs/validation/20261213-v3-settings-acceptance/SOURCE_HANDOFF.md and
 SOURCE_CHECKS.json for exact checks and the original preparation entry.
+
+
+## Shira V3 original Hanlin source attachment identity - 2026-12-13
+
+Authority: standing owner authorization and Shira's explicit scoped delegation
+to Noga; base e4554f355bd062902f730e4f0b230305b7902f1d. The App build source
+remains frozen while this downstream host correction is reviewed separately.
+
+PinkhaHanlinBridgeWindowOwner now supplies its actual editor identity and native
+attachment generation to the existing PinkhaHanlinExternalSceneKey. The key adds
+two optional fields with nil defaults for existing callers. Reusing the native
+owner with a different editor/attachment now enters the original revoke/drain and
+remount path instead of returning with a suspended old scene. No original screen,
+registry, transport, OAuth configuration, SDK source or account authority changes.
+The existing nil-factory guard without configuration/editor/nativeOwner remains.
+
+Thirteen original ownership test bodies remain byte-exact; three new methods
+cover editor-only replacement, attachment-only replacement and logout during the
+pending drain. Source conservation passes; Swift, the sixteen methods and actual
+App/bridge/UI acceptance are NOT_RUN. The missing authenticated configuration
+producer remains an explicit deployment/contract P0. See
+`docs/validation/20261213-v3-bridge-scope/SOURCE_HANDOFF.md`.

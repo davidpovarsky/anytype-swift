@@ -263,3 +263,34 @@ The full generated-project inventory, including every directory and any file,
 is still compared exactly before/after, against physical files and against an
 independent original-generator replay. No added file or symlink is ignored.
 The failed attempt remains retained; a later native build is separate evidence.
+
+The second real attempt (`219e770d`) passed the full before/after input match
+and the pure-helper compilation, then exposed the next SDK 27.2 diagnostic:
+`NSStringFromCGRect` was replaced by `NSCoder.string(for:)`. The existing
+`dismissChangedQueryPicker` helper now uses exactly that compiler-prescribed
+formatter. The `Set` of frames, uniqueness requirement, geometry checks, original
+dismissal gesture and cancellation deadline remain unchanged. Pairing admits only
+that one expression rename in `AnytypeComprehensiveAcceptanceUITests.swift`; a
+modified uniqueness or cancellation gate is rejected by focused controls.
+
+The third native attempt (`f856ab57`) compiled both prior repairs and preserved
+all input inventories, then diagnosed an actor hop in Authoring's synchronous
+`tearDownWithError`: its `attachEvidence` method observes the UI on MainActor.
+Only that lifecycle declaration becomes `@MainActor tearDown() async throws`;
+the original evidence call and every test body are byte-identical. XCTest awaits
+its asynchronous teardown after each method. No detached task, skipped evidence,
+`assumeIsolated`, `unchecked Sendable`, or relaxed concurrency mode is introduced.
+Pairing checks the complete file against this one exact hook change. This uses
+Apple's documented [MainActor asynchronous XCTest teardown](https://developer.apple.com/documentation/xctest/set-up-and-tear-down-state-in-your-tests).
+
+## Original managed App producer
+
+The current V3 adapter accepts an additional explicit App producer route. `process.command` and `process.pid`/`pgid` remain the original `mac-storage build` wrapper. The `actualXcodebuild` pin points to the independently captured `pinkha-v3-managed-xcodebuild-identity-v1` receipt: actual executable/argv from Darwin `KERN_PROCARGS2`, child PID/parent/group and process-birth text, capture time, original wrapper command, original wrapper source snapshot, and the byte-exact running lease snapshot. It is not a derived or substituted producer command.
+
+The admitted original mac-storage source is 33,379 bytes with SHA-256 `612cb6b337fb1d7dca01f2d9bf361cc7d6462c6297431c2717528918a20bc2b9`, observed on Mac2 for BFT07. Both that physical source and its pre-launch snapshot must match. The lease must bind the wrapper and actual child, workspace/project/profile, cache keys and paths, resource estimate and live capture interval. The observed child argv must equal the exact original wrapper expansion, including the wrapper-owned DerivedData and package-cache paths. All original App scheme, Debug, compile-condition, signing, source, dependency and artifact checks still apply. The child Developer directory must also equal the separately recorded environment and observed current toolchain. Child compiler closure and wrapper closure are both required.
+
+The original three `values` in the build-environment schema remain exact. An explicitly supplied `ancillaryValues` object may contain only `PATH` and `PYTHONDONTWRITEBYTECODE=1`; it does not replace those three values. The process capture's wall-clock timestamps and the timezone-bearing lease timestamp are compared directly. The original local `lstart` process-birth text is preserved as an observation; the adapter does not invent a timezone for it.
+
+Direct UI producer admission remains separate. A direct producer cannot borrow a managed child receipt, and this managed route cannot impersonate a UI build. Failed BFT01–06 remain failed; missing historical child captures are not reconstructed. BFT07 source and receipt verification here does not claim that its compilation, App tests or UI journeys have passed. A final successful producer, physical Products, original inputs, signatures and real XCTest results remain mandatory.
+
+Eight added portable controls exercise wrapper/child separation, capture timing and closure, lease mutation, unchanged compile flags, source/lease tampering, cache/resource injection, direct-UI separation, and the observed child/environment toolchain binding. They use labeled synthetic temporary controls only, never native product receipts. The 19 existing test method bodies, original fixtures and UI sources remain unchanged.

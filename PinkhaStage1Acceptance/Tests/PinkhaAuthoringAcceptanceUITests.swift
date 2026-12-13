@@ -35,7 +35,8 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
     }
 
-    override func tearDownWithError() throws {
+    @MainActor
+    override func tearDown() async throws {
         attachEvidence("authoring-final-state")
     }
 

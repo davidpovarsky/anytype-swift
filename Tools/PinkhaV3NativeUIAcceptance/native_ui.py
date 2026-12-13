@@ -23,7 +23,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "PinkhaV3UIAcceptan
 import current_ui as current
 
 TARGET = "PinkhaAnyNativeUITests"
-BASE = "219e770dc713b89003b04c53fcdd9119b64dfcea"
+BASE = "36d7adfc253b705d54357e30e02cc1f7bab08e04"
 PREFIX = "Tools/PinkhaV3NativeUIAcceptance/"
 INPUTS = (
     "NativeApp/AnyNative.xcodeproj/project.pbxproj",
@@ -73,7 +73,7 @@ def assert_adapter(source, app_commit, tool_commit):
                     "NativeApp adapter branch changed another owner's source")
     current.require(current.raw(Path(current.__file__).resolve()) == current.git(
         source, "show", BASE + ":Tools/PinkhaV3UIAcceptance/current_ui.py"),
-        "general V3 guards differ from the explicit 219e770 source")
+        "general V3 guards differ from the explicit 36d7adfc source")
     for name in ("native_ui.py", "produce_ui.py", "run_ui.py", "prepare_admission.py", "original-native-project.pbxproj"):
         current.require(current.raw(Path(__file__).resolve().with_name(name)) == current.git(
             source, "show", tool_commit + ":" + PREFIX + name), "adapter code differs: " + name)

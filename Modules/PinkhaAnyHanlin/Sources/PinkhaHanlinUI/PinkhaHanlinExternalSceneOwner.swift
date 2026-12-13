@@ -4,19 +4,25 @@ import HanlinExternalBridgeUI
 import Observation
 import PinkhaHanlinCore
 
-/// Native identity plus a configuration generation, never an SDK session or grant.
+/// Native window/editor identity and attachment/configuration generations, never
+/// an SDK session or grant. Reusing an owner does not reuse its retired source.
 public struct PinkhaHanlinExternalSceneKey: Hashable, Sendable {
     private let account: Data
     public let windowID: UUID
     public let sourceOwner: ObjectIdentifier?
     public let configurationGeneration: UUID?
+    public let sourceEditor: ObjectIdentifier?
+    public let sourceAttachment: UUID?
 
     public init(accountID: String, windowID: UUID, sourceOwner: ObjectIdentifier?,
-                configurationGeneration: UUID?) {
+                configurationGeneration: UUID?, sourceEditor: ObjectIdentifier? = nil,
+                sourceAttachment: UUID? = nil) {
         account = Data(accountID.utf8)
         self.windowID = windowID
         self.sourceOwner = sourceOwner
         self.configurationGeneration = configurationGeneration
+        self.sourceEditor = sourceEditor
+        self.sourceAttachment = sourceAttachment
     }
 }
 

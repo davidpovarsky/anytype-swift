@@ -87,6 +87,20 @@ commit to a private tools directory, preserving their relative layout. The
 actual App Git object store must contain the adapter commit; source reads use
 that commit without checking it out over the App.
 
+The explicit paired UI source is
+`36d7adfc253b705d54357e30e02cc1f7bab08e04`, the normal merge of general-guard
+source `2248a34717298a01d6ecead37b4f10a4e06dcbda` with current App
+`6d0e25e0cb187f8b7f2cca46aa4d48d95dcf63b5`. The imported `current_ui.py` must
+equal its committed bytes (SHA256
+`65cb1e28da4e413f5ec7d12347eb757384cbff449c632b2a4e182ca8e2d19e78`).
+This successor preserves the direct NativeApp UI producer and adds admission of
+the original managed App producer with separately observed Xcode child,
+mac-storage source, running lease, environment and closure evidence. A wrapper
+process is not relabeled as a direct Xcode process. The App producer must still
+finish successfully and provide its actual signed Products and descriptor;
+BFT07's exit 65 remains a failure. NativeLaunch/History source, original
+preparation, selectors, fixtures and result requirements are unchanged.
+
 After the build owner allocates an actual Apple host and budgets:
 
 ```bash
