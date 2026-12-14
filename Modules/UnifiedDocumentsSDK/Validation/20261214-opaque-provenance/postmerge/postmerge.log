@@ -1,0 +1,179 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'unifieddocumentssdk': dependency 'swift-asn1' is not used by any target
+warning: 'unifieddocumentssdk': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 362]
+[Planning deferred tasks]
+[3 / 33]
+[5 / 35] TorahInspectorCore
+[8 / 133]
+[11 / 133]
+[14 / 133]
+[16 / 133]
+[18 / 133]
+[20 / 133]
+[24 / 133]
+[25 / 133]
+[29 / 133]
+[32 / 133]
+[33 / 133]
+[35 / 133]
+[37 / 133]
+[39 / 133]
+[41 / 133]
+[42 / 133]
+[43 / 133]
+[44 / 133]
+[45 / 133]
+[47 / 133]
+[50 / 133]
+[51 / 133]
+[53 / 133]
+[55 / 133]
+[56 / 133]
+[58 / 133]
+[61 / 133]
+[63 / 133]
+[65 / 133]
+[66 / 133]
+[68 / 133]
+[69 / 133]
+[71 / 133]
+[72 / 133]
+[73 / 133]
+[74 / 133]
+[76 / 133]
+[77 / 133]
+[80 / 133] Crypto
+[82 / 133] Crypto
+[88 / 134] Crypto
+[90 / 134] TorahInspectorCore
+[91 / 134] TorahInspectorCore
+[93 / 134] TorahInspectorCore
+[95 / 134] TorahInspectorCore
+[97 / 135] TorahInspectorCore
+[98 / 135] TorahInspectorCore
+[100 / 137] PinkhaKit
+[101 / 137] TorahInspectorCore
+[103 / 176]
+[105 / 176]
+[106 / 176]
+[109 / 176]
+[111 / 176]
+[114 / 176]
+[116 / 176]
+[118 / 176]
+[121 / 176]
+[123 / 176]
+[125 / 176]
+[126 / 176]
+[128 / 176] TorahInspectorCore
+[130 / 176]
+[131 / 176] Crypto
+[132 / 176]
+[135 / 179] PinkhaKit
+[136 / 179] TorahInspectorCore
+[138 / 190] PinkhaAnyEngine
+[138 / 190] PinkhaKit
+[140 / 190] PinkhaKit
+[145 / 192] PinkhaKit
+[148 / 192] PinkhaKit
+[150 / 192] PinkhaKit
+[152 / 192] PinkhaKit
+[153 / 192] PinkhaKit
+[154 / 192] PinkhaAnyEngine
+[155 / 192] PinkhaAnyEngine
+[157 / 195] PinkhaAnyIntegration
+[158 / 195] PinkhaAnyEngine
+[159 / 206] PinkhaAnyIntegration
+[159 / 206] PinkhaAnyEngine
+[162 / 206] PinkhaAnyIntegration
+[164 / 206] PinkhaAnyIntegration
+[166 / 207] PinkhaAnyIntegration
+[168 / 207] PinkhaAnyIntegration
+[170 / 210] PinkhaAnyIntegration
+[172 / 210] PinkhaAnyIntegration
+[173 / 221] PinkhaAnyHost
+[174 / 221] PinkhaAnyIntegration
+[176 / 221] PinkhaAnyIntegration
+[178 / 222] PinkhaAnyIntegration
+[180 / 222] PinkhaAnyHost
+[182 / 222] PinkhaAnyHost
+[183 / 222] PinkhaAnyHost
+[186 / 225] UnifiedDocumentsSDK
+[187 / 225] PinkhaAnyHost
+[187 / 236] PinkhaAnyHost
+[189 / 236] UnifiedDocumentsSDK
+[191 / 237] UnifiedDocumentsSDK
+[195 / 237] UnifiedDocumentsSDK
+[196 / 243] UnifiedDocumentsSDK
+[197 / 243] UnifiedDocumentsSDK
+[198 / 243] UnifiedDocumentsSDK
+[200 / 243] UnifiedDocumentsSDK
+[202 / 243] UnifiedDocumentsSDK
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[203 / 243] PinkhaAnyHost
+[205 / 243] PinkhaAnyHost
+[207 / 243] PinkhaAnyEngine
+[208 / 243] PinkhaAnyEngine
+[211 / 243] PinkhaAnyEngine
+[213 / 243] Crypto
+[215 / 243] Crypto
+[218 / 243]
+[224 / 243] PinkhaAnyIntegration
+[231 / 239] UnifiedDocumentsSDKPublicAPITests-product
+[235 / 265]
+[236 / 265]
+[240 / 265] UnifiedDocumentsSDKTests-product
+[242 / 265] UnifiedDocumentsSDKTests-product
+[246 / 266] UnifiedDocumentsSDKTests-product
+[249 / 268] UnifiedDocumentsSDKTests-product
+[253 / 269] UnifiedDocumentsSDKTests-product
+[255 / 269] UnifiedDocumentsSDKPublicAPITests-product
+[256 / 269] UnifiedDocumentsSDKPublicAPITests-product
+[257 / 269] UnifiedDocumentsSDKPublicAPITests-product
+[262 / 269] UnifiedDocumentsSDKPublicAPITests-product
+[263 / 269] UnifiedDocumentsSDKTests-product
+[267 / 270] UnifiedDocumentsSDKPublicAPITests-product
+[269 / 270] UnifiedDocumentsSDKPublicAPITests-product
+Build complete! (58,87 secs)
+Test Suite 'Selected tests' started at 2026-12-14 17:56:41.544.
+Test Suite 'UnifiedDocumentsSDKTests.xctest' started at 2026-12-14 17:56:41.544.
+Test Suite 'UnifiedDocumentsSDKTests' started at 2026-12-14 17:56:41.544.
+Test Case '-[UnifiedDocumentsSDKTests.UnifiedDocumentsSDKTests testOpaqueHanlinAndOtzariaEnvelopeBytesRoundTripWithoutJSONCoercion]' started.
+Test Case '-[UnifiedDocumentsSDKTests.UnifiedDocumentsSDKTests testOpaqueHanlinAndOtzariaEnvelopeBytesRoundTripWithoutJSONCoercion]' passed (0.001 seconds).
+Test Suite 'UnifiedDocumentsSDKTests' passed at 2026-12-14 17:56:41.545.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'UnifiedDocumentsSDKTests.xctest' passed at 2026-12-14 17:56:41.545.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 17:56:41.545.
+	 Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'Selected tests' started at 2026-12-14 17:56:41.614.
+Test Suite 'UnifiedDocumentsSDKPublicAPITests.xctest' started at 2026-12-14 17:56:41.615.
+Test Suite 'OpaqueProvenanceEqualityTests' started at 2026-12-14 17:56:41.615.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testAnchorKeepsEnvelopeAndLocatorContractIdentity]' started.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testAnchorKeepsEnvelopeAndLocatorContractIdentity]' passed (0.000 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testCodableRoundTripKeepsProtocolIdentityAndOriginalBytes]' started.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testCodableRoundTripKeepsProtocolIdentityAndOriginalBytes]' passed (0.000 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentOpaqueProtocolIdentifiers]' started.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentOpaqueProtocolIdentifiers]' passed (0.000 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentProducerNamespaces]' started.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentProducerNamespaces]' passed (0.000 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testReferenceTextRetainsExistingValueEquality]' started.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testReferenceTextRetainsExistingValueEquality]' passed (0.000 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testSchemaAndOpaqueBytesRemainPartOfPayloadEquality]' started.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testSchemaAndOpaqueBytesRemainPartOfPayloadEquality]' passed (0.000 seconds).
+Test Suite 'OpaqueProvenanceEqualityTests' passed at 2026-12-14 17:56:41.616.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'UnifiedDocumentsSDKPublicAPITests.xctest' passed at 2026-12-14 17:56:41.616.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 17:56:41.616.
+	 Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds
