@@ -311,7 +311,7 @@ public struct ManagedDocumentsAdapter: UnifiedDocumentsStore {
             return try await lifecycle.delete(document, expectedVersion: expectedVersion, operationID: operationID)
         }
         let snapshot = try await read(document)
-        guard snapshot.nativeVersion == expectedVersion else { throw UnifiedDocumentFailure.conflict }
+        guard snapshot.nativeVersion.utf8.elementsEqual(expectedVersion.utf8) else { throw UnifiedDocumentFailure.conflict }
         return try await apply(prepareDeletion(in: snapshot, operationID: operationID))
     }
 
@@ -323,7 +323,7 @@ public struct ManagedDocumentsAdapter: UnifiedDocumentsStore {
             return try await lifecycle.restore(document, expectedVersion: expectedVersion, operationID: operationID)
         }
         let snapshot = try await read(document)
-        guard snapshot.nativeVersion == expectedVersion else { throw UnifiedDocumentFailure.conflict }
+        guard snapshot.nativeVersion.utf8.elementsEqual(expectedVersion.utf8) else { throw UnifiedDocumentFailure.conflict }
         return try await apply(prepareRestoration(in: snapshot, operationID: operationID))
     }
 
