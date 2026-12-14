@@ -31,6 +31,24 @@ extension ManagedDocumentsAdapter {
             authorize: { try await backend.validate() })
     }
 
+
+    /// Reads a typed rich window through the original selected native owner.
+    /// Read capability and current authority are checked independently of
+    /// mutation qualification. No writable Store, journal or epoch is created.
+    public func readNativeRichDocument(_ document: UnifiedDocumentReference,
+        epochCID: String? = nil
+    ) async throws -> AnyStructuralRichReadObservation {
+        try requireScope(document)
+        let identity = try await resolve(nativeObjectID: document.nativeObjectID)
+        guard identity == document else { throw UnifiedDocumentFailure.invalidReference }
+        guard let original = backend as? OriginalManagedDocumentsBackend else {
+            throw AnyStructuralEditorError.unavailable
+        }
+        let backend = backend
+        return try await original.service.readStructuralRichDocument(objectID: document.nativeObjectID,
+            epochCID: epochCID, authorize: { try await backend.validate() })
+    }
+
     /// Borrow the original scoped structural Store and the caller's already-open
     /// journal. This adds no engine, account, session, store or outbox. Native
     /// mutation methods still recheck their own capability, account/run and ACL.
