@@ -56,6 +56,18 @@ Noam reviewed the new fixture and the exact writer delta independently and retur
 
 ## Intake and remaining gates
 
-Deliver through a normal merge to Shira's existing V5 development branch, followed by the exact focused7 on the actual merge source with input/output bookends and independent closure. No release branch, signing, TestFlight, external system action or user data is changed. Original PDF colors/copy69 and the frozen IDEA09 fixture failure stay open. Wider App, mounted UI, device and release gates remain separate.
+The normal development merge and exact focused7 are now complete on54f64, as recorded below with all input/output bookends and independent closure. No release branch, signing, TestFlight, external system action or user data is changed. Original PDF colors/copy69 and the frozen IDEA09 fixture failure stay open. Wider App, mounted UI, device and release gates remain separate.
 
 Owner: Yael under Shira, conversation `conv-56df3cb99b3b4f8796b9573fc70be6d5`, agent `agent-815a0495058944948aa54f0b4aeba93a`, run `chat-3c603807686d461bbc08ebe0505522a5`.
+
+## Postmerge7 — actual shared development source
+
+Root merged the four-path delivery normally at `54f64c3f931b510524698badb4f60cd2451130f5` (parents9cbc+95e1), then pushed and read it back. All369 PinkhaKit files in that merge match the tested candidate31d21 exactly. The unchanged original controller used its existing `--skip-build` option with the exact candidate binary, so the focused run is bound to those compiled inputs. The complete [postmerge receipt](postmerge-receipt.json) contains the actual source manifest, original command, seven method identities, all output hashes and independent closure.
+
+The first admission at21:00:57 UTC refused before any test Popen:17.66GiB available versus the conservative20.25GiB accounting that still included Today12. After the actual Today closure was received and its original receipt hash verified, the successor accounted for Naama6, Niv4, prospective Noam2, own2, CoreM0.25 and1.5GiB reserve. The original16GiB threshold remained. Actual entry capacity was28,989,046,784B available, pressure1 and744,531,005,440B free disk.
+
+**Postmerge02 executed21:02:35.248–21:02:40.536 UTC:7/7 PASS, exit0.** All60 complete part hashes equal the accepted candidate. Independent closure at21:05:58.024 found controller36205 and PID/PG36215 absent, the workspace lock free, all369 source bytes and original physical modes unchanged, Kitfc4 clean, and every one of121 Products records unchanged. The test binary remains SHA256 `f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f`. Own future Apple RAM/NEW returned to0/0.
+
+The first independent observer correctly found the process IDs absent but failed a newly added comparison of physical file permissions against Git permissions. The actual retained candidate archive proves363 old files were already0664, while Git records0644; the six newer files were0644. The corrected observer compares all369 files against that pre-existing physical archive, retains the Git executable-bit check, and verifies all source bytes and Products. No file permissions or source bytes were changed, the native controller was unchanged, and no test was rerun. The initial observer, its full failure and the mode analysis are retained with the successful observer.
+
+Complete postmerge packet: `/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/docx-dense-escaping/docx-dense-postmerge54f64-complete-20261214.tar.gz`,41,882B,10members, SHA256 `b98f0e8eefd0bb084c241eaa8c5ca6da3d360d83f5f7a02a639afb3cb1e9ef40`. It includes the native12-member packet, both native dispatch outcomes, both observer outcomes, both observer sources and the physical-mode analysis. Every member was read and checked after transport. Earlier complete baseline/candidate archives remain unchanged. This is a documentation-only follow-up for normal parent intake; it adds no new native obligation.
