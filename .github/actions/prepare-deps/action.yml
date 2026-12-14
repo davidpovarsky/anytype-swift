@@ -3,10 +3,13 @@ runs:
   using: "composite"
   steps:
     - uses: ruby/setup-ruby@v1
+      env:
+        BUNDLE_FROZEN: "true"
       with:
-        ruby-version: 2.7.2
         bundler-cache: true
     - shell: bash
+      env:
+        BUNDLE_FROZEN: "true"
       run: bundle install
     - uses: tecolicom/actions-use-homebrew-tools@v1
       with:
