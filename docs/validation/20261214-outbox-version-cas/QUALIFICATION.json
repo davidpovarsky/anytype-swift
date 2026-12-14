@@ -1,0 +1,120 @@
+{
+  "created_at": "2026-12-14T20:05:11.399292+00:00",
+  "agent_id": "agent-1f52697d54344dd9aa6a7ca42e490a25",
+  "conversation_id": "conv-56df3cb99b3b4f8796b9573fc70be6d5",
+  "source_base": "9287c39ff7c877a079b5d1f85b06dd173aff47e1",
+  "precommit_head": "3829a42c291fd2047d4166a26c9bfe092dd00eb6",
+  "source_manifest_files": 863,
+  "baseline_test_overlay": {
+    "path": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+    "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3",
+    "tests": [
+      "testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+      "testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce"
+    ]
+  },
+  "candidate_product_overlay": {
+    "path": "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ManagedDocumentsOfflineQueue.swift",
+    "before_sha256": "f758516ffc6c29fd2a5d7b8be3b5a8b6abcee5ae2d7a6f680481d1a7aa6ff3d7",
+    "sha256": "196637a18ce8c98b4caba50c9d5506dcf6256134bea1383d7632b523b315cdc7",
+    "behavior": "First dispatch requires byte-exact original native compare-and-swap token; attempted/reconciliation/retry/schema unchanged"
+  },
+  "baseline": {
+    "cases": [
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce",
+        "passed",
+        "0.032"
+      ],
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+        "failed",
+        "0.428"
+      ]
+    ],
+    "exit": 1,
+    "failed_assertions": 9,
+    "log_sha256": "7dcc42887996f7d4c9aada8d8ba5b6a5a57de4cafe59b14b54b1425509c8e38c",
+    "native_started": "2026-12-14T19:46:37.661552+00:00",
+    "native_finished": "2026-12-14T19:46:50.487722+00:00",
+    "peak_rss_bytes": 787562496,
+    "binary_tree_sha256": "2a24bb7409e6c3da056e67466ee1fa169013e143952e453d6132424dd4b16373",
+    "closure": "2026-12-14T19:54:14.471921+00:00",
+    "all_sources_and_pins_exact": true
+  },
+  "candidate": {
+    "cases": [
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch",
+        "passed",
+        "0.033"
+      ],
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce",
+        "passed",
+        "0.022"
+      ],
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+        "passed",
+        "0.016"
+      ],
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testConflictKeepsOriginalRawSnapshotForExplicitHostRebase",
+        "passed",
+        "0.015"
+      ],
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite",
+        "passed",
+        "0.017"
+      ],
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen",
+        "passed",
+        "0.019"
+      ],
+      [
+        "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText",
+        "passed",
+        "0.023"
+      ]
+    ],
+    "exit": 0,
+    "log_sha256": "a570b4a08d0e42806f44538dd973c04830c4d921a75a22887d02b210abf9b367",
+    "native_started": "2026-12-14T19:59:22.339048+00:00",
+    "native_finished": "2026-12-14T19:59:28.588023+00:00",
+    "peak_rss_bytes": 732676096,
+    "binary_tree_sha256": "ba074586bd77f159161e6579f0ab92efe1ba5e3ce67a033be44b2a29d54f3d46",
+    "closure": "2026-12-14T20:00:43.833083+00:00",
+    "all_sources_and_pins_exact": true
+  },
+  "archive": {
+    "at": "2026-12-14T20:02:00.800378+00:00",
+    "path": "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/outbox-cas-native-evidence.tar.gz",
+    "bytes": 29552360,
+    "sha256": "7dfdc1461eeb408be5e33798711f54f033db8ead732b86d9a3a63d1e986429cd",
+    "member_count": 912,
+    "uncompressed_bytes": 102299761,
+    "manifest_sha256": "093b5294d5c478b1518ae2e75785d1e7829d051de3c5040ef7df614f8dd0563c",
+    "all_originals_unchanged": true,
+    "source_count": 863,
+    "packing_pid": 21657,
+    "candidate_observer_absent": true,
+    "gcp_path": "/mnt/development/projects/agent-evidence/shira-v5-noam-56df3cb9/outbox-version-cas/outbox-cas-native-evidence.tar.gz",
+    "transport_verified": true
+  },
+  "peer_source_review": {
+    "reviewer": "/root/gilad_notebook",
+    "scope": "Source-only review of exact product196637a1 and fixturee8a31a64 on3829a42c working delta",
+    "result": "SOURCE_CLEAR",
+    "findings": "Only captured first-dispatch guard changes to UTF8 equality. Attempted remains read-only reconcile then continue; legacy PATCH unresolved; conflict terminal; beforeDispatch, receipt retention, and catch unchanged. Public tests preserve raw intention/version and prove zero writes/attempt/receipt on conflict and exact-version dispatch once.",
+    "native_claim": false
+  },
+  "integration": {
+    "path": "Normal merge into Shira wave15 development02 after original Rich12 intake",
+    "root_rich12_merge": "5b61f33b8f74a27fed9ae891040bfc57d51aecdd",
+    "postmerge_status": "PENDING focused qualification on updated complete compiled graph including current DOCX product",
+    "release_or_three_app_acceptance": false
+  }
+}

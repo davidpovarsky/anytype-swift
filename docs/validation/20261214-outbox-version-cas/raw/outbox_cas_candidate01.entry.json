@@ -1,0 +1,70 @@
+{
+  "phase": "outbox_cas_candidate01",
+  "source_commit": "9287c39ff7c877a079b5d1f85b06dd173aff47e1",
+  "test_overlay": {
+    "path": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+    "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3",
+    "tests": [
+      "testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+      "testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce"
+    ]
+  },
+  "pid": 21418,
+  "pgid": 21418,
+  "controller_pid": 21406,
+  "started": "2026-12-14T19:59:22.339048+00:00",
+  "command": [
+    "/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/.build",
+    "--cache-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/.swiftpm-cache",
+    "--force-resolved-versions",
+    "--skip-update",
+    "--jobs",
+    "1",
+    "--filter",
+    "testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch|testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce|testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen|testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch|testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite|testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText|testConflictKeepsOriginalRawSnapshotForExplicitHostRebase"
+  ],
+  "source_files_verified": 863,
+  "pins_sha256": "cf02ed1d51c226915474abf22c3433ddf21ea31d5082652cad967cba3708d841",
+  "preflight": {
+    "at": "2026-12-14T19:59:22.338843+00:00",
+    "capacity": {
+      "at": "2026-12-14T19:59:22.337214+00:00",
+      "disk_free_bytes": 757656158208,
+      "memory_free_percent": 92,
+      "memory_pressure_estimate_bytes": 31610959298,
+      "memory_available_estimate_bytes": 26683097088,
+      "memory_available_basis": "vm_stat free+inactive+speculative",
+      "pressure_level": 1
+    },
+    "peers": [
+      {
+        "name": "Shira App source qualification only",
+        "ram_bytes": 1073741824,
+        "new_bytes": 2147483648,
+        "basis": "Parent current private qualification; noAppbuild entry"
+      },
+      {
+        "name": "Shahar Calendar controller5613 return not yet joined",
+        "ram_bytes": 4294967296,
+        "new_bytes": 3221225472,
+        "basis": "Parent generalAsana1221495518843952 actual4/3; retaining conservative prior forecast pending original receipt"
+      }
+    ],
+    "live_leases": [],
+    "calendar_controller": null,
+    "forecast_ram_bytes": 2147483648,
+    "forecast_new_bytes": 1073741824,
+    "minimum_available_bytes": 10200547328,
+    "source_files": 863
+  },
+  "original_private_workspace": "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9",
+  "finite_seconds": 300,
+  "own_rss_ceiling_bytes": 2147483648,
+  "original_mechanism": "Existing private SwiftPM scratch/downloads under exclusive owner.lock; original SDK package and original journal fixture"
+}

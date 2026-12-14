@@ -1,0 +1,177 @@
+{
+  "at": "2026-12-14T20:00:43.833083+00:00",
+  "phase": "outbox_cas_candidate01",
+  "observer_pid": 21615,
+  "result_sha256": "c64e7be1bcc8f042a96c4ba53d501c1adc07934d23447166d559599a95bb578c",
+  "log_sha256": "a570b4a08d0e42806f44538dd973c04830c4d921a75a22887d02b210abf9b367",
+  "observations": [
+    {
+      "at": "2026-12-14T20:00:42.582219+00:00",
+      "alive_known_ids": [],
+      "source_jobs": [],
+      "process_count": 299
+    },
+    {
+      "at": "2026-12-14T20:00:43.626053+00:00",
+      "alive_known_ids": [],
+      "source_jobs": [],
+      "process_count": 302
+    }
+  ],
+  "workspace_lock_exclusive": true,
+  "source_files_exact": 863,
+  "dependencies": [
+    {
+      "identity": "swift-asn1",
+      "revision": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+      "clean": true
+    },
+    {
+      "identity": "swift-crypto",
+      "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+      "clean": true
+    },
+    {
+      "identity": "torahinspectorkit",
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "clean": true
+    }
+  ],
+  "selected_cases": [
+    [
+      "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch",
+      "passed",
+      "0.033"
+    ],
+    [
+      "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce",
+      "passed",
+      "0.022"
+    ],
+    [
+      "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+      "passed",
+      "0.016"
+    ],
+    [
+      "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testConflictKeepsOriginalRawSnapshotForExplicitHostRebase",
+      "passed",
+      "0.015"
+    ],
+    [
+      "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite",
+      "passed",
+      "0.017"
+    ],
+    [
+      "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen",
+      "passed",
+      "0.019"
+    ],
+    [
+      "UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText",
+      "passed",
+      "0.023"
+    ]
+  ],
+  "candidate_result": "7 PASS / 0 FAIL / 0 SKIP exact original/new selected cases",
+  "original_aggregate_pass": true,
+  "bundle_source": "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/.build/out/Products/Debug/UnifiedDocumentsSDKTests.xctest",
+  "bundle_retained": "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/outbox-cas-candidate-products/UnifiedDocumentsSDKTests.xctest",
+  "binary_files": [
+    {
+      "path": "Contents/Info.plist",
+      "bytes": 1228,
+      "sha256": "b4ba7e14e8d3d7af4501e47f25ccd4dfdfa1c307dac680605fe8fa08284a9fb8"
+    },
+    {
+      "path": "Contents/MacOS/UnifiedDocumentsSDKTests",
+      "bytes": 44756304,
+      "sha256": "8d834a31b16129b3a069fc353e7518ecd1e98700fdbbf451571cfd4ed099ec17"
+    },
+    {
+      "path": "Contents/Resources/PinkhaKit_PinkhaKit.bundle/Contents/Info.plist",
+      "bytes": 1134,
+      "sha256": "15e0c3206b95028ac22ee16a60dc523d01e671c33b942446db7624286458ef54"
+    },
+    {
+      "path": "Contents/Resources/PinkhaKit_PinkhaKit.bundle/Contents/Resources/en.lproj/PinkhaSemanticAnchors.strings",
+      "bytes": 2350,
+      "sha256": "78fdffe2f2d56febdff24496afb40debd59a5892367ee55034c4c2528e8fed2b"
+    },
+    {
+      "path": "Contents/Resources/PinkhaKit_PinkhaKit.bundle/Contents/Resources/he.lproj/PinkhaSemanticAnchors.strings",
+      "bytes": 4704,
+      "sha256": "c8122e8a3d82c772c3bda1e6bcb00ea99a37af47806aa56b548b41c6372a7ad1"
+    },
+    {
+      "path": "Contents/Resources/PinkhaKit_PinkhaKit.bundle/Contents/_CodeSignature/CodeDirectory",
+      "bytes": 206,
+      "sha256": "e8fb3d561355eba2150a352ed34d14d58cd050e2991ddf2e7367c0e2e5f8a289"
+    },
+    {
+      "path": "Contents/Resources/PinkhaKit_PinkhaKit.bundle/Contents/_CodeSignature/CodeRequirements",
+      "bytes": 12,
+      "sha256": "987920904eab650e75788c054aa0b0524e6a80bfc71aa32df8d237a61743f986"
+    },
+    {
+      "path": "Contents/Resources/PinkhaKit_PinkhaKit.bundle/Contents/_CodeSignature/CodeResources",
+      "bytes": 2998,
+      "sha256": "8df1b324e29df210f9397bec3521f9b82d585fe025da9ffe818391526d3c5ba5"
+    },
+    {
+      "path": "Contents/Resources/PinkhaKit_PinkhaKit.bundle/Contents/_CodeSignature/CodeSignature",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Contents/Resources/swift-crypto_Crypto.bundle/Contents/Info.plist",
+      "bytes": 1134,
+      "sha256": "69752cbb64def063c272aa61d9cc6e2b3eb4a69bd2fea139532b9f6d9c6ab26c"
+    },
+    {
+      "path": "Contents/Resources/swift-crypto_Crypto.bundle/Contents/Resources/PrivacyInfo.xcprivacy",
+      "bytes": 398,
+      "sha256": "42fb8a30dd8d7ba0900e1bf17fe64ed8c12cfdb8a9c791ab6b4e1eceb0f299c0"
+    },
+    {
+      "path": "Contents/Resources/swift-crypto_Crypto.bundle/Contents/_CodeSignature/CodeDirectory",
+      "bytes": 206,
+      "sha256": "3d8d23c50acd7eb50b5aa305555fcf3314e6e52c0be6678263b95105a5a4f43e"
+    },
+    {
+      "path": "Contents/Resources/swift-crypto_Crypto.bundle/Contents/_CodeSignature/CodeRequirements",
+      "bytes": 12,
+      "sha256": "987920904eab650e75788c054aa0b0524e6a80bfc71aa32df8d237a61743f986"
+    },
+    {
+      "path": "Contents/Resources/swift-crypto_Crypto.bundle/Contents/_CodeSignature/CodeResources",
+      "bytes": 2464,
+      "sha256": "ef18096dbff5ed48c3659bec9bdd13f4cbb99b9a32bbef344b28350174a90610"
+    },
+    {
+      "path": "Contents/Resources/swift-crypto_Crypto.bundle/Contents/_CodeSignature/CodeSignature",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "Contents/_CodeSignature/CodeResources",
+      "bytes": 6802,
+      "sha256": "52180141799e781f575259552c03de5103876ba4fc959474396f0d301f49b9f5"
+    }
+  ],
+  "binary_tree_sha256": "ba074586bd77f159161e6579f0ab92efe1ba5e3ce67a033be44b2a29d54f3d46",
+  "known_identity_count": 29,
+  "physical_returned": true,
+  "future_ram_bytes": 0,
+  "future_new_bytes": 0,
+  "capacity": {
+    "at": "2026-12-14T20:00:43.838598+00:00",
+    "disk_free_bytes": 757606432768,
+    "memory_free_percent": 92,
+    "memory_pressure_estimate_bytes": 31610959298,
+    "memory_available_estimate_bytes": 26571653120,
+    "memory_available_basis": "vm_stat free+inactive+speculative",
+    "pressure_level": 1
+  }
+}
