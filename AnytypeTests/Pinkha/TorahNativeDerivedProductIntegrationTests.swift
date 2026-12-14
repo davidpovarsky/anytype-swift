@@ -981,7 +981,7 @@ private enum NativeTypePreservation {
         struct LocalOrigin: Codable, Equatable {
             let kind, sessionID, parentJobID, hostID, admissionSHA256: String
 
-            init(from decoder: Decoder) throws {
+            init(from decoder: any Swift.Decoder) throws {
                 let values = try decoder.container(keyedBy: Key.self)
                 guard Set(values.allKeys.map(\.stringValue)) ==
                     ["kind", "sessionID", "parentJobID", "hostID", "admissionSHA256"] else {
@@ -1009,7 +1009,7 @@ private enum NativeTypePreservation {
             init?(intValue: Int) { return nil }
         }
 
-        init(from decoder: Decoder) throws {
+        init(from decoder: any Swift.Decoder) throws {
             let values = try decoder.container(keyedBy: Key.self)
             let keys = Set(values.allKeys.map(\.stringValue))
             let github: Set<String> = ["sourceSHA", "runID", "runAttempt", "nonce"]
@@ -1662,7 +1662,8 @@ private enum G02WritingPropertiesReadback {
         try #require(result["LANE"] == "properties")
         for key in ["RUN_ID", "RUN_ATTEMPT"] {
             let value = try #require(result[key])
-            try #require(value.allSatisfy(\.isNumber))
+            let containsOnlyNumbers = value.allSatisfy(\.isNumber)
+            try #require(containsOnlyNumbers)
         }
         for key in controllerKeys where key.hasSuffix("SHA256") {
             let value = try #require(result[key])
