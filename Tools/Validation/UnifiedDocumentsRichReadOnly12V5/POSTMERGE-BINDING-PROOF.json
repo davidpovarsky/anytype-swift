@@ -103,10 +103,18 @@
   ],
   "original_aggregate_zero_case_failure_retained": true,
   "new_control_changes": [
-    "Package-specific scratch below existing private-cache/scratch; dependency-after validates last active scratch",
+    "Package-specific scratch below existing private-cache/scratch",
+    "Complete per-package dependency baselines retain every source/path/origin/alternate byte; every package scratch is independently reread in finally; aggregate equality requires all maps unchanged",
     "Nonempty selected-name union after existing exact-count/uniqueness check; unchanged exact-case parser",
     "Four required complete cohorts and unchanged required public compile"
   ],
   "native_entered": false,
-  "root_review_required": true
+  "root_review_required": true,
+  "review_correction": {
+    "prior_control": "d41b3feee65aa178dbf9c652df09ad43132e3c15",
+    "reviewer": "/root/gilad_notebook",
+    "issue": "Single dependency map would compare two different private-object-store paths and finalizer would cover only the last package",
+    "resolution": "Full per-package before/after maps; unchanged dependency_check; no normalized or removed provenance fields",
+    "native_attempts_on_prior": 0
+  }
 }

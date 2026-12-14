@@ -218,7 +218,7 @@ def main():
                'boundary': 'Original Rich12 plus focused captured-outbox CAS7 and public API compile on the current merged graph. No HTTP/native engine/storage/UI/Notebook host/synchronization/full app/device/TestFlight acceptance.'}
     lock = None
     runtime = None
-    dep_baseline = None
+    dep_baselines = {}
     active_package = None
     before = None
     errors = []
@@ -313,11 +313,12 @@ def main():
                 with (out / (package + '-workspace-state.before.json')).open('xb') as handle:
                     handle.write(state_raw)
             dep = dependency_check(root, scratch, active_package)
-            if dep_baseline is None:
-                dep_baseline = dep
-                core.atomic(out / 'dependency-before.json', dep)
+            if package not in dep_baselines:
+                dep_baselines[package] = dep
+                core.atomic(out / (package + '-dependency-before.json'), dep)
+                core.atomic(out / 'dependency-before.json', dep_baselines)
             else:
-                assert dep == dep_baseline, 'package switch changed original dependency sources'
+                assert dep == dep_baselines[package], 'active package dependency sources changed'
             assert source_check(root, manifest) == before
             selector = suite
             if suite in SELECTED_METHODS:
@@ -380,11 +381,20 @@ def main():
         if before is not None:
             receipt['source_after'] = attempt('source after', lambda: source_check(root, manifest))
             receipt['source_unchanged'] = receipt['source_after'] == before
-        if dep_baseline is not None:
-            dep_after = attempt('dependency after', lambda: dependency_check(root, scratch, active_package))
-            receipt['dependency_unchanged'] = dep_after == dep_baseline
-            if dep_after is not None:
-                attempt('dependency receipt', lambda: core.atomic(out / 'dependency-after.json', dep_after))
+        if dep_baselines:
+            dep_after = {}
+            for package in dep_baselines:
+                package_scratch = root / 'private-cache/scratch' / package
+                current = attempt('dependency after ' + package,
+                    lambda package=package, package_scratch=package_scratch:
+                        dependency_check(root, package_scratch, package))
+                dep_after[package] = current
+                if current is not None:
+                    attempt('dependency receipt ' + package,
+                        lambda package=package, current=current:
+                            core.atomic(out / (package + '-dependency-after.json'), current))
+            receipt['dependency_unchanged'] = dep_after == dep_baselines
+            attempt('dependency receipt', lambda: core.atomic(out / 'dependency-after.json', dep_after))
         receipt['final_usage'] = attempt('usage after', lambda: core.allocated(root))
         receipt['capacity_after'] = attempt('capacity after', core.capacity)
         receipt['control_unchanged'] = attempt('control readback', lambda: (
