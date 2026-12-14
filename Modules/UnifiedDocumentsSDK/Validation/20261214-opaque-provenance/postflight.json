@@ -1,0 +1,54 @@
+{
+  "at": "2026-12-14T16:49:11.734489+00:00",
+  "known_pids_and_groups_absent": [
+    15720,
+    17857
+  ],
+  "compared_source_files": 815,
+  "changed_sources": [
+    {
+      "path": "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/DocumentContract.swift",
+      "baseline_sha256": "4a6bfdfc10eac7bf2b9e24f9a100088f76eac6182e928fba39c94a7571c36c84",
+      "candidate_sha256": "f011a452379f3347f4083bbdcb3a6e543f965c1da4be734abb7217d1205ae2a6"
+    }
+  ],
+  "dependency_checkouts": [
+    {
+      "name": "TorahInspectorKit",
+      "head": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "dirty": ""
+    },
+    {
+      "name": "swift-asn1",
+      "head": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+      "dirty": ""
+    },
+    {
+      "name": "swift-crypto",
+      "head": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+      "dirty": ""
+    }
+  ],
+  "free_bytes": 878697164800,
+  "passed_cases": [
+    "UnifiedDocumentsSDKTests.UnifiedDocumentsSDKTests testOpaqueHanlinAndOtzariaEnvelopeBytesRoundTripWithoutJSONCoercion",
+    "UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testAnchorKeepsEnvelopeAndLocatorContractIdentity",
+    "UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testCodableRoundTripKeepsProtocolIdentityAndOriginalBytes",
+    "UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentOpaqueProtocolIdentifiers",
+    "UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentProducerNamespaces",
+    "UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testReferenceTextRetainsExistingValueEquality",
+    "UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testSchemaAndOpaqueBytesRemainPartOfPayloadEquality"
+  ],
+  "candidate_summary": [
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds",
+    "\t Executed 1 test, with 0 failures (0 unexpected) in 0.001 (0.001) seconds",
+    "\t Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds",
+    "\t Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.001) seconds",
+    "\t Executed 6 tests, with 0 failures (0 unexpected) in 0.001 (0.002) seconds"
+  ],
+  "earlier_postflight_notes": [
+    "Initial checker expected one combined7-test summary; Swift6.4 emits separate1+6 target summaries.",
+    "Second checker regular-expression quoting failed before validation. Replaced with exact line parsing. No product/test rerun or assertion change."
+  ]
+}
