@@ -30,6 +30,7 @@ public struct PinkhaDocumentOutlineKeyboardNavigation: Sendable {
     public let query: String
     public let focusedHeadingID: String?
 
+    private let collapsedIDBytes: Set<Data>
     private let visibleIndex: [Data: Int]
     private let firstVisibleChild: [Data: String]
 
@@ -43,6 +44,7 @@ public struct PinkhaDocumentOutlineKeyboardNavigation: Sendable {
                  query: String,
                  focusedHeadingID: String?) {
         let fullRows = outline.rows
+        let collapsedIDBytes = Set(collapsedHeadingIDs.map { Data($0.utf8) })
         var fullIndex: [Data: Int] = [:]
         fullIndex.reserveCapacity(fullRows.count)
         for (index, row) in fullRows.enumerated() {
@@ -75,7 +77,7 @@ public struct PinkhaDocumentOutlineKeyboardNavigation: Sendable {
                 // The original focused slice may omit a collapsed OUTSIDE
                 // ancestor; only a visible ancestor can hide a displayed row.
                 if !isFiltering, visibleIndex[Data(parent.id.utf8)] != nil,
-                   collapsedHeadingIDs.contains(parent.id) { return nil }
+                   collapsedIDBytes.contains(Data(parent.id.utf8)) { return nil }
                 if Self.sameID(parent.id, focusedHeadingID) { belongsToFocus = true }
                 ancestor = parent
             }
@@ -92,6 +94,7 @@ public struct PinkhaDocumentOutlineKeyboardNavigation: Sendable {
         self.fullRows = fullRows
         self.visibleRows = visibleRows
         self.collapsedHeadingIDs = collapsedHeadingIDs
+        self.collapsedIDBytes = collapsedIDBytes
         self.isFiltering = isFiltering
         self.query = query
         self.focusedHeadingID = focusedHeadingID
@@ -113,13 +116,13 @@ public struct PinkhaDocumentOutlineKeyboardNavigation: Sendable {
         }
 
         if towardChildren {
-            if row.hasChildren, !isFiltering, collapsedHeadingIDs.contains(row.id) {
+            if row.hasChildren, !isFiltering, collapsedIDBytes.contains(Data(row.id.utf8)) {
                 return .expand(row.id)
             }
             return firstVisibleChild[Data(row.id.utf8)].map(Operation.focus)
         }
 
-        if row.hasChildren, !isFiltering, !collapsedHeadingIDs.contains(row.id) {
+        if row.hasChildren, !isFiltering, !collapsedIDBytes.contains(Data(row.id.utf8)) {
             return .collapse(row.id)
         }
         guard let parentID = row.parentID,

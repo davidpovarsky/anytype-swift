@@ -51,6 +51,9 @@ public struct PinkhaDocumentOutline: Sendable, Equatable {
 
     /// Linear even for thousands of headings; skipped levels remain nested correctly.
     public func visibleRows(collapsed: Set<String>) -> [Row] {
+        // Preferences can retain a retired, canonically equivalent spelling.
+        // Only the stored bytes may collapse a current native heading.
+        let collapsedIDs = Set(collapsed.map { Data($0.utf8) })
         var hiddenAtDepth: Int?
         var result: [Row] = []
         result.reserveCapacity(rows.count)
@@ -60,17 +63,19 @@ public struct PinkhaDocumentOutline: Sendable, Equatable {
                 hiddenAtDepth = nil
             }
             result.append(row)
-            if collapsed.contains(row.id), row.hasChildren { hiddenAtDepth = row.depth }
+            if collapsedIDs.contains(Data(row.id.utf8)), row.hasChildren { hiddenAtDepth = row.depth }
         }
         return result
     }
 
     public func activeHeading(firstVisibleBlockID: String, orderedBlockIDs: [String]) -> String? {
-        let headingIDs = Set(rows.map(\.id))
+        let headingIDs = Set(rows.map { Data($0.id.utf8) })
+        let firstVisibleID = Data(firstVisibleBlockID.utf8)
         var active: String?
         for blockID in orderedBlockIDs {
-            if headingIDs.contains(blockID) { active = blockID }
-            if blockID == firstVisibleBlockID { return active }
+            let identity = Data(blockID.utf8)
+            if headingIDs.contains(identity) { active = blockID }
+            if identity == firstVisibleID { return active }
         }
         return nil
     }
@@ -134,9 +139,9 @@ public struct PinkhaSidebarState: Codable, Sendable, Equatable {
     public mutating func reconcile(liveHeadingIDs: Set<String>, liveBlockIDs: Set<String>,
                                    liveTaskIDs: Set<String> = [], liveAttachmentIDs: Set<String> = [],
                                    liveLinkIDs: Set<String> = []) {
-        collapsedHeadingIDs.formIntersection(liveHeadingIDs)
-        if let id = lastVisitedBlockID, !liveBlockIDs.contains(id) { lastVisitedBlockID = nil }
-        if let id = outlineScrollAnchorID, !liveHeadingIDs.contains(id) { outlineScrollAnchorID = nil }
+        collapsedHeadingIDs = collapsedHeadingIDs.filter { Self.containsExactID($0, in: liveHeadingIDs) }
+        if let id = lastVisitedBlockID, !Self.containsExactID(id, in: liveBlockIDs) { lastVisitedBlockID = nil }
+        if let id = outlineScrollAnchorID, !Self.containsExactID(id, in: liveHeadingIDs) { outlineScrollAnchorID = nil }
         if let id = taskScrollAnchorID, !Self.containsExactID(id, in: liveTaskIDs) { taskScrollAnchorID = nil }
         if let id = attachmentScrollAnchorID, !Self.containsExactID(id, in: liveAttachmentIDs) { attachmentScrollAnchorID = nil }
         if let id = linkScrollAnchorID, !Self.containsExactID(id, in: liveLinkIDs) { linkScrollAnchorID = nil }
