@@ -6,11 +6,21 @@ struct DocumentPicker: View {
     
     let contentTypes: [UTType]
     let onSelect: (URL) -> Void
+    let onCancel: () -> Void
+
+    init(contentTypes: [UTType], onCancel: @escaping () -> Void = {}, onSelect: @escaping (URL) -> Void) {
+        self.contentTypes = contentTypes
+        self.onSelect = onSelect
+        self.onCancel = onCancel
+    }
     
     @Environment(\.dismiss) private var dismiss
     
     var body: some View {
-        DocumentPickerWrapper(contentTypes: contentTypes) { url in
+        DocumentPickerWrapper(contentTypes: contentTypes, onCancel: {
+            onCancel()
+            dismiss()
+        }) { url in
             onSelect(url)
             dismiss()
         }
@@ -21,6 +31,7 @@ struct DocumentPicker: View {
 fileprivate struct DocumentPickerWrapper: UIViewControllerRepresentable {
     
     let contentTypes: [UTType]
+    let onCancel: () -> Void
     let onSelect: (URL) -> Void
     
     func makeUIViewController(context: Context) -> UIDocumentPickerViewController {
@@ -34,22 +45,34 @@ fileprivate struct DocumentPickerWrapper: UIViewControllerRepresentable {
     func updateUIViewController(_ uiViewController: UIDocumentPickerViewController, context: Context) {}
     
     func makeCoordinator() -> DocumentPickerCoordinator {
-        DocumentPickerCoordinator(onSelect: onSelect)
+        DocumentPickerCoordinator(onSelect: onSelect, onCancel: onCancel)
     }
 }
 
-fileprivate class DocumentPickerCoordinator: NSObject, UIDocumentPickerDelegate {
+fileprivate final class DocumentPickerCoordinator: NSObject, UIDocumentPickerDelegate {
     
-    var onSelect: (URL) -> Void
+    private let onSelect: (URL) -> Void
+    private let onCancel: () -> Void
+    private var didFinish = false
 
-    init(onSelect: @escaping (URL) -> Void) {
+    init(onSelect: @escaping (URL) -> Void, onCancel: @escaping () -> Void) {
         self.onSelect = onSelect
+        self.onCancel = onCancel
     }
     
     func documentPicker(_ controller: UIDocumentPickerViewController, didPickDocumentsAt urls: [URL]) {
+        guard !didFinish else { return }
+        didFinish = true
         guard let url = urls.first else {
+            onCancel()
             return
         }
         onSelect(url)
+    }
+
+    func documentPickerWasCancelled(_ controller: UIDocumentPickerViewController) {
+        guard !didFinish else { return }
+        didFinish = true
+        onCancel()
     }
 }

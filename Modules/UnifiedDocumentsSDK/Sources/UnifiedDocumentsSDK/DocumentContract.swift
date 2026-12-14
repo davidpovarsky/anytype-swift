@@ -115,6 +115,13 @@ public struct UnifiedOpaquePayload: Codable, Equatable, Sendable {
                       schemaVersion: values.decode(Int.self, forKey: .schemaVersion),
                       bytes: values.decode(Data.self, forKey: .bytes))
     }
+
+    /// The protocol identifier is opaque identity, so canonically equivalent
+    /// Unicode spellings must not collapse distinct versioned payloads.
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.contractIdentifier.utf8.elementsEqual(rhs.contractIdentifier.utf8) &&
+        lhs.schemaVersion == rhs.schemaVersion && lhs.bytes == rhs.bytes
+    }
 }
 
 /// Otzaria's UUID is ckRecordId, never its local SQLite row ID.
@@ -145,6 +152,17 @@ public struct UnifiedTorahSourceAnchor: Codable, Equatable, Sendable {
             annotationEnvelope: v.decode(UnifiedOpaquePayload.self, forKey: .annotationEnvelope),
             sourceLocator: v.decode(UnifiedOpaquePayload.self, forKey: .sourceLocator),
             provenCanonicalReference: v.decodeIfPresent(String.self, forKey: .provenCanonicalReference))
+    }
+
+    /// Namespace identifies the original producer; preserve its exact bytes
+    /// like the opaque envelope and locator contracts. Reference display text
+    /// retains its existing String value semantics.
+    public static func == (lhs: Self, rhs: Self) -> Bool {
+        lhs.namespace.utf8.elementsEqual(rhs.namespace.utf8) &&
+        lhs.annotationUUID == rhs.annotationUUID &&
+        lhs.annotationEnvelope == rhs.annotationEnvelope &&
+        lhs.sourceLocator == rhs.sourceLocator &&
+        lhs.provenCanonicalReference == rhs.provenCanonicalReference
     }
 }
 
