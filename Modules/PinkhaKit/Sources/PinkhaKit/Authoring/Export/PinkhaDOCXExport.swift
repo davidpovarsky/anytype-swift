@@ -832,10 +832,18 @@ public enum PinkhaDOCXExport {
     private static func xml(_ value: String) throws -> String {
         // XML 1.0 cannot represent every valid Swift string. Reject an export
         // that would otherwise silently delete native document or source data.
+        var needsEscaping = false
         guard value.unicodeScalars.allSatisfy({
-            $0.value == 9 || $0.value == 10 || $0.value == 13 || (0x20...0xD7FF).contains($0.value) ||
-            (0xE000...0xFFFD).contains($0.value) || (0x10000...0x10FFFF).contains($0.value)
+            switch $0.value {
+            case 9, 10, 13, 34, 38, 39, 60, 62: needsEscaping = true
+            default: break
+            }
+            return $0.value == 9 || $0.value == 10 || $0.value == 13 || (0x20...0xD7FF).contains($0.value) ||
+                (0xE000...0xFFFD).contains($0.value) || (0x10000...0x10FFFF).contains($0.value)
         }) else { throw PinkhaDocumentExportError.invalidSnapshot }
+        // Most native text needs no substitution. Return it only after the same
+        // complete XML validity check; retain the original escaping below.
+        guard needsEscaping else { return value }
         return value.replacingOccurrences(of: "&", with: "&amp;")
             .replacingOccurrences(of: "<", with: "&lt;")
             .replacingOccurrences(of: ">", with: "&gt;")
