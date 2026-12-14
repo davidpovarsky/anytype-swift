@@ -1,0 +1,126 @@
+{
+  "source": "db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8",
+  "selectors": [
+    {
+      "suite": "AnyManagedRichReadTests",
+      "method": "testReadUsesOriginalOwnerWithoutWriteQualificationAndRetainsWholeWindow",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "suite": "AnyManagedRichReadTests",
+      "method": "testOmittedEpochReadsExistingWindowAndNeverActivatesEpoch",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "suite": "AnyManagedRichReadTests",
+      "method": "testUnavailableReadServiceIsRejectedBeforeReadEvenWithoutWriteAuthority",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "suite": "AnyManagedRichReadTests",
+      "method": "testExpectedEpochAndOriginalDecoderRejectMismatchedWindow",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "suite": "AnyManagedRichReadTests",
+      "method": "testCurrentManagedReadPermissionIsRecheckedAfterResponse",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "suite": "AnyManagedRichReadTests",
+      "method": "testCallerAuthorizationAfterReadStillPreventsDelivery",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "suite": "AnyManagedRichReadTests",
+      "method": "testDifferentNativeRunAndRevokedOriginalOwnerCannotRead",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "suite": "AnyManagedRichReadTests",
+      "method": "testInvalidObjectOrEpochIsRejectedBeforeAnyHTTP",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift",
+      "sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "suite": "AnyStructuralRichReadTests",
+      "method": "testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow",
+      "fixture": "Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyStructuralRichReadTests.swift",
+      "sha256": "d8840d064a476346b4a7907f71505de65d1c14b93dc8b0a830cada1d8bfcd870"
+    },
+    {
+      "suite": "NativeRichReadAdmissionTests",
+      "method": "testOriginalNativeServiceIsRequiredAndFixtureBackendIsNeverSubstituted",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/NativeRichReadAdmissionTests.swift",
+      "sha256": "9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647"
+    },
+    {
+      "suite": "NativeRichReadAdmissionTests",
+      "method": "testScopeAndSignedLogicalIdentityAreCheckedBeforeTheRichReader",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/NativeRichReadAdmissionTests.swift",
+      "sha256": "9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647"
+    },
+    {
+      "suite": "NativeRichReadAdmissionTests",
+      "method": "testRevokedAdapterRejectsRichReadBeforeNativeServiceDispatch",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/NativeRichReadAdmissionTests.swift",
+      "sha256": "9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647"
+    },
+    {
+      "suite": "ManagedDocumentsOfflineQueueTests",
+      "method": "testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+      "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3"
+    },
+    {
+      "suite": "ManagedDocumentsOfflineQueueTests",
+      "method": "testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+      "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3"
+    },
+    {
+      "suite": "ManagedDocumentsOfflineQueueTests",
+      "method": "testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+      "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3"
+    },
+    {
+      "suite": "ManagedDocumentsOfflineQueueTests",
+      "method": "testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+      "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3"
+    },
+    {
+      "suite": "ManagedDocumentsOfflineQueueTests",
+      "method": "testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+      "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3"
+    },
+    {
+      "suite": "ManagedDocumentsOfflineQueueTests",
+      "method": "testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+      "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3"
+    },
+    {
+      "suite": "ManagedDocumentsOfflineQueueTests",
+      "method": "testConflictKeepsOriginalRawSnapshotForExplicitHostRebase",
+      "fixture": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+      "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3"
+    }
+  ],
+  "host": 9,
+  "sdk": 10,
+  "publicCompile": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/RichReadOnlyCompileFixture.swift",
+  "acceptedRecovery12and7Selected": false,
+  "olderDecoder5Selected": false,
+  "original_rich12_source": "74af11991e595e39188e835d03ab8c62fec77bf7",
+  "cas_source": "6fdf07960e7c0c14e32d2fdf4ff098711129bf1d"
+}
