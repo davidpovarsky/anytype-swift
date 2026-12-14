@@ -1,0 +1,444 @@
+{
+  "scope": "Original focused DOCX7 after normal development merge",
+  "actual_merge_source": "54f64c3f931b510524698badb4f60cd2451130f5",
+  "premerge_source": "31d21f9d01457f59ddccdbdfa69483b22fbb26d4",
+  "same_compiled_inputs": 369,
+  "source_manifest_sha256": "aa51a2c8c9f4dfc4ba13146f6ae420c373fadf07b581f79dca01fdf8304eb8f9",
+  "controller_sha256": "87b5d9c36712005a98daf768bf0ec4ad17b65962d80beb6bd88e55730a600230",
+  "original_controller_unchanged": true,
+  "original_skip_build": true,
+  "method_count": 7,
+  "failed_count": 0,
+  "native": {
+    "phase": "dense-postmerge02",
+    "base": "54f64c3f931b510524698badb4f60cd2451130f5",
+    "config": {
+      "phase": "dense-postmerge02",
+      "base": "54f64c3f931b510524698badb4f60cd2451130f5",
+      "manifest": "dense-postmerge-manifest.json",
+      "filter": "PinkhaDOCXEscapedTextExportTests|PinkhaDOCXPlainTextExportTests",
+      "expected_count": 7,
+      "forecast_additional_ram": 2147483648,
+      "rss_limit": 2147483648,
+      "new_disk_limit": 2147483648,
+      "minimum_available": 17179869184,
+      "deadline_seconds": 540,
+      "peer_forecasts_gib": {
+        "Today_actual": 0,
+        "Naama_actual": 6,
+        "Niv_conservative": 4,
+        "CoreM_conservative": 0.25,
+        "Noam_next": 2,
+        "Gilad_actual": 0,
+        "root_actual": 0,
+        "own": 2,
+        "reserve": 1.5
+      },
+      "notes": "Actual Today3 physically closed20:59:45 receipt276b68a; Naama successor6/6 active20:59:33. Joined15.75GiB; original16GiB floor remains. Original dense-native.py unchanged/skip-build, exact369 source54f64 equals31d21 compiledinputs. Prior postmerge01 no-Popen refusal preserved. No simulator.",
+      "skip_build": true
+    },
+    "started": "2026-12-14T21:02:35.074506+00:00",
+    "controller_pid": 36205,
+    "controller_sha256": "87b5d9c36712005a98daf768bf0ec4ad17b65962d80beb6bd88e55730a600230",
+    "manifest_sha256": "aa51a2c8c9f4dfc4ba13146f6ae420c373fadf07b581f79dca01fdf8304eb8f9",
+    "capacity_before": {
+      "available": 28989046784,
+      "pressure": 1,
+      "free_disk": 744531005440
+    },
+    "bytes_before": 975536128,
+    "source_mismatches_before": [],
+    "source_files": 369,
+    "dependency_before": {
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "dirty": ""
+    },
+    "namespace_jobs_before": [],
+    "toolchain": {
+      "developer": "/Applications/Xcode.app/Contents/Developer",
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0",
+      "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131"
+    },
+    "command": [
+      "xcrun",
+      "swift",
+      "test",
+      "--skip-build",
+      "--package-path",
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/source/Modules/PinkhaKit",
+      "--scratch-path",
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build",
+      "--cache-path",
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.swiftpm-cache",
+      "--force-resolved-versions",
+      "--skip-update",
+      "--jobs",
+      "1",
+      "--filter",
+      "PinkhaDOCXEscapedTextExportTests|PinkhaDOCXPlainTextExportTests",
+      "--xunit-output",
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/evidence/dense-postmerge02-tests.xml"
+    ],
+    "peak_sampled_group_rss": 74285056,
+    "pid": 36215,
+    "pgid": 36215,
+    "entered": "2026-12-14T21:02:35.248764+00:00",
+    "exit": 0,
+    "finished": "2026-12-14T21:02:40.536646+00:00",
+    "known_identities": [
+      {
+        "pid": 36215,
+        "ppid": 36205,
+        "pgid": 36215,
+        "rss": 74285056,
+        "birth": "Mon Dec 14 22:02:35 2026",
+        "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+      }
+    ],
+    "source_mismatches_after": [],
+    "dependency_after": {
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "dirty": ""
+    },
+    "capacity_after": {
+      "available": 28978577408,
+      "pressure": 1,
+      "free_disk": 744530812928
+    },
+    "bytes_after": 975556608,
+    "namespace_jobs_after": [],
+    "group_after": [],
+    "log": {
+      "bytes": 9516,
+      "sha256": "80644f82f19867649d43f572c5a4ff58a71ac6ed863b311ca5dd1a5ccd3a11cf"
+    },
+    "passed_methods": [
+      "-[PinkhaKitTests.PinkhaDOCXEscapedTextExportTests testLongEscapedOriginalDocumentsPreserveAllTextAndMetadata]",
+      "-[PinkhaKitTests.PinkhaDOCXEscapedTextExportTests testOriginalEntitySpellingsAndScalarBoundariesRemainLiteral]",
+      "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testCanonicalSymbolVariantsKeepExactSourceScalarsThroughNativeXML]",
+      "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testCombiningMarksOnEveryReservedScalarRemainExactTextAndMetadata]",
+      "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testForbiddenXMLScalarsRefuseTheWholeOriginalExportAcrossTextAndIdentity]",
+      "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testLongPlainOriginalDocumentsKeepEveryScalarAndCompletePartBytes]",
+      "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testReservedCharactersWhitespaceAndOriginalAttributesRoundTripExactly]"
+    ],
+    "failed_methods": [],
+    "summaries": [
+      "Executed 2 tests, with 0 failures (0 unexpected)",
+      "Executed 5 tests, with 0 failures (0 unexpected)",
+      "Executed 7 tests, with 0 failures (0 unexpected)",
+      "Executed 7 tests, with 0 failures (0 unexpected)"
+    ],
+    "output_parts": {
+      "DENSE_ESCAPED_DOCX_PART": {
+        "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+        "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+        "customXml/item1.xml": "bc42ab538a89a2eb1614c57c113a45d13a3db1492839705ff8274d3f04089247",
+        "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+        "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+        "word/document.xml": "9968eca679e3dcd72cd616340c6f91dc46b39c5f098c9c38394440ff6d566ddd",
+        "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+        "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+        "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+        "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+      },
+      "LITERAL_ENTITY_DOCX_PART": {
+        "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+        "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+        "customXml/item1.xml": "1eb1e4ed4e1b5b59311ac258997e12e8139c7723be19ba6acf2c6fc7e9285328",
+        "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+        "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+        "word/document.xml": "42d61a5cb8517dd37bf4e0777ac015029da635227fb6dc3cc87d41ad3e92ec70",
+        "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+        "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+        "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+        "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+      },
+      "SYMBOL_DOCX_PART": {
+        "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+        "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+        "customXml/item1.xml": "09fce15a9897073a3ee8253f9c357a45c0152a54e38e9229fc855c5061996c9c",
+        "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+        "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+        "word/document.xml": "ecb4fc58d208133c74df2f8b1faab7b77bd85262af51d3131c0563a09ef2697d",
+        "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+        "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+        "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+        "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+      },
+      "COMBINING_DOCX_PART": {
+        "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+        "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+        "customXml/item1.xml": "d1c1ab2f8a217f4bec02a8ffa69034e18abfff2636cb70059e0069c551622a99",
+        "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+        "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+        "word/document.xml": "b7c5840917f201bb92c53c5169d13bba43205990a2f9c95daaab9c3911047616",
+        "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+        "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+        "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+        "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+      },
+      "PLAIN_DOCX_PART": {
+        "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+        "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+        "customXml/item1.xml": "77272912981680a64db447cbc39ee21c53042a187bae0efa7807c9545fcc85ae",
+        "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+        "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+        "word/document.xml": "d93f0b96969e65fe16fa94740fe15f69cbe0483f2e109e7088d31738e3648faf",
+        "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+        "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+        "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+        "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+      },
+      "ESCAPED_DOCX_PART": {
+        "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+        "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+        "customXml/item1.xml": "36e2e86fffadf0ec435440e970b036cea920c167ee2f1bcd5e270829178a85ad",
+        "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+        "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+        "word/document.xml": "83f4c0cf8cb035ff96899b4083fc59116956d7aa36bbfe1c750ea213caf97eb5",
+        "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+        "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+        "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+        "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+      }
+    },
+    "medians": [
+      [
+        "DENSE_ESCAPED_DOCX_MEDIAN",
+        "128",
+        "22.768667"
+      ],
+      [
+        "DENSE_ESCAPED_DOCX_MEDIAN",
+        "512",
+        "89.965834"
+      ],
+      [
+        "DENSE_ESCAPED_DOCX_MEDIAN",
+        "2048",
+        "357.37325"
+      ],
+      [
+        "PLAIN_DOCX_MEDIAN",
+        "128",
+        "12.088416"
+      ],
+      [
+        "PLAIN_DOCX_MEDIAN",
+        "512",
+        "46.1465"
+      ],
+      [
+        "PLAIN_DOCX_MEDIAN",
+        "2048",
+        "183.361875"
+      ]
+    ],
+    "diagnostics": [],
+    "binaries": {
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests": {
+        "bytes": 59059376,
+        "sha256": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f"
+      }
+    },
+    "passed": true
+  },
+  "refusal_before_native": {
+    "phase": "dense-postmerge01",
+    "base": "54f64c3f931b510524698badb4f60cd2451130f5",
+    "config": {
+      "phase": "dense-postmerge01",
+      "base": "54f64c3f931b510524698badb4f60cd2451130f5",
+      "manifest": "dense-postmerge-manifest.json",
+      "filter": "PinkhaDOCXEscapedTextExportTests|PinkhaDOCXPlainTextExportTests",
+      "expected_count": 7,
+      "forecast_additional_ram": 2147483648,
+      "rss_limit": 2147483648,
+      "new_disk_limit": 2147483648,
+      "minimum_available": 21743271936,
+      "deadline_seconds": 540,
+      "peer_forecasts_gib": {
+        "Today_actual": 12,
+        "Niv_conservative": 4,
+        "Naama_source": 0.5,
+        "CoreM_conservative": 0.25,
+        "Noam_actual": 0,
+        "Gilad_actual": 0,
+        "root_actual": 0,
+        "own": 2,
+        "reserve": 1.5
+      },
+      "notes": "Original dense-native.py unchanged; actual369 merge inputs equal compiled candidate31d21. --skip-build original supported option reuses exact f9f76d2 binary. Original16GiB floor is strengthened to20.25GiB for current Today12+Niv4+source.75+own2+reserve1.5. Noam explicitly returned0/0 after preENTRY refusal; Gilad Unicode closed. No simulator.",
+      "skip_build": true
+    },
+    "started": "2026-12-14T21:00:57.051330+00:00",
+    "controller_pid": 36015,
+    "controller_sha256": "87b5d9c36712005a98daf768bf0ec4ad17b65962d80beb6bd88e55730a600230",
+    "manifest_sha256": "aa51a2c8c9f4dfc4ba13146f6ae420c373fadf07b581f79dca01fdf8304eb8f9",
+    "capacity_before": {
+      "available": 18967068672,
+      "pressure": 1,
+      "free_disk": 745967333376
+    },
+    "bytes_before": 975523840,
+    "source_mismatches_before": [],
+    "source_files": 369,
+    "dependency_before": {
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "dirty": ""
+    },
+    "namespace_jobs_before": [],
+    "toolchain": {
+      "developer": "/Applications/Xcode.app/Contents/Developer",
+      "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0",
+      "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131"
+    },
+    "error": "AssertionError()",
+    "finished": "2026-12-14T21:00:57.640203+00:00",
+    "known_identities": [],
+    "source_mismatches_after": [],
+    "dependency_after": {
+      "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "dirty": ""
+    },
+    "capacity_after": {
+      "available": 18806554624,
+      "pressure": 1,
+      "free_disk": 745909796864
+    },
+    "bytes_after": 975523840,
+    "namespace_jobs_after": [],
+    "binaries": {
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests": {
+        "bytes": 59059376,
+        "sha256": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f"
+      }
+    },
+    "passed": false
+  },
+  "closure": {
+    "at": "2026-12-14T21:05:58.024301+00:00",
+    "source": "54f64c3f931b510524698badb4f60cd2451130f5",
+    "source_files": 369,
+    "source_mismatches": [],
+    "physical_source_modes_match_prior_archive": true,
+    "git_mode_note": "363 original files remain0664 vs Git0644;6 remain0644. No mode or source mutation. Executable semantics match Git.",
+    "ids_checked": [
+      36205,
+      36215
+    ],
+    "groups_checked": [
+      36215
+    ],
+    "present": [],
+    "lock_acquired": true,
+    "dependency_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "dependency_dirty": "",
+    "product_records": 121,
+    "products_equal_candidate": true,
+    "binary": {
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests": {
+        "bytes": 59059376,
+        "sha256": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f"
+      }
+    },
+    "all60parts_equal_candidate": true,
+    "own_future_ram": 0,
+    "own_future_new_disk": 0
+  },
+  "native_packet": {
+    "closure": {
+      "at": "2026-12-14T21:05:58.024301+00:00",
+      "source": "54f64c3f931b510524698badb4f60cd2451130f5",
+      "source_files": 369,
+      "source_mismatches": [],
+      "physical_source_modes_match_prior_archive": true,
+      "git_mode_note": "363 original files remain0664 vs Git0644;6 remain0644. No mode or source mutation. Executable semantics match Git.",
+      "ids_checked": [
+        36205,
+        36215
+      ],
+      "groups_checked": [
+        36215
+      ],
+      "present": [],
+      "lock_acquired": true,
+      "dependency_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "dependency_dirty": "",
+      "product_records": 121,
+      "products_equal_candidate": true,
+      "binary": {
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests": {
+          "bytes": 59059376,
+          "sha256": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f"
+        }
+      },
+      "all60parts_equal_candidate": true,
+      "own_future_ram": 0,
+      "own_future_new_disk": 0
+    },
+    "archive": "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/docx-dense-postmerge54f64-20261214.tar.gz",
+    "bytes": 30598,
+    "sha256": "8f9b9b10af3171156fba7751e2b15489cc9cafc1c3f099d6271377339b858d98",
+    "members": 12,
+    "all_members_verified": true,
+    "gcp_archive": "/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/docx-dense-escaping/docx-dense-postmerge54f64-20261214.tar.gz"
+  },
+  "complete_packet": {
+    "recorded_at": "2026-12-14T21:07:39.424075+00:00",
+    "path": "/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/docx-dense-escaping/docx-dense-postmerge54f64-complete-20261214.tar.gz",
+    "bytes": 41882,
+    "sha256": "b98f0e8eefd0bb084c241eaa8c5ca6da3d360d83f5f7a02a639afb3cb1e9ef40",
+    "members": 10,
+    "all_members_verified": true,
+    "manifest": {
+      "docx-dense-postmerge54f64-20261214.tar.gz": {
+        "bytes": 30598,
+        "sha256": "8f9b9b10af3171156fba7751e2b15489cc9cafc1c3f099d6271377339b858d98"
+      },
+      "postmerge01-provider.json": {
+        "bytes": 2739,
+        "sha256": "2858e23661b6d2dc2d66752ed5f5b22c90e2c69e9d53c67e4eb911328cdf56f1"
+      },
+      "postmerge02-provider.json": {
+        "bytes": 11091,
+        "sha256": "0e62fa8b2f5e1772ae40a51bc38dd60edcb74ca211b6be807317da1c9b3a73b8"
+      },
+      "postmerge02-closure-provider.json": {
+        "bytes": 32910,
+        "sha256": "f33aa69bb414f1f815d39f1ca643942ee41e6fd566985eaeff96b6d2411c4614"
+      },
+      "postmerge02-closure02-provider.json": {
+        "bytes": 1278,
+        "sha256": "f2274caf72734d6cbd23c9f773028f04d4a3b5160941dc66ef5311da44e37dfc"
+      },
+      "postmerge-observer01.py": {
+        "bytes": 3386,
+        "sha256": "99624793861aa2f6d6efc79fea593b8ad16a07b0f7302cf56519edf8f91a45ca"
+      },
+      "postmerge-observer02.py": {
+        "bytes": 3846,
+        "sha256": "a9fb867e839c1748fad006c4cb15fe2676d8b653cc5fa67ebb4411ae3ae19d40"
+      },
+      "postmerge-mode-analysis.json": {
+        "bytes": 663,
+        "sha256": "3f35413c5e38f30bc2f55bcb2ef838cb4c532b625f25d333450cdbe48da25dbc"
+      },
+      "postmerge54f64-receipt.json": {
+        "bytes": 1450,
+        "sha256": "b8e4c12aa7bdf7b09a1e078c2dbd56c389be1e1ef403b0ba54334a6011dd4e78"
+      }
+    }
+  },
+  "observer_failure": {
+    "kind": "Observer compared Git permission bits to pre-existing physical workspace modes",
+    "retained_provider_sha256": "f33aa69bb414f1f815d39f1ca643942ee41e6fd566985eaeff96b6d2411c4614",
+    "source_modes": "363 original source files were0664 in archived candidate and remain0664;6 were0644 and remain0644",
+    "correction": "Compare all369 physical modes and hashes to actual candidate archive manifest; retain Git executable semantics check",
+    "source_mutation": false,
+    "permissions_mutation": false,
+    "native_rerun": false
+  },
+  "intake": "Development product merge54f64 already pushed by root; this delivery changes only README and postmerge-receipt.json",
+  "remaining": "PDF colors/copy69, frozen IDEA09 source-fixture failure, App/mounted/device/release remain separate; no task-container completion"
+}
