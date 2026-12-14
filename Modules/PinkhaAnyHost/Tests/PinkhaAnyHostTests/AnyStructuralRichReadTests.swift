@@ -161,4 +161,22 @@ final class AnyStructuralRichReadTests: XCTestCase {
         fields["torahQuoteServiceAvailable"] = .bool(false)
         XCTAssertThrowsError(try AnyStructuralRichReadCapabilities(.object(fields)).requireService())
     }
+
+    func testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow() throws {
+        let value = try nativeValue(), initial = try decode(value)
+        try initial.requireSameWindow(initial)
+        let styles = try XCTUnwrap(value["Styles"]?.array)
+        let style = try XCTUnwrap(styles[1]["Style"])
+        let changedStyle = try replacing(style, key: "level", with: .integer(4))
+        let changedRow = try replacing(styles[1], key: "Style", with: changedStyle)
+        let changed = try decode(replacing(value, key: "Styles", with: .array([styles[0], changedRow])))
+        // The original native-window comparison intentionally has no style input.
+        // A typed-to-typed export comparison must also retain the exact styles.
+        try initial.requireSameWindow(changed.window)
+        XCTAssertThrowsError(try initial.requireSameWindow(changed)) {
+            XCTAssertEqual($0 as? AnyStructuralEditorError, .staleInput)
+        }
+        XCTAssertTrue(try AnyStructuralContract.same(initial.window.editor.original, changed.window.editor.original))
+        XCTAssertEqual(changed.styles[1].style?["level"], .integer(4))
+    }
 }

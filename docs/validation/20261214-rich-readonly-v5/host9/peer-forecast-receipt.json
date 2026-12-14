@@ -1,0 +1,35 @@
+{
+  "at": "2026-12-14T18:26:24.857391+00:00",
+  "capacity": {
+    "at": "2026-12-14T18:26:24.855506+00:00",
+    "disk_free_bytes": 810794479616,
+    "memory_free_percent": 83,
+    "memory_pressure_estimate_bytes": 28518582845,
+    "memory_available_estimate_bytes": 18075795456,
+    "memory_available_basis": "vm_stat free+inactive+speculative",
+    "pressure_level": 1
+  },
+  "peer_forecasts": [
+    {
+      "name": "Shira isolated App environment copy to Mac1",
+      "ram_bytes": 536870912,
+      "new_bytes": 42949672960,
+      "basis": "Actual parent forecast; no App build allocation yet"
+    },
+    {
+      "name": "Gilad Notebook",
+      "ram_bytes": 0,
+      "new_bytes": 0,
+      "basis": "Parent current confirmation: postmerge11 on Mac2, no Mac1 4GiB forecast"
+    },
+    {
+      "name": "Yael DOCX baseline",
+      "ram_bytes": 4294967296,
+      "new_bytes": 2147483648,
+      "basis": "Direct current owner forecast: private original DOCX baseline jobs2, no shared cache or Simulator"
+    }
+  ],
+  "live_leases": [],
+  "unjoined_apple_process_groups": {},
+  "parent_scope": "root App copy0.5GiB/40GiB, no Mac1 build; Gilad Mac2; Yael current DOCX4GiB/2GiB; original same-host leases and process ancestry read fresh; prior unjoined89783/91082 verified absent18:24:50"
+}

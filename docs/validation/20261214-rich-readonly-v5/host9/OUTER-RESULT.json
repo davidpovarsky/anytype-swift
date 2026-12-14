@@ -1,0 +1,41 @@
+{
+  "at": "2026-12-14T18:29:51.822230+00:00",
+  "source": "9287c39ff7c877a079b5d1f85b06dd173aff47e1",
+  "control": "431aaeec1ac569946641ab2ccec0673870d30e3b",
+  "run": {
+    "at": "2026-12-14T18:26:25.086353+00:00",
+    "mode": "run",
+    "pid": 92097,
+    "pgid": 92097,
+    "identity": "92097 92097 Mon Dec 14 19:26:25 2026     /opt/homebrew/opt/python@3.12/libexec/bin/python3 -B /Users/m1/builds/pinkha-noam-v5-rich12-56df3cb9/checkout/Tools/Validation/UnifiedDocumentsRichReadOnly12V5/mac_entry.py run",
+    "limit_seconds": 1320,
+    "signals": [],
+    "exit_code": 1,
+    "finished_at": "2026-12-14T18:29:51.151455+00:00"
+  },
+  "close": {
+    "at": "2026-12-14T18:29:51.153565+00:00",
+    "mode": "close",
+    "pid": 94417,
+    "pgid": 94417,
+    "identity": "94417 94417 Mon Dec 14 19:29:51 2026     /opt/homebrew/opt/python@3.12/libexec/bin/python3 -B /Users/m1/builds/pinkha-noam-v5-rich12-56df3cb9/checkout/Tools/Validation/UnifiedDocumentsRichReadOnly12V5/mac_entry.py close",
+    "limit_seconds": 120,
+    "signals": [],
+    "exit_code": 0,
+    "finished_at": "2026-12-14T18:29:51.818120+00:00"
+  },
+  "return_reader_pid_absent": true,
+  "return_reader_group_absent": true,
+  "component_pass": false,
+  "physical_return": true,
+  "original_cases_passed": 9,
+  "public_compile": false,
+  "qualified": false,
+  "outer_exit": "Provider and later independent caller must observe",
+  "component_error": {
+    "type": "AssertionError",
+    "message": "original NativeRichReadAdmissionTests compile/test acceptance failed",
+    "traceback": "Traceback (most recent call last):\n  File \"/Users/m1/builds/pinkha-noam-v5-rich12-56df3cb9/checkout/Tools/Validation/UnifiedDocumentsRichReadOnly12V5/run_rich_readonly12_mac.py\", line 337, in main\n    raise AssertionError('original ' + suite + ' compile/test acceptance failed')\nAssertionError: original NativeRichReadAdmissionTests compile/test acceptance failed\n"
+  },
+  "close_error": null
+}
