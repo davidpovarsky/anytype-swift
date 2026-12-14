@@ -1,0 +1,64 @@
+{
+  "at": "2026-12-14T17:23:19.651566+00:00",
+  "owned_pids_and_groups": [
+    "47925",
+    "49138",
+    "52043"
+  ],
+  "pids_and_groups_absent": true,
+  "no_build_or_test_process_with_workspace_path": true,
+  "source_files_verified": 15,
+  "dependency_files_verified": 1067,
+  "pins_unchanged": true,
+  "retained_test_product": "/Users/m1/builds/pinkha-noam-v5-taskstream-56df3cb9/candidate-products/AsyncToolsTests.xctest",
+  "files": [
+    {
+      "path": "candidate-products/AsyncToolsTests.xctest/Contents/Info.plist",
+      "bytes": 1192,
+      "sha256": "a8fbf225599ce344a601bb95067a229e74123052e72edd006a5189a6c9ea5d73"
+    },
+    {
+      "path": "candidate-products/AsyncToolsTests.xctest/Contents/_CodeSignature/CodeResources",
+      "bytes": 2200,
+      "sha256": "6686de10a28a2fe11b36cbb86dcbacc827cfc4ea116b4dabf1845e5aee629e9b"
+    },
+    {
+      "path": "candidate-products/AsyncToolsTests.xctest/Contents/MacOS/AsyncToolsTests",
+      "bytes": 5129824,
+      "sha256": "a88b9bc879fc20726fd42dbf768484300d937ee7f7a75beb0004d8d9fcc18e2e"
+    }
+  ],
+  "resource": {
+    "pressure": {
+      "command": [
+        "sysctl",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "code": 0,
+      "stdout": "kern.memorystatus_vm_pressure_level: 1\n",
+      "stderr": ""
+    },
+    "workspace_du": {
+      "command": [
+        "du",
+        "-sk",
+        "/Users/m1/builds/pinkha-noam-v5-taskstream-56df3cb9"
+      ],
+      "code": 0,
+      "stdout": "218888\t/Users/m1/builds/pinkha-noam-v5-taskstream-56df3cb9\n",
+      "stderr": ""
+    },
+    "binary_build": {
+      "command": [
+        "xcrun",
+        "vtool",
+        "-show-build",
+        "/Users/m1/builds/pinkha-noam-v5-taskstream-56df3cb9/candidate-products/AsyncToolsTests.xctest/Contents/MacOS/AsyncToolsTests"
+      ],
+      "code": 0,
+      "stdout": "/Users/m1/builds/pinkha-noam-v5-taskstream-56df3cb9/candidate-products/AsyncToolsTests.xctest/Contents/MacOS/AsyncToolsTests:\nLoad command 9\n      cmd LC_BUILD_VERSION\n  cmdsize 32\n platform MACOS\n    minos 27.0\n      sdk 27.0\n   ntools 1\n     tool LD\n  version 27037.1\n",
+      "stderr": ""
+    }
+  },
+  "disk_free": 838783021056
+}

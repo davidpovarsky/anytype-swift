@@ -1,0 +1,42 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Building for debugging...
+[Computing dependencies]
+[Using on-disk description]
+[1 / 5]
+[2 / 6] AsyncTools
+[3 / 7] AsyncTools
+[9 / 12] AsyncTools
+[10 / 11] AsyncToolsTests-product
+Build complete! (1,43 secs)
+◇ Test run started.
+↳ Testing Library Version: 2084
+↳ Target Platform: arm64e-apple-macos14.0
+◇ Suite "Original task stream finite completion" started.
+◇ Test emptyOperationFinishesWithoutCancellingTheConsumer() started.
+✔ Test emptyOperationFinishesWithoutCancellingTheConsumer() passed after 0.001 seconds.
+◇ Test finiteOperationPreservesEveryOrderedUTF8ValueAndDuplicate() started.
+✔ Test finiteOperationPreservesEveryOrderedUTF8ValueAndDuplicate() passed after 0.001 seconds.
+◇ Test completedProducerKeepsBufferedValuesForALateConsumer() started.
+✔ Test completedProducerKeepsBufferedValuesForALateConsumer() passed after 0.001 seconds.
+◇ Test heldProducerMayYieldAgainBeforeItsFinalCompletion() started.
+✔ Test heldProducerMayYieldAgainBeforeItsFinalCompletion() passed after 0.001 seconds.
+◇ Test consumerCancellationReachesTheOriginalHeldProducerTask() started.
+✔ Test consumerCancellationReachesTheOriginalHeldProducerTask() passed after 0.001 seconds.
+◇ Test earlyLoopExitAndLastStreamReleaseCancelTheOriginalProducer() started.
+✔ Test earlyLoopExitAndLastStreamReleaseCancelTheOriginalProducer() passed after 0.001 seconds.
+◇ Test cancellingOneTaskStreamPreservesTheIndependentFiniteStream() started.
+✔ Test cancellingOneTaskStreamPreservesTheIndependentFiniteStream() passed after 0.001 seconds.
+◇ Test finiteOperationKeepsItsOriginalInheritedActorContext() started.
+✔ Test finiteOperationKeepsItsOriginalInheritedActorContext() passed after 0.001 seconds.
+◇ Test completedOperationReleasesItsCaptureWhileTheStreamIsRetained() started.
+✔ Test completedOperationReleasesItsCaptureWhileTheStreamIsRetained() passed after 0.001 seconds.
+◇ Test originalConvertDataFinishesAfterFiniteInputAndSkipsNilValues() started.
+✔ Test originalConvertDataFinishesAfterFiniteInputAndSkipsNilValues() passed after 0.001 seconds.
+◇ Test originalConvertDataFinishesEmptyInputWithoutCallingItsTransform() started.
+✔ Test originalConvertDataFinishesEmptyInputWithoutCallingItsTransform() passed after 0.001 seconds.
+◇ Test originalConvertDataFinishesWhenItsOriginalTypeEraserConsumesAnInputError() started.
+✔ Test originalConvertDataFinishesWhenItsOriginalTypeEraserConsumesAnInputError() passed after 0.001 seconds.
+◇ Test rapidFiniteProducersKeepTheirIndependentBufferedCompletion() started.
+✔ Test rapidFiniteProducersKeepTheirIndependentBufferedCompletion() passed after 0.001 seconds.
+✔ Suite "Original task stream finite completion" passed after 0.002 seconds.
+✔ Test run with 13 tests in 1 suite passed after 0.002 seconds.

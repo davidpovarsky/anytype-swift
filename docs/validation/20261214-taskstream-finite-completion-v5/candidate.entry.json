@@ -1,0 +1,35 @@
+{
+  "phase": "candidate",
+  "pid": 52043,
+  "pgid": 52043,
+  "started": "2026-12-14T17:21:18.753767+00:00",
+  "command": [
+    "/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-noam-v5-taskstream-56df3cb9/Modules/AsyncTools",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-noam-v5-taskstream-56df3cb9/.build",
+    "--cache-path",
+    "/Users/m1/builds/pinkha-noam-v5-taskstream-56df3cb9/.swiftpm-cache",
+    "--force-resolved-versions",
+    "--skip-update",
+    "--triple",
+    "arm64-apple-macosx27.0",
+    "--jobs",
+    "1",
+    "--filter",
+    "TaskStreamCompletionTests"
+  ],
+  "pins_sha256": "8f47affd0c0481dd482300ccb21a63430b804601556215eab1ef22d8b2d2e5ba",
+  "free_before": 841781530624,
+  "resource": {
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     6210.\nPages active:                                 577162.\nPages inactive:                               571556.\nPages speculative:                              4817.\nPages throttled:                                   0.\nPages wired down:                             220034.\nPages purgeable:                                3993.\n\"Translation faults\":                      903571123.\nPages copy-on-write:                        15938629.\nPages zero filled:                         759219206.\nPages reactivated:                           3920200.\nPages purged:                                 334758.\nFile-backed pages:                            438279.\nAnonymous pages:                              715256.\nPages stored in compressor:                  1411893.\nPages occupied by compressor:                 671106.\nDecompressions:                               759324.\nCompressions:                                5286912.\nPageins:                                    10144090.\nPageouts:                                        111.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+    "pressure": "kern.memorystatus_vm_pressure_level: 1\n",
+    "memory_free_percent": "The system has 34359738368 (2097152 pages with a page size of 16384).\nSystem-wide memory free percentage: 56%\n"
+  },
+  "manual_swiftpm_reason": "mac-storage build supports xcodebuild; original plan passed; owned private source/scratch/cache and exclusive owner lock",
+  "forecast_ram_gib": 1.5,
+  "forecast_new_disk_gib": 2,
+  "known_peer_future_reservations": "Gilad UIKit4GiB RAM/5GiB NEW; Yael separate export phase; current foreign actual work preserved"
+}
