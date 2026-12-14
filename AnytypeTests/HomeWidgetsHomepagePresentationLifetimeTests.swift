@@ -3,6 +3,7 @@ import Foundation
 import Combine
 import Services
 import SwiftProtobuf
+import AnytypeCore
 @testable import Anytype
 
 @MainActor
