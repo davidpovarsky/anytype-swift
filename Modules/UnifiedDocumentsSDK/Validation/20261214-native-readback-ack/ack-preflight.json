@@ -1,0 +1,115 @@
+{
+  "at": "2026-12-14T17:37:22.575352+00:00",
+  "workspace": "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9",
+  "source_files_verified": 839,
+  "files_materialized": [
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnotes.swift",
+    "Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaFootnoteDeepHierarchyTests.swift",
+    "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/SDKFixtureBackend.swift",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/export-graph/README.md",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/export-graph/export_graph-source-verification.json",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/export-graph/export_graph.entry.json",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/export-graph/export_graph.log",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/export-graph/export_graph.postflight.json",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/export-graph/export_graph.result.json",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/postmerge/README.md",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/postmerge/postmerge-source-verification.json",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/postmerge/postmerge.entry.json",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/postmerge/postmerge.log",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/postmerge/postmerge.postflight.json",
+    "Modules/UnifiedDocumentsSDK/Validation/20261214-opaque-provenance/postmerge/postmerge.result.json",
+    "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/NativeReadbackAcknowledgementTests.swift"
+  ],
+  "known_warm_source": "bc8057e592cfe3b933c3173d0993ee6749b791f5",
+  "baseline_parent": "dedfd95527eeea8331fd5a68e73b0801f7f6d544",
+  "explicit_original_product_transition": {
+    "Modules/PinkhaKit/Sources/PinkhaKit/Authoring/Footnotes/PinkhaFootnotes.swift": "270c9340bae2408b5dbb06e6898344c8af46e8fb6818e6f632131cf8d3dfd618"
+  },
+  "pins_sha256": "cf02ed1d51c226915474abf22c3433ddf21ea31d5082652cad967cba3708d841",
+  "pins": {
+    "originHash": "138f16641b3d483cded10b621cf06c311724d15d427a9f6c336490d6d3048633",
+    "pins": [
+      {
+        "identity": "swift-asn1",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-asn1.git",
+        "state": {
+          "revision": "811e7af3a1829600a9bc34e03ff70d2e849c28c7",
+          "version": "1.7.6"
+        }
+      },
+      {
+        "identity": "swift-crypto",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/apple/swift-crypto.git",
+        "state": {
+          "revision": "e8d6eba1fef23ae5b359c46b03f7d94be2f41fed",
+          "version": "3.12.3"
+        }
+      },
+      {
+        "identity": "torahinspectorkit",
+        "kind": "remoteSourceControl",
+        "location": "https://github.com/davidpovarsky/TorahInspectorKit.git",
+        "state": {
+          "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+        }
+      }
+    ],
+    "version": 3
+  },
+  "free_disk": 830711857152,
+  "tool_and_resource_checks": [
+    {
+      "command": [
+        "/usr/bin/swift",
+        "--version"
+      ],
+      "code": 0,
+      "stdout": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0\n",
+      "stderr": "swift-driver version: 1.168.6 "
+    },
+    {
+      "command": [
+        "sysctl",
+        "hw.memsize",
+        "kern.memorystatus_vm_pressure_level"
+      ],
+      "code": 0,
+      "stdout": "hw.memsize: 34359738368\nkern.memorystatus_vm_pressure_level: 1\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "memory_pressure",
+        "-Q"
+      ],
+      "code": 0,
+      "stdout": "The system has 34359738368 (2097152 pages with a page size of 16384).\nSystem-wide memory free percentage: 88%\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "vm_stat"
+      ],
+      "code": 0,
+      "stdout": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                     5626.\nPages active:                                 899542.\nPages inactive:                               897091.\nPages speculative:                              9793.\nPages throttled:                                   0.\nPages wired down:                             209592.\nPages purgeable:                                6309.\n\"Translation faults\":                     1003505464.\nPages copy-on-write:                        21784013.\nPages zero filled:                         814824764.\nPages reactivated:                           5895023.\nPages purged:                                 478058.\nFile-backed pages:                            430043.\nAnonymous pages:                             1376383.\nPages stored in compressor:                    73651.\nPages occupied by compressor:                  29241.\nDecompressions:                              1638667.\nCompressions:                                7927334.\nPageins:                                    12828333.\nPageouts:                                        289.\nSwapins:                                           0.\nSwapouts:                                          0.\n",
+      "stderr": ""
+    },
+    {
+      "command": [
+        "/Users/m1/.local/bin/mac-storage",
+        "plan",
+        "--workspace",
+        "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK",
+        "--project",
+        "UnifiedDocumentsSDK",
+        "--profile",
+        "noam-v5-ack-readback"
+      ],
+      "code": 0,
+      "stdout": "{\n  \"workspace\": \"/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK\",\n  \"workspace_lock_key\": \"356fcba2271fe56ad654b5f2.workspace.lock\",\n  \"project\": \"UnifiedDocumentsSDK\",\n  \"profile\": \"noam-v5-ack-readback\",\n  \"job_key\": \"4a10d1c8358888b5e4be2310\",\n  \"package_key\": \"8e178e1772737eed7f5506dc\",\n  \"derived\": \"/Users/m1/caches/managed/derived/4a10d1c8358888b5e4be2310\",\n  \"sources\": \"/Users/m1/caches/managed/sources/4a10d1c8358888b5e4be2310\",\n  \"packages\": \"/Users/m1/caches/managed/packages/8e178e1772737eed7f5506dc\"\n}\n",
+      "stderr": ""
+    }
+  ]
+}

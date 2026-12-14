@@ -1,0 +1,35 @@
+{
+  "phase": "ack_baseline",
+  "baseline_commit": "dedfd95527eeea8331fd5a68e73b0801f7f6d544",
+  "pid": 63667,
+  "pgid": 63667,
+  "started": "2026-12-14T17:38:22.445968+00:00",
+  "command": [
+    "/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/.build",
+    "--cache-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/.swiftpm-cache",
+    "--force-resolved-versions",
+    "--skip-update",
+    "--jobs",
+    "1",
+    "--filter",
+    "NativeReadbackAcknowledgementTests"
+  ],
+  "source_files_verified": 839,
+  "pins_sha256": "cf02ed1d51c226915474abf22c3433ddf21ea31d5082652cad967cba3708d841",
+  "resource": {
+    "pressure": "kern.memorystatus_vm_pressure_level: 1\n",
+    "memory_free_percent": "The system has 34359738368 (2097152 pages with a page size of 16384).\nSystem-wide memory free percentage: 88%\n",
+    "vm_stat": "Mach Virtual Memory Statistics: (page size of 16384 bytes)\nPages free:                                    63612.\nPages active:                                 876185.\nPages inactive:                               837995.\nPages speculative:                             37074.\nPages throttled:                                   0.\nPages wired down:                             186865.\nPages purgeable:                               13811.\n\"Translation faults\":                     1008352051.\nPages copy-on-write:                        22494089.\nPages zero filled:                         816561269.\nPages reactivated:                           6162883.\nPages purged:                                 483810.\nFile-backed pages:                            596455.\nAnonymous pages:                             1154799.\nPages stored in compressor:                   118782.\nPages occupied by compressor:                  49154.\nDecompressions:                              1642129.\nCompressions:                                8223412.\nPageins:                                    13049804.\nPageouts:                                        291.\nSwapins:                                           0.\nSwapouts:                                          0.\n"
+  },
+  "free_disk_before": 829760647168,
+  "forecast_ram_gib": 1.5,
+  "forecast_new_disk_gib": 1,
+  "known_peer_context": "Root App build4-6GiB RAM is preparation only, not yet entered. Other original writers preserved.",
+  "manual_swiftpm_reason": "mac-storage plan passed; build wrapper supports xcodebuild; private owned SwiftPM scratch/cache under exclusive owner lock"
+}
