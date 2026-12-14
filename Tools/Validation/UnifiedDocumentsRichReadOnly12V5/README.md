@@ -15,3 +15,7 @@ Original configured limits are jobs1,2GiB peak RAM,3GiB NEW,900s aggregate work,
 POSTMERGE.diff and POSTMERGE-BINDING-PROOF.json record the complete functional delta and full source delta. The preceding accepted SDK3 controller/manifest/index are preserved under previous-sdk3. No previous evidence, source, scratch or retained binary is removed.
 
 Peer review caught the initial single-baseline error in d41b3f before any Mac entry. POSTMERGE-DEPENDENCIES.diff records its narrow correction; the dependency verifier itself is unchanged. No previous failure is relabeled as acceptance.
+
+## Current graph continuation before first native entry
+
+Source54f64c3f931b510524698badb4f60cd2451130f5 includes the integrated scalar DOCX writer and its dense escaped-text fixture. CURRENT-GRAPH.diff changes only the source/manifest bindings; all runtime functions, 19 selectors, required public compile and full per-package dependency maps are unchanged. The 865-file db384 staging and 20:51 pre-entry capacity refusal remain retained separately and carry no native credit. Current graph866 files is NOT_RUN until genuine entry and closure. Original 9287 Host9 and SDK3 receipts keep their original scope.

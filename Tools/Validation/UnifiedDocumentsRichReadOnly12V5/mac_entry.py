@@ -20,7 +20,7 @@ import traceback
 import component_process_core as core
 import run_rich_readonly12_mac as component
 
-SOURCE = "db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8"
+SOURCE = "54f64c3f931b510524698badb4f60cd2451130f5"
 ORIGINAL_CONTROL = "f988149c523168442acfe8d7ea389fd6be235814"
 ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9")
 CONTROL = "Tools/Validation/UnifiedDocumentsRichReadOnly12V5"
