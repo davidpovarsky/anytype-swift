@@ -19,8 +19,8 @@ from pathlib import Path
 import component_process_core as core
 import owned_return
 
-SOURCE = 'e0eeefa1567be11d2efaf689150f15096266aa8d'
-MANIFEST_SHA = 'd5d9fde0b822e5fcad894381063abd4cbe6fa075ff32d49f035a6f9a18ed10eb'
+SOURCE = 'abcf24b403747a389e76bd86c957f9a19c33fc75'
+MANIFEST_SHA = 'f8cd6e0283960638d462efddb80b3d81ae4d35d55b7a898daecebb9b0c6f8480'
 AGENT = 'agent-1f52697d54344dd9aa6a7ca42e490a25'
 CONVERSATION = 'conv-56df3cb99b3b4f8796b9573fc70be6d5'
 RUN = 'chat-fafc875ed06e4e86bd312d2cf876d73d'

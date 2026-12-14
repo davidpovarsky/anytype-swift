@@ -1,0 +1,49 @@
+--- 17504708/run_rich_readonly12_mac.py
++++ abcf24-context/run_rich_readonly12_mac.py
+@@ -19,8 +19,8 @@
+ import component_process_core as core
+ import owned_return
+ 
+-SOURCE = 'e0eeefa1567be11d2efaf689150f15096266aa8d'
+-MANIFEST_SHA = 'd5d9fde0b822e5fcad894381063abd4cbe6fa075ff32d49f035a6f9a18ed10eb'
++SOURCE = 'abcf24b403747a389e76bd86c957f9a19c33fc75'
++MANIFEST_SHA = 'f8cd6e0283960638d462efddb80b3d81ae4d35d55b7a898daecebb9b0c6f8480'
+ AGENT = 'agent-1f52697d54344dd9aa6a7ca42e490a25'
+ CONVERSATION = 'conv-56df3cb99b3b4f8796b9573fc70be6d5'
+ RUN = 'chat-fafc875ed06e4e86bd312d2cf876d73d'
+--- 17504708/mac_entry.py
++++ abcf24-context/mac_entry.py
+@@ -20,9 +20,9 @@
+ import component_process_core as core
+ import run_rich_readonly12_mac as component
+ 
+-SOURCE = "e0eeefa1567be11d2efaf689150f15096266aa8d"
++SOURCE = "abcf24b403747a389e76bd86c957f9a19c33fc75"
+ ORIGINAL_CONTROL = "f988149c523168442acfe8d7ea389fd6be235814"
+-ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge24-56df3cb9")
++ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge24-abcf-56df3cb9")
+ CONTROL = "Tools/Validation/UnifiedDocumentsRichReadOnly12V5"
+ HERE = Path(__file__).resolve().parent
+ STATE = Path("/Users/m1/.local/state/mac-storage")
+--- 17504708/native-config.UNBOUND.json
++++ abcf24-context/native-config.UNBOUND.json
+@@ -1,8 +1,8 @@
+ {
+-  "source": "e0eeefa1567be11d2efaf689150f15096266aa8d",
++  "source": "abcf24b403747a389e76bd86c957f9a19c33fc75",
+   "phase": "rich-readonly-postmerge24",
+   "attempt": "attempt01",
+-  "root": "/Users/m1/builds/pinkha-noam-v5-ud-postmerge24-56df3cb9",
++  "root": "/Users/m1/builds/pinkha-noam-v5-ud-postmerge24-abcf-56df3cb9",
+   "hostname": "UNBOUND_FRESH_MAC_HOST",
+   "disk_reserve_bytes": 4294967296,
+   "ram_reserve_bytes": 2684354560,
+--- 17504708/SELECTORS-POSTMERGE24.json
++++ abcf24-context/SELECTORS-POSTMERGE24.json
+@@ -1,5 +1,5 @@
+ {
+-  "source": "e0eeefa1567be11d2efaf689150f15096266aa8d",
++  "source": "abcf24b403747a389e76bd86c957f9a19c33fc75",
+   "selectors": [
+     {
+       "suite": "AnyManagedRichReadTests",

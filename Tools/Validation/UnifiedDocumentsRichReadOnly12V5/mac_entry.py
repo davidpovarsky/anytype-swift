@@ -20,9 +20,9 @@ import traceback
 import component_process_core as core
 import run_rich_readonly12_mac as component
 
-SOURCE = "e0eeefa1567be11d2efaf689150f15096266aa8d"
+SOURCE = "abcf24b403747a389e76bd86c957f9a19c33fc75"
 ORIGINAL_CONTROL = "f988149c523168442acfe8d7ea389fd6be235814"
-ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge24-56df3cb9")
+ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge24-abcf-56df3cb9")
 CONTROL = "Tools/Validation/UnifiedDocumentsRichReadOnly12V5"
 HERE = Path(__file__).resolve().parent
 STATE = Path("/Users/m1/.local/state/mac-storage")

@@ -1,3 +1,11 @@
+# Current combined24 source binding after the failed e0ee attempt
+
+Active source: abcf24b403747a389e76bd86c957f9a19c33fc75. State: SOURCE_ONLY / UNBOUND / NATIVE_PENDING.
+The current private root is /Users/m1/builds/pinkha-noam-v5-ud-postmerge24-abcf-56df3cb9.
+The failed e0ee attempt, source, products and both original and later full-namespace return records remain at their original root. No cases passed in that attempt. This continuation binds one24-case acceptance to the current normal development merge; it does not rerun an already accepted24 cohort.
+
+CURRENT-ABCF-GRAPH.diff records only source, full manifest and private-root binding changes from the reviewed closure fix. All24 methods, six cohorts, two full package dependency maps, public compile, original timers, resource ceilings and unchanged helpers remain. The R35 search update accounts for exactly three files in the five-package source graph. The separate CLOSE-NAMESPACE.diff is the only functional controller change.
+
 # Closure-only correction after actual failed attempt
 
 The e0ee source attempt entered at22:17:54 UTC and returned no test cases after the unchanged original10-second global census timed out. The component stopped its known processes, but an orphan Swift frontend in a previously unobserved process group remained briefly. The original known-ID close receipt at22:18:59 was therefore not a complete physical return. Full external observations established actual return at22:24:55; the earlier receipt is preserved without reinterpretation.
