@@ -48,3 +48,13 @@ The frozen original IDEA09 fixture remains unchanged and its 61/62 combined run 
 ZIP packaging, Word/Pages, PDF69, whole App, physical devices and release gates remain open. Root Shira will intake this branch through the staged development branch and perform the focused post-merge run.
 
 Identity: Yael, `agent-815a0495058944948aa54f0b4aeba93a`, parent `conv-56df3cb99b3b4f8796b9573fc70be6d5`.
+
+## Development integration and post-merge validation
+
+Root integrated the change by normal merge `ada7bb2b499a835f00655f91d6355cf7e31178f2` into the staged development branch. The full 368-file PinkhaKit tree was matched to that exact Git source before the warm original-package run.
+
+**Post-merge43 passed, zero failures**, 2026-12-14T18:44:33.496939+00:00–2026-12-14T18:44:41.202817+00:00. All 40 parts across ordinary, escaped, symbol and combining-mark corpora are byte-identical to the qualified candidate. The same full-package test executable was hash-identical before, after and at independent closure. PID/PG 97243 was absent at 2026-12-14T18:46:07.793550+00:00; source and Kit pin remained clean.
+
+Post-merge packet: `/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/docx-literal-postmerge-20261214.tar.gz`, 26260 bytes, SHA-256 `20b095132ad2589d9add9f21b598db4f4feea762fd22f65627a3400c2738bc13`. Exact details are in `postmerge-receipt.json`.
+
+Noam, the independent sibling agent in this conversation, reviewed both product deltas in source only. His final delta review verified exactly eight literal options plus two explanatory lines relative to the earlier fast path, with all remaining source bytes unchanged and writer SHA-256 `36cbe31ab3807e5176669bfa1f33c3ee0e34ceaa7a33bdf4674a621b7087e690`. No source blocker was found; the native results above remain the separate execution evidence.
