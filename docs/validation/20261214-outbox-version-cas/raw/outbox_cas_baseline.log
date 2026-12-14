@@ -1,0 +1,60 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'unifieddocumentssdk': dependency 'swift-asn1' is not used by any target
+warning: 'unifieddocumentssdk': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Constructing description]
+[Planning deferred tasks]
+[1 / 1]
+[1 / 57] PinkhaAnyIntegration
+[3 / 66] UnifiedDocumentsSDKTests-product
+[12 / 52] PinkhaAnyHost
+[14 / 52] PinkhaAnyHost
+[16 / 56] PinkhaAnyHost
+[21 / 59]
+[24 / 61] UnifiedDocumentsSDK
+[32 / 60] UnifiedDocumentsSDK-product
+[34 / 56] UnifiedDocumentsSDKTests-product
+[36 / 59] UnifiedDocumentsSDKTests-product
+[36 / 62] UnifiedDocumentsSDKTests-product
+[49 / 62] UnifiedDocumentsSDKTests-product
+[52 / 68] UnifiedDocumentsSDKTests-product
+[54 / 68] UnifiedDocumentsSDKTests-product
+[55 / 68] UnifiedDocumentsSDKTests-product
+[56 / 68] UnifiedDocumentsSDKTests-product
+[57 / 68] UnifiedDocumentsSDKTests-product
+[58 / 68] UnifiedDocumentsSDKPublicAPITests-product
+[60 / 68] UnifiedDocumentsSDKPublicAPITests-product
+[61 / 68] UnifiedDocumentsSDKTests-product
+[62 / 68] UnifiedDocumentsSDKTests-product
+[66 / 68] UnifiedDocumentsSDKPublicAPITests-product
+Build complete! (8,50 secs)
+Test Suite 'Selected tests' started at 2026-12-14 20:46:49.751.
+Test Suite 'UnifiedDocumentsSDKTests.xctest' started at 2026-12-14 20:46:49.751.
+Test Suite 'ManagedDocumentsOfflineQueueTests' started at 2026-12-14 20:46:49.751.
+Test Case '-[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce]' started.
+Test Case '-[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce]' passed (0.032 seconds).
+Test Case '-[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch]' started.
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:167: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : failed - a changed native version must conflict before sending the captured intention
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:170: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : XCTAssertEqual failed: ("1") is not equal to ("0")
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:171: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : XCTAssertTrue failed
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:177: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : XCTAssertEqual failed: ("nativeAccepted") is not equal to ("conflict")
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:178: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : XCTAssertNil failed: "111 bytes"
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:179: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : XCTAssertNil failed: "97 bytes"
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:188: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : XCTAssertEqual failed: ("9 bytes") is not equal to ("9 bytes")
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:189: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : XCTAssertEqual failed: ("35 bytes") is not equal to ("16 bytes")
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift:193: error: -[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch] : XCTAssertEqual failed: ("1") is not equal to ("0")
+Test Case '-[UnifiedDocumentsSDKTests.ManagedDocumentsOfflineQueueTests testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch]' failed (0.428 seconds).
+Test Suite 'ManagedDocumentsOfflineQueueTests' failed at 2026-12-14 20:46:50.212.
+	 Executed 2 tests, with 9 failures (0 unexpected) in 0.461 (0.461) seconds
+Test Suite 'UnifiedDocumentsSDKTests.xctest' failed at 2026-12-14 20:46:50.212.
+	 Executed 2 tests, with 9 failures (0 unexpected) in 0.461 (0.461) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 20:46:50.212.
+	 Executed 2 tests, with 9 failures (0 unexpected) in 0.461 (0.462) seconds
+Test Suite 'Selected tests' started at 2026-12-14 20:46:50.276.
+Test Suite 'UnifiedDocumentsSDKPublicAPITests.xctest' started at 2026-12-14 20:46:50.277.
+Test Suite 'UnifiedDocumentsSDKPublicAPITests.xctest' passed at 2026-12-14 20:46:50.277.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 20:46:50.277.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - UnifiedDocumentsSDKTests (XCTest)

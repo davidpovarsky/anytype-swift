@@ -1,0 +1,23 @@
+{
+  "at": "2026-12-14T19:57:28.483090+00:00",
+  "source_base": "9287c39ff7c877a079b5d1f85b06dd173aff47e1",
+  "source_files": 863,
+  "source_exact": true,
+  "only_product_change": {
+    "path": "Modules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ManagedDocumentsOfflineQueue.swift",
+    "before_sha256": "f758516ffc6c29fd2a5d7b8be3b5a8b6abcee5ae2d7a6f680481d1a7aa6ff3d7",
+    "sha256": "196637a18ce8c98b4caba50c9d5506dcf6256134bea1383d7632b523b315cdc7",
+    "behavior": "First dispatch requires byte-exact original native compare-and-swap token; attempted/reconciliation/retry/schema unchanged"
+  },
+  "test_overlay": {
+    "path": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift",
+    "sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3",
+    "tests": [
+      "testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+      "testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce"
+    ]
+  },
+  "prior_closure_sha256": "71a641a5f9c84e9f68392f0fc3d86fa655e6719adbf061975da5e65dbb85c289",
+  "manifest_sha256": "c2206f0c0d6583b80bdc273d474758c1d2421c22df4151e16856fab480593e11",
+  "native_entered": false
+}

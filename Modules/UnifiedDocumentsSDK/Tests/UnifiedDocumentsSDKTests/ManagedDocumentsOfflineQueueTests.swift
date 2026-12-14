@@ -146,6 +146,95 @@ final class ManagedDocumentsOfflineQueueTests: XCTestCase {
         XCTAssertEqual(stats.sent.last?["reconcileOnly"], .bool(true))
     }
 
+    func testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch() async throws {
+        let parent = try location(); defer { try? FileManager.default.removeItem(at: parent) }
+        let (adapter, backend, queue) = try fixture(at: parent)
+        let capturedVersion = "editor-e\u{0301}", currentVersion = "editor-\u{00e9}"
+        XCTAssertEqual(capturedVersion, currentVersion, "the fixture must isolate canonical String equivalence")
+        XCTAssertNotEqual(Data(capturedVersion.utf8), Data(currentVersion.utf8))
+        await backend.state.setVersionForQueuedIntentionFixture(capturedVersion)
+        let intention = try await edit(adapter, text: "שְׁמִירַת הכוונה e\u{0301}")
+        _ = try await queue.enqueue(intention)
+
+        // The object and every native block are unchanged. Only the opaque
+        // version token has different bytes before the first dispatch.
+        await backend.state.setVersionForQueuedIntentionFixture(currentVersion)
+        let outcomes = try await queue.drain(operationID: intention.operationID, using: adapter)
+        XCTAssertEqual(outcomes.count, 1)
+        if case .conflict(let operation) = outcomes.first {
+            XCTAssertEqual(operation, intention.operationID)
+        } else {
+            XCTFail("a changed native version must conflict before sending the captured intention")
+        }
+        let stats = await backend.state.stats()
+        XCTAssertEqual(stats.writes, 0)
+        XCTAssertTrue(stats.sent.isEmpty)
+
+        let entries = try await queue.pendingEdits(includeTerminal: true)
+        let retained = try XCTUnwrap(entries.first)
+        XCTAssertEqual(entries.count, 1)
+        XCTAssertEqual(retained.operationID, intention.operationID)
+        XCTAssertEqual(retained.state, .conflict)
+        XCTAssertNil(retained.attemptedNativeRequest)
+        XCTAssertNil(retained.nativeReceipt)
+        XCTAssertEqual(Data(retained.originalNativeVersion.utf8), Data(capturedVersion.utf8))
+        XCTAssertEqual(Data(retained.text.utf8), Data(intention.text.utf8))
+        XCTAssertEqual(retained.originalResponses.identity, intention.original.responses.identity)
+        XCTAssertEqual(retained.originalResponses.object, intention.original.responses.object)
+        XCTAssertEqual(retained.originalResponses.blockQuery, intention.original.responses.blockQuery)
+        XCTAssertEqual(retained.originalResponses.markdown, intention.original.responses.markdown)
+
+        let current = try await adapter.read(intention.original.reference)
+        XCTAssertEqual(Data(current.nativeVersion.utf8), Data(currentVersion.utf8))
+        XCTAssertEqual(Data(current.blocks[0].text.utf8), Data(intention.original.blocks[0].text.utf8))
+        let next = try await queue.drain(operationID: intention.operationID, using: adapter)
+        XCTAssertTrue(next.isEmpty, "a terminal conflict must retain its intention without retrying it")
+        let finalStats = await backend.state.stats()
+        XCTAssertEqual(finalStats.writes, 0)
+    }
+
+    func testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce() async throws {
+        let parent = try location(); defer { try? FileManager.default.removeItem(at: parent) }
+        let (adapter, backend, queue) = try fixture(at: parent)
+        let version = "editor-e\u{0301}"
+        await backend.state.setVersionForQueuedIntentionFixture(version)
+        let intention = try await edit(adapter, text: "עריכה מדויקת e\u{0301}")
+        _ = try await queue.enqueue(intention)
+
+        let outcomes = try await queue.drain(operationID: intention.operationID, using: adapter)
+        XCTAssertEqual(outcomes.count, 1)
+        if case .acknowledged(let operation, _) = outcomes.first {
+            XCTAssertEqual(operation, intention.operationID)
+        } else {
+            XCTFail("an unchanged opaque version must still dispatch the original intention")
+        }
+        let stats = await backend.state.stats()
+        XCTAssertEqual(stats.writes, 1)
+        XCTAssertEqual(stats.sent.count, 1)
+        let sentVersion = try XCTUnwrap(stats.sent.first?["ifVersion"]?.string)
+        XCTAssertEqual(Data(sentVersion.utf8), Data(version.utf8))
+
+        let entries = try await queue.pendingEdits(includeTerminal: true)
+        let retained = try XCTUnwrap(entries.first)
+        XCTAssertEqual(retained.state, .nativeAccepted)
+        XCTAssertNotNil(retained.nativeReceipt)
+        let attempted = try XCTUnwrap(retained.attemptedNativeRequest)
+        let request = try JSONDecoder().decode(AnyJSON.self, from: attempted)
+        let attemptedVersion = try XCTUnwrap(request["ifVersion"]?.string)
+        XCTAssertEqual(Data(attemptedVersion.utf8), Data(version.utf8))
+        XCTAssertEqual(Data(retained.originalNativeVersion.utf8), Data(version.utf8))
+        XCTAssertEqual(Data(retained.text.utf8), Data(intention.text.utf8))
+        XCTAssertEqual(retained.originalResponses.identity, intention.original.responses.identity)
+        XCTAssertEqual(retained.originalResponses.object, intention.original.responses.object)
+        XCTAssertEqual(retained.originalResponses.blockQuery, intention.original.responses.blockQuery)
+        XCTAssertEqual(retained.originalResponses.markdown, intention.original.responses.markdown)
+
+        let next = try await queue.drain(operationID: intention.operationID, using: adapter)
+        XCTAssertTrue(next.isEmpty)
+        let finalStats = await backend.state.stats()
+        XCTAssertEqual(finalStats.writes, 1)
+    }
+
     func testConflictKeepsOriginalRawSnapshotForExplicitHostRebase() async throws {
         let parent = try location(); defer { try? FileManager.default.removeItem(at: parent) }
         let (adapter, backend, queue) = try fixture(at: parent)
@@ -445,6 +534,12 @@ private struct SourceQueueBackend: ManagedDocumentsBackend {
     }
     func unifiedHistoryView(objectID: String, body: AnyJSON) async throws -> AnyJSON {
         try await base.unifiedHistoryView(objectID: objectID, body: body)
+    }
+}
+
+private extension SDKFixtureState {
+    func setVersionForQueuedIntentionFixture(_ value: String) {
+        version = value
     }
 }
 
