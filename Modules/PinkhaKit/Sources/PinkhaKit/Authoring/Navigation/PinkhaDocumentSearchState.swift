@@ -39,6 +39,9 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
     public private(set) var query = ""
     public private(set) var phase: Phase = .idle
     public private(set) var activeRequest: Request?
+    /// Associates displayed results with the original accepted request.
+    /// Internal presentation identity; it grants no native search authority.
+    private(set) var completedRequestID: UUID?
     public private(set) var matches: [Match] = []
 
     public init() {}
@@ -51,6 +54,7 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
         guard !query.utf8.elementsEqual(value.utf8) else { return false }
         query = value
         activeRequest = nil
+        completedRequestID = nil
         matches = []
         phase = .idle
         return true
@@ -61,6 +65,7 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
         guard hasQuery, activeRequest == nil else { return nil }
         let request = Request(query: query)
         activeRequest = request
+        completedRequestID = nil
         matches = []
         phase = .loading
         return request
@@ -95,6 +100,7 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
                          excerpt: candidate.excerpt, highlights: ranges)
         }
         activeRequest = nil
+        completedRequestID = request.id
         phase = .results
         return true
     }
@@ -103,6 +109,7 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
     public mutating func fail(_ request: Request) -> Bool {
         guard isCurrent(request) else { return false }
         activeRequest = nil
+        completedRequestID = nil
         matches = []
         phase = .failed
         return true
@@ -113,6 +120,7 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
     public mutating func invalidateResults() {
         let hadSearch = phase != .idle
         activeRequest = nil
+        completedRequestID = nil
         matches = []
         phase = hasQuery && hadSearch ? .refreshRequired : .idle
     }
@@ -120,6 +128,7 @@ public struct PinkhaDocumentSearchState: Sendable, Equatable {
     public mutating func reset() {
         query = ""
         activeRequest = nil
+        completedRequestID = nil
         matches = []
         phase = .idle
     }

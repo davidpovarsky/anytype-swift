@@ -106,10 +106,12 @@ public struct PinkhaDocumentSectionSearch: Sendable {
     }
 
     /// The caller must first finish the ORIGINAL SearchState with this request,
-    /// after its original native Context validation. This only filters its output.
+    /// after its original native Context validation. This only filters output
+    /// associated with that exact original request.
     @discardableResult
     public mutating func complete(_ ticket: Ticket, state: PinkhaDocumentSearchState) -> Bool {
         guard isCurrent(ticket), state.phase == .results, state.activeRequest == nil,
+              state.completedRequestID == ticket.requestID,
               state.query.utf8.elementsEqual(ticket.query.utf8) else { return false }
         matches = isChapter
             ? state.matches.filter { memberIDs.contains(Data($0.blockID.utf8)) }
