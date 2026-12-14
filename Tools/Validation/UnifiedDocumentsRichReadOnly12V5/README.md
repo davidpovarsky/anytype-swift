@@ -1,3 +1,10 @@
+# Current original combined24 acceptance preparation
+
+Active source: e0eeefa1567be11d2efaf689150f15096266aa8d.
+State: SOURCE_ONLY / UNBOUND / NATIVE_PENDING. No entry or acceptance is implied.
+
+The new context uses a separate private postmerge24 root. It preserves the original nineteen exact tests and adds the four public lifecycle regressions plus the original metadata/trash/restore control. Six cohorts total24; the public compile witness and full Host/SDK dependency maps remain required. Resource limits, deadlines, pins, parser, finalizers, physical closure and runtime helpers are unchanged. LIFECYCLE-POSTMERGE24.diff and its proof record every active control change. SELECTORS-POSTMERGE24.json names all24 methods and fixture hashes. The prior54 graph and its actual19 PASS remain frozen and separately attributed.
+
 # Post-merge Rich12 plus captured-outbox CAS7
 
 This source-only binding targets db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8, the normal development merge of original Rich12, the captured-outbox CAS fix, current DOCX product changes, and current Ruby tooling. It does not transfer qualification from the earlier9287 graph.

@@ -20,9 +20,9 @@ import traceback
 import component_process_core as core
 import run_rich_readonly12_mac as component
 
-SOURCE = "54f64c3f931b510524698badb4f60cd2451130f5"
+SOURCE = "e0eeefa1567be11d2efaf689150f15096266aa8d"
 ORIGINAL_CONTROL = "f988149c523168442acfe8d7ea389fd6be235814"
-ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9")
+ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge24-56df3cb9")
 CONTROL = "Tools/Validation/UnifiedDocumentsRichReadOnly12V5"
 HERE = Path(__file__).resolve().parent
 STATE = Path("/Users/m1/.local/state/mac-storage")
@@ -60,7 +60,7 @@ def environment():
     config = json.loads(config_path.read_text())
     assert config["binding_state"] == "ROOT_REVIEWED_READY_FOR_SINGLE_MAC_ENTRY"
     assert config["source"] == SOURCE and config["root"] == str(ROOT)
-    assert config["phase"] == "rich-readonly-postmerge19" and config["attempt"] == "attempt01"
+    assert config["phase"] == "rich-readonly-postmerge24" and config["attempt"] == "attempt01"
     assert config["authorization"] and config["coordination"] and config["source_control_review"]
     assert Path(config["python"]).resolve(strict=True) == Path(sys.executable).resolve(strict=True)
     assert platform.node() == config["hostname"]

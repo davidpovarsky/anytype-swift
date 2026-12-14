@@ -1,0 +1,77 @@
+{
+  "state": "SOURCE_ONLY_UNBOUND_NOT_NATIVE_ACCEPTED",
+  "source": "e0eeefa1567be11d2efaf689150f15096266aa8d",
+  "prior_accepted_source": "54f64c3f931b510524698badb4f60cd2451130f5",
+  "prior_control": "ac19a83f054a96e3daf8db83817ef729614aae5b",
+  "source_files": 868,
+  "source_bytes": 11760822,
+  "manifest_sha256": "d5d9fde0b822e5fcad894381063abd4cbe6fa075ff32d49f035a6f9a18ed10eb",
+  "compiled_source_delta": [
+    "M\tModules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutline.swift",
+    "M\tModules/PinkhaKit/Sources/PinkhaKit/Authoring/Navigation/PinkhaDocumentOutlineKeyboardNavigation.swift",
+    "A\tModules/PinkhaKit/Tests/PinkhaKitTests/Authoring/Navigation/PinkhaOutlineOpaqueIdentityTests.swift",
+    "M\tModules/UnifiedDocumentsSDK/Sources/UnifiedDocumentsSDK/ManagedDocumentsAdapter.swift",
+    "A\tModules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentLifecycleVersionTests.swift"
+  ],
+  "cohorts": [
+    {
+      "package": "PinkhaAnyHost",
+      "suite": "AnyManagedRichReadTests",
+      "count": 8,
+      "fixture_sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01"
+    },
+    {
+      "package": "PinkhaAnyHost",
+      "suite": "AnyStructuralRichReadTests",
+      "count": 1,
+      "fixture_sha256": "d8840d064a476346b4a7907f71505de65d1c14b93dc8b0a830cada1d8bfcd870"
+    },
+    {
+      "package": "UnifiedDocumentsSDK",
+      "suite": "NativeRichReadAdmissionTests",
+      "count": 3,
+      "fixture_sha256": "9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647"
+    },
+    {
+      "package": "UnifiedDocumentsSDK",
+      "suite": "ManagedDocumentsOfflineQueueTests",
+      "count": 7,
+      "fixture_sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3"
+    },
+    {
+      "package": "UnifiedDocumentsSDK",
+      "suite": "ManagedDocumentLifecycleVersionTests",
+      "count": 4,
+      "fixture_sha256": "7737536241598642566dc49d33a8a9bf4648b6cea5135843e475f6e5de105be2"
+    },
+    {
+      "package": "UnifiedDocumentsSDK",
+      "suite": "UnifiedDocumentsSDKTests",
+      "count": 1,
+      "fixture_sha256": "26a49fd5dd1b52e40582186056cec1ce763069024416ab80916ba9397bc9c960"
+    }
+  ],
+  "total_exact_cases": 24,
+  "original19_preserved": true,
+  "public_compile_sha256": "efa1d2022896dfce257e60393b327057a4e778bd7d08c39d1182fee4e7445b51",
+  "unchanged_full_verifiers": [
+    "file_record",
+    "source_check",
+    "dependency_check",
+    "parse_tests",
+    "tree_record"
+  ],
+  "main_identical_after_allowed_context_and_suite_count_reversal": true,
+  "all_mac_entry_functions_identical_after_phase_context_reversal": true,
+  "helper_sha256": {
+    "component_process_core.py": "48842b4e9f736cd506602f238eb23d9d45d99267ad26dcd4b09252cfb8708f6a",
+    "owned_return.py": "e66fae758ba1b1c4ad0f25ecab8515f1415859634c2f2682a06174bfa19d5563"
+  },
+  "native_config_authorization": false,
+  "native_entered": false,
+  "future_ram_bytes": 0,
+  "future_new_bytes": 0,
+  "baseline_reference": "docs/validation/20261214-v5-ud-lifecycle-cas",
+  "purpose": "One current-graph candidate and postmerge acceptance; no standalone candidate5 run",
+  "binding_diff_sha256": "66d2f3ce7a33e1f217f7881e9c7e30183fabf4f4010de2e5e0ed5587d0c2e2ef"
+}

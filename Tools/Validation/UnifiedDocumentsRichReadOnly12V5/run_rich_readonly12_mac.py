@@ -1,4 +1,4 @@
-"""Post-merge original Rich12 and focused outbox CAS7 on one committed graph.
+"""Post-merge original Rich12, outbox CAS7 and lifecycle5 on one committed graph.
 
 Each package keeps its own private scratch. Original exact-case, source,
 dependency, resource, public compile and physical closure gates remain.
@@ -19,8 +19,8 @@ from pathlib import Path
 import component_process_core as core
 import owned_return
 
-SOURCE = '54f64c3f931b510524698badb4f60cd2451130f5'
-MANIFEST_SHA = 'dd2474d0d5b2d4da721a0211ca17e66f88383413799910fa5fe6649948c8064d'
+SOURCE = 'e0eeefa1567be11d2efaf689150f15096266aa8d'
+MANIFEST_SHA = 'd5d9fde0b822e5fcad894381063abd4cbe6fa075ff32d49f035a6f9a18ed10eb'
 AGENT = 'agent-1f52697d54344dd9aa6a7ca42e490a25'
 CONVERSATION = 'conv-56df3cb99b3b4f8796b9573fc70be6d5'
 RUN = 'chat-fafc875ed06e4e86bd312d2cf876d73d'
@@ -38,8 +38,14 @@ SUITES = [
     ('UnifiedDocumentsSDK', 'ManagedDocumentsOfflineQueueTests', 7,
      'Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift',
      'e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3'),
+    ('UnifiedDocumentsSDK', 'ManagedDocumentLifecycleVersionTests', 4,
+     'Tests/UnifiedDocumentsSDKTests/ManagedDocumentLifecycleVersionTests.swift',
+     '7737536241598642566dc49d33a8a9bf4648b6cea5135843e475f6e5de105be2'),
+    ('UnifiedDocumentsSDK', 'UnifiedDocumentsSDKTests', 1,
+     'Tests/UnifiedDocumentsSDKTests/UnifiedDocumentsSDKTests.swift',
+     '26a49fd5dd1b52e40582186056cec1ce763069024416ab80916ba9397bc9c960'),
 ]
-SELECTED_METHODS = {'AnyStructuralRichReadTests': ['testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow'], 'ManagedDocumentsOfflineQueueTests': ['testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch', 'testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce', 'testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen', 'testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch', 'testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite', 'testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText', 'testConflictKeepsOriginalRawSnapshotForExplicitHostRebase']}
+SELECTED_METHODS = {'AnyStructuralRichReadTests': ['testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow'], 'ManagedDocumentsOfflineQueueTests': ['testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch', 'testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce', 'testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen', 'testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch', 'testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite', 'testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText', 'testConflictKeepsOriginalRawSnapshotForExplicitHostRebase'], 'UnifiedDocumentsSDKTests': ['testMetadataCASAndNativeTrashRestorePreserveLogicalID']}
 COMPILE_FIXTURE = 'Tests/UnifiedDocumentsSDKPublicAPITests/RichReadOnlyCompileFixture.swift'
 COMPILE_SHA = 'efa1d2022896dfce257e60393b327057a4e778bd7d08c39d1182fee4e7445b51'
 
@@ -191,7 +197,7 @@ def tree_record(path):
 def main():
     config_path = Path(sys.argv[1]).resolve()
     config = json.loads(config_path.read_bytes())
-    assert config['source'] == SOURCE and config['phase'] == 'rich-readonly-postmerge19'
+    assert config['source'] == SOURCE and config['phase'] == 'rich-readonly-postmerge24'
     assert config['own_peak_ram_bytes'] <= 3 * GIB and config['own_new_bytes'] <= 4 * GIB
     assert config['work_seconds'] <= 1200 and config['work_seconds'] > 0
     assert config['disk_reserve_bytes'] >= 1.5 * GIB and config['ram_reserve_bytes'] >= 1.5 * GIB
@@ -202,7 +208,7 @@ def main():
     root = Path(config['root']).resolve()
     assert os.getuid() == 501 and sys.platform == 'darwin'
     assert root.parent == Path('/Users/m1/builds')
-    assert root.name == 'pinkha-noam-v5-ud-postmerge19-56df3cb9'
+    assert root.name == 'pinkha-noam-v5-ud-postmerge24-56df3cb9'
     assert root.is_dir() and (root / '.storage-pin').is_file()
     assert core.digest(root / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
     manifest = json.loads((root / 'SOURCE-MANIFEST.json').read_bytes())
@@ -215,7 +221,7 @@ def main():
                'config': config, 'config_sha256': core.digest(config_path), 'steps': [], 'suites': [],
                'peak_rss_bytes': 0, 'peak_allocated_bytes': 0, 'peak_logical_bytes': 0,
                'component_pass': False, 'entered': False,
-               'boundary': 'Original Rich12 plus focused captured-outbox CAS7 and public API compile on the current merged graph. No HTTP/native engine/storage/UI/Notebook host/synchronization/full app/device/TestFlight acceptance.'}
+               'boundary': 'Original Rich12 plus focused captured-outbox CAS7, lifecycle4 and original metadata control plus public API compile on the current merged graph. No HTTP/native engine/storage/UI/Notebook host/synchronization/full app/device/TestFlight acceptance.'}
     lock = None
     runtime = None
     dep_baselines = {}
@@ -244,7 +250,7 @@ def main():
                 expected[suite] = names
         assert core.digest(root / 'source/Modules/UnifiedDocumentsSDK' / COMPILE_FIXTURE) == COMPILE_SHA
         plan = json.loads(core.query(['/Users/m1/.local/bin/mac-storage', 'plan', '--workspace', str(root),
-                                      '--project', 'Unified Documents SDK', '--profile', 'rich-readonly-postmerge19-' + config['attempt']]))
+                                      '--project', 'Unified Documents SDK', '--profile', 'rich-readonly-postmerge24-' + config['attempt']]))
         core.atomic(out / 'storage-plan.json', plan)
         state = Path('/Users/m1/.local/state/mac-storage')
         lock = (state / 'locks' / plan['workspace_lock_key']).open('a')
@@ -261,7 +267,7 @@ def main():
         census = core.processes()
         core.atomic(out / 'entry-process-census.json', census)
         assert not any(str(root) in row['command'] and row['pid'] != os.getpid()
-                       and 'run_component19.py' not in row['command'] for row in census.values()), 'workspace already has a live user'
+                       and 'run_component24.py' not in row['command'] for row in census.values()), 'workspace already has a live user'
         cache = root / 'private-cache'
         for name in ['scratch', 'downloads', 'configuration', 'security', 'clang-modules', 'swift-modules', 'tmp']:
             (cache / name).mkdir(parents=True, mode=0o700, exist_ok=True)
@@ -416,7 +422,7 @@ def main():
         receipt['component_pass'] = bool(receipt.get('acceptance_complete') and not receipt.get('error')
             and not errors and receipt.get('source_unchanged') and receipt.get('dependency_unchanged')
             and receipt['physical_return'] and receipt.get('disk_within_cap') and receipt['control_unchanged']
-            and receipt.get('public_api_compile') and len(receipt['suites']) == 4)
+            and receipt.get('public_api_compile') and len(receipt['suites']) == 6)
         receipt['finished_at'] = core.utc()
         core.atomic(out / 'RESULT.json', receipt)
         print(json.dumps({'component_pass': receipt['component_pass'], 'entered': receipt['entered'],
