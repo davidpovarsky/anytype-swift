@@ -80,6 +80,7 @@ public struct PinkhaFootnoteProjection: Sendable {
         let grouped = Dictionary(grouping: snapshot.blocks.filter { bodyOwners[$0.id] != nil }, by: { bodyOwners[$0.id]! })
         var resolved: [(anchor: PinkhaSemanticTextAnchor, bodies: [PinkhaAuthoringBlock], fragments: [PinkhaSemanticTextAnchorResolver.Fragment])] = []
         var issues: [Issue] = []
+        var resolver: PinkhaSemanticTextAnchorResolver.PreparedDocument?
         for (anchor, bodies) in grouped {
             try Task.checkCancellation()
             let reason: Issue.Reason?
@@ -90,8 +91,14 @@ public struct PinkhaFootnoteProjection: Sendable {
             }) {
                 reason = .nestedFootnote
             } else {
-                switch try PinkhaSemanticTextAnchorResolver.resolve(anchor, spaceID: snapshot.spaceID,
-                                                                     objectID: snapshot.objectID, blocks: current) {
+                let prepared: PinkhaSemanticTextAnchorResolver.PreparedDocument
+                if let existing = resolver {
+                    prepared = existing
+                } else {
+                    prepared = try .init(blocks: current, indexing: Set(grouped.keys))
+                    resolver = prepared
+                }
+                switch try prepared.resolve(anchor, spaceID: snapshot.spaceID, objectID: snapshot.objectID) {
                 case .resolved(let fragments):
                     resolved.append((anchor, bodies, fragments)); reason = nil
                 case .missing: reason = .missingAnchor

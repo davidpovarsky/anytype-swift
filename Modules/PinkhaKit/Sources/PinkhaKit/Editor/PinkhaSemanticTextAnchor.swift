@@ -328,13 +328,62 @@ public enum PinkhaSemanticTextAnchorResolver {
         guard anchor.belongsTo(spaceID: spaceID, objectID: objectID) else {
             throw PinkhaSemanticTextAnchorError.wrongDocument
         }
+        try validate(blocks)
+        return resolveValidated(anchor, blocks: blocks, indices: blocks.indices)
+    }
+
+    /// A transient index of the same complete immutable native document. Only
+    /// requested anchors are indexed; resolving another anchor retains the
+    /// original complete scan. No identity, content or adjacency is reconstructed.
+    struct PreparedDocument {
+        private let blocks: [Block]
+        private let indexedAnchors: Set<PinkhaSemanticTextAnchor>
+        private let indicesByAnchor: [PinkhaSemanticTextAnchor: [Int]]
+
+        init(blocks: [Block], indexing anchors: Set<PinkhaSemanticTextAnchor>) throws {
+            try PinkhaSemanticTextAnchorResolver.validate(blocks)
+            var indices: [PinkhaSemanticTextAnchor: [Int]] = [:]
+            for (index, block) in blocks.enumerated() {
+                try Task.checkCancellation()
+                for mark in block.content.marks where anchors.contains(mark.anchor) {
+                    // The original resolver must see all marks in this block
+                    // once, so duplicated separated marks remain ambiguous.
+                    if indices[mark.anchor]?.last != index {
+                        indices[mark.anchor, default: []].append(index)
+                    }
+                }
+            }
+            self.blocks = blocks
+            indexedAnchors = anchors
+            indicesByAnchor = indices
+        }
+
+        func resolve(_ anchor: PinkhaSemanticTextAnchor, spaceID: String, objectID: String) throws -> Resolution {
+            guard anchor.belongsTo(spaceID: spaceID, objectID: objectID) else {
+                throw PinkhaSemanticTextAnchorError.wrongDocument
+            }
+            if indexedAnchors.contains(anchor) {
+                return PinkhaSemanticTextAnchorResolver.resolveValidated(anchor,
+                    blocks: blocks, indices: indicesByAnchor[anchor] ?? [])
+            }
+            return PinkhaSemanticTextAnchorResolver.resolveValidated(anchor,
+                blocks: blocks, indices: blocks.indices)
+        }
+    }
+
+    private static func validate(_ blocks: [Block]) throws {
         guard blocks.count <= 10_000 else { throw PinkhaSemanticTextAnchorError.limitExceeded }
         guard blocks.allSatisfy({ !$0.id.isEmpty && $0.id.utf8.count <= 1_024 && !$0.id.contains("\0") }),
               Set(blocks.map(\.id)).count == blocks.count else {
             throw PinkhaSemanticTextAnchorError.invalidIdentity
         }
+    }
+
+    private static func resolveValidated<Indices: Sequence>(_ anchor: PinkhaSemanticTextAnchor,
+        blocks: [Block], indices: Indices) -> Resolution where Indices.Element == Int {
         var matched: [(index: Int, fragment: Fragment)] = []
-        for (index, block) in blocks.enumerated() {
+        for index in indices {
+            let block = blocks[index]
             let marks = block.content.marks.filter { $0.anchor == anchor }
             guard marks.count <= 1 else { return .ambiguous }
             if let mark = marks.first {
