@@ -1,0 +1,71 @@
+{
+  "at": "2026-12-14T17:29:18.174660+00:00",
+  "stage": "image-reuse-original",
+  "base": "7c458438703881f305f231c49d0bedf95c2850e0",
+  "exit": 0,
+  "process_group_absent": 56986,
+  "owned_processes": [],
+  "source_count": 365,
+  "source_mismatches": [],
+  "result": {
+    "stage": "image-reuse-original",
+    "base": "7c458438703881f305f231c49d0bedf95c2850e0",
+    "started": "2026-12-14T17:26:48.561132+00:00",
+    "free_disk": 835321470976,
+    "available_estimate": 15434285056,
+    "pressure": 1,
+    "forecast_rss": 4294967296,
+    "forecast_new": 2147483648,
+    "dependency_revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+    "dependency_dirty": "",
+    "command": [
+      "xcrun",
+      "swift",
+      "test",
+      "--package-path",
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/source/Modules/PinkhaKit",
+      "--scratch-path",
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build",
+      "--cache-path",
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.swiftpm-cache",
+      "--force-resolved-versions",
+      "--skip-update",
+      "--jobs",
+      "2",
+      "--filter",
+      "PinkhaDOCXImageResourceReuseTests",
+      "--xunit-output",
+      "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/evidence/image-reuse-original-tests.xml"
+    ],
+    "pid": 56986,
+    "pgid": 56986,
+    "entered": "2026-12-14T17:26:48.707640+00:00",
+    "exit": 0,
+    "finished": "2026-12-14T17:26:52.804386+00:00",
+    "source_mismatches": [],
+    "log_sha256": "fbc16f84a473591fc96ca80fe4bcc1b1192b34bfc35390167193e90463b3bba6",
+    "log_bytes": 3547
+  },
+  "archive": {
+    "path": "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/docx-image-reuse9-20261214.tar.gz",
+    "bytes": 22971,
+    "sha256": "51d7feaf620318e26d53930e705ef0a607e73004a36183d1abc44de53af0d853",
+    "members": 6,
+    "gcp_path": "/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/docx-image-reuse9-20261214.tar.gz"
+  },
+  "fixture_sha256": "bc95cd231e2e7ff56c66957c583435fa3ba87312d50ac15a231ef1d77d45c483",
+  "writer_sha256": "d4197e8e7014b43eb849266e80b7db481327a09536f99ee64140e5c329000b55",
+  "tests": {
+    "started": 9,
+    "passed": 9,
+    "failed": 0,
+    "unexpected": 0
+  },
+  "product_or_fixture_edits": 0,
+  "task": "1221298413946491",
+  "limitations": [
+    "Original PinkhaKit/ImageIO/DOCX/XML component only",
+    "No full App, original ZIP-adapter, Word, Pages or physical-device claim",
+    "No baseline speed or overall export performance claim"
+  ]
+}
