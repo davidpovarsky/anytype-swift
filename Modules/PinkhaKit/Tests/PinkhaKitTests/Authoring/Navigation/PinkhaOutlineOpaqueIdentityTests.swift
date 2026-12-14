@@ -97,4 +97,36 @@ final class PinkhaOutlineOpaqueIdentityTests: XCTestCase {
             XCTAssertEqual(state.linkScrollAnchorID, "link")
         }
     }
+    func testCanonicalSetKeepsOneRepresentativeAndOriginalOutlineAdmission() throws {
+        for pair in identities {
+            XCTAssertThrowsError(try PinkhaDocumentOutline(headings: [
+                .init(id: pair.native, title: "Current", level: 1),
+                .init(id: pair.alias, title: "Alias", level: 1)
+            ])) { error in
+                XCTAssertEqual(error as? PinkhaDocumentOutline.Error, .duplicateBlockID)
+            }
+            for (first, second) in [(pair.native, pair.alias), (pair.alias, pair.native)] {
+                var collapsed = Set<String>()
+                XCTAssertTrue(collapsed.insert(first).inserted)
+                let duplicate = collapsed.insert(second)
+                XCTAssertFalse(duplicate.inserted)
+                XCTAssertEqual(collapsed.count, 1)
+                XCTAssertEqual(Data(duplicate.memberAfterInsert.utf8), Data(first.utf8))
+
+                // Set<String> retains one representative. These APIs can only
+                // honor that representative; they cannot recover a discarded ID.
+                let retainsCurrent = first.utf8.elementsEqual(pair.native.utf8)
+                let expected = retainsCurrent
+                    ? [pair.native, "outside"] : [pair.native, "child", "outside"]
+                let value = try outline(pair.native)
+                XCTAssertEqual(bytes(value.visibleRows(collapsed: collapsed).map(\.id)),
+                               bytes(expected))
+                var state = PinkhaSidebarState(collapsedHeadingIDs: collapsed)
+                state.reconcile(liveHeadingIDs: [pair.native], liveBlockIDs: [pair.native])
+                XCTAssertEqual(Set(state.collapsedHeadingIDs.map { Data($0.utf8) }),
+                               retainsCurrent ? Set([Data(pair.native.utf8)]) : [])
+            }
+        }
+    }
+
 }
