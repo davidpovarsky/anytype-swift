@@ -63,7 +63,8 @@ final class PinkhaSourceComparisonDTOContractTests: XCTestCase {
         XCTAssertEqual(Data(absent.rawProviderPayload.utf8), Data(left.document.rawProviderPayload.utf8))
         XCTAssertEqual(Data(empty.rawProviderPayload.utf8), Data(left.document.rawProviderPayload.utf8))
 
-        let pair = Differences.Pair(left: .init(try capture(left)), right: .init(try capture(right)))
+        let pair = Differences.Pair(left: .init(try capture(left)), right: .init(try capture(right)),
+                                    leftRetry: 0, rightRetry: 0)
         var presentation = Differences.Presentation()
         let request = try XCTUnwrap(presentation.begin(pair))
         XCTAssertTrue(presentation.complete(request, left: absent, right: right.document))
@@ -100,7 +101,8 @@ final class PinkhaSourceComparisonDTOContractTests: XCTestCase {
         XCTAssertEqual(empty.rawProviderPayload, "")
         XCTAssertFalse(left.document.rawProviderPayload.isEmpty)
         XCTAssertNotEqual(try encoded(left.document), try encoded(empty))
-        let pair = Differences.Pair(left: .init(try capture(left)), right: .init(try capture(right)))
+        let pair = Differences.Pair(left: .init(try capture(left)), right: .init(try capture(right)),
+                                    leftRetry: 0, rightRetry: 0)
         var presentation = Differences.Presentation()
         let request = try XCTUnwrap(presentation.begin(pair))
         XCTAssertTrue(presentation.complete(request, left: left.document, right: right.document))
