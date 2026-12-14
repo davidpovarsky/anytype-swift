@@ -208,7 +208,7 @@ def main():
     root = Path(config['root']).resolve()
     assert os.getuid() == 501 and sys.platform == 'darwin'
     assert root.parent == Path('/Users/m1/builds')
-    assert root.name == 'pinkha-noam-v5-ud-postmerge24-56df3cb9'
+    assert root.name == 'pinkha-noam-v5-ud-postmerge24-abcf-56df3cb9'
     assert root.is_dir() and (root / '.storage-pin').is_file()
     assert core.digest(root / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
     manifest = json.loads((root / 'SOURCE-MANIFEST.json').read_bytes())

@@ -11,6 +11,15 @@
  AGENT = 'agent-1f52697d54344dd9aa6a7ca42e490a25'
  CONVERSATION = 'conv-56df3cb99b3b4f8796b9573fc70be6d5'
  RUN = 'chat-fafc875ed06e4e86bd312d2cf876d73d'
+@@ -208,7 +208,7 @@
+     root = Path(config['root']).resolve()
+     assert os.getuid() == 501 and sys.platform == 'darwin'
+     assert root.parent == Path('/Users/m1/builds')
+-    assert root.name == 'pinkha-noam-v5-ud-postmerge24-56df3cb9'
++    assert root.name == 'pinkha-noam-v5-ud-postmerge24-abcf-56df3cb9'
+     assert root.is_dir() and (root / '.storage-pin').is_file()
+     assert core.digest(root / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
+     manifest = json.loads((root / 'SOURCE-MANIFEST.json').read_bytes())
 --- 17504708/mac_entry.py
 +++ abcf24-context/mac_entry.py
 @@ -20,9 +20,9 @@
