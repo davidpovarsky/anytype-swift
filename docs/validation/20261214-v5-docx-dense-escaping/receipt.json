@@ -1,0 +1,713 @@
+{
+  "identity": {
+    "name": "יעל / Yael",
+    "parent": "שירה / Shira",
+    "conversation_id": "conv-56df3cb99b3b4f8796b9573fc70be6d5",
+    "agent_id": "agent-815a0495058944948aa54f0b4aeba93a",
+    "run_id": "chat-3c603807686d461bbc08ebe0505522a5"
+  },
+  "scope": "Original PinkhaDOCXExport.parts generation; one scalar-pass escaping optimization with original XML validity/errors and existing no-escape fast path",
+  "base": "db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8",
+  "baseline": "54f9fa5d9d3af0f38d852520c6963d4bb3b37009",
+  "candidate": "31d21f9d01457f59ddccdbdfa69483b22fbb26d4",
+  "branch": "codex/chatgpt-wave15-v5-yael-docx-escape-20261214",
+  "source_hashes": {
+    "writer_before": "36cbe31ab3807e5176669bfa1f33c3ee0e34ceaa7a33bdf4674a621b7087e690",
+    "writer_after": "d18cff15817fa3c6eac787b144d8bdcbdc01f78d05bd0ac86e771f6419b64a73",
+    "fixture": "8696e7d0f779203df2f62a3968ac8bbb49f20c86059d116b40d4dddd24967a87"
+  },
+  "native": {
+    "baseline": {
+      "phase": "dense-baseline01",
+      "base": "54f9fa5d9d3af0f38d852520c6963d4bb3b37009",
+      "config": {
+        "phase": "dense-baseline01",
+        "base": "54f9fa5d9d3af0f38d852520c6963d4bb3b37009",
+        "manifest": "dense-baseline-manifest.json",
+        "filter": "PinkhaDOCXEscapedTextExportTests",
+        "expected_count": 2,
+        "forecast_additional_ram": 2147483648,
+        "rss_limit": 2147483648,
+        "new_disk_limit": 2147483648,
+        "minimum_available": 17179869184,
+        "deadline_seconds": 540,
+        "peer_forecasts_gib": {
+          "Naama_BFT": 6,
+          "Cherri_native": 4,
+          "root_prospective": 2.5,
+          "own": 2,
+          "reserve": 1.5
+        },
+        "notes": "Whole original PinkhaKit / fc4. One new fixture only; same warm private cache. Prior121 Products retained. Ruby13 physically closed20:24:40. Root App not yet entered; possible2.5 counted conservatively. No Simulator."
+      },
+      "started": "2026-12-14T20:28:38.991037+00:00",
+      "controller_pid": 28719,
+      "controller_sha256": "87b5d9c36712005a98daf768bf0ec4ad17b65962d80beb6bd88e55730a600230",
+      "manifest_sha256": "fe3bd3992217d17122b186e17bd932c59fd542e607eb1ca3feaaa293c62c78c8",
+      "capacity_before": {
+        "available": 25431818240,
+        "pressure": 1,
+        "free_disk": 753684307968
+      },
+      "bytes_before": 682606592,
+      "source_mismatches_before": [],
+      "source_files": 369,
+      "dependency_before": {
+        "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "dirty": ""
+      },
+      "namespace_jobs_before": [],
+      "toolchain": {
+        "developer": "/Applications/Xcode.app/Contents/Developer",
+        "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0",
+        "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131"
+      },
+      "command": [
+        "xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/source/Modules/PinkhaKit",
+        "--scratch-path",
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build",
+        "--cache-path",
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.swiftpm-cache",
+        "--force-resolved-versions",
+        "--skip-update",
+        "--jobs",
+        "1",
+        "--filter",
+        "PinkhaDOCXEscapedTextExportTests",
+        "--xunit-output",
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/evidence/dense-baseline01-tests.xml"
+      ],
+      "peak_sampled_group_rss": 559546368,
+      "pid": 28729,
+      "pgid": 28729,
+      "entered": "2026-12-14T20:28:39.412740+00:00",
+      "exit": 0,
+      "finished": "2026-12-14T20:28:53.743964+00:00",
+      "known_identities": [
+        {
+          "pid": 28729,
+          "ppid": 28719,
+          "pgid": 28729,
+          "rss": 543735808,
+          "birth": "Mon Dec 14 21:28:39 2026",
+          "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+        }
+      ],
+      "source_mismatches_after": [],
+      "dependency_after": {
+        "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "dirty": ""
+      },
+      "capacity_after": {
+        "available": 27015348224,
+        "pressure": 1,
+        "free_disk": 753622396928
+      },
+      "bytes_after": 683048960,
+      "namespace_jobs_after": [],
+      "group_after": [],
+      "log": {
+        "bytes": 3883,
+        "sha256": "81e2a642a55221e810da90fcf18c6ebcf8f3f79c75ca8fc3e5edb80f495804c2"
+      },
+      "passed_methods": [
+        "-[PinkhaKitTests.PinkhaDOCXEscapedTextExportTests testLongEscapedOriginalDocumentsPreserveAllTextAndMetadata]",
+        "-[PinkhaKitTests.PinkhaDOCXEscapedTextExportTests testOriginalEntitySpellingsAndScalarBoundariesRemainLiteral]"
+      ],
+      "failed_methods": [],
+      "summaries": [
+        "Executed 2 tests, with 0 failures (0 unexpected)",
+        "Executed 2 tests, with 0 failures (0 unexpected)",
+        "Executed 2 tests, with 0 failures (0 unexpected)"
+      ],
+      "output_parts": {
+        "DENSE_ESCAPED_DOCX_PART": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "bc42ab538a89a2eb1614c57c113a45d13a3db1492839705ff8274d3f04089247",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "9968eca679e3dcd72cd616340c6f91dc46b39c5f098c9c38394440ff6d566ddd",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        },
+        "LITERAL_ENTITY_DOCX_PART": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "1eb1e4ed4e1b5b59311ac258997e12e8139c7723be19ba6acf2c6fc7e9285328",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "42d61a5cb8517dd37bf4e0777ac015029da635227fb6dc3cc87d41ad3e92ec70",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        }
+      },
+      "medians": [
+        [
+          "DENSE_ESCAPED_DOCX_MEDIAN",
+          "128",
+          "63.348167"
+        ],
+        [
+          "DENSE_ESCAPED_DOCX_MEDIAN",
+          "512",
+          "190.347875"
+        ],
+        [
+          "DENSE_ESCAPED_DOCX_MEDIAN",
+          "2048",
+          "1241.099042"
+        ]
+      ],
+      "diagnostics": [],
+      "binaries": {
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests": {
+          "bytes": 59059296,
+          "sha256": "3373d149c78abd4e3e04f227dcb9046825edc8299e2a782d873d99561e091d4b"
+        }
+      },
+      "passed": true
+    },
+    "candidate": {
+      "phase": "dense-candidate01",
+      "base": "31d21f9d01457f59ddccdbdfa69483b22fbb26d4",
+      "config": {
+        "phase": "dense-candidate01",
+        "base": "31d21f9d01457f59ddccdbdfa69483b22fbb26d4",
+        "manifest": "dense-candidate-manifest.json",
+        "filter": "PinkhaDOCXEscapedTextExportTests|PinkhaDOCXPlainTextExportTests",
+        "expected_count": 7,
+        "forecast_additional_ram": 2147483648,
+        "rss_limit": 2147483648,
+        "new_disk_limit": 2147483648,
+        "minimum_available": 17179869184,
+        "deadline_seconds": 540,
+        "peer_forecasts_gib": {
+          "Naama_BFT_unconfirmed": 6,
+          "Noam_prospective": 2,
+          "Gilad_prospective": 2,
+          "root_active": 0,
+          "Cherri_active": 0,
+          "own": 2,
+          "reserve": 1.5
+        },
+        "notes": "Original package / fc4; only one writer function changed. Root App actual0/0 msg097f; Cherri actual0/0 msg895; Daniel0/0. Conservative16GiB floor remains. Baseline2 source/products/884member packet preserved. No simulator."
+      },
+      "started": "2026-12-14T20:35:33.088231+00:00",
+      "controller_pid": 30741,
+      "controller_sha256": "87b5d9c36712005a98daf768bf0ec4ad17b65962d80beb6bd88e55730a600230",
+      "manifest_sha256": "3be5af97b1a7ebfe10b009f8278c6d38e0cf99a3024faadc355144fc6af34e03",
+      "capacity_before": {
+        "available": 27590705152,
+        "pressure": 1,
+        "free_disk": 750403784704
+      },
+      "bytes_before": 830730240,
+      "source_mismatches_before": [],
+      "source_files": 369,
+      "dependency_before": {
+        "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "dirty": ""
+      },
+      "namespace_jobs_before": [],
+      "toolchain": {
+        "developer": "/Applications/Xcode.app/Contents/Developer",
+        "swift": "Apple Swift version 6.4 (swiftlang-6.4.0.34.1 clang-2100.3.34.1)\nTarget: arm64-apple-macosx27.2.0",
+        "os": "ProductName:\t\tmacOS\nProductVersion:\t\t27.2.1\nBuildVersion:\t\t26B131"
+      },
+      "command": [
+        "xcrun",
+        "swift",
+        "test",
+        "--package-path",
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/source/Modules/PinkhaKit",
+        "--scratch-path",
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build",
+        "--cache-path",
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.swiftpm-cache",
+        "--force-resolved-versions",
+        "--skip-update",
+        "--jobs",
+        "1",
+        "--filter",
+        "PinkhaDOCXEscapedTextExportTests|PinkhaDOCXPlainTextExportTests",
+        "--xunit-output",
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/evidence/dense-candidate01-tests.xml"
+      ],
+      "peak_sampled_group_rss": 463585280,
+      "pid": 30751,
+      "pgid": 30751,
+      "entered": "2026-12-14T20:35:33.568369+00:00",
+      "exit": 0,
+      "finished": "2026-12-14T20:35:42.002231+00:00",
+      "known_identities": [
+        {
+          "pid": 30751,
+          "ppid": 30741,
+          "pgid": 30751,
+          "rss": 463437824,
+          "birth": "Mon Dec 14 21:35:33 2026",
+          "comm": "/Applications/Xcode.app/Contents/Developer/Toolchains/XcodeDefault.xctoolchain/usr/bin/swift-test"
+        }
+      ],
+      "source_mismatches_after": [],
+      "dependency_after": {
+        "revision": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+        "dirty": ""
+      },
+      "capacity_after": {
+        "available": 27192819712,
+        "pressure": 1,
+        "free_disk": 750301495296
+      },
+      "bytes_after": 830828544,
+      "namespace_jobs_after": [],
+      "group_after": [],
+      "log": {
+        "bytes": 9741,
+        "sha256": "d8c784e7618d9cfac056ee7450c5ef90f7e54e45a71a680704052665bca5d7a8"
+      },
+      "passed_methods": [
+        "-[PinkhaKitTests.PinkhaDOCXEscapedTextExportTests testLongEscapedOriginalDocumentsPreserveAllTextAndMetadata]",
+        "-[PinkhaKitTests.PinkhaDOCXEscapedTextExportTests testOriginalEntitySpellingsAndScalarBoundariesRemainLiteral]",
+        "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testCanonicalSymbolVariantsKeepExactSourceScalarsThroughNativeXML]",
+        "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testCombiningMarksOnEveryReservedScalarRemainExactTextAndMetadata]",
+        "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testForbiddenXMLScalarsRefuseTheWholeOriginalExportAcrossTextAndIdentity]",
+        "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testLongPlainOriginalDocumentsKeepEveryScalarAndCompletePartBytes]",
+        "-[PinkhaKitTests.PinkhaDOCXPlainTextExportTests testReservedCharactersWhitespaceAndOriginalAttributesRoundTripExactly]"
+      ],
+      "failed_methods": [],
+      "summaries": [
+        "Executed 2 tests, with 0 failures (0 unexpected)",
+        "Executed 5 tests, with 0 failures (0 unexpected)",
+        "Executed 7 tests, with 0 failures (0 unexpected)",
+        "Executed 7 tests, with 0 failures (0 unexpected)"
+      ],
+      "output_parts": {
+        "DENSE_ESCAPED_DOCX_PART": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "bc42ab538a89a2eb1614c57c113a45d13a3db1492839705ff8274d3f04089247",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "9968eca679e3dcd72cd616340c6f91dc46b39c5f098c9c38394440ff6d566ddd",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        },
+        "LITERAL_ENTITY_DOCX_PART": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "1eb1e4ed4e1b5b59311ac258997e12e8139c7723be19ba6acf2c6fc7e9285328",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "42d61a5cb8517dd37bf4e0777ac015029da635227fb6dc3cc87d41ad3e92ec70",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        },
+        "SYMBOL_DOCX_PART": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "09fce15a9897073a3ee8253f9c357a45c0152a54e38e9229fc855c5061996c9c",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "ecb4fc58d208133c74df2f8b1faab7b77bd85262af51d3131c0563a09ef2697d",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        },
+        "COMBINING_DOCX_PART": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "d1c1ab2f8a217f4bec02a8ffa69034e18abfff2636cb70059e0069c551622a99",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "b7c5840917f201bb92c53c5169d13bba43205990a2f9c95daaab9c3911047616",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        },
+        "PLAIN_DOCX_PART": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "77272912981680a64db447cbc39ee21c53042a187bae0efa7807c9545fcc85ae",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "d93f0b96969e65fe16fa94740fe15f69cbe0483f2e109e7088d31738e3648faf",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        },
+        "ESCAPED_DOCX_PART": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "36e2e86fffadf0ec435440e970b036cea920c167ee2f1bcd5e270829178a85ad",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "83f4c0cf8cb035ff96899b4083fc59116956d7aa36bbfe1c750ea213caf97eb5",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        }
+      },
+      "medians": [
+        [
+          "DENSE_ESCAPED_DOCX_MEDIAN",
+          "128",
+          "22.469167"
+        ],
+        [
+          "DENSE_ESCAPED_DOCX_MEDIAN",
+          "512",
+          "88.613833"
+        ],
+        [
+          "DENSE_ESCAPED_DOCX_MEDIAN",
+          "2048",
+          "356.186416"
+        ],
+        [
+          "PLAIN_DOCX_MEDIAN",
+          "128",
+          "11.438625"
+        ],
+        [
+          "PLAIN_DOCX_MEDIAN",
+          "512",
+          "45.105958"
+        ],
+        [
+          "PLAIN_DOCX_MEDIAN",
+          "2048",
+          "175.297583"
+        ]
+      ],
+      "diagnostics": [],
+      "binaries": {
+        "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/.build/out/Products/Debug/PinkhaKitTests.xctest/Contents/MacOS/PinkhaKitTests": {
+          "bytes": 59059376,
+          "sha256": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f"
+        }
+      },
+      "passed": true
+    }
+  },
+  "paired_benchmark": {
+    "at": "2026-12-14T20:44:17.274926+00:00",
+    "controller_pid": 32406,
+    "kind": "Paired original immutable XCTest benchmark; no compilation",
+    "configuration": "Debug",
+    "selector": "PinkhaKitTests.PinkhaDOCXEscapedTextExportTests/testLongEscapedOriginalDocumentsPreserveAllTextAndMetadata",
+    "forecast_additional_ram": 1073741824,
+    "forecast_new": 536870912,
+    "minimum_available": 17179869184,
+    "source_manifest": "3be5af97b1a7ebfe10b009f8278c6d38e0cf99a3024faadc355144fc6af34e03",
+    "baseline_source": "54f9fa5d9d3af0f38d852520c6963d4bb3b37009",
+    "candidate_source": "31d21f9d01457f59ddccdbdfa69483b22fbb26d4",
+    "phases": [
+      {
+        "label": "baseline",
+        "binary_sha256": "3373d149c78abd4e3e04f227dcb9046825edc8299e2a782d873d99561e091d4b",
+        "capacity_before": {
+          "available": 20844199936,
+          "pressure": 1,
+          "free_disk": 749161467904,
+          "load": [
+            6.25732421875,
+            22.787109375,
+            37.92138671875
+          ]
+        },
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest",
+          "-XCTest",
+          "PinkhaKitTests.PinkhaDOCXEscapedTextExportTests/testLongEscapedOriginalDocumentsPreserveAllTextAndMetadata",
+          "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/retained-products/dense-baseline01-54f9/Debug/PinkhaKitTests.xctest"
+        ],
+        "pid": 32410,
+        "pgid": 32410,
+        "entered": "2026-12-14T20:44:17.306200+00:00",
+        "peak_sampled_group_rss": 124485632,
+        "exit": 0,
+        "finished": "2026-12-14T20:44:22.064718+00:00",
+        "capacity_after": {
+          "available": 20663123968,
+          "pressure": 1,
+          "free_disk": 749092761600,
+          "load": [
+            6.876953125,
+            22.64111328125,
+            37.78076171875
+          ]
+        },
+        "group_after": [],
+        "binary_after": "3373d149c78abd4e3e04f227dcb9046825edc8299e2a782d873d99561e091d4b",
+        "log_sha256": "bf33be69b59182614f78a6a9ef9140600a01d16d645be2fc89e31c6a211f196c",
+        "log_bytes": 2146,
+        "passed_methods": [
+          "-[PinkhaKitTests.PinkhaDOCXEscapedTextExportTests testLongEscapedOriginalDocumentsPreserveAllTextAndMetadata]"
+        ],
+        "failed_methods": [],
+        "medians": [
+          [
+            "128",
+            "48.19975"
+          ],
+          [
+            "512",
+            "190.364166"
+          ],
+          [
+            "2048",
+            "758.357583"
+          ]
+        ],
+        "parts": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "bc42ab538a89a2eb1614c57c113a45d13a3db1492839705ff8274d3f04089247",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "9968eca679e3dcd72cd616340c6f91dc46b39c5f098c9c38394440ff6d566ddd",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        }
+      },
+      {
+        "label": "candidate",
+        "binary_sha256": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f",
+        "capacity_before": {
+          "available": 21050425344,
+          "pressure": 1,
+          "free_disk": 749068521472,
+          "load": [
+            6.876953125,
+            22.64111328125,
+            37.78076171875
+          ]
+        },
+        "command": [
+          "/Applications/Xcode.app/Contents/Developer/usr/bin/xctest",
+          "-XCTest",
+          "PinkhaKitTests.PinkhaDOCXEscapedTextExportTests/testLongEscapedOriginalDocumentsPreserveAllTextAndMetadata",
+          "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/retained-products/dense-candidate01-31d21/Debug/PinkhaKitTests.xctest"
+        ],
+        "pid": 32523,
+        "pgid": 32523,
+        "entered": "2026-12-14T20:44:22.172196+00:00",
+        "peak_sampled_group_rss": 124010496,
+        "exit": 0,
+        "finished": "2026-12-14T20:44:25.342308+00:00",
+        "capacity_after": {
+          "available": 21679456256,
+          "pressure": 1,
+          "free_disk": 748914352128,
+          "load": [
+            6.876953125,
+            22.64111328125,
+            37.78076171875
+          ]
+        },
+        "group_after": [],
+        "binary_after": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f",
+        "log_sha256": "ec26f82011e89ceca37532809383a4589a7da945aeeca9603aa913dd3e9c163a",
+        "log_bytes": 2146,
+        "passed_methods": [
+          "-[PinkhaKitTests.PinkhaDOCXEscapedTextExportTests testLongEscapedOriginalDocumentsPreserveAllTextAndMetadata]"
+        ],
+        "failed_methods": [],
+        "medians": [
+          [
+            "128",
+            "24.187708"
+          ],
+          [
+            "512",
+            "94.721667"
+          ],
+          [
+            "2048",
+            "374.986208"
+          ]
+        ],
+        "parts": {
+          "[Content_Types].xml": "a897abcc0f1149f49bcd058605eb30214c50af1efcc5a938a18dbf12d817bc7a",
+          "_rels/.rels": "a87761ea879e18b1d82fe8f7c762f6b78694f0c07d123f2550e462c6de9409a7",
+          "customXml/item1.xml": "bc42ab538a89a2eb1614c57c113a45d13a3db1492839705ff8274d3f04089247",
+          "word/_rels/document.xml.rels": "f557565c6848efda0afa58ce928c61eed784a5433e8079d0d149731802dd8acb",
+          "word/_rels/footnotes.xml.rels": "5a2d586f932fb1d244771719792d87d11d1070a07b38fe433ecb746b376285cb",
+          "word/document.xml": "9968eca679e3dcd72cd616340c6f91dc46b39c5f098c9c38394440ff6d566ddd",
+          "word/footnotes.xml": "7b3f1cca6d7db48eeccb3ea2592ce582b0367f554f979c02ed64208c09a7c9e7",
+          "word/numbering.xml": "d9e5466ee0a46517b6a56477d519c37a6729a880c55b036e9533870daa394acd",
+          "word/settings.xml": "5ede4cd9960e5fe88e9ff3cba9361eee36e093938ea14e8de2f7d9313d461229",
+          "word/styles.xml": "2eb9884aae12f67a93f9b33c38a346edd98f261f81465f3ae68861a22ed287da"
+        }
+      }
+    ],
+    "parts_equal": true,
+    "finished": "2026-12-14T20:44:25.396521+00:00",
+    "source_mismatches": [],
+    "passed": true
+  },
+  "closures": {
+    "baseline": {
+      "at": "2026-12-14T20:33:12.300376+00:00",
+      "source": "54f9fa5d9d3af0f38d852520c6963d4bb3b37009",
+      "source_files": 369,
+      "source_mismatches": [],
+      "ids_checked": [
+        28719,
+        28729
+      ],
+      "present": [],
+      "group": 28729,
+      "lock_acquired": true,
+      "dependency": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "binary_unchanged": true,
+      "retained_product_records": 121,
+      "retained_products": "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/retained-products/dense-baseline01-54f9",
+      "retained_product_receipt_sha256": "f675a043b02adda1a0d4abece74875d0c2ad4a546a235bfb93d0b81dd660fdac",
+      "future_ram": 0,
+      "future_new": 0
+    },
+    "candidate": {
+      "at": "2026-12-14T20:39:46.706250+00:00",
+      "source": "31d21f9d01457f59ddccdbdfa69483b22fbb26d4",
+      "source_files": 369,
+      "source_mismatches": [],
+      "ids_checked": [
+        30741,
+        30751
+      ],
+      "present": [],
+      "group": 30751,
+      "lock_acquired": true,
+      "dependency": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "binary_unchanged": true,
+      "retained_product_records": 121,
+      "retained_products": "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/retained-products/dense-candidate01-31d21",
+      "retained_product_receipt_sha256": "f725bb92c6166ed852f12c55f0fe64e80811d116fbc1fde64276ef06aa8a90d5",
+      "future_ram": 0,
+      "future_new": 0
+    },
+    "paired": {
+      "at": "2026-12-14T20:49:25.693429+00:00",
+      "result_sha256": "703ca416e2c57f1f6ca4d43b6903316788285d132883819a8bd5ade25e82e7a8",
+      "ids_checked": [
+        32406,
+        32410,
+        32523
+      ],
+      "groups_checked": [
+        32410,
+        32523
+      ],
+      "present": [],
+      "lock_acquired": true,
+      "source": "31d21f9d01457f59ddccdbdfa69483b22fbb26d4",
+      "source_files": 369,
+      "source_mismatches": [],
+      "dependency": "fc4b0aca347e6ad9f9172231b3f06d0fba184fea",
+      "binaries": {
+        "baseline": "3373d149c78abd4e3e04f227dcb9046825edc8299e2a782d873d99561e091d4b",
+        "candidate": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f"
+      },
+      "own_future_ram": 0,
+      "own_future_new_disk": 0
+    }
+  },
+  "byte_equality": {
+    "matched_part_hashes": 60,
+    "new_fixture_groups": [
+      "DENSE_ESCAPED_DOCX_PART",
+      "LITERAL_ENTITY_DOCX_PART"
+    ],
+    "new_fixture_source_baseline": "54f9fa5d9d3af0f38d852520c6963d4bb3b37009",
+    "original_four_groups": [
+      "PLAIN",
+      "ESCAPED",
+      "SYMBOL",
+      "COMBINING"
+    ],
+    "original_four_source": "ada7bb2b499a835f00655f91d6355cf7e31178f2",
+    "original_four_log_sha256": "36a672aa52b85df580869ba44f03b3ece24d4a7f4a410f5de8c48331a67d7364",
+    "original_four_packet": "/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/docx-literal-postmerge-20261214.tar.gz",
+    "original_four_packet_sha256": "20b095132ad2589d9add9f21b598db4f4feea762fd22f65627a3400c2738bc13",
+    "all_equal": true
+  },
+  "paired_linkage": {
+    "baseline_binary": "3373d149c78abd4e3e04f227dcb9046825edc8299e2a782d873d99561e091d4b",
+    "candidate_binary": "f9f76d2a88762ee3f8f34497be9191318279d6a06336cbdafe6e77d77b633d9f",
+    "check": "otool -L: only Apple XCTest/Testing/system/Swift libraries; no external PinkhaKit/TorahInspectorKit module linkage"
+  },
+  "archive": {
+    "at": "2026-12-14T20:50:36.734248+00:00",
+    "path": "/Users/m1/builds/pinkha-yael-v5-56df3cb9-export/docx-dense-candidate-31d21-20261214.tar.gz",
+    "bytes": 31938682,
+    "sha256": "286f49f47b6cf3a1e7875c9de5e5e307a38a9c8d557c6e0d5be135391ebb29fe",
+    "members": 936,
+    "source": "31d21f9d01457f59ddccdbdfa69483b22fbb26d4",
+    "source_files": 369,
+    "dependency_files": 417,
+    "product_records": 121,
+    "manifest_sha256": "148604204bf080f36c10c8bfa8dfc2d9ba3eae6727135683f990bfd973c90d36",
+    "all_members_verified": true,
+    "own_future_ram": 0,
+    "own_future_new_disk": 0
+  },
+  "gcp_packets": {
+    "at": "2026-12-14T20:52:03.040885+00:00",
+    "free_before": 43544219648,
+    "packets": [
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/docx-dense-escaping/docx-dense-baseline-54f9-20261214.tar.gz",
+        "bytes": 34326150,
+        "sha256": "63a1cf6da0bbb919b79e51555bd87f7ced596a8fff79762976460f1c47b5365f",
+        "members": 884,
+        "regular_files_read": 884,
+        "all_read": true
+      },
+      {
+        "path": "/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/docx-dense-escaping/docx-dense-candidate-31d21-20261214.tar.gz",
+        "bytes": 31938682,
+        "sha256": "286f49f47b6cf3a1e7875c9de5e5e307a38a9c8d557c6e0d5be135391ebb29fe",
+        "members": 936,
+        "regular_files_read": 903,
+        "all_read": true
+      }
+    ],
+    "finished": "2026-12-14T20:52:18.974709+00:00",
+    "free_after": 43780816896
+  },
+  "source_review": {
+    "fixture": "Noam SOURCE_CLEAR, fixture8696e7d0; real public parts/XML readback, exact UTF8 and no timing assertions",
+    "product": "Noam and root Shira SOURCE_CLEAR for31d21f9d; XML predicate, eight entity mappings, scalar preservation and errors unchanged"
+  },
+  "limits": [
+    "Debug macOS parts-generation measurement; not release performance, ZIP/Word/Pages/QuickLook or device acceptance",
+    "Initial baseline2 overlapped root App09; paired original immutable binaries reduce this scheduling confound; local timing remains workload-dependent",
+    "Existing original PDF colors/copy69 and IDEA09 frozen-fixture failure remain open and unchanged",
+    "No App, simulator, signing, release or user-data operations in this task"
+  ],
+  "integration": {
+    "route": "Normal parent merge above current V5 root development branch; no release branch mutation",
+    "postmerge": "Focused7 on actual merge source pending; exact all-source/part bookends and independent closure required"
+  }
+}

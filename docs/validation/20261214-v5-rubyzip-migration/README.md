@@ -100,3 +100,17 @@ The native receipt records the actual sandboxed command and resource controller.
 - Bundler: https://rubygems.org/api/v2/rubygems/bundler/versions/4.0.3.json
 - CFPropertyList: https://rubygems.org/api/v2/rubygems/CFPropertyList/versions/3.0.9.json and https://rubygems.org/api/v2/rubygems/CFPropertyList/versions/3.0.8.json
 - Original setup action: https://github.com/ruby/setup-ruby#supported-version-syntax and https://github.com/ruby/setup-ruby#bundler
+
+## Validation after development intake
+
+The normal development merge is b33b17dc53039f2f903211525c0d0f1e72bb68a5. The focused run used exact shared source 5b61f33b8f74a27fed9ae891040bfc57d51aecdd. All 20 runtime files, the original 14 Fastlane files, three plugin pins and lock were byte-identical to the qualified candidate; the existing private installed bundle was reused. No reinstall or release lane was required.
+
+On 2026-12-14, the original sandboxed smoke ran at 20:23:17.387274–20:23:19.435244 UTC and passed 13/13 checks. The complete checks JSON is byte-identical to candidate smoke05 (SHA256 1d816fe55ef19801b61f4736b91441a61835934f45b4a2e9dba47af3babafb5e), including actual LicenseFinder CLI stdout 7.2.3, original Thor option parsing, all 110 runtime requirements, exact Hebrew/binary ZIP round-trip and unchanged Gemfile.lock. Network and source writes remained denied. The pinned Xcodeproj warnings remain recorded; no project save, lane, signing or license approval was executed.
+
+Independent closure at 20:24:40.461159 UTC found controller28227 and process/group28234 absent, no private Ruby jobs, a free workspace lock and all 20 source files unchanged. Actual own future RAM/NEW is 0/0; the warm bundle and all source/evidence remain retained.
+
+The first caller was rejected by the remote shell before Python because a structured argument lacked SSH quoting; the caller then used shlex.join. Two later admission checks refused entry at 14.20 GiB available versus an 18 GiB joined forecast and 14.05 GiB versus a 15 GiB forecast. All three refusals are preserved. Success followed independently confirmed peer closure and updated live forecasts; the original run controller, test assertions, resource monitoring and sandbox were unchanged. Fresh successful entry had 23.94 GiB available and pressure1.
+
+An independent Git readback of later root db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8 confirmed that all 20 tested inputs were unchanged. The actual test source remains 5b61f33b; no new runtime claim is inferred solely from a newer HEAD.
+
+Receipt: [postmerge-receipt.json](postmerge-receipt.json). Full closed GCP packet: /mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/ruby-postmerge-5b61-complete-20261214.tar.gz; 57393 bytes; SHA256 fa3f009f45500f86501af1332d2978dc598ded0e1b11873a4867a74b1648f5f4. Its seven verified members include the 31-member native packet, exact receipt and all transport/admission outcomes.
