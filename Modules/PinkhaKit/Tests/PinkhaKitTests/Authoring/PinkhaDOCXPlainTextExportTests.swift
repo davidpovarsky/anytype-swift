@@ -87,6 +87,29 @@ final class PinkhaDOCXPlainTextExportTests: XCTestCase {
         }
     }
 
+
+    func testCombiningMarksOnEveryReservedScalarRemainExactTextAndMetadata() throws {
+        let symbols = ["&\u{0338}", "<\u{0338}", ">\u{0338}", "\"\u{0338}",
+                       "'\u{0338}", "\t\u{0338}", "\n\u{0338}", "\r\u{0338}"]
+        let blocks = try symbols.enumerated().map { index, symbol in
+            PinkhaAuthoringBlock(id: "\(index):" + symbol,
+                                text: try .init(text: "before " + symbol + " after"))
+        }
+        let title = symbols.joined(separator: "|")
+        let value = snapshot(blocks, title: title, space: title, object: title)
+        let parts = try PinkhaDOCXExport.parts(for: value)
+        let document = try read(XCTUnwrap(parts["word/document.xml"]))
+        XCTAssertEqual(document.paragraphs, symbols.count + 1)
+        XCTAssertEqual(Data(document.visible.utf8), Data((title + blocks.map { $0.text.text }.joined()).utf8))
+        let provenance = try read(XCTUnwrap(parts["customXml/item1.xml"]))
+        XCTAssertEqual(provenance.blockIDs.map { Data($0.utf8) }, blocks.map { Data($0.id.utf8) })
+        XCTAssertEqual(provenance.rootAttributes["spaceID"].map { Data($0.utf8) }, Data(title.utf8))
+        XCTAssertEqual(provenance.rootAttributes["objectID"].map { Data($0.utf8) }, Data(title.utf8))
+        for path in parts.keys.sorted() {
+            print("COMBINING_DOCX_PART \(path) \(digest(try XCTUnwrap(parts[path])))")
+        }
+    }
+
     func testForbiddenXMLScalarsRefuseTheWholeOriginalExportAcrossTextAndIdentity() throws {
         let valid = PinkhaAuthoringBlock(id: "native", text: try .init(text: "מקור safe"))
         for scalar: UInt32 in [0, 1, 8, 11, 12, 14, 31, 0xFFFE, 0xFFFF] {

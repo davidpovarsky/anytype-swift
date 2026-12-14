@@ -844,15 +844,17 @@ public enum PinkhaDOCXExport {
         // Most native text needs no substitution. Return it only after the same
         // complete XML validity check; retain the original escaping below.
         guard needsEscaping else { return value }
-        return value.replacingOccurrences(of: "&", with: "&amp;")
-            .replacingOccurrences(of: "<", with: "&lt;")
-            .replacingOccurrences(of: ">", with: "&gt;")
-            .replacingOccurrences(of: "\"", with: "&quot;")
-            .replacingOccurrences(of: "'", with: "&apos;")
+        // XML delimiters are literal scalars even when a combining mark follows.
+        // A nonliteral search can skip them as part of another grapheme.
+        return value.replacingOccurrences(of: "&", with: "&amp;", options: .literal)
+            .replacingOccurrences(of: "<", with: "&lt;", options: .literal)
+            .replacingOccurrences(of: ">", with: "&gt;", options: .literal)
+            .replacingOccurrences(of: "\"", with: "&quot;", options: .literal)
+            .replacingOccurrences(of: "'", with: "&apos;", options: .literal)
             // References survive XML line-ending and attribute normalization.
-            .replacingOccurrences(of: "\t", with: "&#9;")
-            .replacingOccurrences(of: "\n", with: "&#10;")
-            .replacingOccurrences(of: "\r", with: "&#13;")
+            .replacingOccurrences(of: "\t", with: "&#9;", options: .literal)
+            .replacingOccurrences(of: "\n", with: "&#10;", options: .literal)
+            .replacingOccurrences(of: "\r", with: "&#13;", options: .literal)
     }
 
     private static var styles: String {
