@@ -390,7 +390,7 @@ private final class LeadingActionMountedRow {
 
     private func descendant<T: UIView>(_ type: T.Type, in view: UIView) -> T? {
         if let match = view as? T { return match }
-        return view.subviews.lazy.compactMap { descendant(type, in: $0) }.first
+        return view.subviews.lazy.compactMap { self.descendant(type, in: $0) }.first
     }
 }
 

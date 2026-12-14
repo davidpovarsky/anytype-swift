@@ -233,9 +233,10 @@ private actor SettingsProfileActions: ObjectActionsServiceProtocol {
     }
     private(set) var requests: [Request] = []
     func updateBundledDetails(contextID: String, details: [BundledDetails]) async throws {
-        requests.append(.init(objectID: contextID, names: details.filter {
-            $0.key == BundledPropertyKey.name.rawValue
-        }.map { $0.value.stringValue }))
+        requests.append(.init(objectID: contextID, names: details.compactMap {
+            guard case let .name(name) = $0 else { return nil }
+            return name
+        }))
     }
     func createObject(name: String, typeUniqueKey: ObjectTypeUniqueKey,
         shouldDeleteEmptyObject: Bool, shouldSelectType: Bool, shouldSelectTemplate: Bool,
