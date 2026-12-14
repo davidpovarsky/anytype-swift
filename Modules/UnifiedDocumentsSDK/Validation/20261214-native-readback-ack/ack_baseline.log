@@ -1,0 +1,55 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+warning: 'unifieddocumentssdk': dependency 'swift-asn1' is not used by any target
+warning: 'unifieddocumentssdk': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[Constructing description]
+[Pre-planning 1 / 362]
+[Planning 103 / 362]
+[Planning 307 / 362]
+[Planning deferred tasks]
+[Starting]
+[1 / 1]
+[3 / 46] PinkhaKit
+[3 / 43] UnifiedDocumentsSDKTests-product
+[9 / 37] PinkhaKit
+[10 / 37] PinkhaKit
+[14 / 38] PinkhaKit
+[15 / 33] UnifiedDocumentsSDKPublicAPITests-product
+[18 / 31] UnifiedDocumentsSDKTests-product
+[21 / 34] UnifiedDocumentsSDKTests-product
+[22 / 34] UnifiedDocumentsSDKTests-product
+[23 / 33] UnifiedDocumentsSDKTests-product
+[28 / 38] UnifiedDocumentsSDKTests-product
+[30 / 38] UnifiedDocumentsSDKTests-product
+[31 / 38] UnifiedDocumentsSDKTests-product
+[31 / 38] UnifiedDocumentsSDKPublicAPITests-product
+[34 / 39] UnifiedDocumentsSDKTests-product
+[34 / 39] UnifiedDocumentsSDKPublicAPITests-product
+[35 / 39]
+[37 / 39] UnifiedDocumentsSDKTests-product
+Build complete! (19,00 secs)
+Test Suite 'Selected tests' started at 2026-12-14 18:38:51.461.
+Test Suite 'UnifiedDocumentsSDKTests.xctest' started at 2026-12-14 18:38:51.462.
+Test Suite 'NativeReadbackAcknowledgementTests' started at 2026-12-14 18:38:51.462.
+Test Case '-[UnifiedDocumentsSDKTests.NativeReadbackAcknowledgementTests testCanonicalEquivalentVersionDoesNotUpgradeAcceptedReceiptToReadbackACK]' started.
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/NativeReadbackAcknowledgementTests.swift:26: error: -[UnifiedDocumentsSDKTests.NativeReadbackAcknowledgementTests testCanonicalEquivalentVersionDoesNotUpgradeAcceptedReceiptToReadbackACK] : XCTAssertEqual failed: ("nativeReadbackVerified") is not equal to ("nativeAccepted")
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/NativeReadbackAcknowledgementTests.swift:27: error: -[UnifiedDocumentsSDKTests.NativeReadbackAcknowledgementTests testCanonicalEquivalentVersionDoesNotUpgradeAcceptedReceiptToReadbackACK] : XCTAssertNil failed: "editor-é"
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/NativeReadbackAcknowledgementTests.swift:28: error: -[UnifiedDocumentsSDKTests.NativeReadbackAcknowledgementTests testCanonicalEquivalentVersionDoesNotUpgradeAcceptedReceiptToReadbackACK] : XCTAssertNil failed: "UnifiedDocumentSnapshot(reference: UnifiedDocumentsSDK.UnifiedDocumentReference(schemaVersion: 1, scope: UnifiedDocumentsSDK.UnifiedDocumentScope(accountID: "account", workspaceID: "workspace", spaceID: "space"), logicalID: 13F11A3B-C3B1-44CC-8811-000000000001, nativeObjectID: "object"), nativeVersion: "editor-é", engineStartedAt: "run-1", ownerGeneration: 091B8175-DDFA-4C5C-9D39-371CA9BB69D1, native: PinkhaAnyHost.AnyEditorSnapshot(spaceID: "space", objectID: "object", dataset: "editor_blocks", title: "שלום", blocks: [PinkhaAnyHost.AnyEditorBlock(id: "p", type: "paragraph", text: "שָׁלוֹם é", parentID: "", position: "a", native: PinkhaAnyEngine.AnyJSON.object(["type": PinkhaAnyEngine.AnyJSON.string("paragraph"), "_ver": PinkhaAnyEngine.AnyJSON.object(["*": PinkhaAnyEngine.AnyJSON.string("native-v2")]), "id": PinkhaAnyEngine.AnyJSON.string("p"), "nav": PinkhaAnyEngine.AnyJSON.object(["parentId": PinkhaAnyEngine.AnyJSON.string(""), "pos": PinkhaAnyEngine.AnyJSON.string("a")]), "style": PinkhaAnyEngine.AnyJSON.object(["pinkhaWritingDirection": PinkhaAnyEngine.AnyJSON.string("rtl"), "future": PinkhaAnyEngine.AnyJSON.string("retain")]), "text": PinkhaAnyEngine.AnyJSON.string("שָׁלוֹם é")])), PinkhaAnyHost.AnyEditorBlock(id: "future", type: "future-canvas", text: "", parentID: "", position: "b", native: PinkhaAnyEngine.AnyJSON.object(["type": PinkhaAnyEngine.AnyJSON.string("future-canvas"), "_ver": PinkhaAnyEngine.AnyJSON.object(["*": PinkhaAnyEngine.AnyJSON.string("native-v1")]), "text": PinkhaAnyEngine.AnyJSON.string(""), "style": PinkhaAnyEngine.AnyJSON.object(["pinkhaWritingDirection": PinkhaAnyEngine.AnyJSON.string("rtl"), "future": PinkhaAnyEngine.AnyJSON.string("retain")]), "futureNative": PinkhaAnyEngine.AnyJSON.object(["n": PinkhaAnyEngine.AnyJSON.integer(9007199254740993), "opaque": PinkhaAnyEngine.AnyJSON.string("אָ")]), "id": PinkhaAnyEngine.AnyJSON.string("future"), "nav": PinkhaAnyEngine.AnyJSON.object(["parentId": PinkhaAnyEngine.AnyJSON.string(""), "pos": PinkhaAnyEngine.AnyJSON.string("b")])])), PinkhaAnyHost.AnyEditorBlock(id: "inside", type: "paragraph", text: "preserve child", parentID: "future", position: "a", native: PinkhaAnyEngine.AnyJSON.object(["id": PinkhaAnyEngine.AnyJSON.string("inside"), "nav": PinkhaAnyEngine.AnyJSON.object(["pos": PinkhaAnyEngine.AnyJSON.string("a"), "parentId": PinkhaAnyEngine.AnyJSON.string("future")]), "type": PinkhaAnyEngine.AnyJSON.string("paragraph"), "_ver": PinkhaAnyEngine.AnyJSON.object(["*": PinkhaAnyEngine.AnyJSON.string("native-v1")]), "style": PinkhaAnyEngine.AnyJSON.object(["future": PinkhaAnyEngine.AnyJSON.string("retain"), "pinkhaWritingDirection": PinkhaAnyEngine.AnyJSON.string("rtl")]), "text": PinkhaAnyEngine.AnyJSON.string("preserve child")]))], depthFirstIDs: ["p", "future", "inside"], unreachableIDs: [], revision: "3490ca96e902f975eb2f9c4aafdab96e1491ab30f54aca105b5536c1a452e774"), nativeObject: PinkhaAnyEngine.AnyJSON.object(["_applySeq": PinkhaAnyEngine.AnyJSON.integer(1), "_ver": PinkhaAnyEngine.AnyJSON.object(["*": PinkhaAnyEngine.AnyJSON.string("properties-v1")]), "unknownMetadata": PinkhaAnyEngine.AnyJSON.object(["hanlin": PinkhaAnyEngine.AnyJSON.array([PinkhaAnyEngine.AnyJSON.string("opaque-original")]), "text": PinkhaAnyEngine.AnyJSON.string("é"), "integer": PinkhaAnyEngine.AnyJSON.integer(9007199254740993)]), "id": PinkhaAnyEngine.AnyJSON.string("object"), "any": PinkhaAnyEngine.AnyJSON.object(["type": PinkhaAnyEngine.AnyJSON.string("page"), "name": PinkhaAnyEngine.AnyJSON.string("שלום")]), "spaceId": PinkhaAnyEngine.AnyJSON.string("space")]), markdown: "שָׁלוֹם é", responses: UnifiedDocumentsSDK.UnifiedNativeResponses(identity: 202 bytes, object: 236 bytes, blockQuery: 613 bytes, markdown: 55 bytes))"
+Test Case '-[UnifiedDocumentsSDKTests.NativeReadbackAcknowledgementTests testCanonicalEquivalentVersionDoesNotUpgradeAcceptedReceiptToReadbackACK]' failed (1.825 seconds).
+Test Case '-[UnifiedDocumentsSDKTests.NativeReadbackAcknowledgementTests testExactOpaqueVersionKeepsVerifiedReadbackAndOriginalReceipt]' started.
+Test Case '-[UnifiedDocumentsSDKTests.NativeReadbackAcknowledgementTests testExactOpaqueVersionKeepsVerifiedReadbackAndOriginalReceipt]' passed (0.006 seconds).
+Test Suite 'NativeReadbackAcknowledgementTests' failed at 2026-12-14 18:38:53.293.
+	 Executed 2 tests, with 3 failures (0 unexpected) in 1.831 (1.831) seconds
+Test Suite 'UnifiedDocumentsSDKTests.xctest' failed at 2026-12-14 18:38:53.293.
+	 Executed 2 tests, with 3 failures (0 unexpected) in 1.831 (1.832) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 18:38:53.293.
+	 Executed 2 tests, with 3 failures (0 unexpected) in 1.831 (1.832) seconds
+Test Suite 'Selected tests' started at 2026-12-14 18:38:53.396.
+Test Suite 'UnifiedDocumentsSDKPublicAPITests.xctest' started at 2026-12-14 18:38:53.397.
+Test Suite 'UnifiedDocumentsSDKPublicAPITests.xctest' passed at 2026-12-14 18:38:53.397.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 18:38:53.397.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.001) seconds
+Note: Some test targets reported failures:
+  - UnifiedDocumentsSDKTests (XCTest)

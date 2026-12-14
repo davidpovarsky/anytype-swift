@@ -222,7 +222,7 @@ public struct ManagedDocumentsAdapter: UnifiedDocumentsStore {
         let observed = try? await read(edit.original.reference)
         let verified = observed.map { candidate in
             guard let expectedVersion, !expectedVersion.isEmpty,
-                  candidate.nativeVersion == expectedVersion,
+                  candidate.nativeVersion.utf8.elementsEqual(expectedVersion.utf8),
                   NativeExact.equal(.object(NativeExact.content(candidate.nativeObject)),
                                     .object(NativeExact.content(current.nativeObject))),
                   candidate.blocks.count == current.blocks.count else { return false }

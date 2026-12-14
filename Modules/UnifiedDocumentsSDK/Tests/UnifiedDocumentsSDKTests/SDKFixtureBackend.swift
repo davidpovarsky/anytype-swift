@@ -25,6 +25,7 @@ actor SDKFixtureState {
     var mutations: [String: AnyJSON] = [:]
     var mutationRequests: [String: AnyJSON] = [:]
     var queryResponse: AnyJSON?
+    var legacyReadbackVersions: (receipt: String, observed: String)?
 
     init() {
         object = .object([
@@ -86,6 +87,10 @@ actor SDKFixtureState {
 
     func setQueryResponse(_ value: AnyJSON) { queryResponse = value }
 
+    func configureLegacyReadbackVersions(receipt: String, observed: String) {
+        legacyReadbackVersions = (receipt, observed)
+    }
+
     func request(method: String, path: [String], body: Data?, run: String) throws -> Data {
         try validate()
         let last = path.last ?? ""
@@ -115,10 +120,11 @@ actor SDKFixtureState {
             sent.append(input); writes += 1
             var row = blocks[0].object!; row["text"] = input["set"]?["text"]
             row["_ver"] = .object(["*": .string("native-v2")]); blocks[0] = .object(row)
-            version = "editor-v2"
+            version = legacyReadbackVersions?.observed ?? "editor-v2"
             if loseNext { loseNext = false; throw AnyEngineError.writeUncertain }
             result = .object(["recordIds": .array([.string("p")]), "versionId": .string("native-v2"),
-                              "engineStartedAt": .string(run), "editorVersion": .string(version)])
+                              "engineStartedAt": .string(run),
+                              "editorVersion": .string(legacyReadbackVersions?.receipt ?? version)])
         } else {
             throw AnyEngineError.http(status: 404, code: "fixture.unsupported")
         }
