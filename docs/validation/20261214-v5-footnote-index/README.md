@@ -66,3 +66,11 @@ Standalone baseline packet:
 The product and fixture are on `codex/chatgpt-wave15-v5-yael-export-20261214` for Shira's staged development intake. A source-bound focused run will follow the actual integration commit. Release, signing and TestFlight remain outside this change; the original PDF colors/copy acceptance issue remains open.
 
 Reporting identity: Yael `agent-815a0495058944948aa54f0b4aeba93a`, parent `conv-56df3cb99b3b4f8796b9573fc70be6d5`.
+
+## Actual staged integration acceptance
+
+Shira integrated the published product with normal development merge `88b73927541ff939a1f451858ddc5cd2acc5cb53` on `codex/chatgpt-wave15-v5-shira-development-02-20261214`. The full 366-file package manifest derived from that exact merge is byte/mode-identical to the qualified candidate package.
+
+A fresh original-package invocation on that merge entered at 2026-12-14 17:55:54 UTC and finished at 17:56:20 UTC: **24 XCTest + 10 Swift Testing passed**, no failures. All ten DOCX parts again match the baseline byte-for-byte. At 17:59:59 UTC independent observation confirmed PID/PG 73707 and all owned build/test activity absent, all 366 source files unchanged, and the clean original dependency at fc4b0aca. Future RAM/NEW allocation is zero.
+
+Postmerge packet: `/mnt/development/projects/evidence/pinkha-yael-v5-56df3cb9/batch-footnote-postmerge-20261214.tar.gz` — **27,117 bytes**, SHA-256 `9284487fa483ebbea3f64044df5591d410d3103a71a6301d4cb25b00e3313346`. `postmerge-receipt.json` records the exact methods, part hashes, source identity and physical closure. The first background dispatch returned a tool Internal error without a job ID; direct Mac/GCP observations confirmed that it had not created phase state or an owned process. One foreground invocation then performed the qualified native run. No product test or assertion was changed to accommodate that tool error.
