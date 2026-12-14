@@ -1,0 +1,36 @@
+{
+  "kind": "Source review and isolated unit evidence, not native acceptance",
+  "baselineControl": "fa9a70c671f54c2cfb39da4dd25480f692bd64ad",
+  "source": "e0eeefa1567be11d2efaf689150f15096266aa8d",
+  "changedFunctions": [
+    "close"
+  ],
+  "unchangedFunctions": [
+    "controls",
+    "environment",
+    "run",
+    "group_exists",
+    "cancel",
+    "retain_public_compile"
+  ],
+  "beforeSHA256": "162fb31fba92dfbf555089e9573256ca2095cf54c01fafc0056509b9df029f6f",
+  "afterSHA256": "7425aa9aca6a1dd51d7ff92ef2bf3062d0f03558194c9b7a527514784974a918",
+  "fixtureSHA256": "47ae4e8bc8c14f69d2d3275e64df588d25c649eba1ea8002af84a0d87ff78ba1",
+  "baseline": {
+    "tests": 8,
+    "pass": 4,
+    "fail": 4
+  },
+  "candidate": {
+    "tests": 8,
+    "pass": 8,
+    "fail": 0
+  },
+  "unchangedHelpers": {
+    "component_process_core.py": "48842b4e9f736cd506602f238eb23d9d45d99267ad26dcd4b09252cfb8708f6a",
+    "owned_return.py": "e66fae758ba1b1c4ad0f25ecab8515f1415859634c2f2682a06174bfa19d5563"
+  },
+  "limitsTimeoutsSignalsUnchanged": true,
+  "realProcessesCreated": false,
+  "syntheticResultsAreTemporaryOnly": true
+}

@@ -165,6 +165,9 @@ def close():
                 groups.add(row["pgid"])
         assert all(isinstance(pgid, int) and pgid > 1 for pgid in groups)
         observations = []
+        native_tool = re.compile(
+            r"(?:^|[/\s])(?:swift|swiftc|swift-frontend|swift-driver|swift-test|swift-package|"
+            r"swift-build-tool|clang|clang\+\+|xcodebuild|xctest|ld|ld-classic|libtool)(?:\s|$)")
         for _ in range(2):
             # Same original targeted helper, with all known births including moved groups.
             # killpg(0) independently refuses any surviving known group, even an unseen descendant.
@@ -173,11 +176,17 @@ def close():
             exact_alive = [row for pid, row in current.items()
                 if pid in identities and row["birth"] == identities[pid]["birth"]]
             group_alive = [pgid for pgid in sorted(groups) if group_exists(pgid)]
+            # A compiler can leave its first group before the monitor ever sees it.
+            # The original full census must succeed; UNKNOWN cannot prove return.
+            namespace_alive = [row for row in core.processes().values()
+                if str(root) + "/" in row["command"] and native_tool.search(row["command"])]
             observations.append({"at": core.utc(), "exactAlive": exact_alive, "groupAlive": group_alive,
+                "nativeNamespaceAlive": namespace_alive,
                 "knownPIDs": sorted(identities), "knownGroups": sorted(groups)})
             time.sleep(0.2)
         output["observations"] = observations
-        assert all(not x["exactAlive"] and not x["groupAlive"] for x in observations)
+        assert all(not x["exactAlive"] and not x["groupAlive"] and not x["nativeNamespaceAlive"]
+                   for x in observations)
         assert original["physical_return"]
         plan_path = root / "evidence/attempt01/storage-plan.json"
         plan = json.loads(plan_path.read_text()) if plan_path.exists() else None

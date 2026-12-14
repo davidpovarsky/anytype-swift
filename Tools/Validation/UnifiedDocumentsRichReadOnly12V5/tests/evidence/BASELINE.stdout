@@ -1,0 +1,83 @@
+{
+  "kind": "ISOLATED_CONTROLLER_UNIT_TEST_ONLY_NOT_NATIVE_EVIDENCE",
+  "controller": "/mnt/development/projects/pinkha-v5-noam-ud-56df3cb9/Tools/Validation/UnifiedDocumentsRichReadOnly12V5/mac_entry.py",
+  "controllerSHA256": "162fb31fba92dfbf555089e9573256ca2095cf54c01fafc0056509b9df029f6f",
+  "fixtureSHA256": "47ae4e8bc8c14f69d2d3275e64df588d25c649eba1ea8002af84a0d87ff78ba1",
+  "testsRun": 8,
+  "failures": 4,
+  "errors": 0,
+  "observations": [
+    {
+      "test": "test_empty_namespace_returns_resources",
+      "exitCode": 0,
+      "physicalReturn": true,
+      "globalCensusCalls": 0,
+      "error": null,
+      "fixtureOnly": true,
+      "noNativeOrRealProcesses": true
+    },
+    {
+      "test": "test_failed_global_census_prevents_return",
+      "exitCode": 0,
+      "physicalReturn": true,
+      "globalCensusCalls": 0,
+      "error": null,
+      "fixtureOnly": true,
+      "noNativeOrRealProcesses": true
+    },
+    {
+      "test": "test_global_census_timeout_is_unknown_and_prevents_return",
+      "exitCode": 0,
+      "physicalReturn": true,
+      "globalCensusCalls": 0,
+      "error": null,
+      "fixtureOnly": true,
+      "noNativeOrRealProcesses": true
+    },
+    {
+      "test": "test_non_native_observer_inside_namespace_does_not_block_return",
+      "exitCode": 0,
+      "physicalReturn": true,
+      "globalCensusCalls": 0,
+      "error": null,
+      "fixtureOnly": true,
+      "noNativeOrRealProcesses": true
+    },
+    {
+      "test": "test_orphan_first_visible_in_second_observation_prevents_return",
+      "exitCode": 0,
+      "physicalReturn": true,
+      "globalCensusCalls": 0,
+      "error": null,
+      "fixtureOnly": true,
+      "noNativeOrRealProcesses": true
+    },
+    {
+      "test": "test_previously_known_identity_still_prevents_return",
+      "exitCode": 1,
+      "physicalReturn": false,
+      "globalCensusCalls": 0,
+      "error": "AssertionError()",
+      "fixtureOnly": true,
+      "noNativeOrRealProcesses": true
+    },
+    {
+      "test": "test_similarly_named_foreign_workspace_does_not_block_return",
+      "exitCode": 0,
+      "physicalReturn": true,
+      "globalCensusCalls": 0,
+      "error": null,
+      "fixtureOnly": true,
+      "noNativeOrRealProcesses": true
+    },
+    {
+      "test": "test_unseen_orphan_with_new_process_group_prevents_return",
+      "exitCode": 0,
+      "physicalReturn": true,
+      "globalCensusCalls": 0,
+      "error": null,
+      "fixtureOnly": true,
+      "noNativeOrRealProcesses": true
+    }
+  ]
+}

@@ -1,3 +1,9 @@
+# Closure-only correction after actual failed attempt
+
+The e0ee source attempt entered at22:17:54 UTC and returned no test cases after the unchanged original10-second global census timed out. The component stopped its known processes, but an orphan Swift frontend in a previously unobserved process group remained briefly. The original known-ID close receipt at22:18:59 was therefore not a complete physical return. Full external observations established actual return at22:24:55; the earlier receipt is preserved without reinterpretation.
+
+CLOSE-NAMESPACE.diff adds the unchanged original global census to each close observation. Exact private workspace native compiler/test/linker processes prevent return, including a previously unseen process group. A failed census propagates to failure; no timeout, limit, helper or signal policy changes. The isolated public-close fixture demonstrates original4PASS/4FAIL and candidate8PASS using temporary synthetic inputs only. These unit outputs are explicitly not native or physical-return evidence.
+
 # Current original combined24 acceptance preparation
 
 Active source: e0eeefa1567be11d2efaf689150f15096266aa8d.
