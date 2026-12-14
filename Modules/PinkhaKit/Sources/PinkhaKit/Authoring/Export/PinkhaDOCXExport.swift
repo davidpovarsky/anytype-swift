@@ -832,19 +832,29 @@ public enum PinkhaDOCXExport {
     private static func xml(_ value: String) throws -> String {
         // XML 1.0 cannot represent every valid Swift string. Reject an export
         // that would otherwise silently delete native document or source data.
+        var needsEscaping = false
         guard value.unicodeScalars.allSatisfy({
-            $0.value == 9 || $0.value == 10 || $0.value == 13 || (0x20...0xD7FF).contains($0.value) ||
-            (0xE000...0xFFFD).contains($0.value) || (0x10000...0x10FFFF).contains($0.value)
+            switch $0.value {
+            case 9, 10, 13, 34, 38, 39, 60, 62: needsEscaping = true
+            default: break
+            }
+            return $0.value == 9 || $0.value == 10 || $0.value == 13 || (0x20...0xD7FF).contains($0.value) ||
+                (0xE000...0xFFFD).contains($0.value) || (0x10000...0x10FFFF).contains($0.value)
         }) else { throw PinkhaDocumentExportError.invalidSnapshot }
-        return value.replacingOccurrences(of: "&", with: "&amp;")
-            .replacingOccurrences(of: "<", with: "&lt;")
-            .replacingOccurrences(of: ">", with: "&gt;")
-            .replacingOccurrences(of: "\"", with: "&quot;")
-            .replacingOccurrences(of: "'", with: "&apos;")
+        // Most native text needs no substitution. Return it only after the same
+        // complete XML validity check; retain the original escaping below.
+        guard needsEscaping else { return value }
+        // XML delimiters are literal scalars even when a combining mark follows.
+        // A nonliteral search can skip them as part of another grapheme.
+        return value.replacingOccurrences(of: "&", with: "&amp;", options: .literal)
+            .replacingOccurrences(of: "<", with: "&lt;", options: .literal)
+            .replacingOccurrences(of: ">", with: "&gt;", options: .literal)
+            .replacingOccurrences(of: "\"", with: "&quot;", options: .literal)
+            .replacingOccurrences(of: "'", with: "&apos;", options: .literal)
             // References survive XML line-ending and attribute normalization.
-            .replacingOccurrences(of: "\t", with: "&#9;")
-            .replacingOccurrences(of: "\n", with: "&#10;")
-            .replacingOccurrences(of: "\r", with: "&#13;")
+            .replacingOccurrences(of: "\t", with: "&#9;", options: .literal)
+            .replacingOccurrences(of: "\n", with: "&#10;", options: .literal)
+            .replacingOccurrences(of: "\r", with: "&#13;", options: .literal)
     }
 
     private static var styles: String {
