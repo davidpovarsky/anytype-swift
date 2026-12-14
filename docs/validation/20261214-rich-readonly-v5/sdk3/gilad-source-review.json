@@ -1,0 +1,24 @@
+{
+  "at": "2026-12-14T18:46:14.873109+00:00",
+  "reviewerAgent": "agent-7658883f5c314ba49cac64b7bc1e7641",
+  "previousControl": "431aaeec1ac569946641ab2ccec0673870d30e3b",
+  "continuationControl": "6602858acbaa3a129102cfe6d8742f48e8d55b14",
+  "sourceSHA": "9287c39ff7c877a079b5d1f85b06dd173aff47e1",
+  "original863FileManifestSHA256": "d32476ed88a93d9bee480a5d6a5a20a4ffcbc1c47c0cb034a9b49e0092e6cba2",
+  "originalFiveVerifiersByteIdentical": [
+    "file_record",
+    "source_check",
+    "dependency_check",
+    "parse_tests",
+    "tree_record"
+  ],
+  "macEntryFunctionsByteIdenticalExceptPhaseLiteralInEnvironment": true,
+  "helpersByteIdentical": {
+    "component_process_core.py": "48842b4e9f736cd506602f238eb23d9d45d99267ad26dcd4b09252cfb8708f6a",
+    "owned_return.py": "e66fae758ba1b1c4ad0f25ecab8515f1415859634c2f2682a06174bfa19d5563"
+  },
+  "reviewedDelta": "Remove only already-passed Host8 and decoder1 suites. Keep original NativeRichReadAdmissionTests SDK3 selector/hash, exact case parser and public API compile. Separate new root and scratch to eliminate the observed Host-only SwiftPM test discovery cache. Preserve prior431a raw refusal and Host9 evidence; require current source/manifest/pin/control checks, original resource gates and independent physical closure.",
+  "acceptanceBoundary": "SDK3 plus public compile only; combine with exact-source Host9 only after actual independent acceptance. No twelve-case PASS claimed by this source review.",
+  "sourceReview": "NO_SOURCE_CONTROL_BLOCK_FOUND",
+  "nativeExecutionByReviewer": false
+}
