@@ -1,0 +1,190 @@
+warning: '--skip-update' option is deprecated and will be removed in a future release
+Fetching https://github.com/apple/swift-asn1.git
+Fetching https://github.com/apple/swift-crypto.git
+Fetching https://github.com/davidpovarsky/TorahInspectorKit.git
+[1/2139] Fetching swift-asn1
+[2140/21968] Fetching swift-asn1, swift-crypto
+[21969/23860] Fetching swift-asn1, swift-crypto, torahinspectorkit
+Fetched https://github.com/apple/swift-crypto.git (2.97s)
+[2915/4031] Fetching swift-asn1, torahinspectorkit
+Fetched https://github.com/apple/swift-asn1.git (3.16s)
+Fetched https://github.com/davidpovarsky/TorahInspectorKit.git (3.16s)
+Creating working copy for https://github.com/apple/swift-crypto.git
+Creating working copy for https://github.com/apple/swift-asn1.git
+Creating working copy for https://github.com/davidpovarsky/TorahInspectorKit.git
+Working copy of https://github.com/apple/swift-asn1.git resolved at 1.7.6
+Working copy of https://github.com/davidpovarsky/TorahInspectorKit.git resolved at fc4b0aca347e6ad9f9172231b3f06d0fba184fea
+Working copy of https://github.com/apple/swift-crypto.git resolved at 3.12.3
+warning: 'unifieddocumentssdk': dependency 'swift-asn1' is not used by any target
+warning: 'unifieddocumentssdk': dependency 'swift-asn1' is not used by any target
+Building for debugging...
+[Computing dependencies]
+[Pre-planning 1 / 362]
+[Planning deferred tasks]
+[72 / 195] PinkhaAnyHost
+[100 / 195] PinkhaKit_PinkhaKit
+[103 / 195]
+[105 / 197] TorahInspectorCore
+[110 / 295]
+[114 / 295]
+[119 / 295]
+[124 / 295]
+[128 / 295]
+[131 / 295]
+[134 / 295]
+[137 / 295]
+[142 / 295]
+[144 / 295]
+[149 / 295]
+[153 / 295]
+[157 / 295]
+[161 / 295]
+[164 / 295]
+[167 / 295]
+[169 / 295]
+[172 / 295]
+[176 / 295]
+[178 / 295]
+[180 / 295]
+[182 / 295] TorahInspectorCore
+[185 / 295] Crypto
+[192 / 295] TorahInspectorCore
+[199 / 295] TorahInspectorCore
+[200 / 295] TorahInspectorCore
+[201 / 295] TorahInspectorCore-product
+[202 / 295] TorahInspectorCore
+[203 / 295] TorahInspectorCore-product
+[205 / 295] PinkhaKit
+[206 / 295] PinkhaKit
+[209 / 295] Crypto
+[210 / 295] Crypto
+[216 / 295] Crypto
+[221 / 297] PinkhaAnyEngine
+[224 / 308] PinkhaAnyEngine
+[225 / 347]
+[234 / 347]
+[238 / 347]
+[241 / 347]
+[244 / 347]
+[249 / 347]
+[252 / 347]
+[254 / 347]
+[257 / 347]
+[258 / 347]
+[259 / 347] PinkhaAnyEngine
+[263 / 347] PinkhaKit
+[264 / 347] PinkhaKit
+[267 / 347] PinkhaKit
+[273 / 347] PinkhaKit
+[274 / 347] PinkhaKit-product
+[275 / 347] PinkhaKit-product
+[276 / 347] PinkhaKit-product
+[278 / 347] PinkhaKit
+[278 / 347] PinkhaAnyEngine
+[279 / 347] PinkhaAnyEngine-product
+[280 / 347] PinkhaAnyEngine-product
+[281 / 347] PinkhaAnyEngine
+[283 / 347] PinkhaAnyIntegration
+[284 / 347] PinkhaAnyEngine
+[285 / 347] Crypto
+[286 / 348] TorahInspectorCore-product
+[289 / 348] PinkhaAnyIntegration
+[292 / 359] PinkhaAnyIntegration
+[295 / 359] PinkhaAnyIntegration
+[301 / 359] PinkhaAnyIntegration
+[302 / 359] PinkhaAnyIntegration-product
+[303 / 359] PinkhaAnyIntegration-product
+[305 / 359] PinkhaAnyIntegration
+[306 / 359] PinkhaAnyIntegration
+[306 / 359] PinkhaAnyHost
+[307 / 360]
+[309 / 371] PinkhaAnyHost
+[310 / 371] PinkhaAnyHost
+[312 / 371] PinkhaAnyHost
+[319 / 371] PinkhaAnyIntegration
+[320 / 371] PinkhaAnyHost-product
+[321 / 371] UnifiedDocumentsSDK
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyHeartMigrationPrivateStorage.swift:92:9: [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m90 |[0;0m         let current = try Self.openJournalDirectories(journalFD, parent: journalParent,
+ [0;36m91 |[0;0m             scope: journalScope, captured: capturedDirectories)
+ [0;36m92 |[0;0m         defer { for (_, fd) in current.reversed() { _ = close(fd) } }
+    [0;36m|[0;0m         `- [1;33mwarning: [1;39m'defer' statement at end of scope always executes immediately; replace with 'do' statement to silence this warning[0;0m
+ [0;36m93 |[0;0m     }
+ [0;36m94 |[0;0m 
+[322 / 371] UnifiedDocumentsSDK
+[324 / 371] PinkhaAnyHost
+[325 / 371] PinkhaAnyHost
+[326 / 371] PinkhaAnyHost
+[326 / 371]
+[327 / 372] PinkhaAnyIntegration
+[329 / 383] UnifiedDocumentsSDK
+[332 / 383] UnifiedDocumentsSDK
+[337 / 383] UnifiedDocumentsSDK
+[338 / 383] UnifiedDocumentsSDKTests-product
+[339 / 383] UnifiedDocumentsSDKTests-product
+[341 / 383] UnifiedDocumentsSDK
+[342 / 383] UnifiedDocumentsSDK
+[343 / 383] UnifiedDocumentsSDK
+[344 / 383] UnifiedDocumentsSDK
+[344 / 383] PinkhaAnyIntegration
+[351 / 383] PinkhaAnyHost
+[358 / 385] UnifiedDocumentsSDKPublicAPITests-product
+[359 / 385] UnifiedDocumentsSDKTests-product
+[362 / 411] UnifiedDocumentsSDKTests-product
+[364 / 411]
+[365 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[368 / 411]
+[371 / 411] UnifiedDocumentsSDKTests-product
+[372 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[373 / 411] UnifiedDocumentsSDKTests-product
+[384 / 411] UnifiedDocumentsSDKTests-product
+[385 / 411] UnifiedDocumentsSDKTests-product
+[386 / 411] UnifiedDocumentsSDKTests-product
+[388 / 411] UnifiedDocumentsSDKTests-product
+[389 / 411] UnifiedDocumentsSDKTests-product
+[390 / 411] UnifiedDocumentsSDKTests-product
+[392 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[395 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[397 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[398 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[399 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[401 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[403 / 411] UnifiedDocumentsSDKTests-product
+[405 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[407 / 411] UnifiedDocumentsSDKPublicAPITests-product
+[411 / 411] UnifiedDocumentsSDKPublicAPITests-product
+Build complete! (85,67 secs)
+Test Suite 'Selected tests' started at 2026-12-14 17:44:26.584.
+Test Suite 'UnifiedDocumentsSDKTests.xctest' started at 2026-12-14 17:44:26.585.
+Test Suite 'UnifiedDocumentsSDKTests.xctest' passed at 2026-12-14 17:44:26.585.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.000) seconds
+Test Suite 'Selected tests' passed at 2026-12-14 17:44:26.585.
+	 Executed 0 tests, with 0 failures (0 unexpected) in 0.000 (0.002) seconds
+Test Suite 'Selected tests' started at 2026-12-14 17:44:26.703.
+Test Suite 'UnifiedDocumentsSDKPublicAPITests.xctest' started at 2026-12-14 17:44:26.704.
+Test Suite 'OpaqueProvenanceEqualityTests' started at 2026-12-14 17:44:26.704.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testAnchorKeepsEnvelopeAndLocatorContractIdentity]' started.
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/OpaqueProvenanceEqualityTests.swift:68: error: -[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testAnchorKeepsEnvelopeAndLocatorContractIdentity] : XCTAssertNotEqual failed: ("UnifiedTorahSourceAnchor(namespace: "otzaria", annotationUUID: 13F11A3B-C3B1-44CC-8811-000000000031, annotationEnvelope: UnifiedDocumentsSDK.UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes), sourceLocator: UnifiedDocumentsSDK.UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes), provenCanonicalReference: nil)") is equal to ("UnifiedTorahSourceAnchor(namespace: "otzaria", annotationUUID: 13F11A3B-C3B1-44CC-8811-000000000031, annotationEnvelope: UnifiedDocumentsSDK.UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes), sourceLocator: UnifiedDocumentsSDK.UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes), provenCanonicalReference: nil)")
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/OpaqueProvenanceEqualityTests.swift:69: error: -[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testAnchorKeepsEnvelopeAndLocatorContractIdentity] : XCTAssertNotEqual failed: ("UnifiedTorahSourceAnchor(namespace: "otzaria", annotationUUID: 13F11A3B-C3B1-44CC-8811-000000000031, annotationEnvelope: UnifiedDocumentsSDK.UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes), sourceLocator: UnifiedDocumentsSDK.UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes), provenCanonicalReference: nil)") is equal to ("UnifiedTorahSourceAnchor(namespace: "otzaria", annotationUUID: 13F11A3B-C3B1-44CC-8811-000000000031, annotationEnvelope: UnifiedDocumentsSDK.UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes), sourceLocator: UnifiedDocumentsSDK.UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes), provenCanonicalReference: nil)")
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testAnchorKeepsEnvelopeAndLocatorContractIdentity]' failed (0.896 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testCodableRoundTripKeepsProtocolIdentityAndOriginalBytes]' started.
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/OpaqueProvenanceEqualityTests.swift:42: error: -[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testCodableRoundTripKeepsProtocolIdentityAndOriginalBytes] : XCTAssertNotEqual failed: ("UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes)") is equal to ("UnifiedOpaquePayload(contractIdentifier: "producer.é", schemaVersion: 1, bytes: 3 bytes)")
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testCodableRoundTripKeepsProtocolIdentityAndOriginalBytes]' failed (0.001 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentOpaqueProtocolIdentifiers]' started.
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/OpaqueProvenanceEqualityTests.swift:31: error: -[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentOpaqueProtocolIdentifiers] : XCTAssertFalse failed - A distinct original protocol identifier must remain a distinct payload
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentOpaqueProtocolIdentifiers]' failed (0.000 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentProducerNamespaces]' started.
+/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKPublicAPITests/OpaqueProvenanceEqualityTests.swift:61: error: -[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentProducerNamespaces] : XCTAssertFalse failed - The same annotation UUID from distinct original namespaces is not one source anchor
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testConsumerDoesNotDeduplicateDifferentProducerNamespaces]' failed (0.000 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testReferenceTextRetainsExistingValueEquality]' started.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testReferenceTextRetainsExistingValueEquality]' passed (0.000 seconds).
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testSchemaAndOpaqueBytesRemainPartOfPayloadEquality]' started.
+Test Case '-[UnifiedDocumentsSDKPublicAPITests.OpaqueProvenanceEqualityTests testSchemaAndOpaqueBytesRemainPartOfPayloadEquality]' passed (0.000 seconds).
+Test Suite 'OpaqueProvenanceEqualityTests' failed at 2026-12-14 17:44:27.602.
+	 Executed 6 tests, with 5 failures (0 unexpected) in 0.897 (0.898) seconds
+Test Suite 'UnifiedDocumentsSDKPublicAPITests.xctest' failed at 2026-12-14 17:44:27.602.
+	 Executed 6 tests, with 5 failures (0 unexpected) in 0.897 (0.898) seconds
+Test Suite 'Selected tests' failed at 2026-12-14 17:44:27.602.
+	 Executed 6 tests, with 5 failures (0 unexpected) in 0.897 (0.899) seconds
+Note: Some test targets reported failures:
+  - UnifiedDocumentsSDKPublicAPITests (XCTest)

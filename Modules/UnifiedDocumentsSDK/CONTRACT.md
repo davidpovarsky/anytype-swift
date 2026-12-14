@@ -103,6 +103,13 @@ Hanlin MiniApps payloads retain their original Hanlin contract and bytes.
 Otzaria carries its existing TorahAnnotationEnvelope and source locator bytes.
 Neither payload is converted into lossy plain text or silently rewritten.
 
+Payload contract identifiers and source-anchor namespaces are opaque identity.
+Their equality compares the original UTF-8 bytes without Unicode or case
+normalization, including after Codable round trips. Payload schema versions and
+bytes, the annotation UUID, and envelope/locator identities remain part of
+equality. The optional proven canonical-reference text retains its existing
+String value semantics; it does not replace the original source identity.
+
 `UnifiedTorahSourceAnchor` refers to namespace + annotationUUID (ckRecordId),
 and original backendLocator/TextLocator/annotation envelope payloads.
 SQLite Annotation.id is not a cross-device identity. bkId/contentId, range and
