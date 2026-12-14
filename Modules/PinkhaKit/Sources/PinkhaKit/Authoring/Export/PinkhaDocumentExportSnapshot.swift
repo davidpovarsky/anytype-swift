@@ -33,9 +33,11 @@ public struct PinkhaDocumentExportSnapshot: Sendable {
               Set(blocks.map(\.id)).count == blocks.count else {
             throw PinkhaDocumentExportError.invalidSnapshot
         }
-        let ids = Set(blocks.map(\.id))
+        // Native block IDs are opaque byte identities. Canonically equivalent
+        // Unicode must not attach another body block as a footnote descendant.
+        let ids = Set(blocks.map { Data($0.id.utf8) })
         for block in blocks {
-            guard !block.id.isEmpty, block.children.allSatisfy(ids.contains),
+            guard !block.id.isEmpty, block.children.allSatisfy({ ids.contains(Data($0.utf8)) }),
                   block.indentationLevel >= 0, block.indentationPoints >= 0,
                   block.indentationPoints.isFinite else {
                 throw PinkhaDocumentExportError.invalidSnapshot
