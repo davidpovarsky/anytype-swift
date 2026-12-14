@@ -110,6 +110,8 @@ final class PinkhaDOCXPlainTextExportTests: XCTestCase {
         parser.shouldResolveExternalEntities = false
         parser.delegate = result
         guard parser.parse() else {
+            print("DOCX_XML_PARSE_FAILURE line=\(parser.lineNumber) column=\(parser.columnNumber) bytes=\(data.count)")
+            print("DOCX_XML_PARSE_FAILURE_BASE64 \(data.base64EncodedString())")
             throw parser.parserError ?? NSError(domain: "PinkhaDOCXPlainTextExportTests.XML", code: 1)
         }
         return result
