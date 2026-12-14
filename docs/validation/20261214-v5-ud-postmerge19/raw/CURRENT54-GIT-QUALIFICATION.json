@@ -1,0 +1,42 @@
+[
+  {
+    "args": [
+      "bundle",
+      "verify",
+      "/Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9/postmerge19-current54-control.bundle"
+    ],
+    "rc": 0,
+    "stdout": "The bundle contains this ref:\nfff86cc7886eaa35e4c3d6a3abdf9c206a06c26d refs/heads/codex/chatgpt-wave15-v5-noam-ud-20261214\nThe bundle requires these 2 refs:\nc9548dad7a6378b3c486be13ea538b1602530b53 \ndb384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8 \nThe bundle uses this hash algorithm: sha1\n",
+    "stderr": "/Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9/postmerge19-current54-control.bundle is okay\n"
+  },
+  {
+    "args": [
+      "fetch",
+      "/Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9/postmerge19-current54-control.bundle",
+      "refs/heads/codex/chatgpt-wave15-v5-noam-ud-20261214:refs/noam-postmerge19/current54-control"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": "From /Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9/postmerge19-current54-control.bundle\n * [new branch]        codex/chatgpt-wave15-v5-noam-ud-20261214 -> refs/noam-postmerge19/current54-control\n"
+  },
+  {
+    "args": [
+      "checkout",
+      "--detach",
+      "fff86cc7886eaa35e4c3d6a3abdf9c206a06c26d"
+    ],
+    "rc": 0,
+    "stdout": "",
+    "stderr": "Previous HEAD position was 27386a84 test(ud): retain and close both original package dependency maps\nHEAD is now at fff86cc7 test(ud): bind original postmerge19 to integrated DOCX graph\n"
+  },
+  {
+    "args": [
+      "fsck",
+      "--connectivity-only",
+      "--no-reflogs"
+    ],
+    "rc": 0,
+    "stdout": "dangling commit 74af11991e595e39188e835d03ab8c62fec77bf7\n",
+    "stderr": ""
+  }
+]

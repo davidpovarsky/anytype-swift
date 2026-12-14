@@ -1,0 +1,88 @@
+[
+  {
+    "suite": "AnyManagedRichReadTests",
+    "expected": [
+      "AnyManagedRichReadTests.testReadUsesOriginalOwnerWithoutWriteQualificationAndRetainsWholeWindow",
+      "AnyManagedRichReadTests.testOmittedEpochReadsExistingWindowAndNeverActivatesEpoch",
+      "AnyManagedRichReadTests.testUnavailableReadServiceIsRejectedBeforeReadEvenWithoutWriteAuthority",
+      "AnyManagedRichReadTests.testExpectedEpochAndOriginalDecoderRejectMismatchedWindow",
+      "AnyManagedRichReadTests.testCurrentManagedReadPermissionIsRecheckedAfterResponse",
+      "AnyManagedRichReadTests.testCallerAuthorizationAfterReadStillPreventsDelivery",
+      "AnyManagedRichReadTests.testDifferentNativeRunAndRevokedOriginalOwnerCannotRead",
+      "AnyManagedRichReadTests.testInvalidObjectOrEpochIsRejectedBeforeAnyHTTP"
+    ],
+    "passed": [
+      "AnyManagedRichReadTests.testCallerAuthorizationAfterReadStillPreventsDelivery",
+      "AnyManagedRichReadTests.testCurrentManagedReadPermissionIsRecheckedAfterResponse",
+      "AnyManagedRichReadTests.testDifferentNativeRunAndRevokedOriginalOwnerCannotRead",
+      "AnyManagedRichReadTests.testExpectedEpochAndOriginalDecoderRejectMismatchedWindow",
+      "AnyManagedRichReadTests.testInvalidObjectOrEpochIsRejectedBeforeAnyHTTP",
+      "AnyManagedRichReadTests.testOmittedEpochReadsExistingWindowAndNeverActivatesEpoch",
+      "AnyManagedRichReadTests.testReadUsesOriginalOwnerWithoutWriteQualificationAndRetainsWholeWindow",
+      "AnyManagedRichReadTests.testUnavailableReadServiceIsRejectedBeforeReadEvenWithoutWriteAuthority"
+    ],
+    "failed": [],
+    "skipped": [],
+    "exit_code": 0,
+    "source_sha256": "e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01",
+    "test_pass": true
+  },
+  {
+    "suite": "AnyStructuralRichReadTests",
+    "expected": [
+      "AnyStructuralRichReadTests.testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow"
+    ],
+    "passed": [
+      "AnyStructuralRichReadTests.testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow"
+    ],
+    "failed": [],
+    "skipped": [],
+    "exit_code": 0,
+    "source_sha256": "d8840d064a476346b4a7907f71505de65d1c14b93dc8b0a830cada1d8bfcd870",
+    "test_pass": true
+  },
+  {
+    "suite": "NativeRichReadAdmissionTests",
+    "expected": [
+      "NativeRichReadAdmissionTests.testOriginalNativeServiceIsRequiredAndFixtureBackendIsNeverSubstituted",
+      "NativeRichReadAdmissionTests.testScopeAndSignedLogicalIdentityAreCheckedBeforeTheRichReader",
+      "NativeRichReadAdmissionTests.testRevokedAdapterRejectsRichReadBeforeNativeServiceDispatch"
+    ],
+    "passed": [
+      "NativeRichReadAdmissionTests.testOriginalNativeServiceIsRequiredAndFixtureBackendIsNeverSubstituted",
+      "NativeRichReadAdmissionTests.testRevokedAdapterRejectsRichReadBeforeNativeServiceDispatch",
+      "NativeRichReadAdmissionTests.testScopeAndSignedLogicalIdentityAreCheckedBeforeTheRichReader"
+    ],
+    "failed": [],
+    "skipped": [],
+    "exit_code": 0,
+    "source_sha256": "9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647",
+    "test_pass": true
+  },
+  {
+    "suite": "ManagedDocumentsOfflineQueueTests",
+    "expected": [
+      "ManagedDocumentsOfflineQueueTests.testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+      "ManagedDocumentsOfflineQueueTests.testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce",
+      "ManagedDocumentsOfflineQueueTests.testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen",
+      "ManagedDocumentsOfflineQueueTests.testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch",
+      "ManagedDocumentsOfflineQueueTests.testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite",
+      "ManagedDocumentsOfflineQueueTests.testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText",
+      "ManagedDocumentsOfflineQueueTests.testConflictKeepsOriginalRawSnapshotForExplicitHostRebase"
+    ],
+    "passed": [
+      "ManagedDocumentsOfflineQueueTests.testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch",
+      "ManagedDocumentsOfflineQueueTests.testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce",
+      "ManagedDocumentsOfflineQueueTests.testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch",
+      "ManagedDocumentsOfflineQueueTests.testConflictKeepsOriginalRawSnapshotForExplicitHostRebase",
+      "ManagedDocumentsOfflineQueueTests.testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite",
+      "ManagedDocumentsOfflineQueueTests.testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen",
+      "ManagedDocumentsOfflineQueueTests.testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText"
+    ],
+    "failed": [],
+    "skipped": [],
+    "exit_code": 0,
+    "source_sha256": "e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3",
+    "test_pass": true
+  }
+]
