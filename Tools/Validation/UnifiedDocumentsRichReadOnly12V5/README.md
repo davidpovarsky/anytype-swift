@@ -1,31 +1,21 @@
-# Original SDK3 continuation of Rich12
+# Post-merge Rich12 plus captured-outbox CAS7
 
-Product source remains9287c39ff7c877a079b5d1f85b06dd173aff47e1 and its complete863-file manifest.
-Original control431aaeec ran Host8 and style1 successfully. Its SDK step returned
-exit0 with no matching cases because the shared scratch's actual build description
-still named only PinkhaAnyHostPackageTests. No SDK binary or public compile object
-existed. The original parser refused the aggregate result. All old outputs and
-independent process/lease/source/dependency closure remain intact.
+This source-only binding targets db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8, the normal development merge of original Rich12, the captured-outbox CAS fix, current DOCX product changes, and current Ruby tooling. It does not transfer qualification from the earlier9287 graph.
 
-This control runs only the three previously unexecuted original SDK cases, with
-their unchanged original fixtures and required public compile witness. It starts
-with a new root and fresh scratch, using only private original bare repositories.
-The already-passed Host9 are not repeated. A pass here means SDK3, not12 by itself.
-Combined qualification must explicitly join both executions to the same source,
-three pins and independent closure; it must retain the failed original aggregate.
+The exact original Host8, typed style-drift1, SDK3 and public compile fixture are unchanged. Seven focused CAS methods use the identical fixture qualified in6fdf0796. SELECTORS-POSTMERGE19.json enumerates all19 exact methods.
 
-CONTINUATION.diff shows the complete delta from431aaeec: select the original SDK
-tuple, require one complete suite, scope the phase/boundary to SDK3, and bind a new
-root. The five verifier functions, two complete process/return helpers, original
-run/close/cancel and public-compile retention remain identical. The entry's phase
-assertion changes to the explicit SDK3 scope. No test assertion, source, dependency,
-capacity, lease, process-identity, deadline or closure gate is removed.
+The previous original12 aggregate FAILED correctly when the SDK command used the Host scratch description and ran0 cases. That raw result remains preserved. This post-merge control assigns each package its own private scratch beneath the existing scratch root. Each package still resolves once with its original pinned package command; each cohort uses the original native build mechanism. Dependency checks bind the active package to its scratch, including all original private bare origins/alternates and exact pins. Complete dependency baselines are keyed by package, retaining every original private path, origin and alternate hash. The finalizer independently rereads both package scratches and requires equality of both complete before/after maps.
 
-Original limits remain jobs1 /2GiB peak RAM /3GiB NEW /900s work /240s resolve.
-The external config remains unbound until actual review, stage, current peer,
-original-route and fresh original capacity evidence exist. Native execution has
-not been entered by this source preparation.
+For the seven selected methods, the Swift filter joins the original method names. Existing source enumeration still requires exact count, membership and uniqueness before dispatch. The exact XCTest parser is unchanged and must observe all expected starts and terminals with no failures, skips, extra cases or error lines. All four cohorts and the original public compile witness are mandatory.
 
-The first context and its README are retained under previous431a. Original
-SELECTORS.json remains unchanged; SELECTORS-SDK3.json is the explicit three-case
-continuation. Source/pin/fixture hashes match the full original intake.
+All five source/dependency/test/binary verifier functions and both process/return helpers are byte-identical to the accepted original controller. All mac_entry functions other than the explicit phase literal are unchanged. Full source/mode/blob inventory, original toolchain, fresh route/peer/source binding, lease/lock, finite budget, owned process identities/groups, sealed binaries, retained public compile and independent return gates remain.
+
+Original configured limits are jobs1,2GiB peak RAM,3GiB NEW,900s aggregate work,240s per package resolve. The new namespace is /Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9. Its pre-entry configuration remains unbound until concrete source review, full source staging, original-route readback, peer ledger, and fresh fit exist. No native entry or PASS is claimed by this commit.
+
+POSTMERGE.diff and POSTMERGE-BINDING-PROOF.json record the complete functional delta and full source delta. The preceding accepted SDK3 controller/manifest/index are preserved under previous-sdk3. No previous evidence, source, scratch or retained binary is removed.
+
+Peer review caught the initial single-baseline error in d41b3f before any Mac entry. POSTMERGE-DEPENDENCIES.diff records its narrow correction; the dependency verifier itself is unchanged. No previous failure is relabeled as acceptance.
+
+## Current graph continuation before first native entry
+
+Source54f64c3f931b510524698badb4f60cd2451130f5 includes the integrated scalar DOCX writer and its dense escaped-text fixture. CURRENT-GRAPH.diff changes only the source/manifest bindings; all runtime functions, 19 selectors, required public compile and full per-package dependency maps are unchanged. The 865-file db384 staging and 20:51 pre-entry capacity refusal remain retained separately and carry no native credit. Current graph866 files is NOT_RUN until genuine entry and closure. Original 9287 Host9 and SDK3 receipts keep their original scope.

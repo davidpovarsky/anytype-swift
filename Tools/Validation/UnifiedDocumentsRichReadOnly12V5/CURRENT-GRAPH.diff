@@ -1,0 +1,42 @@
+--- 27386/run_rich_readonly12_mac.py
++++ current54/run_rich_readonly12_mac.py
+@@ -19,8 +19,8 @@
+ import component_process_core as core
+ import owned_return
+ 
+-SOURCE = 'db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8'
+-MANIFEST_SHA = '50c89b052e49bcfa6b4721ed4d862c976c3efacbcb2c3ec83ae74ae41fcd24c0'
++SOURCE = '54f64c3f931b510524698badb4f60cd2451130f5'
++MANIFEST_SHA = 'dd2474d0d5b2d4da721a0211ca17e66f88383413799910fa5fe6649948c8064d'
+ AGENT = 'agent-1f52697d54344dd9aa6a7ca42e490a25'
+ CONVERSATION = 'conv-56df3cb99b3b4f8796b9573fc70be6d5'
+ RUN = 'chat-fafc875ed06e4e86bd312d2cf876d73d'
+--- 27386/mac_entry.py
++++ current54/mac_entry.py
+@@ -20,7 +20,7 @@
+ import component_process_core as core
+ import run_rich_readonly12_mac as component
+ 
+-SOURCE = "db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8"
++SOURCE = "54f64c3f931b510524698badb4f60cd2451130f5"
+ ORIGINAL_CONTROL = "f988149c523168442acfe8d7ea389fd6be235814"
+ ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9")
+ CONTROL = "Tools/Validation/UnifiedDocumentsRichReadOnly12V5"
+--- 27386/native-config.UNBOUND.json
++++ current54/native-config.UNBOUND.json
+@@ -1,5 +1,5 @@
+ {
+-  "source": "db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8",
++  "source": "54f64c3f931b510524698badb4f60cd2451130f5",
+   "phase": "rich-readonly-postmerge19",
+   "attempt": "attempt01",
+   "root": "/Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9",
+--- 27386/SELECTORS-POSTMERGE19.json
++++ current54/SELECTORS-POSTMERGE19.json
+@@ -1,5 +1,5 @@
+ {
+-  "source": "db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8",
++  "source": "54f64c3f931b510524698badb4f60cd2451130f5",
+   "selectors": [
+     {
+       "suite": "AnyManagedRichReadTests",
