@@ -842,19 +842,27 @@ public enum PinkhaDOCXExport {
                 (0xE000...0xFFFD).contains($0.value) || (0x10000...0x10FFFF).contains($0.value)
         }) else { throw PinkhaDocumentExportError.invalidSnapshot }
         // Most native text needs no substitution. Return it only after the same
-        // complete XML validity check; retain the original escaping below.
+        // complete XML validity check; retain the literal substitutions below.
         guard needsEscaping else { return value }
-        // XML delimiters are literal scalars even when a combining mark follows.
-        // A nonliteral search can skip them as part of another grapheme.
-        return value.replacingOccurrences(of: "&", with: "&amp;", options: .literal)
-            .replacingOccurrences(of: "<", with: "&lt;", options: .literal)
-            .replacingOccurrences(of: ">", with: "&gt;", options: .literal)
-            .replacingOccurrences(of: "\"", with: "&quot;", options: .literal)
-            .replacingOccurrences(of: "'", with: "&apos;", options: .literal)
+        // Scan the original scalars once, including delimiters inside combining
+        // sequences. Generated entity bytes are never scanned as source text.
+        var escaped = ""
+        escaped.reserveCapacity(value.utf8.count)
+        for scalar in value.unicodeScalars {
+            switch scalar.value {
+            case 38: escaped += "&amp;"
+            case 60: escaped += "&lt;"
+            case 62: escaped += "&gt;"
+            case 34: escaped += "&quot;"
+            case 39: escaped += "&apos;"
             // References survive XML line-ending and attribute normalization.
-            .replacingOccurrences(of: "\t", with: "&#9;", options: .literal)
-            .replacingOccurrences(of: "\n", with: "&#10;", options: .literal)
-            .replacingOccurrences(of: "\r", with: "&#13;", options: .literal)
+            case 9: escaped += "&#9;"
+            case 10: escaped += "&#10;"
+            case 13: escaped += "&#13;"
+            default: escaped.unicodeScalars.append(scalar)
+            }
+        }
+        return escaped
     }
 
     private static var styles: String {
