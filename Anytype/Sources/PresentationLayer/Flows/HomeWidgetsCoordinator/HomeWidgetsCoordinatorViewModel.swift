@@ -22,6 +22,7 @@ final class HomeWidgetsCoordinatorViewModel: HomeWidgetsModuleOutput, SetObjectC
     var showHomepagePicker = false
     private(set) var homepageMutationAttempted = false
     private(set) var homepageOutcomeUncertain = false
+    private(set) var homepageCreationFailure: HomepageCreationFailure?
     private(set) var homepageParentVisible = false
 
     private struct HomepageIdentity {
@@ -78,6 +79,7 @@ final class HomeWidgetsCoordinatorViewModel: HomeWidgetsModuleOutput, SetObjectC
     }
 
     private var homepagePresentation: HomepagePresentation?
+    @ObservationIgnored private var homepageAdmittedPresentationID: UUID?
     @ObservationIgnored private var homepageReader: HomepageReader?
     @ObservationIgnored private var homepageReaderStartID: UUID?
     @ObservationIgnored private var homepageContextRetired = false
@@ -260,6 +262,7 @@ final class HomeWidgetsCoordinatorViewModel: HomeWidgetsModuleOutput, SetObjectC
     private func admitHomepageOperation(id: UUID) -> Bool {
         guard canAdmitHomepageOperation(id: id) else { return false }
         homepageMutationAttempted = true
+        homepageAdmittedPresentationID = id
         homepagePresentation?.admitted = true
         return true
     }
@@ -276,12 +279,24 @@ final class HomeWidgetsCoordinatorViewModel: HomeWidgetsModuleOutput, SetObjectC
             admit: { [weak self] in self?.admitHomepageOperation(id: id) ?? false },
             canPublish: { [weak self] in self?.canPublishHomepageResult(id: id) ?? false },
             didSettle: { [weak self] result in
-                guard let self, self.homepagePresentation?.id == id else { return }
+                guard let self else { return }
+                if self.homepageAdmittedPresentationID == id {
+                    self.homepageAdmittedPresentationID = nil
+                }
+                guard self.homepagePresentation?.id == id else { return }
                 self.homepagePresentation?.settled = true
                 self.homepagePresentation?.knownResult = result
                 if result == nil { self.homepageOutcomeUncertain = true }
             },
-            close: { [weak self] in self?.closeHomepageWithoutAnotherWrite(id: id) }
+            close: { [weak self] in self?.closeHomepageWithoutAnotherWrite(id: id) },
+            didRetainCreation: { [weak self] failure in
+                // Keep the admitted operation's actual object even if its sheet
+                // has already dismissed. This does not stage navigation or a retry.
+                guard let self, self.homepageAdmittedPresentationID == id else { return }
+                self.homepageAdmittedPresentationID = nil
+                self.homepageCreationFailure = failure
+                self.homepageOutcomeUncertain = true
+            }
         )
     }
 

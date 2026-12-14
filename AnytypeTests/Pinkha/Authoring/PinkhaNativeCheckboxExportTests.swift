@@ -14,7 +14,7 @@ final class PinkhaNativeCheckboxExportTests: XCTestCase {
         let anchor = try PinkhaSemanticTextAnchor(spaceID: "space", objectID: "document")
         for checked in [false, true, false] {
             let info = try fixture(checked: checked, anchor: anchor)
-            let raw = BlockInformationConverter.convert(information: info)
+            let raw = try XCTUnwrap(BlockInformationConverter.convert(information: info))
             guard case .some(.text(let text)) = raw.content else {
                 return XCTFail("The original converter must retain native text content.")
             }
@@ -42,7 +42,7 @@ final class PinkhaNativeCheckboxExportTests: XCTestCase {
         options.useDeterministicOrdering = true
         let states = try [false, true, false].map { checked in
             let info = try fixture(checked: checked, anchor: anchor)
-            let raw = BlockInformationConverter.convert(information: info)
+            let raw = try XCTUnwrap(BlockInformationConverter.convert(information: info))
             return try raw.serializedData(options: options)
         }
         XCTAssertNotEqual(states[0], states[1], "The existing native export revision fence must observe a checkbox-only edit.")
@@ -52,7 +52,7 @@ final class PinkhaNativeCheckboxExportTests: XCTestCase {
     func testUnsupportedNativeStylesStillRejectExportAndRestrictNavigation() throws {
         let info = try fixture(checked: false,
             anchor: .init(spaceID: "space", objectID: "document"))
-        let raw = BlockInformationConverter.convert(information: info)
+        let raw = try XCTUnwrap(BlockInformationConverter.convert(information: info))
         guard case .some(.text(var text)) = raw.content else { return XCTFail("Missing native text") }
         let unsupportedStyles: [Anytype_Model_Block.Content.Text.Style] = [.callout, .UNRECOGNIZED(999)]
         for unsupported in unsupportedStyles {
@@ -80,6 +80,6 @@ final class PinkhaNativeCheckboxExportTests: XCTestCase {
         let text = BlockText(text: "[x] עִיּוּן English 😀", marks: marks, color: nil,
                              contentType: .checkbox, checked: checked, iconEmoji: "", iconImage: "")
         return BlockInformation(id: "task-e\u{0301}", content: .text(text), backgroundColor: nil,
-            horizontalAlignment: .left, childrenIds: ["child"], configurationData: .init(), fields: [:])
+            horizontalAlignment: .left, childrenIds: ["child"], configurationData: .init(backgroundColor: nil), fields: [:])
     }
 }

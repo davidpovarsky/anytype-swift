@@ -16,6 +16,11 @@ public struct PinkhaResearchSourceStudy: Sendable {
     public let input: Input
     public let savedSourceIDs: [UUID]
     private let savedIndices: [UUID: Int]
+    public private(set) var focusedQuery: String?
+    private var focusedSourceIDs: [UUID]?
+    private var focusedIndices: [UUID: Int] = [:]
+    public var navigationSourceIDs: [UUID] { focusedSourceIDs ?? savedSourceIDs }
+    public var navigationCount: Int { navigationSourceIDs.count }
     public var totalCount: Int { input.sources.count }
     public var savedCount: Int { savedSourceIDs.count }
     public var linkOnlyCount: Int { totalCount - savedCount }
@@ -41,6 +46,45 @@ public struct PinkhaResearchSourceStudy: Sendable {
         guard query.contains(where: { !$0.isWhitespace }) else { return input.sources }
         return PinkhaResearchBoardProjection(spaceID: input.spaceID,
             sources: input.sources, questions: [], related: nil, query: query).sources
+    }
+
+    /// Only the navigation list is focused. The original complete input, saved
+    /// offsets, payloads and link-only witnesses remain unchanged.
+    public func matchingSavedSourceIDs(_ query: String) -> [UUID] {
+        indexSources(matching: query).compactMap { savedIndices[$0.id] == nil ? nil : $0.id }
+    }
+
+    public func navigationIndex(for sourceID: UUID) -> Int? {
+        focusedSourceIDs == nil ? savedIndices[sourceID] : focusedIndices[sourceID]
+    }
+
+    public func focusing(matching query: String) -> Self? {
+        guard query.contains(where: { !$0.isWhitespace }) else { return nil }
+        let ids = matchingSavedSourceIDs(query)
+        guard !ids.isEmpty else { return nil }
+        var next = self
+        next.focusedQuery = query
+        next.focusedSourceIDs = ids
+        next.focusedIndices = Dictionary(uniqueKeysWithValues: ids.enumerated().map { ($0.element, $0.offset) })
+        return next
+    }
+
+    public func includingAllSavedSources() -> Self {
+        var next = self
+        next.focusedQuery = nil
+        next.focusedSourceIDs = nil
+        next.focusedIndices = [:]
+        return next
+    }
+
+    /// Used only after the original return contract validates the complete
+    /// ordered payload. A new snapshot generation does not erase user focus.
+    fileprivate func retainingNavigation(from original: Self) -> Self {
+        var next = self
+        next.focusedQuery = original.focusedQuery
+        next.focusedSourceIDs = original.focusedSourceIDs
+        next.focusedIndices = original.focusedIndices
+        return next
     }
 
     public func source(at index: Int) throws -> PinkhaCollectedSource {
@@ -82,10 +126,13 @@ public struct PinkhaResearchSourceStudyState {
         public let savedCount: Int
         public let totalCount: Int
         public let linkOnlyCount: Int
+        public let navigationIndex: Int?
+        public let navigationCount: Int
+        public let focusedQuery: String?
         fileprivate let generation: UUID
 
-        public var canMovePrevious: Bool { index > 0 }
-        public var canMoveNext: Bool { index + 1 < savedCount }
+        public var canMovePrevious: Bool { navigationIndex.map { $0 > 0 } ?? false }
+        public var canMoveNext: Bool { navigationIndex.map { $0 + 1 < navigationCount } ?? false }
     }
 
     /// One current index over the retained full group. Returning from it requests
@@ -225,6 +272,36 @@ public struct PinkhaResearchSourceStudyState {
         return select(sourceID: indexPresentation.originSourceID, from: indexID)
     }
 
+    /// Explicitly starts the matching saved-capture set. Keep the origin when
+    /// it matches; otherwise this deliberate action starts at the first match.
+    /// Empty/link-only matches never consume the current index.
+    public mutating func focus(matching query: String, from indexID: UUID) -> Request? {
+        guard isCurrent(indexID: indexID), let indexPresentation,
+              let focused = study?.focusing(matching: query),
+              let first = focused.navigationSourceIDs.first else { return nil }
+        let sourceID = focused.navigationIndex(for: indexPresentation.originSourceID) != nil
+            ? indexPresentation.originSourceID : first
+        guard let index = focused.savedIndex(for: sourceID) else { return nil }
+        study = focused
+        return request(index: index)
+    }
+
+    /// Returning to the complete navigation set checks the same current capture
+    /// again. It never silently jumps to another saved source.
+    public mutating func includeAllSavedSources(from presentationID: UUID) -> Request? {
+        guard let presentation, let study, study.focusedQuery != nil,
+              isCurrent(presentationID: presentationID, sourceID: presentation.source.id) else { return nil }
+        self.study = study.includingAllSavedSources()
+        return request(index: presentation.index)
+    }
+
+    public mutating func includeAllSavedSources(fromIndex indexID: UUID) -> Request? {
+        guard isCurrent(indexID: indexID), let indexPresentation,
+              let study, study.focusedQuery != nil else { return nil }
+        self.study = study.includingAllSavedSources()
+        return request(index: indexPresentation.originIndex)
+    }
+
     @discardableResult
     public mutating func complete(_ request: Request,
                                   current: PinkhaResearchSourceStudy.Input) throws -> Bool {
@@ -235,7 +312,10 @@ public struct PinkhaResearchSourceStudyState {
             let input = try study.reviewInput(at: request.index)
             presentation = Presentation(source: source, input: input, index: request.index,
                 savedCount: study.savedCount, totalCount: study.totalCount,
-                linkOnlyCount: study.linkOnlyCount, generation: generation)
+                linkOnlyCount: study.linkOnlyCount,
+                navigationIndex: study.navigationIndex(for: source.id),
+                navigationCount: study.navigationCount, focusedQuery: study.focusedQuery,
+                generation: generation)
             active = nil
             error = nil
             return true
@@ -250,9 +330,11 @@ public struct PinkhaResearchSourceStudyState {
     public mutating func move(_ direction: Direction, from presentationID: UUID) -> Request? {
         guard let presentation, presentation.id == presentationID, let study,
               isCurrent(presentationID: presentationID, sourceID: presentation.source.id) else { return nil }
-        let next = presentation.index + (direction == .next ? 1 : -1)
-        guard study.savedSourceIDs.indices.contains(next) else { return nil }
-        return request(index: next)
+        guard let position = study.navigationIndex(for: presentation.source.id) else { return nil }
+        let next = position + (direction == .next ? 1 : -1)
+        guard study.navigationSourceIDs.indices.contains(next),
+              let originalIndex = study.savedIndex(for: study.navigationSourceIDs[next]) else { return nil }
+        return request(index: originalIndex)
     }
 
     public mutating func refresh(from presentationID: UUID) -> Request? {
@@ -545,7 +627,7 @@ public struct PinkhaResearchSourceStudyQuestionHandoff {
         public func replacementStudy(current: Study.Input) throws -> Study {
             try study.input.validateSources(current.sources, spaceID: current.spaceID,
                 objectID: current.objectID, group: current.group)
-            let replacement = try Study(input: current)
+            let replacement = try Study(input: current).retainingNavigation(from: study)
             guard replacement.savedIndex(for: source.id) == index,
                   try replacement.source(at: index).id == source.id else {
                 throw Study.Failure.changedPresentation
@@ -743,7 +825,7 @@ public struct PinkhaResearchSourceStudyDocumentHandoff {
         public func replacementStudy(current: Study.Input) throws -> Study {
             try study.input.validateSources(current.sources, spaceID: current.spaceID,
                 objectID: current.objectID, group: current.group)
-            let next = try Study(input: current)
+            let next = try Study(input: current).retainingNavigation(from: study)
             guard next.savedIndex(for: source.id) == index,
                   try next.source(at: index).id == source.id else {
                 throw Study.Failure.changedPresentation
@@ -919,5 +1001,68 @@ public extension PinkhaResearchSourceStudyState {
         discard()
         study = next
         return request(index: origin.index)
+    }
+}
+
+
+/// An explicit preparation intent from one actual saved-source card. This value
+/// is not read, write or dismissal authority; the original App must validate its
+/// parent and consume the matching outer sheet dismissal before preparing.
+public struct PinkhaResearchSourceStudyQuotePreparation: Sendable {
+    public enum Selection: Equatable, Sendable { case currentCapture, focusedCaptures }
+
+    public let id = UUID()
+    public let input: PinkhaResearchSourceStudy.Input
+    public let cardID: UUID
+    public let sourceID: UUID
+    public let savedIndex: Int
+    public let selection: Selection
+    public let focusedQuery: String?
+    public let requestedIDs: [UUID]
+
+    public init?(state: PinkhaResearchSourceStudyState, from cardID: UUID,
+                 selection: Selection) {
+        guard let card = state.presentation, let study = state.study,
+              state.isCurrent(presentationID: cardID, sourceID: card.source.id),
+              study.savedIndex(for: card.source.id) == card.index else { return nil }
+        let ids: [UUID]
+        switch selection {
+        case .currentCapture:
+            ids = [card.source.id]
+        case .focusedCaptures:
+            guard study.focusedQuery != nil else { return nil }
+            ids = study.navigationSourceIDs
+        }
+        guard !ids.isEmpty, Set(ids).count == ids.count,
+              ids.allSatisfy({ study.savedIndex(for: $0) != nil }) else { return nil }
+        input = study.input
+        self.cardID = cardID
+        sourceID = card.source.id
+        savedIndex = card.index
+        self.selection = selection
+        focusedQuery = study.focusedQuery
+        requestedIDs = ids
+    }
+
+    /// Revalidate the rendered card, explicit working set and complete input.
+    /// A canonical reference or a visible row position is never capture identity.
+    public func isCurrent(in state: PinkhaResearchSourceStudyState) -> Bool {
+        guard let study = state.study,
+              state.isCurrent(presentationID: cardID, sourceID: sourceID),
+              study.input == input, study.savedIndex(for: sourceID) == savedIndex,
+              study.focusedQuery.map({ Data($0.utf8) }) == focusedQuery.map({ Data($0.utf8) }) else {
+            return false
+        }
+        switch selection {
+        case .currentCapture:
+            return requestedIDs == [sourceID]
+        case .focusedCaptures:
+            return study.focusedQuery != nil && requestedIDs == study.navigationSourceIDs
+        }
+    }
+
+    /// Includes hidden, unselected and link-only members and the real generation.
+    public func validate(_ current: PinkhaResearchSourceStudy.Input) throws {
+        guard current == input else { throw PinkhaResearchSourceStudy.Failure.changedInput }
     }
 }

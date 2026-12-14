@@ -2058,3 +2058,321 @@ changing its order.
 The remaining host updates keep existing behavior while using the typed
 pasteboard options, the original HomePath equality, and a hash for the
 footnote identity. Property rows keep their existing actions and layout.
+
+
+## R107 physical iPad — original settings-only host chrome (2026-12-11)
+
+Owner instruction and screenshots: Asana 1221413952052883.
+Release source 6ac226ffc77bf46097418965706367df25ee847c; upstream develop observed
+7f4faf14b1d14274564a182c223d408527ce028f; pinned Hanlin
+73ff7415a09fa4884ac7dc7447e9a76a6b5c8548.
+Explicit owner request removes always-present engine/AI controls, retains the
+live-only SDK strip and uses native SettingsSectionItemView rows for engine
+selection and AI connection.
+
+Downstream-owned: PinkhaEngineSceneView, PinkhaEngineHost facade,
+PinkhaAnyNative root, PinkhaAnyUI library, PinkhaMigration localization.
+Narrow original host exceptions: SpaceHubCoordinatorView replaces topInset
+settings chrome with the existing SDK status strip and original settings
+routing; SettingsView mounts the SDK's existing settings form from a native row.
+No editor, engine, bridge protocol, permission, signing, migration writer,
+persistence or account contract changes. Requests are consumed after dismissal
+of the originating settings surface with scene/engine and migration source
+checks. Any mode reuses the same settings rows without reading the inactive
+Heart profile. Existing migration actions remain available.
+Rollback: revert the isolated commit including this appendix. Real App/Native
+compilation, UI, iPad/iPhone, HE/EN, live/inactive bridge, both engine
+directions, migration and TestFlight acceptance remain pending.
+
+## Original Status/Tags selected-value review — R116 (2026-12-11)
+
+- **Original ownership:** agent-e6604d60d24c436c8a635beca4de9641 / run chat-5ffd8605bd054ec092acbe84f5f2d7b9, Root R116 positive product continuation, original Status/Tags task 1221359189976854 and grant 7f0ab251. Own child 1221399243304272 stays OPEN.
+- **Exact exception:** extend the original SelectPropertyListViewModel.swift and SelectPropertyListView.swift in Anytype/Sources/PresentationLayer/Common/SwiftUI/PropertyDetailsViews/Select. Add only AnytypeTests/SelectPropertySelectionReviewTests.swift and SelectPropertySelectionReviewLifetimeTests.swift. No selected-options producer, PropertiesService, SearchService, Coordinator, project target or original fixture is replaced.
+- **User behavior:** the original Status/Tags sheet can show every current selected ID in publisher order, independently of catalog query results. Original searchRelationOptions(optionIds:spaceId:) supplies optional labels; missing, partial or ambiguous results stay explicit original identifiers. Local query filtering changes only the displayed projection and preserves the full membership witness, user text and original RTL/status/tag rendering.
+- **Explicit deselection:** Remove from field invokes only original removeRelationOptionFromSelectedIfNeeded(_:) for the exact captured selected ID. Original global Delete, clear, selection, creation and editing remain distinct original routes. No guessed deletion, toggle retry, rollback, persistence acknowledgement or producer recovery is added.
+- **Lifetime:** actual View callbacks capture model/reader/parent, original query generation, full selected membership and review generation. Disabled rendered callbacks cannot acquire mutation authority later; admitted removal consumes its rendered callback. Late label reads and stale membership/query/mode/parent callbacks cannot publish or write. Original retained mutation and shared uncertainty rules remain authoritative, including replacement before API return.
+- **Conservation:** all 79 original Status/Tags App methods and all 33 other original protected source/contract/fixture bodies are preserved. New meaningful consumer fixtures use the original VM/workflow and actual rendered-action factory with controlled original protocol completions; no alternate app, renderer or native harness.
+- **Parent:** preserve the complete 257,067-byte register at actual R107 final 7e721162456b89bf057a46d27f1ad1b1d3eaea97 (SHA256 edf95bf36487fd46cfa75ff57c26d0751943cff63c39983e8f82377eb707e835), appending this entry once. Current original sources were read at 92b and joined unchanged to that successor.
+- **Acceptance:** source and genuine fixture authoring only. Swift compilation, App tests, mounted sheets, native persistence/reopen, RTL/keyboard/device acceptance remain NOT_RUN. The original acceptance baseline is source 7e721162456b89bf057a46d27f1ad1b1d3eaea97, Source529/Native886 and App1313 before R116. This change adds 38 App methods, without claiming their execution or replacing the full original App test plan. The recorded R122 Source attempt returned NO_DISPATCH; it is not a successful freeze or Native run. No Mac/SSH/Swift/Native/CI execution is authorized by this exception.
+
+
+
+## Original SourceStudy focused capture navigation — R118
+
+The existing saved-source Study now offers an explicit **Study these matching captures** action in its original searchable index. Matching remains the original BoardProjection query. Only the ordered navigation UUID list is focused; the full original Input, saved offsets, complete ordered group, hidden/link-only captures and original scope/snapshot authority remain intact. The active focus and matching position are visible. **Return to all saved captures** checks the same original capture again. If an ordinary index selection is outside the focus, that capture remains current and the UI explains the state rather than silently moving it.
+
+The two original SourceStudy Core/View consumers and two genuine fixtures are the only four product paths changed. Actual index buttons capture the rendered index visit, raw query bytes and query revision, consume their local intent before admission, and cannot adopt a later visit or query. This includes row selection, focus, return to all, return to origin, clearing search and Close. The existing Session retires the index before its original authorized full-group read. No native action, provider, query implementation, storage layer, editor or renderer is replaced.
+
+Original comparison, source-question and linked-document handoffs preserve the complete original group. Their real child dismissal, visibility and return validation remain authoritative. A new authorized source snapshot generation preserves focus only after the original complete ordered-group and scope validation succeeds. The original reader remains one-use; local callback admission is not a native acknowledgement.
+
+Whole forward/inverse evidence covers eight Core and eleven App edits. All 27 protected complete bodies and all 212 existing fixture methods (124 Core / 88 App) remain exact. The 64 new meaningful methods (32 Core / 32 App) cover original navigation, full hidden-input conservation, raw query and stale-action lifetime, explicit outside-focus state, late completion, and actual original question/document controller return boundaries. Controlled fixture boundaries do not manufacture a Workspace owner or mounted native lifecycle.
+
+The entire latest Root-qualified register prefix is preserved, followed by this one author appendix. Exact publication parent and full byte/tree readback are recorded with the source delivery. Compilation, Core/App tests, Native, mounted UI and device acceptance remain **NOT_RUN**. Source review and publication do not substitute for original runtime acceptance.
+
+
+## R129 — Original SourceStudy quotation preparation through the existing QuotePlan
+
+- Original author: agent-30674a23edc04dc3b3771c6d255c64dd; own OPEN task 1221400678200387. Exact five-path grant SHA256 35f5a678c6d5b661ad47bf73c61a073e6f15fbba9c13c10a56fbaf31261cb059.
+- Current source/document parent: 7cac3b6c802de4b2786cd4c94371c83ae9302938, with original R118 source 8020eaf717613607258ebfc7a4324a6df24efa91. The entire 262,921-byte exception-register prefix is preserved once before this appendix.
+- Original consumers: PinkhaResearchSourceStudy.swift, PinkhaResearchSourceStudyView.swift and PinkhaResearchWorkspaceView.swift. New canonical fixtures: PinkhaResearchSourceStudyQuotePreparationTests.swift and PinkhaResearchSourceStudyQuotePreparationLifetimeTests.swift.
+- A rendered current-capture or explicitly focused-capture action preserves the complete ordered original group, payloads, raw scope, snapshot, card and Study visit. The parent stages one intent before retiring the card. Only the matching actual outer Study onDismiss may consume that intent and enter the existing QuotePlan preparation path. Nil presentation, a disappearing card and child dismissal confer no replacement authority.
+- Workspace modal readiness now requires the original Study object to have been cleared by its matching outer dismissal. The shared original asynchronous full-group read is revalidated before local preparation. The existing QuotePlan/Request decides eligibility, preserves requested eligible order and exposes requested unavailable capture identities. Each insertion still requires the original explicit per-item user action and ACK; no automatic insertion, native block ordering, cursor chaining or uncertain retry is introduced.
+- Full forward/inverse chains preserve all changes to the three consumers. All 33 protected bodies and all 331 prior complete fixture methods remain byte-exact. There are 22 new Core and 32 new App methods, using actual production factories, retained presentation identities and controlled original read/write closures.
+- Source is frozen pending the distinct source review and actual publication custody. Swift compilation, every new and prior runtime test, mounted UI, original Native and device acceptance remain NOT_RUN. These fixtures do not fabricate an editor, SDK provider, native owner, dismissal ACK or persistence result. Original QuotePlan, insertion, WorkspaceModel, repository, renderer and provider sources are unchanged.
+
+## Original Property selection keyboard navigation — R136
+
+Original author: e660 / 5ffd. OPEN child: 1221401150902432 under
+1221014094580415. Isolated source implementation uses actual R118 final
+7cac3b6c802de4b2786cd4c94371c83ae9302938, with its complete register prefix.
+Only the four original Object/File and Status/Tag list View/ViewModel consumers
+and two new AnytypeTests fixture files are changed. Original producers,
+services, Coordinators, SearchBar, PropertyListContainerView, SDK and existing
+fixture files are preserved.
+
+The actual existing result Buttons bind typed native FocusState identities.
+Unmodified Up/Down moves among eligible current rendered actions without
+selecting or writing. Return uses the original focused select/open/unlink/remove
+callback once, consuming local keyboard state before focus effects or action
+dispatch. Recognized Return remains handled when a stale or repeated callback
+is refused. Search text, IME, Tab, Escape, Space, Delete and modified commands
+retain their original path; no key handler is installed on the SearchBar or
+its container and no operating-system keyboard preference is changed.
+
+Each action checks its complete rendered snapshot, raw identifiers/Space where
+present, current query/mode/presentation/model, original operation barrier and
+live focus. Local focus retirement has a nonoptional context independent of
+operation admission, including covered or pending states. Reentrant focus
+effects are followed by a current-state check before scroll or action. Selected
+reviews retain full original membership and explicit unavailable targets.
+Opening and unlinking are separate Object/File focus roles; unlink is not
+archive/Delete. Ambiguous duplicate catalog IDs are left in the original list
+and receive no ambiguous native keyboard focus binding.
+
+The original write/API-return, optimistic publication, uncertainty, actual
+child-dismissal and replacement-VM continuation rules remain authoritative.
+Keyboard cleanup neither acknowledges a write nor clears pending/unknown
+outcomes. Native keyboard-navigation policy controls Button reachability;
+tapping a Button is not claimed to give it native keyboard focus.
+
+Thirty-eight new App-source methods (18 navigation, 20 lifetime) exercise the
+same View adapters and original consumer factories, including controlled
+pending producer returns. All 243 existing relevant whole methods are retained
+without edits. Full source inverses and complete original contracts are retained
+for independent review. App38, compiler, mounted keyboard, text/IME, RTL,
+iPad/iPhone and Native acceptance are NOT_RUN. No whole-product catalogue or
+runtime candidate is retargeted by this source-only change.
+
+### R136 independent review correction — F1
+
+The independent source review found that canonically equivalent Swift String
+membership can replace opaque UTF8 identifiers without retiring keyboard state.
+The Select consumer now retires its local keyboard token on a raw membership
+change before its unchanged canonical membership and label-read guard. Original
+selection semantics and producer completion rules remain unchanged.
+
+One new lifetime fixture publishes A → canonically equivalent B → A through
+the original selected-options publisher and checks that a retained Return
+cannot invoke the producer. The original 38 methods are preserved; the corrected
+R136 inventory contains 39 App-source methods (18 navigation, 21 lifetime).
+Independent review of R136 and separate review of the F1 delta are source-clear.
+Compiler, App39, mounted keyboard, text/IME, RTL, iPad/iPhone and Native
+acceptance remain NOT_RUN. This isolated source publication does not retarget
+a runtime candidate or satisfy a release gate.
+
+## Yael NEXT recovery source integration — 2026-12-12
+
+This isolated source handoff preserves both published component histories:
+R129 e148df2febb718d747ae2be9e33b81a598f0c040 and
+R136 f23fc2b75931e7c9d2f1aa98225963cd445a3048, from common base
+7cac3b6c802de4b2786cd4c94371c83ae9302938. Component source bytes are
+unchanged by integration. Both appendices above and the complete base register
+prefix are retained. R139's original source review is clear; R136's independent
+review and separate F1 correction review are clear. The historical R129
+publication-pending wording above records its earlier freeze, not this status.
+
+At integration, Core22 and App32 for R129 and App39 for R136 remain NOT_RUN.
+The previous R138/R137 reviews are preserved as source evidence, without
+retargeting their historical native cohorts or claiming runtime acceptance.
+The regression owner's PR #5 and original settings, engine host, space hub
+and library UI are not changed. This branch is a component handoff for the
+active integration owner, not an approved release or TestFlight candidate.
+
+
+## Shira V3 UI and NEXT source integration - 2026-12-13
+
+This merge preserves UI 0aa686549de73e285c40c1ef8793a58d97b45ab7 and NEXT
+e16c4ddffa7b6e594e50a2296b36556398c902c3 as real parents, including the
+Sefaria edition qualification fix and the synchronized source layout.
+The original Select property container keeps its compiler-required Group
+around the complete current selected-value and keyboard content. The
+Research workspace keeps the UI compiler chain split and the NEXT source
+study quotation handoff. The Object property workflow retains nonisolated
+localized text access and the NEXT keyboard lifetime logic. Both complete
+exception-register appendices and their common prefix remain unchanged.
+Source integration does not imply compilation, native, device or release
+acceptance. The original failed Core22 evidence and pending Native52 and
+App71 gates remain explicit; physical UI and TestFlight are owned by Shira.
+
+
+## 2026-12-13 — Retain original Home creation after an unconfirmed homepage update
+
+Original source finding: `HomepagePickerService.createHomepage` discarded the
+complete object returned by its original `createObject` call if the following
+original workspace `setHomepage` call threw. The original R3 consumer then had
+only an unknown outcome, although creation had already returned an identity.
+
+The bounded continuation retains that returned object, exact request Space,
+and underlying error in `HomepageCreationFailure`. The original picker keeps
+it separate from a successful homepage result. The original coordinator retains
+it by the admitted presentation identity through actual dismissal, closing the
+completion slot after the first terminal response. Existing retry barriers,
+Space qualification, original navigation, services, SDK and Factory defaults
+remain in force. No replacement writer, automatic retry, new screen, durable
+journal or assertion of native outcome is added.
+
+Product paths:
+- `Anytype/Sources/ServiceLayer/HomepagePicker/HomepagePickerService.swift`
+- `Anytype/Sources/ServiceLayer/HomepagePicker/HomepagePickerServiceProtocol.swift`
+- `Anytype/Sources/PresentationLayer/Modules/HomepagePicker/HomepageCreatePickerViewModel.swift`
+- `Anytype/Sources/PresentationLayer/Flows/HomeWidgetsCoordinator/HomeWidgetsCoordinatorViewModel.swift`
+
+Acceptance: all 73 original Home test method bodies are retained and 12 methods
+are added across the original App target's service, picker and coordinator
+tests. Source preservation and diff checks pass. App compilation, all 85 Home
+methods, mounted original UI, Hebrew/RTL, devices and release acceptance remain
+NOT_RUN for this continuation. Original producer recovery across application
+or coordinator lifetimes remains OPEN; response retention is not native
+idempotence, rollback or an authoritative outcome query.
+
+Details: `docs/validation/20261213-v3-homepage-outcome/SOURCE_HANDOFF.md`.
+
+
+## Shira V3 original Settings acceptance route - 2026-12-13
+
+Authority: AGENTS.md standing owner authorization (2026-11-19), the direct
+PINKHA-SHIRA-FULL-EXECUTION-V3-PRO instruction and Shira's delegated request
+to repair the original Settings acceptance helper. This is scoped source
+work by Ayala; Shira owns Apple execution and release.
+
+Source base: 127cc9b7a883cc26642394d94c4a669249200e88.
+Fresh read-only upstream/develop observation:
+0279aeecd250132be946f815311cc5dad3a794f6 (git ls-remote, 2026-12-13).
+
+Narrow upstream-owned metadata hooks:
+- Anytype/Sources/PresentationLayer/Modules/SpaceHub/Subviews/SpaceHubToolbar.swift:
+  the existing Settings Button receives the original localized Settings
+  accessibility label and one stable identifier, on both existing OS branches.
+- Anytype/Sources/PresentationLayer/Common/SwiftUI/Navigation/PageNavigationBackButton.swift:
+  the existing Back Button receives one stable identifier; its label, tap,
+  long-press and navigation behavior remain unchanged.
+
+These are five modifier lines in total. A downstream wrapper cannot identify
+the anonymous inner native Buttons without copying or replacing their
+original composition. No visible control, toolbar, storage, account or
+navigation action is added, and no engine switch is moved out of Settings.
+
+The downstream NativeApp/UITests/NativeLaunchTests.swift routing helper now
+opens that original Settings route, selects the real Any menu action and
+requires sheet dismissal plus a visible original Any native control. A cold
+reopen already in Any is observed without a redundant switch. Startup,
+readiness, menu and transition retain the original wait budgets. All 28
+original test methods, fixtures and the strict empty-Heart Debug disclosure
+guard remain byte-exact; the historical Tools snapshot is not rewritten.
+
+Source checks pass. Swift/app/UI execution for this change is NOT_RUN;
+the actual compiled app, original disposable preparation and device UI
+remain required. A clean Heart onboarding screen has no Settings route;
+the helper reports this preparation requirement and does not manufacture
+an account, rewrite preferences, skip or turn it into acceptance.
+
+Rollback is the exact inverse of this scoped commit; it leaves the earlier
+settings-lifetime fix and all original journeys intact. See
+docs/validation/20261213-v3-settings-acceptance/SOURCE_HANDOFF.md and
+SOURCE_CHECKS.json for exact checks and the original preparation entry.
+
+
+## Shira V3 original Hanlin source attachment identity - 2026-12-13
+
+Authority: standing owner authorization and Shira's explicit scoped delegation
+to Noga; base e4554f355bd062902f730e4f0b230305b7902f1d. The App build source
+remains frozen while this downstream host correction is reviewed separately.
+
+PinkhaHanlinBridgeWindowOwner now supplies its actual editor identity and native
+attachment generation to the existing PinkhaHanlinExternalSceneKey. The key adds
+two optional fields with nil defaults for existing callers. Reusing the native
+owner with a different editor/attachment now enters the original revoke/drain and
+remount path instead of returning with a suspended old scene. No original screen,
+registry, transport, OAuth configuration, SDK source or account authority changes.
+The existing nil-factory guard without configuration/editor/nativeOwner remains.
+
+Thirteen original ownership test bodies remain byte-exact; three new methods
+cover editor-only replacement, attachment-only replacement and logout during the
+pending drain. Source conservation passes; Swift, the sixteen methods and actual
+App/bridge/UI acceptance are NOT_RUN. The missing authenticated configuration
+producer remains an explicit deployment/contract P0. See
+`docs/validation/20261213-v3-bridge-scope/SOURCE_HANDOFF.md`.
+
+
+## Pinkha V3 — qualify the returned Home object before setting Home (2026-12-13)
+
+- Owner: Noga under Shira, conversation conv-49d39a71127443fc99200a3cd6820598. Isolated parent 6d0e25e0cb187f8b7f2cca46aa4d48d95dcf63b5.
+- Original scope: HomepagePickerService, its protocol comments, and HomepagePickerServiceOutcomeTests. The original createObject/RPC/SDK/permission/Space/navigation contracts are unchanged.
+- Concrete source gap: ObjectDetails protobuf conversion validates ID but not the requested Space. createHomepage used the returned ID for a second native Home write before its original consumer validated the result. An incomplete or foreign returned object could therefore reach that write. The native ID parser already rejects missing IDs; the service protocol can also return manually constructed ObjectDetails. No native reproduction is claimed.
+- The service now checks nonempty returned ID and request Space plus exact raw UTF8 Space equality before setHomepage. It retains the original returned details and request in HomepageCreationFailure on rejection. Existing consumer unexpectedResult/uncertainty and duplicate suppression apply; no Home success, second write, rollback, automatic retry, navigation, new store or durable recovery is added.
+- Three new genuine App methods cover missing ID/Space, foreign/canonically-equivalent Space, and the original service-to-ViewModel path. The prior five service methods and both complete original lifecycle fixture files remain unchanged: Home total is 8 + 36 + 44 = 88 authored methods. Swift/App/native/UI/device execution is NOT_RUN. Source checks and exact contract hashes are in docs/validation/20261213-v3-home-return-scope/.
+
+
+## Pinkha V3 — original local Hanlin Settings (2026-12-13)
+
+Owner: Noga under Shira, conversation conv-49d39a71127443fc99200a3cd6820598. Isolated base3be47afe643dfcc997013db4bd225c1f2226cbd0.
+
+Two original SettingsSectionItemView rows open the existing Hanlin model and provider panels from the Application section in Heart and embedded Any. Both use the original shared HanlinApplicationContext, its application catalog and original provider Keychain/UI. Chat catalog management reuses the same panel presentation. Model picker behavior, source validation and chat/session authority remain unchanged. ExternalBridge OAuth is a separate configuration contract and is not a prerequisite for the local catalog. No new credential UI, storage, registry, endpoint, grant or transport is introduced.
+
+SettingsView receives only the original rows and their sheet; PinkhaEngineSceneView receives one row-group call. Existing Anytype layout, external connection Settings, engine/account/Space lifetime handling and all historical appendices remain. Semantic accessibility IDs identify the two real destinations, dismissal and retry.
+
+Ayala independently reviewed all four product deltas against3be: SOURCE_CLEAR. Source integrity and diff checks are recorded in docs/validation/20261213-v3-local-hanlin-settings/. Apple compilation, actual native Settings/provider/model behavior, credential-generation behavior, activity strip, RTL/accessibility and TestFlight remain NOT_RUN for this candidate. No source check is product acceptance.
+
+
+## Pinkha V3 — original local activity and single Settings navigation (2026-12-13)
+
+Noga under Shira; parentbe8f2266e6c24959ffda5f9b192f5fd9f7c65f7d retains the initial Settings handoff. This successor consumes canonical Hanlin SDK58a3ade7353cc083263124730e246560eeb14daa. The application-source contract changes its revision only; all original source/manifest/bootstrap/native-artifact checks and runtimeAcceptance=false remain.
+
+The original ModelsView already has sheet Done/dismiss; the SDK facade now exposes its existing isPresentedInSheet flag with defaultfalse. Pinkha removes its extra Close header and callback. Models retain exactly one original NavigationStack/toolbar; providers/loading/error retain one navigation toolbar and sheet environment dismissal. Settings remains in the original Application section in both engines.
+
+A single original HanlinLocalActivityStrip is placed in normal layout above the local host NavigationStack. It reads the existing agent/currentRunID/streaming/stopping state and validates the exact existing installation; no chat-open/configured state is treated as activity. The original run, Stop/drain, account, Space and editor lifetime code is unchanged. The existing SpaceHub external strip uses indicatorOnly=true, preserving its original live-lease and expiry guard while removing the extra44-point button row. Neither line overlays native controls or creates another Settings route.
+
+Shira and Ayala reviewed these deltas: SOURCE_CLEAR only. All165 Package/lock files and363 PinkhaKit paths remain unchanged. The SDK's26 manifest inputs,643 application source path names, pbx/lock, original generator, root Package and graph are source-bound and unchanged from502. The generator invokes native Swift dump-package and is platform-sensitive; current Apple generation/check is NOT_RUN and must execute through the original installer before BFT. No fake dump or Linux graph was used. See docs/validation/20261213-v3-local-hanlin-activity/ for exact conservation and required native acceptance.
+
+
+## 2026-12-13 V3: original Set creation settings retain the requested view
+
+- Scope: one read in `Anytype/Sources/PresentationLayer/ObjectCreationSettings/Views/Selection/Dataview/SetObjectCreationSettingsInteractor.swift`, plus four new App tests and source handoff.
+- Authority: explicit owner V3 development/publication authorization, reaffirmed by current root AGENTS.md; Shira assigned independent original document/navigation fixes. Historical per-file approval waits are superseded.
+- Upstream-owned preimage: official Anytype 7f4faf14b1d14274564a182c223d408527ce028f and current App 3be47afe643dfcc997013db4bd225c1f2226cbd0 are identical, 7790B/SHA256 f5c664fab0ab967cecc2dc0fb318f6333272f0d2c21bd28aa6daf8fad9d73d11. Fresh official develop ref observation 0279aeecd250132be946f815311cc5dad3a794f6 is not a whole-tree comparison/adoption claim.
+- Defect: initialization resolved the default object type from the document's mutable active view after capturing a separate requested view. Its initial template reader could therefore use another view's type, whereas the existing update path resolves the captured dataView.
+- Narrow fix: call the original defaultObjectTypeForView(dataView) during initialization. No replacement UI, new provider, API, persistence or migration. A downstream wrapper cannot correct this private initializer's provider argument without replacing the original consumer.
+- Preserved: Type Set filteredSetOf override, page fallback API, all other source bytes, writes, subscription lifecycle, permissions, original tests/fixtures and Hanlin/SDK pins.
+- Verification: literal product inverse and whole register-prefix preservation; four genuine AnytypeTests methods authored, NOT_RUN; Noga source review CLEAR. No compiler, mounted UI, device or persistence acceptance claimed.
+- Handoff and rollback: docs/validation/20261213-v3-set-view-scope; normal isolated commit/revert, no user-data transformation.
+
+
+## 2026-12-13 V3: refresh the original Set type-template default after catalog return
+
+- Scope: one synchronous updateTypeDefaultTemplateId() call after the original objectTypes assignment in SetObjectCreationSettingsInteractor.swift; source successor of 220464251ab7d4cf41bf5e1ed53389852a3ac42e.
+- Authority and upstream classification: same original consumer and explicit owner V3 authorization as the preceding captured-view exception. No new provider, SDK/API, renderer, UI, request, writer or migration.
+- Defect: provider sync invoked the default projection before the asynchronous type read returned. When previews arrived first, catalog return updated objectTypes but not the separately published typeDefaultTemplateId, leaving its original card state stale until another notification.
+- Fix: recompute the existing projection in the same MainActor turn after successful catalog assignment. Existing view-specific default precedence and all original failure/lifecycle behavior remain.
+- Verification: literal one-call inverse, complete 284674B register prefix and all four220 test method bodies preserved. Four additional real App methods control the two original read orders, view override and later default change. Noga SOURCE_CLEAR; all eight App methods NOT_RUN, no compiler/mounted/native acceptance.
+- Evidence: docs/validation/20261213-v3-set-view-scope/CATALOG_DEFAULT.md and CATALOG_SOURCE_CHECKS.json. Normal separate commit/revert preserves the previous captured-view correction.
+
+
+## 2026-12-13 V3: original template menu hosting-controller containment
+
+- Scope: retain and contain the existing settings UIHostingController in TemplateEditingViewController.swift; two new App component tests and exact source handoff. Base 153fcbb2 preserves both preceding Set corrections.
+- Authority: explicit owner V3 development/publication instruction and Shira's original document/navigation assignment; current root AGENTS.md supersedes historical per-file approval waits.
+- Original preimage: all 4,006B are identical in official Anytype 7f4faf14b1d14274564a182c223d408527ce028f and current base 153fcbb2a14245324580f768e23dad255dd2fe05, SHA256 22613437a5a93a16b28feb45c428817e7846004ac2cf1cc7f606a092717b5653.
+- Defect: setupView retained only hostingController.view, while setupLayout inserted that view without a child-controller relationship. The original embedded editor was properly contained, but the original settings-menu controller was not. This is source evidence, not a device-observed sheet failure.
+- Fix: retain the existing controller, addChild before original view insertion, then didMove(toParent:). Original menu implementation, sheet routes, constraints, editor, selection control and weak output remain unchanged. A wrapper cannot reach this private locally-created controller without replacing the original screen.
+- Verification: literal inverse restores every preimage byte; all 286,175B of the prior register remain. Two actual UIKit component methods check child/view relationships, repeated load and the original released-output path. Both NOT_RUN; no native sheet/lifetime-after-dismissal or visual acceptance. Focused peer review requested separately.
+- Handoff: docs/validation/20261213-v3-template-menu-containment. No SDK/pins, acceptance controllers, original fixtures, Mac checkout or simulator changes. Revert the isolated commit for rollback; no data transformation.

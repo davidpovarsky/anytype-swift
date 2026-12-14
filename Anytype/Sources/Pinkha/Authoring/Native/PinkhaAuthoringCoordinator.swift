@@ -643,6 +643,53 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
+    func makeFootnoteNavigator(
+        id: UUID,
+        presentationIsCurrent: @escaping @MainActor () -> Bool
+    ) throws -> PinkhaNativeFootnoteNavigator {
+        try authorizeRead()
+        guard let editor else { throw Failure.staleDocument }
+        return try PinkhaNativeFootnoteNavigator(id: id, controller: self, editor: editor,
+            presentationIsCurrent: presentationIsCurrent,
+            navigateBody: { [weak self] request in
+                guard let self else { throw Failure.staleDocument }
+                try self.navigateFootnoteNavigatorBody(request)
+            })
+    }
+
+    private func navigateFootnoteNavigatorBody(
+        _ request: PinkhaNativeFootnoteNavigator.BodyNavigation
+    ) throws {
+        try authorizeRead()
+        try request.validateBeforeDismissal()
+        let generation = beginNavigation()
+        performAfterDismiss(forNavigation: generation) { [self] in
+            guard generation == navigationGeneration else { return }
+            navigationTask = Task { @MainActor [weak self] in
+                guard let self else { return }
+                defer {
+                    if generation == self.navigationGeneration {
+                        self.navigationTask = nil
+                        self.dismissalHandoffGeneration = nil
+                    }
+                }
+                do {
+                    try await request.revealAfterActualDismissal {
+                        try self.authorizeRead()
+                        guard generation == self.navigationGeneration else {
+                            throw CancellationError()
+                        }
+                    }
+                } catch is CancellationError {
+                    // The existing owner cancellation remains authoritative.
+                } catch {
+                    guard generation == self.navigationGeneration else { return }
+                    self.showNativeMessage(PinkhaAuthoringMessages.message(for: error))
+                }
+            }
+        }
+    }
+
     private static func blockID(input: UIView, editor: EditorPageController) -> String? {
         var parent: UIView? = input
         while let current = parent {
@@ -678,6 +725,7 @@ final class PinkhaAuthoringController: ObservableObject {
 
 private enum PinkhaAuthoringDestination: String, Identifiable {
     case research, references, history, quickIdeas, footnotes, sidebar, export
+    case footnoteNavigator
     var id: Self { self }
 }
 
@@ -688,6 +736,7 @@ private struct PinkhaAuthoringWorkspaceView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var destination: PinkhaAuthoringDestination?
     @State private var research: PinkhaResearchWorkspaceModel?
+    @State private var footnoteNavigator: PinkhaNativeFootnoteNavigator?
 
     var body: some View {
         NavigationStack {
@@ -701,6 +750,29 @@ private struct PinkhaAuthoringWorkspaceView: View {
                 }
                 Section(tr("כתיבה", "Writing")) {
                     item(.footnotes, "הערות שוליים", "Footnotes", "text.append")
+                    Button {
+                        guard destination == nil else { return }
+                        controller.cancelPendingNavigation()
+                        let id = UUID()
+                        let currentDestination = $destination
+                        let currentNavigator = $footnoteNavigator
+                        do {
+                            let next = try controller.makeFootnoteNavigator(id: id,
+                                presentationIsCurrent: {
+                                    currentDestination.wrappedValue == .footnoteNavigator
+                                        && currentNavigator.wrappedValue?.id == id
+                                        && currentNavigator.wrappedValue?.isRetired == false
+                                })
+                            footnoteNavigator = next
+                            destination = .footnoteNavigator
+                        } catch {
+                            controller.message = PinkhaAuthoringMessages.message(for: error)
+                        }
+                    } label: {
+                        Label(tr("ניווט בהערות שוליים", "Footnote navigator"),
+                              systemImage: "list.number")
+                    }
+                    .accessibilityIdentifier("pinkha.authoring.open.footnoteNavigator")
                     Button { controller.linkExistingWriting() } label: {
                         Label(tr("שלב חידוש או מסמך קיים", "Link existing writing"), systemImage: "link")
                     }
@@ -773,6 +845,10 @@ private struct PinkhaAuthoringWorkspaceView: View {
                 spaceID: controller.document.spaceId, source: controller.session?.currentAssociations.first,
                 metadata: controller.metadata, authorize: { try controller.authorizeWrite() },
                 openObject: { controller.openObject($0, spaceID: $1) }, nativeOwner: controller.nativeOwner)
+        case .footnoteNavigator:
+            if let footnoteNavigator {
+                PinkhaFootnoteNavigatorView(session: footnoteNavigator)
+            }
         case .footnotes:
             PinkhaNativeFootnotesView(model: PinkhaNativeFootnotesController(
                 objectID: controller.document.objectId, spaceID: controller.document.spaceId,

@@ -48,6 +48,7 @@ public struct AnyNativeLibraryView: View {
     private let onRequestClose: @MainActor () async -> Void
     private let lifetime: AnyUIPresentationLifetime
     private let onManageMembers: (@MainActor () -> Void)?
+    private let onOpenSettings: (@MainActor () -> Void)?
 
     public init(client: AnyHTTPClient, session: AnyApplicationSession,
                 objects: AnyNativeObjectCreator, blocks: AnyNativeBlockCreator,
@@ -55,6 +56,7 @@ public struct AnyNativeLibraryView: View {
                 onRequestClose: @escaping @MainActor () async -> Void,
                 lifetime: AnyUIPresentationLifetime, recovery: AnyNativeLibraryRecovery,
                 onManageMembers: (@MainActor () -> Void)? = nil,
+                onOpenSettings: (@MainActor () -> Void)? = nil,
                 personalNavigation: AnyNativePersonalNavigationStore? = nil,
                 sharedHanlinConversationForDocument: AnyLibraryPresentation.SharedHanlinConversationProvider? = nil) {
         _model = State(initialValue: AnyLibraryPresentation(client: client, session: session,
@@ -64,19 +66,22 @@ public struct AnyNativeLibraryView: View {
         _path = State(initialValue: recovery.workspace == session.workspace ? recovery.navigation : [])
         self.onRequestClose = onRequestClose; self.lifetime = lifetime
         self.onManageMembers = onManageMembers
+        self.onOpenSettings = onOpenSettings
     }
 
     /// Reuses the workspace owner's actual library instead of creating another
     /// presentation, service set, or ordinary editor cache.
     public init(presentation: AnyLibraryPresentation,
                 onRequestClose: @escaping @MainActor () async -> Void,
-                onManageMembers: (@MainActor () -> Void)? = nil) {
+                onManageMembers: (@MainActor () -> Void)? = nil,
+                onOpenSettings: (@MainActor () -> Void)? = nil) {
         _model = State(initialValue: presentation)
         _path = State(initialValue: presentation.recovery.workspace == presentation.session.workspace
             ? presentation.recovery.navigation : [])
         self.onRequestClose = onRequestClose
         self.lifetime = presentation.lifetime
         self.onManageMembers = onManageMembers
+        self.onOpenSettings = onOpenSettings
     }
 
     public var body: some View {
@@ -326,6 +331,12 @@ public struct AnyNativeLibraryView: View {
                 }
             }
             ToolbarItemGroup(placement: .topBarTrailing) {
+                if parentID == nil, let onOpenSettings {
+                    Button(action: onOpenSettings) { Image(systemName: "gearshape") }
+                        .accessibilityLabel(Text(AnyUIErrorText.text("הגדרות", "Settings")))
+                        .accessibilityIdentifier("pinkha.native.settings")
+                        .disabled(!lifetime.isActive)
+                }
                 if let onManageMembers {
                     Button(action: onManageMembers) { Image(systemName: "person.2") }
                         .accessibilityLabel(Text(AnyUIErrorText.text("הרשאות והזמנות", "Members and invitations")))

@@ -1,0 +1,402 @@
+{
+  "schema": "original-property-keyboard-new-app-methods-r136-f1",
+  "target": "AnytypeTests",
+  "methodCount": 39,
+  "split": [
+    18,
+    21
+  ],
+  "methods": [
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testObjectArrowsMoveOnlyActualFocusedRenderedButtons",
+      "declarationLine": 12,
+      "bytes": 1062,
+      "sha256": "d15ba8e3ba7cfa5cb4d66e13468ef82a0ab907207e531eaf4857461382b637a5",
+      "completeDeclarationUTF8": "    func testObjectArrowsMoveOnlyActualFocusedRenderedButtons() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let snapshot = h.model.keyboardSnapshot\n            XCTAssertEqual(snapshot.targets.map(\\.rawID), [Array(\"a\".utf8), Array(\"b\".utf8)])\n            let d = PropertyObjectKeyboardDriver(h.model)\n            let first = try XCTUnwrap(snapshot.targets.first)\n            d.adopt(first, snapshot: snapshot)\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.downArrow, source: first, snapshot: snapshot)))\n            XCTAssertEqual(d.focus, snapshot.targets[1])\n            XCTAssertEqual(d.scrolls, [snapshot.targets[1]])\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.upArrow, source: snapshot.targets[1], snapshot: snapshot)))\n            XCTAssertEqual(d.focus, first)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.output.opened.isEmpty)\n            XCTAssertTrue(h.output.deletions.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testObjectReturnConsumesOneOriginalSelectionAndItsRepeat",
+      "declarationLine": 31,
+      "bytes": 1245,
+      "sha256": "53f9161a9fbaca437b76eeeb1310f7180acc996389a1ca5645af83bc1528eba7",
+      "completeDeclarationUTF8": "    func testObjectReturnConsumesOneOriginalSelectionAndItsRepeat() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [])) { h in\n            await h.ready()\n            let snapshot = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: snapshot)\n            h.selected.writes.manual = true\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: snapshot)))\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, phase: .repeat, source: target, snapshot: snapshot)))\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: snapshot)))\n            await objectRelationWait { h.selected.writes.active == 1 }\n            XCTAssertEqual(h.selected.calls, [\"select:a\"])\n            XCTAssertNil(d.focus)\n            XCTAssertNil(h.model.keyboardTarget)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            h.selected.writes.release()\n            await objectRelationWait { !h.model.workflow.isWorking }\n            XCTAssertEqual(h.selected.calls, [\"select:a\"])\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testReadOnlyObjectReturnUsesTheOriginalNormalOpenRoute",
+      "declarationLine": 53,
+      "bytes": 761,
+      "sha256": "ad922727c7ae1b1ae3bb5079c9fa6ac12561a8ab74907d00a25f517463e06aa7",
+      "completeDeclarationUTF8": "    func testReadOnlyObjectReturnUsesTheOriginalNormalOpenRoute() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(editable: false, initialIDs: [\"b\"])) { h in\n            await h.ready()\n            let snapshot = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            XCTAssertEqual(target.rawID, Array(\"b\".utf8))\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: snapshot)\n            _ = d.press(.return, source: target, snapshot: snapshot)\n            XCTAssertEqual(h.output.opened, [h.b.screenData])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testSelectedObjectOpenAndUnlinkAreSeparateOrderedNativeButtons",
+      "declarationLine": 68,
+      "bytes": 1298,
+      "sha256": "05661d9bc59de4ee9eba1cd341ccc1414ab3ffefd81b5e9fbd98bd323f815b23",
+      "completeDeclarationUTF8": "    func testSelectedObjectOpenAndUnlinkAreSeparateOrderedNativeButtons() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"b\", \"a\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let snapshot = h.model.keyboardSnapshot\n            XCTAssertEqual(snapshot.targets.map(\\.role), [.open, .unlink, .open, .unlink])\n            XCTAssertEqual(snapshot.targets.map(\\.rawID), [\n                Array(\"b\".utf8), Array(\"b\".utf8), Array(\"a\".utf8), Array(\"a\".utf8)\n            ])\n            let d = PropertyObjectKeyboardDriver(h.model)\n            let first = try XCTUnwrap(snapshot.targets.first)\n            d.adopt(first, snapshot: snapshot)\n            _ = d.press(.downArrow, source: first, snapshot: snapshot)\n            XCTAssertEqual(d.focus?.role, .unlink)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.output.opened.isEmpty)\n            _ = d.press(.upArrow, source: snapshot.targets[1], snapshot: snapshot)\n            _ = d.press(.return, source: first, snapshot: snapshot)\n            XCTAssertEqual(h.output.opened, [h.b.screenData])\n            XCTAssertEqual(h.selected.ids, [\"b\", \"a\"])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testUnavailableSelectedObjectHasOnlyExplicitUnlinkNotArchive",
+      "declarationLine": 92,
+      "bytes": 1011,
+      "sha256": "523bb1f7c2b3896c0720868d424077a2031e857cd97d87ad51969064267941a7",
+      "completeDeclarationUTF8": "    func testUnavailableSelectedObjectHasOnlyExplicitUnlinkNotArchive() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"missing\"], rows: [])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let snapshot = h.model.keyboardSnapshot\n            XCTAssertEqual(snapshot.targets.map(\\.role), [.unlink])\n            XCTAssertEqual(snapshot.inputs.review.membership, [Array(\"missing\".utf8)])\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: snapshot)\n            _ = d.press(.return, source: target, snapshot: snapshot)\n            await objectRelationWait { h.selected.calls == [\"unlink:missing\"] && !h.model.workflow.isWorking }\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            XCTAssertTrue(h.output.deletions.isEmpty)\n            XCTAssertNil(h.model.unlinkTargetID)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testObjectArrowAtBoundaryDoesNotWrapScrollOrWrite",
+      "declarationLine": 110,
+      "bytes": 670,
+      "sha256": "34594fd54e3df1f47b78b6ab49c319a87fc820a282f0bca99b7cea33801f2212",
+      "completeDeclarationUTF8": "    func testObjectArrowAtBoundaryDoesNotWrapScrollOrWrite() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let snapshot = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: snapshot)\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.upArrow, source: target, snapshot: snapshot)))\n            XCTAssertEqual(d.focus, target)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testObjectTextTabSpaceEscapeDeleteAndModifiedKeysRemainOriginal",
+      "declarationLine": 124,
+      "bytes": 1250,
+      "sha256": "98bc139d192a750aec49905728a1b507907c1d3d4d7ff62ac010958248481edb",
+      "completeDeclarationUTF8": "    func testObjectTextTabSpaceEscapeDeleteAndModifiedKeysRemainOriginal() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let snapshot = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: snapshot)\n            let untouchedKeys: [KeyEquivalent] = [.tab, .escape, .delete, KeyEquivalent(\" \"), KeyEquivalent(\"א\")]\n            for key in untouchedKeys {\n                XCTAssertFalse(propertyKeyboardHandled(d.press(key, source: target, snapshot: snapshot)))\n            }\n            for modifiers in [EventModifiers.shift, .command, .option, .control] {\n                XCTAssertFalse(propertyKeyboardHandled(d.press(.return, modifiers: modifiers, source: target, snapshot: snapshot)))\n            }\n            XCTAssertFalse(propertyKeyboardHandled(d.press(.return, phase: .up, source: target, snapshot: snapshot)))\n            XCTAssertEqual(d.focus, target)\n            XCTAssertEqual(h.model.searchText, \"\")\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(d.scrolls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testSelectArrowsRetainOriginalSelectedFirstCatalogOrderWithoutMutation",
+      "declarationLine": 146,
+      "bytes": 814,
+      "sha256": "0ae351c19f602f84b7846fb136017ebd19106fc2e5d0299802debfb3616f579f",
+      "completeDeclarationUTF8": "    func testSelectArrowsRetainOriginalSelectedFirstCatalogOrderWithoutMutation() async throws {\n        try await withSelectionReviewFixture(ids: [\"b\"]) { f in\n            try await f.load()\n            let snapshot = f.model.keyboardSnapshot\n            XCTAssertEqual(snapshot.targets.map(\\.rawID), [Array(\"b\".utf8), Array(\"a\".utf8)])\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: snapshot)\n            _ = d.press(.downArrow, source: target, snapshot: snapshot)\n            XCTAssertEqual(d.focus, snapshot.targets[1])\n            XCTAssertEqual(d.scrolls, [snapshot.targets[1]])\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertEqual(f.selected.ids, [\"b\"])\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testSelectReturnUsesOneOriginalSelectAndWaitsForItsReturn",
+      "declarationLine": 162,
+      "bytes": 1134,
+      "sha256": "72f48fb97dd6bf09144f11a06079a9b445e4c108c0bcf84fd66a6f1a4ac8ad56",
+      "completeDeclarationUTF8": "    func testSelectReturnUsesOneOriginalSelectAndWaitsForItsReturn() async throws {\n        try await withSelectionReviewFixture(mode: .single, ids: []) { f in\n            try await f.load()\n            let snapshot = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: snapshot)\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: snapshot)))\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, phase: .repeat, source: target, snapshot: snapshot)))\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: snapshot)))\n            let call = try await f.waitForOperation(0)\n            XCTAssertEqual(call, .select(\"a\"))\n            XCTAssertEqual(f.output.closeCount, 0)\n            XCTAssertNil(d.focus)\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.output.closeCount, 1)\n            XCTAssertEqual(f.selected.calls, [.select(\"a\")])\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testUnknownSelectedTagUsesOriginalRemoveSelectedNeverOptionDelete",
+      "declarationLine": 183,
+      "bytes": 990,
+      "sha256": "5ccc3b0e0aa70724a185eef9a9c8aa56102ce898de47a849482b2f7866c20787",
+      "completeDeclarationUTF8": "    func testUnknownSelectedTagUsesOriginalRemoveSelectedNeverOptionDelete() async throws {\n        try await withSelectionReviewFixture(ids: [\"missing\"]) { f in\n            try await f.load(catalog: [])\n            try await f.showSelected(labels: [])\n            let snapshot = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            XCTAssertEqual(target.role, .remove)\n            XCTAssertEqual(target.position, 0)\n            XCTAssertNil(snapshot.inputs.review.rows.first?.option)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: snapshot)\n            _ = d.press(.return, source: target, snapshot: snapshot)\n            let call = try await f.waitForOperation(0)\n            XCTAssertEqual(call, .removeSelected(\"missing\"))\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.selected.calls, [.removeSelected(\"missing\")])\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testDuplicateSelectedTagIDsKeepDistinctOriginalRenderedPositions",
+      "declarationLine": 203,
+      "bytes": 910,
+      "sha256": "cf19acf72795e78e9da6c5b1a65ff3c7a23cb496ea03ef333eb7577c2a341600",
+      "completeDeclarationUTF8": "    func testDuplicateSelectedTagIDsKeepDistinctOriginalRenderedPositions() async throws {\n        try await withSelectionReviewFixture(ids: [\"a\", \"a\", \"\"]) { f in\n            try await f.load()\n            try await f.showSelected(labels: [statusTagOption(\"a\")])\n            let snapshot = f.model.keyboardSnapshot\n            XCTAssertEqual(snapshot.inputs.review.rows.map(\\.id), [0, 1, 2])\n            XCTAssertEqual(snapshot.targets.map(\\.position), [0, 1])\n            XCTAssertEqual(snapshot.targets.map(\\.rawID), [Array(\"a\".utf8), Array(\"a\".utf8)])\n            let first = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(first, snapshot: snapshot)\n            _ = d.press(.downArrow, source: first, snapshot: snapshot)\n            XCTAssertEqual(d.focus?.position, 1)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testSelectedTagFilterKeepsFullMembershipInTheKeyboardWitness",
+      "declarationLine": 220,
+      "bytes": 1019,
+      "sha256": "821424eff36f08eeeb11d8f797bf08e4efb9459adf0c5397c306206cfa90a4c1",
+      "completeDeclarationUTF8": "    func testSelectedTagFilterKeepsFullMembershipInTheKeyboardWitness() async throws {\n        try await withSelectionReviewFixture(ids: [\"a\", \"b\"]) { f in\n            try await f.load()\n            try await f.showSelected(labels: [\n                statusTagOption(\"a\", text: \"Alpha\"), statusTagOption(\"b\", text: \"Beta\")\n            ])\n            try await f.setQuery(\"Beta\")\n            let snapshot = f.model.keyboardSnapshot\n            XCTAssertEqual(snapshot.inputs.rawSelectedIDs, [Array(\"a\".utf8), Array(\"b\".utf8)])\n            XCTAssertEqual(snapshot.targets.map(\\.rawID), [Array(\"b\".utf8)])\n            XCTAssertEqual(snapshot.targets.first?.position, 1)\n            let d = PropertySelectKeyboardDriver(f.model)\n            let target = try XCTUnwrap(snapshot.targets.first)\n            d.adopt(target, snapshot: snapshot)\n            _ = d.press(.downArrow, source: target, snapshot: snapshot)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testSelectTextIMEAndModifiedKeysAreNotIntercepted",
+      "declarationLine": 240,
+      "bytes": 1072,
+      "sha256": "ec2ae12436737778e67a70b0eb1a88557ad9cdd04efd684bfd1082889851866c",
+      "completeDeclarationUTF8": "    func testSelectTextIMEAndModifiedKeysAreNotIntercepted() async throws {\n        try await withSelectionReviewFixture(ids: []) { f in\n            try await f.load()\n            let snapshot = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: snapshot)\n            let untouchedKeys: [KeyEquivalent] = [.tab, .escape, .delete, KeyEquivalent(\" \"), KeyEquivalent(\"中\")]\n            for key in untouchedKeys {\n                XCTAssertFalse(propertyKeyboardHandled(d.press(key, source: target, snapshot: snapshot)))\n            }\n            XCTAssertFalse(propertyKeyboardHandled(d.press(.downArrow, modifiers: .shift, source: target, snapshot: snapshot)))\n            XCTAssertFalse(propertyKeyboardHandled(d.press(.return, phase: .up, source: target, snapshot: snapshot)))\n            XCTAssertEqual(d.focus, target)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertEqual(f.model.searchText, \"\")\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testReadOnlySelectedTagsHaveNoKeyboardRemovalTargetOrWriterAdmission",
+      "declarationLine": 261,
+      "bytes": 651,
+      "sha256": "dce4b496cacaf00f82a1682c805f720c99a8a890bca728160a6b2fd86114a211",
+      "completeDeclarationUTF8": "    func testReadOnlySelectedTagsHaveNoKeyboardRemovalTargetOrWriterAdmission() async throws {\n        try await withSelectionReviewFixture(editable: false, ids: [\"a\"]) { f in\n            try await f.load()\n            try await f.showSelected(labels: [statusTagOption(\"a\")])\n            XCTAssertEqual(f.model.selectionReviewSnapshot.rows.map(\\.optionID), [\"a\"])\n            XCTAssertTrue(f.model.keyboardSnapshot.targets.isEmpty)\n            XCTAssertFalse(f.model.canMutate)\n            XCTAssertFalse(f.actions().remove(try XCTUnwrap(f.model.selectionReviewSnapshot.rows.first)))\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testEmptyObjectSearchConsumesOldReturnWithoutFocusScrollOrWrite",
+      "declarationLine": 273,
+      "bytes": 947,
+      "sha256": "7005d76307ddd1f7618a648d997e235f0504ef2c33b0f10deb0a7830e6f9da36",
+      "completeDeclarationUTF8": "    func testEmptyObjectSearchConsumesOldReturnWithoutFocusScrollOrWrite() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [])) { h in\n            await h.ready()\n            let old = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: old)\n            h.search.catalog = []\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertTrue(h.model.options.isEmpty)\n            XCTAssertTrue(h.model.keyboardSnapshot.targets.isEmpty)\n            d.inputsChanged(snapshot: h.model.keyboardSnapshot)\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: old)))\n            XCTAssertNil(d.focus)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testDuplicatePreloadedObjectRowsNeverShareOneNativeKeyboardTarget",
+      "declarationLine": 292,
+      "bytes": 582,
+      "sha256": "499c4a177d25cff8d759cda5bdd4bc72a82be1254616a37c614bb6ab5fe3351a",
+      "completeDeclarationUTF8": "    func testDuplicatePreloadedObjectRowsNeverShareOneNativeKeyboardTarget() async throws {\n        let repeated = objectRelationOption(\"duplicate\")\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(\n            editable: false, preloaded: [repeated, repeated]\n        )) { h in\n            await h.ready()\n            XCTAssertEqual(h.model.options, [repeated, repeated])\n            XCTAssertTrue(h.model.keyboardSnapshot.targets.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.output.opened.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testDuplicateCatalogTagRowsRemainUnchangedButAreNotAmbiguousFocusTargets",
+      "declarationLine": 305,
+      "bytes": 621,
+      "sha256": "31c631fe1090649b197c11db47955cb619dc6da3e0cdd038be7f8858ef48c586",
+      "completeDeclarationUTF8": "    func testDuplicateCatalogTagRowsRemainUnchangedButAreNotAmbiguousFocusTargets() async throws {\n        try await withSelectionReviewFixture(ids: []) { f in\n            try await f.load(catalog: [statusTagOption(\"a\"), statusTagOption(\"a\"), statusTagOption(\"b\")])\n            let snapshot = f.model.keyboardSnapshot\n            XCTAssertEqual(snapshot.inputs.review.catalogOptions.map(\\.id), [\"a\", \"a\", \"b\"])\n            XCTAssertEqual(snapshot.targets.map(\\.rawID), [Array(\"b\".utf8)])\n            XCTAssertEqual(snapshot.targets.map(\\.position), [2])\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardNavigationTests.swift",
+      "class": "PropertySelectionKeyboardNavigationTests",
+      "method": "testRecognizedReturnWithoutCurrentNativeFocusIsHandledButCannotActivate",
+      "declarationLine": 316,
+      "bytes": 654,
+      "sha256": "9c618668d1388bb8b264e1c9cb926dd1642f23f916d570729f252fa8eee5aca1",
+      "completeDeclarationUTF8": "    func testRecognizedReturnWithoutCurrentNativeFocusIsHandledButCannotActivate() async throws {\n        try await withSelectionReviewFixture(ids: []) { f in\n            try await f.load()\n            let snapshot = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: snapshot)\n            d.focus = nil\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: snapshot)))\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertTrue(d.scrolls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testObjectQueryABACannotReadmitAnEarlierFocusedReturn",
+      "declarationLine": 13,
+      "bytes": 979,
+      "sha256": "7da047338d96102d177f2c0f5f35829bedd54825a0a59ac420a483a24c0baff1",
+      "completeDeclarationUTF8": "    func testObjectQueryABACannotReadmitAnEarlierFocusedReturn() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let old = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: old)\n            h.model.searchText = \"other\"\n            h.model.searchText = \"\"\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertNotEqual(h.model.keyboardSnapshot.context, old.context)\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: old)))\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.output.opened.isEmpty)\n            d.inputsChanged(snapshot: h.model.keyboardSnapshot)\n            XCTAssertNil(d.focus)\n            XCTAssertNil(h.model.keyboardTarget)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testSelectQueryABACannotReadmitAnEarlierFocusedReturn",
+      "declarationLine": 33,
+      "bytes": 873,
+      "sha256": "750b1855ce6b88946baa783f886636269bc60d5df23deffca47234be1588c705",
+      "completeDeclarationUTF8": "    func testSelectQueryABACannotReadmitAnEarlierFocusedReturn() async throws {\n        try await withSelectionReviewFixture(ids: []) { f in\n            try await f.load()\n            let old = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: old)\n            f.model.searchText = \"other\"\n            f.model.searchText = \"\"\n            await f.model.searchTextChanged(request: f.model.searchRequest)\n            XCTAssertNotEqual(f.model.keyboardSnapshot.context, old.context)\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: old)))\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            d.inputsChanged(snapshot: f.model.keyboardSnapshot)\n            XCTAssertNil(d.focus)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testObjectSameQueryRefreshRetiresOldRenderEvenWhenAllRowsReturnEqual",
+      "declarationLine": 51,
+      "bytes": 899,
+      "sha256": "86a540b097555bb9fadc675c5c9621d37a2188389b3fdcd56365c70432712c0a",
+      "completeDeclarationUTF8": "    func testObjectSameQueryRefreshRetiresOldRenderEvenWhenAllRowsReturnEqual() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let old = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: old)\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertEqual(old.inputs.catalog.options, h.model.keyboardSnapshot.inputs.catalog.options)\n            XCTAssertNotEqual(old.context, h.model.keyboardSnapshot.context)\n            _ = d.press(.downArrow, source: target, snapshot: old)\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testSelectSameQueryRefreshRetiresOldRenderEvenWhenAllRowsReturnEqual",
+      "declarationLine": 68,
+      "bytes": 905,
+      "sha256": "11d81888bdf645e9218aec7e374ae4da1711e6770d3a49f942b5968a834efaba",
+      "completeDeclarationUTF8": "    func testSelectSameQueryRefreshRetiresOldRenderEvenWhenAllRowsReturnEqual() async throws {\n        try await withSelectionReviewFixture(ids: []) { f in\n            try await f.load()\n            let old = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: old)\n            await f.model.searchTextChanged(request: f.model.searchRequest)\n            XCTAssertEqual(old.inputs.review.catalogOptions, f.model.keyboardSnapshot.inputs.review.catalogOptions)\n            XCTAssertNotEqual(old.context, f.model.keyboardSnapshot.context)\n            _ = d.press(.downArrow, source: target, snapshot: old)\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testHiddenObjectMembershipChangeInvalidatesAFilteredVisibleAction",
+      "declarationLine": 85,
+      "bytes": 1174,
+      "sha256": "3bf361eae03ff7e0e95a2f38f78f176f1d6f84f7705e90bfd259133e8ebd2a80",
+      "completeDeclarationUTF8": "    func testHiddenObjectMembershipChangeInvalidatesAFilteredVisibleAction() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(\n            initialIDs: [\"a\", \"b\"],\n            rows: [objectRelationOption(\"a\", title: \"Alpha\"), objectRelationOption(\"b\", title: \"Beta\")]\n        )) { h in\n            await h.ready()\n            h.model.searchText = \"Alpha\"\n            await enterObjectSelectionReview(h)\n            let old = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first { $0.role == .unlink })\n            XCTAssertEqual(old.inputs.review.visibleRows.map(\\.id), [\"a\"])\n            XCTAssertEqual(old.inputs.review.membership, [Array(\"a\".utf8), Array(\"b\".utf8)])\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: old)\n            h.selected.emit([\"a\", \"hidden-replacement\"])\n            await objectRelationWait { h.model.selectedOptionsIds == [\"a\", \"hidden-replacement\"] }\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertNil(h.model.unlinkTargetID)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testHiddenTagMembershipChangeInvalidatesAFilteredVisibleRemoval",
+      "declarationLine": 107,
+      "bytes": 852,
+      "sha256": "c3ed6d3912c8ebb166d3d8935537bad96a135f28f4bfa3386558c939952aa46e",
+      "completeDeclarationUTF8": "    func testHiddenTagMembershipChangeInvalidatesAFilteredVisibleRemoval() async throws {\n        try await withSelectionReviewFixture(ids: [\"a\", \"b\"]) { f in\n            try await f.load()\n            try await f.showSelected(labels: [\n                statusTagOption(\"a\", text: \"Alpha\"), statusTagOption(\"b\", text: \"Beta\")\n            ])\n            try await f.setQuery(\"Alpha\")\n            let old = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: old)\n            try await f.publish([\"a\", \"hidden-replacement\"])\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertEqual(f.selected.ids, [\"a\", \"hidden-replacement\"])\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testSameObjectIDWithChangedRenderedPayloadCannotUseOldFocus",
+      "declarationLine": 125,
+      "bytes": 1095,
+      "sha256": "a86d7c0e188bdd930b2ab5a1f150df1126d4cd20b6f8dbb5872618c9a4305d6e",
+      "completeDeclarationUTF8": "    func testSameObjectIDWithChangedRenderedPayloadCannotUseOldFocus() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let old = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: old)\n            let changedSpace = ScreenData.editor(.type(EditorTypeObject(objectId: \"a\", spaceId: \"changed-space\")))\n            h.search.catalog = [objectRelationOption(\"a\", title: \"Replacement label\", normal: changedSpace), h.b]\n            await h.model.searchTextChanged(h.model.searchKey)\n            XCTAssertNotEqual(old.inputs.catalog.options, h.model.keyboardSnapshot.inputs.catalog.options)\n            XCTAssertNotEqual(old.inputs.catalog.rawSpaces, h.model.keyboardSnapshot.inputs.catalog.rawSpaces)\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.output.opened.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testSameTagIDWithChangedRenderedPayloadCannotUseOldFocus",
+      "declarationLine": 143,
+      "bytes": 818,
+      "sha256": "2ffdafad2e02d4686bb7afad454da47cf32af6e8f4909f5aa924a38659485b1a",
+      "completeDeclarationUTF8": "    func testSameTagIDWithChangedRenderedPayloadCannotUseOldFocus() async throws {\n        try await withSelectionReviewFixture(ids: []) { f in\n            try await f.load()\n            let old = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: old)\n            await f.search.setCatalog([statusTagOption(\"a\", text: \"Replacement label\"), statusTagOption(\"b\")])\n            await f.model.searchTextChanged(request: f.model.searchRequest)\n            XCTAssertNotEqual(old.inputs.review.catalogOptions, f.model.keyboardSnapshot.inputs.review.catalogOptions)\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testObjectCoveredRenderRetiresFocusWithoutAnAdmissionWitness",
+      "declarationLine": 158,
+      "bytes": 1298,
+      "sha256": "258de44ce5f2c3728fb710f9e24e3996b124fd5dd098f8634f38890e73f67bd7",
+      "completeDeclarationUTF8": "    func testObjectCoveredRenderRetiresFocusWithoutAnAdmissionWitness() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let old = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: old)\n            h.model.onOptionDelete(h.a)\n            XCTAssertEqual(h.output.deletions.count, 1)\n            XCTAssertFalse(h.model.workflow.canPublish)\n            let covered = h.model.keyboardSnapshot\n            XCTAssertEqual(covered.context, old.context)\n            XCTAssertTrue(covered.targets.isEmpty)\n            XCTAssertTrue(d.loseFocus(snapshot: covered))\n            XCTAssertNil(h.model.keyboardTarget)\n            h.output.deletions[0](false)\n            XCTAssertTrue(h.model.workflow.canPublish)\n            // No artificial appear/resume event restores the old keyboard key.\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n            XCTAssertNil(d.focus)\n            XCTAssertNotEqual(h.model.keyboardSnapshot.context, old.context)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testSelectCoveredFocusLossSurvivesHideAndActualChildDismissal",
+      "declarationLine": 184,
+      "bytes": 1409,
+      "sha256": "9f12ae84a9d70c5bf850c5fe8f4084f424d14d35ed6ebabf310504a3b94f69c6",
+      "completeDeclarationUTF8": "    func testSelectCoveredFocusLossSurvivesHideAndActualChildDismissal() async throws {\n        try await withSelectionReviewFixture(ids: [\"a\"]) { f in\n            try await f.load()\n            try await f.showSelected(labels: [statusTagOption(\"a\")])\n            let old = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: old)\n            let childID = UUID()\n            XCTAssertTrue(f.workflow.presentChild(id: childID))\n            XCTAssertTrue(f.workflow.childDidAppear(id: childID))\n            let covered = f.model.keyboardSnapshot\n            XCTAssertEqual(covered.context, old.context)\n            XCTAssertTrue(covered.targets.isEmpty)\n            XCTAssertTrue(d.loseFocus(snapshot: covered))\n            XCTAssertNil(f.model.keyboardTarget)\n            f.workflow.requestChildDismissal(id: childID)\n            f.workflow.childDidDisappear(id: childID)\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            f.workflow.childDidDismiss(id: childID)\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertNil(d.focus)\n            XCTAssertNotEqual(f.model.keyboardSnapshot.context, old.context)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testObjectLiveFocusGetterPreventsOldRowFromActivatingAnotherFocusedRow",
+      "declarationLine": 212,
+      "bytes": 745,
+      "sha256": "468c9bc39dda1a3dfa526a6c676681d69a101b6a4a6c3adfa09f2a2a10f722e4",
+      "completeDeclarationUTF8": "    func testObjectLiveFocusGetterPreventsOldRowFromActivatingAnotherFocusedRow() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let snapshot = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: snapshot)\n            d.focus = snapshot.targets[1]\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: snapshot)))\n            XCTAssertEqual(d.focus, snapshot.targets[1])\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(d.scrolls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testObjectReentrantFocusMovementCannotScrollAnObsoleteQuery",
+      "declarationLine": 227,
+      "bytes": 731,
+      "sha256": "dce0b5313cdb9327ab4f68220cb4a9475f8f5a5c1b330c1da95525a913883443",
+      "completeDeclarationUTF8": "    func testObjectReentrantFocusMovementCannotScrollAnObsoleteQuery() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let snapshot = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: snapshot)\n            d.onSetFocus = { _ in h.model.searchText = \"changed during focus\" }\n            _ = d.press(.downArrow, source: target, snapshot: snapshot)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            XCTAssertNil(h.model.keyboardTarget)\n            XCTAssertTrue(h.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testSelectReentrantFocusMovementCannotScrollAnObsoleteMode",
+      "declarationLine": 242,
+      "bytes": 761,
+      "sha256": "98ac0f00c0c0c81ae183323537ea8cac6e28f770bbc95bf1a30fec68495b3a68",
+      "completeDeclarationUTF8": "    func testSelectReentrantFocusMovementCannotScrollAnObsoleteMode() async throws {\n        try await withSelectionReviewFixture(ids: [\"a\"]) { f in\n            try await f.load()\n            let snapshot = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: snapshot)\n            d.onSetFocus = { _ in _ = f.actions().setSelectedOnly(true) }\n            _ = d.press(.downArrow, source: target, snapshot: snapshot)\n            XCTAssertTrue(f.model.isShowingSelected)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            XCTAssertNil(f.model.keyboardTarget)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testObjectReturnRechecksAfterNativeFocusClearBeforeAnyOriginalAction",
+      "declarationLine": 258,
+      "bytes": 721,
+      "sha256": "78f3269c24fbaff7e53b204b174f39b834edd5ab0b62f16f67b1aa616cb2bf96",
+      "completeDeclarationUTF8": "    func testObjectReturnRechecksAfterNativeFocusClearBeforeAnyOriginalAction() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness()) { h in\n            await h.ready()\n            let snapshot = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: snapshot)\n            d.onSetFocus = { _ in h.model.presentationDidDisappear() }\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: snapshot)))\n            XCTAssertTrue(h.selected.calls.isEmpty)\n            XCTAssertTrue(h.output.opened.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testSelectReturnRechecksAfterNativeFocusClearBeforeAnyOriginalAction",
+      "declarationLine": 272,
+      "bytes": 698,
+      "sha256": "711ddabf9d6b7bbf93a9a90ae326d3fd0d4da6b810fa97330b66bdc3703ed267",
+      "completeDeclarationUTF8": "    func testSelectReturnRechecksAfterNativeFocusClearBeforeAnyOriginalAction() async throws {\n        try await withSelectionReviewFixture(ids: []) { f in\n            try await f.load()\n            let snapshot = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(snapshot.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: snapshot)\n            d.onSetFocus = { _ in f.model.searchText = \"new query\" }\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: snapshot)))\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertNil(f.model.keyboardTarget)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testStaleSelectFocusAndInputCallbacksCannotClearAnotherModelsNativeFocus",
+      "declarationLine": 286,
+      "bytes": 1490,
+      "sha256": "16e3f73c4708e7c077737b1cf7fdf7138a04f5d47f5e687c6b788672a3d9c6f9",
+      "completeDeclarationUTF8": "    func testStaleSelectFocusAndInputCallbacksCannotClearAnotherModelsNativeFocus() async throws {\n        try await withSelectionReviewFixture(ids: []) { first in\n            try await withSelectionReviewFixture(ids: []) { second in\n                try await first.load()\n                try await second.load()\n                let old = first.model.keyboardSnapshot\n                let current = second.model.keyboardSnapshot\n                let oldTarget = try XCTUnwrap(old.targets.first)\n                let currentTarget = try XCTUnwrap(current.targets.first)\n                let a = PropertySelectKeyboardDriver(first.model)\n                let b = PropertySelectKeyboardDriver(second.model)\n                a.adopt(oldTarget, snapshot: old)\n                b.adopt(currentTarget, snapshot: current)\n                XCTAssertFalse(SelectPropertyListView.keyboardFocusDidChange(\n                    snapshot: old, model: first.model, actualFocus: { b.focus }\n                ))\n                XCTAssertFalse(SelectPropertyListView.keyboardInputsDidChange(\n                    snapshot: old, model: first.model, actualFocus: { b.focus },\n                    setFocus: { b.focus = $0 }\n                ))\n                XCTAssertEqual(b.focus, currentTarget)\n                XCTAssertEqual(second.model.keyboardTarget, currentTarget)\n                XCTAssertTrue(first.selected.calls.isEmpty)\n                XCTAssertTrue(second.selected.calls.isEmpty)\n            }\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testKeyboardUnlinkFailurePreservesOriginalPendingIDAndUncertainOutcome",
+      "declarationLine": 314,
+      "bytes": 1273,
+      "sha256": "e4264015b7278d37431e26278213426d91327d2b4e934f95cae31bedc2079883",
+      "completeDeclarationUTF8": "    func testKeyboardUnlinkFailurePreservesOriginalPendingIDAndUncertainOutcome() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"a\", \"b\"])) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let old = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first { $0.role == .unlink })\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: old)\n            h.selected.writes.manual = true\n            _ = d.press(.return, source: target, snapshot: old)\n            await objectRelationWait { h.selected.writes.active == 1 && h.selected.ids == [\"b\"] }\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            h.selected.writes.release(.failure(CancellationError()))\n            await objectRelationWait { !h.model.workflow.isWorking }\n            XCTAssertTrue(h.model.workflow.hasUncertainOutcome)\n            XCTAssertEqual(h.model.unlinkTargetID, \"a\")\n            XCTAssertEqual(h.selected.ids, [\"b\"])\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n            XCTAssertTrue(h.actions.archiveCalls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testKeyboardTagWriteFailureDoesNotRollbackOrTreatPublisherAsAcknowledgement",
+      "declarationLine": 337,
+      "bytes": 1002,
+      "sha256": "031015ebc20fce4d2802681e4ba8a45dfbb88525e957f9abc193865d97adcf70",
+      "completeDeclarationUTF8": "    func testKeyboardTagWriteFailureDoesNotRollbackOrTreatPublisherAsAcknowledgement() async throws {\n        try await withSelectionReviewFixture(ids: [\"a\"]) { f in\n            try await f.load()\n            try await f.showSelected(labels: [statusTagOption(\"a\")])\n            let old = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: old)\n            _ = d.press(.return, source: target, snapshot: old)\n            _ = try await f.waitForOperation(0)\n            XCTAssertEqual(f.selected.ids, [])\n            try f.selected.fail(0)\n            try await f.waitForIdle()\n            XCTAssertTrue(f.workflow.outcomeUnconfirmed)\n            XCTAssertFalse(f.model.canMutate)\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertEqual(f.selected.calls, [.removeSelected(\"a\")])\n            XCTAssertEqual(f.selected.ids, [])\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testKeyboardUnlinkReturnAfterRealVMReplacementUsesOriginalSharedContinuation",
+      "declarationLine": 358,
+      "bytes": 2958,
+      "sha256": "5e4592ff0b2e237d9768b6a58c9ed760548f86d211b47d86546481b93c839d7e",
+      "completeDeclarationUTF8": "    func testKeyboardUnlinkReturnAfterRealVMReplacementUsesOriginalSharedContinuation() async throws {\n        try await withObjectSelectionReviewHarness(ObjectRelationHarness(initialIDs: [\"a\", \"b\"], coordinated: true)) { h in\n            await h.ready()\n            await enterObjectSelectionReview(h)\n            let parent = try XCTUnwrap(h.coordinator)\n            let old = h.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first { $0.role == .unlink })\n            let d = PropertyObjectKeyboardDriver(h.model)\n            d.adopt(target, snapshot: old)\n            h.selected.writes.manual = true\n            _ = d.press(.return, source: target, snapshot: old)\n            await objectRelationWait { h.selected.writes.active == 1 && h.model.selectedOptionsIds == [\"b\"] }\n            h.model.presentationDidDisappear()\n            await objectRelationWait { h.readerReturned == h.readers.count }\n            let replacement = ObjectPropertyListViewModel(\n                data: parent.data, output: parent, workflow: parent.workflow,\n                selectedOptionsModel: h.selected, objectActionsService: h.actions\n            )\n            replacement.presentationDidAppear()\n            let reader = Task { await replacement.startSelectedOptionsSubscription(replacement.readerKey) }\n            await objectRelationWait { replacement.hasSelectionSnapshot && replacement.selectedOptionsIds == [\"b\"] }\n            replacement.setReviewMode(.selected)\n            await replacement.searchTextChanged(replacement.searchKey)\n            h.selected.writes.release()\n            await objectRelationWait { !parent.workflow.isWorking }\n            do {\n                XCTAssertTrue(parent.workflow.originalOperationReturned)\n                XCTAssertTrue(parent.workflow.canAdmit)\n                XCTAssertNil(replacement.unlinkTargetID)\n                XCTAssertNil(replacement.keyboardTarget)\n                XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n                _ = d.press(.return, source: target, snapshot: old)\n                XCTAssertEqual(h.selected.calls, [\"unlink:a\"])\n                await replacement.searchTextChanged(replacement.searchKey)\n                let current = replacement.keyboardSnapshot\n                let currentTarget = try XCTUnwrap(current.targets.first)\n                let newDriver = PropertyObjectKeyboardDriver(replacement)\n                newDriver.adopt(currentTarget, snapshot: current)\n                XCTAssertFalse(ObjectPropertyListView.keyboardFocusDidChange(\n                    snapshot: old, model: h.model, actualFocus: { newDriver.focus }\n                ))\n                XCTAssertEqual(newDriver.focus, currentTarget)\n            } catch {\n                replacement.presentationDidDisappear()\n                await reader.value\n                throw error\n            }\n            replacement.presentationDidDisappear()\n            await reader.value\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testTagVMReplacementBeforeOriginalWriteReturnDoesNotReuseOldKeyboardIdentity",
+      "declarationLine": 410,
+      "bytes": 1086,
+      "sha256": "4398f40b204332ecd80c7af439179ebe534368bb138acc7d3c7320c34888c76a",
+      "completeDeclarationUTF8": "    func testTagVMReplacementBeforeOriginalWriteReturnDoesNotReuseOldKeyboardIdentity() async throws {\n        try await withSelectionReviewFixture(ids: []) { f in\n            try await f.load()\n            let old = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            d.adopt(target, snapshot: old)\n            _ = d.press(.return, source: target, snapshot: old)\n            _ = try await f.waitForOperation(0)\n            let previous = try await f.replaceModel()\n            XCTAssertTrue(previous === d.model)\n            XCTAssertNil(f.model.keyboardTarget)\n            XCTAssertNotEqual(f.model.keyboardSnapshot.context.ownerID, old.context.ownerID)\n            _ = d.press(.return, source: target, snapshot: old)\n            XCTAssertEqual(f.selected.calls, [.select(\"a\")])\n            try f.selected.complete(0)\n            try await f.waitForIdle()\n            XCTAssertEqual(f.selected.calls, [.select(\"a\")])\n            XCTAssertEqual(f.output.closeCount, 0)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    },
+    {
+      "repositoryPath": "AnytypeTests/PropertySelectionKeyboardLifetimeTests.swift",
+      "class": "PropertySelectionKeyboardLifetimeTests",
+      "method": "testCanonicallyEquivalentRawMembershipABARetiresRetainedKeyboardReturn",
+      "declarationLine": 432,
+      "bytes": 2220,
+      "sha256": "69cb0b0629474d958c0fbf338c90cd0484576c8723c990ec432ad44bbb4dd223",
+      "completeDeclarationUTF8": "    func testCanonicallyEquivalentRawMembershipABARetiresRetainedKeyboardReturn() async throws {\n        let composed = \"opaque-\\u{00E9}\"\n        let decomposed = \"opaque-e\\u{0301}\"\n        XCTAssertEqual(composed, decomposed)\n        XCTAssertNotEqual(Array(composed.utf8), Array(decomposed.utf8))\n        try await withSelectionReviewFixture(ids: [composed]) { f in\n            try await f.load()\n            let old = f.model.keyboardSnapshot\n            let target = try XCTUnwrap(old.targets.first)\n            let d = PropertySelectKeyboardDriver(f.model)\n            XCTAssertTrue(d.adopt(target, snapshot: old))\n\n            // Use the actual original publisher and wait for byte-exact delivery.\n            // The preserved fixture publish helper compares canonical Strings.\n            f.selected.publish([decomposed])\n            try await waitForStatusTag(\"decomposed raw selected membership\") {\n                f.model.selectedOptionsIds.map { Array($0.utf8) } == [Array(decomposed.utf8)]\n            }\n            XCTAssertNotEqual(f.model.keyboardSnapshot.context, old.context)\n\n            f.selected.publish([composed])\n            try await waitForStatusTag(\"restored raw selected membership\") {\n                f.model.selectedOptionsIds.map { Array($0.utf8) } == [Array(composed.utf8)]\n            }\n            let current = f.model.keyboardSnapshot\n            XCTAssertEqual(current.inputs.rawSelectedIDs, old.inputs.rawSelectedIDs)\n            XCTAssertNotEqual(current.context, old.context)\n            XCTAssertNil(f.model.keyboardTarget)\n\n            // No intermediate render/focus callback is manufactured for the ABA.\n            // Even a retained native binding cannot reuse the old Return.\n            XCTAssertTrue(propertyKeyboardHandled(d.press(.return, source: target, snapshot: old)))\n            XCTAssertNil(f.workflow.operation)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n            XCTAssertTrue(d.scrolls.isEmpty)\n            XCTAssertEqual(f.selected.ids.map { Array($0.utf8) }, [Array(composed.utf8)])\n            XCTAssertTrue(d.inputsChanged(snapshot: current))\n            XCTAssertNil(d.focus)\n            XCTAssertTrue(f.selected.calls.isEmpty)\n        }\n    }",
+      "runtime": "NOT_RUN"
+    }
+  ],
+  "runtime": "NOT_RUN"
+}

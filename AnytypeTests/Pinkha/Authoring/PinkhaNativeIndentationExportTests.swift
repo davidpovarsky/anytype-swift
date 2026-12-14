@@ -29,7 +29,7 @@ final class PinkhaNativeIndentationExportTests: XCTestCase {
         var options = BinaryEncodingOptions()
         options.useDeterministicOrdering = true
         let before = try infos.map {
-            try BlockInformationConverter.convert(information: $0).serializedData(options: options)
+            try XCTUnwrap(BlockInformationConverter.convert(information: $0)).serializedData(options: options)
         }
         let values = PinkhaNativeExportSnapshot.exportIndentations(in: infos)
         XCTAssertNil(values["root"])
@@ -51,7 +51,7 @@ final class PinkhaNativeIndentationExportTests: XCTestCase {
             XCTAssertEqual(value.number, expected)
         }
         let after = try infos.map {
-            try BlockInformationConverter.convert(information: $0).serializedData(options: options)
+            try XCTUnwrap(BlockInformationConverter.convert(information: $0)).serializedData(options: options)
         }
         XCTAssertEqual(after, before)
     }
@@ -83,11 +83,11 @@ final class PinkhaNativeIndentationExportTests: XCTestCase {
         let text = BlockText(text: "מקור " + id, marks: .init(), color: nil,
                              contentType: style, checked: false, iconEmoji: "", iconImage: "")
         return BlockInformation(id: id, content: .text(text), backgroundColor: nil,
-            horizontalAlignment: .left, childrenIds: children, configurationData: .init(), fields: [:])
+            horizontalAlignment: .left, childrenIds: children, configurationData: .init(backgroundColor: nil), fields: [:])
     }
 
     private func meta(_ id: String, children: [String]) -> BlockInformation {
         BlockInformation(id: id, content: .layout(.init(style: .div)), backgroundColor: nil,
-            horizontalAlignment: .left, childrenIds: children, configurationData: .init(), fields: [:])
+            horizontalAlignment: .left, childrenIds: children, configurationData: .init(backgroundColor: nil), fields: [:])
     }
 }

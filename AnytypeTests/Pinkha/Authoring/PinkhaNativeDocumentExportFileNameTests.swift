@@ -167,7 +167,7 @@ final class PinkhaNativeDocumentExportFileNameTests: XCTestCase {
         let expectedDocument = try XCTUnwrap(PDFDocument(data: original))
         XCTAssertEqual(actualDocument.pageCount, expectedDocument.pageCount)
         XCTAssertEqual(actualDocument.pageCount, 1, "This is a deliberately short genuine document.")
-        let actualTitle = actualDocument.documentAttributes?[.titleAttribute] as? String ?? ""
+        let actualTitle = actualDocument.documentAttributes?[PDFDocumentAttribute.titleAttribute] as? String ?? ""
         XCTAssertEqual(Data(actualTitle.utf8), Data(snapshot.title.utf8),
                        "Safe filename processing must not change the original PDF title.")
         XCTAssertTrue((actualDocument.string ?? "").contains(marker))

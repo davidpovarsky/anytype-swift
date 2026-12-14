@@ -5,7 +5,7 @@ import TorahInspectorCore
 /// Exact original Sefaria version metadata. The legacy language bucket is not
 /// converted into a language family. actualLanguage is an optional observation
 /// checked by callers that captured it, not a new persistent edition key.
-public struct SefariaTextEdition: Sendable {
+public struct SefariaTextEdition: Sendable, Decodable {
     public let language: String
     public let title: String
     public let family: String?
@@ -17,6 +17,17 @@ public struct SefariaTextEdition: Sendable {
         self.family = family
         self.actualLanguage = actualLanguage
     }
+
+    /// The stored source identity uses the original three-field edition tuple.
+    /// actualLanguage is an observation, never part of that persistent identity.
+    public init(from decoder: Decoder) throws {
+        let fields = try decoder.container(keyedBy: CodingKeys.self)
+        self.init(language: try fields.decode(String.self, forKey: .language),
+                  title: try fields.decode(String.self, forKey: .title),
+                  family: try fields.decodeIfPresent(String.self, forKey: .family))
+    }
+
+    private enum CodingKeys: String, CodingKey { case language, title, family }
 
     func validate() throws {
         guard Self.isIdentity(language, limit: 64), Self.isIdentity(title, limit: 2_048),

@@ -14,6 +14,62 @@ import XCTest
 /// qualified by these deterministic lifetime controls. Native app runs remain separate.
 @MainActor
 final class PinkhaHanlinExternalOwnershipTests: XCTestCase {
+    func testChangingEditorWithinSameSourceOwnerDrainsPreviousScene() async throws {
+        try await assertSourceReplacementDrains(replacingEditor: true)
+    }
+
+    func testChangingAttachmentWithinSameEditorDrainsPreviousScene() async throws {
+        try await assertSourceReplacementDrains(replacingEditor: false)
+    }
+
+    func testAttachmentReplacementCannotPublishAfterOriginalAccountClose() async throws {
+        let accounts = PinkhaHanlinAccountOwner()
+        let owner = PinkhaHanlinExternalSceneOwner(deviceDisplayName: "Closing source window")
+        let source = NSObject(), editor = NSObject()
+        defer { withExtendedLifetime((source, editor)) { } }
+        let window = UUID(), configuration = UUID()
+        let first = PinkhaHanlinExternalSceneKey(accountID: "fixture-account", windowID: window,
+            sourceOwner: ObjectIdentifier(source), configurationGeneration: configuration,
+            sourceEditor: ObjectIdentifier(editor), sourceAttachment: UUID())
+        let next = PinkhaHanlinExternalSceneKey(accountID: "fixture-account", windowID: window,
+            sourceOwner: ObjectIdentifier(source), configurationGeneration: configuration,
+            sourceEditor: ObjectIdentifier(editor), sourceAttachment: UUID())
+        XCTAssertNotEqual(first, next)
+        let revoked = ExternalOwnershipGate(), drain = ExternalOwnershipGate()
+        let observed = ExternalOwnershipObservedLifetime(owner: owner, revoked: revoked)
+        try accounts.registerExternalLifetime(observed, account: "fixture-account")
+        let state = ExternalOwnershipState()
+        state.drainGate = drain
+        try await owner.mount(first, makeInstallation: { try externalOwnershipInstallation(state) }).value
+        await owner.recordVisibility(true).value
+        await rejectExternalOwnershipConnection(owner.scene)
+        var successorFactories = 0
+        let replacement = owner.mount(next, makeInstallation: {
+            successorFactories += 1
+            throw HanlinExternalBridgeError.denied
+        })
+        await drain.waitUntilEntered()
+        let closing = Task { try await accounts.closeAccount("fixture-account", removeData: false) }
+        await revoked.waitUntilEntered()
+        XCTAssertFalse(accounts.isAvailable(account: "fixture-account"))
+        XCTAssertNil(owner.currentScene(matching: next))
+        XCTAssertNil(owner.scene.settingsActions.connect)
+        XCTAssertEqual(successorFactories, 0)
+        await drain.release()
+        try await closing.value
+        switch await replacement.result {
+        case .success: XCTFail("Attachment replacement published after account close")
+        case .failure: break
+        }
+        await owner.recordVisibility(true).value
+        XCTAssertFalse(accounts.isAvailable(account: "fixture-account"))
+        XCTAssertNil(owner.currentScene(matching: next))
+        XCTAssertNil(owner.scene.settingsActions.connect)
+        XCTAssertEqual(successorFactories, 0)
+        XCTAssertEqual(state.drains, 1)
+        XCTAssertThrowsError(try accounts.registerExternalLifetime(owner, account: "fixture-account"))
+    }
+
     func testForegroundAndRemountRestoreSameOriginalSceneWithoutReplayingFactory() async throws {
         let owner = PinkhaHanlinExternalSceneOwner(deviceDisplayName: "Foreground window")
         let key = externalOwnershipKey()
@@ -460,6 +516,50 @@ final class PinkhaHanlinExternalOwnershipTests: XCTestCase {
 
 @MainActor private func externalOwnershipKey() -> PinkhaHanlinExternalSceneKey {
     .init(accountID: "fixture-account", windowID: UUID(), sourceOwner: nil, configurationGeneration: UUID())
+}
+
+/// Exercises the original owner/P3 retirement with one changed native source
+/// dimension, keeping the account, window, owner and configuration identical.
+@MainActor private func assertSourceReplacementDrains(replacingEditor: Bool) async throws {
+    let owner = PinkhaHanlinExternalSceneOwner(deviceDisplayName: "Replacement source window")
+    let source = NSObject(), firstEditor = NSObject(), nextEditor = NSObject()
+    defer { withExtendedLifetime((source, firstEditor, nextEditor)) { } }
+    let window = UUID(), configuration = UUID(), attachment = UUID()
+    let first = PinkhaHanlinExternalSceneKey(accountID: "fixture-account", windowID: window,
+        sourceOwner: ObjectIdentifier(source), configurationGeneration: configuration,
+        sourceEditor: ObjectIdentifier(firstEditor), sourceAttachment: attachment)
+    let next = PinkhaHanlinExternalSceneKey(accountID: "fixture-account", windowID: window,
+        sourceOwner: ObjectIdentifier(source), configurationGeneration: configuration,
+        sourceEditor: ObjectIdentifier(replacingEditor ? nextEditor : firstEditor),
+        sourceAttachment: replacingEditor ? attachment : UUID())
+    XCTAssertNotEqual(first, next)
+    let state = ExternalOwnershipState(), drain = ExternalOwnershipGate()
+    state.drainGate = drain
+    try await owner.mount(first, makeInstallation: { try externalOwnershipInstallation(state) }).value
+    await owner.recordVisibility(true).value
+    await rejectExternalOwnershipConnection(owner.scene)
+    let original = owner.scene
+    var successorFactories = 0
+    owner.suspend() // Same original source callback ordering as the host.
+    let replacement = owner.mount(next, makeInstallation: {
+        successorFactories += 1
+        throw HanlinExternalBridgeError.denied
+    })
+    await drain.waitUntilEntered()
+    XCTAssertTrue(owner.scene === original)
+    XCTAssertNil(owner.currentScene(matching: first))
+    XCTAssertNil(owner.currentScene(matching: next))
+    XCTAssertNil(original.settingsActions.connect)
+    XCTAssertEqual(successorFactories, 0)
+    await drain.release()
+    try await replacement.value
+    XCTAssertEqual(state.drains, 1)
+    XCTAssertFalse(owner.scene === original)
+    XCTAssertTrue(owner.currentScene(matching: next) === owner.scene)
+    XCTAssertEqual(successorFactories, 0) // Remount/visibility grants no connection.
+    await rejectExternalOwnershipConnection(owner.scene)
+    XCTAssertEqual(successorFactories, 1)
+    try await owner.dispose().value
 }
 
 @MainActor private func rejectExternalOwnershipConnection(_ scene: HanlinBridgeHostScene) async {

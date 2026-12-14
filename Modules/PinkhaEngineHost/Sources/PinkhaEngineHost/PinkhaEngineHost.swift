@@ -111,6 +111,9 @@ public final class PinkhaEmbeddedAnyPresentation {
 
     public func resume() { session.resume() }
 
+    /// Forward the same native UI lifetime; no second account or engine state.
+    public var settingsGeneration: UUID { session.settingsGeneration }
+
     public func selectedDestination() async throws -> PinkhaEmbeddedAnyDestinationSelection {
         let selected = try await session.selectedDestination()
         return .init(accountID: selected.accountID, spaceID: selected.spaceID,
@@ -219,6 +222,16 @@ public struct PinkhaEmbeddedAnyRootView: View {
 
     public init(session: PinkhaEmbeddedAnyPresentation) {
         content = AnyView(AnyNativeRootView(session: session.session))
+    }
+
+    /// The host provides its native settings content; the Any runtime does
+    /// not borrow the hidden Heart profile or duplicate engine state.
+    public init<SettingsContent: View>(session: PinkhaEmbeddedAnyPresentation,
+        onSettingsDismissed: @escaping @MainActor () -> Void,
+        @ViewBuilder settingsContent: @escaping @MainActor () -> SettingsContent) {
+        content = AnyView(AnyNativeRootView(session: session.session,
+            hostSettingsContent: { AnyView(settingsContent()) },
+            onHostSettingsDismissed: onSettingsDismissed))
     }
 
     /// Reuses the real account/backup/Space presentation. The supplied session

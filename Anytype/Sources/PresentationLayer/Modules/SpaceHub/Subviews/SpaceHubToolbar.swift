@@ -40,6 +40,8 @@ struct SpaceHubToolbar: ToolbarContent {
                     }
                     .padding(.vertical, 8)
             }
+            .accessibilityLabel(Loc.settings)
+            .accessibilityIdentifier("pinkha.heart.settings")
         }
 
         if !hideCreateButton {
@@ -89,6 +91,8 @@ struct SpaceHubToolbar: ToolbarContent {
                     }
                     .padding(.vertical, 8)
             }
+            .accessibilityLabel(Loc.settings)
+            .accessibilityIdentifier("pinkha.heart.settings")
         }
         .sharedBackgroundVisibility(.hidden)
 
