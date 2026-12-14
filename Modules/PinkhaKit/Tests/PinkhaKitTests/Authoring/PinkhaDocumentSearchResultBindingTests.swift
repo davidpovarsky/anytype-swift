@@ -8,7 +8,8 @@ final class PinkhaDocumentSearchResultBindingTests: XCTestCase {
     private func pending(query: String = "needle") throws -> (state: State, request: State.Request) {
         var state = State()
         XCTAssertTrue(state.updateQuery(query))
-        return (state, try XCTUnwrap(state.begin()))
+        let request = try XCTUnwrap(state.begin())
+        return (state, request)
     }
 
     private func complete(_ state: inout State, request: State.Request, text: String) {
