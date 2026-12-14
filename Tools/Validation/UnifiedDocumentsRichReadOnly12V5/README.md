@@ -1,53 +1,31 @@
-# Rich12 on the integrated V5 source
+# Original SDK3 continuation of Rich12
 
-Status: prepared control, not a native result. The external run config remains unbound.
-Product source: `9287c39ff7c877a079b5d1f85b06dd173aff47e1`, a normal merge of original
-`74af11991e595e39188e835d03ab8c62fec77bf7` into integrated `88b739` plus ACK postmerge evidence.
-All three producer source postimages and all original test/compile fixtures remain exact.
-The CONTRACT merge also retains the previously accepted opaque UTF8 identity paragraph.
+Product source remains9287c39ff7c877a079b5d1f85b06dd173aff47e1 and its complete863-file manifest.
+Original control431aaeec ran Host8 and style1 successfully. Its SDK step returned
+exit0 with no matching cases because the shared scratch's actual build description
+still named only PinkhaAnyHostPackageTests. No SDK binary or public compile object
+existed. The original parser refused the aggregate result. All old outputs and
+independent process/lease/source/dependency closure remain intact.
 
-## Bound scope
+This control runs only the three previously unexecuted original SDK cases, with
+their unchanged original fixtures and required public compile witness. It starts
+with a new root and fresh scratch, using only private original bare repositories.
+The already-passed Host9 are not repeated. A pass here means SDK3, not12 by itself.
+Combined qualification must explicitly join both executions to the same source,
+three pins and independent closure; it must retain the failed original aggregate.
 
-Fresh source manifest covers the complete current five-module package graph. The old
-817-file manifest is not relabeled. The selectors remain the original Host8, style-only
-drift1 and SDK admission3. The original public API compile witness remains required.
-These are client, decoder and admission tests using original targets and controlled
-transport fixtures. They do not establish native engine, storage, UI, Notebook host,
-synchronization, whole-application or release acceptance.
+CONTINUATION.diff shows the complete delta from431aaeec: select the original SDK
+tuple, require one complete suite, scope the phase/boundary to SDK3, and bind a new
+root. The five verifier functions, two complete process/return helpers, original
+run/close/cancel and public-compile retention remain identical. The entry's phase
+assertion changes to the explicit SDK3 scope. No test assertion, source, dependency,
+capacity, lease, process-identity, deadline or closure gate is removed.
 
-## Original control and changed context
+Original limits remain jobs1 /2GiB peak RAM /3GiB NEW /900s work /240s resolve.
+The external config remains unbound until actual review, stage, current peer,
+original-route and fresh original capacity evidence exist. Native execution has
+not been entered by this source preparation.
 
-The retained Mac binding is from Daniel control `d3e0027`; its upstream control is
-`f988149c523168442acfe8d7ea389fd6be235814`. `BINDING.diff` shows the complete context
-changes: current merged source/manifest, Noam's real agent/conversation/run, private
-root `/Users/m1/builds/pinkha-noam-v5-rich12-56df3cb9`, new control directory,
-and canonical Unified Documents SDK storage-plan project.
-
-The five source/dependency/test/binary verifier functions, both complete process
-and return helpers, cancellation and public-compile retention remain byte-identical.
-No capacity, process-identity, original-route, source-review, cache, pin, deadline,
-lease, closure, test or public compile gate is removed or softened. The runnable
-config is external and requires an actual source/control review and current peer,
-source-stage and original-route receipts.
-
-## Finite execution and closure
-
-Own peak RAM 2 GiB, new disk 3 GiB, jobs1, aggregate work900 seconds, each
-resolve240 seconds; OS reserve2.5 GiB RAM/4 GiB disk plus current named peer
-forecasts. The admission metric remains vm_stat free+inactive+speculative;
-memory_pressure percentage is diagnostic only. Current capacity and original
-route are read immediately before entry. All old writers and caches remain intact.
-
-`mac_entry.py run` imports and calls the original component in the recorded
-controller process. A separate finite `mac_entry.py close` observes its exact
-PID/birth/groups, finished plan-derived lease, free workspace lock, source,
-control, dependency and public compile evidence. The external caller then
-independently verifies the return reader's own exit. A failed or unknown
-observation stays unqualified. No persistent watcher or background polling is added.
-
-Original pins: TIK fc4b0aca347e6ad9f9172231b3f06d0fba184fea;
-swift-crypto e8d6eba1fef23ae5b359c46b03f7d94be2f41fed (3.12.3);
-swift-asn1 811e7af3a1829600a9bc34e03ff70d2e849c28c7 (1.7.6).
-Only a private immutable copy of the completed owner's original bare stores
-may seed downloads; the original SwiftPM resolution and complete checkout
-verification still execute. No shared mutable scratch/cache, mirror or engine substitute.
+The first context and its README are retained under previous431a. Original
+SELECTORS.json remains unchanged; SELECTORS-SDK3.json is the explicit three-case
+continuation. Source/pin/fixture hashes match the full original intake.

@@ -1,8 +1,7 @@
-"""Original Lilach component controller bound to the new rich-read-only twelve.
+"""Original Rich12 SDK3 continuation on a fresh private package scratch.
 
-Host8 + one original-decoder regression + SDK3 use original package targets.
-Controlled transport/decoder and SDK admission; no native storage, HTTP, UI,
-Notebook application, engine, synchronization or release acceptance.
+The already-qualified exact-source Host9 are preserved separately. This cohort
+requires exactly the original SDK3 and public API compile, not a twelve-case pass.
 """
 import collections
 import fcntl
@@ -27,12 +26,6 @@ CONVERSATION = 'conv-56df3cb99b3b4f8796b9573fc70be6d5'
 RUN = 'chat-fafc875ed06e4e86bd312d2cf876d73d'
 GIB = 1024 ** 3
 SUITES = [
-    ('PinkhaAnyHost', 'AnyManagedRichReadTests', 8,
-     'Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift',
-     'e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01'),
-    ('PinkhaAnyHost', 'AnyStructuralRichReadTests', 1,
-     'Tests/PinkhaAnyHostTests/AnyStructuralRichReadTests.swift',
-     'd8840d064a476346b4a7907f71505de65d1c14b93dc8b0a830cada1d8bfcd870'),
     ('UnifiedDocumentsSDK', 'NativeRichReadAdmissionTests', 3,
      'Tests/UnifiedDocumentsSDKTests/NativeRichReadAdmissionTests.swift',
      '9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647'),
@@ -193,7 +186,7 @@ def tree_record(path):
 def main():
     config_path = Path(sys.argv[1]).resolve()
     config = json.loads(config_path.read_bytes())
-    assert config['source'] == SOURCE and config['phase'] == 'rich-readonly-12'
+    assert config['source'] == SOURCE and config['phase'] == 'rich-readonly-sdk3'
     assert config['own_peak_ram_bytes'] <= 3 * GIB and config['own_new_bytes'] <= 4 * GIB
     assert config['work_seconds'] <= 1200 and config['work_seconds'] > 0
     assert config['disk_reserve_bytes'] >= 1.5 * GIB and config['ram_reserve_bytes'] >= 1.5 * GIB
@@ -204,7 +197,7 @@ def main():
     root = Path(config['root']).resolve()
     assert os.getuid() == 501 and sys.platform == 'darwin'
     assert root.parent == Path('/Users/m1/builds')
-    assert root.name == 'pinkha-noam-v5-rich12-56df3cb9'
+    assert root.name == 'pinkha-noam-v5-rich12-sdk3-56df3cb9'
     assert root.is_dir() and (root / '.storage-pin').is_file()
     assert core.digest(root / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
     manifest = json.loads((root / 'SOURCE-MANIFEST.json').read_bytes())
@@ -217,7 +210,7 @@ def main():
                'config': config, 'config_sha256': core.digest(config_path), 'steps': [], 'suites': [],
                'peak_rss_bytes': 0, 'peak_allocated_bytes': 0, 'peak_logical_bytes': 0,
                'component_pass': False, 'entered': False,
-               'boundary': 'Original committed macOS SwiftPM targets: Host8 original owner/lease/ACL and controlled transport read tests, one original-decoder style-only drift test, SDK3 admission tests and public API compile. No HTTP/native engine/storage/UI/Notebook host/synchronization/full app/device/TestFlight acceptance.'}
+               'boundary': 'Original SDK3 continuation and public API compile only. Exact-source Host9 already passed under431aaeec and are not repeated. No HTTP/native engine/storage/UI/Notebook host/synchronization/full app/device/TestFlight acceptance.'}
     lock = None
     runtime = None
     dep_baseline = None
@@ -246,7 +239,7 @@ def main():
                 expected[suite] = names
         assert core.digest(root / 'source/Modules/UnifiedDocumentsSDK' / COMPILE_FIXTURE) == COMPILE_SHA
         plan = json.loads(core.query(['/Users/m1/.local/bin/mac-storage', 'plan', '--workspace', str(root),
-                                      '--project', 'Unified Documents SDK', '--profile', 'rich-readonly-12-' + config['attempt']]))
+                                      '--project', 'Unified Documents SDK', '--profile', 'rich-readonly-sdk3-' + config['attempt']]))
         core.atomic(out / 'storage-plan.json', plan)
         state = Path('/Users/m1/.local/state/mac-storage')
         lock = (state / 'locks' / plan['workspace_lock_key']).open('a')
@@ -407,7 +400,7 @@ def main():
         receipt['component_pass'] = bool(receipt.get('acceptance_complete') and not receipt.get('error')
             and not errors and receipt.get('source_unchanged') and receipt.get('dependency_unchanged')
             and receipt['physical_return'] and receipt.get('disk_within_cap') and receipt['control_unchanged']
-            and receipt.get('public_api_compile') and len(receipt['suites']) == 3)
+            and receipt.get('public_api_compile') and len(receipt['suites']) == 1)
         receipt['finished_at'] = core.utc()
         core.atomic(out / 'RESULT.json', receipt)
         print(json.dumps({'component_pass': receipt['component_pass'], 'entered': receipt['entered'],

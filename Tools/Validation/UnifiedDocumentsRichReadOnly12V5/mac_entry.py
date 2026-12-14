@@ -22,7 +22,7 @@ import run_rich_readonly12_mac as component
 
 SOURCE = "9287c39ff7c877a079b5d1f85b06dd173aff47e1"
 ORIGINAL_CONTROL = "f988149c523168442acfe8d7ea389fd6be235814"
-ROOT = Path("/Users/m1/builds/pinkha-noam-v5-rich12-56df3cb9")
+ROOT = Path("/Users/m1/builds/pinkha-noam-v5-rich12-sdk3-56df3cb9")
 CONTROL = "Tools/Validation/UnifiedDocumentsRichReadOnly12V5"
 HERE = Path(__file__).resolve().parent
 STATE = Path("/Users/m1/.local/state/mac-storage")
@@ -60,7 +60,7 @@ def environment():
     config = json.loads(config_path.read_text())
     assert config["binding_state"] == "ROOT_REVIEWED_READY_FOR_SINGLE_MAC_ENTRY"
     assert config["source"] == SOURCE and config["root"] == str(ROOT)
-    assert config["phase"] == "rich-readonly-12" and config["attempt"] == "attempt01"
+    assert config["phase"] == "rich-readonly-sdk3" and config["attempt"] == "attempt01"
     assert config["authorization"] and config["coordination"] and config["source_control_review"]
     assert Path(config["python"]).resolve(strict=True) == Path(sys.executable).resolve(strict=True)
     assert platform.node() == config["hostname"]
