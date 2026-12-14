@@ -1,0 +1,91 @@
+{
+  "phase": "lifecycle_version_baseline01",
+  "source_commit": "5109660b2831033c1bea427135b46f3ea34a1a3e",
+  "test_overlay": {
+    "path": "Modules/UnifiedDocumentsSDK/Tests/UnifiedDocumentsSDKTests/ManagedDocumentLifecycleVersionTests.swift",
+    "sha256": "7737536241598642566dc49d33a8a9bf4648b6cea5135843e475f6e5de105be2",
+    "commit": "5db390b6bc86e7026f6d995cd81482281ad72277"
+  },
+  "pid": 48519,
+  "pgid": 48519,
+  "controller_pid": 48500,
+  "started": "2026-12-14T21:49:24.989139+00:00",
+  "command": [
+    "/usr/bin/swift",
+    "test",
+    "--package-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/Modules/UnifiedDocumentsSDK",
+    "--scratch-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/.build",
+    "--cache-path",
+    "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9/.swiftpm-cache",
+    "--force-resolved-versions",
+    "--skip-update",
+    "--jobs",
+    "1",
+    "--filter",
+    "testDeleteRejectsCanonicalEquivalentButByteDifferentExpectedVersionWithoutDispatch|testDeleteExactOpaqueVersionKeepsOriginalPreconditionAndTrashesOnce|testRestoreRejectsCanonicalEquivalentButByteDifferentExpectedVersionWithoutDispatch|testRestoreExactOpaqueVersionKeepsOriginalPreconditionAndRestoresOnce"
+  ],
+  "source_files_verified": 867,
+  "pins_sha256": "cf02ed1d51c226915474abf22c3433ddf21ea31d5082652cad967cba3708d841",
+  "preflight": {
+    "at": "2026-12-14T21:49:24.988919+00:00",
+    "capacity": {
+      "at": "2026-12-14T21:49:24.987125+00:00",
+      "disk_free_bytes": 725921591296,
+      "memory_free_percent": 92,
+      "memory_pressure_estimate_bytes": 31610959298,
+      "memory_available_estimate_bytes": 26782449664,
+      "memory_available_basis": "vm_stat free+inactive+speculative",
+      "pressure_level": 1
+    },
+    "peers": [
+      {
+        "name": "Root Mac1 actual0/0",
+        "ram_bytes": 0,
+        "new_bytes": 0,
+        "basis": "App10 onMac2 closed21:34; no rootM4native."
+      },
+      {
+        "name": "Gilad next original Notebook postmerge proposal",
+        "ram_bytes": 4294967296,
+        "new_bytes": 4294967296,
+        "basis": "Owner candidate10 closed21:37:31; nextpostmerge4/4 includedconservatively."
+      },
+      {
+        "name": "Yael Sidebar postmerge proposal",
+        "ram_bytes": 2147483648,
+        "new_bytes": 2147483648,
+        "basis": "Owner candidate68 physicallyclosed21:37:06; next2/2 includedconservatively."
+      },
+      {
+        "name": "Naama original18cd returned; archive-only",
+        "ram_bytes": 536870912,
+        "new_bytes": 1073741824,
+        "basis": "Exact originalclosure54c2 and knownPIDsabsent qualified; newer Applephase counted separately if observed."
+      },
+      {
+        "name": "Lior next original Settings setup",
+        "ram_bytes": 4294967296,
+        "new_bytes": 8589934592,
+        "basis": "OriginalSettings04closed21:15:41; next4/8 ownerproposalretained."
+      },
+      {
+        "name": "Roni original lifecycle observer",
+        "ram_bytes": 2147483648,
+        "new_bytes": 1073741824,
+        "basis": "Native msg1466 entered42392 at21:22:11 with2/1, keptuntilcurrentreturnjoin."
+      }
+    ],
+    "live_leases": [],
+    "calendar_controller": null,
+    "forecast_ram_bytes": 2147483648,
+    "forecast_new_bytes": 1073741824,
+    "minimum_available_bytes": 18253611008,
+    "source_files": 867
+  },
+  "original_private_workspace": "/Users/m1/builds/pinkha-noam-v5-d1ead333-ud-56df3cb9",
+  "finite_seconds": 300,
+  "own_rss_ceiling_bytes": 2147483648,
+  "original_mechanism": "Existing private SwiftPM scratch/downloads under exclusive owner.lock; original SDK package and original journal fixture"
+}
