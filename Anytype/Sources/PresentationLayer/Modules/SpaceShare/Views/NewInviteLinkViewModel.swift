@@ -244,10 +244,9 @@ final class NewInviteLinkViewModel {
                 inviteType = invite.richInviteType
                 shareLink = invite.hasLink ? universalLinkParser.createUrl(link: .invite(cid: invite.cid, key: invite.fileKey)) : nil
             }
-        } catch let error as Anytype_Rpc.Space.InviteGetCurrent.Response.Error {
-            resetState(inviteType: error.code == .noActiveInvite ? .disabled : nil)
         } catch {
-            resetState(inviteType: nil)
+            let rpcError = Anytype_Rpc.Space.InviteGetCurrent.Response.castRPCError(error)
+            resetState(inviteType: rpcError?.code == .noActiveInvite ? .disabled : nil)
         }
     }
 

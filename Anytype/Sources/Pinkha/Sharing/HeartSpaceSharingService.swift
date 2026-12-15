@@ -77,7 +77,7 @@ final class HeartSpaceSharingService: PinkhaSpaceSharingService {
         do {
             let invite = try await workspace.getCurrentInvite(spaceId: scope.spaceID)
             if invite.hasLink { invitations = [try sharingInvitation(invite)] }
-        } catch let error as Anytype_Rpc.Space.InviteGetCurrent.Response.Error where error.code == .noActiveInvite {
+        } catch let error where Anytype_Rpc.Space.InviteGetCurrent.Response.castRPCError(error)?.code == .noActiveInvite {
             invitations = []
         }
         try checkAccount()

@@ -68,7 +68,7 @@ actor PendingShareService: PendingShareServiceProtocol {
             // Keep the owner's current invite and the original request-to-join policy.
             do {
                 _ = try await workspaceService.getCurrentInvite(spaceId: spaceId)
-            } catch let error as Anytype_Rpc.Space.InviteGetCurrent.Response.Error where error.code == .noActiveInvite {
+            } catch let error where Anytype_Rpc.Space.InviteGetCurrent.Response.castRPCError(error)?.code == .noActiveInvite {
                 // The participant subscription may have retired this record
                 // while the original invite request was in flight.
                 guard let current = storage.pendingState(for: spaceId) else { return }
