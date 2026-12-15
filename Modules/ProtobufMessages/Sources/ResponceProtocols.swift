@@ -13,6 +13,11 @@ public protocol ResultWithError {
 extension ResultWithError {
     public var event: Anytype_ResponseEvent { Anytype_ResponseEvent() }
     public var hasEvent: Bool { false }
+
+    /// Matches the concrete error declared by this response through its protocol witness.
+    public static func castRPCError(_ value: any Swift.Error) -> Error? {
+        value as? Error
+    }
 }
 
 public protocol ResponseError: Swift.Error {

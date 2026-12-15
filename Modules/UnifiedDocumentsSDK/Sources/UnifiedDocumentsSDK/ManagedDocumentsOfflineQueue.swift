@@ -198,7 +198,7 @@ public actor ManagedDocumentsOfflineQueue {
                 let current = try await adapter.read(archived.reference)
                 try Self.requireNativeNetwork(requiredNetwork, backend: adapter.backend)
                 let original = try archived.snapshot(generation: current.ownerGeneration, networkID: networkID)
-                guard current.nativeVersion == archived.nativeVersion,
+                guard current.nativeVersion.utf8.elementsEqual(archived.nativeVersion.utf8),
                       adapter.sameContent(current, original) else {
                     try outbox.recordConflict(entry.operationID, evidence: Data("original native precondition changed".utf8))
                     outcomes.append(.conflict(entry.operationID))

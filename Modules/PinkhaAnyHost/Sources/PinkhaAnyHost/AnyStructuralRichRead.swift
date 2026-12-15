@@ -129,4 +129,14 @@ public struct AnyStructuralRichReadObservation: Sendable {
             throw AnyStructuralEditorError.staleInput
         }
     }
+
+    /// Compare two typed reads, including their entire original observations.
+    /// This also refuses inconsistent style observations for unchanged canonical
+    /// block bytes; it does not introduce a second canonical-content decoder.
+    public func requireSameWindow(_ current: AnyStructuralRichReadObservation) throws {
+        try requireSameWindow(current.window)
+        guard try AnyStructuralContract.same(original, current.original) else {
+            throw AnyStructuralEditorError.staleInput
+        }
+    }
 }

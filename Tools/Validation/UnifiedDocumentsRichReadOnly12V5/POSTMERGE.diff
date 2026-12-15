@@ -1,0 +1,179 @@
+--- accepted-SDK3/run_rich_readonly12_mac.py
++++ postmerge19/run_rich_readonly12_mac.py
+@@ -1,7 +1,7 @@
+-"""Original Rich12 SDK3 continuation on a fresh private package scratch.
+-
+-The already-qualified exact-source Host9 are preserved separately. This cohort
+-requires exactly the original SDK3 and public API compile, not a twelve-case pass.
++"""Post-merge original Rich12 and focused outbox CAS7 on one committed graph.
++
++Each package keeps its own private scratch. Original exact-case, source,
++dependency, resource, public compile and physical closure gates remain.
+ """
+ import collections
+ import fcntl
+@@ -19,22 +19,27 @@
+ import component_process_core as core
+ import owned_return
+ 
+-SOURCE = '9287c39ff7c877a079b5d1f85b06dd173aff47e1'
+-MANIFEST_SHA = 'd32476ed88a93d9bee480a5d6a5a20a4ffcbc1c47c0cb034a9b49e0092e6cba2'
++SOURCE = 'db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8'
++MANIFEST_SHA = '50c89b052e49bcfa6b4721ed4d862c976c3efacbcb2c3ec83ae74ae41fcd24c0'
+ AGENT = 'agent-1f52697d54344dd9aa6a7ca42e490a25'
+ CONVERSATION = 'conv-56df3cb99b3b4f8796b9573fc70be6d5'
+ RUN = 'chat-fafc875ed06e4e86bd312d2cf876d73d'
+ GIB = 1024 ** 3
+ SUITES = [
++    ('PinkhaAnyHost', 'AnyManagedRichReadTests', 8,
++     'Tests/PinkhaAnyHostTests/AnyManagedRichReadTests.swift',
++     'e5bb1fd21ccad6ccc8117afdeefedfdeabe1c18b21f45611e3f9f6b7e5601d01'),
++    ('PinkhaAnyHost', 'AnyStructuralRichReadTests', 1,
++     'Tests/PinkhaAnyHostTests/AnyStructuralRichReadTests.swift',
++     'd8840d064a476346b4a7907f71505de65d1c14b93dc8b0a830cada1d8bfcd870'),
+     ('UnifiedDocumentsSDK', 'NativeRichReadAdmissionTests', 3,
+      'Tests/UnifiedDocumentsSDKTests/NativeRichReadAdmissionTests.swift',
+      '9b8c56cf6dc2e9768a158af81b52171a52a37f53b2ebc5ac836bc4511dd07647'),
++    ('UnifiedDocumentsSDK', 'ManagedDocumentsOfflineQueueTests', 7,
++     'Tests/UnifiedDocumentsSDKTests/ManagedDocumentsOfflineQueueTests.swift',
++     'e8a31a6469dcfc7a2924e33af49a880e111f5c00c80463af5c80665180d713b3'),
+ ]
+-SELECTED_METHODS = {
+-    'AnyStructuralRichReadTests': [
+-        'testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow'
+-    ]
+-}
++SELECTED_METHODS = {'AnyStructuralRichReadTests': ['testTypedReadComparisonRejectsStyleOnlyDriftWithTheSameNativeWindow'], 'ManagedDocumentsOfflineQueueTests': ['testCapturedQueueRejectsCanonicalEquivalentButByteDifferentVersionWithoutDispatch', 'testCapturedQueueExactOpaqueVersionKeepsOriginalPreconditionAndDispatchesOnce', 'testOriginalProtectedJournalRetainsExactAttemptAndReceiptAcrossColdOpen', 'testCapturedOfflineEditReacquiresCurrentSessionOnlyBeforeItsFirstDispatch', 'testMatchingTextNeverAcknowledgesOrReplaysAnUncertainLegacyWrite', 'testSignedReconciliationUsesOriginalCASAfterRestartAndDoesNotOverwriteLaterText', 'testConflictKeepsOriginalRawSnapshotForExplicitHostRebase']}
+ COMPILE_FIXTURE = 'Tests/UnifiedDocumentsSDKPublicAPITests/RichReadOnlyCompileFixture.swift'
+ COMPILE_SHA = 'efa1d2022896dfce257e60393b327057a4e778bd7d08c39d1182fee4e7445b51'
+ 
+@@ -186,7 +191,7 @@
+ def main():
+     config_path = Path(sys.argv[1]).resolve()
+     config = json.loads(config_path.read_bytes())
+-    assert config['source'] == SOURCE and config['phase'] == 'rich-readonly-sdk3'
++    assert config['source'] == SOURCE and config['phase'] == 'rich-readonly-postmerge19'
+     assert config['own_peak_ram_bytes'] <= 3 * GIB and config['own_new_bytes'] <= 4 * GIB
+     assert config['work_seconds'] <= 1200 and config['work_seconds'] > 0
+     assert config['disk_reserve_bytes'] >= 1.5 * GIB and config['ram_reserve_bytes'] >= 1.5 * GIB
+@@ -197,7 +202,7 @@
+     root = Path(config['root']).resolve()
+     assert os.getuid() == 501 and sys.platform == 'darwin'
+     assert root.parent == Path('/Users/m1/builds')
+-    assert root.name == 'pinkha-noam-v5-rich12-sdk3-56df3cb9'
++    assert root.name == 'pinkha-noam-v5-ud-postmerge19-56df3cb9'
+     assert root.is_dir() and (root / '.storage-pin').is_file()
+     assert core.digest(root / 'SOURCE-MANIFEST.json') == MANIFEST_SHA
+     manifest = json.loads((root / 'SOURCE-MANIFEST.json').read_bytes())
+@@ -210,10 +215,10 @@
+                'config': config, 'config_sha256': core.digest(config_path), 'steps': [], 'suites': [],
+                'peak_rss_bytes': 0, 'peak_allocated_bytes': 0, 'peak_logical_bytes': 0,
+                'component_pass': False, 'entered': False,
+-               'boundary': 'Original SDK3 continuation and public API compile only. Exact-source Host9 already passed under431aaeec and are not repeated. No HTTP/native engine/storage/UI/Notebook host/synchronization/full app/device/TestFlight acceptance.'}
++               'boundary': 'Original Rich12 plus focused captured-outbox CAS7 and public API compile on the current merged graph. No HTTP/native engine/storage/UI/Notebook host/synchronization/full app/device/TestFlight acceptance.'}
+     lock = None
+     runtime = None
+-    dep_baseline = None
++    dep_baselines = {}
+     active_package = None
+     before = None
+     errors = []
+@@ -239,7 +244,7 @@
+                 expected[suite] = names
+         assert core.digest(root / 'source/Modules/UnifiedDocumentsSDK' / COMPILE_FIXTURE) == COMPILE_SHA
+         plan = json.loads(core.query(['/Users/m1/.local/bin/mac-storage', 'plan', '--workspace', str(root),
+-                                      '--project', 'Unified Documents SDK', '--profile', 'rich-readonly-sdk3-' + config['attempt']]))
++                                      '--project', 'Unified Documents SDK', '--profile', 'rich-readonly-postmerge19-' + config['attempt']]))
+         core.atomic(out / 'storage-plan.json', plan)
+         state = Path('/Users/m1/.local/state/mac-storage')
+         lock = (state / 'locks' / plan['workspace_lock_key']).open('a')
+@@ -295,6 +300,7 @@
+             assert actual == config['toolchain'][label], 'original toolchain changed: ' + label
+         for package, suite, count, fixture, fixture_sha in SUITES:
+             base = root / 'source/Modules' / package
++            scratch = cache / 'scratch' / package
+             args = ['--package-path', str(base), '--scratch-path', str(scratch), '--cache-path', str(cache / 'downloads'),
+                     '--config-path', str(cache / 'configuration'), '--security-path', str(cache / 'security')]
+             resolve = ['/usr/bin/xcrun', 'swift', 'package', *args, 'resolve', '--force-resolved-versions']
+@@ -307,16 +313,17 @@
+                 with (out / (package + '-workspace-state.before.json')).open('xb') as handle:
+                     handle.write(state_raw)
+             dep = dependency_check(root, scratch, active_package)
+-            if dep_baseline is None:
+-                dep_baseline = dep
+-                core.atomic(out / 'dependency-before.json', dep)
++            if package not in dep_baselines:
++                dep_baselines[package] = dep
++                core.atomic(out / (package + '-dependency-before.json'), dep)
++                core.atomic(out / 'dependency-before.json', dep_baselines)
+             else:
+-                assert dep == dep_baseline, 'package switch changed original dependency sources'
++                assert dep == dep_baselines[package], 'active package dependency sources changed'
+             assert source_check(root, manifest) == before
+             selector = suite
+             if suite in SELECTED_METHODS:
+-                assert len(SELECTED_METHODS[suite]) == 1
+-                selector = suite + '/' + SELECTED_METHODS[suite][0]
++                assert SELECTED_METHODS[suite]
++                selector = '|'.join(suite + '/' + name for name in SELECTED_METHODS[suite])
+             command = ['/usr/bin/xcrun', 'swift', 'test', '--build-system', 'native', *args,
+                        '--disable-automatic-resolution', '--jobs', '1', '--filter', selector]
+             code = core.execute(command, suite, out / (suite + '.log'), config['work_seconds'], runtime)
+@@ -374,11 +381,20 @@
+         if before is not None:
+             receipt['source_after'] = attempt('source after', lambda: source_check(root, manifest))
+             receipt['source_unchanged'] = receipt['source_after'] == before
+-        if dep_baseline is not None:
+-            dep_after = attempt('dependency after', lambda: dependency_check(root, root / 'private-cache/scratch', active_package))
+-            receipt['dependency_unchanged'] = dep_after == dep_baseline
+-            if dep_after is not None:
+-                attempt('dependency receipt', lambda: core.atomic(out / 'dependency-after.json', dep_after))
++        if dep_baselines:
++            dep_after = {}
++            for package in dep_baselines:
++                package_scratch = root / 'private-cache/scratch' / package
++                current = attempt('dependency after ' + package,
++                    lambda package=package, package_scratch=package_scratch:
++                        dependency_check(root, package_scratch, package))
++                dep_after[package] = current
++                if current is not None:
++                    attempt('dependency receipt ' + package,
++                        lambda package=package, current=current:
++                            core.atomic(out / (package + '-dependency-after.json'), current))
++            receipt['dependency_unchanged'] = dep_after == dep_baselines
++            attempt('dependency receipt', lambda: core.atomic(out / 'dependency-after.json', dep_after))
+         receipt['final_usage'] = attempt('usage after', lambda: core.allocated(root))
+         receipt['capacity_after'] = attempt('capacity after', core.capacity)
+         receipt['control_unchanged'] = attempt('control readback', lambda: (
+@@ -400,7 +416,7 @@
+         receipt['component_pass'] = bool(receipt.get('acceptance_complete') and not receipt.get('error')
+             and not errors and receipt.get('source_unchanged') and receipt.get('dependency_unchanged')
+             and receipt['physical_return'] and receipt.get('disk_within_cap') and receipt['control_unchanged']
+-            and receipt.get('public_api_compile') and len(receipt['suites']) == 1)
++            and receipt.get('public_api_compile') and len(receipt['suites']) == 4)
+         receipt['finished_at'] = core.utc()
+         core.atomic(out / 'RESULT.json', receipt)
+         print(json.dumps({'component_pass': receipt['component_pass'], 'entered': receipt['entered'],
+--- accepted-SDK3/mac_entry.py
++++ postmerge19/mac_entry.py
+@@ -20,9 +20,9 @@
+ import component_process_core as core
+ import run_rich_readonly12_mac as component
+ 
+-SOURCE = "9287c39ff7c877a079b5d1f85b06dd173aff47e1"
++SOURCE = "db384fbbc0eaebd4cd7c7bc204f82e0575f4f7f8"
+ ORIGINAL_CONTROL = "f988149c523168442acfe8d7ea389fd6be235814"
+-ROOT = Path("/Users/m1/builds/pinkha-noam-v5-rich12-sdk3-56df3cb9")
++ROOT = Path("/Users/m1/builds/pinkha-noam-v5-ud-postmerge19-56df3cb9")
+ CONTROL = "Tools/Validation/UnifiedDocumentsRichReadOnly12V5"
+ HERE = Path(__file__).resolve().parent
+ STATE = Path("/Users/m1/.local/state/mac-storage")
+@@ -60,7 +60,7 @@
+     config = json.loads(config_path.read_text())
+     assert config["binding_state"] == "ROOT_REVIEWED_READY_FOR_SINGLE_MAC_ENTRY"
+     assert config["source"] == SOURCE and config["root"] == str(ROOT)
+-    assert config["phase"] == "rich-readonly-sdk3" and config["attempt"] == "attempt01"
++    assert config["phase"] == "rich-readonly-postmerge19" and config["attempt"] == "attempt01"
+     assert config["authorization"] and config["coordination"] and config["source_control_review"]
+     assert Path(config["python"]).resolve(strict=True) == Path(sys.executable).resolve(strict=True)
+     assert platform.node() == config["hostname"]

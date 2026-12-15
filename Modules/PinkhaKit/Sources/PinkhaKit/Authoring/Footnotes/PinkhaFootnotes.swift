@@ -42,21 +42,36 @@ public struct PinkhaFootnoteProjection: Sendable {
         let snapshot = try snapshot.validated(requireExportable: false)
         let indexed = Dictionary(uniqueKeysWithValues: snapshot.blocks.map { ($0.id, $0) })
         var bodyOwners: [String: PinkhaSemanticTextAnchor] = [:]
-        func include(_ id: String, anchor: PinkhaSemanticTextAnchor, ancestry: Set<String>) throws {
-            try Task.checkCancellation()
-            guard !ancestry.contains(id), let block = indexed[id] else { throw PinkhaDocumentExportError.invalidSnapshot }
-            if let explicit = block.footnoteAnchor, explicit != anchor { throw PinkhaDocumentExportError.invalidSnapshot }
-            if let owner = bodyOwners[id] {
-                guard owner == anchor else { throw PinkhaDocumentExportError.invalidSnapshot }
-                return
+        func include(_ id: String, anchor: PinkhaSemanticTextAnchor) throws {
+            // Keep the original depth-first order and active-path cycle check,
+            // without copying all ancestors or consuming a stack frame per child.
+            var ancestry: Set<String> = []
+            var pending: [(id: String, leaving: Bool)] = [(id, false)]
+            while let step = pending.popLast() {
+                try Task.checkCancellation()
+                if step.leaving {
+                    ancestry.remove(step.id)
+                    continue
+                }
+                guard !ancestry.contains(step.id), let block = indexed[step.id] else {
+                    throw PinkhaDocumentExportError.invalidSnapshot
+                }
+                if let explicit = block.footnoteAnchor, explicit != anchor {
+                    throw PinkhaDocumentExportError.invalidSnapshot
+                }
+                if let owner = bodyOwners[step.id] {
+                    guard owner == anchor else { throw PinkhaDocumentExportError.invalidSnapshot }
+                    continue
+                }
+                bodyOwners[step.id] = anchor
+                ancestry.insert(step.id)
+                pending.append((step.id, true))
+                for child in block.children.reversed() { pending.append((child, false)) }
             }
-            bodyOwners[id] = anchor
-            var next = ancestry; next.insert(id)
-            for child in block.children { try include(child, anchor: anchor, ancestry: next) }
         }
         for block in snapshot.blocks {
             try Task.checkCancellation()
-            if let anchor = block.footnoteAnchor { try include(block.id, anchor: anchor, ancestry: []) }
+            if let anchor = block.footnoteAnchor { try include(block.id, anchor: anchor) }
         }
         bodyBlockIDs = Set(bodyOwners.keys)
         let nativeBlocks = snapshot.blocks.filter { bodyOwners[$0.id] == nil }
@@ -65,6 +80,7 @@ public struct PinkhaFootnoteProjection: Sendable {
         let grouped = Dictionary(grouping: snapshot.blocks.filter { bodyOwners[$0.id] != nil }, by: { bodyOwners[$0.id]! })
         var resolved: [(anchor: PinkhaSemanticTextAnchor, bodies: [PinkhaAuthoringBlock], fragments: [PinkhaSemanticTextAnchorResolver.Fragment])] = []
         var issues: [Issue] = []
+        var resolver: PinkhaSemanticTextAnchorResolver.PreparedDocument?
         for (anchor, bodies) in grouped {
             try Task.checkCancellation()
             let reason: Issue.Reason?
@@ -75,8 +91,14 @@ public struct PinkhaFootnoteProjection: Sendable {
             }) {
                 reason = .nestedFootnote
             } else {
-                switch try PinkhaSemanticTextAnchorResolver.resolve(anchor, spaceID: snapshot.spaceID,
-                                                                     objectID: snapshot.objectID, blocks: current) {
+                let prepared: PinkhaSemanticTextAnchorResolver.PreparedDocument
+                if let existing = resolver {
+                    prepared = existing
+                } else {
+                    prepared = try .init(blocks: current, indexing: Set(grouped.keys))
+                    resolver = prepared
+                }
+                switch try prepared.resolve(anchor, spaceID: snapshot.spaceID, objectID: snapshot.objectID) {
                 case .resolved(let fragments):
                     resolved.append((anchor, bodies, fragments)); reason = nil
                 case .missing: reason = .missingAnchor

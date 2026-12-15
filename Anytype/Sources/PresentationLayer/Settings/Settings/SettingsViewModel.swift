@@ -34,6 +34,12 @@ final class SettingsViewModel {
     private var profileDataLoaded: Bool = false
     @ObservationIgnored
     private let subAccountId = "SettingsAccount-\(UUID().uuidString)"
+    @ObservationIgnored
+    private let profileAccount: AccountData
+    @ObservationIgnored
+    private let profileAccountLifetime: EditorDocumentWriteLifetime?
+    @ObservationIgnored
+    private let profileAccountToken: EditorDocumentWriteLifetime.Token?
 
     let canShowMemberhip: Bool
     let canDeleteVault: Bool
@@ -60,6 +66,9 @@ final class SettingsViewModel {
         self.output = output
         
         accountManager = Container.shared.accountManager.resolve()
+        profileAccount = accountManager.account
+        profileAccountLifetime = accountManager.editorWriteLifetime
+        profileAccountToken = profileAccountLifetime?.token()
         canShowMemberhip = accountManager.account.allowMembership
         
         let configurationStorage = Container.shared.serverConfigurationStorage.resolve()
@@ -159,6 +168,8 @@ final class SettingsViewModel {
     }
 
     private func handleProfileDetails(profile: Profile) {
+        guard isProfileContextCurrent,
+              profile.id.utf8.elementsEqual(profileAccount.info.profileObjectID.utf8) else { return }
         profileIcon = profile.icon
 
         if !profileDataLoaded {
@@ -168,20 +179,48 @@ final class SettingsViewModel {
     }
 
     func onProfileNameChange() {
-        guard profileDataLoaded else { return }
-
         profileNameDebounceTask?.cancel()
+        guard profileDataLoaded, isProfileContextCurrent else { return }
+        let name = profileName
+
         profileNameDebounceTask = Task { [weak self] in
             try? await Task.sleep(for: .milliseconds(300))
-            guard !Task.isCancelled, let self else { return }
-            await updateProfileName(name: profileName)
+            guard !Task.isCancelled, let self, isProfileContextCurrent else { return }
+            await updateProfileName(name: name)
         }
     }
 
+    /// A retained Settings screen belongs to the account that created it.
+    /// The original account lifetime also rejects logout/login ABA transitions.
+    private var isProfileContextCurrent: Bool {
+        let current = accountManager.account
+        guard !profileAccount.id.isEmpty, !profileAccount.info.profileObjectID.isEmpty,
+              profileAccount.id.utf8.elementsEqual(current.id.utf8),
+              profileAccount.info.profileObjectID.utf8.elementsEqual(current.info.profileObjectID.utf8),
+              profileAccount.info.techSpaceId.utf8.elementsEqual(current.info.techSpaceId.utf8),
+              profileAccount.info.networkId.utf8.elementsEqual(current.info.networkId.utf8) else { return false }
+        if let profileAccountLifetime {
+            guard let profileAccountToken else { return false }
+            return profileAccountLifetime.isCurrent(profileAccountToken)
+        }
+        return true
+    }
+
     private func updateProfileName(name: String) async {
-        try? await objectActionsService.updateBundledDetails(
-            contextID: accountManager.account.info.profileObjectID,
-            details: [.name(name)]
-        )
+        guard isProfileContextCurrent else { return }
+        let binding: InvocationDispatchBinding?
+        if let profileAccountLifetime, let profileAccountToken {
+            binding = EditorDocumentWriteCapture(
+                source: profileAccountLifetime, token: profileAccountToken
+            ).accountDispatchBinding()
+        } else {
+            binding = InvocationDispatchContext.binding
+        }
+        try? await InvocationDispatchContext.$binding.withValue(binding) {
+            try await objectActionsService.updateBundledDetails(
+                contextID: profileAccount.info.profileObjectID,
+                details: [.name(name)]
+            )
+        }
     }
 }

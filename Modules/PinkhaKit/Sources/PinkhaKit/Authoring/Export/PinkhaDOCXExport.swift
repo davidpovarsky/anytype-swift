@@ -832,19 +832,37 @@ public enum PinkhaDOCXExport {
     private static func xml(_ value: String) throws -> String {
         // XML 1.0 cannot represent every valid Swift string. Reject an export
         // that would otherwise silently delete native document or source data.
+        var needsEscaping = false
         guard value.unicodeScalars.allSatisfy({
-            $0.value == 9 || $0.value == 10 || $0.value == 13 || (0x20...0xD7FF).contains($0.value) ||
-            (0xE000...0xFFFD).contains($0.value) || (0x10000...0x10FFFF).contains($0.value)
+            switch $0.value {
+            case 9, 10, 13, 34, 38, 39, 60, 62: needsEscaping = true
+            default: break
+            }
+            return $0.value == 9 || $0.value == 10 || $0.value == 13 || (0x20...0xD7FF).contains($0.value) ||
+                (0xE000...0xFFFD).contains($0.value) || (0x10000...0x10FFFF).contains($0.value)
         }) else { throw PinkhaDocumentExportError.invalidSnapshot }
-        return value.replacingOccurrences(of: "&", with: "&amp;")
-            .replacingOccurrences(of: "<", with: "&lt;")
-            .replacingOccurrences(of: ">", with: "&gt;")
-            .replacingOccurrences(of: "\"", with: "&quot;")
-            .replacingOccurrences(of: "'", with: "&apos;")
+        // Most native text needs no substitution. Return it only after the same
+        // complete XML validity check; retain the literal substitutions below.
+        guard needsEscaping else { return value }
+        // Scan the original scalars once, including delimiters inside combining
+        // sequences. Generated entity bytes are never scanned as source text.
+        var escaped = ""
+        escaped.reserveCapacity(value.utf8.count)
+        for scalar in value.unicodeScalars {
+            switch scalar.value {
+            case 38: escaped += "&amp;"
+            case 60: escaped += "&lt;"
+            case 62: escaped += "&gt;"
+            case 34: escaped += "&quot;"
+            case 39: escaped += "&apos;"
             // References survive XML line-ending and attribute normalization.
-            .replacingOccurrences(of: "\t", with: "&#9;")
-            .replacingOccurrences(of: "\n", with: "&#10;")
-            .replacingOccurrences(of: "\r", with: "&#13;")
+            case 9: escaped += "&#9;"
+            case 10: escaped += "&#10;"
+            case 13: escaped += "&#13;"
+            default: escaped.unicodeScalars.append(scalar)
+            }
+        }
+        return escaped
     }
 
     private static var styles: String {
