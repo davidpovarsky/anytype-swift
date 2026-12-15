@@ -78,7 +78,9 @@ extension ManagedDocumentsAdapter {
         }
         let archive = try JSONDecoder().decode(EditorProjectionArchive.self, from: projection.opaqueState)
         guard archive.document == projection.document, archive.projectionID == projection.projectionID,
-              archive.nativeVersion == projection.revision else { throw UnifiedDocumentFailure.invalidReference }
+              archive.nativeVersion.utf8.elementsEqual(projection.revision.utf8) else {
+            throw UnifiedDocumentFailure.invalidReference
+        }
         return (archive, try decodeProjection(archive))
     }
 
@@ -97,7 +99,8 @@ extension ManagedDocumentsAdapter {
               object["objectId"]?.string == archive.document.nativeObjectID,
               let record = object["record"], record["id"]?.string == archive.document.nativeObjectID,
               record["spaceId"]?.string == scope.spaceID,
-              rendered["version"]?.string == archive.nativeVersion,
+              let renderedVersion = rendered["version"]?.string,
+              renderedVersion.utf8.elementsEqual(archive.nativeVersion.utf8),
               let source = rendered["content"]?.string else { throw UnifiedDocumentFailure.invalidReference }
         let native = try AnyEditorSnapshot(spaceID: scope.spaceID, objectID: archive.document.nativeObjectID,
             title: record["any"]?["name"]?.string ?? "", response: decode(archive.responses.blockQuery))
