@@ -439,7 +439,7 @@ private actor PendingShareWorkspaceFixture: WorkspaceServiceProtocol {
     func getCurrentInvite(spaceId: String) async throws -> SpaceInvite {
         try await visit(.init(step: .currentInvite, space: spaceId))
         if noActiveInvite {
-            var error = Anytype_Rpc.Space.InviteGetCurrent.Response.Error()
+            var error = Anytype_Rpc.Space.InviteGetCurrent.Response().error
             error.code = .noActiveInvite
             throw error
         }

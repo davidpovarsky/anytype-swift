@@ -1,6 +1,7 @@
 import Foundation
 import Services
 import AnytypeCore
+import ProtobufMessages
 
 struct SpaceJoinModuleData: Identifiable {
     let id = UUID()
@@ -93,7 +94,7 @@ final class SpaceJoinViewModel {
             } else {
                 showSuccessAlert.toggle()
             }
-        } catch let error as SpaceJoinError where error.code == .limitReached {
+        } catch let error where Anytype_Rpc.Space.Join.Response.castRPCError(error)?.code == .limitReached {
             dataState = .limitReached
             state = .data
         } catch {
@@ -185,10 +186,10 @@ final class SpaceJoinViewModel {
             let inviteWithoutApprove = inviteView.inviteType.withoutApprove
             dataState = .invite(withoutApprove: inviteWithoutApprove)
             state = .data
-        } catch let error as SpaceInviteViewError where error.code == .inviteNotFound {
+        } catch let error where Anytype_Rpc.Space.InviteView.Response.castRPCError(error)?.code == .inviteNotFound {
             dataState = .inviteNotFound
             state = .data
-        } catch let error as SpaceInviteViewError where error.code == .spaceIsDeleted {
+        } catch let error where Anytype_Rpc.Space.InviteView.Response.castRPCError(error)?.code == .spaceIsDeleted {
             dataState = .spaceDeleted
             state = .data
         } catch {
