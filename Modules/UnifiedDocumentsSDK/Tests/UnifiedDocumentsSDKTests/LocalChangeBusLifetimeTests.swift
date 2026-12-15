@@ -33,24 +33,24 @@ final class LocalChangeBusLifetimeTests: XCTestCase {
         let edit = try adapter.prepareTextEdit(in: original, blockID: "p", text: "local event", operationID: operation)
         _ = try await adapter.apply(edit)
     }
+}
 
-    private func completedOperations(in stream: AsyncStream<UnifiedDocumentChange>) async -> [UUID]? {
-        await withTaskGroup(of: [UUID]?.self) { group in
-            group.addTask {
-                var operations: [UUID] = []
-                for await change in stream {
-                    guard let operation = change.operationID else { return nil }
-                    operations.append(operation)
-                }
-                return operations
+private func completedOperations(in stream: AsyncStream<UnifiedDocumentChange>) async -> [UUID]? {
+    await withTaskGroup(of: [UUID]?.self) { group in
+        group.addTask {
+            var operations: [UUID] = []
+            for await change in stream {
+                guard let operation = change.operationID else { return nil }
+                operations.append(operation)
             }
-            group.addTask {
-                try? await Task.sleep(for: .seconds(2))
-                return nil
-            }
-            let result = await group.next() ?? nil
-            group.cancelAll()
-            return result
+            return operations
         }
+        group.addTask {
+            try? await Task.sleep(for: .seconds(2))
+            return nil
+        }
+        let result = await group.next() ?? nil
+        group.cancelAll()
+        return result
     }
 }
