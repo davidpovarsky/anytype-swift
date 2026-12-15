@@ -128,22 +128,36 @@ enum PinkhaTextDirectionUIKitAdapter {
         context: PinkhaTextBlockWritingContext?,
         to textView: UITextView
     ) {
-        if context == nil || (textView.textStorage.length == 0 && context?.blockId != writingContexts.object(forKey: textView)?.context.blockId) {
+        let previous = writingContexts.object(forKey: textView)
+        if context == nil || (textView.textStorage.length == 0 && context?.blockId != previous?.context.blockId) {
             PinkhaStage1AcceptanceDiagnostics.resetInsertionEvidence(in: textView)
         }
-        if let context {
-            writingContexts.setObject(PinkhaWritingContextBox(context, textView: textView), forKey: textView)
-        } else {
+
+        let currentAttribute = textView.semanticContentAttribute
+        let previousOverride = previous?.semanticOverride
+        // A different current value belongs to the host and supersedes the adapter's last write.
+        let ownedOverride = previousOverride?.applied == currentAttribute ? previousOverride : nil
+        guard let context else {
             writingContexts.removeObject(forKey: textView)
+            if let ownedOverride {
+                textView.semanticContentAttribute = ownedOverride.original
+            }
+            return
         }
-        guard let context, textView.markedTextRange == nil else { return }
+
+        let box = PinkhaWritingContextBox(context, textView: textView)
+        box.semanticOverride = ownedOverride
+        writingContexts.setObject(box, forKey: textView)
+        guard textView.markedTextRange == nil else { return }
 
         let interfaceDirection = effectiveInterfaceDirection(for: textView)
-        let targetSemanticAttribute: UISemanticContentAttribute = interfaceDirection == .rightToLeft
+        let targetAttribute: UISemanticContentAttribute = interfaceDirection == .rightToLeft
             ? .forceRightToLeft
             : .forceLeftToRight
-        if textView.semanticContentAttribute != targetSemanticAttribute {
-            textView.semanticContentAttribute = targetSemanticAttribute
+        if currentAttribute != targetAttribute {
+            let original = ownedOverride?.original ?? currentAttribute
+            box.semanticOverride = original == targetAttribute ? nil : (original, targetAttribute)
+            textView.semanticContentAttribute = targetAttribute
         }
 
         let decision = PinkhaWritingDirectionPolicy.resolve(
@@ -351,6 +365,7 @@ enum PinkhaTextDirectionUIKitAdapter {
 
 private final class PinkhaWritingContextBox {
     let context: PinkhaTextBlockWritingContext
+    var semanticOverride: (original: UISemanticContentAttribute, applied: UISemanticContentAttribute)?
     var isRestoringSelectionDefaults = false
     private var diagnosticObservers = [NSObjectProtocol]()
 
