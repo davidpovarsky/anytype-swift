@@ -153,11 +153,17 @@ enum NativeExact {
 
 actor UnifiedLocalChangeBus {
     private var subscribers: [UUID: AsyncStream<UnifiedDocumentChange>.Continuation] = [:]
+
+    deinit {
+        for subscriber in subscribers.values { subscriber.finish() }
+    }
+
     func stream() -> AsyncStream<UnifiedDocumentChange> {
         let id = UUID()
         return AsyncStream(bufferingPolicy: .bufferingNewest(64)) { continuation in
             subscribers[id] = continuation
-            continuation.onTermination = { @Sendable _ in
+            continuation.onTermination = { @Sendable [weak self] _ in
+                guard let self else { return }
                 Task { await self.remove(id) }
             }
         }
