@@ -32,6 +32,57 @@ struct PinkhaTextDirectionUIKitAdapterTests {
         withExtendedLifetime((oldSubscription, newSubscription)) {}
     }
 
+    @Test("A reused row restores its host semantic attribute after retiring its writing context",
+          arguments: [false, true])
+    func retiredRowRestoresHostSemanticDirection(hostProvidesExplicitSemantics: Bool) {
+        let host = UIView()
+        host.semanticContentAttribute = .forceRightToLeft
+        let row = TextBlockContentView(frame: CGRect(x: 0, y: 0, width: 280, height: 100))
+        host.addSubview(row)
+        let input = row.textView.textView
+        let original: UISemanticContentAttribute = hostProvidesExplicitSemantics ? .playback : .unspecified
+        input.semanticContentAttribute = original
+
+        var configuration = TextBlockContentConfiguration.empty
+        configuration.blockId = "direction-enabled-row"
+        configuration.content = .plain("English paragraph", contentType: .numbered).updated(number: 20)
+        configuration.attributedString = NSAttributedString(string: configuration.content.text)
+        configuration.pinkhaWritingContext = automaticContext
+        row.update(with: configuration)
+        #expect(input.semanticContentAttribute == .forceRightToLeft)
+
+        host.semanticContentAttribute = .forceLeftToRight
+        row.update(with: configuration)
+        #expect(input.semanticContentAttribute == .forceLeftToRight)
+
+        host.semanticContentAttribute = .forceRightToLeft
+        configuration.blockId = "reused-native-row"
+        configuration.pinkhaWritingContext = nil
+        row.update(with: configuration)
+        #expect(input.semanticContentAttribute == original)
+        #expect(input.text == configuration.content.text)
+    }
+
+    @Test("Retirement preserves a newer host semantic attribute", arguments: [false, true])
+    func retirementPreservesLaterHostSemanticValue(reapplyWritingContext: Bool) {
+        let host = UIView()
+        host.semanticContentAttribute = .forceRightToLeft
+        let input = UITextView()
+        input.text = "English paragraph"
+        host.addSubview(input)
+        PinkhaTextDirectionUIKitAdapter.apply(context: automaticContext, to: input)
+        #expect(input.semanticContentAttribute == .forceRightToLeft)
+
+        input.semanticContentAttribute = .spatial
+        if reapplyWritingContext {
+            PinkhaTextDirectionUIKitAdapter.apply(context: automaticContext, to: input)
+            #expect(input.semanticContentAttribute == .forceRightToLeft)
+        }
+
+        PinkhaTextDirectionUIKitAdapter.apply(context: nil, to: input)
+        #expect(input.semanticContentAttribute == .spatial)
+    }
+
     @Test("Native presentation alignment preserves serialized text/marks, selection, undo and editing callbacks")
     func languageRenderingIsDisplayOnly() throws {
         let textView = UndoTrackingTextView(frame: CGRect(x: 0, y: 0, width: 320, height: 120))
