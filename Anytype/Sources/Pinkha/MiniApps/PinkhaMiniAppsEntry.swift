@@ -1,7 +1,30 @@
 import UIKit
+import SwiftUI
 
 @MainActor
 enum PinkhaMiniAppsEntry {
+    static func windowHeader(_ title: String, _ back: Bool, _ close: @escaping () -> Void) -> AnyView {
+        AnyView(NavigationHeader {
+            Button(action: close) {
+                Image(systemName: back ? "chevron.backward" : "xmark")
+                    .foregroundStyle(Color.Control.primary)
+                    .frame(width: 44, height: 44)
+            }
+            .glassEffectInteractiveIOS26(in: Circle())
+            .accessibilityLabel(back ? Loc.back : PinkhaMiniAppsStrings.close)
+            .accessibilityIdentifier("miniapps-picker-dismiss")
+        } titleContent: {
+            NavigationHeaderTitle(title: title)
+        } rightContent: {
+            EmptyView()
+        })
+    }
+
+    static func appSearch(_ query: Binding<String>) -> AnyView {
+        AnyView(SearchBar(text: query, focused: false,
+                          textFieldAccessibilityIdentifier: "miniapps-picker-search"))
+    }
+
     static func button(action: @escaping () -> Void) -> UIButton {
         var configuration = UIButton.Configuration.glassIOS26()
         configuration.image = UIImage(systemName: "square.grid.2x2")
