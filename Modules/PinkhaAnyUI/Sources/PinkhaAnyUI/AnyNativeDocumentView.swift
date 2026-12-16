@@ -202,7 +202,7 @@ public struct AnyNativeDocumentView: View {
             }
         }
         .inspector(isPresented: $inspectorPresented) {
-            if let visit = inspectorVisit {
+            if let visit = inspectorVisit, presentation.isMounted {
                 AnyNativeDocumentInspector(presentation: presentation,
                     showDocumentTools: !presentation.blocksLegacyStructuralAccess,
                     showsLibrary: onOpenLibrary != nil,
@@ -260,6 +260,7 @@ public struct AnyNativeDocumentView: View {
         }
         .onChange(of: presentation.isMounted) { _, mounted in
             if mounted { presentation.consumeMiniAppsResults() }
+            else { clearDocumentInspector() }
         }
         .onChange(of: presentation.contentRevision) { _, _ in
             presentation.consumeMiniAppsResults()
@@ -398,7 +399,9 @@ public struct AnyNativeDocumentView: View {
     }
 
     private func documentInspectorDidDismiss(_ visit: UUID) {
-        guard inspectorVisit == visit else { return }
+        // During size-class adaptation the old child can disappear while
+        // SwiftUI keeps the inspector open in a new presentation.
+        guard inspectorVisit == visit, !inspectorPresented else { return }
         let request = inspectorAction
         clearDocumentInspector()
         guard let request, request.visit == visit,
