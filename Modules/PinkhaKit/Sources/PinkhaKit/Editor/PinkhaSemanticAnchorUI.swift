@@ -3,7 +3,7 @@ import Foundation
 import UIKit
 #endif
 
-/// The confirmation and localized copy are shared by both engine adapters.
+/// Localized source and selection actions are shared by both engine adapters.
 /// This presenter owns no storage, authority, selection, or native operation.
 public enum PinkhaSemanticAnchorUI {
     public enum Text: String, Sendable {
@@ -16,6 +16,7 @@ public enum PinkhaSemanticAnchorUI {
         case created = "The selected text now has an anchor."
         case reveal = "Go to anchored text"
         case copyLink = "Copy anchor link"
+        case addSource = "Add source"
         case sources = "Sources for anchored text"
         case linkSource = "Link to anchored text"
         case sourceLinkUnconfirmed = "The source was saved, but its text anchor could not be confirmed. Reopen this page before linking again."

@@ -213,6 +213,12 @@ public final class TorahEditorSession {
     private var isActiveDocument = true
     private var associationEditingPolicy: () -> Bool = { true }
     private var semanticAnchorResolver: TorahSemanticAnchorResolutionHandler?
+    private struct PendingSourceAnchor {
+        let anchor: PinkhaSemanticTextAnchor
+        let create: @MainActor (TorahAssociationWriteAuthorization) async throws -> Void
+        let discard: @MainActor () -> Void
+    }
+    private var pendingSourceAnchor: PendingSourceAnchor?
 
     public init(
         spaceId: String,
@@ -283,6 +289,27 @@ public final class TorahEditorSession {
         let context = TorahAssociationContext(spaceId: spaceId, objectId: objectId, scope: .semantic(anchor))
         try await requireResolvedSemanticAnchor(for: context)
         presentSearch(scope: context.scope)
+    }
+
+    /// An unmarked selection opens the original source search without writing
+    /// a marker. The chosen result commits the prepared marker through its engine.
+    public func presentSourcesForSelection(
+        _ anchor: PinkhaSemanticTextAnchor,
+        create: @escaping @MainActor (TorahAssociationWriteAuthorization) async throws -> Void,
+        discard: @escaping @MainActor () -> Void
+    ) throws {
+        let context = TorahAssociationContext(spaceId: spaceId, objectId: objectId, scope: .semantic(anchor))
+        try validate(context: context)
+        guard !isSearchPresented, pendingSearchContext == nil, semanticAnchorResolver != nil,
+              canEditAssociations else { throw TorahAssociationRepositoryError.permissionDenied }
+        presentSearch(scope: context.scope)
+        pendingSourceAnchor = .init(anchor: anchor, create: create, discard: discard)
+    }
+
+    private func discardPendingSourceAnchor() {
+        let pending = pendingSourceAnchor
+        pendingSourceAnchor = nil
+        pending?.discard()
     }
 
     private func requireResolvedSemanticAnchor(for context: TorahAssociationContext) async throws {
@@ -427,6 +454,7 @@ public final class TorahEditorSession {
     }
 
     public func deactivateDocument() {
+        discardPendingSourceAnchor()
         cancelInspectorPreparation()
         isActiveDocument = false
         documentActionEpoch &+= 1
@@ -454,6 +482,7 @@ public final class TorahEditorSession {
         host: PresentationHost = .editor
     ) {
         guard isActiveDocument else { return }
+        discardPendingSourceAnchor()
         cancelInspectorPreparation()
         presentationHost = host
         searchScope = initialCategory
@@ -472,6 +501,7 @@ public final class TorahEditorSession {
 
     public func dismissPropertiesPresentation() {
         guard presentationHost == .properties else { return }
+        discardPendingSourceAnchor()
         cancelInspectorPreparation()
         isSearchPresented = false
         selection = nil
@@ -488,6 +518,7 @@ public final class TorahEditorSession {
     }
 
     public func searchDidDismiss() {
+        if !isSearchPresented { discardPendingSourceAnchor() }
         guard let pending = pendingInspectorPresentation else {
             cancelInspectorPreparation()
             return
@@ -990,6 +1021,20 @@ public final class TorahEditorSession {
             try validate(context: frozenContext)
             guard canEditAssociations else { throw TorahAssociationRepositoryError.permissionDenied }
             guard isCurrentRequest() else { throw CancellationError() }
+            if let pending = pendingSourceAnchor, frozenContext.semanticAnchor == pending.anchor {
+                pendingSourceAnchor = nil
+                do {
+                    try await pending.create { [weak self] in
+                        try authorize()
+                        guard let self, self.isSearchPresented, self.associationContext == frozenContext else {
+                            throw CancellationError()
+                        }
+                    }
+                } catch {
+                    pending.discard()
+                    throw error
+                }
+            }
             try await requireResolvedSemanticAnchor(for: frozenContext)
             if let anchor = frozenContext.semanticAnchor {
                 item = try TorahSemanticAnchorAssociation(anchor: anchor).attaching(to: item,
