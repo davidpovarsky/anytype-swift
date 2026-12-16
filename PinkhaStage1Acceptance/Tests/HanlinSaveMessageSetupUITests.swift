@@ -139,10 +139,10 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         let json = try XCTUnwrap(environment["PINKHA_HANLIN_CATALOG_FIXTURE_JSON"])
         try require(json.utf8.count <= 8_192, "invalid catalog fixture size")
         let fixture = try JSONDecoder().decode(CatalogFixture.self, from: Data(json.utf8))
-        let labels = fixture.models.map(.displayName)
+        let labels = fixture.models.map(\.displayName)
         try require(fixture.providerModelID == "pinkha-hanlin-acceptance-v1"
             && !fixture.spaceID.isEmpty && !fixture.objectID.isEmpty
-            && fixture.models.count == 2 && Set(fixture.models.map(.catalogID)).count == 2
+            && fixture.models.count == 2 && Set(fixture.models.map(\.catalogID)).count == 2
             && labels.allSatisfy { !$0.isEmpty && $0 == $0.trimmingCharacters(in: .whitespacesAndNewlines) }
             && Set(labels).count == 2 && !labels[0].contains(labels[1]) && !labels[1].contains(labels[0]),
             "expected two unambiguous, original catalog records for the admitted fixture model")
