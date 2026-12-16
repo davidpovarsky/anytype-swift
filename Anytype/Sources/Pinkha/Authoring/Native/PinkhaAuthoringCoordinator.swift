@@ -10,40 +10,112 @@ import TorahInspectorCore
 import ProtobufMessages
 #endif
 
-/// One downstream entry point from the original editor. Every destination below
-/// operates on that editor's original account, Space, object and native services.
+enum PinkhaAuthoringAction: String {
+    case research, references, history, quickIdeas, footnotes, footnoteNavigator, export
+    case sourceSearch, linkExisting
+
+    var title: String {
+        switch self {
+        case .research: PinkhaAuthoringStrings.text("לוח סוגיה", "Study board")
+        case .references: PinkhaAuthoringStrings.text("זיהוי מראי מקומות", "Recognize references")
+        case .history: PinkhaAuthoringStrings.text("מהדורות והשוואת נוסחים", "Editions and revision comparison")
+        case .quickIdeas: PinkhaAuthoringStrings.text("לכידת רעיון", "Quick capture an idea")
+        case .footnotes: PinkhaAuthoringStrings.text("הערות שוליים", "Footnotes")
+        case .footnoteNavigator: PinkhaAuthoringStrings.text("ניווט בהערות שוליים", "Footnote navigator")
+        case .export: PinkhaAuthoringStrings.text("ייצוא ועיצוב מראי מקומות", "Export and citation format")
+        case .sourceSearch: PinkhaAuthoringStrings.text("חפש מקור תורני", "Find a Torah source")
+        case .linkExisting: PinkhaAuthoringStrings.text("שלב חידוש או מסמך קיים", "Link existing writing")
+        }
+    }
+
+    var icon: String {
+        switch self {
+        case .research: "rectangle.split.3x1"
+        case .references: "text.magnifyingglass"
+        case .history: "clock.arrow.circlepath"
+        case .quickIdeas: "square.and.pencil"
+        case .footnotes: "text.append"
+        case .footnoteNavigator: "list.number"
+        case .export: "square.and.arrow.up"
+        case .sourceSearch: "magnifyingglass"
+        case .linkExisting: "link"
+        }
+    }
+}
+
 @MainActor
 enum PinkhaAuthoringCoordinator {
-    static var menuTitle: String { PinkhaAuthoringStrings.text("כתיבה ולימוד", "Writing & study") }
+    static func selectionMenuActions(from editor: EditorPageController, input: UITextView,
+                                     range: NSRange) -> [UIMenuElement] {
+        guard input.isFirstResponder, input.selectedRange == range,
+              input.window === editor.viewIfLoaded?.window,
+              let controller = makeController(from: editor, selectedInput: input),
+              controller.currentSelection() != nil, controller.canEdit else { return [] }
+        var actions: [PinkhaAuthoringAction] = [.footnotes]
+        if controller.session != nil { actions.insert(.references, at: 0) }
+        return actions.map { action in
+            UIAction(title: action.title, image: UIImage(systemName: action.icon),
+                     identifier: .init("pinkha.authoring.open.\(action.rawValue)")) { [weak editor] _ in
+                guard let editor, controller.currentSelection() != nil else { return }
+                present(action, from: editor, controller: controller)
+            }
+        }
+    }
 
-    static func present(from editor: EditorPageController, pageNavigation: PageNavigation? = nil) {
+    static func makeController(from editor: EditorPageController,
+                               selectedInput: UITextView? = nil) -> PinkhaAuthoringController? {
+        guard let windowID = editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier,
+              !windowID.isEmpty, let model = editor.viewModel, model.document.isOpened,
+              model.document.mode.isHandling else { return nil }
+        return PinkhaAuthoringController(editor: editor, windowID: windowID, selectedInput: selectedInput)
+    }
+
+    static func present(_ action: PinkhaAuthoringAction, from editor: EditorPageController,
+                        controller supplied: PinkhaAuthoringController? = nil) {
         guard editor.presentedViewController == nil,
-              let windowID = editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier,
-              !windowID.isEmpty,
-              let model = editor.viewModel, model.document.isOpened,
-              model.document.mode.isHandling else { return }
-        // The original Inspector reserves its child slot before UIKit has a
-        // presented controller. This also applies to the direct menu path when
-        // no inline authoring host is mounted.
-        if let session = model.torahSession {
-            guard session.selection == nil, !session.isSearchPresented,
-                  !session.isInspectorPending else { return }
+              let controller = supplied ?? makeController(from: editor) else { return }
+        if let session = controller.session {
+            guard session.selection == nil, !session.isSearchPresented, !session.isInspectorPending else { return }
         }
-        let pageNavigation = pageNavigation ?? editor.pinkhaAuthoringHost?.pageNavigation
-        let controller = PinkhaAuthoringController(editor: editor, windowID: windowID)
-        // End native editing through its existing delegate. Snapshot generation
-        // still refuses a visible text/native-model mismatch; this is not an ack.
-        editor.view.endEditing(true)
-        let content = PinkhaAuthoringWorkspaceView(controller: controller, hasLibraryNavigation: pageNavigation != nil)
-        let host: UIViewController
-        if let pageNavigation { host = UIHostingController(rootView: content.pageNavigation(pageNavigation)) }
-        else { host = UIHostingController(rootView: content) }
-        host.modalPresentationStyle = .pageSheet
-        if let sheet = host.sheetPresentationController {
-            sheet.detents = [.large()]
-            sheet.prefersGrabberVisible = true
+        do {
+            try controller.authorizeRead()
+            switch action {
+            case .sourceSearch:
+                controller.searchSources()
+                return
+            case .linkExisting:
+                try controller.authorizeWrite()
+                controller.linkExistingWriting()
+                return
+            default:
+                break
+            }
+            let panel = try PinkhaAuthoringPanel(action: action, controller: controller)
+            let host = UIHostingController(rootView: panel)
+            controller.presentation = host
+            editor.present(host, animated: true)
+        } catch {
+            controller.showNativeMessage(PinkhaAuthoringMessages.message(for: error), title: action.title)
         }
-        editor.present(host, animated: true)
+    }
+}
+
+/// Additions supplied to the original document menu's composition closure.
+@MainActor
+struct PinkhaAuthoringDocumentMenu: View {
+    let editor: () -> EditorPageController?
+
+    var body: some View {
+        ForEach([PinkhaAuthoringAction.research, .quickIdeas, .export],
+                id: \.rawValue) { action in
+            Button {
+                guard let editor = editor() else { return }
+                PinkhaAuthoringCoordinator.present(action, from: editor)
+            } label: {
+                Label(action.title, systemImage: action.icon)
+            }
+            .accessibilityIdentifier("pinkha.authoring.open.\(action.rawValue)")
+        }
     }
 }
 
@@ -95,19 +167,12 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
-    /// The fallback sidebar uses the same cancellable navigation as the mounted
-    /// editor, without retaining the controller through its own callback.
-    @MainActor private final class SidebarNavigationTarget {
-        weak var controller: PinkhaAuthoringController?
-        func navigate(_ blockID: String) { controller?.navigate(blockID) }
-    }
-
     @Published var message: String?
     let document: any BaseDocumentProtocol
     let metadata: AnytypePinkhaResearchMetadataStore
     let nativeOwner: EditorDocumentWriteOwner?
     let session: TorahEditorSession?
-    let sidebar: PinkhaAuthoringSidebarModel
+    weak var presentation: UIViewController?
     private weak var editor: EditorPageController?
     private weak var originalModel: (any EditorPageViewModelProtocol)?
     private let accountStorage: any BasicUserInfoStorageProtocol
@@ -122,7 +187,8 @@ final class PinkhaAuthoringController: ObservableObject {
     private var dismissalHandoffGeneration: UInt64?
 
     init(editor: EditorPageController, windowID: String,
-         explicitBlockSelection: PinkhaNativeBlockQuestions.CapturedBlock? = nil) {
+         explicitBlockSelection: PinkhaNativeBlockQuestions.CapturedBlock? = nil,
+         selectedInput: UITextView? = nil) {
         self.explicitBlockSelection = explicitBlockSelection
         self.editor = editor
         self.windowID = windowID
@@ -135,7 +201,7 @@ final class PinkhaAuthoringController: ObservableObject {
         accountID = accountStorage.usersId
         metadata = AnytypePinkhaResearchMetadataStore(document: model.document, writeOwner: nativeOwner)
         // A block-menu entry never borrows a later cursor or fabricates a text anchor.
-        let input = explicitBlockSelection == nil ? editor.firstResponderView as? UITextView : nil
+        let input = explicitBlockSelection == nil ? (selectedInput ?? editor.firstResponderView as? UITextView) : nil
         let blockID = explicitBlockSelection?.scope.blockID
             ?? input.flatMap { Self.blockID(input: $0, editor: editor) }
             ?? editor.collectionView.indexPathsForSelectedItems?.first.flatMap {
@@ -148,38 +214,6 @@ final class PinkhaAuthoringController: ObservableObject {
             excerpt = try? SelectedExcerpt(input: input, block: block,
                 spaceID: model.document.spaceId, objectID: model.document.objectId)
         } else { excerpt = nil }
-        let originalDocument = model.document
-        let originalAccount = accountStorage
-        let originalAccountID = accountID
-        let originalOwner = nativeOwner
-        let isOriginalContextCurrent: () -> Bool = { [weak editor, weak model] in
-            guard let editor, let model, editor.viewModel === model,
-                  model.document === originalDocument, originalDocument.isOpened,
-                  originalDocument.mode.isHandling,
-                  editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == windowID,
-                  !originalAccountID.isEmpty, originalAccount.usersId == originalAccountID else { return false }
-            if let originalOwner {
-                guard model.pinkhaOriginalWriteOwner === originalOwner,
-                      (try? originalOwner.validateDocument(originalDocument)) != nil else { return false }
-            }
-            return true
-        }
-        if let mountedSidebar = editor.pinkhaAuthoringHost?.sidebar {
-            sidebar = mountedSidebar
-        } else {
-            let target = SidebarNavigationTarget()
-            sidebar = PinkhaAuthoringSidebarModel(document: model.document, accountID: accountID,
-                windowID: windowID, isCurrent: isOriginalContextCurrent,
-                canNavigate: { originalDocument.infoContainer.get(id: $0) != nil },
-                makeSearchContext: { [weak editor] in
-                    guard isOriginalContextCurrent(), let editor else {
-                        throw PinkhaNativeBlockNavigationError.staleContext
-                    }
-                    return try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .unchanged)
-                },
-                jump: { [target] blockID in target.navigate(blockID) })
-            target.controller = self
-        }
     }
 
     deinit { navigationTask?.cancel() }
@@ -272,6 +306,13 @@ final class PinkhaAuthoringController: ObservableObject {
 #endif
     }
 
+    func revisionHistoryModel() -> PinkhaNativeRevisionController {
+        PinkhaNativeRevisionController(objectID: document.objectId, spaceID: document.spaceId,
+            metadata: metadata, canEdit: { [self] in
+                canEdit && document.permissions.canRestoreVersionHistory
+            }, nativeOwner: nativeOwner)
+    }
+
     func snapshot(locale: Locale = .current, style: TorahReferenceFormatStyle = .localized,
                   forNavigation: Bool = false) async throws -> PinkhaDocumentExportSnapshot {
         try authorizeRead()
@@ -332,50 +373,6 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
-    func openDocumentAssociation(_ request: PinkhaNativeDocumentAssociation.Request) {
-        performAfterDismiss { [weak self] in
-            guard let self, let editor = self.editor else { return }
-            do { try request.open(from: editor) }
-            catch { self.showNativeMessage(PinkhaAuthoringMessages.message(for: error)) }
-        }
-    }
-
-    func openLinkedDocument(_ request: PinkhaNativeLinkedDocument.Request) {
-        performAfterDismiss { [weak self] in
-            guard let self, let editor = self.editor else { return }
-            do { try request.open(from: editor) }
-            catch { self.showNativeMessage(PinkhaAuthoringMessages.message(for: error)) }
-        }
-    }
-
-    func openAttachmentPreview(_ request: PinkhaNativeAttachmentPreview.Request) {
-        performAfterDismiss { [weak self] in
-            guard let self, let editor = self.editor else { return }
-            do { try request.open(from: editor) }
-            catch { self.showNativeMessage(PinkhaAuthoringMessages.message(for: error)) }
-        }
-    }
-
-    func openBacklinks(_ request: PinkhaNativeBacklinks.Request) {
-        performAfterDismiss { [weak self] in
-            guard let self, let editor = self.editor else { return }
-            do { try request.open(from: editor) }
-            catch { self.showNativeMessage(PinkhaAuthoringMessages.message(for: error)) }
-        }
-    }
-
-    func showOriginalLibrary() {
-        performAfterDismiss { [self] in editor?.viewModel.showWidgets() }
-    }
-
-    /// The mounted host retains the original Library navigation and scene state.
-    /// A detached tools sheet falls back to its existing modal outline.
-    func showInlineSidebar() -> Bool {
-        guard let host = editor?.pinkhaAuthoringHost, host.pageNavigation != nil else { return false }
-        performAfterDismiss { [weak host] in host?.showSidebar() }
-        return true
-    }
-
     func linkExistingWriting() {
         performAfterDismiss { [self] in
             guard let editor else { return }
@@ -385,24 +382,33 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
-    func refreshSources() async {
-        do {
-            guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
-            try await nativeOwner.performRead(contextId: document.objectId, spaceId: document.spaceId,
-                rpcNames: ["ObjectShow", "ObjectSearch", "ObjectSearchWithMeta"]) { [self] in
-                    await session?.refreshAssociationSnapshot()
-                }
-        } catch { message = PinkhaAuthoringMessages.message(for: error) }
+    func refreshSources() async throws {
+        try authorizeRead()
+        guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+        guard let session, originalModel?.torahSession === session else { throw Failure.staleDocument }
+        let context = session.associationContext
+        guard let manifest = Container.shared.pinkhaBootstrapService().manifest(forSpaceId: document.spaceId),
+              manifest.spaceId.utf8.elementsEqual(document.spaceId.utf8), manifest.isFullyProvisioned,
+              !manifest.documentAssociationsPropertyKey.isEmpty else {
+            throw PinkhaNativeDocumentAssociation.Failure.unavailable
+        }
+        try await nativeOwner.performRead(contextId: document.objectId, spaceId: document.spaceId,
+                                         rpcNames: ["ObjectShow"]) {
+            try await BootstrapTorahAssociationManifestProvider.$readOnlyManifest.withValue(manifest) {
+                _ = try await session.associationSnapshot(for: context)
+            }
+        }
+        try authorizeRead()
     }
 
-    private func showNativeMessage(_ text: String) {
+    func showNativeMessage(_ text: String, title: String = PinkhaAuthoringStrings.text("מסמך", "Document")) {
         message = text
         guard let editor, editor.presentedViewController == nil,
               (try? authorizeRead()) != nil else { return }
         if let session, session.selection != nil || session.isSearchPresented || session.isInspectorPending {
             return
         }
-        let alert = UIAlertController(title: PinkhaAuthoringCoordinator.menuTitle, message: text, preferredStyle: .alert)
+        let alert = UIAlertController(title: title, message: text, preferredStyle: .alert)
         alert.addAction(UIAlertAction(title: PinkhaAuthoringStrings.text("סגור", "Close"), style: .default))
         editor.present(alert, animated: true)
     }
@@ -633,7 +639,7 @@ final class PinkhaAuthoringController: ObservableObject {
             message = PinkhaAuthoringMessages.message(for: error)
             return
         }
-        editor?.dismiss(animated: true) { [self] in
+        let complete: () -> Void = { [self] in
             guard actionGeneration == navigationGeneration,
                   (try? self.authorizeRead()) != nil else { return }
             action()
@@ -641,7 +647,16 @@ final class PinkhaAuthoringController: ObservableObject {
                 dismissalHandoffGeneration = nil
             }
         }
+        if let presentation, presentation.presentingViewController != nil {
+            presentation.dismiss(animated: true, completion: complete)
+        } else if editor?.presentedViewController == nil {
+            complete()
+        } else {
+            dismissalHandoffGeneration = nil
+        }
     }
+
+    var isPanelPresented: Bool { presentation?.presentingViewController != nil }
 
     func makeFootnoteNavigator(
         id: UUID,
@@ -723,99 +738,77 @@ final class PinkhaAuthoringController: ObservableObject {
     }
 }
 
-private enum PinkhaAuthoringDestination: String, Identifiable {
-    case research, references, history, quickIdeas, footnotes, sidebar, export
-    case footnoteNavigator
-    var id: Self { self }
+extension EnvironmentValues {
+    @Entry var pinkhaAuthoringEditor: (@MainActor () -> EditorPageController?)? = nil
 }
 
-private struct PinkhaAuthoringWorkspaceView: View {
-    @StateObject var controller: PinkhaAuthoringController
-    let hasLibraryNavigation: Bool
-    @Environment(\.locale) private var locale
-    @Environment(\.dismiss) private var dismiss
-    @State private var destination: PinkhaAuthoringDestination?
-    @State private var research: PinkhaResearchWorkspaceModel?
-    @State private var footnoteNavigator: PinkhaNativeFootnoteNavigator?
+@MainActor
+struct PinkhaAuthoringVersionHistory<Content: View>: View {
+    @Environment(\.pinkhaAuthoringEditor) private var editor
+    @State private var editionPresentation: EditionPresentation?
+    let data: VersionHistoryData
+    let content: Content
+
+    init(data: VersionHistoryData, @ViewBuilder content: () -> Content) {
+        self.data = data
+        self.content = content()
+    }
 
     var body: some View {
-        NavigationStack {
-            List {
-                if let message = controller.message { Section { Text(message).foregroundStyle(.secondary) } }
-                Section(tr("לימוד", "Study")) {
-                    item(.research, "לוח סוגיה, מקורות וצריך עיון", "Study board, sources and questions", "rectangle.split.3x1")
-                    Button { controller.searchSources() } label: { Label(tr("חפש מקור תורני", "Find a Torah source"), systemImage: "magnifyingglass") }
-                        .disabled(controller.session == nil)
-                    item(.references, "זיהוי מראי מקומות בקטע שנבחר", "Recognize references in selected text", "text.magnifyingglass")
-                }
-                Section(tr("כתיבה", "Writing")) {
-                    item(.footnotes, "הערות שוליים", "Footnotes", "text.append")
+        content
+            .safeAreaInset(edge: .bottom, spacing: 0) {
+                if editor != nil {
                     Button {
-                        guard destination == nil else { return }
-                        controller.cancelPendingNavigation()
-                        let id = UUID()
-                        let currentDestination = $destination
-                        let currentNavigator = $footnoteNavigator
-                        do {
-                            let next = try controller.makeFootnoteNavigator(id: id,
-                                presentationIsCurrent: {
-                                    currentDestination.wrappedValue == .footnoteNavigator
-                                        && currentNavigator.wrappedValue?.id == id
-                                        && currentNavigator.wrappedValue?.isRetired == false
-                                })
-                            footnoteNavigator = next
-                            destination = .footnoteNavigator
-                        } catch {
-                            controller.message = PinkhaAuthoringMessages.message(for: error)
-                        }
+                        guard let editor = editor?(), let controller = PinkhaAuthoringCoordinator.makeController(from: editor),
+                              controller.document.objectId.utf8.elementsEqual(data.objectId.utf8),
+                              controller.document.spaceId.utf8.elementsEqual(data.spaceId.utf8),
+                              (try? controller.authorizeRead()) != nil else { return }
+                        editionPresentation = EditionPresentation(controller: controller)
                     } label: {
-                        Label(tr("ניווט בהערות שוליים", "Footnote navigator"),
-                              systemImage: "list.number")
+                        Label(PinkhaAuthoringAction.history.title, systemImage: PinkhaAuthoringAction.history.icon)
+                            .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    .accessibilityIdentifier("pinkha.authoring.open.footnoteNavigator")
-                    Button { controller.linkExistingWriting() } label: {
-                        Label(tr("שלב חידוש או מסמך קיים", "Link existing writing"), systemImage: "link")
-                    }
-                    .disabled(!controller.canEdit)
-                    .accessibilityIdentifier("pinkha.authoring.linkExisting")
-                    item(.history, "מהדורות והשוואת נוסחים", "Editions and revision comparison", "clock.arrow.circlepath")
-                    item(.quickIdeas, "תיבת רעיונות", "Quick ideas", "square.and.pencil")
-                    item(.sidebar, "ספרייה ותוכן עניינים", "Library and outline", "sidebar.leading")
-                    item(.export, "ייצוא ועיצוב מראי מקומות", "Export and citation format", "square.and.arrow.up")
+                    .buttonStyle(.plain)
+                    .background(Color.Background.primary)
+                    .accessibilityIdentifier("pinkha.authoring.open.history")
                 }
             }
-            .navigationTitle(tr("כתיבה ולימוד", "Writing & study"))
-            .toolbar { ToolbarItem(placement: .cancellationAction) {
-                Button(tr("סגור", "Close")) {
-                    controller.cancelPendingNavigation()
-                    dismiss()
-                }
-            } }
-            .task { await controller.refreshSources() }
-        }
-        .sheet(item: $destination, onDismiss: { controller.presentationDidDisappear() }) { destination in
-            destinationView(destination)
-        }
-        .onDisappear { controller.presentationDidDisappear() }
+            .sheet(item: $editionPresentation) { presentation in
+                PinkhaRevisionHistoryView(model: presentation.controller.revisionHistoryModel())
+            }
     }
 
-    private func item(_ destination: PinkhaAuthoringDestination, _ he: String, _ en: String, _ image: String) -> some View {
-        Button {
-            controller.cancelPendingNavigation()
-            if destination == .sidebar, controller.showInlineSidebar() { return }
-            if destination == .research {
-                do { research = try controller.researchModel() }
-                catch { controller.message = PinkhaAuthoringMessages.message(for: error); return }
-            }
-            if destination == .references, controller.currentSelection() == nil {
-                controller.message = PinkhaAuthoringController.Failure.selectExcerpt.localizedDescription; return
-            }
-            self.destination = destination
-        } label: { Label(tr(he, en), systemImage: image) }
-        .accessibilityIdentifier("pinkha.authoring.open.\(destination.rawValue)")
+    private struct EditionPresentation: Identifiable {
+        let id = UUID()
+        let controller: PinkhaAuthoringController
+    }
+}
+
+private struct PinkhaAuthoringPanel: View {
+    @ObservedObject var controller: PinkhaAuthoringController
+    let action: PinkhaAuthoringAction
+    private let research: PinkhaResearchWorkspaceModel?
+    private let footnoteNavigator: PinkhaNativeFootnoteNavigator?
+
+    init(action: PinkhaAuthoringAction, controller: PinkhaAuthoringController) throws {
+        self.action = action
+        self.controller = controller
+        research = action == .research ? try controller.researchModel() : nil
+        footnoteNavigator = action == .footnoteNavigator
+            ? try controller.makeFootnoteNavigator(id: UUID(), presentationIsCurrent: { [weak controller] in
+                controller?.isPanelPresented == true
+            }) : nil
+        if action == .references, controller.currentSelection() == nil {
+            throw PinkhaAuthoringController.Failure.selectExcerpt
+        }
     }
 
-    @ViewBuilder private func destinationView(_ destination: PinkhaAuthoringDestination) -> some View {
+    var body: some View {
+        destinationView(action)
+            .onDisappear { controller.presentationDidDisappear() }
+    }
+
+    @ViewBuilder private func destinationView(_ destination: PinkhaAuthoringAction) -> some View {
         switch destination {
         case .research:
             if let research { PinkhaResearchWorkspaceView(model: research) }
@@ -836,15 +829,13 @@ private struct PinkhaAuthoringWorkspaceView: View {
                     })
             }
         case .history:
-            PinkhaRevisionHistoryView(model: PinkhaNativeRevisionController(
-                objectID: controller.document.objectId, spaceID: controller.document.spaceId,
-                metadata: controller.metadata, canEdit: { controller.canEdit && controller.document.permissions.canRestoreVersionHistory },
-                nativeOwner: controller.nativeOwner))
+            PinkhaRevisionHistoryView(model: controller.revisionHistoryModel())
         case .quickIdeas:
             PinkhaQuickIdeaCaptureView(parentObjectID: controller.document.objectId,
                 spaceID: controller.document.spaceId, source: controller.session?.currentAssociations.first,
                 metadata: controller.metadata, authorize: { try controller.authorizeWrite() },
-                openObject: { controller.openObject($0, spaceID: $1) }, nativeOwner: controller.nativeOwner)
+                openObject: { controller.openObject($0, spaceID: $1) }, nativeOwner: controller.nativeOwner,
+                startsInNativeCapture: true)
         case .footnoteNavigator:
             if let footnoteNavigator {
                 PinkhaFootnoteNavigatorView(session: footnoteNavigator)
@@ -856,28 +847,14 @@ private struct PinkhaAuthoringWorkspaceView: View {
                 selectedBlockID: { controller.selectedBlockID }, navigate: { controller.navigate($0) },
                 authorize: { try controller.authorizeWrite() },
                 navigateReference: { controller.navigateReference($0, bodyBlockID: $1) }, nativeOwner: controller.nativeOwner))
-        case .sidebar:
-            PinkhaAuthoringSidebarView(model: controller.sidebar,
-                openAssociation: { controller.openDocumentAssociation($0) },
-                openBacklinks: { controller.openBacklinks($0) },
-                openLinkedDocument: { controller.openLinkedDocument($0) },
-                openAttachmentPreview: { controller.openAttachmentPreview($0) }) {
-                if hasLibraryNavigation {
-                    HomeWidgetsCoordinatorView(data: HomeWidgetData(spaceId: controller.document.spaceId), context: .navigation)
-                } else {
-                    Button { controller.showOriginalLibrary() } label: {
-                        Label(tr("פתח ספרייה", "Open library"), systemImage: "books.vertical")
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    }
-                    .accessibilityIdentifier("pinkha.authoring.openNativeLibrary")
-                }
-            }
+        case .sourceSearch, .linkExisting:
+            EmptyView()
         case .export:
             PinkhaAuthoringExportView(controller: controller)
         }
     }
 
-    private func tr(_ he: String, _ en: String) -> String { PinkhaAuthoringStrings.text(he, en, locale: locale) }
+
 }
 
 private struct PinkhaAuthoringExportView: View {

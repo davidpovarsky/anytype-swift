@@ -1914,12 +1914,12 @@ private final class PinkhaAuthoringLibraryRenderedVisit {
 /// original Context before admission and after the real sheet dismissal.
 @MainActor
 final class PinkhaAuthoringLibraryRenderedAction {
-    let destination: RecentWidgetType
+    let destination: PinkhaAuthoringLibraryDestination
     let libraryPresentationID: UUID
     private let visit: PinkhaAuthoringLibraryRenderedVisit
     private var renderedSidebar: PinkhaAuthoringSidebarModel? { visit.sidebar }
 
-    init(sidebar: PinkhaAuthoringSidebarModel, destination: RecentWidgetType) {
+    init(sidebar: PinkhaAuthoringSidebarModel, destination: PinkhaAuthoringLibraryDestination) {
         self.destination = destination
         visit = PinkhaAuthoringLibraryRenderedVisit(sidebar: sidebar)
         libraryPresentationID = visit.libraryPresentationID
@@ -1936,7 +1936,7 @@ final class PinkhaAuthoringLibraryRenderedAction {
     /// Called by the actual Host before it samples native scope or begins a
     /// request. A live old Sidebar cannot be rebound to another mounted model.
     func withCurrentSidebar(_ sidebar: PinkhaAuthoringSidebarModel?,
-                            perform: (RecentWidgetType) -> Void) {
+                            perform: (PinkhaAuthoringLibraryDestination) -> Void) {
         guard isCurrent(for: sidebar) else { return }
         perform(destination)
     }
@@ -2035,17 +2035,17 @@ final class PinkhaDocumentSectionLinkRenderedAction {
     }
 }
 
-/// `library` is the original HomeWidgetsView/Space navigation supplied by the
-/// native host. No parallel Home, hierarchy or object collection is created.
-struct PinkhaAuthoringSidebarView<Library: View>: View {
+/// The Library opens the original Space widgets at their normal screen size.
+struct PinkhaAuthoringSidebarView: View {
     @ObservedObject var model: PinkhaAuthoringSidebarModel
     @Environment(\.locale) private var locale
     @Environment(\.layoutDirection) private var direction
     @FocusState private var keyboardFocusedID: String?
     @State private var outlineKeyboardFocusReceipt: PinkhaOutlineKeyboardFocusReceipt?
     @Namespace private var rotorNamespace
-    let library: Library
-    var openTools: (() -> Void)?
+    var openLibrary: ((PinkhaAuthoringLibraryRenderedAction) -> Void)?
+    var openAuthoringAction: ((PinkhaAuthoringAction) -> Void)?
+    var refreshSources: (() async -> Void)?
     var close: (() -> Void)?
     var openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)?
     var openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)?
@@ -2056,7 +2056,8 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     var openLibrarySearch: ((PinkhaAuthoringLibrarySearchRenderedAction) -> Void)?
     var libraryNavigationIsAvailable: Bool
 
-    init(model: PinkhaAuthoringSidebarModel, openTools: (() -> Void)? = nil, close: (() -> Void)? = nil,
+    init(model: PinkhaAuthoringSidebarModel, openAuthoringAction: ((PinkhaAuthoringAction) -> Void)? = nil,
+         refreshSources: (() async -> Void)? = nil, close: (() -> Void)? = nil,
          openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,
          openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil,
          openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,
@@ -2065,9 +2066,10 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
          openLibraryRecent: ((PinkhaAuthoringLibraryRenderedAction) -> Void)? = nil,
          openLibrarySearch: ((PinkhaAuthoringLibrarySearchRenderedAction) -> Void)? = nil,
          libraryNavigationIsAvailable: Bool = true,
-         @ViewBuilder library: () -> Library) {
+         openLibrary: ((PinkhaAuthoringLibraryRenderedAction) -> Void)? = nil) {
         self.model = model
-        self.openTools = openTools
+        self.openAuthoringAction = openAuthoringAction
+        self.refreshSources = refreshSources
         self.close = close
         self.openAssociation = openAssociation
         self.openBacklinks = openBacklinks
@@ -2077,7 +2079,7 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
         self.openLibraryRecent = openLibraryRecent
         self.openLibrarySearch = openLibrarySearch
         self.libraryNavigationIsAvailable = libraryNavigationIsAvailable
-        self.library = library()
+        self.openLibrary = openLibrary
     }
 
     private func librarySearchAction(_ open: @escaping (PinkhaAuthoringLibrarySearchRenderedAction) -> Void) -> some View {
@@ -2144,28 +2146,30 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
             })
             Group {
                 if model.state.page == .library {
-                    VStack(spacing: 0) {
-                        if let openLibrarySearch { librarySearchAction(openLibrarySearch) }
-                        if let openLibraryRecent {
-                            libraryRecentActions(openLibraryRecent)
-                            Divider()
+                    ScrollView {
+                        VStack(spacing: 0) {
+                            if let openLibrary {
+                                let action = PinkhaAuthoringLibraryRenderedAction(sidebar: model, destination: .library)
+                                Button(action: action.callback(openLibrary)) {
+                                    Label(text("פתח ספרייה", "Open library"), systemImage: "books.vertical")
+                                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                        .contentShape(Rectangle())
+                                }
+                                .buttonStyle(.plain)
+                                .disabled(!libraryNavigationIsAvailable || !model.supportsLibraryNavigation)
+                                .accessibilityIdentifier("pinkha.authoring.openNativeLibrary")
+                                .padding(.horizontal, 12)
+                                .padding(.vertical, 4)
+                            }
+                            if let openLibrarySearch { librarySearchAction(openLibrarySearch) }
+                            if let openLibraryRecent { libraryRecentActions(openLibraryRecent) }
                         }
-                        library
                     }
                 }
                 else { documentContents }
             }
             .frame(maxWidth: .infinity, maxHeight: .infinity)
-            if let openTools {
-                Divider()
-                Button(action: openTools) {
-                    Label(text("כתיבה ולימוד", "Writing & study"), systemImage: "books.vertical")
-                        .frame(maxWidth: .infinity, alignment: .leading)
-                        .padding(16)
-                }
-                .buttonStyle(.plain)
-                .accessibilityIdentifier("pinkha.authoring.tools")
-            }
+
         }
         .background(Color.Background.primary)
         .accessibilityIdentifier("pinkha.authoring.sidebar")
@@ -2513,19 +2517,41 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
     }
 
     private var documentFacetPicker: some View {
-        Picker(text("תוכן המסמך", "Document contents"), selection: $model.state.documentFacet) {
-            Text(text("כותרות", "Outline")).tag(PinkhaSidebarDocumentFacet.outline)
-            Text(text("משימות", "Tasks")).tag(PinkhaSidebarDocumentFacet.tasks)
-            Text(text("קבצים", "Files")).tag(PinkhaSidebarDocumentFacet.attachments)
-            Text(text("קישורים", "Links")).tag(PinkhaSidebarDocumentFacet.links)
-            Text(text("חיפוש", "Search")).tag(PinkhaSidebarDocumentFacet.search)
-            Text(text("מקורות", "Sources")).tag(PinkhaSidebarDocumentFacet.sources)
+        VStack(spacing: 0) {
+            Picker(text("תוכן המסמך", "Document contents"), selection: $model.state.documentFacet) {
+                Text(text("כותרות", "Outline")).tag(PinkhaSidebarDocumentFacet.outline)
+                Text(text("משימות", "Tasks")).tag(PinkhaSidebarDocumentFacet.tasks)
+                Text(text("קבצים", "Files")).tag(PinkhaSidebarDocumentFacet.attachments)
+                Text(text("קישורים", "Links")).tag(PinkhaSidebarDocumentFacet.links)
+                Text(text("חיפוש", "Search")).tag(PinkhaSidebarDocumentFacet.search)
+                Text(text("מקורות", "Sources")).tag(PinkhaSidebarDocumentFacet.sources)
+            }
+            .accessibilityIdentifier("pinkha.authoring.sidebar.documentFacet")
+            if let openAuthoringAction {
+                switch model.state.documentFacet {
+                case .outline: authoringButton(.footnoteNavigator, action: openAuthoringAction)
+                case .links: authoringButton(.linkExisting, action: openAuthoringAction)
+                default: EmptyView()
+                }
+            }
         }
-        .accessibilityIdentifier("pinkha.authoring.sidebar.documentFacet")
     }
 
     private var documentAssociations: some View {
         VStack(spacing: 0) {
+            if let openAuthoringAction, model.documentAssociationSession != nil {
+                authoringButton(.sourceSearch, action: openAuthoringAction)
+                if let refreshSources {
+                    Button {
+                        Task { await refreshSources() }
+                    } label: {
+                        Label(text("רענון מקורות", "Refresh sources"), systemImage: "arrow.clockwise")
+                    }
+                    .buttonStyle(.plain)
+                    .frame(minHeight: 44)
+                    .accessibilityIdentifier("pinkha.authoring.sources.refresh")
+                }
+            }
             if let error = model.error {
                 Text(error).foregroundStyle(Color.Text.secondary).padding()
             }
@@ -2550,6 +2576,18 @@ struct PinkhaAuthoringSidebarView<Library: View>: View {
                 Spacer()
             }
         }
+    }
+
+    private func authoringButton(_ tool: PinkhaAuthoringAction,
+                                 action: @escaping (PinkhaAuthoringAction) -> Void) -> some View {
+        Button { action(tool) } label: {
+            Label(tool.title, systemImage: tool.icon)
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+        .padding(.horizontal, 12)
+        .accessibilityIdentifier("pinkha.authoring.open.\(tool.rawValue)")
     }
 
     private var documentSearch: some View {
@@ -3566,64 +3604,5 @@ final class PinkhaAuthoringOverlayPresentation {
         guard !hasDismissed else { return nil }
         hasDismissed = true
         return hasAppeared ? id : nil
-    }
-}
-
-struct PinkhaAuthoringEditorLayout<Sidebar: View, Editor: View>: View {
-    @Binding var sidebarPresented: Bool
-    let inspectorPresented: Bool
-    let onOverlayPresented: (() -> Void)?
-    let onOverlayDismissed: (() -> Void)?
-    let onOverlayPresentedWithIdentity: ((UUID) -> Void)?
-    let onOverlayDismissedWithIdentity: ((UUID) -> Void)?
-    @State private var overlayPresentation = PinkhaAuthoringOverlayPresentation()
-    let sidebar: Sidebar
-    let editor: Editor
-
-    init(sidebarPresented: Binding<Bool>, inspectorPresented: Bool,
-         onOverlayPresented: (() -> Void)? = nil, onOverlayDismissed: (() -> Void)? = nil,
-         onOverlayPresentedWithIdentity: ((UUID) -> Void)? = nil,
-         onOverlayDismissedWithIdentity: ((UUID) -> Void)? = nil,
-         @ViewBuilder sidebar: () -> Sidebar, @ViewBuilder editor: () -> Editor) {
-        self._sidebarPresented = sidebarPresented
-        self.inspectorPresented = inspectorPresented
-        self.onOverlayPresented = onOverlayPresented
-        self.onOverlayDismissed = onOverlayDismissed
-        self.onOverlayPresentedWithIdentity = onOverlayPresentedWithIdentity
-        self.onOverlayDismissedWithIdentity = onOverlayDismissedWithIdentity
-        self.sidebar = sidebar()
-        self.editor = editor()
-    }
-
-    var body: some View {
-        GeometryReader { geometry in
-            let wide = PinkhaSidebarLayout.showsAlongsideEditor(
-                width: geometry.size.width, inspectorPresented: inspectorPresented)
-            let presentation = overlayPresentation
-            HStack(spacing: 0) {
-                if sidebarPresented, wide {
-                    sidebar.frame(width: min(320, geometry.size.width * 0.3))
-                    Divider()
-                }
-                editor.frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-            .sheet(isPresented: Binding(
-                get: { sidebarPresented && !wide && !inspectorPresented },
-                set: { if !$0, !inspectorPresented { sidebarPresented = false } }
-            ), onDismiss: {
-                let completedID = presentation.dismiss()
-                if overlayPresentation === presentation {
-                    overlayPresentation = PinkhaAuthoringOverlayPresentation()
-                }
-                if let completedID { onOverlayDismissedWithIdentity?(completedID) }
-                onOverlayDismissed?()
-            }) {
-                sidebar.presentationDetents([.large])
-                    .onAppear {
-                        if let presentedID = presentation.appear() { onOverlayPresentedWithIdentity?(presentedID) }
-                        onOverlayPresented?()
-                    }
-            }
-        }
     }
 }

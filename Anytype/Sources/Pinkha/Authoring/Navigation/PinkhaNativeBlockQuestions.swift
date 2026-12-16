@@ -280,6 +280,7 @@ enum PinkhaNativeBlockQuestions {
         let session = PinkhaResearchBlockQuestionsSession(
             controller: controller, model: model, capturedBlock: captured)
         let host = Host(session: session)
+        controller.presentation = host
         session.presenterIsCurrent = { [weak host, weak editor, weak session] in
             guard let host, let editor, let session, host.presentingViewController != nil,
                   !host.isBeingDismissed,

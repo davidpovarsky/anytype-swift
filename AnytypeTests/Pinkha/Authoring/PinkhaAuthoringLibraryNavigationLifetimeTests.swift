@@ -213,7 +213,7 @@ final class PinkhaAuthoringLibraryNavigationLifetimeTests: XCTestCase {
         let f = LibraryVisitFixture()
         defer { f.finish() }
         var state = PinkhaAuthoringLibraryNavigation()
-        var admissions: [RecentWidgetType] = []
+        var admissions: [PinkhaAuthoringLibraryDestination] = []
         let rendered = PinkhaAuthoringLibraryRenderedAction(sidebar: f.model, destination: .recentOpen)
         let retainedButton = rendered.callback { action in
             action.withCurrentSidebar(f.model) { destination in
@@ -260,7 +260,7 @@ final class PinkhaAuthoringLibraryNavigationLifetimeTests: XCTestCase {
         defer { original.finish(); replacement.finish() }
         var mountedSidebar = original.model
         var state = PinkhaAuthoringLibraryNavigation()
-        var admissions: [RecentWidgetType] = []
+        var admissions: [PinkhaAuthoringLibraryDestination] = []
         let retainedButton = PinkhaAuthoringLibraryRenderedAction(
             sidebar: original.model, destination: .recentOpen).callback { action in
                 action.withCurrentSidebar(mountedSidebar) { destination in
