@@ -957,10 +957,11 @@ public actor AnyStructuralDocumentStore {
         let workspace = workspace, objectID = objectID
         let result = try await session.perform { lease in
             let check: @Sendable () async throws -> Void = {
-                try Task.checkCancellation()
+                try await self.requireBacklinkOwner(epochCID: epochCID, projectionSHA256: projectionSHA256)
                 try await lease.validate()
                 try await client.requireNativeAccountRun(binding)
                 try await authorize()
+                try await self.requireBacklinkOwner(epochCID: epochCID, projectionSHA256: projectionSHA256)
             }
             return try await AnyNativeObjectLinks(client: client).backlinks(spaceID: workspace.spaceID,
                 objectID: objectID, requireComplete: false, authorize: check)
@@ -970,6 +971,12 @@ public actor AnyStructuralDocumentStore {
               after.projectionSHA256 == projectionSHA256 else { throw AnyStructuralEditorError.staleInput }
         try Task.checkCancellation()
         return result
+    }
+
+    private func requireBacklinkOwner(epochCID: String, projectionSHA256: String) throws {
+        try Task.checkCancellation()
+        guard active, let current, AnyStructuralContract.exact(current.epochCID, epochCID),
+              current.projectionSHA256 == projectionSHA256 else { throw AnyStructuralEditorError.staleInput }
     }
 
     /// Explicit initial activation. A prior ambiguous attempt is never replaced.
