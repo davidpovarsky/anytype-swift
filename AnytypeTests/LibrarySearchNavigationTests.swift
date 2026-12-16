@@ -199,7 +199,7 @@ final class LibrarySearchNavigationTests: XCTestCase {
     func testPendingRecentAndSearchUseTheSameExclusiveAdmission() throws {
         let identities = LibrarySearchIdentityFixture()
         let scope = identities.scope()
-        let destinations: [RecentWidgetType] = [.recentOpen, .recentEdit]
+        let destinations: [PinkhaAuthoringLibraryDestination] = [.recentOpen, .recentEdit]
         for destination in destinations {
             var state = PinkhaAuthoringLibraryNavigation()
             let recent = try XCTUnwrap(state.begin(destination: destination, scope: scope, requiresOverlay: false))

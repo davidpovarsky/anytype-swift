@@ -1122,7 +1122,12 @@ extension NativeDocumentPublicationTests {
     private func mountedMiniAppsPair(
         _ fixture: NativePublicationFixture, editor: AnyNativeEditorController
     ) async throws -> MountedMiniAppsPair {
-        let captured = try await AnyMiniAppsCapturedContext.capture(document: fixture.model, editor: editor)
+        let document = fixture.model
+        let origin = AnyMiniAppsCapturedContext.SelectionOrigin(
+            blockIDs: document.selectedBlockIDs, focusedBlockID: document.focusedBlockID,
+            range: document.selectedTextRange, visibleText: nil)
+        let captured = try await AnyMiniAppsCapturedContext.capture(
+            document: document, editor: editor, origin: origin)
         let before = try await fixture.read()
         let store = try MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared")
         let created = Date()
