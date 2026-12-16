@@ -242,7 +242,9 @@ struct PinkhaMiniAppsNativePreparationTests {
             let fileBytes = Data(("MiniApps native attachment עברית 🙂 " + UUID().uuidString + "\n").utf8)
             let attachment = try store.writeAttachment(fileBytes, name: "miniapps-native-fixture.txt",
                 typeIdentifier: "public.plain-text")
-            let fileContext = try await PinkhaMiniAppsContext.capture(editor: state.viewController, store: store)
+            let fileOrigin = try PinkhaMiniAppsContext.origin(editor: state.viewController, selection: nil)
+            let fileContext = try await PinkhaMiniAppsContext.capture(
+                editor: state.viewController, store: store, origin: fileOrigin)
             let fileRequest = MiniAppInvocation(appID: "hanlin.fixture.native-attachment",
                 source: fileContext.source, operation: .insert)
             let fileResult = MiniAppResult(requestID: fileRequest.id, operation: .insert, items: [attachment])
@@ -371,8 +373,9 @@ struct PinkhaMiniAppsNativePreparationTests {
         selectedView.selectedRange = range
         try #require(editor.firstResponderView === previous.textView.textView)
         try #require(PinkhaMiniAppsEntry.selectionAction(textView: selectedView, range: range) != nil)
-        let origin = try #require(PinkhaMiniAppsTextSelection(textView: selectedView, range: range, editor: editor))
-        let context = try await PinkhaMiniAppsContext.capture(editor: editor, store: store, selection: origin)
+        let selection = try #require(PinkhaMiniAppsTextSelection(textView: selectedView, range: range, editor: editor))
+        let origin = try PinkhaMiniAppsContext.origin(editor: editor, selection: selection)
+        let context = try await PinkhaMiniAppsContext.capture(editor: editor, store: store, origin: origin)
         let captured = try #require(context.source.selection)
         try #require(captured.blockIDs == [cellID] && captured.text == selected)
         try #require(captured.location == range.location && captured.length == range.length)
@@ -419,10 +422,10 @@ struct PinkhaMiniAppsNativePreparationTests {
                 "nestedTextBlockID": cellID, "nestedSelectionRequestID": request.id.uuidString.lowercased()]
     }
 
-    private func requireUnavailableSelection(_ origin: PinkhaMiniAppsTextSelection,
+    private func requireUnavailableSelection(_ origin: PinkhaMiniAppsContext.Origin,
                                             editor: EditorPageController, store: MiniAppBridgeStore) async throws {
         do {
-            _ = try await PinkhaMiniAppsContext.capture(editor: editor, store: store, selection: origin)
+            _ = try await PinkhaMiniAppsContext.capture(editor: editor, store: store, origin: origin)
         } catch PinkhaMiniAppsError.documentUnavailable {
             return
         }
@@ -432,7 +435,8 @@ struct PinkhaMiniAppsNativePreparationTests {
 
     private func selectionRequest(editor: EditorPageController, store: MiniAppBridgeStore,
                                   blockID: String, expectedText: String, selectedText: String) async throws -> MiniAppInvocation {
-        let context = try await PinkhaMiniAppsContext.capture(editor: editor, store: store)
+        let origin = try PinkhaMiniAppsContext.origin(editor: editor, selection: nil)
+        let context = try await PinkhaMiniAppsContext.capture(editor: editor, store: store, origin: origin)
         let source = context.source
         let data = Data(try #require(source.metadata["anytype.blocks"]).utf8)
         let snapshots = try JSONDecoder().decode([PinkhaMiniAppsBlockSnapshot].self, from: data)
