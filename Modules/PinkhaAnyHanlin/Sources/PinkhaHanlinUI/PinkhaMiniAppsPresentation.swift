@@ -20,31 +20,68 @@ public enum PinkhaMiniAppsEngineScope: String, Sendable {
 /// This shared presentation owns only the common picker and result sheet.
 @MainActor
 public enum PinkhaMiniAppsPresentation {
+    public typealias Header = (String, Bool, @escaping () -> Void) -> AnyView
+    public typealias SearchField = (Binding<String>) -> AnyView
+
     public static func makePicker(store: MiniAppBridgeStore, source: MiniAppSourceContext,
                                   inputs: [MiniAppContent], operation: MiniAppOperation,
                                   callbacks: MiniAppCallbacks,
+                                  header: Header? = nil, searchField: SearchField? = nil,
+                                  authorize: @escaping () throws -> Void = {},
                                   onOpen: @escaping (URL) -> Void) -> UIViewController {
+        let controller = UIHostingController(rootView: AnyView(EmptyView()))
+        let chrome = MiniAppPickerChrome(header: header ?? nativeHeader, searchField: searchField ?? nativeSearch)
         let picker = MiniAppPicker(store: store, source: source, inputs: inputs,
-                                   operation: operation, callbacks: callbacks, onOpen: onOpen)
-        let controller = UIHostingController(rootView: picker)
-        configureSheet(controller)
+            operation: operation, callbacks: callbacks, chrome: chrome,
+            closeHost: { [weak controller] completed in
+                controller?.dismiss(animated: true, completion: completed)
+            }, authorize: { [weak controller] in
+                guard let controller, controller.viewIfLoaded?.window != nil, !controller.isBeingDismissed else {
+                    throw CancellationError()
+                }
+                try authorize()
+            }, onOpen: onOpen)
+        controller.rootView = AnyView(picker)
+        configureWindow(controller)
         return controller
     }
 
     public static func makeResult(result: MiniAppResult, store: MiniAppBridgeStore,
-                                  title: String, attachmentTitle: String, closeTitle: String,
+                                  title: String, attachmentTitle: String, closeTitle: String, header: Header? = nil,
                                   onClosed: @escaping () -> Void) -> UIViewController {
         let controller = PinkhaMiniAppsResultController(result: result, store: store,
-            title: title, attachmentTitle: attachmentTitle, closeTitle: closeTitle, onClosed: onClosed)
-        configureSheet(controller)
+            title: title, attachmentTitle: attachmentTitle, closeTitle: closeTitle,
+            header: header ?? nativeHeader, onClosed: onClosed)
+        configureWindow(controller)
         controller.presentationController?.delegate = controller
         return controller
     }
 
-    private static func configureSheet(_ controller: UIViewController) {
-        controller.modalPresentationStyle = .pageSheet
-        controller.sheetPresentationController?.detents = [.medium(), .large()]
+    private static func configureWindow(_ controller: UIViewController) {
+        controller.modalPresentationStyle = .formSheet
         controller.sheetPresentationController?.prefersGrabberVisible = true
+    }
+
+    private static func nativeHeader(_ title: String, _ back: Bool, _ close: @escaping () -> Void) -> AnyView {
+        AnyView(HStack {
+            Button(action: close) {
+                Image(systemName: back ? "chevron.backward" : "xmark")
+                    .frame(width: 44, height: 44)
+            }
+            .accessibilityLabel(back ? "Back" : "Close")
+            .accessibilityIdentifier("miniapps-picker-dismiss")
+            Spacer()
+            Text(title).font(.headline)
+            Spacer()
+            Color.clear.frame(width: 44, height: 44).accessibilityHidden(true)
+        }.padding(.horizontal, 16))
+    }
+
+    private static func nativeSearch(_ query: Binding<String>) -> AnyView {
+        AnyView(TextField("Search", text: query)
+            .textFieldStyle(.roundedBorder)
+            .padding(.horizontal, 16).padding(.vertical, 8)
+            .accessibilityIdentifier("miniapps-picker-search"))
     }
 }
 
@@ -53,10 +90,13 @@ private final class PinkhaMiniAppsResultController: UIHostingController<PinkhaMi
     private let onClosed: () -> Void
     private var finished = false
 
-    init(result: MiniAppResult, store: MiniAppBridgeStore, title: String, attachmentTitle: String, closeTitle: String, onClosed: @escaping () -> Void) {
+    init(result: MiniAppResult, store: MiniAppBridgeStore, title: String, attachmentTitle: String,
+         closeTitle: String, header: @escaping PinkhaMiniAppsPresentation.Header, onClosed: @escaping () -> Void) {
         self.onClosed = onClosed
-        super.init(rootView: PinkhaMiniAppsResultView(result: result, store: store, title: title, attachmentTitle: attachmentTitle, closeTitle: closeTitle, onDone: {}))
-        rootView = PinkhaMiniAppsResultView(result: result, store: store, title: title, attachmentTitle: attachmentTitle, closeTitle: closeTitle) { [weak self] in
+        super.init(rootView: PinkhaMiniAppsResultView(result: result, store: store, title: title,
+            attachmentTitle: attachmentTitle, closeTitle: closeTitle, header: header, onDone: {}))
+        rootView = PinkhaMiniAppsResultView(result: result, store: store, title: title,
+            attachmentTitle: attachmentTitle, closeTitle: closeTitle, header: header) { [weak self] in
             guard let self else { return }
             dismiss(animated: true) { self.finish() }
         }
@@ -82,11 +122,14 @@ private struct PinkhaMiniAppsResultView: View {
     let title: String
     let attachmentTitle: String
     let closeTitle: String
+    let header: PinkhaMiniAppsPresentation.Header
     let onDone: () -> Void
 
     var body: some View {
-        NavigationStack {
-            List {
+        VStack(spacing: 0) {
+            header(title, false, onDone)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 16) {
                 if let message = result.message, !message.isEmpty {
                     Text(message).textSelection(.enabled)
                 }
@@ -104,12 +147,9 @@ private struct PinkhaMiniAppsResultView: View {
                         }
                     }
                 }
-            }
-            .navigationTitle(title)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(closeTitle, action: onDone)
                 }
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(16)
             }
         }
     }

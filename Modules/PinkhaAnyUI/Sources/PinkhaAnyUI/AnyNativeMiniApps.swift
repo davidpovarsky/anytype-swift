@@ -153,24 +153,33 @@ final class AnyNativeMiniAppsCoordinator {
         })
     }
 
-    func present(_ document: AnyDocumentPresentation, additionalInputs: [MiniAppContent] = []) {
+    func present(_ document: AnyDocumentPresentation, additionalInputs: [MiniAppContent] = [],
+                 selection: AnyMiniAppsCapturedContext.SelectionOrigin? = nil) {
         attach(document)
         guard let entry = registration(document), entry.task == nil,
               let editor = document.surface as? AnyNativeEditorController,
               editor.presentedViewController == nil else { return }
+        let origin = selection ?? .init(blockIDs: document.selectedBlockIDs,
+                                       focusedBlockID: document.focusedBlockID,
+                                       range: document.selectedTextRange, visibleText: nil)
         entry.task = Task { [weak self, weak document, weak editor, weak entry] in
             guard let self, let document, let editor, let entry else { return }
             defer { entry.task = nil }
             do {
                 let store = try MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared")
                 let captured = try await AnyMiniAppsCapturedContext.capture(
-                    document: document, editor: editor, additionalInputs: additionalInputs)
+                    document: document, editor: editor, origin: origin, additionalInputs: additionalInputs)
                 try require(entry, document: document)
                 guard !document.blocksLegacyStructuralAccess else { throw AnyHostError.changedDocument }
                 let picker = PinkhaMiniAppsPresentation.makePicker(store: store, source: captured.source,
                     inputs: captured.inputs,
                     operation: captured.source.selection?.text.isEmpty == false ? .replaceSelection : .insert,
-                    callbacks: AnyMiniAppsCodec.callbacks) { [weak self, weak document, weak entry] url in
+                    callbacks: AnyMiniAppsCodec.callbacks, authorize: { [weak self, weak document, weak entry] in
+                        guard let self, let document, let entry, !document.blocksLegacyStructuralAccess else {
+                            throw AnyHostError.changedDocument
+                        }
+                        try self.require(entry, document: document)
+                    }) { [weak self, weak document, weak entry] url in
                         guard let self, let document, let entry else { return }
                         do { try self.require(entry, document: document) }
                         catch { return }
@@ -203,8 +212,8 @@ final class AnyNativeMiniAppsCoordinator {
         }
         let entry = entries.first {
             let scene = ($0.document?.surface as? AnyNativeEditorController)?.viewIfLoaded?.window?.windowScene
-            return scene?.session.persistentIdentifier == target.sceneID
-        } ?? entries.first
+            return target.sceneID == nil || scene?.session.persistentIdentifier == target.sceneID
+        }
         guard let entry, let document = entry.document else { return }
         if entry.deferred.contains(target.requestID) {
             AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
@@ -224,7 +233,10 @@ final class AnyNativeMiniAppsCoordinator {
         if reviewDeferred { entry.deferred.removeAll() }
         for result in pending {
             guard !entry.deferred.contains(result.requestID), let request = try? store.request(id: result.requestID),
-                  AnyMiniAppsCodec.matches(request, document: document) else { continue }
+                  AnyMiniAppsCodec.matches(request, document: document),
+                  request.source.sceneID == nil ||
+                      editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == request.source.sceneID
+            else { continue }
             if result.status == .success && result.operation != .display && result.operation != .custom
                 && !document.canMutate { continue }
             entry.task = Task { [weak self, weak document, weak editor, weak entry] in
@@ -238,7 +250,9 @@ final class AnyNativeMiniAppsCoordinator {
                 }
                 do {
                     try await validateRead(entry, document: document)
-                    if result.status == .cancelled {
+                    if result.status == .cancelled ||
+                        (result.status == .success && result.operation == .display &&
+                         result.items.isEmpty && result.message?.isEmpty != false) {
                         _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)
                         AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
                         handledResult = true
