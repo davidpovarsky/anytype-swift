@@ -944,6 +944,34 @@ public actor AnyStructuralDocumentStore {
         return read.map(AnyStructuralOperationState.current) ?? .absent
     }
 
+    /// The native graph indexes the same object as structural discovery. Its
+    /// result is advisory and device-local. It never replaces the signed read.
+    public func readBacklinks(epochCID: String, projectionSHA256: String) async throws -> AnyNativeBacklinksSnapshot {
+        try begin()
+        defer { finishOperation() }
+
+        guard let before = try await discovery(),
+              AnyStructuralContract.exact(before.epochCID, epochCID),
+              before.projectionSHA256 == projectionSHA256 else { throw AnyStructuralEditorError.staleInput }
+        let client = client, binding = binding, authorize = authorize
+        let workspace = workspace, objectID = objectID
+        let result = try await session.perform { lease in
+            let check: @Sendable () async throws -> Void = {
+                try Task.checkCancellation()
+                try await lease.validate()
+                try await client.requireNativeAccountRun(binding)
+                try await authorize()
+            }
+            return try await AnyNativeObjectLinks(client: client).backlinks(spaceID: workspace.spaceID,
+                objectID: objectID, requireComplete: false, authorize: check)
+        }
+        guard active, let after = try await discovery(), active,
+              AnyStructuralContract.exact(after.epochCID, epochCID),
+              after.projectionSHA256 == projectionSHA256 else { throw AnyStructuralEditorError.staleInput }
+        try Task.checkCancellation()
+        return result
+    }
+
     /// Explicit initial activation. A prior ambiguous attempt is never replaced.
     /// Both operation IDs are durable before the first capture/prepare call.
     public func activate() async throws -> AnyStructuralOperationState {

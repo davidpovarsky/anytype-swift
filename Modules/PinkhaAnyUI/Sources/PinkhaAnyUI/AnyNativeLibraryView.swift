@@ -565,7 +565,11 @@ private struct AnyNativeDocumentEntry: View {
         Group {
             if let presentation {
                 AnyNativeDocumentView(presentation: presentation, onOpenLibrary: onOpenLibrary)
-                    .onChange(of: presentation.contentRevision) { _, _ in reveal(presentation) }
+                    .task(id: presentation.contentRevision) {
+                        await Task.yield()
+                        guard !Task.isCancelled else { return }
+                        reveal(presentation)
+                    }
             } else if let error {
                 ContentUnavailableView(AnyUIErrorText.text("לא ניתן לפתוח את המסמך", "Unable to open document"),
                                        systemImage: "doc.badge.ellipsis", description: Text(error))
@@ -580,8 +584,11 @@ private struct AnyNativeDocumentEntry: View {
     }
 
     private func reveal(_ presentation: AnyDocumentPresentation) {
-        guard !didReveal, let blockID, let surface = presentation.surface,
-              presentation.read?.snapshot.depthFirstIDs.contains(blockID) == true else { return }
+        guard !didReveal, let blockID, let surface = presentation.surface else { return }
+        let present = presentation.blocksLegacyStructuralAccess
+            ? presentation.structuralEditor?.read?.block(blockID) != nil
+            : presentation.read?.snapshot.depthFirstIDs.contains(blockID) == true
+        guard present else { return }
         surface.reveal(blockID: blockID, selection: nil)
         didReveal = surface.isBlockVisible(blockID)
     }
