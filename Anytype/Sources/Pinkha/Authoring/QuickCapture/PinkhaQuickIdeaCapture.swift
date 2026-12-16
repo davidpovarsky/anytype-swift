@@ -413,8 +413,14 @@ struct PinkhaQuickIdeaCaptureView: View {
     private func openCapture() {
         guard !busy, !requiresRegistration else { return }
         message = nil
-        captureModel = QuickCaptureCoordinatorViewModel { banner in
-            captured = banner; addedToDocument = false; showNativeCapture = false
+        captureModel = QuickCaptureCoordinatorViewModel(preferredSpaceID: spaceID) { banner in
+            addedToDocument = false; showNativeCapture = false
+            guard banner.spaceId.utf8.elementsEqual(spaceID.utf8) else {
+                captured = nil
+                message = title("הרעיון נשמר במרחב שנבחר בלכידה.", "The idea was saved in the Space selected in Quick Capture.")
+                return
+            }
+            captured = banner
             let registration = PinkhaQuickIdeaRegistration(objectID: banner.objectId, spaceID: banner.spaceId)
             self.registration = registration
             registerPublishedIdea(registration)
