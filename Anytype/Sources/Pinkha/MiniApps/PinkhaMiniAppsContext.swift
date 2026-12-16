@@ -17,18 +17,26 @@ final class PinkhaMiniAppsTextSelection {
     private weak var editor: EditorPageController?
     let blockID: String
     let range: NSRange
+    let attributedText: NSAttributedString
 
     init?(textView: UITextView, range: NSRange, editor: EditorPageController) {
         guard let blockID = PinkhaMiniAppsContext.blockID(containing: textView, editor: editor) else { return nil }
+        let text = textView.attributedText ?? NSAttributedString(string: textView.text ?? "")
+        guard PinkhaMiniAppsEditPlanner.range(location: range.location,
+                                             length: range.length, in: text.string) != nil else { return nil }
         self.textView = textView
         self.editor = editor
         self.blockID = blockID
         self.range = range
+        attributedText = NSAttributedString(attributedString: text)
     }
 
     func resolve(editor: EditorPageController) throws -> UITextView {
         guard self.editor === editor, let textView,
-              PinkhaMiniAppsContext.blockID(containing: textView, editor: editor) == blockID else {
+              PinkhaMiniAppsContext.blockID(containing: textView, editor: editor) == blockID,
+              let current = textView.attributedText,
+              current.string.utf8.elementsEqual(attributedText.string.utf8),
+              current.isEqual(to: attributedText) else {
             throw PinkhaMiniAppsError.documentUnavailable
         }
         return textView
@@ -39,9 +47,36 @@ struct PinkhaMiniAppsContext {
     let source: MiniAppSourceContext
     let inputs: [MiniAppContent]
 
+    enum Origin {
+        case text(PinkhaMiniAppsTextSelection)
+        case blocks([String])
+        case unselected
+    }
+
+    @MainActor
+    static func origin(editor: EditorPageController, selection: PinkhaMiniAppsTextSelection?) throws -> Origin {
+        if let selection { return .text(selection) }
+        guard let model = editor.viewModel as? EditorPageViewModel else {
+            throw PinkhaMiniAppsError.documentUnavailable
+        }
+        switch model.blocksStateManager.editingState {
+        case .selecting(let blocks, _), .simpleTablesSelection(_, let blocks, _):
+            if !blocks.isEmpty { return .blocks(blocks) }
+        default:
+            break
+        }
+        guard let textView = focusedTextView(in: editor.viewIfLoaded),
+              blockID(containing: textView, editor: editor) != nil else { return .unselected }
+        guard let selection = PinkhaMiniAppsTextSelection(textView: textView, range: textView.selectedRange,
+                                                         editor: editor) else {
+            throw PinkhaMiniAppsError.documentUnavailable
+        }
+        return .text(selection)
+    }
+
     @MainActor
     static func capture(editor: EditorPageController, store: MiniAppBridgeStore,
-                        selection: PinkhaMiniAppsTextSelection? = nil,
+                        origin: Origin,
                         authorize: @MainActor () throws -> Void = {}) async throws -> Self {
         guard let model = editor.viewModel as? EditorPageViewModel,
               model.document.isOpened else { throw PinkhaMiniAppsError.documentUnavailable }
@@ -59,31 +94,18 @@ struct PinkhaMiniAppsContext {
             }
         }
         try validateSource()
-        var selectedIDs: [String]
-        if selection != nil {
-            selectedIDs = []
-        } else {
-            switch model.blocksStateManager.editingState {
-            case .selecting(let blocks, _), .simpleTablesSelection(_, let blocks, _): selectedIDs = blocks
-            default: selectedIDs = []
-            }
-        }
+        var selectedIDs: [String] = []
+        if case let .blocks(ids) = origin { selectedIDs = ids }
         var textSelection: MiniAppTextSelection?
         var focusID: String?
         // Simple-table text handlers do not update EditorPageController's cached responder.
         // Selection menus supply their actual view; the toolbar searches UIKit's live responder.
-        let origin = try selection.map { try $0.resolve(editor: editor) }
-            ?? (selectedIDs.isEmpty ? focusedTextView(in: editor.viewIfLoaded) : nil)
-        if let textView = origin, let blockID = blockID(containing: textView, editor: editor) {
+        if case let .text(selection) = origin {
+            _ = try selection.resolve(editor: editor)
+            let blockID = selection.blockID
             focusID = blockID
-            let attributed = textView.attributedText ?? NSAttributedString(string: textView.text ?? "")
-            let selectedRange = selection?.range ?? textView.selectedRange
-            guard selectedRange.location != NSNotFound,
-                  selectedRange.location >= 0, selectedRange.length >= 0,
-                  selectedRange.location <= attributed.length,
-                  selectedRange.length <= attributed.length - selectedRange.location else {
-                throw PinkhaMiniAppsError.documentUnavailable
-            }
+            let attributed = selection.attributedText
+            let selectedRange = selection.range
             let before = AttributedTextConverter.asMiddleware(
                 attributedText: attributed.attributedSubstring(from: NSRange(location: 0, length: selectedRange.location)))
             let selected = AttributedTextConverter.asMiddleware(
@@ -110,6 +132,10 @@ struct PinkhaMiniAppsContext {
             let selectedText = snapshots.filter { selectedIDs.contains($0.id) }.map(\.text).joined(separator: "\n")
             textSelection = .init(location: 0, length: selectedText.utf16.count,
                                  text: selectedText, blockIDs: selectedIDs)
+        }
+        if let focusID, let textSelection,
+           !Self.matchesNativeSelection(textSelection, blockID: focusID, blocks: blocks) {
+            throw PinkhaMiniAppsError.sourceChanged
         }
         let snapshotData = try JSONEncoder().encode(snapshots)
         let revision = SHA256.hash(data: snapshotData).map { String(format: "%02x", $0) }.joined()
@@ -178,6 +204,17 @@ struct PinkhaMiniAppsContext {
             sceneID: editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier,
             metadata: metadata)
         return .init(source: source, inputs: inputs)
+    }
+
+    private static func matchesNativeSelection(_ selection: MiniAppTextSelection, blockID: String,
+                                               blocks: [BlockInformation]) -> Bool {
+        guard let block = blocks.first(where: { $0.id == blockID }),
+              case let .text(text) = block.content,
+              let range = PinkhaMiniAppsEditPlanner.range(location: selection.location,
+                                                          length: selection.length, in: text.text) else {
+            return false
+        }
+        return text.text[range].utf8.elementsEqual(selection.text.utf8)
     }
 
 
