@@ -31,24 +31,16 @@ public enum PinkhaMiniAppsPresentation {
                                   onOpen: @escaping (URL) -> Void) -> UIViewController {
         let controller = UIHostingController(rootView: AnyView(EmptyView()))
         let chrome = MiniAppPickerChrome(header: header ?? nativeHeader, searchField: searchField ?? nativeSearch)
-        var openAfterDismissal: URL?
-        var dismissalCompleted = false
         let picker = MiniAppPicker(store: store, source: source, inputs: inputs,
             operation: operation, callbacks: callbacks, chrome: chrome,
-            closeHost: { [weak controller] in
-                controller?.dismiss(animated: true) {
-                    dismissalCompleted = true
-                    if let url = openAfterDismissal { onOpen(url) }
-                }
+            closeHost: { [weak controller] completed in
+                controller?.dismiss(animated: true, completion: completed)
             }, authorize: { [weak controller] in
                 guard let controller, controller.viewIfLoaded?.window != nil, !controller.isBeingDismissed else {
                     throw CancellationError()
                 }
                 try authorize()
-            }, onOpen: { url in
-                if dismissalCompleted { onOpen(url) }
-                else { openAfterDismissal = url }
-            })
+            }, onOpen: onOpen)
         controller.rootView = AnyView(picker)
         configureWindow(controller)
         return controller
