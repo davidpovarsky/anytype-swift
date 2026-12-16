@@ -106,3 +106,152 @@ final class HanlinSaveMessageSetupUITests: XCTestCase {
             userInfo: [NSLocalizedDescriptionKey: message])
     }
 }
+
+
+/// Starts on the original Heart Home of an admitted disposable simulator. Before
+/// the test, use the SDK's Providers and Models panels to add the already-owned
+/// HanlinProviderFixture endpoint and two distinctly labeled enabled catalog
+/// rows for its real `pinkha-hanlin-acceptance-v1` routing model. Use the two
+/// SDK-assigned row UUIDs and their display labels in the runner's fixture JSON.
+/// The test opens neither the credential form nor a provider request.
+@MainActor
+final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
+    private let app = XCUIApplication(bundleIdentifier: "io.anytype.app")
+
+    private struct CatalogFixture: Decodable {
+        struct Model: Decodable {
+            let catalogID: UUID
+            let displayName: String
+        }
+
+        let spaceID: String
+        let objectID: String
+        let providerModelID: String
+        let models: [Model]
+    }
+
+    func testOriginalCatalogModelPickerSelectsAndDismissesFiftyTimes() throws {
+        continueAfterFailure = false
+        executionTimeAllowance = 1_800
+        let environment = ProcessInfo.processInfo.environment
+        try require(environment["PINKHA_HANLIN_CATALOG_UI_TESTING"] == "1"
+            && environment["PINKHA_SIMULATOR_UI_DISPOSABLE"] == "1", "catalog acceptance was not admitted")
+        let json = try XCTUnwrap(environment["PINKHA_HANLIN_CATALOG_FIXTURE_JSON"])
+        try require(json.utf8.count <= 8_192, "invalid catalog fixture size")
+        let fixture = try JSONDecoder().decode(CatalogFixture.self, from: Data(json.utf8))
+        let labels = fixture.models.map(.displayName)
+        try require(fixture.providerModelID == "pinkha-hanlin-acceptance-v1"
+            && !fixture.spaceID.isEmpty && !fixture.objectID.isEmpty
+            && fixture.models.count == 2 && Set(fixture.models.map(.catalogID)).count == 2
+            && labels.allSatisfy { !$0.isEmpty && $0 == $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            && Set(labels).count == 2 && !labels[0].contains(labels[1]) && !labels[1].contains(labels[0]),
+            "expected two unambiguous, original catalog records for the admitted fixture model")
+        try require(app.state == .runningForeground, "the prepared original app must already be foreground")
+
+        try tap("pinkha.heart.settings")
+        try tap("pinkha.hanlin.settings.models", in: app.descendants(matching: .any))
+        try waitForExistence(app.descendants(matching: .any)["hanlin-models-list"].firstMatch,
+            "the original SDK Models screen did not open")
+        for model in fixture.models {
+            let catalogRow = app.descendants(matching: .any)
+                .matching(identifier: "hanlin-model-row-" + model.catalogID.uuidString.lowercased()).firstMatch
+            try waitForExistence(catalogRow, "the supplied UUID does not resolve to a native catalog row")
+            try require(catalogRow.label.contains(model.displayName)
+                || catalogRow.staticTexts.matching(NSPredicate(format: "label == %@", model.displayName)).firstMatch.exists,
+                "the catalog row does not have the display label supplied for its UUID")
+        }
+        try tap("hanlin-models-done")
+        try require(app.descendants(matching: .any)["hanlin-models-list"].firstMatch
+            .waitForNonExistence(timeout: 10), "the original Settings catalog did not dismiss")
+
+        // A cold launch leaves Settings through the original app lifecycle and
+        // tests that the catalog comes from original persistent storage.
+        app.terminate()
+        app.launchEnvironment = ["PINKHA_UI27_ROUTE_OBSERVATION": "1"]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        try require(app.wait(for: .runningForeground, timeout: 30), "the original app failed to reopen")
+        try waitForReady(app.buttons["pinkha.heart.settings"].firstMatch, "native Heart Home did not reopen", timeout: 45)
+        var route = URLComponents()
+        route.scheme = "anytype"
+        route.host = "object"
+        route.queryItems = [URLQueryItem(name: "spaceId", value: fixture.spaceID),
+                            URLQueryItem(name: "objectId", value: fixture.objectID)]
+        XCUIDevice.shared.system.open(try XCTUnwrap(route.url))
+        let editorID = "pinkha-ui27-editor:(fixture.spaceID):(fixture.objectID)"
+        let editor = app.otherElements.matching(NSPredicate(format: "identifier == %@", editorID)).firstMatch
+        try waitForReady(editor, "the original fixture document did not mount", timeout: 45)
+        try tap("pinkha.hanlin.open")
+
+        let pickerID = "hanlin-composer-model-picker"
+        let popup = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
+        let picker = app.buttons[pickerID].firstMatch
+        try waitForReady(picker, "the original SDK composer did not expose its model picker", timeout: 30)
+
+        // Pick the other label first when the initial model is already one of
+        // the two records. Alternate on every subsequent cycle.
+        let first = picker.label.contains(labels[0]) ? 1 : 0
+        for cycle in 0..<50 {
+            let model = fixture.models[(cycle + first) % 2]
+            let other = fixture.models[(cycle + first + 1) % 2]
+            try require(!popup.exists, "cycle (cycle + 1): the previous picker is still mounted")
+            try tap(pickerID)
+            try waitForExistence(popup, "cycle (cycle + 1): the original picker did not open")
+            try tap("hanlin-model-picker-all-models-button", in: popup.buttons)
+            let search = popup.searchFields["hanlin-model-picker-search"].firstMatch
+            try waitForReady(search, "cycle (cycle + 1): the original model catalog search is unavailable")
+            search.tap()
+            search.typeText(model.displayName)
+
+            // The original picker exposes a positional row identifier, not a
+            // UUID. Its unique label is bound to the UUID witnessed above in
+            // the original Settings catalog. The composer then reflects the
+            // selected model label, not merely the state of the search field.
+            let matches = popup.buttons.matching(NSPredicate(
+                format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
+                "hanlin-model-picker-option-", model.displayName))
+            let option = matches.firstMatch
+            try waitForReady(option, "cycle (cycle + 1): the admitted model is not selectable")
+            try require(matches.count == 1 && !option.label.contains(other.displayName),
+                "cycle (cycle + 1): the picker label did not identify exactly one catalog UUID")
+            option.tap()
+            try require(popup.waitForNonExistence(timeout: 10),
+                "cycle (cycle + 1): the SDK picker did not dismiss after selection")
+            let selected = NSPredicate(format: "exists == true AND label CONTAINS %@ AND NOT (label CONTAINS %@)",
+                                       model.displayName, other.displayName)
+            try wait(selected, on: picker, timeout: 10,
+                     message: "cycle (cycle + 1): the composer did not select catalog row (model.catalogID)")
+        }
+        try require(app.state == .runningForeground, "the original application left the foreground")
+    }
+
+    private func tap(_ identifier: String, in query: XCUIElementQuery? = nil) throws {
+        let hits = (query ?? app.buttons).matching(identifier: identifier)
+        let target = hits.firstMatch
+        try waitForReady(target, "the original control is unavailable: " + identifier)
+        try require(hits.count == 1, "the original control is ambiguous: " + identifier)
+        target.tap()
+    }
+
+    private func waitForReady(_ target: XCUIElement, _ message: String, timeout: TimeInterval = 10) throws {
+        try wait(NSPredicate(format: "exists == true AND enabled == true AND hittable == true"),
+                 on: target, timeout: timeout, message: message)
+    }
+
+    private func waitForExistence(_ target: XCUIElement, _ message: String) throws {
+        try require(target.waitForExistence(timeout: 15), message)
+    }
+
+    private func wait(_ predicate: NSPredicate, on target: XCUIElement,
+                      timeout: TimeInterval, message: String) throws {
+        let waiting = XCTNSPredicateExpectation(predicate: predicate, object: target)
+        try require(XCTWaiter.wait(for: [waiting], timeout: timeout) == .completed, message)
+    }
+
+    private func require(_ condition: Bool, _ message: String) throws {
+        if !condition {
+            throw NSError(domain: "HanlinCatalogModelPickerAcceptance", code: 1,
+                          userInfo: [NSLocalizedDescriptionKey: message])
+        }
+    }
+}
