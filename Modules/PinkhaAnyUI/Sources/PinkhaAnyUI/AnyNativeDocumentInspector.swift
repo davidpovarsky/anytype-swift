@@ -2,9 +2,11 @@
 import Foundation
 import SwiftUI
 import UIKit
+import PinkhaAnyHost
 
 struct AnyNativeDocumentInspector: View {
     enum Action {
+        case library
         case reveal(Block)
         case files
         case sources
@@ -19,7 +21,7 @@ struct AnyNativeDocumentInspector: View {
         var title: String { text.trimmingCharacters(in: .whitespacesAndNewlines) }
     }
 
-    private enum Facet: CaseIterable {
+    private enum Facet: CaseIterable, Hashable {
         case outline, tasks, search
 
         var title: String {
@@ -41,6 +43,7 @@ struct AnyNativeDocumentInspector: View {
 
     @Bindable var presentation: AnyDocumentPresentation
     let showDocumentTools: Bool
+    let showsLibrary: Bool
     let select: (Action) -> Void
     let close: () -> Void
     @State private var facet: Facet = .outline
@@ -91,6 +94,12 @@ struct AnyNativeDocumentInspector: View {
             }
 
             List {
+                if showsLibrary {
+                    Button(AnyUIErrorText.text("פתח ספרייה", "Open library"), systemImage: "books.vertical") {
+                        select(.library)
+                    }
+                    .accessibilityIdentifier("any-native-document-inspector.library")
+                }
                 if resolvedRequest != request {
                     ProgressView()
                 } else if visibleBlocks.isEmpty {

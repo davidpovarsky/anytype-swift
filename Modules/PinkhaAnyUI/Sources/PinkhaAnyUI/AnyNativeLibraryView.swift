@@ -91,7 +91,10 @@ public struct AnyNativeLibraryView: View {
                     switch route {
                     case .folder(let id): library(parentID: id)
                     case .document(let id, let blockID):
-                        AnyNativeDocumentEntry(library: model, objectID: id, blockID: blockID)
+                        AnyNativeDocumentEntry(library: model, objectID: id, blockID: blockID) {
+                            guard lifetime.isActive, model.isReady, path.last == .document(id, blockID) else { return }
+                            path.removeAll()
+                        }
                     case .allDocuments: documents(notesOnly: false)
                     case .notes: documents(notesOnly: true)
                     case .bin: bin
@@ -553,6 +556,7 @@ private struct AnyNativeDocumentEntry: View {
     let library: AnyLibraryPresentation
     let objectID: String
     let blockID: String?
+    let onOpenLibrary: () -> Void
     @State private var presentation: AnyDocumentPresentation?
     @State private var error: String?
     @State private var didReveal = false
@@ -560,7 +564,7 @@ private struct AnyNativeDocumentEntry: View {
     var body: some View {
         Group {
             if let presentation {
-                AnyNativeDocumentView(presentation: presentation)
+                AnyNativeDocumentView(presentation: presentation, onOpenLibrary: onOpenLibrary)
                     .onChange(of: presentation.contentRevision) { _, _ in reveal(presentation) }
             } else if let error {
                 ContentUnavailableView(AnyUIErrorText.text("לא ניתן לפתוח את המסמך", "Unable to open document"),

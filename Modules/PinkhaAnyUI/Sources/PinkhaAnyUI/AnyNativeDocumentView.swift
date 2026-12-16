@@ -20,8 +20,11 @@ public struct AnyNativeDocumentView: View {
     @State private var inspectorPresented = false
     @State private var inspectorVisit: UUID?
     @State private var inspectorAction: (visit: UUID, owner: UUID, action: AnyNativeDocumentInspector.Action)?
-    public init(presentation: AnyDocumentPresentation) {
+    private let onOpenLibrary: (() -> Void)?
+
+    public init(presentation: AnyDocumentPresentation, onOpenLibrary: (() -> Void)? = nil) {
         self.presentation = presentation
+        self.onOpenLibrary = onOpenLibrary
         _hanlin = State(initialValue: AnyNativeTorahHanlinEmbedding(document: presentation))
     }
 
@@ -202,6 +205,7 @@ public struct AnyNativeDocumentView: View {
             if let visit = inspectorVisit {
                 AnyNativeDocumentInspector(presentation: presentation,
                     showDocumentTools: !presentation.blocksLegacyStructuralAccess,
+                    showsLibrary: onOpenLibrary != nil,
                     select: { selectInspectorAction($0, visit: visit) },
                     close: { inspectorPresented = false })
                     .background {
@@ -401,6 +405,8 @@ public struct AnyNativeDocumentView: View {
               request.owner == presentation.mountedOwnerID,
               presentation.isMounted, canPresentOwnedChild else { return }
         switch request.action {
+        case .library:
+            onOpenLibrary?()
         case .reveal(let row):
             revealInspectorBlock(row)
         case .files:
