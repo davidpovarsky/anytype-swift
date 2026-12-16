@@ -760,6 +760,8 @@ public final class TorahEditorSession {
         let requestEpoch = searchRequestEpoch
         let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
         let scope = searchScope
+        let providerID = defaultSearchProviderID
+        let providerRevision = sourceEngineRevision
         guard query.count >= 2 else {
             searchState = .idle
             return
@@ -772,18 +774,19 @@ public final class TorahEditorSession {
                 try await Task.sleep(for: debounce)
             }
             try Task.checkCancellation()
-            let results = try await search(query: query, scope: scope)
+            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerRevision: providerRevision) else { return }
+            let results = try await search(query: query, scope: scope, providerID: providerID)
             try Task.checkCancellation()
-            guard isCurrentSearch(requestEpoch, query: query, scope: scope) else { return }
+            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerRevision: providerRevision) else { return }
             searchState = results.isEmpty ? .empty : .results(results)
         } catch is CancellationError {
-            guard isCurrentSearch(requestEpoch, query: query, scope: scope) else { return }
+            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerRevision: providerRevision) else { return }
             searchState = .idle
         } catch TorahError.noResults {
-            guard isCurrentSearch(requestEpoch, query: query, scope: scope) else { return }
+            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerRevision: providerRevision) else { return }
             searchState = .empty
         } catch {
-            guard isCurrentSearch(requestEpoch, query: query, scope: scope) else { return }
+            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerRevision: providerRevision) else { return }
             let localized = if let torahError = error as? TorahError {
                 TorahStrings.message(for: torahError, locale: effectiveLocale)
             } else {
@@ -793,7 +796,11 @@ public final class TorahEditorSession {
         }
     }
 
-    public var defaultSearchProviderID: String { workspace.defaultProviderID }
+    public var defaultSearchProviderID: String {
+        TorahSourceEnginePreference.shared.selected?.rawValue ?? workspace.defaultProviderID
+    }
+
+    var sourceEngineRevision: UUID { TorahSourceEnginePreference.shared.revision }
 
     public func searchProviderIDs(for scope: SearchScope? = nil) -> [String] {
         switch scope {
@@ -809,7 +816,7 @@ public final class TorahEditorSession {
     }
 
     public func search(query: String, scope: SearchScope, providerID: String? = nil) async throws -> [SearchResult] {
-        let providerID = providerID ?? workspace.defaultProviderID
+        let providerID = providerID ?? defaultSearchProviderID
         switch scope {
         case .references:
             return try await workspace.suggestReferences(query, providerID: providerID).map {
@@ -858,11 +865,13 @@ public final class TorahEditorSession {
     private func isCurrentSearch(
         _ requestEpoch: UInt,
         query: String,
-        scope: SearchScope
+        scope: SearchScope,
+        providerRevision: UUID
     ) -> Bool {
         searchRequestEpoch == requestEpoch
             && searchQuery.trimmingCharacters(in: .whitespacesAndNewlines) == query
             && searchScope == scope
+            && sourceEngineRevision == providerRevision
     }
 
     public func openReference(_ result: SearchResult) async {

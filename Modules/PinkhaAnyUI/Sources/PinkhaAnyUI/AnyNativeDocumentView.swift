@@ -545,10 +545,11 @@ public struct AnyNativeSourceSearchView: View {
     @ViewBuilder private var searchContent: some View {
         @Bindable var presenter = presenter
         let refreshRequest = presenter.makeAssociationRefreshRequest()
+        let searchRequest = presenter.makeSearchRequest(debounce: .milliseconds(300))
             List {
-                if !presenter.fixedScope {
+                if !presenter.fixedScope, presenter.availableSearchScopes.count > 1 {
                     Picker(Loc.Pinkha.Torah.sources, selection: $presenter.searchScope) {
-                        ForEach(TorahEditorSession.SearchScope.allCases) { scope in Text(scope.title).tag(scope) }
+                        ForEach(presenter.availableSearchScopes) { scope in Text(scope.title).tag(scope) }
                     }.pickerStyle(.segmented)
                 }
                 if !presenter.isSelectionOnly, let label = persistenceLabel {
@@ -649,17 +650,13 @@ public struct AnyNativeSourceSearchView: View {
                     }
                 }
             }
-            .onChange(of: presenter.searchScope) { _, _ in presenter.categoryDidChange() }
             .onChange(of: presenter.canonicalSnapshot) { _, _ in presenter.synchronizeSnapshot() }
             .onChange(of: presenter.persistenceState) { _, state in
                 if state == .saved {
                     UIAccessibility.post(notification: .announcement, argument: Loc.Pinkha.Torah.Persistence.saved)
                 }
             }
-            .onChange(of: presenter.searchQuery) { _, _ in
-                let request = presenter.makeSearchRequest(debounce: .milliseconds(300))
-                Task { await request() }
-            }
+            .task(id: presenter.searchRequestKey) { await searchRequest() }
             .task { session.updateEffectiveLocale(locale); await refreshRequest() }
             .onDisappear { presenter.cancelPendingRequests() }
     }
