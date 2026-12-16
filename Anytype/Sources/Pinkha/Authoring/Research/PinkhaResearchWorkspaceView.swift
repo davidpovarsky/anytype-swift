@@ -9,6 +9,7 @@ struct PinkhaResearchWorkspaceView: View {
     @State var model: PinkhaResearchWorkspaceModel
     @State private var quotePlan = PinkhaResearchQuotePlanPresentation()
     @State private var studyQuotePreparation = PinkhaResearchSourceStudyQuoteHandoff()
+    @Environment(\.dismiss) private var dismiss
     @Environment(\.locale) private var locale
     @Environment(\.dynamicTypeSize) private var dynamicTypeSize
     @State private var tab = 0
@@ -114,6 +115,9 @@ struct PinkhaResearchWorkspaceView: View {
             .navigationTitle(tr("לימוד וכתיבה", "Study workspace"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
+                ToolbarItem(placement: .cancellationAction) {
+                    Button(tr("סגור", "Close")) { dismiss() }
+                }
                 ToolbarItemGroup(placement: .primaryAction) {
                     Button(tr("השוואת מקורות", "Compare sources"), systemImage: "rectangle.split.2x1") {
                         retireDocumentReferenceComparison()
