@@ -3214,7 +3214,7 @@ private enum CanonicalPickerObservationError: Error {
 
 // BEGIN_NATIVE_SEMANTIC_ANCHOR_UI_V1
 extension NativeLaunchTests {
-    /// Normal account, document, UITextView selection, confirmation, typing and
+    /// Normal account, document, UITextView selection, source dismissal, copying, typing and
     /// cold reopen. The opt-in observer reads native/UI values and cannot act.
     func testActualSemanticSelectionCancelCreateEditAndColdReopen() throws {
         executionTimeAllowance = 1_800
@@ -3246,34 +3246,21 @@ extension NativeLaunchTests {
         }
 
         try semanticSelectAll(app, editor: editor, length: firstText.utf16.count)
-        tapWhenEnabled(app.buttons["pinkha.semanticAnchor.capture"])
-        let confirmation = app.alerts.firstMatch
-        waitUntilEnabled(confirmation)
-        XCTAssertEqual(app.alerts.count, 1)
-        XCTAssertTrue(confirmation.staticTexts[firstText].exists ||
-                      confirmation.staticTexts.matching(NSPredicate(format: "label CONTAINS %@", firstText)).firstMatch.exists)
-        tapWhenEnabled(confirmation.buttons.matching(NSPredicate(
-            format: "label IN %@", ["Cancel", "ביטול"])).firstMatch)
-        waitFor(NSPredicate(format: "exists == false"), object: confirmation, timeout: 15)
+        try semanticOpenSelectedSources(app, labels: ["Add source", "הוספת מקור"])
+        let done = app.buttons["any-native-source-search-done"]
+        waitUntilEnabled(done)
+        XCTAssertFalse(app.alerts.firstMatch.exists)
+        tapWhenEnabled(done)
+        waitFor(NSPredicate(format: "exists == false"), object: done, timeout: 15)
         let cancelled = try semanticObservation(app, phase: "cancel-without-native-mutation") {
             $0.nativeMarkCount == 0 && $0.nativeVersionSHA256 == initial.nativeVersionSHA256
         }
         XCTAssertEqual(cancelled.blocks[0].sourceSHA256, initial.blocks[0].sourceSHA256)
         XCTAssertEqual(editor.value as? String, firstText)
 
-        // A fresh real selection and a new confirmation own the only capture.
+        // Copying a passage link owns the only capture.
         try semanticSelectAll(app, editor: editor, length: firstText.utf16.count)
         tapWhenEnabled(app.buttons["pinkha.semanticAnchor.capture"])
-        waitUntilEnabled(confirmation)
-        tapWhenEnabled(confirmation.buttons.matching(NSPredicate(
-            format: "label IN %@", ["Create text anchor", "יצירת עוגן טקסט"])).firstMatch)
-        let createdMessage = app.alerts.staticTexts.matching(NSPredicate(format: "label IN %@", [
-            "The selected text now has an anchor.", "נוסף עוגן לטקסט שנבחר."
-        ])).firstMatch
-        waitUntilEnabled(createdMessage, timeout: 60)
-        tapWhenEnabled(app.alerts.buttons.matching(NSPredicate(
-            format: "label IN %@", ["Done", "סיום"])).firstMatch)
-        waitFor(NSPredicate(format: "exists == false"), object: app.alerts.firstMatch, timeout: 15)
         let captured = try semanticObservation(app, phase: "native-and-rendered-anchor-created") {
             $0.nativeMarkCount == 1 && $0.blocks.count == 1 &&
             $0.blocks[0].nativeMarks.count == 1 &&
@@ -3281,6 +3268,7 @@ extension NativeLaunchTests {
             $0.blocks[0].nativeMarks[0].length == firstText.utf16.count &&
             $0.blocks[0].textSHA256 == Self.semanticHash(firstText)
         }
+        XCTAssertFalse(app.alerts.firstMatch.exists)
         XCTAssertNotEqual(captured.nativeVersionSHA256, initial.nativeVersionSHA256)
         XCTAssertEqual(captured.blocks[0].nativeMarks, captured.blocks[0].renderedMarks)
         let identity = captured.blocks[0].nativeMarks[0].identitySHA256
@@ -3346,31 +3334,15 @@ extension NativeLaunchTests {
         waitForNativeEditorInput(app, editor)
         editor.tap(); editor.typeText(firstText)
         semanticCommit(app, editor: editor, text: firstText)
-        try semanticSelectAll(app, editor: editor, length: firstText.utf16.count)
-        tapWhenEnabled(app.buttons["pinkha.semanticAnchor.capture"])
-        let confirmation = app.alerts.firstMatch
-        waitUntilEnabled(confirmation)
-        tapWhenEnabled(confirmation.buttons.matching(NSPredicate(
-            format: "label IN %@", ["Create text anchor", "יצירת עוגן טקסט"])).firstMatch)
-        waitUntilEnabled(app.alerts.staticTexts.matching(NSPredicate(format: "label IN %@", [
-            "The selected text now has an anchor.", "נוסף עוגן לטקסט שנבחר."
-        ])).firstMatch, timeout: 60)
-        tapWhenEnabled(app.alerts.buttons.matching(NSPredicate(
-            format: "label IN %@", ["Done", "סיום"])).firstMatch)
-        let captured = try semanticObservation(app, phase: "source-target-native-anchor-created") {
-            $0.nativeMarkCount == 1 && $0.blocks.count == 1 &&
-            $0.blocks[0].nativeMarks.first?.length == firstText.utf16.count &&
-            $0.semanticSources?.isEmpty == true
+        let initial = try semanticObservation(app, phase: "unmarked-selection-source-baseline") {
+            $0.nativeMarkCount == 0 && $0.blocks.count == 1 && $0.semanticSources?.isEmpty == true
         }
-        let identity = try XCTUnwrap(captured.blocks.first?.nativeMarks.first?.identitySHA256)
 
         try semanticSelectAll(app, editor: editor, length: firstText.utf16.count)
-        try semanticOpenSelectedSources(app)
+        try semanticOpenSelectedSources(app, labels: ["Add source", "הוספת מקור"])
         let search = app.searchFields.firstMatch
         waitUntilEnabled(search)
-        XCTAssertTrue(app.navigationBars.matching(NSPredicate(format: "identifier IN %@ OR label IN %@", [
-            "Sources for anchored text", "מקורות לטקסט המעוגן"
-        ], ["Sources for anchored text", "מקורות לטקסט המעוגן"])).firstMatch.exists)
+        XCTAssertFalse(app.alerts.firstMatch.exists)
         search.tap(); search.typeText(reference)
         let result = app.buttons.matching(NSPredicate(format: "identifier BEGINSWITH %@ AND value == %@",
             "any-native-source-result-", reference)).firstMatch
@@ -3385,13 +3357,16 @@ extension NativeLaunchTests {
         tapWhenEnabled(app.buttons["any-native-source-search-done"])
         let stored = try semanticObservation(app, phase: "source-link-canonical-native-readback") {
             $0.sourceReadOrigin == "TorahEditorSession.associationRecords" &&
+            $0.nativeMarkCount == 1 && $0.blocks.count == 1 &&
+            $0.blocks[0].nativeMarks.first?.length == firstText.utf16.count &&
             $0.semanticSources?.count == 1 &&
-            $0.semanticSources?.first?.identitySHA256 == identity &&
+            $0.semanticSources?.first?.identitySHA256 == $0.blocks[0].nativeMarks.first?.identitySHA256 &&
             $0.semanticSources?.first?.canonicalSHA256 == Self.semanticHash(reference) &&
             $0.semanticSources?.first?.resolution == "resolved"
         }
         let association = try XCTUnwrap(stored.semanticSources?.first)
-        XCTAssertEqual(stored.blocks[0].nativeMarks, captured.blocks[0].nativeMarks)
+        let identity = association.identitySHA256
+        XCTAssertEqual(stored.blocks[0].nativeMarks, stored.blocks[0].renderedMarks)
 
         try semanticSelectAll(app, editor: editor, length: firstText.utf16.count)
         editor.typeText(editedText)
@@ -3412,8 +3387,8 @@ extension NativeLaunchTests {
         }
         XCTAssertNotEqual(reopened.pid, edited.pid)
         XCTAssertNotEqual(reopened.generation, edited.generation)
-        XCTAssertEqual(reopened.spaceSHA256, captured.spaceSHA256)
-        XCTAssertEqual(reopened.objectSHA256, captured.objectSHA256)
+        XCTAssertEqual(reopened.spaceSHA256, initial.spaceSHA256)
+        XCTAssertEqual(reopened.objectSHA256, initial.objectSHA256)
         XCTAssertEqual(reopened.blocks[0].sourceSHA256, edited.blocks[0].sourceSHA256)
         XCTAssertEqual(reopened.blocks[0].nativeMarks, edited.blocks[0].nativeMarks)
 
@@ -3450,12 +3425,13 @@ extension NativeLaunchTests {
         add(screenshot)
     }
 
-    private func semanticOpenSelectedSources(_ app: XCUIApplication) throws {
+    private func semanticOpenSelectedSources(
+        _ app: XCUIApplication, labels: [String] = ["Sources for selected text", "מקורות לטקסט שנבחר"]
+    ) throws {
         // The retained original UIKit link-menu hierarchy contains this exact
         // action as a native Button, but does not expose UIAction.identifier.
         // Require one real, enabled, hittable action; never replace the complete
         // native selection witness or invoke the application through a hook.
-        let labels = ["Sources for anchored text", "מקורות לטקסט המעוגן"]
         let predicate = NSPredicate(format: "label IN %@", labels)
         var selected: XCUIElement?
         let ready = NSPredicate { _, _ in
@@ -4951,17 +4927,6 @@ extension NativeLaunchTests {
         // This full-range regression does not claim partial-range acceptance.
         try semanticSelectAll(app, editor: editor, length: before.utf16.count)
         tapWhenEnabled(app.buttons["pinkha.semanticAnchor.capture"])
-        let confirmation = app.alerts.firstMatch
-        waitUntilEnabled(confirmation)
-        XCTAssertEqual(app.alerts.count, 1)
-        tapWhenEnabled(confirmation.buttons.matching(NSPredicate(
-            format: "label IN %@", ["Create text anchor", "יצירת עוגן טקסט"])).firstMatch)
-        waitUntilEnabled(app.alerts.staticTexts.matching(NSPredicate(format: "label IN %@", [
-            "The selected text now has an anchor.", "נוסף עוגן לטקסט שנבחר."
-        ])).firstMatch, timeout: 60)
-        tapWhenEnabled(app.alerts.buttons.matching(NSPredicate(
-            format: "label IN %@", ["Done", "סיום"])).firstMatch)
-        waitFor(NSPredicate(format: "exists == false"), object: app.alerts.firstMatch, timeout: 15)
         let captured = try semanticObservation(app, phase: caseID + "-captured") {
             $0.nativeMarkCount == 1 && $0.blocks.count == 1 &&
             $0.blocks[0].textSHA256 == Self.semanticHash(before) &&
