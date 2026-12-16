@@ -8,6 +8,7 @@ struct AnyNativeDocumentInspector: View {
     enum Action {
         case library
         case reveal(Block)
+        case backlink(AnyNativeInspectorBacklink)
         case files
         case sources
         case related
@@ -22,13 +23,14 @@ struct AnyNativeDocumentInspector: View {
     }
 
     private enum Facet: CaseIterable, Hashable {
-        case outline, tasks, search
+        case outline, tasks, search, backlinks
 
         var title: String {
             switch self {
             case .outline: AnyUIErrorText.text("תוכן עניינים", "Outline")
             case .tasks: AnyUIErrorText.text("משימות", "Tasks")
             case .search: AnyUIErrorText.text("חיפוש במסמך", "Find in document")
+            case .backlinks: AnyUIErrorText.text("קישורים נכנסים", "Backlinks")
             }
         }
 
@@ -37,6 +39,7 @@ struct AnyNativeDocumentInspector: View {
             case .outline: AnyUIErrorText.text("אין כותרות במסמך", "No headings")
             case .tasks: AnyUIErrorText.text("אין משימות במסמך", "No tasks")
             case .search: AnyUIErrorText.text("אין תוצאות", "No results")
+            case .backlinks: ""
             }
         }
     }
@@ -46,6 +49,7 @@ struct AnyNativeDocumentInspector: View {
     let showsLibrary: Bool
     let select: (Action) -> Void
     let close: () -> Void
+    let isCurrent: @MainActor @Sendable () -> Bool
     @State private var facet: Facet = .outline
     @State private var query = ""
     @State private var resolvedRequest: ProjectionRequest?
@@ -70,7 +74,7 @@ struct AnyNativeDocumentInspector: View {
         VStack(spacing: 0) {
             HStack {
                 Picker(AnyUIErrorText.text("ניווט במסמך", "Document navigation"), selection: $facet) {
-                    ForEach(Facet.allCases, id: \.self) { facet in
+                    ForEach(Facet.allCases.filter { showDocumentTools || $0 != .backlinks }, id: \.self) { facet in
                         Text(facet.title).tag(facet)
                     }
                 }
@@ -100,7 +104,9 @@ struct AnyNativeDocumentInspector: View {
                     }
                     .accessibilityIdentifier("any-native-document-inspector.library")
                 }
-                if resolvedRequest != request {
+                if facet == .backlinks && showDocumentTools {
+                    AnyNativeInspectorBacklinks(document: presentation, isCurrent: isCurrent) { select(.backlink($0)) }
+                } else if resolvedRequest != request {
                     ProgressView()
                 } else if visibleBlocks.isEmpty {
                     if facet != .search || !request.term.isEmpty {
@@ -137,12 +143,16 @@ struct AnyNativeDocumentInspector: View {
         }
         .background(Color(uiColor: .systemBackground))
         .task(id: request) { await projectBlocks(request) }
+        .onChange(of: showDocumentTools) { _, allowed in
+            if !allowed && facet == .backlinks { facet = .outline }
+        }
         .accessibilityIdentifier("any-native-document-inspector")
     }
 
     private func projectBlocks(_ request: ProjectionRequest) async {
         let textTypes: Set<String>
         switch request.facet {
+        case .backlinks: return
         case .outline: textTypes = ["heading"]
         case .tasks: textTypes = ["check_list_item"]
         case .search: textTypes = ["paragraph", "heading", "list_item", "check_list_item", "code", "quote"]
