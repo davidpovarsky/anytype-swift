@@ -1012,15 +1012,15 @@ private struct PinkhaAuthoringInspectorAppearance: UIViewControllerRepresentable
             super.init(nibName: nil, bundle: nil)
         }
 
-        required init?(coder: NSCoder) { nil }
+        required init?(coder: NSCoder) { return nil }
 
         override func viewDidAppear(_ animated: Bool) {
             super.viewDidAppear(animated)
             if presentation.hasDismissed { presentation = PinkhaAuthoringOverlayPresentation() }
             if let id = presentation.appear() {
-                let opened = appear
-                Task { @MainActor in
-                    opened(id)
+                Task { @MainActor [weak self] in
+                    guard let self, self.presentation.id == id, !self.presentation.hasDismissed else { return }
+                    self.appear(id)
                 }
             }
         }

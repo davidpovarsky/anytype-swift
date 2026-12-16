@@ -26,7 +26,6 @@ struct EditorPageCoordinatorView: View {
                 hanlinBridgeWindowOwner?.attachSource(editor: editor, owner: torahHanlinOwner, route: hanlinRouteOwner)
             }
         )
-            .ignoresSafeArea()
             .torahEditorHost(session: model.torahSession, ai: torahHanlinOwner.capability,
                 onInspectorDidDismiss: { torahHanlinOwner.containingSurfaceDidDismiss() })
             .onAppear {
