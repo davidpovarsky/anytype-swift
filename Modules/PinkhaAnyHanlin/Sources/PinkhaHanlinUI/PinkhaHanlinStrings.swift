@@ -3,6 +3,19 @@ import Foundation
 
 /// Feature-local catalog; generated upstream localization files remain untouched.
 public enum PinkhaHanlinStrings {
+    public static func readDisclosure(locale: Locale, selection: Bool, external: Bool) -> String {
+        if locale.language.languageCode?.identifier == "he" {
+            let scope = selection ? "הטקסט שנבחר בלבד" : "הטקסט במסמך הזה"
+            return external
+                ? "לאפשר לחיבור החיצוני הזה לקרוא את \(scope)? החיבור אינו מורשה לערוך את המסמך."
+                : "לשתף את \(scope) בצ׳אט הזה? אם בוחרים מודל חיצוני, הטקסט עשוי להישלח לספק שלו. יצירת דף דורשת אישור נפרד."
+        }
+        let scope = selection ? "only the selected text" : "the text of this document"
+        return external
+            ? "Allow this external connection to read \(scope)? It cannot edit the document."
+            : "Share \(scope) in this chat? If you choose an external model, its provider may receive the text. Creating a page requires separate confirmation."
+    }
+    public static var saveMessageAsPage: String { String(localized: "pinkha.hanlin.saveMessageAsPage", table: "PinkhaHanlin", bundle: .module) }
     public static var catalogTitle: String { String(localized: "pinkha.hanlin.catalogTitle", table: "PinkhaHanlin", bundle: .module) }
     public static var chooseModel: String { String(localized: "pinkha.hanlin.chooseModel", table: "PinkhaHanlin", bundle: .module) }
     public static var manageModels: String { String(localized: "pinkha.hanlin.manageModels", table: "PinkhaHanlin", bundle: .module) }
@@ -21,6 +34,8 @@ public enum PinkhaHanlinStrings {
     public static var returnFailed: String { String(localized: "pinkha.hanlin.returnFailed", table: "PinkhaHanlin", bundle: .module) }
     public static var prompt: String { String(localized: "pinkha.hanlin.prompt", table: "PinkhaHanlin", bundle: .module) }
     public static var shareContext: String { String(localized: "pinkha.hanlin.shareContext", table: "PinkhaHanlin", bundle: .module) }
+    public static var shareDocument: String { String(localized: "pinkha.hanlin.shareDocument", table: "PinkhaHanlin", bundle: .module) }
+    public static var shareSelection: String { String(localized: "pinkha.hanlin.shareSelection", table: "PinkhaHanlin", bundle: .module) }
     public static var contextShared: String { String(localized: "pinkha.hanlin.contextShared", table: "PinkhaHanlin", bundle: .module) }
     public static var contextNotShared: String { String(localized: "pinkha.hanlin.contextNotShared", table: "PinkhaHanlin", bundle: .module) }
     public static var connectionDescription: String { String(localized: "pinkha.hanlin.connectionDescription", table: "PinkhaHanlin", bundle: .module) }

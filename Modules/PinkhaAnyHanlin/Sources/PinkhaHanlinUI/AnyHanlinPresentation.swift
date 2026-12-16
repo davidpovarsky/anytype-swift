@@ -342,9 +342,8 @@ private final class AnyHanlinUIKitOwner: AnyHanlinSaveMessagePresentationOwner {
         let hebrew = Locale(identifier: context.localeIdentifier).language.languageCode?.identifier == "he"
         try presentDecision(session: session, purpose: .readContext,
             title: hebrew ? "לאפשר קריאת טקסט?" : "Allow document text access?",
-            explanation: hebrew
-                ? "לאפשר לצ׳אט הזה לקרוא טקסט מהמסמך הנוכחי או מהבלוקים שנבחרו? יצירת דף חדש דורשת אישור נפרד."
-                : "Allow this chat presentation to read plain text from the current document or selected text blocks? Creating a new page requires a separate confirmation.",
+            explanation: PinkhaHanlinStrings.readDisclosure(locale: Locale(identifier: context.localeIdentifier),
+                selection: !context.selectionReferences.isEmpty, external: false),
             allowTitle: hebrew ? "לאפשר לצ׳אט הזה" : "Allow for this presentation",
             cancelTitle: hebrew ? "ביטול" : "Cancel", answer: answer)
     }
