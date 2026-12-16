@@ -11,6 +11,7 @@ import PinkhaSharing
 import PinkhaAnyEngine
 import PinkhaAnyHost
 import PinkhaAnyUI
+import PinkhaTorahPresentation
 
 enum PinkhaAppEngine: String, CaseIterable, Identifiable {
     case heart, any
@@ -581,7 +582,7 @@ final class PinkhaEngineSceneOwner {
 
     private func select(_ selected: PinkhaAppEngine, for scene: String,
                         retainingSource: UUID?) async {
-        guard !switching, !scene.isEmpty,
+        guard !Task.isCancelled, !switching, !scene.isEmpty,
               selected != engine || (selected == .any && anyWindow != scene) || problem != nil else { return }
         settingsGeneration = UUID()
         switching = true
@@ -627,6 +628,7 @@ final class PinkhaEngineSceneOwner {
                         throw PinkhaMigrationSelectionError.changedSelection
                     }
                 }
+                try Task.checkCancellation()
                 try PinkhaHanlinAccountOwner.shared.activateEngine(PinkhaHanlinEngineNamespace.any)
                 anyWindow = scene
                 engine = .any
@@ -634,6 +636,7 @@ final class PinkhaEngineSceneOwner {
             case .heart:
                 try await PinkhaHanlinAccountOwner.shared.deactivateEngine(PinkhaHanlinEngineNamespace.any)
                 await anyPresentation?.suspendAndWait()
+                try Task.checkCancellation()
                 anyWindow = nil
                 try await resumeHeartServices()
                 engine = .heart
@@ -648,7 +651,8 @@ final class PinkhaEngineSceneOwner {
         } catch {
             // Never reinterpret an incomplete transition as a successful engine switch.
             // Data and native account credentials stay in their existing private stores.
-            problem = PinkhaMigrationText.text("The engine switch could not be completed. Wait for the operation to finish and try again.")
+            problem = error is CancellationError ? nil : PinkhaMigrationText.text(
+                "The engine switch could not be completed. Wait for the operation to finish and try again.")
             if engine == .heart {
                 try? await resumeHeartServices()
             } else {
@@ -739,27 +743,21 @@ extension EnvironmentValues {
 struct PinkhaEngineSettingsRows: View {
     let context: PinkhaEngineSettingsContext
     let onRequest: @MainActor (PinkhaEngineSettingsRequest) -> Void
-    @State private var choosesEngine = false
 
     var body: some View {
-        SettingsSectionItemView(
-            name: PinkhaMigrationText.text("Engine"),
+        PinkhaSettingsChoice(
+            title: PinkhaMigrationText.text("Engine"),
             imageAsset: .Settings.spaces,
-            decoration: .arrow(text: context.owner.engine.name),
-            onTap: { choosesEngine = true }
-        )
-        .accessibilityIdentifier("pinkha.engine.selector")
-        .accessibilityValue(context.owner.engine.name)
-        .disabled(context.owner.switching)
-        .confirmationDialog(PinkhaMigrationText.text("Engine"), isPresented: $choosesEngine,
-                            titleVisibility: .visible) {
-            ForEach(PinkhaAppEngine.allCases) { engine in
-                Button(engine.name) { onRequest(context.request(.select(engine))) }
-                    .accessibilityIdentifier("pinkha.engine.select." + engine.rawValue)
-                    .disabled(engine == context.owner.engine)
-            }
-            Button(PinkhaMigrationText.text("Cancel"), role: .cancel) {}
+            accessibilityPrefix: "pinkha.engine",
+            choices: PinkhaAppEngine.allCases,
+            selected: context.owner.engine,
+            choiceTitle: { $0.name }
+        ) { engine in
+            guard !context.owner.switching else { return }
+            onRequest(context.request(.select(engine)))
         }
+        .disabled(context.owner.switching)
+        PinkhaSourceEngineSettingsRow()
         if context.owner.engine == .heart {
             SettingsSectionItemView(
                 name: PinkhaMigrationText.text("Review migration source"),
@@ -777,6 +775,75 @@ struct PinkhaEngineSettingsRows: View {
             .accessibilityIdentifier("pinkha.engine.migration.imported-documents")
             .disabled(context.owner.anyWindow != context.scene || context.owner.migrationRunning ||
                       context.owner.sourceClosing || context.owner.switching)
+        }
+    }
+}
+
+@MainActor
+private struct PinkhaSourceEngineSettingsRow: View {
+    private let preference = TorahSourceEnginePreference.shared
+
+    var body: some View {
+        PinkhaSettingsChoice(
+            title: PinkhaMigrationText.text("Source engine"),
+            imageAsset: .Settings.fileStorage,
+            accessibilityPrefix: "pinkha.sources.engine",
+            choices: TorahSourceEnginePreference.Provider.allCases,
+            selected: preference.selected ?? .sefaria,
+            choiceTitle: { provider in
+                switch provider {
+                case .sefaria: PinkhaMigrationText.text("Sefaria")
+                case .otzaria: PinkhaMigrationText.text("Otzaria")
+                }
+            },
+            onSelect: preference.select
+        )
+    }
+}
+
+@MainActor
+private struct PinkhaSettingsChoice<Choice: Identifiable>: View where Choice.ID == String {
+    let title: String
+    let imageAsset: ImageAsset
+    let accessibilityPrefix: String
+    let choices: [Choice]
+    let selected: Choice
+    let choiceTitle: (Choice) -> String
+    let onSelect: @MainActor (Choice) -> Void
+    @State private var isPresented = false
+
+    var body: some View {
+        SettingsSectionItemView(name: title, imageAsset: imageAsset,
+                                decoration: .arrow(text: choiceTitle(selected))) {
+            isPresented = true
+        }
+        .accessibilityIdentifier(accessibilityPrefix + ".selector")
+        .accessibilityValue(choiceTitle(selected))
+        .popover(isPresented: $isPresented) {
+            VStack(spacing: 0) {
+                SectionHeaderView(title: title)
+                ForEach(choices) { choice in
+                    let isCurrent = choice.id == selected.id
+                    SettingsSectionItemView(name: choiceTitle(choice), decoration: nil) {
+                        isPresented = false
+                        if !isCurrent { onSelect(choice) }
+                    }
+                    .overlay(alignment: .trailing) {
+                        if isCurrent {
+                            Image(systemName: "checkmark")
+                                .foregroundStyle(Color.Control.secondary)
+                                .allowsHitTesting(false)
+                                .accessibilityHidden(true)
+                        }
+                    }
+                    .accessibilityAddTraits(isCurrent ? .isSelected : [])
+                    .accessibilityIdentifier(accessibilityPrefix + ".select." + choice.id)
+                }
+            }
+            .padding(.horizontal, 20)
+            .padding(.bottom, 12)
+            .frame(minWidth: 220)
+            .background(Color.Background.primary)
         }
     }
 }

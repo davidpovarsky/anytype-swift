@@ -13,15 +13,36 @@ public final class TorahSourcesSearchPresenter {
     public typealias SearchState = TorahEditorSession.SearchState
 
     public let context: TorahAssociationContext
-    public var searchScope: SearchScope
-    public private(set) var providerID: String
+    public var searchScope: SearchScope {
+        get {
+            let scopes = availableSearchScopes
+            if fixedScope || scopes.contains(requestedSearchScope) { return requestedSearchScope }
+            return scopes.first ?? requestedSearchScope
+        }
+        set {
+            guard newValue != searchScope else { return }
+            requestedSearchScope = newValue
+            categoryDidChange()
+        }
+    }
+    public var providerID: String { overrideProviderID ?? session.defaultSearchProviderID }
     public var searchQuery: String
-    public private(set) var searchState: SearchState
+    public private(set) var searchState: SearchState {
+        get { stateProviderRevision == session.sourceEngineRevision ? resolvedSearchState : .idle }
+        set {
+            stateProviderRevision = session.sourceEngineRevision
+            resolvedSearchState = newValue
+        }
+    }
     public private(set) var associations: [TorahAssociationItem]
     public private(set) var persistenceState: TorahAssociationPersistenceState?
     public var resultListScrollAnchor: String?
 
     private let session: TorahEditorSession
+    private var requestedSearchScope: SearchScope
+    private var overrideProviderID: String?
+    private var resolvedSearchState: SearchState
+    private var stateProviderRevision: UUID
     private let onOpenSelection: (TorahInspectorSelection) -> Void
     private let onSelectValue: ((TorahAssociationItem) -> Void)?
     public let fixedScope: Bool
@@ -46,10 +67,10 @@ public final class TorahSourcesSearchPresenter {
     ) {
         self.session = session
         self.context = context
-        self.searchScope = searchScope
-        self.providerID = session.defaultSearchProviderID
+        self.requestedSearchScope = searchScope
         self.searchQuery = searchQuery
-        self.searchState = searchState
+        self.resolvedSearchState = searchState
+        self.stateProviderRevision = session.sourceEngineRevision
         self.associations = associations ?? session.cachedAssociations(for: context)
         self.persistenceState = persistenceState
         self.onOpenSelection = onOpenSelection
@@ -70,10 +91,7 @@ public final class TorahSourcesSearchPresenter {
 
     public func selectProvider(_ next: String) {
         guard next != providerID, availableProviderIDs.contains(next) else { return }
-        providerID = next
-        if !availableSearchScopes.contains(searchScope), let first = availableSearchScopes.first {
-            searchScope = first
-        }
+        overrideProviderID = next
         // A provider switch retires queued/open/link requests from the old
         // provider as well as its search. Explicit IDs never fall back online.
         categoryDidChange()
@@ -104,12 +122,25 @@ public final class TorahSourcesSearchPresenter {
         openRequestID = nil
     }
 
+    public struct SearchRequestKey: Hashable {
+        fileprivate let scope: SearchScope
+        fileprivate let query: Data
+        fileprivate let providerID: String
+        fileprivate let providerRevision: UUID
+    }
+
+    public var searchRequestKey: SearchRequestKey {
+        .init(scope: searchScope, query: Data(searchQuery.utf8), providerID: providerID,
+              providerRevision: session.sourceEngineRevision)
+    }
+
     // Capture while the button callback or view body still owns this picker.
     // The returned operation is awaited directly, preserving caller cancellation.
     public func makeSearchRequest(debounce: Duration = .zero) -> @MainActor () async -> Void {
         let generation = presentationGeneration
+        let key = searchRequestKey
         return { [weak self] in
-            guard let self, self.ownsPresentation(generation) else { return }
+            guard let self, self.ownsPresentation(generation), self.searchRequestKey == key else { return }
             await self.performSearch(debounce: debounce)
         }
     }
@@ -155,8 +186,7 @@ public final class TorahSourcesSearchPresenter {
         searchEpoch &+= 1
         let requestEpoch = searchEpoch
         let query = searchQuery.trimmingCharacters(in: .whitespacesAndNewlines)
-        let scope = searchScope
-        let providerID = providerID
+        let key = searchRequestKey
         guard query.count >= 2 else {
             searchState = .idle
             return
@@ -168,18 +198,19 @@ public final class TorahSourcesSearchPresenter {
                 try await Task.sleep(for: debounce)
             }
             try Task.checkCancellation()
-            let results = try await session.search(query: query, scope: scope, providerID: providerID)
+            guard isCurrentSearch(requestEpoch, key: key) else { return }
+            let results = try await session.search(query: query, scope: key.scope, providerID: key.providerID)
             try Task.checkCancellation()
-            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerID: providerID) else { return }
+            guard isCurrentSearch(requestEpoch, key: key) else { return }
             searchState = results.isEmpty ? .empty : .results(results)
         } catch is CancellationError {
-            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerID: providerID) else { return }
+            guard isCurrentSearch(requestEpoch, key: key) else { return }
             searchState = .idle
         } catch TorahError.noResults {
-            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerID: providerID) else { return }
+            guard isCurrentSearch(requestEpoch, key: key) else { return }
             searchState = .empty
         } catch {
-            guard isCurrentSearch(requestEpoch, query: query, scope: scope, providerID: providerID) else { return }
+            guard isCurrentSearch(requestEpoch, key: key) else { return }
             searchState = .error(session.searchMessage(for: error))
         }
     }
@@ -203,22 +234,15 @@ public final class TorahSourcesSearchPresenter {
         guard result.scope == .references, searchScope == .references, result.providerID == providerID else { return }
         let requestID = UUID()
         openRequestID = requestID
-        let query = searchQuery
-        let scope = searchScope
+        let key = searchRequestKey
         do {
             let selection = try await session.resolveReference(result)
             try session.validateSearchContext(context)
-            guard openRequestID == requestID,
-                  searchQuery == query,
-                  searchScope == scope,
-                  providerID == result.providerID else { return }
+            guard openRequestID == requestID, searchRequestKey == key else { return }
             onOpenSelection(selection)
         } catch is CancellationError {
         } catch {
-            guard openRequestID == requestID,
-                  searchQuery == query,
-                  searchScope == scope,
-                  providerID == result.providerID else { return }
+            guard openRequestID == requestID, searchRequestKey == key else { return }
             session.reportSearchError(error)
         }
     }
@@ -241,17 +265,19 @@ public final class TorahSourcesSearchPresenter {
     public func link(_ result: SearchResult) async {
         guard result.scope == searchScope, result.providerID == providerID, mutationRequestID == nil else { return }
         let requestID = UUID()
+        let providerRevision = session.sourceEngineRevision
         mutationRequestID = requestID
         defer { if mutationRequestID == requestID { mutationRequestID = nil } }
         let rawQuery = searchQuery
         if let onSelectValue {
             do {
                 let item = try await session.resolveAssociationSelection(result, rawQuery: rawQuery)
-                guard mutationRequestID == requestID, providerID == result.providerID else { return }
+                guard mutationRequestID == requestID, session.sourceEngineRevision == providerRevision,
+                      providerID == result.providerID else { return }
                 onSelectValue(item)
             } catch is CancellationError {
             } catch {
-                guard mutationRequestID == requestID else { return }
+                guard mutationRequestID == requestID, session.sourceEngineRevision == providerRevision else { return }
                 searchState = .error(session.searchMessage(for: error))
             }
             return
@@ -260,7 +286,8 @@ public final class TorahSourcesSearchPresenter {
         do {
             persistenceState = .saving
             let values = try await session.link(result, to: context, rawQuery: rawQuery) { [weak self] in
-                self?.mutationRequestID == requestID
+                guard let self else { return false }
+                return mutationRequestID == requestID && session.sourceEngineRevision == providerRevision
             }
             guard mutationRequestID == requestID else { return }
             associations = values
@@ -303,16 +330,8 @@ public final class TorahSourcesSearchPresenter {
         mutationRequestID = nil
     }
 
-    private func isCurrentSearch(
-        _ requestEpoch: UInt,
-        query: String,
-        scope: SearchScope,
-        providerID: String
-    ) -> Bool {
-        searchEpoch == requestEpoch
-            && searchQuery.trimmingCharacters(in: .whitespacesAndNewlines) == query
-            && searchScope == scope
-            && self.providerID == providerID
+    private func isCurrentSearch(_ requestEpoch: UInt, key: SearchRequestKey) -> Bool {
+        searchEpoch == requestEpoch && searchRequestKey == key
     }
 }
 #endif
