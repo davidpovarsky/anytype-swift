@@ -1,3 +1,4 @@
+#if DEBUG && targetEnvironment(simulator)
 #if canImport(UIKit)
 import Foundation
 import HanlinAgentActivityCore
@@ -213,4 +214,6 @@ struct PinkhaHanlinMessageActivity {
         sources.append(.init(id: id, title: label, url: url))
     }
 }
+#endif
+
 #endif

@@ -17,16 +17,17 @@ import HanlinPresentationKit
 @Observable
 public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     public let session: HanlinHostSession
-    public var draft = ""
-    public private(set) var messages: [HanlinChatMessage] = []
+    public private(set) var conversation: HanlinHostedConversation?
+    public private(set) var requestingRead = false
+    private var requestReadTask: Task<Void, Never>?
+    var contextLabel: String {
+        session.context.selectionReferences.isEmpty
+            ? PinkhaHanlinStrings.shareDocument : PinkhaHanlinStrings.shareSelection
+    }
     public private(set) var receiptMessages: [String] = []
-    public private(set) var isStreaming = false
-    public private(set) var isStopping = false
-    public private(set) var isConfigured = false
     public private(set) var readAllowed = false
     public private(set) var isReturningToSource = false
     public private(set) var errorMessage: String?
-    private(set) var activities: [UUID: PinkhaHanlinMessageActivity] = [:]
 
     @ObservationIgnored private let host: any PinkhaHanlinPresentationHost
     @ObservationIgnored private let conversationPersistence: PinkhaHanlinConversationPersistence?
@@ -37,49 +38,46 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     @ObservationIgnored private weak var sourceWindow: UIWindow?
     @ObservationIgnored private var validatingNativeMount = false
     @ObservationIgnored private weak var scene: UIWindowScene?
-    @ObservationIgnored private var agent: HanlinAgentSession?
-    @ObservationIgnored private var modelReference: HanlinModelReference?
-    public private(set) var applicationCatalog: HanlinApplicationContext?
-    public private(set) var selectedCatalogModel: HanlinApplicationModel?
-    public private(set) var isPreparingModel = false
-    @ObservationIgnored private var catalogSelectionGeneration = UUID()
-    @ObservationIgnored private var catalogSelectionTask: Task<Void, Never>?
-    @ObservationIgnored private var preparingRunModel = false
-    @ObservationIgnored private var running: Task<Void, Never>?
-    @ObservationIgnored private var stopping: Task<Void, Never>?
-    @ObservationIgnored private var currentRunID: UUID?
-    @ObservationIgnored private var currentSaveMessageID: UUID?
-    private var messageSaveIntents: PinkhaHanlinMessageSaveIntents
-    private var completedMessageOrigins: [UUID: HanlinHostInteractionOrigin] = [:]
     private var receiptState: PinkhaHanlinReceiptPresentationState
+    private var messageSaveIntents: PinkhaHanlinMessageSaveIntents
     private var requiresReconciliation: Bool { receiptState.requiresReconciliation }
     @ObservationIgnored private var closing: Task<Void, Never>?
     @ObservationIgnored private var closed = false
     #if DEBUG && targetEnvironment(simulator)
+    // Deterministic receipt fixtures are never interactive chat providers.
+    public var draft = ""
+    public private(set) var messages: [HanlinChatMessage] = []
+    public private(set) var isStreaming = false
+    public private(set) var isStopping = false
+    public private(set) var isConfigured = false
+    private(set) var activities: [UUID: PinkhaHanlinMessageActivity] = [:]
+    @ObservationIgnored private var agent: HanlinAgentSession?
+    @ObservationIgnored private var modelReference: HanlinModelReference?
+    @ObservationIgnored private var running: Task<Void, Never>?
+    @ObservationIgnored private var stopping: Task<Void, Never>?
+    @ObservationIgnored private var currentRunID: UUID?
+    @ObservationIgnored private var currentSaveMessageID: UUID?
+    private var completedMessageOrigins: [UUID: HanlinHostInteractionOrigin] = [:]
     @ObservationIgnored private var saveAcceptanceDriver: PinkhaHanlinSaveMessageAcceptanceDriver?
     @ObservationIgnored private var saveAcceptancePreparationPending = false
     @ObservationIgnored private var saveAcceptancePreparationTask: Task<Void, Never>?
-    #endif
-    private let speech = PinkhaHanlinMessageSpeech()
-    @ObservationIgnored public private(set) var returnReceipt: PinkhaHanlinNavigationHandoff?
-
     private var canStartRun: Bool {
-        isConfigured && !closed && !isStreaming && !isStopping && !isPreparingModel && receiptState.permitsNewRun
+        isConfigured && !closed && !isStreaming && !isStopping && receiptState.permitsNewRun
             && currentRunID == nil
     }
     public var canSend: Bool {
         canStartRun && !draft.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
             && draft.utf8.count <= 32_768 && messages.count <= 254
     }
-    public var canModifyTranscript: Bool {
-        !closed && !isStreaming && !isStopping && currentRunID == nil
-    }
+    #endif
+    @ObservationIgnored public private(set) var returnReceipt: PinkhaHanlinNavigationHandoff?
+
     public var hasSource: Bool { session.context.objectReference != nil }
 
     /// Presentation of the original owned run, including its Stop/drain. Merely
     /// opening a chat or configuring a model never claims local activity.
     var hasActiveLocalRun: Bool {
-        guard !closed, agent != nil, currentRunID != nil, isStreaming || isStopping else { return false }
+        guard !closed, conversation?.isActive == true else { return false }
         do {
             try validateInstallation(for: session)
             return true
@@ -112,6 +110,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         self.session = host.session
         self.receiptState = .init(session: host.session)
         self.messageSaveIntents = .init(session: host.session)
+
         self.scene = presenter.viewIfLoaded?.window?.windowScene
         self.sourceWindow = presenter.viewIfLoaded?.window
         self.appearance = appearance
@@ -139,6 +138,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         do {
             try host.install(self, controller: controller)
             hooks.didMount(self, controller)
+            mountConversation()
         }
         catch { invalidate() }
     }
@@ -210,90 +210,74 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
               !controller.isBeingDismissed else { throw HanlinHostError.staleContext }
     }
 
-    public var canSelectCatalogModel: Bool {
-        !closed && !isStreaming && !isStopping && !isPreparingModel
-            && currentRunID == nil && receiptState.permitsNewRun
+    private var documentAction: HanlinHostedMessageAction {
+        .init(title: PinkhaHanlinStrings.saveMessageAsPage, alias: PinkhaHanlinSaveMessagePlan.alias,
+            available: { [weak self] id in
+                guard let self, !self.closed, self.receiptState.permitsNewRun else { return false }
+                return self.messageSaveIntents.canReserve(messageID: id)
+            }, request: { [weak self] origin, markdown in
+                guard let self, origin.session == self.session else { throw HanlinHostError.staleContext }
+                try self.validateInstallation(for: origin.session)
+                let title = PinkhaHanlinStrings.savedMessageTitle
+                guard await PinkhaHanlinOriginalMarkdownSavePlanner.supportsCompletedMessage(
+                    title: title, markdown: markdown) else { throw HanlinHostError.invalidArguments }
+                let catalog = try await self.host.integration.catalog(for: origin.session.context)
+                try catalog.validate()
+                let expected = try PinkhaHanlinSaveMessageTool.make()
+                guard catalog.context == origin.session.context, catalog.tools.contains(where: {
+                    $0.route.alias == expected.route.alias && $0.route.logicalToolID == expected.route.logicalToolID
+                        && $0.route.descriptorRevision == expected.route.descriptorRevision
+                        && $0.writeGuarantee == expected.writeGuarantee
+                }) else { throw HanlinHostError.denied }
+                try Task.checkCancellation()
+                try self.validateInstallation(for: origin.session)
+                let intent = try self.messageSaveIntents.reserve(origin: origin, title: title, markdown: markdown)
+                return try intent.request(title: title, markdown: markdown)
+            }, started: { [weak self] request, runID in
+                guard let self else { throw HanlinHostError.staleContext }
+                try self.validateInstallation(for: request.origin.session)
+                try self.messageSaveIntents.bindExecution(messageID: request.origin.messageID,
+                    requestID: request.requestID, runID: runID)
+            }, finished: { [weak self] request in
+                self?.messageSaveIntents.finishWithoutReceipt(messageID: request.origin.messageID,
+                    requestID: request.requestID)
+            })
     }
 
-    /// Catalog ownership is application-scoped. The actual native session remains
-    /// account/engine/Space-scoped and is checked before opening a settings surface.
-    public func prepareModelCatalog() {
-        guard canSelectCatalogModel else { return }
+    func mountConversation() {
+        guard !closed, conversation == nil else { return }
         #if DEBUG && targetEnvironment(simulator)
         guard saveAcceptanceDriver == nil, !saveAcceptancePreparationPending else { return }
         #endif
         do {
             try validateInstallation(for: session)
-            applicationCatalog = try PinkhaHanlinApplicationCatalog.shared.context()
+            let application = try PinkhaHanlinApplicationCatalog.shared.context()
+            let lease = try application.openHostedConversation(session: session,
+                store: conversationPersistence?.store,
+                messageAction: documentAction,
+                validate: { [weak self] in
+                    guard let self else { throw HanlinHostError.staleContext }
+                    guard self.receiptState.permitsNewRun else { throw HanlinHostError.unresolvedWrite }
+                    try self.validateInstallation(for: self.session)
+                    try self.host.validateOriginalSource()
+                    try self.conversationPersistence?.validate(for: self.session)
+                    try self.validateInstallation(for: self.session)
+                }, services: { [weak self] identity, original in
+                    guard let self, self.session == identity else { throw HanlinHostError.staleContext }
+                    try self.validateInstallation(for: identity)
+                    guard self.receiptState.permitsNewRun else { throw HanlinHostError.unresolvedWrite }
+                    return original.addingHost(self.host.integration, session: identity,
+                        onHostResult: { [weak self] event in self?.receive(event) })
+                })
+            guard !closed else { lease.revoke(); return }
+            conversation = lease
             errorMessage = nil
         } catch {
-            errorMessage = PinkhaHanlinStrings.configurationFailed
+            if !closed { errorMessage = PinkhaHanlinStrings.openFailed }
         }
     }
 
-    public func selectCatalogModel(_ selected: HanlinApplicationModel) {
-        guard canSelectCatalogModel, let catalog = applicationCatalog else { return }
-        #if DEBUG && targetEnvironment(simulator)
-        guard saveAcceptanceDriver == nil, !saveAcceptancePreparationPending else { return }
-        #endif
-        do { try validateInstallation(for: session) }
-        catch { errorMessage = PinkhaHanlinStrings.configurationFailed; return }
-        let generation = UUID()
-        catalogSelectionGeneration = generation
-        isPreparingModel = true
-        catalogSelectionTask = Task { @MainActor [weak self] in
-            guard let self else { return }
-            defer {
-                if self.catalogSelectionGeneration == generation {
-                    self.isPreparingModel = false
-                    self.catalogSelectionTask = nil
-                }
-            }
-            do {
-                let prepared = try await catalog.prepareModelForHost(selected.id) { [weak self] in
-                    guard let self, self.catalogSelectionGeneration == generation,
-                          !self.closed, !self.isStopping else { throw HanlinHostError.staleContext }
-                    try self.validateInstallation(for: self.session)
-                }
-                try Task.checkCancellation()
-                guard !self.closed, self.catalogSelectionGeneration == generation,
-                      !self.isStreaming, !self.isStopping, self.currentRunID == nil else {
-                    throw HanlinHostError.staleContext
-                }
-                if let agent = self.agent {
-                    try agent.selectModelEngineForNextRun(prepared.engine)
-                    self.modelReference = prepared.reference
-                } else {
-                    try self.install(engine: prepared.engine, modelReference: prepared.reference)
-                }
-                self.selectedCatalogModel = prepared.model
-                self.errorMessage = nil
-            } catch {
-                if !self.closed, self.catalogSelectionGeneration == generation {
-                    self.errorMessage = PinkhaHanlinStrings.configurationFailed
-                }
-            }
-        }
-    }
-
-    /// Credentials are supplied explicitly by the user and live only inside this presentation's
-    /// canonical engine. No Keychain/AppGroup discovery, request logging or cross-app credential read.
-    public func configure(endpoint: String, model: String, credential: String) {
-        guard !closed, !isConfigured, !isStreaming, !isPreparingModel else { return }
-        #if DEBUG && targetEnvironment(simulator)
-        guard saveAcceptanceDriver == nil, !saveAcceptancePreparationPending else { return }
-        #endif
-        do {
-            try validateInstallation(for: session)
-            let configuration = try PinkhaHanlinModelConfiguration.make(endpoint: endpoint, model: model, credential: credential)
-            let engine = try HanlinAISDKAgentEngine(configuration: configuration,
-                fetch: HanlinAISDKProviderFactory.makeFetch(sessionConfiguration: .ephemeral))
-            try install(configuration: configuration, engine: engine)
-        } catch {
-            errorMessage = PinkhaHanlinStrings.configurationFailed
-        }
-    }
-
+    #if DEBUG && targetEnvironment(simulator)
     private func install(configuration: HanlinChatModelConfiguration, engine: HanlinAISDKAgentEngine) throws {
         try install(engine: engine,
                     modelReference: .init(provider: HanlinAISDKProviderFactory.descriptor(for: configuration).kind.rawValue,
@@ -313,7 +297,6 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         errorMessage = nil
     }
 
-    #if DEBUG && targetEnvironment(simulator)
     func hasSaveMessageAcceptanceDriver(for fixture: PinkhaHanlinSaveMessageAcceptanceFixture) throws -> Bool {
         guard let saveAcceptanceDriver else { return false }
         guard saveAcceptanceDriver.matches(fixture: fixture, session: session) else { throw HanlinHostError.staleContext }
@@ -350,11 +333,17 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     #endif
 
     public func requestContextReadConsent() {
-        guard !closed, !isStreaming, !isStopping, hasSource else { return }
-        Task { @MainActor [weak self] in
+        guard !closed, !requestingRead, !hasActiveLocalRun, hasSource else { return }
+        requestingRead = true
+        requestReadTask = Task { @MainActor [weak self] in
             guard let self else { return }
+            defer { self.requestingRead = false; self.requestReadTask = nil }
             do {
+                try self.validateInstallation(for: self.session)
+                try self.host.validateOriginalSource()
                 try await self.host.requestContextReadConsent()
+                try Task.checkCancellation()
+                try self.host.validateOriginalSource()
                 try self.validateInstallation(for: self.session)
                 self.readAllowed = true
                 self.errorMessage = nil
@@ -364,6 +353,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         }
     }
 
+    #if DEBUG && targetEnvironment(simulator)
     public func send() {
         guard canSend else { return }
         let prompt = draft
@@ -377,66 +367,6 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     public func canAccessMessage(_ id: UUID) -> Bool {
         !closed && messages.contains(where: { $0.id == id })
             && (try? validateInstallation(for: session)) != nil
-    }
-
-    @discardableResult
-    public func copyMessage(_ id: UUID, selection: String? = nil) -> Bool {
-        guard canAccessMessage(id), let message = messages.first(where: { $0.id == id }) else { return false }
-        // Selection text is emitted by the original Markdown selection surface.
-        // It remains local and is never treated as a command or tool permission.
-        UIPasteboard.general.string = selection ?? message.content
-        return true
-    }
-
-    public func isSpeaking(_ id: UUID) -> Bool { speech.messageID == id }
-
-    public func speak(_ id: UUID) {
-        guard canAccessMessage(id), let message = messages.first(where: { $0.id == id }) else { return }
-        speech.toggle(messageID: id, text: message.content,
-                      localeIdentifier: session.context.localeIdentifier)
-    }
-
-    public func deleteMessage(_ id: UUID) {
-        guard canModifyTranscript, canAccessMessage(id) else { return }
-        if speech.messageID == id { speech.stop() }
-        messages.removeAll { $0.id == id }
-        activities[id] = nil
-        retireMessageOrigin(id)
-        // Native effect receipts and the unresolved-write barrier are not
-        // deleted with a transcript row and never imply native rollback.
-    }
-
-    public func canRepeatResponse(_ id: UUID) -> Bool {
-        guard canStartRun, canAccessMessage(id), let last = messages.last,
-              last.id == id, last.role == "assistant" else { return false }
-        return messages.dropLast().last?.role == "user"
-    }
-
-    public func canContinueResponse(_ id: UUID) -> Bool {
-        canRepeatResponse(id) && messages.count <= 254 && messages.last?.content.isEmpty == false
-    }
-
-    public func retryMessage(_ id: UUID) {
-        guard canRepeatResponse(id) else { return }
-        if speech.messageID == id { speech.stop() }
-        messages.removeLast()
-        activities[id] = nil
-        retireMessageOrigin(id)
-        // This explicit user action uses the same SDK and fresh native consent.
-        // It never repeats an uncertain operation, and it preserves the draft.
-        startRun()
-    }
-
-    public func continueResponse(_ id: UUID) {
-        guard canContinueResponse(id) else { return }
-        messages.append(.user(PinkhaHanlinStrings.continuePrompt))
-        startRun()
-    }
-
-    func openSource(_ source: HanlinSourceReference, messageID: UUID) {
-        guard canAccessMessage(messageID), let sourceURL = source.url,
-              activities[messageID]?.sources.contains(source) == true else { return }
-        UIApplication.shared.open(sourceURL)
     }
 
     public func hasMessageSaveAction(_ id: UUID) -> Bool {
@@ -606,29 +536,8 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
             }
             do {
                 try self.validateInstallation(for: self.session)
-                var currentModelReference = modelReference
-                var currentSystemPrompt: String?
-                if let catalog = self.applicationCatalog, let selected = self.selectedCatalogModel {
-                    self.preparingRunModel = true
-                    defer { self.preparingRunModel = false }
-                    let generation = self.catalogSelectionGeneration
-                    let prepared = try await catalog.prepareModelForHost(selected.id) { [weak self] in
-                        guard let self, !self.closed, !self.isStopping,
-                              self.catalogSelectionGeneration == generation,
-                              self.currentRunID == runID else { throw HanlinHostError.staleContext }
-                        try self.validateInstallation(for: self.session)
-                    }
-                    try Task.checkCancellation()
-                    guard !self.closed, !self.isStopping, self.currentRunID == runID,
-                          self.catalogSelectionGeneration == generation else { throw HanlinHostError.staleContext }
-                    try agent.selectModelEngineForNextRun(prepared.engine)
-                    self.selectedCatalogModel = prepared.model
-                    self.modelReference = prepared.reference
-                    currentModelReference = prepared.reference
-                    currentSystemPrompt = prepared.systemPrompt
-                }
-                let stream = try await agent.stream(messages: history, systemPrompt: currentSystemPrompt,
-                    modelReference: currentModelReference,
+                let stream = try await agent.stream(messages: history, systemPrompt: nil,
+                    modelReference: modelReference,
                     maxSteps: 8, presentationReference: "anytype.hanlin@1")
                 for try await event in stream {
                     try Task.checkCancellation()
@@ -682,7 +591,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         // executePresentationTool may still be awaiting original context before
         // reserving an SDK run. Cancel THAT caller too, then join it below; the
         // canonical dispatcher still owns every already-dispatched native write.
-        if currentSaveMessageID != nil || preparingRunModel { consumer?.cancel() }
+        if currentSaveMessageID != nil { consumer?.cancel() }
         stopping = Task { @MainActor [weak self] in
             guard let self else { return }
             do {
@@ -722,6 +631,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         #endif
     }
 
+    #endif
     private func receive(_ event: HanlinHostResultEvent) {
         guard !closed else { return }
         let appendDisplayLabel = receiptState.observe(event)
@@ -809,15 +719,11 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         guard !closed else { return }
         hooks.invalidated(session.id, "explicitCloseOrOwner")
         closed = true
+        requestReadTask?.cancel()
+        let mountedConversation = conversation
+        mountedConversation?.revoke()
+        conversation = nil
         conversationPersistence?.revoke()
-        catalogSelectionGeneration = UUID()
-        let modelPreparation = catalogSelectionTask
-        modelPreparation?.cancel()
-        catalogSelectionTask = nil
-        isPreparingModel = false
-        selectedCatalogModel = nil
-        applicationCatalog = nil
-        preparingRunModel = false
         #if DEBUG && targetEnvironment(simulator)
         let saveAcceptance = saveAcceptanceDriver
         let savePreparation = saveAcceptancePreparationTask
@@ -827,6 +733,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         saveAcceptancePreparationTask = nil
         #endif
         host.revokePresentation()
+    #if DEBUG && targetEnvironment(simulator)
         let consumer = running
         let stop = stopping
         consumer?.cancel()
@@ -835,7 +742,6 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         isStopping = false
         let agent = agent
         self.agent = nil
-        speech.stop()
         modelReference = nil
         draft = ""
         messages.removeAll()
@@ -843,8 +749,9 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
         completedMessageOrigins.removeAll()
         messageSaveIntents = .init(session: session)
         currentSaveMessageID = nil
-        receiptMessages.removeAll()
         isConfigured = false
+    #endif
+        receiptMessages.removeAll()
         if let embeddedMount {
             embeddedMount.retire()
             if dismissController { embeddedMount.close(completion: completion) }
@@ -857,19 +764,25 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
                 let owner = PinkhaHanlinAccountOwner.shared
                 if owner.owns(self) { owner.unregister(self.session.id) }
             }
+    #if DEBUG && targetEnvironment(simulator)
             await agent?.invalidate()
+    #endif
             await host.invalidate()
+    #if DEBUG && targetEnvironment(simulator)
             // A close during Stop joins the same original stream/persistence
             // boundary before the account owner may release this presentation.
             await stop?.value
             await consumer?.value
-            await modelPreparation?.value
-            #if DEBUG && targetEnvironment(simulator)
             await savePreparation?.value
             await saveAcceptance?.drain()
             #endif
             // Consumer EOF is not the SDK producer's final persistence barrier.
-            do { try await agent?.invalidateAndDrain() }
+            do {
+                try await mountedConversation?.revokeAndDrain()
+                #if DEBUG && targetEnvironment(simulator)
+                try await agent?.invalidateAndDrain()
+                #endif
+            }
             catch {
                 // A failed canonical write never restores permission to retry.
                 self.receiptState.requireReconciliation()
@@ -879,6 +792,7 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     }
 }
 
+    #if DEBUG && targetEnvironment(simulator)
 public enum PinkhaHanlinModelConfiguration {
     public static func make(endpoint: String, model: String, credential: String) throws -> HanlinChatModelConfiguration {
         let model = model.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -893,4 +807,5 @@ public enum PinkhaHanlinModelConfiguration {
     }
 }
 
+#endif
 #endif

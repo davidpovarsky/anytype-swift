@@ -6,7 +6,9 @@ import PinkhaHanlinCore
 import PinkhaHanlinUI
 
 typealias PinkhaHanlinChatPresentation = PinkhaHanlinUI.PinkhaHanlinChatPresentation
+#if DEBUG && targetEnvironment(simulator)
 typealias PinkhaHanlinModelConfiguration = PinkhaHanlinUI.PinkhaHanlinModelConfiguration
+#endif
 
 /// Retained Heart composition only. Canonical UI, model execution, credentials,
 /// message bounds, lifetime cleanup and receipts have one shared implementation.
