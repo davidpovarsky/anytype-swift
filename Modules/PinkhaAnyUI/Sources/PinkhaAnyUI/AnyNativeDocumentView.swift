@@ -207,7 +207,8 @@ public struct AnyNativeDocumentView: View {
                     showDocumentTools: !presentation.blocksLegacyStructuralAccess,
                     showsLibrary: onOpenLibrary != nil,
                     select: { selectInspectorAction($0, visit: visit) },
-                    close: { inspectorPresented = false })
+                    close: { inspectorPresented = false },
+                    isCurrent: { inspectorPresented && inspectorVisit == visit })
                     .background {
                         AnyNativeInspectorDismissal { documentInspectorDidDismiss(visit) }
                             .id(visit)
@@ -412,6 +413,8 @@ public struct AnyNativeDocumentView: View {
             onOpenLibrary?()
         case .reveal(let row):
             revealInspectorBlock(row)
+        case .backlink(let row):
+            openInspectorBacklink(row)
         case .files:
             openAttachments()
         case .sources:
@@ -421,6 +424,18 @@ public struct AnyNativeDocumentView: View {
         case .related:
             guard reserveDocumentChild() else { return }
             presentation.showsProperties = true
+        }
+    }
+
+    private func openInspectorBacklink(_ row: AnyNativeInspectorBacklink) {
+        guard !presentation.blocksLegacyStructuralAccess else { return }
+        if row.sourceObjectID == presentation.objectID {
+            guard let blockID = row.sourceBlockID,
+                  presentation.orderedBlocks.contains(where: { $0.id == blockID }),
+                  let surface = presentation.surface, surface.isForegroundMounted else { return }
+            surface.reveal(blockID: blockID, selection: nil)
+        } else {
+            presentation.requestOpenObject(row.sourceObjectID, blockID: row.sourceBlockID)
         }
     }
 
