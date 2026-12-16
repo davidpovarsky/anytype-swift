@@ -7,6 +7,24 @@ import XCTest
 /// acknowledgement, provider result or native permission is fabricated.
 @MainActor
 final class PinkhaAuthoringLibraryNavigationTests: XCTestCase {
+    func testLibraryUsesOriginalWidgetsInTheCapturedSpaceAfterDismissal() throws {
+        let identities = LibraryNavigationIdentities()
+        let scope = identities.scope(spaceID: "space-e\u{0301}-אב")
+        let overlay = UUID()
+        var state = PinkhaAuthoringLibraryNavigation()
+        state.overlayDidPresent(overlay)
+        let request = try XCTUnwrap(state.begin(destination: .library, scope: scope, requiresOverlay: true))
+        XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: overlay))
+        XCTAssertTrue(state.overlayDidDismiss(overlay))
+        let destination = try XCTUnwrap(state.take(id: request.id, currentScope: scope, dismissedOverlayID: overlay))
+        guard case .widget(let data) = destination.screen else {
+            return XCTFail("The Library must use the original Space widgets destination")
+        }
+        XCTAssertEqual(Data(data.spaceId.utf8), Data(scope.spaceID.utf8))
+        XCTAssertNil(state.take(id: request.id, currentScope: scope, dismissedOverlayID: overlay))
+        withExtendedLifetime(identities) {}
+    }
+
     func testRecentOpenDispatchUsesOriginalPageNavigationAndExactCapturedSpace() throws {
         let ids = LibraryNavigationIdentities()
         let rawSpace = "space-e\u{0301}-אב"

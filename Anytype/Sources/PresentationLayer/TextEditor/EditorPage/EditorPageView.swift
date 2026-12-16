@@ -30,6 +30,7 @@ struct EditorPageView: View {
     var body: some View {
         PinkhaAuthoringNativeHost(editor: stateModel.viewController) {
             EditorSwiftUIViewContainer(viewController: stateModel.viewController)
+                .ignoresSafeArea()
         }
             .anytypeStatusBar(style: .default)
             .onAppear { onNativeEditorChange(stateModel.viewController) }
