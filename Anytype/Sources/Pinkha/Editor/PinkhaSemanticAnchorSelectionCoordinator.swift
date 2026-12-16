@@ -75,7 +75,9 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
     }
 
     private func action(in textView: TextViewWithPlaceholder, range: NSRange) -> UIMenuElement? {
-        let actions = anchorActions(in: textView, range: range)
+        guard let editor else { return nil }
+        var actions = PinkhaAuthoringCoordinator.selectionMenuActions(from: editor, input: textView, range: range)
+        actions.append(contentsOf: anchorActions(in: textView, range: range))
         if actions.count <= 1 { return actions.first }
         return UIMenu(options: .displayInline, children: actions)
     }

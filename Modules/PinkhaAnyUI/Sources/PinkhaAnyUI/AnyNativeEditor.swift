@@ -458,7 +458,12 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
     public func textView(_ textView: UITextView, editMenuForTextIn range: NSRange,
                          suggestedActions: [UIMenuElement]) -> UIMenu? {
         guard let input = textView as? AnyNativeTextView else { return nil }
-        let actions = semanticAnchorActions(input, range: range)
+        var actions: [UIMenuElement] = semanticAnchorActions(input, range: range)
+        if let miniApps = AnyMiniAppsCapturedContext.selectionAction(
+            document: presentation, textView: input, blockID: input.blockID, range: range
+        ) {
+            actions.append(miniApps)
+        }
         return actions.isEmpty ? nil : UIMenu(children: suggestedActions + actions)
     }
 
