@@ -194,6 +194,7 @@ class ReleaseBoundaryTests(unittest.TestCase):
             budget=SimpleNamespace(limits=K.DEFAULT_LIMITS,timeout=lambda x:x,pulse=lambda:None)
             owner=SimpleNamespace(Commands=FixtureCommands)
             execution=R.Execution(owner,budget,root,root)
+            execution.bind_environment({"nativeBuildEnvironment":dict(R.NATIVE_BUILD_ENVIRONMENT)})
             with self.assertRaisesRegex(ValueError,"original outcome/log preserved"):
                 execution.run(["fixture-no-child"],"fixture-failure",1)
             self.assertEqual(execution.rows[0]["outcome"]["exitCode"],17)
@@ -234,6 +235,16 @@ class ReleaseBoundaryTests(unittest.TestCase):
             for target,name in K.SOURCE_ENTITLEMENTS.items():
                 if target=="Anytype": continue
                 (root/name).write_bytes(plistlib.dumps({"com.apple.security.application-groups":["$(PINKHA_NATIVE_APP_GROUP)"]}))
+            self.assertTrue(K.verify_source_entitlements(root,owner,expected))
+            for record in (values,release):
+                record["keychain-access-groups"]=["NA6HPWARQ2.example.owner.app",
+                    "NA6HPWARQ2.com.itorah.shared.credentials"]
+            (folder/"AnytypeOwner.entitlements").write_bytes(plistlib.dumps(values))
+            (folder/"AnytypeOwnerRelease.entitlements").write_bytes(plistlib.dumps(release))
+            with self.assertRaisesRegex(ValueError,"Original entitlement"):
+                K.verify_source_entitlements(root,owner,expected)
+            expected["Anytype"]["keychain-access-groups"]=[K.TEAM+".example.owner.app",
+                K.TEAM+".com.itorah.shared.credentials"]
             self.assertTrue(K.verify_source_entitlements(root,owner,expected))
             release.pop("com.apple.developer.networking.multicast")
             (folder/"AnytypeOwnerRelease.entitlements").write_bytes(plistlib.dumps(release))
