@@ -428,11 +428,28 @@ public struct AnyNativeDocumentView: View {
     }
 
     private func openInspectorBacklink(_ row: AnyNativeInspectorBacklink) {
-        guard !presentation.blocksLegacyStructuralAccess else { return }
+        if let target = row.structuralTarget {
+            guard presentation.blocksLegacyStructuralAccess, let structural = presentation.structuralEditor,
+                  structural.id == target.editorID, structural.active, let read = structural.read,
+                  read.epochCID == target.epochCID, read.projectionSHA256 == target.projectionSHA256,
+                  target.blockID.map({ read.block($0) != nil }) ?? true else {
+                presentation.message = AnyUIErrorText.describeStructural(AnyStructuralEditorError.staleInput)
+                return
+            }
+        } else if presentation.blocksLegacyStructuralAccess {
+            return
+        }
+
         if row.sourceObjectID == presentation.objectID {
-            guard let blockID = row.sourceBlockID,
-                  presentation.orderedBlocks.contains(where: { $0.id == blockID }),
-                  let surface = presentation.surface, surface.isForegroundMounted else { return }
+            guard let blockID = row.sourceBlockID, let surface = presentation.surface,
+                  surface.isForegroundMounted else { return }
+            let present = presentation.blocksLegacyStructuralAccess
+                ? presentation.structuralEditor?.read?.block(blockID) != nil
+                : presentation.orderedBlocks.contains(where: { $0.id == blockID })
+            guard present else {
+                presentation.message = AnyUIErrorText.text("הקטע המקשר אינו זמין במסמך.", "The linking section is unavailable.")
+                return
+            }
             surface.reveal(blockID: blockID, selection: nil)
         } else {
             presentation.requestOpenObject(row.sourceObjectID, blockID: row.sourceBlockID)

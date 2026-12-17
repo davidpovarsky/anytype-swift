@@ -63,6 +63,16 @@ struct AnyNativeDocumentInspector: View {
         let term: String
     }
 
+    private var canBrowseBacklinks: Bool {
+        showDocumentTools || (presentation.structuralEditor?.active == true &&
+            presentation.structuralEditor?.read != nil)
+    }
+
+    private var backlinksProjectionIdentity: [String] {
+        guard let editor = presentation.structuralEditor, let read = editor.read else { return [] }
+        return [editor.id.uuidString, read.epochCID, read.projectionSHA256]
+    }
+
     private var projectionRequest: ProjectionRequest {
         ProjectionRequest(owner: presentation.mountedOwnerID, revision: presentation.contentRevision,
             structuralRevision: presentation.structuralEditor?.read?.projectionSHA256, facet: facet,
@@ -74,7 +84,7 @@ struct AnyNativeDocumentInspector: View {
         VStack(spacing: 0) {
             HStack {
                 Picker(AnyUIErrorText.text("ניווט במסמך", "Document navigation"), selection: $facet) {
-                    ForEach(Facet.allCases.filter { showDocumentTools || $0 != .backlinks }, id: \.self) { facet in
+                    ForEach(Facet.allCases.filter { canBrowseBacklinks || $0 != .backlinks }, id: \.self) { facet in
                         Text(facet.title).tag(facet)
                     }
                 }
@@ -104,8 +114,9 @@ struct AnyNativeDocumentInspector: View {
                     }
                     .accessibilityIdentifier("any-native-document-inspector.library")
                 }
-                if facet == .backlinks && showDocumentTools {
+                if facet == .backlinks && canBrowseBacklinks {
                     AnyNativeInspectorBacklinks(document: presentation, isCurrent: isCurrent) { select(.backlink($0)) }
+                        .id(backlinksProjectionIdentity)
                 } else if resolvedRequest != request {
                     ProgressView()
                 } else if visibleBlocks.isEmpty {
@@ -143,7 +154,7 @@ struct AnyNativeDocumentInspector: View {
         }
         .background(Color(uiColor: .systemBackground))
         .task(id: request) { await projectBlocks(request) }
-        .onChange(of: showDocumentTools) { _, allowed in
+        .onChange(of: canBrowseBacklinks) { _, allowed in
             if !allowed && facet == .backlinks { facet = .outline }
         }
         .accessibilityIdentifier("any-native-document-inspector")

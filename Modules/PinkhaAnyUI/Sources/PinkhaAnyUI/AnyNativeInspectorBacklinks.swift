@@ -9,6 +9,14 @@ struct AnyNativeInspectorBacklink: Hashable, Identifiable, Sendable {
     let sourceObjectID: String
     let sourceBlockID: String?
     let scope: Scope
+    let structuralTarget: StructuralTarget?
+
+    struct StructuralTarget: Hashable, Sendable {
+        let editorID: UUID
+        let epochCID: String
+        let projectionSHA256: String
+        let blockID: String?
+    }
 
     enum Scope: Hashable, Sendable {
         case document
@@ -23,6 +31,8 @@ private struct AnyNativeInspectorBacklinkReader {
     let document: AnyDocumentPresentation
     let owner: UUID
     let isCurrent: @MainActor @Sendable () -> Bool
+    let structuralEditor: AnyStructuralEditorPresentation?
+    let structuralRead: AnyStructuralRead?
 
     struct Snapshot: Sendable {
         let rows: [AnyNativeInspectorBacklink]
@@ -32,6 +42,14 @@ private struct AnyNativeInspectorBacklinkReader {
     func read() async throws -> Snapshot {
         try requireCurrent()
         let workspace = document.workspace, objectID = document.objectID
+        if let structuralEditor, let structuralRead {
+            let indexed = try await structuralEditor.readBacklinks(epochCID: structuralRead.epochCID,
+                projectionSHA256: structuralRead.projectionSHA256)
+            try requireCurrent()
+            let rows = try Self.structuralRows(indexed, workspace: workspace, objectID: objectID,
+                editorID: structuralEditor.id, read: structuralRead)
+            return Snapshot(rows: rows.rows, truncated: indexed.truncated || rows.omittedParts)
+        }
         let documents = document.documents, links = AnyNativeObjectLinks(client: document.client)
         return try await document.nativeSession.perform { lease in
             let authorize: @Sendable () async throws -> Void = {
@@ -66,8 +84,18 @@ private struct AnyNativeInspectorBacklinkReader {
 
     private func requireCurrent() throws {
         try Task.checkCancellation()
-        guard isCurrent(), !document.blocksLegacyStructuralAccess else { throw AnyHostError.sessionClosed }
+        guard isCurrent() else { throw AnyHostError.sessionClosed }
         try document.requireMounted(owner)
+        if document.blocksLegacyStructuralAccess {
+            guard let structuralEditor, let structuralRead,
+                  document.structuralEditor === structuralEditor, structuralEditor.active,
+                  structuralEditor.read?.epochCID == structuralRead.epochCID,
+                  structuralEditor.read?.projectionSHA256 == structuralRead.projectionSHA256 else {
+                throw AnyStructuralEditorError.staleInput
+            }
+        } else if structuralEditor != nil {
+            throw AnyStructuralEditorError.staleInput
+        }
     }
 
     nonisolated private static func rows(_ links: [AnyNativeObjectLink], scope: AnyNativeInspectorBacklink.Scope,
@@ -79,10 +107,46 @@ private struct AnyNativeInspectorBacklinkReader {
                   AnyEditorBlock.validID(source.objectID) else { return nil }
             let blockID = source.dataset == "editor_blocks" && AnyEditorBlock.validID(source.recordID)
                 ? source.recordID : nil
-            let row = AnyNativeInspectorBacklink(sourceObjectID: source.objectID, sourceBlockID: blockID, scope: scope)
+            let row = AnyNativeInspectorBacklink(sourceObjectID: source.objectID, sourceBlockID: blockID, scope: scope, structuralTarget: nil)
             return seen.insert(row).inserted ? row : nil
         }
     }
+    nonisolated private static func structuralRows(_ indexed: AnyNativeBacklinksSnapshot,
+        workspace: AnyTorahWorkspace, objectID: String, editorID: UUID, read: AnyStructuralRead
+    ) throws -> (rows: [AnyNativeInspectorBacklink], omittedParts: Bool) {
+        guard indexed.accountID.utf8.elementsEqual(workspace.accountID.utf8),
+              indexed.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+              indexed.objectID.utf8.elementsEqual(objectID.utf8) else { throw AnyHostError.wrongWorkspace }
+
+        let blocks = Set(read.blocks.map(\.id))
+        var seen = Set<AnyNativeInspectorBacklink>()
+        func make(_ link: AnyNativeObjectLink, scope: AnyNativeInspectorBacklink.Scope,
+                  targetBlockID: String?) -> AnyNativeInspectorBacklink? {
+            let source = link.source
+            guard source.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+                  AnyEditorBlock.validID(source.objectID) else { return nil }
+            let sourceBlockID = source.dataset == "editor_blocks" &&
+                AnyEditorBlock.validID(source.recordID) ? source.recordID : nil
+            let target = AnyNativeInspectorBacklink.StructuralTarget(editorID: editorID,
+                epochCID: read.epochCID, projectionSHA256: read.projectionSHA256, blockID: targetBlockID)
+            let row = AnyNativeInspectorBacklink(sourceObjectID: source.objectID, sourceBlockID: sourceBlockID,
+                scope: scope, structuralTarget: target)
+            return seen.insert(row).inserted ? row : nil
+        }
+
+        let whole = indexed.object.compactMap { make($0, scope: .document, targetBlockID: nil) }
+        var omittedParts = false
+        let parts = indexed.parts.compactMap { link -> AnyNativeInspectorBacklink? in
+            guard link.target.kind == .object, link.target.dataset == "editor_blocks",
+                  let blockID = link.target.recordID, blocks.contains(blockID) else {
+                omittedParts = true
+                return nil
+            }
+            return make(link, scope: .parts, targetBlockID: blockID)
+        }
+        return (whole + parts, omittedParts)
+    }
+
 }
 
 @MainActor
@@ -96,11 +160,17 @@ struct AnyNativeInspectorBacklinks: View {
     @State private var requestedID: UUID?
 
     var body: some View {
-        let reader = AnyNativeInspectorBacklinkReader(document: document, owner: document.mountedOwnerID, isCurrent: isCurrent)
+        let structuralEditor = document.blocksLegacyStructuralAccess ? document.structuralEditor : nil
+        let reader = AnyNativeInspectorBacklinkReader(document: document, owner: document.mountedOwnerID,
+            isCurrent: isCurrent, structuralEditor: structuralEditor, structuralRead: structuralEditor?.read)
         Group {
             if let result {
-                if result.rows.isEmpty {
-                    Text(AnyUIErrorText.text("אין קישורים נכנסים במרחב זה", "No backlinks in this Space"))
+                if structuralEditor != nil {
+                    Text(AnyUIErrorText.text("תוצאות ממפתח הקישורים של המכשיר", "Results from this device’s link index"))
+                        .foregroundStyle(.secondary)
+                }
+                if result.rows.isEmpty && !result.truncated {
+                    Text(AnyUIErrorText.text("אין קישורים נכנסים במפתח של מרחב זה", "No indexed backlinks in this Space"))
                         .foregroundStyle(.secondary)
                 }
                 if result.truncated {
