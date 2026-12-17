@@ -77,7 +77,7 @@ struct PinkhaMiniAppsSettingsRow: View {
             onTap: { showsCatalog = true }
         )
         .accessibilityIdentifier("pinkha.miniapps.settings")
-        .sheet(isPresented: $showsCatalog) {
+        .fullScreenCover(isPresented: $showsCatalog) {
             PinkhaMiniAppsPresentation.catalog()
         }
     }

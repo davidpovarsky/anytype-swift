@@ -73,12 +73,13 @@ public enum PinkhaMiniAppsPresentation {
                 })
             controller.rootView = AnyView(destination)
             controller.isModalInPresentation = true
+            configureWindow(controller)
         } else {
+            controller.modalPresentationStyle = .fullScreen
             controller.rootView = AnyView(PinkhaMiniAppsCatalogPresentation(onDismiss: { [weak controller] in
                 controller?.dismiss(animated: true)
             }))
         }
-        configureWindow(controller)
         return controller
     }
 
