@@ -2,6 +2,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import AI_Hanlin
 import HanlinMiniAppsBridge
 import HanlinMiniAppsPicker
 
@@ -25,14 +26,13 @@ public enum PinkhaMiniAppsPresentation {
 
     public static func makePicker(store: MiniAppBridgeStore, source: MiniAppSourceContext,
                                   inputs: [MiniAppContent], operation: MiniAppOperation,
-                                  callbacks: MiniAppCallbacks,
                                   header: Header? = nil, searchField: SearchField? = nil,
                                   authorize: @escaping () throws -> Void = {},
-                                  onOpen: @escaping (URL) -> Void) -> UIViewController {
+                                  onOpen: @escaping (UUID?) -> Void) -> UIViewController {
         let controller = UIHostingController(rootView: AnyView(EmptyView()))
         let chrome = MiniAppPickerChrome(header: header ?? nativeHeader, searchField: searchField ?? nativeSearch)
         let picker = MiniAppPicker(store: store, source: source, inputs: inputs,
-            operation: operation, callbacks: callbacks, chrome: chrome,
+            operation: operation, chrome: chrome,
             closeHost: { [weak controller] completed in
                 controller?.dismiss(animated: true, completion: completed)
             }, authorize: { [weak controller] in
@@ -40,8 +40,35 @@ public enum PinkhaMiniAppsPresentation {
                     throw CancellationError()
                 }
                 try authorize()
-            }, onOpen: onOpen)
+            }, embeddedCatalog: HanlinExternalMiniAppView.embeddedCatalog,
+            onManagePackages: { onOpen(nil) },
+            onInvoke: { onOpen($0) })
         controller.rootView = AnyView(picker)
+        configureWindow(controller)
+        return controller
+    }
+
+    public static func makeDestination(requestID: UUID?, store: MiniAppBridgeStore,
+                                       onReturned: @escaping () -> Void) -> UIViewController {
+        let controller = UIHostingController(rootView: AnyView(EmptyView()))
+        if let requestID {
+            let destination = HanlinExternalMiniAppView(requestID: requestID, store: store,
+                onReturn: { [weak controller] _ in
+                    guard let controller, controller.presentingViewController != nil else { return }
+                    await withCheckedContinuation { continuation in
+                        controller.dismiss(animated: true) {
+                            onReturned()
+                            continuation.resume()
+                        }
+                    }
+                }, onClose: { [weak controller] in
+                    controller?.dismiss(animated: true, completion: onReturned)
+                })
+            controller.rootView = AnyView(destination)
+            controller.isModalInPresentation = true
+        } else {
+            controller.rootView = HanlinExternalMiniAppView.embeddedPackageManagement()
+        }
         configureWindow(controller)
         return controller
     }

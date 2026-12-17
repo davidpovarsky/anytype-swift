@@ -174,23 +174,24 @@ final class AnyNativeMiniAppsCoordinator {
                 let picker = PinkhaMiniAppsPresentation.makePicker(store: store, source: captured.source,
                     inputs: captured.inputs,
                     operation: captured.source.selection?.text.isEmpty == false ? .replaceSelection : .insert,
-                    callbacks: AnyMiniAppsCodec.callbacks, authorize: { [weak self, weak document, weak entry] in
+                    authorize: { [weak self, weak document, weak entry] in
                         guard let self, let document, let entry, !document.blocksLegacyStructuralAccess else {
                             throw AnyHostError.changedDocument
                         }
                         try self.require(entry, document: document)
-                    }) { [weak self, weak document, weak entry] url in
-                        guard let self, let document, let entry else { return }
-                        do { try self.require(entry, document: document) }
-                        catch { return }
-                        guard !document.blocksLegacyStructuralAccess else { return }
-                        UIApplication.shared.open(url, options: [:]) { opened in
-                            guard !opened else { return }
-                            Task { @MainActor [weak document, weak entry] in
-                                guard let document, entry?.active == true else { return }
-                                document.message = AnyUIErrorText.text("יישום MiniApps אינו זמין במכשיר.", "The MiniApps companion is unavailable on this device.")
-                            }
+                    }) { [weak self, weak document, weak entry, weak editor] requestID in
+                        guard let self, let document, let entry, let editor,
+                              (try? self.require(entry, document: document)) != nil,
+                              !document.blocksLegacyStructuralAccess,
+                              editor.presentedViewController == nil else { return }
+                        let destination = PinkhaMiniAppsPresentation.makeDestination(requestID: requestID, store: store) {
+                            [weak self, weak document, weak entry] in
+                            guard let self, let document, let entry,
+                                  (try? self.require(entry, document: document)) != nil else { return }
+                            self.consume(document)
                         }
+                        entry.modal = destination
+                        editor.present(destination, animated: true)
                     }
                 entry.modal = picker
                 editor.present(picker, animated: true)
