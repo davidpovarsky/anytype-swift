@@ -158,13 +158,66 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         let key = app.secureTextFields["Please enter the API key."].firstMatch
         try waitForReady(key, "the original secure fixture field is unavailable")
         key.tap()
-        // XCTest records only the keyboard shortcut. Never query the field
-        // value, print the pasteboard, or attach evidence of a credential form.
-        key.typeKey("v", modifierFlags: .command)
+        try pasteIntoOriginalProviderKey(key)
         try tapOriginalProviderSave(in: form)
         try require(form.waitForNonExistence(timeout: 10), "the original provider form did not confirm its save")
         try waitForExistence(app.staticTexts.matching(NSPredicate(format: "label == %@", name)).firstMatch,
             "the fixture provider is not visible in the original SDK vendor list")
+    }
+
+    private func pasteIntoOriginalProviderKey(_ key: XCUIElement) throws {
+        let paste = NSPredicate(format: "label == %@", "Paste")
+        let buttons = app.buttons.matching(paste)
+        let menuItems = app.menuItems.matching(paste)
+        try require(buttons.count + menuItems.count == 0,
+            "Paste was already visible before opening the original secure field edit menu")
+        key.press(forDuration: 1)
+        let pasteDeadline = Date().addingTimeInterval(10)
+        var action: XCUIElement?
+        while Date() < pasteDeadline {
+            let buttonCount = buttons.count
+            let itemCount = menuItems.count
+            try require(buttonCount + itemCount <= 1, "the native secure field Paste action is ambiguous")
+            if buttonCount + itemCount == 1 {
+                action = buttonCount == 1 ? buttons.firstMatch : menuItems.firstMatch
+                break
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        }
+        guard let action, action.exists, action.isEnabled else {
+            throw NSError(domain: "HanlinCatalogModelPickerAcceptance", code: 1,
+                userInfo: [NSLocalizedDescriptionKey: "the native secure field Paste action is unavailable"])
+        }
+        if action.isHittable {
+            action.tap()
+        } else {
+            let frame = action.frame
+            let appFrame = app.frame
+            try require(!frame.isEmpty && !frame.isInfinite && appFrame.contains(frame),
+                "the native secure field Paste action has no visible frame")
+            app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: frame.midX - appFrame.minX, dy: frame.midY - appFrame.minY))
+                .tap()
+        }
+
+        // Confirm Apple's paste permission only if its explicit choice appears.
+        // Never query the field value or record the credential form.
+        let springboard = XCUIApplication(bundleIdentifier: "com.apple.springboard")
+        let allow = NSPredicate(format: "label == %@", "Allow Paste")
+        let systemChoices = springboard.alerts.buttons.matching(allow)
+        let appChoices = app.alerts.buttons.matching(allow)
+        let permissionDeadline = Date().addingTimeInterval(4)
+        while Date() < permissionDeadline {
+            let choices = systemChoices.count > 0 ? systemChoices : appChoices
+            if choices.count > 0 {
+                let button = choices.firstMatch
+                try require(choices.count == 1 && button.exists && button.isEnabled && button.isHittable,
+                    "the system Allow Paste choice is unavailable or ambiguous")
+                button.tap()
+                return
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        }
     }
 
     private func tapOriginalProviderSave(in form: XCUIElement) throws {
