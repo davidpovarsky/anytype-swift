@@ -149,8 +149,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try waitForReady(nameField, "the original supplier name field is unavailable")
         nameField.tap()
         nameField.typeText(name)
-        let requestURL = app.textFields["Please enter the request URLs"].firstMatch
-        try waitForReady(requestURL, "the original request URL field is unavailable")
+        let requestURL = try revealOriginalProviderURLField()
         requestURL.tap()
         requestURL.typeText(endpoint + "/chat/completions")
         let key = app.secureTextFields["Please enter the API key."].firstMatch
@@ -193,9 +192,33 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
             "the original supplier name field was unavailable")
         try waitForExistence(app.secureTextFields["Please enter the API key."].firstMatch,
             "the original secure API key field was unavailable")
-        try waitForExistence(app.textFields["Please enter the request URLs"].firstMatch,
-            "the original request URL field was unavailable")
+        try waitForExistence(app.staticTexts["Request URLs"].firstMatch,
+            "the original request URL section was unavailable")
         return form
+    }
+
+    private func revealOriginalProviderURLField() throws -> XCUIElement {
+        // The original form virtualizes rows below its Request URLs header.
+        // Reveal the exact SDK placeholder within that form, not a different URL field.
+        let forms = app.collectionViews.containing(.staticText, identifier: "Request URLs")
+        let form = forms.firstMatch
+        try waitForReady(form, "the original request URL form did not become available")
+        try require(forms.count == 1, "the original request URL form was ambiguous")
+        let fields = form.textFields.matching(NSPredicate(
+            format: "placeholderValue == %@", "Please enter the request URLs"))
+        for attempt in 0...3 {
+            let field = fields.firstMatch
+            if field.exists && field.isEnabled && field.isHittable {
+                try require(fields.count == 1, "the original request URL field was ambiguous")
+                return field
+            }
+            guard attempt < 3 else { break }
+            form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                .press(forDuration: 0.05, thenDragTo:
+                    form.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.45)))
+        }
+        throw NSError(domain: "HanlinCatalogModelPickerAcceptance", code: 1,
+            userInfo: [NSLocalizedDescriptionKey: "the exact original request URL field was not reachable"])
     }
 
     func testPrepareAndExportOriginalFixtureModelRows() throws {
