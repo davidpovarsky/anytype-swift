@@ -36,10 +36,33 @@ enum AnyMiniAppsResultApplier {
             for mutation in record.plan.mutations where !record.plan.appliedBlocks.contains(mutation.before.id) {
                 let before = try JSONDecoder().decode(AnyMiniAppsBlockMetadata.self, from: mutation.before.marks)
                 let expected = try before.replacing(mutation)
-                guard let block = current.snapshot.blocks.first(where: { $0.id == mutation.before.id }),
-                      current.snapshot.depthFirstIDs.contains(block.id) else { changed = true; continue }
+                let block = current.snapshot.blocks.first { $0.id == mutation.before.id }
+                let reachable = current.snapshot.depthFirstIDs.contains(mutation.before.id)
+                guard let block, reachable else {
+                    #if DEBUG && targetEnvironment(simulator)
+                    if ProcessInfo.processInfo.environment["PINKHA_MINIAPPS_COMPARISON_DIAGNOSTICS"] == "1" {
+                        print("Pinkha MiniApps replacement: blockPresent=\(block != nil) reachable=\(reachable)")
+                    }
+                    #endif
+                    changed = true
+                    continue
+                }
                 let actual = AnyMiniAppsBlockMetadata(block)
-                if !actual.matchesExactly(before) && !actual.matchesExactly(expected) { changed = true }
+                if !actual.matchesExactly(before) && !actual.matchesExactly(expected) {
+                    #if DEBUG && targetEnvironment(simulator)
+                    if ProcessInfo.processInfo.environment["PINKHA_MINIAPPS_COMPARISON_DIAGNOSTICS"] == "1" {
+                        let sameType = actual.type.utf8.elementsEqual(before.type.utf8)
+                        let sameSourceMarkdown = actual.inlineMarkdown.utf8.elementsEqual(before.inlineMarkdown.utf8)
+                        let sameResultMarkdown = actual.inlineMarkdown.utf8.elementsEqual(expected.inlineMarkdown.utf8)
+                        let sameStyle = actual.style == before.style
+                        let sameEncodedStyle = (try? AnyMiniAppsCodec.encode(actual.style)) ==
+                            (try? AnyMiniAppsCodec.encode(before.style))
+                        let sameNativeVersion = current.nativeVersion == request.source.metadata["anytype.nativeVersion"]
+                        print("Pinkha MiniApps replacement: sameType=\(sameType) sameSourceMarkdown=\(sameSourceMarkdown) sameResultMarkdown=\(sameResultMarkdown) sameStyle=\(sameStyle) sameEncodedStyle=\(sameEncodedStyle) sameNativeVersion=\(sameNativeVersion)")
+                    }
+                    #endif
+                    changed = true
+                }
             }
             if changed {
                 guard record.plan.appliedBlocks.isEmpty, record.plan.insertedBlocks.isEmpty, record.files.isEmpty,
