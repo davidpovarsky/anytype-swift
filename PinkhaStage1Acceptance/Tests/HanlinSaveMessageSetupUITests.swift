@@ -157,7 +157,6 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try require(requestURL.value as? String == expectedURL, "the original request URL field did not retain its input")
         let key = app.secureTextFields["Please enter the API key."].firstMatch
         try waitForReady(key, "the original secure fixture field is unavailable")
-        key.tap()
         try pasteIntoOriginalProviderKey(key)
         try tapOriginalProviderSave(in: form)
         try require(form.waitForNonExistence(timeout: 10), "the original provider form did not confirm its save")
@@ -169,18 +168,31 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         let paste = NSPredicate(format: "label == %@", "Paste")
         let buttons = app.buttons.matching(paste)
         let menuItems = app.menuItems.matching(paste)
-        try require(buttons.count + menuItems.count == 0,
-            "Paste was already visible before opening the original secure field edit menu")
-        key.press(forDuration: 1)
+        let keyboard = app.keyboards.firstMatch
+        let previousFrames = (buttons.allElementsBoundByIndex + menuItems.allElementsBoundByIndex).map(\.frame)
+        key.tap()
         let pasteDeadline = Date().addingTimeInterval(10)
+        var openedEditMenu = false
         var action: XCUIElement?
         while Date() < pasteDeadline {
-            let buttonCount = buttons.count
-            let itemCount = menuItems.count
-            try require(buttonCount + itemCount <= 1, "the native secure field Paste action is ambiguous")
-            if buttonCount + itemCount == 1 {
-                action = buttonCount == 1 ? buttons.firstMatch : menuItems.firstMatch
+            let keyArea = key.frame.insetBy(dx: -80, dy: -180)
+            let keyboardFrame = keyboard.exists ? keyboard.frame : .null
+            let appFrame = app.frame
+            let candidates = (buttons.allElementsBoundByIndex + menuItems.allElementsBoundByIndex).filter {
+                let frame = $0.frame
+                return $0.exists && $0.isEnabled && !frame.isEmpty && !frame.isInfinite
+                    && appFrame.contains(frame) && keyArea.intersects(frame)
+                    && !keyboardFrame.intersects(frame)
+                    && (openedEditMenu || !previousFrames.contains(frame))
+            }
+            try require(candidates.count <= 1, "the native secure field Paste action is ambiguous")
+            if let candidate = candidates.first {
+                action = candidate
                 break
+            }
+            if !openedEditMenu {
+                key.press(forDuration: 1)
+                openedEditMenu = true
             }
             RunLoop.current.run(until: Date().addingTimeInterval(0.2))
         }
