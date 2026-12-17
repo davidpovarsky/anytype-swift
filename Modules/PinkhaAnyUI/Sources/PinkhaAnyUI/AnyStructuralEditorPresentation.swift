@@ -76,6 +76,17 @@ public final class AnyStructuralEditorPresentation {
         accept(value); return value
     }
 
+    func readBacklinks(epochCID: String, projectionSHA256: String) async throws -> AnyNativeBacklinksSnapshot {
+        guard active, read?.epochCID == epochCID, read?.projectionSHA256 == projectionSHA256 else {
+            throw AnyStructuralEditorError.staleInput
+        }
+        let backlinks = try await native.readBacklinks(epochCID: epochCID, projectionSHA256: projectionSHA256)
+        guard active, read?.epochCID == epochCID, read?.projectionSHA256 == projectionSHA256 else {
+            throw AnyStructuralEditorError.staleInput
+        }
+        return backlinks
+    }
+
     func source(_ block: AnyStructuralBlock) -> String { drafts[block.id] ?? block.displayText }
     func selection(_ id: String) -> NSRange? { selections[id] }
 
