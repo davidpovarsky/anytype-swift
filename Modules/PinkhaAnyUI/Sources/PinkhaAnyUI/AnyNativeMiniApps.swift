@@ -183,7 +183,7 @@ final class AnyNativeMiniAppsCoordinator {
                         guard let self, let document, let entry, let editor,
                               (try? self.require(entry, document: document)) != nil,
                               !document.blocksLegacyStructuralAccess,
-                              editor.presentedViewController == nil else { return }
+                              editor.presentedViewController == nil else { return false }
                         let destination = PinkhaMiniAppsPresentation.makeDestination(requestID: requestID, store: store) {
                             [weak self, weak document, weak entry] in
                             guard let self, let document, let entry,
@@ -192,6 +192,7 @@ final class AnyNativeMiniAppsCoordinator {
                         }
                         entry.modal = destination
                         editor.present(destination, animated: true)
+                        return true
                     }
                 entry.modal = picker
                 editor.present(picker, animated: true)

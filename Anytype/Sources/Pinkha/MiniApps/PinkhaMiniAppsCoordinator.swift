@@ -140,7 +140,7 @@ final class PinkhaMiniAppsCoordinator {
                         },
                         onOpen: { [weak self, weak editor] requestID in
                             guard let self, let editor, (try? self.validate(lease, editor: editor)) != nil,
-                                  editor.presentedViewController == nil else { return }
+                                  editor.presentedViewController == nil else { return false }
                             let destination = PinkhaMiniAppsPresentation.makeDestination(requestID: requestID, store: store) {
                                 [weak self, weak editor] in
                                 guard let self, let editor, (try? self.validate(lease, editor: editor)) != nil else { return }
@@ -148,6 +148,7 @@ final class PinkhaMiniAppsCoordinator {
                             }
                             self.track(destination)
                             editor.present(destination, animated: true)
+                            return true
                         })
                     track(controller)
                     editor.present(controller, animated: true)

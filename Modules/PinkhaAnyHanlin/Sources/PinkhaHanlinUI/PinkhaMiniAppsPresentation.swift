@@ -28,7 +28,7 @@ public enum PinkhaMiniAppsPresentation {
                                   inputs: [MiniAppContent], operation: MiniAppOperation,
                                   header: Header? = nil, searchField: SearchField? = nil,
                                   authorize: @escaping () throws -> Void = {},
-                                  onOpen: @escaping (UUID?) -> Void) -> UIViewController {
+                                  onOpen: @escaping (UUID?) -> Bool) -> UIViewController {
         let controller = UIHostingController(rootView: AnyView(EmptyView()))
         let chrome = MiniAppPickerChrome(header: header ?? nativeHeader, searchField: searchField ?? nativeSearch)
         let picker = MiniAppPicker(store: store, source: source, inputs: inputs,
@@ -41,7 +41,7 @@ public enum PinkhaMiniAppsPresentation {
                 }
                 try authorize()
             }, embeddedCatalog: HanlinExternalMiniAppView.embeddedCatalog,
-            onManagePackages: { onOpen(nil) },
+            onManagePackages: { _ = onOpen(nil) },
             onInvoke: { onOpen($0) })
         controller.rootView = AnyView(picker)
         configureWindow(controller)
