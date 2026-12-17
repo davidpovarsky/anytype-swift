@@ -380,24 +380,48 @@ def preflight(execution,request):
         result[target]=K.profile_check(profile,row,request["ownerDecision"],target)
     return write(root/"profile-preflight-summary.json",result)
 
-def archive_command(execution,request):
-    r=execution.root
-    return ["xcodebuild","-project",execution.source/"Anytype.xcodeproj","-scheme","Anytype",
-     "-configuration","Release-MiniAppsOwner","-destination","generic/platform=iOS","-sdk","iphoneos",
-     "-derivedDataPath",r/"derived","-archivePath",r/"Anytype.xcarchive",
-     "-clonedSourcePackagesDirPath",r/"dependency-work/SourcePackages",
-     "-disableAutomaticPackageResolution","-onlyUsePackageVersionsFromResolvedFile",
-     "-resultBundlePath",r/"archive.xcresult","-hideShellScriptEnvironment",
-     "DEVELOPMENT_TEAM="+K.TEAM,"CODE_SIGN_STYLE=Manual","CODE_SIGN_IDENTITY="+K.CERTIFICATE,
-     "MARKETING_VERSION="+request["version"],"CURRENT_PROJECT_VERSION="+request["build"],
-     "ARCHS=arm64","ONLY_ACTIVE_ARCH=NO","archive"]
+def release_build_options(execution, request):
+    profile_variables = {
+        "Anytype": "PINKHA_OWNER_APP_PROFILE",
+        "AnytypeShareExtension": "PINKHA_OWNER_SHARE_PROFILE",
+        "AnytypeNotificationServiceExtension": "PINKHA_OWNER_NOTIFICATION_PROFILE",
+        "AnytypeWidgetExtension": "PINKHA_OWNER_WIDGET_PROFILE",
+    }
+    profile_uuids = {target: request["profiles"][target]["uuid"] for target in K.TARGETS}
+    require(len({uuid.lower() for uuid in profile_uuids.values()}) == len(K.TARGETS),
+            "Each owner target requires a distinct provisioning profile UUID")
+    profile_overrides = [f"{profile_variables[target]}={uuid}" for target, uuid in profile_uuids.items()]
+    return [
+        "-configuration", "Release-MiniAppsOwner", "-sdk", "iphoneos",
+        "-clonedSourcePackagesDirPath", execution.root / "dependency-work/SourcePackages",
+        "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile",
+        "-hideShellScriptEnvironment",
+        "DEVELOPMENT_TEAM=" + K.TEAM, "CODE_SIGN_STYLE=Manual", "CODE_SIGN_IDENTITY=" + K.CERTIFICATE,
+        "MARKETING_VERSION=" + request["version"], "CURRENT_PROJECT_VERSION=" + request["build"],
+        "ARCHS=arm64", "ONLY_ACTIVE_ARCH=NO", *profile_overrides,
+    ]
+
+
+def archive_command(execution, request):
+    root = execution.root
+    return [
+        "xcodebuild", "-project", execution.source / "Anytype.xcodeproj", "-scheme", "Anytype",
+        "-destination", "generic/platform=iOS", "-derivedDataPath", root / "derived",
+        "-archivePath", root / "Anytype.xcarchive", "-resultBundlePath", root / "archive.xcresult",
+        *release_build_options(execution, request), "archive",
+    ]
 
 def build_settings(execution,request):
-    argv=archive_command(execution,request)
-    # Reuse the exact archive inputs, but remove action-only output destinations.
-    for flag in ("-resultBundlePath","-archivePath"):
-        i=argv.index(flag);del argv[i:i+2]
-    argv=argv[:-1]+["-showBuildSettings","-json"]
+    # The scheme query can omit embedded extension settings. Target mode queries
+    # every signed bundle and requires its own output roots instead of DerivedData.
+    targets = [arg for target in K.TARGETS for arg in ("-target", target)]
+    settings_root = execution.root / "settings-work"
+    argv = [
+        "xcodebuild", "-project", execution.source / "Anytype.xcodeproj", *targets,
+        *release_build_options(execution, request),
+        f"OBJROOT={settings_root / 'intermediates'}", f"SYMROOT={settings_root / 'products'}",
+        f"SHARED_PRECOMPS_DIR={settings_root / 'precompiled'}", "-showBuildSettings", "-json",
+    ]
     original_environment=execution.commands.environment
     allowed=BASIC_ENVIRONMENT_KEYS|set(NATIVE_BUILD_ENVIRONMENT)|({"PYTHONDONTWRITEBYTECODE"} if execution.application_mode else set())
     execution.commands.environment={k:v for k,v in original_environment.items() if k in allowed}
