@@ -36,6 +36,7 @@ struct SettingsView: View {
                     SectionHeaderView(title: Loc.application)
 
                     PinkhaHanlinLocalSettingsRows()
+                    PinkhaMiniAppsSettingsRow()
 
                     if hanlinBridgeOwner != nil {
                         SettingsSectionItemView(

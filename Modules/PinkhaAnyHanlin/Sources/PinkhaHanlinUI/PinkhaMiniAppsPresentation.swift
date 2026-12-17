@@ -2,6 +2,7 @@
 import Foundation
 import SwiftUI
 import UIKit
+import AI_Hanlin
 import HanlinMiniAppsBridge
 import HanlinMiniAppsPicker
 
@@ -25,14 +26,13 @@ public enum PinkhaMiniAppsPresentation {
 
     public static func makePicker(store: MiniAppBridgeStore, source: MiniAppSourceContext,
                                   inputs: [MiniAppContent], operation: MiniAppOperation,
-                                  callbacks: MiniAppCallbacks,
                                   header: Header? = nil, searchField: SearchField? = nil,
                                   authorize: @escaping () throws -> Void = {},
-                                  onOpen: @escaping (URL) -> Void) -> UIViewController {
+                                  onOpen: @escaping (UUID?) -> Bool) -> UIViewController {
         let controller = UIHostingController(rootView: AnyView(EmptyView()))
         let chrome = MiniAppPickerChrome(header: header ?? nativeHeader, searchField: searchField ?? nativeSearch)
         let picker = MiniAppPicker(store: store, source: source, inputs: inputs,
-            operation: operation, callbacks: callbacks, chrome: chrome,
+            operation: operation, chrome: chrome,
             closeHost: { [weak controller] completed in
                 controller?.dismiss(animated: true, completion: completed)
             }, authorize: { [weak controller] in
@@ -40,9 +40,46 @@ public enum PinkhaMiniAppsPresentation {
                     throw CancellationError()
                 }
                 try authorize()
-            }, onOpen: onOpen)
+            }, embeddedCatalog: {
+                _ = try PinkhaHanlinApplicationCatalog.shared.context()
+                return try await HanlinExternalMiniAppView.embeddedCatalog()
+            },
+            onManagePackages: { _ = onOpen(nil) },
+            onInvoke: { onOpen($0) })
         controller.rootView = AnyView(picker)
         configureWindow(controller)
+        return controller
+    }
+
+    public static func catalog() -> some View {
+        PinkhaMiniAppsCatalogPresentation()
+    }
+
+    public static func makeDestination(requestID: UUID?, store: MiniAppBridgeStore,
+                                       onReturned: @escaping () -> Void) -> UIViewController {
+        let controller = UIHostingController(rootView: AnyView(EmptyView()))
+        if let requestID {
+            let destination = HanlinExternalMiniAppView(requestID: requestID, store: store,
+                onReturn: { [weak controller] _ in
+                    guard let controller, controller.presentingViewController != nil else { return }
+                    await withCheckedContinuation { continuation in
+                        controller.dismiss(animated: true) {
+                            onReturned()
+                            continuation.resume()
+                        }
+                    }
+                }, onClose: { [weak controller] in
+                    controller?.dismiss(animated: true, completion: onReturned)
+                })
+            controller.rootView = AnyView(destination)
+            controller.isModalInPresentation = true
+            configureWindow(controller)
+        } else {
+            controller.modalPresentationStyle = .fullScreen
+            controller.rootView = AnyView(PinkhaMiniAppsCatalogPresentation(onDismiss: { [weak controller] in
+                controller?.dismiss(animated: true)
+            }))
+        }
         return controller
     }
 
@@ -82,6 +119,64 @@ public enum PinkhaMiniAppsPresentation {
             .textFieldStyle(.roundedBorder)
             .padding(.horizontal, 16).padding(.vertical, 8)
             .accessibilityIdentifier("miniapps-picker-search"))
+    }
+}
+
+@MainActor
+private struct PinkhaMiniAppsCatalogPresentation: View {
+    @Environment(\.dismiss) private var dismiss
+    @State private var content: AnyView?
+    @State private var loadFailed = false
+    var onDismiss: (() -> Void)?
+
+    var body: some View {
+        Group {
+            if let content {
+                content
+            } else {
+                NavigationStack {
+                    Group {
+                        if loadFailed {
+                            ContentUnavailableView {
+                                Text(PinkhaHanlinStrings.configurationFailed)
+                            } description: {
+                                EmptyView()
+                            } actions: {
+                                Button(PinkhaHanlinStrings.retryCatalog, action: load)
+                            }
+                        } else {
+                            ProgressView()
+                        }
+                    }
+                    .toolbar {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button(HanlinExternalMiniAppView.embeddedDoneTitle, action: close)
+                        }
+                    }
+                }
+            }
+        }
+        .task { if content == nil { load() } }
+    }
+
+    private func close() {
+        if let onDismiss { onDismiss() }
+        else { dismiss() }
+    }
+
+    private func load() {
+        do {
+            _ = try PinkhaHanlinApplicationCatalog.shared.context()
+            // Retain only the dismissal handles, not this view's content state.
+            let dismissSheet = dismiss
+            let dismissHost = onDismiss
+            content = HanlinExternalMiniAppView.embeddedPackageManagement {
+                if let dismissHost { dismissHost() }
+                else { dismissSheet() }
+            }
+        } catch {
+            loadFailed = true
+        }
     }
 }
 
