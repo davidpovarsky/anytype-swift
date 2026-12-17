@@ -186,9 +186,31 @@ struct SettingsView: View {
 /// engine. No active editor, external OAuth connection or new key store is needed.
 @MainActor
 struct PinkhaHanlinLocalSettingsRows: View {
+    @Environment(\.locale) private var accountLocale
+    @State private var showsAccount = false
     @State private var panel: PinkhaHanlinCatalogSettingsPanel?
 
     var body: some View {
+        if Bundle.main.bundleIdentifier == "io.anytype.app.NA6HPWARQ2" {
+            SettingsSectionItemView(
+                name: accountLocale.language.languageCode?.identifier == "he" ? "חשבון iTorah" : "iTorah Account",
+                imageAsset: .Settings.keychainPhrase,
+                onTap: { showsAccount = true }
+            )
+            .accessibilityIdentifier("pinkha.settings.itorahAccount")
+            .sheet(isPresented: $showsAccount) {
+                NavigationStack {
+                    ITorahHostAccountView()
+                        .toolbar {
+                            ToolbarItem(placement: .cancellationAction) {
+                                Button(accountLocale.language.languageCode?.identifier == "he" ? "סיום" : "Done") {
+                                    showsAccount = false
+                                }
+                            }
+                        }
+                }
+            }
+        }
         ForEach(PinkhaHanlinCatalogSettingsPanel.allCases) { destination in
             SettingsSectionItemView(
                 name: destination.title,

@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A23410000000000000000001 /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = A23410000000000000000002 /* SharedSettingsKit */; };
 		FAB501012F113000006805CC /* PinkhaAnyEngine in Frameworks */ = {isa = PBXBuildFile; productRef = FA9B01042F112500006805CC /* PinkhaAnyEngine */; };
 		FAB501022F113000006805CC /* PinkhaAnyIntegration in Frameworks */ = {isa = PBXBuildFile; productRef = FA9B01052F112500006805CC /* PinkhaAnyIntegration */; };
 		FAB501032F113000006805CC /* LayoutKit in Frameworks */ = {isa = PBXBuildFile; productRef = 74183DD02E797AAD006805CC /* LayoutKit */; };
@@ -334,6 +335,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				A23410000000000000000001 /* SharedSettingsKit in Frameworks */,
 				FAB501012F113000006805CC /* PinkhaAnyEngine in Frameworks */,
 				FAB501022F113000006805CC /* PinkhaAnyIntegration in Frameworks */,
 				FAB501032F113000006805CC /* LayoutKit in Frameworks */,
@@ -613,6 +615,7 @@
 			);
 			name = Anytype;
 			packageProductDependencies = (
+				A23410000000000000000002 /* SharedSettingsKit */,
 				FA9B01042F112500006805CC /* PinkhaAnyEngine */,
 				FA9B01052F112500006805CC /* PinkhaAnyIntegration */,
 				74183DD02E797AAD006805CC /* LayoutKit */,
@@ -850,6 +853,7 @@
 			);
 			mainGroup = 0303ECF222D8EDAA005C552B;
 			packageReferences = (
+				A23410000000000000000003 /* Settings-iOS */,
 				FCF303012F202612006805CC /* XCLocalSwiftPackageReference "PinkhaSharedTorah" */,
 				FA9B00012F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyNative" */,
 				FA9B00022F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyUI" */,
@@ -2882,6 +2886,7 @@
 /* End XCLocalSwiftPackageReference section */
 
 /* Begin XCRemoteSwiftPackageReference section */
+		A23410000000000000000003 /* Settings-iOS */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/davidpovarsky/Settings-iOS.git"; requirement = {kind = revision; revision = 6ec9c1adf6cf30a706f30bb2b33a174f8eece8aa; }; };
 		1259300326F3A5C500B115CD /* XCRemoteSwiftPackageReference "Highlightr" */ = {
 			isa = XCRemoteSwiftPackageReference;
 			repositoryURL = "https://github.com/raspu/Highlightr";
@@ -3037,6 +3042,7 @@
 /* End XCRemoteSwiftPackageReference section */
 
 /* Begin XCSwiftPackageProductDependency section */
+		A23410000000000000000002 /* SharedSettingsKit */ = {isa = XCSwiftPackageProductDependency; package = A23410000000000000000003 /* Settings-iOS */; productName = SharedSettingsKit; };
 		FA9B01012F112500006805CC /* PinkhaAnyNative */ = {isa = XCSwiftPackageProductDependency; package = FA9B00012F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyNative" */; productName = PinkhaAnyNative; };
 		FA9B01022F112500006805CC /* PinkhaAnyUI */ = {isa = XCSwiftPackageProductDependency; package = FA9B00022F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyUI" */; productName = PinkhaAnyUI; };
 		FA9B01032F112500006805CC /* PinkhaAnyRuntime */ = {isa = XCSwiftPackageProductDependency; package = FA9B00032F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyRuntime" */; productName = PinkhaAnyRuntime; };
