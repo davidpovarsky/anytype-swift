@@ -87,6 +87,14 @@ enum PinkhaAuthoringCoordinator {
                 try controller.authorizeWrite()
                 controller.linkExistingWriting()
                 return
+            case .export:
+                do {
+                    try controller.finishEditingForExport()
+                } catch {
+                    // Keep the editing window and its active input in place.
+                    Container.shared.legacyToastPresenter().show(message: PinkhaAuthoringMessages.message(for: error))
+                    return
+                }
             default:
                 break
             }
@@ -122,7 +130,7 @@ struct PinkhaAuthoringDocumentMenu: View {
 @MainActor
 final class PinkhaAuthoringController: ObservableObject {
     enum Failure: LocalizedError {
-        case staleDocument, permissionDenied, unsavedText, selectExcerpt, nativeAnchorUnavailable
+        case staleDocument, permissionDenied, unsavedText, composingText, selectExcerpt, nativeAnchorUnavailable
         case missingAnchor, ambiguousAnchor, insertionUnconfirmed, navigationUnavailable
 
         var errorDescription: String? {
@@ -130,6 +138,7 @@ final class PinkhaAuthoringController: ObservableObject {
             case .staleDocument: PinkhaAuthoringStrings.text("המסמך או המרחב השתנו. פתח את כלי הכתיבה מחדש.", "The document or Space changed. Reopen the writing tools.")
             case .permissionDenied: PinkhaAuthoringStrings.text("אין הרשאה לערוך את המסמך הזה.", "You cannot edit this document.")
             case .unsavedText: PinkhaAuthoringStrings.text("העריכה האחרונה עדיין נשמרת. חזור למסמך ונסה שוב לאחר השמירה.", "The latest edit is still saving. Return to the document and try again after it is saved.")
+            case .composingText: PinkhaAuthoringStrings.text("יש לסיים את הקלדת הטקסט לפני הייצוא.", "Finish composing the text before exporting.")
             case .selectExcerpt: PinkhaAuthoringStrings.text("בחר תחילה קטע טקסט במסמך, ואז פתח את כלי הכתיבה.", "First select an excerpt in the document, then open the writing tools.")
             case .nativeAnchorUnavailable: PinkhaAuthoringStrings.text("שירות העוגנים המקורי אינו זמין בבנייה זו.", "The native anchor service is unavailable in this build.")
             case .missingAnchor: PinkhaAuthoringStrings.text("הקטע שאליו הפנתה ההערה נמחק. אפשר לפתוח את גוף ההערה.", "The referenced excerpt was deleted. The note body is still available.")
@@ -181,6 +190,7 @@ final class PinkhaAuthoringController: ObservableObject {
     private let excerpt: SelectedExcerpt?
     private let blockIDAtEntry: String?
     private let explicitBlockSelection: PinkhaNativeBlockQuestions.CapturedBlock?
+    private var exportText: (blockID: String, text: String)?
     private let associations = AnytypeTorahAssociationRepository()
     private var navigationTask: Task<Void, Never>?
     private var navigationGeneration: UInt64 = 0
@@ -313,15 +323,35 @@ final class PinkhaAuthoringController: ObservableObject {
             }, nativeOwner: nativeOwner)
     }
 
+    func finishEditingForExport() throws {
+        try authorizeRead()
+        guard nativeOwner != nil else { throw PinkhaNativeExportSnapshot.Failure.unavailableDocument }
+        guard let editor, let input = editor.firstResponderView, input.isFirstResponder else { return }
+        guard let textView = input as? UITextView else { throw Failure.unsavedText }
+        guard textView.markedTextRange == nil else { throw Failure.composingText }
+        guard let blockID = Self.blockID(input: textView, editor: editor) else { throw Failure.unsavedText }
+        let text = AttributedTextConverter.asMiddleware(attributedText: textView.attributedText).text
+        // The original end-edit delegate submits deferred input to its serial writer.
+        guard editor.view.endEditing(true) else { throw Failure.unsavedText }
+        exportText = (blockID, text)
+    }
+
     func snapshot(locale: Locale = .current, style: TorahReferenceFormatStyle = .localized,
                   forNavigation: Bool = false) async throws -> PinkhaDocumentExportSnapshot {
         try authorizeRead()
-        if let excerpt, let native = document.infoContainer.get(id: excerpt.block.id)?.textContent,
+        if (forNavigation || exportText == nil), let excerpt,
+           let native = document.infoContainer.get(id: excerpt.block.id)?.textContent,
            !native.text.utf8.elementsEqual(excerpt.text.utf8) { throw Failure.unsavedText }
         let snapshot = try await PinkhaNativeExportSnapshot.capture(document: document,
             locale: locale, citationStyle: style, associations: associations, accountStorage: accountStorage,
             forNavigation: forNavigation, nativeOwner: nativeOwner)
         try authorizeRead()
+        if !forNavigation, let exportText {
+            // Compare against the native export snapshot after all accepted writes drain.
+            // A blank virtual table cell has no text and may have no native block yet.
+            let nativeText = snapshot.blocks.first { $0.id.utf8.elementsEqual(exportText.blockID.utf8) }?.text.text ?? ""
+            guard nativeText.utf8.elementsEqual(exportText.text.utf8) else { throw Failure.unsavedText }
+        }
         return snapshot
     }
 
