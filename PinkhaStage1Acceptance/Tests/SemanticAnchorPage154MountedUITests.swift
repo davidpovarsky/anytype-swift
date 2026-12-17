@@ -198,12 +198,18 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         try requireHittable(sourceText)
         sourceText.tap()
         sourceText.doubleTap()
-        let items = app.descendants(matching: .menuItem).matching(NSPredicate(format: "label == %@", title))
+        let label = NSPredicate(format: "label == %@", title)
+        let editMenus = app.collectionViews.containing(.button, identifier: "Cut")
+            .containing(.button, identifier: "Copy").containing(.button, identifier: "Paste")
         let nextPages = app.buttons.matching(NSPredicate(format: "label == %@", "Next Page"))
         for page in 0..<4 {
+            let menu = editMenus.firstMatch
+            let items = menu.cells.buttons.matching(label)
             let target = items.firstMatch
-            if target.waitForExistence(timeout: 2), target.isHittable, items.count == 1 {
-                try tap(target)
+            if target.waitForExistence(timeout: 2), editMenus.count == 1, items.count == 1,
+               target.isEnabled, let point = recoveryMenuTouchPoint(target, in: menu) {
+                if target.isHittable { target.tap() }
+                else { point.tap() }
                 return
             }
             guard page < 3 else { break }
@@ -213,6 +219,19 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         }
         attach("semantic-anchor-recovery-menu-unavailable")
         throw StartupFailure.admission("native-menu-action-not-hittable: " + title)
+    }
+
+    private func recoveryMenuTouchPoint(_ target: XCUIElement, in menu: XCUIElement) -> XCUICoordinate? {
+        let window = app.windows.firstMatch
+        guard window.exists else { return nil }
+        let bounds = window.frame
+        let frame = target.frame
+        guard [bounds.minX, bounds.minY, bounds.width, bounds.height,
+               frame.minX, frame.minY, frame.width, frame.height].allSatisfy({ $0.isFinite }),
+              !bounds.isEmpty, !frame.isEmpty, bounds.contains(frame), menu.frame.contains(frame) else { return nil }
+        return window.coordinate(withNormalizedOffset: CGVector(
+            dx: (frame.midX - bounds.minX) / bounds.width,
+            dy: (frame.midY - bounds.minY) / bounds.height))
     }
 
     private var sourceText: XCUIElement {
