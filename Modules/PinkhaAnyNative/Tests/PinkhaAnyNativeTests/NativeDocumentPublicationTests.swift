@@ -788,13 +788,17 @@ extension NativeDocumentPublicationTests {
     /// certify a companion app launch or physical UIKit selection.
     func testMiniAppsNativeReplacementPreservesFormattingAndAcknowledgesAfterReadback() async throws {
         try await withDocument(expectedBuild: .pinkhaUnifiedV1) { fixture in
-            try fixture.type("**מקור** א")
+            let original = try await fixture.read()
+            let formatted = "**מקור** א"
+            try fixture.type(formatted)
             await fixture.model.flush()
             try await fixture.settleDeferredReads()
-            let before = try await fixture.read()
+            let before = try await miniAppsFormattingReadback(
+                fixture, markdown: formatted, previousVersion: original.nativeVersion)
             try await withMiniApps(fixture, operation: .replaceSelection,
                                   range: .init(location: 5, length: 1),
-                                  items: [.init(kind: .text, text: "שלום")]) { request, result, store, journal in
+                                  items: [.init(kind: .text, text: "שלום")],
+                                  expectedCapture: before) { request, result, store, journal in
                 XCTAssertEqual(try store.pendingResults(sourceAppID: request.source.appID).count, 1)
                 let preserved = try await AnyMiniAppsResultApplier.apply(
                     request: request, result: result, document: fixture.model, store: store)
@@ -1240,9 +1244,28 @@ extension NativeDocumentPublicationTests {
         }
     }
 
+    private func miniAppsFormattingReadback(
+        _ fixture: NativePublicationFixture, markdown: String, previousVersion: String
+    ) async throws -> AnyEditorRead {
+        let clock = ContinuousClock()
+        let deadline = clock.now.advanced(by: .seconds(10))
+        while clock.now < deadline {
+            try Task.checkCancellation()
+            let read = try await fixture.read()
+            if read.nativeVersion != previousVersion,
+               let block = read.snapshot.blocks.first(where: { $0.id == fixture.blockID }),
+               block.text.utf8.elementsEqual(markdown.utf8) {
+                return read
+            }
+            try await Task.sleep(for: .milliseconds(20))
+        }
+        XCTFail("The formatted MiniApps seed never appeared in a new native revision.")
+        throw NativePublicationGateError.timeout
+    }
+
     private func withMiniApps(
         _ fixture: NativePublicationFixture, operation: MiniAppOperation, range: NSRange?,
-        items: [MiniAppContent], attachment: Data? = nil,
+        items: [MiniAppContent], attachment: Data? = nil, expectedCapture: AnyEditorRead? = nil,
         body: @MainActor (MiniAppInvocation, MiniAppResult, MiniAppBridgeStore, AnyMiniAppsJournal) async throws -> Void
     ) async throws {
         let root = FileManager.default.temporaryDirectory.appendingPathComponent(
@@ -1250,6 +1273,16 @@ extension NativeDocumentPublicationTests {
         let store = try MiniAppBridgeStore(containerURL: root)
         defer { try? FileManager.default.removeItem(at: root) }
         let read = try await fixture.read(), model = fixture.model
+        if let expectedCapture {
+            let readyBlock = try XCTUnwrap(expectedCapture.snapshot.blocks.first { $0.id == fixture.blockID })
+            let capturedBlock = try XCTUnwrap(read.snapshot.blocks.first { $0.id == fixture.blockID })
+            guard read.nativeVersion == expectedCapture.nativeVersion,
+                  read.snapshot.revision == expectedCapture.snapshot.revision,
+                  AnyMiniAppsBlockMetadata(capturedBlock).matchesExactly(AnyMiniAppsBlockMetadata(readyBlock)) else {
+                XCTFail("MiniApps capture did not match the verified native formatting seed.")
+                throw AnyHostError.changedDocument
+            }
+        }
         let snapshots = try read.snapshot.depthFirstIDs.map { id -> PinkhaMiniAppsBlockSnapshot in
             let block = try XCTUnwrap(read.snapshot.blocks.first { $0.id == id })
             return try AnyMiniAppsBlockMetadata(block).snapshot(id: id)
