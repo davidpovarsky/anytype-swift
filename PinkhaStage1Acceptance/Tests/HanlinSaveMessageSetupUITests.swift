@@ -702,8 +702,21 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
                  message: "the native Add form did not enable tool usage")
         try tap("Save", in: form.buttons)
         try require(form.waitForNonExistence(timeout: 10), "the native Add form did not confirm its save")
-        try tap("hanlin-models-done")
+        try exportOwnedToolModelAfterRelaunch(fixture, label: label)
+    }
 
+    func testExportPreparedOwnedToolModel() throws {
+        continueAfterFailure = false
+        let (fixture, label) = try ownedToolFixture()
+        try exportOwnedToolModelAfterRelaunch(fixture, label: label)
+    }
+
+    private func exportOwnedToolModelAfterRelaunch(_ fixture: CatalogFixture, label: String) throws {
+        app.terminate()
+        app.launchEnvironment = ["PINKHA_UI27_ROUTE_OBSERVATION": "1"]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        try require(app.wait(for: .runningForeground, timeout: 30), "the original app failed to reopen")
         let reopened = try openOriginalModels()
         try filterOwnedCatalog(label, knownLabels: fixture.models.map(\.displayName) + [label], in: reopened)
         let row = try visibleOriginalCatalogRow(named: label, prefix: "hanlin-model-row-", in: reopened)
