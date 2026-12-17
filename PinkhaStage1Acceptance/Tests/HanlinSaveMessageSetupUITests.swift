@@ -133,6 +133,91 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         let models: [Model]
     }
 
+    func testObserveOriginalProviderAddControls() throws {
+        try requireCatalogPreparation()
+        try tap("pinkha.heart.settings")
+        try tap("pinkha.hanlin.settings.providers", in: app.descendants(matching: .any))
+
+        let bar = app.navigationBars["Model Vendors"].firstMatch
+        try waitForExistence(bar, "the original SDK vendor navigation bar did not open")
+        let candidates = bar.buttons.allElementsBoundByIndex.filter {
+            $0.exists && $0.isEnabled && $0.isHittable && $0.identifier != "pinkha.hanlin.settings.close"
+        }
+        // Retain only button metadata from the original provider toolbar.
+        // Do not capture the app hierarchy, provider list or credential form.
+        let metadata = candidates.prefix(8).map {
+            ["identifier": String($0.identifier.prefix(96)), "label": String($0.label.prefix(96))]
+        }
+        let evidence = XCTAttachment(data: try JSONEncoder().encode(metadata), uniformTypeIdentifier: "public.json")
+        evidence.name = "hanlin-original-provider-toolbar-controls"
+        evidence.lifetime = .keepAlways
+        add(evidence)
+        try require(candidates.count == 1, "the original provider Add action was ambiguous")
+        candidates[0].tap()
+
+        try waitForExistence(app.navigationBars["Add Custom Supplier"].firstMatch,
+            "the original Add Custom Supplier form did not open")
+        try waitForExistence(app.textFields["Please enter the supplier name."].firstMatch,
+            "the original supplier name field was unavailable")
+        try waitForExistence(app.secureTextFields["Please enter the API key."].firstMatch,
+            "the original secure API key field was unavailable")
+        try waitForExistence(app.textFields["Please enter the request URLs"].firstMatch,
+            "the original request URL field was unavailable")
+    }
+
+    func testExportPreparedOriginalCatalogRows() throws {
+        try requireCatalogPreparation()
+        let raw = try XCTUnwrap(ProcessInfo.processInfo.environment["PINKHA_HANLIN_CATALOG_LABELS_JSON"])
+        try require(raw.utf8.count <= 512, "invalid approved label input")
+        let labels = try JSONDecoder().decode([String].self, from: Data(raw.utf8))
+        try require(labels.count == 2 && Set(labels).count == 2
+            && labels.allSatisfy { !$0.isEmpty && $0.utf8.count <= 96 },
+            "expected two distinct disposable fixture display labels")
+
+        try tap("pinkha.heart.settings")
+        try tap("pinkha.hanlin.settings.models", in: app.descendants(matching: .any))
+        let list = app.descendants(matching: .any)["hanlin-models-list"].firstMatch
+        try waitForExistence(list, "the original SDK Models screen did not open")
+        let prefix = "hanlin-model-row-"
+        var records: [[String: String]] = []
+        for label in labels {
+            let rows = app.descendants(matching: .any).matching(NSPredicate(
+                format: "identifier BEGINSWITH %@ AND label CONTAINS %@", prefix, label))
+            let row = rows.firstMatch
+            try waitForExistence(row, "one of the prepared original catalog rows is unavailable")
+            try require(rows.count == 1 && row.isHittable,
+                "the prepared catalog display label must identify one visible original row")
+            let suffix = String(row.identifier.dropFirst(prefix.count))
+            let identifier = try XCTUnwrap(UUID(uuidString: suffix))
+            try require(suffix == identifier.uuidString.lowercased(),
+                "the SDK row did not expose its original canonical UUID")
+            records.append(["catalogID": identifier.uuidString, "displayName": label])
+        }
+        try require(Set(records.compactMap { $0["catalogID"] }).count == 2,
+            "the visible catalog records did not have distinct original UUIDs")
+        try tap("hanlin-models-done")
+        let evidence = XCTAttachment(data: try JSONEncoder().encode(records), uniformTypeIdentifier: "public.json")
+        evidence.name = "hanlin-original-catalog-fixture-models"
+        evidence.lifetime = .keepAlways
+        add(evidence)
+    }
+
+    private func requireCatalogPreparation() throws {
+        continueAfterFailure = false
+        let environment = ProcessInfo.processInfo.environment
+        try require(environment["PINKHA_HANLIN_CATALOG_UI_TESTING"] == "1"
+            && environment["PINKHA_SIMULATOR_UI_DISPOSABLE"] == "1",
+            "catalog preparation was not admitted")
+        let endpoint = try XCTUnwrap(environment["PINKHA_HANLIN_FIXTURE_URL"])
+        let url = URLComponents(string: endpoint)
+        try require(url?.scheme == "https" && url?.host == "127.0.0.1"
+            && url?.port != nil && url?.path == "/v1"
+            && url?.query == nil && url?.fragment == nil && url?.user == nil && url?.password == nil
+            && environment["PINKHA_HANLIN_FIXTURE_MODEL"] == "pinkha-hanlin-acceptance-v1",
+            "expected the original owned loopback fixture configuration")
+        try require(app.state == .runningForeground, "the prepared original app must already be foreground")
+    }
+
     func testOriginalCatalogModelPickerSelectsAndDismissesFiftyTimes() throws {
         continueAfterFailure = false
         executionTimeAllowance = 1_800
