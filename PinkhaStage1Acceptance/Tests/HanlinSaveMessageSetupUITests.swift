@@ -628,37 +628,72 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         // the two records. Alternate on every subsequent cycle.
         let first = picker.label.contains(labels[0]) ? 1 : 0
         for cycle in 0..<50 {
+            let step = "cycle \(cycle + 1)"
             let model = fixture.models[(cycle + first) % 2]
             let other = fixture.models[(cycle + first + 1) % 2]
-            try require(!popup.exists, "cycle (cycle + 1): the previous picker is still mounted")
+            try require(!popup.exists, "\(step): the previous picker is still mounted")
             try tap(pickerID)
-            try waitForExistence(popup, "cycle (cycle + 1): the original picker did not open")
+            try waitForExistence(popup, "\(step): the original picker did not open")
             try tap("hanlin-model-picker-all-models-button", in: popup.buttons)
-            let search = popup.searchFields["hanlin-model-picker-search"].firstMatch
-            try waitForReady(search, "cycle (cycle + 1): the original model catalog search is unavailable")
-            search.tap()
-            search.typeText(model.displayName)
 
             // The original picker exposes a positional row identifier, not a
             // UUID. Its unique label is bound to the UUID witnessed above in
             // the original Settings catalog. The composer then reflects the
             // selected model label, not merely the state of the search field.
-            let matches = popup.buttons.matching(NSPredicate(
-                format: "identifier BEGINSWITH %@ AND label CONTAINS %@",
-                "hanlin-model-picker-option-", model.displayName))
-            let option = matches.firstMatch
-            try waitForReady(option, "cycle (cycle + 1): the admitted model is not selectable")
-            try require(matches.count == 1 && !option.label.contains(other.displayName),
-                "cycle (cycle + 1): the picker label did not identify exactly one catalog UUID")
+            let option = try originalPickerOption(named: model.displayName, excluding: other.displayName,
+                in: popup, step: step)
             option.tap()
             try require(popup.waitForNonExistence(timeout: 10),
-                "cycle (cycle + 1): the SDK picker did not dismiss after selection")
+                "\(step): the SDK picker did not dismiss after selection")
             let selected = NSPredicate(format: "exists == true AND label CONTAINS %@ AND NOT (label CONTAINS %@)",
                                        model.displayName, other.displayName)
             try wait(selected, on: picker, timeout: 10,
-                     message: "cycle (cycle + 1): the composer did not select catalog row (model.catalogID)")
+                     message: "\(step): the composer did not select catalog row \(model.catalogID)")
         }
         try require(app.state == .runningForeground, "the original application left the foreground")
+    }
+
+    private func originalPickerOption(named label: String, excluding other: String,
+                                      in popup: XCUIElement, step: String) throws -> XCUIElement {
+        let buttons = popup.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "hanlin-model-picker-option-"))
+        let exact = NSPredicate(format: "label == %@", label)
+        func visibleOption() throws -> XCUIElement? {
+            let matches = buttons.allElementsBoundByIndex.filter {
+                !$0.label.contains(other)
+                    && ($0.label.contains(label) || $0.staticTexts.matching(exact).firstMatch.exists)
+            }
+            try require(matches.count <= 1, "\(step): the picker label matched multiple model buttons")
+            return matches.first(where: { $0.isEnabled && $0.isHittable })
+        }
+        if let option = try visibleOption() { return option }
+
+        // Embedded HanlinSearchField is UIKit-backed. SDK tests address it as
+        // a TextField on the app, while some SDK hosts expose a SearchField.
+        let id = "hanlin-model-picker-search"
+        let deadline = Date().addingTimeInterval(10)
+        while Date() < deadline {
+            let fields = app.textFields.matching(identifier: id).allElementsBoundByIndex
+                + app.searchFields.matching(identifier: id).allElementsBoundByIndex
+            let candidates = fields.filter {
+                $0.isEnabled && !$0.frame.isEmpty && popup.frame.contains($0.frame)
+            }
+            try require(candidates.count <= 1, "\(step): the embedded SDK search field is ambiguous")
+            if let search = candidates.first, search.isHittable {
+                search.tap()
+                search.typeText(label)
+                try require(search.value as? String == label, "\(step): the embedded SDK search did not retain its filter")
+                let optionsDeadline = Date().addingTimeInterval(10)
+                while Date() < optionsDeadline {
+                    if let option = try visibleOption() { return option }
+                    RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+                }
+                break
+            }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        }
+        throw NSError(domain: "HanlinCatalogModelPickerAcceptance", code: 1,
+            userInfo: [NSLocalizedDescriptionKey: "\(step): the embedded SDK model option was not reachable"])
     }
 
     private func tap(_ identifier: String, in query: XCUIElementQuery? = nil) throws {
