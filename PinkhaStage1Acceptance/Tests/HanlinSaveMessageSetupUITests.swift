@@ -167,7 +167,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
 
     private func openOriginalProviderForm() throws -> XCUIElement {
         try requireCatalogPreparation()
-        try originalChannelsSettings().tap()
+        try tapOriginalChannelsSettings()
         try tap("pinkha.hanlin.settings.providers", in: app.descendants(matching: .any))
 
         let bar = app.navigationBars["Model Vendors"].firstMatch
@@ -256,7 +256,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
     }
 
     private func openOriginalModels() throws -> XCUIElement {
-        try originalChannelsSettings().tap()
+        try tapOriginalChannelsSettings()
         try tap("pinkha.hanlin.settings.models", in: app.descendants(matching: .any))
         let list = app.descendants(matching: .any)["hanlin-models-list"].firstMatch
         try waitForExistence(list, "the original SDK Models screen did not open")
@@ -293,6 +293,30 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         add(evidence)
     }
 
+    private func tapOriginalChannelsSettings() throws {
+        let button = try originalChannelsSettings()
+        if button.isHittable {
+            button.tap()
+        } else {
+            let point = try XCTUnwrap(verifiedChannelsTouchPoint(for: button),
+                "the original Channels Settings button frame changed before tap")
+            point.tap()
+        }
+    }
+
+    private func verifiedChannelsTouchPoint(for button: XCUIElement) -> XCUICoordinate? {
+        let window = app.windows.firstMatch
+        guard window.exists else { return nil }
+        let bounds = window.frame
+        let frame = button.frame
+        guard [bounds.minX, bounds.minY, bounds.width, bounds.height,
+               frame.minX, frame.minY, frame.width, frame.height].allSatisfy({ $0.isFinite }),
+              !bounds.isEmpty, !frame.isEmpty, bounds.contains(frame) else { return nil }
+        return window.coordinate(withNormalizedOffset: CGVector(
+            dx: (frame.midX - bounds.minX) / bounds.width,
+            dy: (frame.midY - bounds.minY) / bounds.height))
+    }
+
     private func originalChannelsSettings() throws -> XCUIElement {
         // This helper is called only before entering Settings and any credential form.
         // The bounded attachments describe the current native startup/Channels screen.
@@ -315,24 +339,15 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try require(environment["PINKHA_SIMULATOR_UI_DISPOSABLE"] == "1",
             "startup authorization requires the owned disposable profile")
         let deadline = ProcessInfo.processInfo.systemUptime + 45
-        let exact = app.descendants(matching: .any).matching(identifier: "pinkha.heart.settings")
-        let channels = app.navigationBars["Channels"].firstMatch
-        let hub = app.descendants(matching: .any).matching(NSPredicate(
-            format: "identifier == %@ OR label == %@ OR identifier == %@ OR label == %@",
-            "SpaceHub", "SpaceHub", "NewSpaceButton", "NewSpaceButton")).firstMatch
-        let fallback = app.buttons.matching(NSPredicate(format: "label == %@", "Settings"))
+        let buttons = app.navigationBars["Channels"].buttons.matching(identifier: "pinkha.heart.settings")
         let warning = app.alerts["Warning"].firstMatch
 
-        func ready(_ query: XCUIElementQuery) -> [XCUIElement] {
-            query.allElementsBoundByIndex.filter { $0.exists && $0.isEnabled && $0.isHittable }
-        }
         func settingsControl() -> XCUIElement? {
-            guard app.state == .runningForeground, app.alerts.count == 0 else { return nil }
-            let original = ready(exact)
-            if !original.isEmpty { return original.count == 1 ? original[0] : nil }
-            guard channels.exists || hub.exists else { return nil }
-            let labeled = ready(fallback)
-            return labeled.count == 1 ? labeled[0] : nil
+            guard app.state == .runningForeground, app.alerts.count == 0,
+                  buttons.count == 1 else { return nil }
+            let button = buttons.firstMatch
+            guard button.exists, button.isEnabled, verifiedChannelsTouchPoint(for: button) != nil else { return nil }
+            return button
         }
 
         let startup = NSPredicate { _, _ in warning.exists || settingsControl() != nil }
@@ -388,7 +403,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
             "expected two unambiguous, original catalog records for the admitted fixture model")
         try require(app.state == .runningForeground, "the prepared original app must already be foreground")
 
-        try originalChannelsSettings().tap()
+        try tapOriginalChannelsSettings()
         try tap("pinkha.hanlin.settings.models", in: app.descendants(matching: .any))
         try waitForExistence(app.descendants(matching: .any)["hanlin-models-list"].firstMatch,
             "the original SDK Models screen did not open")
