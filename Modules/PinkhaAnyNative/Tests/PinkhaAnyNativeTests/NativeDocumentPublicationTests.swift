@@ -530,6 +530,8 @@ final class NativeDocumentPublicationTests: XCTestCase {
             let space = try await application.createSpace(name: "Disposable editor publication")
             spaceID = space
             let owner = try await application.connectSpace(id: space)
+            let personalNavigation = try XCTUnwrap(owner.personalNavigation,
+                "The managed workspace must supply its native account binding.")
             if requiresStructuralDiscovery {
                 guard owner.capabilities.structuralKeyboardQualified, owner.personalNavigation != nil else {
                     XCTFail("This new structural boundary requires the actual qualified native capability and owner.")
@@ -561,7 +563,7 @@ final class NativeDocumentPublicationTests: XCTestCase {
                 objects: owner.objects, blocks: owner.blocks, capabilities: owner.capabilities,
                 operations: operations, noteMarker: marker, objectID: objectID, lifetime: lifetime,
                 recovery: AnyNativeLibraryRecovery(workspace: owner.workspace),
-                personalNavigation: requiresStructuralDiscovery ? owner.personalNavigation : nil)
+                personalNavigation: personalNavigation)
             let gate = NativePublicationReadGate()
             model.editorReadOperation = { purpose, documents, objectID, lease in
                 try await gate.read(purpose, documents: documents, objectID: objectID, lease: lease)
