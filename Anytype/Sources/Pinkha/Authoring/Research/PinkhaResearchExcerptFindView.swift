@@ -473,10 +473,6 @@ struct PinkhaResearchExcerptFindView: View {
                                 AnytypeText(tr("לא נמצאו מופעים בקטעים השמורים.",
                                                "No occurrences were found in the saved excerpts."), style: .bodyRegular)
                                     .accessibilityIdentifier("pinkha-excerpt-find-empty")
-                            } else {
-                                AnytypeText(tr("הקלד מילה או ביטוי כדי לעבור בין המופעים בקטעים שנשמרו בקבוצה.",
-                                               "Enter a word or phrase to navigate its occurrences in this group's saved excerpts."),
-                                            style: .bodyRegular)
                             }
                         } footer: {
                             coverage
@@ -517,25 +513,19 @@ struct PinkhaResearchExcerptFindView: View {
     }
 
     private var searchControls: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            HStack {
-                TextField(tr("מילה או ביטוי בקטע השמור", "Word or phrase in saved text"),
-                          text: Binding(get: { session.query }, set: { session.setQuery($0) }))
-                    .textFieldStyle(.roundedBorder)
-                    .textInputAutocapitalization(.never)
-                    .autocorrectionDisabled()
-                    .submitLabel(.search)
-                    .onSubmit { session.search(whileCurrent: isCurrent) }
-                    .accessibilityIdentifier("pinkha-excerpt-find-query")
-                Button(tr("חיפוש", "Find")) { session.search(whileCurrent: isCurrent) }
-                    .disabled(PinkhaResearchExcerptFind.normalizedQuery(session.query).isEmpty
-                              || session.state.isLoading || session.model.isLoading || session.model.isSaving)
-                    .accessibilityIdentifier("pinkha-excerpt-find-submit")
-            }
-            Text(tr("החיפוש מתעלם מהבדלי אותיות גדולות וניקוד. הוא חל על הקטעים השמורים בקבוצה.",
-                    "Case and diacritics are ignored. Search covers this group's saved excerpts."))
-                .font(.caption)
-                .foregroundStyle(Color.Text.secondary)
+        HStack {
+            TextField(tr("מילה או ביטוי בקטע השמור", "Word or phrase in saved text"),
+                      text: Binding(get: { session.query }, set: { session.setQuery($0) }))
+                .textFieldStyle(.roundedBorder)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
+                .submitLabel(.search)
+                .onSubmit { session.search(whileCurrent: isCurrent) }
+                .accessibilityIdentifier("pinkha-excerpt-find-query")
+            Button(tr("חיפוש", "Find")) { session.search(whileCurrent: isCurrent) }
+                .disabled(PinkhaResearchExcerptFind.normalizedQuery(session.query).isEmpty
+                          || session.state.isLoading || session.model.isLoading || session.model.isSaving)
+                .accessibilityIdentifier("pinkha-excerpt-find-submit")
         }
         .padding(.horizontal)
         .padding(.vertical, 10)
@@ -574,8 +564,8 @@ struct PinkhaResearchExcerptFindView: View {
         } footer: {
             VStack(alignment: .leading, spacing: 4) {
                 if presentation.isTruncated {
-                    Text(tr("מוצגים \(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים; נמצאו מופעים נוספים. צמצם את החיפוש.",
-                            "Showing the first \(PinkhaResearchExcerptFind.maximumMatches) occurrences; further matches exist. Refine the search."))
+                    Text(tr("מוצגים \(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים",
+                            "Showing the first \(PinkhaResearchExcerptFind.maximumMatches) occurrences"))
                 }
                 coverage
             }
@@ -589,8 +579,8 @@ struct PinkhaResearchExcerptFindView: View {
     }
 
     private var coverage: some View {
-        Text(tr("\(session.savedSourceCount) קטעים שמורים מתוך \(session.totalSourceCount) מקורות בקבוצה. קישורים ללא טקסט שמור אינם נכללים בחיפוש.",
-                "\(session.savedSourceCount) saved excerpts among \(session.totalSourceCount) sources in the group. Links without retained text are not searched."))
+        Text(tr("\(session.savedSourceCount)/\(session.totalSourceCount) קטעים שמורים",
+                "\(session.savedSourceCount)/\(session.totalSourceCount) saved excerpts"))
     }
 
     private func message(_ error: Error) -> String {
@@ -696,13 +686,9 @@ private struct PinkhaResearchExcerptFindNavigator: View {
                 } header: {
                     Text(tr("המופעים לפי סדר האיסוף", "Occurrences in collected order"))
                 } footer: {
-                    VStack(alignment: .leading, spacing: 4) {
-                        if session.state.result.isTruncated {
-                            Text(tr("מוצגים \(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים; נמצאו נוספים. צמצם את החיפוש.",
-                                    "Showing the first \(PinkhaResearchExcerptFind.maximumMatches) occurrences; further matches exist. Refine the search."))
-                        }
-                        Text(tr("ההשוואה מציגה את הלכידות המלאות. טווח המופע מתייחס לטקסט השמור בלבד. כל הקבוצה, לרבות מקורות ללא התאמה או ללא טקסט, משתתפת בבדיקת הקריאה.",
-                                "Comparison uses complete captures. Occurrence ranges refer only to saved text. The full group, including nonmatching sources and links without text, participates in the read check."))
+                    if session.state.result.isTruncated {
+                        Text(tr("מוצגים \(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים",
+                                "Showing the first \(PinkhaResearchExcerptFind.maximumMatches) occurrences"))
                     }
                 }
             }

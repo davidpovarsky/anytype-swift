@@ -113,9 +113,6 @@ struct ITorahHostAccountView: View {
                         generation += 1
                     }
                 }
-            } footer: {
-                Text(label("Your local profile and provider keys stay unchanged.",
-                           "הפרופיל המקומי ומפתחות הספקים יישארו ללא שינוי."))
             }
             .disabled(state == nil)
             Section {

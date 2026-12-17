@@ -344,11 +344,9 @@ struct PinkhaResearchTopicDocumentsView: View {
             AnytypeText(tr("מסמכים הקושרים בין מקורות", "Documents connecting sources"),
                         style: .caption1Regular)
         } footer: {
-            if overlap.mode == .connections {
-                AnytypeText(tr(
-                    "בחר לפחות שני מקורות שונים. מהדורות ומופעים חוזרים של אותה הפניה נספרים כמקור אחד, והראיות לכל מופע נשמרות. החיפוש וסינון המופע שמעל חלים גם כאן. הקריאות נפרדות והכיסוי אינו מורחב.",
-                    "Choose at least two different sources. Editions and repeated captures of one reference count as one source, with each capture's evidence retained. The search and capture filter above also apply here. Reads remain separate and coverage is not expanded."),
-                    style: .caption1Regular)
+            if overlap.mode == .connections && overlap.selectedSourceIDs.count < 2 {
+                AnytypeText(tr("נדרשים לפחות שני מקורות שונים", "At least two distinct sources required"),
+                            style: .caption1Regular)
             }
         }
         .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff || !overlap.isCurrent(review.id))
@@ -500,11 +498,6 @@ struct PinkhaResearchTopicDocumentsView: View {
         } header: {
             AnytypeText(tr("סינון המסמכים שנקראו", "Filter the documents read"),
                         style: .caption1Regular)
-        } footer: {
-            AnytypeText(tr(
-                "בחירת מקור מחפשת בקישורים של אותו מופע. כל הקישורים של כל מסמך מתאים נשארים מוצגים.",
-                "Choosing a source searches that capture's links. All links for each matching document remain visible."),
-                style: .caption1Regular)
         }
         .disabled(isOpening || load.hasPendingReads || captureReview.hasHandoff)
     }

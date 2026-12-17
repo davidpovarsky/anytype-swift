@@ -2745,8 +2745,7 @@ struct PinkhaAuthoringSidebarView: View {
         } else {
             switch model.searchState.phase {
             case .idle:
-                Text(text("הזן טקסט ולחץ על חיפוש.", "Enter text, then choose Search."))
-                    .foregroundStyle(Color.Text.secondary).padding()
+                EmptyView()
             case .loading:
                 ProgressView(text("מחפש במסמך…", "Searching document…")).padding()
             case .refreshRequired:

@@ -580,7 +580,7 @@ struct PinkhaRevisionHistoryView: View {
     private var comparisonStatus: some View {
         switch comparison.phase(for: comparisonPair) {
         case .notCompared:
-            Text(title("בחר שתי מהדורות ולחץ על השווה.", "Choose two revisions, then Compare."))
+            Text(title("טרם הושווה", "Not compared"))
                 .font(.caption).foregroundStyle(.secondary)
                 .accessibilityIdentifier("pinkha.history.comparison.notCompared")
         case .loading:

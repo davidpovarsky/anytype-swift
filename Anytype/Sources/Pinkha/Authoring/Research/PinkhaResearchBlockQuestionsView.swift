@@ -477,9 +477,6 @@ struct PinkhaResearchBlockQuestionsView: View {
                                action: session.returnToBlock)
                             .disabled(!session.canInteract)
                             .accessibilityIdentifier("pinkha-block-questions-return")
-                    } footer: {
-                        Text(tr("הקושיות נשמרות על הבלוק שנבחר. תוכן המסמך אינו מועתק.",
-                                "Questions are attached to the selected block. The document text is not copied."))
                     }
                     filterControls
                     if session.isBusy || (session.projection == nil && session.error == nil) {
@@ -625,9 +622,6 @@ struct PinkhaResearchBlockQuestionsView: View {
             }
         } header: {
             Text(tr("סינון קושיות הבלוק", "Filter block questions"))
-        } footer: {
-            Text(tr("הסינון מקומי לבלוק הנבחר ואינו משנה את מסנני לוח הסוגיה.",
-                    "These filters apply to the selected block and do not change the study board's filters."))
         }
         .disabled(!session.canChangeFilters)
     }

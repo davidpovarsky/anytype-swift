@@ -924,7 +924,7 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
                         VStack(spacing: 16) {
                             if owner.sourceCapturing || owner.sourceClosing { ProgressView() }
                             Text(owner.sourceSpaceName).font(.headline)
-                            Text(owner.sourceProblem ?? PinkhaMigrationText.text("Reading the source data and its original permissions. No destination data is being written."))
+                            Text(owner.sourceProblem ?? PinkhaMigrationText.text("Reading source…"))
                                 .multilineTextAlignment(.center)
                         }
                         .padding()
@@ -992,10 +992,10 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
             HStack(spacing: 12) {
                 if owner.migrationRunning || owner.sourceClosing { ProgressView() }
                 Text(owner.sourceClosing
-                     ? PinkhaMigrationText.text("Closing the source and waiting for active work.")
+                     ? PinkhaMigrationText.text("Closing source…")
                      : owner.migrationRunning
-                     ? PinkhaMigrationText.text("Importing into the confirmed Space. You can cancel and keep saved progress.")
-                     : PinkhaMigrationText.text("Open a destination Space in Any, then choose Use this Space."))
+                     ? PinkhaMigrationText.text("Importing…")
+                     : PinkhaMigrationText.text("Destination Space"))
                     .font(.footnote)
                 Spacer()
                 if !owner.migrationRunning && !owner.sourceClosing {
