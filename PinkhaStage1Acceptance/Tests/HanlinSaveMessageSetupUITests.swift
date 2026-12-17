@@ -730,7 +730,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         let input = inputs.firstMatch
         try waitForReady(input, "the SDK composer did not expose its input")
         try require(inputs.count == 1, "the SDK composer input is ambiguous")
-        let marker = app.staticTexts["PINKHA_HANLIN_DENIED_READ_CHECKED"]
+        let marker = app.staticTexts.matching(NSPredicate(format: "label == %@", "PINKHA_HANLIN_DENIED_READ_CHECKED"))
         try require(marker.count == 0, "the denied-read reply already exists before this prompt")
         input.tap()
         input.typeText("Check the available actions without reading source text.")
