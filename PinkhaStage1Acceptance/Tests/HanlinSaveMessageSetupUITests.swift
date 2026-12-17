@@ -134,6 +134,38 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
     }
 
     func testObserveOriginalProviderAddControls() throws {
+        _ = try openOriginalProviderForm()
+    }
+
+    func testPrepareOriginalFixtureProviderFromOwnedClipboard() throws {
+        let environment = ProcessInfo.processInfo.environment
+        try require(environment["PINKHA_HANLIN_FIXTURE_PASTEBOARD_PREPARED"] == "1"
+            && environment["PINKHA_HANLIN_FIXTURE_KEY"] == nil,
+            "the owned launcher must provide the synthetic key only through simulator Paste")
+        let name = try fixtureProviderName()
+        let endpoint = try XCTUnwrap(environment["PINKHA_HANLIN_FIXTURE_URL"])
+        let form = try openOriginalProviderForm()
+        let nameField = app.textFields["Please enter the supplier name."].firstMatch
+        try waitForReady(nameField, "the original supplier name field is unavailable")
+        nameField.tap()
+        nameField.typeText(name)
+        let requestURL = app.textFields["Please enter the request URLs"].firstMatch
+        try waitForReady(requestURL, "the original request URL field is unavailable")
+        requestURL.tap()
+        requestURL.typeText(endpoint + "/chat/completions")
+        let key = app.secureTextFields["Please enter the API key."].firstMatch
+        try waitForReady(key, "the original secure fixture field is unavailable")
+        key.tap()
+        // XCTest records only the keyboard shortcut. Never query the field
+        // value, print the pasteboard, or attach evidence of a credential form.
+        key.typeKey("v", modifierFlags: .command)
+        try tap("Save", in: form.buttons)
+        try require(form.waitForNonExistence(timeout: 10), "the original provider form did not confirm its save")
+        try waitForExistence(app.staticTexts.matching(NSPredicate(format: "label == %@", name)).firstMatch,
+            "the fixture provider is not visible in the original SDK vendor list")
+    }
+
+    private func openOriginalProviderForm() throws -> XCUIElement {
         try requireCatalogPreparation()
         try tap("pinkha.heart.settings")
         try tap("pinkha.hanlin.settings.providers", in: app.descendants(matching: .any))
@@ -155,32 +187,91 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try require(candidates.count == 1, "the original provider Add action was ambiguous")
         candidates[0].tap()
 
-        try waitForExistence(app.navigationBars["Add Custom Supplier"].firstMatch,
-            "the original Add Custom Supplier form did not open")
+        let form = app.navigationBars["Add Custom Supplier"].firstMatch
+        try waitForExistence(form, "the original Add Custom Supplier form did not open")
         try waitForExistence(app.textFields["Please enter the supplier name."].firstMatch,
             "the original supplier name field was unavailable")
         try waitForExistence(app.secureTextFields["Please enter the API key."].firstMatch,
             "the original secure API key field was unavailable")
         try waitForExistence(app.textFields["Please enter the request URLs"].firstMatch,
             "the original request URL field was unavailable")
+        return form
+    }
+
+    func testPrepareAndExportOriginalFixtureModelRows() throws {
+        try requireCatalogPreparation()
+        let name = try fixtureProviderName()
+        let labels = try fixtureCatalogLabels()
+        let list = try openOriginalModels()
+        for label in labels {
+            try require(!app.staticTexts.matching(NSPredicate(format: "label == %@", label)).firstMatch.exists,
+                "a fixture model display label already exists in the visible original catalog")
+            try tap("hanlin-models-add-menu")
+            try tap("Add Online Model")
+            let form = app.navigationBars["Add Online Model"].firstMatch
+            try waitForExistence(form, "the original online model form did not open")
+            let systemName = app.textFields["System Name (For API Requests, Refer to Official API)"].firstMatch
+            try waitForReady(systemName, "the original system model identifier field is unavailable")
+            systemName.tap()
+            systemName.typeText("pinkha-hanlin-acceptance-v1")
+            let displayName = app.textFields["Display Name (Custom)"].firstMatch
+            try waitForReady(displayName, "the original model display name field is unavailable")
+            displayName.tap()
+            displayName.typeText(label)
+            let vendors = app.buttons.matching(NSPredicate(format: "label BEGINSWITH %@", "Model Vendors"))
+            let vendor = vendors.firstMatch
+            try waitForReady(vendor, "the original model vendor picker is unavailable")
+            try require(vendors.count == 1, "the original model vendor picker is ambiguous")
+            vendor.tap()
+            try tap(name)
+            let selected = NSPredicate(format: "label CONTAINS %@ OR value == %@", name, name)
+            try wait(selected, on: vendor, timeout: 10, message: "the original model vendor selection did not settle")
+            try tap("Save", in: form.buttons)
+            try require(form.waitForNonExistence(timeout: 10), "the original model form did not confirm its save")
+        }
+        try exportFixtureCatalogRows(labels, list: list)
     }
 
     func testExportPreparedOriginalCatalogRows() throws {
         try requireCatalogPreparation()
+        try exportFixtureCatalogRows(try fixtureCatalogLabels(), list: try openOriginalModels())
+    }
+
+    private func fixtureProviderName() throws -> String {
+        let name = try XCTUnwrap(ProcessInfo.processInfo.environment["PINKHA_HANLIN_CATALOG_PROVIDER_NAME"])
+        try require(name.hasPrefix("Pinkha Fixture "), "expected the owned disposable provider display name")
+        try require(UUID(uuidString: String(name.dropFirst("Pinkha Fixture ".count))) != nil,
+            "expected a uniquely named per-run fixture provider")
+        return name
+    }
+
+    private func fixtureCatalogLabels() throws -> [String] {
         let raw = try XCTUnwrap(ProcessInfo.processInfo.environment["PINKHA_HANLIN_CATALOG_LABELS_JSON"])
         try require(raw.utf8.count <= 512, "invalid approved label input")
         let labels = try JSONDecoder().decode([String].self, from: Data(raw.utf8))
         try require(labels.count == 2 && Set(labels).count == 2
             && labels.allSatisfy { !$0.isEmpty && $0.utf8.count <= 96 },
             "expected two distinct disposable fixture display labels")
+        return labels
+    }
 
+    private func openOriginalModels() throws -> XCUIElement {
         try tap("pinkha.heart.settings")
         try tap("pinkha.hanlin.settings.models", in: app.descendants(matching: .any))
         let list = app.descendants(matching: .any)["hanlin-models-list"].firstMatch
         try waitForExistence(list, "the original SDK Models screen did not open")
+        return list
+    }
+
+    private func exportFixtureCatalogRows(_ labels: [String], list: XCUIElement) throws {
         let prefix = "hanlin-model-row-"
         var records: [[String: String]] = []
         for label in labels {
+            let search = list.searchFields.firstMatch
+            try waitForReady(search, "the original model catalog search is unavailable")
+            search.tap()
+            search.typeKey("a", modifierFlags: .command)
+            search.typeText(label)
             let rows = app.descendants(matching: .any).matching(NSPredicate(
                 format: "identifier BEGINSWITH %@ AND label CONTAINS %@", prefix, label))
             let row = rows.firstMatch
