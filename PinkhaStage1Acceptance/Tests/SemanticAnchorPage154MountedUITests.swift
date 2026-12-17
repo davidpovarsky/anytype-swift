@@ -136,12 +136,91 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         attach("semantic-anchor-persisted-in-cold-editor")
     }
 
+    func testRecoveryAddSourceDismissalThenCopyPassageLink() throws {
+        try launchAndOpen(phase: "capture", onPreviouslyAdmittedProfile: true)
+        try waitForPhase("READY")
+        let initial = try currentReceipt()
+        try verifyOwner(initial)
+        XCTAssertEqual(initial.preparations, 0)
+        XCTAssertEqual(initial.applyAttempts, 0)
+
+        try selectRealWordAndChooseRecoveryAction("Add source")
+        try waitForPhase("CANCEL_CONFIRMATION_VISIBLE")
+        let prepared = try currentReceipt()
+        try requireSelection(prepared)
+        XCTAssertEqual(prepared.preparations, 1)
+        XCTAssertEqual(prepared.applyAttempts, 0)
+
+        let sheets = app.descendants(matching: .any).matching(identifier: "torah-sources-search-sheet")
+        let sheet = sheets.firstMatch
+        XCTAssertTrue(sheet.waitForExistence(timeout: 15))
+        XCTAssertEqual(sheets.count, 1)
+        XCTAssertFalse(app.alerts.staticTexts["Create an anchor for this text?"].exists)
+        // This original search sheet uses interactive dismissal. Its onDismiss
+        // retires the prepared selection; do not tap a result or commit a link.
+        sheet.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03))
+            .press(forDuration: 0.05, thenDragTo:
+                sheet.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)))
+        XCTAssertTrue(sheet.waitForNonExistence(timeout: 15))
+        try waitForPhase("CANCELLED_UNCHANGED")
+        let cancelled = try currentReceipt()
+        try verifyOwner(cancelled)
+        XCTAssertEqual(cancelled.cancellations, 1)
+        XCTAssertEqual(cancelled.applyAttempts, 0)
+        XCTAssertEqual(cancelled.documentPublications, 0)
+        let before = try XCTUnwrap(Data(base64Encoded: fixture.beforeBlockBase64))
+        XCTAssertEqual(cancelled.cancelNativeBlockSHA256, digest(before))
+
+        try selectRealWordAndChooseRecoveryAction("Copy link to passage")
+        // No confirmation control is tapped. Only native verified readback
+        // can advance the mounted observer to this terminal phase.
+        try waitForPhase("PASS_CAPTURE_MOUNTED")
+        let captured = try currentReceipt()
+        try verifyOwner(captured)
+        try requireSelection(captured)
+        XCTAssertFalse(app.alerts.staticTexts["Create an anchor for this text?"].exists)
+        XCTAssertEqual(captured.processID, initial.processID)
+        XCTAssertEqual(captured.generation, initial.generation)
+        XCTAssertEqual(captured.preparations, 2)
+        XCTAssertEqual(captured.cancellations, 1)
+        XCTAssertEqual(captured.applyAttempts, 1)
+        XCTAssertEqual(captured.documentPublications, 1)
+        XCTAssertEqual(captured.publicationGeneration, initial.generation)
+        XCTAssertEqual(captured.checks["nativeReceiptVerified"], true)
+        XCTAssertEqual(captured.checks["nonMarkAndExcludedBlockUnchanged"], true)
+        let native = try XCTUnwrap(captured.native)
+        XCTAssertNotEqual(native.marker, try XCTUnwrap(captured.cancelledMarker))
+        try requireRendered(captured, marker: native.marker)
+        attachReceipt("semantic-anchor-recovery-copy-passage-receipt", captured)
+    }
+
+    private func selectRealWordAndChooseRecoveryAction(_ title: String) throws {
+        try requireHittable(sourceText)
+        sourceText.tap()
+        sourceText.doubleTap()
+        let items = app.descendants(matching: .menuItem).matching(NSPredicate(format: "label == %@", title))
+        let nextPages = app.buttons.matching(NSPredicate(format: "label == %@", "Next Page"))
+        for page in 0..<4 {
+            let target = items.firstMatch
+            if target.waitForExistence(timeout: 2), target.isHittable, items.count == 1 {
+                try tap(target)
+                return
+            }
+            guard page < 3 else { break }
+            let next = nextPages.firstMatch
+            guard next.waitForExistence(timeout: 3), next.isHittable, nextPages.count == 1 else { break }
+            try tap(next)
+        }
+        attach("semantic-anchor-recovery-menu-unavailable")
+        throw StartupFailure.admission("native-menu-action-not-hittable: " + title)
+    }
+
     private var sourceText: XCUIElement {
         app.textViews.matching(NSPredicate(format: "value == %@", fixture.text)).firstMatch
     }
     private var status: XCUIElement { app.staticTexts["pinkha.semanticAnchor.mounted-status"].firstMatch }
 
-    private func launchAndOpen(phase: String) throws {
+    private func launchAndOpen(phase: String, onPreviouslyAdmittedProfile: Bool = false) throws {
         if app.state != .notRunning { app.terminate() }
         app.launchEnvironment = environment.merging(["PINKHA_SEMANTIC_MOUNTED_PHASE": phase]) { _, next in next }
         app.launch()
@@ -149,7 +228,14 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         let home = app.descendants(matching: .any).matching(NSPredicate(
             format: "identifier == %@ OR label == %@ OR identifier == %@ OR label == %@",
             "SpaceHub", "SpaceHub", "NewSpaceButton", "NewSpaceButton")).firstMatch
-        try admitNativeStartup(home: home, phase: phase)
+        if onPreviouslyAdmittedProfile {
+            try requireHittable(home, timeout: 60)
+            guard !app.alerts["Warning"].exists else {
+                throw StartupFailure.admission("recovery-requires-original-warning-already-acknowledged")
+            }
+        } else {
+            try admitNativeStartup(home: home, phase: phase)
+        }
         var route = URLComponents()
         route.scheme = "anytype"; route.host = "object"
         route.queryItems = [URLQueryItem(name: "objectId", value: fixture.objectID),
