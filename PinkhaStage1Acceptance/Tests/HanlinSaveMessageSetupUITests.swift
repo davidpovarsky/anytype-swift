@@ -687,7 +687,17 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try wait(NSPredicate(format: "label CONTAINS %@ OR value == %@", provider, provider),
                  on: vendor, timeout: 10, message: "the owned vendor selection did not settle")
         let toggle = try originalToolToggle()
-        if toggle.value as? String == "0" { toggle.tap() }
+        let initialValue = toggle.value as? String
+        try require(initialValue == "0" || initialValue == "1", "the native switch state is unreadable")
+        if initialValue == "0" {
+            // The SwiftUI Switch element includes the label. Its default
+            // midpoint tap can miss the trailing UIKit switch in this English form.
+            let frame = toggle.frame
+            let window = app.windows.firstMatch
+            try require(window.exists && frame.width >= 44 && frame.height > 0 && window.frame.contains(frame),
+                        "the native tool switch frame is not safely tappable")
+            toggle.coordinate(withNormalizedOffset: CGVector(dx: 1 - 22 / frame.width, dy: 0.5)).tap()
+        }
         try wait(NSPredicate(format: "value == %@", "1"), on: toggle, timeout: 10,
                  message: "the native Add form did not enable tool usage")
         try tap("Save", in: form.buttons)
