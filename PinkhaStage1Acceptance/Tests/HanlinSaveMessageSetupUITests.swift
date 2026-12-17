@@ -800,7 +800,16 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
                                      in list: XCUIElement) throws -> XCUIElement {
         let row = try ownedCatalogRow(model, fixture: fixture, in: list)
         let suffix = model.catalogID.uuidString.lowercased()
-        row.swipeRight(velocity: .slow)
+        // SwiftUI also assigns the row identifier to the icon. Swipe the
+        // containing List cell so the gesture reaches the row's swipe actions.
+        let cells = list.cells.allElementsBoundByIndex.filter {
+            $0.identifier == row.identifier || $0.descendants(matching: .any)[row.identifier].firstMatch.exists
+        }
+        try require(cells.count == 1, "the owned model did not resolve to one original List cell")
+        let cell = try XCTUnwrap(cells.first)
+        try waitForReady(cell, "the owned model's original List cell is unavailable")
+        try require(cell.frame.contains(row.frame), "the owned model identity is outside its List cell")
+        cell.swipeRight(velocity: .slow)
         try tap("hanlin-model-edit-" + suffix)
         let matches = app.switches.matching(NSPredicate(format: "label == %@", "Support Tool Usage"))
         let toggle = matches.firstMatch
