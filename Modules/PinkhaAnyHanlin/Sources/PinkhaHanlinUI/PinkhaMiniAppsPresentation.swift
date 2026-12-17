@@ -166,7 +166,13 @@ private struct PinkhaMiniAppsCatalogPresentation: View {
     private func load() {
         do {
             _ = try PinkhaHanlinApplicationCatalog.shared.context()
-            content = HanlinExternalMiniAppView.embeddedPackageManagement(onDismiss: close)
+            // Retain only the dismissal handles, not this view's content state.
+            let dismissSheet = dismiss
+            let dismissHost = onDismiss
+            content = HanlinExternalMiniAppView.embeddedPackageManagement {
+                if let dismissHost { dismissHost() }
+                else { dismissSheet() }
+            }
         } catch {
             loadFailed = true
         }
