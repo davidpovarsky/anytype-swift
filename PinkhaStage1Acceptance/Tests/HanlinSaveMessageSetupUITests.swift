@@ -151,17 +151,42 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         nameField.typeText(name)
         let requestURL = try revealOriginalProviderURLField()
         requestURL.tap()
-        requestURL.typeText(endpoint + "/chat/completions")
+        let expectedURL = endpoint + "/chat/completions"
+        requestURL.typeText(expectedURL)
+        try require(nameField.value as? String == name, "the original supplier name field did not retain its input")
+        try require(requestURL.value as? String == expectedURL, "the original request URL field did not retain its input")
         let key = app.secureTextFields["Please enter the API key."].firstMatch
         try waitForReady(key, "the original secure fixture field is unavailable")
         key.tap()
         // XCTest records only the keyboard shortcut. Never query the field
         // value, print the pasteboard, or attach evidence of a credential form.
         key.typeKey("v", modifierFlags: .command)
-        try tap("Save", in: form.buttons)
+        try tapOriginalProviderSave(in: form)
         try require(form.waitForNonExistence(timeout: 10), "the original provider form did not confirm its save")
         try waitForExistence(app.staticTexts.matching(NSPredicate(format: "label == %@", name)).firstMatch,
             "the fixture provider is not visible in the original SDK vendor list")
+    }
+
+    private func tapOriginalProviderSave(in form: XCUIElement) throws {
+        let matches = form.descendants(matching: .button).matching(NSPredicate(format: "label == %@", "Save"))
+        let save = matches.firstMatch
+        try require(save.waitForExistence(timeout: 10), "Save is missing from the original provider toolbar")
+        try require(matches.count == 1, "Save is ambiguous in the original provider toolbar")
+        try wait(NSPredicate(format: "exists == true AND enabled == true"), on: save, timeout: 10,
+            message: "the original provider toolbar did not enable Save after fixture paste")
+        try require(matches.count == 1 && save.exists && save.isEnabled,
+            "the original provider Save changed before the tap")
+        if save.isHittable {
+            save.tap()
+            return
+        }
+        let frame = save.frame
+        let appFrame = app.frame
+        try require(!frame.isEmpty && !frame.isInfinite && form.frame.contains(frame) && appFrame.contains(frame),
+            "the enabled original provider Save has no visible toolbar frame")
+        app.coordinate(withNormalizedOffset: .zero)
+            .withOffset(CGVector(dx: frame.midX - appFrame.minX, dy: frame.midY - appFrame.minY))
+            .tap()
     }
 
     private func openOriginalProviderForm() throws -> XCUIElement {
