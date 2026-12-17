@@ -13,7 +13,7 @@ final class HanlinSaveMessageSetupUITests: XCTestCase {
     private var environment: [String: String] = [:]
     private var openIdentifier = ""
 
-    override func setUpWithError() throws {
+    private func prepareTest() throws {
         continueAfterFailure = false
         environment = ProcessInfo.processInfo.environment
         try require(environment["PINKHA_HANLIN_SAVE_SETUP_UI_TESTING"] == "1"
@@ -34,6 +34,7 @@ final class HanlinSaveMessageSetupUITests: XCTestCase {
     }
 
     func testOpenOriginalPreparationSheet() throws {
+        try prepareTest()
         try requireStage("open-preparation")
         try require(!app.buttons["pinkha.hanlin.close"].exists, "a Hanlin sheet is already open")
         try tapUniqueButton(openIdentifier)
@@ -44,6 +45,7 @@ final class HanlinSaveMessageSetupUITests: XCTestCase {
     }
 
     func testDismissOriginalPreparationSheet() throws {
+        try prepareTest()
         try requireStage("dismiss-preparation")
         // This is a controller sequencing witness, not a replacement for its
         // whole preparation-file hash and same-process custody validation.
@@ -58,6 +60,7 @@ final class HanlinSaveMessageSetupUITests: XCTestCase {
     }
 
     func testReopenOriginalFixtureBoundSheet() throws {
+        try prepareTest()
         try requireStage("reopen-fixture")
         let expected: String
         switch environment["PINKHA_HANLIN_SAVE_SCENARIO"] {
