@@ -30,7 +30,8 @@ import time
 import urllib.parse
 import uuid
 
-from protocol import CONTRACT, MODEL, MAX_BODY, FixtureError, Protocol, canonical, digest, require, strict_json
+from protocol import (CONTRACT, MODEL, MAX_BODY, NATIVE_CATALOG_MODE, FixtureError,
+                      Protocol, canonical, digest, require, strict_json)
 
 CONFIG_NAME = "private-config.json"
 MAX_CONNECTIONS = 8
@@ -134,6 +135,7 @@ def load_config(path: Path) -> dict:
     value = strict_json(path.read_bytes(), 16384)
     require(isinstance(value, dict) and value.get("schemaVersion") == 1
             and value.get("contract") == CONTRACT, "private_config_contract")
+    require("mode" not in value or value["mode"] == NATIVE_CATALOG_MODE, "private_config_mode")
     try:
         require(str(uuid.UUID(value["runID"])) == value["runID"], "private_config_run")
     except (KeyError, ValueError, TypeError, AttributeError):
@@ -315,7 +317,7 @@ class FixtureServer(http.server.ThreadingHTTPServer):
     def __init__(self, config: dict, config_path: Path):
         self.config = config
         self.config_path = config_path
-        self.protocol_state = Protocol(config["runID"])
+        self.protocol_state = Protocol(config["runID"], config.get("mode"))
         self.report_lock = threading.Lock()
         self.first_authentication_rejection = None
         self.connection_slots = threading.BoundedSemaphore(MAX_CONNECTIONS)
@@ -612,6 +614,7 @@ def start(args) -> None:
         root, fingerprint = generate_identity(directory, openssl)
         config = {
             "schemaVersion": 1, "contract": CONTRACT, "runID": str(uuid.uuid4()),
+            **({"mode": args.mode} if args.mode else {}),
             "privateDirectory": str(directory), "safeResultPath": str(safe_path),
             "rootCAPath": str(root), "rootCAFingerprintSHA256": fingerprint,
             "serverCertificatePath": str(directory / "server-cert.pem"),
@@ -639,6 +642,7 @@ def start(args) -> None:
                     status, reply = control_request(current, "/ready", timeout=2)
                     if status == 200 and reply == {"schema": 1, "contract": CONTRACT, "ready": True}:
                         safe_output({"schema": 1, "status": "FIXTURE_READY", "runID": current["runID"],
+                                     **({"mode": current["mode"]} if "mode" in current else {}),
                                      "rootCAFingerprintSHA256": fingerprint,
                                      "explicitTemporaryCATLSVerified": True})
                         return
@@ -665,13 +669,16 @@ def inspect_or_verify(args, *, verify: bool):
     config = load_config(Path(args.private_config).absolute())
     status, result = control_request(config, "/status")
     require(status == 200 and result.get("contract") == CONTRACT
-            and result.get("runID") == config["runID"], "status_contract")
+            and result.get("runID") == config["runID"]
+            and result.get("mode") == config.get("mode"), "status_contract")
     if args.safe_result:
         atomic_json(Path(args.safe_result).absolute(), result)
     safe_output(result)
     if verify:
+        expected_rounds = 1 if config.get("mode") == NATIVE_CATALOG_MODE else 6
         require(result.get("complete") is True and result.get("state") == "complete"
-                and result.get("phase") == 6 and result.get("responsesDelivered") == 6,
+                and result.get("phase") == expected_rounds
+                and result.get("responsesDelivered") == expected_rounds,
                 "fixture_protocol_incomplete", 409)
 
 
@@ -731,6 +738,8 @@ def main() -> int:
     begin.add_argument("--safe-result", required=True)
     begin.add_argument("--openssl")
     begin.add_argument("--max-age-seconds", type=int, default=3600)
+    begin.add_argument("--mode", choices=[NATIVE_CATALOG_MODE],
+                       help="require one denied-read turn with the exact native create/save tool schemas")
     for command in ("inspect", "verify", "stop", "_serve"):
         child = sub.add_parser(command)
         child.add_argument("--private-config", required=True)
