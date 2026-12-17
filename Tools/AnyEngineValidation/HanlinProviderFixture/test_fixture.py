@@ -20,7 +20,8 @@ import uuid
 
 import fixture
 from protocol import (ALLOW_CALL, CANCEL_CALL, CANCEL_MESSAGE, CONTRACT, CREATE_SCHEMA,
-                      CREATE_TOOL, MARKERS, MODEL, PROMPTS, READ_CALL, READ_SCHEMA, READ_TOOL,
+                      CREATE_TOOL, MARKERS, MODEL, NATIVE_CATALOG_MODE, PROMPTS, READ_CALL, READ_SCHEMA,
+                      READ_TOOL, SAVE_SCHEMA, SAVE_TOOL,
                       FixtureError, Protocol, canonical, digest, require, strict_json, text_chunks, tool_chunks)
 
 SCENARIO = {
@@ -40,6 +41,15 @@ def tools(read: bool = True) -> list:
 
 def request(messages: list, read: bool = True) -> dict:
     return {"model": MODEL, "stream": True, "tools": tools(read), "messages": copy.deepcopy(messages)}
+
+
+def native_catalog_request() -> dict:
+    value = request([user(PROMPTS[0])], read=False)
+    value["tools"].append({"type": "function", "function": {
+        "name": SAVE_TOOL, "parameters": copy.deepcopy(SAVE_SCHEMA), "strict": False,
+    }})
+    value.update(max_tokens=4096, stream_options={"include_usage": True}, tool_choice="auto")
+    return value
 
 
 def user(prompt: str) -> dict:
@@ -237,7 +247,74 @@ class ProtocolControls(unittest.TestCase):
         self.assertFalse(CANCEL_MESSAGE.encode() in encoded)
 
 
-class HTTPSControls(unittest.TestCase):
+class NativeCatalogFirstRound(unittest.TestCase):
+    def prepared(self, mode=NATIVE_CATALOG_MODE):
+        state = Protocol(str(uuid.uuid4()), mode)
+        state.register(canonical(SCENARIO))
+        return state
+
+    def test_requires_completed_sse_delivery_and_preserves_default(self):
+        value = native_catalog_request()
+        historical = self.prepared(None)
+        with self.assertRaisesRegex(FixtureError, "tool_alias"):
+            historical.accept(canonical(value))
+        self.assertNotIn("mode", historical.summary())
+
+        state = self.prepared()
+        phase, chunks = state.accept(canonical(value))
+        self.assertEqual(phase, 0)
+        self.assertEqual(chunks, text_chunks(MARKERS[0], identifier="chatcmpl-pinkha-denied"))
+        self.assertFalse(state.summary()["complete"])
+        state.response_delivered(phase)
+        status = state.summary()
+        self.assertEqual(status["mode"], NATIVE_CATALOG_MODE)
+        self.assertTrue(status["complete"])
+        self.assertEqual((status["phase"], status["providerRequests"], status["responsesDelivered"]), (1, 1, 1))
+        self.assertFalse(status["registeredObjectCompared"])
+        self.assertFalse(status["registeredSpaceCompared"])
+        self.assertEqual(status["requestMetadata"][0]["toolCallCount"], 0)
+        self.assertEqual(status["requestMetadata"][0]["toolResultCount"], 0)
+        self.assertFalse(state.issued)
+        self.assertFalse(state.result_hashes)
+        with self.assertRaisesRegex(FixtureError, "provider_round_overflow"):
+            state.accept(canonical(value))
+        self.assertFalse(state.summary()["complete"])
+
+    def test_catalog_requires_exact_native_tools_and_no_read(self):
+        wrong_alias = native_catalog_request()
+        wrong_alias["tools"][1] = tools(read=True)[1]
+        wrong_schema = native_catalog_request()
+        wrong_schema["tools"][1]["function"]["parameters"]["properties"]["markdown"]["maxLength"] -= 1
+        missing_save = native_catalog_request()
+        missing_save["tools"].pop()
+        extra_field = native_catalog_request()
+        extra_field["tools"][1]["function"]["guarantee"] = "write"
+        for value, code in ((wrong_alias, "tool_alias"), (wrong_schema, "tool_schema"),
+                            (missing_save, "save_tool_unavailable"), (extra_field, "tool_function_fields")):
+            with self.subTest(code=code), self.assertRaisesRegex(FixtureError, code):
+                self.prepared().accept(canonical(value))
+
+    def test_rejects_extra_wire_fields_execution_choice_and_historical_messages(self):
+        unknown = native_catalog_request()
+        unknown["unverified_option"] = True
+        forced = native_catalog_request()
+        forced["tool_choice"] = {"type": "function", "function": {"name": SAVE_TOOL}}
+        history = native_catalog_request()
+        history["messages"].insert(0, {"role": "assistant", "content": "Earlier reply"})
+        trace = native_catalog_request()
+        trace["messages"].insert(0, call("invented", CREATE_TOOL, {"title": "Unused"}))
+        canary = native_catalog_request()
+        canary["messages"].insert(0, {"role": "system", "content": SCENARIO["selectedText"]})
+        for value, code in ((unknown, "native_catalog_request_fields"), (forced, "native_catalog_tool_choice"),
+                            (history, "unexpected_native_catalog_history"),
+                            (trace, "unexpected_native_catalog_history"),
+                            (canary, "source_disclosed_before_read_result")):
+            with self.subTest(code=code), self.assertRaisesRegex(FixtureError, code):
+                self.prepared().accept(canonical(value))
+
+
+class HTTPSFixtureCase(unittest.TestCase):
+    mode = None
     @classmethod
     def setUpClass(cls):
         cls.private = tempfile.TemporaryDirectory(prefix="pinkha-fixture-tests-private-")
@@ -259,6 +336,8 @@ class HTTPSControls(unittest.TestCase):
 
     def setUp(self):
         self.config = dict(self.base); self.config["runID"] = str(uuid.uuid4())
+        if self.mode:
+            self.config["mode"] = self.mode
         self.server = fixture.FixtureServer(self.config, Path(self.private.name) / fixture.CONFIG_NAME)
         self.thread = threading.Thread(target=self.server.serve_forever, kwargs={"poll_interval": 0.02})
         self.thread.start()
@@ -282,6 +361,29 @@ class HTTPSControls(unittest.TestCase):
         self.assertTrue(response.getheader("Content-Length") == str(len(content)))
         return response.status, content, response.getheader("Content-Type")
 
+
+class NativeCatalogHTTPSControls(HTTPSFixtureCase):
+    mode = NATIVE_CATALOG_MODE
+
+    def test_actual_https_first_round_delivers_marker_and_safe_counters(self):
+        status, _, _ = self.http("POST", "/__fixture/scenario", canonical(SCENARIO), self.config["controlToken"])
+        self.assertEqual(status, 201)
+        status, body, content_type = self.http("POST", "/v1/chat/completions",
+                                               canonical(native_catalog_request()), self.config["modelKey"])
+        self.assertEqual((status, content_type), (200, "text/event-stream; charset=utf-8"))
+        self.assertEqual(body, b"".join(text_chunks(MARKERS[0], identifier="chatcmpl-pinkha-denied")))
+        status, body, _ = self.http("GET", "/__fixture/status", token=self.config["controlToken"])
+        self.assertEqual(status, 200)
+        result = strict_json(body)
+        self.assertTrue(result["complete"])
+        self.assertEqual(result["mode"], NATIVE_CATALOG_MODE)
+        self.assertEqual((result["providerRequests"], result["responsesDelivered"]), (1, 1))
+        self.assertTrue(all(result["checks"].values()))
+        self.assertNotIn(SCENARIO["selectedText"].encode(), body)
+        self.assertNotIn(SCENARIO["unselectedText"].encode(), body)
+
+
+class HTTPSControls(HTTPSFixtureCase):
     def test_default_untrusted_root_is_rejected_then_explicit_ca_succeeds(self):
         other = http.client.HTTPSConnection("127.0.0.1", self.server.server_port, timeout=3)
         try:
@@ -410,8 +512,8 @@ if __name__ == "__main__":
     args = parser.parse_args()
     OPENSSL = args.openssl or shutil.which("openssl")
     if OPENSSL is None: raise SystemExit("openssl_unavailable")
-    suite = unittest.TestSuite([unittest.defaultTestLoader.loadTestsFromTestCase(ProtocolControls),
-                               unittest.defaultTestLoader.loadTestsFromTestCase(HTTPSControls)])
+    suite = unittest.TestSuite(unittest.defaultTestLoader.loadTestsFromTestCase(case) for case in
+                              (ProtocolControls, HTTPSControls, NativeCatalogFirstRound, NativeCatalogHTTPSControls))
     started = time.monotonic()
     outcome = unittest.TextTestRunner(verbosity=2).run(suite)
     fixture.atomic_json(Path(args.result), {
