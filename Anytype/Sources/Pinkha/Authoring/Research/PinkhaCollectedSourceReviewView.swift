@@ -149,9 +149,6 @@ struct PinkhaCollectedSourceReviewView: View {
             }
         } header: {
             Text(tr("הטקסט שנשמר", "Retained text"))
-        } footer: {
-            Text(tr("זהו הקטע שנאסף למסמך. התצוגה אינה טוענת מהדורה חדשה.",
-                    "This is the excerpt collected with the document. This view does not load a new edition."))
         }
         .accessibilityIdentifier("pinkha-saved-excerpt-text")
     }

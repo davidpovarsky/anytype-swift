@@ -133,28 +133,22 @@ final class PinkhaMiniAppsCoordinator {
                     let controller = PinkhaMiniAppsPresentation.makePicker(store: store, source: context.source,
                         inputs: context.inputs,
                         operation: context.source.selection?.text.isEmpty == false ? .replaceSelection : .insert,
-                        callbacks: PinkhaMiniAppsContext.callbacks,
                         header: PinkhaMiniAppsEntry.windowHeader, searchField: PinkhaMiniAppsEntry.appSearch,
                         authorize: { [weak self, weak editor] in
                             guard let self, let editor else { throw PinkhaMiniAppsError.documentUnavailable }
                             try self.validate(lease, editor: editor)
                         },
-                        onOpen: { [weak self, weak editor] url in
-                            guard let self, let editor, (try? self.validate(lease, editor: editor)) != nil else { return }
-                            UIApplication.shared.open(url, options: [:]) { opened in
-                                guard !opened else { return }
-                                Task { @MainActor in
-                                    guard (try? self.validate(lease, editor: editor)) != nil else { return }
-                                    if let presentation = editor.presentedViewController {
-                                        presentation.dismiss(animated: true) {
-                                            guard (try? self.validate(lease, editor: editor)) != nil else { return }
-                                            self.show(error: PinkhaMiniAppsError.companionMissing, on: editor)
-                                        }
-                                    } else {
-                                        self.show(error: PinkhaMiniAppsError.companionMissing, on: editor)
-                                    }
-                                }
+                        onOpen: { [weak self, weak editor] requestID in
+                            guard let self, let editor, (try? self.validate(lease, editor: editor)) != nil,
+                                  editor.presentedViewController == nil else { return false }
+                            let destination = PinkhaMiniAppsPresentation.makeDestination(requestID: requestID, store: store) {
+                                [weak self, weak editor] in
+                                guard let self, let editor, (try? self.validate(lease, editor: editor)) != nil else { return }
+                                self.consume(editor: editor)
                             }
+                            self.track(destination)
+                            editor.present(destination, animated: true)
+                            return true
                         })
                     track(controller)
                     editor.present(controller, animated: true)

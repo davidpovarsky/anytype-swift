@@ -49,9 +49,6 @@ struct PinkhaResearchSourceQuestionsView: View {
                                 style: .caption1Regular)
                         .textSelection(.enabled)
                         .foregroundStyle(Color.Text.secondary)
-                } footer: {
-                    Text(tr("הקישורים למראה המקום במסמך הנוכחי. קישור למסמך כולו חל על כל הקושיות שבמסמך.",
-                            "Links for this reference in the current document. A document-wide link applies to every question in that document."))
                 }
                 filterControls
                 linkedQuestions
@@ -152,9 +149,6 @@ struct PinkhaResearchSourceQuestionsView: View {
             }
         } header: {
             Text(tr("סינון קושיות המקור", "Filter this source's questions"))
-        } footer: {
-            Text(tr("המסננים המקומיים חלים רק על הקושיות המקושרות למקור הזה במסמך הנוכחי. הם נפרדים ממסנני הלוח.",
-                    "These local filters apply only to this source's linked questions in the current document. They are separate from the board filters."))
         }
     }
 

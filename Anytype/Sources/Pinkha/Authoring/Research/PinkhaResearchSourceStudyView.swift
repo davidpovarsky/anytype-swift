@@ -937,19 +937,8 @@ struct PinkhaResearchSourceStudyView: View {
                                 Button(tr("ניקוי החיפוש", "Clear search")) { _ = clearAction?.invoke() }
                                     .accessibilityIdentifier("pinkha-source-study-search-clear")
                                 if !sources.isEmpty && navigation.matchingSavedIDs.isEmpty {
-                                    Text(tr("התוצאות הן קישורים ללא טקסט שמור; אין קטע שמור שאפשר ללמוד מתוך חיפוש זה.",
-                                            "These matches are links without saved text; this search has no saved capture to study."))
+                                    Text(tr("התאמות ללא טקסט שמור", "Matches without saved text"))
                                         .accessibilityIdentifier("pinkha-source-study-matches-link-only")
-                                }
-                            } footer: {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(tr("החיפוש כולל את שמות המקורות, המהדורות והטקסט שנשמר בקבוצה.",
-                                            "Search includes source names, editions and text saved in this group."))
-                                    if !navigation.matchingSavedIDs.isEmpty
-                                        && !navigation.matchingSavedIDs.contains(index.originSourceID) {
-                                        Text(tr("לימוד ההתאמות יתחיל בקטע השמור הראשון שתואם לחיפוש.",
-                                                "Studying these matches starts at the first matching saved capture."))
-                                    }
                                 }
                             }
                         }
@@ -1116,8 +1105,8 @@ struct PinkhaResearchSourceStudyView: View {
         } header: {
             Text(tr("קריאת הקטעים השמורים בקבוצה", "Read saved excerpts in this group"))
         } footer: {
-            Text(tr("\(presentation.savedCount) קטעים שמורים מתוך \(presentation.totalCount) מקורות בקבוצה. \(presentation.linkOnlyCount) קישורים ללא טקסט שמור נפתחים מרשימת המקורות.",
-                    "\(presentation.savedCount) saved excerpts among \(presentation.totalCount) collected sources. \(presentation.linkOnlyCount) links without saved text can be opened from the source list."))
+            Text(tr("\(presentation.savedCount)/\(presentation.totalCount) קטעים שמורים · \(presentation.linkOnlyCount) קישורים בלבד",
+                    "\(presentation.savedCount)/\(presentation.totalCount) saved excerpts · \(presentation.linkOnlyCount) links only"))
         }
     }
 }
@@ -1197,9 +1186,6 @@ private struct PinkhaResearchSourceStudyComparisonChooser: View {
                     }
                 } header: {
                     Text(tr("לכידות נוספות לפי סדר האיסוף", "Other captures in collected order"))
-                } footer: {
-                    Text(tr("החיפוש משנה רק את הרשימה. גם הלכידות המוסתרות והקישורים ללא טקסט משתתפים באימות הקבוצה המלאה. ההשוואה אינה משנה את המקורות השמורים.",
-                            "Search changes only this list. Hidden captures and links without text still participate in full-group validation. Comparison does not change saved sources."))
                 }
             }
             .listStyle(.insetGrouped)

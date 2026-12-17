@@ -1,5 +1,6 @@
 import UIKit
 import SwiftUI
+import PinkhaHanlinUI
 
 @MainActor
 enum PinkhaMiniAppsEntry {
@@ -62,5 +63,22 @@ enum PinkhaMiniAppsEntry {
             responder = current.next
         }
         return nil
+    }
+}
+
+@MainActor
+struct PinkhaMiniAppsSettingsRow: View {
+    @State private var showsCatalog = false
+
+    var body: some View {
+        SettingsSectionItemView(
+            name: PinkhaMiniAppsStrings.title,
+            imageAsset: .X24.experimentalFeatures,
+            onTap: { showsCatalog = true }
+        )
+        .accessibilityIdentifier("pinkha.miniapps.settings")
+        .fullScreenCover(isPresented: $showsCatalog) {
+            PinkhaMiniAppsPresentation.catalog()
+        }
     }
 }

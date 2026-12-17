@@ -129,9 +129,6 @@ struct PinkhaResearchQuestionReviewView: View {
                         ProgressView(tr("מסיר את הקושיה…", "Removing question…"))
                             .accessibilityIdentifier("pinkha-question-removing")
                     }
-                } footer: {
-                    Text(tr("ההסרה כוללת את הקושיה והתירוץ שלה. הטקסט בבלוק והקשרים למקורות נשמרים.",
-                            "Removal includes this question and its resolution. The block text and source links are preserved."))
                 }
             }
             .navigationTitle(tr("הקושיה והתירוץ", "Question and resolution"))

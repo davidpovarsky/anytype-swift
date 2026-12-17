@@ -61,9 +61,6 @@ struct PinkhaResearchTopicQuestionsView: View {
                         Button(tr("ביטול הקריאה", "Cancel read")) { retire() }
                             .accessibilityIdentifier("pinkha-topic-questions-cancel")
                     }
-                } footer: {
-                    Text(tr("הקריאה כוללת את כל הקושיות המקושרות במסמך, לרבות קושיות שנפתרו. המסננים המקומיים למטה משפיעים על הרשימה בלבד; מסנני הלוח אינם מועתקים לכאן. קישור למסמך כולו חל על כל קושיותיו; ההתאמה היא למראה המקום, ולא למהדורה מסוימת.",
-                            "The read includes all linked questions in this document, including resolved questions. The local filters below affect only this list; the board's filters are not copied here. A document-wide link applies to every question; matching uses the canonical reference, not a particular edition."))
                 }
                 if let projection {
                     sharedQuestionControls(projection)
@@ -166,12 +163,6 @@ struct PinkhaResearchTopicQuestionsView: View {
                 .accessibilityIdentifier("pinkha-topic-questions-clear-filters")
         } header: {
             Text(tr("סינון הרשימה הזאת", "Filter this list"))
-        } footer: {
-            Text(overlap.mode == .sharedQuestions
-                ? tr("החיפוש, הסוג והמצב מסננים את הקושיות המשותפות למקורות שנבחרו. מסנן לכידה יחידה אינו חל במצב הזה. כל המקורות, הכיסוי והקישורים נשמרים לבדיקה החוזרת לפני פתיחה.",
-                     "Search, kind and resolution state filter the questions shared by the selected sources. The single-capture filter does not apply in this mode. All captures, coverage and links remain available for the fresh check before opening.")
-                : tr("החיפוש בודק את טקסט הקושיה והתירוץ. בחירת מקור מסננת לפי הלכידה שנבחרה, ושומרת גם את שאר המקורות התואמים בכל קושיה. נתוני הכיסוי וכל הקישורים נשארים מלאים; פתיחת קושיה בודקת אותם מחדש.",
-                     "Search matches question and resolution text. Selecting a capture filters by that saved capture and keeps the other matching sources on each question. Coverage and link data remain complete; opening a question checks them again."))
         }
         .disabled(state.isOpening || state.isLoading || model.isLoading || model.isSaving
                   || !canPresentQuestion)
@@ -228,9 +219,6 @@ struct PinkhaResearchTopicQuestionsView: View {
             }
         } header: {
             Text(tr("לימוד משותף מכמה מקורות", "Study questions shared by sources"))
-        } footer: {
-            Text(tr("מוצגות רק קושיות שנצפה עבורן קישור לכל מקור שנבחר בקריאה הזאת. קישור למסמך כולו נחשב כפי שהוא, ואינו הוכחה לקישור ישיר לקטע הקושיה. קישורים שאינם זמינים עלולים להסתיר התאמות; הכיסוי נשאר מלא.",
-                    "Only questions with an observed link for every selected source in this read are shown. A whole-document link keeps that scope and does not prove a direct link to the question's excerpt. Unavailable links may hide matches; coverage remains complete."))
         }
         .disabled(!overlap.isCurrent(projection.id) || state.isOpening || state.isLoading
                   || model.isLoading || model.isSaving || !canPresentQuestion)
@@ -367,9 +355,6 @@ struct PinkhaResearchTopicQuestionsView: View {
             }
         } header: {
             Text(tr("המקורות שנבדקו", "Captures checked"))
-        } footer: {
-            Text(tr("הסדר והמקורות החוזרים נשמרים. ספירת קישורים שאינם זמינים היא לכל מקור בנפרד. הבדיקה מוגבלת למסמך הזה.",
-                    "Capture order and repeated sources are preserved. Unavailable links are counted separately for each capture. This review covers only this document."))
         }
     }
 

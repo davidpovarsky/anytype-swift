@@ -2,6 +2,8 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+	<key>SharedKeychainAccessGroup</key>
+	<string>$(AppIdentifierPrefix)com.itorah.shared.credentials</string>
 	<key>PinkhaNativeAppGroup</key>
 	<string>$(PINKHA_NATIVE_APP_GROUP)</string>
 	<key>AmplitudeApiKey</key>
@@ -82,6 +84,10 @@
 	<string>Network access. Non-localized value</string>
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Microphone access. Non-localized value</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>Mini apps display photos and albums you choose.</string>
+	<key>NSAlarmKitUsageDescription</key>
+	<string>Mini apps schedule system alarms only when you request them.</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>Photo Library access. Non-localized value</string>
 	<key>NSContactsUsageDescription</key>

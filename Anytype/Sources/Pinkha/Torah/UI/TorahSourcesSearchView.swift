@@ -150,7 +150,6 @@ struct TorahSourcesSearchContentView: View {
         case .idle:
             EmptyStateView(
                 title: Loc.Pinkha.Torah.searchPrompt,
-                subtitle: Loc.Pinkha.Torah.searchDescription,
                 style: .plain
             )
             .accessibilityElement(children: .contain)

@@ -526,9 +526,6 @@ struct PinkhaResearchWorkspaceView: View {
                     .accessibilityIdentifier("pinkha-drop-clear")
             } header: {
                 Text(tr("מקורות שנגררו", "Dropped sources"))
-            } footer: {
-                Text(tr("כל מקור נאסף רק באישור נפרד. ניקוי הרשימה משאיר את המקורות שכבר נאספו בסל.",
-                        "Review and confirm each source separately. Clearing this list keeps sources already collected in the basket."))
             }
             .accessibilityIdentifier("pinkha-source-drop-review")
         } else if model.hasSourceDrop {
@@ -851,9 +848,6 @@ struct PinkhaResearchWorkspaceView: View {
             }
         } header: {
             Text(tr("ציטוטים לכתיבה", "Quotations for writing"))
-        } footer: {
-            Text(tr("זהו סדר הכנה בלבד. כל ציטוט מוכנס בפעולה נפרדת למקום ההכנסה המקורי; אין הכנסה אוטומטית או הבטחה לסדר הבלוקים במסמך.",
-                    "This is a preparation order. Each quotation requires its own action at the original insertion location; there is no automatic insertion or guarantee of document block order."))
         }
         .accessibilityIdentifier("pinkha-quote-plan")
     }

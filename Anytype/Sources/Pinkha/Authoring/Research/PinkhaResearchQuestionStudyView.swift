@@ -642,9 +642,6 @@ private struct PinkhaResearchQuestionStudyIndexView: View {
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-question-study-filter-error")
                     }
-                } footer: {
-                    Text(tr("מופיעות כאן רק הקושיות שנכללו בפתיחת הסבב, בסדר המקורי שלהן.",
-                            "Only the questions captured when this working set opened appear here, in their original order."))
                 }
                 Section(tr("סינון בסבב", "Filter this working set")) {
                     TextField(tr("חיפוש בקושיה ובתירוץ", "Search question and resolution"), text: Binding(
