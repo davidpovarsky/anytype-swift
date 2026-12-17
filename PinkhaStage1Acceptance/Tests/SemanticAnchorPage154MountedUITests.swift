@@ -156,11 +156,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         XCTAssertTrue(sheet.waitForExistence(timeout: 15))
         XCTAssertEqual(sheets.count, 1)
         XCTAssertFalse(app.alerts.staticTexts["Create an anchor for this text?"].exists)
-        // This original search sheet uses interactive dismissal. Its onDismiss
-        // retires the prepared selection; do not tap a result or commit a link.
-        sheet.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.03))
-            .press(forDuration: 0.05, thenDragTo:
-                sheet.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.85)))
+        try dismissRecoverySourcePicker(sheet)
         XCTAssertTrue(sheet.waitForNonExistence(timeout: 15))
         try waitForPhase("CANCELLED_UNCHANGED")
         let cancelled = try currentReceipt()
@@ -192,6 +188,34 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         XCTAssertNotEqual(native.marker, try XCTUnwrap(captured.cancelledMarker))
         try requireRendered(captured, marker: native.marker)
         attachReceipt("semantic-anchor-recovery-copy-passage-receipt", captured)
+    }
+
+    private func dismissRecoverySourcePicker(_ sheet: XCUIElement) throws {
+        let panel = sheet.frame
+        let viewport = app.frame
+        guard !panel.isEmpty, !panel.isInfinite, viewport.contains(panel) else {
+            XCTFail("The native source picker has no valid frame inside the app")
+            return
+        }
+        let leftMargin = panel.minX - viewport.minX
+        let rightMargin = viewport.maxX - panel.maxX
+        let outsideX = rightMargin >= leftMargin
+            ? panel.maxX + rightMargin / 2
+            : viewport.minX + leftMargin / 2
+        let outside = CGPoint(x: outsideX, y: panel.midY)
+        let dismissRegions = app.otherElements.matching(NSPredicate(
+            format: "identifier == %@ AND label == %@", "PopoverDismissRegion", "dismiss popup"))
+        // The centered iPad presentation exposes UIKit's outside dismissal area.
+        if max(leftMargin, rightMargin) >= 44,
+           viewport.contains(outside), !panel.contains(outside),
+           dismissRegions.allElementsBoundByIndex.contains(where: { $0.exists && $0.frame.contains(outside) }) {
+            app.coordinate(withNormalizedOffset: .zero)
+                .withOffset(CGVector(dx: outside.x - viewport.minX, dy: outside.y - viewport.minY))
+                .tap()
+            if sheet.waitForNonExistence(timeout: 4) { return }
+        }
+        // A full-width sheet uses the same native pull-down as the source continuation.
+        try dismissSemanticSourceSheet()
     }
 
     private func selectRealWordAndChooseRecoveryAction(_ title: String) throws {
