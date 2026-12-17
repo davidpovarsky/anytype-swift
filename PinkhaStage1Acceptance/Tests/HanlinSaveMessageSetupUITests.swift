@@ -758,7 +758,8 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
                             URLQueryItem(name: "objectId", value: fixture.objectID)]
         XCUIDevice.shared.system.open(try XCTUnwrap(route.url))
         let editorID = "pinkha-ui27-editor:\(fixture.spaceID):\(fixture.objectID)"
-        try waitForReady(app.otherElements[editorID].firstMatch, "the owned fixture editor did not mount", timeout: 45)
+        let editor = app.otherElements.matching(NSPredicate(format: "identifier == %@", editorID)).firstMatch
+        try waitForReady(editor, "the owned fixture editor did not mount", timeout: 45)
         try tap("pinkha.hanlin.open")
         let pickerID = "hanlin-composer-model-picker"
         let picker = app.buttons[pickerID].firstMatch
