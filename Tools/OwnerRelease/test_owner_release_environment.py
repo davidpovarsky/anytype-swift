@@ -1,8 +1,4 @@
-"""Five new offline native-environment boundaries; no product command executes.
-
-The original twelve-test module is imported only for its unchanged request/data
-helpers. The approved command selects only the five methods in this class.
-"""
+"""Offline owner release command and native environment tests."""
 import copy
 import hashlib
 import json
@@ -44,6 +40,7 @@ def settings_fixture(request):
             "PRODUCT_BUNDLE_IDENTIFIER":request["ownerDecision"]["bundleIDs"][target],
             "DEVELOPMENT_TEAM":K.TEAM,"CODE_SIGN_STYLE":"Manual",
             "MARKETING_VERSION":request["version"],"CURRENT_PROJECT_VERSION":request["build"],
+            "IPHONEOS_DEPLOYMENT_TARGET":K.DEPLOYMENT_TARGETS[target],
             "PROVISIONING_PROFILE_SPECIFIER":request["profiles"][target]["uuid"],
             "CODE_SIGN_IDENTITY":K.CERTIFICATE,"SDK_NAME":"iphoneos27.0",
             "CODE_SIGN_ENTITLEMENTS":K.SOURCE_ENTITLEMENTS.get(target,""),
@@ -151,10 +148,31 @@ class ReleaseEnvironmentTests(unittest.TestCase):
             self.assertEqual(calls[0]["argv"],["xcodebuild","-resolvePackageDependencies","-project",
                 str(source/"Anytype.xcodeproj"),"-scheme","Anytype","-clonedSourcePackagesDirPath",
                 str(root/"dependency-work/SourcePackages"),"-onlyUsePackageVersionsFromResolvedFile"])
-            self.assertEqual(calls[2]["argv"],[str(value) for value in R.archive_command(execution,request)])
-            self.assertEqual(calls[1]["argv"][-2:],["-showBuildSettings","-json"])
-            self.assertNotIn("-resultBundlePath",calls[1]["argv"])
-            self.assertNotIn("-archivePath",calls[1]["argv"])
+            project = ["xcodebuild", "-project", str(source / "Anytype.xcodeproj")]
+            shared_options = [
+                "-configuration", "Release-MiniAppsOwner", "-sdk", "iphoneos",
+                "-clonedSourcePackagesDirPath", str(root / "dependency-work/SourcePackages"),
+                "-disableAutomaticPackageResolution", "-onlyUsePackageVersionsFromResolvedFile",
+                "-hideShellScriptEnvironment",
+                "DEVELOPMENT_TEAM=" + K.TEAM, "CODE_SIGN_STYLE=Manual", "CODE_SIGN_IDENTITY=" + K.CERTIFICATE,
+                "MARKETING_VERSION=1.2.3", "CURRENT_PROJECT_VERSION=17", "ARCHS=arm64", "ONLY_ACTIVE_ARCH=NO",
+                "PINKHA_OWNER_APP_PROFILE=00000000-0000-0000-0000-000000000000",
+                "PINKHA_OWNER_SHARE_PROFILE=00000000-0000-0000-0000-000000000001",
+                "PINKHA_OWNER_NOTIFICATION_PROFILE=00000000-0000-0000-0000-000000000002",
+                "PINKHA_OWNER_WIDGET_PROFILE=00000000-0000-0000-0000-000000000003",
+            ]
+            self.assertEqual(calls[1]["argv"], project + [
+                "-target", "Anytype", "-target", "AnytypeShareExtension",
+                "-target", "AnytypeNotificationServiceExtension", "-target", "AnytypeWidgetExtension",
+                *shared_options,
+                f"OBJROOT={root / 'settings-work/intermediates'}", f"SYMROOT={root / 'settings-work/products'}",
+                f"SHARED_PRECOMPS_DIR={root / 'settings-work/precompiled'}", "-showBuildSettings", "-json",
+            ])
+            self.assertEqual(calls[2]["argv"], project + [
+                "-scheme", "Anytype", "-destination", "generic/platform=iOS",
+                "-derivedDataPath", str(root / "derived"), "-archivePath", str(root / "Anytype.xcarchive"),
+                "-resultBundlePath", str(root / "archive.xcresult"), *shared_options, "archive",
+            ])
             for row in calls:
                 self.assertEqual({key:row["environment"][key] for key in R.NATIVE_BUILD_ENVIRONMENT},
                                  R.NATIVE_BUILD_ENVIRONMENT)
@@ -163,6 +181,18 @@ class ReleaseEnvironmentTests(unittest.TestCase):
                              [R.NATIVE_BUILD_ENVIRONMENT]*3)
             self.assertIs(execution.commands.environment,original_environment)
             self.assertFalse((root/"Anytype.xcarchive").exists())
+
+    def test_duplicate_profile_uuid_refuses_before_xcodebuild(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            request = native_request()
+            request["profiles"]["Anytype"]["uuid"] = "00000000-0000-0000-0000-00000000000A"
+            request["profiles"]["AnytypeShareExtension"]["uuid"] = request["profiles"]["Anytype"]["uuid"].lower()
+            execution = fixture_execution(root, root, request)
+            for command in (R.build_settings, R.archive_command):
+                with self.assertRaisesRegex(ValueError, "distinct provisioning profile UUID"):
+                    command(execution, request)
+            self.assertEqual(execution.commands.calls, [])
 
     def test_unbound_or_mutated_xcode_environment_refuses_before_owner_run(self):
         with tempfile.TemporaryDirectory() as directory:
