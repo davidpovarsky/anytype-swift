@@ -402,8 +402,21 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
     }
 
     private func exportFixtureCatalogRows(_ labels: [String], list: XCUIElement) throws {
-        let prefix = "hanlin-model-row-"
         var records: [[String: String]] = []
+        let ids = try readOriginalCatalogIDs(for: labels, in: list)
+        for (label, id) in zip(labels, ids) {
+            records.append(["catalogID": id.uuidString, "displayName": label])
+        }
+        try tap("hanlin-models-done")
+        let evidence = XCTAttachment(data: try JSONEncoder().encode(records), uniformTypeIdentifier: "public.json")
+        evidence.name = "hanlin-original-catalog-fixture-models"
+        evidence.lifetime = .keepAlways
+        add(evidence)
+    }
+
+    private func readOriginalCatalogIDs(for labels: [String], in list: XCUIElement) throws -> [UUID] {
+        let prefix = "hanlin-model-row-"
+        var ids: [UUID] = []
         for (index, label) in labels.enumerated() {
             let search = try revealOriginalModelCatalogSearch(in: list)
             search.tap()
@@ -421,15 +434,11 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
             let identifier = try XCTUnwrap(UUID(uuidString: suffix))
             try require(suffix == identifier.uuidString.lowercased(),
                 "the SDK row did not expose its original canonical UUID")
-            records.append(["catalogID": identifier.uuidString, "displayName": label])
+            ids.append(identifier)
         }
-        try require(Set(records.compactMap { $0["catalogID"] }).count == 2,
+        try require(Set(ids).count == 2,
             "the visible catalog records did not have distinct original UUIDs")
-        try tap("hanlin-models-done")
-        let evidence = XCTAttachment(data: try JSONEncoder().encode(records), uniformTypeIdentifier: "public.json")
-        evidence.name = "hanlin-original-catalog-fixture-models"
-        evidence.lifetime = .keepAlways
-        add(evidence)
+        return ids
     }
 
     private func revealOriginalModelCatalogSearch(in list: XCUIElement) throws -> XCUIElement {
@@ -583,18 +592,10 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
             "expected two unambiguous, original catalog records for the admitted fixture model")
         try require(app.state == .runningForeground, "the prepared original app must already be foreground")
 
-        try tapOriginalChannelsSettings()
-        try tap("pinkha.hanlin.settings.models", in: app.descendants(matching: .any))
-        try waitForExistence(app.descendants(matching: .any)["hanlin-models-list"].firstMatch,
-            "the original SDK Models screen did not open")
-        for model in fixture.models {
-            let catalogRow = app.descendants(matching: .any)
-                .matching(identifier: "hanlin-model-row-" + model.catalogID.uuidString.lowercased()).firstMatch
-            try waitForExistence(catalogRow, "the supplied UUID does not resolve to a native catalog row")
-            try require(catalogRow.label.contains(model.displayName)
-                || catalogRow.staticTexts.matching(NSPredicate(format: "label == %@", model.displayName)).firstMatch.exists,
-                "the catalog row does not have the display label supplied for its UUID")
-        }
+        let catalog = try openOriginalModels()
+        let nativeIDs = try readOriginalCatalogIDs(for: labels, in: catalog)
+        try require(nativeIDs == fixture.models.map(\.catalogID),
+            "the exact catalog display labels did not resolve to their supplied native UUIDs")
         try tap("hanlin-models-done")
         try require(app.descendants(matching: .any)["hanlin-models-list"].firstMatch
             .waitForNonExistence(timeout: 10), "the original Settings catalog did not dismiss")
@@ -613,7 +614,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         route.queryItems = [URLQueryItem(name: "spaceId", value: fixture.spaceID),
                             URLQueryItem(name: "objectId", value: fixture.objectID)]
         XCUIDevice.shared.system.open(try XCTUnwrap(route.url))
-        let editorID = "pinkha-ui27-editor:(fixture.spaceID):(fixture.objectID)"
+        let editorID = "pinkha-ui27-editor:\(fixture.spaceID):\(fixture.objectID)"
         let editor = app.otherElements.matching(NSPredicate(format: "identifier == %@", editorID)).firstMatch
         try waitForReady(editor, "the original fixture document did not mount", timeout: 45)
         try tap("pinkha.hanlin.open")
