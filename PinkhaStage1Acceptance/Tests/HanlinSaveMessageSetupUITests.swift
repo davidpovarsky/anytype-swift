@@ -404,18 +404,19 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
     private func exportFixtureCatalogRows(_ labels: [String], list: XCUIElement) throws {
         let prefix = "hanlin-model-row-"
         var records: [[String: String]] = []
-        for label in labels {
-            let search = list.searchFields.firstMatch
-            try waitForReady(search, "the original model catalog search is unavailable")
+        for (index, label) in labels.enumerated() {
+            let search = try revealOriginalModelCatalogSearch(in: list)
             search.tap()
-            search.typeKey("a", modifierFlags: .command)
+            if index > 0 {
+                let previousLabel = labels[index - 1]
+                try require(search.value as? String == previousLabel,
+                    "the original model catalog search did not retain its previous filter")
+                search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: previousLabel.count))
+            }
             search.typeText(label)
-            let rows = app.descendants(matching: .any).matching(NSPredicate(
-                format: "identifier BEGINSWITH %@ AND label CONTAINS %@", prefix, label))
-            let row = rows.firstMatch
-            try waitForExistence(row, "one of the prepared original catalog rows is unavailable")
-            try require(rows.count == 1 && row.isHittable,
-                "the prepared catalog display label must identify one visible original row")
+            try require(search.value as? String == label,
+                "the original model catalog search did not receive the exact filter")
+            let row = try visibleOriginalCatalogRow(named: label, prefix: prefix, in: list)
             let suffix = String(row.identifier.dropFirst(prefix.count))
             let identifier = try XCTUnwrap(UUID(uuidString: suffix))
             try require(suffix == identifier.uuidString.lowercased(),
@@ -429,6 +430,41 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         evidence.name = "hanlin-original-catalog-fixture-models"
         evidence.lifetime = .keepAlways
         add(evidence)
+    }
+
+    private func revealOriginalModelCatalogSearch(in list: XCUIElement) throws -> XCUIElement {
+        // ModelsView attaches searchable to the navigation content. UIKit can
+        // expose the search field above the list's own accessibility container.
+        let matches = app.searchFields.matching(NSPredicate(
+            format: "placeholderValue == %@ OR label == %@", "Search Model", "Search Model"))
+        for attempt in 0...3 {
+            try require(list.exists, "the original Models list closed before revealing Search")
+            let search = matches.firstMatch
+            if search.exists && search.isEnabled && search.isHittable {
+                try require(matches.count == 1, "the original model catalog Search is ambiguous")
+                return search
+            }
+            if attempt < 3 { list.swipeDown() }
+        }
+        throw NSError(domain: "HanlinCatalogModelPickerAcceptance", code: 1,
+            userInfo: [NSLocalizedDescriptionKey: "the original model catalog Search Model field was not revealed"])
+    }
+
+    private func visibleOriginalCatalogRow(named label: String, prefix: String, in list: XCUIElement) throws -> XCUIElement {
+        let rows = list.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", prefix))
+        let exactLabel = NSPredicate(format: "label == %@", label)
+        let deadline = Date().addingTimeInterval(10)
+        while Date() < deadline {
+            let matches = rows.allElementsBoundByIndex.filter {
+                $0.label == label || $0.staticTexts.matching(exactLabel).firstMatch.exists
+            }
+            try require(matches.count <= 1, "the prepared label matched multiple original model rows")
+            if let row = matches.first, row.isHittable { return row }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        }
+        throw NSError(domain: "HanlinCatalogModelPickerAcceptance", code: 1,
+            userInfo: [NSLocalizedDescriptionKey: "one prepared label did not identify a visible original model row"])
     }
 
     private func tapOriginalChannelsSettings() throws {
