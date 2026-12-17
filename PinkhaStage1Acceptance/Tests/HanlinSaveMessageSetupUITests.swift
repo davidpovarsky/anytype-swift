@@ -459,8 +459,14 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
             let matches = rows.allElementsBoundByIndex.filter {
                 $0.label == label || $0.staticTexts.matching(exactLabel).firstMatch.exists
             }
-            try require(matches.count <= 1, "the prepared label matched multiple original model rows")
-            if let row = matches.first, row.isHittable { return row }
+            let identifiers = Set(matches.map(\.identifier))
+            try require(identifiers.allSatisfy {
+                let suffix = String($0.dropFirst(prefix.count))
+                return $0.hasPrefix(prefix) && UUID(uuidString: suffix)?.uuidString.lowercased() == suffix
+            }, "the prepared label matched a model row without a canonical UUID")
+            try require(identifiers.count <= 1,
+                "the prepared label matched \(identifiers.count) distinct original model UUIDs")
+            if let row = matches.first(where: \.isHittable) { return row }
             RunLoop.current.run(until: Date().addingTimeInterval(0.2))
         }
         throw NSError(domain: "HanlinCatalogModelPickerAcceptance", code: 1,
