@@ -767,8 +767,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try tap(pickerID)
         try waitForExistence(popup, "the original SDK picker did not open")
         try tap("hanlin-model-picker-all-models-button", in: popup.buttons)
-        try originalPickerOption(named: label, excluding: fixture.models[0].displayName,
-                                 in: popup, step: "denied read").tap()
+        try ownedToolPickerOption(named: label, in: popup).tap()
         try require(popup.waitForNonExistence(timeout: 10), "the selected model did not dismiss the picker")
         try wait(NSPredicate(format: "exists == true AND label CONTAINS %@ AND NOT (label CONTAINS %@) AND NOT (label CONTAINS %@)",
                              label, fixture.models[0].displayName, fixture.models[1].displayName), on: picker, timeout: 10,
@@ -797,6 +796,37 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         }
         if app.buttons[cancelID].firstMatch.exists { try tap(cancelID) }
         try require(marker.count == 1, "the denied-read reply marker is ambiguous")
+    }
+
+    private func ownedToolPickerOption(named label: String, in popup: XCUIElement) throws -> XCUIElement {
+        let searchID = "hanlin-model-picker-search"
+        let roles = NSPredicate(format: "elementType == %d OR elementType == %d",
+                                XCUIElement.ElementType.textField.rawValue,
+                                XCUIElement.ElementType.searchField.rawValue)
+        let fields = app.descendants(matching: .any).matching(identifier: searchID).matching(roles)
+        let search = fields.firstMatch
+        try waitForReady(search, "the original expanded model picker search is unavailable")
+        try require(fields.count == 1 && popup.frame.contains(search.frame),
+                    "the original expanded picker search is ambiguous")
+        search.tap()
+        search.typeText(label)
+        try require(search.value as? String == label, "the picker search did not retain the exact tool model name")
+        let buttons = popup.buttons.matching(NSPredicate(
+            format: "identifier BEGINSWITH %@", "hanlin-model-picker-option-"))
+        let exact = NSPredicate(format: "label == %@", label)
+        let deadline = ProcessInfo.processInfo.systemUptime + 10
+        while ProcessInfo.processInfo.systemUptime < deadline {
+            let visible = buttons.allElementsBoundByAccessibilityElement.filter {
+                $0.isEnabled && $0.isHittable && !$0.frame.isEmpty && popup.frame.contains($0.frame)
+                    && ($0.label == label || $0.label.hasPrefix(label + ", ")
+                        || $0.staticTexts.matching(exact).firstMatch.exists)
+            }
+            try require(visible.count <= 1, "the filtered picker exposes more than one hittable exact tool model")
+            if let option = visible.first { return option }
+            RunLoop.current.run(until: Date().addingTimeInterval(0.2))
+        }
+        throw NSError(domain: "HanlinCatalogModelPickerAcceptance", code: 1,
+                      userInfo: [NSLocalizedDescriptionKey: "the filtered native picker did not expose the exact tool model"])
     }
 
     private func ownedToolFixture() throws -> (CatalogFixture, String) {
