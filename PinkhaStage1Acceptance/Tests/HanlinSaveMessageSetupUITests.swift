@@ -711,6 +711,45 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try exportOwnedToolModelAfterRelaunch(fixture, label: label)
     }
 
+    func testCaptureOwnedNativeLightAndDarkAppearance() throws {
+        let env = ProcessInfo.processInfo.environment
+        try require(env["PINKHA_VISUAL_OWNED_APPEARANCE"] == "1"
+                    && env["PINKHA_SIMULATOR_UI_DISPOSABLE"] == "1",
+                    "native appearance capture requires the admitted disposable simulator")
+        let restore = try XCTUnwrap(env["PINKHA_VISUAL_RESTORE_APPEARANCE"])
+        let choices = ["Light", "Dark", "System"]
+        try require(choices.contains(restore), "restore appearance must name an original English mode")
+        try require(app.state == .runningForeground, "the owned app must already be foreground")
+        try tapOriginalChannelsSettings()
+        try tap("Appearance")
+        func selectAppearance(_ title: String) throws {
+            let matches = app.buttons.matching(NSPredicate(format: "label == %@", title))
+            let control = matches.firstMatch
+            try waitForReady(control, "the original Appearance mode is unavailable: " + title)
+            try require(matches.count == 1, "the original Appearance mode is ambiguous: " + title)
+            control.tap()
+        }
+        for choice in choices {
+            let controls = app.buttons.matching(NSPredicate(format: "label == %@", choice))
+            try waitForReady(controls.firstMatch, "the original Appearance sheet is missing " + choice)
+            try require(controls.count == 1, "the original Appearance sheet has duplicate " + choice)
+        }
+        defer {
+            do {
+                try selectAppearance(restore)
+            } catch {
+                XCTFail("Could not restore the original owned appearance setting: \(error)")
+            }
+        }
+        for mode in ["Light", "Dark"] {
+            try selectAppearance(mode)
+            let attachment = XCTAttachment(screenshot: app.screenshot())
+            attachment.name = "pinkha-original-appearance-" + mode.lowercased()
+            attachment.lifetime = .keepAlways
+            add(attachment)
+        }
+    }
+
     private func exportOwnedToolModelAfterRelaunch(_ fixture: CatalogFixture, label: String) throws {
         app.terminate()
         app.launchEnvironment = ["PINKHA_UI27_ROUTE_OBSERVATION": "1"]
@@ -795,6 +834,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
             _ = marker.firstMatch.waitForExistence(timeout: 1)
         }
         if app.buttons[cancelID].firstMatch.exists { try tap(cancelID) }
+        try require(marker.count > 0, "the exact denied-read reply marker did not arrive")
         try require(marker.count == 1, "the denied-read reply marker is ambiguous")
     }
 
