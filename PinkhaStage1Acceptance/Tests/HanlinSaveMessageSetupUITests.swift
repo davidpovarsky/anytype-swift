@@ -658,12 +658,12 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         let (fixture, model, other) = try ownedToolFixture()
         let list = try openOriginalModels()
         try verifyOwnedCatalog(fixture, in: list)
-        let otherToggle = try openOwnedToolToggle(other, in: list)
+        let otherToggle = try openOwnedToolToggle(other, fixture: fixture, in: list)
         try require(otherToggle.value as? String == "0", "the other owned model already supports tools")
         try tap("Cancel")
         try require(otherToggle.waitForNonExistence(timeout: 10), "the model edit sheet did not close")
 
-        let toggle = try openOwnedToolToggle(model, in: list)
+        let toggle = try openOwnedToolToggle(model, fixture: fixture, in: list)
         try require(toggle.value as? String == "0" || toggle.value as? String == "1",
                     "the SDK tool toggle has no readable value")
         if toggle.value as? String == "0" { toggle.tap() }
@@ -671,11 +671,11 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
                  message: "the SDK did not enable tool usage")
         try tap("Save")
         try require(toggle.waitForNonExistence(timeout: 10), "the SDK did not close the saved model form")
-        let saved = try openOwnedToolToggle(model, in: list)
+        let saved = try openOwnedToolToggle(model, fixture: fixture, in: list)
         try require(saved.value as? String == "1", "tool usage did not persist on the designated model")
         try tap("Cancel")
         try require(saved.waitForNonExistence(timeout: 10), "the saved model form did not close")
-        let unchanged = try openOwnedToolToggle(other, in: list)
+        let unchanged = try openOwnedToolToggle(other, fixture: fixture, in: list)
         try require(unchanged.value as? String == "0", "the other fixture model's tool usage changed")
         try tap("Cancel")
         try tap("hanlin-models-done")
@@ -686,7 +686,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         let (fixture, model, other) = try ownedToolFixture()
         let catalog = try openOriginalModels()
         try verifyOwnedCatalog(fixture, in: catalog)
-        let toggle = try openOwnedToolToggle(model, in: catalog)
+        let toggle = try openOwnedToolToggle(model, fixture: fixture, in: catalog)
         try require(toggle.value as? String == "1", "the selected owned model must support tools")
         try tap("Cancel")
         try require(toggle.waitForNonExistence(timeout: 10), "the verified model form did not close")
@@ -769,16 +769,37 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
     }
 
     private func verifyOwnedCatalog(_ fixture: CatalogFixture, in list: XCUIElement) throws {
-        let ids = try readOriginalCatalogIDs(for: fixture.models.map(\.displayName), in: list)
-        try require(ids == fixture.models.map(\.catalogID), "the catalog does not match the owned fixture UUIDs")
+        for model in fixture.models {
+            _ = try ownedCatalogRow(model, fixture: fixture, in: list)
+        }
     }
 
-    private func openOwnedToolToggle(_ model: CatalogFixture.Model, in list: XCUIElement) throws -> XCUIElement {
-        try require(try readOriginalCatalogIDs(for: [model.displayName], in: list) == [model.catalogID],
-                    "the visible row is not the designated owned model")
+    private func ownedCatalogRow(_ model: CatalogFixture.Model, fixture: CatalogFixture,
+                                 in list: XCUIElement) throws -> XCUIElement {
+        let search = try revealOriginalModelCatalogSearch(in: list)
+        let filter = try XCTUnwrap(search.value as? String, "the SDK model search value is unavailable")
+        if filter != model.displayName {
+            let placeholder = search.placeholderValue ?? "Search Model"
+            try require(filter.isEmpty || filter == placeholder || fixture.models.contains { $0.displayName == filter },
+                        "the model search contains an unexpected filter")
+            search.tap()
+            if !filter.isEmpty && filter != placeholder {
+                search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: filter.count))
+            }
+            search.typeText(model.displayName)
+        }
+        try require(search.value as? String == model.displayName,
+                    "the original model catalog search did not receive the exact filter")
         let suffix = model.catalogID.uuidString.lowercased()
         let row = try visibleOriginalCatalogRow(named: model.displayName, prefix: "hanlin-model-row-", in: list)
         try require(row.identifier == "hanlin-model-row-" + suffix, "the model's visible UUID changed")
+        return row
+    }
+
+    private func openOwnedToolToggle(_ model: CatalogFixture.Model, fixture: CatalogFixture,
+                                     in list: XCUIElement) throws -> XCUIElement {
+        let row = try ownedCatalogRow(model, fixture: fixture, in: list)
+        let suffix = model.catalogID.uuidString.lowercased()
         row.swipeRight(velocity: .slow)
         try tap("hanlin-model-edit-" + suffix)
         let matches = app.switches.matching(NSPredicate(format: "label == %@", "Support Tool Usage"))
