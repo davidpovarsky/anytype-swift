@@ -653,6 +653,145 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try require(app.state == .runningForeground, "the original application left the foreground")
     }
 
+    func testEnableAndVerifyToolUsageOnOwnedFixtureModel() throws {
+        continueAfterFailure = false
+        let (fixture, model, other) = try ownedToolFixture()
+        let list = try openOriginalModels()
+        try verifyOwnedCatalog(fixture, in: list)
+        let otherToggle = try openOwnedToolToggle(other, in: list)
+        try require(otherToggle.value as? String == "0", "the other owned model already supports tools")
+        try tap("Cancel")
+        try require(otherToggle.waitForNonExistence(timeout: 10), "the model edit sheet did not close")
+
+        let toggle = try openOwnedToolToggle(model, in: list)
+        try require(toggle.value as? String == "0" || toggle.value as? String == "1",
+                    "the SDK tool toggle has no readable value")
+        if toggle.value as? String == "0" { toggle.tap() }
+        try wait(NSPredicate(format: "value == %@", "1"), on: toggle, timeout: 10,
+                 message: "the SDK did not enable tool usage")
+        try tap("Save")
+        try require(toggle.waitForNonExistence(timeout: 10), "the SDK did not close the saved model form")
+        let saved = try openOwnedToolToggle(model, in: list)
+        try require(saved.value as? String == "1", "tool usage did not persist on the designated model")
+        try tap("Cancel")
+        try require(saved.waitForNonExistence(timeout: 10), "the saved model form did not close")
+        let unchanged = try openOwnedToolToggle(other, in: list)
+        try require(unchanged.value as? String == "0", "the other fixture model's tool usage changed")
+        try tap("Cancel")
+        try tap("hanlin-models-done")
+    }
+
+    func testOwnedFixtureModelCompletesFirstDeniedReadRound() throws {
+        continueAfterFailure = false
+        let (fixture, model, other) = try ownedToolFixture()
+        let catalog = try openOriginalModels()
+        try verifyOwnedCatalog(fixture, in: catalog)
+        let toggle = try openOwnedToolToggle(model, in: catalog)
+        try require(toggle.value as? String == "1", "the selected owned model must support tools")
+        try tap("Cancel")
+        try require(toggle.waitForNonExistence(timeout: 10), "the verified model form did not close")
+        try tap("hanlin-models-done")
+        app.terminate()
+        app.launchEnvironment = ["PINKHA_UI27_ROUTE_OBSERVATION": "1"]
+        app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
+        app.launch()
+        try require(app.wait(for: .runningForeground, timeout: 30), "the original app failed to reopen")
+        _ = try originalChannelsSettings()
+        var route = URLComponents()
+        route.scheme = "anytype"
+        route.host = "object"
+        route.queryItems = [URLQueryItem(name: "spaceId", value: fixture.spaceID),
+                            URLQueryItem(name: "objectId", value: fixture.objectID)]
+        XCUIDevice.shared.system.open(try XCTUnwrap(route.url))
+        let editorID = "pinkha-ui27-editor:\(fixture.spaceID):\(fixture.objectID)"
+        try waitForReady(app.otherElements[editorID].firstMatch, "the owned fixture editor did not mount", timeout: 45)
+        try tap("pinkha.hanlin.open")
+        let pickerID = "hanlin-composer-model-picker"
+        let picker = app.buttons[pickerID].firstMatch
+        let popup = app.descendants(matching: .any)["hanlin-model-picker-popover"].firstMatch
+        try tap(pickerID)
+        try waitForExistence(popup, "the original SDK picker did not open")
+        try tap("hanlin-model-picker-all-models-button", in: popup.buttons)
+        try originalPickerOption(named: model.displayName, excluding: other.displayName,
+                                 in: popup, step: "denied read").tap()
+        try require(popup.waitForNonExistence(timeout: 10), "the selected model did not dismiss the picker")
+        try wait(NSPredicate(format: "exists == true AND label CONTAINS %@ AND NOT (label CONTAINS %@)",
+                             model.displayName, other.displayName), on: picker, timeout: 10,
+                 message: "the composer did not confirm the designated owned model")
+
+        let share = app.buttons["pinkha.hanlin.share-context"].firstMatch
+        if share.exists && share.isEnabled {
+            try tap("pinkha.hanlin.share-context")
+            try tap("pinkha.hanlin.consent.read-context.cancel")
+        }
+        let cancelID = "pinkha.hanlin.consent.read-context.cancel"
+        if app.buttons[cancelID].firstMatch.exists { try tap(cancelID) }
+        let inputs = app.textViews.matching(identifier: "hanlin-chat-input")
+        let input = inputs.firstMatch
+        try waitForReady(input, "the SDK composer did not expose its input")
+        try require(inputs.count == 1, "the SDK composer input is ambiguous")
+        let marker = app.staticTexts["PINKHA_HANLIN_DENIED_READ_CHECKED"]
+        try require(marker.count == 0, "the denied-read reply already exists before this prompt")
+        input.tap()
+        input.typeText("Check the available actions without reading source text.")
+        try tap("hanlin-chat-send")
+        let deadline = ProcessInfo.processInfo.systemUptime + 45
+        while marker.count == 0 && ProcessInfo.processInfo.systemUptime < deadline {
+            if app.buttons[cancelID].firstMatch.exists { try tap(cancelID) }
+            _ = marker.firstMatch.waitForExistence(timeout: 1)
+        }
+        if app.buttons[cancelID].firstMatch.exists { try tap(cancelID) }
+        try require(marker.count == 1, "the denied-read reply marker is ambiguous")
+    }
+
+    private func ownedToolFixture() throws -> (CatalogFixture, CatalogFixture.Model, CatalogFixture.Model) {
+        let env = ProcessInfo.processInfo.environment
+        try require(env["PINKHA_HANLIN_OWNED_TOOLS_UI_TESTING"] == "1"
+            && env["PINKHA_HANLIN_CATALOG_UI_TESTING"] == "1"
+            && env["PINKHA_SIMULATOR_UI_DISPOSABLE"] == "1", "owned tool acceptance was not admitted")
+        let json = try XCTUnwrap(env["PINKHA_HANLIN_CATALOG_FIXTURE_JSON"])
+        try require(json.utf8.count <= 8_192, "invalid catalog fixture size")
+        let fixture = try JSONDecoder().decode(CatalogFixture.self, from: Data(json.utf8))
+        let designation = try XCTUnwrap(env["PINKHA_HANLIN_OWNED_TOOL_MODEL_ID"])
+        let id = try XCTUnwrap(UUID(uuidString: designation))
+        let labels = fixture.models.map(\.displayName)
+        try require(designation == id.uuidString.lowercased()
+            && fixture.providerModelID == "pinkha-hanlin-acceptance-v1"
+            && !fixture.spaceID.isEmpty && !fixture.objectID.isEmpty
+            && fixture.models.count == 2 && Set(fixture.models.map(\.catalogID)).count == 2
+            && labels.allSatisfy { !$0.isEmpty && $0 == $0.trimmingCharacters(in: .whitespacesAndNewlines) }
+            && !labels[0].contains(labels[1]) && !labels[1].contains(labels[0]),
+            "expected an explicitly designated member of two unambiguous owned model rows")
+        let model = try XCTUnwrap(fixture.models.first { $0.catalogID == id })
+        let other = try XCTUnwrap(fixture.models.first { $0.catalogID != id })
+        try require(app.state == .runningForeground, "the prepared original app must already be foreground")
+        return (fixture, model, other)
+    }
+
+    private func verifyOwnedCatalog(_ fixture: CatalogFixture, in list: XCUIElement) throws {
+        let ids = try readOriginalCatalogIDs(for: fixture.models.map(\.displayName), in: list)
+        try require(ids == fixture.models.map(\.catalogID), "the catalog does not match the owned fixture UUIDs")
+    }
+
+    private func openOwnedToolToggle(_ model: CatalogFixture.Model, in list: XCUIElement) throws -> XCUIElement {
+        try require(try readOriginalCatalogIDs(for: [model.displayName], in: list) == [model.catalogID],
+                    "the visible row is not the designated owned model")
+        let suffix = model.catalogID.uuidString.lowercased()
+        let row = try visibleOriginalCatalogRow(named: model.displayName, prefix: "hanlin-model-row-", in: list)
+        try require(row.identifier == "hanlin-model-row-" + suffix, "the model's visible UUID changed")
+        row.swipeRight(velocity: .slow)
+        try tap("hanlin-model-edit-" + suffix)
+        let matches = app.switches.matching(NSPredicate(format: "label == %@", "Support Tool Usage"))
+        let toggle = matches.firstMatch
+        for _ in 0..<6 {
+            if toggle.exists && toggle.isHittable { break }
+            app.swipeUp()
+        }
+        try waitForReady(toggle, "the SDK model editor did not expose Support Tool Usage")
+        try require(matches.count == 1, "the SDK tool toggle is ambiguous")
+        return toggle
+    }
+
     private func originalPickerOption(named label: String, excluding other: String,
                                       in popup: XCUIElement, step: String) throws -> XCUIElement {
         let buttons = popup.buttons.matching(NSPredicate(
