@@ -801,6 +801,24 @@ extension NativeDocumentPublicationTests {
                 XCTAssertFalse(preserved)
                 let native = try await fixture.read()
                 let block = try XCTUnwrap(native.snapshot.blocks.first { $0.id == fixture.blockID })
+                if preserved,
+                   ProcessInfo.processInfo.environment["PINKHA_MINIAPPS_COMPARISON_DIAGNOSTICS"] == "1" {
+                    let format = "**מקור** א"
+                    let initial = "מקור א"
+                    let baseline = try XCTUnwrap(before.snapshot.blocks.first { $0.id == fixture.blockID })
+                    let captureData = Data(try XCTUnwrap(request.source.metadata["anytype.blocks"]).utf8)
+                    let captureBlocks = try JSONDecoder().decode([PinkhaMiniAppsBlockSnapshot].self, from: captureData)
+                    let captureBlock = try XCTUnwrap(captureBlocks.first { $0.id == fixture.blockID })
+                    let captured = try JSONDecoder().decode(AnyMiniAppsBlockMetadata.self, from: captureBlock.marks)
+                    let baselineFormatted = baseline.text.utf8.elementsEqual(format.utf8)
+                    let baselineInitial = baseline.text.utf8.elementsEqual(initial.utf8)
+                    let capturedFormatted = captured.inlineMarkdown.utf8.elementsEqual(format.utf8)
+                    let capturedInitial = captured.inlineMarkdown.utf8.elementsEqual(initial.utf8)
+                    let readbackFormatted = block.text.utf8.elementsEqual(format.utf8)
+                    let readbackInitial = block.text.utf8.elementsEqual(initial.utf8)
+                    let baselineVersionMatchesCapture = before.nativeVersion == request.source.metadata["anytype.nativeVersion"]
+                    print("Pinkha MiniApps fixture: baselineFormatted=\(baselineFormatted) baselineInitial=\(baselineInitial) capturedFormatted=\(capturedFormatted) capturedInitial=\(capturedInitial) readbackFormatted=\(readbackFormatted) readbackInitial=\(readbackInitial) baselineVersionMatchesCapture=\(baselineVersionMatchesCapture)")
+                }
                 XCTAssertEqual(block.text, "**מקור** שלום")
                 XCTAssertEqual(block.native["style"], before.snapshot.blocks.first { $0.id == fixture.blockID }?.native["style"])
                 XCTAssertEqual(native.snapshot.depthFirstIDs, before.snapshot.depthFirstIDs)
