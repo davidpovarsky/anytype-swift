@@ -160,8 +160,33 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         try pasteIntoOriginalProviderKey(key)
         try tapOriginalProviderSave(in: form)
         try require(form.waitForNonExistence(timeout: 10), "the original provider form did not confirm its save")
-        try waitForExistence(app.staticTexts.matching(NSPredicate(format: "label == %@", name)).firstMatch,
-            "the fixture provider is not visible in the original SDK vendor list")
+        try verifyOriginalVendorRow(named: name)
+    }
+
+    private func verifyOriginalVendorRow(named name: String) throws {
+        let bar = app.navigationBars["Model Vendors"].firstMatch
+        try waitForExistence(bar, "the original SDK vendor list did not return after Save")
+        let instructions = "Click the name or key to set the manufacturer's key, and turn on the manufacturer switch to use the manufacturer's model."
+        let vendorLists = app.collectionViews.allElementsBoundByIndex.filter {
+            $0.staticTexts.matching(NSPredicate(format: "label == %@", instructions)).firstMatch.exists
+        }
+        try require(vendorLists.count == 1, "the original SDK vendor list was missing or ambiguous")
+        let list = vendorLists[0]
+        let exactName = NSPredicate(format: "label == %@", name)
+        for attempt in 0...12 {
+            try require(bar.exists && list.exists, "the original SDK vendor list changed during readback")
+            let matchingRows = list.buttons.allElementsBoundByIndex.filter {
+                ($0.label == name || $0.staticTexts.matching(exactName).firstMatch.exists)
+                    && !list.frame.intersection($0.frame).isEmpty
+            }
+            try require(matchingRows.count <= 1, "the fixture provider name matched multiple visible vendor buttons")
+            if matchingRows.count == 1 { return }
+            guard attempt < 12 else { break }
+            list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.8))
+                .press(forDuration: 0.05, thenDragTo:
+                    list.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.3)))
+        }
+        try require(false, "the fixture provider was not found after scrolling the original SDK vendor list")
     }
 
     private func pasteIntoOriginalProviderKey(_ key: XCUIElement) throws {
