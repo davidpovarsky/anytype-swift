@@ -36,7 +36,16 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
     }
 
     override func tearDownWithError() throws {
-        attachEvidence("authoring-final-state")
+        let hierarchy = XCTAttachment(string: app.debugDescription)
+        hierarchy.name = "authoring-final-state-accessibility"
+        hierarchy.lifetime = .keepAlways
+        add(hierarchy)
+        if app.state == .runningForeground {
+            let screenshot = XCTAttachment(screenshot: app.screenshot())
+            screenshot.name = "authoring-final-state"
+            screenshot.lifetime = .keepAlways
+            add(screenshot)
+        }
     }
 
     func testBasketAndAnchoredQuestionSurviveColdRelaunch() throws {
