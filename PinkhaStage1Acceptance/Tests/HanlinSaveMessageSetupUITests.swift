@@ -167,7 +167,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
 
     private func openOriginalProviderForm() throws -> XCUIElement {
         try requireCatalogPreparation()
-        try tap("pinkha.heart.settings")
+        try originalChannelsSettings().tap()
         try tap("pinkha.hanlin.settings.providers", in: app.descendants(matching: .any))
 
         let bar = app.navigationBars["Model Vendors"].firstMatch
@@ -256,7 +256,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
     }
 
     private func openOriginalModels() throws -> XCUIElement {
-        try tap("pinkha.heart.settings")
+        try originalChannelsSettings().tap()
         try tap("pinkha.hanlin.settings.models", in: app.descendants(matching: .any))
         let list = app.descendants(matching: .any)["hanlin-models-list"].firstMatch
         try waitForExistence(list, "the original SDK Models screen did not open")
@@ -293,6 +293,65 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         add(evidence)
     }
 
+    private func originalChannelsSettings() throws -> XCUIElement {
+        // This helper is called only before entering Settings and any credential form.
+        // The bounded attachments describe the current native startup/Channels screen.
+        defer {
+            let hierarchy = XCTAttachment(string: String(app.debugDescription.prefix(65_536)))
+            hierarchy.name = "hanlin-original-channels-startup-ax"
+            hierarchy.lifetime = .keepAlways
+            add(hierarchy)
+            if app.state == .runningForeground {
+                let screenshot = XCTAttachment(screenshot: app.screenshot())
+                screenshot.name = "hanlin-original-channels-startup"
+                screenshot.lifetime = .keepAlways
+                add(screenshot)
+            }
+        }
+
+        let environment = ProcessInfo.processInfo.environment
+        try require(environment["PINKHA_SIMULATOR_UI_DISPOSABLE"] == "1",
+            "startup authorization requires the owned disposable profile")
+        let deadline = ProcessInfo.processInfo.systemUptime + 45
+        let exact = app.descendants(matching: .any).matching(identifier: "pinkha.heart.settings")
+        let channels = app.navigationBars["Channels"].firstMatch
+        let hub = app.descendants(matching: .any).matching(NSPredicate(
+            format: "identifier == %@ OR label == %@ OR identifier == %@ OR label == %@",
+            "SpaceHub", "SpaceHub", "NewSpaceButton", "NewSpaceButton")).firstMatch
+        let fallback = app.buttons.matching(NSPredicate(format: "label == %@", "Settings"))
+        let warning = app.alerts["Warning"].firstMatch
+
+        func ready(_ query: XCUIElementQuery) -> [XCUIElement] {
+            query.allElementsBoundByIndex.filter { $0.exists && $0.isEnabled && $0.isHittable }
+        }
+        func settingsControl() -> XCUIElement? {
+            guard app.state == .runningForeground, app.alerts.count == 0 else { return nil }
+            let original = ready(exact)
+            if !original.isEmpty { return original.count == 1 ? original[0] : nil }
+            guard channels.exists || hub.exists else { return nil }
+            let labeled = ready(fallback)
+            return labeled.count == 1 ? labeled[0] : nil
+        }
+
+        let startup = NSPredicate { _, _ in warning.exists || settingsControl() != nil }
+        try wait(startup, on: app, timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime),
+            message: "original Heart Channels Settings did not become ready within 45 seconds")
+        if warning.exists {
+            let text = "You launch app with a unstable middleware. Don't use your production vault. Your vault may be broken."
+            let proceed = warning.buttons["Continue with current vault"]
+            let logout = warning.buttons["Logout from current vault"]
+            try require(app.alerts.count == 1 && warning.staticTexts[text].exists
+                && warning.buttons.count == 2 && proceed.exists && logout.exists
+                && proceed.isEnabled && proceed.isHittable,
+                "the current warning does not match the admitted unstable middleware warning")
+            proceed.tap()
+            let dismissed = NSPredicate { _, _ in !warning.exists && settingsControl() != nil }
+            try wait(dismissed, on: app, timeout: max(0, deadline - ProcessInfo.processInfo.systemUptime),
+                message: "original Heart Channels Settings did not become ready after the warning")
+        }
+        return try XCTUnwrap(settingsControl(), "original Channels Settings is missing or ambiguous")
+    }
+
     private func requireCatalogPreparation() throws {
         continueAfterFailure = false
         let environment = ProcessInfo.processInfo.environment
@@ -327,7 +386,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
             "expected two unambiguous, original catalog records for the admitted fixture model")
         try require(app.state == .runningForeground, "the prepared original app must already be foreground")
 
-        try tap("pinkha.heart.settings")
+        try originalChannelsSettings().tap()
         try tap("pinkha.hanlin.settings.models", in: app.descendants(matching: .any))
         try waitForExistence(app.descendants(matching: .any)["hanlin-models-list"].firstMatch,
             "the original SDK Models screen did not open")
@@ -350,7 +409,7 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         app.launchArguments = ["-AppleLanguages", "(en)", "-AppleLocale", "en_US"]
         app.launch()
         try require(app.wait(for: .runningForeground, timeout: 30), "the original app failed to reopen")
-        try waitForReady(app.buttons["pinkha.heart.settings"].firstMatch, "native Heart Home did not reopen", timeout: 45)
+        _ = try originalChannelsSettings()
         var route = URLComponents()
         route.scheme = "anytype"
         route.host = "object"
