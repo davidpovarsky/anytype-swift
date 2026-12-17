@@ -48,6 +48,10 @@ public enum PinkhaMiniAppsPresentation {
         return controller
     }
 
+    public static func catalog() -> AnyView {
+        HanlinExternalMiniAppView.embeddedPackageManagement()
+    }
+
     public static func makeDestination(requestID: UUID?, store: MiniAppBridgeStore,
                                        onReturned: @escaping () -> Void) -> UIViewController {
         let controller = UIHostingController(rootView: AnyView(EmptyView()))
@@ -67,7 +71,7 @@ public enum PinkhaMiniAppsPresentation {
             controller.rootView = AnyView(destination)
             controller.isModalInPresentation = true
         } else {
-            controller.rootView = HanlinExternalMiniAppView.embeddedPackageManagement()
+            controller.rootView = catalog()
         }
         configureWindow(controller)
         return controller
