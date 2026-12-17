@@ -862,6 +862,7 @@ private struct PinkhaEmbeddedEngineSettingsView: View {
                 VStack(spacing: 0) {
                     SectionHeaderView(title: Loc.application)
                     PinkhaHanlinLocalSettingsRows()
+                    PinkhaMiniAppsSettingsRow()
                     PinkhaEngineSettingsRows(context: context) { request in
                         onRequest(request)
                         dismiss()
