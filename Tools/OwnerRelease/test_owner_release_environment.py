@@ -197,6 +197,8 @@ class ReleaseEnvironmentTests(unittest.TestCase):
     def test_unbound_or_mutated_xcode_environment_refuses_before_owner_run(self):
         with tempfile.TemporaryDirectory() as directory:
             root=Path(directory);execution=fixture_execution(root,root)
+            # Select the package route while leaving native environment binding absent.
+            execution.application_mode=False
             for argv in (["xcodebuild","-resolvePackageDependencies"],
                          ["/usr/bin/xcodebuild","-showBuildSettings","-json"],
                          ["xcodebuild","archive"]):
@@ -226,7 +228,7 @@ class ReleaseEnvironmentTests(unittest.TestCase):
                 "nativeXCFramework":{"root":str(wrong),"inventory":{"roleFixture":"nativeXCFramework"}},
                 "materializedSDK":{"root":str(sdk),"inventory":{"roleFixture":"materializedSDK"}}},
                 "sdkImporter":K.file_ref(importer)}
-            execution=SimpleNamespace(source=source,root=root,
+            execution=SimpleNamespace(source=source,root=root,application_mode=False,
                                       budget=SimpleNamespace(pulse=lambda:None),run=mock.Mock())
             request["limits"]=dict(K.DEFAULT_LIMITS)
             def inventory_input(row,*args):
