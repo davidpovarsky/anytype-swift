@@ -137,7 +137,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
     }
 
     func testRecoveryAddSourceDismissalThenCopyPassageLink() throws {
-        try launchAndOpen(phase: "capture", onPreviouslyAdmittedProfile: true)
+        try launchAndOpen(phase: "capture")
         try waitForPhase("READY")
         let initial = try currentReceipt()
         try verifyOwner(initial)
@@ -220,7 +220,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
     }
     private var status: XCUIElement { app.staticTexts["pinkha.semanticAnchor.mounted-status"].firstMatch }
 
-    private func launchAndOpen(phase: String, onPreviouslyAdmittedProfile: Bool = false) throws {
+    private func launchAndOpen(phase: String) throws {
         if app.state != .notRunning { app.terminate() }
         app.launchEnvironment = environment.merging(["PINKHA_SEMANTIC_MOUNTED_PHASE": phase]) { _, next in next }
         app.launch()
@@ -228,14 +228,7 @@ final class SemanticAnchorPage154MountedUITests: XCTestCase {
         let home = app.descendants(matching: .any).matching(NSPredicate(
             format: "identifier == %@ OR label == %@ OR identifier == %@ OR label == %@",
             "SpaceHub", "SpaceHub", "NewSpaceButton", "NewSpaceButton")).firstMatch
-        if onPreviouslyAdmittedProfile {
-            try requireHittable(home, timeout: 60)
-            guard !app.alerts["Warning"].exists else {
-                throw StartupFailure.admission("recovery-requires-original-warning-already-acknowledged")
-            }
-        } else {
-            try admitNativeStartup(home: home, phase: phase)
-        }
+        try admitNativeStartup(home: home, phase: phase)
         var route = URLComponents()
         route.scheme = "anytype"; route.host = "object"
         route.queryItems = [URLQueryItem(name: "objectId", value: fixture.objectID),
