@@ -297,15 +297,17 @@ final class HanlinCatalogModelPickerAcceptanceUITests: XCTestCase {
         // This helper is called only before entering Settings and any credential form.
         // The bounded attachments describe the current native startup/Channels screen.
         defer {
-            let hierarchy = XCTAttachment(string: String(app.debugDescription.prefix(65_536)))
-            hierarchy.name = "hanlin-original-channels-startup-ax"
-            hierarchy.lifetime = .keepAlways
-            add(hierarchy)
-            if app.state == .runningForeground {
-                let screenshot = XCTAttachment(screenshot: app.screenshot())
-                screenshot.name = "hanlin-original-channels-startup"
-                screenshot.lifetime = .keepAlways
-                add(screenshot)
+            if !app.secureTextFields.firstMatch.exists && !app.navigationBars["Add Custom Supplier"].exists {
+                let hierarchy = XCTAttachment(string: String(app.debugDescription.prefix(65_536)))
+                hierarchy.name = "hanlin-original-channels-startup-ax"
+                hierarchy.lifetime = .keepAlways
+                add(hierarchy)
+                if app.state == .runningForeground {
+                    let screenshot = XCTAttachment(screenshot: app.screenshot())
+                    screenshot.name = "hanlin-original-channels-startup"
+                    screenshot.lifetime = .keepAlways
+                    add(screenshot)
+                }
             }
         }
 
