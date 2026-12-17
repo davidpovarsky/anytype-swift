@@ -29,10 +29,10 @@ final class PinkhaHanlinApplicationCatalog {
                                synchronizable: false, accessibility: .afterFirstUnlock),
             runtime: .applicationSupport(appIdentifier: app),
             systemIntegrations: .init(),
+            embeddedHost: true,
             hostServices: { _, _ in
-                // This context supplies only original catalog panels/picker.
-                // A full-app conversation must never acquire native host authority
-                // by borrowing the currently visible account or presentation.
+                // Only openHostedConversation issues an editor-specific lease.
+                // No other route can borrow the currently visible account.
                 throw HanlinHostError.staleContext
             })
         let context = try HanlinApplicationContext(configuration: configuration)

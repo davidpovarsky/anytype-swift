@@ -121,6 +121,10 @@ protocol TorahAssociationManifestProvider: Sendable {
 }
 
 final class BootstrapTorahAssociationManifestProvider: TorahAssociationManifestProvider, Sendable {
+    /// A mounted document refresh may read its existing schema but may not
+    /// initiate provisioning under its native document read permit.
+    @TaskLocal static var readOnlyManifest: PinkhaSpaceManifest?
+
     private let bootstrapService: any PinkhaSpaceBootstrapServiceProtocol
 
     init(
@@ -132,8 +136,13 @@ final class BootstrapTorahAssociationManifestProvider: TorahAssociationManifestP
     func manifest(spaceId: String) async throws -> PinkhaSpaceManifest {
         // Canonical association reads/writes must not retry optional native property
         // registration. A broken derived schema must never block a valid source link.
-        let manifest = try await bootstrapService.bootstrapCanonicalSpace(spaceId: spaceId)
-        guard manifest.spaceId == spaceId else {
+        let manifest: PinkhaSpaceManifest
+        if let readOnlyManifest = Self.readOnlyManifest {
+            manifest = readOnlyManifest
+        } else {
+            manifest = try await bootstrapService.bootstrapCanonicalSpace(spaceId: spaceId)
+        }
+        guard manifest.spaceId.utf8.elementsEqual(spaceId.utf8) else {
             throw TorahAssociationRepositoryError.targetOutsideSpace
         }
         guard manifest.isFullyProvisioned,

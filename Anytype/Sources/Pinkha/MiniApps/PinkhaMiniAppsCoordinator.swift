@@ -114,6 +114,7 @@ final class PinkhaMiniAppsCoordinator {
         guard lifetime.acceptsOperations, isCurrent(editor), isVisible(editor),
               editor.presentedViewController == nil, preparing.insert(id).inserted else { return }
         do {
+            let origin = try PinkhaMiniAppsContext.origin(editor: editor, selection: selection)
             try lifetime.submit { [weak self, weak editor] lease in
                 guard let self else { return }
                 defer { preparing.remove(id) }
@@ -122,7 +123,7 @@ final class PinkhaMiniAppsCoordinator {
                     try validate(lease, editor: editor)
                     let store = try MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared")
                     let context = try await PinkhaMiniAppsContext.capture(
-                        editor: editor, store: store, selection: selection,
+                        editor: editor, store: store, origin: origin,
                         authorize: { try self.validate(lease, editor: editor) })
                     try validate(lease, editor: editor)
                     guard isVisible(editor),
@@ -133,9 +134,13 @@ final class PinkhaMiniAppsCoordinator {
                         inputs: context.inputs,
                         operation: context.source.selection?.text.isEmpty == false ? .replaceSelection : .insert,
                         callbacks: PinkhaMiniAppsContext.callbacks,
+                        header: PinkhaMiniAppsEntry.windowHeader, searchField: PinkhaMiniAppsEntry.appSearch,
+                        authorize: { [weak self, weak editor] in
+                            guard let self, let editor else { throw PinkhaMiniAppsError.documentUnavailable }
+                            try self.validate(lease, editor: editor)
+                        },
                         onOpen: { [weak self, weak editor] url in
                             guard let self, let editor, (try? self.validate(lease, editor: editor)) != nil else { return }
-                            // The shared picker already initiates its own dismissal.
                             UIApplication.shared.open(url, options: [:]) { opened in
                                 guard !opened else { return }
                                 Task { @MainActor in
@@ -157,7 +162,10 @@ final class PinkhaMiniAppsCoordinator {
                     if lifetime.isCurrent(lease), isCurrent(editor) { show(error: error, on: editor) }
                 }
             }
-        } catch { preparing.remove(id) }
+        } catch {
+            preparing.remove(id)
+            show(error: error, on: editor)
+        }
     }
 
     /// A callback may arrive before authentication or while the Heart engine is
@@ -240,9 +248,10 @@ final class PinkhaMiniAppsCoordinator {
                         spaceID: $0.viewModel.document.spaceId,
                         documentID: $0.viewModel.document.objectId)
             }
-            let original = editors.first {
-                $0.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == target.sceneID
-            } ?? editors.first
+            let original = editors.first { editor in
+                target.sceneID == nil ||
+                    editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == target.sceneID
+            }
             guard let original, original.viewModel.document.isOpened,
                   original.presentedViewController == nil else { continue }
             returns.didReachEditor(target)
@@ -292,6 +301,8 @@ final class PinkhaMiniAppsCoordinator {
                   let request = try? store.request(id: result.requestID),
                   PinkhaMiniAppsEngineScope.heart.matches(request.source),
                   request.source.documentID == document.objectId,
+                  request.source.sceneID == nil ||
+                      editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == request.source.sceneID,
                   request.source.metadata["anytype.spaceID"] == document.spaceId,
                   request.source.metadata["anytype.accountID"] == Container.shared.accountManager().account.id
             else { continue }
@@ -309,7 +320,9 @@ final class PinkhaMiniAppsCoordinator {
                     guard let editor, isVisible(editor) else { return }
                     do {
                         try validate(lease, editor: editor)
-                        if result.status == .cancelled {
+                        if result.status == .cancelled ||
+                            (result.status == .success && result.operation == .display &&
+                             result.items.isEmpty && result.message?.isEmpty != false) {
                             _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)
                         } else if result.status == .error || result.operation == .display || result.operation == .custom {
                             presentResult(result, request: request, store: store, editor: editor, lease: lease)
@@ -362,7 +375,7 @@ final class PinkhaMiniAppsCoordinator {
         guard editor.presentedViewController == nil else { return }
         let controller = PinkhaMiniAppsPresentation.makeResult(result: result, store: store,
             title: PinkhaMiniAppsStrings.title, attachmentTitle: PinkhaMiniAppsStrings.attachment,
-            closeTitle: PinkhaMiniAppsStrings.close) { [weak self, weak editor] in
+            closeTitle: PinkhaMiniAppsStrings.close, header: PinkhaMiniAppsEntry.windowHeader) { [weak self, weak editor] in
             guard let self, let editor, (try? validate(lease, editor: editor)) != nil else { return }
             do {
                 _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)

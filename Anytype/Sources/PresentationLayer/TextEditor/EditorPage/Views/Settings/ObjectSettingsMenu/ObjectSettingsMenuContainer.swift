@@ -41,8 +41,10 @@ struct ObjectSettingsMenuContainer<Label: View, AdditionalMenuItems: View>: View
             }) {
                 PropertiesListCoordinatorView(document: $0.document, output: model, torahSession: torahSession)
             }
-            .sheet(item: $model.versionHistoryData) {
-                VersionHistoryCoordinatorView(data: $0, output: model)
+            .sheet(item: $model.versionHistoryData) { data in
+                PinkhaAuthoringVersionHistory(data: data) {
+                    VersionHistoryCoordinatorView(data: data, output: model)
+                }
             }
             .sheet(item: $model.publishingData) {
                 PublishToWebCoordinator(data: $0)

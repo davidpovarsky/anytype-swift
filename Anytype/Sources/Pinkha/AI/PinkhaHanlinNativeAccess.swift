@@ -112,6 +112,7 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
         else { throw HanlinHostError.denied }
         try validate(session.context)
         try await readConsent.request(from: presenter, locale: Locale(identifier: session.context.localeIdentifier),
+                                      selection: !session.context.selectionReferences.isEmpty,
                                       externalRead: externalReadMount != nil) { [weak self] in
             guard let self else { throw HanlinHostError.staleContext }
             try self.validate(self.session.context)

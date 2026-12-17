@@ -92,17 +92,42 @@ struct AnyMiniAppsCapturedContext: Sendable {
     let source: MiniAppSourceContext
     let inputs: [MiniAppContent]
 
+    struct SelectionOrigin {
+        let blockIDs: [String]
+        let focusedBlockID: String?
+        let range: NSRange
+        let visibleText: String?
+    }
+
+    @MainActor
+    static func selectionAction(document: AnyDocumentPresentation, textView: UITextView,
+                                blockID: String?, range: NSRange) -> UIAction? {
+        guard document.isMounted, let blockID, range.length > 0,
+              textView.window != nil, textView.markedTextRange == nil,
+              let text = textView.text,
+              PinkhaMiniAppsEditPlanner.range(location: range.location,
+                                             length: range.length, in: text) != nil else { return nil }
+        let origin = SelectionOrigin(blockIDs: [blockID], focusedBlockID: blockID,
+                                     range: range, visibleText: text)
+        let owner = document.mountedOwnerID
+        return UIAction(title: "MiniApps", image: UIImage(systemName: "square.grid.2x2"),
+                        identifier: .init("pinkha.miniapps.selection")) { [weak document] _ in
+            guard let document, (try? document.requireMounted(owner)) != nil else { return }
+            AnyNativeMiniAppsCoordinator.shared.present(document, selection: origin)
+        }
+    }
+
     @MainActor
     static func capture(document: AnyDocumentPresentation, editor: AnyNativeEditorController,
+                        origin: SelectionOrigin,
                         additionalInputs: [MiniAppContent] = []) async throws -> Self {
         guard !document.blocksLegacyStructuralAccess else { throw AnyHostError.changedDocument }
         let owner = document.mountedOwnerID
-        let selected = document.selectedBlockIDs
-        let selectionRange = document.selectedTextRange
+        let selected = origin.blockIDs
+        let selectionRange = origin.range
         await document.flush()
         try document.requireMounted(owner)
         guard !document.blocksLegacyStructuralAccess, !document.hasPendingEdits, !document.isLoading,
-              document.selectedBlockIDs == selected, document.selectedTextRange == selectionRange,
               let visible = document.read, let appID = AnyMiniAppsCodec.sourceAppID,
               AnyMiniAppsCodec.callbacks.success != nil else { throw AnyHostError.changedDocument }
         let store = document.documents, objectID = document.objectID
@@ -112,8 +137,7 @@ struct AnyMiniAppsCapturedContext: Sendable {
         try document.requireMounted(owner)
         guard !document.blocksLegacyStructuralAccess,
               current.snapshot == visible.snapshot, current.nativeVersion == visible.nativeVersion,
-              document.read?.snapshot == visible.snapshot, !document.hasPendingEdits,
-              document.selectedBlockIDs == selected, document.selectedTextRange == selectionRange
+              document.read?.snapshot == visible.snapshot, !document.hasPendingEdits
         else { throw AnyHostError.changedDocument }
 
         let blocks = Dictionary(uniqueKeysWithValues: current.snapshot.blocks.map { ($0.id, $0) })
@@ -123,8 +147,10 @@ struct AnyMiniAppsCapturedContext: Sendable {
             return try AnyMiniAppsBlockMetadata(block).snapshot(id: id)
         }
         let selection: MiniAppTextSelection?
-        if selected.count == 1, let id = selected.first, let block = snapshots.first(where: { $0.id == id }) {
-            guard let range = PinkhaMiniAppsEditPlanner.range(location: selectionRange.location,
+        if selected.count == 1, let id = selected.first, id == origin.focusedBlockID {
+            guard let block = snapshots.first(where: { $0.id == id }),
+                  origin.visibleText.map({ block.text.utf8.elementsEqual($0.utf8) }) ?? true,
+                  let range = PinkhaMiniAppsEditPlanner.range(location: selectionRange.location,
                     length: selectionRange.length, in: block.text) else { throw AnyHostError.invalidSelection }
             selection = .init(location: selectionRange.location, length: selectionRange.length,
                               text: String(block.text[range]), blockIDs: [id])
@@ -143,7 +169,7 @@ struct AnyMiniAppsCapturedContext: Sendable {
             "anytype.spaceID": document.workspace.spaceID,
             "anytype.blocks": encodedString,
             "anytype.nativeVersion": current.nativeVersion,
-            "anytype.insertionAnchor": selected.last ?? document.focusedBlockID ?? current.snapshot.depthFirstIDs.last ?? ""
+            "anytype.insertionAnchor": selected.last ?? origin.focusedBlockID ?? current.snapshot.depthFirstIDs.last ?? ""
         ]
         let source = MiniAppSourceContext(appID: appID, displayName: "Pinkha",
             documentID: document.objectID, documentTitle: current.snapshot.title,

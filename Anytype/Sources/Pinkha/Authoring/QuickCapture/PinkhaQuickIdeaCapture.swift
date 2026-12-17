@@ -238,8 +238,10 @@ struct PinkhaQuickIdeaCaptureView: View {
     let openObject: @MainActor (String, String) -> Void
     let createdObjectOwner: @MainActor (String, String) -> EditorDocumentWriteOwner?
     let nativeOwner: EditorDocumentWriteOwner?
+    let startsInNativeCapture: Bool
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
+    @State private var didOpenInitialCapture = false
     @State private var showNativeCapture = false
     @State private var captureModel: QuickCaptureCoordinatorViewModel?
     @State private var captured: QuickCaptureCreatedBanner?
@@ -258,10 +260,11 @@ struct PinkhaQuickIdeaCaptureView: View {
          authorize: @escaping @MainActor @Sendable () throws -> Void,
          openObject: @escaping @MainActor (String, String) -> Void,
          createdObjectOwner: @escaping @MainActor (String, String) -> EditorDocumentWriteOwner? = { _, _ in nil },
-         nativeOwner: EditorDocumentWriteOwner? = nil) {
+         nativeOwner: EditorDocumentWriteOwner? = nil, startsInNativeCapture: Bool = false) {
         self.parentObjectID = parentObjectID; self.spaceID = spaceID; self.source = source
         self.metadata = metadata; self.authorize = authorize; self.openObject = openObject
         self.createdObjectOwner = createdObjectOwner; self.nativeOwner = nativeOwner
+        self.startsInNativeCapture = startsInNativeCapture
     }
 
     var body: some View {
@@ -380,6 +383,10 @@ struct PinkhaQuickIdeaCaptureView: View {
                            "Your idea is saved in its original document, but adding it to the ideas list has not been confirmed. You can retry or open it before closing."))
             }
             .task {
+                if startsInNativeCapture, !didOpenInitialCapture {
+                    didOpenInitialCapture = true
+                    openCapture()
+                }
                 do { try await reloadPending() }
                 catch { message = title("לא ניתן לטעון כרגע את רשימת הרעיונות. התוכן נשמר במסמכים המקוריים.",
                                         "The idea list could not load. Its contents remain in the original documents.") }
@@ -406,8 +413,14 @@ struct PinkhaQuickIdeaCaptureView: View {
     private func openCapture() {
         guard !busy, !requiresRegistration else { return }
         message = nil
-        captureModel = QuickCaptureCoordinatorViewModel { banner in
-            captured = banner; addedToDocument = false; showNativeCapture = false
+        captureModel = QuickCaptureCoordinatorViewModel(preferredSpaceID: spaceID) { banner in
+            addedToDocument = false; showNativeCapture = false
+            guard banner.spaceId.utf8.elementsEqual(spaceID.utf8) else {
+                captured = nil
+                message = title("הרעיון נשמר במרחב שנבחר בלכידה.", "The idea was saved in the Space selected in Quick Capture.")
+                return
+            }
+            captured = banner
             let registration = PinkhaQuickIdeaRegistration(objectID: banner.objectId, spaceID: banner.spaceId)
             self.registration = registration
             registerPublishedIdea(registration)

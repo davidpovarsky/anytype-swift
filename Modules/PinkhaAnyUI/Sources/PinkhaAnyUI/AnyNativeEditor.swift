@@ -55,7 +55,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
     private var compositionUndo: [ObjectIdentifier: (source: String, selection: NSRange)] = [:]
     private var semanticAnchorInteractionID: UUID?
     private var semanticAnchorPreparation: Task<Void, Never>?
-    private var semanticAnchorConfirmation: UIAlertController?
+    private var semanticAnchorPendingIntent: AnySemanticAnchorIntent?
     #if DEBUG
     private let semanticAnchorObservation = AnySemanticAnchorObservation.makeIfEnabled()
     #endif
@@ -457,9 +457,14 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
 
     public func textView(_ textView: UITextView, editMenuForTextIn range: NSRange,
                          suggestedActions: [UIMenuElement]) -> UIMenu? {
-        guard let input = textView as? AnyNativeTextView,
-              let action = semanticAnchorAction(input, range: range) else { return nil }
-        return UIMenu(children: suggestedActions + [action])
+        guard let input = textView as? AnyNativeTextView else { return nil }
+        var actions: [UIMenuElement] = semanticAnchorActions(input, range: range)
+        if let miniApps = AnyMiniAppsCapturedContext.selectionAction(
+            document: presentation, textView: input, blockID: input.blockID, range: range
+        ) {
+            actions.append(miniApps)
+        }
+        return actions.isEmpty ? nil : UIMenu(children: suggestedActions + actions)
     }
 
     @available(iOS 26.0, *)
@@ -471,35 +476,51 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
                              suggestedActions: suggestedActions)
     }
 
-    private func semanticAnchorAction(_ input: AnyNativeTextView, range: NSRange) -> UIAction? {
-        if presentation.isMounted, !presentation.hasPendingEdits, semanticAnchorInteractionID == nil,
-           presentedViewController == nil, input.window === viewIfLoaded?.window,
-           input.isFirstResponder, !input.isComposingMarkedText, input.markedTextRange == nil,
-           let id = input.blockID, let block = blockByID[id],
-           presentation.projection(for: block).display.utf8.elementsEqual(input.textStorage.string.utf8),
-           let anchor = PinkhaSemanticAnchorUI.selectedAnchor(in: input.attributedText, range: range,
-                spaceID: presentation.workspace.spaceID, objectID: presentation.objectID) {
-            return semanticAnchorSourcesAction(anchor)
-        }
-        guard presentation.canMutate, !presentation.hasPendingEdits, semanticAnchorInteractionID == nil,
+    private enum SemanticAnchorAction { case addSource, copyLink }
+
+    private func semanticAnchorTarget(_ input: AnyNativeTextView, range: NSRange) -> AnyEditorBlock? {
+        guard presentation.isMounted, !presentation.hasPendingEdits, semanticAnchorInteractionID == nil,
               presentedViewController == nil, input.window === viewIfLoaded?.window,
               input.isFirstResponder, !input.isComposingMarkedText, input.markedTextRange == nil,
               range.location != NSNotFound, range.location >= 0, range.length > 0,
               range.location <= input.textStorage.length,
               range.length <= input.textStorage.length - range.location,
               let id = input.blockID, let block = blockByID[id],
-              ["paragraph", "heading", "list_item", "check_list_item", "quote"].contains(block.type),
               presentation.projection(for: block).display.utf8.elementsEqual(input.textStorage.string.utf8) else {
             return nil
         }
-        return UIAction(title: PinkhaSemanticAnchorUI.text(.create), image: UIImage(systemName: "pin"),
-                        identifier: .init("pinkha.semanticAnchor.capture")) { [weak self, weak input] _ in
-            guard let self, let input else { return }
-            self.prepareSemanticAnchor(input, range: range)
-        }
+        return block
     }
 
-    private func prepareSemanticAnchor(_ input: AnyNativeTextView, range: NSRange) {
+    private func existingSemanticAnchor(_ input: AnyNativeTextView, range: NSRange) -> PinkhaSemanticTextAnchor? {
+        PinkhaSemanticAnchorUI.selectedAnchor(in: input.attributedText, range: range,
+            spaceID: presentation.workspace.spaceID, objectID: presentation.objectID)
+    }
+
+    private func semanticAnchorActions(_ input: AnyNativeTextView, range: NSRange) -> [UIAction] {
+        guard let block = semanticAnchorTarget(input, range: range) else { return [] }
+        if let anchor = existingSemanticAnchor(input, range: range) {
+            return [semanticAnchorSourcesAction(anchor)]
+        }
+        guard presentation.canMutate,
+              ["paragraph", "heading", "list_item", "check_list_item", "quote"].contains(block.type) else { return [] }
+        var actions = [UIAction(title: PinkhaSemanticAnchorUI.text(.copyLink), image: UIImage(systemName: "link"),
+                                identifier: .init("pinkha.semanticAnchor.capture")) { [weak self, weak input] _ in
+            guard let self, let input else { return }
+            prepareSemanticAnchor(input, range: range, action: .copyLink)
+        }]
+        if presentation.torah.canEditAssociations {
+            actions.insert(UIAction(title: PinkhaSemanticAnchorUI.text(.addSource),
+                image: UIImage(systemName: "books.vertical"),
+                identifier: .init("pinkha.semanticAnchor.sources")) { [weak self, weak input] _ in
+                    guard let self, let input else { return }
+                    prepareSemanticAnchor(input, range: range, action: .addSource)
+                }, at: 0)
+        }
+        return actions
+    }
+
+    private func prepareSemanticAnchor(_ input: AnyNativeTextView, range: NSRange, action: SemanticAnchorAction) {
         guard semanticAnchorInteractionID == nil, presentedViewController == nil,
               input.isFirstResponder, input.selectedRange == range, let blockID = input.blockID else { return }
         let interactionID = UUID(), owner = presentation.mountedOwnerID
@@ -521,20 +542,25 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
                     finishSemanticAnchorInteraction(interactionID)
                     return
                 }
-                semanticAnchorPreparation = nil
-                let alert = PinkhaSemanticAnchorUI.confirmation(selectedText: intent.selectedText,
-                    cancelled: { [weak self] in
-                        self?.presentation.cancelSemanticAnchor(intent)
-                        self?.semanticAnchorConfirmation = nil
+                semanticAnchorPendingIntent = intent
+                switch action {
+                case .copyLink:
+                    let anchor = try await applySemanticAnchor(intent, input: input, visibleText: visibleText,
+                                                               interactionID: interactionID)
+                    UIPasteboard.general.url = try anchor.markerURL()
+                case .addSource:
+                    try presentation.torah.presentSourcesForSelection(intent.anchor, create: { [weak self, weak input] authorize in
+                        guard let self else { throw CancellationError() }
+                        try authorize()
+                        _ = try await applySemanticAnchor(intent, input: input, visibleText: visibleText,
+                                                          interactionID: interactionID)
+                    }, discard: { [weak self] in
                         self?.finishSemanticAnchorInteraction(interactionID)
-                    }, willConfirm: { [weak self] in
-                        self?.semanticAnchorConfirmation = nil
-                    }, confirmed: { [weak self, weak input] in
-                        self?.confirmSemanticAnchor(intent, input: input, visibleText: visibleText,
-                                                    interactionID: interactionID)
                     })
-                semanticAnchorConfirmation = alert
-                present(alert, animated: true)
+                    semanticAnchorPreparation = nil
+                }
+            } catch is CancellationError {
+                finishSemanticAnchorInteraction(interactionID)
             } catch {
                 guard semanticAnchorInteractionID == interactionID else { return }
                 finishSemanticAnchorInteraction(interactionID)
@@ -543,48 +569,34 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
         }
     }
 
-    private func confirmSemanticAnchor(_ intent: AnySemanticAnchorIntent, input: AnyNativeTextView?,
-                                       visibleText: String, interactionID: UUID) {
+    private func applySemanticAnchor(_ intent: AnySemanticAnchorIntent, input: AnyNativeTextView?,
+                                     visibleText: String, interactionID: UUID) async throws -> PinkhaSemanticTextAnchor {
         guard semanticAnchorInteractionID == interactionID,
               presentation.mountedOwnerID == intent.owner, presentation.isMounted,
               let input, input.blockID == intent.blockID, input.window === viewIfLoaded?.window,
               input.textStorage.string.utf8.elementsEqual(visibleText.utf8) else {
             presentation.cancelSemanticAnchor(intent)
-            finishSemanticAnchorInteraction(interactionID)
-            return
+            throw CancellationError()
         }
-        // This task is not the preview task. Once a confirmed native write starts
-        // it owns its receipt/readback and is never replaced by a retry.
-        Task { @MainActor [weak self] in
-            guard let self else { return }
-            do {
-                _ = try await presentation.applySemanticAnchor(intent)
-                guard semanticAnchorInteractionID == interactionID,
-                      presentation.mountedOwnerID == intent.owner else { return }
-                finishSemanticAnchorInteraction(interactionID)
-                render()
-                showSemanticAnchorMessage(PinkhaSemanticAnchorUI.text(.created))
-            } catch {
-                guard semanticAnchorInteractionID == interactionID else { return }
-                finishSemanticAnchorInteraction(interactionID)
-                showSemanticAnchorMessage(Self.semanticAnchorMessage(error))
-            }
-        }
+        let anchor = try await presentation.applySemanticAnchor(intent)
+        guard semanticAnchorInteractionID == interactionID,
+              presentation.mountedOwnerID == intent.owner else { throw CancellationError() }
+        finishSemanticAnchorInteraction(interactionID)
+        render()
+        return anchor
     }
 
     private func finishSemanticAnchorInteraction(_ id: UUID) {
         guard semanticAnchorInteractionID == id else { return }
+        if let semanticAnchorPendingIntent { presentation.cancelSemanticAnchor(semanticAnchorPendingIntent) }
+        semanticAnchorPendingIntent = nil
         semanticAnchorInteractionID = nil
         semanticAnchorPreparation = nil
     }
 
     fileprivate func retireSemanticAnchorInteraction() {
         semanticAnchorPreparation?.cancel()
-        semanticAnchorPreparation = nil
-        semanticAnchorInteractionID = nil
-        let alert = semanticAnchorConfirmation
-        semanticAnchorConfirmation = nil
-        alert?.dismiss(animated: false)
+        if let id = semanticAnchorInteractionID { finishSemanticAnchorInteraction(id) }
     }
 
     private func showSemanticAnchorMessage(_ message: String) {
@@ -791,11 +803,18 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
             self?.focus.cancel(); textView?.resignFirstResponder()
         }
         done.accessibilityIdentifier = "any-native-editor-done"
-        let anchor = item(PinkhaSemanticAnchorUI.text(.title)) { [weak self, weak textView] in
+        let anchor = UIBarButtonItem(image: UIImage(systemName: "link"), primaryAction: UIAction { [weak self, weak textView] _ in
             guard let self, let textView,
-                  self.semanticAnchorAction(textView, range: textView.selectedRange) != nil else { return }
-            self.prepareSemanticAnchor(textView, range: textView.selectedRange)
-        }
+                  let block = semanticAnchorTarget(textView, range: textView.selectedRange) else { return }
+            let range = textView.selectedRange
+            if let anchor = existingSemanticAnchor(textView, range: range) {
+                UIPasteboard.general.url = try? anchor.markerURL()
+            } else if presentation.canMutate,
+                      ["paragraph", "heading", "list_item", "check_list_item", "quote"].contains(block.type) {
+                prepareSemanticAnchor(textView, range: range, action: .copyLink)
+            }
+        })
+        anchor.accessibilityLabel = PinkhaSemanticAnchorUI.text(.copyLink)
         anchor.accessibilityIdentifier = "pinkha.semanticAnchor.capture"
         toolbar.items = [
             item("B") { [weak self, weak textView] in self?.format(.bold, textView: textView) },

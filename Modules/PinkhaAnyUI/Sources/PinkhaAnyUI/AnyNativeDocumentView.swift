@@ -17,8 +17,14 @@ public struct AnyNativeDocumentView: View {
     @State private var history: AnyNativeHistoryPresentation?
     @State private var attachments: AnyNativeAttachmentsPresentation?
     @State private var showsAttachments = false
-    public init(presentation: AnyDocumentPresentation) {
+    @State private var inspectorPresented = false
+    @State private var inspectorVisit: UUID?
+    @State private var inspectorAction: (visit: UUID, owner: UUID, action: AnyNativeDocumentInspector.Action)?
+    private let onOpenLibrary: (() -> Void)?
+
+    public init(presentation: AnyDocumentPresentation, onOpenLibrary: (() -> Void)? = nil) {
         self.presentation = presentation
+        self.onOpenLibrary = onOpenLibrary
         _hanlin = State(initialValue: AnyNativeTorahHanlinEmbedding(document: presentation))
     }
 
@@ -60,6 +66,7 @@ public struct AnyNativeDocumentView: View {
         .navigationTitle(presentation.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : presentation.title)
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: ObjectIdentifier(presentation)) { _, _ in
+            clearDocumentInspector()
             hanlin.invalidate()
             hanlin = AnyNativeTorahHanlinEmbedding(document: presentation)
         }
@@ -82,6 +89,11 @@ public struct AnyNativeDocumentView: View {
                     .accessibilityIdentifier("any-native-document-properties")
                     .disabled(!canPresentDocumentChild)
                 Menu {
+                    Button(AnyUIErrorText.text("נווט במסמך", "Navigate document"), systemImage: "sidebar.trailing") {
+                        openDocumentInspector()
+                    }
+                    .accessibilityIdentifier("any-native-document-inspector.open")
+                    .disabled(!canOpenDocumentInspector)
                     if presentation.canMountStructuralSurface {
                         Button(AnyUIErrorText.text("הפעלת עריכה", "Enable editing")) {
                             Task { await presentation.beginStructuralActivation() }
@@ -99,14 +111,7 @@ public struct AnyNativeDocumentView: View {
                     }.accessibilityIdentifier("any-native-miniapps-results")
                         .disabled(!presentation.isMounted || presentation.hasPendingEdits || !canPresentDocumentChild)
                     Button(AnyUIErrorText.text("קבצים מצורפים", "Attachments"), systemImage: "paperclip") {
-                        guard reserveDocumentChild() else { return }
-                        do {
-                            attachments = try AnyNativeAttachmentsPresentation(document: presentation)
-                            showsAttachments = true
-                        } catch {
-                            presentation.message = AnyUIErrorText.describe(error)
-                            releaseDocumentChildIfAbsent()
-                        }
+                        openAttachments()
                     }.accessibilityIdentifier("any-native-attachments")
                         .disabled(!presentation.isMounted || presentation.read == nil || !canPresentDocumentChild)
                     Button(AnyUIErrorText.text("היסטוריית גרסאות", "Version history"),
@@ -196,6 +201,24 @@ public struct AnyNativeDocumentView: View {
                     .disabled(!presentation.isMounted || presentation.read == nil || presentation.hasPendingEdits || !canPresentDocumentChild)
             }
         }
+        .inspector(isPresented: $inspectorPresented) {
+            if let visit = inspectorVisit, presentation.isMounted {
+                AnyNativeDocumentInspector(presentation: presentation,
+                    showDocumentTools: !presentation.blocksLegacyStructuralAccess,
+                    showsLibrary: onOpenLibrary != nil,
+                    select: { selectInspectorAction($0, visit: visit) },
+                    close: { inspectorPresented = false },
+                    isCurrent: { inspectorPresented && inspectorVisit == visit })
+                    .background {
+                        AnyNativeInspectorDismissal { documentInspectorDidDismiss(visit) }
+                            .id(visit)
+                            .allowsHitTesting(false)
+                            .accessibilityHidden(true)
+                    }
+                    .inspectorColumnWidth(min: 280, ideal: 340, max: 460)
+                    .presentationDetents([.large])
+            }
+        }
         .modifier(AnyTorahInspectorLayer(session: presentation.torah, host: .editor, ai: hanlin.capability,
             onInspectorDismissed: { [ownerID = presentation.mountedOwnerID, aiOwner = hanlin] in
                 aiOwner.containingSurfaceDidDismiss()
@@ -238,6 +261,7 @@ public struct AnyNativeDocumentView: View {
         }
         .onChange(of: presentation.isMounted) { _, mounted in
             if mounted { presentation.consumeMiniAppsResults() }
+            else { clearDocumentInspector() }
         }
         .onChange(of: presentation.contentRevision) { _, _ in
             presentation.consumeMiniAppsResults()
@@ -257,13 +281,13 @@ public struct AnyNativeDocumentView: View {
         // Block-source buttons can open the retained Inspector directly. Keep
         // its ownership until onDismiss, including the closing animation.
         .onChange(of: presentation.torah.selection?.id) { _, value in
-            if value != nil { documentChildReserved = true }
+            if value != nil { yieldDocumentInspectorToTorah(); documentChildReserved = true }
         }
         .onChange(of: presentation.torah.isSearchPresented) { _, value in
-            if value { documentChildReserved = true }
+            if value { yieldDocumentInspectorToTorah(); documentChildReserved = true }
         }
         .onChange(of: presentation.torah.isInspectorPending) { _, pending in
-            if pending { documentChildReserved = true }
+            if pending { yieldDocumentInspectorToTorah(); documentChildReserved = true }
             else { releaseDocumentChildIfAbsent() }
         }
         .background { presentation.torahNavigation.documentWitness }
@@ -339,8 +363,108 @@ public struct AnyNativeDocumentView: View {
             isReserved: documentChildReserved,
             hasInspector: presentation.torah.selection != nil || presentation.torah.isInspectorPending,
             hasSearch: presentation.torah.isSearchPresented,
-            hasNativeChild: presentation.showsProperties || presentation.showsArchiveTransfer || presentation.showsDraftReview || history != nil || showsAttachments,
+            hasNativeChild: inspectorVisit != nil || presentation.showsProperties ||
+                presentation.showsArchiveTransfer || presentation.showsDraftReview || history != nil || showsAttachments,
             isNavigating: presentation.isNavigating)
+    }
+
+    private var canOpenDocumentInspector: Bool {
+        guard presentation.isMounted, canPresentOwnedChild else { return false }
+        if presentation.blocksLegacyStructuralAccess {
+            return presentation.structuralEditor?.read != nil
+        }
+        return presentation.read != nil
+    }
+
+    private func openDocumentInspector() {
+        guard canOpenDocumentInspector else { return }
+        inspectorVisit = UUID()
+        inspectorPresented = true
+    }
+
+    private func selectInspectorAction(_ action: AnyNativeDocumentInspector.Action, visit: UUID) {
+        guard inspectorPresented, inspectorVisit == visit, inspectorAction == nil, presentation.isMounted else { return }
+        inspectorAction = (visit, presentation.mountedOwnerID, action)
+        inspectorPresented = false
+    }
+
+    private func clearDocumentInspector() {
+        inspectorPresented = false
+        inspectorVisit = nil
+        inspectorAction = nil
+    }
+
+    private func yieldDocumentInspectorToTorah() {
+        inspectorAction = nil
+        inspectorPresented = false
+    }
+
+    private func documentInspectorDidDismiss(_ visit: UUID) {
+        // During size-class adaptation the old child can disappear while
+        // SwiftUI keeps the inspector open in a new presentation.
+        guard inspectorVisit == visit, !inspectorPresented else { return }
+        let request = inspectorAction
+        clearDocumentInspector()
+        guard let request, request.visit == visit,
+              request.owner == presentation.mountedOwnerID,
+              presentation.isMounted, canPresentOwnedChild else { return }
+        switch request.action {
+        case .library:
+            onOpenLibrary?()
+        case .reveal(let row):
+            revealInspectorBlock(row)
+        case .backlink(let row):
+            openInspectorBacklink(row)
+        case .files:
+            openAttachments()
+        case .sources:
+            guard reserveDocumentChild() else { return }
+            presentation.torah.presentSearch(scope: .document)
+            releaseDocumentChildIfAbsent()
+        case .related:
+            guard reserveDocumentChild() else { return }
+            presentation.showsProperties = true
+        }
+    }
+
+    private func openInspectorBacklink(_ row: AnyNativeInspectorBacklink) {
+        guard !presentation.blocksLegacyStructuralAccess else { return }
+        if row.sourceObjectID == presentation.objectID {
+            guard let blockID = row.sourceBlockID,
+                  presentation.orderedBlocks.contains(where: { $0.id == blockID }),
+                  let surface = presentation.surface, surface.isForegroundMounted else { return }
+            surface.reveal(blockID: blockID, selection: nil)
+        } else {
+            presentation.requestOpenObject(row.sourceObjectID, blockID: row.sourceBlockID)
+        }
+    }
+
+    private func revealInspectorBlock(_ row: AnyNativeDocumentInspector.Block) {
+        guard let surface = presentation.surface, surface.isForegroundMounted else { return }
+        let stillPresent: Bool
+        if presentation.blocksLegacyStructuralAccess {
+            stillPresent = presentation.structuralEditor?.read?.blocks.contains {
+                $0.id == row.id && $0.type == row.type
+            } == true
+        } else {
+            stillPresent = presentation.orderedBlocks.contains { $0.id == row.id && $0.type == row.type }
+        }
+        guard stillPresent else {
+            presentation.message = AnyUIErrorText.text("הקטע אינו זמין במסמך.", "This section is no longer available.")
+            return
+        }
+        surface.reveal(blockID: row.id, selection: nil)
+    }
+
+    private func openAttachments() {
+        guard reserveDocumentChild() else { return }
+        do {
+            attachments = try AnyNativeAttachmentsPresentation(document: presentation)
+            showsAttachments = true
+        } catch {
+            presentation.message = AnyUIErrorText.describe(error)
+            releaseDocumentChildIfAbsent()
+        }
     }
 
     private func reserveDocumentChild() -> Bool {
@@ -545,10 +669,11 @@ public struct AnyNativeSourceSearchView: View {
     @ViewBuilder private var searchContent: some View {
         @Bindable var presenter = presenter
         let refreshRequest = presenter.makeAssociationRefreshRequest()
+        let searchRequest = presenter.makeSearchRequest(debounce: .milliseconds(300))
             List {
-                if !presenter.fixedScope {
+                if !presenter.fixedScope, presenter.availableSearchScopes.count > 1 {
                     Picker(Loc.Pinkha.Torah.sources, selection: $presenter.searchScope) {
-                        ForEach(TorahEditorSession.SearchScope.allCases) { scope in Text(scope.title).tag(scope) }
+                        ForEach(presenter.availableSearchScopes) { scope in Text(scope.title).tag(scope) }
                     }.pickerStyle(.segmented)
                 }
                 if !presenter.isSelectionOnly, let label = persistenceLabel {
@@ -649,17 +774,13 @@ public struct AnyNativeSourceSearchView: View {
                     }
                 }
             }
-            .onChange(of: presenter.searchScope) { _, _ in presenter.categoryDidChange() }
             .onChange(of: presenter.canonicalSnapshot) { _, _ in presenter.synchronizeSnapshot() }
             .onChange(of: presenter.persistenceState) { _, state in
                 if state == .saved {
                     UIAccessibility.post(notification: .announcement, argument: Loc.Pinkha.Torah.Persistence.saved)
                 }
             }
-            .onChange(of: presenter.searchQuery) { _, _ in
-                let request = presenter.makeSearchRequest(debounce: .milliseconds(300))
-                Task { await request() }
-            }
+            .task(id: presenter.searchRequestKey) { await searchRequest() }
             .task { session.updateEffectiveLocale(locale); await refreshRequest() }
             .onDisappear { presenter.cancelPendingRequests() }
     }

@@ -673,7 +673,7 @@ public final class AnyDocumentPresentation: Sendable {
         intent.consumed = true
     }
 
-    /// Only the explicit confirmation calls this method. The existing native
+    /// The selection's copy/link action calls this method. The native
     /// conditional PATCH, account lease and final dispatch authorization remain
     /// the only write path; a lost/uncertain reply is never automatically retried.
     public func applySemanticAnchor(_ intent: AnySemanticAnchorIntent) async throws -> PinkhaSemanticTextAnchor {

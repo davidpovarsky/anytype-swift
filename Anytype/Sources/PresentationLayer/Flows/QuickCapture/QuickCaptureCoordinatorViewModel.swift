@@ -96,6 +96,8 @@ final class QuickCaptureCoordinatorViewModel {
     @ObservationIgnored
     private let onCreated: (QuickCaptureCreatedBanner) -> Void
     @ObservationIgnored
+    private let preferredSpaceID: String?
+    @ObservationIgnored
     private var document: (any BaseDocumentProtocol)?
     @ObservationIgnored
     private var hasTypedThisSession = false
@@ -152,7 +154,8 @@ final class QuickCaptureCoordinatorViewModel {
         replaceHome: { _, _ in }
     )
 
-    init(onCreated: @escaping (QuickCaptureCreatedBanner) -> Void) {
+    init(preferredSpaceID: String? = nil, onCreated: @escaping (QuickCaptureCreatedBanner) -> Void) {
+        self.preferredSpaceID = preferredSpaceID
         self.onCreated = onCreated
     }
 
@@ -213,9 +216,24 @@ final class QuickCaptureCoordinatorViewModel {
                   !Task.isCancelled else { return }
             typeSuggestionService.prewarm()
             let spaces = sortedEditableSpaces
-            guard let targetSpace = lastCaptureSpace(in: spaces) ?? spaces.first else {
-                dismiss?()
-                return
+            let targetSpace: SpaceView
+            if let preferredSpaceID {
+                guard let preferred = spaces.first(where: {
+                    $0.targetSpaceId.utf8.elementsEqual(preferredSpaceID.utf8)
+                }) else {
+                    draftLoadFailed = true
+                    toastBarData = ToastBarData(PinkhaAuthoringStrings.text(
+                        "המרחב של המסמך אינו זמין ליצירה.", "The document’s Space is unavailable for capture."),
+                        type: .failure)
+                    return
+                }
+                targetSpace = preferred
+            } else {
+                guard let fallback = lastCaptureSpace(in: spaces) ?? spaces.first else {
+                    dismiss?()
+                    return
+                }
+                targetSpace = fallback
             }
             // Continue this admission; the public entry would supersede it.
             await continueOpeningDraft(
