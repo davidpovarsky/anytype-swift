@@ -58,14 +58,56 @@ struct SharedProviderSelectionTests {
         #expect(resolutions == 0)
     }
 
+    @Test(arguments: [false, true])
+    func retiredLinkClearsSavingWithoutClobberingTheNextWrite(switchProviderWhileResolving: Bool) async throws {
+        let gate = SelectionSearchGate()
+        let associations = SelectionAssociations(allowsWrites: true)
+        let session = try makeSession(
+            online: .init(providerID: "sefaria", resolutionGate: gate),
+            associations: associations
+        )
+        let presenter = TorahSourcesSearchPresenter(session: session, context: session.associationContext,
+            searchQuery: "book", onOpenSelection: { _ in })
+        presenter.selectProvider("sefaria")
+        let onlineResults = try await session.search(query: "book", scope: .references, providerID: "sefaria")
+        let online = try #require(onlineResults.first)
+        let localResults = try await session.search(query: "book", scope: .references, providerID: "otzaria")
+        let local = try #require(localResults.first)
+        let pending = Task { await presenter.link(online) }
+        await gate.waitUntilStarted()
+        #expect(presenter.persistenceState == .saving)
+        #expect(await associations.records.isEmpty)
+
+        if switchProviderWhileResolving {
+            presenter.selectProvider("otzaria")
+            #expect(presenter.persistenceState == nil)
+            await presenter.link(local)
+        } else {
+            pending.cancel()
+        }
+        await gate.release()
+        await pending.value
+
+        if !switchProviderWhileResolving {
+            #expect(presenter.persistenceState == nil)
+            #expect(await associations.records.isEmpty)
+            presenter.selectProvider("otzaria")
+            await presenter.link(local)
+        }
+        #expect(presenter.persistenceState == .saved)
+        #expect(presenter.associations.map(\.providerID) == ["otzaria"])
+        #expect(await associations.records.map(\.item.providerID) == ["otzaria"])
+    }
+
     private func makeSession(
         online: SelectionReferenceProvider = .init(providerID: "sefaria"),
-        local: SelectionReferenceProvider = .init(providerID: "otzaria")
+        local: SelectionReferenceProvider = .init(providerID: "otzaria"),
+        associations: SelectionAssociations = .init()
     ) throws -> TorahEditorSession {
         let registry = try PinkhaKit.TorahProviderRegistry(referenceProviders: [online, local],
             topicProviders: [], lexicalProviders: [], defaultProviderID: "sefaria")
         return TorahEditorSession(spaceId: "space", objectId: "document",
-            workspace: AnytypeTorahWorkspace(registry: registry), associations: SelectionUnusedAssociations(),
+            workspace: AnytypeTorahWorkspace(registry: registry), associations: associations,
             notesService: SelectionUnusedNotes())
     }
 }
@@ -73,10 +115,13 @@ struct SharedProviderSelectionTests {
 private actor SelectionReferenceProvider: ReferenceProvider {
     nonisolated let providerID: String
     let gate: SelectionSearchGate?
+    let resolutionGate: SelectionSearchGate?
     private(set) var resolutions = 0
 
-    init(providerID: String, gate: SelectionSearchGate? = nil) {
-        self.providerID = providerID; self.gate = gate
+    init(providerID: String, gate: SelectionSearchGate? = nil, resolutionGate: SelectionSearchGate? = nil) {
+        self.providerID = providerID
+        self.gate = gate
+        self.resolutionGate = resolutionGate
     }
 
     func suggestReferences(query: String, limit: Int) async throws -> [ReferenceCandidate] {
@@ -86,6 +131,7 @@ private actor SelectionReferenceProvider: ReferenceProvider {
 
     func resolveReference(_ input: String) async throws -> ResolvedReference {
         resolutions += 1
+        if let resolutionGate { await resolutionGate.suspend() }
         return .init(canonical: "otzaria:v1:7:12", labelHe: "מקור",
             payload: "{\"original\":\"provider-payload\"}", nodeType: "JaggedArrayNode",
             depth: 1, startIndexes: [12], endIndexes: [12])
@@ -110,12 +156,26 @@ private actor SelectionSearchGate {
 
 /// These tests exercise routing and request lifetime only. No fixture is a
 /// native mutation, transaction receipt, corpus license or permission grant.
-private actor SelectionUnusedAssociations: TorahAssociationSnapshotRepository {
-    func listAssociationRecords(objectId: String, spaceId: String) async throws -> [TorahStoredAssociationRecord] { [] }
+private actor SelectionAssociations: TorahAssociationSnapshotRepository {
+    private let allowsWrites: Bool
+    private(set) var records: [TorahStoredAssociationRecord] = []
+
+    init(allowsWrites: Bool = false) {
+        self.allowsWrites = allowsWrites
+    }
+
+    func listAssociationRecords(objectId: String, spaceId: String) async throws -> [TorahStoredAssociationRecord] {
+        records.filter { $0.objectId == objectId && $0.spaceId == spaceId }
+    }
     func listDocumentAssociations(objectId: String, spaceId: String) async throws -> [TorahAssociationItem] { [] }
     func listBlockAssociations(objectId: String, blockId: String, spaceId: String) async throws -> [TorahAssociationItem] { [] }
     func addAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String,
-                        authorize: @escaping TorahAssociationWriteAuthorization) async throws -> TorahAssociationItem { throw CancellationError() }
+                        authorize: @escaping TorahAssociationWriteAuthorization) async throws -> TorahAssociationItem {
+        guard allowsWrites else { throw CancellationError() }
+        try await authorize()
+        records.append(.init(location: .init(spaceId: spaceId, target: target), item: item))
+        return item
+    }
     func addAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String) async throws -> TorahAssociationItem { throw CancellationError() }
     func upsertAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String) async throws -> TorahAssociationItem { throw CancellationError() }
     func updateAssociation(_ item: TorahAssociationItem, target: TorahAssociationTarget, spaceId: String) async throws -> TorahAssociationItem { throw CancellationError() }

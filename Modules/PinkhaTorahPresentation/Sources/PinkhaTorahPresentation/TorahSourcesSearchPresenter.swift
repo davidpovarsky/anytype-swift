@@ -95,7 +95,7 @@ public final class TorahSourcesSearchPresenter {
         // A provider switch retires queued/open/link requests from the old
         // provider as well as its search. Explicit IDs never fall back online.
         categoryDidChange()
-        mutationRequestID = nil
+        finishMutation(mutationRequestID)
     }
 
     public var canonicalSnapshot: [TorahStoredAssociationRecord] { isSelectionOnly ? [] : session.associationRecords }
@@ -267,7 +267,7 @@ public final class TorahSourcesSearchPresenter {
         let requestID = UUID()
         let providerRevision = session.sourceEngineRevision
         mutationRequestID = requestID
-        defer { if mutationRequestID == requestID { mutationRequestID = nil } }
+        defer { finishMutation(requestID) }
         let rawQuery = searchQuery
         if let onSelectValue {
             do {
@@ -294,7 +294,8 @@ public final class TorahSourcesSearchPresenter {
             persistenceState = .saved
         } catch is CancellationError {
         } catch {
-            guard mutationRequestID == requestID else { return }
+            guard mutationRequestID == requestID, session.sourceEngineRevision == providerRevision,
+                  !Task.isCancelled else { return }
             persistenceState = session.persistenceState ?? .error(error.localizedDescription)
         }
     }
@@ -305,7 +306,7 @@ public final class TorahSourcesSearchPresenter {
               associations.contains(where: { $0.id == item.id }) else { return }
         let requestID = UUID()
         mutationRequestID = requestID
-        defer { if mutationRequestID == requestID { mutationRequestID = nil } }
+        defer { finishMutation(requestID) }
         persistenceState = .waiting
         do {
             persistenceState = .saving
@@ -327,7 +328,15 @@ public final class TorahSourcesSearchPresenter {
         searchEpoch &+= 1
         associationRequestID = nil
         openRequestID = nil
+        finishMutation(mutationRequestID)
+    }
+
+    private func finishMutation(_ requestID: UUID?) {
+        guard let requestID, mutationRequestID == requestID else { return }
         mutationRequestID = nil
+        if persistenceState == .waiting || persistenceState == .saving {
+            persistenceState = nil
+        }
     }
 
     private func isCurrentSearch(_ requestEpoch: UInt, key: SearchRequestKey) -> Bool {
