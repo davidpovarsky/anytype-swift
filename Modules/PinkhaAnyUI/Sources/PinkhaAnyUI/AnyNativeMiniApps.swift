@@ -260,9 +260,9 @@ final class AnyNativeMiniAppsCoordinator {
                         handledResult = true
                     } else if result.status == .error || result.operation == .display || result.operation == .custom {
                         let modal = PinkhaMiniAppsPresentation.makeResult(result: result, store: store,
-                            title: "MiniApps",
-                            attachmentTitle: AnyUIErrorText.text("קובץ מצורף", "Attachment"),
-                            closeTitle: AnyUIErrorText.text("סגירה", "Close")) { [weak self, weak document, weak entry] in
+                            title: PinkhaMiniAppsHostStrings.title,
+                            attachmentTitle: PinkhaMiniAppsHostStrings.attachment,
+                            closeTitle: PinkhaMiniAppsHostStrings.closeAction) { [weak self, weak document, weak entry] in
                                 guard let self, let document, let entry, entry.active, entry.task == nil else { return }
                                 entry.task = Task {
                                     var handledResult = false
@@ -287,10 +287,11 @@ final class AnyNativeMiniAppsCoordinator {
                             let confirmation = PinkhaMiniAppsConfirmation()
                             entry.confirmation = confirmation
                             let approved = await confirmation.request(from: editor,
-                                title: AnyUIErrorText.text("אישור פעולת MiniApps", "Confirm MiniApps action"),
-                                message: AnyUIErrorText.text("הפעולה שהוחזרה שונה מהפעולה שנבחרה. להחיל אותה על המסמך: ", "The returned action differs from the action you chose. Apply it to: ") + document.title + "\n" + result.operation.rawValue,
-                                applyTitle: AnyUIErrorText.text("החלה", "Apply"),
-                                cancelTitle: AnyUIErrorText.text("שמירה לבדיקה מאוחרת", "Keep for later"))
+                                title: PinkhaMiniAppsHostStrings.operationChangeTitle,
+                                message: PinkhaMiniAppsHostStrings.operationChangeMessage(
+                                    result.operation, documentTitle: document.title),
+                                applyTitle: PinkhaMiniAppsHostStrings.apply,
+                                cancelTitle: PinkhaMiniAppsHostStrings.keepForLater)
                             entry.confirmation = nil
                             try require(entry, document: document)
                             guard approved else {
@@ -307,9 +308,7 @@ final class AnyNativeMiniAppsCoordinator {
                         AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
                         handledResult = true
                         if preserved {
-                            document.message = AnyUIErrorText.text(
-                                "התוכן השתנה. התוצאה נוספה לצד התוכן העדכני.",
-                                "The content changed. The result was added alongside the current content.")
+                            document.message = PinkhaMiniAppsHostStrings.addedAlongside
                         }
                     }
                 } catch { if entry.active { document.message = AnyUIErrorText.describe(error) } }

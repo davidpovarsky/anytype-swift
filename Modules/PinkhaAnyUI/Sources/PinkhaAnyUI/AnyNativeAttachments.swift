@@ -10,6 +10,7 @@ import PinkhaAnyHost
 import PinkhaAnyIntegration
 import PinkhaKit
 import HanlinMiniAppsBridge
+import PinkhaHanlinUI
 
 struct AnyNativeAttachment: Identifiable, Equatable, Sendable {
     let id: String
@@ -743,7 +744,7 @@ struct AnyNativeAttachmentsView: View {
                                 }
                             }.accessibilityIdentifier("any-native-attachment-" + file.id)
                             Spacer()
-                            Button("MiniApps", systemImage: "square.grid.2x2") {
+                            Button(PinkhaMiniAppsHostStrings.title, systemImage: "square.grid.2x2") {
                                 model.open(file, inMiniApps: true) { dismiss() }
                             }.accessibilityIdentifier("any-native-attachment-miniapps-" + file.id)
                         }

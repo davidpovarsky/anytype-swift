@@ -110,7 +110,7 @@ struct AnyMiniAppsCapturedContext: Sendable {
         let origin = SelectionOrigin(blockIDs: [blockID], focusedBlockID: blockID,
                                      range: range, visibleText: text)
         let owner = document.mountedOwnerID
-        return UIAction(title: "MiniApps", image: UIImage(systemName: "square.grid.2x2"),
+        return UIAction(title: PinkhaMiniAppsHostStrings.title, image: UIImage(systemName: "square.grid.2x2"),
                         identifier: .init("pinkha.miniapps.selection")) { [weak document] _ in
             guard let document, (try? document.requireMounted(owner)) != nil else { return }
             AnyNativeMiniAppsCoordinator.shared.present(document, selection: origin)

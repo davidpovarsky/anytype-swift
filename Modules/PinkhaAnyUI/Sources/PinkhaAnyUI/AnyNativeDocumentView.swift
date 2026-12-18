@@ -5,6 +5,7 @@ import SwiftUI
 import UIKit
 import PinkhaKit
 import PinkhaAnyHost
+import PinkhaHanlinUI
 import PinkhaTorahPresentation
 import TorahInspectorCore
 import TorahInspectorUI
@@ -100,7 +101,7 @@ public struct AnyNativeDocumentView: View {
                         }.disabled(!presentation.canBeginStructuralActivation)
                             .accessibilityIdentifier("any-structural-open-activation")
                     }
-                    Button("MiniApps", systemImage: "square.grid.2x2") {
+                    Button(PinkhaMiniAppsHostStrings.title, systemImage: "square.grid.2x2") {
                         guard canPresentDocumentChild else { return }
                         presentation.presentMiniApps()
                     }.accessibilityIdentifier("any-native-miniapps")
@@ -196,7 +197,7 @@ public struct AnyNativeDocumentView: View {
                     guard canPresentDocumentChild else { return }
                     presentation.presentHanlin()
                 } label: { Image(systemName: "bubble.left.and.bubble.right") }
-                    .accessibilityLabel("Hanlin")
+                    .accessibilityLabel(PinkhaHanlinStrings.title)
                     .accessibilityIdentifier("any-native-hanlin")
                     .disabled(!presentation.isMounted || presentation.read == nil || presentation.hasPendingEdits || !canPresentDocumentChild)
             }
