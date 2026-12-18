@@ -7,7 +7,7 @@ from pathlib import Path
 import re
 
 PREFIX = "Tools/PinkhaDualEngineRuntime/hosted_application_t5/"
-MANIFEST_SHA256 = '338d7aaf4ef8233560a6fd1693221299dfe9c1e4b52bb2bf7ca89104f5b55963'
+MANIFEST_SHA256 = 'd0c03606d1347d05db7af9e5c468c9eedd14ce3f1c7d6a1846ce6623e8abb608'
 SOURCE_MANIFEST_SHA256 = "49d16088d17372efa88a26c6415013e65fdc6dd8932331bf42c606fa81d73b35"
 ASSEMBLY_SHA256 = "50c5c1ab53d41f666520796222fd2703009aef226a3c4e6d40d16205f8c3871d"
 CAPABILITY_SHA256 = '35cfd4208fad3dee1f181d4ace2b5d81c2f23109826b59a17813b4f9f5d6bb4f'
@@ -15,8 +15,8 @@ CRYPTO_SHA256 = "469ec4884cb377972265b2b58bc6fd1ef7db757a050b5204019ae00b64f3af0
 PROFILE = "dual-engine-runtime-v1"
 CAPABILITY = "Modules/PinkhaKit/Sources/PinkhaKit/Torah/T5NativeRelatedLookupCapability.swift"
 T5_UI = "PinkhaStage1Acceptance/Tests/PinkhaT5NativeAcceptanceUITests.swift"
-PREPARATION = "AnyTypeTests/Pinkha/TorahT5UIAcceptancePreparationTests.swift"
-FRESHNESS = "AnyTypeTests/Pinkha/TorahT5RuntimePairTests.swift"
+PREPARATION = "AnytypeTests/Pinkha/TorahT5UIAcceptancePreparationTests.swift"
+FRESHNESS = "AnytypeTests/Pinkha/TorahT5RuntimePairTests.swift"
 PLANS = (
     ("t5-native-ui-only", "t5-native-ui", "native_ui"),
     ("t5-remaining-freshness-only", "t5-remaining-freshness", "freshness"),
