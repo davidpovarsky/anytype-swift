@@ -13,19 +13,13 @@ enum PinkhaNativeDocumentSearch {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text(
-                    "חיפוש במסמך אינו זמין במנוע של המסמך הנוכחי.",
-                    "Document search is unavailable for the current document's engine.")
+                PinkhaHeartAuthoringStrings.text("Document search is unavailable for the current document's engine.")
             case .unavailableReadAuthority:
-                PinkhaAuthoringStrings.text(
-                    "הרשאת הקריאה של העורך אינה זמינה. פתח מחדש את המסמך.",
-                    "The editor's read authority is unavailable. Reopen the document.")
+                PinkhaHeartAuthoringStrings.text("The editor's read authority is unavailable. Reopen the document.")
             case .invalidQuery:
-                PinkhaAuthoringStrings.text("הזן טקסט לחיפוש.", "Enter text to search.")
+                PinkhaHeartAuthoringStrings.text("Enter text to search.")
             case .unexpectedResult:
-                PinkhaAuthoringStrings.text(
-                    "לא ניתן לאמת את תוצאות החיפוש עבור המסמך הזה. נסה לרענן.",
-                    "The search results could not be verified for this document. Try refreshing.")
+                PinkhaHeartAuthoringStrings.text("The search results could not be verified for this document. Try refreshing.")
             }
         }
     }

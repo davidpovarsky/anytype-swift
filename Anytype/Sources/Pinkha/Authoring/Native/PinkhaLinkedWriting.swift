@@ -14,14 +14,11 @@ enum PinkhaLinkedWriting {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text("המסמך או ההרשאות השתנו. פתח את הפעולה מחדש.",
-                    "The document or permissions changed. Open the action again.")
+                PinkhaHeartAuthoringStrings.text("The document or permissions changed. Open the action again.")
             case .wrongType:
-                PinkhaAuthoringStrings.text("בחר חידוש, מאמר או מחקר קיים במרחב הנוכחי.",
-                    "Select an existing chiddush, article or research object in this Space.")
+                PinkhaHeartAuthoringStrings.text("Select an existing chiddush, article or research object in this Space.")
             case .unconfirmed:
-                PinkhaAuthoringStrings.text("לא ניתן לאמת את הקישור. בדוק את המסמך לפני ניסיון נוסף.",
-                    "The link could not be confirmed. Check the document before retrying.")
+                PinkhaHeartAuthoringStrings.text("The link could not be confirmed. Check the document before retrying.")
             }
         }
     }
@@ -140,7 +137,7 @@ enum PinkhaLinkedWriting {
                         }
                     }
                     editor?.revealBlock(blockId: blockID)
-                    report(PinkhaAuthoringStrings.text("הקישור נוסף למסמך.", "The link was added to the document."))
+                    report(PinkhaHeartAuthoringStrings.text("The link was added to the document."))
                 } catch {
                     report(error.localizedDescription)
                 }

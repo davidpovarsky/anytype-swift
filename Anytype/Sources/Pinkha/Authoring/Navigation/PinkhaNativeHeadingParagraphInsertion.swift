@@ -21,17 +21,13 @@ enum PinkhaNativeHeadingParagraphInsertion {
         var errorDescription: String? {
             switch self {
             case .changed:
-                PinkhaAuthoringStrings.text("הכותרת או מיקומה השתנו. בדוק את המסמך ונסה שוב.",
-                    "The heading or its position changed. Review the document and try again.")
+                PinkhaHeartAuthoringStrings.text("The heading or its position changed. Review the document and try again.")
             case .notEditable:
-                PinkhaAuthoringStrings.text("לא ניתן להוסיף פסקה למסמך זה כעת.",
-                    "A paragraph cannot currently be added to this document.")
+                PinkhaHeartAuthoringStrings.text("A paragraph cannot currently be added to this document.")
             case .unavailable:
-                PinkhaAuthoringStrings.text("הוספת פסקה אחרי כותרת אינה זמינה כעת בעורך.",
-                    "Adding a paragraph after a heading is not currently available in the editor.")
+                PinkhaHeartAuthoringStrings.text("Adding a paragraph after a heading is not currently available in the editor.")
             case .notConfirmed:
-                PinkhaAuthoringStrings.text("העורך לא אישר את ההוספה. בדוק את המסמך לפני ניסיון נוסף.",
-                    "The editor did not confirm the insertion. Review the document before trying again.")
+                PinkhaHeartAuthoringStrings.text("The editor did not confirm the insertion. Review the document before trying again.")
             }
         }
     }

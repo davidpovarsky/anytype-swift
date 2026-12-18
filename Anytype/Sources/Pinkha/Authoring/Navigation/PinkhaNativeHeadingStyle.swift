@@ -15,17 +15,13 @@ enum PinkhaNativeHeadingStyle {
         var errorDescription: String? {
             switch self {
             case .changed:
-                PinkhaAuthoringStrings.text("הכותרת או המבנה שלה השתנו. בדוק את המצב הנוכחי ונסה שוב.",
-                    "The heading or its structure changed. Review its current state and try again.")
+                PinkhaHeartAuthoringStrings.text("The heading or its structure changed. Review its current state and try again.")
             case .notEditable:
-                PinkhaAuthoringStrings.text("לא ניתן לשנות כותרות במסמך זה כעת.",
-                    "Headings in this document cannot currently be changed.")
+                PinkhaHeartAuthoringStrings.text("Headings in this document cannot currently be changed.")
             case .unavailable:
-                PinkhaAuthoringStrings.text("שינוי רמת הכותרת אינו זמין כעת בעורך.",
-                    "Changing this heading level is not currently available in the editor.")
+                PinkhaHeartAuthoringStrings.text("Changing this heading level is not currently available in the editor.")
             case .notConfirmed:
-                PinkhaAuthoringStrings.text("העורך לא אישר את שינוי הכותרת. בדוק את המסמך לפני ניסיון נוסף.",
-                    "The editor did not confirm the heading change. Review the document before trying again.")
+                PinkhaHeartAuthoringStrings.text("The editor did not confirm the heading change. Review the document before trying again.")
             }
         }
     }

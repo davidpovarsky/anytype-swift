@@ -11,14 +11,11 @@ enum PinkhaNativeAttachmentPreview {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text("הקובץ אינו זמין לתצוגה מקדימה כעת. אפשר להציג את הבלוק בעורך.",
-                    "This file is not available for preview right now. You can reveal its block in the editor.")
+                PinkhaHeartAuthoringStrings.text("This file is not available for preview right now. You can reveal its block in the editor.")
             case .changed:
-                PinkhaAuthoringStrings.text("הקובץ או הבלוק השתנו. פתח אותו שוב מרשימת הקבצים המעודכנת.",
-                    "The file or its block changed. Open it again from the current files list.")
+                PinkhaHeartAuthoringStrings.text("The file or its block changed. Open it again from the current files list.")
             case .deleted:
-                PinkhaAuthoringStrings.text("הקובץ נמחק. אפשר להציג את הבלוק בעורך.",
-                    "The file was deleted. You can reveal its block in the editor.")
+                PinkhaHeartAuthoringStrings.text("The file was deleted. You can reveal its block in the editor.")
             }
         }
     }

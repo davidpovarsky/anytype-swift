@@ -77,17 +77,13 @@ enum PinkhaNativeHeadingDestination {
         var errorDescription: String? {
             switch self {
             case .changed:
-                PinkhaAuthoringStrings.text("הכותרת, היעד או מבנה המסמך השתנו. בחר יעד מחדש.",
-                    "The heading, destination or document structure changed. Choose the destination again.")
+                PinkhaHeartAuthoringStrings.text("The heading, destination or document structure changed. Choose the destination again.")
             case .notEditable:
-                PinkhaAuthoringStrings.text("לא ניתן להעביר כותרות במסמך זה כעת.",
-                    "Headings cannot currently be moved in this document.")
+                PinkhaHeartAuthoringStrings.text("Headings cannot currently be moved in this document.")
             case .unavailable:
-                PinkhaAuthoringStrings.text("אין העברה זמינה לכותרת היעד שנבחרה.",
-                    "No move is available for the chosen destination heading.")
+                PinkhaHeartAuthoringStrings.text("No move is available for the chosen destination heading.")
             case .notConfirmed:
-                PinkhaAuthoringStrings.text("העורך לא אישר את ההעברה. בדוק את המסמך לפני ניסיון נוסף.",
-                    "The editor did not confirm the move. Review the document before trying again.")
+                PinkhaHeartAuthoringStrings.text("The editor did not confirm the move. Review the document before trying again.")
             }
         }
     }

@@ -8,9 +8,7 @@ struct PinkhaNativeBlockTraversal: Sendable {
         case missingBlock(String), repeatedBlock(String), identityMismatch(String), limitExceeded
 
         var errorDescription: String? {
-            PinkhaAuthoringStrings.text(
-                "לא ניתן לאמת את מבנה הבלוקים של המסמך. רענן את המסמך ונסה שוב.",
-                "The document's native block structure could not be verified. Refresh it and try again.")
+            PinkhaHeartAuthoringStrings.text("The document's native block structure could not be verified. Refresh it and try again.")
         }
     }
 

@@ -11,14 +11,11 @@ enum PinkhaNativeLinkedDocument {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text("לא ניתן לפתוח כעת את יעד הקישור. אפשר להציג את בלוק הקישור בעורך.",
-                    "The link target cannot be opened right now. You can reveal its block in the editor.")
+                PinkhaHeartAuthoringStrings.text("The link target cannot be opened right now. You can reveal its block in the editor.")
             case .changed:
-                PinkhaAuthoringStrings.text("הקישור או יעדו השתנו. פתח אותו שוב מרשימת הקישורים המעודכנת.",
-                    "The link or its target changed. Open it again from the current links list.")
+                PinkhaHeartAuthoringStrings.text("The link or its target changed. Open it again from the current links list.")
             case .deleted:
-                PinkhaAuthoringStrings.text("יעד הקישור נמחק. אפשר להציג את בלוק הקישור בעורך.",
-                    "The link target was deleted. You can reveal its block in the editor.")
+                PinkhaHeartAuthoringStrings.text("The link target was deleted. You can reveal its block in the editor.")
             }
         }
     }
