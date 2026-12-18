@@ -46,7 +46,7 @@ public struct AnyNativePropertiesView: View {
                 if model.isLoading && model.snapshot == nil { ProgressView() }
                 if let snapshot = model.snapshot {
                     Section(AnyNativeDocumentCopy.text("Document type")) {
-                        Picker(AnyNativeDocumentCopy.text("Type"),
+                        Picker(AnyNativeDocumentCopy.text("Document type picker label"),
                                selection: Binding(get: { snapshot.currentTypeID },
                                                   set: { id in Task { await model.setType(id) } })) {
                             if !snapshot.catalog.selectableDocumentTypes.contains(where: { $0.id == snapshot.currentTypeID }) {
