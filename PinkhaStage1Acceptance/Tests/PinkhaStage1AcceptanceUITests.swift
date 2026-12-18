@@ -139,7 +139,7 @@ final class PinkhaNativeDerivedAcceptanceUITests: XCTestCase {
         try expectSourceHeader(many)
         let addSource = app.buttons["torah-document-sources-add"].firstMatch
         XCTAssertTrue(addSource.waitForExistence(timeout: 20))
-        XCTAssertEqual(addSource.value as? String, "compact-icon")
+        XCTAssertTrue(addSource.isHittable)
         addSource.tap()
         let search = app.textFields.matching(NSPredicate(
             format: "identifier == %@ OR identifier == %@", "torah-sources-search-sheet", "torah-sources-search-field"
@@ -190,9 +190,7 @@ final class PinkhaNativeDerivedAcceptanceUITests: XCTestCase {
             screenshot("universal-offline-reopen-" + role)
             app.terminate()
             try open(id)
-            let headerAdd = app.buttons["torah-document-sources-add"].firstMatch
-            XCTAssertTrue(headerAdd.waitForExistence(timeout: 20))
-            XCTAssertEqual(headerAdd.value as? String, "compact-icon")
+            try expectSourceHeader(NativeSourceHeaderCase(count: 1, objectId: id, labels: [fixture.sourceLabel]))
             screenshot("universal-selected-source-header-" + role)
             app.terminate()
         }
@@ -659,7 +657,8 @@ final class PinkhaNativeDerivedAcceptanceUITests: XCTestCase {
     private func expectSourceHeader(_ value: NativeSourceHeaderCase) throws -> Set<String> {
         let expected = Set(value.labels)
         XCTAssertEqual(expected.count, value.count)
-        let add = app.buttons["torah-document-sources-add"].firstMatch
+        let addButtons = app.buttons.matching(identifier: "torah-document-sources-add")
+        let add = addButtons.firstMatch
         let more = app.buttons["torah-document-sources-more"].firstMatch
         let chips = app.buttons.matching(NSPredicate(
             format: "identifier BEGINSWITH %@", "torah-document-source-chip-"
@@ -673,8 +672,8 @@ final class PinkhaNativeDerivedAcceptanceUITests: XCTestCase {
                 (more.exists && more.isHittable && more.label == "\(remainder) Sources")
             if visible.count == min(value.count, 2), labels.count == visible.count,
                labels.isSubset(of: expected), visible.allSatisfy({ $0.isHittable }),
-               add.exists, add.isHittable,
-               add.value as? String == (value.count == 0 ? "placeholder" : "compact-icon"),
+               addButtons.count == 1, add.isHittable,
+               add.label == "Add Sources", (add.value as? String ?? "").isEmpty,
                overflowMatches {
                 return labels
             }

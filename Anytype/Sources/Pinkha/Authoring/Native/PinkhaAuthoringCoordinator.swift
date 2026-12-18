@@ -111,9 +111,19 @@ enum PinkhaAuthoringCoordinator {
 /// Additions supplied to the original document menu's composition closure.
 @MainActor
 struct PinkhaAuthoringDocumentMenu: View {
+    @Environment(\.locale) private var locale
     let editor: () -> EditorPageController?
 
     var body: some View {
+        Button {
+            guard let editor = editor() else { return }
+            editor.pinkhaAuthoringHost?.showDocumentContents(from: editor)
+        } label: {
+            Label(PinkhaHeartAuthoringStrings.sidebar("Document contents", locale: locale),
+                  systemImage: "list.bullet")
+        }
+        .accessibilityIdentifier("pinkha.authoring.open.sidebar")
+
         ForEach([PinkhaAuthoringAction.research, .quickIdeas, .export],
                 id: \.rawValue) { action in
             Button {

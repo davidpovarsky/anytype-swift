@@ -651,7 +651,8 @@ final class PinkhaTorahSourceOverflowAcceptanceUITests: XCTestCase {
                 && Set(rows.map(\.label)).count == 2 && Set(rows.map(\.label)).isSubset(of: expected)
                 && rows.allSatisfy { !$0.identifier.isEmpty && $0.isHittable }
                 && overflow.exists && overflow.isHittable && overflow.label == "10 Sources"
-                && add.exists && add.isHittable && add.value as? String == "compact-icon"
+                && add.exists && add.isHittable && add.label == "Add Sources"
+                && (add.value as? String ?? "").isEmpty
         }
         try requireOverflow(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: app)],
                                            timeout: 20) == .completed,

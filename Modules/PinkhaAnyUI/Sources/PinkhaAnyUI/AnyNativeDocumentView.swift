@@ -413,6 +413,17 @@ public struct AnyNativeDocumentView: View {
             onOpenLibrary?()
         case .reveal(let row):
             revealInspectorBlock(row)
+        case .structuralBlock(let scope, let blockID):
+            guard !Task.isCancelled, (try? presentation.requireMounted(scope.owner)) != nil,
+                  presentation.structuralSourceScope == scope,
+                  let read = presentation.structuralEditor?.read,
+                  read.epochCID.utf8.elementsEqual(scope.epochCID.utf8),
+                  let block = read.block(blockID),
+                  let surface = presentation.surface, surface.isForegroundMounted else {
+                presentation.message = AnyUIErrorText.describeStructural(AnyStructuralEditorError.staleInput)
+                return
+            }
+            surface.reveal(blockID: block.id, selection: nil)
         case .backlink(let row):
             openInspectorBacklink(row)
         case .files:

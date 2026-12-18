@@ -159,7 +159,6 @@ struct PinkhaDocumentSourcesFeaturedContent: View {
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("torah-document-sources-add")
         .accessibilityLabel(Loc.add + " " + Loc.Pinkha.Torah.sources)
-        .accessibilityValue("compact-icon")
         .accessibilityAddTraits(.isButton)
     }
 
@@ -184,7 +183,6 @@ struct PinkhaDocumentSourcesFeaturedContent: View {
         .accessibilityElement(children: .combine)
         .accessibilityIdentifier("torah-document-sources-add")
         .accessibilityLabel(Loc.add + " " + Loc.Pinkha.Torah.sources)
-        .accessibilityValue("placeholder")
         .accessibilityAddTraits(.isButton)
     }
 }

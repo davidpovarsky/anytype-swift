@@ -38,6 +38,72 @@ private struct AnyBlockDraft: Sendable {
     var revision: UInt64
 }
 
+/// Only the requesting selection retains this token. Never persist draft text or
+/// a reusable receipt on the document, or give this observer its own writer.
+@MainActor
+final class AnyMiniAppsDraftSave {
+    fileprivate let owner: UUID
+    fileprivate let selectedID: String
+    private let generation: UUID
+    private let selectedDigest: String
+    private var selectedVersion: AnyJSON?
+    private var pending: [String: UInt64]
+    fileprivate var mutation: UUID?
+    private var revision: String
+    private var nativeVersion: String
+    private var fence: PinkhaHanlinRevocationFence
+    fileprivate(set) var verified: (revision: String, nativeVersion: String, fence: PinkhaHanlinRevocationFence)?
+
+    fileprivate init(owner: UUID, mutation: UUID?, selected: AnyEditorBlock, drafts: [String: AnyBlockDraft],
+                     read: AnyEditorRead, before: PinkhaHanlinRevocationFence) {
+        self.owner = owner
+        self.mutation = mutation
+        selectedID = selected.id
+        selectedVersion = selected.native["_ver"]
+        selectedDigest = AnyContentDigest.sha256(Data((drafts[selected.id]?.inlineMarkdown ?? selected.text).utf8))
+        generation = read.generation
+        pending = drafts.mapValues { $0.revision }
+        revision = read.snapshot.revision
+        nativeVersion = read.nativeVersion
+        fence = before
+    }
+
+    /// Check the exact native CAS input against the preceding output, even
+    /// for a sibling draft saved before or after the selected block.
+    fileprivate func matches(id: String, draft: AnyBlockDraft, latest: AnyBlockDraft?,
+                             baseline: String, expected: String, receipt: AnyBlockEditReceipt,
+                             readback: AnyEditorRead) -> Bool {
+        guard !fence.isRevoked, pending[id] == draft.revision,
+              let latest, latest.revision == draft.revision,
+              latest.inlineMarkdown.utf8.elementsEqual(draft.inlineMarkdown.utf8),
+              revision == baseline, nativeVersion.utf8.elementsEqual(expected.utf8),
+              receipt.readback == .verifiedCurrent, receipt.objectID == readback.snapshot.objectID,
+              receipt.blockID.utf8.elementsEqual(id.utf8), readback.generation == generation,
+              let undo = receipt.undo, undo.generation == generation,
+              undo.expectedVersion.utf8.elementsEqual(readback.nativeVersion.utf8),
+              let selected = readback.snapshot.blocks.first(where: { $0.id.utf8.elementsEqual(selectedID.utf8) }),
+              readback.snapshot.depthFirstIDs.contains(selectedID) else { return false }
+        if id != selectedID, selected.native["_ver"] != selectedVersion { return false }
+        if id == selectedID || pending[selectedID] == nil {
+            guard AnyContentDigest.sha256(Data(selected.text.utf8)) == selectedDigest else { return false }
+        }
+        selectedVersion = selected.native["_ver"]
+        pending.removeValue(forKey: id)
+        return true
+    }
+
+    fileprivate func advance(_ read: AnyEditorRead, fence: PinkhaHanlinRevocationFence) {
+        revision = read.snapshot.revision
+        nativeVersion = read.nativeVersion
+        self.fence = fence
+    }
+
+    fileprivate func finish() {
+        guard pending.isEmpty, !fence.isRevoked else { return }
+        verified = (revision, nativeVersion, fence)
+    }
+}
+
 enum AnyDocumentReadPurpose: Sendable, Equatable {
     case load, observation, mutationReadback
 }
@@ -144,6 +210,8 @@ public final class AnyDocumentPresentation: Sendable {
     @ObservationIgnored private var nativePropertiesReadID = UUID()
     @ObservationIgnored private var nativeMutationID: UUID?
     @ObservationIgnored private var inFlightTextBlockID: String?
+    @ObservationIgnored private weak var miniAppsSave: AnyMiniAppsDraftSave?
+    @ObservationIgnored private var miniAppsFlushWaiter: (mutation: UUID, continuation: CheckedContinuation<Void, Never>)?
     @ObservationIgnored private var refreshAfterMutation = false
     @ObservationIgnored private var loadAfterMutation = false
     @ObservationIgnored private var saveAfterMutation = false
@@ -912,6 +980,27 @@ public final class AnyDocumentPresentation: Sendable {
         return output
     }
 
+    func observeMiniAppsDraftSave(blockID: String, before: PinkhaHanlinRevocationFence) -> AnyMiniAppsDraftSave? {
+        guard let read, !drafts.isEmpty,
+              let selected = read.snapshot.blocks.first(where: { $0.id.utf8.elementsEqual(blockID.utf8) })
+        else { return nil }
+        let save = AnyMiniAppsDraftSave(owner: epoch, mutation: inFlightTextBlockID == nil ? nil : nativeMutationID,
+                                        selected: selected, drafts: drafts, read: read, before: before)
+        miniAppsSave = save
+        return save
+    }
+
+    /// Focus loss or debounce may already own the selected draft's native write.
+    func flushForMiniApps(selectedBlockID: String?) async {
+        guard let id = selectedBlockID, let save = miniAppsSave, save.selectedID == id,
+              inFlightTextBlockID != nil, let mutation = nativeMutationID,
+              save.mutation == mutation, miniAppsFlushWaiter == nil else {
+            await flush()
+            return
+        }
+        await withCheckedContinuation { miniAppsFlushWaiter = (mutation, $0) }
+    }
+
     public func flush() async {
         guard !drafts.isEmpty, canMutate else { return }
         guard !saving else { saveAfterMutation = true; return }
@@ -921,7 +1010,20 @@ public final class AnyDocumentPresentation: Sendable {
         catch { return }
         var completed = false
         writeState = .saving
-        defer { finishNativeMutation(mutationID, owner: requestEpoch, completed: completed) }
+        if let save = miniAppsSave, save.owner == requestEpoch, save.mutation == nil {
+            save.mutation = mutationID
+        }
+        defer {
+            if let save = miniAppsSave, save.mutation == mutationID {
+                if completed, ownsNativeMutation(mutationID, owner: requestEpoch) { save.finish() }
+                miniAppsSave = nil
+            }
+            finishNativeMutation(mutationID, owner: requestEpoch, completed: completed)
+            if let waiter = miniAppsFlushWaiter, waiter.mutation == mutationID {
+                miniAppsFlushWaiter = nil
+                waiter.continuation.resume()
+            }
+        }
         while let (id, draft) = drafts.sorted(by: { $0.key < $1.key }).first {
             guard !isComposing, unmappedDrafts.isEmpty else { return }
             do {
@@ -944,16 +1046,29 @@ public final class AnyDocumentPresentation: Sendable {
                     let readback = try await readOperation(.mutationReadback, documents, objectID, lease)
                     guard let saved = readback.snapshot.blocks.first(where: { $0.id == id }),
                           saved.text.utf8.elementsEqual(draft.inlineMarkdown.utf8) else { throw AnyHostError.writeUncertain }
-                    return (receipt, readback, saved)
+                    return (receipt, readback, saved, baseline: current.snapshot.revision, expected: edit.expectedVersion)
                 }
                 try requireMounted(requestEpoch)
                 guard ownsNativeMutation(mutationID, owner: requestEpoch) else { return }
                 inFlightTextBlockID = nil
+                if let save = miniAppsSave, save.mutation == mutationID,
+                   save.owner != requestEpoch || result.0.objectID != objectID ||
+                   !save.matches(id: id, draft: draft, latest: drafts[id], baseline: result.baseline,
+                                 expected: result.expected, receipt: result.0, readback: result.1) {
+                    miniAppsSave = nil
+                }
                 if var latest = drafts[id] {
                     if latest.revision == draft.revision { drafts.removeValue(forKey: id) }
                     else { latest.base = result.2; drafts[id] = latest }
                 }
                 acceptAcknowledged(result.1, blockID: id, undo: result.0.undo)
+                // accept invalidates the previous fence. Only a verified step
+                // of this same flush can advance the selection's read version.
+                if let save = miniAppsSave, save.mutation == mutationID {
+                    let fence = PinkhaHanlinRevocationFence()
+                    scopeInvalidators.append { [weak fence] in fence?.revoke() }
+                    save.advance(result.1, fence: fence)
+                }
                 writeState = drafts.isEmpty ? .saved : .saving
             } catch {
                 guard ownsNativeMutation(mutationID, owner: requestEpoch) else { return }
@@ -1423,6 +1538,67 @@ public final class AnyDocumentPresentation: Sendable {
         try await refreshNativeProperties(expectedEpoch: owner)
     }
 
+    struct StructuralSourceScope: Hashable {
+        let owner: UUID
+        let editorID: UUID
+        let epochCID: String
+        let projectionSHA256: String
+    }
+
+    var structuralSourceScope: StructuralSourceScope? {
+        guard taggedAssociations != nil, isMounted, !structuralChecking,
+              blocksLegacyStructuralAccess, let editor = structuralEditor,
+              editor.active, let read = editor.read else { return nil }
+        return StructuralSourceScope(owner: mountedOwnerID, editorID: editor.id,
+            epochCID: read.epochCID, projectionSHA256: read.projectionSHA256)
+    }
+
+    func structuralSources(in scope: StructuralSourceScope,
+                           isCurrent: @MainActor () -> Bool) async throws -> AnyTorahAssociationListing {
+        let visit = structuralScopeID
+        func validate() throws {
+            try requireStructuralOwner(scope.owner, scope: visit)
+            guard isCurrent(), structuralSourceScope == scope,
+                  structuralEditor?.read?.epochCID.utf8.elementsEqual(scope.epochCID.utf8) == true else {
+                throw AnyStructuralEditorError.staleInput
+            }
+        }
+        try validate()
+        guard let taggedAssociations else { throw AnyHostError.sessionClosed }
+        let listing = try await taggedAssociations.listTaggedAssociations(
+            objectId: objectID, spaceId: workspace.spaceID)
+        try validate()
+        guard listing.workspace.accountID.utf8.elementsEqual(workspace.accountID.utf8),
+              listing.workspace.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+              listing.objectID.utf8.elementsEqual(objectID.utf8),
+              case .structural(let snapshot) = listing.compoundObservation,
+              snapshot.workspace.accountID.utf8.elementsEqual(workspace.accountID.utf8),
+              snapshot.workspace.spaceID.utf8.elementsEqual(workspace.spaceID.utf8),
+              snapshot.objectID.utf8.elementsEqual(objectID.utf8),
+              snapshot.native.editor["EpochCID"]?.string?.utf8.elementsEqual(scope.epochCID.utf8) == true,
+              snapshot.native.editor["ProjectionSHA256"]?.string == scope.projectionSHA256,
+              let read = structuralEditor?.read else { throw AnyStructuralEditorError.staleInput }
+
+        for entry in listing.entries {
+            let blockID: String?
+            switch entry {
+            case .canonicalBundleV1(let record):
+                guard record.spaceId.utf8.elementsEqual(workspace.spaceID.utf8),
+                      record.objectId.utf8.elementsEqual(objectID.utf8) else { throw AnyHostError.wrongWorkspace }
+                blockID = record.blockId
+            case .documentStructuralQuoteV1(let quote):
+                guard quote.isCurrentlyReachable else { continue }
+                blockID = quote.effect.finalBlockID
+            }
+            if let blockID {
+                guard snapshot.contains(blockID: blockID), read.block(blockID) != nil else {
+                    throw AnyStructuralEditorError.staleInput
+                }
+            }
+        }
+        return listing
+    }
+
     public func retryObservation() async {
         if let structuralEditor { structuralEditor.refresh(); return }
         if canMountStructuralSurface { structuralCheckedOwner = nil }
@@ -1600,6 +1776,10 @@ public final class AnyDocumentPresentation: Sendable {
         semanticAnchorMutationID = nil; isCreatingTextAnchor = false
         retireEditorReads()
         nativeMutationID = nil; inFlightTextBlockID = nil; saving = false
+        miniAppsSave = nil
+        let waiter = miniAppsFlushWaiter
+        miniAppsFlushWaiter = nil
+        waiter?.continuation.resume()
         loadAfterMutation = false; refreshAfterMutation = false; saveAfterMutation = false
         deferredReadTask?.cancel()
         if let task = deferredReadTask { closingObservers.append(task) }

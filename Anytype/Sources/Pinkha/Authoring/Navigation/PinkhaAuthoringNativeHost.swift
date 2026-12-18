@@ -273,6 +273,12 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         }
     }
 
+    func showDocumentContents(from source: EditorPageController) {
+        guard editor === source, source.pinkhaAuthoringHost === self,
+              scopeIsCurrent(), !inspectorPresented, source.presentedViewController == nil else { return }
+        showSidebar(page: .document)
+    }
+
     func showSidebar(page: PinkhaSidebarPage? = nil) {
         guard let sidebar else { return }
         retireLibraryNavigation()
