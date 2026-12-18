@@ -316,6 +316,17 @@ def validate_contract(value):
             and owners[0]['root'] != owners[1]['root'],
             'Distinct isolated roots and one real machine are required')
     roots = [Path(o['root']) for o in owners]
+    # APFS can treat different Unicode or case spellings as the same path.
+    import unicodedata
+    def disjoint(a,b):
+        f=lambda p: Path(unicodedata.normalize('NFD',str(p)).casefold())
+        require(not f(a).is_relative_to(f(b)) and not f(b).is_relative_to(f(a))
+                and not (a.exists() and b.exists() and a.samefile(b)),
+                'Overlapping or aliased phase directories')
+    disjoint(*roots)
+    for owner in owners:
+        disjoint(Path(owner['work']),Path(owner['evidence']))
+
     require(all(not a.is_relative_to(b) for a,b in (roots, roots[::-1]))
             and all(a == a.resolve(strict=True) and a.is_dir() for a in roots)
             and not roots[0].samefile(roots[1]), 'Missing, nested or aliased roots')
