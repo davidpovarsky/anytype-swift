@@ -235,20 +235,13 @@ public struct AnyNativePropertiesView: View {
                         .accessibilityIdentifier("any-native-imported-property-" + value.id)
                 }
             } else if importedProperties.failed {
-                Text(AnyNativeImportedPropertyDisplay.text(
-                    "לא ניתן לטעון את הערכים שנקלטו בייבוא.",
-                    "The original imported values could not be loaded.", locale: locale))
-                Button(AnyNativeImportedPropertyDisplay.text("ניסיון נוסף", "Retry", locale: locale)) {
+                Text(AnyNativeImportedPropertyDisplay.text("The original imported values could not be loaded.", locale: locale))
+                Button(AnyNativeImportedPropertyDisplay.text("Retry", locale: locale)) {
                     Task { await importedProperties.load() }
                 }.accessibilityIdentifier("any-native-imported-properties-retry")
             }
         } header: {
-            Text(AnyNativeImportedPropertyDisplay.text(
-                "ערכים שנקלטו בייבוא", "Original imported values", locale: locale))
-        } footer: {
-            Text(AnyNativeImportedPropertyDisplay.text(
-                "הערכים שנקלטו מהמסמך המקורי, לקריאה בלבד.",
-                "Values captured from the original document, read-only.", locale: locale))
+            Text(AnyNativeImportedPropertyDisplay.text("Original imported values · Read only", locale: locale))
         }
         .accessibilityIdentifier("any-native-imported-properties-section")
     }
