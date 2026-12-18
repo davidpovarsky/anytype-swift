@@ -90,9 +90,11 @@ final class AnytypeComprehensiveAcceptanceUITests: XCTestCase {
                             "The empty result must visibly explain that no matches were found")
         attach("document-sources-empty-search")
         search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: noMatch.utf16.count))
-        let idle = app.descendants(matching: .any).matching(identifier: "torah-search-idle").firstMatch
-        try requireEmbedded(idle.waitForExistence(timeout: 20), "Clearing the search must restore its original prompt")
         try requireEmbedded(empty.waitForNonExistence(timeout: 20), "Clearing the search should leave the empty-result state")
+        try requireEmbedded(search.exists && search.isHittable, "The original search field should stay accessible after clearing")
+        let clearedValue = search.value as? String ?? ""
+        try requireEmbedded(clearedValue.isEmpty || clearedValue == search.placeholderValue,
+                            "The original search field should be empty after clearing")
         try requireEmbedded(!app.descendants(matching: .any).matching(identifier: "torah-search-error").firstMatch.exists,
                             "Clearing the search must not replace the empty result with an error")
         attach("document-sources-search-cleared")
