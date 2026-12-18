@@ -35,7 +35,13 @@ public final class TorahSourcesSearchPresenter {
         }
     }
     public private(set) var associations: [TorahAssociationItem]
-    public private(set) var persistenceState: TorahAssociationPersistenceState?
+    public private(set) var persistenceState: TorahAssociationPersistenceState? {
+        get {
+            if hasMutationProgress, mutationRequest != nil, currentMutationRequestID == nil { return nil }
+            return storedPersistenceState
+        }
+        set { storedPersistenceState = newValue }
+    }
     public var resultListScrollAnchor: String?
 
     private let session: TorahEditorSession
@@ -43,6 +49,7 @@ public final class TorahSourcesSearchPresenter {
     private var overrideProviderID: String?
     private var resolvedSearchState: SearchState
     private var stateProviderRevision: UUID
+    private var storedPersistenceState: TorahAssociationPersistenceState?
     private let onOpenSelection: (TorahInspectorSelection) -> Void
     private let onSelectValue: ((TorahAssociationItem) -> Void)?
     public let fixedScope: Bool
@@ -51,7 +58,21 @@ public final class TorahSourcesSearchPresenter {
     private var searchEpoch: UInt = 0
     private var associationRequestID: UUID?
     private var openRequestID: UUID?
-    private var mutationRequestID: UUID?
+    private struct MutationRequest {
+        let id = UUID()
+        let providerRevision: UUID?
+    }
+    private var mutationRequest: MutationRequest?
+
+    private var currentMutationRequestID: UUID? {
+        guard let mutationRequest else { return nil }
+        if let revision = mutationRequest.providerRevision, revision != session.sourceEngineRevision { return nil }
+        return mutationRequest.id
+    }
+
+    private var hasMutationProgress: Bool {
+        storedPersistenceState == .waiting || storedPersistenceState == .saving
+    }
 
     public init(
         session: TorahEditorSession,
@@ -72,7 +93,7 @@ public final class TorahSourcesSearchPresenter {
         self.resolvedSearchState = searchState
         self.stateProviderRevision = session.sourceEngineRevision
         self.associations = associations ?? session.cachedAssociations(for: context)
-        self.persistenceState = persistenceState
+        self.storedPersistenceState = persistenceState
         self.onOpenSelection = onOpenSelection
         self.fixedScope = fixedScope
         self.onSelectValue = onSelectValue
@@ -95,7 +116,7 @@ public final class TorahSourcesSearchPresenter {
         // A provider switch retires queued/open/link requests from the old
         // provider as well as its search. Explicit IDs never fall back online.
         categoryDidChange()
-        finishMutation(mutationRequestID)
+        finishMutation(mutationRequest?.id)
     }
 
     public var canonicalSnapshot: [TorahStoredAssociationRecord] { isSelectionOnly ? [] : session.associationRecords }
@@ -263,21 +284,18 @@ public final class TorahSourcesSearchPresenter {
     }
 
     public func link(_ result: SearchResult) async {
-        guard result.scope == searchScope, result.providerID == providerID, mutationRequestID == nil else { return }
-        let requestID = UUID()
-        let providerRevision = session.sourceEngineRevision
-        mutationRequestID = requestID
+        guard result.scope == searchScope, result.providerID == providerID,
+              let requestID = beginMutation(providerRevision: session.sourceEngineRevision) else { return }
         defer { finishMutation(requestID) }
         let rawQuery = searchQuery
         if let onSelectValue {
             do {
                 let item = try await session.resolveAssociationSelection(result, rawQuery: rawQuery)
-                guard mutationRequestID == requestID, session.sourceEngineRevision == providerRevision,
-                      providerID == result.providerID else { return }
+                guard currentMutationRequestID == requestID, providerID == result.providerID else { return }
                 onSelectValue(item)
             } catch is CancellationError {
             } catch {
-                guard mutationRequestID == requestID, session.sourceEngineRevision == providerRevision else { return }
+                guard currentMutationRequestID == requestID else { return }
                 searchState = .error(session.searchMessage(for: error))
             }
             return
@@ -287,38 +305,34 @@ public final class TorahSourcesSearchPresenter {
             persistenceState = .saving
             let values = try await session.link(result, to: context, rawQuery: rawQuery) { [weak self] in
                 guard let self else { return false }
-                return mutationRequestID == requestID && session.sourceEngineRevision == providerRevision
+                return currentMutationRequestID == requestID
             }
-            guard mutationRequestID == requestID else { return }
+            guard currentMutationRequestID == requestID else { return }
             associations = values
             persistenceState = .saved
         } catch is CancellationError {
         } catch {
-            guard mutationRequestID == requestID, session.sourceEngineRevision == providerRevision,
-                  !Task.isCancelled else { return }
+            guard currentMutationRequestID == requestID, !Task.isCancelled else { return }
             persistenceState = session.persistenceState ?? .error(error.localizedDescription)
         }
     }
 
     public func unlinkAssociation(_ item: TorahAssociationItem) async {
-        guard !isSelectionOnly else { return }
-        guard mutationRequestID == nil,
-              associations.contains(where: { $0.id == item.id }) else { return }
-        let requestID = UUID()
-        mutationRequestID = requestID
+        guard !isSelectionOnly, associations.contains(where: { $0.id == item.id }),
+              let requestID = beginMutation() else { return }
         defer { finishMutation(requestID) }
         persistenceState = .waiting
         do {
             persistenceState = .saving
             let values = try await session.unlinkAssociation(item, from: context) { [weak self] in
-                self?.mutationRequestID == requestID
+                self?.currentMutationRequestID == requestID
             }
-            guard mutationRequestID == requestID else { return }
+            guard currentMutationRequestID == requestID else { return }
             associations = values
             persistenceState = .saved
         } catch is CancellationError {
         } catch {
-            guard mutationRequestID == requestID else { return }
+            guard currentMutationRequestID == requestID else { return }
             persistenceState = session.persistenceState ?? .error(error.localizedDescription)
         }
     }
@@ -328,15 +342,21 @@ public final class TorahSourcesSearchPresenter {
         searchEpoch &+= 1
         associationRequestID = nil
         openRequestID = nil
-        finishMutation(mutationRequestID)
+        finishMutation(mutationRequest?.id)
+    }
+
+    private func beginMutation(providerRevision: UUID? = nil) -> UUID? {
+        guard currentMutationRequestID == nil else { return nil }
+        finishMutation(mutationRequest?.id)
+        let request = MutationRequest(providerRevision: providerRevision)
+        mutationRequest = request
+        return request.id
     }
 
     private func finishMutation(_ requestID: UUID?) {
-        guard let requestID, mutationRequestID == requestID else { return }
-        mutationRequestID = nil
-        if persistenceState == .waiting || persistenceState == .saving {
-            persistenceState = nil
-        }
+        guard let requestID, mutationRequest?.id == requestID else { return }
+        if hasMutationProgress { persistenceState = nil }
+        mutationRequest = nil
     }
 
     private func isCurrentSearch(_ requestEpoch: UInt, key: SearchRequestKey) -> Bool {

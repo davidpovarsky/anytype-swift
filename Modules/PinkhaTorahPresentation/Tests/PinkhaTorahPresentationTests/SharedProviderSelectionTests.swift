@@ -61,9 +61,11 @@ struct SharedProviderSelectionTests {
     @Test(arguments: [false, true])
     func retiredLinkClearsSavingWithoutClobberingTheNextWrite(switchProviderWhileResolving: Bool) async throws {
         let gate = SelectionSearchGate()
+        let successorGate = switchProviderWhileResolving ? SelectionSearchGate() : nil
         let associations = SelectionAssociations(allowsWrites: true)
         let session = try makeSession(
             online: .init(providerID: "sefaria", resolutionGate: gate),
+            local: .init(providerID: "otzaria", resolutionGate: successorGate),
             associations: associations
         )
         let presenter = TorahSourcesSearchPresenter(session: session, context: session.associationContext,
@@ -78,17 +80,22 @@ struct SharedProviderSelectionTests {
         #expect(presenter.persistenceState == .saving)
         #expect(await associations.records.isEmpty)
 
-        if switchProviderWhileResolving {
+        if let successorGate {
             presenter.selectProvider("otzaria")
             #expect(presenter.persistenceState == nil)
-            await presenter.link(local)
+            let successor = Task { await presenter.link(local) }
+            await successorGate.waitUntilStarted()
+            #expect(presenter.persistenceState == .saving)
+            await gate.release()
+            await pending.value
+            #expect(presenter.persistenceState == .saving)
+            #expect(await associations.records.isEmpty)
+            await successorGate.release()
+            await successor.value
         } else {
             pending.cancel()
-        }
-        await gate.release()
-        await pending.value
-
-        if !switchProviderWhileResolving {
+            await gate.release()
+            await pending.value
             #expect(presenter.persistenceState == nil)
             #expect(await associations.records.isEmpty)
             presenter.selectProvider("otzaria")
