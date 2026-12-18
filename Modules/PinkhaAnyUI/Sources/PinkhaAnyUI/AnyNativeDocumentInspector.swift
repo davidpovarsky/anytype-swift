@@ -27,18 +27,18 @@ struct AnyNativeDocumentInspector: View {
 
         var title: String {
             switch self {
-            case .outline: AnyUIErrorText.text("תוכן עניינים", "Outline")
-            case .tasks: AnyUIErrorText.text("משימות", "Tasks")
-            case .search: AnyUIErrorText.text("חיפוש במסמך", "Find in document")
-            case .backlinks: AnyUIErrorText.text("קישורים נכנסים", "Backlinks")
+            case .outline: AnyNativeDocumentCopy.text("Outline")
+            case .tasks: AnyNativeDocumentCopy.text("Tasks")
+            case .search: AnyNativeDocumentCopy.text("Find in document")
+            case .backlinks: AnyNativeDocumentCopy.text("Backlinks")
             }
         }
 
         var emptyTitle: String {
             switch self {
-            case .outline: AnyUIErrorText.text("אין כותרות במסמך", "No headings")
-            case .tasks: AnyUIErrorText.text("אין משימות במסמך", "No tasks")
-            case .search: AnyUIErrorText.text("אין תוצאות", "No results")
+            case .outline: AnyNativeDocumentCopy.text("No headings")
+            case .tasks: AnyNativeDocumentCopy.text("No tasks")
+            case .search: AnyNativeDocumentCopy.text("No results")
             case .backlinks: ""
             }
         }
@@ -83,7 +83,7 @@ struct AnyNativeDocumentInspector: View {
         let request = projectionRequest
         VStack(spacing: 0) {
             HStack {
-                Picker(AnyUIErrorText.text("ניווט במסמך", "Document navigation"), selection: $facet) {
+                Picker(AnyNativeDocumentCopy.text("Document navigation"), selection: $facet) {
                     ForEach(Facet.allCases.filter { canBrowseBacklinks || $0 != .backlinks }, id: \.self) { facet in
                         Text(facet.title).tag(facet)
                     }
@@ -94,7 +94,7 @@ struct AnyNativeDocumentInspector: View {
                     Image(systemName: "xmark").frame(width: 44, height: 44)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(AnyUIErrorText.text("סגירה", "Close"))
+                .accessibilityLabel(AnyNativeDocumentCopy.text("Close"))
                 .accessibilityIdentifier("any-native-document-inspector.close")
             }
             .padding(.horizontal)
@@ -109,7 +109,7 @@ struct AnyNativeDocumentInspector: View {
 
             List {
                 if showsLibrary {
-                    Button(AnyUIErrorText.text("פתח ספרייה", "Open library"), systemImage: "books.vertical") {
+                    Button(AnyNativeDocumentCopy.text("Open library"), systemImage: "books.vertical") {
                         select(.library)
                     }
                     .accessibilityIdentifier("any-native-document-inspector.library")
@@ -137,13 +137,13 @@ struct AnyNativeDocumentInspector: View {
                 }
                 if showDocumentTools {
                     Section {
-                        Button(AnyUIErrorText.text("קבצים מצורפים", "Attachments"), systemImage: "paperclip") {
+                        Button(AnyNativeDocumentCopy.text("Attachments"), systemImage: "paperclip") {
                             select(.files)
                         }.accessibilityIdentifier("any-native-document-inspector.files")
-                        Button(AnyUIErrorText.text("חפש מקור תורני", "Find a Torah source"), systemImage: "books.vertical") {
+                        Button(AnyNativeDocumentCopy.text("Find a Torah source"), systemImage: "books.vertical") {
                             select(.sources)
                         }.accessibilityIdentifier("any-native-document-inspector.sources")
-                        Button(AnyUIErrorText.text("מסמכים קשורים ומקורות מקושרים", "Related documents and linked sources"),
+                        Button(AnyNativeDocumentCopy.text("Related documents and linked sources"),
                                systemImage: "link") {
                             select(.related)
                         }.accessibilityIdentifier("any-native-document-inspector.related")

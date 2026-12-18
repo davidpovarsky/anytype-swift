@@ -256,8 +256,7 @@ final class AnyNativeAttachmentsPresentation: Identifiable {
     }
 
     private static var retryAcknowledgedMessage: String {
-        AnyUIErrorText.text("בקשת הניסיון החוזר התקבלה. בדוק את מצב השמירה הנוכחי.",
-                            "Retry requested. Check the current storage status for progress.")
+        AnyNativeDocumentCopy.text("Retry requested. Check the current storage status for progress.")
     }
 
     private func requireCurrentFile(_ file: AnyNativeAttachment) throws {
@@ -473,7 +472,7 @@ extension AnyNativeAttachmentsPresentation {
                 }
                 try requireActive()
                 publishUploadRows(rows)
-                uploadNotice = AnyUIErrorText.text("הקובץ צורף למסמך.", "The file was attached to this document.")
+                uploadNotice = AnyNativeDocumentCopy.text("The file was attached to this document.")
             } catch { presentUploadFailure(error, pendingPossible: mayHaveSavedIntent) }
         }
     }
@@ -535,14 +534,13 @@ extension AnyNativeAttachmentsPresentation {
                 switch result {
                 case .verified(_, let rows):
                     publishUploadRows(rows)
-                    uploadNotice = AnyUIErrorText.text("הקובץ המצורף אומת.", "The original attachment was verified.")
+                    uploadNotice = AnyNativeDocumentCopy.text("The original attachment was verified.")
                 case .notRecorded(let intent, let rows):
                     publishUploadRows(rows)
                     pendingAttachment = intent
                     // A missing/replaced journal can also return no record.
                     // That does not prove the original native POST never ran.
-                    uploadNotice = AnyUIErrorText.text("אין רישום שמאפשר לאמת את בקשת הצירוף. הבקשה המקורית נשמרה ולא תישלח שוב.",
-                        "No record is available to verify this attachment request. The original request is retained and will not be sent again.")
+                    uploadNotice = AnyNativeDocumentCopy.text("No record is available to verify this attachment request. The original request is retained and will not be sent again.")
                 case .noPending(let rows): publishUploadRows(rows)
                 }
             } catch { presentUploadFailure(error) }
@@ -659,18 +657,15 @@ extension AnyNativeAttachmentsPresentation {
         switch failure {
         case AnyNativeFileAttachmentError.writeUncertain,
              AnyNativeFileAttachmentError.knownFileUnverified(_):
-            error = AnyUIErrorText.text("תוצאת הצירוף עדיין לא אומתה. בדוק את הבקשה המקורית; הקובץ לא יישלח שוב.",
-                "The attachment result is not yet verified. Check the original request; the file will not be sent again.")
+            error = AnyNativeDocumentCopy.text("The attachment result is not yet verified. Check the original request; the file will not be sent again.")
         case AnyNativeAttachmentRecoveryError.operationInProgress:
-            error = AnyUIErrorText.text("פעולת צירוף קודמת עדיין מסתיימת. נסה לבדוק שוב לאחר שתסתיים.",
-                "An earlier attachment operation is still finishing. Check again after it finishes.")
+            error = AnyNativeDocumentCopy.text("An earlier attachment operation is still finishing. Check again after it finishes.")
         default: error = AnyUIErrorText.describe(failure)
         }
     }
 
     private static var pendingUploadMessage: String {
-        AnyUIErrorText.text("אפשר לבדוק את בקשת הצירוף השמורה ללא שליחה נוספת.",
-            "You can check the saved attachment request without sending it again.")
+        AnyNativeDocumentCopy.text("You can check the saved attachment request without sending it again.")
     }
 
     nonisolated private static func requireReturnedFile(_ file: AnyNativeAttachedFile,
@@ -715,11 +710,11 @@ struct AnyNativeAttachmentsView: View {
                         Text(notice).font(.footnote).foregroundStyle(.secondary)
                             .accessibilityIdentifier("any-native-upload-notice")
                         if let pending = model.pendingAttachment {
-                            Text(pending.name.isEmpty ? AnyUIErrorText.text("קובץ מצורף", "Attachment") : pending.name)
+                            Text(pending.name.isEmpty ? PinkhaMiniAppsHostStrings.attachment : pending.name)
                                 .accessibilityIdentifier("any-native-upload-pending-name")
                         }
                         if model.showsAttachmentCheck {
-                            Button(AnyUIErrorText.text("בדיקת בקשת הצירוף", "Check attachment request"),
+                            Button(AnyNativeDocumentCopy.text("Check attachment request"),
                                    systemImage: "arrow.clockwise") { model.checkPendingAttachment() }
                                 .disabled(model.busy)
                                 .accessibilityIdentifier("any-native-upload-check")
@@ -727,7 +722,7 @@ struct AnyNativeAttachmentsView: View {
                     }
                 }
                 if model.hasLoaded && !model.busy && model.files.isEmpty && model.error == nil {
-                    Text(AnyUIErrorText.text("אין קבצים מצורפים במסמך.", "This document has no attachments."))
+                    Text(AnyNativeDocumentCopy.text("This document has no attachments."))
                         .accessibilityIdentifier("any-native-attachments-empty")
                 }
                 ForEach(model.files) { file in
@@ -735,10 +730,10 @@ struct AnyNativeAttachmentsView: View {
                         HStack {
                             Button { model.open(file) } label: {
                                 VStack(alignment: .leading) {
-                                    Label(file.name.isEmpty ? AnyUIErrorText.text("קובץ מצורף", "Attachment") : file.name, systemImage: "doc")
+                                    Label(file.name.isEmpty ? PinkhaMiniAppsHostStrings.attachment : file.name, systemImage: "doc")
                                     Text(ByteCountFormatter.string(fromByteCount: file.size, countStyle: .file)).font(.caption)
                                     if !file.durable && model.storageStatuses[file.id] == nil {
-                                        Text(AnyUIErrorText.text("השמירה ברשת עדיין לא אומתה", "Network backup is not yet verified"))
+                                        Text(AnyNativeDocumentCopy.text("Network backup is not yet verified"))
                                             .font(.caption).foregroundStyle(.secondary)
                                     }
                                 }
@@ -752,16 +747,16 @@ struct AnyNativeAttachmentsView: View {
                             Text(storageTitle(status.state)).font(.subheadline)
                                 .accessibilityIdentifier("any-native-file-storage-state-" + file.id)
                             Text(status.cached
-                                 ? AnyUIErrorText.text("זמין במכשיר זה", "Available on this device")
-                                 : AnyUIErrorText.text("לא הורד למכשיר זה", "Not downloaded to this device"))
+                                 ? AnyNativeDocumentCopy.text("Available on this device")
+                                 : AnyNativeDocumentCopy.text("Not downloaded to this device"))
                                 .font(.caption).foregroundStyle(.secondary)
                                 .accessibilityIdentifier("any-native-file-local-availability-" + file.id)
                         }
-                        Button(AnyUIErrorText.text("בדיקת מצב השמירה", "Check storage status"),
+                        Button(AnyNativeDocumentCopy.text("Check storage status"),
                                systemImage: "icloud") { model.checkStorageStatus(file) }
                             .accessibilityIdentifier("any-native-file-check-status-" + file.id)
                         if let status = model.storageStatuses[file.id], status.state != .durable {
-                            Button(AnyUIErrorText.text("ניסיון שמירה חוזר", "Retry storage"),
+                            Button(AnyNativeDocumentCopy.text("Retry storage"),
                                    systemImage: "arrow.clockwise") { model.retryStorage(file) }
                                 .disabled(!model.canRetryStorage(file))
                                 .accessibilityIdentifier("any-native-file-retry-storage-" + file.id)
@@ -770,18 +765,18 @@ struct AnyNativeAttachmentsView: View {
                         .disabled(model.busy)
                 }
             }
-            .navigationTitle(AnyUIErrorText.text("קבצים מצורפים", "Attachments"))
+            .navigationTitle(AnyNativeDocumentCopy.text("Attachments"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(AnyUIErrorText.text("סגירה", "Close")) { dismiss() }
+                    Button(AnyNativeDocumentCopy.text("Close")) { dismiss() }
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    Button(AnyUIErrorText.text("צירוף קובץ", "Add attachment"), systemImage: "plus") {
+                    Button(AnyNativeDocumentCopy.text("Add attachment"), systemImage: "plus") {
                         model.chooseAttachment()
                     }.disabled(!model.canAddAttachment).accessibilityIdentifier("any-native-upload-add")
                 }
                 ToolbarItem(placement: .primaryAction) {
-                    Button(AnyUIErrorText.text("רענון", "Refresh"), systemImage: "arrow.clockwise") {
+                    Button(AnyNativeDocumentCopy.text("Refresh"), systemImage: "arrow.clockwise") {
                         Task { await model.load(); model.loadUploadRecovery() }
                     }.disabled(model.busy)
                 }
@@ -798,9 +793,9 @@ struct AnyNativeAttachmentsView: View {
 
     private func storageTitle(_ state: AnyNativeFileStatus.State) -> String {
         switch state {
-        case .durable: AnyUIErrorText.text("שמירת הקובץ אומתה", "File storage confirmed")
-        case .inFlight: AnyUIErrorText.text("שמירת הקובץ מתבצעת", "File storage is in progress")
-        case .limited: AnyUIErrorText.text("מכסת האחסון מלאה", "Storage limit reached")
+        case .durable: AnyNativeDocumentCopy.text("File storage confirmed")
+        case .inFlight: AnyNativeDocumentCopy.text("File storage is in progress")
+        case .limited: AnyNativeDocumentCopy.text("Storage limit reached")
         }
     }
 }
