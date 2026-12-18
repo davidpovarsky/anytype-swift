@@ -201,7 +201,7 @@ public final class AnyNativePropertyPresentation {
         // Refusing it during a write is not a missing-workspace error.
         guard !isSaving else { return }
         guard isActive, let operations else {
-            message = AnyUIErrorText.text("יש לפתוח את המאפיינים מתוך מרחב שהוגדר.", "Open properties from a configured workspace.")
+            message = AnyHostCopy.text("Open properties from a configured workspace.")
             return
         }
         let expected = epoch

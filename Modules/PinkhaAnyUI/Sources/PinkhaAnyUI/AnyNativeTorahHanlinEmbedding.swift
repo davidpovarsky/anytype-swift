@@ -240,7 +240,7 @@ final class AnyNativeTorahHanlinEmbedding {
             Group {
                 if let controller { PinkhaHanlinEmbeddedChat(controller: controller) }
                 else if let failure {
-                    ContentUnavailableView(AnyUIErrorText.text("Hanlin אינו זמין", "Hanlin is unavailable"),
+                    ContentUnavailableView(AnyHostCopy.text("Hanlin is unavailable"),
                         systemImage: "doc.badge.ellipsis", description: Text(failure))
                 } else { ProgressView() }
             }

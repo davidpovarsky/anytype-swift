@@ -360,8 +360,7 @@ public final class AnyLibraryPresentation {
     private func beginHomeAction(_ action: AnyLibraryHomeAction) {
         guard lifetime.isActive, isReady, homeTask == nil else { return }
         guard let personalNavigation else {
-            message = AnyUIErrorText.text("הניווט לבית אינו זמין כרגע.",
-                                          "Home navigation is unavailable right now.")
+            message = AnyHostCopy.text("Home navigation is unavailable right now.")
             return
         }
         guard AnyNativeNavigationAcknowledgmentHolder.sameWorkspace(
@@ -408,11 +407,9 @@ public final class AnyLibraryPresentation {
                 try requireHomeRequest(requestID, expected: expected)
                 switch current.value {
                 case .absent:
-                    message = AnyUIErrorText.text("עדיין לא נבחר מסמך בית.",
-                                                  "No Home document has been selected.")
+                    message = AnyHostCopy.text("No Home document has been selected.")
                 case .selection(.empty):
-                    message = AnyUIErrorText.text("הבית מוגדר כתצוגה ריקה.",
-                                                  "Home is set to an empty view.")
+                    message = AnyHostCopy.text("Home is set to an empty view.")
                 case .selection(.object(let objectID)):
                     guard case .object(let verifiedID)? = destination,
                           verifiedID.utf8.elementsEqual(objectID.utf8) else {
@@ -420,8 +417,7 @@ public final class AnyLibraryPresentation {
                     }
                     onOpenDocument?(objectID, nil)
                 case .selection(.builtIn), .unsupported:
-                    message = AnyUIErrorText.text("תצוגת הבית שנבחרה אינה זמינה כאן.",
-                                                  "The selected Home view is unavailable here.")
+                    message = AnyHostCopy.text("The selected Home view is unavailable here.")
                 }
             case .set(let selection):
                 guard homeAttempts.count < 256 else {
@@ -450,8 +446,8 @@ public final class AnyLibraryPresentation {
                     guard let snapshot = receipt.snapshot else { throw AnyHostError.writeUncertain }
                     homeSnapshot = snapshot
                     message = selection == nil
-                        ? AnyUIErrorText.text("בחירת מסמך הבית הוסרה.", "The Home document selection was cleared.")
-                        : AnyUIErrorText.text("מסמך הבית עודכן.", "The Home document was updated.")
+                        ? AnyHostCopy.text("The Home document selection was cleared.")
+                        : AnyHostCopy.text("The Home document was updated.")
                 case .nativeAcknowledgedCurrentStateUnverified:
                     homeSnapshot = nil
                     message = Self.homeAcknowledgedWithoutReadback
@@ -470,8 +466,7 @@ public final class AnyLibraryPresentation {
     }
 
     private static var homeAcknowledgedWithoutReadback: String {
-        AnyUIErrorText.text("השינוי בבית אושר, אך לא ניתן לבדוק את ההגדרה הנוכחית. אפשר לפתוח את הבית כדי לבדוק.",
-                           "The Home change was accepted, but the current setting could not be checked. Open Home to check.")
+        AnyHostCopy.text("The Home change was accepted, but the current setting could not be checked. Open Home to check.")
     }
 
     /// The new engine route is never inferred from an ordinary create.
@@ -758,9 +753,7 @@ public final class AnyLibraryPresentation {
                 }
                 try validate(expected)
                 if !receipt.complete {
-                    message = AnyUIErrorText.text(
-                        "הסרת התיקייה הושלמה חלקית. התוכן שכבר הועבר נשמר. רענן לפני ניסיון נוסף.",
-                        "Folder removal completed partially. Moved contents were preserved. Refresh before retrying.")
+                    message = AnyHostCopy.text("Folder partially removed. Moved items were kept. Refresh before retrying.")
                 }
             } else {
                 try await session.perform { lease in

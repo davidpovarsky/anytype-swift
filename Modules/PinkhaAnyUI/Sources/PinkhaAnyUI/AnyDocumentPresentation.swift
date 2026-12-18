@@ -502,8 +502,7 @@ public final class AnyDocumentPresentation: Sendable {
                 // drafts, or the already accepted document read.
                 if message == nil {
                     message = retained?.acknowledgment == nil
-                        ? AnyUIErrorText.text("המסמך נפתח, אך לא ניתן לאמת את תאריך הפתיחה האחרון.",
-                                              "The document opened, but its last-opened date could not be confirmed.")
+                        ? AnyHostCopy.text("Last-opened date could not be confirmed.")
                         : Self.actualOpenUnverified
                 }
             }
@@ -518,8 +517,7 @@ public final class AnyDocumentPresentation: Sendable {
     }
 
     private static var actualOpenUnverified: String {
-        AnyUIErrorText.text("תאריך הפתיחה עודכן, אך לא ניתן לבדוק את הערך הנוכחי.",
-                           "The last-opened date was updated, but the current value could not be checked.")
+        AnyHostCopy.text("Last-opened date was updated but could not be verified.")
     }
 
     private func mayPublishRead(_ requestID: UUID, owner: UUID) -> Bool {
@@ -1641,33 +1639,28 @@ public final class AnyDocumentPresentation: Sendable {
 
 public enum AnyUIErrorText {
     public static var unmappedComposition: String {
-        text("הטקסט שהוקלד נשמר להעתקה ולבדיקה. אי אפשר לשלב אותו בעיצוב הקיים ללא שינוי העיצוב.",
-             "Your typed text is retained for copying and review. It cannot be merged into the existing formatting losslessly.")
+        AnyHostCopy.text("Your typed text is retained for copying and review. It cannot be merged into the existing formatting losslessly.")
     }
     public static var recoveredDrafts: String {
-        text("נשמרו שינויים מקומיים מההפעלה הקודמת. יש לבדוק אותם מול הגרסה הנוכחית לפני המשך שמירה.",
-             "Local edits were recovered from the previous session. Review them against the current version before saving.")
+        AnyHostCopy.text("Local edits were recovered from the previous session. Review them against the current version before saving.")
     }
     public static var changedDocument: String {
-        text("המסמך השתנה. השינויים המקומיים נשמרו לעריכה; טען את הגרסה הנוכחית לפני ניסיון נוסף.",
-             "The document changed. Your local edits are retained; review the current version before retrying.")
+        AnyHostCopy.text("The document changed. Your local edits are retained; review the current version before retrying.")
     }
     public static var uncertainWrite: String {
-        text("הפעולה נשלחה אך לא התקבל אישור מלא. בדוק את התוצאה לפני ניסיון נוסף.",
-             "The operation was sent but its result could not be fully confirmed. Review the result before retrying.")
+        AnyHostCopy.text("The operation was sent but its result could not be fully confirmed. Review the result before retrying.")
     }
     public static var incompleteIndex: String {
-        text("יש נתוני מקור שעדיין אינם ניתנים לפענוח או שנמצאים בהתנגשות. הרשימה אינה מלאה.",
-             "Some source data is unsupported or conflicted. This list is incomplete.")
+        AnyHostCopy.text("Some source data is unsupported or conflicted. This list is incomplete.")
     }
     public static func describe(_ error: any Error) -> String {
         switch error {
         case AnyHostError.changedDocument: return changedDocument
         case AnyHostError.writeUncertain, AnyEngineError.writeUncertain: return uncertainWrite
         case AnyHostError.sessionClosed, AnyHostError.engineRestarted, AnyEngineError.accountChanged:
-            return text("המסמך אינו פעיל עוד. פתח אותו מחדש כדי להמשיך.", "This document session is no longer active. Reopen it to continue.")
+            return AnyHostCopy.text("Reopen this document to continue.")
         case TorahAssociationRepositoryError.permissionDenied:
-            return text("אין הרשאת עריכה למסמך זה.", "You do not have permission to edit this document.")
+            return AnyHostCopy.text("You do not have permission to edit this document.")
         default: return error.localizedDescription
         }
     }
@@ -1676,45 +1669,33 @@ public enum AnyUIErrorText {
     public static func describeStructural(_ error: any Error) -> String {
         switch error {
         case AnyStructuralEditorError.unavailable, AnyStructuralEditorError.unqualifiedRuntime:
-            return text("העריכה אינה זמינה למסמך הזה כרגע.",
-                        "Editing is not available for this document right now.")
+            return AnyHostCopy.text("Editing is not available for this document right now.")
         case AnyStructuralEditorError.wrongScope, AnyStructuralEditorError.sessionClosed,
              AnyNativeRecoveryError.wrongWorkspace,
              AnyHostError.sessionClosed, AnyHostError.engineRestarted, AnyEngineError.accountChanged:
-            return text("המסמך אינו פעיל עוד. יש לפתוח אותו מחדש כדי להמשיך.",
-                        "This document session is no longer active. Reopen it to continue.")
+            return AnyHostCopy.text("Reopen this document to continue.")
         case AnyStructuralEditorError.staleInput, AnyHostError.changedDocument:
-            return text("המסמך השתנה. יש לבדוק את הגרסה הנוכחית לפני המשך העריכה.",
-                        "The document changed. Check the current version before continuing to edit.")
+            return AnyHostCopy.text("The document changed. Check the current version before continuing to edit.")
         case AnyStructuralEditorError.unsupportedSelection(_):
-            return text("אי אפשר לערוך כאן את הטקסט או את הבחירה הזאת.",
-                        "This text or selection cannot be edited here.")
+            return AnyHostCopy.text("This text or selection cannot be edited here.")
         case AnyStructuralEditorError.unresolvedOperation:
-            return text("השינוי הקודם עדיין לא אושר. יש לבדוק את מצבו לפני שינוי נוסף.",
-                        "The previous change is not yet confirmed. Check its status before making another change.")
+            return AnyHostCopy.text("The previous change is not yet confirmed. Check its status before making another change.")
         case AnyStructuralEditorError.journalUnavailable:
-            return text("לא ניתן לפתוח את אחסון השחזור המקומי. אפשר לנסות שוב כשהאחסון זמין.",
-                        "Local recovery storage could not be opened. Try again when storage is available.")
+            return AnyHostCopy.text("Local recovery storage could not be opened. Try again when storage is available.")
         case AnyStructuralEditorError.journalFull, AnyNativeRecoveryError.capacityExceeded:
-            return text("אחסון השחזור המקומי מלא. יש להעתיק את הטקסט המקומי לפני ההמשך.",
-                        "Local recovery storage is full. Copy the local text before continuing.")
+            return AnyHostCopy.text("Local recovery storage is full. Copy the local text before continuing.")
         case AnyNativeRecoveryError.invalidSnapshot:
-            return text("לא ניתן לשמור את הטקסט המקומי לשחזור בבטחה. יש להעתיק אותו לפני ההמשך.",
-                        "The local text could not be retained safely for recovery. Copy it before continuing.")
+            return AnyHostCopy.text("The local text could not be retained safely for recovery. Copy it before continuing.")
         case AnyHostError.writeUncertain, AnyEngineError.writeUncertain:
             return uncertainWrite
         case TorahAssociationRepositoryError.permissionDenied:
-            return text("אין הרשאת עריכה למסמך זה.",
-                        "You do not have permission to edit this document.")
+            return AnyHostCopy.text("You do not have permission to edit this document.")
         case is CancellationError:
-            return text("הפעולה הופסקה. יש לבדוק את מצבה לפני ההמשך.",
-                        "The action was interrupted. Check its status before continuing.")
+            return AnyHostCopy.text("The action was interrupted. Check its status before continuing.")
         case AnyStructuralEditorError.invalidContract(_), AnyStructuralEditorError.native(_):
-            return text("לא ניתן לאמת את מצב המסמך. יש לבדוק את מצבו לפני ההמשך.",
-                        "The document state could not be confirmed. Check its status before continuing.")
+            return AnyHostCopy.text("The document state could not be confirmed. Check its status before continuing.")
         default:
-            return text("לא ניתן להשלים את הפעולה. יש לבדוק את מצב המסמך לפני ההמשך.",
-                        "This action could not be completed. Check the document's status before continuing.")
+            return AnyHostCopy.text("This action could not be completed. Check the document's status before continuing.")
         }
     }
     public static func text(_ hebrew: String, _ english: String) -> String {
