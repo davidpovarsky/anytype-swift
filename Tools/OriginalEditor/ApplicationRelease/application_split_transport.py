@@ -310,8 +310,20 @@ def validate_contract(value):
                 'Split-host phase paths overlap or escape their owned root')
         owners.append(owner)
     require(owners[0]['execution_id'] != owners[1]['execution_id']
-            and owners[0]['host'] != owners[1]['host'] and owners[0]['root'] != owners[1]['root'],
-            'Distinct compiler and consumer identities are required')
+            and owners[0]['host'] == owners[1]['host'] == machine_identity()
+            and value.get('execution_mode') == 'isolated-single-mac-v1'
+            and value.get('physical_host_independence') is False
+            and owners[0]['root'] != owners[1]['root'],
+            'Distinct isolated roots and one real machine are required')
+    roots = [Path(o['root']) for o in owners]
+    require(all(not a.is_relative_to(b) for a,b in (roots, roots[::-1]))
+            and all(a == a.resolve(strict=True) and a.is_dir() for a in roots)
+            and not roots[0].samefile(roots[1]), 'Missing, nested or aliased roots')
+    for owner,root in zip(owners,roots):
+        require(all(Path(owner[k]).resolve() == Path(owner[k]) for k in ('work','evidence')),
+                'Aliased work or evidence path')
+        require(owner['execution_id'] != value.get('historical_execution_id'), 'Historical identity forbidden')
+    require(not (roots[0]/'.git').samefile(roots[1]/'.git'), 'Same Git checkout')
     return value
 
 
@@ -357,13 +369,15 @@ def observe_checkout(root, contract, role):
             'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE'}
 
 
-def reject_fallbacks(contract):
+def reject_fallbacks(contract, *, consumer=False):
     compiler = Path(contract['compiler']['work'])
     require(not (compiler / 'producer-derived').exists()
             and not (compiler / 'producer-derived').is_symlink(), 'Original compiler fallback is present')
-    if machine_identity() == contract['consumer']['host']:
-        require(not (compiler / 'producer-derived-preserved').exists(),
-                'The independent consumer cannot receive physical compiler inputs')
+    if consumer:
+        # Compiler storage is kept for finalization. Require an actual OS denial
+        # for the consumer, including child processes, even on the same Mac.
+        from single_mac import assert_isolation
+        assert_isolation(contract)
 
 
 def validate_phase_pair(handoff, result, contract):

@@ -62,6 +62,9 @@ def admit_local_phase(args, role):
             'Actual invocation differs from its owned split-host phase')
     before = observe_checkout(args.root.resolve(), contract, role)
     control = control_observation(args.control_root, contract)
+    if role == 'consumer':
+        from single_mac import assert_isolation
+        assert_isolation(contract)
     require(not args.source_only, 'Split-host handoff cannot be created by a source-only run')
     return {'contract': contract, 'source': before, 'control': control}
 
@@ -340,7 +343,7 @@ def prepare_consumer(args, receipt, command):
     oracle = original_oracles(root, profile)
     require(oracle == handoff['resource_oracles'], 'Original independent resource oracles differ')
     write_new(evidence / 'independent-original-resource-oracles.json', oracle)
-    reject_fallbacks(contract)
+    reject_fallbacks(contract, consumer=True)
     require(not (work / 'producer-derived').exists(), 'Independent consumer has an unowned producer fallback')
     descriptor = {'schema': SCHEMA, 'role': 'consumer', 'source': contract['source'],
         'execution_id': contract['consumer']['execution_id'], 'compiler': contract['compiler'],
@@ -402,7 +405,7 @@ def consumer_end(args, context, receipt):
             and inventory(context['exported']) == context['handoff']['original_distribution']['files']
             and original_oracles(args.root, context['profile']) == context['oracle'],
             'Transported binary or original source oracle changed during consumer qualification')
-    reject_fallbacks(context['contract'])
+    reject_fallbacks(context['contract'], consumer=True)
     write_new(args.evidence / 'consumer-source-after.json', observe_checkout(args.root, context['contract'], 'consumer'))
     receipt.update(status='CONSUMER_RUNTIME_PASS_COMPILER_FINALIZATION_REQUIRED',
         phase='CONSUMER_GATES_COMPLETE_PENDING_CLEANUP', signature_verified=True, cleanup_complete=False,
