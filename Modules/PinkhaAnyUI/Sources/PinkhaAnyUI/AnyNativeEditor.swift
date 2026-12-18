@@ -315,9 +315,8 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
         cell.sourceButton.setTitle(label, for: .normal)
         cell.sourceAction = { [weak presentation] in presentation?.torah.openLinkedAssociations(blockId: block.id) }
         cell.stateLabel.isHidden = supported && projection.isEditable
-        cell.stateLabel.text = supported ? AnyUIErrorText.text("תוכן זה מוצג לקריאה; העיצוב המקורי נשמר.",
-            "This content is read-only; its original formatting is preserved.") :
-            AnyUIErrorText.text("סוג בלוק זה טרם ניתן לעריכה כאן.", "This block type cannot be edited here yet.")
+        cell.stateLabel.text = supported ? AnyNativeDocumentCopy.text("This content is read-only; its original formatting is preserved.") :
+            AnyNativeDocumentCopy.text("This block cannot be edited here.")
         cell.marker.text = AnyNativeBlockMarkerPolicy.marker(for: block)
         let selected = presentation.selectedBlockIDs.contains(block.id)
         cell.contentView.backgroundColor = selected ? UIColor.systemBlue.withAlphaComponent(0.045) : .clear
@@ -405,7 +404,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
                     owner.restoreText(before.source, blockID: id, selection: before.selection,
                                       inverse: after, inverseSelection: finalSelection)
                 }
-                input.editHistory.setActionName(AnyUIErrorText.text("עריכת טקסט", "Edit text"))
+                input.editHistory.setActionName(AnyNativeDocumentCopy.text("Edit text"))
             }
             if allowSaving, self.presentation.isMounted { self.render() }
         }
@@ -756,7 +755,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
                 owner.restoreText(before, blockID: id, selection: previousSelection, inverse: after,
                                   inverseSelection: nextSelection)
             }
-            textView.editHistory.setActionName(AnyUIErrorText.text("עריכת טקסט", "Edit text"))
+            textView.editHistory.setActionName(AnyNativeDocumentCopy.text("Edit text"))
         } catch { presentation.message = AnyUIErrorText.describe(error) }
         return false
     }
@@ -799,7 +798,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
                 body()
             })
         }
-        let done = item(AnyUIErrorText.text("סיום", "Done"), allowsCompositionCompletion: true) { [weak self, weak textView] in
+        let done = item(AnyNativeDocumentCopy.text("Done"), allowsCompositionCompletion: true) { [weak self, weak textView] in
             self?.focus.cancel(); textView?.resignFirstResponder()
         }
         done.accessibilityIdentifier = "any-native-editor-done"
@@ -851,10 +850,10 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
     // the text view keeps sole ownership of text selection and edit menus.
     private func blockMenu(for id: String) -> UIMenu {
         UIMenu(children: [
-            UIAction(title: AnyUIErrorText.text("מקורות לבלוק", "Block sources"), image: UIImage(systemName: "books.vertical")) { [weak presentation] _ in
+            UIAction(title: AnyNativeDocumentCopy.text("Block sources"), image: UIImage(systemName: "books.vertical")) { [weak presentation] _ in
                 presentation?.torah.presentSearch(scope: .block(id))
             },
-            UIAction(title: AnyUIErrorText.text("בחירת בלוק", "Select block"), image: UIImage(systemName: "checkmark.circle")) { [weak presentation] _ in
+            UIAction(title: AnyNativeDocumentCopy.text("Select block"), image: UIImage(systemName: "checkmark.circle")) { [weak presentation] _ in
                 guard let presentation else { return }
                 var selection = presentation.selectedBlockIDs
                 if selection.contains(id) { selection.removeAll { $0 == id } } else { selection.append(id) }
@@ -862,7 +861,7 @@ public final class AnyNativeEditorController: UIViewController, AnyEditorMounted
                 selection.sort { (order.firstIndex(of: $0) ?? 0) < (order.firstIndex(of: $1) ?? 0) }
                 presentation.select(blockIDs: selection, focusedBlockID: nil, range: .init(location: 0, length: 0))
             },
-            UIAction(title: AnyUIErrorText.text("הוספת פסקה לפני", "Add paragraph before"), image: UIImage(systemName: "plus")) { [weak presentation] _ in
+            UIAction(title: AnyNativeDocumentCopy.text("Add paragraph before"), image: UIImage(systemName: "plus")) { [weak presentation] _ in
                 Task { await presentation?.addParagraph(before: id) }
             },
             AnyNativeBlockCreationMenu.before(id, presentation: presentation)
@@ -1185,7 +1184,7 @@ private final class AnyNativeBlockCell: UITableViewCell {
         stateLabel.adjustsFontForContentSizeCategory = true
         stateLabel.textColor = .secondaryLabel; stateLabel.numberOfLines = 0
         blockMenuButton.setImage(UIImage(systemName: "ellipsis"), for: .normal)
-        blockMenuButton.accessibilityLabel = AnyUIErrorText.text("פעולות בלוק", "Block actions")
+        blockMenuButton.accessibilityLabel = AnyNativeDocumentCopy.text("Block actions")
         blockMenuButton.showsMenuAsPrimaryAction = true
         blockMenuButton.setContentHuggingPriority(.required, for: .horizontal)
         NSLayoutConstraint.activate([
