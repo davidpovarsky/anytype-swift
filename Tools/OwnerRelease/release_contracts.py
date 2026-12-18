@@ -23,6 +23,7 @@ GIB=1024**3
 SCHEMA="pinkha-owner-release-request-v1"
 TEAM="NA6HPWARQ2"
 CERTIFICATE="644940FCF25D1730DBD1BF7596AEBA7229E2B8FD"
+MULTICAST="com.apple.developer.networking.multicast"
 TARGETS=("Anytype","AnytypeShareExtension","AnytypeNotificationServiceExtension","AnytypeWidgetExtension")
 # Exact current Release-MiniAppsOwner declarations; no deployment target is raised.
 DEPLOYMENT_TARGETS={"Anytype":"27.0","AnytypeShareExtension":"17.0",
@@ -135,8 +136,8 @@ def ready_request(request):
                 and re.fullmatch("[0-9A-Fa-f-]{36}",row.get("uuid","")),"Current profile qualification required")
         require(row.get("kind")=="IOS_APP_STORE" and row.get("installed") is True,
                 "Existing installed App Store profile required; installation is outside this runner")
-    require(request["profiles"]["Anytype"].get("multicastQualified") is True,
-            "Main profile must explicitly grant Multicast; current candidate does not")
+    require(request["profiles"]["Anytype"].get("multicastQualified") is False,
+            "Owner Release excludes Multicast")
     require(request.get("version") and re.fullmatch(r"\d+\.\d+(?:\.\d+)?",request["version"])
             and re.fullmatch(r"\d+(?:\.\d+){0,2}",request.get("build","")) and request["build"]!="0",
             "Explicit final version/build, never automatic numbering, required")
@@ -173,7 +174,7 @@ def required_entitlements(owner,target):
             "com.apple.developer.team-identifier":TEAM,"get-task-allow":False}
     if groups is not None: result["com.apple.security.application-groups"]=groups
     if target=="Anytype":
-        result.update({"aps-environment":"production","com.apple.developer.networking.multicast":True,
+        result.update({"aps-environment":"production",
          "com.apple.developer.usernotifications.communication":True,
          "com.apple.developer.associated-domains":["applinks:invite-stage.any.coop","applinks:invite.any.coop"]})
     return result
@@ -214,6 +215,7 @@ def profile_check(profile,row,owner,target,now=None):
 
 def entitlement_check(signed,profile,expected,owner,target):
     need=required_entitlements(owner,target)
+    require(MULTICAST not in signed and MULTICAST not in expected,"Signed Release must omit Multicast")
     require(all(expected.get(k)==v for k,v in need.items()),"Reviewed expected entitlements omit a required capability")
     require(signed==expected,"Effective signed entitlements differ from the complete reviewed set")
     require(all(k in profile["Entitlements"] and permits(profile["Entitlements"][k],v) for k,v in signed.items()),
@@ -540,7 +542,16 @@ def verify_source_entitlements(source,decision,expected,pulse=lambda:None):
     original_main=plistlib.loads(read(Path(source)/"Config/Signing/AnytypeOwner.entitlements",4*MIB,pulse))
     release_main=plistlib.loads(read(Path(source)/SOURCE_ENTITLEMENTS["Anytype"],4*MIB,pulse))
     required_release=dict(original_main);required_release["aps-environment"]="production"
-    require(release_main==required_release,"Release entitlements changed beyond the explicit APS environment follower")
+    # Release-MiniAppsOwner omits the development-only group and Multicast.
+    groups="com.apple.security.application-groups"
+    release_groups=["$(PINKHA_NATIVE_APP_GROUP)",decision["sharedAppGroup"]]
+    require(original_main.get(groups)==["group.com.davidpovarsky.itorah",*release_groups],
+            "Unexpected development app groups")
+    required_release[groups]=release_groups
+    required_release.pop(MULTICAST,None)
+    require(release_main==required_release,"Unexpected Release entitlement change")
+    for target in TARGETS:
+        require(MULTICAST not in expected[target],"Reviewed Release must omit Multicast")
     for target,name in SOURCE_ENTITLEMENTS.items():
         values=plistlib.loads(read(Path(source)/name,4*MIB,pulse))
         def replace(v):
@@ -548,6 +559,7 @@ def verify_source_entitlements(source,decision,expected,pulse=lambda:None):
             if isinstance(v,list): return [replace(x) for x in v]
             if isinstance(v,dict): return {k:replace(x) for k,x in v.items()}
             return v
+        require(MULTICAST not in values,"Release source must omit Multicast")
         values=replace(values)
         require(all(expected[target].get(k)==v for k,v in values.items()),"Original entitlement/capability removed")
         need=required_entitlements(decision,target)
