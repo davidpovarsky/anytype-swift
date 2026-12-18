@@ -105,7 +105,7 @@ public enum PinkhaMiniAppsPresentation {
                 Image(systemName: back ? "chevron.backward" : "xmark")
                     .frame(width: 44, height: 44)
             }
-            .accessibilityLabel(back ? "Back" : "Close")
+            .accessibilityLabel(back ? PinkhaMiniAppsHostStrings.back : PinkhaMiniAppsHostStrings.closeAction)
             .accessibilityIdentifier("miniapps-picker-dismiss")
             Spacer()
             Text(title).font(.headline)
@@ -115,7 +115,7 @@ public enum PinkhaMiniAppsPresentation {
     }
 
     private static func nativeSearch(_ query: Binding<String>) -> AnyView {
-        AnyView(TextField("Search", text: query)
+        AnyView(TextField(PinkhaMiniAppsHostStrings.search, text: query)
             .textFieldStyle(.roundedBorder)
             .padding(.horizontal, 16).padding(.vertical, 8)
             .accessibilityIdentifier("miniapps-picker-search"))

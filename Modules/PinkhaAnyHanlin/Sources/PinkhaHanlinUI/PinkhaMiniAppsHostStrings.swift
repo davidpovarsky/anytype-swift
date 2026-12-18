@@ -10,6 +10,8 @@ public enum PinkhaMiniAppsHostStrings {
     public static var attachment: String { text("Attachment") }
     public static var close: String { text("Done") }
     public static var closeAction: String { text("Close") }
+    public static var back: String { text("Back") }
+    public static var search: String { text("Search") }
     public static var keepForLater: String { text("Keep for later") }
     public static var addedAlongside: String {
         text("The content changed. The result was added alongside it.")
@@ -48,17 +50,15 @@ public enum PinkhaMiniAppsHostStrings {
 
     public static func operationChangeMessage(_ operation: MiniAppOperation, documentTitle: String) -> String {
         guard !documentTitle.isEmpty else { return operationChangeMessage(operation) }
-        // Keep a mixed-direction document title separate from the surrounding sentence.
-        let isolatedTitle = "\u{2068}\(documentTitle)\u{2069}"
         switch operation {
         case .replaceDocument:
-            return text("The action changed. Replace the contents of \(isolatedTitle)?")
+            return text("The action changed. Replace the contents of \(documentTitle)?")
         case .replaceSelection:
-            return text("The action changed. Replace the selected text in \(isolatedTitle)?")
+            return text("The action changed. Replace the selected text in \(documentTitle)?")
         case .insert:
-            return text("The action changed. Add content to \(isolatedTitle)?")
+            return text("The action changed. Add content to \(documentTitle)?")
         case .display, .custom:
-            return text("Apply the changed action to \(isolatedTitle)?")
+            return text("Apply the changed action to \(documentTitle)?")
         }
     }
 
