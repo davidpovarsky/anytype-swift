@@ -89,7 +89,7 @@ jobs:
             --work "$GITHUB_WORKSPACE/generator-work" --evidence "$GITHUB_WORKSPACE/evidence/generation" \
             --expected-app-sha "$EXPECTED_APP_SHA"
       - name: Restore compiled musl dependencies only
-        uses: actions/cache@v4
+        uses: actions/cache/restore@v4
         with:
           path: .t2-cache
           key: t2-native-clients-alpine-111d7915-go1.26.5-${{ hashFiles('heart-new/go.sum', 'heart-new/tantivity_sha256.txt') }}
@@ -99,8 +99,19 @@ jobs:
             t2-rpc-alpine-111d7915-go1.26.5-
             t2-registry-alpine-111d7915-go1.26.5-
       - name: Build exact runtimes and retain the four-phase account-wire baseline
+        env:
+          T2_HOST_ENVIRONMENT: ${{ runner.environment }}
         run: |
           mkdir -p .t2-cache native-work
+          # Never publish a trimmed cache. Authorize only this hosted job's local bind mounts.
+          export T2_LOCAL_CACHE_OWNER=
+          if [[ "$T2_HOST_ENVIRONMENT" == github-hosted && "$GITHUB_ACTIONS" == true ]]; then
+            [[ "$(realpath .t2-cache)" == "$GITHUB_WORKSPACE/.t2-cache" ]]
+            [[ "$(realpath native-work)" == "$GITHUB_WORKSPACE/native-work" ]]
+            [[ ! -L .t2-cache/go-build && ! -L .t2-cache/go-mod ]]
+            mkdir -p .t2-cache/go-build .t2-cache/go-mod
+            T2_LOCAL_CACHE_OWNER="$GITHUB_RUN_ID:$GITHUB_RUN_ATTEMPT:$(stat -c '%d:%i' .t2-cache/go-build):$(stat -c '%d:%i' native-work)"
+          fi
           docker pull --platform linux/amd64 "$T2_GO_IMAGE"
           docker image inspect "$T2_GO_IMAGE" > evidence/toolchain/image.json
           docker run --rm --platform linux/amd64 --cpus=2 --memory=6g --pids-limit=512 \
@@ -114,6 +125,7 @@ jobs:
             --mount "type=bind,src=$GITHUB_WORKSPACE/.t2-cache,dst=/cache" \
             -e EXPECTED_APP_SHA -e GITHUB_RUN_ID -e GITHUB_RUN_ATTEMPT -e GITHUB_WORKFLOW_REF -e T2_NATIVE_SCENARIO -e T2_NATIVE_CRASH_AFTER_COMMIT -e T2_NATIVE_OBSERVED_REMOVE_AFTER_REOPEN -e T2_NATIVE_CONCURRENT_REPLACE_AFTER_REOPEN \
             -e CC=gcc -e CXX=g++ -e GOTOOLCHAIN=local \
+            -e RUNNER_ENVIRONMENT="$T2_HOST_ENVIRONMENT" -e GITHUB_ACTIONS -e T2_LOCAL_CACHE_OWNER \
             -e GOMODCACHE=/cache/go-mod -e GOCACHE=/cache/go-build \
             -e GIT_OPTIONAL_LOCKS=0 -e PYTHONDONTWRITEBYTECODE=1 \
             "$T2_GO_IMAGE" sh control/Tools/TorahNativeOperations/run_native_clients_container.sh
