@@ -91,11 +91,24 @@ struct SimulatorAcceptancePreparationTests {
         }
         print("UI27_PREP canonical_source_saved object=\(document.id)")
 
-        let fixture: [String: Any] = [
+        var fixture: [String: Any] = [
             "spaceId": spaceID,
             "universalDocuments": ["page": page.id],
             "manySourcesDocument": document.id
         ]
+        if ProcessInfo.processInfo.environment["PINKHA_UI27_STUDY_LOCK_LINK_PREPARATION"] == "1" {
+            let targetName = "UI27 linked writing " + UUID().uuidString
+            let target = try await objects.createObject(
+                name: targetName, typeUniqueKey: writingType.uniqueKey,
+                shouldDeleteEmptyObject: false, shouldSelectType: false, shouldSelectTemplate: false,
+                spaceId: spaceID, origin: .none,
+                templateId: manifest.defaultTemplateIds[PinkhaSchemaRoles.chiddushKey]
+            )
+            _ = try #require(!target.id.isEmpty && target.id != document.id && target.id != page.id)
+            _ = try #require(target.spaceId == spaceID && target.type == writingTypeID)
+            _ = try #require(target.name == targetName)
+            fixture["linkedWriting"] = ["id": target.id, "name": targetName]
+        }
         let data = try JSONSerialization.data(withJSONObject: fixture, options: [.sortedKeys])
         try data.write(to: destination, options: .withoutOverwriting)
         print("UI27_PREP fixture_ready space=\(spaceID) page=\(page.id) sourceDocument=\(document.id)")

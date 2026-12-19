@@ -1161,7 +1161,7 @@ final class PinkhaTorahWordUnlinkAcceptanceUITests: XCTestCase {
             "torah-native-property-editor", "torah-native-property-picker")).allElementsBoundByIndex.filter {
                 $0.exists && $0.frame.contains(search.frame) && $0.frame.height > search.frame.height * 2
             }
-        let frames = Set(containers.map { NSStringFromCGRect($0.frame) })
+        let frames = Set(containers.map { NSCoder.string(for: $0.frame) })
         try require(frames.count == 1, "The original native picker has no unambiguous observed sheet bounds")
         let panel = try XCTUnwrap(containers.first)
         let frame = panel.frame.intersection(app.frame)
