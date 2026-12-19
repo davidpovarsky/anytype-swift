@@ -1,4 +1,4 @@
-"""Local two-host dispatch around the unchanged original compiler/runtime gates."""
+"""Isolated compiler and consumer dispatch on one Mac around the unchanged original compiler/runtime gates."""
 import argparse
 import json
 import os
@@ -470,7 +470,7 @@ def seal_consumer_return(args, receipt):
         'consumer-en-observation.json', 'consumer-he-observation.json']
     # Every finished original command binds both raw streams. Include the full
     # command cohort, so boot deadlines, build flags, nonces and failures remain
-    # independently reviewable after crossing the host boundary.
+    # independently reviewable after crossing the phase boundary.
     for path in sorted(args.evidence.glob('*.command.json')):
         actual = json.loads(path.read_bytes())
         label = path.name[:-len('.command.json')]
@@ -602,13 +602,15 @@ def materialize_consumer_for_ownership(directory, retained, work, evidence, cont
     require(inventory(consumer) == expected
             and all(stat.S_IMODE((consumer / path).stat().st_mode) == mode for path, mode in modes.items())
             and all(stat.S_IMODE((consumer / path).stat().st_mode) == mode for path, mode in directories.items()),
-            'Signed inspection copy differs from the authentic remote consumer')
+            'Signed inspection copy differs from the authentic independent consumer')
+    inspecting_host = machine_identity()
+    consumer_on_host = inspecting_host == contract['consumer']['host']
     value = {'schema': SCHEMA, 'status': 'TRANSPORTED_CONSUMER_FOR_LOCAL_INSPECTION_ONLY',
         'path': str(consumer), 'actual_consumer_owner': contract['consumer'],
-        'actual_compiler_owner': contract['compiler'], 'inspecting_host': machine_identity(),
+        'actual_compiler_owner': contract['compiler'], 'inspecting_host': inspecting_host,
         'source_archive_sha256': retained['archive_sha256'],
         'consumer_inventory_sha256': retained['consumer_inventory_sha256'],
-        'compiled_on_inspection_host': False, 'runtime_on_inspection_host': False,
+        'compiled_on_inspection_host': consumer_on_host, 'runtime_on_inspection_host': consumer_on_host,
         'runtime_identity_transferred': False, 'sdk_qualification_granted': False}
     write_new(evidence / 'transported-consumer-local-inspection.json', value)
     return value
@@ -637,7 +639,7 @@ def prepare_finalization(args, receipt):
             'The real compiler phase is not closed or was relabelled')
     for name, row in handoff['proof_files'].items():
         require((original / name).stat().st_size == row['bytes'] and digest(original / name) == row['sha256'],
-                'Original compiler evidence changed during cross-host execution')
+                'Original compiler evidence changed during consumer execution')
     verify_physical_inputs(handoff['compiler_physical_inputs'])
     reject_fallbacks(contract)
     before = json.loads((original / 'source-before.json').read_bytes())
@@ -751,7 +753,7 @@ def prepare_finalization(args, receipt):
 
 
 def verify_release_debug_split(qualification, before):
-    """Read the completed original two-host proof; never replay or reassign it."""
+    """Read the completed original split execution proof; never replay or reassign it."""
     split = qualification.get('split_host_execution')
     require(isinstance(split, dict) and split.get('schema') == SCHEMA
             and split.get('acceptance') == 'PROVENANCE_ONLY_NOT_ACCEPTANCE'
@@ -854,6 +856,7 @@ def verify_release_debug_split(qualification, before):
             and consumer_local.get('host') == contract['consumer']['host']
             and consumer_local.get('execution_id') == contract['consumer']['execution_id']
             and consumer_local.get('source') == contract['source']
+            and consumer_local.get('controller') == {**contract['controller'], 'root': controller['root']}
             and consumer_local.get('compiler') == contract['compiler']
             and consumer_local.get('consumer') == contract['consumer']
             and consumer_local.get('contract_sha256') == canonical(contract)

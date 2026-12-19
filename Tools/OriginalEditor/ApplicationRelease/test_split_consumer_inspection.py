@@ -60,6 +60,17 @@ class InspectionControls(unittest.TestCase):
         self.assertFalse(result['runtime_identity_transferred'])
         self.assertFalse(result['sdk_qualification_granted'])
 
+    def test_same_machine_preserves_independent_consumer_ownership(self):
+        from application_split_admission import machine_identity
+        for owner in self.contract.values():
+            owner['host'] = machine_identity()
+        result = self.restore()
+        self.assertTrue(result['compiled_on_inspection_host'])
+        self.assertTrue(result['runtime_on_inspection_host'])
+        self.assertNotEqual(result['actual_compiler_owner'], result['actual_consumer_owner'])
+        self.assertFalse(result['runtime_identity_transferred'])
+        self.assertFalse(result['sdk_qualification_granted'])
+
     def test_changed_archive_is_rejected(self):
         with (self.retention / 'consumer-app.zip').open('ab') as stream:
             stream.write(b'altered')

@@ -8,6 +8,7 @@ import json
 from pathlib import Path
 import tempfile
 import unittest
+from unittest.mock import patch
 import uuid
 
 import application_split_admission as admission
@@ -18,7 +19,12 @@ class ReleaseSplitInputControls(unittest.TestCase):
     def setUp(self):
         self.temp = tempfile.TemporaryDirectory()
         self.base = Path(self.temp.name).resolve()
+        host = {'system': 'Darwin', 'architecture': 'arm64', 'hostname': 'fixture-mac'}
+        machine = patch.object(transport, 'machine_identity', return_value=host)
+        machine.start()
+        self.addCleanup(machine.stop)
         contract = {
+            'execution_mode': 'isolated-single-mac-v1', 'physical_host_independence': False,
             'schema': transport.SCHEMA, 'repository': transport.REPOSITORY,
             'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE',
             'configuration': 'Debug-Anytype', 'platform': 'iphonesimulator',
@@ -31,9 +37,10 @@ class ReleaseSplitInputControls(unittest.TestCase):
             root = self.base / role
             evidence = root / 'build/evidence'
             evidence.mkdir(parents=True)
+            (root / '.git').mkdir()
             contract[role] = {
                 'execution_id': 'local-' + str(uuid.uuid4()),
-                'host': {'system': 'Darwin', 'architecture': 'arm64', 'hostname': 'fixture-' + role},
+                'host': host.copy(),
                 'root': str(root), 'work': str(root / 'build/work'), 'evidence': str(evidence),
             }
         owner = contract['compiler']
@@ -95,6 +102,7 @@ class ReleaseSplitInputControls(unittest.TestCase):
                     'local_execution': {
                         'schema': transport.SCHEMA, 'role': 'consumer',
                         'host': contract['consumer']['host'],
+                        'controller': {k: copy.deepcopy(v) for k, v in controller.items() if k != 'repository'},
                         'execution_id': contract['consumer']['execution_id'],
                         'source': copy.deepcopy(contract['source']),
                         'compiler': copy.deepcopy(contract['compiler']),
@@ -268,6 +276,8 @@ class ReleaseSplitInputControls(unittest.TestCase):
             (('source', 'sha'), '0' * 40),
             (('source', 'tree'), '0' * 40),
             (('source', 'branch'), 'other-branch'),
+            (('controller', 'sha'), '0' * 40),
+            (('controller', 'root'), '/tmp/other-controller'),
             (('contract_sha256',), '0' * 64),
             (('handoff_sha256',), '0' * 64),
         ):

@@ -7,22 +7,33 @@ from pathlib import Path
 import stat
 import tempfile
 import unittest
+from unittest.mock import patch
 import uuid
 import zipfile
 
 import application_split_transport as t
 
 
-def contract():
-    value = {'schema': t.SCHEMA, 'repository': t.REPOSITORY,
+HOST = {'system': 'Darwin', 'architecture': 'arm64', 'hostname': 'fixture-mac'}
+
+
+def contract(test):
+    temp = tempfile.TemporaryDirectory()
+    test.addCleanup(temp.cleanup)
+    machine = patch.object(t, 'machine_identity', return_value=HOST.copy())
+    machine.start()
+    test.addCleanup(machine.stop)
+    value = {'execution_mode': 'isolated-single-mac-v1', 'physical_host_independence': False,
+        'schema': t.SCHEMA, 'repository': t.REPOSITORY,
         'acceptance': 'PROVENANCE_ONLY_NOT_ACCEPTANCE', 'configuration': 'Debug-Anytype', 'platform': 'iphonesimulator',
         'source': {'sha': 'a' * 40, 'tree': 'b' * 40, 'branch': 'otz/test-source'},
         'controller': {'sha': 'c' * 40, 'tree': 'd' * 40,
             'files': {'Tools/OriginalEditor/ApplicationRelease/guard.py': {'sha256': 'e' * 64, 'bytes': 123}}}}
-    for role, host in [('compiler', 'actual-test-mac1'), ('consumer', 'actual-test-mac2')]:
-        root = '/Users/m1/builds/isolated-test-' + role
+    for role in ('compiler', 'consumer'):
+        root = str(Path(temp.name).resolve() / role)
+        (Path(root) / '.git').mkdir(parents=True)
         value[role] = {'execution_id': 'local-' + str(uuid.uuid4()),
-            'host': {'system': 'Darwin', 'architecture': 'arm64', 'hostname': host},
+            'host': HOST.copy(),
             'root': root, 'work': root + '/build/work', 'evidence': root + '/build/evidence'}
     return value
 
@@ -167,7 +178,7 @@ class TransportTests(unittest.TestCase):
 class ProvenanceTests(unittest.TestCase):
 
     def test_original_empty_review_logs_keep_complete_controller_closure(self):
-        value = contract()
+        value = contract(self)
         names = ['actual-predecessor.stderr.log', 'actual-source.stderr.log',
                  'focused.stdout.log', 'inverse.stderr.log']
         for name in names:
@@ -187,7 +198,7 @@ class ProvenanceTests(unittest.TestCase):
                 ('review.log', 0, 'a' * 64), ('review.log', -1, empty),
                 ('review.log', False, empty)]:
             with self.subTest(name=name, size=size, checksum=checksum):
-                value = contract()
+                value = contract(self)
                 value['controller']['files'][
                     'Tools/OriginalEditor/ApplicationRelease/' + name
                 ] = {'bytes': size, 'sha256': checksum}
@@ -195,46 +206,73 @@ class ProvenanceTests(unittest.TestCase):
                     t.validate_contract(value)
 
     def test_separate_truthful_owners_admit_provenance_only(self):
-        value = contract()
+        value = contract(self)
         self.assertEqual(t.validate_contract(value), value)
         h, r = pair(value)
         self.assertTrue(t.validate_phase_pair(h, r, value))
         self.assertFalse(h['native_stageb_qualified'])
 
-    def test_same_host_or_uuid_or_root_rejected(self):
-        for field in ['host', 'execution_id', 'root']:
-            value = contract()
-            value['consumer'][field] = value['compiler'][field]
+    def test_same_mac_requires_independent_executions_and_roots(self):
+        for field in ('execution_id', 'root', 'host', 'mode', 'independence', 'historical'):
+            value = contract(self)
+            if field == 'root':
+                for key in ('root', 'work', 'evidence'):
+                    value['consumer'][key] = value['compiler'][key]
+            elif field == 'host':
+                value['consumer']['host']['hostname'] = 'substituted'
+            elif field == 'mode':
+                del value['execution_mode']
+            elif field == 'independence':
+                value['physical_host_independence'] = True
+            elif field == 'historical':
+                value['historical_execution_id'] = value['consumer']['execution_id']
+            else:
+                value['consumer'][field] = value['compiler'][field]
             with self.subTest(field=field), self.assertRaises(ValueError):
                 t.validate_contract(value)
 
+    def test_consumer_cannot_read_compiler_files(self):
+        value = contract(self)
+        path = Path(value['compiler']['root']) / '.git/HEAD'
+        path.write_text('fixture')
+        with self.assertRaisesRegex(ValueError, 'Compiler input readable'):
+            t.reject_fallbacks(value, consumer=True)
+
+    def test_release_contract_cannot_reuse_debug_handoff(self):
+        value = contract(self)
+        h, r = pair(value)
+        value['configuration'] = 'Release-Anytype'
+        self.assertIs(t.validate_contract(value), value)
+        with self.assertRaisesRegex(ValueError, 'handoff'):
+            t.validate_phase_pair(h, r, value)
+
     def test_hosted_run_identity_rejected(self):
-        value = contract()
+        value = contract(self)
         value['consumer']['execution_id'] = '46259857756'
         with self.assertRaises(ValueError):
             t.validate_contract(value)
 
     def test_owned_output_traversal_rejected(self):
-        value = contract()
+        value = contract(self)
         value['consumer']['work'] += '/../elsewhere'
         with self.assertRaises(ValueError):
             t.validate_contract(value)
 
     def test_controller_outside_owned_prefix_rejected(self):
-        value = contract()
+        value = contract(self)
         value['controller']['files']['Anytype/Sources/replacement.swift'] = {'bytes': 1, 'sha256': 'f' * 64}
         with self.assertRaises(ValueError):
             t.validate_contract(value)
 
     def test_different_handoff_cannot_be_replayed(self):
-        value = contract()
+        value = contract(self)
         h, r = pair(value)
         r['handoff_sha256'] = 'f' * 64
         with self.assertRaisesRegex(ValueError, 'replay'):
             t.validate_phase_pair(h, r, value)
 
     def test_remote_owner_substitution_rejected(self):
-        value = contract()
+        value = contract(self)
         h, r = pair(value)
         r['consumer'] = copy.deepcopy(r['consumer'])
         r['consumer']['execution_id'] = 'local-' + str(uuid.uuid4())
@@ -242,14 +280,14 @@ class ProvenanceTests(unittest.TestCase):
             t.validate_phase_pair(h, r, value)
 
     def test_native_acceptance_cannot_be_granted_by_transport(self):
-        value = contract()
+        value = contract(self)
         h, r = pair(value)
         r['native_stageb_qualified'] = True
         with self.assertRaisesRegex(ValueError, 'premature qualification'):
             t.validate_phase_pair(h, r, value)
 
     def test_both_actual_languages_required(self):
-        value = contract()
+        value = contract(self)
         for languages in [[], ['en'], ['en', 'en'], ['he']]:
             h, r = pair(value)
             r['verified_runtime_observations'] = [{'language': s, 'status': 'ACTUAL_IMPORT_LINK_RESOURCE_RUNTIME_PASS'} for s in languages]
@@ -297,7 +335,7 @@ class PhysicalCustodyTests(unittest.TestCase):
             self.verify(self.rows)
 
     def test_build_signature_and_cleanup_all_required(self):
-        value = contract()
+        value = contract(self)
         for field, bad in [('external_consumer_build', 'NOT_RUN'), ('signature_verified', False), ('cleanup_complete', False)]:
             h, r = pair(value)
             r[field] = bad

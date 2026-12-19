@@ -31,7 +31,10 @@ class ReleaseCaptureIdentityControls(unittest.TestCase):
                  'commit', '-qm', 'Fixture provenance only')
         self.source = self.git('rev-parse', 'HEAD')
         self.tree = self.git('rev-parse', 'HEAD^{tree}')
-        self.host = local.machine_identity()
+        self.host = {'system': 'Darwin', 'architecture': 'arm64', 'hostname': 'fixture-mac'}
+        machine = patch.object(local, 'machine_identity', return_value=self.host.copy())
+        machine.start()
+        self.addCleanup(machine.stop)
         self.evidence = self.root / 'build/release-evidence'
         self.evidence.mkdir(parents=True)
         self.old_path = self.root / 'build/debug/local-execution.json'
