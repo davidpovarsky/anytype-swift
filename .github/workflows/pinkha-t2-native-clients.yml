@@ -35,6 +35,32 @@ jobs:
       T2_NATIVE_OBSERVED_REMOVE_AFTER_REOPEN: ${{ inputs.observed_remove_after_reopen }}
       T2_NATIVE_CONCURRENT_REPLACE_AFTER_REOPEN: ${{ inputs.concurrent_replace_after_reopen }}
     steps:
+      - name: Reclaim unused Android NDKs on the disposable Linux runner
+        if: runner.environment == 'github-hosted' && runner.os == 'Linux'
+        shell: bash
+        run: |
+          # Before checkout. This job generates protobufs on Linux and builds musl binaries in Docker.
+          ndk=/usr/local/lib/android/sdk/ndk
+          free_bytes() { df -B1 --output=avail "$GITHUB_WORKSPACE" | tail -1 | tr -d ' '; }
+          no_ndk_mounts() {
+            # mountinfo field 5 is the mount point, including same-device bind mounts.
+            awk -v root="$ndk" '
+              NF < 10 || $5 !~ /^\// { invalid = 1 }
+              $5 == root || index($5, root "/") == 1 { mounted = 1 }
+              END { if (!NR || invalid || mounted) exit 1 }
+            ' < /proc/self/mountinfo
+          }
+          before=$(free_bytes)
+          status=skipped
+          if [[ "$GITHUB_ACTIONS" == true && "${ANDROID_SDK_ROOT:-}/ndk" == "$ndk" &&
+                -d "$ndk" && "$(realpath -e "$ndk")" == "$ndk" &&
+                "$(stat -c %d "$ndk")" == "$(stat -c %d "$GITHUB_WORKSPACE")" ]] &&
+             no_ndk_mounts; then
+            sudo -n rm -rf --one-file-system -- /usr/local/lib/android/sdk/ndk
+            status=removed
+          fi
+          after=$(free_bytes)
+          echo "ndk=$status free_before_bytes=$before free_after_bytes=$after delta_bytes=$((after-before))"
       - name: Checkout exact native-client source
         uses: actions/checkout@v4
         with:
