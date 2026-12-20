@@ -77,6 +77,14 @@ public final class PinkhaHanlinAccountOwner {
     private var drainingAccounts = Set<AccountKey>()
     private var inactiveEngines = Set<Data>()
     private var drainingEngines = Set<Data>()
+    private var pendingActivations: [Data: EngineActivation] = [:]
+
+    public struct EngineActivation: Sendable {
+        fileprivate let engine: Data
+        fileprivate let expectedAccount: Data
+        fileprivate let revoke: @Sendable () -> Void
+        fileprivate let id: UUID
+    }
 
     public func isAvailable(account: String, app: String = PinkhaHanlinEngineNamespace.heart) -> Bool {
         PinkhaHanlinEngineNamespace.supports(app) && !inactiveEngines.contains(Data(app.utf8)) &&
@@ -201,6 +209,7 @@ public final class PinkhaHanlinAccountOwner {
         let key = Data(app.utf8)
         guard drainingEngines.insert(key).inserted else { throw HanlinHostError.staleContext }
         defer { drainingEngines.remove(key) }
+        invalidateActivation(key)
         inactiveEngines.insert(key)
         let owned = presentations.values.filter { $0.account.app == key }.compactMap(\.value)
         let external = retainedExternalLifetimes { $0.app == key }
@@ -210,13 +219,69 @@ public final class PinkhaHanlinAccountOwner {
         try await drainExternal(external)
     }
 
-    public func activateEngine(_ app: String) throws {
-        let key = Data(app.utf8)
-        guard PinkhaHanlinEngineNamespace.supports(app), !drainingEngines.contains(key),
+    private func invalidateActivation(_ key: Data) {
+        pendingActivations.removeValue(forKey: key)?.revoke()
+    }
+
+    private func validateActivation(_ key: Data) throws {
+        guard !drainingEngines.contains(key),
               !failedExternalDrains.contains(where: { $0.app == key }) else {
             throw HanlinHostError.staleContext
         }
+    }
+
+    public func activateEngine(_ app: String) throws {
+        let key = Data(app.utf8)
+        guard PinkhaHanlinEngineNamespace.supports(app), pendingActivations[key] == nil else {
+            throw HanlinHostError.staleContext
+        }
+        try validateActivation(key)
         inactiveEngines.remove(key)
+    }
+
+    /// Reserve a drained engine while its caller awaits the sharing decision.
+    /// The caller must commit or abort before leaving the transition.
+    public func prepareEngineActivation(_ app: String, account: String,
+        revoke: @escaping @Sendable () -> Void = {}) throws -> EngineActivation {
+        let key = Data(app.utf8)
+        guard PinkhaHanlinEngineNamespace.supports(app), inactiveEngines.contains(key),
+              pendingActivations[key] == nil, !drainingAccounts.contains(where: { $0.app == key }) else {
+            throw HanlinHostError.staleContext
+        }
+        try validateActivation(key)
+        try Task.checkCancellation()
+        let activation = EngineActivation(engine: key, expectedAccount: Data(account.utf8), revoke: revoke, id: UUID())
+        pendingActivations[key] = activation
+        return activation
+    }
+
+    /// The transition owner rechecks the selected account and scene on the
+    /// main actor before this synchronous, single-use admission point.
+    public func commitEngineActivation(_ activation: EngineActivation) throws {
+        try commitEngineActivation(activation, publish: {})
+    }
+
+    /// Final synchronous decision only. Do not call back into this owner.
+    /// No fallible operation or suspension is allowed after publication.
+    public func commitEngineActivation(_ activation: EngineActivation,
+                                       publish: @MainActor () throws -> Void) throws {
+        let key = activation.engine
+        guard pendingActivations[key]?.id == activation.id else { throw HanlinHostError.staleContext }
+        do {
+            try Task.checkCancellation()
+            try validateActivation(key)
+            try publish()
+        } catch {
+            invalidateActivation(key)
+            throw error
+        }
+        pendingActivations[key] = nil
+        inactiveEngines.remove(key)
+    }
+
+    public func abortEngineActivation(_ activation: EngineActivation) {
+        guard pendingActivations[activation.engine]?.id == activation.id else { return }
+        invalidateActivation(activation.engine)
     }
 
     public func accountDidOpen(_ account: String, app: String = PinkhaHanlinEngineNamespace.heart) throws {
@@ -225,7 +290,12 @@ public final class PinkhaHanlinAccountOwner {
               !drainingAccounts.contains(key), !failedExternalDrains.contains(key) else {
             throw HanlinHostError.staleContext
         }
-        closedAccounts.remove(key)
+        let reopened = closedAccounts.remove(key) != nil
+        // A duplicate publication for the live account preserves its reservation.
+        // Reopening it or publishing another account supersedes the waiting attempt.
+        if let pending = pendingActivations[key.app], reopened || pending.expectedAccount != key.account {
+            invalidateActivation(key.app)
+        }
     }
 
     /// Called before native logout/delete first suspends. Ordinary logout preserves all metadata.
@@ -236,6 +306,8 @@ public final class PinkhaHanlinAccountOwner {
         let key = AccountKey(app: app, account: account)
         guard drainingAccounts.insert(key).inserted else { throw HanlinHostError.staleContext }
         defer { drainingAccounts.remove(key) }
+        // A close and reopen of the same ID must not revive an older transition.
+        invalidateActivation(key.app)
         closedAccounts.insert(key)
         let owned = presentations.values.filter { $0.account == key }.compactMap(\.value)
         let external = retainedExternalLifetimes { $0 == key }

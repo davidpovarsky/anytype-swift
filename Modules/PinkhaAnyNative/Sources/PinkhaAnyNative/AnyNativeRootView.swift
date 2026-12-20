@@ -57,9 +57,28 @@ public final class AnyNativePresentationSession {
 
     public func resume() { model.resume() }
 
+    /// Once draining starts, even a cancelled caller receives the ticket and
+    /// must finish the transition by committing or restoring the presentation.
+    public func suspendForEngineChange(
+        ownsPresentation: @escaping @MainActor () -> Bool,
+        isForeground: @escaping @MainActor () -> Bool
+    ) async throws -> UUID {
+        try await model.suspendForEngineChange(ownsPresentation: ownsPresentation, isForeground: isForeground)
+    }
+
+    public func commitEngineChange(_ ticket: UUID,
+                                   publish: @MainActor () throws -> Void = {}) throws {
+        try model.engineChange.commit(ticket, publish: publish)
+    }
+
+    public func restoreEngineChange(_ ticket: UUID) async throws -> UUID {
+        try await model.restoreEngineChange(ticket)
+    }
+
     /// The original owner invalidates deferred host Settings actions before
     /// account/Space changes or suspension. This value grants no native access.
     public var settingsGeneration: UUID { model.settingsGeneration }
+    public var isReadyForEngineChange: Bool { model.isReadyForEngineChange }
 
     public func selectedDestination() async throws -> AnyNativeDestinationSelection {
         try await model.selectedDestination()
@@ -190,6 +209,9 @@ public struct AnyNativeRootView: View {
     @State private var model: AnyNativeRootModel
     @Environment(\.scenePhase) private var scenePhase
     private let isActive: Bool
+    private let ownsPresentation: @MainActor () -> Bool
+    private let isForeground: @MainActor () -> Bool
+    private let recordPhase: (@MainActor (ScenePhase) -> Void)?
     private let workspaceContent: (@MainActor (AnyNativeManagedWorkspace) -> AnyView)?
     private let hostSettingsContent: (@MainActor () -> AnyView)?
     private let onHostSettingsDismissed: (@MainActor () -> Void)?
@@ -215,16 +237,25 @@ public struct AnyNativeRootView: View {
                                                        managedReadPolicy: managedReadPolicy,
                                    sharedHanlinConversationForDocument: sharedHanlinConversationForDocument))
         isActive = true
+        ownsPresentation = { true }
+        isForeground = { true }
+        recordPhase = nil
         workspaceContent = nil
         hostSettingsContent = nil
         onHostSettingsDismissed = nil
     }
 
     public init(session: AnyNativePresentationSession, isActive: Bool = true,
+                ownsPresentation: @escaping @MainActor () -> Bool = { true },
+                isForeground: @escaping @MainActor () -> Bool = { true },
+                recordPhase: (@MainActor (ScenePhase) -> Void)? = nil,
                 hostSettingsContent: (@MainActor () -> AnyView)? = nil,
                 onHostSettingsDismissed: (@MainActor () -> Void)? = nil) {
         _model = State(initialValue: session.model)
         self.isActive = isActive
+        self.ownsPresentation = ownsPresentation
+        self.isForeground = isForeground
+        self.recordPhase = recordPhase
         workspaceContent = nil
         self.hostSettingsContent = hostSettingsContent
         self.onHostSettingsDismissed = onHostSettingsDismissed
@@ -236,6 +267,9 @@ public struct AnyNativeRootView: View {
         @ViewBuilder workspaceContent: @escaping @MainActor (AnyNativeManagedWorkspace) -> Content) {
         _model = State(initialValue: session.model)
         self.isActive = isActive
+        ownsPresentation = { true }
+        isForeground = { true }
+        recordPhase = nil
         self.workspaceContent = { AnyView(workspaceContent($0)) }
         hostSettingsContent = nil
         onHostSettingsDismissed = nil
@@ -243,7 +277,7 @@ public struct AnyNativeRootView: View {
 
     public var body: some View {
         Group {
-            switch model.page {
+            switch (model.engineChange.allowsForeground && ownsPresentation() ? model.page : .starting) {
             case .starting:
                 ProgressView(AnyUIErrorText.text("פותחים את המרחב שלך", "Opening your Space"))
             case .accounts:
@@ -300,14 +334,51 @@ public struct AnyNativeRootView: View {
             if let hostSettingsContent { hostSettingsContent() }
         }
         .task(id: isActive) {
-            if isActive { model.resume() }
-            else { model.suspend(); await model.waitForSuspension() }
+            guard !Task.isCancelled, ownsPresentation() else { return }
+            if !isActive || scenePhase == .background {
+                model.suspend()
+                await model.waitForSuspension()
+            } else if scenePhase == .active || recordPhase == nil {
+                recordPhase?(scenePhase)
+                requestForeground()
+            }
         }
         .onOpenURL { url in _ = AnyMiniAppsReturnRouter.shared.receive(url) }
         .onChange(of: scenePhase) { _, phase in
-            guard isActive else { return }
-            if phase == .active { model.resume() }
+            guard isActive, ownsPresentation() else { return }
+            // The child can observe activation before its parent. Record it
+            // synchronously so a hold released in between sees the same phase.
+            recordPhase?(phase)
+            if phase == .active { requestForeground() }
             if phase == .background { model.suspend() }
+        }
+    }
+
+    private func requestForeground() {
+        Self.requestForeground(on: model.engineChange, ownsPresentation: ownsPresentation,
+                               isForeground: isForeground) { [weak model] in model?.resume() }
+    }
+
+    /// A deferred event must revalidate the same registration and its
+    /// current phase at delivery, independently of the old transition ticket.
+    static func requestForeground(on change: AnyNativeEngineChange,
+                                  ownsPresentation: @escaping @MainActor () -> Bool,
+                                  isForeground: @escaping @MainActor () -> Bool,
+                                  resume: @escaping @MainActor () -> Void) {
+        guard ownsPresentation() else { return }
+        // The Scene fences ordinary resume while it awaits a verified restore.
+        // Only the original ticket can recognize a raw activation in that gap.
+        guard isForeground() else {
+            change.recordRestoreActivation()
+            return
+        }
+        if change.allowsForeground {
+            resume()
+        } else {
+            change.deferredResume = {
+                guard ownsPresentation(), isForeground() else { return }
+                resume()
+            }
         }
     }
 
@@ -497,6 +568,125 @@ fileprivate final class AnyNativeManagedMountDelivery {
     var mount: AnyNativeManagedDocumentMount?
 }
 
+/// One owner spans the drain and any compensating open. A foreground
+/// notification cannot start another presentation while this hold is live.
+@Observable
+@MainActor
+final class AnyNativeEngineChange {
+    enum Origin {
+        case accounts
+        case spaces(accountID: String)
+        case workspace(AnyNativeDestinationSelection)
+
+        func validate(_ actual: Origin) throws {
+            switch (self, actual) {
+            case (.accounts, .accounts): return
+            case let (.spaces(expected), .spaces(selected)) where expected.utf8.elementsEqual(selected.utf8):
+                return
+            case let (.workspace(expected), .workspace(selected)):
+                guard selected.accountID.utf8.elementsEqual(expected.accountID.utf8),
+                      selected.spaceID.utf8.elementsEqual(expected.spaceID.utf8),
+                      selected.networkID.utf8.elementsEqual(expected.networkID.utf8) else {
+                    throw AnyHostError.wrongWorkspace
+                }
+            default: throw AnyHostError.wrongWorkspace
+            }
+        }
+    }
+
+    private struct Hold {
+        let ticket = UUID()
+        let origin: Origin
+        let ownsPresentation: @MainActor () -> Bool
+        let isForeground: @MainActor () -> Bool
+    }
+
+    private var held: Hold?
+    private var restoring = false
+    private var interrupted = false
+    private var restoreActivated = false
+    @ObservationIgnored fileprivate var deferredResume: (@MainActor () -> Void)?
+    var allowsForeground: Bool { held == nil }
+
+    func begin(_ origin: Origin, ownsPresentation: @escaping @MainActor () -> Bool,
+               isForeground: @escaping @MainActor () -> Bool) throws -> UUID {
+        guard held == nil else { throw AnyNativeApplicationError.busy }
+        guard ownsPresentation(), isForeground() else { throw AnyHostError.sessionClosed }
+        let hold = Hold(origin: origin, ownsPresentation: ownsPresentation, isForeground: isForeground)
+        held = hold
+        return hold.ticket
+    }
+
+    fileprivate func recordRestoreActivation() {
+        guard restoring, interrupted, let held,
+              held.ownsPresentation(), held.isForeground() else { return }
+        restoreActivated = true
+    }
+
+    func recordSuspension() {
+        restoreActivated = false
+        deferredResume = nil
+        if restoring { interrupted = true }
+    }
+
+    func commit(_ ticket: UUID, publish: @MainActor () throws -> Void = {}) throws {
+        try Task.checkCancellation()
+        guard let current = held, current.ticket == ticket, !restoring,
+              current.ownsPresentation(), current.isForeground() else { throw AnyHostError.sessionClosed }
+        // A rejected decision leaves the original hold available for restoration.
+        try publish()
+        deferredResume = nil
+        held = nil
+    }
+
+    func validateBeforePublish(_ origin: Origin) throws {
+        guard let held else { return }
+        try held.origin.validate(origin)
+        try Task.checkCancellation()
+        guard held.ownsPresentation() else { throw AnyHostError.sessionClosed }
+        guard restoring, held.isForeground(), !interrupted else { throw CancellationError() }
+    }
+
+    func restore(_ ticket: UUID,
+                 reopen: @MainActor (Origin) async throws -> (UUID, Origin),
+                 closeFailedOpen: @MainActor () async -> Void) async throws -> UUID {
+        guard let current = held, current.ticket == ticket, !restoring else {
+            throw AnyHostError.sessionClosed
+        }
+        restoring = true
+        defer {
+            let resume = deferredResume
+            deferredResume = nil
+            interrupted = false
+            restoreActivated = false
+            restoring = false
+            held = nil
+            // Ownership may change during the drain, regardless of its cause.
+            // The queued request rechecks the replacement's identity and phase.
+            if !current.ownsPresentation() { resume?() }
+        }
+        guard current.ownsPresentation(), current.isForeground() else { throw AnyHostError.sessionClosed }
+        while true {
+            interrupted = false
+            restoreActivated = false
+            deferredResume = nil
+            do {
+                try Task.checkCancellation()
+                let (generation, selected) = try await reopen(current.origin)
+                try validateBeforePublish(selected)
+                return generation
+            } catch {
+                let phaseInterruption = interrupted && error is CancellationError
+                await closeFailedOpen()
+                // Retry once per real suspension/activation pair. A mismatch,
+                // failure or cancelled caller exits to explicit Scene recovery.
+                guard phaseInterruption, !Task.isCancelled, current.ownsPresentation(),
+                      current.isForeground(), restoreActivated || deferredResume != nil else { throw error }
+            }
+        }
+    }
+}
+
 @Observable
 @MainActor
 fileprivate final class AnyNativeRootModel {
@@ -536,6 +726,9 @@ fileprivate final class AnyNativeRootModel {
     private var operation: Task<Void, Never>?
     private var suspension: Task<Void, Never>?
     private var joining: Task<PinkhaSharingJoinResult, Error>?
+    let engineChange = AnyNativeEngineChange()
+    private var successfulResumeGeneration: UUID?
+    private var stagedResumeFailure: (generation: UUID, error: any Error)?
     private var wantsForeground = true
     private var started = false
     var runtimeReady: Bool { started }
@@ -585,9 +778,92 @@ fileprivate final class AnyNativeRootModel {
     }
 
     func resume() {
+        guard engineChange.allowsForeground else { return }
+        _ = startResume()
+    }
+
+    // Read the actual observed tasks, not a timer or the UI busy flag.
+    // Accounts and Spaces without a selected destination are valid origins.
+    var isReadyForEngineChange: Bool {
+        engineChange.allowsForeground && wantsForeground && originIdle && page != .backup
+    }
+
+    private var originIdle: Bool {
+        operation == nil && suspension == nil && joining == nil && page != .starting
+    }
+
+    private func engineOrigin() async throws -> AnyNativeEngineChange.Origin {
+        guard originIdle else {
+            throw AnyNativeApplicationError.busy
+        }
+        switch page {
+        case .starting: throw AnyNativeApplicationError.busy
+        case .accounts: return .accounts
+        case .spaces:
+            guard let account else { throw AnyHostError.sessionClosed }
+            return .spaces(accountID: account.id)
+        case .workspace: return .workspace(try await selectedDestination())
+        case .backup: throw AnyNativeApplicationError.recoveryBackupRequired
+        }
+    }
+
+    func suspendForEngineChange(
+        ownsPresentation: @escaping @MainActor () -> Bool,
+        isForeground: @escaping @MainActor () -> Bool
+    ) async throws -> UUID {
+        guard engineChange.allowsForeground else { throw AnyNativeApplicationError.busy }
+        guard ownsPresentation(), isForeground() else { throw AnyHostError.sessionClosed }
+        let generation = settingsGeneration
+        let origin = try await engineOrigin()
+        try Task.checkCancellation()
+        guard settingsGeneration == generation else { throw AnyHostError.sessionClosed }
+        let ticket = try engineChange.begin(origin, ownsPresentation: ownsPresentation, isForeground: isForeground)
+        suspend(forEngineChange: true)
+        await waitForSuspension()
+        return ticket
+    }
+
+    func restoreEngineChange(_ ticket: UUID) async throws -> UUID {
+        try await engineChange.restore(ticket) { origin in
+            switch origin {
+            case .accounts:
+                self.lastAccountID = nil
+                self.lastSpaceID = nil
+            case .spaces(let accountID):
+                self.lastAccountID = accountID
+                self.lastSpaceID = nil
+            case .workspace(let destination):
+                self.lastAccountID = destination.accountID
+                self.lastSpaceID = destination.spaceID
+            }
+            guard let opening = self.startResume() else { throw AnyNativeApplicationError.busy }
+            let generation = self.settingsGeneration
+            await withTaskCancellationHandler {
+                await opening.value
+            } onCancel: {
+                opening.cancel()
+            }
+            try Task.checkCancellation()
+            if let failure = self.stagedResumeFailure, failure.generation == generation {
+                throw failure.error
+            }
+            if opening.isCancelled { throw CancellationError() }
+            guard self.started, self.successfulResumeGeneration == generation else {
+                throw AnyNativeApplicationError.closed
+            }
+            let actual = try await self.engineOrigin()
+            guard self.settingsGeneration == generation else { throw AnyHostError.sessionClosed }
+            return (generation, actual)
+        } closeFailedOpen: {
+            self.suspend(forEngineChange: true)
+            await self.waitForSuspension()
+        }
+    }
+
+    private func startResume() -> Task<Void, Never>? {
         wantsForeground = true
-        guard suspension == nil, !started, operation == nil else { return }
-        execute {
+        guard suspension == nil, !started, operation == nil else { return nil }
+        return execute(allowEngineResume: true) {
             try await self.application.startPresentationIfNeeded(network: self.network,
                 managedReadPolicy: self.managedReadPolicy)
             let observed = try await self.application.presentationObservation(
@@ -795,7 +1071,7 @@ fileprivate final class AnyNativeRootModel {
         ) async throws -> Value
     ) async throws -> Value {
         try Task.checkCancellation()
-        guard operation == nil, suspension == nil, joining == nil else {
+        guard engineChange.allowsForeground, operation == nil, suspension == nil, joining == nil else {
             throw AnyNativeApplicationError.busy
         }
         guard let owner = workspace, let lifetime = presentationLifetime else {
@@ -1138,7 +1414,7 @@ fileprivate final class AnyNativeRootModel {
     }
 
     func joinSpace(invitation: String) async throws -> PinkhaSharingJoinResult {
-        guard page == .spaces, started, account != nil,
+        guard engineChange.allowsForeground, page == .spaces, started, account != nil,
               operation == nil, suspension == nil, joining == nil else {
             throw AnyNativeApplicationError.busy
         }
@@ -1198,6 +1474,16 @@ fileprivate final class AnyNativeRootModel {
                         await self?.closeWorkspace(expectedSession: owner.session)
                     })
             } else { managed = nil }
+            if !engineChange.allowsForeground {
+                let networkID = try await application.selectedDestinationNetworkID(expectedSession: owner.session)
+                guard started, wantsForeground, suspension == nil, lifetime.isActive,
+                      let account, account.id.utf8.elementsEqual(owner.workspace.accountID.utf8),
+                      owner.client.expectedAccountID.utf8.elementsEqual(account.id.utf8) else {
+                    throw AnyHostError.sessionClosed
+                }
+                try engineChange.validateBeforePublish(.workspace(.init(accountID: account.id,
+                    spaceID: owner.workspace.spaceID, displayName: "", networkID: networkID)))
+            }
         } catch {
             lifetime.revoke()
             await lifetime.drain()
@@ -1255,7 +1541,8 @@ fileprivate final class AnyNativeRootModel {
         }
     }
 
-    func suspend() {
+    func suspend(forEngineChange: Bool = false) {
+        if !forEngineChange { engineChange.recordSuspension() }
         settingsGeneration = UUID()
         wantsForeground = false
         recoveryText = ""
@@ -1308,9 +1595,13 @@ fileprivate final class AnyNativeRootModel {
     }
 
     @discardableResult
-    private func execute(_ action: @escaping @MainActor () async throws -> Void) -> Task<Void, Never>? {
+    private func execute(allowEngineResume: Bool = false,
+                         _ action: @escaping @MainActor () async throws -> Void) -> Task<Void, Never>? {
+        guard allowEngineResume || engineChange.allowsForeground else { return nil }
         guard operation == nil, suspension == nil, joining == nil else { return nil }
         settingsGeneration = UUID()
+        let openingGeneration = settingsGeneration
+        if allowEngineResume { stagedResumeFailure = nil }
         busy = true
         let ticket = epoch
         let task = Task {
@@ -1318,10 +1609,19 @@ fileprivate final class AnyNativeRootModel {
                 operation = nil
                 if ticket == epoch { busy = false }
             }
-            do { try await action() }
-            catch is CancellationError { }
+            do {
+                try await action()
+                if allowEngineResume, ticket == epoch, !Task.isCancelled {
+                    successfulResumeGeneration = settingsGeneration
+                }
+            } catch is CancellationError { }
             catch {
                 let operationError = error
+                if allowEngineResume, !engineChange.allowsForeground {
+                    // Do not collapse a rejected identity into the generic
+                    // closed state handled by ordinary presentation startup.
+                    stagedResumeFailure = (openingGeneration, operationError)
+                }
                 do {
                     let observed = try await application.presentationObservation(
                         managedReadPolicy: managedReadPolicy)

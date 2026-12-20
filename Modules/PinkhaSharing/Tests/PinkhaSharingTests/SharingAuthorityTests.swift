@@ -47,6 +47,85 @@ final class SharingAuthorityTests: XCTestCase, @unchecked Sendable {
         XCTAssertFalse(String(reflecting: invitation).contains("private-share-token"))
     }
 
+    private func assertPendingWorkRejected(_ owner: PinkhaSharingAccountOwner, scope: PinkhaSharingScope) async {
+        do {
+            try await owner.perform(scope: scope) { XCTFail("Unpublished account started work") }
+            XCTFail("Unpublished account returned successfully")
+        } catch { XCTAssertEqual(error as? PinkhaSharingError, .busy) }
+    }
+
+    func testTemporaryOpeningPreservesEstablishedAccount() async throws {
+        let owner = PinkhaSharingAccountOwner()
+        let heart = try scope()
+        try await owner.didOpen(engine: .heart, accountID: heart.accountID)
+        let opening = try await owner.openTemporarily(engine: .heart, accountID: heart.accountID)
+        XCTAssertNil(opening)
+        do {
+            _ = try await owner.openTemporarily(engine: .heart, accountID: "another")
+            XCTFail("Replaced an established account")
+        } catch { XCTAssertEqual(error as? PinkhaSharingError, .staleContext) }
+        try await owner.perform(scope: heart) {}
+    }
+
+    func testPublishedAccountAdoptsTemporaryOpening() async throws {
+        let owner = PinkhaSharingAccountOwner()
+        let heart = try scope()
+        let pending = try await owner.openTemporarily(engine: .heart, accountID: heart.accountID)
+        let opening = try XCTUnwrap(pending)
+        await assertPendingWorkRejected(owner, scope: heart)
+        try await owner.didOpen(engine: .heart, accountID: heart.accountID)
+        let rolledBack = await owner.rollback(opening)
+        XCTAssertFalse(rolledBack)
+        let adopted = await owner.commit(opening)
+        XCTAssertEqual(adopted, .alreadyPublished)
+        try await owner.perform(scope: heart) {}
+    }
+
+    func testTemporaryOpeningCommitsOnce() async throws {
+        let owner = PinkhaSharingAccountOwner()
+        let heart = try scope()
+        let pending = try await owner.openTemporarily(engine: .heart, accountID: heart.accountID)
+        let opening = try XCTUnwrap(pending)
+        await assertPendingWorkRejected(owner, scope: heart)
+        let committed = await owner.commit(opening)
+        let repeated = await owner.commit(opening)
+        let rolledBack = await owner.rollback(opening)
+        XCTAssertEqual(committed, .committed)
+        XCTAssertEqual(repeated, .alreadyPublished)
+        XCTAssertFalse(rolledBack)
+        try await owner.perform(scope: heart) {}
+    }
+
+    func testRollbackOnlyClosesItsTemporaryGeneration() async throws {
+        let owner = PinkhaSharingAccountOwner()
+        let heart = try scope(), any = try scope(.any)
+        try await owner.didOpen(engine: .any, accountID: any.accountID)
+        let pending = try await owner.openTemporarily(engine: .heart, accountID: heart.accountID)
+        let opening = try XCTUnwrap(pending)
+        await assertPendingWorkRejected(owner, scope: heart)
+        do {
+            _ = try await owner.openTemporarily(engine: .heart, accountID: heart.accountID)
+            XCTFail("A second transition reused an uncommitted account")
+        } catch { XCTAssertEqual(error as? PinkhaSharingError, .busy) }
+        let rolledBack = await owner.rollback(opening)
+        XCTAssertTrue(rolledBack)
+        do {
+            try await owner.perform(scope: heart) {}
+            XCTFail("Rolled back account accepted work")
+        } catch { XCTAssertEqual(error as? PinkhaSharingError, .staleContext) }
+        try await owner.perform(scope: any) {}
+
+        let reopened = try await owner.openTemporarily(engine: .heart, accountID: heart.accountID)
+        let current = try XCTUnwrap(reopened)
+        let staleCommit = await owner.commit(opening)
+        let replay = await owner.rollback(opening)
+        XCTAssertEqual(staleCommit, .closedOrReplaced)
+        XCTAssertFalse(replay)
+        await assertPendingWorkRejected(owner, scope: heart)
+        let committed = await owner.commit(current)
+        XCTAssertEqual(committed, .committed)
+    }
+
     func testAccountDrainRejectsStaleCompletionAndKeepsOtherEngineActive() async throws {
         let owner = PinkhaSharingAccountOwner()
         let heart = try scope(), any = try scope(.any)
@@ -67,6 +146,14 @@ final class SharingAuthorityTests: XCTestCase, @unchecked Sendable {
         await entered.wait()
         let closing = Task { await owner.closeAndDrain(engine: .heart) }
         await canceled.wait()
+        do {
+            try await owner.didOpen(engine: .heart, accountID: heart.accountID)
+            XCTFail("Account was republished during drain")
+        } catch { XCTAssertEqual(error as? PinkhaSharingError, .staleContext) }
+        do {
+            _ = try await owner.openTemporarily(engine: .heart, accountID: heart.accountID)
+            XCTFail("Account was opened temporarily during drain")
+        } catch { XCTAssertEqual(error as? PinkhaSharingError, .staleContext) }
         do {
             _ = try await owner.perform(scope: heart) { "must not run" }
             XCTFail("Closed Heart account accepted a new operation")

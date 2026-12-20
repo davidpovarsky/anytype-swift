@@ -1,4 +1,5 @@
 import Foundation
+import Observation
 import XCTest
 import PinkhaAnyEngine
 import PinkhaAnyHost
@@ -10,6 +11,391 @@ import HanlinHostContracts
 
 @MainActor
 final class NativeApplicationTests: XCTestCase {
+    private func workspaceOrigin(account: String = "account", space: String = "space",
+                                 network: String = "network") -> AnyNativeEngineChange.Origin {
+        .workspace(.init(accountID: account, spaceID: space, displayName: "", networkID: network))
+    }
+
+    func testFailedDecisionRetainsNativeHoldAndStaleWindowCannotPublish() async throws {
+        let change = AnyNativeEngineChange()
+        var active = true
+        let ticket = try change.begin(.accounts, ownsPresentation: { true }, isForeground: { active })
+        active = false
+        XCTAssertThrowsError(try change.commit(ticket) { XCTFail("Published from background") })
+        active = true
+        XCTAssertThrowsError(try change.commit(ticket) { throw CancellationError() })
+        XCTAssertFalse(change.allowsForeground)
+        let expected = UUID()
+        let restored = try await change.restore(ticket, reopen: { _ in (expected, .accounts) },
+            closeFailedOpen: { XCTFail("Unexpected failed restore") })
+        XCTAssertEqual(restored, expected)
+        XCTAssertTrue(change.allowsForeground)
+        XCTAssertThrowsError(try change.commit(ticket) { XCTFail("Published stale ticket") })
+    }
+
+    func testEngineHoldRefusesForegroundAndReplayUntilMatchingCommit() throws {
+        let change = AnyNativeEngineChange()
+        let first = try change.begin(.accounts, ownsPresentation: { true }, isForeground: { true })
+        var resumed = 0
+        AnyNativeRootView.requestForeground(on: change, ownsPresentation: { true },
+                                            isForeground: { true }) { resumed += 1 }
+        XCTAssertFalse(change.allowsForeground)
+        XCTAssertThrowsError(try change.begin(.accounts, ownsPresentation: { true }, isForeground: { true }))
+        try change.commit(first)
+        XCTAssertEqual(resumed, 0)
+        let second = try change.begin(.accounts, ownsPresentation: { true }, isForeground: { true })
+        XCTAssertThrowsError(try change.commit(first))
+        XCTAssertFalse(change.allowsForeground)
+        try change.commit(second)
+        XCTAssertTrue(change.allowsForeground)
+    }
+
+    func testEngineRollbackReopensOnlyItsOriginalPickerOrDestination() async throws {
+        let change = AnyNativeEngineChange()
+        for expected in [AnyNativeEngineChange.Origin.accounts, .spaces(accountID: "account"), workspaceOrigin()] {
+            let ticket = try change.begin(expected, ownsPresentation: { true }, isForeground: { true })
+            AnyNativeRootView.requestForeground(on: change, ownsPresentation: { true },
+                                                isForeground: { true }) { XCTFail("Duplicate reopen") }
+            let generation = UUID()
+            var opens = 0
+            let result = try await change.restore(ticket) { origin in
+                opens += 1
+                XCTAssertFalse(change.allowsForeground)
+                XCTAssertThrowsError(try change.commit(ticket))
+                try expected.validate(origin)
+                try change.validateBeforePublish(origin)
+                return (generation, origin)
+            } closeFailedOpen: { XCTFail("Matching destination must remain open") }
+            XCTAssertEqual(result, generation)
+            XCTAssertEqual(opens, 1)
+            XCTAssertTrue(change.allowsForeground)
+            XCTAssertThrowsError(try change.commit(ticket))
+        }
+    }
+
+    func testEngineRollbackFencesAReplacedWindowBeforePublishing() async throws {
+        let change = AnyNativeEngineChange()
+        var live = true
+        let ticket = try change.begin(workspaceOrigin(), ownsPresentation: { live }, isForeground: { true })
+        var drained = false
+        var replacementResumes = 0
+        do {
+            _ = try await change.restore(ticket) { origin in
+                await Task.yield()
+                live = false
+                AnyNativeRootView.requestForeground(on: change, ownsPresentation: { !live },
+                                                    isForeground: { true }) {
+                    XCTAssertTrue(drained)
+                    XCTAssertTrue(change.allowsForeground)
+                    replacementResumes += 1
+                }
+                try change.validateBeforePublish(origin)
+                XCTFail("Replaced window cannot publish the library")
+                return (UUID(), origin)
+            } closeFailedOpen: {
+                XCTAssertFalse(change.allowsForeground)
+                drained = true
+            }
+            XCTFail("Replaced window cannot restore")
+        } catch AnyHostError.sessionClosed { }
+        XCTAssertTrue(drained)
+        XCTAssertEqual(replacementResumes, 1)
+        XCTAssertTrue(change.allowsForeground)
+    }
+
+    func testEngineRollbackDrainsFailedOrMismatchedOpenBeforeReleasingHold() async throws {
+        let change = AnyNativeEngineChange()
+        let attempts: [AnyNativeEngineChange.Origin?] = [workspaceOrigin(account: "different"),
+            workspaceOrigin(space: "different"), workspaceOrigin(network: "different"),
+            .accounts, .spaces(accountID: "account"), nil]
+        for destination in attempts {
+            let ticket = try change.begin(workspaceOrigin(), ownsPresentation: { true }, isForeground: { true })
+            var drained = false
+            var normalResumes = 0
+            var publications = 0
+            do {
+                _ = try await change.restore(ticket) { _ in
+                    change.recordSuspension()
+                    AnyNativeRootView.requestForeground(on: change, ownsPresentation: { true },
+                                                        isForeground: { true }) { normalResumes += 1 }
+                    guard let destination else { throw AnyHostError.sessionClosed }
+                    try change.validateBeforePublish(destination)
+                    publications += 1
+                    return (UUID(), destination)
+                } closeFailedOpen: {
+                    XCTAssertFalse(change.allowsForeground)
+                    drained = true
+                }
+                XCTFail("An unsuccessful reopen cannot restore the window")
+            } catch AnyHostError.sessionClosed {
+                XCTAssertNil(destination)
+            } catch AnyHostError.wrongWorkspace {
+                XCTAssertNotNil(destination)
+            }
+            XCTAssertTrue(drained)
+            XCTAssertEqual(normalResumes, 0)
+            XCTAssertEqual(publications, 0)
+            XCTAssertTrue(change.allowsForeground)
+        }
+    }
+
+    func testStaleWindowCannotCommitOrReopenAReplacementSession() async throws {
+        let change = AnyNativeEngineChange()
+        var live = true
+        let ticket = try change.begin(.spaces(accountID: "a"), ownsPresentation: { live }, isForeground: { true })
+        live = false
+        XCTAssertThrowsError(try change.commit(ticket))
+        do {
+            _ = try await change.restore(ticket) { _ in
+                XCTFail("Stale window cannot start a reopen")
+                throw AnyHostError.sessionClosed
+            } closeFailedOpen: { XCTFail("No open to drain") }
+            XCTFail("Stale ticket cannot succeed")
+        } catch AnyHostError.sessionClosed { }
+        XCTAssertTrue(change.allowsForeground)
+        let next = try change.begin(.accounts, ownsPresentation: { true }, isForeground: { true })
+        XCTAssertThrowsError(try change.commit(ticket))
+        try change.commit(next)
+    }
+
+    func testEngineRollbackRejectsBackgroundAndCancellation() async throws {
+        let change = AnyNativeEngineChange()
+        var active = false
+        XCTAssertThrowsError(try change.begin(.accounts, ownsPresentation: { true }, isForeground: { active }))
+        active = true
+        let background = try change.begin(.accounts, ownsPresentation: { true }, isForeground: { active })
+        active = false
+        do {
+            _ = try await change.restore(background) { _ in
+                XCTFail("Background suspension supersedes a pending reopen")
+                throw AnyHostError.sessionClosed
+            } closeFailedOpen: { XCTFail("The workspace was already suspended") }
+            XCTFail("Background workspace cannot be restored")
+        } catch AnyHostError.sessionClosed { }
+        let ticket = try change.begin(workspaceOrigin(), ownsPresentation: { true }, isForeground: { true })
+        let cancellation = Task { @MainActor in
+            var drained = false
+            do {
+                _ = try await change.restore(ticket) { origin in
+                    withUnsafeCurrentTask { $0?.cancel() }
+                    await Task.yield()
+                    try change.validateBeforePublish(origin)
+                    XCTFail("Cancelled restore cannot publish a live window")
+                    return (UUID(), origin)
+                } closeFailedOpen: {
+                    XCTAssertFalse(change.allowsForeground)
+                    drained = true
+                }
+                XCTFail("Cancelled restore cannot succeed")
+            } catch is CancellationError { }
+            XCTAssertTrue(drained)
+        }
+        try await cancellation.value
+        XCTAssertTrue(change.allowsForeground)
+    }
+
+    func testReplacementMountReplaysJustOnceWhenOldTicketUnwinds() async throws {
+        let change = AnyNativeEngineChange()
+        var oldLive = true
+        let old = try change.begin(.accounts, ownsPresentation: { oldLive }, isForeground: { true })
+        oldLive = false
+        var events: [String] = []
+        for _ in 0..<2 {
+            AnyNativeRootView.requestForeground(on: change, ownsPresentation: { !oldLive },
+                                                isForeground: { true }) {
+                XCTAssertTrue(change.allowsForeground)
+                events.append("replacement")
+            }
+        }
+        AnyNativeRootView.requestForeground(on: change, ownsPresentation: { oldLive },
+                                            isForeground: { true }) { XCTFail("Stale mount") }
+        XCTAssertTrue(events.isEmpty)
+        do {
+            _ = try await change.restore(old) { _ in
+                XCTFail("Old owner must not reopen")
+                throw AnyHostError.sessionClosed
+            } closeFailedOpen: { XCTFail("Old owner never opened") }
+            XCTFail("Old ticket must not succeed")
+        } catch AnyHostError.sessionClosed { }
+        XCTAssertEqual(events, ["replacement"])
+    }
+
+    func testReplacementDuringOrdinaryFailureDrainPreservesErrorAndOnlyResumesLiveOwner() async throws {
+        enum ReleaseState { case active, background, removed }
+        for state in [ReleaseState.active, .background, .removed] {
+            let change = AnyNativeEngineChange()
+            var oldLive = true
+            var replacementLive = false
+            var active = true
+            var events: [String] = []
+            let ticket = try change.begin(.accounts, ownsPresentation: { oldLive }, isForeground: { true })
+            do {
+                _ = try await change.restore(ticket) { _ in
+                    AnyNativeRootView.requestForeground(on: change, ownsPresentation: { oldLive },
+                                                        isForeground: { true }) { XCTFail("Old holder resumed") }
+                    throw AnyNativeApplicationError.closed
+                } closeFailedOpen: {
+                    await withCheckedContinuation { (gate: CheckedContinuation<Void, Never>) in
+                        Task { @MainActor in
+                            defer { gate.resume() }
+                            oldLive = false
+                            replacementLive = true
+                            for _ in 0..<2 {
+                                AnyNativeRootView.requestForeground(on: change,
+                                    ownsPresentation: { replacementLive }, isForeground: { active }) {
+                                    XCTAssertTrue(change.allowsForeground)
+                                    events.append("replacement")
+                                }
+                            }
+                            AnyNativeRootView.requestForeground(on: change, ownsPresentation: { oldLive },
+                                isForeground: { true }) { XCTFail("Stale request replaced the live request") }
+                            XCTAssertFalse(change.allowsForeground)
+                            XCTAssertTrue(events.isEmpty)
+                            active = state != .background
+                            replacementLive = state != .removed
+                        }
+                    }
+                    events.append("drained")
+                }
+                XCTFail("The original failure must reach the scene")
+            } catch AnyNativeApplicationError.closed { }
+            XCTAssertEqual(events, state == .active ? ["drained", "replacement"] : ["drained"])
+            XCTAssertTrue(change.allowsForeground)
+            XCTAssertThrowsError(try change.commit(ticket))
+        }
+    }
+
+    func testEngineReadinessTracksResumeCompletionWithoutASpace() async throws {
+        let directory = FileManager.default.temporaryDirectory
+            .appendingPathComponent("native-readiness-" + UUID().uuidString, isDirectory: true)
+        let application = try AnyNativeApplication(dataDirectory: directory,
+            credentialService: "io.pinkha.native.tests." + UUID().uuidString)
+        let session = AnyNativePresentationSession(application: application)
+        XCTAssertFalse(session.isReadyForEngineChange)
+        session.resume()
+        let changed = XCTestExpectation(description: "Observed native task completion")
+        let ready = withObservationTracking {
+            session.isReadyForEngineChange
+        } onChange: {
+            Task { @MainActor in
+                XCTAssertTrue(session.isReadyForEngineChange)
+                changed.fulfill()
+            }
+        }
+        XCTAssertFalse(ready)
+        let observed = await XCTWaiter.fulfillment(of: [changed], timeout: 30)
+        XCTAssertEqual(observed, .completed)
+        guard session.isReadyForEngineChange else {
+            await session.suspendAndWait()
+            return XCTFail("The empty store never became ready")
+        }
+        let ticket = try await session.suspendForEngineChange(ownsPresentation: { true }, isForeground: { true })
+        XCTAssertFalse(session.isReadyForEngineChange)
+        try session.commitEngineChange(ticket)
+        XCTAssertFalse(session.isReadyForEngineChange)
+    }
+
+    func testSceneFencedActivationRetriesOnlyTheInterruptedOrigin() async throws {
+        let change = AnyNativeEngineChange()
+        var active = true
+        let expected = workspaceOrigin()
+        let ticket = try change.begin(expected, ownsPresentation: { true }, isForeground: { active })
+        var attempts = 0
+        var drains = 0
+        let reopened = UUID()
+        let result = try await change.restore(ticket) { origin in
+            try expected.validate(origin)
+            attempts += 1
+            if attempts == 1 {
+                active = false
+                change.recordSuspension()
+                active = true
+                AnyNativeRootView.requestForeground(on: change, ownsPresentation: { true },
+                    isForeground: { false }) { XCTFail("Scene still fences ordinary foreground") }
+                throw CancellationError()
+            }
+            XCTAssertEqual(drains, 1)
+            try change.validateBeforePublish(origin)
+            return (reopened, origin)
+        } closeFailedOpen: { drains += 1 }
+        XCTAssertEqual(result, reopened)
+        XCTAssertEqual(attempts, 2)
+        XCTAssertTrue(change.allowsForeground)
+    }
+
+    func testActivationAfterInterruptionRetainsOriginUntilVerifiedReopen() async throws {
+        for activeAtRelease in [true, false] {
+            let change = AnyNativeEngineChange()
+            var active = true
+            var events: [String] = []
+            let expected = workspaceOrigin()
+            let ticket = try change.begin(expected, ownsPresentation: { true }, isForeground: { active })
+            let restored = UUID()
+            do {
+                let result = try await change.restore(ticket) { origin in
+                    try expected.validate(origin)
+                    XCTAssertFalse(change.allowsForeground)
+                    if events.isEmpty {
+                        active = false
+                        change.recordSuspension()
+                        active = true
+                        AnyNativeRootView.requestForeground(on: change, ownsPresentation: { true },
+                                                            isForeground: { active }) {
+                            XCTFail("Same window cannot bypass the staged reopen")
+                        }
+                        throw CancellationError()
+                    }
+                    guard events == ["drained"] else { throw AnyHostError.sessionClosed }
+                    try change.validateBeforePublish(origin)
+                    events.append("validated")
+                    return (restored, origin)
+                } closeFailedOpen: {
+                    XCTAssertTrue(events.isEmpty)
+                    await Task.yield()
+                    active = activeAtRelease
+                    events.append("drained")
+                }
+                XCTAssertTrue(activeAtRelease)
+                XCTAssertEqual(result, restored)
+            } catch is CancellationError {
+                XCTAssertFalse(activeAtRelease)
+            }
+            XCTAssertEqual(events, activeAtRelease ? ["drained", "validated"] : ["drained"])
+            XCTAssertTrue(change.allowsForeground)
+        }
+    }
+
+    func testMismatchAfterInterruptedReopenRequiresSceneRecovery() async throws {
+        let change = AnyNativeEngineChange()
+        let ticket = try change.begin(workspaceOrigin(), ownsPresentation: { true }, isForeground: { true })
+        var starts = 0
+        var drains = 0
+        var normalResumes = 0
+        var publications = 0
+        do {
+            _ = try await change.restore(ticket) { _ in
+                starts += 1
+                guard starts <= 2 else { throw AnyHostError.sessionClosed }
+                change.recordSuspension()
+                AnyNativeRootView.requestForeground(on: change, ownsPresentation: { true },
+                                                    isForeground: { true }) { normalResumes += 1 }
+                if starts == 1 { throw CancellationError() }
+                let mismatched = self.workspaceOrigin(space: "foreign")
+                try change.validateBeforePublish(mismatched)
+                publications += 1
+                return (UUID(), mismatched)
+            } closeFailedOpen: {
+                drains += 1
+                XCTAssertFalse(change.allowsForeground)
+            }
+            XCTFail("A mismatched workspace must require recovery")
+        } catch AnyHostError.wrongWorkspace { }
+        XCTAssertEqual(starts, 2)
+        XCTAssertEqual(drains, 2)
+        XCTAssertEqual(normalResumes, 0)
+        XCTAssertEqual(publications, 0)
+    }
+
     func testRealAccountWorkspaceJournalEditorAndColdReopen() async throws {
         XCTAssertEqual(AnyEmbeddedBuild.linked, .pinkhaNativeV1,
                        "This lane must link the source-verified patched Any library.")
