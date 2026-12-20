@@ -101,6 +101,56 @@ struct BoardPaperTests {
         }
     }
 
+    @Test @available(iOS 27, macOS 27, *)
+    func testAttributedLinkUsesPortableTextAndNativePayload() async throws {
+        var (base, _) = try fixture()
+        base.elements = []
+        let session = try BoardPaperSession(document: base, editable: true)
+        var paper = session.markup
+        let url = try #require(URL(string: "https://example.org/source"))
+        var title = AttributedString("מָקוֹר")
+        title.link = url
+        let link = ShapeMarkup(shape: .rectangle, frame: CGRect(x: 50, y: 30, width: 150, height: 60),
+                               attributedText: title)
+        let result = paper.subelements.append(link)
+        try #require(result.inserted)
+        try #require(paper.subelements.count == 1)
+        session.update(paper)
+        try #require(session.changeCount == 1)
+        try session.setLink(url, for: .init(link.id))
+        let draft = try await session.draft()
+        try #require(draft.document.elements.count == 1)
+        let operation = BoardOperation(operationID: UUID().uuidString, boardID: base.id,
+                                       expectedRevision: base.revision, upsert: draft.document.elements)
+        let committed = try base.applying(operation, editableKinds: BoardDocument.portableKinds)
+        #expect(committed.elements.first?.properties["link"] == .string(url.absoluteString))
+        let opened = try BoardPaperSession(document: committed, editable: false)
+        let restored = try #require(opened.markup.subelements.first as? ShapeMarkup)
+        let adornment = try #require(opened.linkAdornments.first)
+        #expect(opened.link(for: adornment.id) == url)
+        #expect(String(restored.attributedText.characters) == "מָקוֹר")
+    }
+
+    #if os(iOS)
+    @Test @available(iOS 27, *)
+    func testIOSNativeCanvasAndToolPicker() throws {
+        let (document, assets) = try fixture()
+        let session = try BoardPaperSession(document: document, editable: true, assets: assets)
+        let host = UIHostingController(rootView: BoardPaperEditor(session: session))
+        host.loadViewIfNeeded()
+        func descendants(_ view: UIView) -> [UIView] { [view] + view.subviews.flatMap(descendants) }
+        for width in [390, 1024] {
+            host.view.frame = CGRect(x: 0, y: 0, width: width, height: 700)
+            host.view.setNeedsLayout()
+            host.view.layoutIfNeeded()
+            let canvas = try #require(descendants(host.view).first { $0.accessibilityIdentifier == "itorah.board.paper" })
+            #expect(canvas.bounds.width > 0)
+            #expect(canvas.bounds.height > 0)
+            #expect(canvas.pencilKitResponderState.activeToolPicker != nil)
+        }
+    }
+    #endif
+
     #if os(macOS)
     @Test(.enabled(if: ProcessInfo.processInfo.environment["BOARD_WEB_DOCUMENT"] != nil))
     @available(macOS 27, *)

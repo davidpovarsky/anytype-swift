@@ -5,7 +5,8 @@ import SwiftUI
 
 @available(iOS 27, macOS 27, *)
 public struct BoardPaperEditor: View {
-    private let session: BoardPaperSession
+    @ObservedObject private var session: BoardPaperSession
+    @Environment(\.openURL) private var openURL
     private let adornments: [MarkupAdornment]
     private let onAdornment: (UUID) -> Void
 
@@ -17,7 +18,10 @@ public struct BoardPaperEditor: View {
     }
 
     public var body: some View {
-        PaperBridge(session: session, adornments: adornments, onAdornment: onAdornment)
+        PaperBridge(session: session, adornments: adornments + session.linkAdornments) { id in
+            if let url = session.link(for: id) { openURL(url) }
+            else { onAdornment(id) }
+        }
             .id(ObjectIdentifier(session))
             .overlay(alignment: .bottomTrailing) {
                 if !session.readOnlyIDs.isEmpty {
@@ -38,17 +42,27 @@ private struct PaperBridge {
 
     @MainActor
     final class Coordinator: NSObject, @preconcurrency PaperMarkupViewController.Delegate {
+        // Offer only insertions accepted by BoardDocument.applying. Existing native-only
+        // objects remain in their extensions; this policy does not alter Notebook PDF tools.
+        private static var features: FeatureSet {
+            var features = FeatureSet.latest
+            features.shapes = [.rectangle, .roundedRectangle, .ellipse, .line]
+            features.remove(.stickers)
+            features.remove(.loupes)
+            features.remove(.links)
+            return features
+        }
         var host: PaperBridge
         let canvas: PaperMarkupViewController
         #if os(macOS)
-        let tools = MarkupToolbarViewController(supportedFeatureSet: .latest)
+        let tools = MarkupToolbarViewController(supportedFeatureSet: Coordinator.features)
         #else
         let tools = PKToolPicker()
         #endif
 
         init(_ host: PaperBridge) {
             self.host = host
-            canvas = PaperMarkupViewController(markup: host.session.markup, supportedFeatureSet: .latest)
+            canvas = PaperMarkupViewController(markup: host.session.markup, supportedFeatureSet: Self.features)
             super.init()
             canvas.isEditable = host.session.editable
             canvas.zoomRange = 0.1...8
@@ -81,7 +95,7 @@ private struct PaperBridge {
         #if os(iOS)
         func insert() {
             guard canvas.presentedViewController == nil, host.session.editable else { return }
-            let edit = MarkupEditViewController(supportedFeatureSet: .latest)
+            let edit = MarkupEditViewController(supportedFeatureSet: Self.features)
             edit.delegate = canvas
             edit.modalPresentationStyle = .popover
             edit.popoverPresentationController?.sourceItem = tools.accessoryItem
