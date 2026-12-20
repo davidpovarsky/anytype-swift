@@ -73,7 +73,8 @@ final class PinkhaSelectionTransfer {
                validate: @escaping @MainActor () throws -> Void,
                read: @escaping @MainActor () async throws -> String) throws -> (UUID, URL) {
         guard enabled else { throw Refusal.disabled }
-        try validate()
+        // UIKit may still be dismissing the confirmation. Only hand off an opaque ID
+        // here. Both access checks in claim require the unobscured editor.
         let id = UUID()
         var components = URLComponents()
         components.scheme = "shortcuts"
