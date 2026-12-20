@@ -368,6 +368,28 @@ final class PinkhaHanlinExternalOwnershipTests: XCTestCase {
         XCTAssertNil(second.scene.settingsActions.connect)
     }
 
+    func testAccountTargetPreservesNativeEngineAndRejectsForeignHost() throws {
+        let app = "io.anytype.app.NA6HPWARQ2"
+        let device = try HanlinBridgeDeviceIdentity(deviceID: "test-device", deviceName: "Test", appName: "Pinkha")
+        func session(_ engine: String) throws -> HanlinHostSession {
+            let namespace = try HanlinConversationNamespace(app: engine, account: "native-account",
+                                                            workspace: "workspace", space: "space")
+            return .init(conversationID: UUID(), context: .init(namespace: namespace, sceneID: UUID(), generation: UUID()))
+        }
+        for name in ["anytype", "anytype-any"] {
+            let original = try session(name)
+            let target = try PinkhaHanlinExternalSessionOwner.target(original, bundleID: app, device: device)
+            XCTAssertEqual(target.service, "pinkha")
+            XCTAssertEqual(target.namespace, original.context.namespace)
+            XCTAssertEqual(target.generation, original.context.generation)
+            XCTAssertEqual(target.sceneID, original.context.sceneID)
+            XCTAssertThrowsError(try PinkhaHanlinExternalSessionOwner.target(
+                original, bundleID: app + ".dev", device: device))
+        }
+        let other = try session("pinkha")
+        XCTAssertThrowsError(try PinkhaHanlinExternalSessionOwner.target(other, bundleID: app, device: device))
+    }
+
     func testExternalReadAdmissionRequiresTheSameSessionAliasAndExpiry() async throws {
         let context = HanlinHostContext(namespace: try .init(app: "anytype", account: "fixture-account",
             workspace: "fixture-space", space: "fixture-space"), sceneID: UUID(), generation: UUID(),

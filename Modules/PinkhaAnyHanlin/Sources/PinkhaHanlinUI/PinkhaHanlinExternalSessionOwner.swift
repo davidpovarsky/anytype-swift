@@ -121,14 +121,29 @@ public final class PinkhaHanlinExternalSessionOwner: HanlinHostCancellationDrain
 
     /// For a scene supplied by the native Account composition. Reuse the SDK
     /// transport and the same dispatcher through every fresh native session.
-    public func installation(transport: HanlinBridgeHTTPTransport, device: HanlinBridgeDeviceIdentity,
+    public func installation(gatewayURL: URL, device: HanlinBridgeDeviceIdentity,
+                             enrollment: @escaping @Sendable (HanlinBridgeHostGrant) async throws
+                                -> (binding: HanlinBridgeAccountBinding, credentials: any HanlinBridgeCredentialProvider),
+                             revokeCredentials: @escaping @Sendable () async throws -> Void,
                              validateAccount: @escaping @MainActor @Sendable () throws -> Void) throws
     -> HanlinBridgeHostInstallation {
         try validateAccount()
         let original = HanlinHostDispatcher(host: self)
         try bindOriginalDispatcher(original)
         let bridge = HanlinExternalHostBridge(host: self, dispatcher: original)
-        let client = HanlinExternalBridgeClient(bridge: bridge, transport: transport, device: device)
+        let client = HanlinExternalBridgeClient(bridge: bridge, device: device, accountTransport: { [self] activation in
+            try await validateAccount()
+            let target = try await registrationTarget(activation.session, device: device)
+            let approved = try await enrollment(target)
+            try Task.checkCancellation()
+            try await validateAccount()
+            guard try await registrationTarget(activation.session, device: device) == target,
+                  approved.binding.hostGrant == target, activation.access.expiresAt > .now else {
+                throw HanlinHostError.denied
+            }
+            return try HanlinBridgeHTTPTransport(gatewayURL: gatewayURL, credentials: approved.credentials,
+                                                 accountBinding: approved.binding)
+        }, revokeCredentials: revokeCredentials)
         return HanlinBridgeHostInstallation(client: client, sessionProvider: { [self] in
             try await validateAccount()
             let activation = try await nextActivation()
@@ -142,6 +157,22 @@ public final class PinkhaHanlinExternalSessionOwner: HanlinHostCancellationDrain
             }
         }, validateHost: validateAccount, invalidateExternalAuthority: { [self] in invalidate() },
            drainExternalAuthority: { [self] in try await retire().value })
+    }
+
+    private func registrationTarget(_ session: HanlinHostSession,
+                                    device: HanlinBridgeDeviceIdentity) throws -> HanlinBridgeHostGrant {
+        _ = try owned(session)
+        return try Self.target(session, bundleID: Bundle.main.bundleIdentifier, device: device)
+    }
+
+    static func target(_ session: HanlinHostSession, bundleID: String?,
+                       device: HanlinBridgeDeviceIdentity) throws -> HanlinBridgeHostGrant {
+        guard let bundle = bundleID, bundle.utf8.elementsEqual("io.anytype.app.NA6HPWARQ2".utf8),
+              PinkhaHanlinEngineNamespace.supports(session.context.namespace.app) else {
+            throw HanlinHostError.denied
+        }
+        return try HanlinBridgeHostGrant(service: "pinkha", appID: bundle,
+            deviceID: device.deviceID, context: session.context)
     }
 
     private func invalidateIfCurrent(_ session: HanlinHostSession) {
