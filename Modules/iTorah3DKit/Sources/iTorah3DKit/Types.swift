@@ -132,4 +132,3 @@ public struct Scene3DReference: Codable, Equatable, Sendable {
     }
 }
 public typealias VisualizationReference = Scene3DReference
-
