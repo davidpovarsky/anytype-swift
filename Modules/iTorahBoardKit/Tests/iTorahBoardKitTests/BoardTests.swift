@@ -36,6 +36,25 @@ final class BoardTests: XCTestCase {
         XCTAssertEqual(board, try fixture())
     }
 
+    func testDisjointAndRelatedEdits() throws {
+        let board = try fixture()
+        func edit(_ index: Int) -> BoardOperation {
+            BoardOperation(operationID: UUID().uuidString, boardID: board.id,
+                           expectedRevision: 0, upsert: [board.elements[index]])
+        }
+        XCTAssertThrowsError(try edit(0).rebased(over: edit(0), in: board))
+        XCTAssertThrowsError(try edit(0).rebased(over: edit(1), in: board))
+        XCTAssertThrowsError(try edit(0).rebased(over: edit(6), in: board))
+        let local = edit(3)
+        let remote = edit(4)
+        let advanced = try local.rebased(over: remote, in: board)
+        XCTAssertEqual(advanced.expectedRevision, 1)
+        XCTAssertEqual(advanced.operationID, local.operationID)
+        let updated = try board.applying(remote, editableKinds: ["stroke"])
+        XCTAssertEqual(try updated.applying(advanced, editableKinds: ["text"]).revision, 2)
+        XCTAssertThrowsError(try advanced.rebased(over: remote, in: updated))
+    }
+
     func testRejectInvalidData() throws {
         var board = try fixture()
         board.elements[7].properties["assetHash"] = .string("../invalid")

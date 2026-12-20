@@ -25,6 +25,26 @@ struct BoardPaperTests {
     }
 
     @Test @available(iOS 27, macOS 27, *)
+    func testWebTextChangeOverNativeProjection() async throws {
+        let (board, assets) = try fixture()
+        let original = try BoardPaperSession(document: board, editable: true, assets: assets)
+        var paper = original.markup
+        var text = paper.subelements[3]
+        text.frame.origin.x += 16
+        paper.subelements.updateOrAppend(text)
+        original.update(paper)
+        var changed = try await original.draft().document
+        let opaque = try #require(changed.elements[3].extensions["apple"])
+        changed.elements[3].properties["text"] = .string("שלום · Web")
+        let reopened = try BoardPaperSession(document: changed, editable: true, assets: assets)
+        let shape = try #require(reopened.markup.subelements[3] as? ShapeMarkup)
+        expectEqual(String(shape.attributedText.characters), "שלום · Web")
+        expectEqual(reopened.readOnlyIDs, ["item-8"])
+        let retained = try await reopened.draft()
+        expectEqual(retained.document.elements[3].extensions["apple"], opaque)
+    }
+
+    @Test @available(iOS 27, macOS 27, *)
     func testNativeReopenAndEdit() async throws {
         let (base, assets) = try fixture()
         let session = try BoardPaperSession(document: base, editable: true, assets: assets)

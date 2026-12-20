@@ -121,12 +121,15 @@ public final class BoardPaperSession: ObservableObject {
         let f = CGRect(x: e.x * 1600, y: e.y * 1000, width: e.width * 1600, height: e.height * 1000)
         let p = e.properties
         guard [f.minX,f.minY,f.width,f.height,e.rotation].allSatisfy(\.isFinite) else { throw Failure.malformed }
-        if case .object(let ext) = e.extensions["apple"], let encoded = ext["paperV1"]?.string {
+        // A web edit invalidates the native projection, not the object's identity.
+        // Rebuild its portable content and retain the original opaque bytes on the document.
+        guard BoardDocument.portableKinds.contains(e.kind) else { return nil }
+        if case .object(let ext) = e.extensions["apple"], let encoded = ext["paperV1"]?.string,
+           ext["content"]?.string == (try fingerprint(e)) {
             guard let data = Data(base64Encoded: encoded), data.count <= 6*1024*1024 else { throw Failure.malformed }
             let paper = try PaperMarkup(dataRepresentation: data)
             guard paper.subelements.count == 1, var item = paper.subelements.first else { throw Failure.malformed }
             // A remote geometry change wins over the retained native representation.
-            if ext["content"]?.string != (try fingerprint(e)) { return nil }
             if item.frame != f { item.frame = f }
             if item.rotation != e.rotation { item.rotation = e.rotation }
             if var shape = item as? ShapeMarkup, let link = p["link"]?.string,
