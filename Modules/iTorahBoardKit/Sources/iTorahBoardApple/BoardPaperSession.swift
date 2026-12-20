@@ -59,6 +59,8 @@ public final class BoardPaperSession: ObservableObject {
     private typealias ID = MarkupOrderedSet.ElementID
     private var originals: [ID: BoardElement] = [:]
     private var identities: [ID: String] = [:]
+    private var links: [ID: (UUID,URL)] = [:]
+    private var changedLinks: Set<ID> = []
     private let initial: PaperMarkup
 
     public init(document: BoardDocument, editable: Bool, assets: [String: Data] = [:]) throws {
@@ -76,6 +78,8 @@ public final class BoardPaperSession: ObservableObject {
             guard paper.subelements.append(item).inserted else { throw Failure.malformed }
             originals[item.elementID] = element
             identities[item.elementID] = element.id
+            if let raw = element.properties["link"]?.string, let url = URL(string: raw),
+               Self.isWebLink(url) { links[item.elementID] = (UUID(),url) }
         }
         initial = paper
         markup = paper
@@ -86,6 +90,32 @@ public final class BoardPaperSession: ObservableObject {
         markup = value
         changeCount += 1
     }
+
+    private static func isWebLink(_ url: URL) -> Bool {
+        ["https","http"].contains(url.scheme?.lowercased()) && url.host != nil &&
+            url.user == nil && url.password == nil
+    }
+
+    // ShapeMarkup strips AttributedString.link. Preserve links in the canonical
+    // property and pin system adornments to the current frame, including after moves.
+    public func setLink(_ url: URL?, for elementID: MarkupOrderedSet.ElementID) throws {
+        guard editable, markup.subelements[elementID] != nil else { throw Failure.unsupported }
+        if let url, !Self.isWebLink(url) { throw Failure.unsupported }
+        guard links[elementID]?.1 != url else { return }
+        links[elementID] = url.map { (UUID(), $0) }
+        changedLinks.insert(elementID)
+        changeCount += 1
+    }
+
+    var linkAdornments: [MarkupAdornment] {
+        markup.subelements.compactMap { item in
+            guard let (id,_) = links[item.elementID] else { return nil }
+            return MarkupAdornment(id: id, anchor: .canvas(location: CGPoint(x:item.renderFrame.maxX, y:item.renderFrame.minY)),
+                                   imageConfiguration: .systemImage("link.circle.fill"), dragRegion: .fixed)
+        }
+    }
+
+    func link(for id: UUID) -> URL? { links.values.first { $0.0 == id }?.1 }
 
     private static func item(_ e: BoardElement, assets: [String: Data]) throws -> (any Markup)? {
         let f = CGRect(x: e.x * 1600, y: e.y * 1000, width: e.width * 1600, height: e.height * 1000)
@@ -183,7 +213,8 @@ public final class BoardPaperSession: ObservableObject {
             let id = item.elementID
             let stableID = identities[id] ?? UUID().uuidString.lowercased()
             identities[id] = stableID
-            if let old = originals[id], let before = initial.subelements[id], Self.same(before,item) {
+            if let old = originals[id], let before = initial.subelements[id], Self.same(before,item),
+               !changedLinks.contains(id) {
                 elements.append(old)
                 continue
             }
@@ -194,10 +225,14 @@ public final class BoardPaperSession: ObservableObject {
             element.width = f.width/1600
             element.height = f.height/1000
             element.rotation = item.rotation
+            if changedLinks.contains(id) {
+                element.properties["link"] = links[id].map { .string($0.1.absoluteString) }
+            }
             if let shape = item as? ShapeMarkup {
                 let text = String(shape.attributedText.characters)
                 switch shape.shape {
-                case .rectangle: element.kind = shape.strokeColor == nil && !text.isEmpty ? "text" : "rectangle"
+                case .rectangle:
+                    element.kind = originals[id]?.kind ?? (shape.strokeColor == nil && !text.isEmpty ? "text" : "rectangle")
                 case .ellipse: element.kind = "ellipse"
                 case .regularPolygon(let polygon) where polygon.sides == 4: element.kind = "diamond"
                 case .line(let line):
@@ -208,6 +243,9 @@ public final class BoardPaperSession: ObservableObject {
                 default: element.kind = "apple"
                 }
                 if !text.isEmpty || element.properties["text"] != nil { element.properties["text"] = .string(text) }
+                if let link = shape.attributedText.link, ["http", "https"].contains(link.scheme) {
+                    element.properties["link"] = .string(link.absoluteString)
+                }
                 element.properties["strokeColor"] = hex(shape.strokeColor)
                 element.properties["backgroundColor"] = hex(shape.fillColor)
                 element.properties["strokeWidth"] = .number(shape.lineWidth)
@@ -232,9 +270,14 @@ public final class BoardPaperSession: ObservableObject {
                 element.kind = "image"
                 element.properties["assetHash"] = .string(hash)
             } else if let link = item as? LinkMarkup {
+                guard ["http", "https"].contains(link.url.scheme) else { throw Failure.unsupported }
+                element.kind = "text"
+                element.properties["text"] = .string(link.url.absoluteString)
                 element.properties["link"] = .string(link.url.absoluteString)
             }
-            if !(item is ImageMarkup) {
+            // PaperKit can reject insertion of a standalone LinkMarkup. Keep a portable
+            // text link with its URL, which also restores as attributed text on Apple.
+            if !(item is ImageMarkup || item is LinkMarkup) {
                 var paper = PaperMarkup(bounds: Self.bounds)
                 paper.subelements.append(item)
                 var ext: [String:BoardValue] = [:]
@@ -262,6 +305,8 @@ public final class BoardPaperSession: ObservableObject {
         guard lhs.frame == rhs.frame, lhs.rotation == rhs.rotation,
               lhs.allowedInteractions == rhs.allowedInteractions else { return false }
         switch (lhs, rhs) {
+        case (let a as LinkMarkup, let b as LinkMarkup):
+            return a.url == b.url
         case (let a as ShapeMarkup, let b as ShapeMarkup):
             return a.shape == b.shape && a.attributedText == b.attributedText &&
                 a.opacity == b.opacity && a.fillColor == b.fillColor && a.strokeColor == b.strokeColor &&
