@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		A23410000000000000000001 /* SharedSettingsKit in Frameworks */ = {isa = PBXBuildFile; productRef = A23410000000000000000002 /* SharedSettingsKit */; };
 		BA7B89000000000000000211 /* iTorahShortcutsActions in Frameworks */ = {isa = PBXBuildFile; productRef = BA7B89000000000000000212 /* iTorahShortcutsActions */; };
+		BA7B89000000000000000231 /* iTorahWindowActions in Frameworks */ = {isa = PBXBuildFile; productRef = BA7B89000000000000000232 /* iTorahWindowActions */; };
 		BA7B89000000000000000201 /* iTorahShortcutsKit in Frameworks */ = {isa = PBXBuildFile; productRef = BA7B89000000000000000202 /* iTorahShortcutsKit */; };
 		BA7B89000000000000000101 /* iTorahDiagnosticsKit in Frameworks */ = {isa = PBXBuildFile; productRef = BA7B89000000000000000102 /* iTorahDiagnosticsKit */; };
 		FAB501012F113000006805CC /* PinkhaAnyEngine in Frameworks */ = {isa = PBXBuildFile; productRef = FA9B01042F112500006805CC /* PinkhaAnyEngine */; };
@@ -340,6 +341,7 @@
 			files = (
 				A23410000000000000000001 /* SharedSettingsKit in Frameworks */,
 				BA7B89000000000000000211 /* iTorahShortcutsActions in Frameworks */,
+				BA7B89000000000000000231 /* iTorahWindowActions in Frameworks */,
 				BA7B89000000000000000201 /* iTorahShortcutsKit in Frameworks */,
 				BA7B89000000000000000101 /* iTorahDiagnosticsKit in Frameworks */,
 				FAB501012F113000006805CC /* PinkhaAnyEngine in Frameworks */,
@@ -623,6 +625,7 @@
 			packageProductDependencies = (
 				A23410000000000000000002 /* SharedSettingsKit */,
 				BA7B89000000000000000212 /* iTorahShortcutsActions */,
+				BA7B89000000000000000232 /* iTorahWindowActions */,
 				BA7B89000000000000000202 /* iTorahShortcutsKit */,
 				BA7B89000000000000000102 /* iTorahDiagnosticsKit */,
 				FA9B01042F112500006805CC /* PinkhaAnyEngine */,
@@ -2898,7 +2901,7 @@
 
 /* Begin XCRemoteSwiftPackageReference section */
 		A23410000000000000000003 /* Settings-iOS */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/davidpovarsky/Settings-iOS.git"; requirement = {kind = revision; revision = 6ec9c1adf6cf30a706f30bb2b33a174f8eece8aa; }; };
-		BF7B89000000000000000002 /* iTorahShortcutsKit */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/davidpovarsky/iTorahShortcutsKit.git"; requirement = {kind = revision; revision = 761c2877facc8dcbadccf8af75c6208d111b8992; }; };
+		BF7B89000000000000000002 /* iTorahShortcutsKit */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "https://github.com/davidpovarsky/iTorahShortcutsKit.git"; requirement = {kind = revision; revision = 274daec28970af4bc80d8fbcda124ad300c8877d; }; };
 		BF7B89000000000000000001 /* iTorahDiagnosticsKit */ = {isa = XCRemoteSwiftPackageReference; repositoryURL = "ssh://development-server/mnt/development/projects/iTorahDiagnosticsKit/iTorahDiagnosticsKit.git"; requirement = {kind = revision; revision = 29335fb9fc8cb86fb0b56ba21c62a9b1415963a5; }; };
 		1259300326F3A5C500B115CD /* XCRemoteSwiftPackageReference "Highlightr" */ = {
 			isa = XCRemoteSwiftPackageReference;
@@ -3057,6 +3060,7 @@
 /* Begin XCSwiftPackageProductDependency section */
 		A23410000000000000000002 /* SharedSettingsKit */ = {isa = XCSwiftPackageProductDependency; package = A23410000000000000000003 /* Settings-iOS */; productName = SharedSettingsKit; };
 		BA7B89000000000000000212 /* iTorahShortcutsActions */ = {isa = XCSwiftPackageProductDependency; package = BF7B89000000000000000002 /* iTorahShortcutsKit */; productName = iTorahShortcutsActions; };
+		BA7B89000000000000000232 /* iTorahWindowActions */ = {isa = XCSwiftPackageProductDependency; package = BF7B89000000000000000002 /* iTorahShortcutsKit */; productName = iTorahWindowActions; };
 		BA7B89000000000000000202 /* iTorahShortcutsKit */ = {isa = XCSwiftPackageProductDependency; package = BF7B89000000000000000002 /* iTorahShortcutsKit */; productName = iTorahShortcutsKit; };
 		BA7B89000000000000000102 /* iTorahDiagnosticsKit */ = {isa = XCSwiftPackageProductDependency; package = BF7B89000000000000000001 /* iTorahDiagnosticsKit */; productName = iTorahDiagnosticsKit; };
 		FA9B01012F112500006805CC /* PinkhaAnyNative */ = {isa = XCSwiftPackageProductDependency; package = FA9B00012F112500006805CC /* XCLocalSwiftPackageReference "PinkhaAnyNative" */; productName = PinkhaAnyNative; };

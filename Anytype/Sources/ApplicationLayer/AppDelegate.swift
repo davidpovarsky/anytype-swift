@@ -4,6 +4,9 @@ import FirebaseMessaging
 import Services
 import NotificationsCore
 import DeepLinks
+#if os(iOS) && !targetEnvironment(macCatalyst)
+import iTorahWindowActions
+#endif
 #if DEBUG
 import Network
 #endif
@@ -53,6 +56,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         signal(SIGPIPE, SIG_IGN)
         
         UNUserNotificationCenter.current().delegate = self
+        #if os(iOS) && !targetEnvironment(macCatalyst)
+        AppWindowMonitor.shared.start()
+        #endif
         
         appSessionTracker.startReportSession()
         
