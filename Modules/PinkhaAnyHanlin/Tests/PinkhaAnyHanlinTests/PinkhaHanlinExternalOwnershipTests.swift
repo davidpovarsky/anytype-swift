@@ -368,6 +368,31 @@ final class PinkhaHanlinExternalOwnershipTests: XCTestCase {
         XCTAssertNil(second.scene.settingsActions.connect)
     }
 
+    func testExternalReadAdmissionRequiresTheSameSessionAliasAndExpiry() async throws {
+        let context = HanlinHostContext(namespace: try .init(app: "anytype", account: "fixture-account",
+            workspace: "fixture-space", space: "fixture-space"), sceneID: UUID(), generation: UUID(),
+            objectReference: "fixture-document", sourceRevision: "fixture-revision")
+        let session = HanlinHostSession(conversationID: UUID(), context: context)
+        let native = try PinkhaHanlinHostAdapter(access: ExternalOwnershipReadFixture(session: session))
+        let catalog = try await native.catalog(for: session.context)
+        let now = Date(), expiry = now.addingTimeInterval(1_200)
+        let alias = "anytype_read_context_text"
+        let access = HanlinExternalAccess(session: session, allowedAliases: [alias, "other"],
+                                          allowsWrites: true, expiresAt: expiry)
+        let result = try PinkhaHanlinExternalSessionOwner.readAccess(access, session: session,
+                                                                      catalog: catalog, now: now)
+        XCTAssertEqual(result.allowedAliases, [alias])
+        XCTAssertEqual(result.expiresAt, expiry)
+        XCTAssertFalse(result.allowsWrites)
+        let other = HanlinHostSession(conversationID: session.conversationID, context: session.context)
+        for invalid in [HanlinExternalAccess(session: other, allowedAliases: [alias], expiresAt: expiry),
+                        .init(session: session, allowedAliases: ["other"], expiresAt: expiry),
+                        .init(session: session, allowedAliases: [alias], expiresAt: now)] {
+            XCTAssertThrowsError(try PinkhaHanlinExternalSessionOwner.readAccess(
+                invalid, session: session, catalog: catalog, now: now))
+        }
+    }
+
     func testReconnectCreatesFreshOriginalRouterSessionAndRejectsOldSession() async throws {
         let conversation = UUID()
         var created: [ExternalOwnershipNativeSession] = []
@@ -658,7 +683,12 @@ private actor ExternalOwnershipGate {
         router = try .init(read: PinkhaHanlinHostAdapter(access: access), session: session, write: nil)
     }
     func validate() throws { try router.validateCurrentSession(session) }
-    func prepareRead() async throws { try validate(); preparations += 1 }
+    func prepareRead() async throws -> HanlinExternalAccess {
+        try validate()
+        preparations += 1
+        return .init(session: session, allowedAliases: ["anytype_read_context_text"],
+                                   expiresAt: .now.addingTimeInterval(120))
+    }
     func observeInvalidation(_ callback: @escaping @MainActor @Sendable () -> Void) { invalidated = callback }
     func revoke() { revoked = true; router.revokePresentation(); invalidated?() }
     func drainForHandoff() async throws {

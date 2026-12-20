@@ -2,6 +2,9 @@
 import Foundation
 import HanlinAgentCore
 import HanlinExternalBridge
+import HanlinExternalBridgeUI
+import PinkhaAnyHanlin
+import PinkhaHanlinCore
 import HanlinHostContracts
 import HanlinPlatformContracts
 
@@ -16,11 +19,56 @@ public protocol PinkhaHanlinExternalNativeSession: AnyObject, Sendable {
     var session: HanlinHostSession { get }
     var integration: any HanlinHostIntegration { get }
     func validate() throws
-    func prepareRead() async throws
+    func prepareRead() async throws -> HanlinExternalAccess
     func observeInvalidation(_ callback: @escaping @MainActor @Sendable () -> Void)
     func revoke()
     func drainForHandoff() async throws
     func releaseAfterCheckedHandoff()
+}
+
+/// Dedicated external Any presentation. Never take over an existing chat's
+/// invalidation handler. The original host owns native reads and checked drain.
+@MainActor
+public final class PinkhaExternalAnySession: PinkhaHanlinExternalNativeSession {
+    private let host: AnyHanlinHost
+    private let currentAccess: @MainActor @Sendable (HanlinHostSession) async throws -> HanlinExternalAccess
+    public var session: HanlinHostSession { host.session }
+    public var integration: any HanlinHostIntegration { host }
+
+    public init(host: AnyHanlinHost,
+                currentAccess: @escaping @MainActor @Sendable (HanlinHostSession) async throws -> HanlinExternalAccess) throws {
+        self.host = host
+        self.currentAccess = currentAccess
+        try validate()
+    }
+
+    public func validate() throws {
+        guard PinkhaHanlinAccountOwner.shared.owns(host),
+              session.context.namespace.app.utf8.elementsEqual(PinkhaHanlinEngineNamespace.any.utf8)
+        else { throw HanlinHostError.staleContext }
+        try host.access.validate(session.context)
+    }
+
+    public func prepareRead() async throws -> HanlinExternalAccess {
+        try validate()
+        let access = try await currentAccess(session)
+        try Task.checkCancellation()
+        try validate()
+        // Native consent is never fabricated from an Account permission.
+        // Only the originating host can authorize the current document.
+        try host.access.validateRead(session.context)
+        return access
+    }
+
+    public func observeInvalidation(_ callback: @escaping @MainActor @Sendable () -> Void) {
+        host.observeInvalidation { callback() }
+    }
+    public func revoke() { host.invalidate() }
+    public func drainForHandoff() async throws { try await host.invalidateAndDrainForHandoff() }
+    public func releaseAfterCheckedHandoff() {
+        // AnyHanlinHost unregisters itself during its checked handoff.
+        // Never unregister a later presentation for the same account here.
+    }
 }
 
 /// Captures the original native source before awaiting a predecessor. This
@@ -71,6 +119,35 @@ public final class PinkhaHanlinExternalSessionOwner: HanlinHostCancellationDrain
 
     public init(prepareSource: @escaping PrepareSource) { self.prepareSource = prepareSource }
 
+    /// For a scene supplied by the native Account composition. Reuse the SDK
+    /// transport and the same dispatcher through every fresh native session.
+    public func installation(transport: HanlinBridgeHTTPTransport, device: HanlinBridgeDeviceIdentity,
+                             validateAccount: @escaping @MainActor @Sendable () throws -> Void) throws
+    -> HanlinBridgeHostInstallation {
+        try validateAccount()
+        let original = HanlinHostDispatcher(host: self)
+        try bindOriginalDispatcher(original)
+        let bridge = HanlinExternalHostBridge(host: self, dispatcher: original)
+        let client = HanlinExternalBridgeClient(bridge: bridge, transport: transport, device: device)
+        return HanlinBridgeHostInstallation(client: client, sessionProvider: { [self] in
+            try await validateAccount()
+            let activation = try await nextActivation()
+            do {
+                try Task.checkCancellation()
+                try await validateAccount()
+                return activation
+            } catch {
+                await invalidateIfCurrent(activation.session)
+                throw error
+            }
+        }, validateHost: validateAccount, invalidateExternalAuthority: { [self] in invalidate() },
+           drainExternalAuthority: { [self] in try await retire().value })
+    }
+
+    private func invalidateIfCurrent(_ session: HanlinHostSession) {
+        if current?.native.session == session { invalidate() }
+    }
+
     public func bindOriginalDispatcher(_ dispatcher: HanlinHostDispatcher) throws {
         guard self.dispatcher == nil, current == nil, candidate == nil, issuing == nil, !terminal else {
             throw HanlinHostError.staleContext
@@ -113,7 +190,7 @@ public final class PinkhaHanlinExternalSessionOwner: HanlinHostCancellationDrain
                 try prepared.validateSession(native.session)
                 try native.validate()
                 try require(ticket)
-                try await native.prepareRead() // The real native user decision.
+                let access = try await native.prepareRead()
                 try require(ticket)
                 try prepared.validate()
                 try native.validate()
@@ -128,16 +205,10 @@ public final class PinkhaHanlinExternalSessionOwner: HanlinHostCancellationDrain
                     throw HanlinHostError.staleContext
                 }
                 try catalog.validate()
-                let readAliases = Set(catalog.tools.filter { $0.writeGuarantee == .readOnly }.map(\.route.alias))
-                guard !readAliases.isEmpty else { throw HanlinHostError.denied }
+                let admitted = try Self.readAccess(access, session: native.session, catalog: catalog)
                 current = original
                 candidate = nil
-                // Additional short-lived external restriction AFTER native
-                // consent; it never authorizes a native read by itself.
-                return .init(session: native.session, access: .init(session: native.session,
-                    allowedAliases: readAliases,
-                    allowsSelection: !native.session.context.selectionReferences.isEmpty,
-                    allowsWrites: false, expiresAt: .now.addingTimeInterval(300)))
+                return .init(session: native.session, access: admitted)
             } catch {
                 if error is PinkhaHanlinExternalSessionError { sourceDrainFailed = true }
                 if let created {
@@ -156,6 +227,24 @@ public final class PinkhaHanlinExternalSessionOwner: HanlinHostCancellationDrain
         return try await withTaskCancellationHandler {
             try await task.value
         } onCancel: { task.cancel() }
+    }
+
+    static func readAccess(_ access: HanlinExternalAccess, session: HanlinHostSession,
+                           catalog: HanlinHostCatalog, now: Date = .now) throws -> HanlinExternalAccess {
+        guard access.sessionID == session.id, access.context == session.context,
+              catalog.context == session.context, access.expiresAt > now,
+              access.expiresAt.timeIntervalSinceReferenceDate.isFinite,
+              access.allowsSelection || session.context.selectionReferences.isEmpty else {
+            throw HanlinHostError.denied
+        }
+        let aliases = Set(access.allowedAliases.map { Data($0.utf8) })
+        let reads = Set(catalog.tools.filter {
+            $0.writeGuarantee == .readOnly && aliases.contains(Data($0.route.alias.utf8))
+        }.map(\.route.alias))
+        guard !reads.isEmpty else { throw HanlinHostError.denied }
+        return .init(session: session, allowedAliases: reads,
+                     allowsSelection: access.allowsSelection && !session.context.selectionReferences.isEmpty,
+                     allowsWrites: false, expiresAt: access.expiresAt)
     }
 
     /// Reversible revocation (background, scope or P3 disconnect). The next
