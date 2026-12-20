@@ -198,6 +198,7 @@ public final class TorahEditorSession {
 
     private let associations: any TorahAssociationSnapshotRepository
     private let notesService: any TorahEditorNotesService
+    private let sourceEnginePreference: TorahSourceEnginePreference
     private var insertionHandler: ((TorahSourceTransfer, String?) async throws -> String)?
     private var documentActionEpoch: UInt = 0
     private var insertionEditingPolicy: () -> Bool = { true }
@@ -220,7 +221,7 @@ public final class TorahEditorSession {
     }
     private var pendingSourceAnchor: PendingSourceAnchor?
 
-    public init(
+    public convenience init(
         spaceId: String,
         objectId: String,
         workspace: AnytypeTorahWorkspace,
@@ -233,6 +234,30 @@ public final class TorahEditorSession {
         sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)? = nil,
         sourcePrepare: (@MainActor @Sendable () async throws -> Void)? = nil
     ) {
+        self.init(
+            spaceId: spaceId, objectId: objectId, workspace: workspace,
+            associations: associations, notesService: notesService,
+            sourceRegistry: sourceRegistry, allowNetwork: allowNetwork, corpus: corpus,
+            sourceSearchOwnerID: sourceSearchOwnerID, sourceSearchValidateHost: sourceSearchValidateHost,
+            sourcePrepare: sourcePrepare, sourceEnginePreference: .shared
+        )
+    }
+
+    init(
+        spaceId: String,
+        objectId: String,
+        workspace: AnytypeTorahWorkspace,
+        associations: any TorahAssociationSnapshotRepository,
+        notesService: any TorahEditorNotesService,
+        sourceRegistry: TorahInspectorCore.TorahProviderRegistry? = nil,
+        allowNetwork: Bool = false,
+        corpus: TorahInspectorCorpusCapability? = nil,
+        sourceSearchOwnerID: String? = nil,
+        sourceSearchValidateHost: (@MainActor @Sendable () throws -> Void)? = nil,
+        sourcePrepare: (@MainActor @Sendable () async throws -> Void)? = nil,
+        sourceEnginePreference: TorahSourceEnginePreference
+    ) {
+        self.sourceEnginePreference = sourceEnginePreference
         self.spaceId = spaceId
         self.objectId = objectId
         self.workspace = workspace
@@ -828,10 +853,10 @@ public final class TorahEditorSession {
     }
 
     public var defaultSearchProviderID: String {
-        TorahSourceEnginePreference.shared.selected?.rawValue ?? workspace.defaultProviderID
+        sourceEnginePreference.selected?.rawValue ?? workspace.defaultProviderID
     }
 
-    var sourceEngineRevision: UUID { TorahSourceEnginePreference.shared.revision }
+    var sourceEngineRevision: UUID { sourceEnginePreference.revision }
 
     public func searchProviderIDs(for scope: SearchScope? = nil) -> [String] {
         switch scope {

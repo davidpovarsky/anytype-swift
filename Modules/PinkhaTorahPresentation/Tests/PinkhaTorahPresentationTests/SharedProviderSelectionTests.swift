@@ -11,7 +11,9 @@ struct SharedProviderSelectionTests {
     @Test
     func explicitLocalProviderPreservesItsOpaqueAddressAndPayload() async throws {
         let local = SelectionReferenceProvider(providerID: "otzaria")
-        let session = try makeSession(local: local)
+        let fixture = try makeSession(local: local)
+        defer { fixture.cleanup() }
+        let session = fixture.session
         let results = try await session.search(query: "book", scope: .references, providerID: "otzaria")
         let result = try #require(results.first)
         #expect(result.providerID == "otzaria")
@@ -28,12 +30,15 @@ struct SharedProviderSelectionTests {
     @Test
     func providerSwitchRetiresAnAlreadySuspendedSearch() async throws {
         let gate = SelectionSearchGate()
-        let session = try makeSession(online: .init(providerID: "sefaria", gate: gate))
+        let fixture = try makeSession(online: .init(providerID: "sefaria", gate: gate))
+        defer { fixture.cleanup() }
+        let session = fixture.session
         let presenter = TorahSourcesSearchPresenter(session: session, context: session.associationContext,
             searchQuery: "book", onOpenSelection: { _ in })
+        try #require(presenter.providerID == "sefaria")
         let pending = Task { await presenter.performSearch() }
         await gate.waitUntilStarted()
-        presenter.selectProvider("otzaria")
+        fixture.preference.select(.otzaria)
         await gate.release()
         await pending.value
         #expect(presenter.providerID == "otzaria")
@@ -44,13 +49,17 @@ struct SharedProviderSelectionTests {
     @Test
     func oldProviderResultCannotResolveOrApplyAfterProviderSwitch() async throws {
         let online = SelectionReferenceProvider(providerID: "sefaria")
-        let session = try makeSession(online: online)
+        let fixture = try makeSession(online: online)
+        defer { fixture.cleanup() }
+        let session = fixture.session
         let results = try await session.search(query: "book", scope: .references)
         let result = try #require(results.first)
         var applied = false
         let presenter = TorahSourcesSearchPresenter(session: session, context: session.associationContext,
             onSelectValue: { _ in applied = true }, onOpenSelection: { _ in })
-        presenter.selectProvider("otzaria")
+        fixture.preference.select(.otzaria)
+        try #require(result.providerID == "sefaria")
+        try #require(presenter.providerID == "otzaria")
         await presenter.link(result)
         await presenter.openReference(result)
         #expect(!applied)
@@ -63,14 +72,16 @@ struct SharedProviderSelectionTests {
         let gate = SelectionSearchGate()
         let successorGate = switchProviderWhileResolving ? SelectionSearchGate() : nil
         let associations = SelectionAssociations(allowsWrites: true)
-        let session = try makeSession(
+        let fixture = try makeSession(
             online: .init(providerID: "sefaria", resolutionGate: gate),
             local: .init(providerID: "otzaria", resolutionGate: successorGate),
             associations: associations
         )
+        defer { fixture.cleanup() }
+        let session = fixture.session
         let presenter = TorahSourcesSearchPresenter(session: session, context: session.associationContext,
             searchQuery: "book", onOpenSelection: { _ in })
-        presenter.selectProvider("sefaria")
+        try #require(presenter.providerID == "sefaria")
         let onlineResults = try await session.search(query: "book", scope: .references, providerID: "sefaria")
         let online = try #require(onlineResults.first)
         let localResults = try await session.search(query: "book", scope: .references, providerID: "otzaria")
@@ -81,8 +92,14 @@ struct SharedProviderSelectionTests {
         #expect(await associations.records.isEmpty)
 
         if let successorGate {
-            presenter.selectProvider("otzaria")
+            fixture.preference.select(.otzaria)
             #expect(presenter.persistenceState == nil)
+            guard presenter.providerID == local.providerID, presenter.persistenceState == nil else {
+                await gate.release()
+                await pending.value
+                Issue.record("The new provider did not become active")
+                return
+            }
             let successor = Task { await presenter.link(local) }
             await successorGate.waitUntilStarted()
             #expect(presenter.persistenceState == .saving)
@@ -98,7 +115,7 @@ struct SharedProviderSelectionTests {
             await pending.value
             #expect(presenter.persistenceState == nil)
             #expect(await associations.records.isEmpty)
-            presenter.selectProvider("otzaria")
+            fixture.preference.select(.otzaria)
             await presenter.link(local)
         }
         #expect(presenter.persistenceState == .saved)
@@ -110,12 +127,30 @@ struct SharedProviderSelectionTests {
         online: SelectionReferenceProvider = .init(providerID: "sefaria"),
         local: SelectionReferenceProvider = .init(providerID: "otzaria"),
         associations: SelectionAssociations = .init()
-    ) throws -> TorahEditorSession {
+    ) throws -> (session: TorahEditorSession, preference: TorahSourceEnginePreference, cleanup: () -> Void) {
         let registry = try PinkhaKit.TorahProviderRegistry(referenceProviders: [online, local],
             topicProviders: [], lexicalProviders: [], defaultProviderID: "sefaria")
-        return TorahEditorSession(spaceId: "space", objectId: "document",
+        let suite = "SharedProviderSelectionTests." + UUID().uuidString
+        let defaults = try #require(UserDefaults(suiteName: suite))
+        // The production key is private. Seed this domain before init reads through the defaults search list.
+        let key = "pinkha.sources.engine.v1"
+        let initial = TorahSourceEnginePreference.Provider.sefaria.rawValue
+        let cleanup = { defaults.removePersistentDomain(forName: suite) }
+        defaults.setPersistentDomain([key: initial], forName: suite)
+        let preference: TorahSourceEnginePreference
+        do {
+            let stored = defaults.persistentDomain(forName: suite)?[key] as? String
+            try #require(stored == initial)
+            preference = TorahSourceEnginePreference(defaults: defaults)
+            try #require(preference.selected == .sefaria)
+        } catch {
+            cleanup()
+            throw error
+        }
+        let session = TorahEditorSession(spaceId: "space", objectId: "document",
             workspace: AnytypeTorahWorkspace(registry: registry), associations: associations,
-            notesService: SelectionUnusedNotes())
+            notesService: SelectionUnusedNotes(), sourceEnginePreference: preference)
+        return (session, preference, cleanup)
     }
 }
 
