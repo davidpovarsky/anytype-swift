@@ -15,6 +15,33 @@ import UnifiedDocumentsSDK
 /// keyboard gate, or acceptance of the three installed consumer applications.
 @MainActor
 final class ManagedAnyOriginalNativeEditorTests: XCTestCase {
+    #if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+    func testBoardLinksAreExactReferencesAndNeverExternalNavigation() throws {
+        let id = UUID()
+        let address = "itorah://board/\(id.uuidString.lowercased())"
+        var opened: [UUID] = []
+        var external: [URL] = []
+        var unsupported: [String] = []
+        let host = AnyManagedOriginalEditorHost(onCloseRequested: {},
+            onUnsupportedAction: { unsupported.append($0) }, onMessage: { _ in },
+            onOpenURL: { external.append($0) }, onError: { XCTFail(String(describing: $0)) })
+        let ui = ManagedAnyHostUI(host: host)
+        ui.openUrl(try XCTUnwrap(URL(string: address)))
+        XCTAssertEqual(unsupported.count, 1)
+        ui.openBoard = { opened.append($0) }
+        ui.openUrl(try XCTUnwrap(URL(string: address)))
+        for invalid in [address + "?account=other", address + "#fragment", address + "/",
+                        "itorah://user@board/\(id)", "itorah://board:80/\(id)", "itorah://board/not-a-uuid"] {
+            ui.openUrl(try XCTUnwrap(URL(string: invalid)))
+        }
+        let ordinary = try XCTUnwrap(URL(string: "https://example.org"))
+        ui.openUrl(ordinary)
+        XCTAssertEqual(opened, [id])
+        XCTAssertEqual(external, [ordinary])
+        XCTAssertEqual(unsupported.count, 7)
+    }
+    #endif
+
     func testOriginalUIKitParagraphUsesOneNativeOwnerAndReopensAfterSave() async throws {
         guard AnyEmbeddedBuild.linked == .pinkhaUnifiedV1 else {
             XCTFail("This immutable acceptance input requires the original d527 artifact.")

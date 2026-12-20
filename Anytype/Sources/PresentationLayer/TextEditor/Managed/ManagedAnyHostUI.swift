@@ -177,7 +177,25 @@ final class ManagedAnyHostUI: NavigationContextProtocol, TemplatesCoordinatorPro
     func showBlockObjectSearch(data: BlockObjectSearchData) { unsupported("objectSearch") }
     func didUndoRedo() { unsupported("nativeUndoRedo") }
     func versionRestored(_ text: String) { unsupported("versionRestore") }
+    #if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+    var openBoard: ((UUID) -> Void)?
+
+    static func boardID(_ url: URL) -> UUID? {
+        guard url.scheme?.lowercased() == "itorah", url.host?.lowercased() == "board",
+              let id = UUID(uuidString: url.lastPathComponent),
+              url.absoluteString.lowercased() == "itorah://board/\(id.uuidString.lowercased())"
+        else { return nil }
+        return id
+    }
+    #endif
+
     func openUrl(_ url: URL) {
+        #if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+        if let openBoard, let id = Self.boardID(url) {
+            openBoard(id)
+            return
+        }
+        #endif
         guard let scheme = url.scheme?.lowercased(), ["https", "http"].contains(scheme) else {
             unsupported("unqualifiedSourceLink")
             return
