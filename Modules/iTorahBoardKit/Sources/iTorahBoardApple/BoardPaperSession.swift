@@ -270,7 +270,15 @@ public final class BoardPaperSession: ObservableObject {
             return a.opacity == b.opacity && a.orientation == b.orientation &&
                 a.contentsBounds == b.contentsBounds && a.accessibilityDescription == b.accessibilityDescription
         case (let a as PKStroke, let b as PKStroke):
-            return PKDrawing(strokes: [a]) == PKDrawing(strokes: [b])
+            // A PKStroke surfaced by PaperKit may not carry a PencilKit drawing UUID.
+            // Wrapping such strokes in PKDrawing traps inside initWithStrokes on macOS 27.
+            guard a.transform == b.transform, a.ink.inkType == b.ink.inkType, a.ink.color == b.ink.color,
+                  a.path.count == b.path.count,
+                  a.mask == b.mask, a.randomSeed == b.randomSeed else { return false }
+            return zip(a.path,b.path).allSatisfy { x,y in
+                x.location == y.location && x.size == y.size && x.timeOffset == y.timeOffset &&
+                x.opacity == y.opacity && x.force == y.force && x.azimuth == y.azimuth && x.altitude == y.altitude
+            }
         default: return false
         }
     }
