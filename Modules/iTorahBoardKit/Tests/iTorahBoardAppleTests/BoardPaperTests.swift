@@ -2,6 +2,7 @@
 import Testing
 import PaperKit
 import PencilKit
+import SwiftUI
 import iTorahBoardKit
 @testable import iTorahBoardApple
 
@@ -50,6 +51,10 @@ struct BoardPaperTests {
         expectEqual(first.document.elements[0].x, 0.07, accuracy: 0.0001)
         #expect(first.document.elements[0].extensions["apple"] != nil)
         let serialized = try JSONEncoder().encode(first.document)
+        if let directory = ProcessInfo.processInfo.environment["BOARD_EXCHANGE"] {
+            let target = URL(fileURLWithPath: directory).appendingPathComponent("apple-edited.json")
+            try serialized.write(to: target, options: .atomic)
+        }
         let reopened = try BoardPaperSession(document: BoardDocument.read(serialized), editable: true, assets: assets)
         expectEqual(reopened.base.elements[3].properties["link"], .string("https://example.org/1"))
         expectEqual(reopened.markup.subelements[0].frame.minX, 112, accuracy: 0.001)
@@ -72,5 +77,83 @@ struct BoardPaperTests {
         expectEqual(result.document, base)
         expectEqual(session.changeCount, 0)
     }
+
+    @Test @available(iOS 27, macOS 27, *)
+    func testNewInkAndStableIDsAcrossDrafts() async throws {
+        var (base, assets) = try fixture()
+        let source = try BoardPaperSession(document: base, editable: false, assets: assets)
+        base.elements = []
+        let session = try BoardPaperSession(document: base, editable: true)
+        session.update(source.markup)
+        let first = try await session.draft()
+        let second = try await session.draft()
+        #expect(first.document.elements.map(\.id) == second.document.elements.map(\.id))
+        #expect(Set(first.document.elements.map(\.kind)) == BoardDocument.portableKinds)
+        #expect(first.assets.count == 1)
+        let reopened = try BoardPaperSession(document: first.document, editable: true, assets: first.assets)
+        #expect(reopened.readOnlyIDs.isEmpty)
+        let stroke = try #require(reopened.markup.subelements.compactMap { $0 as? PKStroke }.first)
+        let before = try #require(source.markup.subelements.compactMap { $0 as? PKStroke }.first)
+        #expect(stroke.path.count == before.path.count)
+        for (a,b) in zip(stroke.path,before.path) {
+            #expect(abs(a.force-b.force) < 0.01)
+            #expect(abs(a.location.x-b.location.x) < 0.01)
+        }
+    }
+
+    #if os(macOS)
+    @Test(.enabled(if: ProcessInfo.processInfo.environment["BOARD_WEB_DOCUMENT"] != nil))
+    @available(macOS 27, *)
+    func testWebToNativeEdit() async throws {
+        let path = try #require(ProcessInfo.processInfo.environment["BOARD_WEB_DOCUMENT"])
+        let url = URL(fileURLWithPath: path)
+        let (base, assets) = try fixture()
+        let web = try BoardDocument.read(Data(contentsOf: url))
+        #expect(web.id == base.id)
+        #expect(web.revision == base.revision + 1)
+        let added = try #require(web.elements.first { element in !base.elements.contains { $0.id == element.id } })
+        #expect(added.kind == "rectangle")
+        let session = try BoardPaperSession(document: web, editable: true, assets: assets)
+        #expect(session.readOnlyIDs == ["item-8"])
+        var paper = session.markup
+        #expect(paper.subelements.count == 9)
+        let item = try #require(paper.subelements.first { element in
+            session.select([element.elementID])
+            return session.selection == [added.id]
+        })
+        var moved = item
+        moved.frame.origin.x += 16
+        paper.subelements.updateOrAppend(moved)
+        session.update(paper)
+        let draft = try await session.draft()
+        let edited = try #require(draft.document.elements.first { $0.id == added.id })
+        #expect(abs(edited.x - added.x - 0.01) < 0.0001)
+        #expect(web.elements.filter { $0.id != added.id } == draft.document.elements.filter { $0.id != added.id })
+        let operation = BoardOperation(operationID: UUID().uuidString, boardID: web.id,
+                                       expectedRevision: web.revision, upsert: [edited])
+        let result = try web.applying(operation, editableKinds: BoardDocument.portableKinds)
+        #expect(result.revision == web.revision + 1)
+        let bytes = try JSONEncoder().encode(result)
+        try bytes.write(to: url.appendingPathExtension("apple.json"), options: .atomic)
+        let reopened = try BoardPaperSession(document: BoardDocument.read(bytes), editable: false, assets: assets)
+        #expect(reopened.markup.subelements.count == 9)
+        #expect(reopened.base.elements.first { $0.id == "item-8" } == base.elements.last)
+    }
+
+    @Test @available(macOS 27, *)
+    func testMacNativeCanvasAndToolbar() throws {
+        _ = NSApplication.shared
+        let (document, assets) = try fixture()
+        let session = try BoardPaperSession(document: document, editable: true, assets: assets)
+        let host = NSHostingView(rootView: BoardPaperEditor(session: session))
+        host.frame = CGRect(x: 0, y: 0, width: 960, height: 720)
+        host.layoutSubtreeIfNeeded()
+        func descendants(_ view: NSView) -> [NSView] { [view] + view.subviews.flatMap(descendants) }
+        let canvas = try #require(descendants(host).first { $0.accessibilityIdentifier() == "itorah.board.paper" })
+        #expect(canvas.bounds.width > 0)
+        #expect(canvas.bounds.height > 0)
+        #expect((canvas.superview as? NSStackView)?.arrangedSubviews.count == 2)
+    }
+    #endif
 }
 #endif
