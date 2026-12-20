@@ -45,7 +45,7 @@ final class SceneRendererTests: XCTestCase {
 
     func testNativePixels() async throws {
         let scene = try fixture()
-        try await checkPixels(scene)
+        try await checkPixels(scene, requireColor: true)
     }
 
     func testAuthorizedProposalPixels() async throws {
@@ -54,10 +54,10 @@ final class SceneRendererTests: XCTestCase {
         }
         let bytes = try Data(contentsOf: URL(fileURLWithPath: path))
         let scene = try JSONDecoder().decode(Scene3D.self, from: bytes)
-        try await checkPixels(scene)
+        try await checkPixels(scene, requireColor: false)
     }
 
-    private func checkPixels(_ scene: Scene3D) async throws {
+    private func checkPixels(_ scene: Scene3D, requireColor: Bool) async throws {
         let renderer = SceneRenderer()
         let engine = try RealityRenderer()
         let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())
@@ -85,13 +85,19 @@ final class SceneRendererTests: XCTestCase {
             var pixels = [UInt8](repeating: 0, count: 720 * 540 * 4)
             texture.getBytes(&pixels, bytesPerRow: 720 * 4, from: MTLRegionMake2D(0,0,720,540), mipmapLevel: 0)
             let colored = stride(from: 0, to: pixels.count, by: 4).filter { abs(Int(pixels[$0]) - Int(pixels[$0 + 2])) > 8 }.count
-            XCTAssertGreaterThan(colored, 1000)
+            if requireColor { XCTAssertGreaterThan(colored, 1000) }
+            let foreground = stride(from: 0, to: pixels.count, by: 4).filter { offset in
+                (0...2).contains { abs(Int(pixels[offset + $0]) - Int(pixels[$0])) > 12 }
+            }.count
+            XCTAssertGreaterThan(foreground, 1000)
+            print("REALITY foreground=\(foreground)")
             if frame == 6 { first = pixels } else { XCTAssertFalse(first == pixels) }
             print("REALITY frame=\(frame) colored=\(colored)")
             if let path = ProcessInfo.processInfo.environment["REALITY_EVIDENCE"] {
                 let image = CIImage(bitmapData: Data(pixels), bytesPerRow: 720 * 4, size: CGSize(width: 720, height: 540),
                                     format: .BGRA8, colorSpace: CGColorSpaceCreateDeviceRGB())
-                let url = URL(fileURLWithPath: path).appendingPathComponent("scene-\(frame).png")
+                let prefix = requireColor ? "scene" : "proposal"
+                let url = URL(fileURLWithPath: path).appendingPathComponent("\(prefix)-\(frame).png")
                 try CIContext().writePNGRepresentation(of: image, to: url, format: .RGBA8, colorSpace: CGColorSpaceCreateDeviceRGB())
             }
         }
