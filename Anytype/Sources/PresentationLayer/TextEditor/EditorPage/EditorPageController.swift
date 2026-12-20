@@ -381,6 +381,8 @@ final class EditorPageController: UIViewController {
         navigationBarHelper.setPageNavigationHiddenBackButton(hidden)
     }
 
+    var pinkhaActionsOwner: SpaceHubCoordinatorViewModel? { pinkhaHanlinRouteOwner }
+
     func setPinkhaHanlinRouteOwner(_ owner: SpaceHubCoordinatorViewModel?) {
         if let preparedPresentation {
             // An embedded Any owner cannot be rebound to the Heart route owner.

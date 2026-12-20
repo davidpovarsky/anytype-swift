@@ -441,7 +441,7 @@ final class PinkhaHanlinNativeAccess: PinkhaHanlinHostAccess {
         left.utf8.elementsEqual(right.utf8)
     }
 
-    nonisolated private static func isAuthorized(_ member: ParticipantSpaceViewData, accountID: String) -> Bool {
+    nonisolated static func isAuthorized(_ member: ParticipantSpaceViewData, accountID: String) -> Bool {
         guard member.spaceView.isActive, let participant = member.participant,
               participant.status == .active, exact(participant.identity, accountID),
               exact(participant.spaceId, member.spaceView.targetSpaceId) else { return false }

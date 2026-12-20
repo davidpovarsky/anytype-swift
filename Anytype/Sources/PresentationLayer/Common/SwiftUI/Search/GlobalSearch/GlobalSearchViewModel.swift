@@ -61,6 +61,7 @@ final class GlobalSearchViewModel {
     }
     
     func search() async {
+        let finish = PinkhaSignals.begin(.database)
         do {
             if needDelay() {
                 try await Task.sleep(seconds: 0.3)
@@ -77,10 +78,12 @@ final class GlobalSearchViewModel {
             updateInitialStateIfNeeded()
             updateSections()
             storeState()
-            
+            finish(.success)
         } catch is CancellationError {
+            finish(.cancel)
             // Ignore cancellations. That means we was run new search.
         } catch {
+            finish(.failure)
             sections = []
         }
     }

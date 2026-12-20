@@ -29,7 +29,10 @@ final class HeartSpaceSharingService: PinkhaSpaceSharingService {
     }
 
     func createInvitation() async throws -> PinkhaSharingInvitation {
-        try await PinkhaSharingAccountOwner.shared.perform(scope: scope) { @MainActor [self] in
+        let finish = PinkhaSignals.begin(.network)
+        var completed = false
+        defer { finish(Task.isCancelled ? .cancel : completed ? .success : .failure) }
+        let receipt = try await PinkhaSharingAccountOwner.shared.perform(scope: scope) { @MainActor [self] in
             let before = try await readSnapshot()
             guard before.capabilities.canCreateInvitation else { throw PinkhaSharingError.permissionDenied }
             try checkAccount()
@@ -39,10 +42,15 @@ final class HeartSpaceSharingService: PinkhaSpaceSharingService {
             guard invitation.hasLink else { throw PinkhaSharingError.writeUncertain }
             return try sharingInvitation(invitation)
         }
+        completed = true
+        return receipt
     }
 
     func apply(_ mutation: PinkhaSharingMutation) async throws -> PinkhaSharingSnapshot {
-        try await PinkhaSharingAccountOwner.shared.perform(scope: scope) { @MainActor [self] in
+        let finish = PinkhaSignals.begin(.network)
+        var completed = false
+        defer { finish(Task.isCancelled ? .cancel : completed ? .success : .failure) }
+        let receipt = try await PinkhaSharingAccountOwner.shared.perform(scope: scope) { @MainActor [self] in
             let before = try await readSnapshot()
             try mutation.validate(in: before)
             try checkAccount()
@@ -63,6 +71,8 @@ final class HeartSpaceSharingService: PinkhaSpaceSharingService {
             try checkAccount()
             return try await readSnapshot()
         }
+        completed = true
+        return receipt
     }
 
     private func readSnapshot() async throws -> PinkhaSharingSnapshot {

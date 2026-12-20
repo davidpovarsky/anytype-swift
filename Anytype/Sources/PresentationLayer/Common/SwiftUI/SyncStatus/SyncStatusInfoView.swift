@@ -17,6 +17,13 @@ struct SyncStatusInfoView: View {
         .clipShape(RoundedRectangle(cornerRadius: 16, style: .continuous))
         .background(Color.Background.secondary)
         .animation(.default, value: model.syncStatusInfo)
+        .onChange(of: model.syncStatusInfo.status, initial: true) { _, status in
+            switch status {
+            case .error, .networkNeedsUpdate: PinkhaSignals.begin(.sync)(.failure)
+            case .synced: PinkhaSignals.begin(.sync)(.success)
+            default: break
+            }
+        }
     }
     
     var networkInfo: some View {

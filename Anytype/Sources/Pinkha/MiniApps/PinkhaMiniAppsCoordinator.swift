@@ -49,6 +49,8 @@ final class PinkhaMiniAppsCoordinator {
     /// hold while Heart is unavailable and releases it after its own transition ends.
     @discardableResult
     func prepareEngineAccountChange() async throws -> UUID {
+        PinkhaSelectionTransfer.shared.cancel()
+        PinkhaSignals.privacy.stopAndPurge()
         observeCallback("account-change-begin")
         let token = lifetime.revoke()
         suspendReturnNavigation()
@@ -105,6 +107,7 @@ final class PinkhaMiniAppsCoordinator {
     }
 
     func detach(editor: EditorPageController) {
+        PinkhaSelectionTransfer.shared.cancel(owner: ObjectIdentifier(editor))
         observeCallback("editor-detach", editor: editor)
         registrations.removeValue(forKey: ObjectIdentifier(editor))
     }
@@ -328,10 +331,14 @@ final class PinkhaMiniAppsCoordinator {
                             }
                             // Preserve the native editor flush before applying the returned result.
                             editor.view.endEditing(true)
+                            let finish = PinkhaSignals.begin(.database)
+                            var completed = false
+                            defer { finish(Task.isCancelled ? .cancel : completed ? .success : .failure) }
                             let preserved = try await PinkhaMiniAppsResultApplier.apply(
                                 request: request, result: result, editor: editor, store: store,
                                 authorize: { try self.validate(lease, editor: editor, target: target) })
                             try validate(lease, editor: editor, target: target)
+                            completed = true
                             if preserved { show(message: PinkhaMiniAppsStrings.sourceChanged, on: editor) }
                         }
                         observeCallback("result-apply-returned", editor: editor, requestID: result.requestID)
@@ -391,6 +398,10 @@ final class PinkhaMiniAppsCoordinator {
                           target: PinkhaMiniAppsReturnQueue.Target) throws {
         try validate(lease, editor: editor)
         guard matchesEditor(target, editor: editor) else { throw PinkhaMiniAppsError.documentUnavailable }
+    }
+
+    func acceptsAction(_ editor: EditorPageController) -> Bool {
+        lifetime.acceptsOperations && isCurrent(editor) && isVisible(editor)
     }
 
     private func isCurrent(_ editor: EditorPageController) -> Bool {

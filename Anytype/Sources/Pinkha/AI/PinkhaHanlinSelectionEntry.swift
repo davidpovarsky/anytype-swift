@@ -77,6 +77,7 @@ enum PinkhaHanlinSelectionEntry {
                 if controller.viewIfLoaded?.window == nil { presentation.invalidate() }
             }
         } catch {
+            PinkhaSignals.begin(.application)(.failure)
             let alert = UIAlertController(title: PinkhaHanlinStrings.title,
                 message: PinkhaHanlinStrings.openFailed, preferredStyle: .alert)
             alert.addAction(UIAlertAction(title: PinkhaHanlinStrings.close, style: .cancel))

@@ -87,6 +87,9 @@ extension CustomTextView: UITextViewDelegate {
         let standardEdit = suggestedActions.first { ($0 as? UIMenu)?.identifier == .standardEdit }
         let ordinaryActions = standardEdit.map { [$0] } ?? suggestedActions
         var additionalActions: [UIMenuElement] = []
+        if let share = PinkhaSelectionMenu.action(textView: textView, range: range) {
+            additionalActions.append(share)
+        }
         if let action = PinkhaMiniAppsEntry.selectionAction(textView: textView, range: range) {
             additionalActions.append(action)
         }

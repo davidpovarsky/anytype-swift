@@ -56,7 +56,9 @@ class AppDelegate: UIResponder, UIApplicationDelegate, UNUserNotificationCenterD
         
         appSessionTracker.startReportSession()
         
+        let finish = PinkhaSignals.begin(.application)
         configurator.configure()
+        finish(.success)
         
         return true
     }

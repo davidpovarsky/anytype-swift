@@ -206,7 +206,7 @@ struct PinkhaMiniAppsContext {
         return .init(source: source, inputs: inputs)
     }
 
-    private static func matchesNativeSelection(_ selection: MiniAppTextSelection, blockID: String,
+    static func matchesNativeSelection(_ selection: MiniAppTextSelection, blockID: String,
                                                blocks: [BlockInformation]) -> Bool {
         guard let block = blocks.first(where: { $0.id == blockID }),
               case let .text(text) = block.content,

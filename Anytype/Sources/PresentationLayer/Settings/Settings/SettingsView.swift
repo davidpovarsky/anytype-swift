@@ -192,6 +192,7 @@ struct PinkhaHanlinLocalSettingsRows: View {
     @State private var panel: PinkhaHanlinCatalogSettingsPanel?
 
     var body: some View {
+        PinkhaSupportRows()
         if Bundle.main.bundleIdentifier == "io.anytype.app.NA6HPWARQ2" {
             SettingsSectionItemView(
                 name: accountLocale.language.languageCode?.identifier == "he" ? "חשבון iTorah" : "iTorah Account",

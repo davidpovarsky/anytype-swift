@@ -218,6 +218,7 @@ final class PinkhaImportedDocumentsPresentation {
         completed selected: PinkhaMigrationSelectionStore.CompletedSelection,
         ticket: UUID
     ) async {
+        let finish = PinkhaSignals.begin(.database)
         do {
             try await requireDestination(ticket: ticket)
             let rows: [PinkhaEmbeddedAnyImportedDocument]
@@ -246,7 +247,9 @@ final class PinkhaImportedDocumentsPresentation {
             }
             completed = selected
             documents = rows
+            finish(.success)
         } catch {
+            finish(error is CancellationError ? .cancel : .failure)
             report(error, ticket: ticket,
                 message: PinkhaMigrationText.text("The saved import could not be opened."))
         }

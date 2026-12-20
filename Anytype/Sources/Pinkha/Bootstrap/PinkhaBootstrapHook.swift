@@ -38,6 +38,7 @@ public enum PinkhaBootstrapHook {
         // its frozen original account for every original queued native dispatch.
         let binding = accountCapture?.accountDispatchBinding() ?? InvocationDispatchContext.binding
         Task {
+            let finish = await PinkhaSignals.begin(.database)
             do {
                 // This original lifetime admission precedes all Bootstrap work,
                 // including cache/manifest access. Actual account transitions
@@ -56,10 +57,13 @@ public enum PinkhaBootstrapHook {
                     return manifest
                 }
                 stateManager.setState(.ready(manifest), for: spaceId, claim: claim)
+                await finish(.success)
             } catch PinkhaBootstrapAdmissionError.accountClosed {
                 stateManager.setState(.uninitialized, for: spaceId, claim: claim)
+                await finish(.cancel)
             } catch {
                 stateManager.setState(.failed(error.localizedDescription), for: spaceId, claim: claim)
+                await finish(error is CancellationError ? .cancel : .failure)
             }
         }
     }
