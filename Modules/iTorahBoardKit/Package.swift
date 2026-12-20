@@ -1,5 +1,6 @@
 // swift-tools-version: 6.0
 import PackageDescription
+import Foundation
 
 let package = Package(
     name: "iTorahBoardKit",
@@ -15,3 +16,8 @@ let package = Package(
         .testTarget(name: "iTorahBoardAppleTests", dependencies: ["iTorahBoardApple"])
     ]
 )
+
+if ProcessInfo.processInfo.environment["BOARD_LOOPBACK_TEST"] == "1" {
+    package.targets.append(.executableTarget(name: "BoardLiveTest",
+        dependencies: ["iTorahBoardKit", "iTorahBoardApple"], path: "Integration/BoardLiveTest"))
+}
