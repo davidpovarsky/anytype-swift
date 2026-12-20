@@ -236,15 +236,8 @@ final class PinkhaMiniAppsCoordinator {
         for target in returns.pending(engineID: engine, accountID: account) {
             guard let request = try? store.request(id: target.requestID),
                   returnTarget(request) == target else { continue }
-            let editors = registrations.values.compactMap(\.editor).filter {
-                isCurrent($0) && isVisible($0)
-                    && target.matches(engineID: engine, accountID: account,
-                        spaceID: $0.viewModel.document.spaceId,
-                        documentID: $0.viewModel.document.objectId)
-            }
-            let original = editors.first { editor in
-                target.sceneID == nil ||
-                    editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == target.sceneID
+            let original = registrations.values.compactMap(\.editor).first {
+                isCurrent($0) && isVisible($0) && matchesEditor(target, editor: $0)
             }
             guard let original, original.viewModel.document.isOpened,
                   original.presentedViewController == nil else { continue }
@@ -293,12 +286,8 @@ final class PinkhaMiniAppsCoordinator {
         for result in results {
             guard !skipping.contains(result.requestID), !applying.contains(result.requestID),
                   let request = try? store.request(id: result.requestID),
-                  PinkhaMiniAppsEngineScope.heart.matches(request.source),
-                  request.source.documentID == document.objectId,
-                  request.source.sceneID == nil ||
-                      editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == request.source.sceneID,
-                  request.source.metadata["anytype.spaceID"] == document.spaceId,
-                  request.source.metadata["anytype.accountID"] == Container.shared.accountManager().account.id
+                  let target = returnTarget(request), target.requestID == result.requestID,
+                  matchesEditor(target, editor: editor)
             else { continue }
             observeCallback("result-apply-admitted", editor: editor, requestID: result.requestID)
             applying.insert(result.requestID)
@@ -313,13 +302,13 @@ final class PinkhaMiniAppsCoordinator {
                     }
                     guard let editor, isVisible(editor) else { return }
                     do {
-                        try validate(lease, editor: editor)
+                        try validate(lease, editor: editor, target: target)
                         if result.status == .cancelled ||
                             (result.status == .success && result.operation == .display &&
                              result.items.isEmpty && result.message?.isEmpty != false) {
                             _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)
                         } else if result.status == .error || result.operation == .display || result.operation == .custom {
-                            presentResult(result, request: request, store: store, editor: editor, lease: lease)
+                            presentResult(result, request: request, target: target, store: store, editor: editor, lease: lease)
                         } else {
                             if result.operation != request.operation {
                                 let confirmation = PinkhaMiniAppsConfirmation()
@@ -334,15 +323,15 @@ final class PinkhaMiniAppsCoordinator {
                                     unregister: { [weak self] controller in
                                         self?.presentations.removeAll { $0.controller === controller }
                                     })
-                                try validate(lease, editor: editor)
+                                try validate(lease, editor: editor, target: target)
                                 guard accepted else { return }
                             }
                             // Preserve the native editor flush before applying the returned result.
                             editor.view.endEditing(true)
                             let preserved = try await PinkhaMiniAppsResultApplier.apply(
                                 request: request, result: result, editor: editor, store: store,
-                                authorize: { try self.validate(lease, editor: editor) })
-                            try validate(lease, editor: editor)
+                                authorize: { try self.validate(lease, editor: editor, target: target) })
+                            try validate(lease, editor: editor, target: target)
                             if preserved { show(message: PinkhaMiniAppsStrings.sourceChanged, on: editor) }
                         }
                         observeCallback("result-apply-returned", editor: editor, requestID: result.requestID)
@@ -364,13 +353,13 @@ final class PinkhaMiniAppsCoordinator {
     }
 
     private func presentResult(_ result: MiniAppResult, request: MiniAppInvocation,
-                               store: MiniAppBridgeStore, editor: EditorPageController,
+                               target: PinkhaMiniAppsReturnQueue.Target, store: MiniAppBridgeStore, editor: EditorPageController,
                                lease: PinkhaMiniAppsLifetime.Lease) {
         guard editor.presentedViewController == nil else { return }
         let controller = PinkhaMiniAppsPresentation.makeResult(result: result, store: store,
             title: PinkhaMiniAppsStrings.title, attachmentTitle: PinkhaMiniAppsStrings.attachment,
             closeTitle: PinkhaMiniAppsStrings.close, header: PinkhaMiniAppsEntry.windowHeader) { [weak self, weak editor] in
-            guard let self, let editor, (try? validate(lease, editor: editor)) != nil else { return }
+            guard let self, let editor, (try? validate(lease, editor: editor, target: target)) != nil else { return }
             do {
                 _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)
                 consume(editor: editor)
@@ -390,10 +379,24 @@ final class PinkhaMiniAppsCoordinator {
         guard isCurrent(editor) else { throw PinkhaMiniAppsError.documentUnavailable }
     }
 
+    private func matchesEditor(_ target: PinkhaMiniAppsReturnQueue.Target, editor: EditorPageController) -> Bool {
+        let document = editor.viewModel.document
+        return target.matchesEditor(engineID: PinkhaMiniAppsEngineScope.heart.rawValue,
+                                    accountID: Container.shared.accountManager().account.id,
+                                    spaceID: document.spaceId, documentID: document.objectId,
+                                    sceneID: editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier)
+    }
+
+    private func validate(_ lease: PinkhaMiniAppsLifetime.Lease, editor: EditorPageController,
+                          target: PinkhaMiniAppsReturnQueue.Target) throws {
+        try validate(lease, editor: editor)
+        guard matchesEditor(target, editor: editor) else { throw PinkhaMiniAppsError.documentUnavailable }
+    }
+
     private func isCurrent(_ editor: EditorPageController) -> Bool {
         let registration = registrations[ObjectIdentifier(editor)]
         return registration?.editor === editor &&
-            registration?.accountID == Container.shared.accountManager().account.id
+            registration?.accountID.utf8.elementsEqual(Container.shared.accountManager().account.id.utf8) == true
     }
 
     private func isVisible(_ editor: EditorPageController) -> Bool {

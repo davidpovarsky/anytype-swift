@@ -100,6 +100,34 @@ struct PinkhaMiniAppsReturnQueueTests {
                                  spaceID: "space-a", documentID: "document-a"))
     }
 
+    @Test func resultAdmissionRequiresTheOriginalSceneAndExactScope() {
+        let composed = "\u{e9}"
+        let decomposed = "e\u{301}"
+        let callback = target(account: composed, space: composed, document: composed, scene: composed)
+        func accepts(_ value: PinkhaMiniAppsReturnQueue.Target, account: String, space: String,
+                     document: String, scene: String?) -> Bool {
+            value.matchesEditor(engineID: "heart", accountID: account, spaceID: space,
+                                documentID: document, sceneID: scene)
+        }
+        #expect(accepts(callback, account: composed, space: composed, document: composed, scene: composed))
+        #expect(!accepts(callback, account: decomposed, space: composed, document: composed, scene: composed))
+        #expect(!accepts(callback, account: composed, space: decomposed, document: composed, scene: composed))
+        #expect(!accepts(callback, account: composed, space: composed, document: decomposed, scene: composed))
+        #expect(!accepts(callback, account: composed, space: composed, document: composed, scene: decomposed))
+        #expect(!accepts(callback, account: composed, space: composed, document: composed, scene: nil))
+        #expect(accepts(target(scene: nil), account: "account-a", space: "space-a",
+                        document: "document-a", scene: "scene-b"))
+    }
+
+    @Test func malformedSceneCannotBlockFollowingReturns() {
+        let queue = PinkhaMiniAppsReturnQueue()
+        #expect(!queue.retain(target(scene: "")))
+        #expect(!queue.retain(target(scene: "bad\u{0}scene")))
+        let valid = target()
+        #expect(queue.retain(valid))
+        #expect(queue.nextNavigation(engineID: "heart", accountID: "account-a", ready: true) == valid)
+    }
+
     @Test func invalidOrUnretainedTargetsNeverNavigate() {
         let queue = PinkhaMiniAppsReturnQueue()
         #expect(!queue.retain(target(account: "")))

@@ -40,12 +40,22 @@ public final class PinkhaMiniAppsReturnQueue {
                 && Self.exact(self.spaceID, spaceID) && Self.exact(self.documentID, documentID)
         }
 
+        public func matchesEditor(engineID: String, accountID: String, spaceID: String,
+                                  documentID: String, sceneID: String?) -> Bool {
+            guard isValid, matches(engineID: engineID, accountID: accountID,
+                                   spaceID: spaceID, documentID: documentID) else { return false }
+            guard let originalScene = self.sceneID else { return true }
+            guard let sceneID else { return false }
+            return Self.exact(originalScene, sceneID)
+        }
+
         fileprivate static func exact(_ lhs: String, _ rhs: String) -> Bool {
             lhs.utf8.elementsEqual(rhs.utf8)
         }
 
         fileprivate var isValid: Bool {
-            [engineID, accountID, spaceID, documentID].allSatisfy {
+            if let sceneID, sceneID.isEmpty || sceneID.utf8.contains(0) { return false }
+            return [engineID, accountID, spaceID, documentID].allSatisfy {
                 !$0.isEmpty && !$0.utf8.contains(0)
             }
         }
