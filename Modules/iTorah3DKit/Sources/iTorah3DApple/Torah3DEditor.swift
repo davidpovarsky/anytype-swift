@@ -167,6 +167,17 @@ private struct SceneSurface: View {
     private var controls: some View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack {
+                if editing {
+                    Menu {
+                        Button("מחיצה") { insert("wall",[2,1,0.1]) }
+                        Button("פתח") { insert("opening",[1,2,0.1]) }
+                        Button("תיבה") { insert("box",[1,1,1]) }
+                        Button("גליל") { insert("cylinder",[1,1,1]) }
+                        Button("כיתוב") { insert("label",[1,0.3,0.01]) }
+                        Button("חץ") { insert("arrow",[1,1,1]) }
+                        Button("מידה") { insert("measurement",[1,1,1]) }
+                    } label: { Label("הוספה",systemImage: "plus") }
+                }
                 Menu {
                     ForEach(SceneCamera.Preset.allCases, id: \.self) { preset in
                         Button(preset.rawValue) { engine?.fit(&camera, preset, aspect: aspect) }
@@ -223,6 +234,17 @@ private struct SceneSurface: View {
         .labelStyle(.iconOnly)
     }
 
+    private func insert(_ kind: String, _ size: [Double]) {
+        let id = UUID().uuidString.lowercased()
+        let node = SceneNode(id: id, kind: kind, position: [0,size[1]/2,0], size: size,
+                             color: "#32748C", label: kind == "label" ? "כיתוב" : nil,
+                             points: ["arrow","measurement"].contains(kind) ? [[-0.5,0,0],[0.5,0,0]] : [])
+        do {
+            scene = try scene.adding(node)
+            camera.selection = id
+        } catch { failed = true }
+    }
+
     private var inspector: some View {
         ScrollView(.vertical) {
             ForEach(scene.parameters, id: \.id) { parameter in
@@ -237,6 +259,17 @@ private struct SceneSurface: View {
                 }
             }
             if let selected {
+                HStack {
+                    TextField("כיתוב",text: Binding(get: { self.selected?.label ?? "" },set: { label in
+                        guard var node = self.selected else { return }
+                        node.label = label
+                        do { scene = try scene.replacing(node) } catch { failed = true }
+                    }))
+                    Button("מחיקה",systemImage: "trash",role: .destructive) {
+                        do { scene = try scene.removing(nodeID: selected.id); camera.selection = nil }
+                        catch { failed = true }
+                    }
+                }
                 ForEach(0..<3, id: \.self) { index in
                     HStack {
                         coordinate(selected.id, index, dimension: false)

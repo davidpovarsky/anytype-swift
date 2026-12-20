@@ -25,6 +25,18 @@ final class SceneTests: XCTestCase {
         XCTAssertEqual(next.nodes[4].size[1],0.6)
     }
 
+    func testStructuralEdits() throws {
+        let original = try sample()
+        let n = SceneNode(id: "pillar",kind: "cylinder",position: [0,1,0],size: [1,2,1])
+        let draft = try original.adding(n)
+        let op = try draft.operation(from: original,operationID: UUID().uuidString)
+        XCTAssertEqual(op.upsert.map(\.id),["pillar"])
+        XCTAssertEqual(try draft.removing(nodeID: n.id),original)
+        XCTAssertThrowsError(try draft.adding(n))
+        XCTAssertThrowsError(try draft.removing(nodeID: "marker"))
+        XCTAssertThrowsError(try draft.removing(nodeID: "beam"))
+    }
+
     func testBounds() throws {
         let scene = try sample()
         var n = scene.nodes[1]

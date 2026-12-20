@@ -53,6 +53,21 @@ public struct Scene3D: Codable, Equatable, Sendable {
                                                 ownerID: ownerID, elements: [root] + items))
     }
 
+    public func adding(_ node: SceneNode) throws -> Self {
+        var draft = document
+        draft.elements.append(BoardElement(id: node.id, kind: "node3D", x: 0, y: 0, width: 0, height: 0,
+                                           properties: ["node": try cast(node)]))
+        return try Self(document: draft)
+    }
+
+    /// Refuse to orphan children, parameter bindings, tracks or variants.
+    public func removing(nodeID: String) throws -> Self {
+        guard nodes.contains(where: { $0.id == nodeID }) else { throw BoardFailure.malformed }
+        var draft = document
+        draft.elements.removeAll { $0.id == nodeID }
+        return try Self(document: draft)
+    }
+
     public func replacing(_ node: SceneNode) throws -> Self {
         guard let i = nodes.firstIndex(where: { $0.id == node.id }),
               case .object(var fields) = document.elements[i+1].properties["node"]

@@ -45,6 +45,19 @@ final class SceneRendererTests: XCTestCase {
 
     func testNativePixels() async throws {
         let scene = try fixture()
+        try await checkPixels(scene)
+    }
+
+    func testAuthorizedProposalPixels() async throws {
+        guard let path = ProcessInfo.processInfo.environment["VIS_PROPOSAL_JSON"] else {
+            throw XCTSkip("Requires a synthetic scene from the Hanlin tool dispatcher")
+        }
+        let bytes = try Data(contentsOf: URL(fileURLWithPath: path))
+        let scene = try JSONDecoder().decode(Scene3D.self, from: bytes)
+        try await checkPixels(scene)
+    }
+
+    private func checkPixels(_ scene: Scene3D) async throws {
         let renderer = SceneRenderer()
         let engine = try RealityRenderer()
         let device = try XCTUnwrap(MTLCreateSystemDefaultDevice())
