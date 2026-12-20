@@ -206,4 +206,3 @@ public struct BoardOperation: Codable, Sendable, Equatable {
         for (key, value) in unknown { try c.encode(value, forKey: Field(key)) }
     }
 }
-
