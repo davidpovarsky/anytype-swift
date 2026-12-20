@@ -55,7 +55,9 @@ public extension BoardDocument {
         let ids = operation.upsert.map(\.id) + operation.remove
         guard UUID(uuidString: operation.operationID) != nil, operation.unknown.isEmpty,
               !ids.isEmpty, ids.count <= 1024, Set(ids).count == ids.count else { throw BoardFailure.malformed }
-        let editable = editableKinds.intersection(Self.portableKinds)
+        let scene = elements.first?.kind == "scene3D"
+        let editable = editableKinds.intersection(scene ? ["scene3D", "node3D"] : Self.portableKinds)
+        if scene && operation.remove.contains("scene") { throw BoardFailure.unsupported }
         var next = self
         var positions = Dictionary(uniqueKeysWithValues: elements.enumerated().map { ($1.id, $0) })
         for id in operation.remove {
