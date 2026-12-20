@@ -1,5 +1,6 @@
 #if DEBUG && targetEnvironment(simulator)
 import Foundation
+import Darwin
 import CryptoKit
 import AnytypeCore
 import HanlinMiniAppsBridge
@@ -118,20 +119,93 @@ struct PinkhaMiniAppsNativePreparationTests {
         print("MINIAPPS_NATIVE_HEART_READBACK_PASS")
     }
 
+    private enum GatewayError: Error {
+        case fixtureMismatch, invalidEndpoint, missingListener, unexpectedFileURL, readFailed
+    }
+
+    private func checkedGateway(accountID: String, spaceID: String) throws -> String {
+        guard !accountID.isEmpty, !spaceID.isEmpty,
+              Container.shared.accountManager().account.id == accountID,
+              Container.shared.activeSpaceManager().workspaceInfo?.accountSpaceId == spaceID else {
+            throw GatewayError.fixtureMismatch
+        }
+        let raw = Container.shared.middlewareConfigurationProvider.resolve().configuration.gatewayURL
+        guard let value = URLComponents(string: raw)?.port, let port = UInt16(exactly: value), port > 0 else {
+            throw GatewayError.invalidEndpoint
+        }
+        let origin = "http://127.0.0.1:\(port)"
+        guard raw == origin || raw == origin + "/" else { throw GatewayError.invalidEndpoint }
+        guard Self.hasListener(port: port) else { throw GatewayError.missingListener }
+        print("P03_LOOPBACK_LISTENER pid=\(getpid()) port=\(port)")
+        return origin
+    }
+
+    // Only inspect this process's descriptors. No connection or diagnostic request.
+    private static func hasListener(port: UInt16) -> Bool {
+        func matches(_ fd: Int32) -> Bool {
+            var address = sockaddr_in()
+            var size = socklen_t(MemoryLayout<sockaddr_in>.size)
+            let result = withUnsafeMutablePointer(to: &address) { pointer in
+                pointer.withMemoryRebound(to: sockaddr.self, capacity: 1) {
+                    Darwin.getsockname(fd, $0, &size)
+                }
+            }
+            return result == 0 && size == MemoryLayout<sockaddr_in>.size
+                && address.sin_family == AF_INET && address.sin_port == port.bigEndian
+                && address.sin_addr.s_addr == UInt32(0x7f000001).bigEndian
+        }
+        func option(_ fd: Int32, _ name: Int32, level: Int32 = SOL_SOCKET) -> Int32? {
+            var value: Int32 = 0
+            var size = socklen_t(MemoryLayout<Int32>.size)
+            guard Darwin.getsockopt(fd, level, name, &value, &size) == 0,
+                  size == MemoryLayout<Int32>.size else { return nil }
+            return value
+        }
+        guard let limit = Int32(exactly: Darwin.sysconf(_SC_OPEN_MAX)), limit > 0 else { return false }
+        for fd in 0..<limit where matches(fd) {
+            // Pin a candidate across metadata reads in case its original descriptor is reused.
+            let snapshot = Darwin.fcntl(fd, F_DUPFD_CLOEXEC, 0)
+            guard snapshot >= 0 else { return false }
+            defer { _ = Darwin.close(snapshot) }
+            if matches(snapshot), option(snapshot, SO_TYPE) == SOCK_STREAM,
+               let listening = option(snapshot, SO_ACCEPTCONN), listening != 0,
+               // Both settings are valid. A successful TCP-level read is required.
+               let noDelay = option(snapshot, TCP_NODELAY, level: Int32(IPPROTO_TCP)),
+               noDelay == 0 || noDelay == 1 { return true }
+        }
+        return false
+    }
+
+    private final class NoRedirect: NSObject, URLSessionTaskDelegate {
+        nonisolated func urlSession(_ session: URLSession, task: URLSessionTask,
+                                    willPerformHTTPRedirection response: HTTPURLResponse,
+                                    newRequest request: URLRequest,
+                                    completionHandler: @escaping @Sendable (URLRequest?) -> Void) {
+            completionHandler(nil)
+        }
+    }
+
     @Test("Apply selected text, preserve newer native content, and upload/read back a real file")
     func applySelectedTextAndPreserveNewerNativeContent() async throws {
         let environment = ProcessInfo.processInfo.environment
         try #require(environment["PINKHA_SIMULATOR_UI_DISPOSABLE"] == "1")
         let fixture = try JSONDecoder().decode([String: String].self, from: Data(contentsOf: fixtureURL()))
-        try #require(fixture["sourceSHA"] == environment["PINKHA_MINIAPPS_SOURCE_SHA"] && fixture["runID"] == environment["PINKHA_MINIAPPS_EXECUTION_ID"])
+        guard environment["ANYTYPE_GATEWAY_ADDR"] == nil,
+              environment["PINKHA_MINIAPPS_SOURCE_BUNDLE"] == Bundle.main.bundleIdentifier,
+              environment["PINKHA_MINIAPPS_NATIVE_GROUP"] == TargetsConstants.appGroup,
+              let source = fixture["sourceSHA"], !source.isEmpty,
+              let run = fixture["runID"], !run.isEmpty,
+              source == environment["PINKHA_MINIAPPS_SOURCE_SHA"],
+              run == environment["PINKHA_MINIAPPS_EXECUTION_ID"] else { throw GatewayError.fixtureMismatch }
         let accountID = try #require(fixture["accountID"])
         let spaceID = try #require(fixture["spaceID"])
         let clock = ContinuousClock(), deadline = clock.now.advanced(by: .seconds(45))
         while Container.shared.accountManager().account.id != accountID && clock.now < deadline {
             try await Task.sleep(for: .milliseconds(100))
         }
-        try #require(Container.shared.accountManager().account.id == accountID)
+        guard Container.shared.accountManager().account.id == accountID else { throw GatewayError.fixtureMismatch }
         _ = try await Container.shared.activeSpaceManager().setActiveSpace(spaceId: spaceID)
+        let origin = try checkedGateway(accountID: accountID, spaceID: spaceID)
         let object = try await Container.shared.objectActionsService().createObject(
             name: "MiniApps native adapter " + UUID().uuidString, typeUniqueKey: .page,
             shouldDeleteEmptyObject: false, shouldSelectType: false, shouldSelectTemplate: false,
@@ -250,11 +324,26 @@ struct PinkhaMiniAppsNativePreparationTests {
             let fileResult = MiniAppResult(requestID: fileRequest.id, operation: .insert, items: [attachment])
             _ = try store.enqueue(fileRequest)
             try store.complete(fileResult)
+            // The production dispatch fence invokes this again after journal.save,
+            // immediately before its native operation, including the upload.
+            let authorizeFile: @MainActor () throws -> Void = {
+                guard let current = try? JSONDecoder().decode([String: String].self,
+                    from: Data(contentsOf: self.fixtureURL())), current == fixture else {
+                    throw GatewayError.fixtureMismatch
+                }
+                guard try self.checkedGateway(accountID: accountID, spaceID: spaceID) == origin else {
+                    throw GatewayError.invalidEndpoint
+                }
+            }
+            try authorizeFile()
             let filePreserved = try await PinkhaMiniAppsResultApplier.apply(
-                request: fileRequest, result: fileResult, editor: state.viewController, store: store)
+                request: fileRequest, result: fileResult, editor: state.viewController, store: store,
+                authorize: authorizeFile)
             try #require(!filePreserved)
+            try authorizeFile()
             let fileReplayed = try await PinkhaMiniAppsResultApplier.apply(
-                request: fileRequest, result: fileResult, editor: state.viewController, store: store)
+                request: fileRequest, result: fileResult, editor: state.viewController, store: store,
+                authorize: authorizeFile)
             try #require(!fileReplayed)
             try await document.close()
             try await document.open()
@@ -275,8 +364,27 @@ struct PinkhaMiniAppsNativePreparationTests {
             let untouchedText = try #require(fileView.blocks.first { $0.id == blockID })
             try #require(untouchedText.text.text == newerText && untouchedText.text.marks == expectedMarks)
             try #require(untouchedText.childrenIds == [childID])
-            let fileURL = try #require(ContentUrlBuilder.fileUrl(fileId: content.metadata.targetObjectId))
-            let (actualBytes, response) = try await URLSession.shared.data(from: fileURL)
+            let configuration = URLSessionConfiguration.ephemeral
+            configuration.connectionProxyDictionary = [:]
+            configuration.httpShouldSetCookies = false
+            configuration.urlCredentialStorage = nil
+            let session = URLSession(configuration: configuration, delegate: NoRedirect(), delegateQueue: nil)
+            defer { session.invalidateAndCancel() }
+            let target = content.metadata.targetObjectId
+            guard !target.isEmpty, target.utf8.allSatisfy({ (48...57).contains($0) || (65...90).contains($0) || (97...122).contains($0) }),
+                  let fileURL = ContentUrlBuilder.fileUrl(fileId: target),
+                  fileURL.absoluteString == origin + "/file/" + target,
+                  try checkedGateway(accountID: accountID, spaceID: spaceID) == origin else {
+                throw GatewayError.unexpectedFileURL
+            }
+            let actualBytes: Data
+            let response: URLResponse
+            do {
+                (actualBytes, response) = try await session.data(from: fileURL)
+            } catch {
+                throw GatewayError.readFailed
+            }
+            guard response.url == fileURL else { throw GatewayError.unexpectedFileURL }
             let http = try #require(response as? HTTPURLResponse)
             try #require((200..<300).contains(http.statusCode) && actualBytes == fileBytes)
             try #require(try store.pendingResults(sourceAppID: PinkhaMiniAppsContext.sourceAppID).isEmpty)

@@ -85,6 +85,10 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var sectionSearch = PinkhaDocumentSectionSearch()
     private(set) var documentSearchVisit = UUID()
     @Published private(set) var sourceLocations = PinkhaDocumentSourceLocations.LoadState()
+    @Published private(set) var sourceRefreshFailure: String?
+    @Published private var sourceRefreshVisit = UUID()
+    private var sourceRefreshAttempt: UUID?
+    private var sourceRefreshTask: Task<Void, Never>?
     @Published private(set) var sourceLocationFailure: String?
     @Published private(set) var outlineKeyboardVisit = UUID()
     @Published private(set) var outlineQuery = ""
@@ -92,11 +96,14 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
     @Published private(set) var filteredOutlineScrollAnchorID: String?
     @Published private(set) var outlineFocus = PinkhaDocumentOutlineFocus()
     @Published private(set) var sectionContents = PinkhaDocumentSectionContents()
+    private(set) var sidebarPresentationID = UUID()
     private(set) var libraryPresentationID = UUID()
     @Published var state: PinkhaSidebarState {
         willSet {
+            if newValue.isPresented != state.isPresented { sidebarPresentationID = UUID() }
             if newValue.page != state.page || newValue.documentFacet != state.documentFacet
                 || newValue.isPresented != state.isPresented {
+                retireSourceRefresh()
                 retireDocumentSearchPresentation(resetScope: newValue.page != .document || !newValue.isPresented)
                 retireSectionLinkReview()
                 retireOutlineKeyboardVisit()
@@ -1624,12 +1631,73 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         changeChapter?(blockID, expanded)
     }
 
+    private var canRefreshSources: Bool {
+        observing && isCurrent() && document.isOpened && state.isPresented
+            && state.page == .document && state.documentFacet == .sources
+    }
+
+    // A rendered button may survive a coalesced close/reopen of the same model.
+    func sourceRefreshAction(_ read: @escaping @MainActor () async throws -> Void)
+        -> @MainActor () -> Task<Void, Never>? {
+        let visit = sourceRefreshVisit
+        return { [weak self] in
+            guard let self, self.sourceRefreshVisit == visit else { return nil }
+            return self.startSourceRefresh(read)
+        }
+    }
+
+    // Claim the attempt in the button action, before the task can be delayed.
+    // Leaving Sources retires it even if the same model immediately reopens.
+    private func startSourceRefresh(_ read: @escaping @MainActor () async throws -> Void) -> Task<Void, Never>? {
+        guard canRefreshSources else { return nil }
+        let attempt = UUID()
+        sourceRefreshAttempt = attempt
+        sourceRefreshTask?.cancel()
+        let task = Task { @MainActor [weak self] in
+            guard self?.sourceRefreshAttempt == attempt else { return }
+            defer {
+                if let self, self.sourceRefreshAttempt == attempt {
+                    self.sourceRefreshAttempt = nil
+                    self.sourceRefreshTask = nil
+                }
+            }
+            guard !Task.isCancelled, self?.canRefreshSources == true else { return }
+            let failure: Error?
+            do {
+                try await read()
+                failure = nil
+            } catch is CancellationError {
+                return
+            } catch {
+                failure = error
+            }
+            guard let self, self.sourceRefreshAttempt == attempt, !Task.isCancelled, self.canRefreshSources else { return }
+            self.sourceRefreshFailure = failure.map { PinkhaAuthoringMessages.message(for: $0) }
+        }
+        sourceRefreshTask = task
+        return task
+    }
+
+    func retireSourceRefresh() {
+        sourceRefreshVisit = UUID()
+        sourceRefreshAttempt = nil
+        sourceRefreshTask?.cancel()
+        sourceRefreshTask = nil
+        if sourceRefreshFailure != nil { sourceRefreshFailure = nil }
+    }
+
     func reportNavigationFailure(_ failure: Error) {
         guard observing, isCurrent() else { return }
         error = PinkhaAuthoringMessages.message(for: failure)
     }
 
+    func retireSidebarPresentation() {
+        sidebarPresentationID = UUID()
+        retireSourceRefresh()
+    }
+
     func invalidate() {
+        retireSidebarPresentation()
         retireOutlineKeyboardVisit()
         libraryPresentationID = UUID()
         documentSearchVisit = UUID()
@@ -1665,6 +1733,7 @@ final class PinkhaAuthoringSidebarModel: ObservableObject {
         // longer rebuild an editable document.
         cancelHeadingDestinationReview()
         guard observing, isCurrent(), document.isOpened else {
+            retireSourceRefresh()
             outlineFocus.invalidate()
             retireSectionContents()
             sectionSearch.reset()
@@ -2045,7 +2114,7 @@ struct PinkhaAuthoringSidebarView: View {
     @Namespace private var rotorNamespace
     var openLibrary: ((PinkhaAuthoringLibraryRenderedAction) -> Void)?
     var openAuthoringAction: ((PinkhaAuthoringAction) -> Void)?
-    var refreshSources: (() async -> Void)?
+    var refreshSources: (@MainActor () async throws -> Void)?
     var close: (() -> Void)?
     var openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)?
     var openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)?
@@ -2057,7 +2126,7 @@ struct PinkhaAuthoringSidebarView: View {
     var libraryNavigationIsAvailable: Bool
 
     init(model: PinkhaAuthoringSidebarModel, openAuthoringAction: ((PinkhaAuthoringAction) -> Void)? = nil,
-         refreshSources: (() async -> Void)? = nil, close: (() -> Void)? = nil,
+         refreshSources: (@MainActor () async throws -> Void)? = nil, close: (() -> Void)? = nil,
          openAssociation: ((PinkhaNativeDocumentAssociation.Request) -> Void)? = nil,
          openBacklinks: ((PinkhaNativeBacklinks.Request) -> Void)? = nil,
          openLinkedDocument: ((PinkhaNativeLinkedDocument.Request) -> Void)? = nil,
@@ -2530,8 +2599,9 @@ struct PinkhaAuthoringSidebarView: View {
             if let openAuthoringAction, model.documentAssociationSession != nil {
                 authoringButton(.sourceSearch, action: openAuthoringAction)
                 if let refreshSources {
+                    let refresh = model.sourceRefreshAction(refreshSources)
                     Button {
-                        Task { await refreshSources() }
+                        _ = refresh()
                     } label: {
                         Label(text("Refresh sources"), systemImage: "arrow.clockwise")
                     }
@@ -2539,6 +2609,9 @@ struct PinkhaAuthoringSidebarView: View {
                     .frame(minHeight: 44)
                     .accessibilityIdentifier("pinkha.authoring.sources.refresh")
                 }
+            }
+            if let failure = model.sourceRefreshFailure {
+                Text(failure).foregroundStyle(Color.Text.secondary).padding()
             }
             if let error = model.error {
                 Text(error).foregroundStyle(Color.Text.secondary).padding()

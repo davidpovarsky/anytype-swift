@@ -11,6 +11,220 @@ import AnytypeCore
 /// No native Context or mounted UIKit permission is fabricated.
 @MainActor
 final class PinkhaAuthoringLibraryNavigationLifetimeTests: XCTestCase {
+    private func sourcesFixture() -> LibraryVisitFixture {
+        let f = LibraryVisitFixture()
+        f.model.state.page = .document
+        f.model.state.documentFacet = .sources
+        return f
+    }
+
+    func testSourceRefreshSuccessClearsOnlyItsOwnFailure() async throws {
+        let f = sourcesFixture()
+        defer { f.finish() }
+        let failure = EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        let failed = try XCTUnwrap(f.model.sourceRefreshAction { throw failure }())
+        await failed.value
+        XCTAssertEqual(f.model.sourceRefreshFailure, PinkhaAuthoringMessages.message(for: failure))
+        XCTAssertNil(f.model.error)
+        f.model.reportNavigationFailure(CocoaError(.fileReadUnknown))
+        let navigation = try XCTUnwrap(f.model.error)
+        let retry = try XCTUnwrap(f.model.sourceRefreshAction {}())
+        await retry.value
+        XCTAssertNil(f.model.sourceRefreshFailure)
+        XCTAssertEqual(f.model.error, navigation)
+    }
+
+    func testSourceRefreshRetiresAcrossFacetPageAndSheetRoundTrips() async throws {
+        let f = sourcesFixture()
+        defer { f.finish() }
+        let model = f.model
+        let transitions: [@MainActor () -> Void] = [
+            { model.state.documentFacet = .outline; model.state.documentFacet = .sources },
+            { model.state.page = .library; model.state.page = .document },
+            { model.state.isPresented = false; model.state.isPresented = true }
+        ]
+        for leaveAndReturn in transitions {
+            let failed = try XCTUnwrap(model.sourceRefreshAction { throw CocoaError(.fileReadUnknown) }())
+            await failed.value
+            XCTAssertNotNil(model.sourceRefreshFailure)
+            leaveAndReturn()
+            XCTAssertNil(model.sourceRefreshFailure)
+            let late = try XCTUnwrap(model.sourceRefreshAction {
+                leaveAndReturn()
+                await Task.yield()
+                throw CocoaError(.fileReadUnknown)
+            }())
+            await late.value
+            XCTAssertTrue(late.isCancelled)
+            XCTAssertNil(model.sourceRefreshFailure)
+            XCTAssertNil(model.error)
+        }
+    }
+
+    func testSourceRefreshRetainedButtonCannotSupersedeFreshVisit() async throws {
+        let f = sourcesFixture()
+        defer { f.finish() }
+        let model = f.model
+        let transitions: [@MainActor () -> Void] = [
+            { model.state.documentFacet = .outline; model.state.documentFacet = .sources },
+            { model.state.page = .library; model.state.page = .document },
+            { model.state.isPresented = false; model.state.isPresented = true }
+        ]
+        for leaveAndReturn in transitions {
+            let retained = model.sourceRefreshAction { XCTFail("Read from retained button") }
+            leaveAndReturn()
+            let current = model.sourceRefreshAction { throw CocoaError(.fileReadUnknown) }
+            let pending = try XCTUnwrap(current())
+            XCTAssertNil(retained())
+            XCTAssertFalse(pending.isCancelled)
+            await pending.value
+            XCTAssertNotNil(model.sourceRefreshFailure)
+        }
+    }
+
+    func testSourceRefreshSurvivesRetainedInspectorSetterAndClose() async throws {
+        let f = sourcesFixture()
+        let replacement = sourcesFixture()
+        defer { f.finish(); replacement.finish() }
+        let old = PinkhaAuthoringSidebarPresentation(f.model)
+        let retainedSetter: @MainActor (Bool) -> Void = { presented in
+            old.withCurrentSidebar(f.model) { $0.state.isPresented = presented }
+        }
+        let retainedClose: @MainActor () -> Void = {
+            old.withCurrentSidebar(f.model) { $0.state.isPresented = false }
+        }
+        old.withCurrentSidebar(replacement.model) { _ in XCTFail("Wrong sidebar") }
+        retainedSetter(false)
+        XCTAssertFalse(f.model.state.isPresented)
+        f.model.state.isPresented = true
+        let fresh = PinkhaAuthoringSidebarPresentation(f.model)
+        let pending = try XCTUnwrap(f.model.sourceRefreshAction { throw CocoaError(.fileReadUnknown) }())
+        retainedSetter(false)
+        retainedClose()
+        XCTAssertTrue(f.model.state.isPresented)
+        XCTAssertFalse(pending.isCancelled)
+        await pending.value
+        XCTAssertNotNil(f.model.sourceRefreshFailure)
+        fresh.withCurrentSidebar(f.model) { $0.state.isPresented = false }
+        XCTAssertFalse(f.model.state.isPresented)
+        XCTAssertNil(f.model.sourceRefreshFailure)
+    }
+
+    func testSourceRefreshCompactReplacementRetiresOnlyPriorPresentation() async throws {
+        let f = sourcesFixture()
+        defer { f.finish() }
+        let model = f.model
+        var compact = PinkhaAuthoringCompactSidebar()
+        let first = UUID()
+        let second = UUID()
+        let originalID = model.sidebarPresentationID
+        let old = PinkhaAuthoringSidebarPresentation(model)
+        let retainedSetter: @MainActor (Bool) -> Void = { presented in
+            old.withCurrentSidebar(model) { $0.state.isPresented = presented }
+        }
+        let retainedClose: @MainActor () -> Void = {
+            old.withCurrentSidebar(model) { $0.state.isPresented = false }
+        }
+        compact.didPresent(first, sidebar: model)
+        compact.didPresent(first, sidebar: model)
+        XCTAssertEqual(model.sidebarPresentationID, originalID)
+        let oldRefresh = model.sourceRefreshAction { XCTFail("Old compact read") }
+        let queued = try XCTUnwrap(oldRefresh())
+        compact.didPresent(second, sidebar: model)
+        XCTAssertNotEqual(model.sidebarPresentationID, originalID)
+        XCTAssertTrue(queued.isCancelled)
+        XCTAssertNil(oldRefresh())
+        let fresh = PinkhaAuthoringSidebarPresentation(model)
+        let pending = try XCTUnwrap(model.sourceRefreshAction { throw CocoaError(.fileReadUnknown) }())
+        compact.didPresent(second, sidebar: model)
+        compact.didDismiss(first, sidebar: model)
+        retainedSetter(false)
+        retainedClose()
+        XCTAssertTrue(model.state.isPresented)
+        XCTAssertFalse(pending.isCancelled)
+        await queued.value
+        await pending.value
+        XCTAssertNotNil(model.sourceRefreshFailure)
+        fresh.withCurrentSidebar(model) { $0.state.isPresented = false }
+        XCTAssertFalse(model.state.isPresented)
+        XCTAssertNil(model.sourceRefreshFailure)
+    }
+
+    func testSourceRefreshReopenRetiresSetterBeforeNextCompactAppearance() async throws {
+        let f = sourcesFixture()
+        defer { f.finish() }
+        let model = f.model
+        var compact = PinkhaAuthoringCompactSidebar()
+        let first = UUID()
+        compact.didPresent(first, sidebar: model)
+        let old = PinkhaAuthoringSidebarPresentation(model)
+        model.state.isPresented = false
+        model.state.isPresented = true
+        let reopened = model.sidebarPresentationID
+        let pending = try XCTUnwrap(model.sourceRefreshAction { throw CocoaError(.fileReadUnknown) }())
+        old.withCurrentSidebar(model) { $0.state.isPresented = false }
+        compact.didDismiss(first, sidebar: model)
+        compact.didPresent(UUID(), sidebar: model)
+        XCTAssertTrue(model.state.isPresented)
+        XCTAssertEqual(model.sidebarPresentationID, reopened)
+        XCTAssertFalse(pending.isCancelled)
+        await pending.value
+        XCTAssertNotNil(model.sourceRefreshFailure)
+    }
+
+    func testSourceRefreshRetiresBeforeQueuedReadStarts() async throws {
+        let f = sourcesFixture()
+        defer { f.finish() }
+        let queued = try XCTUnwrap(f.model.sourceRefreshAction { XCTFail("Read from retired visit") }())
+        f.model.state.isPresented = false
+        f.model.state.isPresented = true
+        await queued.value
+        XCTAssertTrue(queued.isCancelled)
+    }
+
+    func testSourceRefreshSupersededFailureAndSuccessCannotPublish() async throws {
+        let f = sourcesFixture()
+        defer { f.finish() }
+        // Complete the replacement before returning from the old read, even
+        // when that read ignores cancellation. No scheduler timing assumption.
+        let lateFailure = try XCTUnwrap(f.model.sourceRefreshAction {
+            let retry = try XCTUnwrap(f.model.sourceRefreshAction {}())
+            await retry.value
+            throw CocoaError(.fileReadUnknown)
+        }())
+        await lateFailure.value
+        XCTAssertTrue(lateFailure.isCancelled)
+        XCTAssertNil(f.model.sourceRefreshFailure)
+        let lateSuccess = try XCTUnwrap(f.model.sourceRefreshAction {
+            let retry = try XCTUnwrap(f.model.sourceRefreshAction { throw CocoaError(.fileReadUnknown) }())
+            await retry.value
+        }())
+        await lateSuccess.value
+        XCTAssertTrue(lateSuccess.isCancelled)
+        XCTAssertNotNil(f.model.sourceRefreshFailure)
+    }
+
+    func testSourceRefreshRejectsOwnerLossAndInvalidation() async throws {
+        let f = sourcesFixture()
+        defer { f.finish() }
+        let stale = try XCTUnwrap(f.model.sourceRefreshAction {
+            f.authority.current = false
+            throw CocoaError(.fileReadUnknown)
+        }())
+        await stale.value
+        XCTAssertNil(f.model.sourceRefreshFailure)
+        XCTAssertNil(f.model.sourceRefreshAction { XCTFail("Owner lost") }())
+        f.authority.current = true
+        let cancelled = try XCTUnwrap(f.model.sourceRefreshAction {
+            f.model.invalidate()
+            throw CancellationError()
+        }())
+        await cancelled.value
+        XCTAssertTrue(cancelled.isCancelled)
+        XCTAssertNil(f.model.sourceRefreshFailure)
+        XCTAssertNil(f.model.sourceRefreshAction { XCTFail("Owner invalidated") }())
+    }
+
     func testActualPresentationRetiresBeforeItsCompletionIsForwarded() throws {
         let presentation = PinkhaAuthoringOverlayPresentation()
         XCTAssertFalse(presentation.hasAppeared)

@@ -184,6 +184,47 @@ struct PinkhaAuthoringLibraryNavigation {
     }
 }
 
+/// Captured when the inspector binding or close button is rendered. A logical
+/// close/reopen can reuse both the model and the compact appearance controller.
+@MainActor
+struct PinkhaAuthoringSidebarPresentation {
+    private weak var sidebar: PinkhaAuthoringSidebarModel?
+    private let id: UUID?
+
+    init(_ sidebar: PinkhaAuthoringSidebarModel?) {
+        self.sidebar = sidebar
+        id = sidebar?.sidebarPresentationID
+    }
+
+    func withCurrentSidebar(_ current: PinkhaAuthoringSidebarModel?, perform: (PinkhaAuthoringSidebarModel) -> Void) {
+        guard let sidebar, current === sidebar, sidebar.sidebarPresentationID == id else { return }
+        perform(sidebar)
+    }
+}
+
+/// A new compact controller can replace the visible sheet without an
+/// intervening isPresented change. Keep the last weak snapshot across a
+/// dismissal, since UIKit may deliver that completion before the next appear.
+@MainActor
+struct PinkhaAuthoringCompactSidebar {
+    private var appearanceID: UUID?
+    private var presentation: PinkhaAuthoringSidebarPresentation?
+
+    mutating func didPresent(_ id: UUID, sidebar: PinkhaAuthoringSidebarModel?) {
+        guard id != appearanceID else { return }
+        presentation?.withCurrentSidebar(sidebar) { current in
+            if current.state.isPresented { current.retireSidebarPresentation() }
+        }
+        appearanceID = id
+        presentation = PinkhaAuthoringSidebarPresentation(sidebar)
+    }
+
+    func didDismiss(_ id: UUID, sidebar: PinkhaAuthoringSidebarModel?) {
+        guard id == appearanceID else { return }
+        presentation?.withCurrentSidebar(sidebar) { $0.retireSourceRefresh() }
+    }
+}
+
 /// Presentation lifetime only. The original editor retains its document, input,
 /// navigation and write owner; this host observes them without creating another.
 @MainActor
@@ -212,6 +253,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     private var sidebarSubscription: AnyCancellable?
     private var scrollSubscriptions = Set<AnyCancellable>()
     private var overlayPresented = false
+    private var sourceOverlay = PinkhaAuthoringCompactSidebar()
     private var pendingAuthoringAction: PinkhaAuthoringAction?
     private var navigationTask: Task<Void, Never>?
     private var navigationEpoch: UInt64 = 0
@@ -495,7 +537,10 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
 
     /// Identity comes from the compact inspector appearance.
     func overlayDidPresent(_ presentationID: UUID) {
-        if libraryNavigation.activeOverlayID != presentationID { retireLibraryNavigation() }
+        if libraryNavigation.activeOverlayID != presentationID {
+            sourceOverlay.didPresent(presentationID, sidebar: sidebar)
+            retireLibraryNavigation()
+        }
         libraryNavigation.overlayDidPresent(presentationID)
         overlayDidPresent()
     }
@@ -503,6 +548,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
     /// Old or duplicate sheet callbacks cannot consume a newer presentation.
     func overlayDidDismiss(_ presentationID: UUID) {
         guard libraryNavigation.overlayDidDismiss(presentationID) else { return }
+        sourceOverlay.didDismiss(presentationID, sidebar: sidebar)
         if let pending = libraryNavigation.pendingSearch {
             overlayPresented = false
             openLibrarySearchIfCurrent(id: pending.id, dismissedOverlayID: presentationID)
@@ -531,20 +577,28 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
         }
     }
 
-    func refreshSources() async {
-        guard scopeIsCurrent(), !inspectorPresented, let editor, let sidebar,
-              let controller = PinkhaAuthoringCoordinator.makeController(from: editor) else { return }
-        do { try await controller.refreshSources() }
-        catch is CancellationError {}
-        catch {
-            guard scopeIsCurrent(), self.sidebar === sidebar,
-                  sidebar.state.isPresented, sidebar.state.documentFacet == .sources else { return }
-            sidebar.reportNavigationFailure(error)
+    func sourceRefreshRead(in source: PinkhaAuthoringSidebarModel) -> @MainActor () async throws -> Void {
+        let current = { @MainActor [weak self, weak source] in
+            guard let self, let source else { return false }
+            return self.scopeIsCurrent() && !self.inspectorPresented && self.sidebar === source
+        }
+        return { [weak self] in
+            guard current(), let editor = self?.editor,
+                  let controller = PinkhaAuthoringCoordinator.makeController(from: editor) else {
+                throw CancellationError()
+            }
+            do { try await controller.refreshSources() }
+            catch {
+                guard current() else { throw CancellationError() }
+                throw error
+            }
+            guard current() else { throw CancellationError() }
         }
     }
 
     func inspectorDidChange(_ presented: Bool) {
         guard presented else { return }
+        mountedSidebar?.retireSidebarPresentation()
         retireLibraryNavigation()
         navigationTask?.cancel(); navigationEpoch &+= 1
         pendingNavigation = nil; pendingAuthoringAction = nil
@@ -901,6 +955,7 @@ final class PinkhaAuthoringNativeHostModel: ObservableObject {
 
     private func detach() {
         libraryRequestContext = nil
+        sourceOverlay = PinkhaAuthoringCompactSidebar()
         libraryNavigation.detach()
         navigationTask?.cancel(); navigationTask = nil; navigationEpoch &+= 1
         pendingNavigation = nil
@@ -946,15 +1001,24 @@ struct PinkhaAuthoringNativeHost<Content: View>: View {
     }
 
     var body: some View {
+        let presentation = PinkhaAuthoringSidebarPresentation(model.sidebar)
         content
             .inspector(isPresented: Binding(
                 get: { model.sidebarPresented && !model.inspectorPresented },
-                set: { if !model.inspectorPresented { model.sidebarPresented = $0 } }
+                set: { presented in
+                    guard !model.inspectorPresented else { return }
+                    presentation.withCurrentSidebar(model.sidebar) { $0.state.isPresented = presented }
+                }
             )) {
                 if let sidebar = model.sidebar {
+                    let closePresentation = PinkhaAuthoringSidebarPresentation(sidebar)
                     PinkhaAuthoringSidebarView(model: sidebar,
                         openAuthoringAction: { model.openAuthoringAction($0) },
-                        refreshSources: { await model.refreshSources() }, close: { model.hideSidebar() },
+                        refreshSources: model.sourceRefreshRead(in: sidebar),
+                        close: {
+                            guard !model.inspectorPresented else { return }
+                            closePresentation.withCurrentSidebar(model.sidebar) { _ in model.hideSidebar() }
+                        },
                         openAssociation: { model.openDocumentAssociation($0) },
                         openBacklinks: { model.openBacklinks($0) },
                         openLinkedDocument: { model.openLinkedDocument($0) },
