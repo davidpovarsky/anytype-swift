@@ -3,6 +3,7 @@ import LocalAuthentication
 import Foundation
 
 public protocol KeychainStoreProtocol: AnyObject, Sendable {
+    func insertItem(item: String, queryable: SecureStoreQueryable) throws
     func storeItem(item: String, queryable: SecureStoreQueryable) throws
     func retreiveItem(queryable: SecureStoreQueryable) throws -> String
     func contains(queryable: SecureStoreQueryable) -> Bool
@@ -15,6 +16,14 @@ public final class KeychainStore: KeychainStoreProtocol {
     // MARK: - Public methods
     public init() {}
     
+    /// Insert only. Enrollment must never replace an existing vault credential.
+    public func insertItem(item: String, queryable: SecureStoreQueryable) throws {
+        var query = queryable.query
+        query[String(kSecValueData)] = Data(item.utf8)
+        let status = SecItemAdd(query as CFDictionary, nil)
+        guard status == errSecSuccess else { throw KeychainError.keychainError(status: status) }
+    }
+
     /// Add item (password, key, certificate, etc.) to keychain
     ///
     /// - Parameters:

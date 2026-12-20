@@ -16,6 +16,9 @@ final class PrimaryAuthViewModel {
     // MARK: - State
     @ObservationIgnored
     private let state = JoinFlowState()
+    @ObservationIgnored private var completedAccountID: String?
+    @ObservationIgnored @Injected(\.basicUserInfoStorage)
+    private var userInfo: any BasicUserInfoStorageProtocol
 
     // MARK: - Private
     @ObservationIgnored
@@ -57,11 +60,8 @@ final class PrimaryAuthViewModel {
     }
     
     func onJoinButtonTap() {
-        if state.mnemonic.isEmpty {
-            createAccountTaskId = UUID().uuidString
-        } else {
-            onSuccess()
-        }
+        guard !inProgress, createAccountTaskId == nil else { return }
+        createAccountTaskId = UUID().uuidString
     }
     
     func onLoginButtonTap() {
@@ -84,16 +84,42 @@ final class PrimaryAuthViewModel {
         inProgress = true
         
         do {
-            state.mnemonic = try await authService.createWallet()
+            if let completedAccountID {
+                // Back from the original Join flow may only resume that same vault.
+                guard userInfo.usersId.utf8.elementsEqual(completedAccountID.utf8) else {
+                    throw OriginalAuthFlowError.busy
+                }
+                try seedService.verifyEnrollmentSeed(state.mnemonic)
+                onSuccess()
+                return
+            }
+            guard userInfo.usersId.isEmpty else { throw OriginalAuthFlowError.busy }
+            if state.mnemonic.isEmpty {
+                state.mnemonic = try await authService.createWallet()
+            }
+            try Task.checkCancellation()
+            guard userInfo.usersId.isEmpty else { throw OriginalAuthFlowError.busy }
+            // AccountCreate publishes userId before subscriptions finish. Never start
+            // that RPC until the original Keychain can read this wallet back.
+            try seedService.persistEnrollmentSeed(state.mnemonic)
+            try Task.checkCancellation()
             let iconOption = IconColorStorage.randomOption()
             let account = try await authService.createAccount(
                 name: "",
                 iconOption: iconOption,
                 imagePath: ""
             )
+            guard !account.id.isEmpty, userInfo.usersId.utf8.elementsEqual(account.id.utf8) else {
+                throw OriginalAuthFlowError.busy
+            }
+            completedAccountID = account.id
             await pushNotificationsPermissionService.registerForRemoteNotificationsIfNeeded()
             try await setDefaultSpaceInfo(account.info.accountSpaceId, iconOption: iconOption)
-            try? seedService.saveSeed(state.mnemonic)
+            try Task.checkCancellation()
+            guard userInfo.usersId.utf8.elementsEqual(account.id.utf8) else {
+                throw OriginalAuthFlowError.busy
+            }
+            try seedService.verifyEnrollmentSeed(state.mnemonic)
             
             onSuccess()
         } catch {
