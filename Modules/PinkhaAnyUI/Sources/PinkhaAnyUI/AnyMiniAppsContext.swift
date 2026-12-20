@@ -4,6 +4,7 @@ import UIKit
 import PinkhaAnyEngine
 import PinkhaAnyHost
 import PinkhaAnyIntegration
+import PinkhaHanlinCore
 import PinkhaHanlinUI
 import HanlinMiniAppsBridge
 
@@ -80,11 +81,30 @@ enum AnyMiniAppsCodec {
     }
 
     @MainActor
+    static func returnTarget(_ request: MiniAppInvocation) -> PinkhaMiniAppsReturnQueue.Target? {
+        guard request.source.appID == AnyMiniAppsCodec.sourceAppID,
+              PinkhaMiniAppsEngineScope.any.matches(request.source),
+              let account = request.source.metadata["anytype.accountID"],
+              let space = request.source.metadata["anytype.spaceID"],
+              let object = request.source.documentID,
+              !account.isEmpty, !space.isEmpty, AnyEditorBlock.validID(object) else { return nil }
+        return .init(requestID: request.id, engineID: PinkhaMiniAppsEngineScope.any.rawValue,
+                     accountID: account, spaceID: space, documentID: object, sceneID: request.source.sceneID)
+    }
+
+    @MainActor
     static func matches(_ request: MiniAppInvocation, document: AnyDocumentPresentation) -> Bool {
-        request.source.appID == sourceAppID && PinkhaMiniAppsEngineScope.any.matches(request.source) &&
-        request.source.metadata["anytype.accountID"]?.utf8.elementsEqual(document.workspace.accountID.utf8) == true &&
-        request.source.metadata["anytype.spaceID"]?.utf8.elementsEqual(document.workspace.spaceID.utf8) == true &&
-        request.source.documentID?.utf8.elementsEqual(document.objectID.utf8) == true
+        guard let target = returnTarget(request) else { return false }
+        return matches(target, document: document)
+    }
+
+    @MainActor
+    static func matches(_ target: PinkhaMiniAppsReturnQueue.Target, document: AnyDocumentPresentation) -> Bool {
+        let editor = document.surface as? AnyNativeEditorController
+        return target.matchesEditor(engineID: PinkhaMiniAppsEngineScope.any.rawValue,
+                                    accountID: document.workspace.accountID, spaceID: document.workspace.spaceID,
+                                    documentID: document.objectID,
+                                    sceneID: editor?.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier)
     }
 }
 

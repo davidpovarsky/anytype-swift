@@ -23,7 +23,7 @@ public final class AnyMiniAppsReturnRouter {
               let id = MiniAppBridgeStore.requestID(from: url),
               let store = try? MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared"),
               let request = try? store.request(id: id),
-              let target = returnTarget(request),
+              let target = AnyMiniAppsCodec.returnTarget(request),
               returns.retain(target) else { return false }
         requestID = id
         revision &+= 1
@@ -59,7 +59,7 @@ public final class AnyMiniAppsReturnRouter {
     func didHandle(_ request: MiniAppInvocation, document: AnyDocumentPresentation) {
         guard AnyMiniAppsCodec.matches(request, document: document),
               (try? document.requireMounted(document.mountedOwnerID)) != nil,
-              let target = returnTarget(request) else { return }
+              let target = AnyMiniAppsCodec.returnTarget(request) else { return }
         let removed = returns.didReachEditor(target)
         let another = returns.pending(engineID: target.engineID, accountID: target.accountID, spaceID: target.spaceID)
             .contains { $0.documentID.utf8.elementsEqual(target.documentID.utf8) }
@@ -71,7 +71,7 @@ public final class AnyMiniAppsReturnRouter {
     func request(for target: PinkhaMiniAppsReturnQueue.Target) -> MiniAppInvocation? {
         guard let store = try? MiniAppBridgeStore(appGroupIdentifier: "group.com.itorah.shared"),
               let request = try? store.request(id: target.requestID),
-              returnTarget(request) == target else { return nil }
+              AnyMiniAppsCodec.returnTarget(request) == target else { return nil }
         return request
     }
 
@@ -84,23 +84,12 @@ public final class AnyMiniAppsReturnRouter {
         guard let target = returns.nextNavigation(engineID: PinkhaMiniAppsEngineScope.any.rawValue,
                                                   accountID: accountID, spaceID: spaceID, ready: true),
               let request = try? store.request(id: target.requestID),
-              returnTarget(request) == target else { return nil }
+              AnyMiniAppsCodec.returnTarget(request) == target else { return nil }
         return target
     }
 
-    private func returnTarget(_ request: MiniAppInvocation) -> PinkhaMiniAppsReturnQueue.Target? {
-        guard request.source.appID == AnyMiniAppsCodec.sourceAppID,
-              PinkhaMiniAppsEngineScope.any.matches(request.source),
-              let account = request.source.metadata["anytype.accountID"],
-              let space = request.source.metadata["anytype.spaceID"],
-              let object = request.source.documentID,
-              !account.isEmpty, !space.isEmpty, AnyEditorBlock.validID(object) else { return nil }
-        return .init(requestID: request.id, engineID: PinkhaMiniAppsEngineScope.any.rawValue,
-                     accountID: account, spaceID: space, documentID: object, sceneID: request.source.sceneID)
-    }
-
     private func wasAcknowledged(_ target: PinkhaMiniAppsReturnQueue.Target, store: MiniAppBridgeStore) -> Bool {
-        guard let request = try? store.request(id: target.requestID), returnTarget(request) == target,
+        guard let request = try? store.request(id: target.requestID), AnyMiniAppsCodec.returnTarget(request) == target,
               (try? store.result(id: target.requestID)) != nil,
               let pending = try? store.pendingResults(sourceAppID: request.source.appID) else { return false }
         return !pending.contains { $0.requestID == target.requestID }
@@ -204,17 +193,10 @@ final class AnyNativeMiniAppsCoordinator {
 
     func consumeReturning(_ target: PinkhaMiniAppsReturnQueue.Target) {
         guard let request = AnyMiniAppsReturnRouter.shared.request(for: target) else { return }
-        let entries = registrations.values.filter { entry in
+        let entry = registrations.values.first { entry in
             guard let document = entry.document,
-                  (try? require(entry, document: document)) != nil,
-                  target.matches(engineID: PinkhaMiniAppsEngineScope.any.rawValue,
-                                 accountID: document.workspace.accountID, spaceID: document.workspace.spaceID,
-                                 documentID: document.objectID) else { return false }
-            return true
-        }
-        let entry = entries.first {
-            let scene = ($0.document?.surface as? AnyNativeEditorController)?.viewIfLoaded?.window?.windowScene
-            return target.sceneID == nil || scene?.session.persistentIdentifier == target.sceneID
+                  (try? require(entry, document: document)) != nil else { return false }
+            return AnyMiniAppsCodec.matches(target, document: document)
         }
         guard let entry, let document = entry.document else { return }
         if entry.deferred.contains(target.requestID) {
@@ -235,9 +217,8 @@ final class AnyNativeMiniAppsCoordinator {
         if reviewDeferred { entry.deferred.removeAll() }
         for result in pending {
             guard !entry.deferred.contains(result.requestID), let request = try? store.request(id: result.requestID),
-                  AnyMiniAppsCodec.matches(request, document: document),
-                  request.source.sceneID == nil ||
-                      editor.viewIfLoaded?.window?.windowScene?.session.persistentIdentifier == request.source.sceneID
+                  request.id == result.requestID,
+                  AnyMiniAppsCodec.matches(request, document: document)
             else { continue }
             if result.status == .success && result.operation != .display && result.operation != .custom
                 && !document.canMutate { continue }
@@ -251,7 +232,7 @@ final class AnyNativeMiniAppsCoordinator {
                     }
                 }
                 do {
-                    try await validateRead(entry, document: document)
+                    try await validateRead(entry, document: document, request: request)
                     if result.status == .cancelled ||
                         (result.status == .success && result.operation == .display &&
                          result.items.isEmpty && result.message?.isEmpty != false) {
@@ -273,7 +254,7 @@ final class AnyNativeMiniAppsCoordinator {
                                         }
                                     }
                                     do {
-                                        try await self.validateRead(entry, document: document)
+                                        try await self.validateRead(entry, document: document, request: request)
                                         _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)
                                         AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
                                         handledResult = true
@@ -293,6 +274,9 @@ final class AnyNativeMiniAppsCoordinator {
                                 cancelTitle: AnyUIErrorText.text("שמירה לבדיקה מאוחרת", "Keep for later"))
                             entry.confirmation = nil
                             try require(entry, document: document)
+                            guard AnyMiniAppsCodec.matches(request, document: document) else {
+                                throw MiniAppBridgeError.wrongSource
+                            }
                             guard approved else {
                                 entry.deferred.insert(result.requestID)
                                 AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
@@ -330,11 +314,13 @@ final class AnyNativeMiniAppsCoordinator {
         try document.requireMounted(entry.owner)
     }
 
-    private func validateRead(_ entry: Registration, document: AnyDocumentPresentation) async throws {
+    private func validateRead(_ entry: Registration, document: AnyDocumentPresentation,
+                              request: MiniAppInvocation) async throws {
         try require(entry, document: document)
         let store = document.documents, id = document.objectID
         _ = try await document.nativeSession.perform { try await store.read(objectID: id, lease: $0) }
         try require(entry, document: document)
+        guard AnyMiniAppsCodec.matches(request, document: document) else { throw MiniAppBridgeError.wrongSource }
     }
 }
 

@@ -119,6 +119,24 @@ struct PinkhaMiniAppsReturnQueueTests {
                         document: "document-a", scene: "scene-b"))
     }
 
+    @Test func anyResultStaysPendingWhenEditorMovesBetweenScenes() {
+        let queue = PinkhaMiniAppsReturnQueue()
+        let callback = target(engine: "any")
+        #expect(queue.retain(callback))
+        #expect(queue.beginNavigation(callback))
+        func matches(_ scene: String?) -> Bool {
+            callback.matchesEditor(engineID: "any", accountID: "account-a",
+                                   spaceID: "space-a", documentID: "document-a", sceneID: scene)
+        }
+        #expect(matches("scene-a"))
+        #expect(!matches("scene-b"))
+        #expect(!matches(nil))
+        #expect(queue.pending(engineID: "any", accountID: "account-a", spaceID: "space-a") == [callback])
+        #expect(matches("scene-a"))
+        #expect(queue.didReachEditor(callback))
+        #expect(!queue.didReachEditor(callback))
+    }
+
     @Test func malformedSceneCannotBlockFollowingReturns() {
         let queue = PinkhaMiniAppsReturnQueue()
         #expect(!queue.retain(target(scene: "")))

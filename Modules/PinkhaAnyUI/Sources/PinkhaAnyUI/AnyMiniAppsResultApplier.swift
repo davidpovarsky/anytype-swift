@@ -17,7 +17,14 @@ enum AnyMiniAppsResultApplier {
         let workspace = document.workspace, objectID = document.objectID
         let documents = document.documents, client = document.client
         let journal = try AnyMiniAppsJournal(request: request, result: result, workspace: workspace, objectID: objectID)
-        let preserved = try await document.performMiniAppsMutation { lease, authorize in
+        let preserved = try await document.performMiniAppsMutation { lease, validateMutation in
+            let authorize: @Sendable () async throws -> Void = {
+                try await validateMutation()
+                guard await AnyMiniAppsCodec.matches(request, document: document) else {
+                    throw MiniAppBridgeError.wrongSource
+                }
+            }
+            try await authorize()
             var record: AnyMiniAppsJournalRecord
             if let existing = try journal.load() { record = existing }
             else {
