@@ -55,17 +55,17 @@ public struct T5ExpandedRelatedDocumentsQuery: Sendable {
             guard page.count <= limit else { throw T5SpaceRelatedDocumentsError.paginationDidNotAdvance }
             if page.isEmpty { return collector.snapshot }
 
-            let previousCount = seen.count
             for candidate in page {
                 try Task.checkCancellation()
                 let objectID = candidate.document.objectID
-                guard !objectID.isEmpty, seen.insert(objectID).inserted else { continue }
+                guard !objectID.isEmpty, seen.insert(objectID).inserted else {
+                    throw T5SpaceRelatedDocumentsError.paginationDidNotAdvance
+                }
                 try await collector.append(
                     document: candidate.document, graph: candidate.graph,
                     nativeRelatedVersion: candidate.nativeRelatedVersion
                 )
             }
-            guard seen.count > previousCount else { throw T5SpaceRelatedDocumentsError.paginationDidNotAdvance }
             if page.count < limit { return collector.snapshot }
         }
         let result = collector.snapshot

@@ -6,6 +6,16 @@ import Testing
 struct T5SpaceRelatedDocumentsQueryTests {
     let source = T5SourceIdentity(providerID: "sefaria", canonicalReference: "Genesis 3:3")
 
+    @Test func shortPageRepeatingAnExcludedDocumentCannotCompleteTheQuery() async throws {
+        let first = [row("A"), row("B"), row("C")]
+        let second = [first[0], row("D")]
+        await #expect(throws: T5SpaceRelatedDocumentsError.paginationDidNotAdvance) {
+            try await T5SpaceRelatedDocumentsQuery(pageSize: 3).execute(spaceID: "space", source: source) { excluded, _ in
+                excluded.isEmpty ? first : second
+            }
+        }
+    }
+
     @Test func canonicalIdentityUsesProviderKindAndUTF8Normalization() {
         #expect(source.indexValue == "torah1|3:ref|7:sefaria|11:Genesis 3:3")
         var item = source.item

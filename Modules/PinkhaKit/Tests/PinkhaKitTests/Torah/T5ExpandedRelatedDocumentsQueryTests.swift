@@ -6,6 +6,18 @@ import Testing
 struct T5ExpandedRelatedDocumentsQueryTests {
     private let source = T5SourceIdentity(providerID: "sefaria", canonicalReference: "Genesis 3:3")
 
+    @Test func shortPageRepeatingAnExcludedDocumentCannotCompleteTheQuery() async throws {
+        let first = [try await candidate("A"), try await candidate("B"), try await candidate("C")]
+        let pages = Pages([first, [first[0], try await candidate("D", blocks: ["verse"])]])
+        await #expect(throws: T5SpaceRelatedDocumentsError.paginationDidNotAdvance) {
+            try await T5ExpandedRelatedDocumentsQuery(pageSize: 3).execute(
+                spaceID: "S", source: source, capability: .verified
+            ) { excluded, limit in
+                await pages.fetch(excluded, limit)
+            }
+        }
+    }
+
     @Test func unavailableRuntimeDoesNotQueryEvenWhenRowsWouldAdvertiseVersionOne() async throws {
         let row = try await candidate("document", blocks: ["quoted"], role: .sourceQuote)
         let pages = Pages([[row]])

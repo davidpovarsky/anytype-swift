@@ -112,9 +112,10 @@ public struct T5SpaceRelatedDocumentsQuery: Sendable {
             if page.isEmpty {
                 return .init(matches: sorted(matches), isTruncated: false, hasStaleCandidates: stale)
             }
-            let previousCount = seen.count
             for document in page {
-                guard !document.objectID.isEmpty, seen.insert(document.objectID).inserted else { continue }
+                guard !document.objectID.isEmpty, seen.insert(document.objectID).inserted else {
+                    throw T5SpaceRelatedDocumentsError.paginationDidNotAdvance
+                }
                 guard document.spaceID == spaceID, document.isEligible else { stale = true; continue }
                 guard document.isProjectionReady else { stale = true; continue }
                 let ids = Set(document.records.filter {
@@ -124,7 +125,6 @@ public struct T5SpaceRelatedDocumentsQuery: Sendable {
                 guard !ids.isEmpty else { stale = true; continue }
                 matches.append(.init(document: document, associationIDs: ids))
             }
-            guard seen.count > previousCount else { throw T5SpaceRelatedDocumentsError.paginationDidNotAdvance }
             if page.count < limit {
                 return .init(matches: sorted(matches), isTruncated: false, hasStaleCandidates: stale)
             }
