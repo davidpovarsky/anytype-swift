@@ -3,7 +3,7 @@
 <!-- code-atlas-live-sync-20261221 -->
 ## קטלוג חי לענף הנוכחי (`develop`)
 
-- **מאגר:** `davidpovarsky/anytype-swift` · **ענף:** `develop` · **בסיס מסונכרן:** `81293d257e33` · **תאריך סנכרון:** `2026-12-21`
+- **מאגר:** `davidpovarsky/anytype-swift` · **ענף:** `develop` · **בסיס מסונכרן:** `23eb77914d35` · **תאריך סנכרון:** `2026-12-21`
 - **סה״כ נתיבים במעקב (אחרי ניקיון):** `5,770` · **תיקיות קוד:** `970`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
