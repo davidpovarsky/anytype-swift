@@ -1,14 +1,14 @@
 # Pinkha · יישום Anytype
 
 <!-- code-atlas-live-sync-20261221 -->
-## קטלוג חי לענף הנוכחי (`codex/chatgpt-wave15-cov03-1221682605631152`)
+## קטלוג חי לענף הנוכחי (`upstream-sync/anytype-swift-20261222`)
 
-- **מאגר:** `davidpovarsky/anytype-swift` · **ענף:** `codex/chatgpt-wave15-cov03-1221682605631152` · **בסיס מסונכרן:** `0b179457cd0d` · **תאריך סנכרון:** `2026-12-21`
-- **סה״כ נתיבים במעקב (אחרי ניקיון):** `17,402` · **תיקיות קוד:** `2,331`
+- **מאגר:** `davidpovarsky/anytype-swift` · **ענף:** `upstream-sync/anytype-swift-20261222` · **בסיס מסונכרן:** `a5f2c1ddffe2` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `17,410` · **תיקיות קוד:** `2,331`
 - **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
 - **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
 
-### עץ ברמה העליונה (codex/chatgpt-wave15-cov03-1221682605631152)
+### עץ ברמה העליונה (upstream-sync/anytype-swift-20261222)
 
 ```text
   .agents/  (16)
@@ -43,7 +43,7 @@
   Libraryfile
   Makefile
   MiniApps/  (6)
-  Modules/  (4412)
+  Modules/  (4420)
   NativeApp/  (12)
   PROJECT_BOARD.md
   PinkhaStage1Acceptance/  (15)
@@ -57,16 +57,16 @@
   source-carriers/  (136)
 ```
 
-### התפלגות נתיבים (codex/chatgpt-wave15-cov03-1221682605631152)
+### התפלגות נתיבים (upstream-sync/anytype-swift-20261222)
 
 | סוג משוער | כמות | דוגמאות |
 |---|---:|---|
 | שירותים וליבה | 5404 | `.claude/skills/ios-simulator-skill/scripts/privacy_manager.py` · `Anytype/Sources/ApplicationLayer/AppConfigurators/Configurators/GlobalServicesConfiguration.swift` |
 | משאבים ונכסים | 3512 | `.claude/hooks/skill-rules.json` · `.claude/logs/.gitignore` |
 | מסכים וממשק | 2639 | `.claude/skills/ios-simulator-skill/scripts/common/screenshot_utils.py` · `.claude/skills/ios-simulator-skill/scripts/screen_mapper.py` |
-| מימוש | 2386 | `.claude/hooks/bash-safety-guard.sh` · `.claude/hooks/branch-protection-pre-edit.sh` |
+| מימוש | 2391 | `.claude/hooks/bash-safety-guard.sh` · `.claude/hooks/branch-protection-pre-edit.sh` |
 | בדיקות | 1296 | `AnyTypeTests/Chat/ChatInputLinkParserTests.swift` · `AnyTypeTests/Chat/DiscussionMessageCountObserverTests.swift` |
-| מודלים וחוזים | 1053 | `Anytype/Sources/ApplicationLayer/AppSceneHandler/AppSceneUrlHandlerModifierModel.swift` · `Anytype/Sources/Models/BlockFields+Fields.swift` |
+| מודלים וחוזים | 1056 | `Anytype/Sources/ApplicationLayer/AppSceneHandler/AppSceneUrlHandlerModifierModel.swift` · `Anytype/Sources/Models/BlockFields+Fields.swift` |
 | תיעוד | 770 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
 | בנייה וכלים | 342 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
 <!-- /code-atlas-live-sync-20261221 -->

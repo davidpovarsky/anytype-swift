@@ -1,15 +1,15 @@
-# anytype-swift · מפת תיקיות מימוש חיה (codex/chatgpt-wave15-cov03-1221682605631152)
+# anytype-swift · מפת תיקיות מימוש חיה (upstream-sync/anytype-swift-20261222)
 
-[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `codex/chatgpt-wave15-cov03-1221682605631152` · גרסה `0b179457cd` · סונכרן `2026-12-21`
+[חזרה ל־CODE_ATLAS](../../../CODE_ATLAS.md) · ענף `upstream-sync/anytype-swift-20261222` · גרסה `a5f2c1ddff` · סונכרן `2026-12-21`
 
 | תיקייה | קובצי קוד | תחומים | דוגמה |
 |---|---:|---|---|
-| `Modules/ProtobufMessages/Sources/Protocol/Commands` | 398 | בדיקות · מודלים וחוזים · מימוש | `Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Empty.swift` |
-| `Modules/ProtobufMessages/Sources/Protocol/Models` | 197 | בדיקות · מודלים וחוזים · מסכים וממשק | `Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_Account.Auth.AppGrant.Perm.swift` |
+| `Modules/ProtobufMessages/Sources/Protocol/Commands` | 401 | בדיקות · מודלים וחוזים · מימוש | `Modules/ProtobufMessages/Sources/Protocol/Commands/Anytype_Empty.swift` |
+| `Modules/ProtobufMessages/Sources/Protocol/Models` | 200 | בדיקות · מודלים וחוזים · מסכים וממשק | `Modules/ProtobufMessages/Sources/Protocol/Models/Anytype_Model_Account.Auth.AppGrant.Perm.swift` |
 | `Tools/PinkhaSimulatorGate` | 137 | מודלים וחוזים · מימוש · מסכים וממשק | `Tools/PinkhaSimulatorGate/coherent_cleanup_snapshot.py` |
 | `Modules/PinkhaAnyHost/Sources/PinkhaAnyHost` | 114 | מודלים וחוזים · מימוש · שירותים וליבה | `Modules/PinkhaAnyHost/Sources/PinkhaAnyHost/AnyApplicationSession.swift` |
 | `Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests` | 112 | בדיקות | `Modules/PinkhaAnyHost/Tests/PinkhaAnyHostTests/AnyCreationDispatchOwnershipTests.swift` |
-| `Modules/ProtobufMessages/Sources/Protocol/Events` | 94 | מודלים וחוזים · מימוש · מסכים וממשק | `Modules/ProtobufMessages/Sources/Protocol/Events/Anytype_Event.Account.Config.swift` |
+| `Modules/ProtobufMessages/Sources/Protocol/Events` | 96 | מודלים וחוזים · מימוש · מסכים וממשק | `Modules/ProtobufMessages/Sources/Protocol/Events/Anytype_Event.Account.Config.swift` |
 | `AnytypeTests/Pinkha` | 71 | בדיקות | `AnytypeTests/Pinkha/AnyHanlinAtomicSaveBodyTests.swift` |
 | `AnytypeTests` | 67 | בדיקות | `AnytypeTests/AnytypeAudioPlayerNotificationOwnershipTests.swift` |
 | `Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring` | 67 | בדיקות | `Modules/PinkhaKit/Tests/PinkhaKitTests/Authoring/PinkhaAuthoringExportTests.swift` |
