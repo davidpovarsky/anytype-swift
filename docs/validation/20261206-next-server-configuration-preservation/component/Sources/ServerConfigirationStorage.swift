@@ -1,1 +1,0 @@
-../../../../../Anytype/Sources/ServiceLayer/ServerConfigirationStorage/ServerConfigirationStorage.swift

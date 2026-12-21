@@ -1,1 +1,0 @@
-../../../../../AnyTypeTests/Services/NSItemProviderCancellationTests.swift
