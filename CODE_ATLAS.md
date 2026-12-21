@@ -1,5 +1,69 @@
 # Pinkha · יישום Anytype
 
+<!-- code-atlas-live-sync-20261221 -->
+## קטלוג חי לענף הנוכחי (`develop`)
+
+- **מאגר:** `davidpovarsky/anytype-swift` · **ענף:** `develop` · **בסיס מסונכרן:** `81293d257e33` · **תאריך סנכרון:** `2026-12-21`
+- **סה״כ נתיבים במעקב (אחרי ניקיון):** `5,770` · **תיקיות קוד:** `970`
+- **קבצי הקטלוג החי:** [תיקיות מימוש](.github/code-atlas/current/MODULES.md) · [עץ מלא](.github/code-atlas/current/TREE.txt) · [מפתח נתיבים](.github/code-atlas/current/paths.tsv) · [הצהרות קוד](.github/code-atlas/current/symbols.tsv)
+- **כללי נקיות וראיות:** [`EVIDENCE_ARCHIVE.md`](EVIDENCE_ARCHIVE.md) · [`.github/workflows/evidence-hygiene-guard.yml`](.github/workflows/evidence-hygiene-guard.yml)
+
+### עץ ברמה העליונה (develop)
+
+```text
+  .agents/  (16)
+  .claude/  (127)
+  .codex/  (7)
+  .editorconfig
+  .githooks/  (2)
+  .github/  (32)
+  .gitignore
+  .mcp.json
+  .pre-commit-config.yaml
+  AGENTS.md
+  AnyTypeTests/  (70)
+  Anytype/  (2232)
+  Anytype.xcodeproj/  (8)
+  AnytypeNotificationServiceExtension/  (4)
+  AnytypeShareExtension/  (5)
+  AnytypeTests/  (13)
+  AnytypeWidget/  (49)
+  CLAUDE.md
+  CODE_ATLAS.md
+  Distribution/  (1)
+  EVIDENCE_ARCHIVE.md
+  GEMINI.md
+  Gemfile
+  Gemfile.lock
+  LICENSE.md
+  Libraryfile
+  Makefile
+  Modules/  (3134)
+  PROJECT_BOARD.md
+  README.md
+  Scripts/  (6)
+  TASTE_INVARIANTS.md
+  Tools/  (10)
+  crowdin.yml
+  docs/  (18)
+  fastlane/  (17)
+  scripts/  (1)
+```
+
+### התפלגות נתיבים (develop)
+
+| סוג משוער | כמות | דוגמאות |
+|---|---:|---|
+| משאבים ונכסים | 1979 | `.claude/hooks/skill-rules.json` · `.claude/logs/.gitignore` |
+| מסכים וממשק | 1690 | `.claude/skills/ios-simulator-skill/scripts/common/screenshot_utils.py` · `.claude/skills/ios-simulator-skill/scripts/screen_mapper.py` |
+| מימוש | 907 | `.claude/hooks/bash-safety-guard.sh` · `.claude/hooks/branch-protection-pre-edit.sh` |
+| מודלים וחוזים | 559 | `Anytype/Sources/ApplicationLayer/AppSceneHandler/AppSceneUrlHandlerModifierModel.swift` · `Anytype/Sources/Models/BlockFields+Fields.swift` |
+| שירותים וליבה | 322 | `.claude/skills/ios-simulator-skill/scripts/privacy_manager.py` · `Anytype/Sources/ApplicationLayer/AppConfigurators/Configurators/GlobalServicesConfiguration.swift` |
+| תיעוד | 128 | `.agents/agents/dana.md` · `.agents/agents/eitan.md` |
+| בדיקות | 99 | `AnyTypeTests/AnytypeTests.xctestplan` · `AnyTypeTests/Chat/ChatInputLinkParserTests.swift` |
+| בנייה וכלים | 86 | `.codex/agents/dana.toml` · `.codex/agents/eitan.toml` |
+<!-- /code-atlas-live-sync-20261221 -->
+
 [תיקיות מימוש](.github/code-atlas/MODULES.md) · [עץ מלא](.github/code-atlas/TREE.txt) · [מפתח נתיבים](.github/code-atlas/paths.md) · [הצהרות נבחרות](.github/code-atlas/symbols.tsv)
 
 **בחירת גרסה** · המדריך להלן מתייחס לענף ברירת המחדל `develop`. לפני עריכה השוו את ענף העבודה ואת מזהה הגרסה. המפה מתעדת את מבנה הפרויקט ואינה מעניקה הרשאות כתיבה.
