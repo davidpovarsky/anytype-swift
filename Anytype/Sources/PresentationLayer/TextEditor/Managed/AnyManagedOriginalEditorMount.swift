@@ -6,6 +6,11 @@ import Services
 import ProtobufMessages
 import PinkhaAnyNative
 import UnifiedDocumentsSDK
+#if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+import UnifiedBoardDocuments
+import iTorahBoardApple
+import iTorahBoardKit
+#endif
 
 public enum AnyManagedOriginalEditorFailure: Error, Sendable {
     case retired
@@ -60,6 +65,11 @@ private final class ManagedAnyOriginalLifetime {
     private(set) var retired = false
     var observationTask: Task<Void, Never>?
     var hostInteraction: EditorHostInteraction?
+    #if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+    var boardTask: Task<Void, Never>?
+    weak var boardController: UIViewController?
+    var retainBoard: (() -> Void)?
+    #endif
 
     init(document: ManagedAnyDocument, owner: EditorDocumentWriteOwner,
          drained: ManagedAnyOriginalDrain) {
@@ -71,6 +81,13 @@ private final class ManagedAnyOriginalLifetime {
     func revoke() {
         guard !retired else { return }
         retired = true
+        #if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+        boardTask?.cancel()
+        retainBoard?()
+        retainBoard = nil
+        boardController?.viewIfLoaded?.isHidden = true
+        boardController?.dismiss(animated: false)
+        #endif
         observationTask?.cancel()
         hostInteraction?.retire()
         viewController?.viewIfLoaded?.isUserInteractionEnabled = false
@@ -79,6 +96,9 @@ private final class ManagedAnyOriginalLifetime {
     }
 
     func drain() async {
+        #if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+        await boardTask?.value
+        #endif
         await document.drain()
         await drained.wait(for: owner)
         // This task never closes/drains its own workspace. Revocation cancelled
@@ -309,6 +329,11 @@ public final class AnyManagedOriginalEditorMount {
     /// the caller and may contain other documents.
     public func close() async throws {
         guard !closed else { return }
+        #if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+        if !lifetime.retired, lifetime.boardTask != nil || lifetime.boardController != nil {
+            throw AnyManagedOriginalEditorFailure.retainedDraftsRequireResolution
+        }
+        #endif
         if let pending = pendingOperationID {
             throw UnifiedDocumentFailure.unresolvedWrite(pending)
         }
@@ -362,4 +387,200 @@ public final class AnyManagedOriginalEditorMount {
         guard isCurrent else { throw AnyManagedOriginalEditorFailure.retired }
     }
 }
+
+#if canImport(UnifiedBoardDocuments) && canImport(iTorahBoardApple) && canImport(iTorahBoardKit)
+/// The authenticated host resolves a link to an enrolled native reference, never to
+/// a title, an unscoped object ID, or a new document. Consent is never inferred.
+@available(iOS 27, *)
+@MainActor
+public struct ManagedBoardAttachmentAccess {
+    public typealias Resolve = @MainActor (UUID) async throws -> UnifiedDocumentReference
+    public typealias Permission = @MainActor (UnifiedDocumentReference) async throws -> Bool
+    public typealias Load = @MainActor (UnifiedDocumentReference, BoardDocument) async throws -> [String:Data]
+    public typealias Stage = @MainActor (UnifiedDocumentReference, [String:Data]) async throws -> Void
+    public typealias Retain = @MainActor (BoardDocumentSession.Revision, BoardPaperSession, BoardOperation?) -> Void
+    let resolve: Resolve
+    let mayWriteWithConsent: Permission
+    let loadAssets: Load
+    let stageAssets: Stage
+    let retainDraft: Retain
+
+    public init(resolve: @escaping Resolve, mayWriteWithConsent: @escaping Permission,
+                loadAssets: @escaping Load, stageAssets: @escaping Stage, retainDraft: @escaping Retain) {
+        self.resolve = resolve
+        self.mayWriteWithConsent = mayWriteWithConsent
+        self.loadAssets = loadAssets
+        self.stageAssets = stageAssets
+        self.retainDraft = retainDraft
+    }
+}
+
+@available(iOS 27, *)
+extension AnyManagedOriginalEditorMount {
+    /// Called by the existing owner when the board products are linked. Unconfigured
+    /// mounts keep rejecting unqualified custom URLs.
+    public func enableBoardAttachments(_ access: ManagedBoardAttachmentAccess) throws {
+        try requireCurrent()
+        hostUI.openBoard = { [weak self] id in self?.openBoardAttachment(id: id, access: access) }
+    }
+
+    /// Also used by a native attachment action with the exact logical UUID.
+    public func openBoardAttachment(id: UUID, access: ManagedBoardAttachmentAccess) {
+        guard isCurrent, lifetime.boardTask == nil, lifetime.boardController == nil,
+              viewController.presentedViewController == nil else { return }
+        lifetime.boardTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            defer { lifetime.boardTask = nil }
+            do {
+                let target = try await access.resolve(id)
+                try requireCurrent()
+                guard target.logicalID == id, target.scope == reference.scope else {
+                    throw UnifiedDocumentFailure.wrongOwner
+                }
+                let original = try await workspace.performEditorOperation { service, _ in
+                    let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: target.scope.workspaceID)
+                    let session = try BoardDocumentSession(store: adapter, reference: target)
+                    guard let revision = try await session.read() else { throw BoardFailure.unsupported }
+                    return revision
+                }
+                try requireCurrent()
+                let assets = try await access.loadAssets(target, original.board)
+                try requireCurrent()
+                let editable = try await canWriteBoard(target, access: access)
+                try requireCurrent()
+                guard viewController.presentedViewController == nil, viewController.viewIfLoaded?.window != nil
+                else { throw BoardFailure.conflict }
+                let paper = try BoardPaperSession(document: original.board, editable: editable, assets: assets)
+                let attachment = ManagedBoardAttachment(original: original, paper: paper, access: access)
+                let controller = UIHostingController(rootView: ManagedBoardSheet(attachment: attachment, mount: self))
+                controller.isModalInPresentation = true
+                lifetime.boardController = controller
+                lifetime.retainBoard = { [attachment] in attachment.retainIfNeeded() }
+                hostUI.present(controller, animated: true, completion: nil)
+            } catch {
+                if isCurrent { hostUI.report(error) }
+            }
+        }
+    }
+
+    private func canWriteBoard(_ target: UnifiedDocumentReference, access: ManagedBoardAttachmentAccess) async throws -> Bool {
+        guard pendingOperationID == nil, !hasUndispatchedDraft,
+              try await access.mayWriteWithConsent(target) else { return false }
+        try requireCurrent()
+        return try await workspace.hasCurrentWriteAccess()
+    }
+
+    fileprivate func closeBoard() {
+        guard lifetime.boardTask == nil else { return }
+        lifetime.retainBoard = nil
+        lifetime.boardController?.dismiss(animated: true)
+        lifetime.boardController = nil
+    }
+
+    fileprivate func saveBoard(_ attachment: ManagedBoardAttachment) {
+        guard isCurrent, lifetime.boardTask == nil, lifetime.boardController != nil,
+              attachment.paper.editable else { return }
+        attachment.saving = true
+        lifetime.boardTask = Task { @MainActor [weak self] in
+            guard let self else { return }
+            let target = attachment.original.native.reference
+            do {
+                try await attachment.prepare()
+                try requireCurrent()
+                if let operation = attachment.operation {
+                    guard try await canWriteBoard(target, access: attachment.access) else { throw BoardFailure.invalidScope }
+                    try requireCurrent()
+                    if !attachment.assets.isEmpty {
+                        try await attachment.access.stageAssets(target, attachment.assets)
+                    }
+                    try requireCurrent()
+                    guard try await canWriteBoard(target, access: attachment.access),
+                          pendingOperationID == nil, !hasUndispatchedDraft else { throw BoardFailure.invalidScope }
+                    try requireCurrent()
+                    let original = attachment.original
+                    let saved = try await workspace.performEditorOperation { service, _ in
+                        let adapter = try ManagedDocumentsAdapter(service: service, workspaceID: target.scope.workspaceID)
+                        let session = try BoardDocumentSession(store: adapter, reference: target)
+                        return try await session.apply(operation, against: original,
+                            editableKinds: BoardDocument.portableKinds, serverReadableConsent: true)
+                    }
+                    try requireCurrent()
+                    guard saved.board.id == original.board.id, saved.board.revision == original.board.revision + 1
+                    else { throw BoardFailure.conflict }
+                }
+                lifetime.boardTask = nil
+                closeBoard()
+            } catch {
+                lifetime.boardTask = nil
+                attachment.saving = false
+                if isCurrent { hostUI.report(error) }
+            }
+        }
+    }
+}
+
+@available(iOS 27, *)
+@MainActor
+fileprivate final class ManagedBoardAttachment: ObservableObject {
+    let original: BoardDocumentSession.Revision
+    let paper: BoardPaperSession
+    let access: ManagedBoardAttachmentAccess
+    @Published var saving = false
+    @Published private(set) var operation: BoardOperation?
+    private(set) var assets: [String:Data] = [:]
+
+    init(original: BoardDocumentSession.Revision, paper: BoardPaperSession, access: ManagedBoardAttachmentAccess) {
+        self.original = original
+        self.paper = paper
+        self.access = access
+    }
+
+    func retainIfNeeded() {
+        if paper.changeCount > 0 || operation != nil { access.retainDraft(original, paper, operation) }
+    }
+
+    func prepare() async throws {
+        guard operation == nil else { return } // Never retry an uncertain write under a fresh UUID.
+        let draft = try await paper.draft()
+        let base = original.board
+        let old = Dictionary(uniqueKeysWithValues: base.elements.map { ($0.id,$0) })
+        let ids = Set(draft.document.elements.map(\.id))
+        let changed = draft.document.elements.filter { old[$0.id] != $0 }
+        let removed = base.elements.map(\.id).filter { !ids.contains($0) }
+        guard !changed.isEmpty || !removed.isEmpty else { return }
+        let edit = BoardOperation(operationID: UUID().uuidString, boardID: base.id,
+                                  expectedRevision: base.revision, upsert: changed, remove: removed)
+        _ = try base.applying(edit, editableKinds: BoardDocument.portableKinds)
+        assets = draft.assets
+        operation = edit
+    }
+}
+
+@available(iOS 27, *)
+private struct ManagedBoardSheet: View {
+    @ObservedObject var attachment: ManagedBoardAttachment
+    let mount: AnyManagedOriginalEditorMount
+
+    var body: some View {
+        NavigationStack {
+            BoardPaperEditor(session: attachment.paper)
+                .disabled(attachment.saving || attachment.operation != nil)
+                .navigationTitle("Board · \(attachment.original.board.revision)")
+                .toolbar {
+                    ToolbarItem(placement: .cancellationAction) {
+                        Button("Close") {
+                            attachment.retainIfNeeded()
+                            mount.closeBoard()
+                        }.disabled(attachment.saving)
+                    }
+                    if attachment.paper.editable {
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Save") { mount.saveBoard(attachment) }.disabled(attachment.saving)
+                        }
+                    }
+                }
+        }.interactiveDismissDisabled()
+    }
+}
+#endif
 #endif
