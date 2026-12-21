@@ -61,6 +61,11 @@ extension Anytype_Rpc.Account.EnableLocalNetworkSync.Response.Error: ResponseErr
     public var isNull: Bool { code == .null && description_p.isEmpty }
 }
 
+extension Anytype_Rpc.Account.GlobalP2PSet.Response: ResultWithError {}
+extension Anytype_Rpc.Account.GlobalP2PSet.Response.Error: ResponseError {
+    public var isNull: Bool { code == .null && description_p.isEmpty }
+}
+
 extension Anytype_Rpc.Account.LocalLink.ApproveChallenge.Response: ResultWithError {}
 extension Anytype_Rpc.Account.LocalLink.ApproveChallenge.Response.Error: ResponseError {
     public var isNull: Bool { code == .null && description_p.isEmpty }
@@ -833,6 +838,11 @@ extension Anytype_Rpc.Device.List.Response.Error: ResponseError {
 
 extension Anytype_Rpc.Device.NetworkState.Set.Response: ResultWithError {}
 extension Anytype_Rpc.Device.NetworkState.Set.Response.Error: ResponseError {
+    public var isNull: Bool { code == .null && description_p.isEmpty }
+}
+
+extension Anytype_Rpc.Device.SetHidden.Response: ResultWithError {}
+extension Anytype_Rpc.Device.SetHidden.Response.Error: ResponseError {
     public var isNull: Bool { code == .null && description_p.isEmpty }
 }
 

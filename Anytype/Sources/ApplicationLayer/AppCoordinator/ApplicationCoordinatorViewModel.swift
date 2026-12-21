@@ -41,6 +41,9 @@ final class ApplicationCoordinatorViewModel {
     var toastBarData: ToastBarData?
     var migrationData: MigrationModuleData?
     var selectAccountTaskId: String?
+    var showNotEnoughSpaceAlert = false
+    var notEnoughSpaceMessage = ""
+    var retrySelectAccountTaskId: String?
 
     func deleteAccount() -> AnyView? {
         if case let .pendingDeletion(deadline) = accountManager.account.status {
@@ -181,6 +184,10 @@ final class ApplicationCoordinatorViewModel {
                     self?.selectAccountTaskId = id
                 }
             )
+        } catch let SelectAccountError.notEnoughFreeSpace(requiredSpace) {
+            let size = ByteCountFormatter.fileFormatter.string(fromByteCount: requiredSpace)
+            notEnoughSpaceMessage = Loc.Migration.Error.NotEnoughtSpace.message(size)
+            showNotEnoughSpaceAlert = true
         } catch {
             observeUI27Startup("select-error", error: error)
             applicationStateService.state = .auth
@@ -205,6 +212,14 @@ final class ApplicationCoordinatorViewModel {
         PinkhaUI27StartupDiagnostics.record(phase, consumed: consumed, model: applicationState,
             service: applicationStateService.state, errorType: error.map { String(reflecting: type(of: $0)) },
             taskCancelled: Task.isCancelled)
+    }
+
+    func onNotEnoughSpaceTryAgain() {
+        retrySelectAccountTaskId = UUID().uuidString
+    }
+
+    func retrySelectAccount() async {
+        await selectAccount(id: basicUserInfoStorage.usersId)
     }
 
     // Space the middleware should load eagerly on AccountSelect, the rest are deferred.

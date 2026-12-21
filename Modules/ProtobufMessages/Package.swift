@@ -18,6 +18,14 @@ let semanticAnchorPage154 = combinedRuntime || authorizedReadCandidate
 let authorizedReadFixture = authorizedReadCandidate
     && ProcessInfo.processInfo.environment["PINKHA_NATIVE_T2_AUTHORIZED_READ_FIXTURE"] == "1"
 
+// Libraryfile moved to Heart v0.51.17, but every custom Pinkha Heart is still built from
+// v0.51.7, which has no AccountGlobalP2PSet or DeviceSetHidden. Leave those two calls out when
+// this build links a custom Heart. Remove this once the custom patches are rebased on v0.51.17.
+let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
+let customHeartInstalled = FileManager.default.fileExists(
+    atPath: packageRoot.appendingPathComponent("../../Dependencies/Middleware/PinkhaNativeHeartBuild.json").standardizedFileURL.path)
+let heartPinnedV0517 = combinedRuntime || authorizedReadCandidate || customHeartInstalled
+
 precondition(!combinedRuntime || !authorizedReadFixture, "A shipping combined runtime never links acceptance fixtures")
 
 let package = Package(
@@ -48,6 +56,7 @@ let package = Package(
             swiftSettings: [
                 .swiftLanguageMode(.v6)
             ] + (authorizedReadCandidate ? [.define("PINKHA_NATIVE_T2_AUTHORIZED_READ_V1")] : [])
+              + (heartPinnedV0517 ? [.define("PINKHA_HEART_PINNED_V0_51_7")] : [])
               + (authorizedReadFixture ? [.define("PINKHA_NATIVE_T2_AUTHORIZED_READ_FIXTURE")] : [])
               + (semanticAnchorPage154 ? [.define("PINKHA_NATIVE_SEMANTIC_ANCHOR_PAGE154_V1")] : [])
               + (combinedRuntime ? [.define("PINKHA_DUAL_ENGINE_RUNTIME")] : [])

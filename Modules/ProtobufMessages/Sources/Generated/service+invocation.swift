@@ -364,6 +364,19 @@ public struct ClientCommands {
         }
     }
 
+    // Pinkha: absent from the custom v0.51.7 Heart (see Package.swift). Keep this guard when regenerating.
+    #if !PINKHA_HEART_PINNED_V0_51_7
+    public static func accountGlobalP2PSet(
+        _ request: Anytype_Rpc.Account.GlobalP2PSet.Request = .init()
+    ) -> Invocation<Anytype_Rpc.Account.GlobalP2PSet.Request, Anytype_Rpc.Account.GlobalP2PSet.Response> {
+        return Invocation(messageName: "AccountGlobalP2PSet", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServiceAccountGlobalP2PSet(requestData) ?? Data()
+            return try Anytype_Rpc.Account.GlobalP2PSet.Response(serializedBytes: responseData)
+        }
+    }
+    #endif
+
     public static func accountChangeJsonApiAddr(
         _ request: Anytype_Rpc.Account.ChangeJsonApiAddr.Request = .init()
     ) -> Invocation<Anytype_Rpc.Account.ChangeJsonApiAddr.Request, Anytype_Rpc.Account.ChangeJsonApiAddr.Response> {
@@ -3123,6 +3136,19 @@ public struct ClientCommands {
             return try Anytype_Rpc.Device.List.Response(serializedBytes: responseData)
         }
     }
+
+    // Pinkha: absent from the custom v0.51.7 Heart (see Package.swift). Keep this guard when regenerating.
+    #if !PINKHA_HEART_PINNED_V0_51_7
+    public static func deviceSetHidden(
+        _ request: Anytype_Rpc.Device.SetHidden.Request = .init()
+    ) -> Invocation<Anytype_Rpc.Device.SetHidden.Request, Anytype_Rpc.Device.SetHidden.Response> {
+        return Invocation(messageName: "DeviceSetHidden", request: request) { request in
+            let requestData = try request.serializedData()
+            let responseData = Lib.ServiceDeviceSetHidden(requestData) ?? Data()
+            return try Anytype_Rpc.Device.SetHidden.Response(serializedBytes: responseData)
+        }
+    }
+    #endif
 
     public static func deviceNetworkStateSet(
         _ request: Anytype_Rpc.Device.NetworkState.Set.Request = .init()
