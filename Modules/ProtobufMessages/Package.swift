@@ -18,9 +18,10 @@ let semanticAnchorPage154 = combinedRuntime || authorizedReadCandidate
 let authorizedReadFixture = authorizedReadCandidate
     && ProcessInfo.processInfo.environment["PINKHA_NATIVE_T2_AUTHORIZED_READ_FIXTURE"] == "1"
 
-// Libraryfile moved to Heart v0.51.17, but every custom Pinkha Heart is still built from
-// v0.51.7, which has no AccountGlobalP2PSet or DeviceSetHidden. Leave those two calls out when
-// this build links a custom Heart. Remove this once the custom patches are rebased on v0.51.17.
+// Libraryfile moved to Heart v0.51.17. The custom Pinkha Hearts predate it: some are patched
+// v0.51.7 and the current app Heart is a later source, but none exports AccountGlobalP2PSet or
+// DeviceSetHidden. Leave those two calls out when this build links a custom Heart. Remove this
+// once the custom patches are rebased on v0.51.17.
 let packageRoot = URL(fileURLWithPath: #filePath).deletingLastPathComponent()
 let customHeartInstalled = FileManager.default.fileExists(
     atPath: packageRoot.appendingPathComponent("../../Dependencies/Middleware/PinkhaNativeHeartBuild.json").standardizedFileURL.path)
