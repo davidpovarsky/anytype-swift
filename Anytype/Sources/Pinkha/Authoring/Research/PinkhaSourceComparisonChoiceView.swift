@@ -24,7 +24,7 @@ struct PinkhaSourceComparisonChoiceView: View {
                 PinkhaStudyList {
                     if choices.isEmpty {
                         PinkhaStudyMessage(sources.isEmpty
-                            ? tr("אין מקורות שנאספו", "No collected sources")
+                            ? tr("עדיין אין כאן מקורות", "No collected sources")
                             : tr("לא נמצאו מקורות או מהדורות מתאימים", "No matching sources or editions"))
                             .accessibilityIdentifier("pinkha-comparison-choices-empty")
                     }
@@ -35,7 +35,7 @@ struct PinkhaSourceComparisonChoiceView: View {
                         } label: {
                             HStack(spacing: 12) {
                                 PinkhaStudyRowText(choice.referenceTitle, details: [
-                                    choice.versionTitle ?? tr("שם המהדורה אינו זמין", "Edition title unavailable"),
+                                    choice.versionTitle ?? tr("המהדורה לא ידועה", "Edition title unavailable"),
                                     choice.providerID, choice.license, choice.group
                                 ], snippet: choice.excerpt)
                                 if selection == choice.id { PinkhaStudyCheckmark() }

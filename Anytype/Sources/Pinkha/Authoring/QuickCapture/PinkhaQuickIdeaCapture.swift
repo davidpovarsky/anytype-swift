@@ -278,7 +278,7 @@ struct PinkhaQuickIdeaCaptureView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            PinkhaSheetHeader(title: title("תיבת רעיונות", "Quick ideas"), closeTitle: title("סגור", "Close"),
+            PinkhaSheetHeader(title: title("תיבת רעיונות", "Quick ideas"), closeTitle: title("סגירה", "Close"),
                               closeIdentifier: "pinkha.capture.close", isCloseDisabled: busy) {
                 requestClose()
             } trailing: {
@@ -291,14 +291,14 @@ struct PinkhaQuickIdeaCaptureView: View {
                     if let captured { capturedSection(captured) }
                     if !pending.isEmpty { pendingSection }
                     if didLoadPending, pending.isEmpty, captured == nil, message == nil {
-                        PinkhaSheetMessage(text: title("אין רעיונות שמורים במסמך", "This document has no saved ideas"))
+                        PinkhaSheetMessage(text: title("עדיין אין כאן רעיונות", "This document has no saved ideas"))
                     }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
             }
             .scrollIndicators(.never)
-            StandardButton(title("כתוב רעיון", "Capture an idea"), style: .primaryLarge) { openCapture() }
+            StandardButton(title("כתבו רעיון", "Capture an idea"), style: .primaryLarge) { openCapture() }
                 .disabled(busy || requiresRegistration)
                 .accessibilityIdentifier("pinkha.capture.openNative")
                 .padding(.horizontal, 20)
@@ -317,7 +317,7 @@ struct PinkhaQuickIdeaCaptureView: View {
                 openCapture()
             }
             do { try await reloadPending() }
-            catch { message = title("לא ניתן לטעון כרגע את רשימת הרעיונות. התוכן נשמר במסמכים המקוריים.",
+            catch { message = title("הרעיונות לא נטענו. מה שכתבתם שמור.",
                                     "The idea list could not load. Its contents remain in the original documents.") }
         }
         .sheet(item: $nativeCapture, onDismiss: {
@@ -331,16 +331,16 @@ struct PinkhaQuickIdeaCaptureView: View {
     private var closeAlert: some View {
         BottomAlertView(
             title: title("לסגור כעת?", "Close now?"),
-            message: title("הרעיון שמור במסמך המקורי, אך ההוספה לרשימת הרעיונות עדיין לא אושרה. אפשר לנסות שוב או לפתוח אותו לפני הסגירה.",
+            message: title("הרעיון שמור, אבל עדיין אינו מופיע ברשימה.",
                            "Your idea is saved in its original document, but adding it to the ideas list has not been confirmed. You can retry or open it before closing.")
         ) {
             if let captured {
-                BottomAlertButton(text: title("פתח במסמך המקורי", "Open original document"), style: .primary) {
+                BottomAlertButton(text: title("פתיחת הרעיון", "Open original document"), style: .primary) {
                     afterCloseConfirmation = { openObject(captured.objectId, captured.spaceId); dismiss() }
                     showCloseConfirmation = false
                 }
             }
-            BottomAlertButton(text: title("סגור עכשיו", "Close now"), style: .warning) {
+            BottomAlertButton(text: title("סגירה", "Close now"), style: .warning) {
                 afterCloseConfirmation = { dismiss() }
                 showCloseConfirmation = false
             }
@@ -353,15 +353,15 @@ struct PinkhaQuickIdeaCaptureView: View {
     @ViewBuilder
     private func registrationStatus(_ registration: PinkhaQuickIdeaRegistration) -> some View {
         if registration.state == .needsRetry {
-            PinkhaSheetMessage(text: title("הרעיון שמור במסמך המקורי. ההוספה לרשימת הרעיונות עדיין לא אושרה.",
+            PinkhaSheetMessage(text: title("הרעיון שמור, אבל עדיין אינו מופיע ברשימה.",
                                            "Your idea is saved in its original document. Adding it to the ideas list has not been confirmed."))
-            StandardButton(title("נסה להוסיף לרשימה שוב", "Retry adding to list"), style: .secondaryMedium) {
+            StandardButton(title("נסו שוב", "Retry adding to list"), style: .secondaryMedium) {
                 registerPublishedIdea(registration)
             }
             .disabled(busy)
             .accessibilityIdentifier("pinkha.capture.retryRegistration")
         } else {
-            PinkhaSheetProgressRow(text: title("מוסיף את הרעיון השמור לרשימה…", "Adding the saved idea to the list…"))
+            PinkhaSheetProgressRow(text: title("מוסיף לרשימה…", "Adding the saved idea to the list…"))
         }
     }
 
@@ -387,17 +387,17 @@ struct PinkhaQuickIdeaCaptureView: View {
                 .frame(minHeight: 52)
                 .newDivider()
             }
-            StandardButton(title("שמור סיווג", "Save classification"), style: .secondaryMedium) {
+            StandardButton(title("שמירה", "Save classification"), style: .secondaryMedium) {
                 run { try await bridge.classify(captured, kind: kind, source: useSource ? source : nil) }
             }
             .padding(.vertical, 12)
-            SettingsSectionItemView(name: title("פתח במסמך המקורי", "Open original document"),
+            SettingsSectionItemView(name: title("פתיחת הרעיון", "Open original document"),
                                     imageAsset: .X24.open) {
                 openObject(captured.objectId, captured.spaceId); dismiss()
             }
             SettingsSectionItemView(name: addedToDocument
                                         ? title("נוסף קישור למסמך", "Document link added")
-                                        : title("הוסף למסמך או ללוח הנוכחי", "Add to current document or board"),
+                                        : title("הוספה למסמך", "Add to current document or board"),
                                     imageAsset: addedToDocument ? .X24.tick : .X24.linkToExistingObject,
                                     decoration: nil) {
                 run {
@@ -411,7 +411,7 @@ struct PinkhaQuickIdeaCaptureView: View {
             }
             .disabled(captured.spaceId != spaceID || addedToDocument)
             .accessibilityIdentifier("pinkha.capture.linkToDocument")
-            SettingsSectionItemView(name: title("העבר לארכיון", "Archive"),
+            SettingsSectionItemView(name: title("העברה לארכיון", "Archive"),
                                     imageAsset: .X24.bin, decoration: nil) {
                 run {
                     try await bridge.archive(captured)
@@ -435,7 +435,7 @@ struct PinkhaQuickIdeaCaptureView: View {
                 captured = reference.banner; addedToDocument = false; registration = nil
             } label: {
                 VStack(alignment: .leading, spacing: 0) {
-                    AnytypeText(nativeTitles[reference.objectID] ?? title("פתח רעיון שמור", "Open saved idea"),
+                    AnytypeText(nativeTitles[reference.objectID] ?? title("פתיחת הרעיון", "Open saved idea"),
                                 style: .uxTitle2Medium)
                         .foregroundStyle(Color.Text.primary)
                     AnytypeText(reference.createdAt.formatted(
@@ -478,7 +478,7 @@ struct PinkhaQuickIdeaCaptureView: View {
             addedToDocument = false; nativeCapture = nil
             guard banner.spaceId.utf8.elementsEqual(spaceID.utf8) else {
                 captured = nil
-                message = title("הרעיון נשמר במרחב שנבחר בלכידה.", "The idea was saved in the Space selected in Quick Capture.")
+                message = title("הרעיון נשמר.", "The idea was saved in the Space selected in Quick Capture.")
                 return
             }
             captured = banner
@@ -511,7 +511,7 @@ struct PinkhaQuickIdeaCaptureView: View {
             guard acknowledged else { return }
             do { try await reloadPending() }
             catch {
-                message = title("הרעיון נוסף לרשימה, אך לא ניתן לרענן אותה כרגע. אפשר לפתוח את המסמך המקורי או להמשיך לכתוב.",
+                message = title("הרעיון נוסף לרשימה. היא תתעדכן בהמשך.",
                                 "Your idea was added to the list, but the list could not refresh. You can open the original document or capture another idea.")
             }
         }
@@ -532,11 +532,11 @@ struct PinkhaQuickIdeaCaptureView: View {
             do { try await operation() }
             catch is CancellationError { return }
             catch EditorDocumentWriteError.rejected(.unqualifiedDispatch) {
-                message = title("הרעיון שמור. פתח את המסמך המקורי כדי לסווג או להעביר לארכיון; ההקשר המאושר של מסמך זה אינו זמין כרגע.",
+                message = title("הרעיון שמור. כדי לשנות אותו, פתחו אותו.",
                                 "Your idea is saved. Open its original document to classify or archive it; its authorized editing context is not currently available.")
             }
             catch {
-                message = title("הרעיון שמור. לא ניתן לעדכן כרגע את הרשימה, הסיווג או הקישור; אפשר לפתוח אותו ולנסות שוב.",
+                message = title("הרעיון שמור, אבל העדכון לא הצליח. נסו שוב.",
                                 "Your idea is saved. The list, classification or link could not update; open it and try again.")
             }
         }

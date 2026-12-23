@@ -22,7 +22,7 @@ struct PinkhaResearchSourceCaptureView: View {
             PinkhaStudyList {
                 if let dropReview, !model.isSourceDropReviewCurrent(dropReview) {
                     PinkhaStudySection {
-                        AnytypeText(tr("הסקירה אינה זמינה עוד. סגרו אותה ובחרו מקור בהקשר הנוכחי.",
+                        AnytypeText(tr("המקור כבר אינו זמין כאן. סגרו ובחרו אותו שוב.",
                                        "This review is no longer available. Close it and select a source in the current context."),
                                     style: .bodyRegular)
                     }
@@ -33,11 +33,11 @@ struct PinkhaResearchSourceCaptureView: View {
                     }
                     PinkhaStudySection(tr("הקטע שנבחר", "Selected excerpt")) {
                         AnytypeText(transfer.text, style: .bodyRegular).textSelection(.enabled)
-                        PinkhaStudyToggle(tr("שמירת הקטע לצד מראה המקום", "Keep the excerpt with the source reference"),
+                        PinkhaStudyToggle(tr("לשמור גם את לשון המקור", "Keep the excerpt with the source reference"),
                                isOn: $includesText)
                             .disabled(!model.canRetainExcerpt(transfer))
                         if !model.canRetainExcerpt(transfer) {
-                            AnytypeText(tr("המקור ייאסף כקישור. אפשר לפתוח אותו בקורא המקורי.",
+                            AnytypeText(tr("יישמר מראה המקום בלבד. אפשר לפתוח את המקור בכל עת.",
                                 "This source will be collected as a link and can be opened in the original reader."),
                                 style: .caption1Regular).foregroundStyle(Color.Text.secondary)
                         }
@@ -51,10 +51,10 @@ struct PinkhaResearchSourceCaptureView: View {
                 }
             }
             .disabled(isSubmitting)
-            .pinkhaStudyHeader(tr("איסוף מקור", "Collect source")) {
+            .pinkhaStudyHeader(tr("הוספת מקור", "Collect source")) {
                 PinkhaStudyHeaderButton(tr("ביטול", "Cancel")) { dismiss() }.disabled(isSubmitting)
             } trailing: {
-                PinkhaStudyHeaderTextButton(tr("איסוף", "Collect")) {
+                PinkhaStudyHeaderTextButton(tr("הוספה", "Collect")) {
                     guard !isSubmitting else { return }
                     let retainsExcerpt = includesText
                     isSubmitting = true

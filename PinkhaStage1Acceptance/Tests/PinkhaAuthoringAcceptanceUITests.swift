@@ -88,6 +88,7 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try requireBody(anchorID, text: anchorText)
         try openTool("research")
         try require(element(sourceID).waitForExistence(timeout: 30), "Cold relaunch lost the collected source identity")
+        try tap("pinkha-study-tab-1")
         try require(element(questionID).waitForExistence(timeout: 30), "Cold relaunch lost the question identity")
         try require(questionRows(questionText).count == 1, "Cold relaunch duplicated the saved question")
         try expectValue(questionID, "Open")

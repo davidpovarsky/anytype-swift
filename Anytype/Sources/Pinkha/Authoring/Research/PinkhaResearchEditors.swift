@@ -40,7 +40,7 @@ struct PinkhaResearchQuestionEditor: View {
                 }
                 PinkhaStudySection(tr("תירוץ", "Resolution")) {
                     PinkhaStudyTextEditor(tr("תוכן התירוץ", "Resolution text"), text: $resolution, minHeight: 100)
-                    PinkhaStudyToggle(tr("נפתר", "Resolved"), isOn: Binding(
+                    PinkhaStudyToggle(tr("מיושבת", "Resolved"), isOn: Binding(
                         get: { state == .resolved }, set: { state = $0 ? .resolved : .open }))
                 }
                 if let error {

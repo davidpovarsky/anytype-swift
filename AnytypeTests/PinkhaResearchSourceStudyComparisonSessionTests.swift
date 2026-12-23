@@ -470,11 +470,11 @@ final class PinkhaResearchSourceStudyComparisonSessionTests: XCTestCase {
     func testHebrewEnglishPositionAndLinkOnlyChoiceUseActualConsumerValues() throws {
         let captures = try [source(0), source(1, saved: false), source(2)]
         let h = try harness(captures, originIndex: 1)
-        XCTAssertEqual(h.session.positionText(hebrew: true), "קטע שמור 2 מתוך 2")
+        XCTAssertEqual(h.session.positionText(hebrew: true), "מקור 2 מתוך 2")
         XCTAssertEqual(h.session.positionText(hebrew: false), "Saved excerpt 2 of 2")
         XCTAssertEqual(h.session.partnerDetail(captures[0], hebrew: true), "Recorded display title")
         XCTAssertEqual(h.session.partnerDetail(captures[1], hebrew: true),
-                       "קישור ללא טקסט שמור — ייטען באמצעות הקורא המקורי")
+                       "מראה מקום בלבד. המקור ייפתח בקריאה")
         XCTAssertEqual(h.session.partnerDetail(captures[1], hebrew: false),
                        "Link without saved text — loaded by the original reader")
         XCTAssertEqual(h.session.state.candidates(matching: "").map(\.id), [captures[0].id, captures[1].id])

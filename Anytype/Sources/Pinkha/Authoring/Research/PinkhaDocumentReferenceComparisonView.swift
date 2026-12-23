@@ -213,13 +213,13 @@ struct PinkhaDocumentReferenceComparisonView: View {
                 NavigationStack {
                     PinkhaStudyList {
                         PinkhaStudySection {
-                            PinkhaStudyButton(session.state.review == nil ? tr("קריאת מקורות המסמך", "Read document references")
-                                   : tr("קריאה מחדש", "Read again")) { session.read() }
+                            PinkhaStudyButton(session.state.review == nil ? tr("הצגת מראי המקומות", "Read document references")
+                                   : tr("רענון", "Read again")) { session.read() }
                                 .disabled(scope == nil || session.isBusy)
                                 .accessibilityIdentifier("pinkha-document-comparison-read")
                             if session.isBusy {
                                 PinkhaStudyLoading(session.state.isChecking
-                                    ? tr("מאמת את הזוג", "Checking the pair") : tr("קורא מראי מקום", "Reading references"))
+                                    ? tr("טוען…", "Checking the pair") : tr("טוען…", "Reading references"))
                                 PinkhaStudyButton(tr("ביטול", "Cancel")) { session.cancel() }
                                     .accessibilityIdentifier("pinkha-document-comparison-cancel")
                             }
@@ -229,7 +229,7 @@ struct PinkhaDocumentReferenceComparisonView: View {
                                 .accessibilityIdentifier("pinkha-document-comparison-error")
                         }
                         if scope == nil {
-                            AnytypeText(tr("סביבת הקריאה השתנתה. טען את הלוח מחדש או פתח אותו שוב.",
+                            AnytypeText(tr("המסמך השתנה. סגרו את הלוח ופתחו אותו שוב.",
                                            "The reading context changed. Reload or reopen the study workspace."),
                                         style: .bodyRegular)
                         }
@@ -237,32 +237,32 @@ struct PinkhaDocumentReferenceComparisonView: View {
                             let visibleRows = review.filteredRows(query: query, location: locationFilter, locale: locale)
                             let visibleIDs = Set(visibleRows.map(\.id))
                             PinkhaStudySection {
-                                AnytypeText(tr("מראי מקום שהוחזרו: ", "Returned references: ")
+                                AnytypeText(tr("מראי מקומות: ", "Returned references: ")
                                     + "\(review.rows.count)", style: .bodyRegular)
                                 if review.otherKindCount > 0 {
-                                    AnytypeText(tr("קשרים מסוגים אחרים: ", "Other link kinds: ")
+                                    AnytypeText(tr("קישורים אחרים: ", "Other link kinds: ")
                                         + "\(review.otherKindCount)", style: .caption1Regular)
                                 }
                                 if review.rows.isEmpty {
-                                    AnytypeText(tr("לא הוחזרו מראי מקום למסמך זה.",
+                                    AnytypeText(tr("אין מראי מקומות במסמך הזה.",
                                                    "No references were returned for this document."), style: .bodyRegular)
                                 }
-                                PinkhaStudyActionRow(tr("השוואת הזוג שנבחר", "Compare selected pair"), icon: .X24.View.gallery) {
+                                PinkhaStudyActionRow(tr("השוואה", "Compare selected pair"), icon: .X24.View.gallery) {
                                     session.compare(reviewID: review.id)
                                 }
                                 .disabled(session.isBusy || session.state.firstID == nil || session.state.secondID == nil
                                           || session.state.firstID == session.state.secondID)
                                 .accessibilityIdentifier("pinkha-document-comparison-compare")
                             }
-                            PinkhaStudySection(tr("הזוג שנבחר", "Selected pair")) {
+                            PinkhaStudySection(tr("שני המקורות", "Selected pair")) {
                                 selectedOccurrence(.first, review: review, visibleIDs: visibleIDs)
                                 selectedOccurrence(.second, review: review, visibleIDs: visibleIDs)
                             }
                             if !review.rows.isEmpty {
-                                PinkhaStudySection(tr("סינון הרשימה", "Filter the list")) {
-                                    PinkhaStudySearchField(tr("חיפוש בתווית, במקור, בבלוק או במהדורה",
+                                PinkhaStudySection(tr("סינון", "Filter the list")) {
+                                    PinkhaStudySearchField(tr("חיפוש מראה מקום",
                                                  "Search label, reference, block or edition"), text: $query, identifier: "pinkha-document-comparison-query")
-                                    PinkhaStudyPicker(tr("מיקום הקישור", "Reference location"), value: filterTitle(locationFilter), selection: $locationFilter) {
+                                    PinkhaStudyPicker(tr("היכן במסמך", "Reference location"), value: filterTitle(locationFilter), selection: $locationFilter) {
                                         ForEach(Comparison.LocationFilter.allCases, id: \.self) { filter in
                                             Text(filterTitle(filter)).tag(filter)
                                         }
@@ -282,7 +282,7 @@ struct PinkhaDocumentReferenceComparisonView: View {
                                 .disabled(session.isBusy)
                                 if visibleRows.isEmpty {
                                     PinkhaStudySection {
-                                        AnytypeText(tr("לא נמצאו מופעים שמתאימים לסינון. אפשר לשנות אותו או לנקות אותו; הזוג שנבחר נשמר.",
+                                        AnytypeText(tr("לא נמצאו מראי מקומות. אפשר לנקות את הסינון.",
                                                        "No occurrences match these filters. Change or clear them; your selected pair is retained."),
                                                     style: .bodyRegular)
                                             .accessibilityIdentifier("pinkha-document-comparison-filter-empty")
@@ -293,10 +293,10 @@ struct PinkhaDocumentReferenceComparisonView: View {
                                 VStack(alignment: .leading, spacing: 8) {
                                     PinkhaStudyRowText(TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale),
                                         details: [
-                                            locationTitle(row) + " · " + tr("מופע ", "Occurrence ") + "\(row.id + 1)",
+                                            locationTitle(row) + " · " + tr("מראה מקום ", "Occurrence ") + "\(row.id + 1)",
                                             row.record.item.providerID,
                                             row.source == nil
-                                                ? tr("נתוני המקור אינם תקינים לקריאה, ולכן לא ניתן לבחור בו.",
+                                                ? tr("את המקור הזה אי אפשר לפתוח.",
                                                      "The recorded source cannot be opened or selected.")
                                                 : row.source?.sourceContext.map { tr("מהדורה שמורה: ", "Recorded edition: ") + $0.editionID }
                                         ])
@@ -313,7 +313,7 @@ struct PinkhaDocumentReferenceComparisonView: View {
                             }
                         }
                     }
-                    .pinkhaStudyHeader(tr("השוואת מקורות המסמך", "Compare document references")) {
+                    .pinkhaStudyHeader(tr("השוואת מראי מקומות", "Compare document references")) {
                         PinkhaStudyHeaderButton(tr("סיום", "Done")) { session.retire(); dismiss() }
                     }
                 }
@@ -330,12 +330,12 @@ struct PinkhaDocumentReferenceComparisonView: View {
     private var questionComparisonUnavailable: some View {
         NavigationStack {
             PinkhaStudyList {
-                AnytypeText(tr("לא ניתן להמשיך בהשוואת הזוג מתוך הקושיה. סגור את ההשוואה ורענן את המקורות לפני בחירה נוספת.",
+                AnytypeText(tr("ההשוואה לא נפתחה. סגרו, רעננו את המקורות ונסו שוב.",
                                "This question's selected pair is no longer available. Close comparison and refresh the sources before selecting again."),
                             style: .bodyRegular)
                     .accessibilityIdentifier("pinkha-question-comparison-unavailable")
             }
-            .pinkhaStudyHeader(tr("השוואת מקורות הקושיה", "Compare question sources")) {
+            .pinkhaStudyHeader(tr("השוואת מקורות", "Compare question sources")) {
                 PinkhaStudyHeaderButton(tr("סיום", "Done")) { session.retire(); dismiss() }
             }
         }
@@ -343,11 +343,11 @@ struct PinkhaDocumentReferenceComparisonView: View {
 
     private func filterTitle(_ filter: Comparison.LocationFilter) -> String {
         switch filter {
-        case .all: return tr("כל המיקומים", "All locations")
-        case .document: return tr("ברמת המסמך", "Document")
-        case .block: return tr("בבלוק", "Block")
-        case .semantic: return tr("בקטע טקסט", "Text passage")
-        case .invalidSemantic: return tr("מיקום לא תקין", "Invalid location")
+        case .all: return tr("הכול", "All locations")
+        case .document: return tr("המסמך כולו", "Document")
+        case .block: return tr("קטע במסמך", "Block")
+        case .semantic: return tr("מילים במסמך", "Text passage")
+        case .invalidSemantic: return tr("מקום לא ידוע", "Invalid location")
         }
     }
 
@@ -361,14 +361,14 @@ struct PinkhaDocumentReferenceComparisonView: View {
                 .foregroundStyle(Color.Text.secondary)
             if let id, let row = review.rows.first(where: { $0.id == id }) {
                 PinkhaStudyRowText(TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale), details: [
-                    locationTitle(row) + " · " + tr("מופע ", "Occurrence ") + "\(row.id + 1)",
+                    locationTitle(row) + " · " + tr("מראה מקום ", "Occurrence ") + "\(row.id + 1)",
                     row.record.item.providerID,
                     row.source?.sourceContext.map { tr("מהדורה שמורה: ", "Recorded edition: ") + $0.editionID },
                     visibleIDs.contains(row.id) ? nil
-                        : tr("מוסתר ברשימה על ידי הסינון הנוכחי", "Hidden in the list by the current filters")
+                        : tr("אינו מופיע ברשימה בגלל הסינון", "Hidden in the list by the current filters")
                 ])
             } else {
-                AnytypeText(tr("טרם נבחר מופע", "No occurrence selected"), style: .previewTitle2Regular)
+                AnytypeText(tr("עדיין לא נבחר", "No occurrence selected"), style: .previewTitle2Regular)
                     .foregroundStyle(Color.Text.tertiary)
             }
         }
@@ -388,16 +388,16 @@ struct PinkhaDocumentReferenceComparisonView: View {
 
     private func locationTitle(_ row: Comparison.Row) -> String {
         switch row.location {
-        case .document: return tr("קישור ברמת המסמך", "Document reference")
-        case .block: return tr("קישור בבלוק", "Block reference")
-        case .semantic: return tr("קישור לקטע טקסט", "Text passage reference")
-        case .invalidSemantic: return tr("נתוני מיקום לא תקינים", "Invalid recorded location")
+        case .document: return tr("על המסמך כולו", "Document reference")
+        case .block: return tr("על קטע במסמך", "Block reference")
+        case .semantic: return tr("על מילים במסמך", "Text passage reference")
+        case .invalidSemantic: return tr("מקום לא ידוע", "Invalid recorded location")
         }
     }
 
     private func errorMessage(_ error: any Error) -> String {
         if error is CancellationError { return tr("הפעולה בוטלה.", "The operation was cancelled.") }
-        return tr("לא ניתן להשלים את הקריאה או לאמת את הזוג. קרא את הרשומות מחדש.",
+        return tr("משהו השתבש. רעננו ונסו שוב.",
                   "The read or pair validation could not finish. Read the records again.")
     }
 }

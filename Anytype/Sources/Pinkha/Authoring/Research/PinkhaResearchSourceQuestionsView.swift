@@ -117,14 +117,14 @@ struct PinkhaResearchSourceQuestionsView: View {
                 }
             }
             .accessibilityIdentifier("pinkha-source-questions-kind")
-            PinkhaStudyToggle(tr("הצגת קושיות שנפתרו", "Show resolved questions"),
+            PinkhaStudyToggle(tr("גם קושיות מיושבות", "Show resolved questions"),
                    isOn: Binding(get: { includesResolved }, set: { value in
                        cancelNavigation()
                        includesResolved = value
                    }))
                 .accessibilityIdentifier("pinkha-source-questions-resolved")
             if hasFilters {
-                PinkhaStudyButton(tr("ניקוי המסננים", "Clear filters")) {
+                PinkhaStudyButton(tr("ניקוי הסינון", "Clear filters")) {
                     cancelNavigation()
                     query = ""
                     includesResolved = true
@@ -133,7 +133,7 @@ struct PinkhaResearchSourceQuestionsView: View {
                 .accessibilityIdentifier("pinkha-source-questions-clear-filters")
             }
         } header: {
-            PinkhaStudySectionTitle(tr("סינון קושיות המקור", "Filter this source's questions"))
+            PinkhaStudySectionTitle(tr("סינון", "Filter this source's questions"))
         }
     }
 
@@ -146,26 +146,26 @@ struct PinkhaResearchSourceQuestionsView: View {
             } else if let projection = activeQuestions {
                 let visibleRows = projection.filteredRows(query: query, includesResolved: includesResolved,
                                                           kind: questionKind)
-                AnytypeText(tr("מוצגות \(visibleRows.count) מתוך \(projection.rows.count) קושיות מקושרות.",
+                AnytypeText(tr("מוצגות \(visibleRows.count) מתוך \(projection.rows.count) קושיות.",
                                "Showing \(visibleRows.count) of \(projection.rows.count) linked questions."),
                             style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-source-questions-filter-count")
                 if !visibleRows.isEmpty {
-                    PinkhaStudyButton(tr("לימוד הקושיות המוצגות", "Study displayed questions")) {
+                    PinkhaStudyButton(tr("לימוד הקושיות ברצף", "Study displayed questions")) {
                         startStudy()
                     }
                     .disabled(navigationID != nil || model.isLoading || !canPresentQuestion)
                     .accessibilityIdentifier("pinkha-source-questions-start-study")
                 }
                 if projection.rows.isEmpty && projection.unavailableRecordCount == 0 {
-                    AnytypeText(tr("לא נמצאו קושיות המקושרות למקור הזה במסמך הנוכחי.",
+                    AnytypeText(tr("עדיין לא כתבתם קושיות על המקור הזה.",
                                    "No questions linked to this source were found in the current document."),
                                 style: .bodyRegular)
                         .foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-source-questions-empty")
                 } else if !projection.rows.isEmpty && visibleRows.isEmpty {
-                    AnytypeText(tr("אין קושיות התואמות למסננים המקומיים. אפשר לנקות אותם כדי לראות את כל הקושיות המקושרות.",
+                    AnytypeText(tr("לא נמצאו קושיות. אפשר לנקות את הסינון.",
                                    "No questions match these local filters. Clear them to see all linked questions."),
                                 style: .bodyRegular)
                         .foregroundStyle(Color.Text.secondary)
@@ -176,16 +176,16 @@ struct PinkhaResearchSourceQuestionsView: View {
                         Button { navigate(to: row, review: true) } label: {
                             PinkhaStudyRowText(row.question.text, details: [
                                 PinkhaResearchQuestionKindText.label(row.question.kind, hebrew: he) + " · "
-                                    + (row.question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open")),
+                                    + (row.question.state == .resolved ? tr("מיושבת", "Resolved") : tr("פתוחה", "Open")),
                                 row.scopes.map(scopeLabel).joined(separator: " · ")
                             ], titleLineLimit: 4)
                             .fixTappableArea()
                         }
                         .buttonStyle(.plain)
-                        .accessibilityHint(tr("הקושיה והתירוץ המלאים", "Full question and resolution"))
+                        .accessibilityHint(tr("הקושיה והתירוץ", "Full question and resolution"))
                         .accessibilityIdentifier("pinkha-source-question-review")
                         PinkhaStudyRowMenu(tr("פעולות נוספות", "More actions")) {
-                            Button(tr("לימוד מהקושיה הזאת", "Study from this question")) { startStudy(at: row.id) }
+                            Button(tr("לימוד ברצף מכאן", "Study from this question")) { startStudy(at: row.id) }
                                 .accessibilityIdentifier("pinkha-source-question-study-from")
                             Button(tr("מעבר למקום במסמך", "Go to location in document")) { navigate(to: row, review: false) }
                                 .accessibilityIdentifier("pinkha-source-question-open")
@@ -195,23 +195,23 @@ struct PinkhaResearchSourceQuestionsView: View {
                     .disabled(navigationID != nil || model.isLoading || !canPresentQuestion)
                 }
                 if projection.unavailableRecordCount > 0 {
-                    AnytypeText(tr("חלק מקישורי המקור אינם זמינים לבדיקה. ייתכן שחסרות קושיות בתצוגה.",
+                    AnytypeText(tr("ייתכן שיש עוד קושיות שלא נטענו.",
                                    "Some source links are unavailable to review. Questions may be missing from this view."),
                                 style: .caption1Regular)
                         .foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-source-questions-incomplete")
                 }
-                PinkhaStudyButton(tr("רענון הקישורים", "Refresh links")) { retryQuestions() }
+                PinkhaStudyButton(tr("רענון", "Refresh links")) { retryQuestions() }
                     .disabled(navigationID != nil || model.isLoading || !canPresentQuestion)
                     .accessibilityIdentifier("pinkha-source-questions-refresh")
             } else {
                 AnytypeText(load.error.map { PinkhaResearchErrorText.message($0, hebrew: he) }
-                    ?? tr("הקושיות אינן זמינות. סגור את החלון ורענן את הלוח לפני ניסיון נוסף.",
+                    ?? tr("הקושיות לא נטענו. סגרו, רעננו את הלוח ונסו שוב.",
                           "Questions are unavailable. Close this view and refresh the board before trying again."),
                     style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-source-questions-unavailable")
-                PinkhaStudyButton(tr("ניסיון נוסף", "Try again")) { retryQuestions() }
+                PinkhaStudyButton(tr("נסו שוב", "Try again")) { retryQuestions() }
                     .disabled(model.isLoading)
                     .accessibilityIdentifier("pinkha-source-questions-retry")
             }
@@ -224,9 +224,9 @@ struct PinkhaResearchSourceQuestionsView: View {
 
     private func scopeLabel(_ scope: PinkhaResearchSourceQuestions.Scope) -> String {
         switch scope {
-        case .document: tr("קישור למסמך כולו", "Linked to whole document")
-        case .block: tr("קישור לבלוק של הקושיה", "Linked to question's block")
-        case .excerpt: tr("קישור לקטע המסומן של הקושיה", "Linked to question's marked excerpt")
+        case .document: tr("על המסמך כולו", "Linked to whole document")
+        case .block: tr("על הקטע של הקושיה", "Linked to question's block")
+        case .excerpt: tr("על המילים שסומנו", "Linked to question's marked excerpt")
         }
     }
 

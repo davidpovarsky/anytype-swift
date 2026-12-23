@@ -462,17 +462,17 @@ struct PinkhaResearchBlockQuestionsView: View {
                 }
                 if session.isRetired {
                     PinkhaStudySection {
-                        AnytypeText(tr("הבלוק או המסמך אינם זמינים עוד בחלון זה. סגור ובחר שוב את הבלוק.",
+                        AnytypeText(tr("הקטע במסמך השתנה. סגרו ובחרו אותו שוב.",
                                 "The block or document is no longer available in this window. Close and select the block again."), style: .uxBodyRegular)
                             .accessibilityIdentifier("pinkha-block-questions-retired")
                     }
                 } else {
                     PinkhaStudySection {
-                        PinkhaStudyActionRow(tr("קושיה חדשה לבלוק", "New question for this block"), icon: .X24.plus,
+                        PinkhaStudyActionRow(tr("קושיה חדשה", "New question for this block"), icon: .X24.plus,
                                              action: session.create)
                         .disabled(!session.canCreate)
                         .accessibilityIdentifier("pinkha-block-questions-new")
-                        PinkhaStudyButton(tr("חזרה לבלוק במסמך", "Return to the block in the document"),
+                        PinkhaStudyButton(tr("חזרה למסמך", "Return to the block in the document"),
                                action: session.returnToBlock)
                             .disabled(!session.canInteract)
                             .accessibilityIdentifier("pinkha-block-questions-return")
@@ -487,12 +487,12 @@ struct PinkhaResearchBlockQuestionsView: View {
                     if let projection = session.projection {
                         let rows = session.visibleRows
                         PinkhaStudySection {
-                            AnytypeText(tr("מוצגות \(rows.count) מתוך \(projection.rows.count) קושיות לבלוק.",
+                            AnytypeText(tr("\(rows.count) מתוך \(projection.rows.count) קושיות",
                                     "Showing \(rows.count) of \(projection.rows.count) block questions."), style: .caption1Regular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-block-questions-filter-count")
                             if !rows.isEmpty {
-                                PinkhaStudyButton(tr("לימוד הקושיות המוצגות", "Study displayed questions")) {
+                                PinkhaStudyButton(tr("לימוד הקושיות ברצף", "Study displayed questions")) {
                                     session.startStudy()
                                 }
                                 .disabled(!session.canInteract)
@@ -501,13 +501,13 @@ struct PinkhaResearchBlockQuestionsView: View {
                         }
                         if projection.rows.isEmpty {
                             PinkhaStudySection {
-                                AnytypeText(tr("אין עדיין קושיות על הבלוק הזה.", "There are no questions on this block yet."), style: .uxBodyRegular)
+                                AnytypeText(tr("עדיין אין קושיות על הקטע הזה.", "There are no questions on this block yet."), style: .uxBodyRegular)
                                     .foregroundStyle(Color.Text.secondary)
                                     .accessibilityIdentifier("pinkha-block-questions-empty")
                             }
                         } else if rows.isEmpty {
                             PinkhaStudySection {
-                                AnytypeText(tr("אין קושיות התואמות למסננים. אפשר לנקות אותם כדי לראות את כל קושיות הבלוק.",
+                                AnytypeText(tr("לא נמצאו קושיות. אפשר לנקות את הסינון.",
                                         "No questions match these filters. Clear them to see all block questions."), style: .uxBodyRegular)
                                     .foregroundStyle(Color.Text.secondary)
                                     .accessibilityIdentifier("pinkha-block-questions-filter-empty")
@@ -515,7 +515,7 @@ struct PinkhaResearchBlockQuestionsView: View {
                         } else {
                             // Display exactly the native order captured by Study,
                             // including interleaved open and resolved questions.
-                            questionSection(rows, title: tr("קושיות הבלוק", "Block questions"), count: rows.count)
+                            questionSection(rows, title: tr("קושיות על הקטע", "Block questions"), count: rows.count)
                         }
                     }
                     if let error = session.error {
@@ -523,13 +523,13 @@ struct PinkhaResearchBlockQuestionsView: View {
                             AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .uxBodyRegular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-block-questions-error")
-                            AnytypeText(tr("רענן את הרשימה לפני ניסיון נוסף.", "Refresh the list before trying again."), style: .caption1Regular)
+                            AnytypeText(tr("רעננו ונסו שוב.", "Refresh the list before trying again."), style: .caption1Regular)
                                 .foregroundStyle(Color.Text.secondary)
                         }
                     }
                     if !session.model.canEdit() {
                         PinkhaStudySection {
-                            AnytypeText(tr("אפשר לעיין בקושיות. עריכה דורשת הרשאת עריכה למסמך.",
+                            AnytypeText(tr("המסמך פתוח לקריאה בלבד.",
                                     "Questions can be reviewed. Editing requires permission to edit this document."), style: .uxBodyRegular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-block-questions-readonly")
@@ -537,7 +537,7 @@ struct PinkhaResearchBlockQuestionsView: View {
                     }
                 }
             }
-            .pinkhaStudyHeader(tr("קושיות לבלוק", "Block questions")) {
+            .pinkhaStudyHeader(tr("קושיות על הקטע", "Block questions")) {
                 PinkhaStudyHeaderButton(tr("סגירה", "Close")) { session.close(); dismiss() }
                     .disabled(session.model.isSaving)
             } trailing: {
@@ -595,15 +595,15 @@ struct PinkhaResearchBlockQuestionsView: View {
                 }
             }
             .accessibilityIdentifier("pinkha-block-questions-kind")
-            PinkhaStudyToggle(tr("הצגת קושיות שנפתרו", "Show resolved questions"),
+            PinkhaStudyToggle(tr("גם קושיות מיושבות", "Show resolved questions"),
                    isOn: Binding(get: { session.includesResolved }, set: session.setIncludesResolved))
                 .accessibilityIdentifier("pinkha-block-questions-resolved")
             if session.hasFilters {
-                PinkhaStudyButton(tr("ניקוי המסננים", "Clear filters"), action: session.resetFilters)
+                PinkhaStudyButton(tr("ניקוי הסינון", "Clear filters"), action: session.resetFilters)
                     .accessibilityIdentifier("pinkha-block-questions-clear-filters")
             }
         } header: {
-            PinkhaStudySectionTitle(tr("סינון קושיות הבלוק", "Filter block questions"))
+            PinkhaStudySectionTitle(tr("סינון", "Filter block questions"))
         }
         .disabled(!session.canChangeFilters)
     }
@@ -617,7 +617,7 @@ struct PinkhaResearchBlockQuestionsView: View {
                         Button { session.review(row) } label: {
                             PinkhaStudyRowText(row.question.text, details: [
                                 PinkhaResearchQuestionKindText.label(row.question.kind, hebrew: he) + " · "
-                                    + (row.question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open"))
+                                    + (row.question.state == .resolved ? tr("מיושבת", "Resolved") : tr("פתוחה", "Open"))
                             ], titleLineLimit: 3)
                             .fixTappableArea()
                         }
@@ -626,7 +626,7 @@ struct PinkhaResearchBlockQuestionsView: View {
                         .accessibilityLabel(tr("עיון בקושיה", "Review question") + ": " + row.question.text)
                         .accessibilityIdentifier("pinkha-block-question-review-" + row.id.uuidString)
                         PinkhaStudyRowMenu(tr("פעולות נוספות", "More actions")) {
-                            Button(tr("לימוד מהקושיה הזאת", "Study from this question")) { session.startStudy(at: row.id) }
+                            Button(tr("לימוד ברצף מכאן", "Study from this question")) { session.startStudy(at: row.id) }
                                 .disabled(!session.canInteract)
                                 .accessibilityIdentifier("pinkha-block-question-study-from-" + row.id.uuidString)
                             Button(tr("עריכת הקושיה והתירוץ", "Edit question and resolution")) { session.edit(row) }

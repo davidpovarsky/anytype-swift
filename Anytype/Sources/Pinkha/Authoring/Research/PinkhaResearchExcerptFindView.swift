@@ -463,14 +463,14 @@ struct PinkhaResearchExcerptFindView: View {
                     PinkhaStudyList {
                         PinkhaStudySection {
                             if session.state.isLoading {
-                                PinkhaStudyLoading(tr("בודק את הקבוצה ומחפש בקטעים…",
+                                PinkhaStudyLoading(tr("מחפש…",
                                                 "Checking the group and searching saved excerpts…"))
                                     .accessibilityIdentifier("pinkha-excerpt-find-loading")
                             } else if let error = session.state.error {
                                 AnytypeText(message(error), style: .bodyRegular)
                                     .accessibilityIdentifier("pinkha-excerpt-find-error")
                             } else if let result = session.state.result, result.matches.isEmpty {
-                                AnytypeText(tr("לא נמצאו מופעים בקטעים השמורים.",
+                                AnytypeText(tr("לא נמצאו תוצאות.",
                                                "No occurrences were found in the saved excerpts."), style: .bodyRegular)
                                     .accessibilityIdentifier("pinkha-excerpt-find-empty")
                             }
@@ -480,7 +480,7 @@ struct PinkhaResearchExcerptFindView: View {
                             coverage
                         }
                     }
-                    .pinkhaStudyHeader(tr("חיפוש בקטעים שמורים", "Find in saved excerpts")) {
+                    .pinkhaStudyHeader(tr("חיפוש בלשון המקורות", "Find in saved excerpts")) {
                         PinkhaStudyHeaderButton(tr("סגירה", "Close")) {
                             session.retire()
                             dismiss()
@@ -511,7 +511,7 @@ struct PinkhaResearchExcerptFindView: View {
 
     private var searchControls: some View {
         HStack(spacing: 8) {
-            PinkhaStudySearchField(tr("מילה או ביטוי בקטע השמור", "Word or phrase in saved text"), text: Binding(get: { session.query }, set: { session.setQuery($0) }), identifier: "pinkha-excerpt-find-query")
+            PinkhaStudySearchField(tr("מילה או ביטוי", "Word or phrase in saved text"), text: Binding(get: { session.query }, set: { session.setQuery($0) }), identifier: "pinkha-excerpt-find-query")
                 .submitLabel(.search)
                 .onSubmit { session.search(whileCurrent: isCurrent) }
             PinkhaStudyButton(tr("חיפוש", "Find")) { session.search(whileCurrent: isCurrent) }
@@ -525,14 +525,14 @@ struct PinkhaResearchExcerptFindView: View {
 
     private func matchControls(_ presentation: PinkhaResearchExcerptFindState.Presentation) -> some View {
         PinkhaStudySection {
-            AnytypeText(tr("מופע \(presentation.index + 1) מתוך \(presentation.matchCount)",
+            AnytypeText(tr("תוצאה \(presentation.index + 1) מתוך \(presentation.matchCount)",
                     "Occurrence \(presentation.index + 1) of \(presentation.matchCount)"), style: .caption1Regular)
                 .accessibilityIdentifier("pinkha-excerpt-find-position")
             snippet(presentation.match.snippet)
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
                 .accessibilityIdentifier("pinkha-excerpt-find-context")
-            PinkhaStudyActionRow(tr("כל המופעים והשוואה", "All occurrences and comparison"), icon: .X24.View.list) {
+            PinkhaStudyActionRow(tr("כל התוצאות", "All occurrences and comparison"), icon: .X24.View.list) {
                 session.showMatches(from: presentation, whileCurrent: isCurrent)
             }
             .accessibilityIdentifier("pinkha-excerpt-find-show-results")
@@ -550,11 +550,11 @@ struct PinkhaResearchExcerptFindView: View {
                 .accessibilityIdentifier("pinkha-excerpt-find-next")
             }
         } header: {
-            PinkhaStudySectionTitle(tr("המופע בקטע השמור", "Occurrence in the saved excerpt"))
+            PinkhaStudySectionTitle(tr("לשון המקור", "Occurrence in the saved excerpt"))
         } footer: {
             VStack(alignment: .leading, spacing: 4) {
                 if presentation.isTruncated {
-                    AnytypeText(tr("מוצגים \(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים",
+                    AnytypeText(tr("\(PinkhaResearchExcerptFind.maximumMatches) התוצאות הראשונות",
                             "Showing the first \(PinkhaResearchExcerptFind.maximumMatches) occurrences"), style: .caption1Regular)
                 }
                 coverage
@@ -569,7 +569,7 @@ struct PinkhaResearchExcerptFindView: View {
     }
 
     private var coverage: some View {
-        AnytypeText(tr("\(session.savedSourceCount)/\(session.totalSourceCount) קטעים שמורים",
+        AnytypeText(tr("החיפוש ב־\(session.savedSourceCount) מתוך \(session.totalSourceCount) מקורות",
                 "\(session.savedSourceCount)/\(session.totalSourceCount) saved excerpts"), style: .caption1Regular)
     }
 
@@ -577,13 +577,13 @@ struct PinkhaResearchExcerptFindView: View {
         if let failure = error as? PinkhaResearchExcerptFind.Failure {
             switch failure {
             case .emptyQuery:
-                return tr("הקלד מילה או ביטוי לחיפוש.", "Enter a word or phrase to find.")
+                return tr("כתבו מילה או ביטוי לחיפוש.", "Enter a word or phrase to find.")
             case .noSavedExcerpts:
-                return tr("אין בקבוצה קטעים שמורים לחיפוש.", "This group has no saved excerpts to search.")
+                return tr("אין כאן מקורות שאפשר לחפש בלשונם.", "This group has no saved excerpts to search.")
             case .zeroLengthMatch:
-                return tr("הזן ביטוי הכולל אות או סימן לחיפוש.", "Enter a searchable letter or symbol.")
+                return tr("כתבו מילה או ביטוי לחיפוש.", "Enter a searchable letter or symbol.")
             case .changedInput, .changedPresentation, .invalidPosition:
-                return tr("החיפוש אינו עדכני. סגור ורענן את הלוח לפני פתיחה נוספת.",
+                return tr("המקורות השתנו. סגרו ופתחו שוב.",
                           "This search is no longer current. Close it and refresh the board before reopening.")
             }
         }
@@ -608,7 +608,7 @@ private struct PinkhaResearchExcerptFindNavigator: View {
         NavigationStack {
             PinkhaStudyList {
                 PinkhaStudySection {
-                    AnytypeText(tr("חזרה למופע \(session.state.origin.index + 1) מתוך \(session.state.result.matches.count)",
+                    AnytypeText(tr("חזרה לתוצאה \(session.state.origin.index + 1) מתוך \(session.state.result.matches.count)",
                             "Return to occurrence \(session.state.origin.index + 1) of \(session.state.result.matches.count)"), style: .uxBodyRegular)
                         .accessibilityIdentifier("pinkha-excerpt-find-origin")
                     AnytypeText(session.state.result.context.query, style: .uxBodyRegular)
@@ -622,7 +622,7 @@ private struct PinkhaResearchExcerptFindNavigator: View {
                     }
                 }
                 if session.state.isLoading {
-                    PinkhaStudyLoading(tr("בודק את קבוצת המקורות…", "Checking the collected group…"))
+                    PinkhaStudyLoading(tr("טוען…", "Checking the collected group…"))
                         .accessibilityIdentifier("pinkha-excerpt-find-navigation-loading")
                 }
                 PinkhaStudySection {
@@ -631,23 +631,23 @@ private struct PinkhaResearchExcerptFindNavigator: View {
                             VStack(alignment: .leading, spacing: 8) {
                                 HStack(alignment: .top, spacing: 8) {
                                     PinkhaStudyRowText(source.title(prefersHebrew: he), details: [
-                                        tr("מקור \(match.sourceIndex + 1), מופע \(match.id.occurrence + 1)",
+                                        tr("מקור \(match.sourceIndex + 1), תוצאה \(match.id.occurrence + 1)",
                                            "Source \(match.sourceIndex + 1), occurrence \(match.id.occurrence + 1)"),
                                         source.excerpt?.versionTitle
-                                            ?? tr("שם המהדורה לא נשמר", "Edition title not recorded")
+                                            ?? tr("המהדורה לא ידועה", "Edition title not recorded")
                                     ])
                                     if match.id == session.state.origin.matchID {
                                         Image(asset: .X24.bookmark)
                                             .renderingMode(.template)
                                             .foregroundStyle(Color.Control.primary)
-                                            .accessibilityLabel(tr("המופע המקורי", "Origin occurrence"))
+                                            .accessibilityLabel(tr("התוצאה שפתחתם", "Origin occurrence"))
                                     }
                                 }
                                 snippet(match.snippet)
                                     .fixedSize(horizontal: false, vertical: true)
                                     .textSelection(.enabled)
                                 HStack {
-                                    PinkhaStudyButton(tr("פתיחת המופע", "Open occurrence")) { session.select(match.id) }
+                                    PinkhaStudyButton(tr("פתיחה", "Open occurrence")) { session.select(match.id) }
                                         .disabled(!session.isLive || !session.state.canChoose)
                                         .accessibilityIdentifier("pinkha-excerpt-find-select-\(match.id.sourceID.uuidString)-\(match.id.occurrence)")
                                     Spacer()
@@ -656,7 +656,7 @@ private struct PinkhaResearchExcerptFindNavigator: View {
                                             .disabled(!session.isLive || !session.state.canChoose)
                                             .accessibilityIdentifier("pinkha-excerpt-find-compare-\(match.id.sourceID.uuidString)-\(match.id.occurrence)")
                                     } else {
-                                        AnytypeText(tr("אותה לכידה", "Same capture"), style: .caption1Regular)
+                                        AnytypeText(tr("אותו מקור", "Same capture"), style: .caption1Regular)
                                             .foregroundStyle(Color.Text.secondary)
                                     }
                                 }
@@ -665,16 +665,16 @@ private struct PinkhaResearchExcerptFindNavigator: View {
                         }
                     }
                 } header: {
-                    PinkhaStudySectionTitle(tr("המופעים לפי סדר האיסוף", "Occurrences in collected order"))
+                    PinkhaStudySectionTitle(tr("התוצאות לפי סדר המקורות", "Occurrences in collected order"))
                 } footer: {
                     if session.state.result.isTruncated {
-                        AnytypeText(tr("מוצגים \(PinkhaResearchExcerptFind.maximumMatches) המופעים הראשונים",
+                        AnytypeText(tr("\(PinkhaResearchExcerptFind.maximumMatches) התוצאות הראשונות",
                                 "Showing the first \(PinkhaResearchExcerptFind.maximumMatches) occurrences"), style: .caption1Regular)
                     }
                 }
             }
-            .pinkhaStudyHeader(tr("תוצאות והשוואה", "Results and comparison")) {
-                PinkhaStudyHeaderBack(tr("חזרה למופע", "Return to occurrence")) { session.returnToOccurrence() }
+            .pinkhaStudyHeader(tr("תוצאות", "Results and comparison")) {
+                PinkhaStudyHeaderBack(tr("חזרה לתוצאה", "Return to occurrence")) { session.returnToOccurrence() }
                     .disabled(!session.isLive || !session.state.canReturn)
                     .accessibilityIdentifier("pinkha-excerpt-find-return")
             } trailing: {

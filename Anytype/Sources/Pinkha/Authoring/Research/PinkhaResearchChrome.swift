@@ -122,6 +122,7 @@ struct PinkhaStudyTabs: View {
                     }
                     .buttonStyle(.plain)
                     .accessibilityAddTraits(index == selection ? .isSelected : [])
+                    .accessibilityIdentifier("pinkha-study-tab-\(index)")
                 }
             }
             .padding(.horizontal, 16)
