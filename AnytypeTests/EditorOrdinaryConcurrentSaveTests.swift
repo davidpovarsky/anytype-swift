@@ -107,9 +107,14 @@ final class EditorOrdinaryConcurrentSaveTests: XCTestCase {
 
         // 5. The same after closing and opening the document again.
         try await document.close()
+        // A closed document object never opens again, and the provider still caches this one.
+        // A relaunched app starts with an empty cache, so the test must too.
+        Container.shared.documentsProvider.reset()
+        Container.shared.openedDocumentProvider.reset()
         let reopened = EditorPageModuleAssembly().buildStateModel(
             data: page, output: nil, showHeader: false, torahSession: nil)
         reopened.model.viewDidLoad()
+        XCTAssertFalse(reopened.model.document === document)
         try await wait("reopened owner") { reopened.model.pinkhaOriginalWriteOwner != nil }
         let secondStore = AnytypePinkhaResearchMetadataStore(
             document: reopened.model.document, writeOwner: reopened.model.pinkhaOriginalWriteOwner)
