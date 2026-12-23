@@ -128,7 +128,7 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try require(app.buttons["pinkha.recognition.discover"].isEnabled,
                     "Cancelling consent left the original recognition control busy")
         attachEvidence("authoring-recognition-cancelled")
-        try closeTool(title: "References")
+        try closeTool("pinkha.recognition.close")
         try requireBody(privateID, text: privateText)
         try requireBody(excerptID, text: excerptText)
         try launchSourceDocument()
@@ -162,7 +162,7 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try requireCurrentDocument()
         try requireBody(anchorID, text: anchorText, hittable: true)
 
-        try openTool("footnotes")
+        try openTool("footnotes", selecting: anchorID)
         try require(element(noteID).waitForExistence(timeout: 30), "Reopening changed the native footnote anchor")
         try tapLabel("Edit in document")
         try requireCurrentDocument()
@@ -185,7 +185,7 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try requireBody(anchorID, text: anchorText)
 
         try launchSourceDocument()
-        try openTool("footnotes")
+        try openTool("footnotes", selecting: anchorID)
         try require(element(noteID).waitForExistence(timeout: 30), "Cold relaunch lost the redone footnote anchor")
         try require(displayedNote.waitForExistence(timeout: 30), "Cold relaunch changed the note's mixed-language text")
         try tapLabel("Edit in document")
@@ -226,8 +226,8 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try require(UUID(uuidString: anchorUUID)?.uuidString == anchorUUID,
                     "The original anchor identifier is not canonical")
         let rowID = "pinkha-footnote-navigator-row-" + anchorUUID
-        let bar = app.navigationBars["Footnote navigator"]
-        try closeTool(title: "Footnotes")
+        let bar = app.buttons["pinkha-footnote-navigator-close"]
+        try closeTool("pinkha.footnotes.close")
 
         try openTool("footnoteNavigator")
         try tap(rowID)
@@ -258,7 +258,7 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try tap(rowID)
         try tap("pinkha-footnote-navigator-close")
         try require(bar.waitForNonExistence(timeout: 20), "Explicit Close did not retire the navigator sheet")
-        try closeAuthoring()
+        try requireCurrentDocument()
         try openTool("footnoteNavigator")
         try require(element("pinkha-footnote-navigator-select-prompt").waitForExistence(timeout: 30)
                     && !element("pinkha-footnote-navigator-detail").exists,
@@ -266,7 +266,7 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try tap(rowID)
         try tap("pinkha-footnote-navigator-close")
         try require(bar.waitForNonExistence(timeout: 20), "The replacement navigator did not close")
-        try closeAuthoring()
+        try requireCurrentDocument()
 
         try launchSourceDocument()
         try requireBody(anchorID, text: anchorText)
@@ -295,7 +295,7 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
                     "Reopening capture created a replacement native draft")
         try requireBody(draftBodyID, text: draftText, hittable: true)
         try dismissCapture(editor: draftRoute)
-        try closeTool(title: "Quick ideas")
+        try closeTool("pinkha.capture.close")
 
         try launchSourceDocument()
         try openTool("quickIdeas")
@@ -364,22 +364,17 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try launchSourceDocument()
         let original = "Lock protection " + UUID().uuidString
         let originalID = try createBody(original)
-        try openAuthoring()
-        let link = app.buttons["pinkha.authoring.linkExisting"]
-        try require(link.waitForExistence(timeout: 20) && link.isEnabled, "The original fixture is not initially editable")
-        try closeAuthoring()
+        try openTool("research")
+        let add = app.buttons["pinkha-research-add"]
+        try require(add.waitForExistence(timeout: 30) && add.isEnabled, "The original fixture is not initially editable")
+        try dismissResearch()
         try nativeAction("editor-object-action-locked")
         try launchSourceDocument()
-        try openAuthoring()
-        try require(link.waitForExistence(timeout: 20) && !link.isEnabled,
-                    "Locked native documents must reject linked-writing changes")
-        try tap("pinkha.authoring.open.research")
-        let add = app.buttons["pinkha-research-add"]
+        try openTool("research")
         try require(add.waitForExistence(timeout: 30) && !add.isEnabled,
                     "The study workspace did not observe the original document lock")
         attachEvidence("authoring-original-lock-write-denial")
         try dismissResearch()
-        try closeAuthoring()
         try nativeAction("editor-object-action-locked")
         try launchSourceDocument()
         try requireBody(originalID, text: original)
@@ -413,46 +408,51 @@ final class PinkhaAuthoringAcceptanceUITests: XCTestCase {
         try waitHittable(rows.firstMatch, "The intended original editor remained obscured")
     }
 
-    private func openAuthoring() throws {
+    /// Study, capture and export sit directly in the original document menu; footnotes and
+    /// references need selected text; the footnote navigator is a row of the contents sheet.
+    private func openTool(_ name: String, selecting bodyID: String? = nil) throws {
         try requireCurrentDocument()
-        try openNativeMore()
-        let menu = app.buttons["pinkha.authoring.menu"]
-        if !menu.waitForExistence(timeout: 5) { try openNestedMore() }
-        try tap("pinkha.authoring.menu")
-        try require(app.buttons["pinkha.authoring.open.research"].waitForExistence(timeout: 30),
-                    "The actual editor authoring hook did not open Writing & study")
+        switch name {
+        case "footnotes", "references":
+            try selectionAction(name == "footnotes" ? "Footnotes" : "Recognize references", in: bodyID)
+        case "footnoteNavigator":
+            try nativeAction("pinkha.authoring.open.sidebar")
+            try tap("pinkha.authoring.open.footnoteNavigator")
+        default:
+            try nativeAction("pinkha.authoring.open." + name)
+        }
     }
 
-    private func openTool(_ name: String) throws {
-        try openAuthoring()
-        try tap("pinkha.authoring.open." + name)
+    private func selectionAction(_ label: String, in bodyID: String?) throws {
+        if let bodyID {
+            try waitHittable(body(bodyID), "The text to select is not reachable")
+            body(bodyID).doubleTap()
+        }
+        let item = app.descendants(matching: .any).matching(NSPredicate(
+            format: "label == %@ AND (elementType == %d OR elementType == %d)",
+            label, XCUIElement.ElementType.menuItem.rawValue, XCUIElement.ElementType.button.rawValue
+        )).firstMatch
+        try require(item.waitForExistence(timeout: 20) && item.isHittable,
+                    "The original selection menu does not offer " + label)
+        item.tap()
     }
 
-    private func closeAuthoring() throws {
-        let bar = app.navigationBars["Writing & study"]
-        let close = bar.buttons["Close"]
-        try require(close.waitForExistence(timeout: 20) && close.isHittable, "The native authoring close control is unavailable")
+    /// Our sheets use the original sheet header, which is not a UINavigationBar.
+    private func closeTool(_ closeID: String) throws {
+        let close = app.buttons[closeID]
+        try require(close.waitForExistence(timeout: 20) && close.isHittable, "The close control is missing: " + closeID)
         close.tap()
-        try require(bar.waitForNonExistence(timeout: 20), "The authoring sheet did not close")
+        try require(close.waitForNonExistence(timeout: 20), "The tool did not close")
         try requireCurrentDocument()
-    }
-
-    private func closeTool(title: String) throws {
-        let bar = app.navigationBars[title]
-        let close = bar.buttons["Close"]
-        try require(close.waitForExistence(timeout: 20) && close.isHittable, "The original " + title + " close control is missing")
-        close.tap()
-        try require(bar.waitForNonExistence(timeout: 20), "The tool did not close")
-        try closeAuthoring()
     }
 
     private func dismissResearch() throws {
-        let bar = app.navigationBars["Study workspace"]
-        try require(bar.waitForExistence(timeout: 20) && bar.isHittable, "The study sheet navigation bar is not reachable")
+        let title = app.staticTexts["Study workspace"]
+        try require(title.waitForExistence(timeout: 20) && title.isHittable, "The study sheet header is not reachable")
         let destination = app.windows.firstMatch.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95))
-        bar.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
+        title.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.1))
             .press(forDuration: 0.1, thenDragTo: destination)
-        try require(bar.waitForNonExistence(timeout: 20), "The real study sheet did not dismiss after a native gesture")
+        try require(title.waitForNonExistence(timeout: 20), "The real study sheet did not dismiss after a native gesture")
     }
 
     private func createBody(_ text: String, inCapture: Bool = false) throws -> String {
