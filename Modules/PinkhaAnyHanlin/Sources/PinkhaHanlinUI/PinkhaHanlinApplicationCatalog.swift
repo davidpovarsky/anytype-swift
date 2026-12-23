@@ -41,6 +41,34 @@ final class PinkhaHanlinApplicationCatalog {
     }
 }
 
+/// Failure state in the host's typography. This module cannot import the app target's EmptyStateView,
+/// so it repeats its layout: centred message, 12 pt gap, small bordered button.
+struct PinkhaHanlinRetryState: View {
+    let message: String
+    let appearance: PinkhaHanlinAppearance
+    var retryIdentifier: String = "pinkha.hanlin.retry"
+    let retry: () -> Void
+
+    var body: some View {
+        VStack(spacing: 12) {
+            appearance.label(message, .body)
+                .multilineTextAlignment(.center)
+            Button(action: retry) {
+                appearance.label(PinkhaHanlinStrings.retryCatalog, .caption)
+                    .padding(.horizontal, 12)
+                    .frame(height: 36)
+                    .overlay(RoundedRectangle(cornerRadius: 8, style: .continuous)
+                        .strokeBorder(appearance.secondary, lineWidth: 1))
+                    .contentShape(Rectangle())
+            }
+            .buttonStyle(.plain)
+            .accessibilityIdentifier(retryIdentifier)
+        }
+        .padding(.horizontal, 20)
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+}
+
 /// The two original catalog destinations exposed in the host's Settings.
 /// These panels never borrow an editor session or external connection grant.
 public enum PinkhaHanlinCatalogSettingsPanel: String, CaseIterable, Identifiable, Sendable {
@@ -61,16 +89,19 @@ public enum PinkhaHanlinCatalogSettingsPanel: String, CaseIterable, Identifiable
 @MainActor
 public struct PinkhaHanlinCatalogSettingsView: View {
     private let panel: PinkhaHanlinCatalogSettingsPanel
+    private let appearance: PinkhaHanlinAppearance
     @Environment(\.dismiss) private var dismiss
     @State private var catalog: HanlinApplicationContext?
     @State private var loadFailed = false
 
-    public init(panel: PinkhaHanlinCatalogSettingsPanel) {
-        self.init(panel: panel, catalog: nil)
+    public init(panel: PinkhaHanlinCatalogSettingsPanel, appearance: PinkhaHanlinAppearance? = nil) {
+        self.init(panel: panel, catalog: nil, appearance: appearance)
     }
 
-    init(panel: PinkhaHanlinCatalogSettingsPanel, catalog: HanlinApplicationContext?) {
+    init(panel: PinkhaHanlinCatalogSettingsPanel, catalog: HanlinApplicationContext?,
+         appearance: PinkhaHanlinAppearance? = nil) {
         self.panel = panel
+        self.appearance = appearance ?? .system
         _catalog = State(initialValue: catalog)
     }
 
@@ -94,17 +125,16 @@ public struct PinkhaHanlinCatalogSettingsView: View {
                 }
             } else {
                 NavigationStack {
-                    VStack(spacing: 16) {
+                    Group {
                         if loadFailed {
-                            Text(PinkhaHanlinStrings.configurationFailed)
-                                .foregroundStyle(.secondary)
-                            Button(PinkhaHanlinStrings.retryCatalog, action: loadCatalog)
-                                .accessibilityIdentifier("pinkha.hanlin.settings.retry")
+                            PinkhaHanlinRetryState(message: PinkhaHanlinStrings.configurationFailed,
+                                                   appearance: appearance,
+                                                   retryIdentifier: "pinkha.hanlin.settings.retry",
+                                                   retry: loadCatalog)
                         } else {
                             ProgressView()
                         }
                     }
-                    .padding()
                     .navigationTitle(panel.title)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {

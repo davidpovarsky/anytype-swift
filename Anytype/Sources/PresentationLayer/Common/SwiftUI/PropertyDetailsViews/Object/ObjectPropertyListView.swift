@@ -67,45 +67,49 @@ struct ObjectPropertyListView: View {
     
     @ViewBuilder
     private var workflowStatus: some View {
-        if viewModel.isSearching || viewModel.workflow.isWorking {
-            HStack(spacing: 8) {
-                ProgressView()
-                AnytypeText(
-                    viewModel.workflow.isWorking
-                        ? ObjectPropertyListWorkflow.text("Updating property…", "מעדכן את המאפיין…")
-                        : ObjectPropertyListWorkflow.text("Searching…", "מחפש…"),
-                    style: .uxBodyRegular
-                )
-            }
+        // The original keeps the previous results while typing; a row here would make them jump.
+        if viewModel.workflow.isWorking || (viewModel.isSearching && viewModel.options.isEmpty) {
+            PinkhaInlineProgress(
+                text: viewModel.workflow.isWorking
+                    ? ObjectPropertyListWorkflow.text("Updating property…", "מעדכן את המאפיין…")
+                    : ObjectPropertyListWorkflow.text("Searching…", "מחפש…")
+            )
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(20)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
         }
         if let notice = viewModel.contextNotice ?? viewModel.workflow.outcomeNotice {
             VStack(alignment: .leading, spacing: 8) {
-                AnytypeText(notice, style: .uxBodyRegular)
+                AnytypeText(notice, style: .caption1Regular)
                 if let error = viewModel.workflow.operationError {
-                    AnytypeText(error, style: .uxBodyRegular)
+                    AnytypeText(error, style: .caption1Regular)
                         .foregroundStyle(Color.Text.secondary)
                 }
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(20)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
         }
         if let error = viewModel.searchError {
             VStack(alignment: .leading, spacing: 8) {
-                AnytypeText(error, style: .uxBodyRegular)
-                Button(ObjectPropertyListWorkflow.text("Retry search", "נסה לחפש שוב")) {
+                AnytypeText(error, style: .caption1Regular)
+                StandardButton(
+                    ObjectPropertyListWorkflow.text("Retry search", "נסה לחפש שוב"),
+                    style: .secondaryXSmall
+                ) {
                     viewModel.retrySearch()
                 }
                 .disabled(viewModel.workflow.isWorking || !viewModel.workflow.canPublish)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(20)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
         }
         if let error = viewModel.interactionError {
-            AnytypeText(error, style: .uxBodyRegular)
+            AnytypeText(error, style: .caption1Regular)
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(20)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
         }
     }
 
@@ -144,23 +148,24 @@ struct ObjectPropertyListView: View {
 
     @ViewBuilder
     private var reviewModeSelector: some View {
-        if viewModel.supportsSelectionReview {
+        // With nothing selected both tabs show the same thing, so keep the original list.
+        if viewModel.supportsSelectionReview,
+           !viewModel.selectedOptionsIds.isEmpty || viewModel.reviewMode == .selected {
             let all = viewModel.selectionReviewModeAction(.all)
             let selected = viewModel.selectionReviewModeAction(.selected)
-            HStack(spacing: 12) {
-                Button(ObjectPropertyListWorkflow.text("All results", "כל התוצאות"), action: all)
-                    .fontWeight(viewModel.reviewMode == .all ? .semibold : .regular)
-                    .accessibilityValue(viewModel.reviewMode == .all
-                        ? ObjectPropertyListWorkflow.text("Selected", "נבחר") : "")
-                Button(ObjectPropertyListWorkflow.text("Selected links", "קשרים שנבחרו"), action: selected)
-                    .fontWeight(viewModel.reviewMode == .selected ? .semibold : .regular)
-                    .accessibilityValue(viewModel.reviewMode == .selected
-                        ? ObjectPropertyListWorkflow.text("Selected", "נבחר") : "")
+            HStack(spacing: 0) {
+                PinkhaScopeTab(
+                    title: ObjectPropertyListWorkflow.text("All results", "כל התוצאות"),
+                    isSelected: viewModel.reviewMode == .all, onTap: all
+                )
+                PinkhaScopeTab(
+                    title: ObjectPropertyListWorkflow.text("Selected links", "קשרים שנבחרו"),
+                    isSelected: viewModel.reviewMode == .selected, onTap: selected
+                )
             }
-            .font(.body)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.horizontal, 20)
-            .padding(.vertical, 12)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 10)
             .disabled(!viewModel.canChangeReviewMode)
         }
     }
@@ -171,7 +176,7 @@ struct ObjectPropertyListView: View {
         keyboard: ObjectPropertyListViewModel.KeyboardSnapshot,
         scroll: @escaping (ObjectPropertyListViewModel.KeyboardTarget) -> Void
     ) -> some View {
-        AnytypeText(viewModel.selectionReviewSummary, style: .uxBodyRegular)
+        AnytypeText(viewModel.selectionReviewSummary, style: .caption1Regular)
             .foregroundStyle(Color.Text.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)
@@ -180,7 +185,7 @@ struct ObjectPropertyListView: View {
             AnytypeText(ObjectPropertyListWorkflow.text(
                 "Some linked targets could not be loaded. Their links remain listed.",
                 "לא ניתן לטעון חלק מהיעדים המקושרים. הקשרים אליהם נשארים ברשימה."
-            ), style: .uxBodyRegular)
+            ), style: .caption1Regular)
             .foregroundStyle(Color.Text.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(.horizontal, 20)
@@ -205,7 +210,7 @@ struct ObjectPropertyListView: View {
     ) -> some View {
         let actions = viewModel.selectionReviewActions(for: row, snapshot: snapshot)
         let position = (snapshot.rows.firstIndex { $0.id.utf8.elementsEqual(row.id.utf8) } ?? 0) + 1
-        return VStack(alignment: .leading, spacing: 10) {
+        return HStack(spacing: 8) {
             if let option = row.option {
                 Button(action: actions.open) {
                     ObjectPropertyOptionView(option: option)
@@ -220,14 +225,29 @@ struct ObjectPropertyListView: View {
                     "Open the linked object or file", "פתיחת האובייקט או הקובץ המקושר"
                 ))
             } else {
-                Label(ObjectPropertyListWorkflow.text(
-                    "Linked target \(position) is unavailable", "היעד המקושר ה־\(position) אינו זמין"
-                ), systemImage: "questionmark.circle")
-                .foregroundStyle(Color.Text.secondary)
+                // Same ghost placeholder as a deleted row in ObjectPropertyOptionView.
+                HStack(spacing: 12) {
+                    Image(asset: .ghost).resizable().frame(width: 28, height: 28)
+                        .frame(width: 48, height: 48)
+                        .accessibilityHidden(true)
+                    AnytypeText(ObjectPropertyListWorkflow.text(
+                        "Linked target \(position) is unavailable", "היעד המקושר ה־\(position) אינו זמין"
+                    ), style: .uxTitle2Regular)
+                    .foregroundStyle(Color.Text.tertiary)
+                    .lineLimit(1)
+                }
+                .frame(maxWidth: .infinity, minHeight: 68, alignment: .leading)
             }
-            Button(ObjectPropertyListWorkflow.text(
+            Button(action: actions.unlink) {
+                Image(asset: .multiplyCircleFill)
+                    .renderingMode(.template)
+                    .foregroundStyle(Color.Control.secondary)
+                    .frame(width: 44, height: 44, alignment: .trailing)
+                    .contentShape(Rectangle())
+            }
+            .accessibilityLabel(ObjectPropertyListWorkflow.text(
                 "Remove link from this property", "ניתוק הקשר מהמאפיין הזה"
-            ), action: actions.unlink)
+            ))
             .modifier(keyboardButton(
                 keyboard.targets.first { $0.role == .unlink && $0.rawID == Array(row.id.utf8) },
                 snapshot: keyboard, scroll: scroll
@@ -235,9 +255,8 @@ struct ObjectPropertyListView: View {
             .disabled(!actions.canUnlink)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal, 20)
-        .padding(.vertical, 12)
         .newDivider()
+        .padding(.horizontal, 20)
     }
 
     @ViewBuilder
@@ -348,8 +367,8 @@ struct ObjectPropertyListView: View {
                             })
                         )
                     } else {
-                        Image(systemName: "questionmark.circle")
-                            .foregroundStyle(Color.Text.secondary)
+                        Image(asset: .X18.attention)
+                            .foregroundStyle(Color.Control.secondary)
                             .accessibilityLabel(ObjectPropertyListWorkflow.text(
                                 "Selection is not confirmed", "הבחירה אינה מאושרת"
                             ))

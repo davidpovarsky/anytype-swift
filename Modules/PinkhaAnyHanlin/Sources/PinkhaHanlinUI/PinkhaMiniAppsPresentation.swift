@@ -51,11 +51,12 @@ public enum PinkhaMiniAppsPresentation {
         return controller
     }
 
-    public static func catalog() -> some View {
-        PinkhaMiniAppsCatalogPresentation()
+    public static func catalog(appearance: PinkhaHanlinAppearance? = nil) -> some View {
+        PinkhaMiniAppsCatalogPresentation(appearance: appearance ?? .system)
     }
 
     public static func makeDestination(requestID: UUID?, store: MiniAppBridgeStore,
+                                       appearance: PinkhaHanlinAppearance? = nil,
                                        onReturned: @escaping () -> Void) -> UIViewController {
         let controller = UIHostingController(rootView: AnyView(EmptyView()))
         if let requestID {
@@ -76,7 +77,7 @@ public enum PinkhaMiniAppsPresentation {
             configureWindow(controller)
         } else {
             controller.modalPresentationStyle = .fullScreen
-            controller.rootView = AnyView(PinkhaMiniAppsCatalogPresentation(onDismiss: { [weak controller] in
+            controller.rootView = AnyView(PinkhaMiniAppsCatalogPresentation(appearance: appearance ?? .system, onDismiss: { [weak controller] in
                 controller?.dismiss(animated: true)
             }))
         }
@@ -85,10 +86,11 @@ public enum PinkhaMiniAppsPresentation {
 
     public static func makeResult(result: MiniAppResult, store: MiniAppBridgeStore,
                                   title: String, attachmentTitle: String, closeTitle: String, header: Header? = nil,
+                                  appearance: PinkhaHanlinAppearance? = nil,
                                   onClosed: @escaping () -> Void) -> UIViewController {
         let controller = PinkhaMiniAppsResultController(result: result, store: store,
             title: title, attachmentTitle: attachmentTitle, closeTitle: closeTitle,
-            header: header ?? nativeHeader, onClosed: onClosed)
+            header: header ?? nativeHeader, appearance: appearance ?? .system, onClosed: onClosed)
         configureWindow(controller)
         controller.presentationController?.delegate = controller
         return controller
@@ -127,6 +129,7 @@ private struct PinkhaMiniAppsCatalogPresentation: View {
     @Environment(\.dismiss) private var dismiss
     @State private var content: AnyView?
     @State private var loadFailed = false
+    let appearance: PinkhaHanlinAppearance
     var onDismiss: (() -> Void)?
 
     var body: some View {
@@ -137,13 +140,8 @@ private struct PinkhaMiniAppsCatalogPresentation: View {
                 NavigationStack {
                     Group {
                         if loadFailed {
-                            ContentUnavailableView {
-                                Text(PinkhaHanlinStrings.configurationFailed)
-                            } description: {
-                                EmptyView()
-                            } actions: {
-                                Button(PinkhaHanlinStrings.retryCatalog, action: load)
-                            }
+                            PinkhaHanlinRetryState(message: PinkhaHanlinStrings.configurationFailed,
+                                                   appearance: appearance, retry: load)
                         } else {
                             ProgressView()
                         }
@@ -186,12 +184,13 @@ private final class PinkhaMiniAppsResultController: UIHostingController<PinkhaMi
     private var finished = false
 
     init(result: MiniAppResult, store: MiniAppBridgeStore, title: String, attachmentTitle: String,
-         closeTitle: String, header: @escaping PinkhaMiniAppsPresentation.Header, onClosed: @escaping () -> Void) {
+         closeTitle: String, header: @escaping PinkhaMiniAppsPresentation.Header,
+         appearance: PinkhaHanlinAppearance, onClosed: @escaping () -> Void) {
         self.onClosed = onClosed
         super.init(rootView: PinkhaMiniAppsResultView(result: result, store: store, title: title,
-            attachmentTitle: attachmentTitle, closeTitle: closeTitle, header: header, onDone: {}))
+            attachmentTitle: attachmentTitle, closeTitle: closeTitle, header: header, appearance: appearance, onDone: {}))
         rootView = PinkhaMiniAppsResultView(result: result, store: store, title: title,
-            attachmentTitle: attachmentTitle, closeTitle: closeTitle, header: header) { [weak self] in
+            attachmentTitle: attachmentTitle, closeTitle: closeTitle, header: header, appearance: appearance) { [weak self] in
             guard let self else { return }
             dismiss(animated: true) { self.finish() }
         }
@@ -218,6 +217,7 @@ private struct PinkhaMiniAppsResultView: View {
     let attachmentTitle: String
     let closeTitle: String
     let header: PinkhaMiniAppsPresentation.Header
+    let appearance: PinkhaHanlinAppearance
     let onDone: () -> Void
 
     var body: some View {
@@ -226,18 +226,22 @@ private struct PinkhaMiniAppsResultView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 16) {
                 if let message = result.message, !message.isEmpty {
-                    Text(message).textSelection(.enabled)
+                    appearance.label(message, .body).textSelection(.enabled)
                 }
                 ForEach(Array(result.items.enumerated()), id: \.offset) { _, item in
                     switch item.kind {
                     case .text, .json:
-                        Text(item.text ?? "").textSelection(.enabled)
+                        appearance.label(item.text ?? "", .body).textSelection(.enabled)
                     case .url:
-                        if let url = item.url { Link(item.name ?? url.absoluteString, destination: url) }
+                        if let url = item.url {
+                            Link(destination: url) { appearance.label(item.name ?? url.absoluteString, .body).underline() }
+                        }
                     case .file:
                         if let id = item.attachmentID, let url = try? store.attachmentURL(id: id) {
                             ShareLink(item: url) {
-                                Label(item.name ?? attachmentTitle, systemImage: "doc")
+                                Label { appearance.label(item.name ?? attachmentTitle, .body) } icon: {
+                                    Image(systemName: "doc").foregroundStyle(appearance.secondary)
+                                }
                             }
                         }
                     }

@@ -128,24 +128,20 @@ struct ObjectTypeSearchView: View {
     @ViewBuilder
     private var selectionStatus: some View {
         if viewModel.isInstalling {
-            HStack(spacing: 8) {
-                ProgressView()
-                AnytypeText(Loc.loadingPleaseWait, style: .caption1Medium)
-                    .foregroundStyle(Color.Text.secondary)
-                Spacer()
-            }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 12)
-            .accessibilityIdentifier("pinkha-object-type-install-progress")
+            PinkhaInlineProgress(text: Loc.loadingPleaseWait)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+                .accessibilityIdentifier("pinkha-object-type-install-progress")
         }
         if let error = viewModel.selectionError {
             VStack(alignment: .leading, spacing: 8) {
-                AnytypeText(error, style: .caption1Medium)
+                AnytypeText(error, style: .caption1Regular)
                     .foregroundStyle(Color.Text.primary)
                     .multilineTextAlignment(.leading)
                 // Refresh the original read results. This button never repeats
                 // WorkspaceObjectAdd after an ambiguous native failure.
-                Button(Loc.tryAgain) { viewModel.retrySearch() }
+                StandardButton(Loc.tryAgain, style: .secondaryXSmall) { viewModel.retrySearch() }
                     .accessibilityIdentifier("pinkha-object-type-refresh-after-failure")
             }
             .frame(maxWidth: .infinity, alignment: .leading)
@@ -162,15 +158,15 @@ struct ObjectTypeSearchView: View {
             // exact token; no sheet-binding dismissal order can erase or
             // accidentally authorize a retained destructive callback.
             VStack(alignment: .leading, spacing: 8) {
-                AnytypeText(Loc.delete, style: .caption1Medium)
-                AnytypeText(confirmation.snapshot.type.displayName, style: .caption1Medium)
+                AnytypeText(Loc.delete, style: .uxTitle2Medium)
+                AnytypeText(confirmation.snapshot.type.displayName, style: .caption1Regular)
                     .multilineTextAlignment(.leading)
-                HStack(spacing: 16) {
-                    Button(Loc.cancel) {
+                HStack(spacing: 8) {
+                    StandardButton(Loc.cancel, style: .secondaryXSmall) {
                         viewModel.cancelTypeDeletion(id: confirmation.id)
                     }
                     .accessibilityIdentifier("pinkha-object-type-cancel-delete")
-                    Button(Loc.delete, role: .destructive) {
+                    StandardButton(Loc.delete, style: .warningXSmall) {
                         viewModel.confirmTypeDeletion(confirmation)
                     }
                     .disabled(!viewModel.participantCanEdit)
@@ -184,15 +180,11 @@ struct ObjectTypeSearchView: View {
             .accessibilityIdentifier("pinkha-object-type-delete-confirmation")
         }
         if viewModel.isManagingType {
-            HStack(spacing: 8) {
-                ProgressView()
-                AnytypeText(Loc.loadingPleaseWait, style: .caption1Medium)
-                    .foregroundStyle(Color.Text.secondary)
-                Spacer()
-            }
-            .padding(.horizontal, 20)
-            .padding(.vertical, 12)
-            .accessibilityIdentifier("pinkha-object-type-management-progress")
+            PinkhaInlineProgress(text: Loc.loadingPleaseWait)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.horizontal, 20)
+                .padding(.vertical, 12)
+                .accessibilityIdentifier("pinkha-object-type-management-progress")
         }
         if let failure = viewModel.managementFailure {
             managementFailureView(failure)
@@ -206,13 +198,13 @@ struct ObjectTypeSearchView: View {
 
     private func managementFailureView(_ failure: ObjectTypeSearchViewModel.ManagementFailure) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            AnytypeText(failure.action.title, style: .caption1Medium)
-            AnytypeText(failure.snapshot.type.displayName, style: .caption1Medium)
-            AnytypeText(failure.message, style: .caption1Medium)
+            AnytypeText(failure.action.title, style: .uxTitle2Medium)
+            AnytypeText(failure.snapshot.type.displayName, style: .caption1Regular)
+            AnytypeText(failure.message, style: .caption1Regular)
                 .multilineTextAlignment(.leading)
             // This remains a read action, including after a partially
             // applied delete. It cannot clear the uncertain-target fence.
-            Button(Loc.search) { viewModel.retrySearch() }
+            StandardButton(Loc.search, style: .secondaryXSmall) { viewModel.retrySearch() }
                 .disabled(viewModel.isManagingType)
                 .accessibilityIdentifier("pinkha-object-type-management-read-refresh")
         }
@@ -226,11 +218,7 @@ struct ObjectTypeSearchView: View {
         Group {
             switch viewModel.state {
             case .loading:
-                VStack(spacing: 12) {
-                    ProgressView()
-                    AnytypeText(Loc.loadingPleaseWait, style: .caption1Medium)
-                        .foregroundStyle(Color.Text.secondary)
-                }
+                PinkhaInlineProgress(text: Loc.loadingPleaseWait)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityIdentifier("pinkha-object-type-search-loading")
             case .failed(_, let message):

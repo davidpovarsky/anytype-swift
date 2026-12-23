@@ -97,7 +97,7 @@ struct PinkhaDocumentSourcesFeaturedContent: View {
                     session.presentSearch(scope: .document, initialCategory: .references, host: .editor)
                 } label: {
                     Label(
-                        TorahAssociationDisplayFormatter.prefersHebrew(locale) ? "הוסף מקור" : "Add source",
+                        Loc.Pinkha.Torah.addSource(locale: locale),
                         systemImage: "plus"
                     )
                 }

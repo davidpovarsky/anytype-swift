@@ -141,7 +141,7 @@ final class PinkhaMiniAppsCoordinator {
                         onOpen: { [weak self, weak editor] requestID in
                             guard let self, let editor, (try? self.validate(lease, editor: editor)) != nil,
                                   editor.presentedViewController == nil else { return false }
-                            let destination = PinkhaMiniAppsPresentation.makeDestination(requestID: requestID, store: store) {
+                            let destination = PinkhaMiniAppsPresentation.makeDestination(requestID: requestID, store: store, appearance: .anytype) {
                                 [weak self, weak editor] in
                                 guard let self, let editor, (try? self.validate(lease, editor: editor)) != nil else { return }
                                 self.consume(editor: editor)
@@ -358,7 +358,8 @@ final class PinkhaMiniAppsCoordinator {
         guard editor.presentedViewController == nil else { return }
         let controller = PinkhaMiniAppsPresentation.makeResult(result: result, store: store,
             title: PinkhaMiniAppsStrings.title, attachmentTitle: PinkhaMiniAppsStrings.attachment,
-            closeTitle: PinkhaMiniAppsStrings.close, header: PinkhaMiniAppsEntry.windowHeader) { [weak self, weak editor] in
+            closeTitle: PinkhaMiniAppsStrings.close, header: PinkhaMiniAppsEntry.windowHeader,
+            appearance: .anytype) { [weak self, weak editor] in
             guard let self, let editor, (try? validate(lease, editor: editor, target: target)) != nil else { return }
             do {
                 _ = try store.acknowledgeResult(id: result.requestID, sourceAppID: request.source.appID)

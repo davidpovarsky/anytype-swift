@@ -10,6 +10,18 @@ typealias PinkhaHanlinChatPresentation = PinkhaHanlinUI.PinkhaHanlinChatPresenta
 typealias PinkhaHanlinModelConfiguration = PinkhaHanlinUI.PinkhaHanlinModelConfiguration
 #endif
 
+extension PinkhaHanlinAppearance {
+    /// Host text styles for the few states that our wrapper, not the Hanlin SDK, draws.
+    @MainActor static var anytype: Self {
+        .init(secondary: Color.Text.secondary) { text, style in
+            switch style {
+            case .body: AnyView(AnytypeText(text, style: .bodyRegular))
+            case .caption: AnyView(AnytypeText(text, style: .caption1Regular))
+            }
+        }
+    }
+}
+
 /// Retained Heart composition only. Canonical UI, model execution, credentials,
 /// message bounds, lifetime cleanup and receipts have one shared implementation.
 extension PinkhaHanlinChatPresentation {
@@ -59,17 +71,11 @@ extension PinkhaHanlinChatPresentation {
                 PinkhaHanlinNativeAcceptanceDriver.observedInvalidation(sessionID: sessionID, cause: cause)
                 #endif
             })
-        let appearance = PinkhaHanlinAppearance(secondary: Color.Text.secondary) { text, style in
-            switch style {
-            case .body: AnyView(AnytypeText(text, style: .bodyRegular))
-            case .caption: AnyView(AnytypeText(text, style: .caption1Regular))
-            }
-        }
         do {
             try host.validateOriginalSource()
             let persistence = try persistenceFactory?(host.session)
             try self.init(host: HeartHanlinPresentationHost(host), presenter: presenter,
-                          appearance: appearance, hooks: hooks, conversationPersistence: persistence)
+                          appearance: .anytype, hooks: hooks, conversationPersistence: persistence)
         } catch {
             host.revokePresentation()
             Task { await host.invalidate() }

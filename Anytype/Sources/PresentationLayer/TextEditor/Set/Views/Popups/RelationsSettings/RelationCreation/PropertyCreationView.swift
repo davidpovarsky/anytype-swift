@@ -13,28 +13,30 @@ struct PropertyCreationView: View {
         content
             .safeAreaInset(edge: .bottom) {
                 if model.hasLookupFailure || model.propertySelection.failed {
-                    VStack {
+                    VStack(spacing: 8) {
                         if model.nativeLookupFailed {
-                            AnytypeText(Loc.Pinkha.Torah.nativePropertiesUnavailable(locale: locale), style: .uxBodyRegular)
+                            AnytypeText(Loc.Pinkha.Torah.nativePropertiesUnavailable(locale: locale), style: .caption1Regular)
                                 .accessibilityIdentifier("torah-property-native-lookup-error")
                         }
                         if model.existingLookupFailed {
-                            AnytypeText(Loc.Pinkha.Torah.existingPropertiesUnavailable(locale: locale), style: .uxBodyRegular)
+                            AnytypeText(Loc.Pinkha.Torah.existingPropertiesUnavailable(locale: locale), style: .caption1Regular)
                                 .accessibilityIdentifier("torah-property-existing-lookup-error")
                         }
                         if model.propertySelection.failed {
-                            AnytypeText(Loc.Pinkha.Torah.propertyCouldNotBeAdded(locale: locale), style: .uxBodyRegular)
+                            AnytypeText(Loc.Pinkha.Torah.propertyCouldNotBeAdded(locale: locale), style: .caption1Regular)
                                 .accessibilityIdentifier("torah-property-add-error")
-                            Button(Loc.Pinkha.Home.retry) { Task { await model.retryPropertySelection() } }
+                            StandardButton(Loc.Pinkha.Home.retry, style: .secondarySmall) { Task { await model.retryPropertySelection() } }
                                 .accessibilityIdentifier("torah-property-add-retry")
                         }
                         if model.hasLookupFailure {
-                            Button(Loc.Pinkha.Home.retry) { Task { await model.retryNativeLookup() } }
+                            StandardButton(Loc.Pinkha.Home.retry, style: .secondarySmall) { Task { await model.retryNativeLookup() } }
                                 .accessibilityIdentifier("torah-property-lookup-retry")
                         }
                     }
-                    .padding()
-                    .background(Color.Background.primary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.horizontal, 20)
+                    .padding(.vertical, 10)
+                    .background(Color.Background.secondary)
                 }
             }
             .onAppear {

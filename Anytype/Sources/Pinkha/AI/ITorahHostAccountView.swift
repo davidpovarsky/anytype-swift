@@ -77,6 +77,7 @@ enum ITorahHostBinding {
 struct ITorahHostAccountView: View {
     @Environment(\.locale) private var locale
     @Environment(\.scenePhase) private var scene
+    @Environment(\.openURL) private var openURL
     @AppStorage("itorah.host.selectedSubjectHash.v1") private var selection = ""
     @State private var state: ITorahHostBinding.State?
     @State private var request: ITorahHostBinding.Identity?
@@ -87,43 +88,18 @@ struct ITorahHostAccountView: View {
     }
 
     var body: some View {
-        Form {
-            Section {
-                switch state {
-                case .none: ProgressView()
-                case .signedOut: Text(label("Signed out"))
-                case .unavailable: Text(label("Shared storage is unavailable."))
-                case .changed: Text(label("Account changed."))
-                case .candidate(let identity):
-                    Text(verbatim: identity.label)
-                    Button(selection.isEmpty ? label("Connect this account") :
-                        label("Switch to this account")) {
-                        request = identity
-                        generation += 1
-                    }
-                    .accessibilityIdentifier("itorah.host.connect")
-                case .linked(let identity):
-                    Label(identity.label, systemImage: "checkmark.circle.fill")
-                        .accessibilityIdentifier("itorah.host.connected")
+        VStack(spacing: 0) {
+            DragIndicator()
+            TitleView(title: label("iTorah Account"))
+            ScrollView(showsIndicators: false) {
+                VStack(spacing: 0) {
+                    status
+                    actions
                 }
-                if !selection.isEmpty {
-                    Button(label("Disconnect on this app"), role: .destructive) {
-                        selection = ""
-                        request = nil
-                        generation += 1
-                    }
-                }
-            }
-            .disabled(state == nil)
-            Section {
-                Button(label("Refresh")) { request = nil; generation += 1 }
-                    .disabled(state == nil)
-                if let url = URL(string: "itorahsettings://account") {
-                    Link(label("Open iTorah Account"), destination: url)
-                }
+                .padding(.horizontal, 20)
             }
         }
-        .navigationTitle(label("iTorah Account"))
+        .background(Color.Background.secondary)
         .onChange(of: scene) { _, _ in
             state = nil
             request = nil
@@ -142,6 +118,77 @@ struct ITorahHostAccountView: View {
             if case .linked(let account) = result, pending != nil { selection = account.fingerprint }
             request = nil
             state = result
+        }
+    }
+
+    @ViewBuilder
+    private var status: some View {
+        switch state {
+        case .none:
+            CircleLoadingView()
+                .frame(width: 24, height: 24)
+                .frame(maxWidth: .infinity)
+                .frame(height: 52)
+        case .signedOut: statusRow(label("Signed out"))
+        case .unavailable: statusRow(label("Shared storage is unavailable."))
+        case .changed: statusRow(label("Account changed."))
+        case .candidate(let identity): statusRow(identity.label, color: Color.Text.primary)
+        case .linked(let identity):
+            statusRow(identity.label, color: Color.Text.primary, isConnected: true)
+                .accessibilityElement(children: .combine)
+                .accessibilityIdentifier("itorah.host.connected")
+        }
+    }
+
+    private func statusRow(_ text: String, color: Color = Color.Text.secondary, isConnected: Bool = false) -> some View {
+        HStack(spacing: 12) {
+            AnytypeText(text, style: .uxBodyRegular)
+                .foregroundStyle(color)
+            Spacer()
+            if isConnected {
+                Image(asset: .X24.tick)
+                    .foregroundStyle(Color.Control.primary)
+                    .accessibilityHidden(true)
+            }
+        }
+        .frame(minHeight: 52)
+        .newDivider()
+    }
+
+    @ViewBuilder
+    private var actions: some View {
+        Group {
+            if case .candidate(let identity) = state {
+                SettingsSectionItemView(
+                    name: selection.isEmpty ? label("Connect this account") : label("Switch to this account"),
+                    onTap: {
+                        request = identity
+                        generation += 1
+                    }
+                )
+                .accessibilityIdentifier("itorah.host.connect")
+            }
+            SettingsSectionItemView(name: label("Refresh"), decoration: nil, onTap: {
+                request = nil
+                generation += 1
+            })
+        }
+        .disabled(state == nil)
+        if let url = URL(string: "itorahsettings://account") {
+            SettingsSectionItemView(name: label("Open iTorah Account"), onTap: { openURL(url) })
+        }
+        if !selection.isEmpty {
+            SettingsSectionItemView(
+                name: label("Disconnect on this app"),
+                textColor: .Pure.red,
+                decoration: nil,
+                onTap: {
+                    selection = ""
+                    request = nil
+                    generation += 1
+                }
+            )
+            .disabled(state == nil)
         }
     }
 }

@@ -11,6 +11,10 @@ extension Loc.Pinkha.Torah {
         }
     }
 
+    static func addSource(locale: Locale) -> String {
+        String(localized: "Add source", table: "PinkhaTorahProperties", bundle: .main, locale: locale)
+    }
+
     static func nativePropertiesUnavailable(locale: Locale) -> String {
         String(localized: "Torah properties could not be loaded.", table: "PinkhaTorahProperties", bundle: .main, locale: locale)
     }

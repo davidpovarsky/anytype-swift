@@ -15,17 +15,22 @@ struct SpaceMembersView: View {
     var body: some View {
         VStack(spacing: 0) {
             DragIndicator()
-            TitleView(title: Loc.SpaceShare.members)
-            Button {
-                if let service = try? model.makeSharingService() {
-                    sharingService = service
-                    showSharing = true
+            TitleView(title: Loc.SpaceShare.members) {
+                Button {
+                    if let service = try? model.makeSharingService() {
+                        sharingService = service
+                        showSharing = true
+                    }
+                } label: {
+                    Image(asset: .X24.settings)
+                        .foregroundStyle(Color.Control.secondary)
+                        .frame(width: 44, height: 44)
+                        .contentShape(Rectangle())
                 }
-            } label: {
-                Label(Loc.SpaceShare.members, systemImage: "person.2.badge.gearshape")
+                .buttonStyle(.plain)
+                .accessibilityLabel(Loc.settings)
+                .accessibilityIdentifier("pinkha.sharing.manage")
             }
-            .accessibilityIdentifier("pinkha.sharing.manage")
-            .padding(.bottom, 8)
             
             ScrollView {
                 VStack(spacing: 0) {

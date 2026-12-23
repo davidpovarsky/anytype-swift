@@ -148,17 +148,18 @@ struct TorahNativePropertyEditorView: View {
     }
 
     var body: some View {
-        Group {
+        // Presented as a plain sheet with no navigation stack, so it draws the original sheet header itself.
+        VStack(spacing: 0) {
+            DragIndicator()
+            TitleView(title: definition.kind.searchScope.title)
             if let session {
                 TorahNativeDocumentPicker(session: session, definition: definition)
                     .torahEditorHost(session: session)
             } else {
-                Text(Loc.Pinkha.Torah.Error.insertionUnavailable)
-                    .foregroundStyle(Color.Text.secondary)
+                EmptyStateView(title: Loc.Pinkha.Torah.Error.insertionUnavailable, style: .error)
             }
         }
-        .navigationTitle(definition.kind.searchScope.title)
-        .navigationBarTitleDisplayMode(.inline)
+        .background(Color.Background.secondary)
         .accessibilityIdentifier("torah-native-property-editor")
     }
 }
@@ -201,25 +202,36 @@ struct TorahNativeFilterPickerView: View {
 
     var body: some View {
         VStack(spacing: 0) {
-            ScrollView(.horizontal) {
-                HStack {
-                    ForEach(selected, id: \.self) { id in
-                        Button {
-                            selected.removeAll { $0 == id }
-                        } label: {
-                            HStack {
-                                Text(label(id))
-                                Image(systemName: "xmark")
+            if !selected.isEmpty {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: 8) {
+                        ForEach(selected, id: \.self) { id in
+                            Button {
+                                selected.removeAll { $0 == id }
+                            } label: {
+                                HStack(spacing: 4) {
+                                    AnytypeText(label(id), style: .caption1Medium)
+                                        .foregroundStyle(Color.Text.primary)
+                                        .lineLimit(1)
+                                    Image(asset: .multiplyCircleFill)
+                                        .renderingMode(.template)
+                                        .foregroundStyle(Color.Control.secondary)
+                                }
+                                .padding(.leading, 10)
+                                .padding(.trailing, 8)
+                                .frame(height: 36)
+                                .background(Color.Shape.transparentSecondary)
+                                .clipShape(.rect(cornerRadius: 10))
+                                .fixTappableArea()
                             }
-                            .padding(8)
-                            .background(Color.Shape.tertiary, in: Capsule())
+                            .buttonStyle(.plain)
+                            .accessibilityLabel(label(id))
+                            .accessibilityIdentifier("torah-native-filter-selected-value")
                         }
-                        .buttonStyle(.plain)
-                        .accessibilityLabel(label(id))
-                        .accessibilityIdentifier("torah-native-filter-selected-value")
                     }
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 4)
                 }
-                .padding(.horizontal, 16)
             }
             if let presenter {
                 TorahSourcesSearchContentView(

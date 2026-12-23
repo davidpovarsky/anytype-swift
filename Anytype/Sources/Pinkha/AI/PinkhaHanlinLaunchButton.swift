@@ -9,6 +9,7 @@ struct PinkhaHanlinLaunchButton: View {
     var body: some View {
         Button { launcher.open(routeOwner: routeOwner) } label: {
             Image(systemName: "sparkles")
+                .font(.system(size: 17)) // Same as the discuss button beside it, which is also a symbol.
                 .foregroundStyle(Color.Control.primary)
                 .frame(width: HomeBottomBarMetrics.controlHeight, height: HomeBottomBarMetrics.controlHeight)
                 .contentShape(Circle())

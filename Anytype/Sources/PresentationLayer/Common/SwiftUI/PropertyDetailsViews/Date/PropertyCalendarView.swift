@@ -61,18 +61,12 @@ struct PropertyCalendarView: View {
     @ViewBuilder
     private var operationStatus: some View {
         if viewModel.isPending {
-            HStack(spacing: 8) {
-                ProgressView()
-                Text(viewModel.pendingMessage)
-            }
-            .font(.footnote)
-            .accessibilityElement(children: .combine)
+            PinkhaInlineProgress(text: viewModel.pendingMessage)
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
         }
         if let message = viewModel.contextMessage ?? viewModel.error {
-            Text(message)
-                .font(.footnote)
+            AnytypeText(message, style: .caption1Regular)
                 .foregroundStyle(Color.Text.primary)
                 .frame(maxWidth: .infinity, alignment: .leading)
                 .accessibilityAddTraits(.isStaticText)

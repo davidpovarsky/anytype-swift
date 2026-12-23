@@ -31,7 +31,10 @@ struct SelectPropertyListView: View {
             isCreateAvailable: viewModel.canMutate && !snapshot.isShowingSelected,
             listContent: {
                 Group {
-                    selectionScope(snapshot: snapshot, actions: actions)
+                    // With nothing selected both tabs show the same thing, so keep the original list.
+                    if !snapshot.selectedIDs.isEmpty || snapshot.isShowingSelected {
+                        selectionScope(snapshot: snapshot, actions: actions)
+                    }
                     workflowStatus
                     if snapshot.isShowingSelected {
                         selectedValues(snapshot: snapshot, actions: actions, keyboard: keyboard) { target in
@@ -80,20 +83,21 @@ struct SelectPropertyListView: View {
         snapshot: SelectPropertyListViewModel.SelectionReviewSnapshot,
         actions: SelectPropertyListViewModel.SelectionReviewActions
     ) -> some View {
-        HStack(spacing: 16) {
-            Button(SelectPropertySelectionReviewCopy.allOptions) {
-                _ = actions.setSelectedOnly(false)
-            }
-            .disabled(!viewModel.hasSelectedSnapshot || !snapshot.isShowingSelected)
+        HStack(spacing: 0) {
+            PinkhaScopeTab(
+                title: SelectPropertySelectionReviewCopy.allOptions,
+                isSelected: !snapshot.isShowingSelected
+            ) { _ = actions.setSelectedOnly(false) }
             .accessibilityIdentifier("property-options-scope-all")
-            Button(SelectPropertySelectionReviewCopy.selected(snapshot.selectedIDs.count)) {
-                _ = actions.setSelectedOnly(true)
-            }
-            .disabled(!viewModel.hasSelectedSnapshot || snapshot.isShowingSelected)
+            PinkhaScopeTab(
+                title: SelectPropertySelectionReviewCopy.selected(snapshot.selectedIDs.count),
+                isSelected: snapshot.isShowingSelected
+            ) { _ = actions.setSelectedOnly(true) }
             .accessibilityIdentifier("property-options-scope-selected")
             Spacer()
         }
-        .padding(.horizontal, 20)
+        .disabled(!viewModel.hasSelectedSnapshot)
+        .padding(.horizontal, 10)
         .padding(.vertical, 10)
     }
 
@@ -106,15 +110,16 @@ struct SelectPropertyListView: View {
     ) -> some View {
         let removalAvailable = viewModel.canMutate
         if viewModel.isLoadingSelectedLabels {
-            ProgressView(SelectPropertySelectionReviewCopy.loadingLabels)
+            PinkhaInlineProgress(text: SelectPropertySelectionReviewCopy.loadingLabels)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
                 .accessibilityIdentifier("property-selected-labels-loading")
         }
         if viewModel.selectedLabelsFailed {
             VStack(alignment: .leading, spacing: 8) {
-                Text(SelectPropertySelectionReviewCopy.labelsUnavailable)
-                Button(SelectPropertySelectionReviewCopy.retryLabels) {
+                AnytypeText(SelectPropertySelectionReviewCopy.labelsUnavailable, style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
+                StandardButton(SelectPropertySelectionReviewCopy.retryLabels, style: .secondaryXSmall) {
                     _ = actions.retryLabels()
                 }
                 .accessibilityIdentifier("property-selected-labels-retry")
@@ -122,40 +127,56 @@ struct SelectPropertyListView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 10)
         }
-        Text(SelectPropertySelectionReviewCopy.shown(
-            snapshot.rows.count, total: snapshot.selectedIDs.count
-        ))
-        .font(.footnote)
-        .foregroundStyle(Color.Text.secondary)
-        .padding(.horizontal, 20)
-        .padding(.vertical, 8)
         if snapshot.rows.isEmpty {
-            Text(snapshot.selectedIDs.isEmpty
-                 ? SelectPropertySelectionReviewCopy.noSelection
-                 : SelectPropertySelectionReviewCopy.noMatches)
-                .padding(.horizontal, 20)
-                .padding(.vertical, 10)
-                .accessibilityIdentifier("property-selected-empty")
+            AnytypeText(
+                snapshot.selectedIDs.isEmpty
+                    ? SelectPropertySelectionReviewCopy.noSelection
+                    : SelectPropertySelectionReviewCopy.noMatches,
+                style: .uxBodyRegular
+            )
+            .foregroundStyle(Color.Text.secondary)
+            .frame(maxWidth: .infinity)
+            .padding(20)
+            .accessibilityIdentifier("property-selected-empty")
+        } else if snapshot.rows.count != snapshot.selectedIDs.count {
+            AnytypeText(
+                SelectPropertySelectionReviewCopy.shown(snapshot.rows.count, total: snapshot.selectedIDs.count),
+                style: .caption1Regular
+            )
+            .foregroundStyle(Color.Text.secondary)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 8)
         }
         ForEach(snapshot.rows) { row in
             HStack(spacing: 12) {
                 if let option = row.option {
                     rowContent(with: option)
                 } else {
-                    VStack(alignment: .leading, spacing: 4) {
-                        Text(SelectPropertySelectionReviewCopy.unavailableOption)
-                        Text(row.optionID.isEmpty
-                             ? SelectPropertySelectionReviewCopy.emptyIdentifier : row.optionID)
-                            .font(.caption)
-                            .foregroundStyle(Color.Text.secondary)
-                            .lineLimit(2)
+                    VStack(alignment: .leading, spacing: 1) {
+                        AnytypeText(SelectPropertySelectionReviewCopy.unavailableOption, style: .uxBodyRegular)
+                            .foregroundStyle(Color.Text.primary)
+                        // Two unnamed values can only be told apart by their identifier.
+                        AnytypeText(
+                            row.optionID.isEmpty
+                                ? SelectPropertySelectionReviewCopy.emptyIdentifier : row.optionID,
+                            style: .relation3Regular
+                        )
+                        .foregroundStyle(Color.Text.secondary)
+                        .lineLimit(1)
                     }
                 }
                 Spacer()
                 if viewModel.configuration.isEditable {
-                    Button(SelectPropertySelectionReviewCopy.removeFromField) {
+                    Button {
                         _ = actions.remove(row)
+                    } label: {
+                        Image(asset: .multiplyCircleFill)
+                            .renderingMode(.template)
+                            .foregroundStyle(Color.Control.secondary)
+                            .frame(width: 44, height: 44, alignment: .trailing)
+                            .contentShape(Rectangle())
                     }
+                    .accessibilityLabel(SelectPropertySelectionReviewCopy.removeFromField)
                     .modifier(keyboardButton(
                         keyboard.targets.first {
                             $0.role == .remove && $0.position == row.id
@@ -167,36 +188,37 @@ struct SelectPropertyListView: View {
                 }
             }
             .frame(minHeight: 52)
-            .padding(.horizontal, 20)
             .newDivider()
+            .padding(.horizontal, 20)
         }
     }
 
     @ViewBuilder
     private var workflowStatus: some View {
         if viewModel.outcomeUnconfirmed {
-            Text(SelectPropertyWorkflowCopy.unconfirmed)
-                .font(.footnote)
+            AnytypeText(SelectPropertyWorkflowCopy.unconfirmed, style: .caption1Regular)
                 .foregroundStyle(Color.Text.primary)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
                 .accessibilityIdentifier("property-options-unconfirmed")
         }
         if viewModel.isPerformingOperation {
-            ProgressView(SelectPropertyWorkflowCopy.updating)
+            PinkhaInlineProgress(text: SelectPropertyWorkflowCopy.updating)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
                 .accessibilityIdentifier("property-options-writing")
         }
-        if viewModel.isSearching {
-            ProgressView(SelectPropertyWorkflowCopy.loading)
+        // The original keeps the previous results while typing; a row here would make them jump.
+        if viewModel.isSearching, viewModel.options.isEmpty {
+            PinkhaInlineProgress(text: SelectPropertyWorkflowCopy.loading)
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
         }
         if viewModel.searchFailed {
             VStack(alignment: .leading, spacing: 8) {
-                Text(SelectPropertyWorkflowCopy.searchFailure)
-                Button(SelectPropertyWorkflowCopy.retrySearch) { viewModel.retrySearch() }
+                AnytypeText(SelectPropertyWorkflowCopy.searchFailure, style: .caption1Regular)
+                    .foregroundStyle(Color.Text.primary)
+                StandardButton(SelectPropertyWorkflowCopy.retrySearch, style: .secondaryXSmall) { viewModel.retrySearch() }
                     .accessibilityIdentifier("property-options-search-retry")
             }
             .padding(.horizontal, 20)

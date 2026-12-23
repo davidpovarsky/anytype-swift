@@ -20,13 +20,6 @@ struct ObjectLayoutPicker: View {
             TitleView(title: Loc.chooseLayoutType)
             operationStatus(presentationID: presentationID)
             layoutList(presentationID: presentationID)
-            Button(tr("סגירה", "Close")) {
-                if viewModel.close(presentationID: presentationID) {
-                    dismiss()
-                }
-            }
-            .padding(.vertical, 12)
-            .accessibilityIdentifier("original-type-layout-close")
         }
         .task {
             await viewModel.startDocumentSubscription()
@@ -59,7 +52,7 @@ struct ObjectLayoutPicker: View {
     @ViewBuilder
     private func operationStatus(presentationID: UUID?) -> some View {
         if viewModel.isPerformingOperation {
-            ProgressView(tr("שומר פריסה…", "Saving layout…"))
+            PinkhaInlineProgress(text: tr("שומר פריסה…", "Saving layout…"))
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
                 .accessibilityIdentifier("original-type-layout-progress")
@@ -72,7 +65,8 @@ struct ObjectLayoutPicker: View {
             .padding(.horizontal, 16)
             .padding(.vertical, 8)
             .accessibilityIdentifier("original-type-layout-readonly")
-        } else if viewModel.editingAvailability == .unavailable {
+        } else if viewModel.hasLiveDetails, viewModel.editingAvailability == .unavailable {
+            // Before the details arrive the state is always .unavailable; showing it would flash on every open.
             AnytypeText(
                 tr("לא ניתן לשנות את הפריסה כרגע.", "The layout cannot be changed right now."),
                 style: .caption1Regular
@@ -87,20 +81,20 @@ struct ObjectLayoutPicker: View {
             VStack(alignment: .leading, spacing: 8) {
                 AnytypeText(
                     tr("שמירת הפריסה לא אושרה", "The layout change could not be confirmed"),
-                    style: .bodyRegular
+                    style: .uxTitle2Medium
                 )
                 AnytypeText(failure.message, style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
-                HStack {
+                HStack(spacing: 8) {
                     if viewModel.canRetryOperation {
-                        Button(tr("ניסיון נוסף", "Try again")) {
+                        StandardButton(tr("ניסיון נוסף", "Try again"), style: .secondaryXSmall) {
                             viewModel.retryOperation(presentationID: presentationID) {
                                 dismiss()
                             }
                         }
                         .accessibilityIdentifier("original-type-layout-retry")
                     }
-                    Button(tr("סגירת ההודעה", "Dismiss message")) {
+                    StandardButton(tr("סגירת ההודעה", "Dismiss message"), style: .secondaryXSmall) {
                         viewModel.dismissOperationFailure(presentationID: presentationID)
                     }
                     .accessibilityIdentifier("original-type-layout-dismiss-error")

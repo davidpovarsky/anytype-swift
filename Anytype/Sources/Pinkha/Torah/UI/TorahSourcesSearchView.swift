@@ -116,15 +116,19 @@ struct TorahSourcesSearchContentView: View {
     }
 
     private var scopePicker: some View {
-        Picker(Loc.Pinkha.Torah.searchType, selection: $presenter.searchScope) {
-            ForEach(presenter.availableSearchScopes) { scope in
-                Text(scope.title).tag(scope)
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 0) {
+                ForEach(presenter.availableSearchScopes) { scope in
+                    PinkhaScopeTab(title: scope.title, isSelected: presenter.searchScope == scope) {
+                        presenter.searchScope = scope
+                    }
+                }
             }
+            .padding(.vertical, 10)
+            .padding(.horizontal, 6)
         }
-        .pickerStyle(.segmented)
-        .padding(.horizontal, 16)
-        .padding(.vertical, 10)
-        .divider()
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel(Loc.Pinkha.Torah.searchType)
     }
 
     private var associationPreview: some View {

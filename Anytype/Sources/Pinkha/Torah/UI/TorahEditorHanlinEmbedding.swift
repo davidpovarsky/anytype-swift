@@ -33,7 +33,7 @@ final class TorahEditorHanlinEmbedding {
             if let controller = try? owners.mount(context, factory: factory) {
                 PinkhaHanlinEmbeddedChat(controller: controller)
             } else {
-                ContentUnavailableView(Loc.Pinkha.Torah.Error.staleDocument, systemImage: "doc.badge.ellipsis")
+                EmptyStateView(title: Loc.Pinkha.Torah.Error.staleDocument, style: .error)
             }
         }
     }
@@ -50,7 +50,7 @@ final class TorahEditorHanlinEmbedding {
            let controller = try? owners.mount(context, factory: makePresentation) {
             PinkhaHanlinEmbeddedChat(controller: controller)
         } else {
-            ContentUnavailableView(Loc.Pinkha.Torah.Error.staleDocument, systemImage: "doc.badge.ellipsis")
+            EmptyStateView(title: Loc.Pinkha.Torah.Error.staleDocument, style: .error)
         }
     }
 

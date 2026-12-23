@@ -80,19 +80,21 @@ struct ObjectTypeTemplatePickerView: View {
             }.padding(10).padding(.horizontal, 10)
 
             if model.isPerformingOperation {
-                ProgressView(tr("מבצע פעולה בתבניות…", "Updating templates…"))
-                    .padding(.horizontal)
+                PinkhaInlineProgress(text: tr("מבצע פעולה בתבניות…", "Updating templates…"))
+                    .padding(.horizontal, 16)
                     .accessibilityIdentifier("original-type-template-operation-progress")
-            } else if model.isLoadingTemplates {
-                ProgressView(tr("טוען תבניות…", "Loading templates…"))
-                    .padding(.horizontal)
+            } else if model.isLoadingTemplates, model.templatesCount == 0 {
+                PinkhaInlineProgress(text: tr("טוען תבניות…", "Loading templates…"))
+                    .padding(.horizontal, 16)
                     .accessibilityIdentifier("original-type-template-loading")
             }
 
             if let failure = model.operationFailure {
                 operationFailure(failure, presentationID: presentationID)
             }
-            catalogSearch
+            if showsCatalogSearch {
+                catalogSearch
+            }
             templatesList
         }
     }
@@ -102,17 +104,17 @@ struct ObjectTypeTemplatePickerView: View {
         presentationID: UUID?
     ) -> some View {
         VStack(alignment: .leading, spacing: 8) {
-            AnytypeText(failureTitle(failure.kind), style: .bodyRegular)
+            AnytypeText(failureTitle(failure.kind), style: .uxTitle2Medium)
             AnytypeText(failure.message, style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
-            HStack {
+            HStack(spacing: 8) {
                 if model.canRetryOperation {
-                    Button(tr("ניסיון נוסף", "Try again")) {
+                    StandardButton(tr("ניסיון נוסף", "Try again"), style: .secondaryXSmall) {
                         model.retryOperation(presentationID: presentationID)
                     }
                     .accessibilityIdentifier("original-type-template-retry")
                 }
-                Button(tr("סגירה", "Dismiss")) {
+                StandardButton(tr("סגירה", "Dismiss"), style: .secondaryXSmall) {
                     model.dismissOperationFailure(presentationID: presentationID)
                 }
                 .accessibilityIdentifier("original-type-template-dismiss-error")
@@ -140,66 +142,33 @@ struct ObjectTypeTemplatePickerView: View {
 
     private var catalogSearch: some View {
         let presentationID = model.presentationID
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundStyle(Color.Text.secondary)
-                    .accessibilityHidden(true)
-                TextField(
-                    tr("חיפוש בתבניות שנטענו", "Search loaded templates"),
-                    text: Binding(
-                        get: { model.catalogQuery },
-                        set: { model.setCatalogQuery($0, presentationID: presentationID) }
-                    )
-                )
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.search)
-                .focused($catalogSearchFocused)
-                .onSubmit { catalogSearchFocused = false }
-                .accessibilityLabel(tr("חיפוש בתבניות שנטענו", "Search loaded templates"))
-                .accessibilityIdentifier("original-type-template-catalog-search")
-
-                if !model.catalogQuery.isEmpty {
-                    Button {
-                        model.setCatalogQuery("", presentationID: presentationID)
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(Color.Text.secondary)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(tr("ניקוי החיפוש", "Clear search"))
-                    .accessibilityIdentifier("original-type-template-catalog-clear")
-                }
-            }
-            .padding(10)
-            .background(Color.Shape.primary)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+        return VStack(alignment: .leading, spacing: 0) {
+            SearchBar(
+                text: Binding(
+                    get: { model.catalogQuery },
+                    set: { model.setCatalogQuery($0, presentationID: presentationID) }
+                ),
+                focused: false,
+                shouldShowDivider: false,
+                textFieldAccessibilityIdentifier: "original-type-template-catalog-search"
+            )
+            .submitLabel(.search)
+            .focused($catalogSearchFocused)
+            .onSubmit { catalogSearchFocused = false }
             .disabled(!model.canSearchCatalog)
 
-            if model.canSearchCatalog {
-                AnytypeText(
-                    tr(
-                        "\(model.catalogMatchCount) מתוך \(model.templatesCount) תבניות שנטענו",
-                        "\(model.catalogMatchCount) of \(model.templatesCount) loaded templates"
-                    ),
-                    style: .caption1Regular
-                )
-                .foregroundStyle(Color.Text.secondary)
-                .accessibilityIdentifier("original-type-template-catalog-count")
-
-                if model.catalogMatchCount == 0 {
-                    AnytypeText(
-                        model.templatesCount == 0
-                            ? tr("לא נטענו תבניות לסוג הזה.", "No templates are loaded for this type.")
-                            : tr("אין תבניות טעונות שתואמות לחיפוש.", "No loaded templates match this search."),
-                        style: .bodyRegular
-                    )
+            if model.canSearchCatalog, model.catalogMatchCount == 0, !model.catalogQuery.isEmpty {
+                AnytypeText(Loc.nothingFound, style: .uxBodyRegular)
+                    .foregroundStyle(Color.Text.secondary)
+                    .frame(maxWidth: .infinity)
                     .accessibilityIdentifier("original-type-template-catalog-empty")
-                }
             }
         }
-        .padding(.horizontal, 16)
+    }
+
+    /// The original sheet has no search. Show it only once the templates no longer fit one row.
+    private var showsCatalogSearch: Bool {
+        model.templatesCount > 4 || !model.catalogQuery.isEmpty || catalogSearchFocused
     }
 
     private var templatesList: some View {

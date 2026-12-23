@@ -87,11 +87,18 @@ struct ObjectPropertiesView: View {
                     Button {
                         model.onAddPropertyTap()
                     } label: {
-                        Text(verbatim: Loc.addProperty)
-                            .anytypeStyle(.uxBodyRegular)
+                        // Same as the original create row in PropertyListContainerView.
+                        HStack(spacing: 10) {
+                            Image(asset: .X32.plus).foregroundStyle(Color.Control.secondary)
+                            AnytypeText(Loc.addProperty, style: .uxBodyRegular)
+                                .foregroundStyle(Color.Text.primary)
+                            Spacer()
+                        }
+                        .frame(height: 52)
+                        .fixTappableArea()
                     }
+                    .buttonStyle(.plain)
                     .accessibilityIdentifier("torah-object-add-property")
-                    .padding(.vertical, 12)
                 }
             }
             .padding(.horizontal, 20)

@@ -23,11 +23,9 @@ public struct PinkhaHanlinChatView: View {
                 if let conversation = presentation.conversation {
                     HanlinConversationView(hostedConversation: conversation)
                 } else if presentation.errorMessage != nil {
-                    ContentUnavailableView {
-                        Label(PinkhaHanlinStrings.openFailed, systemImage: "bubble.left")
-                    } actions: {
-                        Button(PinkhaHanlinStrings.retryCatalog, action: presentation.mountConversation)
-                    }
+                    PinkhaHanlinRetryState(message: PinkhaHanlinStrings.openFailed,
+                                           appearance: presentation.appearance,
+                                           retry: presentation.mountConversation)
                 } else {
                     ProgressView()
                 }

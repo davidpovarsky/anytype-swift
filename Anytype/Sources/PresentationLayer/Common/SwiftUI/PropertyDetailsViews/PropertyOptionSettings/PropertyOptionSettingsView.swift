@@ -40,13 +40,13 @@ struct PropertyOptionSettingsView: View {
             Spacer()
             
             if model.outcomeUnconfirmed {
-                Text(SelectPropertyWorkflowCopy.unconfirmed)
-                    .font(.footnote)
+                AnytypeText(SelectPropertyWorkflowCopy.unconfirmed, style: .caption1Regular)
+                    .foregroundStyle(Color.Text.primary)
                     .padding(.vertical, 10)
                     .accessibilityIdentifier("property-option-write-unconfirmed")
             }
             if model.isSubmitting {
-                ProgressView(SelectPropertyWorkflowCopy.updating)
+                PinkhaInlineProgress(text: SelectPropertyWorkflowCopy.updating)
                     .padding(.vertical, 10)
             }
             createButton

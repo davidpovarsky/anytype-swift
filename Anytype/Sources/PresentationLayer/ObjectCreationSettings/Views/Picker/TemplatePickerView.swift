@@ -5,6 +5,7 @@ struct TemplatePickerView: View {
     private let expectedModel: UUID
     @FocusState private var catalogSearchFocused: Bool
     @FocusState private var catalogResultsFocused: Bool
+    @State private var isBrowsingCatalog = false
 
     init(viewModel: TemplatePickerViewModel) {
         expectedModel = viewModel.identity
@@ -46,7 +47,7 @@ struct TemplatePickerView: View {
 
             Spacer.fixedHeight(6)
             workflowStatus
-            catalogNavigation
+            if !viewModel.items.isEmpty { catalogNavigation }
             contentView
 
             if viewModel.showApplyButton {
@@ -74,15 +75,11 @@ struct TemplatePickerView: View {
     @ViewBuilder
     private var workflowStatus: some View {
         if viewModel.isLoading || viewModel.isApplying {
-            HStack(spacing: 8) {
-                ProgressView()
-                AnytypeText(
-                    viewModel.isApplying
-                        ? TemplatePickerViewModel.text("Applying template…", "מחיל תבנית…")
-                        : TemplatePickerViewModel.text("Loading templates…", "טוען תבניות…"),
-                    style: .uxBodyRegular
-                )
-            }
+            PinkhaInlineProgress(
+                text: viewModel.isApplying
+                    ? TemplatePickerViewModel.text("Applying template…", "מחיל תבנית…")
+                    : TemplatePickerViewModel.text("Loading templates…", "טוען תבניות…")
+            )
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
         }
@@ -91,9 +88,9 @@ struct TemplatePickerView: View {
         }
         if let notice = viewModel.outcomeNotice {
             VStack(alignment: .leading, spacing: 8) {
-                AnytypeText(notice, style: .uxBodyRegular)
+                AnytypeText(notice, style: .caption1Regular)
                 if let error = viewModel.applyError {
-                    AnytypeText(error, style: .uxBodyRegular)
+                    AnytypeText(error, style: .caption1Regular)
                         .foregroundStyle(Color.Text.secondary)
                 }
             }
@@ -102,8 +99,10 @@ struct TemplatePickerView: View {
         }
         if let notice = viewModel.catalogNotice {
             VStack(alignment: .leading, spacing: 8) {
-                AnytypeText(notice, style: .uxBodyRegular)
-                Button(TemplatePickerViewModel.text("Reload templates", "טען שוב תבניות")) {
+                AnytypeText(notice, style: .caption1Regular)
+                StandardButton(
+                    TemplatePickerViewModel.text("Reload templates", "טען שוב תבניות"), style: .secondaryXSmall
+                ) {
                     viewModel.reloadTemplates()
                 }
                 .disabled(!viewModel.canReload)
@@ -124,80 +123,28 @@ struct TemplatePickerView: View {
         let keyboard = viewModel.keyboardSnapshot(catalog: snapshot, renderedIDs: results.map(\.id))
         let focus = $catalogResultsFocused
         let search = $catalogSearchFocused
-        return VStack(alignment: .leading, spacing: 8) {
-            HStack(spacing: 8) {
-                Image(systemName: "magnifyingglass")
-                    .foregroundStyle(Color.Text.secondary)
-                    .accessibilityHidden(true)
-                TextField(
-                    TemplatePickerViewModel.text("Search loaded templates", "חיפוש בתבניות שנטענו"),
-                    text: Binding(
-                        get: { viewModel.catalogQuery },
-                        set: { viewModel.setCatalogQuery($0, from: key) }
-                    )
-                )
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .submitLabel(.search)
-                .focused($catalogSearchFocused)
-                .onSubmit { catalogSearchFocused = false }
-                .accessibilityLabel(
-                    TemplatePickerViewModel.text("Search loaded templates", "חיפוש בתבניות שנטענו")
-                )
-                .accessibilityIdentifier("original-template-catalog-search")
-
-                if !viewModel.catalogQuery.isEmpty {
-                    Button {
-                        viewModel.setCatalogQuery("", from: key)
-                    } label: {
-                        Image(systemName: "xmark.circle.fill")
-                            .foregroundStyle(Color.Text.secondary)
-                    }
-                    .buttonStyle(.plain)
-                    .accessibilityLabel(TemplatePickerViewModel.text("Clear search", "ניקוי החיפוש"))
-                    .accessibilityIdentifier("original-template-catalog-clear")
-                }
+        return VStack(alignment: .leading, spacing: 0) {
+            SearchBar(
+                text: Binding(
+                    get: { viewModel.catalogQuery },
+                    set: { viewModel.setCatalogQuery($0, from: key) }
+                ),
+                focused: false,
+                shouldShowDivider: false,
+                textFieldAccessibilityIdentifier: "original-template-catalog-search"
+            )
+            .submitLabel(.search)
+            .focused($catalogSearchFocused)
+            .onSubmit {
+                catalogSearchFocused = false
+                if !viewModel.catalogHasQuery { isBrowsingCatalog = false }
             }
-            .padding(10)
-            .background(Color.Shape.primary)
-            .clipShape(RoundedRectangle(cornerRadius: 10))
+            .onChange(of: catalogSearchFocused) { _, isFocused in
+                if isFocused { isBrowsingCatalog = true }
+            }
             .disabled(!viewModel.canChooseTemplate)
 
-            if viewModel.catalogIsCurrent {
-                AnytypeText(
-                    TemplatePickerViewModel.text(
-                        "\(results.count) of \(viewModel.items.count) loaded templates",
-                        "\(results.count) מתוך \(viewModel.items.count) תבניות שנטענו"
-                    ),
-                    style: .caption1Regular
-                )
-                .foregroundStyle(Color.Text.secondary)
-                .accessibilityIdentifier("original-template-catalog-count")
-            }
-
-            if let selected = viewModel.selectedItem() {
-                AnytypeText(
-                    TemplatePickerViewModel.text(
-                        "Selected preview: \(catalogTitle(selected))",
-                        "התבנית שנבחרה לתצוגה: \(catalogTitle(selected))"
-                    ),
-                    style: .caption1Regular
-                )
-                .accessibilityIdentifier("original-template-catalog-selected")
-                if viewModel.selectedTemplateIsOutsideCatalogResults {
-                    AnytypeText(
-                        TemplatePickerViewModel.text(
-                            "The selected template is outside these search results; its preview and selection are unchanged.",
-                            "התבנית שנבחרה אינה בתוצאות החיפוש האלה; הבחירה והתצוגה שלה נשמרו."
-                        ),
-                        style: .caption1Regular
-                    )
-                    .foregroundStyle(Color.Text.secondary)
-                    .accessibilityIdentifier("original-template-catalog-selection-outside-results")
-                }
-            }
-
-            if !results.isEmpty {
+            if !results.isEmpty, showsCatalogResults {
                 ScrollViewReader { proxy in
                     ScrollView(.vertical) {
                         LazyVStack(alignment: .leading, spacing: 0) {
@@ -205,16 +152,20 @@ struct TemplatePickerView: View {
                                 Button {
                                     viewModel.chooseCatalogTemplate(item.id, from: snapshot)
                                     catalogSearchFocused = false
+                                    // Removing the list while it owns keyboard focus would skip its focus retirement.
+                                    if !catalogResultsFocused { isBrowsingCatalog = false }
                                 } label: {
                                     HStack(spacing: 8) {
                                         AnytypeText(catalogTitle(item), style: .uxBodyRegular)
                                             .frame(maxWidth: .infinity, alignment: .leading)
                                         if item.id == viewModel.selectedTemplate {
-                                            Image(systemName: "checkmark")
+                                            Image(asset: .X24.tick)
+                                                .foregroundStyle(Color.Control.primary)
                                                 .accessibilityHidden(true)
                                         }
                                     }
-                                    .frame(minHeight: 44)
+                                    .frame(minHeight: 48)
+                                    .newDivider()
                                     .contentShape(Rectangle())
                                 }
                                 .buttonStyle(.plain)
@@ -252,22 +203,24 @@ struct TemplatePickerView: View {
                             isFocused: { focus.wrappedValue }
                         )
                     }
+                    .padding(.horizontal, 20)
                     .frame(maxHeight: 144)
                     .accessibilityIdentifier("original-template-catalog-results")
                 }
             } else if viewModel.catalogIsCurrent && !viewModel.items.isEmpty && viewModel.catalogHasQuery {
-                AnytypeText(
-                    TemplatePickerViewModel.text(
-                        "No loaded templates match this search.",
-                        "אין תבניות טעונות שתואמות לחיפוש."
-                    ),
-                    style: .uxBodyRegular
-                )
-                .accessibilityIdentifier("original-template-catalog-no-matches")
+                AnytypeText(Loc.nothingFound, style: .uxBodyRegular)
+                    .foregroundStyle(Color.Text.secondary)
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 10)
+                    .accessibilityIdentifier("original-template-catalog-no-matches")
             }
         }
-        .padding(.horizontal, 20)
-        .padding(.vertical, 8)
+    }
+
+    /// The original screen is just the preview pages, so the list appears only while it is needed:
+    /// during a search, or when the selected template vanished and another must be picked.
+    private var showsCatalogResults: Bool {
+        isBrowsingCatalog || catalogResultsFocused || viewModel.catalogHasQuery || viewModel.selectedItem() == nil
     }
 
     /// A covered render may have no key-action witness while retaining its exact reader and catalog.
@@ -316,7 +269,7 @@ struct TemplatePickerView: View {
     }
 
     private func noticeView(_ text: String) -> some View {
-        AnytypeText(text, style: .uxBodyRegular)
+        AnytypeText(text, style: .caption1Regular)
             .frame(maxWidth: .infinity, alignment: .leading)
             .padding(16)
     }
@@ -324,39 +277,27 @@ struct TemplatePickerView: View {
     @ViewBuilder
     private var contentView: some View {
         if viewModel.items.isEmpty {
-            VStack(spacing: 12) {
-                Spacer()
-                if !viewModel.isLoading && viewModel.contextNotice == nil {
-                    AnytypeText(
-                        TemplatePickerViewModel.text(
-                            "No templates have arrived for this type. You can reload the original list.",
-                            "לא התקבלו תבניות לסוג הזה. אפשר לטעון שוב את הרשימה המקורית."
-                        ),
-                        style: .uxBodyRegular
+            if !viewModel.isLoading && viewModel.contextNotice == nil {
+                EmptyStateView(
+                    title: TemplatePickerViewModel.text("No templates yet", "אין עדיין תבניות"),
+                    style: .plain,
+                    buttonData: EmptyStateView.ButtonData(
+                        title: TemplatePickerViewModel.text("Reload templates", "טען שוב תבניות"),
+                        action: { viewModel.reloadTemplates() }
                     )
-                    .frame(maxWidth: .infinity, alignment: .leading)
-                    Button(TemplatePickerViewModel.text("Reload templates", "טען שוב תבניות")) {
-                        viewModel.reloadTemplates()
-                    }
-                    .disabled(!viewModel.canReload)
-                }
+                )
+                .disabled(!viewModel.canReload)
+            } else {
                 Spacer()
             }
-            .padding(20)
         } else if viewModel.selectedItem() == nil {
             // No TabView is bound to a vanished selection. Its automatic page
             // fallback cannot silently select the replacement at an old index.
-            VStack(alignment: .leading, spacing: 12) {
-                AnytypeText(
-                    TemplatePickerViewModel.text(
-                        "The selected template is unavailable. Choose a template from the catalog above to inspect it.",
-                        "התבנית שנבחרה אינה זמינה. יש לבחור תבנית מהקטלוג שמעל כדי לעיין בה."
-                    ),
-                    style: .uxBodyRegular
-                )
-                Spacer()
-            }
-            .padding(20)
+            EmptyStateView(
+                title: TemplatePickerViewModel.text("This template is unavailable", "התבנית אינה זמינה"),
+                subtitle: TemplatePickerViewModel.text("Choose another template", "יש לבחור תבנית אחרת"),
+                style: .plain
+            )
         } else {
             let snapshot = viewModel.selectionSnapshot
             TabView(selection: Binding<TemplatePickerViewModel.TemplateID?>(

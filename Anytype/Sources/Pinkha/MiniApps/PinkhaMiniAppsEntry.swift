@@ -7,7 +7,8 @@ enum PinkhaMiniAppsEntry {
     static func windowHeader(_ title: String, _ back: Bool, _ close: @escaping () -> Void) -> AnyView {
         AnyView(NavigationHeader {
             Button(action: close) {
-                Image(systemName: back ? "chevron.backward" : "xmark")
+                Image(asset: back ? .X24.back : .X24.close)
+                    .renderingMode(.template)
                     .foregroundStyle(Color.Control.primary)
                     .frame(width: 44, height: 44)
             }
@@ -73,12 +74,12 @@ struct PinkhaMiniAppsSettingsRow: View {
     var body: some View {
         SettingsSectionItemView(
             name: PinkhaMiniAppsStrings.title,
-            imageAsset: .X24.experimentalFeatures,
+            imageAsset: .X24.View.gallery,
             onTap: { showsCatalog = true }
         )
         .accessibilityIdentifier("pinkha.miniapps.settings")
         .fullScreenCover(isPresented: $showsCatalog) {
-            PinkhaMiniAppsPresentation.catalog()
+            PinkhaMiniAppsPresentation.catalog(appearance: .anytype)
         }
     }
 }

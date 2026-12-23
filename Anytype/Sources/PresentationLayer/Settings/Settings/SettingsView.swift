@@ -34,27 +34,7 @@ struct SettingsView: View {
                     )
                     
                     SectionHeaderView(title: Loc.application)
-
-                    PinkhaHanlinLocalSettingsRows()
-                    PinkhaMiniAppsSettingsRow()
-
-                    if hanlinBridgeOwner != nil {
-                        SettingsSectionItemView(
-                            name: String(localized: "AI connection", table: "PinkhaMigration",
-                                         bundle: .main, locale: locale),
-                            imageAsset: .X24.experimentalFeatures,
-                            onTap: { showsHanlinSettings = true }
-                        )
-                        .accessibilityIdentifier("hanlin.bridge.settings")
-                    }
-
-                    #if PINKHA_DUAL_ENGINE_RUNTIME
-                    if let engineSettingsContext, let engineSettingsRequestHandler {
-                        PinkhaEngineSettingsRows(context: engineSettingsContext,
-                                                 onRequest: engineSettingsRequestHandler)
-                    }
-                    #endif
-
+                    
                     SettingsSectionItemView(
                         name: Loc.appearance,
                         imageAsset: .Settings.appearance,
@@ -82,6 +62,26 @@ struct SettingsView: View {
                             onTap: { model.onMembershipTap() }
                         )
                     }
+
+                    PinkhaHanlinLocalSettingsRows()
+                    PinkhaMiniAppsSettingsRow()
+
+                    if hanlinBridgeOwner != nil {
+                        SettingsSectionItemView(
+                            name: String(localized: "AI connection", table: "PinkhaMigration",
+                                         bundle: .main, locale: locale),
+                            imageAsset: .X24.linkToExistingObject,
+                            onTap: { showsHanlinSettings = true }
+                        )
+                        .accessibilityIdentifier("hanlin.bridge.settings")
+                    }
+
+                    #if PINKHA_DUAL_ENGINE_RUNTIME
+                    if let engineSettingsContext, let engineSettingsRequestHandler {
+                        PinkhaEngineSettingsRows(context: engineSettingsContext,
+                                                 onRequest: engineSettingsRequestHandler)
+                    }
+                    #endif
                     
                     SectionHeaderView(title: Loc.Settings.dataManagement)
                     
@@ -196,33 +196,24 @@ struct PinkhaHanlinLocalSettingsRows: View {
             SettingsSectionItemView(
                 name: String(localized: "iTorah Account", table: "PinkhaITorahAccount",
                              bundle: .main, locale: accountLocale),
-                imageAsset: .Settings.keychainPhrase,
+                imageAsset: .X24.addMembers,
                 onTap: { showsAccount = true }
             )
             .accessibilityIdentifier("pinkha.settings.itorahAccount")
             .sheet(isPresented: $showsAccount) {
-                NavigationStack {
-                    ITorahHostAccountView()
-                        .toolbar {
-                            ToolbarItem(placement: .cancellationAction) {
-                                Button(Loc.done) {
-                                    showsAccount = false
-                                }
-                            }
-                        }
-                }
+                ITorahHostAccountView()
             }
         }
         ForEach(PinkhaHanlinCatalogSettingsPanel.allCases) { destination in
             SettingsSectionItemView(
                 name: destination.title,
-                imageAsset: destination == .providers ? .Settings.keychainPhrase : .X24.experimentalFeatures,
+                imageAsset: destination == .providers ? .X24.keychain : .X24.ai,
                 onTap: { panel = destination }
             )
             .accessibilityIdentifier("pinkha.hanlin.settings." + destination.rawValue)
         }
         .sheet(item: $panel) { destination in
-            PinkhaHanlinCatalogSettingsView(panel: destination)
+            PinkhaHanlinCatalogSettingsView(panel: destination, appearance: .anytype)
         }
     }
 }
@@ -250,18 +241,21 @@ private struct PinkhaHanlinSettingsScreen: View {
                 }
                 .toolbar {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(Loc.done) { dismiss() }
+                        Button { dismiss() } label: {
+                            AnytypeText(Loc.done, style: .uxBodyRegular)
+                                .foregroundStyle(Color.Control.secondary)
+                        }
                     }
                 }
         }
     }
 
     private func notice(_ key: String.LocalizationValue) -> some View {
-        Text(String(localized: key, table: "PinkhaMigration", bundle: .main, locale: locale))
-            .font(.callout)
+        AnytypeText(String(localized: key, table: "PinkhaMigration", bundle: .main, locale: locale), style: .caption1Regular)
             .foregroundStyle(Color.Text.secondary)
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding()
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
             .accessibilityIdentifier("hanlin.bridge.hostNotice")
     }
 }
