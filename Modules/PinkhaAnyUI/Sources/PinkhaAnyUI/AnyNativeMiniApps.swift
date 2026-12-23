@@ -148,9 +148,13 @@ final class AnyNativeMiniAppsCoordinator {
         guard let entry = registration(document), entry.task == nil,
               let editor = document.surface as? AnyNativeEditorController,
               editor.presentedViewController == nil else { return }
-        let origin = selection ?? .init(blockIDs: document.selectedBlockIDs,
-                                       focusedBlockID: document.focusedBlockID,
-                                       range: document.selectedTextRange, visibleText: nil)
+        let origin: AnyMiniAppsCapturedContext.SelectionOrigin
+        do {
+            origin = try selection ?? .toolbar(document)
+        } catch {
+            document.message = AnyUIErrorText.describe(error)
+            return
+        }
         entry.task = Task { [weak self, weak document, weak editor, weak entry] in
             guard let self, let document, let editor, let entry else { return }
             defer { entry.task = nil }
@@ -159,20 +163,31 @@ final class AnyNativeMiniAppsCoordinator {
                 let captured = try await AnyMiniAppsCapturedContext.capture(
                     document: document, editor: editor, origin: origin, additionalInputs: additionalInputs)
                 try require(entry, document: document)
-                guard !document.blocksLegacyStructuralAccess else { throw AnyHostError.changedDocument }
+                guard document.surface === editor, !document.blocksLegacyStructuralAccess else {
+                    throw AnyHostError.changedDocument
+                }
+                try origin.validate(document)
                 let picker = PinkhaMiniAppsPresentation.makePicker(store: store, source: captured.source,
                     inputs: captured.inputs,
                     operation: captured.source.selection?.text.isEmpty == false ? .replaceSelection : .insert,
-                    authorize: { [weak self, weak document, weak entry] in
-                        guard let self, let document, let entry, !document.blocksLegacyStructuralAccess else {
+                    authorize: { [weak self, weak document, weak entry, weak editor] in
+                        guard let self, let document, let entry, let editor, document.surface === editor,
+                              !document.blocksLegacyStructuralAccess else {
                             throw AnyHostError.changedDocument
                         }
                         try self.require(entry, document: document)
+                        try origin.validate(document)
                     }) { [weak self, weak document, weak entry, weak editor] requestID in
                         guard let self, let document, let entry, let editor,
                               (try? self.require(entry, document: document)) != nil,
                               !document.blocksLegacyStructuralAccess,
                               editor.presentedViewController == nil else { return false }
+                        // The SDK dismisses the picker asynchronously after authorization.
+                        // A rejected invocation must flow back to cancelUnopened.
+                        if requestID != nil {
+                            guard document.surface === editor,
+                                  (try? origin.validate(document)) != nil else { return false }
+                        }
                         let destination = PinkhaMiniAppsPresentation.makeDestination(requestID: requestID, store: store) {
                             [weak self, weak document, weak entry] in
                             guard let self, let document, let entry,
@@ -241,9 +256,9 @@ final class AnyNativeMiniAppsCoordinator {
                         handledResult = true
                     } else if result.status == .error || result.operation == .display || result.operation == .custom {
                         let modal = PinkhaMiniAppsPresentation.makeResult(result: result, store: store,
-                            title: "MiniApps",
-                            attachmentTitle: AnyUIErrorText.text("קובץ מצורף", "Attachment"),
-                            closeTitle: AnyUIErrorText.text("סגירה", "Close")) { [weak self, weak document, weak entry] in
+                            title: PinkhaMiniAppsHostStrings.title,
+                            attachmentTitle: PinkhaMiniAppsHostStrings.attachment,
+                            closeTitle: PinkhaMiniAppsHostStrings.closeAction) { [weak self, weak document, weak entry] in
                                 guard let self, let document, let entry, entry.active, entry.task == nil else { return }
                                 entry.task = Task {
                                     var handledResult = false
@@ -268,10 +283,11 @@ final class AnyNativeMiniAppsCoordinator {
                             let confirmation = PinkhaMiniAppsConfirmation()
                             entry.confirmation = confirmation
                             let approved = await confirmation.request(from: editor,
-                                title: AnyUIErrorText.text("אישור פעולת MiniApps", "Confirm MiniApps action"),
-                                message: AnyUIErrorText.text("הפעולה שהוחזרה שונה מהפעולה שנבחרה. להחיל אותה על המסמך: ", "The returned action differs from the action you chose. Apply it to: ") + document.title + "\n" + result.operation.rawValue,
-                                applyTitle: AnyUIErrorText.text("החלה", "Apply"),
-                                cancelTitle: AnyUIErrorText.text("שמירה לבדיקה מאוחרת", "Keep for later"))
+                                title: PinkhaMiniAppsHostStrings.operationChangeTitle,
+                                message: PinkhaMiniAppsHostStrings.operationChangeMessage(
+                                    result.operation, documentTitle: document.title),
+                                applyTitle: PinkhaMiniAppsHostStrings.apply,
+                                cancelTitle: PinkhaMiniAppsHostStrings.keepForLater)
                             entry.confirmation = nil
                             try require(entry, document: document)
                             guard AnyMiniAppsCodec.matches(request, document: document) else {
@@ -291,9 +307,7 @@ final class AnyNativeMiniAppsCoordinator {
                         AnyMiniAppsReturnRouter.shared.didHandle(request, document: document)
                         handledResult = true
                         if preserved {
-                            document.message = AnyUIErrorText.text(
-                                "התוכן השתנה. התוצאה נוספה לצד התוכן העדכני.",
-                                "The content changed. The result was added alongside the current content.")
+                            document.message = PinkhaMiniAppsHostStrings.addedAlongside
                         }
                     }
                 } catch { if entry.active { document.message = AnyUIErrorText.describe(error) } }

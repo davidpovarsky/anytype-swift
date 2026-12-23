@@ -11,11 +11,9 @@ enum PinkhaNativeBacklinks {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text("קישורים חוזרים אינם זמינים במאפייני המסמך הפתוח.",
-                    "Backlinks are unavailable in the open document’s properties.")
+                PinkhaHeartAuthoringStrings.text("Backlinks are unavailable in the open document’s properties.")
             case .changed:
-                PinkhaAuthoringStrings.text("מאפיין הקישורים החוזרים השתנה. פתח אותו שוב מהסרגל.",
-                    "The backlinks property changed. Open it again from the sidebar.")
+                PinkhaHeartAuthoringStrings.text("The backlinks property changed. Open it again from the sidebar.")
             }
         }
     }

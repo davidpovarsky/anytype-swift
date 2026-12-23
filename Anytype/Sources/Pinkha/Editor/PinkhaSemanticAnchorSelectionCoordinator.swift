@@ -125,7 +125,7 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
               editor.presentedViewController == nil, editor.viewIfLoaded?.window != nil,
               textView.window === editor.viewIfLoaded?.window, textView.isFirstResponder,
               textView.markedTextRange == nil, model.document.isOpened,
-              model.document.mode.isHandling, model.torahSession != nil,
+              model.document.mode.isHandling, let session = model.torahSession,
               range.location != NSNotFound, range.location >= 0, range.length > 0,
               range.location <= textView.attributedText.length,
               range.length <= textView.attributedText.length - range.location else { return nil }
@@ -135,12 +135,22 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
         PinkhaSemanticSourceEntryDiagnostics.recordInput("source-menu-input", textView: textView)
         observeSourceEntry("source-menu-built")
 #endif
+        let capturedEpoch = epoch
+        let document = model.document
         return UIAction(title: PinkhaSemanticAnchorUI.text(.sources), image: UIImage(systemName: "books.vertical"),
-            identifier: .init("pinkha.semanticAnchor.sources")) { [weak self] _ in
+            identifier: .init("pinkha.semanticAnchor.sources")) {
+                [weak self, weak model, weak textView, weak document, weak session] _ in
 #if DEBUG && targetEnvironment(simulator)
                 PinkhaSemanticSourceEntryDiagnostics.record("source-menu-handler", state: ["coordinatorPresent": self != nil])
 #endif
-                self?.openSources(anchor)
+                // Menu dismissal can resign focus. Recheck the rendered marker
+                // and its owner without requiring an active keyboard.
+                guard let self, let model, let textView, let document, let session,
+                      epoch == capturedEpoch, ownsDisplayedInput(textView, model: model),
+                      model.document === document, model.torahSession === session,
+                      PinkhaSemanticAnchorUI.selectedAnchor(in: textView.attributedText, range: range,
+                          spaceID: document.spaceId, objectID: document.objectId) == anchor else { return }
+                openSources(anchor)
             }
     }
 
@@ -220,22 +230,34 @@ final class PinkhaSemanticAnchorSelectionCoordinator {
 #if DEBUG && targetEnvironment(simulator)
         observeSourceEntry("open-sources-guard-admitted")
 #endif
-        Task { @MainActor [weak self, weak editor] in
+        let capturedEpoch = epoch
+        let document = model.document
+        let id = UUID()
+        markerNavigationID = id
+        markerNavigation = Task { @MainActor [weak self, weak editor, weak model, weak document, weak session] in
+            guard let self else { return }
+            defer { finishMarkerNavigation(id) }
+            guard let editor, let model, let document, let session,
+                  markerNavigationID == id, epoch == capturedEpoch, activeID == nil,
+                  editor.viewModel === model, model.document === document, model.torahSession === session,
+                  editor.presentedViewController == nil, editor.viewIfLoaded?.window != nil,
+                  document.mode.isHandling, document.isOpened else { return }
             do {
 #if DEBUG && targetEnvironment(simulator)
-                self?.observeSourceEntry("shared-source-session-enter")
+                observeSourceEntry("shared-source-session-enter")
 #endif
                 try await session.presentSemanticAnchorSources(anchor)
 #if DEBUG && targetEnvironment(simulator)
-                self?.observeSourceEntry("shared-source-session-return")
+                observeSourceEntry("shared-source-session-return")
 #endif
             }
             catch {
 #if DEBUG && targetEnvironment(simulator)
-                self?.observeSourceEntry("shared-source-session-error", error: error)
+                observeSourceEntry("shared-source-session-error", error: error)
 #endif
-                guard let self, let editor, editor.viewModel === model,
-                      editor.viewIfLoaded?.window != nil else { return }
+                guard !Task.isCancelled, markerNavigationID == id, epoch == capturedEpoch,
+                      editor.viewModel === model, model.document === document, model.torahSession === session,
+                      document.mode.isHandling, document.isOpened, editor.viewIfLoaded?.window != nil else { return }
                 presentMessage(PinkhaSemanticAnchorStrings.message(for: error))
             }
         }

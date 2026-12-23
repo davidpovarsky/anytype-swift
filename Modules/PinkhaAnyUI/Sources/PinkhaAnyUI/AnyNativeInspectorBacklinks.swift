@@ -166,15 +166,15 @@ struct AnyNativeInspectorBacklinks: View {
         Group {
             if let result {
                 if structuralEditor != nil {
-                    Text(AnyUIErrorText.text("תוצאות ממפתח הקישורים של המכשיר", "Results from this device’s link index"))
+                    Text(AnyNativeDocumentCopy.text("Results from this device’s link index"))
                         .foregroundStyle(.secondary)
                 }
                 if result.rows.isEmpty && !result.truncated {
-                    Text(AnyUIErrorText.text("אין קישורים נכנסים במפתח של מרחב זה", "No indexed backlinks in this Space"))
+                    Text(AnyNativeDocumentCopy.text("No indexed backlinks in this Space"))
                         .foregroundStyle(.secondary)
                 }
                 if result.truncated {
-                    Label(AnyUIErrorText.text("מוצגת רשימה חלקית של הקישורים", "Showing a partial list of backlinks"),
+                    Label(AnyNativeDocumentCopy.text("Showing a partial list of backlinks"),
                           systemImage: "info.circle")
                         .foregroundStyle(.secondary)
                 }
@@ -182,7 +182,7 @@ struct AnyNativeInspectorBacklinks: View {
                 section(.parts, result: result, reader: reader)
             } else if let failure {
                 Text(failure).foregroundStyle(.secondary)
-                Button(AnyUIErrorText.text("נסה שוב", "Try again")) {
+                Button(AnyNativeDocumentCopy.text("Try again")) {
                     retryID = UUID()
                 }
             } else {
@@ -208,8 +208,8 @@ struct AnyNativeInspectorBacklinks: View {
                          reader: AnyNativeInspectorBacklinkReader) -> some View {
         let rows = result.rows.filter { $0.scope == scope }
         if !rows.isEmpty {
-            Section(scope == .document ? AnyUIErrorText.text("קישורים למסמך", "Links to the document")
-                                       : AnyUIErrorText.text("קישורים לחלקים במסמך", "Links to parts of the document")) {
+            Section(scope == .document ? AnyNativeDocumentCopy.text("Links to the document")
+                                       : AnyNativeDocumentCopy.text("Links to parts of the document")) {
                 ForEach(rows) { row in
                     AnyNativeInspectorBacklinkRow(row: row, reader: reader, open: open)
                 }
@@ -229,7 +229,7 @@ private struct AnyNativeInspectorBacklinkRow: View {
     var body: some View {
         Group {
             if let title {
-                let label = title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : title
+                let label = title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : title
                 if row.sourceObjectID != reader.document.objectID || row.sourceBlockID != nil {
                     Button(label) { open(row) }
                         .accessibilityIdentifier("any-native-document-inspector.backlink." + row.sourceObjectID)
@@ -237,7 +237,7 @@ private struct AnyNativeInspectorBacklinkRow: View {
                     Text(label)
                 }
             } else if unavailable {
-                Text(AnyUIErrorText.text("המסמך המקשר אינו זמין", "Linking document unavailable"))
+                Text(AnyNativeDocumentCopy.text("Linking document unavailable"))
                     .foregroundStyle(.secondary)
             } else {
                 ProgressView()

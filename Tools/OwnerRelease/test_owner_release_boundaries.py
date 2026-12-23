@@ -38,7 +38,7 @@ def fixture_request():
      "ownerDecision":decision,"source":{"commit":"1"*40,"tree":"2"*40},
      "certificateSHA1":K.CERTIFICATE,"version":"1.2.3","build":"17",
      "profiles":{t:{"qualified":True,"installed":True,"kind":"IOS_APP_STORE","bundleID":decision["bundleIDs"][t],
-        "uuid":"00000000-0000-0000-0000-"+str(i).zfill(12),"name":"Fixture "+t,"multicastQualified":t=="Anytype"}
+        "uuid":"00000000-0000-0000-0000-"+str(i).zfill(12),"name":"Fixture "+t,"multicastQualified":False}
         for i,t in enumerate(K.TARGETS)},
      "limits":dict(K.DEFAULT_LIMITS),"signingSession":"existing-pinned-ssh-m1","profileMutation":False,
      "sourceMutation":False,"automaticProvisioning":False,"automaticVersioning":False}
@@ -78,17 +78,20 @@ class ReleaseBoundaryTests(unittest.TestCase):
         request["ownerDecision"]["bundleIDs"]=dict(reversed(list(request["ownerDecision"]["bundleIDs"].items())))
         self.assertIs(K.ready_request(request),request)
         for mutate,text in (
-            (lambda q:q["profiles"]["Anytype"].update(multicastQualified=False),"Multicast"),
+            (lambda q:q["profiles"]["Anytype"].update(multicastQualified=True),"Multicast"),
+            (lambda q:q["ownerDecision"].update(teamID="BAD"),"four-target"),
+            (lambda q:q["ownerDecision"]["bundleIDs"].update(AnytypeWidgetExtension="other.app"),"Extensions"),
+            (lambda q:q.update(certificateSHA1="0"*40),"Distribution"),
             (lambda q:q["authorization"].update(archive=False),"archive/export"),
             (lambda q:q.update(automaticProvisioning=True),"No source"),
             (lambda q:q["limits"].update(liveFloorBytes=K.GIB),"Original live floor")):
             bad=copy.deepcopy(request);mutate(bad)
             with self.assertRaisesRegex(ValueError,text): K.ready_request(bad)
 
-    def test_missing_multicast_expired_and_debug_profiles_are_refused(self):
+    def test_missing_aps_expired_and_debug_profiles_are_refused(self):
         owner=fixture_decision();request=fixture_request();row=request["profiles"]["Anytype"]
         now=dt.datetime(2026,11,30,tzinfo=dt.timezone.utc)
-        p=fixture_profile(owner,"Anytype");del p["Entitlements"]["com.apple.developer.networking.multicast"]
+        p=fixture_profile(owner,"Anytype");del p["Entitlements"]["aps-environment"]
         with self.assertRaisesRegex(ValueError,"grant all required"): K.profile_check(p,row,owner,"Anytype",now)
         p=fixture_profile(owner,"Anytype");p["ExpirationDate"]=dt.datetime(2026,1,2,tzinfo=dt.timezone.utc)
         with self.assertRaisesRegex(ValueError,"not currently valid"): K.profile_check(p,row,owner,"Anytype",now)
@@ -220,17 +223,30 @@ class ReleaseBoundaryTests(unittest.TestCase):
             bad=copy.deepcopy(rows);bad[target_index]["buildSettings"]["IPHONEOS_DEPLOYMENT_TARGET"]="99.0"
             with self.assertRaisesRegex(ValueError,"target settings differ"): K.build_settings_check(bad,q)
 
-    def test_release_entitlement_copy_changes_only_aps(self):
+    def test_multicast_absent_even_if_review_and_profile_allow_it(self):
+        owner=fixture_decision()
+        for target in K.TARGETS:
+            clean=K.required_entitlements(owner,target)
+            self.assertNotIn(K.MULTICAST,clean)
+            for value in (True,False):
+                bad={**clean,K.MULTICAST:value}
+                for signed,expected in ((bad,bad),(bad,clean),(clean,bad)):
+                    with self.subTest(target=target,value=value),self.assertRaisesRegex(ValueError,"Multicast"):
+                        K.entitlement_check(signed,{"Entitlements":bad},expected,owner,target)
+
+    def test_release_entitlement_copy_only_known_differences(self):
         q=fixture_request();owner=q["ownerDecision"]
         values={"aps-environment":"development","com.apple.developer.networking.multicast":True,
           "com.apple.developer.usernotifications.communication":True,
           "com.apple.developer.associated-domains":["applinks:invite-stage.any.coop","applinks:invite.any.coop"],
-          "com.apple.security.application-groups":["$(PINKHA_NATIVE_APP_GROUP)","group.com.itorah.shared"]}
+          "com.apple.security.application-groups":["group.com.davidpovarsky.itorah","$(PINKHA_NATIVE_APP_GROUP)","group.com.itorah.shared"]}
         expected={t:K.required_entitlements(owner,t) for t in K.TARGETS}
         with tempfile.TemporaryDirectory() as d:
             root=Path(d);folder=root/"Config/Signing";folder.mkdir(parents=True)
             (folder/"AnytypeOwner.entitlements").write_bytes(plistlib.dumps(values))
             release=copy.deepcopy(values);release["aps-environment"]="production"
+            del release[K.MULTICAST]
+            release["com.apple.security.application-groups"].pop(0)
             (folder/"AnytypeOwnerRelease.entitlements").write_bytes(plistlib.dumps(release))
             for target,name in K.SOURCE_ENTITLEMENTS.items():
                 if target=="Anytype": continue
@@ -246,9 +262,23 @@ class ReleaseBoundaryTests(unittest.TestCase):
             expected["Anytype"]["keychain-access-groups"]=[K.TEAM+".example.owner.app",
                 K.TEAM+".com.itorah.shared.credentials"]
             self.assertTrue(K.verify_source_entitlements(root,owner,expected))
-            release.pop("com.apple.developer.networking.multicast")
-            (folder/"AnytypeOwnerRelease.entitlements").write_bytes(plistlib.dumps(release))
-            with self.assertRaisesRegex(ValueError,"beyond the explicit APS"): K.verify_source_entitlements(root,owner,expected)
+            for target in K.TARGETS:
+                bad=copy.deepcopy(expected);bad[target][K.MULTICAST]=False
+                with self.assertRaisesRegex(ValueError,"Multicast"):
+                    K.verify_source_entitlements(root,owner,bad)
+            for name in K.SOURCE_ENTITLEMENTS.values():
+                path=root/name;original=path.read_bytes()
+                for value in (True,False):
+                    path.write_bytes(plistlib.dumps({**plistlib.loads(original),K.MULTICAST:value}))
+                    with self.assertRaises(ValueError): K.verify_source_entitlements(root,owner,expected)
+                path.write_bytes(original)
+            for change in ({"aps-environment":"development"},
+                           {"com.apple.security.application-groups":values["com.apple.security.application-groups"]},
+                           {"com.apple.security.application-groups":["group.unreviewed"]},
+                           {"keychain-access-groups":[]}):
+                (folder/"AnytypeOwnerRelease.entitlements").write_bytes(plistlib.dumps({**release,**change}))
+                with self.assertRaisesRegex(ValueError,"Unexpected Release"):
+                    K.verify_source_entitlements(root,owner,expected)
 
 if __name__=="__main__":
     unittest.main(verbosity=2)

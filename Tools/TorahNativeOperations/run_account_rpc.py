@@ -172,6 +172,69 @@ def prepare_native_read_observation(heart: Path, patch: Path, work: Path, run) -
     return replacement, {**NATIVE_READ_OBSERVATION, "scope": "TEST_COMPILE_OVERLAY_ONLY_ORIGINAL_NATIVE_ERROR"}
 
 
+def hosted_build_cache(work: Path, receipt: dict) -> bool:
+    # Bind mounts retain the device/inode pairs recorded on the hosted runner.
+    env = os.environ
+    cache = Path("/cache/go-build")
+    modules = Path("/cache/go-mod")
+    if (env.get("RUNNER_ENVIRONMENT") != "github-hosted" or env.get("GITHUB_ACTIONS") != "true"
+            or env.get("GOCACHE") != str(cache) or env.get("GOMODCACHE") != str(modules)
+            or work != Path("/workspace/work/native-clients-build")):
+        return False
+    run, attempt = receipt["run_id"], receipt["run_attempt"]
+    if not (run and attempt and run.isdecimal() and attempt.isdecimal()
+            and run == env.get("GITHUB_RUN_ID") and attempt == env.get("GITHUB_RUN_ATTEMPT")):
+        return False
+    if any(not p.is_dir() or p.resolve(strict=True) != p for p in (cache, modules, work)):
+        return False
+    c, w = cache.stat(), work.parent.stat()
+    if (c.st_dev != w.st_dev or c.st_dev != work.stat().st_dev
+            or env.get("T2_LOCAL_CACHE_OWNER") != f"{run}:{attempt}:{c.st_dev}:{c.st_ino}:{w.st_dev}:{w.st_ino}"):
+        return False
+    mounts = {line.split()[4] for line in Path("/proc/self/mountinfo").read_text().splitlines()}
+    if not {"/cache", "/workspace/work"} <= mounts or any(p.startswith("/cache/") for p in mounts):
+        return False
+    def reject_unreadable(error):
+        raise error
+    for parent, directories, files in os.walk(cache, onerror=reject_unreadable):
+        for name in directories + files:
+            path = Path(parent) / name
+            if path.is_symlink() or (not path.is_dir() and (not path.is_file() or path.stat().st_nlink != 1)):
+                return False
+    return True
+
+
+def release_build_cache(work, evidence, identities, receipt, run):
+    if not os.environ.get("T2_LOCAL_CACHE_OWNER"):
+        return
+    record = {"status": "SKIPPED_UNVERIFIED", "required_bytes": base.RESERVE}
+    receipt["local_build_cache"] = record
+    if not hosted_build_cache(work, receipt):
+        return
+    hashes = {}
+    for role in ("legacy", "new"):
+        binary = work / ("build-" + role) / ("pinkha-t2-rpc-" + role + ".test")
+        saved = json.loads((evidence / (role + "-build.json")).read_text())
+        require(binary.resolve(strict=True) == binary and saved["binary"] == identities[role]["binary"] == str(binary)
+                and saved["binary_sha256"] == identities[role]["binary_sha256"] == digest(binary),
+                "Verified native output required before cache release")
+        hashes[role] = saved["binary_sha256"]
+    record.update(status="RUNNING", free_before_bytes=shutil.disk_usage(work).free, binary_sha256=hashes)
+    try:
+        # No inherited GOFLAGS, cache program, module workspace or toolchain downloads.
+        run(["go", "clean", "-cache"], "release-local-build-cache", work,
+            {"PATH": os.environ["PATH"], "HOME": os.environ["HOME"], "GOCACHE": "/cache/go-build",
+             "GOMODCACHE": "/cache/go-mod", "GOENV": "off", "GOWORK": "off", "GOTOOLCHAIN": "local",
+             "GOPROXY": "off"}, 120)
+        require(all(digest(Path(identities[role]["binary"])) == value for role, value in hashes.items()),
+                "Native output changed during cache release")
+        record["status"] = "CLEANED"
+    finally:
+        record["free_after_bytes"] = shutil.disk_usage(work).free
+        if record["status"] == "RUNNING":
+            record["status"] = "FAILED"
+
+
 def execute(args, receipt, run, *, native_client_fixtures: dict[str, Path] | None = None,
             native_read_observation: Path | None = None) -> dict:
     control = Path(__file__).resolve().parents[2]
@@ -313,6 +376,8 @@ def execute(args, receipt, run, *, native_client_fixtures: dict[str, Path] | Non
         write_json(evidence / (role + "-build.json"), {**identity, **builds[role], "tantivy": native,
                                                       "genproto": effective, "overlay": replacements})
     require(identities["new"]["binary_sha256"] != identities["legacy"]["binary_sha256"], "Two distinct native binaries required")
+    if native_client_fixtures is not None:
+        release_build_cache(work, evidence, identities, receipt, run)
     sequence = base.run_sequence(identities, registration_sha, work / "account-sequence", evidence, phase_validator=validate_phase)
     for role, heart in hearts.items():
         verify_rpc_binary(role, identities[role], registration_sha, schema_sha)

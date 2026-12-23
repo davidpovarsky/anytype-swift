@@ -148,12 +148,7 @@ struct TorahSourcesSearchContentView: View {
     private var results: some View {
         switch presenter.searchState {
         case .idle:
-            EmptyStateView(
-                title: Loc.Pinkha.Torah.searchPrompt,
-                style: .plain
-            )
-            .accessibilityElement(children: .contain)
-            .accessibilityIdentifier("torah-search-idle")
+            Spacer(minLength: 0)
         case .loading:
             ProgressView()
                 .frame(maxWidth: .infinity, maxHeight: .infinity)

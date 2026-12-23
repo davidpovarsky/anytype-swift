@@ -12,14 +12,11 @@ enum PinkhaNativeTaskCompletion {
         var errorDescription: String? {
             switch self {
             case .changed:
-                PinkhaAuthoringStrings.text("המשימה השתנתה או הוסרה. בדוק את מצבה הנוכחי ונסה שוב.",
-                    "The task changed or was removed. Review its current state and try again.")
+                PinkhaHeartAuthoringStrings.text("The task changed or was removed. Review its current state and try again.")
             case .notEditable:
-                PinkhaAuthoringStrings.text("לא ניתן לשנות משימות במסמך זה כעת.",
-                    "Tasks in this document cannot currently be changed.")
+                PinkhaHeartAuthoringStrings.text("Tasks in this document cannot currently be changed.")
             case .unavailable:
-                PinkhaAuthoringStrings.text("פעולת המשימה אינה זמינה כעת בעורך המקורי.",
-                    "This task action is not currently available in the original editor.")
+                PinkhaHeartAuthoringStrings.text("This task action is not currently available in the original editor.")
             }
         }
     }

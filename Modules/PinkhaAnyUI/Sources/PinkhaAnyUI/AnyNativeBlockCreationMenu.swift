@@ -16,14 +16,14 @@ struct AnyNativeBlockCreationMenu: View {
                 .accessibilityIdentifier("any-native-add-block-" + kind.rawValue)
             }
         } label: {
-            Label(AnyUIErrorText.text("הוספת בלוק", "Add block"), systemImage: "plus")
+            Label(AnyNativeDocumentCopy.text("Add block"), systemImage: "plus")
         }
         .accessibilityIdentifier("any-native-add-block-menu")
         .disabled(!presentation.canMutate)
     }
 
     static func before(_ blockID: String, presentation: AnyDocumentPresentation) -> UIMenu {
-        UIMenu(title: AnyUIErrorText.text("הוספת בלוק לפני", "Add block before"),
+        UIMenu(title: AnyNativeDocumentCopy.text("Add block before"),
                image: UIImage(systemName: "plus"),
                identifier: UIMenu.Identifier("any-native-add-block-before-" + blockID),
                children: AnyNativeTextBlockKind.allCases.map { kind in
@@ -40,15 +40,15 @@ struct AnyNativeBlockCreationMenu: View {
 private extension AnyNativeTextBlockKind {
     var title: String {
         switch self {
-        case .paragraph: return AnyUIErrorText.text("טקסט", "Text")
-        case .heading1: return AnyUIErrorText.text("כותרת 1", "Heading 1")
-        case .heading2: return AnyUIErrorText.text("כותרת 2", "Heading 2")
-        case .heading3: return AnyUIErrorText.text("כותרת 3", "Heading 3")
-        case .bulletedList: return AnyUIErrorText.text("רשימה עם תבליטים", "Bulleted list")
-        case .numberedList: return AnyUIErrorText.text("רשימה ממוספרת", "Numbered list")
-        case .checklist: return AnyUIErrorText.text("רשימת משימות", "Checklist")
-        case .quote: return AnyUIErrorText.text("ציטוט", "Quote")
-        case .code: return AnyUIErrorText.text("קוד", "Code")
+        case .paragraph: return AnyNativeDocumentCopy.text("Text")
+        case .heading1: return AnyNativeDocumentCopy.text("Heading 1")
+        case .heading2: return AnyNativeDocumentCopy.text("Heading 2")
+        case .heading3: return AnyNativeDocumentCopy.text("Heading 3")
+        case .bulletedList: return AnyNativeDocumentCopy.text("Bulleted list")
+        case .numberedList: return AnyNativeDocumentCopy.text("Numbered list")
+        case .checklist: return AnyNativeDocumentCopy.text("Checklist")
+        case .quote: return AnyNativeDocumentCopy.text("Quote")
+        case .code: return AnyNativeDocumentCopy.text("Code")
         }
     }
 

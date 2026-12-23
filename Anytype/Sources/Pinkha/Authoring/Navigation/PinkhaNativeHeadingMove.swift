@@ -32,17 +32,13 @@ enum PinkhaNativeHeadingMove {
         var errorDescription: String? {
             switch self {
             case .changed:
-                PinkhaAuthoringStrings.text("הכותרת, הבלוקים המקוננים או מיקומם השתנו. בדוק את המסמך ונסה שוב.",
-                    "The heading, its nested blocks or their position changed. Review the document and try again.")
+                PinkhaHeartAuthoringStrings.text("The heading, its nested blocks or their position changed. Review the document and try again.")
             case .notEditable:
-                PinkhaAuthoringStrings.text("לא ניתן להעביר כותרות במסמך זה כעת.",
-                    "Headings in this document cannot currently be moved.")
+                PinkhaHeartAuthoringStrings.text("Headings in this document cannot currently be moved.")
             case .unavailable:
-                PinkhaAuthoringStrings.text("העברת הכותרת והבלוקים המקוננים שלה אינה זמינה כעת בעורך.",
-                    "Moving this heading and its nested blocks is not currently available in the editor.")
+                PinkhaHeartAuthoringStrings.text("Moving this heading and its nested blocks is not currently available in the editor.")
             case .notConfirmed:
-                PinkhaAuthoringStrings.text("העורך לא אישר את ההעברה. בדוק את המסמך לפני ניסיון נוסף.",
-                    "The editor did not confirm the move. Review the document before trying again.")
+                PinkhaHeartAuthoringStrings.text("The editor did not confirm the move. Review the document before trying again.")
             }
         }
     }

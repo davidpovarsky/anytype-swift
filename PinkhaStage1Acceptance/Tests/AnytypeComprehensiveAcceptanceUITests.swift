@@ -90,9 +90,11 @@ final class AnytypeComprehensiveAcceptanceUITests: XCTestCase {
                             "The empty result must visibly explain that no matches were found")
         attach("document-sources-empty-search")
         search.typeText(String(repeating: XCUIKeyboardKey.delete.rawValue, count: noMatch.utf16.count))
-        let idle = app.descendants(matching: .any).matching(identifier: "torah-search-idle").firstMatch
-        try requireEmbedded(idle.waitForExistence(timeout: 20), "Clearing the search must restore its original prompt")
         try requireEmbedded(empty.waitForNonExistence(timeout: 20), "Clearing the search should leave the empty-result state")
+        try requireEmbedded(search.exists && search.isHittable, "The original search field should stay accessible after clearing")
+        let clearedValue = search.value as? String ?? ""
+        try requireEmbedded(clearedValue.isEmpty || clearedValue == search.placeholderValue,
+                            "The original search field should be empty after clearing")
         try requireEmbedded(!app.descendants(matching: .any).matching(identifier: "torah-search-error").firstMatch.exists,
                             "Clearing the search must not replace the empty result with an error")
         attach("document-sources-search-cleared")
@@ -649,7 +651,8 @@ final class PinkhaTorahSourceOverflowAcceptanceUITests: XCTestCase {
                 && Set(rows.map(\.label)).count == 2 && Set(rows.map(\.label)).isSubset(of: expected)
                 && rows.allSatisfy { !$0.identifier.isEmpty && $0.isHittable }
                 && overflow.exists && overflow.isHittable && overflow.label == "10 Sources"
-                && add.exists && add.isHittable && add.value as? String == "compact-icon"
+                && add.exists && add.isHittable && add.label == "Add Sources"
+                && (add.value as? String ?? "").isEmpty
         }
         try requireOverflow(XCTWaiter.wait(for: [XCTNSPredicateExpectation(predicate: ready, object: app)],
                                            timeout: 20) == .completed,
@@ -1158,7 +1161,7 @@ final class PinkhaTorahWordUnlinkAcceptanceUITests: XCTestCase {
             "torah-native-property-editor", "torah-native-property-picker")).allElementsBoundByIndex.filter {
                 $0.exists && $0.frame.contains(search.frame) && $0.frame.height > search.frame.height * 2
             }
-        let frames = Set(containers.map { NSStringFromCGRect($0.frame) })
+        let frames = Set(containers.map { NSCoder.string(for: $0.frame) })
         try require(frames.count == 1, "The original native picker has no unambiguous observed sheet bounds")
         let panel = try XCTUnwrap(containers.first)
         let frame = panel.frame.intersection(app.frame)

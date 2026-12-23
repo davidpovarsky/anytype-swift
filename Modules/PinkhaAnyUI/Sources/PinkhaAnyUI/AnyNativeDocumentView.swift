@@ -5,6 +5,7 @@ import SwiftUI
 import UIKit
 import PinkhaKit
 import PinkhaAnyHost
+import PinkhaHanlinUI
 import PinkhaTorahPresentation
 import TorahInspectorCore
 import TorahInspectorUI
@@ -32,11 +33,11 @@ public struct AnyNativeDocumentView: View {
         VStack(spacing: 0) {
             if (presentation.isLoading && presentation.read == nil) || presentation.structuralChecking { ProgressView().padding() }
             if presentation.structuralDiscoveryBlocked && !presentation.structuralChecking && presentation.structuralEditor == nil {
-                Button(AnyUIErrorText.text("בדיקת המסמך", "Check document")) { Task { await presentation.retryObservation() } }
+                Button(AnyNativeDocumentCopy.text("Check document")) { Task { await presentation.retryObservation() } }
                     .accessibilityIdentifier("any-structural-retry-discovery")
             }
             if presentation.blocksLegacyStructuralAccess && presentation.hasLegacyDraftsForReview {
-                Button(AnyUIErrorText.text("בדיקת טקסט מקומי קודם", "Review earlier local text")) {
+                Button(AnyNativeDocumentCopy.text("Review earlier local text")) {
                     guard canPresentRetainedDraftReview else { return }
                     documentChildReserved = true; presentation.showsDraftReview = true
                 }.disabled(!canPresentRetainedDraftReview)
@@ -47,9 +48,9 @@ public struct AnyNativeDocumentView: View {
                     .overlay {
                         if presentation.orderedBlocks.isEmpty && !presentation.blocksLegacyStructuralAccess {
                             ContentUnavailableView {
-                                Label(AnyUIErrorText.text("מסמך ריק", "Empty document"), systemImage: "doc.text")
+                                Label(AnyNativeDocumentCopy.text("Empty document"), systemImage: "doc.text")
                             } actions: {
-                                Button(AnyUIErrorText.text("הוספת פסקה", "Add paragraph")) {
+                                Button(AnyNativeDocumentCopy.text("Add paragraph")) {
                                     presentation.recordEditorDiagnostic(.emptyButtonTapped)
                                     Task { await presentation.addParagraph() }
                                 }.disabled(!presentation.canMutate)
@@ -63,7 +64,7 @@ public struct AnyNativeDocumentView: View {
                     .accessibilityValue(Text(presentation.writeStatusAccessibilityValue))
             }
         }
-        .navigationTitle(presentation.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : presentation.title)
+        .navigationTitle(presentation.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : presentation.title)
         .navigationBarTitleDisplayMode(.inline)
         .onChange(of: ObjectIdentifier(presentation)) { _, _ in
             clearDocumentInspector()
@@ -85,36 +86,36 @@ public struct AnyNativeDocumentView: View {
                     guard reserveDocumentChild() else { return }
                     presentation.showsProperties = true
                 } label: { Image(systemName: "slider.horizontal.3") }
-                    .accessibilityLabel(AnyUIErrorText.text("מאפיינים", "Properties"))
+                    .accessibilityLabel(AnyNativeDocumentCopy.text("Properties"))
                     .accessibilityIdentifier("any-native-document-properties")
                     .disabled(!canPresentDocumentChild)
                 Menu {
-                    Button(AnyUIErrorText.text("נווט במסמך", "Navigate document"), systemImage: "sidebar.trailing") {
+                    Button(AnyNativeDocumentCopy.text("Navigate document"), systemImage: "sidebar.trailing") {
                         openDocumentInspector()
                     }
                     .accessibilityIdentifier("any-native-document-inspector.open")
                     .disabled(!canOpenDocumentInspector)
                     if presentation.canMountStructuralSurface {
-                        Button(AnyUIErrorText.text("הפעלת עריכה", "Enable editing")) {
+                        Button(AnyNativeDocumentCopy.text("Enable editing")) {
                             Task { await presentation.beginStructuralActivation() }
                         }.disabled(!presentation.canBeginStructuralActivation)
                             .accessibilityIdentifier("any-structural-open-activation")
                     }
-                    Button("MiniApps", systemImage: "square.grid.2x2") {
+                    Button(PinkhaMiniAppsHostStrings.title, systemImage: "square.grid.2x2") {
                         guard canPresentDocumentChild else { return }
                         presentation.presentMiniApps()
                     }.accessibilityIdentifier("any-native-miniapps")
                         .disabled(!presentation.canMutate || presentation.hasPendingEdits || !canPresentDocumentChild)
-                    Button(AnyUIErrorText.text("בדיקת תוצאות MiniApps", "Review MiniApps results"), systemImage: "tray.and.arrow.down") {
+                    Button(AnyNativeDocumentCopy.text("Review MiniApps results"), systemImage: "tray.and.arrow.down") {
                         guard canPresentDocumentChild else { return }
                         presentation.consumeMiniAppsResults(reviewDeferred: true)
                     }.accessibilityIdentifier("any-native-miniapps-results")
                         .disabled(!presentation.isMounted || presentation.hasPendingEdits || !canPresentDocumentChild)
-                    Button(AnyUIErrorText.text("קבצים מצורפים", "Attachments"), systemImage: "paperclip") {
+                    Button(AnyNativeDocumentCopy.text("Attachments"), systemImage: "paperclip") {
                         openAttachments()
                     }.accessibilityIdentifier("any-native-attachments")
                         .disabled(!presentation.isMounted || presentation.read == nil || !canPresentDocumentChild)
-                    Button(AnyUIErrorText.text("היסטוריית גרסאות", "Version history"),
+                    Button(AnyNativeDocumentCopy.text("Version history"),
                            systemImage: "clock.arrow.circlepath") {
                         guard presentation.isMounted, presentation.read != nil,
                               !presentation.hasPendingEdits, reserveDocumentChild() else { return }
@@ -127,33 +128,33 @@ public struct AnyNativeDocumentView: View {
                         .accessibilityIdentifier("any-native-document-history")
                         .disabled(!presentation.isMounted || presentation.read == nil ||
                                   presentation.hasPendingEdits || !canPresentDocumentChild)
-                    Button(AnyUIErrorText.text("העברת קישורי מקורות", "Transfer source associations"),
+                    Button(AnyNativeDocumentCopy.text("Transfer source associations"),
                            systemImage: "arrow.up.arrow.down") {
                         guard reserveDocumentChild() else { return }
                         presentation.showsArchiveTransfer = true
                     }
                         .accessibilityIdentifier("any-native-canonical-transfer")
                         .disabled(!canPresentDocumentChild)
-                    Button(AnyUIErrorText.text("הוספת פסקה", "Add paragraph"), systemImage: "plus") {
+                    Button(AnyNativeDocumentCopy.text("Add paragraph"), systemImage: "plus") {
                         presentation.recordEditorDiagnostic(.menuButtonTapped)
                         Task { await presentation.addParagraph() }
                     }.disabled(!presentation.canMutate)
                     AnyNativeBlockCreationMenu(presentation: presentation)
-                    Button(AnyUIErrorText.text("כתיבה מימין לשמאל", "Right to left")) {
+                    Button(AnyNativeDocumentCopy.text("Right to left")) {
                         Task { await presentation.setWritingStyle(direction: .rightToLeft, alignment: .natural) }
                     }.disabled(presentation.selectedBlockIDs.isEmpty || !presentation.canMutate)
                         .accessibilityIdentifier("any-native-writing-direction-rtl")
                         .accessibilityAddTraits(isSavedDirection(.rightToLeft) ? .isSelected : [])
-                    Button(AnyUIErrorText.text("כתיבה משמאל לימין", "Left to right")) {
+                    Button(AnyNativeDocumentCopy.text("Left to right")) {
                         Task { await presentation.setWritingStyle(direction: .leftToRight, alignment: .natural) }
                     }.disabled(presentation.selectedBlockIDs.isEmpty || !presentation.canMutate)
                         .accessibilityIdentifier("any-native-writing-direction-ltr")
                         .accessibilityAddTraits(isSavedDirection(.leftToRight) ? .isSelected : [])
-                    Menu(AnyUIErrorText.text("יישור טקסט", "Text alignment")) {
+                    Menu(AnyNativeDocumentCopy.text("Text alignment")) {
                         // A native menu Picker carries its selected state into
                         // UIKit's submenu. Its value is the acknowledged native
                         // snapshot; submitting an action never changes it locally.
-                        Picker(AnyUIErrorText.text("יישור טקסט", "Text alignment"),
+                        Picker(AnyNativeDocumentCopy.text("Text alignment"),
                                selection: Binding<AnyTextAlignment?>(
                                 get: { savedAlignment },
                                 set: { value in
@@ -161,42 +162,42 @@ public struct AnyNativeDocumentView: View {
                                     Task { await presentation.setWritingStyle(alignment: value) }
                                 })) {
                             if savedAlignment == nil {
-                                Text(AnyUIErrorText.text("יישור שונה בבלוקים שנבחרו", "Mixed alignment"))
+                                Text(AnyNativeDocumentCopy.text("Mixed alignment"))
                                     .tag(Optional<AnyTextAlignment>.none)
                             }
-                            Text(AnyUIErrorText.text("טבעי", "Natural"))
+                            Text(AnyNativeDocumentCopy.text("Natural"))
                                 .tag(AnyTextAlignment.natural as AnyTextAlignment?)
                                 .accessibilityIdentifier("any-native-text-alignment-natural")
-                            Text(AnyUIErrorText.text("לשמאל", "Left"))
+                            Text(AnyNativeDocumentCopy.text("Left"))
                                 .tag(AnyTextAlignment.left as AnyTextAlignment?)
                                 .accessibilityIdentifier("any-native-text-alignment-left")
-                            Text(AnyUIErrorText.text("למרכז", "Center"))
+                            Text(AnyNativeDocumentCopy.text("Center"))
                                 .tag(AnyTextAlignment.center as AnyTextAlignment?)
                                 .accessibilityIdentifier("any-native-text-alignment-center")
-                            Text(AnyUIErrorText.text("לימין", "Right"))
+                            Text(AnyNativeDocumentCopy.text("Right"))
                                 .tag(AnyTextAlignment.right as AnyTextAlignment?)
                                 .accessibilityIdentifier("any-native-text-alignment-right")
-                            Text(AnyUIErrorText.text("לשני הצדדים", "Justified"))
+                            Text(AnyNativeDocumentCopy.text("Justified"))
                                 .tag(AnyTextAlignment.justified as AnyTextAlignment?)
                                 .accessibilityIdentifier("any-native-text-alignment-justified")
                         }.pickerStyle(.inline)
                     }.disabled(presentation.selectedBlockIDs.isEmpty || !presentation.canMutate)
                         .accessibilityIdentifier("any-native-text-alignment")
-                    Button(AnyUIErrorText.text("ביטול הפעולה האחרונה", "Undo last saved edit"), systemImage: "arrow.uturn.backward") {
+                    Button(AnyNativeDocumentCopy.text("Undo last saved edit"), systemImage: "arrow.uturn.backward") {
                         Task { await presentation.undoLastNativeEdit() }
                     }.disabled(presentation.hasPendingEdits || !presentation.canMutate)
-                    Button(AnyUIErrorText.text("רענון", "Refresh"), systemImage: "arrow.clockwise") {
+                    Button(AnyNativeDocumentCopy.text("Refresh"), systemImage: "arrow.clockwise") {
                         Task { await presentation.retryObservation() }
                     }
                 } label: { Image(systemName: "ellipsis.circle") }
-                    .accessibilityLabel(AnyUIErrorText.text("פעולות מסמך", "Document actions"))
+                    .accessibilityLabel(AnyNativeDocumentCopy.text("Document actions"))
                     .accessibilityIdentifier("any-native-document-options")
                     .accessibilityValue(Text(savedWritingStyleDescription))
                 Button {
                     guard canPresentDocumentChild else { return }
                     presentation.presentHanlin()
                 } label: { Image(systemName: "bubble.left.and.bubble.right") }
-                    .accessibilityLabel("Hanlin")
+                    .accessibilityLabel(PinkhaHanlinStrings.title)
                     .accessibilityIdentifier("any-native-hanlin")
                     .disabled(!presentation.isMounted || presentation.read == nil || presentation.hasPendingEdits || !canPresentDocumentChild)
             }
@@ -247,10 +248,10 @@ public struct AnyNativeDocumentView: View {
                }) {
             AnyNativePropertiesView(presentation: presentation)
         }
-        .alert(AnyUIErrorText.text("הודעה", "Message"),
+        .alert(AnyNativeDocumentCopy.text("Message"),
                isPresented: Binding(get: { presentation.message != nil },
                                     set: { if !$0 { presentation.message = nil } })) {
-            Button(AnyUIErrorText.text("אישור", "OK"), role: .cancel) {
+            Button(AnyNativeDocumentCopy.text("OK"), role: .cancel) {
                 presentation.message = nil
             }
         } message: { Text(presentation.message ?? "") }
@@ -323,29 +324,28 @@ public struct AnyNativeDocumentView: View {
     private var savedWritingStyleDescription: String {
         let blocks = selectedNativeBlocks
         guard let first = blocks.first else {
-            return AnyUIErrorText.text("אין בלוק נבחר", "No block selected")
+            return AnyNativeDocumentCopy.text("No block selected")
         }
         let direction = first.direction ?? .natural, alignment = first.alignment ?? .natural
         guard blocks.allSatisfy({ ($0.direction ?? .natural) == direction &&
                                  ($0.alignment ?? .natural) == alignment }) else {
-            return AnyUIErrorText.text("עיצוב שמור שונה בבלוקים שנבחרו", "Selected blocks have mixed saved styles")
+            return AnyNativeDocumentCopy.text("Selected blocks have mixed saved styles")
         }
         let directionTitle: String
         switch direction {
-        case .natural: directionTitle = AnyUIErrorText.text("כיוון אוטומטי", "Automatic direction")
-        case .leftToRight: directionTitle = AnyUIErrorText.text("כתיבה משמאל לימין", "Left to right")
-        case .rightToLeft: directionTitle = AnyUIErrorText.text("כתיבה מימין לשמאל", "Right to left")
+        case .natural: directionTitle = AnyNativeDocumentCopy.text("Automatic direction")
+        case .leftToRight: directionTitle = AnyNativeDocumentCopy.text("Left to right")
+        case .rightToLeft: directionTitle = AnyNativeDocumentCopy.text("Right to left")
         }
         let alignmentTitle: String
         switch alignment {
-        case .natural: alignmentTitle = AnyUIErrorText.text("טבעי", "Natural")
-        case .left: alignmentTitle = AnyUIErrorText.text("לשמאל", "Left")
-        case .center: alignmentTitle = AnyUIErrorText.text("למרכז", "Center")
-        case .right: alignmentTitle = AnyUIErrorText.text("לימין", "Right")
-        case .justified: alignmentTitle = AnyUIErrorText.text("לשני הצדדים", "Justified")
+        case .natural: alignmentTitle = AnyNativeDocumentCopy.text("Natural")
+        case .left: alignmentTitle = AnyNativeDocumentCopy.text("Left")
+        case .center: alignmentTitle = AnyNativeDocumentCopy.text("Center")
+        case .right: alignmentTitle = AnyNativeDocumentCopy.text("Right")
+        case .justified: alignmentTitle = AnyNativeDocumentCopy.text("Justified")
         }
-        return AnyUIErrorText.text("העיצוב השמור: ", "Saved style: ") + directionTitle +
-            AnyUIErrorText.text(", יישור ", ", alignment ") + alignmentTitle
+        return AnyNativeDocumentCopy.text("Saved style: \(directionTitle), alignment \(alignmentTitle)")
     }
 
     private var canPresentDocumentChild: Bool {
@@ -413,6 +413,17 @@ public struct AnyNativeDocumentView: View {
             onOpenLibrary?()
         case .reveal(let row):
             revealInspectorBlock(row)
+        case .structuralBlock(let scope, let blockID):
+            guard !Task.isCancelled, (try? presentation.requireMounted(scope.owner)) != nil,
+                  presentation.structuralSourceScope == scope,
+                  let read = presentation.structuralEditor?.read,
+                  read.epochCID.utf8.elementsEqual(scope.epochCID.utf8),
+                  let block = read.block(blockID),
+                  let surface = presentation.surface, surface.isForegroundMounted else {
+                presentation.message = AnyUIErrorText.describeStructural(AnyStructuralEditorError.staleInput)
+                return
+            }
+            surface.reveal(blockID: block.id, selection: nil)
         case .backlink(let row):
             openInspectorBacklink(row)
         case .files:
@@ -447,7 +458,7 @@ public struct AnyNativeDocumentView: View {
                 ? presentation.structuralEditor?.read?.block(blockID) != nil
                 : presentation.orderedBlocks.contains(where: { $0.id == blockID })
             guard present else {
-                presentation.message = AnyUIErrorText.text("הקטע המקשר אינו זמין במסמך.", "The linking section is unavailable.")
+                presentation.message = AnyNativeDocumentCopy.text("The linking section is unavailable.")
                 return
             }
             surface.reveal(blockID: blockID, selection: nil)
@@ -467,7 +478,7 @@ public struct AnyNativeDocumentView: View {
             stillPresent = presentation.orderedBlocks.contains { $0.id == row.id && $0.type == row.type }
         }
         guard stillPresent else {
-            presentation.message = AnyUIErrorText.text("הקטע אינו זמין במסמך.", "This section is no longer available.")
+            presentation.message = AnyNativeDocumentCopy.text("This section is no longer available.")
             return
         }
         surface.reveal(blockID: row.id, selection: nil)
@@ -515,44 +526,42 @@ public struct AnyNativeDocumentView: View {
             List {
                 Section {
                     Text(presentation.blocksLegacyStructuralAccess
-                         ? AnyUIErrorText.text("הטקסט המקומי הקודם נשמר להעתקה. אין להחיל אותו אוטומטית על המסמך הנוכחי.",
-                                               "Earlier local text is retained for copying. It cannot be automatically applied to the current document.")
+                         ? AnyNativeDocumentCopy.text("Earlier local text is retained for copying. It cannot be automatically applied to the current document.")
                          : AnyUIErrorText.recoveredDrafts)
                         .font(.footnote).foregroundStyle(.secondary)
                 }
                 ForEach(presentation.recoveredDrafts, id: \.blockID) { draft in
-                    Section(AnyUIErrorText.text("שינוי מקומי", "Local edit")) {
+                    Section(AnyNativeDocumentCopy.text("Local edit")) {
                         Text(draft.inlineMarkdown).textSelection(.enabled)
                         if !presentation.blocksLegacyStructuralAccess,
                            let current = presentation.read?.snapshot.blocks.first(where: { $0.id == draft.blockID }),
                            presentation.read?.snapshot.depthFirstIDs.contains(draft.blockID) == true {
-                            Text(AnyUIErrorText.text("הטקסט השמור כעת", "Currently saved text"))
+                            Text(AnyNativeDocumentCopy.text("Currently saved text"))
                                 .font(.caption).foregroundStyle(.secondary)
                             Text(current.text).textSelection(.enabled).foregroundStyle(.secondary)
                         } else {
-                            Text(AnyUIErrorText.text("הבלוק אינו נגיש כעת. הטקסט המקומי נשמר להעתקה.",
-                                                    "This block is currently unavailable. Its local text is retained for copying."))
+                            Text(AnyNativeDocumentCopy.text("This block is currently unavailable. Its local text is retained for copying."))
                                 .font(.footnote).foregroundStyle(.secondary)
                         }
                     }
                 }
                 ForEach(presentation.recoveredUnmappedDrafts, id: \.blockID) { draft in
-                    Section(AnyUIErrorText.text("טקסט שהוקלד ושמור לבדיקה", "Typed text retained for review")) {
+                    Section(AnyNativeDocumentCopy.text("Typed text retained for review")) {
                         Text(draft.display).textSelection(.enabled)
                         Text(AnyUIErrorText.unmappedComposition).font(.footnote).foregroundStyle(.secondary)
                     }
                 }
-                Button(AnyUIErrorText.text("העתקת הטקסט המקומי", "Copy local text")) {
+                Button(AnyNativeDocumentCopy.text("Copy local text")) {
                     UIPasteboard.general.string = presentation.localDraftTextForCopy
                 }
-                Button(AnyUIErrorText.text("בדיקה והמשך שמירה", "Review and resume saving")) {
+                Button(AnyNativeDocumentCopy.text("Review and resume saving")) {
                     Task { await presentation.resumeRecoveredDrafts() }
                 }.accessibilityIdentifier("any-native-resume-recovered-drafts")
                     .disabled(presentation.blocksLegacyStructuralAccess || !presentation.recoveredUnmappedDrafts.isEmpty || presentation.isComposing)
             }
-            .navigationTitle(AnyUIErrorText.text("שינויים ששוחזרו", "Recovered edits"))
+            .navigationTitle(AnyNativeDocumentCopy.text("Recovered edits"))
             .toolbar { ToolbarItem(placement: .confirmationAction) {
-                Button(AnyUIErrorText.text("סיום", "Done")) { presentation.showsDraftReview = false }
+                Button(AnyNativeDocumentCopy.text("Done")) { presentation.showsDraftReview = false }
             }}
         }
     }
@@ -561,29 +570,29 @@ public struct AnyNativeDocumentView: View {
         switch presentation.writeState {
         case .clean: EmptyView()
         case .pending:
-            Label(AnyUIErrorText.text("שינויים ממתינים", "Unsaved changes"), systemImage: "pencil")
+            Label(AnyNativeDocumentCopy.text("Unsaved changes"), systemImage: "pencil")
                 .font(.caption).foregroundStyle(.secondary).padding(6)
-        case .saving: ProgressView(AnyUIErrorText.text("שומר…", "Saving…")).font(.caption).padding(6)
+        case .saving: ProgressView(AnyNativeDocumentCopy.text("Saving…")).font(.caption).padding(6)
         case .saved:
-            Label(AnyUIErrorText.text("נשמר", "Saved"), systemImage: "checkmark")
+            Label(AnyNativeDocumentCopy.text("Saved"), systemImage: "checkmark")
                 .font(.caption).foregroundStyle(.secondary).padding(6)
         case .conflict(let message), .uncertain(let message), .failed(let message):
             VStack(spacing: 8) {
                 Text(message).font(.caption)
                 HStack {
                     if presentation.requiresDraftReview {
-                        Button(AnyUIErrorText.text("בדיקת השינויים ששוחזרו", "Review recovered edits")) {
+                        Button(AnyNativeDocumentCopy.text("Review recovered edits")) {
                             guard reserveDocumentChild() else { return }
                             presentation.showsDraftReview = true
                         }.accessibilityIdentifier("any-native-review-recovered-drafts")
                             .disabled(!canPresentDocumentChild)
                     } else {
-                        Button(AnyUIErrorText.text("ניסיון נוסף", "Retry")) { Task { await presentation.flush() } }
+                        Button(AnyNativeDocumentCopy.text("Retry")) { Task { await presentation.flush() } }
                     }
-                    Button(AnyUIErrorText.text("שמירת טקסט מקומי להעתקה", "Copy local text")) {
+                    Button(AnyNativeDocumentCopy.text("Copy local text")) {
                         UIPasteboard.general.string = presentation.localDraftTextForCopy
                     }
-                    Button(AnyUIErrorText.text("ביטול השינויים המקומיים", "Discard local edits"), role: .destructive) {
+                    Button(AnyNativeDocumentCopy.text("Discard local edits"), role: .destructive) {
                         presentation.discardLocalDrafts()
                         Task { await presentation.load() }
                     }
@@ -706,7 +715,7 @@ public struct AnyNativeSourceSearchView: View {
                     }
                 }
                 if !presenter.visibleAssociations.isEmpty {
-                    Section(AnyUIErrorText.text("מקושרים", "Linked")) {
+                    Section(AnyNativeDocumentCopy.text("Linked")) {
                         ForEach(presenter.visibleAssociations) { item in
                             HStack {
                                 Button(TorahAssociationDisplayFormatter.label(for: item, locale: locale)) {
@@ -728,17 +737,17 @@ public struct AnyNativeSourceSearchView: View {
                                     .disabled(!presenter.canEditAssociations)
                                     .buttonStyle(.plain)
                                     .accessibilityIdentifier("any-native-source-unlink-\(item.id)")
-                                    .accessibilityLabel(Text(verbatim: AnyUIErrorText.text("הסרת קישור ", "Unlink ") +
-                                        TorahAssociationDisplayFormatter.label(for: item, locale: locale)))
+                                    .accessibilityLabel(Text(verbatim: AnyNativeDocumentCopy.text(
+                                        "Unlink \(TorahAssociationDisplayFormatter.label(for: item, locale: locale))")))
                             }
                         }
                     }
                 }
                 Section {
                     switch presenter.searchState {
-                    case .idle: Text(AnyUIErrorText.text("חפש מקור, נושא או מילה.", "Search for a source, topic, or word.")).foregroundStyle(.secondary)
+                    case .idle: EmptyView()
                     case .loading: ProgressView()
-                    case .empty: Text(AnyUIErrorText.text("לא נמצאו תוצאות", "No results"))
+                    case .empty: Text(AnyNativeDocumentCopy.text("No results"))
                     case .error(let message):
                         Text(message).foregroundStyle(.red)
                         Button(Loc.Pinkha.Home.retry) {
@@ -772,9 +781,9 @@ public struct AnyNativeSourceSearchView: View {
                                     .accessibilityIdentifier(presenter.isSelectionOnly
                                         ? "any-native-source-select-\(result.id)"
                                         : "any-native-source-link-\(result.id)")
-                                    .accessibilityLabel(Text(verbatim: (presenter.isSelectionOnly
-                                        ? AnyUIErrorText.text("בחירת ", "Select ")
-                                        : AnyUIErrorText.text("קישור ", "Link ")) + result.title(locale: locale)))
+                                    .accessibilityLabel(Text(verbatim: presenter.isSelectionOnly
+                                        ? AnyNativeDocumentCopy.text("Select \(result.title(locale: locale))")
+                                        : AnyNativeDocumentCopy.text("Link \(result.title(locale: locale))")))
                             }
                         }
                     }
@@ -786,7 +795,7 @@ public struct AnyNativeSourceSearchView: View {
             .toolbar {
                 if !isEmbedded {
                     ToolbarItem(placement: .confirmationAction) {
-                        Button(AnyUIErrorText.text("סיום", "Done")) { dismiss() }
+                        Button(AnyNativeDocumentCopy.text("Done")) { dismiss() }
                             .accessibilityIdentifier("any-native-source-search-done")
                     }
                 }

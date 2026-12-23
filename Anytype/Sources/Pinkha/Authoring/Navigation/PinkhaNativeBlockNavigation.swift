@@ -9,26 +9,19 @@ enum PinkhaNativeBlockNavigationError: Error, LocalizedError {
     var errorDescription: String? {
         switch self {
         case .staleContext:
-            PinkhaAuthoringStrings.text("המסמך, החשבון או החלון השתנו. פתח שוב את ההפניה.",
-                "The document, account or window changed. Open the reference again.")
+            PinkhaHeartAuthoringStrings.text("The document, account or window changed. Open the reference again.")
         case .presentationChanged:
-            PinkhaAuthoringStrings.text("התצוגה שמעל העורך השתנתה. חזור למסמך ופתח שוב את ההפניה.",
-                "The presentation above the editor changed. Return to the document and open the reference again.")
+            PinkhaHeartAuthoringStrings.text("The presentation above the editor changed. Return to the document and open the reference again.")
         case .missingBlock:
-            PinkhaAuthoringStrings.text("הבלוק אינו נמצא עוד במסמך הפתוח.",
-                "This block is no longer in the open document.")
+            PinkhaHeartAuthoringStrings.text("This block is no longer in the open document.")
         case .changedStructure:
-            PinkhaAuthoringStrings.text("מבנה המסמך השתנה במהלך הניווט. נסה שוב.",
-                "The document structure changed during navigation. Try again.")
+            PinkhaHeartAuthoringStrings.text("The document structure changed during navigation. Try again.")
         case .disclosureUnavailable:
-            PinkhaAuthoringStrings.text("לא ניתן לפתוח או לקפל כעת את הפרק בעורך המקורי.",
-                "This chapter cannot currently be expanded or collapsed in the original editor.")
+            PinkhaHeartAuthoringStrings.text("This chapter cannot currently be expanded or collapsed in the original editor.")
         case .rowUnavailable:
-            PinkhaAuthoringStrings.text("הבלוק עדיין אינו מוצג בעורך המקורי.",
-                "The original editor has not displayed this block.")
+            PinkhaHeartAuthoringStrings.text("The original editor has not displayed this block.")
         case .timedOut:
-            PinkhaAuthoringStrings.text("העורך לא הספיק להציג את הבלוק. נסה שוב לאחר סיום העדכון.",
-                "The editor did not finish displaying this block. Try again after its update finishes.")
+            PinkhaHeartAuthoringStrings.text("The editor did not finish displaying this block. Try again after its update finishes.")
         }
     }
 }

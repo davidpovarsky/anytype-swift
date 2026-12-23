@@ -3,6 +3,10 @@ import Foundation
 import SwiftUI
 import UIKit
 import PinkhaAnyHost
+import PinkhaAnyEngine
+import PinkhaAnyIntegration
+import PinkhaKit
+import Loc
 
 struct AnyNativeDocumentInspector: View {
     enum Action {
@@ -11,6 +15,7 @@ struct AnyNativeDocumentInspector: View {
         case backlink(AnyNativeInspectorBacklink)
         case files
         case sources
+        case structuralBlock(AnyDocumentPresentation.StructuralSourceScope, String)
         case related
     }
 
@@ -23,23 +28,24 @@ struct AnyNativeDocumentInspector: View {
     }
 
     private enum Facet: CaseIterable, Hashable {
-        case outline, tasks, search, backlinks
+        case outline, tasks, search, backlinks, sources
 
         var title: String {
             switch self {
-            case .outline: AnyUIErrorText.text("תוכן עניינים", "Outline")
-            case .tasks: AnyUIErrorText.text("משימות", "Tasks")
-            case .search: AnyUIErrorText.text("חיפוש במסמך", "Find in document")
-            case .backlinks: AnyUIErrorText.text("קישורים נכנסים", "Backlinks")
+            case .outline: AnyNativeDocumentCopy.text("Outline")
+            case .tasks: AnyNativeDocumentCopy.text("Tasks")
+            case .search: AnyNativeDocumentCopy.text("Find in document")
+            case .backlinks: AnyNativeDocumentCopy.text("Backlinks")
+            case .sources: Loc.Pinkha.Torah.sources
             }
         }
 
         var emptyTitle: String {
             switch self {
-            case .outline: AnyUIErrorText.text("אין כותרות במסמך", "No headings")
-            case .tasks: AnyUIErrorText.text("אין משימות במסמך", "No tasks")
-            case .search: AnyUIErrorText.text("אין תוצאות", "No results")
-            case .backlinks: ""
+            case .outline: AnyNativeDocumentCopy.text("No headings")
+            case .tasks: AnyNativeDocumentCopy.text("No tasks")
+            case .search: AnyNativeDocumentCopy.text("No results")
+            case .backlinks, .sources: ""
             }
         }
     }
@@ -81,10 +87,13 @@ struct AnyNativeDocumentInspector: View {
 
     var body: some View {
         let request = projectionRequest
+        let sourceScope = presentation.structuralSourceScope
         VStack(spacing: 0) {
             HStack {
-                Picker(AnyUIErrorText.text("ניווט במסמך", "Document navigation"), selection: $facet) {
-                    ForEach(Facet.allCases.filter { canBrowseBacklinks || $0 != .backlinks }, id: \.self) { facet in
+                Picker(AnyNativeDocumentCopy.text("Document navigation"), selection: $facet) {
+                    ForEach(Facet.allCases.filter {
+                        ($0 != .backlinks || canBrowseBacklinks) && ($0 != .sources || sourceScope != nil)
+                    }, id: \.self) { facet in
                         Text(facet.title).tag(facet)
                     }
                 }
@@ -94,7 +103,7 @@ struct AnyNativeDocumentInspector: View {
                     Image(systemName: "xmark").frame(width: 44, height: 44)
                 }
                 .buttonStyle(.plain)
-                .accessibilityLabel(AnyUIErrorText.text("סגירה", "Close"))
+                .accessibilityLabel(AnyNativeDocumentCopy.text("Close"))
                 .accessibilityIdentifier("any-native-document-inspector.close")
             }
             .padding(.horizontal)
@@ -109,12 +118,19 @@ struct AnyNativeDocumentInspector: View {
 
             List {
                 if showsLibrary {
-                    Button(AnyUIErrorText.text("פתח ספרייה", "Open library"), systemImage: "books.vertical") {
+                    Button(AnyNativeDocumentCopy.text("Open library"), systemImage: "books.vertical") {
                         select(.library)
                     }
                     .accessibilityIdentifier("any-native-document-inspector.library")
                 }
-                if facet == .backlinks && canBrowseBacklinks {
+                if facet == .sources, let sourceScope {
+                    AnyStructuralInspectorSources(presentation: presentation, scope: sourceScope,
+                        isCurrent: {
+                            isCurrent() && facet == .sources &&
+                                presentation.structuralSourceScope == sourceScope
+                        }) { select(.structuralBlock(sourceScope, $0)) }
+                        .id(sourceScope)
+                } else if facet == .backlinks && canBrowseBacklinks {
                     AnyNativeInspectorBacklinks(document: presentation, isCurrent: isCurrent) { select(.backlink($0)) }
                         .id(backlinksProjectionIdentity)
                 } else if resolvedRequest != request {
@@ -137,13 +153,13 @@ struct AnyNativeDocumentInspector: View {
                 }
                 if showDocumentTools {
                     Section {
-                        Button(AnyUIErrorText.text("קבצים מצורפים", "Attachments"), systemImage: "paperclip") {
+                        Button(AnyNativeDocumentCopy.text("Attachments"), systemImage: "paperclip") {
                             select(.files)
                         }.accessibilityIdentifier("any-native-document-inspector.files")
-                        Button(AnyUIErrorText.text("חפש מקור תורני", "Find a Torah source"), systemImage: "books.vertical") {
+                        Button(AnyNativeDocumentCopy.text("Find a Torah source"), systemImage: "books.vertical") {
                             select(.sources)
                         }.accessibilityIdentifier("any-native-document-inspector.sources")
-                        Button(AnyUIErrorText.text("מסמכים קשורים ומקורות מקושרים", "Related documents and linked sources"),
+                        Button(AnyNativeDocumentCopy.text("Related documents and linked sources"),
                                systemImage: "link") {
                             select(.related)
                         }.accessibilityIdentifier("any-native-document-inspector.related")
@@ -154,6 +170,9 @@ struct AnyNativeDocumentInspector: View {
         }
         .background(Color(uiColor: .systemBackground))
         .task(id: request) { await projectBlocks(request) }
+        .onChange(of: sourceScope) { _, scope in
+            if scope == nil && facet == .sources { facet = .outline }
+        }
         .onChange(of: canBrowseBacklinks) { _, allowed in
             if !allowed && facet == .backlinks { facet = .outline }
         }
@@ -163,7 +182,7 @@ struct AnyNativeDocumentInspector: View {
     private func projectBlocks(_ request: ProjectionRequest) async {
         let textTypes: Set<String>
         switch request.facet {
-        case .backlinks: return
+        case .backlinks, .sources: return
         case .outline: textTypes = ["heading"]
         case .tasks: textTypes = ["check_list_item"]
         case .search: textTypes = ["paragraph", "heading", "list_item", "check_list_item", "code", "quote"]
@@ -197,6 +216,151 @@ struct AnyNativeDocumentInspector: View {
         resolvedRequest = request
     }
 
+}
+
+/// Keep both native carriers intact. The structural editor can reveal the
+/// original linked block. Its legacy TorahEditorSession is deliberately retired.
+@MainActor
+private struct AnyStructuralInspectorSources: View {
+    let presentation: AnyDocumentPresentation
+    let scope: AnyDocumentPresentation.StructuralSourceScope
+    let isCurrent: @MainActor @Sendable () -> Bool
+    let reveal: (String) -> Void
+    @Environment(\.locale) private var locale
+    @State private var listing: AnyTorahAssociationListing?
+    @State private var failure: String?
+    @State private var request = Request()
+
+    private struct Request {
+        let id = UUID()
+        var target: AnyTorahAssociationListingEntry?
+    }
+
+    var body: some View {
+        let current = request
+        Section {
+            if let failure {
+                Text(failure).foregroundStyle(.secondary)
+            } else if let listing {
+                if !listing.canonicalConflicts.isEmpty {
+                    Text(AnyUIErrorText.incompleteIndex).foregroundStyle(.secondary)
+                } else if listing.entries.isEmpty {
+                    Text(Loc.Pinkha.Torah.noDocumentLinks).foregroundStyle(.secondary)
+                } else {
+                    ForEach(listing.entries.indices, id: \.self) { index in
+                        row(listing.entries[index])
+                    }
+                }
+            } else {
+                ProgressView()
+            }
+            Button(AnyNativeDocumentCopy.text("Refresh"), systemImage: "arrow.clockwise") {
+                request = Request()
+            }
+            .accessibilityIdentifier("any-native-document-inspector.sources.refresh")
+        }
+        .task(id: current.id) {
+            guard isActive(current) else { return }
+            listing = nil
+            failure = nil
+            do {
+                let fresh = try await presentation.structuralSources(in: scope) {
+                    isActive(current)
+                }
+                guard isActive(current) else { return }
+                if let target = current.target {
+                    guard fresh.canonicalConflicts.isEmpty,
+                          let blockID = verifiedBlock(for: target, in: fresh) else {
+                        throw AnyStructuralEditorError.staleInput
+                    }
+                    guard isActive(current) else { return }
+                    reveal(blockID)
+                } else {
+                    listing = fresh
+                }
+            } catch {
+                guard isActive(current) else { return }
+                switch error {
+                case TorahAssociationRepositoryError.permissionDenied, TorahOperationReadError.permissionDenied,
+                     AnyEngineError.http(status: 403, code: _):
+                    failure = Loc.SpaceShare.Join.NoAccess.title
+                default:
+                    failure = AnyUIErrorText.describeStructural(error)
+                }
+            }
+        }
+    }
+
+    private func isActive(_ current: Request) -> Bool {
+        !Task.isCancelled && request.id == current.id && isCurrent() &&
+            presentation.structuralSourceScope == scope &&
+            presentation.structuralEditor?.read?.epochCID.utf8.elementsEqual(scope.epochCID.utf8) == true
+    }
+
+    @ViewBuilder private func row(_ entry: AnyTorahAssociationListingEntry) -> some View {
+        switch entry {
+        case .canonicalBundleV1(let record):
+            let title = TorahAssociationDisplayFormatter.label(for: record.item, locale: locale)
+            if record.blockId != nil {
+                blockButton(title, entry: entry)
+            } else {
+                Text(title)
+            }
+        case .documentStructuralQuoteV1(let quote):
+            if quote.effect.currentOutcome.status == .conflict ||
+                quote.effect.currentOutcome.status == .pending {
+                Text(AnyUIErrorText.incompleteIndex).foregroundStyle(.secondary)
+            } else if !quote.isCurrentlyReachable {
+                Text(AnyNativeDocumentCopy.text("This section is no longer available."))
+                    .foregroundStyle(.secondary)
+            } else if case .pinkha(let payload) = quote.display {
+                let label = TorahAssociationDisplayFormatter.localized(hebrew: payload.labelHe,
+                    english: payload.labelEn, fallback: payload.canonicalKey.isEmpty
+                        ? payload.externalID : payload.canonicalKey, locale: locale)
+                blockButton(label, entry: entry)
+            } else {
+                Text(AnyUIErrorText.incompleteIndex).foregroundStyle(.secondary)
+            }
+        }
+    }
+
+    private func blockButton(_ title: String, entry: AnyTorahAssociationListingEntry) -> some View {
+        Button {
+            request = Request(target: entry)
+        } label: {
+            Label(title, systemImage: "arrow.turn.down.right")
+                .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                .contentShape(Rectangle())
+        }
+    }
+
+    private func verifiedBlock(for target: AnyTorahAssociationListingEntry,
+                               in listing: AnyTorahAssociationListing) -> String? {
+        for entry in listing.entries {
+            switch (target, entry) {
+            case (.canonicalBundleV1(let expected), .canonicalBundleV1(let current)):
+                if current == expected,
+                   let block = current.blockId, let expectedBlock = expected.blockId,
+                   block.utf8.elementsEqual(expectedBlock.utf8),
+                   current.item.id.utf8.elementsEqual(expected.item.id.utf8),
+                   current.item.providerID.utf8.elementsEqual(expected.item.providerID.utf8),
+                   current.item.canonicalKey.utf8.elementsEqual(expected.item.canonicalKey.utf8),
+                   current.item.externalID.utf8.elementsEqual(expected.item.externalID.utf8) {
+                    return block
+                }
+            case (.documentStructuralQuoteV1(let expected), .documentStructuralQuoteV1(let current)):
+                if current.isCurrentlyReachable,
+                   current.effect.changeID.utf8.elementsEqual(expected.effect.changeID.utf8),
+                   current.effect.finalBlockID.utf8.elementsEqual(expected.effect.finalBlockID.utf8),
+                   current.effect.sourceCaptureBytes == expected.effect.sourceCaptureBytes {
+                    return current.effect.finalBlockID
+                }
+            default:
+                continue
+            }
+        }
+        return nil
+    }
 }
 
 /// SwiftUI adapts an inspector to a sheet in compact layouts. The receipt keeps

@@ -13,11 +13,9 @@ enum PinkhaNativeSourceLocations {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text("מיקומי הקישורים אינם זמינים במסמך הפתוח.",
-                    "Linked locations are unavailable in the open document.")
+                PinkhaHeartAuthoringStrings.text("Linked locations are unavailable in the open document.")
             case .changed:
-                PinkhaAuthoringStrings.text("המסמך או קישורי המקורות השתנו. טען שוב את המיקומים.",
-                    "The document or its source links changed. Load the locations again.")
+                PinkhaHeartAuthoringStrings.text("The document or its source links changed. Load the locations again.")
             }
         }
     }

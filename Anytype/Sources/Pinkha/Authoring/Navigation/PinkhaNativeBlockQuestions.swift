@@ -15,14 +15,11 @@ enum PinkhaNativeBlockQuestions {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text("לא ניתן לפתוח כעת קושיות לבלוק הזה.",
-                    "Questions are not available for this block right now.")
+                PinkhaHeartAuthoringStrings.text("Questions are not available for this block right now.")
             case .staleSelection:
-                PinkhaAuthoringStrings.text("הבלוק או הבחירה השתנו. בחר שוב את הבלוק.",
-                    "The block or selection changed. Select the block again.")
+                PinkhaHeartAuthoringStrings.text("The block or selection changed. Select the block again.")
             case .retired:
-                PinkhaAuthoringStrings.text("המסמך או החלון השתנו. פתח שוב את הקושיות מהבלוק.",
-                    "The document or window changed. Reopen questions from the block.")
+                PinkhaHeartAuthoringStrings.text("The document or window changed. Reopen questions from the block.")
             }
         }
     }
@@ -236,7 +233,7 @@ enum PinkhaNativeBlockQuestions {
             var request = MenuRequest(snapshot: snapshot, generation: generation)
             return SelectionOptionsItemViewModel(
                 id: "pinkha-block-questions",
-                title: PinkhaAuthoringStrings.text("קושיות לבלוק", "Block questions"),
+                title: PinkhaHeartAuthoringStrings.text("Block questions"),
                 imageAsset: .X32.View.view
             ) { [weak editor, weak model, weak owner] in
                 guard let editor, let model, let owner,

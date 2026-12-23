@@ -379,11 +379,17 @@ def run_sequence(identities: dict, registration_hash: str, work: Path, evidence:
                "app_capability": "OFF", "two_app_clients": "NOT_RUN", "ios_acceptance": "NOT_RUN", "phase_reports": []}
     write_json(work / "result.json", receipt)
     state_hash, key_hash, pids = None, None, set()
+    preflight = None
     try:
         for phase, role in PHASES:
-            require(shutil.disk_usage(work).free >= RESERVE, "Disk reserve below 8 GiB")
+            preflight = {"phase": phase, "stage": "disk_usage", "required_bytes": RESERVE}
+            free = shutil.disk_usage(work).free
+            preflight.update(stage="disk_reserve", free_bytes=free)
+            require(free >= RESERVE, "Disk reserve below 8 GiB")
+            preflight["stage"] = "binary_identity"
             identity = identities[role]
             verify_binary(role, identity, registration_hash)
+            preflight = None
             nonce, path = str(uuid4()), work / (phase + ".json")
             env = dict(os.environ, PINKHA_T2_ACCOUNT_PHASE=phase, PINKHA_T2_ACCOUNT_ROLE=role,
                        PINKHA_T2_ACCOUNT_ROOT=str(root), PINKHA_T2_ACCOUNT_REPORT=str(path), PINKHA_T2_ACCOUNT_NONCE=nonce,
@@ -416,6 +422,8 @@ def run_sequence(identities: dict, registration_hash: str, work: Path, evidence:
         return receipt
     except BaseException as exc:
         receipt.update(status="CANCELLED" if isinstance(exc, KeyboardInterrupt) else "FAIL", error=type(exc).__name__)
+        if preflight is not None:
+            receipt["failed_preflight"] = preflight
         raise
     finally:
         receipt["finished_at"] = datetime.now(timezone.utc).isoformat()

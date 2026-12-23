@@ -40,9 +40,8 @@ struct AnyNativeHierarchyDragHandle: UIViewRepresentable {
 
     func updateUIView(_ view: UIImageView, context: Context) {
         context.coordinator.parent = self
-        view.accessibilityLabel = AnyUIErrorText.text("גרירה של ", "Drag ") + title
-        view.accessibilityHint = AnyUIErrorText.text("גרירה לתיקייה כדי להעביר את הפריט.",
-                                                   "Drag into a folder to move this item.")
+        view.accessibilityLabel = AnyHostCopy.text("Drag \(title)")
+        view.accessibilityHint = AnyHostCopy.text("Drag into a folder to move this item.")
         view.accessibilityIdentifier = "any-native-hierarchy-drag-" + objectID
     }
 

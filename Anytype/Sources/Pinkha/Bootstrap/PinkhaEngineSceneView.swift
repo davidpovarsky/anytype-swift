@@ -31,16 +31,66 @@ final class PinkhaEngineCallbackSelection {
     }
 
     private(set) var pending: Selection?
+    private(set) var intent: UUID?
+    private var observing: UUID?
 
-    func retain(_ engine: PinkhaAppEngine, for scene: String) {
+    func readyForOrigin(_ holder: PinkhaEngineWindows.Registration,
+                        readiness: @MainActor () -> Bool,
+                        retry: @escaping @MainActor @Sendable () async -> Void) -> Bool {
+        guard let intent, pending?.engine == .heart, origin == nil || origin == holder else { return false }
+        origin = holder
+        if readiness() {
+            observing = nil
+            return true
+        }
+        guard observing == nil else { return false }
+        let observation = UUID()
+        observing = observation
+        // Observation calls back on willSet. Read again on MainActor after
+        // the mutation and only for this exact, still outstanding intent.
+        _ = withObservationTracking {
+            readiness()
+        } onChange: { [weak self] in
+            Task { @MainActor in
+                guard let self, self.observing == observation, self.intent == intent else { return }
+                self.observing = nil
+                await retry()
+            }
+        }
+        return false
+    }
+    private(set) var receiver: PinkhaEngineWindows.Registration?
+    private(set) var origin: PinkhaEngineWindows.Registration?
+
+    func retain(_ engine: PinkhaAppEngine, for scene: String,
+                receiver: PinkhaEngineWindows.Registration? = nil,
+                origin: PinkhaEngineWindows.Registration? = nil) {
         guard !scene.isEmpty else { return }
+        intent = UUID()
+        observing = nil
+        self.receiver = receiver
+        self.origin = origin
         pending = Selection(engine: engine, scene: scene)
     }
 
-    func discard() { pending = nil }
+    func bindFirstAppearance(_ registration: PinkhaEngineWindows.Registration) {
+        if pending?.scene == registration.scene && receiver == nil { receiver = registration }
+    }
+
+    func retire(_ registration: PinkhaEngineWindows.Registration) {
+        if receiver == registration || origin == registration { discard() }
+    }
+
+    func discard() {
+        pending = nil
+        intent = nil
+        observing = nil
+        receiver = nil
+        origin = nil
+    }
 
     func discard(for scene: String) {
-        if pending?.scene == scene { pending = nil }
+        if pending?.scene == scene { discard() }
     }
 
     /// The original transition owns serialization. Take nothing while its
@@ -52,7 +102,7 @@ final class PinkhaEngineCallbackSelection {
     ) async {
         guard !Task.isCancelled, !transitionBusy(),
               let selection = pending, sceneVisible(selection.scene) else { return }
-        pending = nil
+        discard()
         await select(selection.engine, selection.scene)
     }
 
@@ -60,10 +110,234 @@ final class PinkhaEngineCallbackSelection {
     /// original callback from either engine's account-scoped result queue.
     func transitionFinished(succeeded: Bool, cancelled: Bool) -> Bool {
         guard succeeded, !cancelled else {
-            pending = nil
+            discard()
             return false
         }
         return pending != nil
+    }
+}
+
+/// One decision for this transition. No listener, service call or suspension
+/// occurs under the lock. Account admission orders this decision against the
+/// original account owner's retirement of the captured generation.
+final class PinkhaHeartAdmission: @unchecked Sendable {
+    private enum State { case pending, published, revoked }
+    private let lock = NSLock()
+    private var state = State.pending
+
+    var published: Bool {
+        lock.lock()
+        defer { lock.unlock() }
+        return state == .published
+    }
+
+    func revoke() {
+        lock.lock()
+        defer { lock.unlock() }
+        if state == .pending { state = .revoked }
+    }
+
+    struct Account {
+        let lifetime: EditorDocumentWriteLifetime
+        let token: EditorDocumentWriteLifetime.Token
+        struct Selection {
+            let lifetime: EditorDocumentWriteLifetime
+            let token: EditorDocumentWriteLifetime.Token
+        }
+        let selection: Selection
+    }
+
+    struct Source {
+        let id: String
+        let account: Account
+
+        init(manager: any AccountManagerProtocol) throws {
+            // Read the token before storage. No storage or subscriber lock is
+            // taken under the publication lock, even for the signed-out screen.
+            let selection = (manager as? AccountManager)?.engineSelectionLifetime
+            let selectionToken = selection?.token()
+            let lifetime = manager.editorWriteLifetime
+            let token = lifetime?.token()
+            let current = manager.account
+            id = current.id
+            guard let selection, let selectionToken, selection.isCurrent(selectionToken) else {
+                throw PinkhaMigrationSelectionError.changedSelection
+            }
+            let snapshot = Account.Selection(lifetime: selection, token: selectionToken)
+            if current.id.isEmpty {
+                account = Account(lifetime: selection, token: selectionToken, selection: snapshot)
+            } else {
+                guard current.status == .active, let lifetime, let token, lifetime.isCurrent(token) else {
+                    throw PinkhaMigrationSelectionError.changedSelection
+                }
+                account = Account(lifetime: lifetime, token: token, selection: snapshot)
+            }
+        }
+    }
+
+    func publish(_ account: Account) throws -> EditorDocumentWriteLifetime.Observation {
+        var rejected: EditorDocumentWriteLifetime.Observation?
+        lock.lock()
+        defer {
+            lock.unlock()
+            rejected?.cancel()
+        }
+        guard state == .pending else { throw PinkhaMigrationSelectionError.changedSelection }
+        try Task.checkCancellation()
+        guard let operation = account.lifetime.admitOperation(account.token) else {
+            throw PinkhaMigrationSelectionError.changedSelection
+        }
+        // Epochs cannot revive. A matching selection after write admission
+        // proves both valid at admission, even across nested setter callbacks.
+        // Neither lifetime lock nests under the other or reads storage.
+        guard account.selection.lifetime.isCurrent(account.selection.token) else {
+            rejected = operation
+            throw PinkhaMigrationSelectionError.changedSelection
+        }
+        state = .published
+        return operation
+    }
+}
+
+/// SceneStorage identifies a logical window, not a particular appearance.
+@MainActor @Observable
+final class PinkhaEngineWindows {
+    struct Registration: Equatable {
+        let scene: String
+        fileprivate let token: UUID
+
+        fileprivate init(scene: String, token: UUID = UUID()) {
+            self.scene = scene
+            self.token = token
+        }
+    }
+
+    private(set) var visible = Set<String>()
+    var anyWindow: String?
+    var switching = false
+    @ObservationIgnored private var phases: [String: ScenePhase] = [:]
+    // A native resume can be requested by mounting or by becoming active.
+    // Keep that evidence across phase changes and removal of the registration.
+    @ObservationIgnored private var leaseGeneration = UUID()
+    let callbacks = PinkhaEngineCallbackSelection()
+    @ObservationIgnored private var current: [String: UUID] = [:]
+
+    private var restoring: Registration?
+    private(set) var failedRestore: Registration?
+
+    func beginRestore(_ window: Registration) {
+        if owns(window) { restoring = window }
+    }
+
+    func finishRestore(_ window: Registration, succeeded: Bool) {
+        guard restoring == window else { return }
+        if !succeeded, owns(window), visible.contains(window.scene), anyWindow == window.scene {
+            failedRestore = window
+        }
+        restoring = nil
+    }
+
+    func allowsForeground(_ window: Registration) -> Bool {
+        isActive(window) && restoring != window && failedRestore != window
+    }
+
+    func clearRecovery() { failedRestore = nil }
+
+    /// The Native hold is already acquired. Recheck window ownership and
+    /// phase here, never the intentionally closed Native readiness signal.
+    func consumeAfterDrain(_ intent: UUID, request: Registration, holder: Registration) -> Bool {
+        guard callbacks.intent == intent, callbacks.pending?.engine == .heart,
+              callbacks.pending?.scene == request.scene, callbacks.receiver == request,
+              callbacks.origin == holder, anyWindow == holder.scene,
+              isActive(request), allowsForeground(holder) else { return false }
+        callbacks.discard()
+        return true
+    }
+
+    func callbackReady(for scene: String, engine: PinkhaAppEngine) -> Bool {
+        guard let receiver = callbacks.receiver, receiver.scene == scene, isActive(receiver) else { return false }
+        if callbacks.pending?.engine == .heart, engine == .any, let anyWindow {
+            guard let holder = registration(for: anyWindow),
+                  callbacks.origin == nil || callbacks.origin == holder else { return false }
+            return allowsForeground(holder)
+        }
+        return true
+    }
+
+    func register(_ scene: String, phase: ScenePhase) -> Registration {
+        if let previous = self.registration(for: scene) { callbacks.retire(previous) }
+        if failedRestore?.scene == scene { failedRestore = nil }
+        let registration = Registration(scene: scene)
+        callbacks.bindFirstAppearance(registration)
+        current[scene] = registration.token
+        phases[scene] = phase
+        if anyWindow == scene { leaseGeneration = registration.token }
+        visible.insert(scene)
+        return registration
+    }
+
+    func registration(for scene: String) -> Registration? {
+        guard let token = current[scene], visible.contains(scene) else { return nil }
+        return Registration(scene: scene, token: token)
+    }
+
+    func owns(_ registration: Registration) -> Bool {
+        current[registration.scene] == registration.token
+    }
+
+    func updatePhase(_ phase: ScenePhase, for registration: Registration) {
+        guard owns(registration), visible.contains(registration.scene) else { return }
+        if phase == .active, anyWindow == registration.scene {
+            leaseGeneration = UUID()
+        }
+        phases[registration.scene] = phase
+    }
+
+    func isActive(_ registration: Registration) -> Bool {
+        owns(registration) && visible.contains(registration.scene) && phases[registration.scene] == .active
+    }
+
+    func isBackground(_ registration: Registration) -> Bool {
+        owns(registration) && visible.contains(registration.scene) && phases[registration.scene] == .background
+    }
+
+    enum Release { case skipped, detached, replacedDuringSuspension }
+
+    func release(_ registration: Registration,
+                 cleanup: @MainActor () async -> Void,
+                 suspend: @MainActor () async -> Void) async -> Release {
+        let scene = registration.scene
+        guard owns(registration), visible.remove(scene) != nil else { return .skipped }
+        defer {
+            if owns(registration) { current[scene] = nil }
+        }
+        // The child's active callback can precede the parent's phase update.
+        // Closing the holder during a drain also invalidates that drain.
+        if anyWindow == scene { leaseGeneration = UUID() }
+        phases[scene] = nil
+        callbacks.retire(registration)
+        if failedRestore == registration { failedRestore = nil }
+        callbacks.discard(for: scene)
+        await cleanup()
+        guard owns(registration), anyWindow == scene, !switching else { return .skipped }
+        switching = true
+        defer { switching = false }
+        while true {
+            let generation = leaseGeneration
+            await suspend()
+            guard anyWindow == scene else { return .replacedDuringSuspension }
+            // A live foreground replacement owns its own native resume.
+            if visible.contains(scene), phases[scene] != .background {
+                return .replacedDuringSuspension
+            }
+            // An intervening root can request foreground while the native
+            // model drains. If it closed or went to background, drain again.
+            if generation == leaseGeneration { break }
+        }
+        guard !visible.contains(scene) else { return .replacedDuringSuspension }
+        callbacks.discard(for: scene)
+        anyWindow = nil
+        return .detached
     }
 }
 
@@ -75,9 +349,16 @@ final class PinkhaEngineSceneOwner {
     private static let preferenceKey = "pinkha.app.selected-engine.v1"
 
     private(set) var engine = PinkhaAppEngine.heart
-    private(set) var anyWindow: String?
+    private let windows = PinkhaEngineWindows()
+    private(set) var anyWindow: String? {
+        get { windows.anyWindow }
+        set { windows.anyWindow = newValue }
+    }
     private(set) var anyPresentation: PinkhaEmbeddedAnyPresentation?
-    private(set) var switching = false
+    private(set) var switching: Bool {
+        get { windows.switching }
+        set { windows.switching = newValue }
+    }
     private(set) var settingsGeneration = UUID()
 
     /// Routing identity only; never native authority or a persisted account.
@@ -89,9 +370,12 @@ final class PinkhaEngineSceneOwner {
     }
     var problem: String?
     private var restored = false
-    private var visibleScenes = Set<String>()
+    private var visibleScenes: Set<String> { windows.visible }
     private var heartMiniAppsHold: UUID?
-    @ObservationIgnored private let callbackSelection = PinkhaEngineCallbackSelection()
+    @ObservationIgnored private var heartAdmission: PinkhaHeartAdmission?
+    private var activationRecovery = false
+    var requiresAnyRecovery: Bool { activationRecovery || windows.failedRestore != nil }
+    private var callbackSelection: PinkhaEngineCallbackSelection { windows.callbacks }
 
     // One source review owns one actual Full wallet session until native close
     // succeeds. A failed close retains that ownership for a visible retry.
@@ -337,11 +621,26 @@ final class PinkhaEngineSceneOwner {
         }
     }
 
-    func suspendMigration(for scene: String) async {
-        if importedWindow == scene { await dismissImportedDocuments() }
+    func updatePhase(_ phase: ScenePhase, for registration: PinkhaEngineWindows.Registration) {
+        windows.updatePhase(phase, for: registration)
+        if phase == .active, windows.isActive(registration), callbackSelection.pending != nil {
+            Task { [weak self] in await self?.drainCallbackSelection() }
+        }
+    }
+
+    func suspendMigration(for registration: PinkhaEngineWindows.Registration) async {
+        guard windows.isBackground(registration) else { return }
+        let scene = registration.scene
+        if importedWindow == scene {
+            await dismissImportedDocuments()
+            guard windows.isBackground(registration) else { return }
+        }
         if sourceWindow == scene, selectingMigrationDestination || migrationRunning {
             do { try await endSourceReview(.cancel) }
-            catch { problem = sourceProblem }
+            catch {
+                guard windows.isBackground(registration) else { return }
+                problem = sourceProblem
+            }
         }
     }
 
@@ -477,6 +776,7 @@ final class PinkhaEngineSceneOwner {
     // mutation. Stream observation below also invalidates externally changed UI.
     func prepareHeartAccountChange() async throws {
         // Revoke deferred Settings actions before native account work can suspend.
+        heartAdmission?.revoke()
         if engine == .heart { settingsGeneration = UUID() }
         try await endSourceReview(.accountChanged)
     }
@@ -517,9 +817,26 @@ final class PinkhaEngineSceneOwner {
         }
     }
 
-    func restore(for scene: String) async {
-        visibleScenes.insert(scene)
+    func ownsAnyPresentation(_ registration: PinkhaEngineWindows.Registration,
+                             _ presentation: PinkhaEmbeddedAnyPresentation) -> Bool {
+        !requiresAnyRecovery && windows.owns(registration) && visibleScenes.contains(registration.scene)
+            && anyWindow == registration.scene && engine == .any && anyPresentation === presentation
+    }
+
+    func isAnyPresentationActive(_ registration: PinkhaEngineWindows.Registration,
+                                 _ presentation: PinkhaEmbeddedAnyPresentation) -> Bool {
+        ownsAnyPresentation(registration, presentation) && windows.allowsForeground(registration)
+    }
+
+    func registerWindow(_ scene: String, phase: ScenePhase) -> PinkhaEngineWindows.Registration {
+        windows.register(scene, phase: phase)
+    }
+
+    func restore(_ registration: PinkhaEngineWindows.Registration) async {
+        let scene = registration.scene
+        guard windows.owns(registration), visibleScenes.contains(scene) else { return }
         await refreshSourceSelection()
+        guard windows.owns(registration), visibleScenes.contains(scene) else { return }
         if !restored {
             restored = true
             // A cold callback can arrive before this scene is registered.
@@ -529,6 +846,7 @@ final class PinkhaEngineSceneOwner {
                 await select(.any, for: scene, retainingSource: nil)
             }
         }
+        guard windows.owns(registration), visibleScenes.contains(scene) else { return }
         await drainCallbackSelection()
     }
 
@@ -560,15 +878,37 @@ final class PinkhaEngineSceneOwner {
         await select(selected, for: scene, retainingSource: nil)
     }
 
-    func selectForOpenURL(_ selected: PinkhaAppEngine, for scene: String) async {
-        callbackSelection.retain(selected, for: scene)
-        await drainCallbackSelection()
+    func selectForOpenURL(_ selected: PinkhaAppEngine, for scene: String,
+                          registration: PinkhaEngineWindows.Registration?) {
+        if let registration, windows.registration(for: scene) != registration { return }
+        let receiver = registration ?? windows.registration(for: scene)
+        let origin = selected == .heart && engine == .any ? anyWindow.flatMap { windows.registration(for: $0) } : nil
+        callbackSelection.retain(selected, for: scene, receiver: receiver, origin: origin)
+        Task { [weak self] in await self?.drainCallbackSelection() }
     }
 
+    private struct CallbackPaused: Error {}
+
     private func drainCallbackSelection() async {
+        guard !Task.isCancelled, !switching, let pending = callbackSelection.pending,
+              windows.callbackReady(for: pending.scene, engine: engine) else { return }
+        if pending.engine == .heart, engine == .any, let anyWindow {
+            guard let holder = windows.registration(for: anyWindow),
+                  let presentation = anyPresentation, isAnyPresentationActive(holder, presentation),
+                  let intent = callbackSelection.intent,
+                  callbackSelection.readyForOrigin(holder, readiness: { presentation.isReadyForEngineChange },
+                      retry: { [weak self, weak presentation] in
+                          guard let self, let presentation, self.ownsAnyPresentation(holder, presentation),
+                                self.callbackSelection.intent == intent else { return }
+                          await self.drainCallbackSelection()
+                      }) else { return }
+            // Keep the URL bound across document close and sharing reservation.
+            await select(.heart, for: pending.scene, retainingSource: nil, callback: intent)
+            return
+        }
         await callbackSelection.drain(
             transitionBusy: { self.switching },
-            sceneVisible: { self.visibleScenes.contains($0) },
+            sceneVisible: { self.windows.callbackReady(for: $0, engine: self.engine) },
             select: { selected, scene in
                 await self.select(selected, for: scene, retainingSource: nil)
             })
@@ -581,16 +921,40 @@ final class PinkhaEngineSceneOwner {
     }
 
     private func select(_ selected: PinkhaAppEngine, for scene: String,
-                        retainingSource: UUID?) async {
+                        retainingSource: UUID?, callback: UUID? = nil) async {
         guard !Task.isCancelled, !switching, !scene.isEmpty,
-              selected != engine || (selected == .any && anyWindow != scene) || problem != nil else { return }
+              selected != engine || (selected == .any && (anyWindow != scene || requiresAnyRecovery)) || problem != nil else { return }
+        let returning = selected == .heart && engine == .any
+        let requestWindow = windows.registration(for: scene)
+        let originWindow = anyWindow.flatMap { windows.registration(for: $0) }
+        let originGeneration = anyPresentation?.settingsGeneration
+        let admission = returning ? PinkhaHeartAdmission() : nil
+        heartAdmission = admission
+        defer { heartAdmission = nil }
         settingsGeneration = UUID()
         switching = true
         var completed = false
-        defer { finishEngineTransition(succeeded: completed) }
+        var paused = false
+        defer {
+            // A cancelled or failed older transition cannot retire a newer
+            // URL. Failed restoration still requires explicit recovery.
+            let superseded = callback != nil && callbackSelection.intent != nil
+                && callbackSelection.intent != callback
+            if superseded || (paused && !Task.isCancelled) {
+                switching = false
+                if !requiresAnyRecovery, callbackSelection.pending != nil {
+                    Task { [weak self] in await self?.drainCallbackSelection() }
+                }
+            } else {
+                finishEngineTransition(succeeded: completed)
+            }
+        }
         UIApplication.shared.sendAction(#selector(UIResponder.resignFirstResponder),
                                         to: nil, from: nil, for: nil)
         do {
+            let heartSource = try admission.map { _ in
+                try PinkhaHeartAdmission.Source(manager: Container.shared.accountManager())
+            }
             await dismissImportedDocuments()
             migrationNotice = nil
             if let retainingSource {
@@ -630,16 +994,27 @@ final class PinkhaEngineSceneOwner {
                 }
                 try Task.checkCancellation()
                 try PinkhaHanlinAccountOwner.shared.activateEngine(PinkhaHanlinEngineNamespace.any)
+                activationRecovery = false
+                windows.clearRecovery()
                 anyWindow = scene
                 engine = .any
                 anyPresentation?.resume()
             case .heart:
-                try await PinkhaHanlinAccountOwner.shared.deactivateEngine(PinkhaHanlinEngineNamespace.any)
-                await anyPresentation?.suspendAndWait()
-                try Task.checkCancellation()
-                anyWindow = nil
+                if let admission {
+                    if let callback, let originWindow, let presentation = anyPresentation {
+                        try checkCallback(callback, holder: originWindow, presentation: presentation,
+                                          generation: originGeneration)
+                    }
+                    guard let heartSource, let requestWindow, let presentation = anyPresentation,
+                          presentation.settingsGeneration == originGeneration, !requiresAnyRecovery else {
+                        throw PinkhaMigrationSelectionError.changedSelection
+                    }
+                    try await returnToHeart(admission, source: heartSource, request: requestWindow, origin: originWindow,
+                                            presentation: presentation, callback: callback)
+                    completed = true
+                    return
+                }
                 try await resumeHeartServices()
-                engine = .heart
             }
             if engine == .any, !visibleScenes.contains(scene) {
                 await anyPresentation?.suspendAndWait()
@@ -649,17 +1024,167 @@ final class PinkhaEngineSceneOwner {
             problem = nil
             completed = true
         } catch {
+            paused = error is CallbackPaused
             // Never reinterpret an incomplete transition as a successful engine switch.
             // Data and native account credentials stay in their existing private stores.
-            problem = error is CancellationError ? nil : PinkhaMigrationText.text(
-                "The engine switch could not be completed. Wait for the operation to finish and try again.")
-            if engine == .heart {
+            if !paused {
+                problem = error is CancellationError ? nil : PinkhaMigrationText.text(
+                    "The engine switch could not be completed. Wait for the operation to finish and try again.")
+            }
+            if returning {
+                admission?.revoke()
+                // Release may have observed switching before the native hold
+                // was acquired. Never detach a replacement with the same ID.
+                if let scene = anyWindow, !visibleScenes.contains(scene) {
+                    await anyPresentation?.suspendAndWait()
+                    if anyWindow == scene, !visibleScenes.contains(scene) { anyWindow = nil }
+                }
+            } else if engine == .heart {
                 try? await resumeHeartServices()
-            } else {
-                try? PinkhaHanlinAccountOwner.shared.activateEngine(PinkhaHanlinEngineNamespace.any)
-                anyPresentation?.resume()
+            } else if !requiresAnyRecovery {
+                do {
+                    try PinkhaHanlinAccountOwner.shared.activateEngine(PinkhaHanlinEngineNamespace.any)
+                    anyPresentation?.resume()
+                } catch {
+                    activationRecovery = true
+                }
             }
         }
+    }
+
+    private func checkCallback(_ intent: UUID, holder: PinkhaEngineWindows.Registration,
+                               presentation: PinkhaEmbeddedAnyPresentation, generation: UUID?) throws {
+        try Task.checkCancellation()
+        guard callbackSelection.intent == intent else { throw CallbackPaused() }
+        guard callbackSelection.origin == holder, ownsAnyPresentation(holder, presentation),
+              let receiver = callbackSelection.receiver, windows.owns(receiver) else {
+            throw PinkhaMigrationSelectionError.changedSelection
+        }
+        guard windows.callbackReady(for: receiver.scene, engine: engine),
+              presentation.isReadyForEngineChange, presentation.settingsGeneration == generation else {
+            throw CallbackPaused()
+        }
+    }
+
+    private func returnToHeart(_ decision: PinkhaHeartAdmission, source: PinkhaHeartAdmission.Source,
+                               request: PinkhaEngineWindows.Registration, origin: PinkhaEngineWindows.Registration?,
+                               presentation: PinkhaEmbeddedAnyPresentation, callback: UUID?) async throws {
+        let sharing = PinkhaSharingAccountOwner.shared
+        let hanlin = PinkhaHanlinAccountOwner.shared
+        let any = PinkhaHanlinEngineNamespace.any
+        guard windows.isActive(request), anyWindow == origin?.scene,
+              origin.map({ isAnyPresentationActive($0, presentation) }) ?? true else {
+            throw PinkhaMigrationSelectionError.changedSelection
+        }
+        let generation = presentation.settingsGeneration
+        let permit = try hanlin.prepareEngineActivation(PinkhaHanlinEngineNamespace.heart,
+            account: source.id, revoke: { decision.revoke() })
+        var reservation: PinkhaSharingAccountOwner.EngineReservation?
+        var ticket: UUID?
+        var deactivating = false
+        do {
+            if !source.id.isEmpty {
+                reservation = try await sharing.reserveForEngineChange(engine: .heart, accountID: source.id,
+                    published: { decision.published }, revoke: { decision.revoke() })
+            }
+            try Task.checkCancellation()
+            if let callback, let origin {
+                try checkCallback(callback, holder: origin, presentation: presentation, generation: generation)
+            }
+            guard windows.isActive(request), presentation.settingsGeneration == generation else {
+                throw PinkhaMigrationSelectionError.changedSelection
+            }
+            if let origin {
+                do {
+                    ticket = try await presentation.suspendForEngineChange(
+                        ownsPresentation: { [weak self, weak presentation] in
+                            guard let self, let presentation else { return false }
+                            return self.ownsAnyPresentation(origin, presentation)
+                        },
+                        isForeground: { [weak self] in self?.windows.isActive(origin) == true })
+                } catch {
+                    // The workspace origin itself can suspend. Only a real
+                    // generation/phase/readiness change permits deferral.
+                    if let callback {
+                        try checkCallback(callback, holder: origin, presentation: presentation, generation: generation)
+                    }
+                    throw error
+                }
+                if let callback {
+                    // Keep ticket set on rejection so the existing rollback
+                    // restores precisely this hold before any new drain.
+                    guard !Task.isCancelled, ownsAnyPresentation(origin, presentation),
+                          windows.consumeAfterDrain(callback, request: request, holder: origin) else {
+                        throw CallbackPaused()
+                    }
+                }
+            }
+            deactivating = true
+            try await hanlin.deactivateEngine(any)
+            guard windows.isActive(request), anyWindow == origin?.scene,
+                  Container.shared.accountManager().account.id.utf8.elementsEqual(source.id.utf8) else {
+                throw PinkhaMigrationSelectionError.changedSelection
+            }
+
+            // Both MainActor owners finish validation before the one decision
+            // shared with the sharing actor. Only infallible releases follow.
+            var operation: EditorDocumentWriteLifetime.Observation?
+            defer { operation?.cancel() }
+            @MainActor func publish() throws {
+                try hanlin.commitEngineActivation(permit) {
+                    operation = try decision.publish(source.account)
+                }
+            }
+            if let ticket {
+                try presentation.commitEngineChange(ticket, publish: publish)
+            } else {
+                // A detached, already suspended Any window has no hold to release.
+                try publish()
+            }
+            anyWindow = nil
+            engine = .heart
+            UserDefaults.standard.set(PinkhaAppEngine.heart.rawValue, forKey: Self.preferenceKey)
+            problem = nil
+            releaseHeartMiniApps()
+        } catch {
+            decision.revoke()
+            hanlin.abortEngineActivation(permit)
+            if let reservation { await sharing.finishEngineChange(reservation) }
+            // The original task may be cancelled. Its restoration must still
+            // drain before the next transition or a replacement can proceed.
+            // Block the same incarnation's foreground callbacks across the
+            // native hold release and the task-to-owner result handoff.
+            if ticket != nil, let origin { windows.beginRestore(origin) }
+            let restoration = Task { @MainActor [deactivating, ticket] in
+                if deactivating {
+                    do { try hanlin.activateEngine(any) }
+                    catch {
+                        self.activationRecovery = true
+                        // Release the hold as unowned, suppressing a deferred mount.
+                        if let ticket { _ = try? await presentation.restoreEngineChange(ticket) }
+                        throw error
+                    }
+                }
+                if let ticket {
+                    let resumed = try await presentation.restoreEngineChange(ticket)
+                    guard resumed == presentation.settingsGeneration else {
+                        throw PinkhaMigrationSelectionError.changedSelection
+                    }
+                }
+            }
+            do {
+                try await restoration.value
+                if let origin { windows.finishRestore(origin, succeeded: true) }
+            } catch {
+                if let origin { windows.finishRestore(origin, succeeded: false) }
+                if let origin, !visibleScenes.contains(origin.scene), anyWindow == origin.scene {
+                    anyWindow = nil
+                }
+                throw PinkhaMigrationSelectionError.changedSelection
+            }
+            throw error
+        }
+        if let reservation { await sharing.finishEngineChange(reservation) }
     }
 
     private func resumeHeartServices() async throws {
@@ -668,27 +1193,42 @@ final class PinkhaEngineSceneOwner {
             try await PinkhaSharingAccountOwner.shared.didOpen(engine: .heart, accountID: account)
         }
         try PinkhaHanlinAccountOwner.shared.activateEngine(PinkhaHanlinEngineNamespace.heart)
+        releaseHeartMiniApps()
+    }
+
+    private func releaseHeartMiniApps() {
         if let token = heartMiniAppsHold {
             PinkhaMiniAppsCoordinator.shared.resumeAfterAccountChange(token)
             heartMiniAppsHold = nil
         }
     }
 
-    func releaseWindow(_ scene: String) async {
-        callbackSelection.discard(for: scene)
-        visibleScenes.remove(scene)
-        if importedWindow == scene || anyWindow == scene {
-            await dismissImportedDocuments()
+    func releaseWindow(_ registration: PinkhaEngineWindows.Registration) async {
+        let scene = registration.scene
+        let result = await windows.release(registration, cleanup: {
+            guard windows.owns(registration) else { return }
+            if importedWindow == scene || anyWindow == scene {
+                await dismissImportedDocuments()
+                guard windows.owns(registration) else { return }
+            }
+            if sourceWindow == scene {
+                do { try await endSourceReview(.cancel) }
+                catch {
+                    guard windows.owns(registration) else { return }
+                    sourceWindow = nil
+                    problem = sourceProblem
+                }
+            }
+        }, suspend: {
+            await anyPresentation?.suspendAndWait()
+        })
+        switch result {
+        case .skipped: return
+        case .detached: finishEngineTransition(succeeded: problem == nil)
+        case .replacedDuringSuspension:
+            // A failed or cancelled old release must not discard a replacement's route.
+            await drainCallbackSelection()
         }
-        if sourceWindow == scene {
-            do { try await endSourceReview(.cancel) }
-            catch { sourceWindow = nil; problem = sourceProblem }
-        }
-        guard anyWindow == scene, !switching else { return }
-        switching = true
-        defer { finishEngineTransition(succeeded: problem == nil) }
-        await anyPresentation?.suspendAndWait()
-        if anyWindow == scene { anyWindow = nil }
     }
 }
 
@@ -886,15 +1426,20 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
     @State private var owner = PinkhaEngineSceneOwner.shared
     @Environment(\.scenePhase) private var scenePhase
     @SceneStorage("pinkha.app.engine-window.v1") private var scene = UUID().uuidString
-    @State private var pendingAnySettingsRequest: PinkhaEngineSettingsRequest?
+    @State private var registration: PinkhaEngineWindows.Registration?
+    @State private var pendingAnySettingsRequest: (PinkhaEngineWindows.Registration, PinkhaEngineSettingsRequest)?
     private let heart: HeartContent
     private var settingsContext: PinkhaEngineSettingsContext { .init(owner: owner, scene: scene) }
 
-    private func anySettingsDidDismiss() {
-        guard let request = pendingAnySettingsRequest else { return }
+    private func anySettingsDidDismiss(_ departing: PinkhaEngineWindows.Registration,
+                                       presentation: PinkhaEmbeddedAnyPresentation) {
+        guard let (window, request) = pendingAnySettingsRequest, window == departing else { return }
         pendingAnySettingsRequest = nil
         let context = settingsContext
-        Task { await context.perform(request) }
+        Task { @MainActor in
+            guard owner.isAnyPresentationActive(window, presentation), !Task.isCancelled else { return }
+            await context.perform(request)
+        }
     }
 
     init(@ViewBuilder heart: () -> HeartContent) { self.heart = heart() }
@@ -970,18 +1515,27 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
         )) {
             Button(PinkhaMigrationText.text("Close"), role: .cancel) { owner.problem = nil }
         } message: { Text(owner.problem ?? "") }
-        .task { await owner.restore(for: scene) }
+        .onAppear { registration = owner.registerWindow(scene, phase: scenePhase) }
+        .task(id: registration) { [registration] in
+            if let registration { await owner.restore(registration) }
+        }
         .task { await owner.observeHeartAccount() }
         .task { await owner.observeHeartSpace() }
-        .onDisappear { Task { await owner.releaseWindow(scene) } }
+        .onDisappear {
+            guard let departing = registration else { return }
+            registration = nil
+            Task { await owner.releaseWindow(departing) }
+        }
         .onChange(of: scenePhase) { _, phase in
-            if phase == .background { Task { await owner.suspendMigration(for: scene) } }
+            guard let registration else { return }
+            owner.updatePhase(phase, for: registration)
+            if phase == .background { Task { await owner.suspendMigration(for: registration) } }
         }
         .onOpenURL { url in
             // An Any return is admitted only from its immutable local SDK request.
             // Other existing links keep the original Heart routing.
             let target: PinkhaAppEngine = PinkhaEmbeddedAnyMiniAppsReturnRouter.shared.receive(url) ? .any : .heart
-            Task { await owner.selectForOpenURL(target, for: scene) }
+            owner.selectForOpenURL(target, for: scene, registration: registration)
         }
     }
 
@@ -1083,14 +1637,31 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
                 .allowsHitTesting(owner.engine == .heart && !owner.switching)
                 .accessibilityHidden(owner.engine != .heart)
             if owner.engine == .any {
-                if owner.anyWindow == scene, let presentation = owner.anyPresentation {
-                    PinkhaEmbeddedAnyRootView(session: presentation, onSettingsDismissed: anySettingsDidDismiss) {
-                        PinkhaEmbeddedEngineSettingsView(context: settingsContext) { request in
-                            guard pendingAnySettingsRequest == nil, request.origin == .any else { return }
-                            pendingAnySettingsRequest = request
-                        }
+                if owner.requiresAnyRecovery {
+                    Button(PinkhaMigrationText.text("Open in this window")) {
+                        Task { await owner.select(.any, for: scene) }
                     }
-                    .environment(\.anyNativeImportedPropertiesResolver, owner.importedPropertiesResolver(for: scene))
+                    .accessibilityIdentifier("pinkha.engine.claim-window")
+                } else if owner.anyWindow == scene, let presentation = owner.anyPresentation {
+                    if let registration {
+                        PinkhaEmbeddedAnyRootView(session: presentation, ownsPresentation: { [registration, owner, presentation] in
+                            owner.ownsAnyPresentation(registration, presentation)
+                        }, isForeground: { [registration, owner, presentation] in
+                            owner.isAnyPresentationActive(registration, presentation)
+                        }, recordPhase: { [registration, owner] phase in
+                            owner.updatePhase(phase, for: registration)
+                        }, onSettingsDismissed: {
+                            anySettingsDidDismiss(registration, presentation: presentation)
+                        }) {
+                            PinkhaEmbeddedEngineSettingsView(context: settingsContext) { request in
+                                guard owner.isAnyPresentationActive(registration, presentation),
+                                      pendingAnySettingsRequest?.0 != registration, request.origin == .any else { return }
+                                pendingAnySettingsRequest = (registration, request)
+                            }
+                        }
+                        .id(registration.token)
+                        .environment(\.anyNativeImportedPropertiesResolver, owner.importedPropertiesResolver(for: scene))
+                    }
                 } else {
                     ContentUnavailableView {
                         Label(PinkhaMigrationText.text("This Space is open in another window"), systemImage: "rectangle.on.rectangle")

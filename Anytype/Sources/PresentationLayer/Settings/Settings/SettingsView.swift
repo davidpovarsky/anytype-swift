@@ -194,7 +194,8 @@ struct PinkhaHanlinLocalSettingsRows: View {
     var body: some View {
         if Bundle.main.bundleIdentifier == "io.anytype.app.NA6HPWARQ2" {
             SettingsSectionItemView(
-                name: accountLocale.language.languageCode?.identifier == "he" ? "חשבון iTorah" : "iTorah Account",
+                name: String(localized: "iTorah Account", table: "PinkhaITorahAccount",
+                             bundle: .main, locale: accountLocale),
                 imageAsset: .Settings.keychainPhrase,
                 onTap: { showsAccount = true }
             )
@@ -204,7 +205,7 @@ struct PinkhaHanlinLocalSettingsRows: View {
                     ITorahHostAccountView()
                         .toolbar {
                             ToolbarItem(placement: .cancellationAction) {
-                                Button(accountLocale.language.languageCode?.identifier == "he" ? "סיום" : "Done") {
+                                Button(Loc.done) {
                                     showsAccount = false
                                 }
                             }

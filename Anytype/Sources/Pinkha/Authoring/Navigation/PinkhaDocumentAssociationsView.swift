@@ -42,7 +42,7 @@ struct PinkhaDocumentAssociationsView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     if all.isEmpty {
-                        Text(text("אין מקורות, נושאים או מילים המשויכים למסמך כולו", "No sources, topics or words are associated with the whole document"))
+                        Text(text("No document associations"))
                             .foregroundStyle(Color.Text.secondary).padding()
                     } else {
                         ForEach(TorahAssociationKind.allCases, id: \.rawValue) { kind in
@@ -75,7 +75,7 @@ struct PinkhaDocumentAssociationsView: View {
                                     }
                                     .buttonStyle(.plain)
                                     .accessibilityElement(children: .combine)
-                                    .accessibilityHint(text("פתיחת השיוך בחלונית המקורות", "Open the association in the sources panel"))
+                                    .accessibilityHint(text("Open the association in the sources panel"))
                                     .accessibilityIdentifier("pinkha.authoring.association.\(item.id)")
                                     .pinkhaSidebarKeyboardRow(id: item.id, orderedIDs: ids, focus: $keyboardFocusedID) {
                                         proxy.scrollTo($0, anchor: .center)
@@ -88,16 +88,16 @@ struct PinkhaDocumentAssociationsView: View {
                     }
                     Divider().padding(.top, 12)
                     HStack {
-                        Text(text("מיקומי קישורים במסמך", "Linked locations in this document"))
+                        Text(text("Linked locations"))
                             .font(.headline).accessibilityAddTraits(.isHeader)
                         Spacer()
                         if locations.phase == .loading {
                             ProgressView()
-                            Button(text("עצור", "Stop")) {
+                            Button(text("Stop")) {
                                 sectionSourceReview.retire(); occurrenceReview.retire(); cancelLocations()
                             }
                         } else if supportsLocations {
-                            Button(text("טען מיקומים", "Load locations")) {
+                            Button(text("Load locations")) {
                                 sectionSourceReview.retire(); occurrenceReview.retire(); loadLocations()
                             }
                                 .accessibilityIdentifier("pinkha.authoring.sources.loadLocations")
@@ -105,24 +105,17 @@ struct PinkhaDocumentAssociationsView: View {
                     }
                     .foregroundStyle(Color.Text.primary)
                     .padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 8)
-                    Text(text("קישורים לבלוקים ולקטעים במסמך הפתוח. טעינה וניווט משתמשים במצב המסמך העדכני.",
-                              "Links to blocks and passages in the open document. Load and reveal use the current document."))
-                        .font(.caption).foregroundStyle(Color.Text.secondary)
-                        .padding(.horizontal, 16).padding(.bottom, 8)
                     if !supportsLocations {
-                        Text(text("מיקומי קישורים אינם זמינים בעורך של המסמך הנוכחי.",
-                                  "Linked locations are unavailable for this document's editor."))
+                        Text(text("Linked locations are unavailable for this document's editor."))
                             .foregroundStyle(Color.Text.secondary).padding()
                     } else if let locationFailure {
                         Text(locationFailure).foregroundStyle(Color.Text.secondary).padding()
                     } else if locations.phase == .ready, locations.projection?.rows.isEmpty == true {
-                        Text(text("לא נמצאו קישורים לבלוקים או לקטעים במסמך זה.",
-                                  "No block or passage links were found in this document."))
+                        Text(text("No block or passage links were found in this document."))
                             .foregroundStyle(Color.Text.secondary).padding()
                     }
                     if let count = locations.projection?.foreignRecordCount, count > 0 {
-                        Text(text("חלק מרשומות הקישורים אינן שייכות למסמך זה ואינן מוצגות.",
-                                  "Some link records do not belong to this document and are not shown."))
+                        Text(text("Links from other documents are hidden."))
                             .font(.caption).foregroundStyle(Color.Text.secondary).padding(.horizontal, 16)
                     }
                     if let sectionSnapshot {
@@ -148,8 +141,7 @@ struct PinkhaDocumentAssociationsView: View {
                             .buttonStyle(.plain)
                             .accessibilityElement(children: .combine)
                             .accessibilityAddTraits(selected ? [.isSelected] : [])
-                            .accessibilityHint(text("בחירת מופע לסקירה; חשיפה בעורך היא פעולה נפרדת",
-                                                    "Select this occurrence for review; reveal is a separate action"))
+                            .accessibilityHint(text("Select this occurrence for review; reveal is a separate action"))
                             .accessibilityIdentifier("pinkha.authoring.sourceLocation.\(row.id)")
                             .pinkhaSidebarKeyboardRow(id: locationID(row), orderedIDs: ids, focus: $keyboardFocusedID) {
                                 proxy.scrollTo($0, anchor: .center)
@@ -160,7 +152,7 @@ struct PinkhaDocumentAssociationsView: View {
                     }
                 }
             }
-            .pinkhaSidebarRotor(text("שיוכי המקורות במסמך", "Document source associations"),
+            .pinkhaSidebarRotor(text("Document source associations"),
                 items: items, namespace: rotorNamespace) { proxy.scrollTo($0, anchor: .center) }
             .onChange(of: ids) { _, current in
                 if let id = keyboardFocusedID, !current.contains(where: { $0.utf8.elementsEqual(id.utf8) }) {
@@ -189,29 +181,26 @@ struct PinkhaDocumentAssociationsView: View {
     private func sectionSourceControls(_ snapshot: PinkhaDocumentSectionSourcePresentation.Snapshot,
                                        proxy: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Text(text("סקירת מקורות לפי פרק", "Review sources by chapter"))
+            Text(text("Sources by chapter"))
                 .font(.headline).accessibilityAddTraits(.isHeader)
-            Text(text("בחר פרק, עיין במקורותיו ובחר מופע לסקירה המקורית. השיוכים ורשימת כל המופעים נשארים מלאים.",
-                      "Choose a chapter, inspect its sources and select an occurrence for the original review. Document properties and the full occurrence list stay unchanged."))
-                .font(.caption).foregroundStyle(Color.Text.secondary)
-            Picker(text("פרק לסקירת מקורות", "Chapter to review"), selection: Binding(
+            Picker(text("Chapter"), selection: Binding(
                 get: { snapshot.selectedSectionID },
                 set: { id in
                     _ = sectionSourceReview.focus(id, ticket: snapshot.ticket, current: currentSectionSourceContext)
                 }
             )) {
-                Text(text("בחר פרק", "Choose a chapter"))
+                Text(text("Choose a chapter"))
                     .tag(Optional<PinkhaDocumentSectionSourceReview.SectionID>.none)
                 ForEach(snapshot.review.sections) { section in
-                    Text(sectionSourceTitle(section) + " · " + String(section.occurrences.count))
+                    let heading = sectionSourceTitle(section)
+                    Text(text("\(heading) · \(section.occurrences.count)"))
                         .tag(Optional(section.id))
                 }
             }
             .pickerStyle(.menu)
             .accessibilityIdentifier("pinkha.authoring.sources.chapterPicker")
             if snapshot.review.unassignedCount > 0 {
-                Text(text("יש \(snapshot.review.unassignedCount) מופעים ללא מיקום מאומת בפרק. אפשר לבדוק אותם ב״מיקום לא משויך״; מספר אפס בפרק אינו הוכחה שאין בו קישורים.",
-                          "\(snapshot.review.unassignedCount) occurrences have no verified chapter location. Inspect “Unassigned location”; a zero chapter count does not prove that it has no links."))
+                Text(text("\(snapshot.review.unassignedCount) occurrences without a verified chapter"))
                     .font(.caption).foregroundStyle(Color.Text.secondary)
             }
             if let section = snapshot.selectedSection {
@@ -219,24 +208,18 @@ struct PinkhaDocumentAssociationsView: View {
                     Text(section.breadcrumbs.map(\.heading.title).joined(separator: " › "))
                         .font(.subheadline).fixedSize(horizontal: false, vertical: true)
                 }
-                Text(text("\(section.groups.count) מקורות · \(section.occurrences.count) מופעים",
-                          "\(section.groups.count) sources · \(section.occurrences.count) occurrences"))
+                let sources = text("\(section.groups.count) sources")
+                let occurrences = text("\(section.occurrences.count) occurrences")
+                Text(text("\(sources) · \(occurrences)"))
                     .font(.caption)
                     .accessibilityIdentifier("pinkha.authoring.sources.chapterCounts")
-                if !section.isUnassigned {
-                    Text(text("הפרק כולל את כותרתו ואת תתי־הפרקים עד הכותרת הבאה באותה רמה או מעליה, גם כשהתוכן מקופל.",
-                              "The chapter includes its heading and nested sections up to the next heading at the same level or above, including folded content."))
-                        .font(.caption).foregroundStyle(Color.Text.secondary)
-                }
                 if section.occurrences.isEmpty {
-                    Text(text("אין במיקום המאומת של פרק זה מופעים שנמצאו בטעינה הנוכחית.",
-                              "The current load found no verified occurrences in this chapter."))
+                    Text(text("No verified occurrences in this chapter."))
                         .foregroundStyle(Color.Text.secondary)
                 }
                 ForEach(section.groups) { group in
-                    Text(TorahAssociationDisplayFormatter.label(for: group.item, locale: locale)
-                        + " · " + title(group.id.kind) + " · " + group.id.providerID
-                        + " · " + String(group.occurrences.count))
+                    Text(groupLabel(for: group.item, kind: group.id.kind,
+                                    providerID: group.id.providerID, count: group.occurrences.count))
                         .font(.subheadline).accessibilityAddTraits(.isHeader)
                     ForEach(group.occurrences) { occurrence in
                         Button {
@@ -250,11 +233,10 @@ struct PinkhaDocumentAssociationsView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 locationLabel(occurrence.row)
                                 if occurrence.crossesBoundary {
-                                    Text(text("הקטע חוצה את גבול הפרק. החשיפה המקורית תפתח את הבלוק המכיל הראשון, שעשוי להיות בפרק אחר.",
-                                              "This passage crosses the chapter boundary. Original reveal opens its first containing block, which may be in another chapter."))
+                                    Text(text("Passage crosses chapters."))
                                         .font(.caption).foregroundStyle(Color.Text.secondary)
                                 }
-                                Label(text("סקור את המופע", "Review this occurrence"),
+                                Label(text("Review occurrence"),
                                       systemImage: "list.bullet.rectangle")
                                     .font(.caption)
                             }
@@ -262,14 +244,13 @@ struct PinkhaDocumentAssociationsView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityElement(children: .combine)
-                        .accessibilityHint(text("בחירה בסקירה הקיימת בלבד; חשיפה בעורך היא פעולה נפרדת.",
-                                                "Select in the existing review only; reveal in the editor is a separate action."))
+                        .accessibilityHint(text("Select in the existing review only; reveal in the editor is a separate action."))
                         .accessibilityIdentifier("pinkha.authoring.sources.chapterOccurrence.\(occurrence.id)")
                     }
                 }
                 let returnAction = PinkhaDocumentSectionSourcePresentation.ReturnToWholeDocumentAction(
                     ticket: snapshot.ticket)
-                Button(text("חזרה לסקירת כל המסמך", "Return to whole-document review")) {
+                Button(text("Review whole document")) {
                     returnAction.perform(on: $sectionSourceReview, current: currentSectionSourceContext) {
                         proxy.scrollTo("pinkha.authoring.sources.originalOccurrenceReview", anchor: .top)
                     }
@@ -282,9 +263,9 @@ struct PinkhaDocumentAssociationsView: View {
     }
 
     private func sectionSourceTitle(_ section: PinkhaDocumentSectionSourceReview.Section) -> String {
-        if section.isUnassigned { return text("מיקום לא משויך", "Unassigned location") }
+        if section.isUnassigned { return text("Unassigned location") }
         if let heading = section.heading { return heading.heading.title }
-        return text("לפני הכותרת הראשונה / ללא כותרות", "Before the first heading / no headings")
+        return text("Before the first heading / no headings")
     }
 
     private var currentSectionSourceContext: PinkhaDocumentSectionSourcePresentation.Context? {
@@ -301,39 +282,35 @@ struct PinkhaDocumentAssociationsView: View {
     private func occurrenceControls(_ snapshot: PinkhaDocumentSourceOccurrencePresentation.Snapshot,
                                     proxy: ScrollViewProxy) -> some View {
         VStack(alignment: .leading, spacing: 10) {
-            Picker(text("מופעי מקור", "Source occurrences"), selection: Binding(
+            Picker(text("Source occurrences"), selection: Binding(
                 get: { snapshot.review.focusedSource },
                 set: { source in
                     _ = occurrenceReview.focus(source, ticket: snapshot.ticket, current: occurrenceContext)
                 }
             )) {
-                Text(text("כל המופעים", "All occurrences"))
+                Text(text("All occurrences"))
                     .tag(Optional<PinkhaDocumentSourceOccurrenceReview.SourceID>.none)
                 ForEach(snapshot.review.groups) { group in
-                    Text(TorahAssociationDisplayFormatter.label(for: group.item, locale: locale)
-                        + " · " + title(group.id.kind) + " · " + group.id.providerID
-                        + " · " + String(group.rows.count))
+                    Text(groupLabel(for: group.item, kind: group.id.kind,
+                                    providerID: group.id.providerID, count: group.rows.count))
                         .tag(Optional(group.id))
                 }
             }
             .pickerStyle(.menu)
             .accessibilityIdentifier("pinkha.authoring.sources.occurrenceGroup")
-            Text(text("הסקירה כוללת גם מיקומים שאינם זמינים. קיבוץ לפי סוג, ספק ומקור; שדות המסמך למעלה אינם מסוננים.",
-                      "Review includes unavailable locations. Groups use kind, provider and source; document properties above are unfiltered."))
-                .font(.caption).foregroundStyle(Color.Text.secondary)
             HStack {
-                Button(text("הקודם", "Previous")) {
+                Button(PinkhaHeartAuthoringStrings.sidebar("Previous", locale: locale)) {
                     moveOccurrence(.previous, snapshot: snapshot, proxy: proxy)
                 }
                 .disabled(!snapshot.review.canMove(.previous))
                 .accessibilityIdentifier("pinkha.authoring.sources.previousOccurrence")
                 Spacer()
                 Text(snapshot.review.position.map {
-                    text("מופע \($0.ordinal) מתוך \($0.count)", "Occurrence \($0.ordinal) of \($0.count)")
-                } ?? text("בחר מופע לסקירה", "Select an occurrence"))
+                    PinkhaHeartAuthoringStrings.sidebar("Occurrence \($0.ordinal) of \($0.count)", locale: locale)
+                } ?? text("Select an occurrence"))
                     .font(.caption).accessibilityIdentifier("pinkha.authoring.sources.occurrencePosition")
                 Spacer()
-                Button(text("הבא", "Next")) {
+                Button(PinkhaHeartAuthoringStrings.sidebar("Next", locale: locale)) {
                     moveOccurrence(.next, snapshot: snapshot, proxy: proxy)
                 }
                 .disabled(!snapshot.review.canMove(.next))
@@ -342,14 +319,13 @@ struct PinkhaDocumentAssociationsView: View {
             if let row = snapshot.review.selectedRow {
                 locationLabel(row)
                     .accessibilityIdentifier("pinkha.authoring.sources.selectedOccurrence")
-                Button(text("חשוף בלוק מקושר", "Reveal linked block")) {
+                Button(text("Reveal linked block")) {
                     if let id = occurrenceReview.takeReveal(ticket: snapshot.ticket, current: occurrenceContext) {
                         revealLocation(id)
                     }
                 }
                 .disabled(!row.canReveal)
-                .accessibilityHint(text("העורך המקורי יאמת מחדש את הקישור; טווח טקסט אינו נבחר.",
-                                        "The original editor revalidates the link; no text range is selected."))
+                .accessibilityHint(text("The original editor revalidates the link; no text range is selected."))
                 .accessibilityIdentifier("pinkha.authoring.sources.revealSelectedOccurrence")
             }
         }
@@ -372,7 +348,7 @@ struct PinkhaDocumentAssociationsView: View {
             Text(TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale))
                 .foregroundStyle(Color.Text.primary)
             Text(TorahSemanticAnchorAssociation.hasReservedMetadata(row.record.item)
-                ? text("קטע מקושר", "Linked passage") : text("בלוק מקושר", "Linked block"))
+                ? text("Linked passage") : text("Linked block"))
                 .font(.caption).foregroundStyle(Color.Text.secondary)
             if !row.preview.isEmpty {
                 Text(row.preview).font(.caption).lineLimit(3).foregroundStyle(Color.Text.secondary)
@@ -380,12 +356,7 @@ struct PinkhaDocumentAssociationsView: View {
             if let unavailable = row.unavailable {
                 Text(unavailableMessage(unavailable)).font(.caption).foregroundStyle(Color.Text.secondary)
             } else {
-                Text(text("ניתן לחשוף את הבלוק המקושר", "Linked block can be revealed")).font(.caption)
-                if row.anchor != nil {
-                    Text(text("יוצג הבלוק המכיל הראשון; טווח הטקסט לא ייבחר.",
-                              "Shows the first containing block; the text range is not selected."))
-                        .font(.caption2).foregroundStyle(Color.Text.secondary)
-                }
+                Text(text("Block available in editor")).font(.caption)
             }
         }
         .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
@@ -396,26 +367,31 @@ struct PinkhaDocumentAssociationsView: View {
     private func unavailableMessage(_ reason: PinkhaDocumentSourceLocations.Unavailable) -> String {
         switch reason {
         case .duplicateIdentity:
-            text("זהות הקישור אינה חד־משמעית.", "The link identity is ambiguous.")
+            text("The link identity is ambiguous.")
         case .invalidAnchor:
-            text("לא ניתן לאמת את עוגן הקטע.", "The passage anchor could not be verified.")
+            text("The passage anchor could not be verified.")
         case .missingBlock:
-            text("הבלוק המקושר אינו קיים במסמך הנוכחי.", "The linked block is absent from the current document.")
+            text("The linked block is absent from the current document.")
         case .missingAnchor:
-            text("הקטע המקושר לא נמצא בטקסט הנוכחי.", "The linked passage was not found in the current text.")
+            text("The linked passage was not found in the current text.")
         case .ambiguousAnchor:
-            text("הקטע מופיע במיקומים שאינם חד־משמעיים.", "The passage has ambiguous current locations.")
+            text("The passage has ambiguous current locations.")
         case .rootBlock:
-            text("קישור זה מתייחס למסמך כולו ולא לבלוק שניתן לחשוף.",
-                 "This link addresses the whole document, without a revealable block.")
+            text("This link addresses the whole document, without a revealable block.")
         }
+    }
+
+    private func groupLabel(for item: TorahAssociationItem, kind: TorahAssociationKind,
+                            providerID: String, count: Int) -> String {
+        let label = TorahAssociationDisplayFormatter.label(for: item, locale: locale)
+        return text("\(label) · \(title(kind)) · \(providerID) · \(count)")
     }
 
     private func title(_ kind: TorahAssociationKind) -> String {
         switch kind {
-        case .ref: text("מקורות", "Sources")
-        case .topic: text("נושאים", "Topics")
-        case .word: text("מילים", "Words")
+        case .ref: PinkhaHeartAuthoringStrings.sidebar("Sources", locale: locale)
+        case .topic: text("Topics")
+        case .word: text("Words")
         }
     }
 
@@ -427,8 +403,8 @@ struct PinkhaDocumentAssociationsView: View {
         }
     }
 
-    private func text(_ he: String, _ en: String) -> String {
-        PinkhaAuthoringStrings.text(he, en, locale: locale)
+    private func text(_ key: String.LocalizationValue) -> String {
+        PinkhaHeartAuthoringStrings.text(key, locale: locale)
     }
 }
 

@@ -28,7 +28,7 @@ DEVELOPER = "/Applications/Xcode_27.2.app/Contents/Developer"
 APPLICATION_TOOLCHAIN = {'developerDir': '/Applications/Xcode_27.2.app/Contents/Developer', 'xcodeVersion': 'Xcode 27.2\nBuild version 27B52', 'swiftVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'swiftCompilerVersion': 'swift-driver version: 1.168.6 Apple Swift version 6.4.2 (swiftlang-6.4.2.1.9 clang-2100.4.1.1)\nTarget: arm64-apple-macosx27.0.0\n', 'sdkSelector': 'iphonesimulator'}
 PROTECTED = "2F225B23-3149-4384-906F-8865483CBE41"
 NATIVE_UI_READER = "Tools/PinkhaDualEngineRuntime/hosted_native23/current_application_receipts.py"
-MANIFEST_SHA = '8c9ba279064ee3b49f87a0af416cad2456aaa80a930067f7c215f650c11f6395'
+MANIFEST_SHA = 'dabc2109da12d2c49be3390e7f59e7188b3ac84e62ec1470d25aac59c366f1b7'
 APPLICATION_CONTROLS = {'Tools/PinkhaHostedMiniApps/application_product_admission.py': {'bytes': 61434, 'sha256': '3cadd42d641da7aff1d4fd714a69f9f9da93d7d9a997bc50e1b5018124e1f4aa', 'gitBlob': '9612e8076847075914d1ba6332e3f8afff5680b0'}, 'Tools/PinkhaHostedMiniApps/application_stage_custody.py': {'bytes': 7366, 'sha256': 'ccbe7947e1361590693f242a3d2b9fed5ba0e77b589f153bdb3502389591b7aa', 'gitBlob': 'db690e00c67ff5a4275223c3de84f25710710cfd'}}
 
 

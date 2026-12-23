@@ -111,8 +111,28 @@ public final class PinkhaEmbeddedAnyPresentation {
 
     public func resume() { session.resume() }
 
+    /// Keep this ticket until the matching commit or awaited rollback.
+    public func suspendForEngineChange(
+        ownsPresentation: @escaping @MainActor () -> Bool,
+        isForeground: @escaping @MainActor () -> Bool
+    ) async throws -> UUID {
+        try await session.suspendForEngineChange(ownsPresentation: ownsPresentation, isForeground: isForeground)
+    }
+
+    public func commitEngineChange(_ ticket: UUID,
+                                   publish: @MainActor () throws -> Void = {}) throws {
+        try session.commitEngineChange(ticket, publish: publish)
+    }
+
+    /// Returns the verified presentation generation for comparison with
+    /// settingsGeneration before publishing the restored window.
+    public func restoreEngineChange(_ ticket: UUID) async throws -> UUID {
+        try await session.restoreEngineChange(ticket)
+    }
+
     /// Forward the same native UI lifetime; no second account or engine state.
     public var settingsGeneration: UUID { session.settingsGeneration }
+    public var isReadyForEngineChange: Bool { session.isReadyForEngineChange }
 
     public func selectedDestination() async throws -> PinkhaEmbeddedAnyDestinationSelection {
         let selected = try await session.selectedDestination()
@@ -227,9 +247,13 @@ public struct PinkhaEmbeddedAnyRootView: View {
     /// The host provides its native settings content; the Any runtime does
     /// not borrow the hidden Heart profile or duplicate engine state.
     public init<SettingsContent: View>(session: PinkhaEmbeddedAnyPresentation,
+        ownsPresentation: @escaping @MainActor () -> Bool = { true },
+        isForeground: @escaping @MainActor () -> Bool = { true },
+        recordPhase: (@MainActor (ScenePhase) -> Void)? = nil,
         onSettingsDismissed: @escaping @MainActor () -> Void,
         @ViewBuilder settingsContent: @escaping @MainActor () -> SettingsContent) {
         content = AnyView(AnyNativeRootView(session: session.session,
+            ownsPresentation: ownsPresentation, isForeground: isForeground, recordPhase: recordPhase,
             hostSettingsContent: { AnyView(settingsContent()) },
             onHostSettingsDismissed: onSettingsDismissed))
     }

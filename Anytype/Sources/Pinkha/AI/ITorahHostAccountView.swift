@@ -82,8 +82,8 @@ struct ITorahHostAccountView: View {
     @State private var request: ITorahHostBinding.Identity?
     @State private var generation = 0
 
-    private func label(_ en: String, _ he: String) -> String {
-        locale.language.languageCode?.identifier == "he" ? he : en
+    private func label(_ key: String.LocalizationValue) -> String {
+        String(localized: key, table: "PinkhaITorahAccount", bundle: .main, locale: locale)
     }
 
     var body: some View {
@@ -91,13 +91,13 @@ struct ITorahHostAccountView: View {
             Section {
                 switch state {
                 case .none: ProgressView()
-                case .signedOut: Text(label("Sign in using iTorah Account.", "יש להתחבר באפליקציית חשבון iTorah."))
-                case .unavailable: Text(label("Shared storage is unavailable.", "האחסון המשותף אינו זמין."))
-                case .changed: Text(label("Account changed. Refresh and choose again.", "החשבון השתנה. יש לרענן ולבחור שוב."))
+                case .signedOut: Text(label("Signed out"))
+                case .unavailable: Text(label("Shared storage is unavailable."))
+                case .changed: Text(label("Account changed."))
                 case .candidate(let identity):
                     Text(verbatim: identity.label)
-                    Button(selection.isEmpty ? label("Connect this account", "חיבור החשבון הזה") :
-                        label("Switch to this account", "מעבר לחשבון הזה")) {
+                    Button(selection.isEmpty ? label("Connect this account") :
+                        label("Switch to this account")) {
                         request = identity
                         generation += 1
                     }
@@ -107,7 +107,7 @@ struct ITorahHostAccountView: View {
                         .accessibilityIdentifier("itorah.host.connected")
                 }
                 if !selection.isEmpty {
-                    Button(label("Disconnect on this app", "ניתוק ביישום הזה"), role: .destructive) {
+                    Button(label("Disconnect on this app"), role: .destructive) {
                         selection = ""
                         request = nil
                         generation += 1
@@ -116,14 +116,14 @@ struct ITorahHostAccountView: View {
             }
             .disabled(state == nil)
             Section {
-                Button(label("Refresh", "רענון")) { request = nil; generation += 1 }
+                Button(label("Refresh")) { request = nil; generation += 1 }
                     .disabled(state == nil)
                 if let url = URL(string: "itorahsettings://account") {
-                    Link(label("Open iTorah Account", "פתיחת חשבון iTorah"), destination: url)
+                    Link(label("Open iTorah Account"), destination: url)
                 }
             }
         }
-        .navigationTitle(label("iTorah Account", "חשבון iTorah"))
+        .navigationTitle(label("iTorah Account"))
         .onChange(of: scene) { _, _ in
             state = nil
             request = nil

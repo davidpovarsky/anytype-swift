@@ -11,25 +11,28 @@ enum PinkhaNativeFootnoteNavigationError: Error, LocalizedError {
     case bodyNotVisible
 
     var errorDescription: String? {
-        let hebrew = Locale.current.language.languageCode?.identifier == "he"
         switch self {
         case .detachedEditor:
-            return hebrew ? "המסמך השתנה או נסגר. פתח שוב את ההפניה." : "The document changed or closed. Open the reference again."
+            return text("The document changed or closed. Open the reference again.")
         case .wrongDocument:
-            return hebrew ? "ההפניה אינה שייכת למסמך הפתוח." : "This reference does not belong to the open document."
+            return text("This reference does not belong to the open document.")
         case .unresolvedFootnote(.missingAnchor):
-            return hebrew ? "הפניית ההערה חסרה כעת. גוף ההערה נשמר ברשימת הערות השוליים." : "The note reference is missing. Its body remains in Footnotes."
+            return text("The note reference is missing. Its body remains in Footnotes.")
         case .unresolvedFootnote(.ambiguousAnchor):
-            return hebrew ? "הפניית ההערה אינה חד־משמעית. גוף ההערה נשמר ברשימת הערות השוליים." : "The note reference is ambiguous. Its body remains in Footnotes."
+            return text("The note reference is ambiguous. Its body remains in Footnotes.")
         case .unresolvedFootnote(.emptyNote):
-            return hebrew ? "גוף ההערה ריק. אפשר לפתוח ולערוך אותו ברשימת הערות השוליים." : "The note body is empty. Open and edit it from Footnotes."
+            return text("The note body is empty. Open and edit it from Footnotes.")
         case .unresolvedFootnote(.nestedFootnote):
-            return hebrew ? "נמצאה הפניה מקוננת בהערה. גוף ההערה נשמר לבדיקתך." : "The note contains a nested footnote. Its body has been preserved for review."
+            return text("The note contains a nested footnote. Its body has been preserved for review.")
         case .bodyUnavailable:
-            return hebrew ? "לא ניתן לאתר כרגע את גוף ההערה. רענן את רשימת הערות השוליים." : "The note body could not be located. Refresh Footnotes."
+            return text("The note body could not be located. Refresh Footnotes.")
         case .bodyNotVisible:
-            return hebrew ? "גוף ההערה נמצא בפרק מקופל או שטרם הוצג. פתח את הפרק ונסה שוב." : "The note body is folded or has not been displayed yet. Open its section and try again."
+            return text("The note body is folded or has not been displayed yet. Open its section and try again.")
         }
+    }
+
+    private func text(_ key: String.LocalizationValue) -> String {
+        String(localized: key, table: "PinkhaFootnoteNavigation", bundle: .main)
     }
 }
 

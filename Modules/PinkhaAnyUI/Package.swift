@@ -15,6 +15,7 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
 
 let package = Package(
     name: "PinkhaAnyUI",
+    defaultLocalization: "en",
     platforms: [.iOS("27.0"), .macOS(.v26)],
     products: [.library(name: "PinkhaAnyUI", targets: ["PinkhaAnyUI"])],
     dependencies: [
@@ -49,7 +50,8 @@ let package = Package(
             .product(name: "TorahInspectorCore", package: "TorahInspectorKit"),
             .product(name: "TorahInspectorUI", package: "TorahInspectorKit",
                      condition: .when(platforms: [.iOS, .macOS]))
-        ], swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
+        ], resources: [.process("Resources")],
+           swiftSettings: [.interoperabilityMode(.Cxx, .when(platforms: [.iOS]))]),
         .testTarget(name: "PinkhaAnyUITests", dependencies: [
             "PinkhaAnyUI", "PinkhaAnyHost", "PinkhaAnyEngine", "PinkhaAnyIntegration",
             .product(name: "DesignKit", package: "DesignKit", condition: .when(platforms: [.iOS]))

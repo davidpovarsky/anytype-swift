@@ -117,6 +117,111 @@ struct AnyMiniAppsCapturedContext: Sendable {
         let focusedBlockID: String?
         let range: NSRange
         let visibleText: String?
+        private let witness: Witness?
+
+        private struct Witness {
+            let owner: UUID
+            let generation: UUID
+            let revision: String
+            let nativeVersion: String
+            let selectedText: String?
+            let draftSave: AnyMiniAppsDraftSave?
+            let fence: PinkhaHanlinRevocationFence
+        }
+
+        // A caret has no text to bind. A nonempty selection must go through bound(to:).
+        init(blockIDs: [String], focusedBlockID: String?, range: NSRange, visibleText: String?) {
+            self.blockIDs = blockIDs
+            self.focusedBlockID = focusedBlockID
+            self.range = range
+            self.visibleText = visibleText
+            witness = nil
+        }
+
+        private init(_ origin: Self, display: String?, witness: Witness) {
+            blockIDs = origin.blockIDs
+            focusedBlockID = origin.focusedBlockID
+            range = origin.range
+            visibleText = display
+            self.witness = witness
+        }
+
+        var selectedText: String? { witness?.selectedText }
+
+        @MainActor
+        static func toolbar(_ document: AnyDocumentPresentation) throws -> Self {
+            try Self(blockIDs: document.selectedBlockIDs, focusedBlockID: document.focusedBlockID,
+                     range: document.selectedTextRange, visibleText: nil).bound(to: document)
+        }
+
+        private var isTextRange: Bool {
+            blockIDs.count == 1 && blockIDs.first == focusedBlockID
+        }
+
+        @MainActor
+        fileprivate func bound(to document: AnyDocumentPresentation) throws -> Self {
+            guard !document.blocksLegacyStructuralAccess else { throw AnyHostError.changedDocument }
+            guard range.length == 0 || isTextRange || blockIDs.count > 1 else {
+                throw AnyHostError.invalidSelection
+            }
+            guard !blockIDs.isEmpty, !isTextRange || range.length != 0 else { return self }
+            guard let read = document.read else { throw AnyHostError.changedDocument }
+            var display: String?
+            var selectedText: String?
+            if isTextRange, let id = focusedBlockID {
+                guard let block = read.snapshot.blocks.first(where: { $0.id.utf8.elementsEqual(id.utf8) })
+                else { throw AnyHostError.invalidSelection }
+                let text = document.projection(for: block).display
+                guard visibleText.map({ text.utf8.elementsEqual($0.utf8) }) ?? true,
+                      let indices = PinkhaMiniAppsEditPlanner.range(location: range.location, length: range.length, in: text)
+                else { throw AnyHostError.invalidSelection }
+                display = text
+                selectedText = String(text[indices])
+            }
+            let fence = PinkhaHanlinRevocationFence()
+            try document.installSourceInvalidator { [weak fence] in fence?.revoke() }
+            let draftSave = isTextRange ? focusedBlockID.flatMap {
+                document.observeMiniAppsDraftSave(blockID: $0, before: fence)
+            } : nil
+            return Self(self, display: display, witness: Witness(
+                owner: document.mountedOwnerID, generation: read.generation, revision: read.snapshot.revision,
+                nativeVersion: read.nativeVersion, selectedText: selectedText, draftSave: draftSave, fence: fence))
+        }
+
+        @MainActor
+        func validate(_ document: AnyDocumentPresentation) throws {
+            guard let witness else {
+                guard blockIDs.isEmpty || (isTextRange && range.length == 0) else {
+                    throw AnyHostError.invalidSelection
+                }
+                return
+            }
+            try document.requireMounted(witness.owner)
+            guard !document.hasPendingEdits, !document.isLoading,
+                  let read = document.read, read.generation == witness.generation
+            else { throw AnyHostError.changedDocument }
+            if let save = witness.draftSave {
+                guard let verified = save.verified, !verified.fence.isRevoked,
+                      read.snapshot.revision == verified.revision,
+                      read.nativeVersion.utf8.elementsEqual(verified.nativeVersion.utf8)
+                else { throw AnyHostError.changedDocument }
+            } else {
+                guard !witness.fence.isRevoked, read.snapshot.revision == witness.revision,
+                      read.nativeVersion.utf8.elementsEqual(witness.nativeVersion.utf8)
+                else { throw AnyHostError.changedDocument }
+            }
+            if isTextRange {
+                guard let id = focusedBlockID, let visibleText, let selectedText = witness.selectedText,
+                      let block = read.snapshot.blocks.first(where: { $0.id.utf8.elementsEqual(id.utf8) }),
+                      read.snapshot.depthFirstIDs.contains(id) else { throw AnyHostError.changedDocument }
+                let display = document.projection(for: block).display
+                guard display.utf8.elementsEqual(visibleText.utf8),
+                      let indices = PinkhaMiniAppsEditPlanner.range(location: range.location,
+                                                                    length: range.length, in: display),
+                      display[indices].utf8.elementsEqual(selectedText.utf8)
+                else { throw AnyHostError.changedDocument }
+            }
+        }
     }
 
     @MainActor
@@ -124,13 +229,12 @@ struct AnyMiniAppsCapturedContext: Sendable {
                                 blockID: String?, range: NSRange) -> UIAction? {
         guard document.isMounted, let blockID, range.length > 0,
               textView.window != nil, textView.markedTextRange == nil,
-              let text = textView.text,
-              PinkhaMiniAppsEditPlanner.range(location: range.location,
-                                             length: range.length, in: text) != nil else { return nil }
-        let origin = SelectionOrigin(blockIDs: [blockID], focusedBlockID: blockID,
-                                     range: range, visibleText: text)
+              let text = textView.text else { return nil }
+        guard let origin = try? SelectionOrigin(blockIDs: [blockID], focusedBlockID: blockID,
+                                                range: range, visibleText: text).bound(to: document)
+        else { return nil }
         let owner = document.mountedOwnerID
-        return UIAction(title: "MiniApps", image: UIImage(systemName: "square.grid.2x2"),
+        return UIAction(title: PinkhaMiniAppsHostStrings.title, image: UIImage(systemName: "square.grid.2x2"),
                         identifier: .init("pinkha.miniapps.selection")) { [weak document] _ in
             guard let document, (try? document.requireMounted(owner)) != nil else { return }
             AnyNativeMiniAppsCoordinator.shared.present(document, selection: origin)
@@ -145,21 +249,24 @@ struct AnyMiniAppsCapturedContext: Sendable {
         let owner = document.mountedOwnerID
         let selected = origin.blockIDs
         let selectionRange = origin.range
-        await document.flush()
+        await document.flushForMiniApps(selectedBlockID: origin.focusedBlockID)
         try document.requireMounted(owner)
         guard !document.blocksLegacyStructuralAccess, !document.hasPendingEdits, !document.isLoading,
               let visible = document.read, let appID = AnyMiniAppsCodec.sourceAppID,
               AnyMiniAppsCodec.callbacks.success != nil else { throw AnyHostError.changedDocument }
+        try origin.validate(document)
         let store = document.documents, objectID = document.objectID
         let current = try await document.nativeSession.perform {
             try await store.read(objectID: objectID, lease: $0)
         }
         try document.requireMounted(owner)
         guard !document.blocksLegacyStructuralAccess,
-              current.snapshot == visible.snapshot, current.nativeVersion == visible.nativeVersion,
+              current.snapshot == visible.snapshot, current.generation == visible.generation,
+              current.nativeVersion.utf8.elementsEqual(visible.nativeVersion.utf8),
               document.read?.snapshot == visible.snapshot, !document.hasPendingEdits
         else { throw AnyHostError.changedDocument }
 
+        try origin.validate(document)
         let blocks = Dictionary(uniqueKeysWithValues: current.snapshot.blocks.map { ($0.id, $0) })
         let textTypes = Set(["paragraph", "heading", "quote", "code", "list_item", "check_list_item"])
         let snapshots = try current.snapshot.depthFirstIDs.compactMap { id -> PinkhaMiniAppsBlockSnapshot? in
@@ -168,12 +275,14 @@ struct AnyMiniAppsCapturedContext: Sendable {
         }
         let selection: MiniAppTextSelection?
         if selected.count == 1, let id = selected.first, id == origin.focusedBlockID {
-            guard let block = snapshots.first(where: { $0.id == id }),
+            guard let block = snapshots.first(where: { $0.id.utf8.elementsEqual(id.utf8) }),
                   origin.visibleText.map({ block.text.utf8.elementsEqual($0.utf8) }) ?? true,
                   let range = PinkhaMiniAppsEditPlanner.range(location: selectionRange.location,
                     length: selectionRange.length, in: block.text) else { throw AnyHostError.invalidSelection }
+            let selectedText = origin.selectedText ?? ""
+            guard block.text[range].utf8.elementsEqual(selectedText.utf8) else { throw AnyHostError.changedDocument }
             selection = .init(location: selectionRange.location, length: selectionRange.length,
-                              text: String(block.text[range]), blockIDs: [id])
+                              text: selectedText, blockIDs: [id])
         } else if !selected.isEmpty {
             guard Set(selected).isSubset(of: Set(current.snapshot.depthFirstIDs)) else { throw AnyHostError.invalidSelection }
             let picked = snapshots.filter { selected.contains($0.id) }

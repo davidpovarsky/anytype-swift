@@ -15,11 +15,9 @@ enum PinkhaSourceInsertionReceipt {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text("המסמך או ההרשאות השתנו. פתח את כלי הכתיבה מחדש.",
-                    "The document or permissions changed. Reopen the writing tools.")
+                PinkhaHeartAuthoringStrings.text("The document or permissions changed. Reopen the writing tools.")
             case .unconfirmed:
-                PinkhaAuthoringStrings.text("לא ניתן לאמת את הוספת המקור. בדוק את המסמך לפני ניסיון נוסף.",
-                    "The source insertion could not be confirmed. Check the document before retrying.")
+                PinkhaHeartAuthoringStrings.text("The source insertion could not be confirmed. Check the document before retrying.")
             }
         }
     }

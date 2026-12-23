@@ -34,17 +34,13 @@ enum PinkhaNativeHeadingHierarchy {
         var errorDescription: String? {
             switch self {
             case .changed:
-                PinkhaAuthoringStrings.text("הכותרת, ההורה או הבלוקים המקוננים השתנו. בדוק את המסמך ונסה שוב.",
-                    "The heading, its parent or nested blocks changed. Review the document and try again.")
+                PinkhaHeartAuthoringStrings.text("The heading, its parent or nested blocks changed. Review the document and try again.")
             case .notEditable:
-                PinkhaAuthoringStrings.text("לא ניתן לשנות את ההורה של הכותרת במסמך זה כעת.",
-                    "The heading's parent cannot currently be changed in this document.")
+                PinkhaHeartAuthoringStrings.text("The heading's parent cannot currently be changed in this document.")
             case .unavailable:
-                PinkhaAuthoringStrings.text("אין כעת שינוי הורה זמין לכותרת זו בעורך.",
-                    "No parent change is currently available for this heading in the editor.")
+                PinkhaHeartAuthoringStrings.text("No parent change is currently available for this heading in the editor.")
             case .notConfirmed:
-                PinkhaAuthoringStrings.text("העורך לא אישר את שינוי ההורה. בדוק את המסמך לפני ניסיון נוסף.",
-                    "The editor did not confirm the parent change. Review the document before trying again.")
+                PinkhaHeartAuthoringStrings.text("The editor did not confirm the parent change. Review the document before trying again.")
             }
         }
     }

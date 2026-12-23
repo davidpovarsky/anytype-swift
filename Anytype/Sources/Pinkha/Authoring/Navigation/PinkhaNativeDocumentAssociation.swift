@@ -12,11 +12,9 @@ enum PinkhaNativeDocumentAssociation {
         var errorDescription: String? {
             switch self {
             case .unavailable:
-                PinkhaAuthoringStrings.text("שיוכי המקורות אינם זמינים במסמך הפתוח.",
-                    "Source associations are unavailable in the open document.")
+                PinkhaHeartAuthoringStrings.text("Source associations are unavailable in the open document.")
             case .changed:
-                PinkhaAuthoringStrings.text("השיוך השתנה. פתח אותו שוב מרשימת המקורות המעודכנת.",
-                    "The association changed. Open it again from the current sources list.")
+                PinkhaHeartAuthoringStrings.text("The association changed. Open it again from the current sources list.")
             }
         }
     }

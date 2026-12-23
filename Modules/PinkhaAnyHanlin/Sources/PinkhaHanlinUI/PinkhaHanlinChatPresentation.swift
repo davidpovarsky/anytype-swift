@@ -194,7 +194,10 @@ public final class PinkhaHanlinChatPresentation: PinkhaHanlinOwnedPresentation {
     /// This does not grant read consent; the original router rechecks it on
     /// every contributor call and retains its existing call/receipt ledger.
     public func installReadOnlyTorah(_ installation: PinkhaHanlinTorahInstallation) throws {
-        guard controller == nil, agent == nil else { throw HanlinHostError.staleContext }
+        guard controller == nil else { throw HanlinHostError.staleContext }
+        #if DEBUG && targetEnvironment(simulator)
+        guard agent == nil else { throw HanlinHostError.staleContext }
+        #endif
         try validateOriginalSource()
         try host.installReadOnlyTorah(installation)
     }

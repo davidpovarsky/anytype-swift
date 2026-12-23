@@ -126,25 +126,25 @@ final class AnyNativeImportedPropertiesPresentation {
 enum AnyNativeImportedPropertyDisplay {
     static func title(_ role: AnyDestinationCanonicalPropertyBinding.DerivedRole, locale: Locale) -> String {
         switch role {
-        case .author: text("יוצר", "Created by", locale: locale)
-        case .createdAt: text("תאריך יצירה", "Created at", locale: locale)
-        case .modifiedAt: text("תאריך שינוי", "Modified at", locale: locale)
-        case .modifiedBy: text("עודכן על ידי", "Modified by", locale: locale)
+        case .author: text("Created by", locale: locale)
+        case .createdAt: text("Created at", locale: locale)
+        case .modifiedAt: text("Modified at", locale: locale)
+        case .modifiedBy: text("Modified by", locale: locale)
         }
     }
 
     static func value(_ value: AnyJSON?, locale: Locale) -> String {
-        guard let value else { return text("לא היה במקור", "Absent in original", locale: locale) }
-        if case .null = value { return text("ערך ריק", "Empty value", locale: locale) }
+        guard let value else { return text("Absent in original", locale: locale) }
+        if case .null = value { return text("Empty value", locale: locale) }
         if let string = value.string {
-            return string.isEmpty ? text("טקסט ריק", "Empty text", locale: locale) : string
+            return string.isEmpty ? text("Empty text", locale: locale) : string
         }
         return (try? AnyNativePropertyValueCodec.text(value, kind: nil))
-            ?? text("הערך אינו זמין להצגה", "Value unavailable", locale: locale)
+            ?? text("Value unavailable", locale: locale)
     }
 
-    static func text(_ hebrew: String, _ english: String, locale: Locale) -> String {
-        locale.language.languageCode?.identifier == "he" ? hebrew : english
+    static func text(_ key: String.LocalizationValue, locale: Locale) -> String {
+        String(localized: key, table: "PinkhaImportedProperties", bundle: .module, locale: locale)
     }
 }
 #endif

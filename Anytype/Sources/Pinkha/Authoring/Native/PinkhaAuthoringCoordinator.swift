@@ -16,15 +16,15 @@ enum PinkhaAuthoringAction: String {
 
     var title: String {
         switch self {
-        case .research: PinkhaAuthoringStrings.text("לוח סוגיה", "Study board")
-        case .references: PinkhaAuthoringStrings.text("זיהוי מראי מקומות", "Recognize references")
-        case .history: PinkhaAuthoringStrings.text("מהדורות והשוואת נוסחים", "Editions and revision comparison")
-        case .quickIdeas: PinkhaAuthoringStrings.text("לכידת רעיון", "Quick capture an idea")
-        case .footnotes: PinkhaAuthoringStrings.text("הערות שוליים", "Footnotes")
-        case .footnoteNavigator: PinkhaAuthoringStrings.text("ניווט בהערות שוליים", "Footnote navigator")
-        case .export: PinkhaAuthoringStrings.text("ייצוא ועיצוב מראי מקומות", "Export and citation format")
-        case .sourceSearch: PinkhaAuthoringStrings.text("חפש מקור תורני", "Find a Torah source")
-        case .linkExisting: PinkhaAuthoringStrings.text("שלב חידוש או מסמך קיים", "Link existing writing")
+        case .research: PinkhaHeartAuthoringStrings.text("Study board")
+        case .references: PinkhaHeartAuthoringStrings.text("Recognize references")
+        case .history: PinkhaHeartAuthoringStrings.text("Editions and revision comparison")
+        case .quickIdeas: PinkhaHeartAuthoringStrings.text("Quick capture an idea")
+        case .footnotes: PinkhaHeartAuthoringStrings.text("Footnotes")
+        case .footnoteNavigator: PinkhaHeartAuthoringStrings.text("Footnote navigator")
+        case .export: PinkhaHeartAuthoringStrings.text("Export and citation format")
+        case .sourceSearch: PinkhaHeartAuthoringStrings.text("Find a Torah source")
+        case .linkExisting: PinkhaHeartAuthoringStrings.text("Link existing writing")
         }
     }
 
@@ -111,9 +111,19 @@ enum PinkhaAuthoringCoordinator {
 /// Additions supplied to the original document menu's composition closure.
 @MainActor
 struct PinkhaAuthoringDocumentMenu: View {
+    @Environment(\.locale) private var locale
     let editor: () -> EditorPageController?
 
     var body: some View {
+        Button {
+            guard let editor = editor() else { return }
+            editor.pinkhaAuthoringHost?.showDocumentContents(from: editor)
+        } label: {
+            Label(PinkhaHeartAuthoringStrings.sidebar("Document contents", locale: locale),
+                  systemImage: "list.bullet")
+        }
+        .accessibilityIdentifier("pinkha.authoring.open.sidebar")
+
         ForEach([PinkhaAuthoringAction.research, .quickIdeas, .export],
                 id: \.rawValue) { action in
             Button {
@@ -135,16 +145,16 @@ final class PinkhaAuthoringController: ObservableObject {
 
         var errorDescription: String? {
             switch self {
-            case .staleDocument: PinkhaAuthoringStrings.text("המסמך או המרחב השתנו. פתח את כלי הכתיבה מחדש.", "The document or Space changed. Reopen the writing tools.")
-            case .permissionDenied: PinkhaAuthoringStrings.text("אין הרשאה לערוך את המסמך הזה.", "You cannot edit this document.")
-            case .unsavedText: PinkhaAuthoringStrings.text("העריכה האחרונה עדיין נשמרת. חזור למסמך ונסה שוב לאחר השמירה.", "The latest edit is still saving. Return to the document and try again after it is saved.")
-            case .composingText: PinkhaAuthoringStrings.text("יש לסיים את הקלדת הטקסט לפני הייצוא.", "Finish composing the text before exporting.")
-            case .selectExcerpt: PinkhaAuthoringStrings.text("בחר תחילה קטע טקסט במסמך, ואז פתח את כלי הכתיבה.", "First select an excerpt in the document, then open the writing tools.")
-            case .nativeAnchorUnavailable: PinkhaAuthoringStrings.text("שירות העוגנים המקורי אינו זמין בבנייה זו.", "The native anchor service is unavailable in this build.")
-            case .missingAnchor: PinkhaAuthoringStrings.text("הקטע שאליו הפנתה ההערה נמחק. אפשר לפתוח את גוף ההערה.", "The referenced excerpt was deleted. The note body is still available.")
-            case .ambiguousAnchor: PinkhaAuthoringStrings.text("נמצאו כמה עותקים של העוגן. יש לבדוק אותם במסמך.", "Multiple copies of this anchor were found. Review them in the document.")
-            case .insertionUnconfirmed: PinkhaAuthoringStrings.text("לא ניתן לאמת את הוספת המקור. בדוק את המסמך לפני ניסיון נוסף.", "The source insertion could not be confirmed. Check the document before retrying.")
-            case .navigationUnavailable: PinkhaAuthoringStrings.text("לא ניתן להציג כעת את הקטע המבוקש. פתח את המסמך ונסה שוב.", "The requested excerpt cannot be displayed right now. Open the document and try again.")
+            case .staleDocument: PinkhaHeartAuthoringStrings.text("The document or Space changed. Reopen the writing tools.")
+            case .permissionDenied: PinkhaHeartAuthoringStrings.text("You cannot edit this document.")
+            case .unsavedText: PinkhaHeartAuthoringStrings.text("The latest edit is still saving. Return to the document and try again after it is saved.")
+            case .composingText: PinkhaHeartAuthoringStrings.text("Finish composing the text before exporting.")
+            case .selectExcerpt: PinkhaHeartAuthoringStrings.text("First select an excerpt in the document, then open the writing tools.")
+            case .nativeAnchorUnavailable: PinkhaHeartAuthoringStrings.text("The native anchor service is unavailable in this build.")
+            case .missingAnchor: PinkhaHeartAuthoringStrings.text("The referenced excerpt was deleted. The note body is still available.")
+            case .ambiguousAnchor: PinkhaHeartAuthoringStrings.text("Multiple copies of this anchor were found. Review them in the document.")
+            case .insertionUnconfirmed: PinkhaHeartAuthoringStrings.text("The source insertion could not be confirmed. Check the document before retrying.")
+            case .navigationUnavailable: PinkhaHeartAuthoringStrings.text("The requested excerpt cannot be displayed right now. Open the document and try again.")
             }
         }
     }
@@ -431,7 +441,7 @@ final class PinkhaAuthoringController: ObservableObject {
         try authorizeRead()
     }
 
-    func showNativeMessage(_ text: String, title: String = PinkhaAuthoringStrings.text("מסמך", "Document")) {
+    func showNativeMessage(_ text: String, title: String = PinkhaHeartAuthoringStrings.text("Document")) {
         message = text
         guard let editor, editor.presentedViewController == nil,
               (try? authorizeRead()) != nil else { return }
@@ -439,7 +449,7 @@ final class PinkhaAuthoringController: ObservableObject {
             return
         }
         let alert = UIAlertController(title: title, message: text, preferredStyle: .alert)
-        alert.addAction(UIAlertAction(title: PinkhaAuthoringStrings.text("סגור", "Close"), style: .default))
+        alert.addAction(UIAlertAction(title: PinkhaHeartAuthoringStrings.text("Close"), style: .default))
         editor.present(alert, animated: true)
     }
 
@@ -905,14 +915,14 @@ private struct PinkhaAuthoringExportView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section(tr("מראי מקומות", "Citation format")) {
-                    Picker(tr("שפת הייצוא", "Export language"), selection: languageSelection) {
+                Section(tr("Citation format")) {
+                    Picker(tr("Export language"), selection: languageSelection) {
                         Text("עברית").tag("he"); Text("English").tag("en")
                     }
-                    Picker(tr("תצוגה", "Display"), selection: styleSelection) {
-                        Text(tr("לפי שפה", "Localized")).tag(TorahReferenceFormatStyle.localized)
-                        Text(tr("מראה מקום קנוני", "Canonical")).tag(TorahReferenceFormatStyle.canonical)
-                        Text(tr("כולל ייחוס", "Qualified")).tag(TorahReferenceFormatStyle.qualified)
+                    Picker(tr("Display"), selection: styleSelection) {
+                        Text(tr("Localized")).tag(TorahReferenceFormatStyle.localized)
+                        Text(tr("Canonical")).tag(TorahReferenceFormatStyle.canonical)
+                        Text(tr("Qualified")).tag(TorahReferenceFormatStyle.qualified)
                     }
                 }
                 .disabled(presentation.isExporting)
@@ -921,14 +931,14 @@ private struct PinkhaAuthoringExportView: View {
                     Button("PDF") { export(.pdf) }.accessibilityIdentifier("pinkha.authoring.export.pdf")
                     if presentation.isExporting { ProgressView() }
                     if let url = presentation.resultURL {
-                        ShareLink(item: url) { Label(tr("שמור או שתף", "Save or share"), systemImage: "square.and.arrow.up") }
+                        ShareLink(item: url) { Label(tr("Save or share"), systemImage: "square.and.arrow.up") }
                     }
                     if let message { Text(message).foregroundStyle(.secondary) }
                 }
                 .disabled(presentation.isExporting)
             }
-            .navigationTitle(tr("ייצוא מסמך", "Export document"))
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("סגור", "Close")) { dismiss() } } }
+            .navigationTitle(tr("Export document"))
+            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("Close")) { dismiss() } } }
             .onAppear {
                 guard !didInitializeOptions else { return }
                 didInitializeOptions = true
@@ -983,5 +993,5 @@ private struct PinkhaAuthoringExportView: View {
         }
     }
 
-    private func tr(_ he: String, _ en: String) -> String { PinkhaAuthoringStrings.text(he, en, locale: locale) }
+    private func tr(_ key: String.LocalizationValue) -> String { PinkhaHeartAuthoringStrings.text(key, locale: locale) }
 }

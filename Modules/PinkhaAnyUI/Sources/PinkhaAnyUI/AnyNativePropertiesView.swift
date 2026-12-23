@@ -45,13 +45,13 @@ public struct AnyNativePropertiesView: View {
             List {
                 if model.isLoading && model.snapshot == nil { ProgressView() }
                 if let snapshot = model.snapshot {
-                    Section(AnyUIErrorText.text("סוג המסמך", "Document type")) {
-                        Picker(AnyUIErrorText.text("סוג", "Type"),
+                    Section(AnyNativeDocumentCopy.text("Document type")) {
+                        Picker(AnyNativeDocumentCopy.text("Document type picker label"),
                                selection: Binding(get: { snapshot.currentTypeID },
                                                   set: { id in Task { await model.setType(id) } })) {
                             if !snapshot.catalog.selectableDocumentTypes.contains(where: { $0.id == snapshot.currentTypeID }) {
                                 Text(snapshot.catalog.types.first(where: { $0.id == snapshot.currentTypeID })?.name ??
-                                     AnyUIErrorText.text("הסוג הנוכחי", "Current type"))
+                                     AnyNativeDocumentCopy.text("Current type"))
                                     .tag(snapshot.currentTypeID)
                             }
                             ForEach(snapshot.catalog.selectableDocumentTypes) { type in
@@ -63,9 +63,9 @@ public struct AnyNativePropertiesView: View {
                         .accessibilityValue(Text(snapshot.catalog.types.first(where: { $0.id == snapshot.currentTypeID })?.name ?? snapshot.currentTypeID))
                     }
                     if let source = snapshot.bookmarkSourceRow, let url = snapshot.bookmarkSourceURL {
-                        Section(AnyUIErrorText.text("סימנייה", "Bookmark")) {
+                        Section(AnyNativeDocumentCopy.text("Bookmark")) {
                             Link(destination: url) {
-                                Label(AnyUIErrorText.text("פתיחת האתר", "Open website"),
+                                Label(AnyNativeDocumentCopy.text("Open website"),
                                       systemImage: "arrow.up.right.square")
                             }
                             .disabled(!presentation.isMounted || !canPresentPropertyChild || model.needsReview)
@@ -74,7 +74,7 @@ public struct AnyNativePropertiesView: View {
                         }
                     }
                     if !model.visibleRows.isEmpty {
-                        Section(AnyUIErrorText.text("מאפייני המסמך", "Document properties")) {
+                        Section(AnyNativeDocumentCopy.text("Document properties")) {
                             ForEach(model.visibleRows) { row in propertyRow(row, snapshot: snapshot) }
                         }
                     }
@@ -93,8 +93,8 @@ public struct AnyNativePropertiesView: View {
                 }
                 if model.needsReview {
                     Section {
-                        Text(AnyUIErrorText.text("בדוק את הערכים הנוכחיים לפני שינוי נוסף.", "Review the current values before making another change."))
-                        Button(AnyUIErrorText.text("טעינת הערכים הנוכחיים", "Review current values")) {
+                        Text(AnyNativeDocumentCopy.text("Current values need review"))
+                        Button(AnyNativeDocumentCopy.text("Review current values")) {
                             Task { await model.load(reviewCurrent: true) }
                         }.accessibilityIdentifier("any-native-property-review")
                     }
@@ -102,9 +102,9 @@ public struct AnyNativePropertiesView: View {
                 if importedProperties.isLoading || importedProperties.snapshot != nil || importedProperties.failed {
                     importedPropertySection
                 }
-                if model.isSaving { ProgressView(AnyUIErrorText.text("שומר…", "Saving…")) }
+                if model.isSaving { ProgressView(AnyNativeDocumentCopy.text("Saving…")) }
             }
-            .navigationTitle(AnyUIErrorText.text("מאפיינים", "Properties"))
+            .navigationTitle(AnyNativeDocumentCopy.text("Properties"))
             .accessibilityIdentifier("any-native-properties-list")
             .refreshable {
                 await model.load(reviewCurrent: true)
@@ -113,21 +113,21 @@ public struct AnyNativePropertiesView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {
                     Menu {
-                        Button(AnyUIErrorText.text("בחירת המאפיינים המוצגים", "Choose visible properties"),
+                        Button(AnyNativeDocumentCopy.text("Choose visible properties"),
                                systemImage: "slider.horizontal.3") {
                             guard reservePropertyChild() != nil else { return }
                             showsCustomization = true
                         }
                             .disabled(!canPresentPropertyChild)
                             .accessibilityIdentifier("any-native-property-customize")
-                        Button(AnyUIErrorText.text("ביטול שינוי במאפיינים", "Undo property change"),
+                        Button(AnyNativeDocumentCopy.text("Undo property change"),
                                systemImage: "arrow.uturn.backward") { Task { await model.undoLastChange() } }
                             .disabled(!model.canUndo)
                     } label: { Image(systemName: "ellipsis.circle") }
                         .accessibilityIdentifier("any-native-property-menu")
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(AnyUIErrorText.text("סיום", "Done")) { dismiss() }
+                    Button(AnyNativeDocumentCopy.text("Done")) { dismiss() }
                         .accessibilityIdentifier("any-native-property-close")
                 }
             }
@@ -156,7 +156,7 @@ public struct AnyNativePropertiesView: View {
                         Button {
                             presentation.requestOpenObject(item.objectID, blockID: item.blockID)
                         } label: {
-                            Label(item.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : item.title,
+                            Label(item.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : item.title,
                                   systemImage: item.kind == .note ? "note.text" : "doc.text")
                         }
                         .accessibilityIdentifier("any-native-related-document-" + item.objectID)
@@ -164,7 +164,7 @@ public struct AnyNativePropertiesView: View {
                     .accessibilityIdentifier("any-native-related-documents-list")
                     .navigationTitle(presentation.sourceDocumentsTitle ?? "")
                     .toolbar { ToolbarItem(placement: .confirmationAction) {
-                        Button(AnyUIErrorText.text("סיום", "Done")) { [propertiesID = presentation.propertiesPresentationID] in
+                        Button(AnyNativeDocumentCopy.text("Done")) { [propertiesID = presentation.propertiesPresentationID] in
                             guard propertiesID == presentation.propertiesPresentationID else { return }
                             presentation.sourceDocumentsTitle = nil
                         }
@@ -181,9 +181,9 @@ public struct AnyNativePropertiesView: View {
                    onDismiss: { [propertiesID = presentation.propertiesPresentationID] in
                        releasePropertyChildIfAbsent(in: propertiesID)
                    }) { customization }
-            .alert(AnyUIErrorText.text("מאפיינים", "Properties"),
+            .alert(AnyNativeDocumentCopy.text("Properties"),
                    isPresented: Binding(get: { model.message != nil }, set: { if !$0 { model.message = nil } })) {
-                Button(AnyUIErrorText.text("אישור", "OK"), role: .cancel) { model.message = nil }
+                Button(AnyNativeDocumentCopy.text("OK"), role: .cancel) { model.message = nil }
             } message: { Text(model.message ?? "") }
             .task { model.activate(); await model.load() }
             .task(id: importedReadIdentity) {
@@ -235,20 +235,13 @@ public struct AnyNativePropertiesView: View {
                         .accessibilityIdentifier("any-native-imported-property-" + value.id)
                 }
             } else if importedProperties.failed {
-                Text(AnyNativeImportedPropertyDisplay.text(
-                    "לא ניתן לטעון את הערכים שנקלטו בייבוא.",
-                    "The original imported values could not be loaded.", locale: locale))
-                Button(AnyNativeImportedPropertyDisplay.text("ניסיון נוסף", "Retry", locale: locale)) {
+                Text(AnyNativeImportedPropertyDisplay.text("The original imported values could not be loaded.", locale: locale))
+                Button(AnyNativeImportedPropertyDisplay.text("Retry", locale: locale)) {
                     Task { await importedProperties.load() }
                 }.accessibilityIdentifier("any-native-imported-properties-retry")
             }
         } header: {
-            Text(AnyNativeImportedPropertyDisplay.text(
-                "ערכים שנקלטו בייבוא", "Original imported values", locale: locale))
-        } footer: {
-            Text(AnyNativeImportedPropertyDisplay.text(
-                "הערכים שנקלטו מהמסמך המקורי, לקריאה בלבד.",
-                "Values captured from the original document, read-only.", locale: locale))
+            Text(AnyNativeImportedPropertyDisplay.text("Original imported values · Read only", locale: locale))
         }
         .accessibilityIdentifier("any-native-imported-properties-section")
     }
@@ -306,24 +299,24 @@ public struct AnyNativePropertiesView: View {
     }
 
     private func display(_ row: AnyNativePropertyRow) -> String {
-        guard let value = row.value else { return AnyUIErrorText.text("ללא ערך", "No value") }
+        guard let value = row.value else { return AnyNativeDocumentCopy.text("No value") }
         if let boolean = value.bool {
-            return boolean ? AnyUIErrorText.text("כן", "Yes") : AnyUIErrorText.text("לא", "No")
+            return boolean ? AnyNativeDocumentCopy.text("Yes") : AnyNativeDocumentCopy.text("No")
         }
         return (try? AnyNativePropertyValueCodec.text(value, kind: row.definition.kind)) ??
-            AnyUIErrorText.text("ערך שמור", "Stored value")
+            AnyNativeDocumentCopy.text("Stored value")
     }
 
     private var customization: some View {
         NavigationStack {
             List {
-                Section(AnyUIErrorText.text("מקורות", "Sources")) {
+                Section(AnyNativeDocumentCopy.text("Sources")) {
                     derivedToggle(.sources, title: TorahEditorSession.SearchScope.references.title)
                     derivedToggle(.topics, title: TorahEditorSession.SearchScope.topics.title)
                     derivedToggle(.words, title: TorahEditorSession.SearchScope.words.title)
                 }
                 if let snapshot = model.snapshot {
-                    Section(AnyUIErrorText.text("מאפיינים מוצגים", "Visible properties")) {
+                    Section(AnyNativeDocumentCopy.text("Visible properties")) {
                         ForEach(snapshot.rows) { row in
                             Toggle(row.definition.name, isOn: Binding(get: { row.isVisible }, set: { visible in
                                 Task { await model.setVisibility(.init(property: row.id), visible: visible) }
@@ -334,7 +327,7 @@ public struct AnyNativePropertiesView: View {
                     }
                 }
                 if !model.attachableCollections.isEmpty {
-                    Section(AnyUIErrorText.text("הוספת קבוצת מאפיינים", "Add property collection")) {
+                    Section(AnyNativeDocumentCopy.text("Add property collection")) {
                         ForEach(model.attachableCollections) { collection in
                             Button(collection.name, systemImage: "plus.circle") {
                                 Task { await model.setCollection(collection.id, attached: true) }
@@ -343,7 +336,7 @@ public struct AnyNativePropertiesView: View {
                     }
                 }
                 if !model.removableCollections.isEmpty {
-                    Section(AnyUIErrorText.text("קבוצות מאפיינים מחוברות", "Attached property collections")) {
+                    Section(AnyNativeDocumentCopy.text("Attached property collections")) {
                         ForEach(model.removableCollections) { collection in
                             HStack {
                                 Text(collection.name)
@@ -351,7 +344,7 @@ public struct AnyNativePropertiesView: View {
                                 Button(role: .destructive) {
                                     Task { await model.setCollection(collection.id, attached: false) }
                                 } label: { Image(systemName: "minus.circle") }
-                                    .accessibilityLabel(AnyUIErrorText.text("ניתוק", "Detach") + " " + collection.name)
+                                    .accessibilityLabel(AnyNativeDocumentCopy.text("Detach \(collection.name)"))
                                     .disabled(!model.canWrite)
                             }
                         }
@@ -361,9 +354,9 @@ public struct AnyNativePropertiesView: View {
                 if let message = model.message { Text(message).font(.footnote).foregroundStyle(.secondary) }
             }
             .accessibilityIdentifier("any-native-property-customization-list")
-            .navigationTitle(AnyUIErrorText.text("בחירת מאפיינים", "Choose properties"))
+            .navigationTitle(AnyNativeDocumentCopy.text("Choose properties"))
             .toolbar { ToolbarItem(placement: .confirmationAction) {
-                Button(AnyUIErrorText.text("סיום", "Done")) { showsCustomization = false }
+                Button(AnyNativeDocumentCopy.text("Done")) { showsCustomization = false }
                     .accessibilityIdentifier("any-native-property-customization-close")
             }}
         }
@@ -384,13 +377,13 @@ public struct AnyNativePropertiesView: View {
                     Spacer()
                     Menu {
                         if presentation.torah.canOpenAssociation(item) {
-                            Button(AnyUIErrorText.text("פתיחת מקור", "Open source")) {
+                            Button(AnyNativeDocumentCopy.text("Open source")) {
                                 guard let propertiesID = reservePropertyChild() else { return }
                                 presentation.torah.openDocumentAssociation(item)
                                 releasePropertyChildIfAbsent(in: propertiesID)
                             }.disabled(!canPresentPropertyChild)
                         }
-                        Button(AnyUIErrorText.text("מסמכים מקושרים", "Related documents")) {
+                        Button(AnyNativeDocumentCopy.text("Related documents")) {
                             guard let propertiesID = reservePropertyChild() else { return }
                             if case nil = presentation.requestSourceDocuments(with: item, onFinish: {
                                 releasePropertyChildIfAbsent(in: propertiesID)
@@ -398,7 +391,7 @@ public struct AnyNativePropertiesView: View {
                                 releasePropertyChildIfAbsent(in: propertiesID)
                             }
                         }.disabled(!canPresentPropertyChild)
-                        Button(AnyUIErrorText.text("הסרת קישור", "Unlink"), role: .destructive) {
+                        Button(AnyNativeDocumentCopy.text("Unlink"), role: .destructive) {
                             Task {
                                 do {
                                     _ = try await presentation.torah.unlinkAssociation(
@@ -414,15 +407,15 @@ public struct AnyNativePropertiesView: View {
                         }.disabled(!presentation.canMutate)
                     } label: { Image(systemName: "ellipsis.circle") }
                         .accessibilityIdentifier("any-native-derived-actions-\(item.id)")
-                        .accessibilityLabel(Text(verbatim: AnyUIErrorText.text("פעולות עבור ", "Actions for ")
-                            + TorahAssociationDisplayFormatter.label(for: item, locale: locale)))
+                        .accessibilityLabel(Text(verbatim: AnyNativeDocumentCopy.text(
+                            "Actions for \(TorahAssociationDisplayFormatter.label(for: item, locale: locale))")))
                 }
             }
             Button {
                 guard let propertiesID = reservePropertyChild() else { return }
                 presentation.torah.presentSearch(scope: .document, initialCategory: scope, host: .properties)
                 releasePropertyChildIfAbsent(in: propertiesID)
-            } label: { Label(AnyUIErrorText.text("הוספה", "Add"), systemImage: "plus") }
+            } label: { Label(AnyNativeDocumentCopy.text("Add"), systemImage: "plus") }
                 .disabled(!presentation.canMutate || !canPresentPropertyChild)
         }
     }
@@ -452,7 +445,7 @@ private struct AnyNativePropertyValueEditor: View {
                         TextEditor(text: $text).font(.system(.body, design: .monospaced))
                             .frame(minHeight: 220).focused($focused)
                             .accessibilityIdentifier("any-native-property-value-input")
-                        Text(AnyUIErrorText.text("נתונים מובנים בפורמט JSON", "Structured data in JSON format"))
+                        Text(AnyNativeDocumentCopy.text("Structured data in JSON format"))
                             .font(.caption).foregroundStyle(.secondary)
                     default:
                         TextField(selection.row.definition.name, text: $text, axis: .vertical)
@@ -464,10 +457,9 @@ private struct AnyNativePropertyValueEditor: View {
                 }
                 if selection.row.definition.kind == .datetime {
                     Section {
-                        Text(AnyUIErrorText.text("תאריך ושעה בפורמט ISO 8601, כולל אזור זמן.",
-                                                "Use an ISO 8601 date and time, including its time zone."))
+                        Text(AnyNativeDocumentCopy.text("Use an ISO 8601 date and time, including its time zone."))
                             .font(.footnote).foregroundStyle(.secondary)
-                        Button(AnyUIErrorText.text("התאריך והשעה הנוכחיים", "Use current date and time")) {
+                        Button(AnyNativeDocumentCopy.text("Use current date and time")) {
                             text = ISO8601DateFormatter().string(from: Date())
                         }
                     }
@@ -476,12 +468,12 @@ private struct AnyNativePropertyValueEditor: View {
                     Text(message).font(.footnote).foregroundStyle(.secondary)
                 }
                 if model.needsReview {
-                    Button(AnyUIErrorText.text("בדיקת הערכים הנוכחיים", "Review current values")) {
+                    Button(AnyNativeDocumentCopy.text("Review current values")) {
                         Task { await model.load(reviewCurrent: true); dismiss() }
                     }
                 }
                 if selection.row.value != nil {
-                    Button(AnyUIErrorText.text("ניקוי הערך", "Clear value"), role: .destructive) {
+                    Button(AnyNativeDocumentCopy.text("Clear value"), role: .destructive) {
                         Task {
                             if await model.clearValue(snapshot: selection.snapshot, row: selection.row) { dismiss() }
                         }
@@ -491,10 +483,10 @@ private struct AnyNativePropertyValueEditor: View {
             .navigationTitle(selection.row.definition.name)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(AnyUIErrorText.text("ביטול", "Cancel")) { dismiss() }
+                    Button(AnyNativeDocumentCopy.text("Cancel")) { dismiss() }
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(AnyUIErrorText.text("שמירה", "Save")) {
+                    Button(AnyNativeDocumentCopy.text("Save")) {
                         Task {
                             if await model.setValue(snapshot: selection.snapshot, row: selection.row, text: text) { dismiss() }
                         }

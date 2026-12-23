@@ -57,16 +57,16 @@ public final class AnyStructuralEditorPresentation {
     public var canUndo: Bool { canType && !hasDrafts && lastChangeID != nil && !lastChangeWasUndo }
     public var canRedo: Bool { canType && !hasDrafts && lastChangeID != nil && lastChangeWasUndo }
     public var status: String {
-        if busy { return AnyUIErrorText.text("מתבצעת פעולה…", "Working…") }
-        if isComposing { return AnyUIErrorText.text("הקלדת טקסט", "Entering text") }
-        if requiresDraftReview { return AnyUIErrorText.text("יש לבדוק את הטקסט המקומי לפני ההמשך", "Review the local text before continuing") }
-        if hasDrafts { return AnyUIErrorText.text("טיוטה מקומית", "Local draft") }
+        if busy { return AnyHostCopy.text("Working…") }
+        if isComposing { return AnyHostCopy.text("Entering text") }
+        if requiresDraftReview { return AnyHostCopy.text("Local text needs review") }
+        if hasDrafts { return AnyHostCopy.text("Local draft") }
         switch state {
-        case .absent: return AnyUIErrorText.text("העריכה במסמך הזה עדיין לא הופעלה", "Editing has not been enabled for this document")
-        case .current: return AnyUIErrorText.text("המסמך נבדק", "Document checked")
-        case .pending: return AnyUIErrorText.text("השינוי עדיין לא אושר — יש לבדוק את המצב", "Change not yet confirmed — check status")
-        case .conflict: return AnyUIErrorText.text("השינוי מתנגש עם הגרסה הנוכחית", "The change conflicts with the current version")
-        case .verifiedProvisional: return AnyUIErrorText.text("השינוי אושר בגרסה שנבדקה", "Change confirmed in the checked version")
+        case .absent: return AnyHostCopy.text("Editing disabled")
+        case .current: return AnyHostCopy.text("Document checked")
+        case .pending: return AnyHostCopy.text("Change not yet confirmed — check status")
+        case .conflict: return AnyHostCopy.text("Version conflict")
+        case .verifiedProvisional: return AnyHostCopy.text("Change verified")
         }
     }
 
@@ -141,8 +141,7 @@ public final class AnyStructuralEditorPresentation {
     func reconcile() { run { [native] in try await native.reconcile() } }
     func resume() { run { [native] in try await native.resumePending() } }
     func refresh() {
-        guard !hasDrafts, !hasPending else { message = AnyUIErrorText.text("יש לבדוק את הטקסט המקומי לפני בדיקת שינויים במסמך.",
-                "Review the local text before checking for document changes."); onChange?(); return }
+        guard !hasDrafts, !hasPending else { message = AnyHostCopy.text("Review the local text before checking for document changes."); onChange?(); return }
         run { [native] in try await native.open() }
     }
     func undo(redo: Bool) {
@@ -157,8 +156,7 @@ public final class AnyStructuralEditorPresentation {
     func approveRecoveredDrafts() {
         guard let read, !busy, !hasPending else { return }
         guard drafts.allSatisfy({ id, _ in read.block(id)?.contentSHA256 == bases[id] }) else {
-            message = AnyUIErrorText.text("המסמך השתנה. יש להעתיק את הטקסט המקומי או לבדוק אותו לצד הגרסה הנוכחית.",
-                "The document changed. Copy the local text or review it alongside the current version.")
+            message = AnyHostCopy.text("The document changed. Copy the local text or review it alongside the current version.")
             onChange?(); return
         }
         requiresDraftReview = false; onChange?()
@@ -253,8 +251,7 @@ public final class AnyStructuralEditorPresentation {
         guard case .verifiedProvisional(_, _, let read, let focusID, let offset) = result else { return }
         guard try AnyStructuralKeyboardInput.matchesReadback(read, request: request, focusID: focusID) else {
             requiresDraftReview = !drafts.isEmpty
-            message = AnyUIErrorText.text("השינוי נרשם, אבל הטקסט הנוכחי שונה. יש לבדוק את הגרסה הנוכחית לפני ההמשך.",
-                "The change was recorded, but the current text is different. Review the current version before continuing.")
+            message = AnyHostCopy.text("The change was recorded, but the current text is different. Review the current version before continuing.")
             return
         }
         var next = drafts, nextBases = bases, nextSelections = selections

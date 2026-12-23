@@ -22,6 +22,161 @@ final class SharedHanlinAccountAndProjectionTests: XCTestCase {
     }
 
     @MainActor
+    private final class ExternalLifetime: PinkhaHanlinOwnedExternalLifetime {
+        var failDrain = false
+        func revokeExternalLifetime() {}
+        func drainExternalLifetime() async throws {
+            if failDrain { throw HanlinHostError.staleContext }
+        }
+    }
+
+    @MainActor
+    func testRejectedPublicationKeepsEngineFencedAndAllowsFreshRetry() async throws {
+        let owner = PinkhaHanlinAccountOwner()
+        try await owner.deactivateEngine("anytype")
+        let pending = try owner.prepareEngineActivation("anytype", account: "source")
+        XCTAssertThrowsError(try owner.commitEngineActivation(pending) { throw CancellationError() })
+        XCTAssertFalse(owner.isAvailable(account: "source"))
+        let replaced = try owner.prepareEngineActivation("anytype", account: "source")
+        try owner.accountDidOpen("other")
+        XCTAssertThrowsError(try owner.commitEngineActivation(replaced) { XCTFail("Published retired permit") })
+        let retry = try owner.prepareEngineActivation("anytype", account: "other")
+        try owner.commitEngineActivation(retry) {
+            XCTAssertFalse(owner.isAvailable(account: "other"))
+        }
+        XCTAssertTrue(owner.isAvailable(account: "other"))
+    }
+
+    @MainActor
+    func testPreparedEngineKeepsBothRegistrationPathsClosedUntilCommit() async throws {
+        let owner = PinkhaHanlinAccountOwner()
+        let heart = try Presentation(account: "source")
+        let any = try Presentation(account: "source", app: "anytype-any")
+        let external = ExternalLifetime()
+        XCTAssertThrowsError(try owner.prepareEngineActivation("anytype", account: "source"))
+        try await owner.deactivateEngine("anytype")
+        let pending = try owner.prepareEngineActivation("anytype", account: "source")
+        try owner.accountDidOpen("source")
+        XCTAssertThrowsError(try owner.prepareEngineActivation("anytype", account: "source"))
+        XCTAssertThrowsError(try owner.activateEngine("anytype"))
+        XCTAssertThrowsError(try owner.register(heart))
+        XCTAssertThrowsError(try owner.registerExternalLifetime(external, account: "source"))
+        try owner.register(any)
+        try owner.commitEngineActivation(pending)
+        try owner.register(heart)
+        try owner.registerExternalLifetime(external, account: "source")
+        XCTAssertThrowsError(try owner.commitEngineActivation(pending))
+        XCTAssertTrue(owner.owns(heart))
+        XCTAssertTrue(owner.ownsExternalLifetime(external))
+        XCTAssertTrue(owner.owns(any))
+        XCTAssertEqual(any.invalidations, 0)
+    }
+
+    @MainActor
+    func testAbortedOrSupersededActivationCannotAdmitOrCancelItsSuccessor() async throws {
+        let owner = PinkhaHanlinAccountOwner()
+        try await owner.deactivateEngine("anytype")
+        let first = try owner.prepareEngineActivation("anytype", account: "source")
+        owner.abortEngineActivation(first)
+        XCTAssertFalse(owner.isAvailable(account: "source"))
+        let second = try owner.prepareEngineActivation("anytype", account: "source")
+        try await owner.deactivateEngine("anytype")
+        let current = try owner.prepareEngineActivation("anytype", account: "source")
+        owner.abortEngineActivation(first)
+        XCTAssertThrowsError(try owner.commitEngineActivation(first))
+        XCTAssertThrowsError(try owner.commitEngineActivation(second))
+        XCTAssertFalse(owner.isAvailable(account: "source"))
+        try owner.commitEngineActivation(current)
+        XCTAssertTrue(owner.isAvailable(account: "source"))
+    }
+
+    @MainActor
+    func testAccountReplacementInvalidatesPreparedActivationAcrossAwait() async throws {
+        let owner = PinkhaHanlinAccountOwner()
+        try await owner.deactivateEngine("anytype")
+        let pending = try owner.prepareEngineActivation("anytype", account: "source")
+        try await owner.closeAccount("source", removeData: false)
+        try owner.accountDidOpen("source")
+        XCTAssertThrowsError(try owner.commitEngineActivation(pending))
+        XCTAssertFalse(owner.isAvailable(account: "source"))
+        try owner.activateEngine("anytype")
+        XCTAssertTrue(owner.isAvailable(account: "source"))
+    }
+
+    @MainActor
+    func testReopeningAfterPreparationRejectsOldAdmissionAndAllowsFreshAttempt() async throws {
+        let owner = PinkhaHanlinAccountOwner()
+        let heart = try Presentation(account: "source")
+        let external = ExternalLifetime()
+        try await owner.deactivateEngine("anytype")
+        try await owner.closeAccount("source", removeData: false)
+        let waiting = try owner.prepareEngineActivation("anytype", account: "source")
+        try owner.accountDidOpen("source")
+        XCTAssertThrowsError(try owner.commitEngineActivation(waiting))
+        XCTAssertThrowsError(try owner.register(heart))
+        XCTAssertThrowsError(try owner.registerExternalLifetime(external, account: "source"))
+
+        let fresh = try owner.prepareEngineActivation("anytype", account: "source")
+        try owner.accountDidOpen("source")
+        owner.abortEngineActivation(waiting)
+        try owner.commitEngineActivation(fresh)
+        try owner.register(heart)
+        try owner.registerExternalLifetime(external, account: "source")
+    }
+
+    @MainActor
+    func testReplacementOnlySupersedesThePublishingEngineReservation() async throws {
+        let owner = PinkhaHanlinAccountOwner()
+        try await owner.deactivateEngine("anytype")
+        try await owner.deactivateEngine("anytype-any")
+        let heart = try owner.prepareEngineActivation("anytype", account: "source")
+        let any = try owner.prepareEngineActivation("anytype-any", account: "source")
+        try owner.accountDidOpen("replacement")
+        XCTAssertThrowsError(try owner.commitEngineActivation(heart))
+        XCTAssertFalse(owner.isAvailable(account: "replacement"))
+        try owner.commitEngineActivation(any)
+        XCTAssertTrue(owner.isAvailable(account: "source", app: "anytype-any"))
+        let fresh = try owner.prepareEngineActivation("anytype", account: "replacement")
+        try owner.commitEngineActivation(fresh)
+        XCTAssertTrue(owner.isAvailable(account: "replacement"))
+    }
+
+    @MainActor
+    func testCancelledCommitConsumesReservationWithoutAdmittingWork() async throws {
+        let owner = PinkhaHanlinAccountOwner()
+        try await owner.deactivateEngine("anytype")
+        let pending = try owner.prepareEngineActivation("anytype", account: "source")
+        let commit = Task { @MainActor in
+            withUnsafeCurrentTask { $0?.cancel() }
+            try owner.commitEngineActivation(pending)
+        }
+        do {
+            try await commit.value
+            XCTFail("Expected cancellation")
+        } catch is CancellationError {}
+        XCTAssertFalse(owner.isAvailable(account: "source"))
+        XCTAssertThrowsError(try owner.commitEngineActivation(pending))
+        let next = try owner.prepareEngineActivation("anytype", account: "source")
+        try owner.commitEngineActivation(next)
+        XCTAssertTrue(owner.isAvailable(account: "source"))
+    }
+
+    @MainActor
+    func testFailedExternalDrainPreventsPreparationForThatEngine() async throws {
+        let owner = PinkhaHanlinAccountOwner()
+        let external = ExternalLifetime()
+        external.failDrain = true
+        try owner.registerExternalLifetime(external, account: "source")
+        do {
+            try await owner.deactivateEngine("anytype")
+            XCTFail("Expected the external drain to fail")
+        } catch HanlinHostError.staleContext {}
+        XCTAssertThrowsError(try owner.prepareEngineActivation("anytype", account: "source"))
+        XCTAssertThrowsError(try owner.activateEngine("anytype"))
+        XCTAssertTrue(owner.isAvailable(account: "source", app: "anytype-any"))
+    }
+
+    @MainActor
     func testSharedAccountOwnerOnlyRevokesOriginalAccount() async throws {
         let first = try Presentation(account: "test-a-" + UUID().uuidString)
         let second = try Presentation(account: "test-b-" + UUID().uuidString)
@@ -94,6 +249,7 @@ final class SharedHanlinAccountAndProjectionTests: XCTestCase {
         XCTAssertFalse(owner.isAvailable(account: "new-source", app: "anytype"))
         XCTAssertThrowsError(try owner.activateEngine("anytype"))
         XCTAssertThrowsError(try owner.register(heart))
+        XCTAssertThrowsError(try owner.prepareEngineActivation("anytype", account: "source"))
         release.resume()
         try await closing.value
         XCTAssertTrue(finished)

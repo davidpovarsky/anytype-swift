@@ -44,8 +44,8 @@ struct PinkhaRevisionHistoryView: View {
                 if let message { Section { Text(message).foregroundStyle(.secondary) } }
                 restoreStatus
                 editionNameRemovalStatus
-                Section(title("מהדורות", "Editions")) {
-                    Button(title("שמור מהדורה נוכחית", "Name current edition")) {
+                Section(title("Editions")) {
+                    Button(title("Name current edition")) {
                         presentNaming(.current)
                     }
                     .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
@@ -62,16 +62,16 @@ struct PinkhaRevisionHistoryView: View {
                             }
                             .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)
                             Spacer()
-                            Button(title("שחזר", "Restore")) { prepareRestore(edition.nativeRevisionID) }
+                            Button(title("Restore")) { prepareRestore(edition.nativeRevisionID) }
                                 .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
                             editionNameRemovalControl(edition)
                         }
                     }
                 }
-                Section(title("השוואת נוסחים", "Compare revisions")) {
-                    revisionPicker(title("לפני", "Before"), selection: $previous)
-                    revisionPicker(title("אחרי", "After"), selection: $current)
-                    Button(title("השווה", "Compare")) {
+                Section(title("Compare revisions")) {
+                    revisionPicker(title("Before"), selection: $previous)
+                    revisionPicker(title("After"), selection: $current)
+                    Button(title("Compare")) {
                         compareSelectedRevisions()
                     }
                     .disabled(model.busy || previous.isEmpty || current.isEmpty || previous == current)
@@ -82,9 +82,9 @@ struct PinkhaRevisionHistoryView: View {
                         ForEach(changes) { change in
                             VStack(alignment: .leading, spacing: 8) {
                                 if let before = change.before {
-                                    Label(title("לפני", "Before"), systemImage: "minus.circle").font(.caption)
+                                    Label(title("Before"), systemImage: "minus.circle").font(.caption)
                                     Text(before).textSelection(.enabled)
-                                    Button(title("פתיחת הבלוק במהדורת לפני", "Open block in before revision"),
+                                    Button(title("Open block in before revision"),
                                            systemImage: "doc.text.magnifyingglass") {
                                         previewComparedBlock(change.id, side: .before, displayedPair: displayedPair)
                                     }
@@ -94,9 +94,9 @@ struct PinkhaRevisionHistoryView: View {
                                     .accessibilityIdentifier("pinkha.history.change.before.\(change.id)")
                                 }
                                 if let after = change.after {
-                                    Label(title("אחרי", "After"), systemImage: "plus.circle").font(.caption)
+                                    Label(title("After"), systemImage: "plus.circle").font(.caption)
                                     Text(after).textSelection(.enabled)
-                                    Button(title("פתיחת הבלוק במהדורת אחרי", "Open block in after revision"),
+                                    Button(title("Open block in after revision"),
                                            systemImage: "doc.text.magnifyingglass") {
                                         previewComparedBlock(change.id, side: .after, displayedPair: displayedPair)
                                     }
@@ -105,13 +105,13 @@ struct PinkhaRevisionHistoryView: View {
                                     .disabled(model.busy)
                                     .accessibilityIdentifier("pinkha.history.change.after.\(change.id)")
                                 }
-                                if change.moved { Label(title("המיקום השתנה", "Position changed"), systemImage: "arrow.up.arrow.down").font(.caption) }
+                                if change.moved { Label(title("Position changed"), systemImage: "arrow.up.arrow.down").font(.caption) }
                             }
                             .accessibilityIdentifier("pinkha.history.change.\(change.id)")
                         }
                     }
                 }
-                Section(title("היסטוריה מקורית", "Native history")) {
+                Section(title("Native history")) {
                     ForEach(model.versions, id: \.byteID) { revision in
                         HStack {
                             Button { previewRevision = PinkhaRevisionPreview(revisionID: revision.id) } label: {
@@ -120,16 +120,16 @@ struct PinkhaRevisionHistoryView: View {
                             .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)
                             Spacer()
                             Menu {
-                                Button(title("תן שם למהדורה", "Name edition")) {
+                                Button(title("Name edition")) {
                                     presentNaming(.revision(revision.id))
                                 }
-                                Button(title("שחזר", "Restore")) { prepareRestore(revision.id) }
+                                Button(title("Restore")) { prepareRestore(revision.id) }
                             } label: { Image(systemName: "ellipsis.circle") }
                             .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
                         }
                     }
                     if model.canLoadOlderHistory {
-                        Button(title("טען מהדורות קודמות", "Load older revisions")) {
+                        Button(title("Load older revisions")) {
                             run { try await model.loadOlderHistory() }
                         }
                         .disabled(model.busy || model.isLoadingOlderHistory)
@@ -138,10 +138,10 @@ struct PinkhaRevisionHistoryView: View {
                 }
                 if model.busy { ProgressView() }
             }
-            .navigationTitle(title("מהדורות והיסטוריה", "Editions and history"))
+            .navigationTitle(title("Editions and history"))
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(title("סגור", "Close")) {
+                    Button(title("Close")) {
                         guard !naming.isSubmitting, !restoration.isRestoring,
                               !model.isEditionNameRemovalActive else { return }
                         dismiss()
@@ -155,25 +155,25 @@ struct PinkhaRevisionHistoryView: View {
                 }
             }
             .sheet(isPresented: namingIsPresented) { namingForm }
-            .confirmationDialog(title("לשחזר את המהדורה?", "Restore this edition?"),
+            .confirmationDialog(title("Restore this edition?"),
                                 isPresented: $showsRestoreConfirmation, titleVisibility: .visible) {
-                Button(title("שמור נקודת חזרה ושחזר", "Keep recovery point and restore"), role: .destructive) {
+                Button(title("Keep recovery point and restore"), role: .destructive) {
                     restorePreparedEdition()
                 }
-                Button(title("ביטול", "Cancel"), role: .cancel) { cancelPreparedRestore() }
+                Button(title("Cancel"), role: .cancel) { cancelPreparedRestore() }
             } message: {
                 if let plan = restoration.plan {
                     Text(restoreConfirmationText(plan))
                 }
             }
-            .confirmationDialog(title("להסיר את שם המהדורה?", "Remove this edition name?"),
+            .confirmationDialog(title("Remove this edition name?"),
                                 isPresented: editionNameRemovalIsPresented(removalReview),
                                 titleVisibility: .visible) {
                 if let removalReview {
-                    Button(title("הסר את השם", "Remove name"), role: .destructive) {
+                    Button(title("Remove name"), role: .destructive) {
                         removeEditionName(removalReview)
                     }
-                    Button(title("ביטול", "Cancel"), role: .cancel) {
+                    Button(title("Cancel"), role: .cancel) {
                         model.cancelEditionNameRemovalConfirmation(
                             removalReview, presentationID: editionNameRemovalPresentationID)
                     }
@@ -189,7 +189,7 @@ struct PinkhaRevisionHistoryView: View {
                     .id(revision.id)
                     .toolbar {
                         ToolbarItem(placement: .cancellationAction) {
-                            Button(title("סגור", "Close")) { previewRevision = nil }
+                            Button(title("Close")) { previewRevision = nil }
                         }
                     }
                 }
@@ -222,14 +222,14 @@ struct PinkhaRevisionHistoryView: View {
 
     private func editionNameRemovalControl(_ edition: PinkhaRevisionBookmark) -> some View {
         Menu {
-            Button(title("הסרת שם המהדורה", "Remove edition name"), role: .destructive) {
+            Button(title("Remove edition name"), role: .destructive) {
                 prepareEditionNameRemoval(edition)
             }
         } label: {
             Image(systemName: "bookmark.slash")
         }
         .disabled(!model.canPrepareEditionNameRemoval)
-        .accessibilityLabel(title("הסרת שם המהדורה: ", "Remove edition name: ") + edition.name)
+        .accessibilityLabel(title("Remove edition name: \(edition.name)"))
         .accessibilityIdentifier("pinkha.history.removeName.\(edition.id)")
     }
 
@@ -276,55 +276,48 @@ struct PinkhaRevisionHistoryView: View {
         let bookmark = review.bookmark
         let date = bookmark.createdAt.formatted(
             Date.FormatStyle(date: .numeric, time: .shortened).locale(locale))
-        return title("שם המהדורה: ", "Edition name: ") + bookmark.name
-            + "\n" + title("תאריך השם: ", "Name date: ") + date
-            + "\n" + title("מזהה המהדורה המקורית: ", "Native revision ID: ") + bookmark.nativeRevisionID
-            + "\n\n" + title("יוסר רק השם שנבחר. המהדורה עצמה נשמרת בהיסטוריה המקורית.",
-                             "Only the selected name will be removed. The revision itself remains in native history.")
+        return title("Edition name: \(bookmark.name)")
+            + "\n" + title("Name date: \(date)")
+            + "\n" + title("Native revision ID: \(bookmark.nativeRevisionID)")
+            + "\n\n" + title("Only the selected name will be removed. The revision itself remains in native history.")
     }
 
     @ViewBuilder
     private var editionNameRemovalStatus: some View {
         if let review = model.editionNameRemoval.review,
            model.isEditionNameRemovalActive || model.editionNameRemoval.outcome != nil {
-            Section(title("הסרת שם מהדורה", "Edition name removal")) {
+            Section(title("Edition name removal")) {
                 Text(review.bookmark.name).textSelection(.enabled)
                     .accessibilityIdentifier("pinkha.history.removeName.selected")
-                Text(title("מזהה המהדורה המקורית: ", "Native revision ID: ")
-                     + review.bookmark.nativeRevisionID)
+                Text(title("Native revision ID: \(review.bookmark.nativeRevisionID)"))
                     .font(.caption).textSelection(.enabled)
                 if model.editionNameRemoval.isRemoving {
-                    ProgressView(title("מסיר את השם שנבחר…", "Removing the selected name…"))
+                    ProgressView(title("Removing the selected name…"))
                         .accessibilityIdentifier("pinkha.history.removeName.active")
                 }
                 if let outcome = model.editionNameRemoval.outcome {
                     switch outcome {
                     case .acknowledged:
-                        Text(title("התקבל אישור להסרת השם. המהדורה המקורית נשמרת בהיסטוריה.",
-                                   "Removal of the name was acknowledged. The native revision remains in history."))
+                        Text(title("Removal of the name was acknowledged. The native revision remains in history."))
                             .accessibilityIdentifier("pinkha.history.removeName.acknowledged")
                     case .notStarted:
-                        Text(title("פעולת הסרת השם לא התחילה. רענן את רשימת השמות לפני בחירה נוספת.",
-                                   "The name removal did not start. Refresh the names list before choosing again."))
+                        Text(title("The name removal did not start. Refresh the names list before choosing again."))
                             .accessibilityIdentifier("pinkha.history.removeName.notStarted")
                     case .unconfirmed:
-                        Text(title("לא התקבל אישור להסרת השם. ייתכן שהשם כבר הוסר. רענן את הרשימה לפני פעולה נוספת.",
-                                   "Removal of the name was not confirmed. The name may already have been removed. Refresh the list before another action."))
+                        Text(title("Removal of the name was not confirmed. The name may already have been removed. Refresh the list before another action."))
                             .accessibilityIdentifier("pinkha.history.removeName.unconfirmed")
                     }
                 }
                 if model.editionNameRemoval.isRefreshing {
-                    ProgressView(title("מרענן את רשימת השמות…", "Refreshing the names list…"))
+                    ProgressView(title("Refreshing the names list…"))
                         .accessibilityIdentifier("pinkha.history.removeName.refreshing")
                 } else if model.editionNameRemoval.requiresRefresh {
-                    Text(title("הרשימה המוצגת עדיין לא אומתה לאחר הפעולה. הרענון קורא את הרשימה בלבד.",
-                               "The displayed list has not yet been verified after this action. Refresh only reads the list."))
+                    Text(title("The displayed list has not yet been verified after this action. Refresh only reads the list."))
                         .font(.caption).foregroundStyle(.secondary)
                         .accessibilityIdentifier("pinkha.history.removeName.refreshRequired")
                 }
                 if model.editionNameRemoval.selectedNameIsPresentAfterRefresh == true {
-                    Text(title("השם מופיע כעת ברשימה העדכנית. פעולה מקורית אחרת עשויה לשמור אותו שוב; לא תבוצע הסרה נוספת באופן אוטומטי.",
-                               "The name is present in the current list. Another original operation may have saved it again; no further removal is automatic."))
+                    Text(title("The name is present in the current list. Another original operation may have saved it again; no further removal is automatic."))
                         .font(.caption).foregroundStyle(.secondary)
                         .accessibilityIdentifier("pinkha.history.removeName.presentAfterRefresh")
                 }
@@ -333,7 +326,7 @@ struct PinkhaRevisionHistoryView: View {
                         .accessibilityIdentifier("pinkha.history.removeName.error")
                 }
                 if model.editionNameRemoval.canRefresh {
-                    Button(title("רענון רשימת השמות", "Refresh names list")) {
+                    Button(title("Refresh names list")) {
                         refreshEditionNames(review)
                     }
                     .disabled(model.busy)
@@ -347,23 +340,18 @@ struct PinkhaRevisionHistoryView: View {
         if let failure = error as? PinkhaNativeRevisionController.EditionNameRemovalFailure {
             switch failure {
             case .changedReview:
-                return title("השם או הקשר המסמך השתנו. רענן את רשימת המהדורות ובחר שוב.",
-                             "The name or document context changed. Refresh the editions list and choose again.")
+                return title("The name or document context changed. Refresh the editions list and choose again.")
             case .refreshRequired:
-                return title("יש לרענן את רשימת השמות לפני פעולה נוספת.",
-                             "Refresh the names list before another action.")
+                return title("Refresh the names list before another action.")
             }
         }
         switch error as? PinkhaRevisionError {
         case .permissionDenied:
-            return title("אין כעת הרשאה לשנות את שמות המהדורות במסמך.",
-                         "This document does not currently permit changing edition names.")
+            return title("This document does not currently permit changing edition names.")
         case .unsupportedMetadata:
-            return title("לא ניתן לעדכן בבטחה את רשימת השמות בפורמט הקיים.",
-                         "The existing names format cannot be safely updated.")
+            return title("The existing names format cannot be safely updated.")
         default:
-            return title("בדיקת רשימת השמות לא הושלמה. נסה לרענן אותה או לפתוח שוב את ההיסטוריה.",
-                         "The names list could not be verified. Refresh it or reopen history.")
+            return title("The names list could not be verified. Refresh it or reopen history.")
         }
     }
 
@@ -386,38 +374,36 @@ struct PinkhaRevisionHistoryView: View {
         } else {
             label = ""
         }
-        let target = title("מהדורת יעד: ", "Target revision: ")
-            + (label.isEmpty ? plan.targetID : label + "\n" + plan.targetID)
+        let targetDetails = label.isEmpty ? plan.targetID : label + "\n" + plan.targetID
+        let target = title("Target revision: \(targetDetails)")
         return target + "\n\n"
-            + title("תישמר הפניה למהדורה הנוכחית בהיסטוריה המקורית כנקודת חזרה. אם המסמך השתנה, השחזור ייעצר.",
-                    "A reference to the current native revision is kept as a recovery point. If the document changed, restoration stops.")
+            + title("A reference to the current native revision is kept as a recovery point. If the document changed, restoration stops.")
     }
 
     @ViewBuilder
     private var restoreStatus: some View {
         if let plan = restoration.plan, restoration.isRestoring || restoration.outcome != nil {
-            Section(title("שחזור מהדורה", "Revision restore")) {
+            Section(title("Revision restore")) {
                 if let choice = model.comparisonChoices(selectedIDs: [plan.targetID])
                     .first(where: { $0.byteID == Data(plan.targetID.utf8) }) {
                     revisionLabel(choice)
                 }
-                Text(title("מזהה מהדורת היעד: ", "Target revision ID: ") + plan.targetID)
+                Text(title("Target revision ID: \(plan.targetID)"))
                     .font(.caption).textSelection(.enabled)
                     .accessibilityIdentifier("pinkha.history.restore.target")
                 if restoration.isRestoring {
-                    ProgressView(title("משחזר את המהדורה שנבחרה…", "Restoring the selected revision…"))
+                    ProgressView(title("Restoring the selected revision…"))
                         .accessibilityIdentifier("pinkha.history.restore.active")
                 } else if let outcome = restoration.outcome {
                     switch outcome {
                     case .acknowledged:
-                        Text(title("התקבל אישור לשחזור המהדורה.", "The revision restore was acknowledged."))
+                        Text(title("The revision restore was acknowledged."))
                             .accessibilityIdentifier("pinkha.history.restore.acknowledged")
                     case .notStarted:
-                        Text(title("פעולת השחזור לא נשלחה.", "The restore operation was not sent."))
+                        Text(title("The restore operation was not sent."))
                             .accessibilityIdentifier("pinkha.history.restore.notStarted")
                     case .unconfirmed:
-                        Text(title("לא התקבל אישור מלא לשחזור. ייתכן שהנוסח כבר הוחלף. בדוק את המסמך ואת ההיסטוריה לפני פעולה נוספת.",
-                                   "Restoration was not fully confirmed. The document may already have changed. Review the document and its history before another action."))
+                        Text(title("Restoration was not fully confirmed. The document may already have changed. Review the document and its history before another action."))
                             .accessibilityIdentifier("pinkha.history.restore.unconfirmed")
                     }
                     if let restoreMessage {
@@ -425,7 +411,7 @@ struct PinkhaRevisionHistoryView: View {
                     }
                     if let recovery = model.recoveryRevisionID,
                        recovery.utf8.elementsEqual(plan.currentID.utf8) {
-                        Button(title("צפה במהדורה שלפני הפעולה", "View the revision before this action")) {
+                        Button(title("View the revision before this action")) {
                             previewRevision = PinkhaRevisionPreview(revisionID: recovery)
                         }
                         .accessibilityIdentifier("pinkha.history.restore.previous")
@@ -444,8 +430,8 @@ struct PinkhaRevisionHistoryView: View {
     private var namingForm: some View {
         NavigationStack {
             Form {
-                Section(title("שם המהדורה", "Edition name")) {
-                    TextField(title("שם", "Name"), text: Binding(
+                Section {
+                    TextField(title("Name"), text: Binding(
                         get: { naming.name },
                         set: { _ = naming.updateName($0) }))
                         .focused($namingFieldFocused)
@@ -453,15 +439,12 @@ struct PinkhaRevisionHistoryView: View {
                         .onSubmit { submitNaming() }
                         .disabled(naming.isSubmitting)
                         .accessibilityIdentifier("pinkha.history.naming.text")
-                    Text(title("עד 120 תווים. השם מתייחס למהדורה בהיסטוריה המקורית.",
-                               "Up to 120 characters. The name refers to a revision in native history."))
-                        .font(.caption).foregroundStyle(.secondary)
                 }
                 if let target = naming.target {
-                    Section(title("מהדורה", "Revision")) {
+                    Section(title("Revision")) {
                         switch target {
                         case .current:
-                            Text(title("הנוסח הנוכחי שנשמר בהיסטוריה", "Current text saved in native history"))
+                            Text(title("Current text saved in native history"))
                         case .revision(let id):
                             if let choice = model.comparisonChoices(selectedIDs: [id])
                                 .first(where: { $0.byteID == Data(id.utf8) }) {
@@ -477,26 +460,25 @@ struct PinkhaRevisionHistoryView: View {
                         Text(namingMessage).foregroundStyle(.secondary)
                             .accessibilityIdentifier("pinkha.history.naming.error")
                         if naming.hasFailedAcknowledgement {
-                            Text(title("השם שהקלדת נשמר כאן. אם השמירה הושלמה לפני התקלה, הוא עשוי כבר להופיע ברשימת המהדורות.",
-                                       "Your entered name is kept here. If saving finished before the error, it may already appear in the editions list."))
+                            Text(title("Your entered name is kept here. If saving finished before the error, it may already appear in the editions list."))
                                 .font(.caption).foregroundStyle(.secondary)
                         }
                     }
                 }
                 if naming.isSubmitting {
-                    ProgressView(title("שומר את השם…", "Saving name…"))
+                    ProgressView(title("Saving name…"))
                         .accessibilityIdentifier("pinkha.history.naming.saving")
                 }
             }
-            .navigationTitle(title("שם המהדורה", "Edition name"))
+            .navigationTitle(title("Edition name"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(title("ביטול", "Cancel")) { _ = naming.dismiss() }
+                    Button(title("Cancel")) { _ = naming.dismiss() }
                         .disabled(naming.isSubmitting)
                 }
                 ToolbarItem(placement: .confirmationAction) {
-                    Button(title("שמירה", "Save")) { submitNaming() }
+                    Button(title("Save")) { submitNaming() }
                         .disabled(!naming.canSubmit || model.busy)
                         .accessibilityIdentifier("pinkha.history.naming.save")
                 }
@@ -556,7 +538,7 @@ struct PinkhaRevisionHistoryView: View {
                 selection.wrappedValue = value
             })
         return Picker(label, selection: byteSelection) {
-            Text(title("בחר מהדורה", "Choose a revision")).tag(Data())
+            Text(title("Choose a revision")).tag(Data())
             ForEach(choices, id: \.byteID) { choice in
                 revisionLabel(choice).tag(choice.byteID)
             }
@@ -580,21 +562,20 @@ struct PinkhaRevisionHistoryView: View {
     private var comparisonStatus: some View {
         switch comparison.phase(for: comparisonPair) {
         case .notCompared:
-            Text(title("טרם הושווה", "Not compared"))
+            Text(title("Not compared"))
                 .font(.caption).foregroundStyle(.secondary)
                 .accessibilityIdentifier("pinkha.history.comparison.notCompared")
         case .loading:
-            Text(title("משווה את המהדורות שנבחרו…", "Comparing the selected revisions…"))
+            Text(title("Comparing the selected revisions…"))
                 .font(.caption).foregroundStyle(.secondary)
         case .completed:
             if comparison.changes(for: comparisonPair)?.isEmpty == true {
-                Text(title("לא נמצאו הבדלי טקסט או סדר בלוקים בין המהדורות שנבחרו.",
-                           "No text or block-order differences were found between the selected revisions."))
+                Text(title("No text or block-order differences were found between the selected revisions."))
                     .foregroundStyle(.secondary)
                     .accessibilityIdentifier("pinkha.history.comparison.noChanges")
             }
         case .failed:
-            Text(comparisonMessage ?? title("ההשוואה לא הושלמה. נסה שוב.", "Comparison did not complete. Try again."))
+            Text(comparisonMessage ?? title("Comparison did not complete. Try again."))
                 .foregroundStyle(.secondary)
                 .accessibilityIdentifier("pinkha.history.comparison.failed")
         }
@@ -700,7 +681,7 @@ struct PinkhaRevisionHistoryView: View {
             do {
                 try Task.checkCancellation()
                 guard restoration.markOriginalOperationStarted(request) else { throw CancellationError() }
-                try await model.restoreConfirmed(plan, recoveryName: title("לפני שחזור", "Before restore"))
+                try await model.restoreConfirmed(plan, recoveryName: title("Before restore"))
                 // The original per-call return is the only acknowledgement.
                 // Do not reverse it with a cancellation check after its return.
                 if restoration.acknowledge(request) { restorePlan = nil }
@@ -715,21 +696,19 @@ struct PinkhaRevisionHistoryView: View {
 
     private func restoreFailureMessage(_ error: Error) -> String {
         if error is CancellationError {
-            return title("האישור לפעולת השחזור לא הושלם.", "The restore acknowledgement did not complete.")
+            return title("The restore acknowledgement did not complete.")
         }
         switch error as? PinkhaRevisionError {
         case .currentRevisionNotDurable:
-            return title("המהדורה הנוכחית עדיין אינה זמינה בהיסטוריה.",
-                         "The current revision is not yet available in native history.")
+            return title("The current revision is not yet available in native history.")
         case .documentChanged:
-            return title("המסמך השתנה במהלך בדיקת השחזור.", "The document changed during restore validation.")
+            return title("The document changed during restore validation.")
         case .permissionDenied:
-            return title("אין כעת הרשאה לבצע את הפעולה במסמך.", "This document does not currently permit the action.")
+            return title("This document does not currently permit the action.")
         case .restoreUnconfirmed:
-            return title("לא ניתן לאמת שהמסמך תואם למהדורה שנבחרה.",
-                         "The document could not be verified against the selected revision.")
+            return title("The document could not be verified against the selected revision.")
         default:
-            return title("פעולת השחזור לא הושלמה באישור מלא.", "The restore operation did not return full confirmation.")
+            return title("The restore operation did not return full confirmation.")
         }
     }
 
@@ -744,27 +723,25 @@ struct PinkhaRevisionHistoryView: View {
         }
     }
 
-    private func title(_ hebrew: String, _ english: String) -> String {
-        locale.language.languageCode?.identifier == "he" ? hebrew : english
+    private func title(_ key: String.LocalizationValue) -> String {
+        String(localized: key, table: "PinkhaRevisionHistory", bundle: .main, locale: locale)
     }
 
     private func errorMessage(_ error: Error) -> String {
         switch error as? PinkhaRevisionError {
         case .currentRevisionNotDurable:
-            return title("העריכות האחרונות עדיין אינן זמינות בהיסטוריה. נסה שוב לאחר שהשמירה תסתיים.",
-                         "The latest edits are not available in native history yet. Try again after saving finishes.")
+            return title("The latest edits are not available in native history yet. Try again after saving finishes.")
         case .documentChanged:
-            return title("המסמך השתנה. לא בוצע שחזור; בדוק שוב את המהדורה.", "The document changed. No restore was performed; review the edition again.")
+            return title("The document changed. No restore was performed; review the edition again.")
         case .invalidName:
-            return title("הזן שם באורך של עד 120 תווים.", "Enter a name of up to 120 characters.")
+            return title("Enter a name of up to 120 characters.")
         case .permissionDenied:
-            return title("אין הרשאה לשנות את המסמך הזה.", "You do not have permission to change this document.")
+            return title("You do not have permission to change this document.")
         default:
             if let recovery = model.recoveryRevisionID {
-                return title("לא ניתן לאמת את הפעולה. נקודת החזרה בהיסטוריה: ", "The operation could not be verified. Native recovery revision: ") + recovery
+                return title("The operation could not be verified. Native recovery revision: \(recovery)")
             }
-            return title("לא ניתן להשלים את הפעולה כרגע. המהדורות המקוריות נשמרו.",
-                         "Unable to finish this operation now. The original revisions have been retained.")
+            return title("Unable to finish this operation now. The original revisions have been retained.")
         }
     }
 }

@@ -49,21 +49,16 @@ struct PinkhaDocumentLinkOccurrencesView: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             Button(action: close) {
-                Label(text("כל הקישורים", "All links"), systemImage: "list.bullet")
+                Label(text("All links"), systemImage: "list.bullet")
                     .frame(minHeight: 44)
             }
             .buttonStyle(.plain)
             .accessibilityIdentifier("pinkha.authoring.links.destinations.close")
             .padding(.horizontal, 16)
 
-            Text(text("קישורים לפי מסמך יעד", "Links by destination"))
+            Text(text("Links by destination"))
                 .font(.headline)
                 .accessibilityAddTraits(.isHeader)
-                .padding(.horizontal, 16)
-            Text(text("קישורים שנטענו במסמך הנוכחי בלבד. כל מופע נשמר לפי סדרו במסמך.",
-                      "Links loaded in the current document only. Every occurrence keeps its document order."))
-                .font(.caption)
-                .foregroundStyle(Color.Text.secondary)
                 .padding(.horizontal, 16)
 
             if let group = review.selectedGroup {
@@ -86,7 +81,7 @@ struct PinkhaDocumentLinkOccurrencesView: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     if items.isEmpty {
-                        Text(text("אין קישורים טעונים במסמך.", "No links are loaded in this document."))
+                        Text(text("No links are loaded in this document."))
                             .font(.caption).padding(16)
                     }
                     ForEach(review.projection.groups) { group in
@@ -112,8 +107,7 @@ struct PinkhaDocumentLinkOccurrencesView: View {
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(groupLabel(group))
-                        .accessibilityHint(text("בחירת יעד ועיון בכל מופעי הקישור אליו",
-                                                "Choose a destination and review every link occurrence"))
+                        .accessibilityHint(text("Choose a destination and review every link occurrence"))
                         .accessibilityIdentifier("pinkha.authoring.links.destination.\(group.id)")
                         .pinkhaSidebarKeyboardRow(id: rowID, orderedIDs: ids, focus: $keyboardFocusedID) {
                             proxy.scrollTo($0, anchor: .center)
@@ -123,7 +117,7 @@ struct PinkhaDocumentLinkOccurrencesView: View {
                     }
                 }
             }
-            .pinkhaSidebarRotor(text("יעדי הקישורים", "Link destinations"), items: items,
+            .pinkhaSidebarRotor(text("Link destinations"), items: items,
                                 namespace: rotorNamespace) { proxy.scrollTo($0, anchor: .center) }
         }
     }
@@ -131,12 +125,12 @@ struct PinkhaDocumentLinkOccurrencesView: View {
     private func destination(_ group: Links.Group) -> some View {
         let rows = group.occurrences.enumerated().map { offset, occurrence in
             PinkhaSidebarNavigationItem(id: occurrence.id,
-                label: positionLabel(offset, total: group.occurrences.count) + ", " + occurrenceLabel(occurrence))
+                label: text("\(positionLabel(offset, total: group.occurrences.count)), \(occurrenceLabel(occurrence))"))
         }
         let ids = rows.map(\.id)
         return VStack(alignment: .leading, spacing: 8) {
             Button { send(.destinations) } label: {
-                Label(text("יעדי הקישורים", "Link destinations"), systemImage: "list.bullet")
+                Label(text("Link destinations"), systemImage: "list.bullet")
                     .frame(minHeight: 44)
             }
             .buttonStyle(.plain)
@@ -150,30 +144,27 @@ struct PinkhaDocumentLinkOccurrencesView: View {
                     Text(stateLabel(occurrence.targetState)).font(.caption).foregroundStyle(Color.Text.secondary)
                     HStack {
                         Button { send(.previous) } label: {
-                            Label(text("הקודם", "Previous"), systemImage: "chevron.backward")
+                            Label(PinkhaHeartAuthoringStrings.sidebar("Previous", locale: locale), systemImage: "chevron.backward")
                                 .frame(minHeight: 44)
                         }
                         .disabled(review.action(.previous) == nil)
                         .accessibilityIdentifier("pinkha.authoring.links.occurrence.previous")
                         Spacer(minLength: 8)
                         Button { send(.next) } label: {
-                            Label(text("הבא", "Next"), systemImage: "chevron.forward")
+                            Label(PinkhaHeartAuthoringStrings.sidebar("Next", locale: locale), systemImage: "chevron.forward")
                                 .frame(minHeight: 44)
                         }
                         .disabled(review.action(.next) == nil)
                         .accessibilityIdentifier("pinkha.authoring.links.occurrence.next")
                     }
-                    Text(text("בחירת מופע אינה פותחת מסמך. אפשר להציג את הקישור בעורך או לפתוח את היעד.",
-                              "Selecting an occurrence does not open a document. Reveal its link in the editor or open its destination."))
-                        .font(.caption).foregroundStyle(Color.Text.secondary)
                     Button { send(.reveal) } label: {
-                        Label(text("הצגת הקישור בעורך", "Reveal link in editor"), systemImage: "scope")
+                        Label(PinkhaHeartAuthoringStrings.sidebar("Reveal link in editor", locale: locale), systemImage: "scope")
                             .frame(minHeight: 44)
                     }
                     .accessibilityIdentifier("pinkha.authoring.links.occurrence.reveal")
                     if canOpenTarget {
                         Button { send(.open) } label: {
-                            Label(text("פתיחת מסמך היעד", "Open destination"), systemImage: "arrow.up.forward.square")
+                            Label(PinkhaHeartAuthoringStrings.sidebar("Open destination", locale: locale), systemImage: "arrow.up.forward.square")
                                 .frame(minHeight: 44)
                         }
                         .disabled(!occurrence.canOpenTarget)
@@ -208,7 +199,7 @@ struct PinkhaDocumentLinkOccurrencesView: View {
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(rows[index].label)
-                            .accessibilityValue(review.selectedOccurrenceIndex == index ? text("נבחר", "Selected") : "")
+                            .accessibilityValue(review.selectedOccurrenceIndex == index ? PinkhaHeartAuthoringStrings.sidebar("Selected", locale: locale) : "")
                             .accessibilityIdentifier("pinkha.authoring.links.occurrence.\(occurrence.id)")
                             .pinkhaSidebarKeyboardRow(id: occurrence.id, orderedIDs: ids, focus: $keyboardFocusedID) {
                                 proxy.scrollTo($0, anchor: .center)
@@ -221,7 +212,7 @@ struct PinkhaDocumentLinkOccurrencesView: View {
                 .onChange(of: review.selectedOccurrenceIndex) { _, index in
                     if let index { proxy.scrollTo(group.occurrences[index].id, anchor: .center) }
                 }
-                .pinkhaSidebarRotor(text("מופעי הקישור", "Link occurrences"), items: rows,
+                .pinkhaSidebarRotor(text("Link occurrences"), items: rows,
                                     namespace: rotorNamespace) { proxy.scrollTo($0, anchor: .center) }
             }
         }
@@ -232,37 +223,39 @@ struct PinkhaDocumentLinkOccurrencesView: View {
     }
 
     private func title(_ occurrence: Links.Occurrence) -> String {
-        occurrence.title ?? text("קישור", "Link")
+        occurrence.title ?? PinkhaHeartAuthoringStrings.sidebar("Link", locale: locale)
     }
 
     private func groupLabel(_ group: Links.Group) -> String {
-        title(group.occurrences[0]) + ", " + countLabel(group.occurrences.count)
-            + (group.targetObjectID.isEmpty ? ", " + stateLabel(.empty) : "")
+        let name = title(group.occurrences[0])
+        let summary = text("\(name), \(countLabel(group.occurrences.count))")
+        return group.targetObjectID.isEmpty ? text("\(summary), \(stateLabel(.empty))") : summary
     }
 
     private func countLabel(_ count: Int) -> String {
-        text("\(count) מופעי קישור", "\(count) link occurrences")
+        text("\(count) link occurrences")
     }
 
     private func positionLabel(_ index: Int, total: Int) -> String {
-        text("מופע \(index + 1) מתוך \(total)", "Occurrence \(index + 1) of \(total)")
+        PinkhaHeartAuthoringStrings.sidebar("Occurrence \(index + 1) of \(total)", locale: locale)
     }
 
     private func occurrenceLabel(_ occurrence: Links.Occurrence) -> String {
-        title(occurrence) + ", " + stateLabel(occurrence.targetState)
+        let name = title(occurrence)
+        return text("\(name), \(stateLabel(occurrence.targetState))")
     }
 
     private func stateLabel(_ state: Links.TargetState) -> String {
         switch state {
-        case .empty: return text("לא נבחר יעד", "No target selected")
-        case .unavailable: return text("פרטי היעד אינם זמינים", "Target details unavailable")
-        case .available: return text("פרטי היעד זמינים", "Target details available")
-        case .archived: return text("היעד בארכיון", "Target is archived")
-        case .deleted: return text("היעד נמחק", "Target is deleted")
+        case .empty: return PinkhaHeartAuthoringStrings.sidebar("No target selected", locale: locale)
+        case .unavailable: return PinkhaHeartAuthoringStrings.sidebar("Target details unavailable", locale: locale)
+        case .available: return PinkhaHeartAuthoringStrings.sidebar("Target details available", locale: locale)
+        case .archived: return PinkhaHeartAuthoringStrings.sidebar("Target is archived", locale: locale)
+        case .deleted: return PinkhaHeartAuthoringStrings.sidebar("Target is deleted", locale: locale)
         }
     }
 
-    private func text(_ hebrew: String, _ english: String) -> String {
-        PinkhaAuthoringStrings.text(hebrew, english, locale: locale)
+    private func text(_ key: String.LocalizationValue) -> String {
+        PinkhaHeartAuthoringStrings.text(key, locale: locale)
     }
 }

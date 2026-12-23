@@ -222,9 +222,10 @@ final class QuickCaptureCoordinatorViewModel {
                     $0.targetSpaceId.utf8.elementsEqual(preferredSpaceID.utf8)
                 }) else {
                     draftLoadFailed = true
-                    toastBarData = ToastBarData(PinkhaAuthoringStrings.text(
-                        "המרחב של המסמך אינו זמין ליצירה.", "The document’s Space is unavailable for capture."),
-                        type: .failure)
+                    toastBarData = ToastBarData(
+                        PinkhaHeartAuthoringStrings.text("The document’s Space is unavailable for capture."),
+                        type: .failure
+                    )
                     return
                 }
                 targetSpace = preferred

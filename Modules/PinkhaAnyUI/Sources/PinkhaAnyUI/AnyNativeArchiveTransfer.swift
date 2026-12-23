@@ -253,9 +253,7 @@ final class AnyNativeArchivePresentation {
                 await document.torah.refreshAssociationSnapshot()
                 await document.load()
             } else {
-                message = AnyUIErrorText.text(
-                    "חלק מהקישורים טרם אומתו. ניסיון נוסף ישתמש באותה תוכנית בלי ליצור זהויות חדשות.",
-                    "Some associations have not been verified. Retrying uses the same plan and identities.")
+                message = AnyHostCopy.text("Some links are unverified. Retry uses the same plan and IDs.")
             }
         } catch {
             if active && expected == epoch { message = AnyUIErrorText.describe(error) }
@@ -328,46 +326,40 @@ public struct AnyNativeArchiveTransferView: View {
         NavigationStack {
             List {
                 Section {
-                    Text(AnyUIErrorText.text(
-                        "הקובץ מכיל קישורי מקורות קנוניים והיסטוריית המקור שלהם. טקסט המסמך וקבצים מצורפים אינם נכללים.",
-                        "This file contains canonical source associations and their provenance. Document text and attachments are not included."))
+                    Text(AnyHostCopy.text("Source links and provenance only"))
                         .font(.footnote).foregroundStyle(.secondary)
                     if let directory = exportsDirectory {
                         exportArchiveButton(in: directory)
                         importArchiveButton(in: directory)
                     }
                     if let exportedFileName {
-                        LabeledContent(AnyUIErrorText.text("הקובץ שיוצא", "Exported archive"), value: exportedFileName)
+                        LabeledContent(AnyHostCopy.text("Exported archive"), value: exportedFileName)
                             .accessibilityIdentifier("any-native-archive-exported-file")
                             .accessibilityValue(exportedFileName)
                     }
                     if let exportedFolderName {
-                        LabeledContent(AnyUIErrorText.text("נשמר בתיקייה", "Saved in folder"), value: exportedFolderName)
+                        LabeledContent(AnyHostCopy.text("Saved in folder"), value: exportedFolderName)
                             .accessibilityIdentifier("any-native-archive-exported-directory")
                             .accessibilityValue(exportedFolderName)
                     }
                 }
                 if let archive = model.archive {
-                    Section(AnyUIErrorText.text("בדיקת הייבוא", "Review import")) {
-                        LabeledContent(AnyUIErrorText.text("קובץ", "File"), value: model.fileName ?? "")
+                    Section(AnyHostCopy.text("Review import")) {
+                        LabeledContent(AnyHostCopy.text("File"), value: model.fileName ?? "")
                             .accessibilityIdentifier("any-native-archive-file")
                             .accessibilityValue(model.fileName ?? "")
-                        LabeledContent(AnyUIErrorText.text("מסמך היעד", "Destination document"),
-                                       value: model.targetTitle.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : model.targetTitle)
-                        LabeledContent(AnyUIErrorText.text("קישורים פעילים", "Live associations"),
+                        LabeledContent(AnyHostCopy.text("Destination document"),
+                                       value: model.targetTitle.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : model.targetTitle)
+                        LabeledContent(AnyHostCopy.text("Live associations"),
                                        value: String(archive.liveClaimCount))
-                        Text(AnyUIErrorText.text(
-                            "קישורי המסמך יתווספו למסמך הזה. יש לבחור יעד לכל בלוק ולכל הערה מקושרת.",
-                            "Document associations will be added here. Choose a destination for every source block and referenced Note."))
-                            .font(.footnote).foregroundStyle(.secondary)
                     }
                     if !archive.sourceBlockIDs.isEmpty {
-                        Section(AnyUIErrorText.text("התאמת בלוקים", "Map source blocks")) {
+                        Section(AnyHostCopy.text("Map source blocks")) {
                             ForEach(Array(archive.sourceBlockIDs.enumerated()), id: \.element) { offset, id in
-                                Picker(AnyUIErrorText.text("בלוק מקור", "Source block") + " \(offset + 1) · " + String(id.prefix(12)),
+                                Picker(AnyHostCopy.text("Source block \(offset + 1) · \(String(id.prefix(12)))"),
                                        selection: Binding(get: { model.blockMappings[id] ?? "" },
                                                           set: { model.selectBlock(id, destination: $0) })) {
-                                    Text(AnyUIErrorText.text("בחירת בלוק יעד", "Choose destination block")).tag("")
+                                    Text(AnyHostCopy.text("Choose destination block")).tag("")
                                     ForEach(model.blocks, id: \.id) { block in
                                         Text(blockLabel(block)).tag(block.id)
                                             .accessibilityIdentifier("any-native-archive-target-block-" + block.id)
@@ -378,14 +370,14 @@ public struct AnyNativeArchiveTransferView: View {
                         }
                     }
                     if !model.requiredObjectIDs.isEmpty {
-                        Section(AnyUIErrorText.text("התאמת הערות מקושרות", "Map referenced Notes")) {
+                        Section(AnyHostCopy.text("Map referenced Notes")) {
                             ForEach(model.requiredObjectIDs, id: \.self) { id in
-                                Picker(AnyUIErrorText.text("הערת מקור", "Source Note") + " · " + String(id.prefix(12)),
+                                Picker(AnyHostCopy.text("Source note · \(String(id.prefix(12)))"),
                                        selection: Binding(get: { model.objectMappings[id] ?? "" },
                                                           set: { model.selectObject(id, destination: $0) })) {
-                                    Text(AnyUIErrorText.text("בחירת הערת יעד", "Choose destination Note")).tag("")
+                                    Text(AnyHostCopy.text("Choose destination Note")).tag("")
                                     ForEach(model.noteCandidates, id: \.objectID) { note in
-                                        Text(note.title.isEmpty ? AnyUIErrorText.text("ללא כותרת", "Untitled") : note.title).tag(note.objectID)
+                                        Text(note.title.isEmpty ? AnyNativeDocumentCopy.text("Untitled") : note.title).tag(note.objectID)
                                     }
                                 }.disabled(!model.canChangeMapping)
                                     .accessibilityIdentifier("any-native-archive-note-map-" + id)
@@ -394,26 +386,26 @@ public struct AnyNativeArchiveTransferView: View {
                     }
                     if let plan = model.plan {
                         Section {
-                            Text(AnyUIErrorText.text("קישורים בתוכנית", "Associations in this plan") + ": \(plan.operations.count)")
+                            Text(AnyHostCopy.text("Planned links: \(plan.operations.count)"))
                             if let receipt = model.receipt {
                                 Text(receipt.status == .complete ?
-                                     AnyUIErrorText.text("כל הקישורים בתוכנית אומתו במנוע.", "Every association in the plan was verified in the engine.") :
-                                     AnyUIErrorText.text("הייבוא הושלם חלקית; הקישורים שאומתו נשמרו.", "Import is incomplete; verified associations were retained."))
+                                     AnyHostCopy.text("All links verified") :
+                                     AnyHostCopy.text("Import incomplete. Verified links kept."))
                                     .accessibilityIdentifier("any-native-archive-import-result")
                                     .accessibilityValue(receipt.status == .complete ? "complete" : "incomplete")
                                 if receipt.status == .incomplete {
-                                    Text(AnyUIErrorText.text("ממתינים לאימות", "Pending verification") + ": \(receipt.pendingClaimIDs.count)")
+                                    Text(AnyHostCopy.text("Pending verification: \(receipt.pendingClaimIDs.count)"))
                                 }
                             }
                             if model.receipt?.status != .complete {
-                                Button(model.hasDispatched ? AnyUIErrorText.text("ניסיון נוסף לאותה תוכנית", "Retry the same plan") :
-                                                             AnyUIErrorText.text("אישור וייבוא", "Confirm import")) {
+                                Button(model.hasDispatched ? AnyHostCopy.text("Retry import") :
+                                                             AnyHostCopy.text("Confirm import")) {
                                     Task { await model.execute() }
                                 }.disabled(!model.canImport).accessibilityIdentifier("any-native-archive-confirm")
                             }
                         }
                     } else {
-                        Button(AnyUIErrorText.text("בדיקת התוכנית", "Prepare import review")) {
+                        Button(AnyHostCopy.text("Review import plan")) {
                             Task { await model.prepare() }
                         }.disabled(!model.canImport || !model.mappingIsComplete)
                             .accessibilityIdentifier("any-native-archive-prepare")
@@ -422,9 +414,9 @@ public struct AnyNativeArchiveTransferView: View {
                 if model.isBusy { ProgressView() }
                 if let message = model.message { Text(message).font(.footnote).foregroundStyle(.secondary) }
             }
-            .navigationTitle(AnyUIErrorText.text("העברת קישורי מקורות", "Transfer source associations"))
+            .navigationTitle(AnyNativeDocumentCopy.text("Transfer source associations"))
             .toolbar { ToolbarItem(placement: .confirmationAction) {
-                Button(AnyUIErrorText.text("סיום", "Done")) { dismiss() }
+                Button(AnyNativeDocumentCopy.text("Done")) { dismiss() }
                     .accessibilityIdentifier("any-native-archive-close")
             }}
             .task {
@@ -439,7 +431,7 @@ public struct AnyNativeArchiveTransferView: View {
     // Each system dialog is initialized from the validated directory. Its
     // delegate URL, never a predicted path, is the export/import receipt.
     private func exportArchiveButton(in directory: URL) -> some View {
-        Button(AnyUIErrorText.text("ייצוא קישורי המקורות", "Export source associations"),
+        Button(AnyHostCopy.text("Export source associations"),
                systemImage: "square.and.arrow.up") {
             guard exportSource == nil else { return }
             Task {
@@ -465,7 +457,7 @@ public struct AnyNativeArchiveTransferView: View {
                     let name = (try? folder.resourceValues(forKeys: [.localizedNameKey]))?.localizedName
                         ?? folder.lastPathComponent
                     exportedFolderName = !name.isEmpty && UUID(uuidString: name) == nil
-                        ? name : AnyUIErrorText.text("התיקייה שנבחרה", "Selected folder")
+                        ? name : AnyHostCopy.text("Selected folder")
                 case .failure(let error): model.message = AnyUIErrorText.describe(error)
                 }
             }
@@ -473,7 +465,7 @@ public struct AnyNativeArchiveTransferView: View {
     }
 
     private func importArchiveButton(in directory: URL) -> some View {
-        Button(AnyUIErrorText.text("בחירת קובץ לייבוא", "Choose archive to import"),
+        Button(AnyHostCopy.text("Choose archive to import"),
                systemImage: "square.and.arrow.down") { showsImporter = true }
             .disabled(!model.canChangeMapping)
             .accessibilityIdentifier("any-native-archive-import")
@@ -511,8 +503,8 @@ public struct AnyNativeArchiveTransferView: View {
         let projection = block.type == "code" ? AnyInlineMarkdown(literal: block.text) : AnyInlineMarkdown(block.text)
         let text = (projection.isEditable ? projection.display : block.text)
             .replacingOccurrences(of: "\n", with: " ")
-        return (text.isEmpty ? AnyUIErrorText.text("בלוק ריק", "Empty block") : String(text.prefix(72))) +
-            " · " + String(block.id.prefix(8))
+        let title = text.isEmpty ? AnyHostCopy.text("Empty block") : String(text.prefix(72))
+        return AnyHostCopy.text("\(title) · \(String(block.id.prefix(8)))")
     }
 }
 #endif
