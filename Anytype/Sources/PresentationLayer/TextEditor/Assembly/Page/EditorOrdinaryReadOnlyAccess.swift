@@ -3,6 +3,7 @@ import Services
 
 /// Retains the read-only owner of one ordinary Heart editor. The view model holds
 /// owners weakly, so without this object the owner would disappear at once.
+/// Its only writes are the study board and footnotes; see `EditorDocumentAuthoringSave`.
 /// Typing and every other original edit keep their own path and never enter here.
 @MainActor
 final class EditorOrdinaryReadOnlyAccess {
@@ -47,6 +48,7 @@ final class EditorOrdinaryReadOnlyAccess {
                 readOnlyLifetime: editorLifetime,
                 accountLifetime: accountCapture.source,
                 rpcNames: Self.rpcNames,
+                authoringSaves: [.studyBoard, .footnote],
                 isCurrent: { [accounts, users, accountID] in
                     let account = accounts.account
                     return accountCapture.source.isCurrent(accountCapture.token)

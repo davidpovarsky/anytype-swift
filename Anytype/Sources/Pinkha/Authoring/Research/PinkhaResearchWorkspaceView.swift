@@ -244,7 +244,7 @@ struct PinkhaResearchWorkspaceView: View {
             }
             .sheet(isPresented: $showsComparison) {
                 PinkhaSourceComparisonView(sources: model.sources, repository: model.inspectorRepository,
-                                          openSource: model.openSource, canInsert: { model.canEdit() && !model.isSaving },
+                                          openSource: model.openSource, canInsert: { model.canInsertIntoDocument() && !model.isSaving },
                                           insertExcerpt: { try await model.insertComparisonExcerpt($0) },
                                           passageScope: { model.comparisonPassageScope() },
                                           makePassage: { try model.makeComparisonPassageRequest(source: $0,
@@ -602,9 +602,11 @@ struct PinkhaResearchWorkspaceView: View {
                             Button(tr("לשון המקור", "Read saved excerpt")) { retireDocumentReferenceComparison(); reviewingCollectedSource = source }
                                 .disabled(model.isLoading)
                                 .accessibilityIdentifier("pinkha-source-review-saved-excerpt")
-                            Button(tr("הוספת ציטוט למסמך", "Insert quote into document")) {
-                                Task { await model.quote(source) }
-                            }.disabled(!model.canEdit())
+                            if model.canInsertIntoDocument() {
+                                Button(tr("הוספת ציטוט למסמך", "Insert quote into document")) {
+                                    Task { await model.quote(source) }
+                                }
+                            }
                         }
                         Button(tr("שיוך לסוגיה", "Group by topic")) { retireDocumentReferenceComparison(); groupingSource = source }
                             .disabled(!model.canEdit())
@@ -642,7 +644,7 @@ struct PinkhaResearchWorkspaceView: View {
     /// An unfinished or unconfirmed preparation stays visible even without excerpts.
     private var showsQuotePlan: Bool {
         quotePlan.isActive || quotePlan.plan != nil || quotePlan.error != nil || studyQuotePreparation.error != nil
-            || model.topicSources.contains { $0.excerpt != nil }
+            || (model.canInsertIntoDocument() && model.topicSources.contains { $0.excerpt != nil })
     }
 
     /// Sources already linked in the document that are not on the board yet.
@@ -720,7 +722,7 @@ struct PinkhaResearchWorkspaceView: View {
     private var quotePlanContext: PinkhaResearchQuotePlanPresentation.Context {
         .init(owner: model, spaceID: model.repository.spaceID, objectID: model.repository.objectID,
               group: model.groupFilter, targetBlockID: model.selectedBlockID(),
-              snapshotID: model.sourceSnapshotID, canEdit: model.canEdit(),
+              snapshotID: model.sourceSnapshotID, canEdit: model.canInsertIntoDocument(),
               isLoading: model.isLoading, isSaving: model.isSaving,
               modalFree: tab == Self.sourcesTab && !showsSourcePicker && !showsQuestionEditor
                 && questionStudyEditor == nil && reviewingQuestion == nil && groupingSource == nil

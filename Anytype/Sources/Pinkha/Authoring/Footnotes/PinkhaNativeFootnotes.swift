@@ -97,7 +97,7 @@ final class PinkhaNativeFootnotesController {
         let owner = try requiredNativeOwner()
         isSaving = true
         defer { isSaving = false }
-        let entry = try await owner.performMutation(contextId: objectID) { @MainActor [self] in
+        let entry = try await owner.performAuthoringSave(.footnote, contextId: objectID) { @MainActor [self] in
             try await addWithOriginalOwner(body: body, selected: selected)
         }
         // The owner performs its final lifetime/dispatch acknowledgement after

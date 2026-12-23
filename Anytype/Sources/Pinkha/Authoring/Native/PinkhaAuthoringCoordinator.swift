@@ -50,9 +50,10 @@ enum PinkhaAuthoringCoordinator {
         guard input.isFirstResponder, input.selectedRange == range,
               input.window === editor.viewIfLoaded?.window,
               let controller = makeController(from: editor, selectedInput: input),
-              controller.currentSelection() != nil, controller.canEdit else { return [] }
-        var actions: [PinkhaAuthoringAction] = [.footnotes]
-        if controller.session != nil { actions.insert(.references, at: 0) }
+              controller.currentSelection() != nil else { return [] }
+        var actions: [PinkhaAuthoringAction] = []
+        if controller.session != nil, controller.canEdit { actions.append(.references) }
+        if controller.canSave(.footnote) { actions.append(.footnotes) }
         return actions.map { action in
             UIAction(title: action.title, image: UIImage(systemName: action.icon),
                      identifier: .init("pinkha.authoring.open.\(action.rawValue)")) { [weak editor] _ in
@@ -275,10 +276,25 @@ final class PinkhaAuthoringController: ObservableObject {
         }
     }
 
+    func canSave(_ save: EditorDocumentAuthoringSave) -> Bool {
+        PinkhaNativeBlockQuestions.admitsEdit(
+            explicitCaptureIsCurrent: explicitBlockSelection.map { $0.isCurrent },
+            originalAuthorization: (try? authorizeSave(save)) != nil)
+    }
+
     func authorizeWrite() throws {
-        try authorizeRead()
         // Ordinary documents have a read-only owner: its presence is not write permission.
-        guard let nativeOwner, !nativeOwner.isReadOnly else {
+        try authorize { !$0.isReadOnly }
+    }
+
+    /// The study board and footnotes may also save in ordinary documents.
+    func authorizeSave(_ save: EditorDocumentAuthoringSave) throws {
+        try authorize { $0.allows(save) }
+    }
+
+    private func authorize(_ admits: (EditorDocumentWriteOwner) -> Bool) throws {
+        try authorizeRead()
+        guard let nativeOwner, admits(nativeOwner) else {
             throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
         }
         try nativeOwner.validateDocument(document)
@@ -312,8 +328,9 @@ final class PinkhaAuthoringController: ObservableObject {
             spaceID: document.spaceId, objectID: document.objectId)
     }
 
+    /// Only footnotes create anchors here.
     func createAnchor() async throws -> PinkhaSemanticTextAnchor {
-        try authorizeWrite()
+        try authorizeSave(.footnote)
         if let anchor = selectedAnchor() { return anchor }
         guard currentSelection() != nil, let excerpt, let input = excerpt.input,
               input.isEditable, let text = excerpt.block.textContent,
@@ -326,10 +343,10 @@ final class PinkhaAuthoringController: ObservableObject {
         let service = AnytypeHeartSemanticAnchorService()
         let pending = try await service.prepareVisibleSelection(anchor: anchor, blockID: excerpt.block.id,
             visibleText: excerpt.text, selection: excerpt.range, lease: lease)
-        try authorizeWrite()
+        try authorizeSave(.footnote)
         guard currentSelection() == excerpt.selection else { throw Failure.selectExcerpt }
         let capture = try await service.apply(pending)
-        try authorizeWrite()
+        try authorizeSave(.footnote)
         try lease.validate()
         guard capture.generation == lease.generation else { throw Failure.staleDocument }
         return anchor
@@ -387,7 +404,8 @@ final class PinkhaAuthoringController: ObservableObject {
         let repository = try PinkhaResearchRepository(spaceID: document.spaceId,
             objectID: document.objectId, store: metadata, associations: associations)
         return PinkhaResearchWorkspaceModel(repository: repository, inspectorRepository: session.repository,
-            canEdit: { [weak self] in self?.canEdit == true },
+            canEdit: { [weak self] in self?.canSave(.studyBoard) == true },
+            canInsertIntoDocument: { [weak self] in self?.canEdit == true },
             availableSources: { [weak session] in
                 var ids = Set<String>()
                 return (session?.associationRecords.map(\.item) ?? []).filter { ids.insert($0.id).inserted }
@@ -900,7 +918,7 @@ private struct PinkhaAuthoringPanel: View {
                 objectID: controller.document.objectId, spaceID: controller.document.spaceId,
                 snapshot: { try await controller.snapshot(forNavigation: true) }, createAnchor: { try await controller.createAnchor() },
                 selectedBlockID: { controller.selectedBlockID }, navigate: { controller.navigate($0) },
-                authorize: { try controller.authorizeWrite() },
+                authorize: { try controller.authorizeSave(.footnote) },
                 navigateReference: { controller.navigateReference($0, bodyBlockID: $1) }, nativeOwner: controller.nativeOwner))
         case .sourceSearch, .linkExisting:
             EmptyView()

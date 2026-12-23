@@ -200,6 +200,36 @@ final class EditorOrdinaryReadOnlyAccessTests: XCTestCase {
         XCTAssertEqual(admitted, ["ObjectShow"])
     }
 
+    /// The saves pass the read-only gate but keep every original check: this fixture
+    /// has no participant, so the document itself is not editable.
+    func testNamedSavesStillNeedAnEditableDocument() async throws {
+        let state = makeState()
+        state.model.viewDidLoad()
+        let owner = try await boundOwner(state)
+        for save in EditorDocumentAuthoringSave.allCases {
+            XCTAssertTrue(owner.allows(save))
+            do {
+                try await owner.performAuthoringSave(save, contextId: Self.data.objectId) { XCTFail("Entered a write") }
+                XCTFail("Expected a refusal")
+            } catch {
+                XCTAssertEqual(error as? EditorDocumentWriteError, .rejected(.notEditable))
+            }
+        }
+        XCTAssertEqual(owner.pendingOperationCount, 0)
+    }
+
+    func testNamedSavesListExactlyTheirNativeCalls() {
+        let reads: Set<String> = ["ObjectShow", "ObjectSearch", "ObjectSearchWithMeta"]
+        XCTAssertEqual(EditorDocumentAuthoringSave.studyBoard.rpcNames,
+                       reads.union(["BlockListSetFields", "ObjectSetDetails"]))
+        XCTAssertEqual(EditorDocumentAuthoringSave.footnote.rpcNames,
+                       reads.union(["AppGetVersion", "BlockCreate"]))
+        // Neither save may ever replace text that the user is typing.
+        for save in EditorDocumentAuthoringSave.allCases {
+            XCTAssertFalse(save.rpcNames.contains("BlockTextSetText"))
+        }
+    }
+
     func testAuthoringCanReadButCannotEditOrExport() async throws {
         let scene = try XCTUnwrap(UIApplication.shared.connectedScenes.compactMap { $0 as? UIWindowScene }.first)
         let state = makeState()

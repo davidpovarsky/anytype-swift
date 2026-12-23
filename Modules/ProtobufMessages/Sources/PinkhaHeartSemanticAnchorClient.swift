@@ -247,7 +247,13 @@ public final class PinkhaHeartSemanticAnchorClient {
 enum PinkhaHeartSemanticAnchorNativePublication {
     static func send(_ event: Anytype_ResponseEvent) async -> Bool {
         guard let handler = InvocationSettings.handler else { return false }
-        await handler.eventHandler(event: event)
+        // Same rule as Invocation: screen updates must not keep the caller's short-lived
+        // permission, or an edit started by such an update is refused once it closes.
+        await InvocationDispatchContext.$binding.withValue(
+            InvocationDispatchContext.binding?.bindingForCommittedEvents()
+        ) {
+            await handler.eventHandler(event: event)
+        }
         return true
     }
 }

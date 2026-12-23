@@ -1,3 +1,4 @@
+import Factory
 import Foundation
 import Observation
 import PinkhaKit
@@ -10,6 +11,8 @@ final class PinkhaResearchWorkspaceModel {
     let repository: PinkhaResearchRepository
     let inspectorRepository: TorahInspectorRepository
     let canEdit: () -> Bool
+    /// Quoting a source writes document text, which ordinary documents do not allow from here.
+    let canInsertIntoDocument: () -> Bool
     let availableSources: () -> [TorahAssociationItem]
     let selectedBlockID: () -> String?
     let selectedAnchor: () -> PinkhaSemanticTextAnchor?
@@ -47,7 +50,8 @@ final class PinkhaResearchWorkspaceModel {
     private var relatedLoad = PinkhaResearchRelatedLoadState()
 
     init(repository: PinkhaResearchRepository, inspectorRepository: TorahInspectorRepository,
-         canEdit: @escaping () -> Bool, availableSources: @escaping () -> [TorahAssociationItem],
+         canEdit: @escaping () -> Bool, canInsertIntoDocument: (() -> Bool)? = nil,
+         availableSources: @escaping () -> [TorahAssociationItem],
          selectedBlockID: @escaping () -> String?, selectedAnchor: @escaping () -> PinkhaSemanticTextAnchor?,
          openSource: @escaping (TorahInspectorSelection) -> Void,
          openRelated: @escaping (TorahInspectorSelection) -> Void,
@@ -60,6 +64,8 @@ final class PinkhaResearchWorkspaceModel {
         self.repository = repository
         self.inspectorRepository = inspectorRepository
         self.canEdit = { nativeOwner?.isRetired == false && canEdit() }
+        let canInsert = canInsertIntoDocument ?? canEdit
+        self.canInsertIntoDocument = { nativeOwner?.isRetired == false && canInsert() }
         self.availableSources = availableSources
         self.selectedBlockID = selectedBlockID
         self.selectedAnchor = selectedAnchor
@@ -1001,7 +1007,7 @@ final class PinkhaResearchWorkspaceModel {
     /// No provider read or full source serialization occurs during body rendering.
     func comparisonPassageScope() -> PinkhaSourceComparisonPassage.Scope? {
         guard let nativeOwner, (try? nativeOwner.validateOwnership()) != nil,
-              canEdit(), !isLoading, !isSaving, let sourceSnapshotID else { return nil }
+              canInsertIntoDocument(), !isLoading, !isSaving, let sourceSnapshotID else { return nil }
         return .init(spaceID: repository.spaceID, objectID: repository.objectID,
                      snapshotID: sourceSnapshotID)
     }
@@ -1073,8 +1079,15 @@ final class PinkhaResearchWorkspaceModel {
         }
         do {
             guard let nativeOwner else { throw Failure.missingNativeOwner }
-            try await nativeOwner.performMutation(contextId: repository.objectID,
-                requiredPermissions: requiredPermissions, operation: operation)
+            // Adding a source must reuse the existing schema: provisioning a Space is a
+            // different write and is not part of this save.
+            let manifest = Container.shared.pinkhaBootstrapService().manifest(forSpaceId: repository.spaceID)
+            let schema = manifest?.isFullyProvisioned == true ? manifest
+                : BootstrapTorahAssociationManifestProvider.readOnlyManifest
+            try await BootstrapTorahAssociationManifestProvider.$readOnlyManifest.withValue(schema) {
+                try await nativeOwner.performAuthoringSave(.studyBoard, contextId: repository.objectID,
+                    requiredPermissions: requiredPermissions, operation: operation)
+            }
         } catch {
             // A concurrent refresh may have started while the write was pending.
             // Retire that generation too; preserve the actual failure/uncertainty.

@@ -20,6 +20,25 @@ enum EditorDocumentWriteError: Error, Sendable, Equatable {
     case completedWithoutOwnership(EditorDocumentWriteRejection)
 }
 
+/// The only writes an ordinary editor's owner may start. Each names a complete user
+/// action and lists every native call it needs, so sharing a call with another feature
+/// (naming an edition also sets block fields) does not let that feature write too.
+enum EditorDocumentAuthoringSave: Hashable, Sendable, CaseIterable {
+    /// Sources, questions and answers: block fields and one document property, never text.
+    case studyBoard
+    /// Marks the selected words, then adds one new note block at the end. The mark is a
+    /// native compare-and-set on the exact current text, so a concurrent edit makes it fail.
+    case footnote
+
+    var rpcNames: Set<String> {
+        let reads: Set<String> = ["ObjectShow", "ObjectSearch", "ObjectSearchWithMeta"]
+        switch self {
+        case .studyBoard: return reads.union(["BlockListSetFields", "ObjectSetDetails"])
+        case .footnote: return reads.union(["AppGetVersion", "BlockCreate"])
+        }
+    }
+}
+
 /// Additional original document permissions. These requirements never replace
 /// the existing handling, unlocked and block-edit admission checks.
 enum EditorDocumentWritePermission: Hashable, Sendable {
@@ -222,6 +241,8 @@ struct EditorDocumentWriteSourceBinding {
     fileprivate let rpcRestriction: Set<String>?
     /// Inherited by every child, so a child can never regain mutation authority.
     let isReadOnly: Bool
+    /// Exceptions to `isReadOnly`. A child never inherits them.
+    let authoringSaves: Set<EditorDocumentAuthoringSave>
     let isCurrent: @MainActor () -> Bool
 
     init(
@@ -239,14 +260,17 @@ struct EditorDocumentWriteSourceBinding {
         parentOwner = nil
         rpcRestriction = nil
         isReadOnly = false
+        authoringSaves = []
     }
 
-    /// For editors whose typing keeps its original path outside any owner. Such
-    /// an owner cannot order or drain those edits, so it may only ever read.
+    /// For editors whose typing keeps its original path outside any owner. Such an owner
+    /// cannot order or drain those edits, so it may only read and run the named saves,
+    /// which are safe next to unordered typing.
     init(
         readOnlyLifetime: EditorDocumentWriteLifetime,
         accountLifetime: EditorDocumentWriteLifetime,
         rpcNames: Set<String>,
+        authoringSaves: Set<EditorDocumentAuthoringSave> = [],
         isCurrent: @escaping @MainActor () -> Bool
     ) throws {
         lifetime = readOnlyLifetime
@@ -257,6 +281,7 @@ struct EditorDocumentWriteSourceBinding {
         parentOwner = nil
         rpcRestriction = rpcNames
         isReadOnly = true
+        self.authoringSaves = authoringSaves
     }
 
     private init(
@@ -272,6 +297,7 @@ struct EditorDocumentWriteSourceBinding {
         self.captures = captures
         self.rpcRestriction = intersectOriginalRPCRestrictions(original.rpcRestriction, rpcRestriction)
         isReadOnly = original.isReadOnly
+        authoringSaves = []
         self.isCurrent = isCurrent
     }
 
@@ -302,6 +328,7 @@ struct EditorDocumentWriteSourceBinding {
         parentOwner = original.parentOwner
         rpcRestriction = original.rpcRestriction
         isReadOnly = original.isReadOnly
+        authoringSaves = original.authoringSaves
         isCurrent = original.isCurrent
     }
 
@@ -493,6 +520,10 @@ final class EditorDocumentWriteOwner {
     var isRetired: Bool { !accepting || !lifetimeIsCurrent }
     /// Consumers must check this: an existing owner is not permission to write.
     var isReadOnly: Bool { originalSourceBinding?.isReadOnly == true }
+    /// A read-only owner may still start the saves its editor named explicitly.
+    func allows(_ save: EditorDocumentAuthoringSave) -> Bool {
+        !isReadOnly || originalSourceBinding?.authoringSaves.contains(save) == true
+    }
     var pendingOperationCount: Int { pending.count }
     var isDrained: Bool { pending.isEmpty }
     var isCapturing: Bool { capture != nil }
@@ -659,6 +690,25 @@ final class EditorDocumentWriteOwner {
     ) async throws -> Value {
         let lease = try admit(contextId: contextId, requiresEditing: true, access: .mutation,
                               requiredPermissions: requiredPermissions, onDrained: onDrained)
+        defer { finish(lease) }
+        return try await execute(lease, operation: operation)
+    }
+
+    /// The single entry for the study board and footnotes. A full owner treats it as an
+    /// ordinary mutation; a read-only owner admits only this save and only its named calls.
+    /// Lock, block-edit, account and document checks are the same in both cases.
+    func performAuthoringSave<Value: Sendable>(
+        _ save: EditorDocumentAuthoringSave,
+        contextId: String,
+        requiredPermissions: Set<EditorDocumentWritePermission> = [],
+        operation: @Sendable () async throws -> Value
+    ) async throws -> Value {
+        guard isReadOnly else {
+            return try await performMutation(contextId: contextId, requiredPermissions: requiredPermissions,
+                                             operation: operation)
+        }
+        let lease = try admit(contextId: contextId, requiresEditing: true, access: .mutation,
+                              requiredPermissions: requiredPermissions, authoringSave: save)
         defer { finish(lease) }
         return try await execute(lease, operation: operation)
     }
@@ -942,20 +992,28 @@ final class EditorDocumentWriteOwner {
         tracking: Bool = false,
         phase: Phase = .ordinary,
         onDrained: (@MainActor @Sendable () -> Void)? = nil,
-        captureAdmission: UUID? = nil
+        captureAdmission: UUID? = nil,
+        authoringSave: EditorDocumentAuthoringSave? = nil
     ) throws -> UUID {
-        // Every mutation entry point is admitted here, before any lease or RPC exists.
-        guard !isReadOnly || !access.isMutation else {
-            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
-        }
         let inherited = EditorDocumentOperationLineage.current
         let inheritedID = inherited.leases[ObjectIdentifier(self)]
         let predecessor = inheritedID.flatMap { pending[$0] }
+        // Every mutation entry point is admitted here, before any lease or RPC exists.
+        // For a read-only owner, only a named save or a step inside one may pass.
+        let insideSave = isReadOnly && predecessor?.access.isMutation == true
+        let startsSave = isReadOnly && authoringSave.map { allows($0) } == true
+        guard !isReadOnly || !access.isMutation || insideSave || startsSave else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         let writeIntent = access.isMutation || predecessor?.writeIntent == true
         let permissions = requiredPermissions.union(predecessor?.requiredPermissions ?? [])
         let sourceCaptures = sourceCaptures + (predecessor?.sourceCaptures ?? [])
+        // A save replaces the read-only allow-list with its own; steps inside it inherit that
+        // list from the predecessor and can only narrow it.
+        let ownRestriction = insideSave ? nil
+            : startsSave ? authoringSave?.rpcNames : originalSourceBinding?.rpcRestriction
         let rpcRestriction = intersectOriginalRPCRestrictions(
-            originalSourceBinding?.rpcRestriction,
+            ownRestriction,
             intersectOriginalRPCRestrictions(predecessor?.rpcRestriction, rpcRestriction)
         )
         let inheritedActionScope = predecessor.map {
