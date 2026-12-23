@@ -136,6 +136,12 @@ final class EditorCollectionFlowLayout: UICollectionViewLayout {
         return layoutDetails.attributes(collectionViewWidth: collectionViewWidth)
     }
     
+    // The document sidebar changes only the editor's width and sends no size transition,
+    // so without this the rows keep the old width and sit off screen or in the middle.
+    override func shouldInvalidateLayout(forBoundsChange newBounds: CGRect) -> Bool {
+        abs(newBounds.width - collectionViewWidth) > 0.5
+    }
+
     override func shouldInvalidateLayout(
         forPreferredLayoutAttributes preferredAttributes: UICollectionViewLayoutAttributes,
         withOriginalAttributes originalAttributes: UICollectionViewLayoutAttributes
