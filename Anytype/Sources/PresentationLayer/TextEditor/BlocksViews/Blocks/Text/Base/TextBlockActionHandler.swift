@@ -75,6 +75,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     private let permitsEmptyBlockIdentityFork: Bool
     private let onUnsupportedAction: ((String) -> Void)?
     private let hostInteraction: EditorHostInteraction?
+    private let typeAhead: EditorTypeAhead?
     
     weak var viewModel: TextBlockViewModel?
     
@@ -125,6 +126,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         rebindForkedBlock: @MainActor @escaping (_ oldInfo: BlockInformation, _ replacement: BlockInformation) -> Bool,
         rollbackForkedBlockRebind: @MainActor @escaping (_ replacementId: String, _ oldId: String) -> Void,
         reconfigureLiveBlock: @MainActor @escaping (String) -> Void = { _ in },
+        typeAhead: EditorTypeAhead? = nil,
         serviceDependencies: EditorPageServiceDependencies? = nil
     ) {
         if let serviceDependencies {
@@ -172,6 +174,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         self.rebindForkedBlock = rebindForkedBlock
         self.rollbackForkedBlockRebind = rollbackForkedBlockRebind
         self.reconfigureLiveBlock = reconfigureLiveBlock
+        self.typeAhead = typeAhead
     }
 
     // MARK: - Virtual trailing block
@@ -455,6 +458,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             // an automatic Markdown, relation, mention, bookmark or block action.
             return true
         }
+        if typeAhead?.hold(replacementText, range: range, in: textView) == true { return false }
         changeType = textView
             .textChangeType(changeTextRange: range, replacementText: replacementText)
         
@@ -792,6 +796,8 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             capturedTextInput.trackAcceptedTextTask(task)
             return
         }
+        let heldKey = if case .delete = action { "" } else { "\n" }
+        if typeAhead?.hold(heldKey, range: textView.selectedRange, in: textView) == true { return }
         var ancestor: UIView? = textView
         while ancestor != nil, !(ancestor is TextBlockContentView) {
             ancestor = ancestor?.superview
@@ -824,7 +830,13 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             // Marked text was rejected above, so this cannot force an IME commit.
             enqueueTextChange(textView: textView, allowDeferral: false)
         }
-        Task { @MainActor [weak self, weak row, weak textView] in
+        let held = typeAhead?.begin(in: textView)
+        let movesFocus = keyboardActionMovesFocus(capturedAction)
+        Task { @MainActor [weak self, weak row, weak textView, typeAhead] in
+            var completed = false
+            defer {
+                if let held { typeAhead?.finish(held, movesFocus: completed && movesFocus) }
+            }
             guard let self, let row, let textView else { return }
             @MainActor func ownsInput() -> Bool {
                 !Task.isCancelled && generation == forkGeneration &&
@@ -845,6 +857,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
             if isVirtualUnmaterialized {
                 if case .delete = capturedAction {
                     virtualBlockSession?.dismissAndFocusPreviousBlock()
+                    completed = true
                     return
                 }
                 try await materializeVirtualBlock(carrying: text)
@@ -860,11 +873,28 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
                 textView: textView,
                 action: capturedAction
             )
+            completed = true
 
             // A successful Enter may legitimately move first responder to its
             // new row. Refresh only the still-owned original row, not its reuse.
             guard ownsInput() else { return }
             viewModel.map { collectionController.reconfigure(items: [.block($0)]) }
+        }
+    }
+
+    /// Mirrors KeyboardActionHandler: a list row turns into plain text and keeps the caret, and
+    /// Enter before the text adds a row above it.
+    private func keyboardActionMovesFocus(_ action: CustomTextView.KeyboardAction) -> Bool {
+        guard case let .text(text) = info.content else { return false }
+        switch action {
+        case .enterInside, .enterAtTheEnd:
+            return true
+        case .enterAtTheBegining:
+            return false
+        case .enterForEmpty:
+            return !text.contentType.isList && info.childrenIds.isEmpty
+        case .delete:
+            return !text.contentType.isList && text.contentType != .quote && text.contentType != .callout
         }
     }
 
@@ -990,6 +1020,7 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
     private func textViewDidBeginEditing(textView: UITextView) {
         accessoryViewStateManager.didBeginEdition(with: accessoryConfiguration(using: textView))
         collectionController.textBlockDidBeginEditing(firstResponderView: textView)
+        typeAhead?.didFocus(textView)
         publishHostSelection(textView: textView, range: textView.selectedRange, began: true)
     }
 

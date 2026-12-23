@@ -22,6 +22,7 @@ final class BlockViewModelBuilder {
     private let blockCollectionController: EditorBlockCollectionController
     private let accessoryStateManager: any AccessoryViewStateManager
     private let cursorManager: EditorCursorManager
+    private let typeAhead = EditorTypeAhead()
     private let keyboardActionHandler: any KeyboardActionHandlerProtocol
     private let editorPageBlocksStateManager: EditorPageBlocksStateManager
     private let markupChanger: any BlockMarkupChangerProtocol
@@ -274,6 +275,7 @@ final class BlockViewModelBuilder {
                 guard let model = modelsHolder?.blocksMapping[blockId] else { return }
                 blockCollectionController?.reconfigure(items: [.block(model)])
             },
+            typeAhead: typeAhead,
             serviceDependencies: serviceDependencies
         )
         let viewModel = TextBlockViewModel(
