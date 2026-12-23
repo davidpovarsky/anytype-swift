@@ -33,26 +33,21 @@ struct PinkhaResearchSharedDocumentsView: View {
 
     var body: some View {
         NavigationStack {
-            List {
-                Section {
+            PinkhaStudyList {
+                PinkhaStudySection {
                     sourcePicker(.first, selection: $firstID)
                     sourcePicker(.second, selection: $secondID)
-                    Button(tr("בדיקת מסמכים משותפים", "Find shared documents")) { beginRead() }
+                    PinkhaStudyButton(tr("בדיקת מסמכים משותפים", "Find shared documents")) { beginRead() }
                         .disabled(firstID == nil || secondID == nil || load.isLoading || isOpening
                                   || model.isLoading || model.isSaving)
                         .accessibilityIdentifier("pinkha-shared-documents-read")
                     if load.isLoading || isOpening {
-                        ProgressView(isOpening
+                        PinkhaStudyLoading(isOpening
                             ? tr("בודק את הקישור לפני הפתיחה", "Checking the link before opening")
                             : tr("קורא את הקשרים המקוריים", "Reading original links"))
-                        Button(tr("ביטול הקריאה", "Cancel read")) { retire() }
+                        PinkhaStudyButton(tr("ביטול הקריאה", "Cancel read")) { retire() }
                             .accessibilityIdentifier("pinkha-shared-documents-cancel")
                     }
-                    AnytypeText(tr(
-                        "יוצגו מסמכים שמופיעים בשתי תוצאות הקשרים. הקריאות נפרדות; הכיסוי והמגבלות של כל מקור נשמרים.",
-                        "Shows documents appearing in both returned link sets. The reads are separate; each source keeps its own coverage and limitations."),
-                        style: .caption1Regular)
-                        .foregroundStyle(Color.Text.secondary)
                 }
                 if let error = load.error { errorRow(error) }
                 if load.input != nil && !contextIsCurrent {
@@ -73,34 +68,29 @@ struct PinkhaResearchSharedDocumentsView: View {
                                 .accessibilityIdentifier("pinkha-shared-documents-empty")
                         }
                         ForEach(review.matches) { match in
-                            Section {
+                            PinkhaStudySection {
                                 ForEach(PinkhaResearchSharedDocuments.Side.allCases) { side in
                                     ForEach(Array(match.records(for: side).enumerated()), id: \.offset) { index, record in
                                         Button { open(record, side: side, review: review) } label: {
-                                            VStack(alignment: .leading, spacing: 4) {
-                                                AnytypeText(sideTitle(side), style: .caption1Regular)
-                                                    .foregroundStyle(Color.Text.secondary)
-                                                AnytypeText(record.title, style: .bodyRegular)
-                                                AnytypeText(record.kind == .note
-                                                    ? tr("הערה", "Note") : tr("מסמך", "Document"), style: .caption1Regular)
-                                                if record.blockID?.isEmpty == false {
-                                                    AnytypeText(tr("פתיחת הקטע המקושר", "Open the linked passage"),
-                                                                style: .caption1Regular)
-                                                }
-                                                if let snippet = record.snippet, !snippet.isEmpty {
-                                                    AnytypeText(snippet, style: .caption1Regular).lineLimit(3)
-                                                        .foregroundStyle(Color.Text.secondary)
-                                                }
+                                            HStack(spacing: 12) {
+                                                PinkhaStudyRowText(record.title, details: [
+                                                    sideTitle(side) + " · " + (record.kind == .note
+                                                        ? tr("הערה", "Note") : tr("מסמך", "Document")),
+                                                    record.blockID?.isEmpty == false
+                                                        ? tr("פתיחת הקטע המקושר", "Open the linked passage") : nil
+                                                ], snippet: record.snippet)
+                                                PinkhaStudyDisclosure()
                                             }
-                                            .foregroundStyle(Color.Text.primary)
-                                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                                            .pinkhaStudyCell()
                                         }
+                                        .buttonStyle(.plain)
+                                        .pinkhaStudyRow()
                                         .disabled(isOpening || load.isLoading)
                                         .accessibilityIdentifier("pinkha-shared-document-\(match.id)-\(side.rawValue)-\(index)")
                                     }
                                 }
                             } header: {
-                                AnytypeText(match.first.first?.title ?? "", style: .caption1Regular)
+                                PinkhaStudySectionTitle(match.first.first?.title ?? "")
                             }
                         }
                     } else if !load.isLoading {
@@ -111,13 +101,8 @@ struct PinkhaResearchSharedDocumentsView: View {
                     }
                 }
             }
-            .listStyle(.insetGrouped)
-            .navigationTitle(tr("מסמכים לשני מקורות", "Documents for two sources"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סיום", "Done")) { retire(); dismiss() }
-                }
+            .pinkhaStudyHeader(tr("מסמכים לשני מקורות", "Documents for two sources")) {
+                PinkhaStudyHeaderButton(tr("סיום", "Done")) { retire(); dismiss() }
             }
             .onChange(of: firstID) { _, _ in retire() }
             .onChange(of: secondID) { _, _ in retire() }
@@ -139,7 +124,9 @@ struct PinkhaResearchSharedDocumentsView: View {
 
     private func sourcePicker(_ side: PinkhaResearchSharedDocuments.Side,
                               selection: Binding<UUID?>) -> some View {
-        Picker(sideTitle(side), selection: selection) {
+        PinkhaStudyPicker(sideTitle(side), value: selection.wrappedValue.flatMap { id in model.sources.first { $0.id == id } }
+            .map { PinkhaSourceComparisonChoice(source: $0, locale: locale).referenceTitle }
+            ?? tr("בחירת מקור", "Choose a source"), selection: selection) {
             Text(tr("בחירת מקור", "Choose a source")).tag(UUID?.none)
             ForEach(model.sources) { source in
                 let choice = PinkhaSourceComparisonChoice(source: source, locale: locale)
@@ -155,21 +142,16 @@ struct PinkhaResearchSharedDocumentsView: View {
     @ViewBuilder
     private func sourceStatus(_ side: PinkhaResearchSharedDocuments.Side,
                               input: PinkhaResearchSharedDocuments.Input) -> some View {
-        Section {
+        PinkhaStudySection {
             let source = input.source(for: side)
             AnytypeText(source.title(prefersHebrew: he), style: .bodyRegular)
-            if load.isLoading(side) { ProgressView() }
+            if load.isLoading(side) { PinkhaStudyLoading() }
             if let error = load.failure(for: side) {
                 errorRow(error)
                 if load.canRetry(side) {
-                    Button(tr("ניסיון חוזר למקור זה", "Retry this source")) { retry(side) }
+                    PinkhaStudyButton(tr("ניסיון חוזר למקור זה", "Retry this source")) { retry(side) }
                         .disabled(isOpening || model.isLoading || model.isSaving)
                         .accessibilityIdentifier("pinkha-shared-documents-retry-\(side.rawValue)")
-                    AnytypeText(tr(
-                        "הניסיון החוזר קורא מקור זה בלבד. תוצאה מוצלחת של המקור האחר נשמרת מהקריאה הקודמת; פתיחת מסמך בודקת שוב את שני המקורות.",
-                        "Retry reads only this source. Any successful result for the other source is kept from its earlier read; opening a document checks both sources again."),
-                        style: .caption1Regular)
-                        .foregroundStyle(Color.Text.secondary)
                 }
             }
             if let snapshot = load.snapshot(for: side) {
@@ -181,7 +163,7 @@ struct PinkhaResearchSharedDocumentsView: View {
                 }
             }
         } header: {
-            AnytypeText(sideTitle(side), style: .caption1Regular)
+            PinkhaStudySectionTitle(sideTitle(side))
         }
     }
 

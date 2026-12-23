@@ -53,17 +53,17 @@ struct PinkhaCollectedSourceReviewView: View {
 
     var body: some View {
         NavigationStack {
-            List {
+            PinkhaStudyList {
                 if let presentation { presentation.controls }
                 if load.isLoading && presentationIsCurrent {
-                    ProgressView(tr("טוען את הקטע השמור…", "Loading saved excerpt…"))
+                    PinkhaStudyLoading(tr("טוען את הקטע השמור…", "Loading saved excerpt…"))
                         .accessibilityIdentifier("pinkha-saved-excerpt-loading")
                 } else if let review = activeReview {
                     captureDetails(review)
                     retainedText(review)
                     originalReader(review)
-                    Section {
-                        Button(tr("רענון הקטע השמור", "Refresh saved excerpt")) { retryRead() }
+                    PinkhaStudySection {
+                        PinkhaStudyButton(tr("רענון הקטע השמור", "Refresh saved excerpt")) { retryRead() }
                             .disabled(navigationID != nil || model.isLoading)
                             .accessibilityIdentifier("pinkha-saved-excerpt-refresh")
                     }
@@ -71,16 +71,11 @@ struct PinkhaCollectedSourceReviewView: View {
                     unavailable
                 }
             }
-            .listStyle(.insetGrouped)
-            .navigationTitle(tr("הקטע שנשמר", "Saved excerpt"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) {
-                        presentation?.retire()
-                        cancelNavigation()
-                        dismiss()
-                    }
+            .pinkhaStudyHeader(tr("הקטע שנשמר", "Saved excerpt")) {
+                PinkhaStudyHeaderButton(tr("סגירה", "Close")) {
+                    presentation?.retire()
+                    cancelNavigation()
+                    dismiss()
                 }
             }
         }
@@ -100,8 +95,9 @@ struct PinkhaCollectedSourceReviewView: View {
     @ViewBuilder
     private func captureDetails(_ review: PinkhaCollectedSourceReview) -> some View {
         if let excerpt = review.source.excerpt {
-            Section(tr("פרטי המקור שנשמר", "Saved source details")) {
-                AnytypeText(review.source.title(prefersHebrew: he), style: .bodyRegular)
+            PinkhaStudySection(tr("פרטי המקור שנשמר", "Saved source details")) {
+                AnytypeText(review.source.title(prefersHebrew: he), style: .uxTitle2Medium)
+                    .foregroundStyle(Color.Text.primary)
                     .textSelection(.enabled)
                     .fixedSize(horizontal: false, vertical: true)
                 metadata(tr("ספק", "Provider"), excerpt.providerID)
@@ -114,12 +110,10 @@ struct PinkhaCollectedSourceReviewView: View {
                          excerpt.versionTitle ?? tr("שם המהדורה לא נשמר", "Edition title not recorded"))
                 metadata(tr("רישיון", "License"),
                          excerpt.license ?? tr("הרישיון לא נשמר", "License not recorded"))
-                LabeledContent(tr("הטקסט התקבל", "Text retrieved")) {
-                    Text(excerpt.retrievedAt, format: Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale))
-                }
-                LabeledContent(tr("נאסף לסל", "Collected")) {
-                    Text(review.source.collectedAt, format: Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale))
-                }
+                metadata(tr("הטקסט התקבל", "Text retrieved"),
+                         excerpt.retrievedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale)))
+                metadata(tr("נאסף לסל", "Collected"),
+                         review.source.collectedAt.formatted(Date.FormatStyle(date: .abbreviated, time: .shortened).locale(locale)))
                 if !review.source.group.isEmpty {
                     metadata(tr("סוגיה", "Topic"), review.source.group)
                 }
@@ -128,17 +122,21 @@ struct PinkhaCollectedSourceReviewView: View {
     }
 
     private func metadata(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            AnytypeText(label, style: .caption1Regular)
+        HStack(alignment: .firstTextBaseline, spacing: 16) {
+            AnytypeText(label, style: .relation1Regular)
                 .foregroundStyle(Color.Text.secondary)
-            AnytypeText(value, style: .bodyRegular)
+                .frame(width: 112, alignment: .leading)
+            AnytypeText(value, style: .relation1Regular)
+                .foregroundStyle(Color.Text.primary)
                 .textSelection(.enabled)
                 .fixedSize(horizontal: false, vertical: true)
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
+        .pinkhaStudyCell()
     }
 
     private func retainedText(_ review: PinkhaCollectedSourceReview) -> some View {
-        Section {
+        PinkhaStudySection {
             ForEach(review.document.segments) { segment in
                 AnytypeText(segment.text.isEmpty ? tr("הקטע השמור ריק.", "The saved excerpt is empty.") : segment.text,
                             style: .bodyRegular)
@@ -148,16 +146,16 @@ struct PinkhaCollectedSourceReviewView: View {
                     .environment(\.layoutDirection, textDirection(review.document.version.direction))
             }
         } header: {
-            Text(tr("הטקסט שנשמר", "Retained text"))
+            PinkhaStudySectionTitle(tr("הטקסט שנשמר", "Retained text"))
         }
         .accessibilityIdentifier("pinkha-saved-excerpt-text")
     }
 
     @ViewBuilder
     private func originalReader(_ review: PinkhaCollectedSourceReview) -> some View {
-        Section {
+        PinkhaStudySection {
             if (try? review.source.selection) != nil {
-                Button(tr("פתיחה בקורא המקורי", "Open in original reader")) { openOriginalReader() }
+                PinkhaStudyButton(tr("פתיחה בקורא המקורי", "Open in original reader")) { openOriginalReader() }
                     .disabled(navigationID != nil || model.isLoading)
                     .accessibilityIdentifier("pinkha-saved-excerpt-original-reader")
             } else {
@@ -167,20 +165,20 @@ struct PinkhaCollectedSourceReviewView: View {
                     .accessibilityIdentifier("pinkha-saved-excerpt-edition-unavailable")
             }
             if navigationID != nil {
-                ProgressView(tr("פותח מקור…", "Opening source…"))
+                PinkhaStudyLoading(tr("פותח מקור…", "Opening source…"))
             }
         }
     }
 
     private var unavailable: some View {
-        Section {
+        PinkhaStudySection {
             AnytypeText(load.error.map { PinkhaResearchErrorText.message($0, hebrew: he) }
                 ?? tr("הקטע אינו זמין. סגור את החלון ורענן את הלוח לפני ניסיון נוסף.",
                       "The excerpt is unavailable. Close this view and refresh the board before trying again."),
                 style: .bodyRegular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-saved-excerpt-unavailable")
-            Button(tr("ניסיון נוסף", "Try again")) { retryRead() }
+            PinkhaStudyButton(tr("ניסיון נוסף", "Try again")) { retryRead() }
                 .disabled(model.isLoading)
                 .accessibilityIdentifier("pinkha-saved-excerpt-retry")
         }

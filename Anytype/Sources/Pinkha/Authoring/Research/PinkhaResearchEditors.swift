@@ -28,62 +28,52 @@ struct PinkhaResearchQuestionEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                Section(tr("קושיה", "Question")) {
-                    TextEditor(text: $text)
-                        .frame(minHeight: 120)
-                        .accessibilityLabel(tr("תוכן הקושיה", "Question text"))
+            PinkhaStudyList {
+                PinkhaStudySection(tr("קושיה", "Question")) {
+                    PinkhaStudyTextEditor(tr("תוכן הקושיה", "Question text"), text: $text, minHeight: 120)
                         .accessibilityIdentifier("pinkha-question-text")
-                    Picker(tr("סוג", "Kind"), selection: $kind) {
+                    PinkhaStudyPicker(tr("סוג", "Kind"), value: PinkhaResearchQuestionKindText.label(kind, hebrew: he), selection: $kind) {
                         ForEach(PinkhaResearchQuestionKindText.orderedKinds, id: \.self) { kind in
                             Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he)).tag(kind)
                         }
                     }
                 }
-                Section(tr("תירוץ", "Resolution")) {
-                    TextEditor(text: $resolution)
-                        .frame(minHeight: 100)
-                        .accessibilityLabel(tr("תוכן התירוץ", "Resolution text"))
-                    Toggle(tr("נפתר", "Resolved"), isOn: Binding(
+                PinkhaStudySection(tr("תירוץ", "Resolution")) {
+                    PinkhaStudyTextEditor(tr("תוכן התירוץ", "Resolution text"), text: $resolution, minHeight: 100)
+                    PinkhaStudyToggle(tr("נפתר", "Resolved"), isOn: Binding(
                         get: { state == .resolved }, set: { state = $0 ? .resolved : .open }))
                 }
                 if let error {
-                    Text(PinkhaResearchErrorText.message(error, hebrew: he))
-                        .foregroundStyle(Color.Text.secondary)
+                    PinkhaStudyMessage(PinkhaResearchErrorText.message(error, hebrew: he))
                 }
             }
             .disabled(isSubmitting)
-            .navigationTitle(expected == nil ? tr("קושיה חדשה", "New question") : tr("עריכת קושיה", "Edit question"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("ביטול", "Cancel")) { dismiss() }.disabled(isSubmitting)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(tr("שמירה", "Save")) {
-                        guard !isSubmitting else { return }
-                        do {
-                            let draft = try submission()
-                            submitted = draft
-                            isSubmitting = true
-                            error = nil
-                            Task {
-                                defer { isSubmitting = false }
-                                do {
-                                    try await model.saveQuestion(draft, expected: expected)
-                                    dismiss()
-                                } catch {
-                                    self.error = error
-                                }
+            .pinkhaStudyHeader(expected == nil ? tr("קושיה חדשה", "New question") : tr("עריכת קושיה", "Edit question")) {
+                PinkhaStudyHeaderButton(tr("ביטול", "Cancel")) { dismiss() }.disabled(isSubmitting)
+            } trailing: {
+                PinkhaStudyHeaderTextButton(tr("שמירה", "Save")) {
+                    guard !isSubmitting else { return }
+                    do {
+                        let draft = try submission()
+                        submitted = draft
+                        isSubmitting = true
+                        error = nil
+                        Task {
+                            defer { isSubmitting = false }
+                            do {
+                                try await model.saveQuestion(draft, expected: expected)
+                                dismiss()
+                            } catch {
+                                self.error = error
                             }
-                        } catch {
-                            self.error = error
                         }
+                    } catch {
+                        self.error = error
                     }
-                    .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
-                              || isSubmitting || model.isSaving || !model.canEdit())
-                    .accessibilityIdentifier("pinkha-question-save")
                 }
+                .disabled(text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty
+                          || isSubmitting || model.isSaving || !model.canEdit())
+                .accessibilityIdentifier("pinkha-question-save")
             }
         }
         .interactiveDismissDisabled(isSubmitting)
@@ -130,43 +120,52 @@ struct PinkhaResearchGroupEditor: View {
 
     var body: some View {
         NavigationStack {
-            Form {
-                TextField(he ? "סוגיה" : "Topic", text: $group)
+            PinkhaStudyList {
+                FramedTextField(placeholder: he ? "סוגיה" : "Topic", shouldFocus: false, text: $group)
                     .accessibilityIdentifier("pinkha-group-name")
                 if !model.groups.isEmpty {
-                    ForEach(model.groups, id: \.self) { name in
-                        Button(name) { group = name }
+                    PinkhaStudySection(he ? "סוגיות קיימות" : "Existing topics") {
+                        ForEach(model.groups, id: \.self) { name in
+                            Button { group = name } label: {
+                                HStack(spacing: 12) {
+                                    AnytypeText(name, style: .uxBodyRegular)
+                                        .foregroundStyle(Color.Text.primary)
+                                    Spacer(minLength: 0)
+                                    if name == group { PinkhaStudyCheckmark() }
+                                }
+                                .pinkhaStudyCell()
+                            }
+                            .buttonStyle(.plain)
+                            .pinkhaStudyRow()
+                            .accessibilityAddTraits(name == group ? .isSelected : [])
+                        }
                     }
                 }
                 if let error {
-                    Text(PinkhaResearchErrorText.message(error, hebrew: he)).foregroundStyle(Color.Text.secondary)
+                    PinkhaStudyMessage(PinkhaResearchErrorText.message(error, hebrew: he))
                 }
             }
             .disabled(isSubmitting)
-            .navigationTitle(he ? "שיוך לסוגיה" : "Group by topic")
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(he ? "ביטול" : "Cancel") { dismiss() }.disabled(isSubmitting)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(he ? "שמירה" : "Save") {
-                        guard !isSubmitting else { return }
-                        let submittedGroup = group.trimmingCharacters(in: .whitespacesAndNewlines)
-                        isSubmitting = true
-                        error = nil
-                        Task {
-                            defer { isSubmitting = false }
-                            do {
-                                try await model.saveGroup(submittedGroup, for: source)
-                                dismiss()
-                            } catch {
-                                self.error = error
-                            }
+            .pinkhaStudyHeader(he ? "שיוך לסוגיה" : "Group by topic") {
+                PinkhaStudyHeaderButton(he ? "ביטול" : "Cancel") { dismiss() }.disabled(isSubmitting)
+            } trailing: {
+                PinkhaStudyHeaderTextButton(he ? "שמירה" : "Save") {
+                    guard !isSubmitting else { return }
+                    let submittedGroup = group.trimmingCharacters(in: .whitespacesAndNewlines)
+                    isSubmitting = true
+                    error = nil
+                    Task {
+                        defer { isSubmitting = false }
+                        do {
+                            try await model.saveGroup(submittedGroup, for: source)
+                            dismiss()
+                        } catch {
+                            self.error = error
                         }
                     }
-                    .disabled(!model.canEdit() || isSubmitting || model.isSaving)
-                    .accessibilityIdentifier("pinkha-group-save")
                 }
+                .disabled(!model.canEdit() || isSubmitting || model.isSaving)
+                .accessibilityIdentifier("pinkha-group-save")
             }
         }
         .interactiveDismissDisabled(isSubmitting)
@@ -178,6 +177,10 @@ struct PinkhaResearchGroupEditor: View {
 /// presentation labels only; persisted enum values remain unchanged.
 enum PinkhaResearchQuestionKindText {
     static let orderedKinds: [PinkhaQuestionKind] = [.needsStudy, .question, .proofToCheck, .unfinishedAnswer]
+
+    static func filterLabel(_ kind: PinkhaQuestionKind?, hebrew: Bool) -> String {
+        kind.map { label($0, hebrew: hebrew) } ?? (hebrew ? "כל הסוגים" : "All kinds")
+    }
 
     static func label(_ kind: PinkhaQuestionKind, hebrew: Bool) -> String {
         switch kind {

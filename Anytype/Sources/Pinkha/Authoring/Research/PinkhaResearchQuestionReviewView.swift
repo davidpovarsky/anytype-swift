@@ -69,21 +69,17 @@ struct PinkhaResearchQuestionReviewView: View {
         let comparisonSession = sourceComparison
         let comparisonID = comparisonSession?.id
         NavigationStack {
-            Form {
+            PinkhaStudyList {
                 studyControls
-                Section(tr("קושיה", "Question")) {
+                PinkhaStudySection(tr("קושיה", "Question")) {
                     AnytypeText(question.text, style: .bodyRegular)
                         .textSelection(.enabled)
                         .fixedSize(horizontal: false, vertical: true)
                         .accessibilityIdentifier("pinkha-question-review-text")
-                    AnytypeText(PinkhaResearchQuestionKindText.label(question.kind, hebrew: he),
-                                style: .caption1Regular)
-                        .foregroundStyle(Color.Text.secondary)
-                    AnytypeText(question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open"),
-                                style: .caption1Regular)
-                        .foregroundStyle(Color.Text.secondary)
+                    PinkhaStudyNote(PinkhaResearchQuestionKindText.label(question.kind, hebrew: he) + " · "
+                        + (question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open")))
                 }
-                Section(tr("תירוץ", "Resolution")) {
+                PinkhaStudySection(tr("תירוץ", "Resolution")) {
                     if question.resolution.isEmpty {
                         AnytypeText(tr("עדיין לא נשמר תירוץ.", "No resolution has been saved."),
                                     style: .bodyRegular)
@@ -97,7 +93,7 @@ struct PinkhaResearchQuestionReviewView: View {
                 }
                 linkedSources
                 if let error = removal.error ?? preparationError {
-                    Section {
+                    PinkhaStudySection {
                         AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he),
                                     style: .bodyRegular)
                             .foregroundStyle(Color.Text.secondary)
@@ -108,8 +104,8 @@ struct PinkhaResearchQuestionReviewView: View {
                     }
                     .accessibilityIdentifier("pinkha-question-removal-error")
                 }
-                Section {
-                    Button(role: .destructive) {
+                PinkhaStudySection {
+                    PinkhaStudyButton(tr("הסרת הקושיה", "Remove question"), style: .warningSmall) {
                         guard !studyInteractionBlocked, sourceCopyID == nil, !sourceComparisonActive, removal.canBegin, model.canEdit(), !model.isSaving, !model.isLoading else { return }
                         cancelSourceNavigation()
                         retireSourceCitations()
@@ -120,24 +116,18 @@ struct PinkhaResearchQuestionReviewView: View {
                         } catch {
                             preparationError = error
                         }
-                    } label: {
-                        Text(tr("הסרת הקושיה", "Remove question"))
                     }
                     .disabled(studyInteractionBlocked || sourceCopyID != nil || sourceComparisonActive || !removal.canBegin || !model.canEdit() || model.isSaving || model.isLoading)
                     .accessibilityIdentifier("pinkha-question-remove")
                     if removal.isInFlight {
-                        ProgressView(tr("מסיר את הקושיה…", "Removing question…"))
+                        PinkhaStudyLoading(tr("מסיר את הקושיה…", "Removing question…"))
                             .accessibilityIdentifier("pinkha-question-removing")
                     }
                 }
             }
-            .navigationTitle(tr("הקושיה והתירוץ", "Question and resolution"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) { retireSourceCitations(); dismiss() }
-                        .disabled(removal.isInFlight)
-                }
+            .pinkhaStudyHeader(tr("הקושיה והתירוץ", "Question and resolution")) {
+                PinkhaStudyHeaderButton(tr("סגירה", "Close")) { retireSourceCitations(); dismiss() }
+                    .disabled(removal.isInFlight)
             }
             .confirmationDialog(tr("להסיר את הקושיה ואת התירוץ?", "Remove this question and its resolution?"),
                 isPresented: Binding(
@@ -218,37 +208,32 @@ struct PinkhaResearchQuestionReviewView: View {
     @ViewBuilder
     private var studyControls: some View {
         if let study {
-            Section {
+            PinkhaStudySection {
                 AnytypeText(tr("קושיה \(study.position) מתוך \(study.count)",
                                "Question \(study.position) of \(study.count)"), style: .bodyRegular)
                     .accessibilityIdentifier("pinkha-question-study-position")
-                AnytypeText(tr("הסבב כולל את הקושיות שהוצגו בעת פתיחתו, בסדר המקורי שלהן.",
-                               "This working set contains the questions displayed when it was opened, in their original order."),
-                            style: .caption1Regular)
-                    .foregroundStyle(Color.Text.secondary)
                 if let showIndex = study.showIndex {
-                    Button(tr("בחירת קושיה בסבב", "Choose a question"), systemImage: "list.number", action: showIndex)
+                    PinkhaStudyActionRow(tr("בחירת קושיה בסבב", "Choose a question"), icon: .X24.View.list, action: showIndex)
                         .disabled(!study.isCurrent || study.isBusy)
                         .accessibilityIdentifier("pinkha-question-study-index")
                 }
                 HStack {
-                    Button(tr("הקודמת", "Previous"), systemImage: "chevron.backward", action: study.previous)
+                    PinkhaStudyButton(tr("הקודמת", "Previous"), action: study.previous)
                         .disabled(!study.hasPrevious || !study.isCurrent || study.isBusy)
                         .accessibilityIdentifier("pinkha-question-study-previous")
                     Spacer()
-                    Button(tr("הבאה", "Next"), systemImage: "chevron.forward", action: study.next)
+                    PinkhaStudyButton(tr("הבאה", "Next"), action: study.next)
                         .disabled(!study.hasNext || !study.isCurrent || study.isBusy)
                         .accessibilityIdentifier("pinkha-question-study-next")
                 }
-                .buttonStyle(.borderless)
-                Button(tr("למקום במסמך", "Go to document location"), action: study.open)
+                PinkhaStudyButton(tr("למקום במסמך", "Go to document location"), action: study.open)
                     .disabled(studyInteractionBlocked)
                     .accessibilityIdentifier("pinkha-question-study-open")
-                Button(tr("עריכת הקושיה והתירוץ", "Edit question and resolution"), action: study.edit)
+                PinkhaStudyButton(tr("עריכת הקושיה והתירוץ", "Edit question and resolution"), action: study.edit)
                     .disabled(studyInteractionBlocked || !model.canEdit())
                     .accessibilityIdentifier("pinkha-question-study-edit")
                 if let changeState = study.changeState {
-                    Button(question.state == .resolved
+                    PinkhaStudyButton(question.state == .resolved
                         ? tr("פתיחה מחדש", "Reopen")
                         : tr("סימון כנפתרה", "Resolve")) {
                         guard !studyInteractionBlocked, !sourceComparisonActive, model.canEdit(),
@@ -282,12 +267,12 @@ struct PinkhaResearchQuestionReviewView: View {
                         .accessibilityIdentifier("pinkha-question-study-error")
                 }
                 if study.isSavingState {
-                    ProgressView(tr("שומר את מצב הקושיה…", "Saving question status…"))
+                    PinkhaStudyLoading(tr("שומר את מצב הקושיה…", "Saving question status…"))
                         .accessibilityIdentifier("pinkha-question-study-saving-state")
                 } else if study.isBusy {
-                    ProgressView()
+                    PinkhaStudyLoading()
                 }
-                Button(tr("רענון הקושיות שבסבב", "Refresh this working set"), action: study.refresh)
+                PinkhaStudyButton(tr("רענון הקושיות שבסבב", "Refresh this working set"), action: study.refresh)
                     .disabled(study.isBusy || model.isSaving)
                     .accessibilityIdentifier("pinkha-question-study-refresh")
             }
@@ -297,9 +282,9 @@ struct PinkhaResearchQuestionReviewView: View {
 
     @ViewBuilder
     private var linkedSources: some View {
-        Section(tr("מקורות מקושרים", "Linked sources")) {
+        PinkhaStudySection(tr("מקורות מקושרים", "Linked sources")) {
             if sourceLoad.isLoading {
-                ProgressView(tr("טוען מקורות…", "Loading sources…"))
+                PinkhaStudyLoading(tr("טוען מקורות…", "Loading sources…"))
                     .accessibilityIdentifier("pinkha-question-sources-loading")
             } else if let projection = activeSources {
                 if projection.rows.isEmpty && projection.unavailableRecordCount == 0 {
@@ -313,47 +298,40 @@ struct PinkhaResearchQuestionReviewView: View {
                     sourceCitationControls(projection)
                 }
                 ForEach(projection.rows) { row in
-                    VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 12) {
                         if let review = activeSourceCitationReview {
-                            Toggle(tr("בחירה להעתקה או להשוואה", "Select for copying or comparison"), isOn: Binding(
+                            AnytypeCircleCheckbox(checked: Binding(
                                 get: {
                                     sourceSelectionReviewID == review.id && selectedSourceIDs.contains(row.id)
                                 },
                                 set: { setSourceSelected($0, row: row, reviewID: review.id) }))
                                 .disabled(sourceCopyControlsBlocked)
                                 .accessibilityLabel(Text(tr("בחירת מקור: ", "Select source: ") + row.label(locale: locale)))
+                                .accessibilityAddTraits(sourceSelectionReviewID == review.id
+                                                        && selectedSourceIDs.contains(row.id) ? .isSelected : [])
                                 .accessibilityIdentifier("pinkha-question-source-select")
                         }
-                        AnytypeText(TorahAssociationDisplayFormatter.label(for: row.record.item,
-                            locale: locale, style: sourceCitationStyle), style: .bodyRegular)
-                            .textSelection(.enabled)
-                            .fixedSize(horizontal: false, vertical: true)
-                        AnytypeText(scopeLabel(row.scope), style: .caption1Regular)
-                            .foregroundStyle(Color.Text.secondary)
-                        AnytypeText(row.record.item.providerID + " · " + row.record.item.canonicalKey,
-                                    style: .caption1Regular)
-                            .textSelection(.enabled)
-                            .foregroundStyle(Color.Text.secondary)
-                        if let edition = (try? TorahAssociationInspectorSelection.resolve(row.record.item))?.expectedSource?.editionID,
-                           !edition.isEmpty {
-                            AnytypeText(tr("מהדורה: ", "Edition: ") + edition, style: .caption1Regular)
-                                .textSelection(.enabled)
-                                .foregroundStyle(Color.Text.secondary)
+                        Button { navigate(to: row, related: false) } label: {
+                            PinkhaStudyRowText(TorahAssociationDisplayFormatter.label(for: row.record.item,
+                                locale: locale, style: sourceCitationStyle), details: [
+                                    scopeLabel(row.scope), row.record.item.providerID,
+                                    (try? TorahAssociationInspectorSelection.resolve(row.record.item))?.expectedSource
+                                        .map { tr("מהדורה: ", "Edition: ") + $0.editionID },
+                                    row.record.item.role == .sourceQuote ? tr("ציטוט מקור", "Source quotation") : nil
+                                ])
+                                .fixTappableArea()
                         }
-                        if row.record.item.role == .sourceQuote {
-                            AnytypeText(tr("ציטוט מקור", "Source quotation"), style: .caption1Regular)
-                                .foregroundStyle(Color.Text.secondary)
-                        }
-                        Button(tr("פתיחת המקור", "Open source")) {
-                            navigate(to: row, related: false)
-                        }
+                        .buttonStyle(.plain)
+                        .accessibilityHint(tr("פתיחת המקור", "Open source"))
                         .accessibilityIdentifier("pinkha-question-source-open")
-                        Button(tr("היכן כתבתי על המקור הזה?", "Where have I written about this source?")) {
-                            navigate(to: row, related: true)
+                        PinkhaStudyRowMenu(tr("פעולות נוספות", "More actions")) {
+                            Button(tr("היכן כתבתי על המקור הזה?", "Where have I written about this source?")) {
+                                navigate(to: row, related: true)
+                            }
+                            .accessibilityIdentifier("pinkha-question-source-related")
                         }
-                        .accessibilityIdentifier("pinkha-question-source-related")
                     }
-                    .buttonStyle(.borderless)
+                    .pinkhaStudyCell()
                     .disabled(studyInteractionBlocked || sourceNavigationID != nil || sourceCopyID != nil || sourceComparisonActive || removal.isInFlight || removal.phase == .confirming)
                 }
                 if projection.unavailableRecordCount > 0 {
@@ -362,7 +340,7 @@ struct PinkhaResearchQuestionReviewView: View {
                         .foregroundStyle(Color.Text.secondary)
                         .accessibilityIdentifier("pinkha-question-sources-incomplete")
                 }
-                Button(tr("רענון מקורות", "Refresh sources")) { retrySources() }
+                PinkhaStudyButton(tr("רענון מקורות", "Refresh sources")) { retrySources() }
                     .disabled(studyInteractionBlocked || removal.isInFlight || sourceNavigationID != nil || sourceCopyID != nil || sourceComparisonActive)
                     .accessibilityIdentifier("pinkha-question-sources-refresh")
             } else {
@@ -372,12 +350,12 @@ struct PinkhaResearchQuestionReviewView: View {
                             style: .bodyRegular)
                     .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-question-sources-unavailable")
-                Button(tr("ניסיון נוסף", "Try again")) { retrySources() }
+                PinkhaStudyButton(tr("ניסיון נוסף", "Try again")) { retrySources() }
                     .disabled(studyInteractionBlocked || model.isLoading || removal.isInFlight || sourceCopyID != nil || sourceComparisonActive)
                     .accessibilityIdentifier("pinkha-question-sources-retry")
             }
             if sourceNavigationID != nil {
-                ProgressView(tr("פותח מקור…", "Opening source…"))
+                PinkhaStudyLoading(tr("פותח מקור…", "Opening source…"))
                     .accessibilityIdentifier("pinkha-question-source-opening")
             }
         }
@@ -385,7 +363,7 @@ struct PinkhaResearchQuestionReviewView: View {
 
     @ViewBuilder
     private func sourceCitationControls(_ projection: PinkhaResearchQuestionSources) -> some View {
-        Picker(tr("פורמט מראי המקום", "Reference format"), selection: $sourceCitationStyle) {
+        PinkhaStudyPicker(tr("פורמט מראי המקום", "Reference format"), value: sourceCitationStyleTitle(sourceCitationStyle), selection: $sourceCitationStyle) {
             ForEach(TorahReferenceFormatStyle.allCases, id: \.self) { value in
                 Text(sourceCitationStyleTitle(value)).tag(value)
             }
@@ -395,40 +373,35 @@ struct PinkhaResearchQuestionReviewView: View {
         if let review = activeSourceCitationReview {
             let selected = sourceSelectionReviewID == review.id ? selectedSourceIDs.count : 0
             HStack {
-                Button(tr("בחירת הכול", "Select all")) {
+                PinkhaStudyButton(tr("בחירת הכול", "Select all")) {
                     guard !sourceCopyControlsBlocked, activeSourceCitationReview?.id == review.id else { return }
                     sourceSelectionReviewID = review.id
                     selectedSourceIDs = Set(projection.rows.map(\.id))
                 }
-                Button(tr("ניקוי הבחירה", "Clear selection")) {
+                PinkhaStudyButton(tr("ניקוי הבחירה", "Clear selection")) {
                     guard !sourceCopyControlsBlocked, activeSourceCitationReview?.id == review.id else { return }
                     sourceSelectionReviewID = nil
                     selectedSourceIDs = []
                 }
                 .disabled(selected == 0)
             }
-            .buttonStyle(.borderless)
             .disabled(sourceCopyControlsBlocked)
             AnytypeText(tr("\(selected) מתוך \(projection.rows.count) מקורות זמינים נבחרו.",
                            "\(selected) of \(projection.rows.count) available sources selected."),
                         style: .caption1Regular)
                 .foregroundStyle(Color.Text.secondary)
                 .accessibilityIdentifier("pinkha-question-source-selected-count")
-            Button(tr("העתקת מראי המקום שנבחרו", "Copy selected references")) {
+            PinkhaStudyButton(tr("העתקת מראי המקום שנבחרו", "Copy selected references")) {
                 copySelectedSources(reviewID: review.id)
             }
             .disabled(sourceCopyControlsBlocked || selected == 0)
             .accessibilityIdentifier("pinkha-question-source-copy-selected")
-            Button(tr("השוואת שני המקורות שנבחרו", "Compare the two selected sources"),
-                   systemImage: "rectangle.split.2x1") {
+            PinkhaStudyActionRow(tr("השוואת שני המקורות שנבחרו", "Compare the two selected sources"),
+                   icon: .X24.View.gallery) {
                 compareSelectedSources(reviewID: review.id)
             }
             .disabled(sourceCopyControlsBlocked || selected != 2)
             .accessibilityIdentifier("pinkha-question-source-compare-selected")
-            AnytypeText(tr("להשוואה יש לבחור בדיוק שני מופעים. הם יוצגו בסדר המקורות, גם אם שניהם מפנים לאותו מקום.",
-                           "Select exactly two occurrences to compare. They appear in source order, even when both refer to the same passage."),
-                        style: .caption1Regular)
-                .foregroundStyle(Color.Text.secondary)
         } else {
             AnytypeText(tr("רענן את המקורות כדי לבחור מראי מקום להעתקה או להשוואה.",
                            "Refresh the sources to select references for copying or comparison."),
@@ -436,7 +409,7 @@ struct PinkhaResearchQuestionReviewView: View {
                 .foregroundStyle(Color.Text.secondary)
         }
         if sourceCopyID != nil {
-            ProgressView(tr("בודק ומעתיק את מראי המקום…", "Checking and copying references…"))
+            PinkhaStudyLoading(tr("בודק ומעתיק את מראי המקום…", "Checking and copying references…"))
                 .accessibilityIdentifier("pinkha-question-source-copying")
         }
         if let count = sourceCitations.copiedCount {
@@ -452,9 +425,9 @@ struct PinkhaResearchQuestionReviewView: View {
                 .accessibilityIdentifier("pinkha-question-source-copy-error")
         }
         if sourceComparisonID != nil {
-            ProgressView(tr("מאמת את זוג המקורות…", "Checking the selected pair…"))
+            PinkhaStudyLoading(tr("מאמת את זוג המקורות…", "Checking the selected pair…"))
                 .accessibilityIdentifier("pinkha-question-source-comparison-checking")
-            Button(tr("ביטול ההשוואה", "Cancel comparison")) { retireSourceComparison() }
+            PinkhaStudyButton(tr("ביטול ההשוואה", "Cancel comparison")) { retireSourceComparison() }
                 .accessibilityIdentifier("pinkha-question-source-comparison-cancel")
         }
         if sourceComparisonError != nil {

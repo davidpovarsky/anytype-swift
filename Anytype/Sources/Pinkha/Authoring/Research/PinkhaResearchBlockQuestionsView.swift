@@ -452,70 +452,63 @@ struct PinkhaResearchBlockQuestionsView: View {
         let studySession = session.questionStudy
         let studyDismissalID = studySession?.state.reviewID
         NavigationStack {
-            List {
+            PinkhaStudyList {
                 if let message = controller.message {
-                    Section {
-                        Text(message)
+                    PinkhaStudySection {
+                        AnytypeText(message, style: .uxBodyRegular)
                             .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha-block-questions-native-message")
                     }
                 }
                 if session.isRetired {
-                    Section {
-                        Text(tr("הבלוק או המסמך אינם זמינים עוד בחלון זה. סגור ובחר שוב את הבלוק.",
-                                "The block or document is no longer available in this window. Close and select the block again."))
+                    PinkhaStudySection {
+                        AnytypeText(tr("הבלוק או המסמך אינם זמינים עוד בחלון זה. סגור ובחר שוב את הבלוק.",
+                                "The block or document is no longer available in this window. Close and select the block again."), style: .uxBodyRegular)
                             .accessibilityIdentifier("pinkha-block-questions-retired")
                     }
                 } else {
-                    Section {
-                        Button(action: session.create) {
-                            Label(tr("קושיה חדשה לבלוק", "New question for this block"), systemImage: "plus")
-                        }
+                    PinkhaStudySection {
+                        PinkhaStudyActionRow(tr("קושיה חדשה לבלוק", "New question for this block"), icon: .X24.plus,
+                                             action: session.create)
                         .disabled(!session.canCreate)
                         .accessibilityIdentifier("pinkha-block-questions-new")
-                        Button(tr("חזרה לבלוק במסמך", "Return to the block in the document"),
+                        PinkhaStudyButton(tr("חזרה לבלוק במסמך", "Return to the block in the document"),
                                action: session.returnToBlock)
                             .disabled(!session.canInteract)
                             .accessibilityIdentifier("pinkha-block-questions-return")
                     }
                     filterControls
                     if session.isBusy || (session.projection == nil && session.error == nil) {
-                        Section {
-                            ProgressView(tr("טוען קושיות…", "Loading questions…"))
+                        PinkhaStudySection {
+                            PinkhaStudyLoading(tr("טוען קושיות…", "Loading questions…"))
                                 .accessibilityIdentifier("pinkha-block-questions-loading")
                         }
                     }
                     if let projection = session.projection {
                         let rows = session.visibleRows
-                        Section {
-                            Text(tr("מוצגות \(rows.count) מתוך \(projection.rows.count) קושיות לבלוק.",
-                                    "Showing \(rows.count) of \(projection.rows.count) block questions."))
-                                .font(.caption)
+                        PinkhaStudySection {
+                            AnytypeText(tr("מוצגות \(rows.count) מתוך \(projection.rows.count) קושיות לבלוק.",
+                                    "Showing \(rows.count) of \(projection.rows.count) block questions."), style: .caption1Regular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-block-questions-filter-count")
                             if !rows.isEmpty {
-                                Button(tr("לימוד הקושיות המוצגות", "Study displayed questions")) {
+                                PinkhaStudyButton(tr("לימוד הקושיות המוצגות", "Study displayed questions")) {
                                     session.startStudy()
                                 }
                                 .disabled(!session.canInteract)
                                 .accessibilityIdentifier("pinkha-block-questions-start-study")
-                                Text(tr("הסבב שומר את קבוצת הקושיות שמוצגת עכשיו ובאותו סדר. רענון בסבב מעדכן את תוכנן בלי להוסיף קושיות לקבוצה.",
-                                        "The working set captures the questions shown now in this order. Refresh updates their content without adding questions to the set."))
-                                    .font(.caption)
-                                    .foregroundStyle(Color.Text.secondary)
-                                    .accessibilityIdentifier("pinkha-block-questions-study-scope")
                             }
                         }
                         if projection.rows.isEmpty {
-                            Section {
-                                Text(tr("אין עדיין קושיות על הבלוק הזה.", "There are no questions on this block yet."))
+                            PinkhaStudySection {
+                                AnytypeText(tr("אין עדיין קושיות על הבלוק הזה.", "There are no questions on this block yet."), style: .uxBodyRegular)
                                     .foregroundStyle(Color.Text.secondary)
                                     .accessibilityIdentifier("pinkha-block-questions-empty")
                             }
                         } else if rows.isEmpty {
-                            Section {
-                                Text(tr("אין קושיות התואמות למסננים. אפשר לנקות אותם כדי לראות את כל קושיות הבלוק.",
-                                        "No questions match these filters. Clear them to see all block questions."))
+                            PinkhaStudySection {
+                                AnytypeText(tr("אין קושיות התואמות למסננים. אפשר לנקות אותם כדי לראות את כל קושיות הבלוק.",
+                                        "No questions match these filters. Clear them to see all block questions."), style: .uxBodyRegular)
                                     .foregroundStyle(Color.Text.secondary)
                                     .accessibilityIdentifier("pinkha-block-questions-filter-empty")
                             }
@@ -526,37 +519,31 @@ struct PinkhaResearchBlockQuestionsView: View {
                         }
                     }
                     if let error = session.error {
-                        Section {
-                            Text(PinkhaResearchErrorText.message(error, hebrew: he))
+                        PinkhaStudySection {
+                            AnytypeText(PinkhaResearchErrorText.message(error, hebrew: he), style: .uxBodyRegular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-block-questions-error")
-                            Text(tr("רענן את הרשימה לפני ניסיון נוסף.", "Refresh the list before trying again."))
-                                .font(.caption)
+                            AnytypeText(tr("רענן את הרשימה לפני ניסיון נוסף.", "Refresh the list before trying again."), style: .caption1Regular)
                                 .foregroundStyle(Color.Text.secondary)
                         }
                     }
                     if !session.model.canEdit() {
-                        Section {
-                            Text(tr("אפשר לעיין בקושיות. עריכה דורשת הרשאת עריכה למסמך.",
-                                    "Questions can be reviewed. Editing requires permission to edit this document."))
+                        PinkhaStudySection {
+                            AnytypeText(tr("אפשר לעיין בקושיות. עריכה דורשת הרשאת עריכה למסמך.",
+                                    "Questions can be reviewed. Editing requires permission to edit this document."), style: .uxBodyRegular)
                                 .foregroundStyle(Color.Text.secondary)
                                 .accessibilityIdentifier("pinkha-block-questions-readonly")
                         }
                     }
                 }
             }
-            .navigationTitle(tr("קושיות לבלוק", "Block questions"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) { session.close(); dismiss() }
-                        .disabled(session.model.isSaving)
-                }
-                ToolbarItem(placement: .primaryAction) {
-                    Button(tr("רענון", "Refresh"), action: session.refresh)
-                        .disabled(!session.canInteract)
-                        .accessibilityIdentifier("pinkha-block-questions-refresh")
-                }
+            .pinkhaStudyHeader(tr("קושיות לבלוק", "Block questions")) {
+                PinkhaStudyHeaderButton(tr("סגירה", "Close")) { session.close(); dismiss() }
+                    .disabled(session.model.isSaving)
+            } trailing: {
+                PinkhaStudyHeaderTextButton(tr("רענון", "Refresh"), action: session.refresh)
+                    .disabled(!session.canInteract)
+                    .accessibilityIdentifier("pinkha-block-questions-refresh")
             }
         }
         .interactiveDismissDisabled(session.model.isSaving)
@@ -598,30 +585,25 @@ struct PinkhaResearchBlockQuestionsView: View {
     }
 
     private var filterControls: some View {
-        Section {
-            TextField(tr("חיפוש בקושיה או בתירוץ", "Search question or resolution"),
-                      text: Binding(get: { session.searchText }, set: session.setSearchText))
-                .textInputAutocapitalization(.never)
-                .autocorrectionDisabled()
-                .accessibilityIdentifier("pinkha-block-questions-query")
-            Picker(tr("סוג קושיה", "Question kind"),
+        PinkhaStudySection {
+            PinkhaStudySearchField(tr("חיפוש בקושיה או בתירוץ", "Search question or resolution"), text: Binding(get: { session.searchText }, set: session.setSearchText), identifier: "pinkha-block-questions-query")
+            PinkhaStudyPicker(tr("סוג קושיה", "Question kind"), value: PinkhaResearchQuestionKindText.filterLabel(session.questionKind, hebrew: he),
                    selection: Binding(get: { session.questionKind }, set: session.setQuestionKind)) {
                 Text(tr("כל הסוגים", "All kinds")).tag(Optional<PinkhaQuestionKind>.none)
                 ForEach(PinkhaQuestionKind.allCases, id: \.self) { kind in
                     Text(PinkhaResearchQuestionKindText.label(kind, hebrew: he)).tag(Optional(kind))
                 }
             }
-            .pickerStyle(.menu)
             .accessibilityIdentifier("pinkha-block-questions-kind")
-            Toggle(tr("הצגת קושיות שנפתרו", "Show resolved questions"),
+            PinkhaStudyToggle(tr("הצגת קושיות שנפתרו", "Show resolved questions"),
                    isOn: Binding(get: { session.includesResolved }, set: session.setIncludesResolved))
                 .accessibilityIdentifier("pinkha-block-questions-resolved")
             if session.hasFilters {
-                Button(tr("ניקוי המסננים", "Clear filters"), action: session.resetFilters)
+                PinkhaStudyButton(tr("ניקוי המסננים", "Clear filters"), action: session.resetFilters)
                     .accessibilityIdentifier("pinkha-block-questions-clear-filters")
             }
         } header: {
-            Text(tr("סינון קושיות הבלוק", "Filter block questions"))
+            PinkhaStudySectionTitle(tr("סינון קושיות הבלוק", "Filter block questions"))
         }
         .disabled(!session.canChangeFilters)
     }
@@ -629,36 +611,30 @@ struct PinkhaResearchBlockQuestionsView: View {
     @ViewBuilder
     private func questionSection(_ rows: [PinkhaResearchBlockQuestions.Row], title: String, count: Int) -> some View {
         if !rows.isEmpty {
-            Section("\(title) · \(count)") {
+            PinkhaStudySection("\(title) · \(count)") {
                 ForEach(rows) { row in
-                    VStack(alignment: .leading, spacing: 8) {
+                    HStack(spacing: 0) {
                         Button { session.review(row) } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                Text(row.question.text)
-                                    .font(.body)
-                                    .foregroundStyle(Color.Text.primary)
-                                    .lineLimit(3)
-                                    .fixedSize(horizontal: false, vertical: true)
-                                Text(PinkhaResearchQuestionKindText.label(row.question.kind, hebrew: he)
-                                    + " · " + (row.question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open")))
-                                    .font(.caption)
-                                    .foregroundStyle(Color.Text.secondary)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
+                            PinkhaStudyRowText(row.question.text, details: [
+                                PinkhaResearchQuestionKindText.label(row.question.kind, hebrew: he) + " · "
+                                    + (row.question.state == .resolved ? tr("נפתר", "Resolved") : tr("פתוח", "Open"))
+                            ], titleLineLimit: 3)
+                            .fixTappableArea()
                         }
                         .buttonStyle(.plain)
                         .disabled(!session.canInteract)
                         .accessibilityLabel(tr("עיון בקושיה", "Review question") + ": " + row.question.text)
                         .accessibilityIdentifier("pinkha-block-question-review-" + row.id.uuidString)
-                        Button(tr("לימוד מהקושיה הזאת", "Study from this question")) { session.startStudy(at: row.id) }
-                            .buttonStyle(.borderless)
-                            .disabled(!session.canInteract)
-                            .accessibilityIdentifier("pinkha-block-question-study-from-" + row.id.uuidString)
-                        Button(tr("עריכת הקושיה והתירוץ", "Edit question and resolution")) { session.edit(row) }
-                            .buttonStyle(.borderless)
-                            .disabled(!session.canInteract || !session.model.canEdit())
-                            .accessibilityIdentifier("pinkha-block-question-edit-" + row.id.uuidString)
+                        PinkhaStudyRowMenu(tr("פעולות נוספות", "More actions")) {
+                            Button(tr("לימוד מהקושיה הזאת", "Study from this question")) { session.startStudy(at: row.id) }
+                                .disabled(!session.canInteract)
+                                .accessibilityIdentifier("pinkha-block-question-study-from-" + row.id.uuidString)
+                            Button(tr("עריכת הקושיה והתירוץ", "Edit question and resolution")) { session.edit(row) }
+                                .disabled(!session.canInteract || !session.model.canEdit())
+                                .accessibilityIdentifier("pinkha-block-question-edit-" + row.id.uuidString)
+                        }
                     }
+                    .pinkhaStudyCell()
                 }
             }
         }
