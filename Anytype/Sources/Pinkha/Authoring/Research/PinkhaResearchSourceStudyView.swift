@@ -983,6 +983,7 @@ struct PinkhaResearchSourceStudyView: View {
             ])
             if isOrigin {
                 Image(asset: .X24.bookmark)
+                    .renderingMode(.template)
                     .foregroundStyle(Color.Control.primary)
                     .accessibilityLabel(tr("הקטע הנוכחי", "Current excerpt"))
             }

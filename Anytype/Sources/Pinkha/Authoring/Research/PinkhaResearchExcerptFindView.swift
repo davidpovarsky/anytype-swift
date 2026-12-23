@@ -638,6 +638,7 @@ private struct PinkhaResearchExcerptFindNavigator: View {
                                     ])
                                     if match.id == session.state.origin.matchID {
                                         Image(asset: .X24.bookmark)
+                                            .renderingMode(.template)
                                             .foregroundStyle(Color.Control.primary)
                                             .accessibilityLabel(tr("המופע המקורי", "Origin occurrence"))
                                     }

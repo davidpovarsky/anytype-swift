@@ -554,7 +554,7 @@ struct PinkhaResearchWorkspaceView: View {
                 }
             }
             PinkhaStudyActionRow(tr("קריאת הקטעים השמורים בקבוצה", "Read saved excerpts in this group"),
-                   icon: .X24.bookmark) { startSourceStudy() }
+                   icon: .X24.text) { startSourceStudy() }
                 .disabled(model.isLoading || model.isSaving || !model.topicSources.contains { $0.excerpt != nil })
                 .accessibilityIdentifier("pinkha-source-study-start")
             PinkhaStudyActionRow(tr("חיפוש בתוך הקטעים השמורים", "Find within saved excerpts"),

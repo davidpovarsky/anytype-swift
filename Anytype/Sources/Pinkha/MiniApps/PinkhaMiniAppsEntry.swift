@@ -19,7 +19,9 @@ enum PinkhaMiniAppsEntry {
             NavigationHeaderTitle(title: title)
         } rightContent: {
             EmptyView()
-        })
+        }
+        // The sheet draws the system grabber over its content; this is its height.
+        .padding(.top, 12))
     }
 
     static func appSearch(_ query: Binding<String>) -> AnyView {

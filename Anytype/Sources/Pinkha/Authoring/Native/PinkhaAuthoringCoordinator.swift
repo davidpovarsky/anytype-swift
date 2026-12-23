@@ -815,7 +815,7 @@ struct PinkhaAuthoringVersionHistory<Content: View>: View {
                         editionPresentation = EditionPresentation(controller: controller)
                     }
                     .accessibilityIdentifier("pinkha.authoring.open.history")
-                    .padding(.top, 16)
+                    .padding(.vertical, 16)
                     .padding(.horizontal, 20)
                     .overlay(alignment: .top) { AnytypeDivider() }
                     .background(Color.Background.primary)

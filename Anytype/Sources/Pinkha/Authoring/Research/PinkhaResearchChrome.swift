@@ -148,15 +148,39 @@ struct PinkhaStudyList<Content: View>: View {
     }
 }
 
+private struct PinkhaStudySectionRow: Identifiable {
+    struct ID: Hashable {
+        let section: Namespace.ID
+        let subview: Subview.ID
+    }
+
+    let section: Namespace.ID
+    let subview: Subview
+
+    var id: ID { ID(section: section, subview: subview.id) }
+}
+
 struct PinkhaStudySection<Content: View, Header: View, Footer: View>: View {
-    @ViewBuilder let content: Content
-    @ViewBuilder let header: Header
-    @ViewBuilder let footer: Footer
+    let content: Content
+    let header: Header
+    let footer: Footer
+    @Namespace private var sectionID
+
+    init(@ViewBuilder content: () -> Content, @ViewBuilder header: () -> Header,
+         @ViewBuilder footer: () -> Footer) {
+        self.content = content()
+        self.header = header()
+        self.footer = footer()
+    }
 
     var body: some View {
         Section {
-            ForEach(subviews: content) { subview in
-                subview.padding(.vertical, subview.containerValues.isPinkhaStudyRow ? 0 : 6)
+            // Subview ids repeat between sections. Without the section in the id, the shared
+            // LazyVStack kept rows of the previous tab in place of this section's first rows.
+            Group(subviews: content) { subviews in
+                ForEach(subviews.map { PinkhaStudySectionRow(section: sectionID, subview: $0) }) { row in
+                    row.subview.padding(.vertical, row.subview.containerValues.isPinkhaStudyRow ? 0 : 6)
+                }
             }
         } header: {
             header
