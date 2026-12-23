@@ -261,111 +261,135 @@ struct PinkhaNativeFootnotesView: View {
     @State private var navigationGeneration: UInt64 = 0
     @State private var navigationHandoff: UInt64?
     @State private var isPresented = false
+    @FocusState private var isDraftFocused: Bool
 
     var body: some View {
-        NavigationStack {
-            Form {
-                if let message { Section { Text(message).foregroundStyle(.secondary) } }
-                Section(title("הוסף הערת שוליים לבחירה", "Add a footnote to the selection")) {
-                    TextEditor(text: $draft.text)
-                        .frame(minHeight: 100)
-                        .accessibilityLabel(title("תוכן ההערה", "Footnote text"))
-                        .accessibilityIdentifier("pinkha.footnotes.body")
-                    Button(title("שמור הערת שוליים", "Save footnote")) { addNote() }
-                        .disabled(isBusy || model.hasUnconfirmedSave || draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                        .accessibilityIdentifier("pinkha.footnotes.create")
-                    if model.hasUnconfirmedSave {
-                        Button(title("בדוק את השמירה הקודמת", "Check the previous save")) {
-                            checkPreviousSave()
-                        }
-                        .disabled(isBusy)
-                    }
-                    if let lastNumber {
-                        Label(title("נשמרה הערה \(lastNumber)", "Footnote \(lastNumber) saved"), systemImage: "checkmark.circle")
-                    }
-                    Text(title("ההפניה נשמרת בבחירה שבעורך. מספרי ההערות מתעדכנים לפי מיקומן במסמך.",
-                               "The reference is anchored to the editor selection. Numbers follow the current document order."))
-                        .font(.caption).foregroundStyle(.secondary)
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: title("הערות שוליים", "Footnotes"), closeTitle: title("סגור", "Close"),
+                              closeIdentifier: "pinkha.footnotes.close", isCloseDisabled: isBusy) {
+                guard !isBusy else { return }
+                cancelNavigation(); dismiss()
+            } trailing: {
+                PinkhaSheetRefreshButton(accessibilityTitle: title("רענן הערות", "Refresh footnotes"),
+                                         accessibilityIdentifier: "pinkha.footnotes.refresh",
+                                         isLoading: isBusy) {
+                    cancelNavigation(); Task { await refresh() }
                 }
-                if isBusy { ProgressView() }
-                Section(title("הערות שוליים", "Footnotes")) {
+                .disabled(isBusy)
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    if let message { PinkhaSheetMessage(text: message) }
+                    composer
+                    SectionHeaderView(title: title("הערות שוליים", "Footnotes"))
                     if model.entries.isEmpty && model.issues.isEmpty {
-                        Text(title("אין הערות שוליים במסמך", "This document has no footnotes")).foregroundStyle(.secondary)
+                        PinkhaSheetMessage(text: title("אין הערות שוליים במסמך", "This document has no footnotes"))
                     }
-                    ForEach(model.entries, id: \.anchor.id) { entry in
-                        VStack(alignment: .leading, spacing: 8) {
-                            Text("\(entry.number). " + entry.bodyBlocks.map(\.text.text).joined(separator: "\n"))
-                                .textSelection(.enabled)
-                            HStack {
-                                if let first = entry.bodyBlocks.first {
-                                    Button(title("ערוך בעורך", "Edit in document")) { openBody(first.id) }
-                                }
-                                Spacer()
-                                Button(title("חזור להפניה", "Return to reference")) {
-                                    runNavigation { willNavigate in
-                                        try await model.returnToReference(anchor: entry.anchor, willNavigate: willNavigate)
-                                    }
-                                }
-                            }
-                            .font(.subheadline)
-                            .disabled(isBusy)
-                        }
-                        .accessibilityIdentifier("pinkha.footnotes.note.\(entry.anchor.id.uuidString)")
+                    ForEach(model.entries, id: \.anchor.id) { entryRow($0) }
+                    if !model.issues.isEmpty {
+                        SectionHeaderView(title: title("הערות הדורשות בדיקה", "Notes needing review"))
+                        ForEach(model.issues, id: \.anchor.id) { issueRow($0) }
                     }
                 }
-                if !model.issues.isEmpty {
-                    Section(title("הערות הדורשות בדיקה", "Notes needing review")) {
-                        ForEach(model.issues, id: \.anchor.id) { issue in
-                            VStack(alignment: .leading, spacing: 6) {
-                                Label(issueTitle(issue.reason), systemImage: "exclamationmark.triangle")
-                                Text(title("הגוף המקורי נשמר. אפשר לפתוח אותו, או לשחזר את ההפניה באמצעות ביטול בעורך.",
-                                           "The original note body is preserved. Open it, or restore its reference with Undo in the editor."))
-                                    .font(.caption).foregroundStyle(.secondary)
-                                ForEach(issue.bodyBlockIDs, id: \.self) { blockID in
-                                    Button(title("פתח את ההערה", "Open note")) { openBody(blockID) }
-                                        .disabled(isBusy)
-                                }
-                            }
-                        }
-                    }
-                }
-                Section {
-                    Text(title("עריכה, פיצול, העברה ומחיקה נעשים בבלוקים המקוריים ומשתמשים בביטול של העורך.",
-                               "Edit, split, move and delete the original blocks using the editor and its Undo."))
-                        .font(.caption).foregroundStyle(.secondary)
-                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
             }
-            .navigationTitle(title("הערות שוליים", "Footnotes"))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(title("סגור", "Close")) {
-                        guard !isBusy else { return }
-                        cancelNavigation(); dismiss()
-                    }
-                    .disabled(isBusy)
-                }
-                ToolbarItem(placement: .primaryAction) {
-                    Button { cancelNavigation(); Task { await refresh() } } label: { Image(systemName: "arrow.clockwise") }
-                        .accessibilityLabel(title("רענן הערות", "Refresh footnotes"))
-                        .disabled(isBusy)
-                }
-            }
-            .task { isPresented = true; await refresh() }
+            .scrollIndicators(.never)
             .refreshable {
                 guard !isBusy else { return }
                 cancelNavigation(); await refresh()
             }
-            .onChange(of: draft.text) { _, _ in
-                if navigationHandoff == nil { cancelNavigation() }
-            }
-            .onDisappear {
-                isPresented = false
-                // Only the already-validated synchronous handoff is now owned
-                // by the parent's actual dismissal/navigation generation.
-                if navigationHandoff != navigationGeneration { cancelNavigation() }
-            }
+        }
+        .background(Color.Background.primary)
+        .task { isPresented = true; await refresh() }
+        .onChange(of: draft.text) { _, _ in
+            if navigationHandoff == nil { cancelNavigation() }
+        }
+        .onDisappear {
+            isPresented = false
+            // Only the already-validated synchronous handoff is now owned
+            // by the parent's actual dismissal/navigation generation.
+            if navigationHandoff != navigationGeneration { cancelNavigation() }
         }
         .interactiveDismissDisabled(isBusy)
+    }
+
+    @ViewBuilder
+    private var composer: some View {
+        SectionHeaderView(title: title("הוסף הערת שוליים לבחירה", "Add a footnote to the selection"),
+                          increasedTopPadding: false)
+        TextEditor(text: $draft.text)
+            .font(AnytypeFontBuilder.font(anytypeFont: .bodyRegular))
+            .foregroundStyle(Color.Text.primary)
+            .scrollContentBackground(.hidden)
+            .frame(minHeight: 100)
+            .focused($isDraftFocused)
+            .accessibilityLabel(title("תוכן ההערה", "Footnote text"))
+            .accessibilityIdentifier("pinkha.footnotes.body")
+            .pinkhaFramedInput(isFocused: isDraftFocused)
+        StandardButton(title("שמור הערת שוליים", "Save footnote"), inProgress: isBusy, style: .primaryMedium) {
+            addNote()
+        }
+        .disabled(isBusy || model.hasUnconfirmedSave || draft.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+        .accessibilityIdentifier("pinkha.footnotes.create")
+        .padding(.top, 12)
+        if model.hasUnconfirmedSave {
+            StandardButton(title("בדוק את השמירה הקודמת", "Check the previous save"), style: .secondaryMedium) {
+                checkPreviousSave()
+            }
+            .disabled(isBusy)
+            .padding(.top, 8)
+        }
+        if let lastNumber {
+            PinkhaSheetMessage(text: title("נשמרה הערה \(lastNumber)", "Footnote \(lastNumber) saved"))
+        }
+    }
+
+    private func entryRow(_ entry: PinkhaFootnoteProjection.Entry) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            AnytypeText("\(entry.number). " + entry.bodyBlocks.map(\.text.text).joined(separator: "\n"),
+                        style: .bodyRegular)
+                .foregroundStyle(Color.Text.primary)
+                .textSelection(.enabled)
+            HStack(spacing: 8) {
+                if let first = entry.bodyBlocks.first {
+                    StandardButton(title("ערוך בעורך", "Edit in document"), style: .secondarySmall) { openBody(first.id) }
+                }
+                StandardButton(title("חזור להפניה", "Return to reference"), style: .secondarySmall) {
+                    runNavigation { willNavigate in
+                        try await model.returnToReference(anchor: entry.anchor, willNavigate: willNavigate)
+                    }
+                }
+            }
+            .disabled(isBusy)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 12)
+        .newDivider()
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("pinkha.footnotes.note.\(entry.anchor.id.uuidString)")
+    }
+
+    private func issueRow(_ issue: PinkhaFootnoteProjection.Issue) -> some View {
+        VStack(alignment: .leading, spacing: 8) {
+            HStack(spacing: 8) {
+                Image(asset: .X18.attention)
+                    .foregroundStyle(Color.Control.secondary)
+                AnytypeText(issueTitle(issue.reason), style: .uxTitle2Medium)
+                    .foregroundStyle(Color.Text.primary)
+            }
+            AnytypeText(title("הגוף המקורי נשמר. אפשר לפתוח אותו, או לשחזר את ההפניה באמצעות ביטול בעורך.",
+                              "The original note body is preserved. Open it, or restore its reference with Undo in the editor."),
+                        style: .caption1Regular)
+                .foregroundStyle(Color.Text.secondary)
+            ForEach(issue.bodyBlockIDs, id: \.self) { blockID in
+                StandardButton(title("פתח את ההערה", "Open note"), style: .secondarySmall) { openBody(blockID) }
+                    .disabled(isBusy)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 12)
+        .newDivider()
     }
 
     private var isBusy: Bool { draft.isSubmitting || model.isSaving }

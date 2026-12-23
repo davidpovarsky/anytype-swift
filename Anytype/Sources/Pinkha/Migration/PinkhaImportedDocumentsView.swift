@@ -18,25 +18,36 @@ struct PinkhaImportedDocumentsView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            List {
-                Section(PinkhaMigrationText.text("Destination")) {
-                    if !model.destination.displayName.isEmpty {
-                        Text(model.destination.displayName).font(.headline)
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: PinkhaMigrationText.text("Imported documents"),
+                              closeTitle: PinkhaMigrationText.text("Close"),
+                              closeIdentifier: "pinkha.imported-documents.close",
+                              isCloseDisabled: closeRequest != nil) {
+                closeBrowser()
+            } trailing: {
+                PinkhaSheetRefreshButton(accessibilityTitle: PinkhaMigrationText.text("Reload"),
+                                         accessibilityIdentifier: "pinkha.imported-documents.reload",
+                                         isLoading: model.isBusy) { model.requestReload() }
+                    .disabled(model.isBusy || model.isClosed)
+            }
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    if model.isBusy { PinkhaSheetProgressRow(text: phaseText) }
+                    if let problem = model.problem {
+                        PinkhaSheetMessage(text: problem)
+                            .accessibilityIdentifier("pinkha.imported-documents.problem")
                     }
-                    identity(PinkhaMigrationText.text("Account ID"), model.destination.accountID)
-                    identity(PinkhaMigrationText.text("Space ID"), model.destination.spaceID)
-                }
-                Section(PinkhaMigrationText.text("Saved imports")) {
+                    PinkhaSheetInfoRow(
+                        title: PinkhaMigrationText.text("Destination"),
+                        value: model.destination.displayName.isEmpty
+                            ? model.destination.spaceID : model.destination.displayName)
+                    SectionHeaderView(title: PinkhaMigrationText.text("Saved imports"))
                     if model.savedImports.isEmpty, !model.isBusy {
-                        Text(PinkhaMigrationText.text("No saved imports for this Space."))
-                            .foregroundStyle(.secondary)
+                        PinkhaSheetMessage(text: PinkhaMigrationText.text("No saved imports for this Space."))
                     }
                     ForEach(model.savedImports) { saved in
                         if saved.selection.completed != nil {
-                            Button {
-                                model.requestDocuments(for: saved)
-                            } label: {
+                            Button { model.requestDocuments(for: saved) } label: {
                                 savedRow(saved, completed: true)
                             }
                             .buttonStyle(.plain)
@@ -45,65 +56,14 @@ struct PinkhaImportedDocumentsView: View {
                             savedRow(saved, completed: false)
                         }
                     }
+                    if model.selectedImport != nil { documents }
                 }
-                if let selected = model.selectedImport {
-                    Section(PinkhaMigrationText.text("Documents")) {
-                        identity(PinkhaMigrationText.text("Source account ID"),
-                                 selected.selection.sourceAccountID)
-                        identity(PinkhaMigrationText.text("Source Space ID"),
-                                 selected.selection.sourceSpaceID)
-                        if model.documents.isEmpty, !model.isBusy, model.problem == nil {
-                            Text(PinkhaMigrationText.text("No documents are available in this import."))
-                                .foregroundStyle(.secondary)
-                        }
-                        ForEach(model.documents) { row in
-                            Button {
-                                model.requestOpen(row)
-                            } label: {
-                                VStack(alignment: .leading, spacing: 5) {
-                                    Text(row.destinationObjectID)
-                                        .font(.body.monospaced())
-                                        .foregroundStyle(.primary)
-                                    HStack(alignment: .firstTextBaseline) {
-                                        Text(PinkhaMigrationText.text("Type ID"))
-                                        Text(row.nativeTypeID).font(.caption.monospaced())
-                                    }
-                                    .font(.caption)
-                                    .foregroundStyle(.secondary)
-                                }
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                .padding(.vertical, 4)
-                            }
-                            .buttonStyle(.plain)
-                            .disabled(model.isBusy || model.isClosed)
-                        }
-                    }
-                }
-                if model.isBusy {
-                    Section { ProgressView(phaseText) }
-                }
-                if let problem = model.problem {
-                    Section {
-                        Text(problem)
-                            .foregroundStyle(.secondary)
-                            .accessibilityIdentifier("pinkha.imported-documents.problem")
-                    }
-                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
             }
-            .navigationTitle(PinkhaMigrationText.text("Imported documents"))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(PinkhaMigrationText.text("Close")) { closeBrowser() }
-                        .disabled(closeRequest != nil)
-                        .accessibilityIdentifier("pinkha.imported-documents.close")
-                }
-                ToolbarItem(placement: .primaryAction) {
-                    Button(PinkhaMigrationText.text("Reload")) { model.requestReload() }
-                        .disabled(model.isBusy || model.isClosed)
-                        .accessibilityIdentifier("pinkha.imported-documents.reload")
-                }
-            }
+            .scrollIndicators(.never)
         }
+        .background(Color.Background.primary)
         .interactiveDismissDisabled(true)
         .sheet(item: Binding(
             get: { model.documentRoute },
@@ -125,61 +85,93 @@ struct PinkhaImportedDocumentsView: View {
         }
     }
 
-    private func identity(_ label: String, _ value: String) -> some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text(label).font(.caption).foregroundStyle(.secondary)
-            Text(value).font(.body.monospaced()).textSelection(.enabled)
+    @ViewBuilder
+    private var documents: some View {
+        SectionHeaderView(title: PinkhaMigrationText.text("Documents"))
+        if model.documents.isEmpty, !model.isBusy, model.problem == nil {
+            PinkhaSheetMessage(text: PinkhaMigrationText.text("No documents are available in this import."))
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        ForEach(model.documents) { document in
+            Button { model.requestOpen(document) } label: {
+                row(document.destinationObjectID, subtitle: nil, icon: .X24.object, showsDisclosure: true)
+            }
+            .buttonStyle(.plain)
+            .disabled(model.isBusy || model.isClosed)
+        }
     }
 
     private func savedRow(
         _ saved: PinkhaImportedDocumentsPresentation.SavedImport,
         completed: Bool
     ) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            identity(PinkhaMigrationText.text("Source account ID"),
-                     saved.selection.sourceAccountID)
-            identity(PinkhaMigrationText.text("Source Space ID"),
-                     saved.selection.sourceSpaceID)
-            if completed {
-                Label(PinkhaMigrationText.text("Completion recorded"), systemImage: "checkmark.circle")
-                    .font(.caption)
-                Text(PinkhaMigrationText.text("Open documents"))
-                    .font(.subheadline).foregroundStyle(.tint)
-            } else {
-                Label(PinkhaMigrationText.text("No recorded completion"), systemImage: "clock")
-                    .font(.caption).foregroundStyle(.secondary)
-                Text(PinkhaMigrationText.text("This import is incomplete or uncertain. It cannot be opened here."))
-                    .font(.caption).foregroundStyle(.secondary)
+        row(saved.selection.sourceSpaceID,
+            subtitle: completed
+                ? PinkhaMigrationText.text("Completion recorded")
+                : PinkhaMigrationText.text("This import is incomplete or uncertain. It cannot be opened here."),
+            icon: .X24.space, showsDisclosure: completed)
+    }
+
+    // The migration records carry identities only, so the ID is the one available name.
+    private func row(_ name: String, subtitle: String?, icon: ImageAsset, showsDisclosure: Bool) -> some View {
+        HStack(spacing: 12) {
+            Image(asset: icon)
+                .buttonDynamicForegroundStyle()
+                .frame(width: 24, height: 24)
+            VStack(alignment: .leading, spacing: 0) {
+                AnytypeText(name, style: .uxTitle2Medium)
+                    .foregroundStyle(Color.Text.primary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+                if let subtitle {
+                    AnytypeText(subtitle, style: .caption1Regular)
+                        .foregroundStyle(Color.Text.secondary)
+                        .multilineTextAlignment(.leading)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+            if showsDisclosure {
+                Image(asset: .RightAttribute.disclosure)
+                    .renderingMode(.template)
+                    .buttonDynamicForegroundStyle()
             }
         }
-        .padding(.vertical, 5)
+        .padding(.vertical, 9)
+        .frame(minHeight: 52)
+        .newDivider()
+        .fixTappableArea()
     }
 
     private func documentSheet(
         _ route: PinkhaImportedDocumentsPresentation.DocumentRoute
     ) -> some View {
+        // The embedded editor supplies its own navigation items, so this one keeps the native bar.
         NavigationStack {
             Group {
                 if let editor = model.editor, !editor.mount.isClosed {
                     PinkhaEmbeddedAnyImportedDocumentView(mount: editor.mount)
                         .id(editor.id)
                 } else if model.isBusy {
-                    ProgressView(phaseText)
+                    VStack(spacing: 12) {
+                        CircleLoadingView()
+                            .frame(width: 32, height: 32)
+                        AnytypeText(phaseText, style: .uxCalloutRegular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
                         .frame(maxWidth: .infinity, maxHeight: .infinity)
                 } else {
-                    Text(model.problem ?? PinkhaMigrationText.text("This document is no longer open."))
-                        .multilineTextAlignment(.center)
-                        .padding()
-                        .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    EmptyStateView(
+                        title: model.problem ?? PinkhaMigrationText.text("This document is no longer open."),
+                        style: .plain)
                 }
             }
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) {
-                    Button(PinkhaMigrationText.text("Close document")) {
+                    Button {
                         model.requestCloseDocument(routeID: route.id)
+                    } label: {
+                        PinkhaSheetHeaderActionLabel(title: PinkhaMigrationText.text("Close"))
                     }
+                    .accessibilityLabel(PinkhaMigrationText.text("Close document"))
                     .accessibilityIdentifier("pinkha.imported-documents.close-document")
                 }
             }

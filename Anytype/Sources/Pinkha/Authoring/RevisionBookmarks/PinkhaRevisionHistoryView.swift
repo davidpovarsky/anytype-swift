@@ -34,166 +34,34 @@ struct PinkhaRevisionHistoryView: View {
     @State private var comparisonTask: Task<Void, Never>?
     @State private var comparisonMessage: String?
     @State private var editionNameRemovalPresentationID = UUID()
+    @State private var collapsedGroups: Set<String> = []
 
     init(model: PinkhaNativeRevisionController) { _model = State(initialValue: model) }
 
     var body: some View {
         let removalReview = model.editionNameRemoval.review
-        NavigationStack {
-            List {
-                if let message { Section { Text(message).foregroundStyle(.secondary) } }
-                restoreStatus
-                editionNameRemovalStatus
-                Section(title("Editions")) {
-                    Button(title("Name current edition")) {
-                        presentNaming(.current)
-                    }
-                    .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
-                    .accessibilityIdentifier("pinkha.history.nameCurrent")
-                    ForEach(model.editions) { edition in
-                        HStack {
-                            Button {
-                                previewRevision = PinkhaRevisionPreview(revisionID: edition.nativeRevisionID)
-                            } label: {
-                                VStack(alignment: .leading) {
-                                    Text(edition.name)
-                                    Text(edition.createdAt, style: .date).font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                            .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)
-                            Spacer()
-                            Button(title("Restore")) { prepareRestore(edition.nativeRevisionID) }
-                                .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
-                            editionNameRemovalControl(edition)
-                        }
-                    }
+        VStack(spacing: 0) {
+            header
+            ScrollView {
+                LazyVStack(spacing: 12) {
+                    if let message { PinkhaSheetMessage(text: message) }
+                    restoreStatus
+                    editionNameRemovalStatus
+                    editionsGroup
+                    comparisonGroup
+                    versionsGroup
                 }
-                Section(title("Compare revisions")) {
-                    revisionPicker(title("Before"), selection: $previous)
-                    revisionPicker(title("After"), selection: $current)
-                    Button(title("Compare")) {
-                        compareSelectedRevisions()
-                    }
-                    .disabled(model.busy || previous.isEmpty || current.isEmpty || previous == current)
-                    .accessibilityIdentifier("pinkha.history.compare")
-                    comparisonStatus
-                    if let changes = comparison.changes(for: comparisonPair) {
-                        let displayedPair = comparisonPair
-                        ForEach(changes) { change in
-                            VStack(alignment: .leading, spacing: 8) {
-                                if let before = change.before {
-                                    Label(title("Before"), systemImage: "minus.circle").font(.caption)
-                                    Text(before).textSelection(.enabled)
-                                    Button(title("Open block in before revision"),
-                                           systemImage: "doc.text.magnifyingglass") {
-                                        previewComparedBlock(change.id, side: .before, displayedPair: displayedPair)
-                                    }
-                                    .font(.caption)
-                                    .buttonStyle(.borderless)
-                                    .disabled(model.busy)
-                                    .accessibilityIdentifier("pinkha.history.change.before.\(change.id)")
-                                }
-                                if let after = change.after {
-                                    Label(title("After"), systemImage: "plus.circle").font(.caption)
-                                    Text(after).textSelection(.enabled)
-                                    Button(title("Open block in after revision"),
-                                           systemImage: "doc.text.magnifyingglass") {
-                                        previewComparedBlock(change.id, side: .after, displayedPair: displayedPair)
-                                    }
-                                    .font(.caption)
-                                    .buttonStyle(.borderless)
-                                    .disabled(model.busy)
-                                    .accessibilityIdentifier("pinkha.history.change.after.\(change.id)")
-                                }
-                                if change.moved { Label(title("Position changed"), systemImage: "arrow.up.arrow.down").font(.caption) }
-                            }
-                            .accessibilityIdentifier("pinkha.history.change.\(change.id)")
-                        }
-                    }
-                }
-                Section(title("Native history")) {
-                    ForEach(model.versions, id: \.byteID) { revision in
-                        HStack {
-                            Button { previewRevision = PinkhaRevisionPreview(revisionID: revision.id) } label: {
-                                Text(revision.date, format: .dateTime.year().month().day().hour().minute())
-                            }
-                            .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)
-                            Spacer()
-                            Menu {
-                                Button(title("Name edition")) {
-                                    presentNaming(.revision(revision.id))
-                                }
-                                Button(title("Restore")) { prepareRestore(revision.id) }
-                            } label: { Image(systemName: "ellipsis.circle") }
-                            .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
-                        }
-                    }
-                    if model.canLoadOlderHistory {
-                        Button(title("Load older revisions")) {
-                            run { try await model.loadOlderHistory() }
-                        }
-                        .disabled(model.busy || model.isLoadingOlderHistory)
-                        .accessibilityIdentifier("pinkha.history.loadOlder")
-                    }
-                }
-                if model.busy { ProgressView() }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
             }
-            .navigationTitle(title("Editions and history"))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(title("Close")) {
-                        guard !naming.isSubmitting, !restoration.isRestoring,
-                              !model.isEditionNameRemovalActive else { return }
-                        dismiss()
-                    }.disabled(naming.isSubmitting || restoration.isRestoring || model.isEditionNameRemovalActive)
-                }
-                ToolbarItem(placement: .primaryAction) {
-                    Button {
-                        run { try await model.refresh(preservingSelection: [previous, current]) }
-                    } label: { Image(systemName: "arrow.clockwise") }
-                        .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
-                }
-            }
-            .sheet(isPresented: namingIsPresented) { namingForm }
-            .confirmationDialog(title("Restore this edition?"),
-                                isPresented: $showsRestoreConfirmation, titleVisibility: .visible) {
-                Button(title("Keep recovery point and restore"), role: .destructive) {
-                    restorePreparedEdition()
-                }
-                Button(title("Cancel"), role: .cancel) { cancelPreparedRestore() }
-            } message: {
-                if let plan = restoration.plan {
-                    Text(restoreConfirmationText(plan))
-                }
-            }
-            .confirmationDialog(title("Remove this edition name?"),
-                                isPresented: editionNameRemovalIsPresented(removalReview),
-                                titleVisibility: .visible) {
-                if let removalReview {
-                    Button(title("Remove name"), role: .destructive) {
-                        removeEditionName(removalReview)
-                    }
-                    Button(title("Cancel"), role: .cancel) {
-                        model.cancelEditionNameRemovalConfirmation(
-                            removalReview, presentationID: editionNameRemovalPresentationID)
-                    }
-                }
-            } message: {
-                if let removalReview { Text(editionNameRemovalConfirmationText(removalReview)) }
-            }
-            .sheet(item: $previewRevision) { revision in
-                NavigationStack {
-                    EditorPageCoordinatorView(data: EditorPageObject(objectId: model.objectID, spaceId: model.spaceID,
-                        mode: .version(revision.revisionID), blockId: revision.blockID,
-                        usecase: .embedded), showHeader: true)
-                    .id(revision.id)
-                    .toolbar {
-                        ToolbarItem(placement: .cancellationAction) {
-                            Button(title("Close")) { previewRevision = nil }
-                        }
-                    }
-                }
-            }
+            .scrollIndicators(.never)
+        }
+        .background(Color.Background.primary)
+        .sheet(isPresented: namingIsPresented) { namingForm }
+        .sheet(item: $previewRevision) { previewSheet($0) }
+        .anytypeSheet(isPresented: $showsRestoreConfirmation) { restoreConfirmation }
+        .anytypeSheet(isPresented: editionNameRemovalIsPresented(removalReview)) {
+            editionNameRemovalConfirmation(removalReview)
         }
         .interactiveDismissDisabled(naming.isSubmitting || restoration.isRestoring || model.isEditionNameRemovalActive)
         .onAppear {
@@ -220,17 +88,227 @@ struct PinkhaRevisionHistoryView: View {
         }
     }
 
-    private func editionNameRemovalControl(_ edition: PinkhaRevisionBookmark) -> some View {
-        Menu {
-            Button(title("Remove edition name"), role: .destructive) {
-                prepareEditionNameRemoval(edition)
+    private var header: some View {
+        let isLocked = naming.isSubmitting || restoration.isRestoring || model.isEditionNameRemovalActive
+        return PinkhaSheetHeader(title: title("Editions and history"), closeTitle: title("Close"),
+                                 closeIdentifier: "pinkha.history.close", isCloseDisabled: isLocked) {
+            guard !isLocked else { return }
+            dismiss()
+        } trailing: {
+            PinkhaSheetRefreshButton(accessibilityTitle: title("Refresh names list"),
+                                     accessibilityIdentifier: "pinkha.history.refresh",
+                                     isLoading: model.busy) {
+                run { try await model.refresh(preservingSelection: [previous, current]) }
             }
-        } label: {
-            Image(systemName: "bookmark.slash")
+            .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
         }
-        .disabled(!model.canPrepareEditionNameRemoval)
-        .accessibilityLabel(title("Remove edition name: \(edition.name)"))
-        .accessibilityIdentifier("pinkha.history.removeName.\(edition.id)")
+    }
+
+    private func group<Content: View>(_ groupTitle: String, @ViewBuilder content: () -> Content) -> some View {
+        VersionHistoryGroupContainer(
+            title: groupTitle,
+            icons: [],
+            content: VStack(alignment: .leading, spacing: 0, content: content)
+                .frame(maxWidth: .infinity, alignment: .leading),
+            isExpanded: !collapsedGroups.contains(groupTitle),
+            headerAction: {
+                if collapsedGroups.remove(groupTitle) == nil { collapsedGroups.insert(groupTitle) }
+            }
+        )
+    }
+
+    private var editionsGroup: some View {
+        group(title("Editions")) {
+            ForEach(model.editions) { edition in
+                historyRow(edition.name, subtitle: dateText(edition.createdAt, time: .omitted)) {
+                    previewRevision = PinkhaRevisionPreview(revisionID: edition.nativeRevisionID)
+                } menu: {
+                    Button(title("Restore")) { prepareRestore(edition.nativeRevisionID) }
+                        .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
+                    Button(title("Remove edition name"), role: .destructive) {
+                        prepareEditionNameRemoval(edition)
+                    }
+                    .disabled(!model.canPrepareEditionNameRemoval)
+                    .accessibilityLabel(title("Remove edition name: \(edition.name)"))
+                    .accessibilityIdentifier("pinkha.history.removeName.\(edition.id)")
+                }
+            }
+            StandardButton(title("Name current edition"), style: .secondaryMedium) {
+                presentNaming(.current)
+            }
+            .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
+            .accessibilityIdentifier("pinkha.history.nameCurrent")
+            .padding(.vertical, 8)
+        }
+    }
+
+    private var comparisonGroup: some View {
+        group(title("Compare revisions")) {
+            revisionPicker(title("Before"), selection: $previous)
+            revisionPicker(title("After"), selection: $current)
+            StandardButton(title("Compare"), style: .secondaryMedium) {
+                compareSelectedRevisions()
+            }
+            .disabled(model.busy || previous.isEmpty || current.isEmpty || previous == current)
+            .accessibilityIdentifier("pinkha.history.compare")
+            .padding(.top, 12)
+            .padding(.bottom, 8)
+            comparisonStatus
+            if let changes = comparison.changes(for: comparisonPair) {
+                let displayedPair = comparisonPair
+                ForEach(changes) { change in
+                    changeRow(change, displayedPair: displayedPair)
+                }
+            }
+        }
+    }
+
+    private func changeRow(_ change: PinkhaRevisionTextChange,
+                           displayedPair: PinkhaRevisionComparisonPresentation.Pair) -> some View {
+        VStack(alignment: .leading, spacing: 12) {
+            if let before = change.before {
+                changeSide(title("Before"), text: before, openTitle: title("Open block in before revision"),
+                           identifier: "pinkha.history.change.before.\(change.id)") {
+                    previewComparedBlock(change.id, side: .before, displayedPair: displayedPair)
+                }
+            }
+            if let after = change.after {
+                changeSide(title("After"), text: after, openTitle: title("Open block in after revision"),
+                           identifier: "pinkha.history.change.after.\(change.id)") {
+                    previewComparedBlock(change.id, side: .after, displayedPair: displayedPair)
+                }
+            }
+            if change.moved {
+                AnytypeText(title("Position changed"), style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
+            }
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .padding(.vertical, 12)
+        .newDivider(alignment: .top)
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("pinkha.history.change.\(change.id)")
+    }
+
+    private func changeSide(_ label: String, text: String, openTitle: String, identifier: String,
+                            open: @escaping () -> Void) -> some View {
+        VStack(alignment: .leading, spacing: 4) {
+            AnytypeText(label, style: .caption1Medium)
+                .foregroundStyle(Color.Text.secondary)
+            AnytypeText(text, style: .bodyRegular)
+                .foregroundStyle(Color.Text.primary)
+                .textSelection(.enabled)
+            StandardButton(openTitle, style: .secondarySmall, action: open)
+                .disabled(model.busy)
+                .accessibilityIdentifier(identifier)
+                .padding(.top, 4)
+        }
+    }
+
+    private var versionsGroup: some View {
+        group(Loc.VersionHistory.title) {
+            ForEach(model.versions, id: \.byteID) { revision in
+                historyRow(dateText(revision.date), subtitle: nil) {
+                    previewRevision = PinkhaRevisionPreview(revisionID: revision.id)
+                } menu: {
+                    Group {
+                        Button(title("Name edition")) { presentNaming(.revision(revision.id)) }
+                        Button(title("Restore")) { prepareRestore(revision.id) }
+                    }
+                    .disabled(model.busy || model.editionNameRemoval.requiresRefresh)
+                }
+            }
+            if model.canLoadOlderHistory {
+                StandardButton(title("Load older revisions"), style: .secondaryMedium) {
+                    run { try await model.loadOlderHistory() }
+                }
+                .disabled(model.busy || model.isLoadingOlderHistory)
+                .accessibilityIdentifier("pinkha.history.loadOlder")
+                .padding(.vertical, 8)
+            }
+        }
+    }
+
+    /// VersionHistoryView.itemRow with the per-version actions behind the original "more" glyph.
+    private func historyRow<MenuContent: View>(
+        _ rowTitle: String, subtitle: String?, open: @escaping () -> Void,
+        @ViewBuilder menu: () -> MenuContent
+    ) -> some View {
+        HStack(spacing: 12) {
+            Button(action: open) {
+                VStack(alignment: .leading, spacing: 0) {
+                    AnytypeText(rowTitle, style: .uxTitle2Medium)
+                        .foregroundStyle(Color.Text.primary)
+                    if let subtitle {
+                        AnytypeText(subtitle, style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
+                }
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 9)
+                .fixTappableArea()
+            }
+            .buttonStyle(.plain)
+            .disabled(restoration.isRestoring || model.isEditionNameRemovalActive)
+            Menu(content: menu) { MoreIndicator() }
+                .accessibilityLabel(rowTitle)
+        }
+    }
+
+    private func dateText(_ date: Date, time: Date.FormatStyle.TimeStyle = .shortened) -> String {
+        date.formatted(Date.FormatStyle(date: .abbreviated, time: time).locale(locale))
+    }
+
+    /// ObjectVersionView's layout: the sheet header above the original editor without its own header.
+    private func previewSheet(_ revision: PinkhaRevisionPreview) -> some View {
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: revisionTitle(id: revision.revisionID), closeTitle: title("Close"),
+                              closeIdentifier: "pinkha.history.preview.close") {
+                previewRevision = nil
+            }
+            .background(Color.Background.primary)
+            EditorPageCoordinatorView(data: EditorPageObject(objectId: model.objectID, spaceId: model.spaceID,
+                mode: .version(revision.revisionID), blockId: revision.blockID,
+                usecase: .embedded), showHeader: false)
+            .id(revision.id)
+        }
+    }
+
+    @ViewBuilder
+    private var restoreConfirmation: some View {
+        BottomAlertView(title: title("Restore this edition?"),
+                        message: restoration.plan.map { restoreConfirmationText($0) }) {
+            BottomAlertButton(text: title("Keep recovery point and restore"), style: .warning) {
+                restorePreparedEdition()
+                showsRestoreConfirmation = false
+            }
+            BottomAlertButton(text: title("Cancel"), style: .secondary) {
+                cancelPreparedRestore()
+                showsRestoreConfirmation = false
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func editionNameRemovalConfirmation(
+        _ review: PinkhaRevisionNameRemovalPresentation.Review?
+    ) -> some View {
+        if let review {
+            BottomAlertView(title: title("Remove this edition name?"),
+                            message: editionNameRemovalConfirmationText(review)) {
+                BottomAlertButton(text: title("Remove name"), style: .warning) {
+                    removeEditionName(review)
+                    // Closes the alert when removal was refused; an admitted removal ignores it.
+                    model.cancelEditionNameRemovalConfirmation(
+                        review, presentationID: editionNameRemovalPresentationID)
+                }
+                BottomAlertButton(text: title("Cancel"), style: .secondary) {
+                    model.cancelEditionNameRemovalConfirmation(
+                        review, presentationID: editionNameRemovalPresentationID)
+                }
+            }
+        }
     }
 
     private func prepareEditionNameRemoval(_ edition: PinkhaRevisionBookmark) {
@@ -278,7 +356,6 @@ struct PinkhaRevisionHistoryView: View {
             Date.FormatStyle(date: .numeric, time: .shortened).locale(locale))
         return title("Edition name: \(bookmark.name)")
             + "\n" + title("Name date: \(date)")
-            + "\n" + title("Native revision ID: \(bookmark.nativeRevisionID)")
             + "\n\n" + title("Only the selected name will be removed. The revision itself remains in native history.")
     }
 
@@ -286,51 +363,49 @@ struct PinkhaRevisionHistoryView: View {
     private var editionNameRemovalStatus: some View {
         if let review = model.editionNameRemoval.review,
            model.isEditionNameRemovalActive || model.editionNameRemoval.outcome != nil {
-            Section(title("Edition name removal")) {
-                Text(review.bookmark.name).textSelection(.enabled)
+            group(title("Edition name removal")) {
+                AnytypeText(review.bookmark.name, style: .uxTitle2Medium)
+                    .foregroundStyle(Color.Text.primary)
                     .accessibilityIdentifier("pinkha.history.removeName.selected")
-                Text(title("Native revision ID: \(review.bookmark.nativeRevisionID)"))
-                    .font(.caption).textSelection(.enabled)
                 if model.editionNameRemoval.isRemoving {
-                    ProgressView(title("Removing the selected name…"))
+                    PinkhaSheetProgressRow(text: title("Removing the selected name…"))
                         .accessibilityIdentifier("pinkha.history.removeName.active")
                 }
                 if let outcome = model.editionNameRemoval.outcome {
                     switch outcome {
                     case .acknowledged:
-                        Text(title("Removal of the name was acknowledged. The native revision remains in history."))
+                        PinkhaSheetMessage(text: title("Removal of the name was acknowledged. The native revision remains in history."))
                             .accessibilityIdentifier("pinkha.history.removeName.acknowledged")
                     case .notStarted:
-                        Text(title("The name removal did not start. Refresh the names list before choosing again."))
+                        PinkhaSheetMessage(text: title("The name removal did not start. Refresh the names list before choosing again."))
                             .accessibilityIdentifier("pinkha.history.removeName.notStarted")
                     case .unconfirmed:
-                        Text(title("Removal of the name was not confirmed. The name may already have been removed. Refresh the list before another action."))
+                        PinkhaSheetMessage(text: title("Removal of the name was not confirmed. The name may already have been removed. Refresh the list before another action."))
                             .accessibilityIdentifier("pinkha.history.removeName.unconfirmed")
                     }
                 }
                 if model.editionNameRemoval.isRefreshing {
-                    ProgressView(title("Refreshing the names list…"))
+                    PinkhaSheetProgressRow(text: title("Refreshing the names list…"))
                         .accessibilityIdentifier("pinkha.history.removeName.refreshing")
                 } else if model.editionNameRemoval.requiresRefresh {
-                    Text(title("The displayed list has not yet been verified after this action. Refresh only reads the list."))
-                        .font(.caption).foregroundStyle(.secondary)
+                    PinkhaSheetMessage(text: title("The displayed list has not yet been verified after this action. Refresh only reads the list."))
                         .accessibilityIdentifier("pinkha.history.removeName.refreshRequired")
                 }
                 if model.editionNameRemoval.selectedNameIsPresentAfterRefresh == true {
-                    Text(title("The name is present in the current list. Another original operation may have saved it again; no further removal is automatic."))
-                        .font(.caption).foregroundStyle(.secondary)
+                    PinkhaSheetMessage(text: title("The name is present in the current list. Another original operation may have saved it again; no further removal is automatic."))
                         .accessibilityIdentifier("pinkha.history.removeName.presentAfterRefresh")
                 }
                 if let error = model.editionNameRemovalFailure {
-                    Text(editionNameRemovalError(error)).font(.caption).foregroundStyle(.secondary)
+                    PinkhaSheetMessage(text: editionNameRemovalError(error))
                         .accessibilityIdentifier("pinkha.history.removeName.error")
                 }
                 if model.editionNameRemoval.canRefresh {
-                    Button(title("Refresh names list")) {
+                    StandardButton(title("Refresh names list"), style: .secondaryMedium) {
                         refreshEditionNames(review)
                     }
                     .disabled(model.busy)
                     .accessibilityIdentifier("pinkha.history.removeName.refresh")
+                    .padding(.vertical, 8)
                 }
             }
         }
@@ -364,18 +439,7 @@ struct PinkhaRevisionHistoryView: View {
     }
 
     private func restoreConfirmationText(_ plan: PinkhaRevisionRestorePresentation.PlanIdentity) -> String {
-        let choice = model.comparisonChoices(selectedIDs: [plan.targetID])
-            .first { $0.byteID == Data(plan.targetID.utf8) }
-        let label: String
-        if let choice, !choice.names.isEmpty {
-            label = choice.names.joined(separator: " · ")
-        } else if let date = choice?.nativeDate {
-            label = date.formatted(Date.FormatStyle(date: .numeric, time: .shortened).locale(locale))
-        } else {
-            label = ""
-        }
-        let targetDetails = label.isEmpty ? plan.targetID : label + "\n" + plan.targetID
-        let target = title("Target revision: \(targetDetails)")
+        let target = title("Target revision: \(revisionTitle(id: plan.targetID))")
         return target + "\n\n"
             + title("A reference to the current native revision is kept as a recovery point. If the document changed, restoration stops.")
     }
@@ -383,38 +447,33 @@ struct PinkhaRevisionHistoryView: View {
     @ViewBuilder
     private var restoreStatus: some View {
         if let plan = restoration.plan, restoration.isRestoring || restoration.outcome != nil {
-            Section(title("Revision restore")) {
-                if let choice = model.comparisonChoices(selectedIDs: [plan.targetID])
-                    .first(where: { $0.byteID == Data(plan.targetID.utf8) }) {
-                    revisionLabel(choice)
-                }
-                Text(title("Target revision ID: \(plan.targetID)"))
-                    .font(.caption).textSelection(.enabled)
+            group(title("Revision restore")) {
+                AnytypeText(revisionTitle(id: plan.targetID), style: .uxTitle2Medium)
+                    .foregroundStyle(Color.Text.primary)
                     .accessibilityIdentifier("pinkha.history.restore.target")
                 if restoration.isRestoring {
-                    ProgressView(title("Restoring the selected revision…"))
+                    PinkhaSheetProgressRow(text: title("Restoring the selected revision…"))
                         .accessibilityIdentifier("pinkha.history.restore.active")
                 } else if let outcome = restoration.outcome {
                     switch outcome {
                     case .acknowledged:
-                        Text(title("The revision restore was acknowledged."))
+                        PinkhaSheetMessage(text: title("The revision restore was acknowledged."))
                             .accessibilityIdentifier("pinkha.history.restore.acknowledged")
                     case .notStarted:
-                        Text(title("The restore operation was not sent."))
+                        PinkhaSheetMessage(text: title("The restore operation was not sent."))
                             .accessibilityIdentifier("pinkha.history.restore.notStarted")
                     case .unconfirmed:
-                        Text(title("Restoration was not fully confirmed. The document may already have changed. Review the document and its history before another action."))
+                        PinkhaSheetMessage(text: title("Restoration was not fully confirmed. The document may already have changed. Review the document and its history before another action."))
                             .accessibilityIdentifier("pinkha.history.restore.unconfirmed")
                     }
-                    if let restoreMessage {
-                        Text(restoreMessage).font(.caption).foregroundStyle(.secondary)
-                    }
+                    if let restoreMessage { PinkhaSheetMessage(text: restoreMessage) }
                     if let recovery = model.recoveryRevisionID,
                        recovery.utf8.elementsEqual(plan.currentID.utf8) {
-                        Button(title("View the revision before this action")) {
+                        StandardButton(title("View the revision before this action"), style: .secondaryMedium) {
                             previewRevision = PinkhaRevisionPreview(revisionID: recovery)
                         }
                         .accessibilityIdentifier("pinkha.history.restore.previous")
+                        .padding(.vertical, 8)
                     }
                 }
             }
@@ -428,10 +487,15 @@ struct PinkhaRevisionHistoryView: View {
     }
 
     private var namingForm: some View {
-        NavigationStack {
-            Form {
-                Section {
-                    TextField(title("Name"), text: Binding(
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: title("Edition name"), closeTitle: title("Cancel"),
+                              closeIdentifier: "pinkha.history.naming.cancel",
+                              isCloseDisabled: naming.isSubmitting) {
+                _ = naming.dismiss()
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    AnytypeTextField(placeholder: title("Name"), font: .bodyRegular, text: Binding(
                         get: { naming.name },
                         set: { _ = naming.updateName($0) }))
                         .focused($namingFieldFocused)
@@ -439,55 +503,42 @@ struct PinkhaRevisionHistoryView: View {
                         .onSubmit { submitNaming() }
                         .disabled(naming.isSubmitting)
                         .accessibilityIdentifier("pinkha.history.naming.text")
-                }
-                if let target = naming.target {
-                    Section(title("Revision")) {
-                        switch target {
-                        case .current:
-                            Text(title("Current text saved in native history"))
-                        case .revision(let id):
-                            if let choice = model.comparisonChoices(selectedIDs: [id])
-                                .first(where: { $0.byteID == Data(id.utf8) }) {
-                                revisionLabel(choice)
-                            } else {
-                                Text(id)
-                            }
-                        }
+                        .pinkhaFramedInput(isFocused: namingFieldFocused)
+                    if let target = naming.target {
+                        PinkhaSheetMessage(text: namingTargetText(target))
                     }
-                }
-                if let namingMessage {
-                    Section {
-                        Text(namingMessage).foregroundStyle(.secondary)
+                    if let namingMessage {
+                        PinkhaSheetMessage(text: namingMessage)
                             .accessibilityIdentifier("pinkha.history.naming.error")
                         if naming.hasFailedAcknowledgement {
-                            Text(title("Your entered name is kept here. If saving finished before the error, it may already appear in the editions list."))
-                                .font(.caption).foregroundStyle(.secondary)
+                            PinkhaSheetMessage(text: title("Your entered name is kept here. If saving finished before the error, it may already appear in the editions list."))
                         }
                     }
                 }
-                if naming.isSubmitting {
-                    ProgressView(title("Saving name…"))
-                        .accessibilityIdentifier("pinkha.history.naming.saving")
-                }
+                .padding(.horizontal, 20)
+                .padding(.top, 8)
             }
-            .navigationTitle(title("Edition name"))
-            .navigationBarTitleDisplayMode(.inline)
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(title("Cancel")) { _ = naming.dismiss() }
-                        .disabled(naming.isSubmitting)
-                }
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(title("Save")) { submitNaming() }
-                        .disabled(!naming.canSubmit || model.busy)
-                        .accessibilityIdentifier("pinkha.history.naming.save")
-                }
+            StandardButton(title("Save"), inProgress: naming.isSubmitting, style: .primaryLarge) {
+                submitNaming()
             }
+            .disabled(!naming.canSubmit || model.busy)
+            .accessibilityIdentifier("pinkha.history.naming.save")
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
         }
+        .background(Color.Background.primary)
         .interactiveDismissDisabled(naming.isSubmitting)
-        .presentationDetents([.medium, .large])
+        .mediumPresentationDetents()
         .onAppear { if !naming.isSubmitting { namingFieldFocused = true } }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("pinkha.history.naming")
+    }
+
+    private func namingTargetText(_ target: PinkhaRevisionNamingPresentation.Target) -> String {
+        switch target {
+        case .current: title("Current text saved in native history")
+        case .revision(let id): revisionTitle(id: id)
+        }
     }
 
     private func presentNaming(_ target: PinkhaRevisionNamingPresentation.Target) {
@@ -537,21 +588,33 @@ struct PinkhaRevisionHistoryView: View {
                 retireComparison()
                 selection.wrappedValue = value
             })
-        return Picker(label, selection: byteSelection) {
-            Text(title("Choose a revision")).tag(Data())
-            ForEach(choices, id: \.byteID) { choice in
-                revisionLabel(choice).tag(choice.byteID)
+        let selected = selection.wrappedValue
+        return PinkhaSheetMenuRow(
+            title: label,
+            value: selected.isEmpty ? title("Choose a revision") : revisionTitle(id: selected)
+        ) {
+            Picker(label, selection: byteSelection) {
+                Text(title("Choose a revision")).tag(Data())
+                ForEach(choices, id: \.byteID) { choice in
+                    Text(revisionTitle(choice)).tag(choice.byteID)
+                }
             }
+            .pickerStyle(.inline)
+            .labelsHidden()
         }
         .disabled(model.busy)
     }
 
-    private func revisionLabel(_ choice: PinkhaRevisionHistoryChoice) -> Text {
-        if !choice.names.isEmpty { return Text(choice.names.joined(separator: " · ")) }
-        if let date = choice.nativeDate {
-            return Text(date, format: .dateTime.year().month().day().hour().minute())
-        }
-        return Text(choice.id)
+    private func revisionTitle(_ choice: PinkhaRevisionHistoryChoice) -> String {
+        if !choice.names.isEmpty { return choice.names.joined(separator: " · ") }
+        if let date = choice.nativeDate { return dateText(date) }
+        return choice.id
+    }
+
+    private func revisionTitle(id: String) -> String {
+        model.comparisonChoices(selectedIDs: [id])
+            .first { $0.byteID == Data(id.utf8) }
+            .map { revisionTitle($0) } ?? id
     }
 
     private var comparisonPair: PinkhaRevisionComparisonPresentation.Pair {
@@ -562,21 +625,17 @@ struct PinkhaRevisionHistoryView: View {
     private var comparisonStatus: some View {
         switch comparison.phase(for: comparisonPair) {
         case .notCompared:
-            Text(title("Not compared"))
-                .font(.caption).foregroundStyle(.secondary)
+            PinkhaSheetMessage(text: title("Not compared"))
                 .accessibilityIdentifier("pinkha.history.comparison.notCompared")
         case .loading:
-            Text(title("Comparing the selected revisions…"))
-                .font(.caption).foregroundStyle(.secondary)
+            PinkhaSheetProgressRow(text: title("Comparing the selected revisions…"))
         case .completed:
             if comparison.changes(for: comparisonPair)?.isEmpty == true {
-                Text(title("No text or block-order differences were found between the selected revisions."))
-                    .foregroundStyle(.secondary)
+                PinkhaSheetMessage(text: title("No text or block-order differences were found between the selected revisions."))
                     .accessibilityIdentifier("pinkha.history.comparison.noChanges")
             }
         case .failed:
-            Text(comparisonMessage ?? title("Comparison did not complete. Try again."))
-                .foregroundStyle(.secondary)
+            PinkhaSheetMessage(text: comparisonMessage ?? title("Comparison did not complete. Try again."))
                 .accessibilityIdentifier("pinkha.history.comparison.failed")
         }
     }

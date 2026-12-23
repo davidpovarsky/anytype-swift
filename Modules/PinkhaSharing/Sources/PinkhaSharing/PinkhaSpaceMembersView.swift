@@ -1,6 +1,8 @@
 import Foundation
 import Observation
-#if canImport(SwiftUI)
+#if os(iOS)
+import Assets
+import DesignKit
 import SwiftUI
 #endif
 
@@ -92,7 +94,8 @@ final class PinkhaSharingViewModel {
     }
 }
 
-#if canImport(SwiftUI)
+// The screens use the original iOS design system; macOS builds only the service and model.
+#if os(iOS)
 @MainActor
 public struct PinkhaSpaceMembersView: View {
     @Environment(\.dismiss) private var dismiss
@@ -106,81 +109,38 @@ public struct PinkhaSpaceMembersView: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            List {
-                if let problem = model.problem {
-                    Section {
-                        Text(LocalizedStringKey(problem), bundle: .module)
-                            .foregroundStyle(.secondary)
+        SharingSheet(title: tr("Members and invitations"), closeIdentifier: "pinkha.sharing.members.close",
+                     isLoading: model.busy, onClose: { dismiss() }) {
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    if let problem = model.problem {
+                        SharingMessage(text: tr(String.LocalizationValue(problem)))
                             .accessibilityIdentifier("pinkha.sharing.members.error")
-                        Button { Task { await model.refresh() } } label: {
-                            Text("Refresh", bundle: .module)
-                        }
-                        .accessibilityIdentifier("pinkha.sharing.members.refresh")
+                        StandardButton(tr("Refresh"), style: .secondaryMedium) { Task { await model.refresh() } }
+                            .accessibilityIdentifier("pinkha.sharing.members.refresh")
                     }
-                }
-                if let state = model.state {
-                    Section {
+                    if let state = model.state {
+                        invitationsSection(state)
+                        let requests = state.members.filter { $0.status == .joining }
+                        if !requests.isEmpty {
+                            SharingSectionHeader(title: tr("Requests to join"))
+                            ForEach(requests) { member in requestRow(member, state: state) }
+                        }
+                        SharingSectionHeader(title: tr("Members"))
                         ForEach(state.members.filter { $0.status != .joining }) { member in
                             memberRow(member, state: state)
                         }
-                    } header: { Text("Members", bundle: .module) }
-                    let requests = state.members.filter { $0.status == .joining }
-                    if !requests.isEmpty {
-                        Section {
-                            ForEach(requests) { member in requestRow(member, state: state) }
-                        } header: { Text("Requests to join", bundle: .module) }
+                    } else if model.problem == nil {
+                        CircleLoadingView()
+                            .frame(width: 32, height: 32)
+                            .padding(30)
+                            .frame(maxWidth: .infinity)
                     }
-                    Section {
-                        ForEach(state.invitations) { invitation in
-                            VStack(alignment: .leading, spacing: 8) {
-                                if let value = invitation.shareValue {
-                                    ShareLink(item: value) { Text("Share invitation", bundle: .module) }
-                                        .accessibilityIdentifier("pinkha.sharing.shareInvitation")
-                                } else {
-                                    Text("The invitation is held by another account.", bundle: .module)
-                                        .foregroundStyle(.secondary)
-                                }
-                                if state.capabilities.canRevokeInvitation {
-                                    Button(role: .destructive) { propose(.revokeInvitation(id: invitation.id)) } label: {
-                                        Text("Revoke invitation", bundle: .module)
-                                    }
-                                    .accessibilityIdentifier("pinkha.sharing.invitation.revoke.\(invitation.id)")
-                                }
-                            }
-                            .accessibilityIdentifier("pinkha.sharing.invitation.row.\(invitation.id)")
-                        }
-                        if state.capabilities.canCreateInvitation {
-                            Button {
-                                proposed = nil
-                                createProposed = true
-                                confirming = true
-                            } label: { Text("Create invitation", bundle: .module) }
-                            .accessibilityIdentifier("pinkha.sharing.createInvitation")
-                        }
-                        if state.invitations.isEmpty && !state.capabilities.canCreateInvitation {
-                            Text("There are no invitations to display.", bundle: .module)
-                                .foregroundStyle(.secondary)
-                        }
-                    } header: { Text("Invitations", bundle: .module) }
-                    footer: {
-                        Text("New members request access. Their role is chosen when the request is approved.", bundle: .module)
-                    }
-                } else if model.problem == nil {
-                    ProgressView()
                 }
+                .padding(.horizontal, 16)
+                .padding(.bottom, 20)
             }
             .disabled(model.busy)
-            .overlay(alignment: .topTrailing) {
-                if model.busy { ProgressView().padding() }
-            }
-            .navigationTitle(Text("Members and invitations", bundle: .module))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("Close", bundle: .module) }
-                        .accessibilityIdentifier("pinkha.sharing.members.close")
-                }
-            }
             .refreshable { await model.refresh() }
             .alert(Text("Confirm access change", bundle: .module), isPresented: $confirming) {
                 Button(role: .cancel) { proposed = nil; createProposed = false } label: {
@@ -200,74 +160,146 @@ public struct PinkhaSpaceMembersView: View {
             .task { await model.observe() }
             .onDisappear { model.close() }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("pinkha.sharing.members")
     }
 
+    @ViewBuilder
+    private func invitationsSection(_ state: PinkhaSharingSnapshot) -> some View {
+        SharingSectionHeader(title: tr("Invitations"))
+        ForEach(state.invitations) { invitation in
+            VStack(alignment: .leading, spacing: 8) {
+                if let value = invitation.shareValue {
+                    ShareLink(item: value) { SharingPrimaryLabel(title: tr("Share invitation")) }
+                        .buttonStyle(.plain)
+                        .accessibilityIdentifier("pinkha.sharing.shareInvitation")
+                } else {
+                    SharingMessage(text: tr("The invitation is held by another account."))
+                }
+                if state.capabilities.canRevokeInvitation {
+                    StandardButton(tr("Revoke invitation"), style: .warningMedium) {
+                        propose(.revokeInvitation(id: invitation.id))
+                    }
+                    .accessibilityIdentifier("pinkha.sharing.invitation.revoke.\(invitation.id)")
+                }
+            }
+            .accessibilityElement(children: .contain)
+            .accessibilityIdentifier("pinkha.sharing.invitation.row.\(invitation.id)")
+        }
+        if state.capabilities.canCreateInvitation {
+            StandardButton(tr("Create invitation"), style: .primaryMedium) {
+                proposed = nil
+                createProposed = true
+                confirming = true
+            }
+            .accessibilityIdentifier("pinkha.sharing.createInvitation")
+        }
+        if state.invitations.isEmpty && !state.capabilities.canCreateInvitation {
+            SharingMessage(text: tr("There are no invitations to display."))
+        }
+        AnytypeText(tr("New members request access. Their role is chosen when the request is approved."),
+                    style: .relation2Regular)
+            .foregroundStyle(Color.Text.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .padding(.top, 8)
+    }
+
+    /// Port of SpaceShareParticipantView (Anytype/Sources/PresentationLayer/Modules/SpaceShare).
     private func memberRow(_ member: PinkhaSharingMember, state: PinkhaSharingSnapshot) -> some View {
-        HStack {
-            VStack(alignment: .leading) {
-                Text(member.name.isEmpty ? member.id : member.name)
+        HStack(spacing: 12) {
+            SharingAvatar(name: member.name)
+            VStack(alignment: .leading, spacing: 0) {
+                AnytypeText(member.name.isEmpty ? member.id : member.name, style: .uxTitle2Medium)
+                    .foregroundStyle(Color.Text.primary)
+                    .truncationMode(.middle)
                     .textSelection(.enabled)
-                HStack {
-                    Text(LocalizedStringKey(member.role.rawValue), bundle: .module)
-                        .accessibilityIdentifier("pinkha.sharing.member.role.\(member.id)")
+                HStack(spacing: 4) {
                     if member.status != .active {
-                        Text(LocalizedStringKey(member.status.rawValue), bundle: .module)
+                        AnytypeText(tr(String.LocalizationValue(member.status.rawValue)), style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
                             .accessibilityIdentifier("pinkha.sharing.member.status.\(member.id)")
                     }
-                    if member.id == state.currentIdentity { Text("You", bundle: .module) }
+                    if member.id == state.currentIdentity {
+                        AnytypeText(tr("You"), style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                    }
                 }
-                .font(.caption).foregroundStyle(.secondary)
             }
-            Spacer()
-            if state.capabilities.editableMemberIDs.contains(member.id)
-                || state.capabilities.removableMemberIDs.contains(member.id) {
-                Menu {
-                    if state.capabilities.editableMemberIDs.contains(member.id) {
-                        ForEach(state.capabilities.rolesForMemberChange(member.id).filter { $0 != member.role }, id: \.rawValue) { role in
-                            Button { propose(.changeRole(identity: member.id, role: role)) } label: {
-                                Text(LocalizedStringKey(role.rawValue), bundle: .module)
-                            }
-                            .accessibilityIdentifier("pinkha.sharing.member.changeRole.\(member.id).\(role.rawValue)")
-                        }
-                    }
-                    if state.capabilities.removableMemberIDs.contains(member.id) {
-                        Button(role: .destructive) { propose(.remove(identity: member.id)) } label: {
-                            Text("Remove member", bundle: .module)
-                        }
-                        .accessibilityIdentifier("pinkha.sharing.member.remove.\(member.id)")
-                    }
-                } label: { Image(systemName: "ellipsis.circle") }
-                .accessibilityLabel(Text("Change access", bundle: .module))
-                .accessibilityIdentifier("pinkha.sharing.member.actions.\(member.id)")
-            }
+            Spacer(minLength: 0)
+            memberRole(member, state: state)
         }
+        .lineLimit(1)
+        .frame(height: 72)
+        .sharingDivider()
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("pinkha.sharing.member.row.\(member.id)")
     }
 
-    private func requestRow(_ member: PinkhaSharingMember, state: PinkhaSharingSnapshot) -> some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Text(member.name.isEmpty ? member.id : member.name)
-            if state.capabilities.canApproveRequests, let requestID = member.requestID {
-                HStack {
-                    Menu {
-                        ForEach(state.capabilities.grantableRoles, id: \.rawValue) { role in
-                            Button { propose(.approve(identity: member.id, requestID: requestID, role: role)) } label: {
-                                Text(LocalizedStringKey(role.rawValue), bundle: .module)
-                            }
-                            .accessibilityIdentifier("pinkha.sharing.request.approveAs.\(member.id).\(role.rawValue)")
+    @ViewBuilder
+    private func memberRole(_ member: PinkhaSharingMember, state: PinkhaSharingSnapshot) -> some View {
+        let role = tr(String.LocalizationValue(member.role.rawValue))
+        if state.capabilities.editableMemberIDs.contains(member.id)
+            || state.capabilities.removableMemberIDs.contains(member.id) {
+            Menu {
+                if state.capabilities.editableMemberIDs.contains(member.id) {
+                    ForEach(state.capabilities.rolesForMemberChange(member.id).filter { $0 != member.role }, id: \.rawValue) { role in
+                        Button { propose(.changeRole(identity: member.id, role: role)) } label: {
+                            Text(LocalizedStringKey(role.rawValue), bundle: .module)
                         }
-                    } label: { Text("Approve as", bundle: .module) }
-                    .accessibilityIdentifier("pinkha.sharing.request.approve.\(member.id)")
-                    Button(role: .destructive) { propose(.decline(identity: member.id)) } label: {
-                        Text("Decline", bundle: .module)
+                        .accessibilityIdentifier("pinkha.sharing.member.changeRole.\(member.id).\(role.rawValue)")
                     }
-                    .accessibilityIdentifier("pinkha.sharing.request.decline.\(member.id)")
                 }
+                if state.capabilities.removableMemberIDs.contains(member.id) {
+                    Button(role: .destructive) { propose(.remove(identity: member.id)) } label: {
+                        Text("Remove member", bundle: .module)
+                    }
+                    .accessibilityIdentifier("pinkha.sharing.member.remove.\(member.id)")
+                }
+            } label: { SharingMenuLabel(title: role) }
+            .accessibilityLabel(Text("Change access", bundle: .module))
+            .accessibilityValue(role)
+            .accessibilityIdentifier("pinkha.sharing.member.actions.\(member.id)")
+        } else {
+            AnytypeText(role, style: .uxTitle2Regular)
+                .foregroundStyle(Color.Text.primary)
+                .accessibilityIdentifier("pinkha.sharing.member.role.\(member.id)")
+        }
+    }
+
+    private func requestRow(_ member: PinkhaSharingMember, state: PinkhaSharingSnapshot) -> some View {
+        HStack(spacing: 12) {
+            SharingAvatar(name: member.name)
+                .overlay(alignment: .topTrailing) {
+                    AttentionDotView()
+                        .padding(.trailing, 2)
+                        .padding(.top, 2)
+                }
+            AnytypeText(member.name.isEmpty ? member.id : member.name, style: .uxTitle2Medium)
+                .foregroundStyle(Color.Text.primary)
+                .truncationMode(.middle)
+            Spacer(minLength: 0)
+            if state.capabilities.canApproveRequests, let requestID = member.requestID {
+                StandardButton(tr("Decline"), style: .secondarySmall) { propose(.decline(identity: member.id)) }
+                    .accessibilityIdentifier("pinkha.sharing.request.decline.\(member.id)")
+                Menu {
+                    ForEach(state.capabilities.grantableRoles, id: \.rawValue) { role in
+                        Button { propose(.approve(identity: member.id, requestID: requestID, role: role)) } label: {
+                            Text(LocalizedStringKey(role.rawValue), bundle: .module)
+                        }
+                        .accessibilityIdentifier("pinkha.sharing.request.approveAs.\(member.id).\(role.rawValue)")
+                    }
+                } label: { SharingMenuLabel(title: tr("Approve as")) }
+                .accessibilityIdentifier("pinkha.sharing.request.approve.\(member.id)")
             }
         }
+        .lineLimit(1)
+        .frame(height: 72)
+        .sharingDivider()
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("pinkha.sharing.request.row.\(member.id)")
     }
+
+    private func tr(_ key: String.LocalizationValue) -> String { String(localized: key, bundle: .module) }
 
     private var confirmationText: Text {
         if createProposed {
@@ -313,6 +345,7 @@ public struct PinkhaJoinSpaceView: View {
     @State private var failed = false
     @State private var work: Task<Void, Never>?
     @State private var generation = UUID()
+    @FocusState private var isInvitationFocused: Bool
 
     public init(join: @escaping @MainActor @Sendable (String) async throws -> PinkhaSharingJoinResult,
                 joined: @escaping @MainActor @Sendable (PinkhaSharingJoinResult) -> Void = { _ in }) {
@@ -321,42 +354,47 @@ public struct PinkhaJoinSpaceView: View {
     }
 
     public var body: some View {
-        NavigationStack {
-            Form {
+        SharingSheet(title: tr("Join a space"), closeIdentifier: "pinkha.sharing.join.close",
+                     isLoading: false, onClose: { dismiss() }) {
+            VStack(alignment: .leading, spacing: 0) {
                 if let result {
                     switch result.status {
-                    case .active: Text("You have joined the space.", bundle: .module)
+                    case .active: SharingMessage(text: tr("You have joined the space."))
                         .accessibilityIdentifier("pinkha.sharing.join.result.active")
-                    case .awaitingApproval: Text("Your request was sent. Waiting for approval.", bundle: .module)
+                    case .awaitingApproval: SharingMessage(text: tr("Your request was sent. Waiting for approval."))
                         .accessibilityIdentifier("pinkha.sharing.join.result.awaitingApproval")
-                    case .loading: Text("The space is loading. Refresh the space list to continue.", bundle: .module)
+                    case .loading: SharingMessage(text: tr("The space is loading. Refresh the space list to continue."))
                         .accessibilityIdentifier("pinkha.sharing.join.result.loading")
                     }
+                    Spacer(minLength: 0)
                 } else {
-                    Section {
-                        TextField(text: $invitation, axis: .vertical) {
-                            Text("Invitation", bundle: .module)
-                        }
+                    // Field geometry from FramedTextField in the app target.
+                    AnytypeTextField(placeholder: tr("Invitation"), font: .bodyRegular, axis: .vertical,
+                                     text: $invitation)
+                        .focused($isInvitationFocused)
                         .autocorrectionDisabled()
+                        .textInputAutocapitalization(.never)
+                        .accessibilityLabel(tr("Invitation"))
                         .accessibilityIdentifier("pinkha.sharing.invitationInput")
-                        Button(action: submit) { Text("Request to join", bundle: .module) }
-                            .disabled(work != nil || invitation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
-                            .accessibilityIdentifier("pinkha.sharing.join")
-                        if work != nil { ProgressView() }
-                        if failed {
-                            Text("The request could not be confirmed. Check the space list before trying again.", bundle: .module)
-                                .accessibilityIdentifier("pinkha.sharing.join.error")
-                        }
+                        .padding(.horizontal, 16)
+                        .padding(.vertical, 14)
+                        .background(
+                            RoundedRectangle(cornerRadius: 16)
+                                .fill(isInvitationFocused ? Color.Shape.transparentSecondary : Color.Shape.transparentTertiary)
+                        )
+                    if failed {
+                        SharingMessage(text: tr("The request could not be confirmed. Check the space list before trying again."))
+                            .accessibilityIdentifier("pinkha.sharing.join.error")
                     }
+                    Spacer(minLength: 16)
+                    StandardButton(tr("Request to join"), inProgress: work != nil, style: .primaryLarge, action: submit)
+                        .disabled(work != nil || invitation.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                        .accessibilityIdentifier("pinkha.sharing.join")
                 }
             }
-            .navigationTitle(Text("Join a space", bundle: .module))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button { dismiss() } label: { Text("Close", bundle: .module) }
-                        .accessibilityIdentifier("pinkha.sharing.join.close")
-                }
-            }
+            .padding(.horizontal, 16)
+            .padding(.top, 8)
+            .padding(.bottom, 16)
             .onDisappear {
                 generation = UUID()
                 work?.cancel()
@@ -364,8 +402,11 @@ public struct PinkhaJoinSpaceView: View {
                 invitation = ""
             }
         }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("pinkha.sharing.join.screen")
     }
+
+    private func tr(_ key: String.LocalizationValue) -> String { String(localized: key, bundle: .module) }
 
     private func submit() {
         guard work == nil else { return }
@@ -384,6 +425,150 @@ public struct PinkhaJoinSpaceView: View {
                 guard generation == current, !Task.isCancelled else { return }
                 failed = true
             }
+        }
+    }
+}
+
+/// DragIndicator + TitleView as in SpaceMembersView. TitleView belongs to the app target, so the
+/// title sits in the native bar, which also keeps the bar the UI tests query.
+private struct SharingSheet<Content: View>: View {
+    let title: String
+    let closeIdentifier: String
+    let isLoading: Bool
+    let onClose: () -> Void
+    @ViewBuilder let content: Content
+
+    var body: some View {
+        VStack(spacing: 0) {
+            DragIndicator()
+            NavigationStack {
+                content
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Color.Background.primary)
+                    .navigationTitle(title)
+                    .navigationBarTitleDisplayMode(.inline)
+                    .toolbarBackground(.hidden, for: .navigationBar)
+                    .toolbar {
+                        ToolbarItem(placement: .principal) {
+                            AnytypeText(title, style: .uxTitle1Semibold)
+                                .foregroundStyle(Color.Text.primary)
+                        }
+                        if #available(iOS 26.0, *) {
+                            ToolbarItem(placement: .cancellationAction) { closeButton }
+                                .sharedBackgroundVisibility(.hidden)
+                        } else {
+                            ToolbarItem(placement: .cancellationAction) { closeButton }
+                        }
+                        if isLoading {
+                            if #available(iOS 26.0, *) {
+                                ToolbarItem(placement: .primaryAction) { loadingIndicator }
+                                    .sharedBackgroundVisibility(.hidden)
+                            } else {
+                                ToolbarItem(placement: .primaryAction) { loadingIndicator }
+                            }
+                        }
+                    }
+            }
+        }
+        .background(Color.Background.primary)
+    }
+
+    private var closeButton: some View {
+        Button(action: onClose) {
+            AnytypeText(String(localized: "Close", bundle: .module), style: .uxBodyRegular)
+                .foregroundStyle(Color.Control.secondary)
+        }
+        .buttonStyle(.plain)
+        .accessibilityIdentifier(closeIdentifier)
+    }
+
+    private var loadingIndicator: some View {
+        CircleLoadingView().frame(width: 24, height: 24)
+    }
+}
+
+/// Port of SectionHeaderView (Anytype/Sources/PresentationLayer/Common/SwiftUI/List).
+private struct SharingSectionHeader: View {
+    let title: String
+
+    var body: some View {
+        AnytypeText(title, style: .uxTitle2Medium)
+            .foregroundStyle(Color.Text.transparentSecondary)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.top, 22)
+            .padding(.bottom, 12)
+    }
+}
+
+private struct SharingMessage: View {
+    let text: String
+
+    var body: some View {
+        AnytypeText(text, style: .uxCalloutRegular)
+            .foregroundStyle(Color.Text.secondary)
+            .fixedSize(horizontal: false, vertical: true)
+            .frame(maxWidth: .infinity, alignment: .leading)
+            .padding(.vertical, 8)
+    }
+}
+
+/// The name placeholder of ProfileIconView (Anytype/Sources/PresentationLayer/Common/SwiftUI/IconView).
+private struct SharingAvatar: View {
+    let name: String
+
+    var body: some View {
+        AnytypeText(name.prefix(1).uppercased(), style: .title)
+            .foregroundStyle(Color.Control.secondary)
+            .dynamicTypeSize(.large)
+            .frame(width: 48, height: 48)
+            .background(Color.Background.highlightedMedium)
+            .clipShape(Circle())
+            .accessibilityHidden(true)
+    }
+}
+
+private struct SharingMenuLabel: View {
+    let title: String
+
+    var body: some View {
+        HStack(spacing: 4) {
+            AnytypeText(title, style: .uxTitle2Regular)
+                .foregroundStyle(Color.Text.primary)
+            Image(asset: .X18.Disclosure.down)
+                .foregroundStyle(Color.Text.primary)
+        }
+        .padding([.vertical, .leading])
+        .fixTappableArea()
+    }
+}
+
+/// StandardButton's primaryMedium look for ShareLink, which supplies its own button.
+private struct SharingPrimaryLabel: View {
+    let title: String
+
+    var body: some View {
+        AnytypeText(title, style: .button1Medium)
+            .foregroundStyle(Color.Text.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 44)
+            .background(Color.Control.accent100)
+            .clipShape(.rect(cornerRadius: 22, style: .continuous))
+    }
+}
+
+private extension View {
+    /// Port of newDivider (Anytype/Sources/PresentationLayer/Common/SwiftUI/BasicComponents/Divider.swift).
+    func sharingDivider() -> some View {
+        modifier(SharingDividerModifier())
+    }
+}
+
+private struct SharingDividerModifier: ViewModifier {
+    @Environment(\.displayScale) private var displayScale
+
+    func body(content: Content) -> some View {
+        content.overlay(alignment: .bottom) {
+            Color.Shape.primary.frame(height: 1 / displayScale)
         }
     }
 }

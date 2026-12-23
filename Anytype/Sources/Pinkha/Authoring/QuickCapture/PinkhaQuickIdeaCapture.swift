@@ -247,6 +247,7 @@ struct PinkhaQuickIdeaCaptureView: View {
     @State private var captured: QuickCaptureCreatedBanner?
     @State private var registration: PinkhaQuickIdeaRegistration?
     @State private var showCloseConfirmation = false
+    @State private var afterCloseConfirmation: (@MainActor () -> Void)?
     @State private var kind: PinkhaIdeaWritingKind = .chiddush
     @State private var useSource = true
     @State private var busy = false
@@ -268,136 +269,185 @@ struct PinkhaQuickIdeaCaptureView: View {
     }
 
     var body: some View {
-        NavigationStack {
-            Form {
-                if let message { Section { Text(message).foregroundStyle(.secondary) } }
-                if let registration, registration.requiresRegistration {
-                    Section {
-                        if registration.state == .needsRetry {
-                            Text(title("הרעיון שמור במסמך המקורי. ההוספה לרשימת הרעיונות עדיין לא אושרה.",
-                                       "Your idea is saved in its original document. Adding it to the ideas list has not been confirmed."))
-                            Button(title("נסה להוסיף לרשימה שוב", "Retry adding to list")) {
-                                registerPublishedIdea(registration)
-                            }
-                            .disabled(busy)
-                            .accessibilityIdentifier("pinkha.capture.retryRegistration")
-                        } else {
-                            Text(title("מוסיף את הרעיון השמור לרשימה…", "Adding the saved idea to the list…"))
-                        }
-                    }
-                }
-                if let captured {
-                    Section(title("הרעיון נשמר", "Idea saved")) {
-                        Picker(title("סוג", "Type"), selection: $kind) {
-                            ForEach(PinkhaIdeaWritingKind.allCases) { kind in Text(kind.title(hebrew: isHebrew)).tag(kind) }
-                        }
-                        if let source {
-                            Toggle(isOn: $useSource) {
-                                Text(title("קישור למקור: ", "Link to source: ") + (isHebrew ? source.labelHe : source.labelEn ?? source.canonicalKey))
-                            }
-                        }
-                        Button(title("שמור סיווג", "Save classification")) {
-                            run { try await bridge.classify(captured, kind: kind, source: useSource ? source : nil) }
-                        }
-                        Button(title("פתח במסמך המקורי", "Open original document")) {
-                            openObject(captured.objectId, captured.spaceId); dismiss()
-                        }
-                        Button(title("הוסף למסמך או ללוח הנוכחי", "Add to current document or board")) {
-                            run {
-                                try await bridge.link(captured, into: parentObjectID, spaceID: spaceID)
-                                addedToDocument = true
-                                // Acknowledged original document link now retains this identity.
-                                registration = nil
-                                try await pendingStore.remove(objectID: captured.objectId)
-                                try await reloadPending()
-                            }
-                        }
-                        .disabled(captured.spaceId != spaceID || addedToDocument)
-                        .accessibilityIdentifier("pinkha.capture.linkToDocument")
-                        if addedToDocument { Label(title("נוסף קישור למסמך", "Document link added"), systemImage: "checkmark.circle") }
-                        Button(title("העבר לארכיון", "Archive")) {
-                            run {
-                                try await bridge.archive(captured)
-                                // The user explicitly archived the published object.
-                                registration = nil
-                                try await pendingStore.remove(objectID: captured.objectId)
-                                self.captured = nil
-                                try await reloadPending()
-                            }
-                        }
-                    }
-                    .disabled(busy)
-                }
-                if !pending.isEmpty {
-                    Section(title("להמשך עיון", "Ideas to revisit")) {
-                        ForEach(pending) { reference in
-                            Button {
-                                guard !busy, !requiresRegistration else { return }
-                                captured = reference.banner; addedToDocument = false; registration = nil
-                            } label: {
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(nativeTitles[reference.objectID] ?? title("פתח רעיון שמור", "Open saved idea"))
-                                    Text(reference.createdAt, style: .date).font(.caption).foregroundStyle(.secondary)
-                                }
-                            }
-                            .accessibilityIdentifier("pinkha.capture.pending.\(reference.objectID)")
-                            .task(id: reference.objectID) {
-                                // Resolve titles only for visible rows through the native objects.
-                                if let name = try? await bridge.title(objectID: reference.objectID, spaceID: reference.spaceID),
-                                   !Task.isCancelled, !name.isEmpty {
-                                    nativeTitles[reference.objectID] = name
-                                }
-                            }
-                        }
-                    }
-                    .disabled(busy || requiresRegistration)
-                }
-                Section {
-                    Button(title("כתוב רעיון", "Capture an idea")) { openCapture() }
-                        .disabled(busy || requiresRegistration)
-                        .accessibilityIdentifier("pinkha.capture.openNative")
-                    Text(title("הטיוטה נשמרת בעורך המקורי, ואפשר לחזור אליה גם לאחר סגירה.",
-                               "The draft is saved by the original editor and can be resumed after closing."))
-                        .font(.caption).foregroundStyle(.secondary)
-                }
-                if busy { ProgressView() }
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: title("תיבת רעיונות", "Quick ideas"), closeTitle: title("סגור", "Close"),
+                              closeIdentifier: "pinkha.capture.close", isCloseDisabled: busy) {
+                requestClose()
+            } trailing: {
+                if busy { CircleLoadingView().frame(width: 24, height: 24) }
             }
-            .navigationTitle(title("תיבת רעיונות", "Quick ideas"))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(title("סגור", "Close")) { requestClose() }
-                        .disabled(busy)
+            ScrollView {
+                LazyVStack(alignment: .leading, spacing: 0) {
+                    if let message { PinkhaSheetMessage(text: message) }
+                    if let registration, registration.requiresRegistration { registrationStatus(registration) }
+                    if let captured { capturedSection(captured) }
+                    if !pending.isEmpty { pendingSection }
                 }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
             }
-            .confirmationDialog(title("לסגור כעת?", "Close now?"),
-                                isPresented: $showCloseConfirmation, titleVisibility: .visible) {
-                if let captured {
-                    Button(title("פתח במסמך המקורי", "Open original document")) {
-                        openObject(captured.objectId, captured.spaceId); dismiss()
-                    }
-                }
-                Button(title("סגור עכשיו", "Close now")) { dismiss() }
-                Button(title("ביטול", "Cancel"), role: .cancel) { }
-            } message: {
-                Text(title("הרעיון שמור במסמך המקורי, אך ההוספה לרשימת הרעיונות עדיין לא אושרה. אפשר לנסות שוב או לפתוח אותו לפני הסגירה.",
-                           "Your idea is saved in its original document, but adding it to the ideas list has not been confirmed. You can retry or open it before closing."))
+            .scrollIndicators(.never)
+            StandardButton(title("כתוב רעיון", "Capture an idea"), style: .primaryLarge) { openCapture() }
+                .disabled(busy || requiresRegistration)
+                .accessibilityIdentifier("pinkha.capture.openNative")
+                .padding(.horizontal, 20)
+                .padding(.vertical, 10)
+        }
+        .background(Color.Background.primary)
+        // The panel is dismissed only after the alert is gone: dismissing both at once drops one of them.
+        .anytypeSheet(isPresented: $showCloseConfirmation, onDismiss: {
+            let action = afterCloseConfirmation
+            afterCloseConfirmation = nil
+            action?()
+        }) { closeAlert }
+        .task {
+            if startsInNativeCapture, !didOpenInitialCapture {
+                didOpenInitialCapture = true
+                openCapture()
             }
-            .task {
-                if startsInNativeCapture, !didOpenInitialCapture {
-                    didOpenInitialCapture = true
-                    openCapture()
-                }
-                do { try await reloadPending() }
-                catch { message = title("לא ניתן לטעון כרגע את רשימת הרעיונות. התוכן נשמר במסמכים המקוריים.",
-                                        "The idea list could not load. Its contents remain in the original documents.") }
-            }
-            .sheet(isPresented: $showNativeCapture, onDismiss: {
-                if let captureModel { Task { await captureModel.onDismiss() } }
-            }) {
-                if let captureModel { QuickCaptureCoordinatorView(model: captureModel) }
-            }
+            do { try await reloadPending() }
+            catch { message = title("לא ניתן לטעון כרגע את רשימת הרעיונות. התוכן נשמר במסמכים המקוריים.",
+                                    "The idea list could not load. Its contents remain in the original documents.") }
+        }
+        .sheet(isPresented: $showNativeCapture, onDismiss: {
+            if let captureModel { Task { await captureModel.onDismiss() } }
+        }) {
+            if let captureModel { QuickCaptureCoordinatorView(model: captureModel) }
         }
         .interactiveDismissDisabled(busy || requiresRegistration)
+    }
+
+    private var closeAlert: some View {
+        BottomAlertView(
+            title: title("לסגור כעת?", "Close now?"),
+            message: title("הרעיון שמור במסמך המקורי, אך ההוספה לרשימת הרעיונות עדיין לא אושרה. אפשר לנסות שוב או לפתוח אותו לפני הסגירה.",
+                           "Your idea is saved in its original document, but adding it to the ideas list has not been confirmed. You can retry or open it before closing.")
+        ) {
+            if let captured {
+                BottomAlertButton(text: title("פתח במסמך המקורי", "Open original document"), style: .primary) {
+                    afterCloseConfirmation = { openObject(captured.objectId, captured.spaceId); dismiss() }
+                    showCloseConfirmation = false
+                }
+            }
+            BottomAlertButton(text: title("סגור עכשיו", "Close now"), style: .warning) {
+                afterCloseConfirmation = { dismiss() }
+                showCloseConfirmation = false
+            }
+            BottomAlertButton(text: title("ביטול", "Cancel"), style: .secondary) {
+                showCloseConfirmation = false
+            }
+        }
+    }
+
+    @ViewBuilder
+    private func registrationStatus(_ registration: PinkhaQuickIdeaRegistration) -> some View {
+        if registration.state == .needsRetry {
+            PinkhaSheetMessage(text: title("הרעיון שמור במסמך המקורי. ההוספה לרשימת הרעיונות עדיין לא אושרה.",
+                                           "Your idea is saved in its original document. Adding it to the ideas list has not been confirmed."))
+            StandardButton(title("נסה להוסיף לרשימה שוב", "Retry adding to list"), style: .secondaryMedium) {
+                registerPublishedIdea(registration)
+            }
+            .disabled(busy)
+            .accessibilityIdentifier("pinkha.capture.retryRegistration")
+        } else {
+            PinkhaSheetProgressRow(text: title("מוסיף את הרעיון השמור לרשימה…", "Adding the saved idea to the list…"))
+        }
+    }
+
+    @ViewBuilder
+    private func capturedSection(_ captured: QuickCaptureCreatedBanner) -> some View {
+        SectionHeaderView(title: title("הרעיון נשמר", "Idea saved"))
+        VStack(alignment: .leading, spacing: 0) {
+            PinkhaSheetMenuRow(title: title("סוג", "Type"), value: kind.title(hebrew: isHebrew)) {
+                Picker(title("סוג", "Type"), selection: $kind) {
+                    ForEach(PinkhaIdeaWritingKind.allCases) { kind in Text(kind.title(hebrew: isHebrew)).tag(kind) }
+                }
+                .pickerStyle(.inline)
+                .labelsHidden()
+            }
+            if let source {
+                Toggle(isOn: $useSource) {
+                    AnytypeText(title("קישור למקור: ", "Link to source: ")
+                                + (isHebrew ? source.labelHe : source.labelEn ?? source.canonicalKey),
+                                style: .uxBodyRegular)
+                        .foregroundStyle(Color.Text.primary)
+                }
+                .toggleStyle(SwitchToggleStyle(tint: .Control.accent50))
+                .frame(minHeight: 52)
+                .newDivider()
+            }
+            StandardButton(title("שמור סיווג", "Save classification"), style: .secondaryMedium) {
+                run { try await bridge.classify(captured, kind: kind, source: useSource ? source : nil) }
+            }
+            .padding(.vertical, 12)
+            SettingsSectionItemView(name: title("פתח במסמך המקורי", "Open original document"),
+                                    imageAsset: .X24.open) {
+                openObject(captured.objectId, captured.spaceId); dismiss()
+            }
+            SettingsSectionItemView(name: addedToDocument
+                                        ? title("נוסף קישור למסמך", "Document link added")
+                                        : title("הוסף למסמך או ללוח הנוכחי", "Add to current document or board"),
+                                    imageAsset: addedToDocument ? .X24.tick : .X24.linkToExistingObject,
+                                    decoration: nil) {
+                run {
+                    try await bridge.link(captured, into: parentObjectID, spaceID: spaceID)
+                    addedToDocument = true
+                    // Acknowledged original document link now retains this identity.
+                    registration = nil
+                    try await pendingStore.remove(objectID: captured.objectId)
+                    try await reloadPending()
+                }
+            }
+            .disabled(captured.spaceId != spaceID || addedToDocument)
+            .accessibilityIdentifier("pinkha.capture.linkToDocument")
+            SettingsSectionItemView(name: title("העבר לארכיון", "Archive"),
+                                    imageAsset: .X24.bin, decoration: nil) {
+                run {
+                    try await bridge.archive(captured)
+                    // The user explicitly archived the published object.
+                    registration = nil
+                    try await pendingStore.remove(objectID: captured.objectId)
+                    self.captured = nil
+                    try await reloadPending()
+                }
+            }
+        }
+        .disabled(busy)
+    }
+
+    @ViewBuilder
+    private var pendingSection: some View {
+        SectionHeaderView(title: title("להמשך עיון", "Ideas to revisit"))
+        ForEach(pending) { reference in
+            Button {
+                guard !busy, !requiresRegistration else { return }
+                captured = reference.banner; addedToDocument = false; registration = nil
+            } label: {
+                VStack(alignment: .leading, spacing: 0) {
+                    AnytypeText(nativeTitles[reference.objectID] ?? title("פתח רעיון שמור", "Open saved idea"),
+                                style: .uxTitle2Medium)
+                        .foregroundStyle(Color.Text.primary)
+                    AnytypeText(reference.createdAt.formatted(
+                        Date.FormatStyle(date: .abbreviated, time: .omitted).locale(locale)), style: .caption1Regular)
+                        .foregroundStyle(Color.Text.secondary)
+                }
+                .lineLimit(1)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                .padding(.vertical, 9)
+                .newDivider()
+                .fixTappableArea()
+            }
+            .buttonStyle(.plain)
+            .disabled(busy || requiresRegistration)
+            .accessibilityIdentifier("pinkha.capture.pending.\(reference.objectID)")
+            .task(id: reference.objectID) {
+                // Resolve titles only for visible rows through the native objects.
+                if let name = try? await bridge.title(objectID: reference.objectID, spaceID: reference.spaceID),
+                   !Task.isCancelled, !name.isEmpty {
+                    nativeTitles[reference.objectID] = name
+                }
+            }
+        }
     }
 
     private var bridge: PinkhaQuickIdeaBridge {

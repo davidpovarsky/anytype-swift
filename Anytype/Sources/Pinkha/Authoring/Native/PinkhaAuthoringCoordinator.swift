@@ -119,8 +119,12 @@ struct PinkhaAuthoringDocumentMenu: View {
             guard let editor = editor() else { return }
             editor.pinkhaAuthoringHost?.showDocumentContents(from: editor)
         } label: {
-            Label(PinkhaHeartAuthoringStrings.sidebar("Document contents", locale: locale),
-                  systemImage: "list.bullet")
+            Label {
+                Text(PinkhaHeartAuthoringStrings.sidebar("Document contents", locale: locale))
+            } icon: {
+                Image(systemName: "list.bullet")
+                    .foregroundStyle(Color.Text.primary)
+            }
         }
         .accessibilityIdentifier("pinkha.authoring.open.sidebar")
 
@@ -130,7 +134,12 @@ struct PinkhaAuthoringDocumentMenu: View {
                 guard let editor = editor() else { return }
                 PinkhaAuthoringCoordinator.present(action, from: editor)
             } label: {
-                Label(action.title, systemImage: action.icon)
+                Label {
+                    Text(action.title)
+                } icon: {
+                    Image(systemName: action.icon)
+                        .foregroundStyle(Color.Text.primary)
+                }
             }
             .accessibilityIdentifier("pinkha.authoring.open.\(action.rawValue)")
         }
@@ -798,19 +807,18 @@ struct PinkhaAuthoringVersionHistory<Content: View>: View {
         content
             .safeAreaInset(edge: .bottom, spacing: 0) {
                 if editor != nil {
-                    Button {
+                    StandardButton(PinkhaAuthoringAction.history.title, style: .secondaryMedium) {
                         guard let editor = editor?(), let controller = PinkhaAuthoringCoordinator.makeController(from: editor),
                               controller.document.objectId.utf8.elementsEqual(data.objectId.utf8),
                               controller.document.spaceId.utf8.elementsEqual(data.spaceId.utf8),
                               (try? controller.authorizeRead()) != nil else { return }
                         editionPresentation = EditionPresentation(controller: controller)
-                    } label: {
-                        Label(PinkhaAuthoringAction.history.title, systemImage: PinkhaAuthoringAction.history.icon)
-                            .frame(maxWidth: .infinity, minHeight: 44)
                     }
-                    .buttonStyle(.plain)
-                    .background(Color.Background.primary)
                     .accessibilityIdentifier("pinkha.authoring.open.history")
+                    .padding(.top, 16)
+                    .padding(.horizontal, 20)
+                    .overlay(alignment: .top) { AnytypeDivider() }
+                    .background(Color.Background.primary)
                 }
             }
             .sheet(item: $editionPresentation) { presentation in
@@ -911,41 +919,72 @@ private struct PinkhaAuthoringExportView: View {
     @State private var presentation = PinkhaDocumentExportPresentation<ExportOptions>()
     @State private var message: String?
     @State private var operation: Task<Void, Never>?
+    @State private var showsShare = false
 
     var body: some View {
-        NavigationStack {
-            Form {
-                Section(tr("Citation format")) {
-                    Picker(tr("Export language"), selection: languageSelection) {
-                        Text("עברית").tag("he"); Text("English").tag("en")
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: tr("Export document"), closeTitle: tr("Close"),
+                              closeIdentifier: "pinkha.authoring.export.close") { dismiss() }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    SectionHeaderView(title: tr("Citation format"), increasedTopPadding: false)
+                    PinkhaSheetMenuRow(title: tr("Export language"),
+                                       value: options.language == "he" ? "עברית" : "English") {
+                        Picker(tr("Export language"), selection: languageSelection) {
+                            Text("עברית").tag("he"); Text("English").tag("en")
+                        }
+                        .pickerStyle(.inline)
+                        .labelsHidden()
                     }
-                    Picker(tr("Display"), selection: styleSelection) {
-                        Text(tr("Localized")).tag(TorahReferenceFormatStyle.localized)
-                        Text(tr("Canonical")).tag(TorahReferenceFormatStyle.canonical)
-                        Text(tr("Qualified")).tag(TorahReferenceFormatStyle.qualified)
+                    PinkhaSheetMenuRow(title: tr("Display"), value: styleTitle(options.style)) {
+                        Picker(tr("Display"), selection: styleSelection) {
+                            ForEach([TorahReferenceFormatStyle.localized, .canonical, .qualified], id: \.self) { style in
+                                Text(styleTitle(style)).tag(style)
+                            }
+                        }
+                        .pickerStyle(.inline)
+                        .labelsHidden()
                     }
+                    if let message { PinkhaSheetMessage(text: message) }
+                    VStack(spacing: 8) {
+                        StandardButton("DOCX", style: .secondaryMedium) { export(.docx) }
+                            .accessibilityIdentifier("pinkha.authoring.export.docx")
+                        StandardButton("PDF", style: .secondaryMedium) { export(.pdf) }
+                            .accessibilityIdentifier("pinkha.authoring.export.pdf")
+                        if presentation.isExporting {
+                            CircleLoadingView().frame(width: 32, height: 32)
+                        }
+                        if presentation.resultURL != nil {
+                            StandardButton(tr("Save or share"), style: .primaryMedium) { showsShare = true }
+                        }
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.top, 20)
                 }
-                .disabled(presentation.isExporting)
-                Section {
-                    Button("DOCX") { export(.docx) }.accessibilityIdentifier("pinkha.authoring.export.docx")
-                    Button("PDF") { export(.pdf) }.accessibilityIdentifier("pinkha.authoring.export.pdf")
-                    if presentation.isExporting { ProgressView() }
-                    if let url = presentation.resultURL {
-                        ShareLink(item: url) { Label(tr("Save or share"), systemImage: "square.and.arrow.up") }
-                    }
-                    if let message { Text(message).foregroundStyle(.secondary) }
-                }
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
                 .disabled(presentation.isExporting)
             }
-            .navigationTitle(tr("Export document"))
-            .toolbar { ToolbarItem(placement: .cancellationAction) { Button(tr("Close")) { dismiss() } } }
-            .onAppear {
-                guard !didInitializeOptions else { return }
-                didInitializeOptions = true
-                updateOptions(ExportOptions(language: locale.language.languageCode?.identifier == "he" ? "he" : "en"))
-            }
+            .scrollIndicators(.never)
+        }
+        .background(Color.Background.primary)
+        .sheet(isPresented: $showsShare) {
+            if let url = presentation.resultURL { ActivityView(activityItems: [url]) }
+        }
+        .onAppear {
+            guard !didInitializeOptions else { return }
+            didInitializeOptions = true
+            updateOptions(ExportOptions(language: locale.language.languageCode?.identifier == "he" ? "he" : "en"))
         }
         .onDisappear { operation?.cancel() }
+    }
+
+    private func styleTitle(_ style: TorahReferenceFormatStyle) -> String {
+        switch style {
+        case .canonical: tr("Canonical")
+        case .qualified: tr("Qualified")
+        default: tr("Localized")
+        }
     }
 
     private var languageSelection: Binding<String> {

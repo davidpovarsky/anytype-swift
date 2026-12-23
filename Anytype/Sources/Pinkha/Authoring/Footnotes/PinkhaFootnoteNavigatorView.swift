@@ -19,57 +19,40 @@ struct PinkhaFootnoteNavigatorView: View {
 
     var body: some View {
         let presentationID = session.id
-        NavigationStack {
-            VStack(spacing: 0) {
-                statusHeader
-                Picker(tr("הצגת הערות", "Show notes"), selection: Binding(
-                    get: { session.status }, set: session.setStatus)) {
-                    Text(tr("הכול", "All")).tag(PinkhaFootnoteNavigator.Status.all)
-                    Text(tr("מקושרות", "Resolved")).tag(PinkhaFootnoteNavigator.Status.resolved)
-                    Text(tr("דורשות עיון", "Need review")).tag(PinkhaFootnoteNavigator.Status.issues)
-                }
-                .pickerStyle(.segmented)
-                .disabled(!session.canFilter)
-                .padding(.horizontal)
-                .padding(.bottom, 8)
-                .accessibilityIdentifier("pinkha-footnote-navigator-status")
-                GeometryReader { geometry in
-                    if geometry.size.width >= 700 {
-                        HStack(spacing: 0) {
-                            notesList.frame(width: min(360, geometry.size.width * 0.4))
-                            Divider()
-                            detail.frame(maxWidth: .infinity, maxHeight: .infinity)
-                        }
-                    } else {
-                        VStack(spacing: 0) {
-                            notesList.frame(maxHeight: max(120, geometry.size.height * 0.42))
-                            Divider()
-                            detail.frame(maxWidth: .infinity, maxHeight: .infinity)
-                        }
-                    }
-                }
-                movementControls
-            }
-            .background(Color.Background.primary)
-            .navigationTitle(tr("ניווט בהערות שוליים", "Footnote navigator"))
-            .navigationBarTitleDisplayMode(.inline)
-            .searchable(text: Binding(get: { session.query }, set: session.setQuery),
-                        prompt: tr("חיפוש בהערה או בהפניה", "Find note or reference text"))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(tr("סגירה", "Close")) { session.close(); dismiss() }
-                        .accessibilityIdentifier("pinkha-footnote-navigator-close")
-                }
-                ToolbarItem(placement: .primaryAction) {
-                    Button { session.refresh() } label: {
-                        Image(systemName: "arrow.clockwise")
-                    }
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: tr("ניווט בהערות שוליים", "Footnote navigator"),
+                              closeTitle: tr("סגירה", "Close"),
+                              closeIdentifier: "pinkha-footnote-navigator-close") {
+                session.close(); dismiss()
+            } trailing: {
+                PinkhaSheetRefreshButton(accessibilityTitle: tr("רענון מתוך המסמך", "Refresh from document"),
+                                         accessibilityIdentifier: "pinkha-footnote-navigator-refresh",
+                                         isLoading: false) { session.refresh() }
                     .disabled(session.isRetired)
-                    .accessibilityLabel(tr("רענון מתוך המסמך", "Refresh from document"))
-                    .accessibilityIdentifier("pinkha-footnote-navigator-refresh")
+            }
+            SearchBar(text: Binding(get: { session.query }, set: session.setQuery), focused: false,
+                      placeholder: tr("חיפוש בהערה או בהפניה", "Find note or reference text"),
+                      shouldShowDivider: false)
+            statusFilter
+            statusHeader
+            GeometryReader { geometry in
+                if geometry.size.width >= 700 {
+                    HStack(spacing: 0) {
+                        notesList.frame(width: min(360, geometry.size.width * 0.4))
+                        Color.Shape.primary.frame(width: .onePixel)
+                        detail.frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
+                } else {
+                    VStack(spacing: 0) {
+                        notesList.frame(maxHeight: max(120, geometry.size.height * 0.42))
+                        AnytypeDivider()
+                        detail.frame(maxWidth: .infinity, maxHeight: .infinity)
+                    }
                 }
             }
+            movementControls
         }
+        .background(Color.Background.primary)
         // Tasks stay outside adaptive layout: rotating does not start new reads.
         .task { session.start(locale: locale) }
         .onChange(of: Data(locale.identifier.utf8)) { _, _ in session.localeDidChange(locale) }
@@ -77,35 +60,56 @@ struct PinkhaFootnoteNavigatorView: View {
             if message != nil { session.originalNavigationReportedFailure() }
         }
         .onDisappear { session.presentationDidDisappear(sessionID: presentationID) }
+        .accessibilityElement(children: .contain)
         .accessibilityIdentifier("pinkha-footnote-navigator")
+    }
+
+    private var statusFilter: some View {
+        PinkhaSheetMenuRow(title: tr("הצגת הערות", "Show notes"), value: statusTitle(session.status)) {
+            Picker(tr("הצגת הערות", "Show notes"), selection: Binding(
+                get: { session.status }, set: session.setStatus)) {
+                ForEach([PinkhaFootnoteNavigator.Status.all, .resolved, .issues], id: \.self) { status in
+                    Text(statusTitle(status)).tag(status)
+                }
+            }
+            .pickerStyle(.inline)
+            .labelsHidden()
+        }
+        .disabled(!session.canFilter)
+        .padding(.horizontal, 20)
+        .accessibilityIdentifier("pinkha-footnote-navigator-status")
+    }
+
+    private func statusTitle(_ status: PinkhaFootnoteNavigator.Status) -> String {
+        switch status {
+        case .all: tr("הכול", "All")
+        case .resolved: tr("מקושרות", "Resolved")
+        case .issues: tr("דורשות עיון", "Need review")
+        }
     }
 
     @ViewBuilder
     private var statusHeader: some View {
-        VStack(alignment: .leading, spacing: 6) {
+        VStack(alignment: .leading, spacing: 0) {
             if session.isLoading {
-                ProgressView(tr("קורא הערות מהמסמך…", "Reading document notes…"))
+                PinkhaSheetProgressRow(text: tr("קורא הערות מהמסמך…", "Reading document notes…"))
                     .accessibilityIdentifier("pinkha-footnote-navigator-loading")
             }
             if session.isPreparingNavigation {
-                ProgressView(tr("מאמת את ההערה במסמך…", "Checking the current note…"))
+                PinkhaSheetProgressRow(text: tr("מאמת את ההערה במסמך…", "Checking the current note…"))
                     .accessibilityIdentifier("pinkha-footnote-navigator-preparing")
             }
             if session.isStale {
-                Label(tr("מוצגת הקריאה הקודמת. יש לרענן לפני פתיחה.",
-                         "Showing the previous read. Refresh before opening a note."),
-                      systemImage: "arrow.clockwise.circle")
-                    .foregroundStyle(Color.Text.secondary)
+                PinkhaSheetMessage(text: tr("מוצגת הקריאה הקודמת. יש לרענן לפני פתיחה.",
+                                            "Showing the previous read. Refresh before opening a note."))
                     .accessibilityIdentifier("pinkha-footnote-navigator-stale")
             }
             if let error = session.error {
-                Text(message(error))
-                    .foregroundStyle(Color.Text.secondary)
+                PinkhaSheetMessage(text: message(error))
                     .accessibilityIdentifier("pinkha-footnote-navigator-error")
             }
             if let message = controller.message {
-                Text(message)
-                    .foregroundStyle(Color.Text.secondary)
+                PinkhaSheetMessage(text: message)
                     .accessibilityIdentifier("pinkha-footnote-navigator-original-message")
             }
             if let navigator = session.navigator {
@@ -113,61 +117,76 @@ struct PinkhaFootnoteNavigatorView: View {
                                "\(session.visibleRows.count) of \(navigator.rows.count) notes · \(navigator.issueCount) need review"),
                             style: .caption1Regular)
                     .foregroundStyle(Color.Text.secondary)
+                    .padding(.vertical, 8)
                     .accessibilityIdentifier("pinkha-footnote-navigator-count")
             }
         }
         .frame(maxWidth: .infinity, alignment: .leading)
-        .padding(.horizontal)
-        .padding(.vertical, 8)
+        .padding(.horizontal, 20)
     }
 
     private var notesList: some View {
         ScrollViewReader { proxy in
-            List {
-                if session.visibleRows.isEmpty, session.navigator != nil {
-                    AnytypeText(session.navigator?.rows.isEmpty == true
-                        ? tr("אין הערות שוליים במסמך", "This document has no footnotes")
-                        : tr("אין הערות התואמות לחיפוש ולסינון", "No notes match the search and filter"),
-                        style: .bodyRegular)
-                        .foregroundStyle(Color.Text.secondary)
-                        .accessibilityIdentifier("pinkha-footnote-navigator-empty")
-                }
-                ForEach(session.visibleRows) { row in
-                    Button { session.select(row.anchor) } label: {
-                        HStack(alignment: .top, spacing: 10) {
-                            VStack(alignment: .leading, spacing: 5) {
-                                AnytypeText(title(row), style: .uxTitle2Semibold)
-                                if !row.referenceText.isEmpty {
-                                    AnytypeText(row.referenceText, style: .caption1Regular)
-                                        .foregroundStyle(Color.Text.secondary)
-                                        .lineLimit(2)
-                                }
-                                AnytypeText(row.bodyText.isEmpty
-                                    ? tr("פתיחת גוף ההערה המקורי", "Open the original note body") : row.bodyText,
-                                    style: .bodyRegular)
-                                    .lineLimit(3)
-                            }
-                            .frame(maxWidth: .infinity, alignment: .leading)
-                            if session.selection.anchor == row.anchor {
-                                Image(systemName: "checkmark")
-                                    .accessibilityHidden(true)
-                            }
-                        }
-                        .foregroundStyle(Color.Text.primary)
-                        .padding(.vertical, 4)
+            ScrollView {
+                LazyVStack(spacing: 0) {
+                    if session.visibleRows.isEmpty, session.navigator != nil {
+                        AnytypeText(session.navigator?.rows.isEmpty == true
+                            ? tr("אין הערות שוליים במסמך", "This document has no footnotes")
+                            : tr("אין הערות התואמות לחיפוש ולסינון", "No notes match the search and filter"),
+                            style: .uxBodyRegular)
+                            .foregroundStyle(Color.Text.secondary)
+                            .multilineTextAlignment(.center)
+                            .padding(.vertical, 20)
+                            .accessibilityIdentifier("pinkha-footnote-navigator-empty")
                     }
-                    .disabled(!session.canFilter)
-                    .accessibilityElement(children: .combine)
-                    .accessibilityValue(session.selection.anchor == row.anchor ? tr("נבחרה", "Selected") : "")
-                    .accessibilityIdentifier("pinkha-footnote-navigator-row-\(row.anchor.id.uuidString)")
-                    .id(row.anchor)
+                    ForEach(session.visibleRows) { row in
+                        noteRow(row)
+                            .id(row.anchor)
+                    }
                 }
+                .padding(.horizontal, 20)
             }
-            .listStyle(.plain)
+            .scrollIndicators(.never)
             .onChange(of: session.selection.anchor) { _, anchor in
                 if let anchor { proxy.scrollTo(anchor, anchor: .center) }
             }
         }
+    }
+
+    private func noteRow(_ row: PinkhaFootnoteNavigator.Row) -> some View {
+        Button { session.select(row.anchor) } label: {
+            HStack(spacing: 12) {
+                VStack(alignment: .leading, spacing: 0) {
+                    AnytypeText(title(row), style: .uxTitle2Medium)
+                        .foregroundStyle(Color.Text.primary)
+                    if !row.referenceText.isEmpty {
+                        AnytypeText(row.referenceText, style: .caption1Regular)
+                            .foregroundStyle(Color.Text.secondary)
+                            .lineLimit(2)
+                    }
+                    AnytypeText(row.bodyText.isEmpty
+                        ? tr("פתיחת גוף ההערה המקורי", "Open the original note body") : row.bodyText,
+                        style: .uxCalloutRegular)
+                        .foregroundStyle(Color.Text.primary)
+                        .lineLimit(3)
+                }
+                .multilineTextAlignment(.leading)
+                .frame(maxWidth: .infinity, alignment: .leading)
+                if session.selection.anchor == row.anchor {
+                    Image(asset: .X24.tick)
+                        .foregroundStyle(Color.Control.primary)
+                        .accessibilityHidden(true)
+                }
+            }
+            .padding(.vertical, 9)
+            .newDivider()
+            .fixTappableArea()
+        }
+        .buttonStyle(.plain)
+        .disabled(!session.canFilter)
+        .accessibilityElement(children: .combine)
+        .accessibilityValue(session.selection.anchor == row.anchor ? tr("נבחרה", "Selected") : "")
+        .accessibilityIdentifier("pinkha-footnote-navigator-row-\(row.anchor.id.uuidString)")
     }
 
     @ViewBuilder
@@ -175,10 +194,10 @@ struct PinkhaFootnoteNavigatorView: View {
         if let row = session.selectedRow {
             ScrollView {
                 VStack(alignment: .leading, spacing: 16) {
-                    AnytypeText(title(row), style: .uxTitle2Semibold)
+                    AnytypeText(title(row), style: .uxTitle1Semibold)
+                        .foregroundStyle(Color.Text.primary)
                     if let issue = row.issue {
-                        Text(issueExplanation(issue))
-                            .foregroundStyle(Color.Text.secondary)
+                        PinkhaSheetMessage(text: issueExplanation(issue))
                             .accessibilityIdentifier("pinkha-footnote-navigator-issue")
                     }
                     if !row.fragments.isEmpty {
@@ -207,77 +226,89 @@ struct PinkhaFootnoteNavigatorView: View {
                                         block.direction.isRightToLeft(locale: locale) ? .rightToLeft : .leftToRight)
                             }
                             if block.image != nil {
-                                Label(tr("תמונה בגוף ההערה — לפתיחה בעורך",
-                                         "Image in note body — open in editor"), systemImage: "photo")
-                                    .foregroundStyle(Color.Text.secondary)
+                                attachmentLabel(tr("תמונה בגוף ההערה — לפתיחה בעורך",
+                                                   "Image in note body — open in editor"), icon: .X24.picture)
                             }
                             if block.table != nil {
-                                Label(tr("טבלה מקורית; טקסט התאים מוצג בהמשך",
-                                         "Original table; cell text follows"), systemImage: "tablecells")
-                                    .foregroundStyle(Color.Text.secondary)
+                                attachmentLabel(tr("טבלה מקורית; טקסט התאים מוצג בהמשך",
+                                                   "Original table; cell text follows"), icon: .X24.View.table)
                             }
                         }
                     }
                     if row.bodyText.isEmpty, row.bodyBlocks.allSatisfy({ $0.image == nil }) {
-                        Text(tr("גוף ההערה ריק כעת.", "The note body is currently empty."))
-                            .foregroundStyle(Color.Text.secondary)
+                        PinkhaSheetMessage(text: tr("גוף ההערה ריק כעת.", "The note body is currently empty."))
                     }
-                    VStack(alignment: .leading, spacing: 12) {
+                    VStack(spacing: 8) {
                         ForEach(Array(row.bodyTargets.enumerated()), id: \.offset) { index, blockID in
-                            Button(row.bodyTargets.count == 1
+                            StandardButton(row.bodyTargets.count == 1
                                 ? tr("פתיחת גוף ההערה", "Open note body")
                                 : tr("פתיחת בלוק גוף \(index + 1)", "Open body block \(index + 1)"),
-                                   systemImage: "arrow.up.forward.square") {
+                                style: .secondaryMedium) {
                                 session.openBody(blockID)
                             }
                             .disabled(!session.canNavigate)
                             .accessibilityIdentifier("pinkha-footnote-navigator-open-body-\(index)")
                         }
                         if row.issue == nil {
-                            Button(tr("חזרה להפניה", "Return to reference"),
-                                   systemImage: "arrow.uturn.backward") { session.openReference() }
-                                .disabled(!session.canNavigate)
-                                .accessibilityIdentifier("pinkha-footnote-navigator-open-reference")
+                            StandardButton(tr("חזרה להפניה", "Return to reference"), style: .secondaryMedium) {
+                                session.openReference()
+                            }
+                            .disabled(!session.canNavigate)
+                            .accessibilityIdentifier("pinkha-footnote-navigator-open-reference")
                         }
                     }
-                    Text(tr("עריכה ומחיקה נעשות בבלוק המקורי, עם ההיסטוריה והביטול שלו.",
-                            "Edit or delete the original block using its own history and Undo."))
-                        .font(.caption)
-                        .foregroundStyle(Color.Text.secondary)
                 }
                 .frame(maxWidth: .infinity, alignment: .leading)
-                .padding()
+                .padding(20)
             }
             .accessibilityIdentifier("pinkha-footnote-navigator-detail")
         } else {
-            Text(tr("בחר הערה כדי לקרוא את מלוא ההפניה והגוף שלה.",
-                    "Select a note to read its complete reference and body."))
+            AnytypeText(tr("בחר הערה כדי לקרוא את מלוא ההפניה והגוף שלה.",
+                           "Select a note to read its complete reference and body."), style: .uxBodyRegular)
                 .foregroundStyle(Color.Text.secondary)
                 .multilineTextAlignment(.center)
-                .padding()
+                .padding(20)
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
                 .accessibilityIdentifier("pinkha-footnote-navigator-select-prompt")
         }
     }
 
+    private func attachmentLabel(_ text: String, icon: ImageAsset) -> some View {
+        HStack(spacing: 8) {
+            Image(asset: icon)
+                .foregroundStyle(Color.Control.secondary)
+            AnytypeText(text, style: .uxCalloutRegular)
+                .foregroundStyle(Color.Text.secondary)
+        }
+    }
+
     private var movementControls: some View {
         HStack {
-            Button(tr("הקודמת", "Previous"), systemImage: "chevron.backward") { session.move(.previous) }
-                .disabled(!session.canFilter || !session.selection.canMove(.previous, in: session.visibleRows))
-                .accessibilityIdentifier("pinkha-footnote-navigator-previous")
+            movementButton(tr("הקודמת", "Previous"), direction: .previous,
+                           identifier: "pinkha-footnote-navigator-previous")
             Spacer()
             if let position = session.position {
-                Text(tr("\(position) מתוך \(session.visibleRows.count)",
-                        "\(position) of \(session.visibleRows.count)"))
-                    .font(.caption)
+                AnytypeText(tr("\(position) מתוך \(session.visibleRows.count)",
+                               "\(position) of \(session.visibleRows.count)"), style: .caption1Regular)
+                    .foregroundStyle(Color.Text.secondary)
                     .accessibilityIdentifier("pinkha-footnote-navigator-position")
             }
             Spacer()
-            Button(tr("הבאה", "Next"), systemImage: "chevron.forward") { session.move(.next) }
-                .disabled(!session.canFilter || !session.selection.canMove(.next, in: session.visibleRows))
-                .accessibilityIdentifier("pinkha-footnote-navigator-next")
+            movementButton(tr("הבאה", "Next"), direction: .next,
+                           identifier: "pinkha-footnote-navigator-next")
         }
-        .padding()
+        .padding(.horizontal, 20)
+        .padding(.vertical, 4)
+        .overlay(alignment: .top) { AnytypeDivider() }
+    }
+
+    private func movementButton(_ label: String, direction: PinkhaFootnoteNavigator.Direction, identifier: String) -> some View {
+        Button { session.move(direction) } label: {
+            PinkhaSheetHeaderActionLabel(title: label)
+        }
+        .buttonStyle(.plain)
+        .disabled(!session.canFilter || !session.selection.canMove(direction, in: session.visibleRows))
+        .accessibilityIdentifier(identifier)
     }
 
     private func title(_ row: PinkhaFootnoteNavigator.Row) -> String {

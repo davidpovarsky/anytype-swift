@@ -1370,8 +1370,8 @@ private struct PinkhaSettingsChoice<Choice: Identifiable>: View where Choice.ID 
                     }
                     .overlay(alignment: .trailing) {
                         if isCurrent {
-                            Image(systemName: "checkmark")
-                                .foregroundStyle(Color.Control.secondary)
+                            Image(asset: .X24.tick)
+                                .foregroundStyle(Color.Control.primary)
                                 .allowsHitTesting(false)
                                 .accessibilityHidden(true)
                         }
@@ -1397,7 +1397,9 @@ private struct PinkhaEmbeddedEngineSettingsView: View {
     let onRequest: @MainActor (PinkhaEngineSettingsRequest) -> Void
 
     var body: some View {
-        NavigationStack {
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: Loc.settings, closeTitle: PinkhaMigrationText.text("Close"),
+                              closeIdentifier: "pinkha.engine.settings.close") { dismiss() }
             ScrollView(showsIndicators: false) {
                 VStack(spacing: 0) {
                     SectionHeaderView(title: Loc.application)
@@ -1410,14 +1412,8 @@ private struct PinkhaEmbeddedEngineSettingsView: View {
                 }
                 .padding(.horizontal, 20)
             }
-            .background(Color.Background.primary)
-            .navigationTitle(Loc.settings)
-            .toolbar {
-                ToolbarItem(placement: .confirmationAction) {
-                    Button(PinkhaMigrationText.text("Close")) { dismiss() }
-                }
-            }
         }
+        .background(Color.Background.primary)
     }
 }
 
@@ -1461,38 +1457,7 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
                 }
             }
         )) {
-            NavigationStack {
-                Group {
-                    if let review = owner.sourceReview {
-                        PinkhaEmbeddedHeartSourceReviewView(review: review, spaceName: owner.sourceSpaceName)
-                    } else {
-                        VStack(spacing: 16) {
-                            if owner.sourceCapturing || owner.sourceClosing { ProgressView() }
-                            Text(owner.sourceSpaceName).font(.headline)
-                            Text(owner.sourceProblem ?? PinkhaMigrationText.text("Reading source…"))
-                                .multilineTextAlignment(.center)
-                        }
-                        .padding()
-                    }
-                }
-                .navigationTitle(PinkhaMigrationText.text("Review Heart source"))
-                .toolbar {
-                    ToolbarItem(placement: .confirmationAction) {
-                        Button(PinkhaMigrationText.text("Choose destination")) {
-                            Task { await owner.chooseMigrationDestination(for: scene) }
-                        }
-                        .disabled(owner.sourceReview == nil || owner.sourceCapturing || owner.sourceClosing)
-                        .accessibilityIdentifier("pinkha.engine.migration.choose-destination")
-                    }
-                    ToolbarItem(placement: .cancellationAction) {
-                        Button(owner.sourceCapturing ? PinkhaMigrationText.text("Cancel") : PinkhaMigrationText.text("Close review")) {
-                            Task { await owner.dismissSourceReview() }
-                        }
-                        .disabled(owner.sourceClosing)
-                        .accessibilityIdentifier("pinkha.engine.migration.close-review")
-                    }
-                }
-            }
+            sourceReviewSheet
             .interactiveDismissDisabled(true)
         }
         .sheet(isPresented: Binding(
@@ -1510,7 +1475,7 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
                     onClose: { await owner.dismissImportedDocuments() })
             }
         }
-        .alert("Pinkha", isPresented: Binding(
+        .alert(Loc.error, isPresented: Binding(
             get: { owner.problem != nil }, set: { if !$0 { owner.problem = nil } }
         )) {
             Button(PinkhaMigrationText.text("Close"), role: .cancel) { owner.problem = nil }
@@ -1543,88 +1508,149 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
     private var migrationBar: some View {
         if owner.sourceWindow == scene,
            owner.selectingMigrationDestination || owner.migrationRunning || owner.sourceClosing {
-            HStack(spacing: 12) {
-                if owner.migrationRunning || owner.sourceClosing { ProgressView() }
-                Text(owner.sourceClosing
+            migrationBarRow {
+                if owner.migrationRunning || owner.sourceClosing {
+                    CircleLoadingView().frame(width: 24, height: 24)
+                }
+                AnytypeText(owner.sourceClosing
                      ? PinkhaMigrationText.text("Closing source…")
                      : owner.migrationRunning
                      ? PinkhaMigrationText.text("Importing…")
-                     : PinkhaMigrationText.text("Destination Space"))
-                    .font(.footnote)
+                     : PinkhaMigrationText.text("Destination Space"), style: .caption1Regular)
+                    .foregroundStyle(Color.Text.primary)
                 Spacer()
                 if !owner.migrationRunning && !owner.sourceClosing {
-                    Button(PinkhaMigrationText.text("Use this Space")) {
+                    StandardButton(PinkhaMigrationText.text("Use this Space"), style: .primaryXSmall) {
                         Task { await owner.reviewMigrationDestination(for: scene) }
                     }
                     .accessibilityIdentifier("pinkha.engine.migration.use-destination")
                 }
-                Button(PinkhaMigrationText.text("Cancel"), role: .cancel) {
+                StandardButton(PinkhaMigrationText.text("Cancel"), style: .secondaryXSmall) {
                     Task { await owner.cancelMigration() }
                 }
                 .disabled(owner.sourceClosing)
                 .accessibilityIdentifier("pinkha.engine.migration.cancel")
             }
-            .padding()
-            .background(.thinMaterial)
         } else if owner.anyWindow == scene, let notice = owner.migrationNotice {
-            HStack(spacing: 12) {
-                Text(notice).font(.footnote)
+            migrationBarRow {
+                AnytypeText(notice, style: .caption1Regular)
+                    .foregroundStyle(Color.Text.primary)
                 Spacer()
-                Button(PinkhaMigrationText.text("Imported documents")) {
+                StandardButton(PinkhaMigrationText.text("Imported documents"), style: .primaryXSmall) {
                     Task { await owner.showSavedImports(for: scene) }
                 }
-                Button(PinkhaMigrationText.text("Close")) { owner.dismissMigrationNotice() }
+                StandardButton(PinkhaMigrationText.text("Close"), style: .secondaryXSmall) {
+                    owner.dismissMigrationNotice()
+                }
             }
-            .padding()
-            .background(.thinMaterial)
         }
     }
 
-    private var migrationConfirmation: some View {
-        NavigationStack {
-            Form {
-                Section(PinkhaMigrationText.text("Source")) {
-                    LabeledContent(PinkhaMigrationText.text("Engine"), value: "Heart")
-                    if !owner.sourceSpaceName.isEmpty {
-                        LabeledContent(PinkhaMigrationText.text("Space"), value: owner.sourceSpaceName)
-                    }
-                    LabeledContent(PinkhaMigrationText.text("Account ID"), value: owner.sourceAccountID)
-                    LabeledContent(PinkhaMigrationText.text("Space ID"), value: owner.sourceSpaceID)
-                }
-                if let destination = owner.migrationDestination {
-                    Section(PinkhaMigrationText.text("Destination")) {
-                        LabeledContent(PinkhaMigrationText.text("Engine"), value: "Any")
-                        if !destination.displayName.isEmpty {
-                            LabeledContent(PinkhaMigrationText.text("Space"), value: destination.displayName)
-                        }
-                        LabeledContent(PinkhaMigrationText.text("Account ID"), value: destination.accountID)
-                        LabeledContent(PinkhaMigrationText.text("Space ID"), value: destination.spaceID)
-                    }
-                }
-                Section {
-                    Text(PinkhaMigrationText.text("The original Heart source is retained. Import creates data in the displayed destination. Cancellation keeps saved progress for review."))
-                    Button(PinkhaMigrationText.text("Import into this Space")) {
-                        Task { await owner.confirmMigration(for: scene) }
-                    }
-                    .disabled(owner.migrationRunning || owner.sourceClosing)
-                    .accessibilityIdentifier("pinkha.engine.migration.confirm")
-                    Button(PinkhaMigrationText.text("Choose another Space")) {
-                        owner.chooseAnotherMigrationDestination()
-                    }
-                    .disabled(owner.migrationRunning || owner.sourceClosing)
-                }
+    private func migrationBarRow<Content: View>(@ViewBuilder content: () -> Content) -> some View {
+        HStack(spacing: 8, content: content)
+            .padding(.horizontal, 16)
+            .padding(.vertical, 8)
+            .frame(minHeight: 44)
+            .background(Color.Background.primary)
+            .newDivider()
+    }
+
+    private var sourceReviewSheet: some View {
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(
+                title: PinkhaMigrationText.text("Review Heart source"),
+                closeTitle: owner.sourceCapturing
+                    ? PinkhaMigrationText.text("Cancel") : PinkhaMigrationText.text("Close"),
+                closeIdentifier: "pinkha.engine.migration.close-review",
+                isCloseDisabled: owner.sourceClosing
+            ) {
+                Task { await owner.dismissSourceReview() }
             }
-            .navigationTitle(PinkhaMigrationText.text("Confirm import"))
-            .toolbar {
-                ToolbarItem(placement: .cancellationAction) {
-                    Button(PinkhaMigrationText.text("Cancel"), role: .cancel) {
-                        Task { await owner.cancelMigration() }
+            if let review = owner.sourceReview {
+                PinkhaEmbeddedHeartSourceReviewView(review: review, spaceName: owner.sourceSpaceName)
+            } else {
+                VStack(spacing: 12) {
+                    if owner.sourceCapturing || owner.sourceClosing {
+                        CircleLoadingView().frame(width: 32, height: 32)
                     }
-                    .disabled(owner.sourceClosing)
+                    AnytypeText(owner.sourceSpaceName, style: .uxTitle2Medium)
+                        .foregroundStyle(Color.Text.primary)
+                    AnytypeText(owner.sourceProblem ?? PinkhaMigrationText.text("Reading source…"),
+                                style: .uxCalloutRegular)
+                        .foregroundStyle(Color.Text.secondary)
                 }
+                .multilineTextAlignment(.center)
+                .padding(.horizontal, 20)
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
             }
+            StandardButton(PinkhaMigrationText.text("Choose destination"), style: .primaryLarge) {
+                Task { await owner.chooseMigrationDestination(for: scene) }
+            }
+            .disabled(owner.sourceReview == nil || owner.sourceCapturing || owner.sourceClosing)
+            .accessibilityIdentifier("pinkha.engine.migration.choose-destination")
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
         }
+        .background(Color.Background.primary)
+    }
+
+    private var migrationConfirmation: some View {
+        VStack(spacing: 0) {
+            PinkhaSheetHeader(title: PinkhaMigrationText.text("Confirm import"),
+                              closeTitle: PinkhaMigrationText.text("Cancel"),
+                              closeIdentifier: "pinkha.engine.migration.confirm-cancel",
+                              isCloseDisabled: owner.sourceClosing) {
+                Task { await owner.cancelMigration() }
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 0) {
+                    SectionHeaderView(title: PinkhaMigrationText.text("Source"), increasedTopPadding: false)
+                    migrationEndpoint(engine: "Heart", space: owner.sourceSpaceName,
+                                      accountID: owner.sourceAccountID, spaceID: owner.sourceSpaceID)
+                    if let destination = owner.migrationDestination {
+                        SectionHeaderView(title: PinkhaMigrationText.text("Destination"))
+                        migrationEndpoint(engine: "Any", space: destination.displayName,
+                                          accountID: destination.accountID, spaceID: destination.spaceID)
+                    }
+                    PinkhaSheetMessage(text: PinkhaMigrationText.text("The original Heart source is retained. Import creates data in the displayed destination. Cancellation keeps saved progress for review."))
+                        .padding(.top, 8)
+                }
+                .padding(.horizontal, 20)
+            }
+            .scrollIndicators(.never)
+            VStack(spacing: 8) {
+                StandardButton(PinkhaMigrationText.text("Import into this Space"), style: .primaryLarge) {
+                    Task { await owner.confirmMigration(for: scene) }
+                }
+                .accessibilityIdentifier("pinkha.engine.migration.confirm")
+                StandardButton(PinkhaMigrationText.text("Choose another Space"), style: .secondaryLarge) {
+                    owner.chooseAnotherMigrationDestination()
+                }
+            }
+            .disabled(owner.migrationRunning || owner.sourceClosing)
+            .padding(.horizontal, 20)
+            .padding(.vertical, 10)
+        }
+        .background(Color.Background.primary)
         .interactiveDismissDisabled(true)
+    }
+
+    // The exact identities stay visible: this screen authorizes a write into the destination.
+    @ViewBuilder
+    private func migrationEndpoint(engine: String, space: String, accountID: String, spaceID: String) -> some View {
+        PinkhaSheetInfoRow(title: PinkhaMigrationText.text("Engine"), value: engine)
+        if !space.isEmpty {
+            PinkhaSheetInfoRow(title: PinkhaMigrationText.text("Space"), value: space)
+        }
+        PinkhaSheetInfoRow(title: PinkhaMigrationText.text("Account ID"), value: accountID)
+        PinkhaSheetInfoRow(title: PinkhaMigrationText.text("Space ID"), value: spaceID)
+    }
+
+    private var claimWindowButton: some View {
+        StandardButton(PinkhaMigrationText.text("Open in this window"), style: .secondarySmall) {
+            Task { await owner.select(.any, for: scene) }
+        }
+        .accessibilityIdentifier("pinkha.engine.claim-window")
     }
 
     private var engineContent: some View {
@@ -1638,10 +1664,7 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
                 .accessibilityHidden(owner.engine != .heart)
             if owner.engine == .any {
                 if owner.requiresAnyRecovery {
-                    Button(PinkhaMigrationText.text("Open in this window")) {
-                        Task { await owner.select(.any, for: scene) }
-                    }
-                    .accessibilityIdentifier("pinkha.engine.claim-window")
+                    claimWindowButton
                 } else if owner.anyWindow == scene, let presentation = owner.anyPresentation {
                     if let registration {
                         PinkhaEmbeddedAnyRootView(session: presentation, ownsPresentation: { [registration, owner, presentation] in
@@ -1663,12 +1686,8 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
                         .environment(\.anyNativeImportedPropertiesResolver, owner.importedPropertiesResolver(for: scene))
                     }
                 } else {
-                    ContentUnavailableView {
-                        Label(PinkhaMigrationText.text("This Space is open in another window"), systemImage: "rectangle.on.rectangle")
-                    } actions: {
-                        Button(PinkhaMigrationText.text("Open in this window")) { Task { await owner.select(.any, for: scene) } }
-                            .accessibilityIdentifier("pinkha.engine.claim-window")
-                    }
+                    EmptyStateView(title: PinkhaMigrationText.text("This Space is open in another window"),
+                                   style: .plain) { claimWindowButton }
                 }
             }
         }
