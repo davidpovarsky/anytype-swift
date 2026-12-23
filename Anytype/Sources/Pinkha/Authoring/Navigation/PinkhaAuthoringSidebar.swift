@@ -3539,7 +3539,7 @@ struct PinkhaInspectorRow: View {
         }
         .padding(.vertical, 8)
         .frame(maxWidth: .infinity, minHeight: 52, alignment: .leading)
-        .if(showsDivider) { $0.newDivider() }
+        .if(showsDivider, transform: { $0.newDivider() })
         .padding(.horizontal, 16)
         .fixTappableArea()
     }
