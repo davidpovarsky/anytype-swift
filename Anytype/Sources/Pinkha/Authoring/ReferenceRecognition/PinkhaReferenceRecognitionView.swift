@@ -54,7 +54,7 @@ struct PinkhaReferenceRecognitionView: View {
                 .scrollIndicators(.never)
             }
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
         .anytypeSheet(isPresented: $showConsent) { consentAlert }
         .interactiveDismissDisabled(!interaction.canDismiss)
         .onDisappear {

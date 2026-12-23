@@ -7,7 +7,8 @@ extension TorahInspectorTheme {
         primaryText: Color.Text.primary,
         secondaryText: Color.Text.secondary,
         accent: Color.Control.accent100,
-        background: Color.Background.primary,
+        // Sheet colour of the original app; the page colour is black in dark mode.
+        background: Color.Background.secondary,
         elevatedSurface: Color.Background.secondary,
         divider: Color.Shape.secondary
     ) { value, role in

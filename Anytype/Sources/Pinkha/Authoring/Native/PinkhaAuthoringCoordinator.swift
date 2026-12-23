@@ -818,7 +818,7 @@ struct PinkhaAuthoringVersionHistory<Content: View>: View {
                     .padding(.vertical, 16)
                     .padding(.horizontal, 20)
                     .overlay(alignment: .top) { AnytypeDivider() }
-                    .background(Color.Background.primary)
+                    .background(Color.Background.secondary)
                 }
             }
             .sheet(item: $editionPresentation) { presentation in
@@ -967,7 +967,7 @@ private struct PinkhaAuthoringExportView: View {
             }
             .scrollIndicators(.never)
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
         .sheet(isPresented: $showsShare) {
             if let url = presentation.resultURL { ActivityView(activityItems: [url]) }
         }

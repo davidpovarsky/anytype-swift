@@ -56,7 +56,7 @@ struct PinkhaRevisionHistoryView: View {
             }
             .scrollIndicators(.never)
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
         .sheet(isPresented: namingIsPresented) { namingForm }
         .sheet(item: $previewRevision) { previewSheet($0) }
         .anytypeSheet(isPresented: $showsRestoreConfirmation) { restoreConfirmation }
@@ -267,7 +267,7 @@ struct PinkhaRevisionHistoryView: View {
                               closeIdentifier: "pinkha.history.preview.close") {
                 previewRevision = nil
             }
-            .background(Color.Background.primary)
+            .background(Color.Background.secondary)
             EditorPageCoordinatorView(data: EditorPageObject(objectId: model.objectID, spaceId: model.spaceID,
                 mode: .version(revision.revisionID), blockId: revision.blockID,
                 usecase: .embedded), showHeader: false)
@@ -526,7 +526,7 @@ struct PinkhaRevisionHistoryView: View {
             .padding(.horizontal, 20)
             .padding(.vertical, 10)
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
         .interactiveDismissDisabled(naming.isSubmitting)
         .mediumPresentationDetents()
         .onAppear { if !naming.isSubmitting { namingFieldFocused = true } }

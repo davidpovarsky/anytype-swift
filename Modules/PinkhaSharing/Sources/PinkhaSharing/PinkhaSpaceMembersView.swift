@@ -444,7 +444,7 @@ private struct SharingSheet<Content: View>: View {
             NavigationStack {
                 content
                     .frame(maxWidth: .infinity, maxHeight: .infinity)
-                    .background(Color.Background.primary)
+                    .background(Color.Background.secondary)
                     .navigationTitle(title)
                     .navigationBarTitleDisplayMode(.inline)
                     .toolbarBackground(.hidden, for: .navigationBar)
@@ -470,7 +470,7 @@ private struct SharingSheet<Content: View>: View {
                     }
             }
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
     }
 
     private var closeButton: some View {

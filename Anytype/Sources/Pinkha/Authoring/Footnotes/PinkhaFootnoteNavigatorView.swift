@@ -52,7 +52,7 @@ struct PinkhaFootnoteNavigatorView: View {
             }
             movementControls
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
         // Tasks stay outside adaptive layout: rotating does not start new reads.
         .task { session.start(locale: locale) }
         .onChange(of: Data(locale.identifier.utf8)) { _, _ in session.localeDidChange(locale) }

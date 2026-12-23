@@ -496,7 +496,7 @@ private struct AnyNativePropertyValueEditor: View {
                     }
                 }
             }
-            .background(Color.Background.primary)
+            .background(Color.Background.secondary)
             .anyNativeScreenTitle(selection.row.definition.name)
             .toolbar {
                 ToolbarItem(placement: .topBarLeading) {

@@ -293,7 +293,7 @@ struct PinkhaQuickIdeaCaptureView: View {
                 .padding(.horizontal, 20)
                 .padding(.vertical, 10)
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
         // The panel is dismissed only after the alert is gone: dismissing both at once drops one of them.
         .anytypeSheet(isPresented: $showCloseConfirmation, onDismiss: {
             let action = afterCloseConfirmation

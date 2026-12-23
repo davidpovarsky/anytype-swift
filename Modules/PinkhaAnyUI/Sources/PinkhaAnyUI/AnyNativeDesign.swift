@@ -9,6 +9,7 @@ import Assets
 
 /// Port of PlainList.swift. It stays a List because row reordering, folder
 /// drops and pull-to-refresh of these screens depend on List cells.
+/// No background here: pages and sheets have different ones in dark mode.
 public struct AnyNativePlainList<Content: View>: View {
     private let content: Content
 
@@ -24,7 +25,6 @@ public struct AnyNativePlainList<Content: View>: View {
         .listStyle(.plain)
         .scrollContentBackground(.hidden)
         .scrollIndicators(.never)
-        .background(Color.Background.primary)
     }
 }
 

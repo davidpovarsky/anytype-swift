@@ -300,7 +300,7 @@ struct PinkhaNativeFootnotesView: View {
                 cancelNavigation(); await refresh()
             }
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
         .task { isPresented = true; await refresh() }
         .onChange(of: draft.text) { _, _ in
             if navigationHandoff == nil { cancelNavigation() }

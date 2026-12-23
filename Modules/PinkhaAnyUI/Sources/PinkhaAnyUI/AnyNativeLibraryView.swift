@@ -773,7 +773,7 @@ private struct AnyNativeNameForm: View {
                 .accessibilityIdentifier("any-native-name-input")
             Spacer(minLength: 0)
         }
-        .background(Color.Background.primary)
+        .background(Color.Background.secondary)
         .anyNativeScreenTitle(title)
         .toolbar {
             ToolbarItem(placement: .topBarLeading) {
