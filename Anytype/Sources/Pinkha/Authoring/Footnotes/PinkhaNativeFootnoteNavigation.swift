@@ -73,6 +73,12 @@ enum PinkhaNativeFootnoteNavigation {
         try proof.completeSource.validate(in: document)
         try proof.source.validate(in: document)
         try PinkhaNativeFootnoteSourceFence.validateBody(anchor: anchor, bodyBlockID: body.id, in: document)
+        // A short document does not scroll, so without this the tap looks like it did nothing.
+        if let item = editor.dataSourceItem(for: body.id),
+           let index = editor.dataSource.indexPath(for: item),
+           let frame = editor.collectionView.layoutAttributesForItem(at: index)?.frame {
+            PinkhaBlockFlashView.show(frame: frame, in: editor.collectionView)
+        }
         return true
     }
 
