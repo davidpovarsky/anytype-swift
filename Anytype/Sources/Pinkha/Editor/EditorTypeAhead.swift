@@ -1,7 +1,7 @@
 import UIKit
 
-/// Keeps what is typed while Enter (or a merging Backspace) is still running, then types it into
-/// the row that ends up with the caret.
+/// Keeps what is typed while Enter, a merging Backspace or a markdown shortcut is still running,
+/// then types it into the row that ends up with the caret.
 ///
 /// The split is asynchronous. Without this, letters typed in between land in the old row, and our
 /// check that the row did not change since Enter was pressed cancels the Enter itself.

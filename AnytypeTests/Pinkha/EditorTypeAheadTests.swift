@@ -21,6 +21,15 @@ final class EditorTypeAheadTests: XCTestCase {
         XCTAssertEqual(editor.texts, ["abc", "xz"])
     }
 
+    /// "- " rewrites the row and puts the caret at its start, which used to erase the next letters
+    /// or carry them down with every Enter.
+    func testLettersTypedDuringListConversionStayInThatRow() async throws {
+        let editor = FakeEditor(splitDelay: .milliseconds(40))
+        editor.press("abc\n- def\nghi")
+        try await editor.settle()
+        XCTAssertEqual(editor.texts, ["abc", "def", "ghi"])
+    }
+
     /// When the split fails there is no new row; the letters must still appear.
     func testFailedEnterReturnsTheHeldLettersToTheSameRow() async throws {
         let editor = FakeEditor(splitDelay: .milliseconds(40), splits: false)
@@ -79,8 +88,22 @@ private final class FakeEditor: NSObject, UITextViewDelegate {
         if text.isEmpty { current.deleteBackward() } else { current.insertText(text) }
     }
 
+    private func convertToList(_ textView: UITextView) {
+        let id = typeAhead.begin(in: textView)
+        Task {
+            try await Task.sleep(for: splitDelay)
+            textView.text = ""
+            textView.selectedRange = NSRange(location: 0, length: 0)
+            typeAhead.finish(id, movesFocus: false)
+        }
+    }
+
     func textView(_ textView: UITextView, shouldChangeTextIn range: NSRange, replacementText text: String) -> Bool {
         if typeAhead.hold(text, range: range, in: textView) { return false }
+        if text == " ", textView.text == "-" {
+            convertToList(textView)
+            return false
+        }
         guard text == "\n" else { return true }
         let id = typeAhead.begin(in: textView)
         Task {

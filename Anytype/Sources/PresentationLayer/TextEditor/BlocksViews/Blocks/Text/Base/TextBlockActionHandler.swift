@@ -483,12 +483,16 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
                 handleVirtualMarkdownChange(markdownChange)
                 return false
             }
+            // These rewrite the row and move its caret when they return, so letters typed
+            // meanwhile would be erased or left behind the caret.
             switch markdownChange {
             case let .turnInto(style, newText):
                 guard let content = info.textContent, content.contentType != style else { return true }
                 guard BlockRestrictionsBuilder.build(content:  info.content).canApplyTextStyle(style) else { return true }
 
+                let held = typeAhead?.begin(in: textView)
                 Task { @MainActor in
+                    defer { finishTypeAhead(held) }
                     try await forkEmptyBlockIfNeeded(carrying: newText, focusAt: .beginning)
                     try await actionHandler.turnInto(style, blockId: info.id)
                     try await setNewText(attributedString: newText.sendable())
@@ -496,7 +500,9 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
                     cursorManager.focus(in: textView, position: .beginning)
                 }
             case let .addBlock(type, newText):
+                let held = typeAhead?.begin(in: textView)
                 Task { @MainActor in
+                    defer { finishTypeAhead(held) }
                     try await forkEmptyBlockIfNeeded(carrying: newText, focusAt: .beginning)
                     try await setNewText(attributedString: newText.sendable())
                     try await actionHandler.addBlock(type, blockId: info.id, blockText: newText.sendable(), position: .top)
@@ -504,7 +510,9 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
                     cursorManager.focus(in: textView, position: .beginning)
                 }
             case let .addStyle(style, currentText, styleRange, focusRange):
+                let held = typeAhead?.begin(in: textView)
                 Task { @MainActor in
+                    defer { finishTypeAhead(held) }
                     try await forkEmptyBlockIfNeeded(carrying: currentText, focusAt: .at(focusRange))
                     let newText = try await actionHandler.setTextStyle(
                         style,
@@ -771,6 +779,11 @@ final class TextBlockActionHandler: TextBlockActionHandlerProtocol, LinkToSearch
         if refuseUncapturedMutation("createBlock") { return }
         guard !isVirtualUnmaterialized else { return }
         actionHandler.createEmptyBlock(parentId: info.id)
+    }
+
+    private func finishTypeAhead(_ held: UUID?, movesFocus: Bool = false) {
+        guard let held else { return }
+        typeAhead?.finish(held, movesFocus: movesFocus)
     }
 
     private func handleKeyboardAction(action: CustomTextView.KeyboardAction, textView: UITextView) {
