@@ -12,7 +12,7 @@ if let root = ProcessInfo.processInfo.environment["OTZARIA_SHARED_CORPUS_ROOT"] 
     corpus = .package(name: "Maktabah", path: root)
 } else {
     corpus = .package(url: "https://github.com/davidpovarsky/Maktabah.git",
-        revision: "a2a44d34d312fa2eb229a6b4e003ed88b068faad")
+        revision: "02d59b63ee2ab1b6b076296a56aa032f659c81df")
 }
 let package = Package(
     name: "PinkhaSharedTorah",
