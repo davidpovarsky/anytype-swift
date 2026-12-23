@@ -30,7 +30,9 @@ struct EditorPageView: View {
     var body: some View {
         PinkhaAuthoringNativeHost(editor: stateModel.viewController) {
             EditorSwiftUIViewContainer(viewController: stateModel.viewController)
-                .ignoresSafeArea()
+                // The system inspector reserves its column as a horizontal safe area. Ignoring that
+                // edge kept the top bar at full width, with the title and buttons under the sidebar.
+                .ignoresSafeArea(edges: .vertical)
         }
             .anytypeStatusBar(style: .default)
             .onAppear { onNativeEditorChange(stateModel.viewController) }
