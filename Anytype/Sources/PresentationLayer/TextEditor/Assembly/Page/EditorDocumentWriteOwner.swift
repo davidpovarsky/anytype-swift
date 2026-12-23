@@ -220,6 +220,8 @@ struct EditorDocumentWriteSourceBinding {
     private let accountCapture: EditorDocumentWriteCapture?
     fileprivate let parentOwner: EditorDocumentWriteOwner?
     fileprivate let rpcRestriction: Set<String>?
+    /// Inherited by every child, so a child can never regain mutation authority.
+    let isReadOnly: Bool
     let isCurrent: @MainActor () -> Bool
 
     init(
@@ -236,6 +238,25 @@ struct EditorDocumentWriteSourceBinding {
         self.isCurrent = isCurrent
         parentOwner = nil
         rpcRestriction = nil
+        isReadOnly = false
+    }
+
+    /// For editors whose typing keeps its original path outside any owner. Such
+    /// an owner cannot order or drain those edits, so it may only ever read.
+    init(
+        readOnlyLifetime: EditorDocumentWriteLifetime,
+        accountLifetime: EditorDocumentWriteLifetime,
+        rpcNames: Set<String>,
+        isCurrent: @escaping @MainActor () -> Bool
+    ) throws {
+        lifetime = readOnlyLifetime
+        let accountCapture = try EditorDocumentWriteCapture(accountLifetime)
+        self.accountCapture = accountCapture
+        captures = [try EditorDocumentWriteCapture(readOnlyLifetime), accountCapture]
+        self.isCurrent = isCurrent
+        parentOwner = nil
+        rpcRestriction = rpcNames
+        isReadOnly = true
     }
 
     private init(
@@ -250,6 +271,7 @@ struct EditorDocumentWriteSourceBinding {
         self.parentOwner = parentOwner
         self.captures = captures
         self.rpcRestriction = intersectOriginalRPCRestrictions(original.rpcRestriction, rpcRestriction)
+        isReadOnly = original.isReadOnly
         self.isCurrent = isCurrent
     }
 
@@ -279,6 +301,7 @@ struct EditorDocumentWriteSourceBinding {
         accountCapture = original.accountCapture
         parentOwner = original.parentOwner
         rpcRestriction = original.rpcRestriction
+        isReadOnly = original.isReadOnly
         isCurrent = original.isCurrent
     }
 
@@ -350,6 +373,9 @@ struct EditorDocumentWriteSourceBinding {
         operation: @Sendable () async throws -> Value
     ) async throws -> Value {
         try validate()
+        guard !isReadOnly || !access.isMutation else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         let parentWork = try parentOwner?.beginTrackedWork(access: access)
         let lease = EditorDocumentWriteOperation { failed in
             Task { @MainActor in
@@ -465,6 +491,8 @@ final class EditorDocumentWriteOwner {
     private var originalSourceBinding: EditorDocumentWriteSourceBinding?
 
     var isRetired: Bool { !accepting || !lifetimeIsCurrent }
+    /// Consumers must check this: an existing owner is not permission to write.
+    var isReadOnly: Bool { originalSourceBinding?.isReadOnly == true }
     var pendingOperationCount: Int { pending.count }
     var isDrained: Bool { pending.isEmpty }
     var isCapturing: Bool { capture != nil }
@@ -739,6 +767,9 @@ final class EditorDocumentWriteOwner {
         retireOnSuccess: Bool = false,
         operation: @Sendable () async throws -> Value
     ) async throws -> Value {
+        // This read promises that all edits drained. A read-only owner never saw
+        // the editor's own writes and must not make that promise.
+        guard !isReadOnly else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
         try requireSpace(spaceId, writeIntent: false)
         if let reason = rejection(contextId: contextId, requiresEditing: false) {
             throw EditorDocumentWriteError.rejected(reason)
@@ -913,6 +944,10 @@ final class EditorDocumentWriteOwner {
         onDrained: (@MainActor @Sendable () -> Void)? = nil,
         captureAdmission: UUID? = nil
     ) throws -> UUID {
+        // Every mutation entry point is admitted here, before any lease or RPC exists.
+        guard !isReadOnly || !access.isMutation else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         let inherited = EditorDocumentOperationLineage.current
         let inheritedID = inherited.leases[ObjectIdentifier(self)]
         let predecessor = inheritedID.flatMap { pending[$0] }

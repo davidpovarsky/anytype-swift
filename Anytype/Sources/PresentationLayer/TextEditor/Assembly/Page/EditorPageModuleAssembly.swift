@@ -28,9 +28,12 @@ final class EditorPageModuleAssembly: EditorPageModuleAssemblyProtocol {
         let document = documentService.document(
             objectId: data.objectId, spaceId: data.spaceId, mode: data.mode
         )
-        return buildStateModel(data: data, document: document,
+        let state = buildStateModel(data: data, document: document,
             serviceDependencies: nil, output: output, showHeader: showHeader,
             torahSession: torahSession)
+        // The document may still be loading here; the model binds after its open.
+        state.model.installOrdinaryReadOnlyAccess(.init(data: data, document: document))
+        return state
     }
 
     /// Reuses the current original controller, text cells, selection, toolbar

@@ -5,7 +5,7 @@ import AnytypeCore
 import Foundation
 import PinkhaKit
 
-final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
+final class BaseDocument: BaseDocumentProtocol, EditorDocumentWriteLifetimeProviding, @unchecked Sendable {
     
     // MARK: - State from Containers
     
@@ -17,6 +17,8 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
     let objectId: String
     let spaceId: String
     let mode: DocumentMode
+    // Unavailable until a real open, so an owner cannot be admitted to a loading document.
+    let editorWriteLifetime = EditorDocumentWriteLifetime(isAvailable: false)
     
     @Atomic
     private(set) var children = [BlockInformation]()
@@ -149,6 +151,9 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
     @MainActor
     func close() async throws {
         guard mode.isHandling, isOpened, basicUserInfoStorage.usersId.isNotEmpty else { return }
+        // The close RPC suspends while isOpened is still true; stop owner admissions first.
+        let closing = editorWriteLifetime.beginClosing()
+        defer { closing.cancel() }
         try await objectLifecycleService.close(contextId: objectId, spaceId: spaceId)
         isOpened = false
     }
@@ -280,6 +285,7 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
         
         if updates.contains(.close) {
             isOpened = false
+            editorWriteLifetime.markUnavailable()
         }
         
         if docUpdates.isNotEmpty {
@@ -293,6 +299,7 @@ final class BaseDocument: BaseDocumentProtocol, @unchecked Sendable {
         // Start subscription before document is marked as opened
         setupSubscriptions()
         isOpened = true
+        editorWriteLifetime.confirmOpened()
         triggerSync(updates: [.general])
     }
 

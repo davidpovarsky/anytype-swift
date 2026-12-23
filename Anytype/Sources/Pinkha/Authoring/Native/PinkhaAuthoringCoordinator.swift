@@ -277,7 +277,10 @@ final class PinkhaAuthoringController: ObservableObject {
 
     func authorizeWrite() throws {
         try authorizeRead()
-        guard let nativeOwner else { throw EditorDocumentWriteError.rejected(.unqualifiedDispatch) }
+        // Ordinary documents have a read-only owner: its presence is not write permission.
+        guard let nativeOwner, !nativeOwner.isReadOnly else {
+            throw EditorDocumentWriteError.rejected(.unqualifiedDispatch)
+        }
         try nativeOwner.validateDocument(document)
         guard document.permissions.canEditBlocks, !document.isLocked,
               document.details?.isReadonly == false, document.details?.isArchived != true else {
@@ -344,7 +347,11 @@ final class PinkhaAuthoringController: ObservableObject {
 
     func finishEditingForExport() throws {
         try authorizeRead()
-        guard nativeOwner != nil else { throw PinkhaNativeExportSnapshot.Failure.unavailableDocument }
+        // Refuse before ending the user's editing: a read-only owner cannot prove that
+        // ordinary edits drained, which an export snapshot requires.
+        guard let nativeOwner, !nativeOwner.isReadOnly else {
+            throw PinkhaNativeExportSnapshot.Failure.unavailableDocument
+        }
         guard let editor, let input = editor.firstResponderView, input.isFirstResponder else { return }
         guard let textView = input as? UITextView else { throw Failure.unsavedText }
         guard textView.markedTextRange == nil else { throw Failure.composingText }

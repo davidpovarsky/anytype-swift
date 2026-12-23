@@ -2376,3 +2376,15 @@ Shira and Ayala reviewed these deltas: SOURCE_CLEAR only. All165 Package/lock fi
 - Fix: retain the existing controller, addChild before original view insertion, then didMove(toParent:). Original menu implementation, sheet routes, constraints, editor, selection control and weak output remain unchanged. A wrapper cannot reach this private locally-created controller without replacing the original screen.
 - Verification: literal inverse restores every preimage byte; all 286,175B of the prior register remain. Two actual UIKit component methods check child/view relationships, repeated load and the original released-output path. Both NOT_RUN; no native sheet/lifetime-after-dismissal or visual acceptance. Focused peer review requested separately.
 - Handoff: docs/validation/20261213-v3-template-menu-containment. No SDK/pins, acceptance controllers, original fixtures, Mac checkout or simulator changes. Revert the isolated commit for rollback; no data transformation.
+
+
+## 2026-12-23: ordinary Heart editors receive a read-only original owner
+
+- Scope: `Models/Documents/Document/BaseDocument.swift` and, under `PresentationLayer/TextEditor`, `EditorPage/EditorPageViewModel.swift` and `Assembly/Page/EditorPageModuleAssembly.swift`; additive guards in the fork-owned `EditorDocumentWriteOwner.swift` and `PinkhaAuthoringCoordinator.swift`, the new `EditorOrdinaryReadOnlyAccess.swift`, and nine App tests.
+- Authority: part of the owner's request to correct our additions and finish the open interface work. The read-only scope was the implementer's recommendation; the owner did not specify it.
+- Defect: the ordinary route never bound `pinkhaOriginalWriteOwner`, so the study workspace, footnote navigator, editions and in-document search refused every ordinary document. BaseDocument also exposed no `editorWriteLifetime`, which the owner requires before it admits any RPC.
+- Narrow fix: BaseDocument publishes a passive lifetime (available after open, retired on close). After a successful open the view model binds an owner limited to the six read RPC names its consumers use. The editor retains it; close, account change and editor release retire it.
+- Rejected alternative: a writable owner. Ordinary edits do not pass through it, so it could neither order nor drain them. Mutations, exclusive export reads and `canEdit` therefore stay refused.
+- Preserved: original typing, block services, permissions, open/close RPCs, managed owners and their existing checks. No UI, API, persistence or migration.
+- Verification: the changed Swift files parse; nine App tests authored, NOT_RUN. No build, real Heart RPC or mounted acceptance is claimed.
+- Rollback: revert the isolated commit; no data transformation.

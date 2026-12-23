@@ -47,6 +47,13 @@ final class EditorPageViewModel: EditorPageViewModelProtocol, EditorBottomNaviga
         }
         pinkhaBoundOriginalWriteOwner = owner
     }
+
+    // Strong on purpose: this gives the weakly bound read-only owner the editor's lifetime.
+    private var ordinaryReadOnlyAccess: EditorOrdinaryReadOnlyAccess?
+
+    func installOrdinaryReadOnlyAccess(_ access: EditorOrdinaryReadOnlyAccess) {
+        ordinaryReadOnlyAccess = access
+    }
     
     var objectActionsService: any ObjectActionsServiceProtocol
     var objectTypeProvider: (any ObjectTypeProviderProtocol)?
@@ -600,6 +607,7 @@ extension EditorPageViewModel {
         Task { @MainActor in
             do {
                 try await document.open()
+                ordinaryReadOnlyAccess?.bind(to: self)
                 if document.mode.isHandling {
                     blocksStateManager.checkOpenedState()
                 }
