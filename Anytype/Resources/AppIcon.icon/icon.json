@@ -1,41 +1,31 @@
 {
-  "fill" : {
-    "solid" : "display-p3:0.00000,0.00000,0.00000,1.00000"
+  "fill": {
+    "solid": "srgb:0.49020,0.16078,0.88235,1.00000"
   },
-  "groups" : [
+  "groups": [
     {
-      "blur-material" : null,
-      "hidden" : false,
-      "layers" : [
+      "name": "Icon",
+      "layers": [
         {
-          "blend-mode" : "normal",
-          "glass" : true,
-          "image-name" : "Union 3.svg",
-          "name" : "Union 3",
-          "position" : {
-            "scale" : 12,
-            "translation-in-points" : [
-              -12,
-              0
-            ]
-          }
+          "name": "AppIcon",
+          "glass": false,
+          "image-name": "AppIcon.png"
         }
       ],
-      "shadow" : {
-        "kind" : "neutral",
-        "opacity" : 0.5
+      "shadow": {
+        "kind": "none",
+        "opacity": 0
       },
-      "specular" : true,
-      "translucency" : {
-        "enabled" : true,
-        "value" : 0.5
+      "translucency": {
+        "enabled": false,
+        "value": 0
       }
     }
   ],
-  "supported-platforms" : {
-    "circles" : [
+  "supported-platforms": {
+    "circles": [
       "watchOS"
     ],
-    "squares" : "shared"
+    "squares": "shared"
   }
 }
