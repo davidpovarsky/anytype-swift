@@ -11,6 +11,7 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import plistlib
 from pathlib import Path, PurePosixPath
 import re
 import stat
@@ -25,6 +26,7 @@ MARKER = ".hanlin-sdk/pinkha-application-source.json"
 INSTALLATION = ".hanlin-sdk/installation.json"
 BOOTSTRAP = ("Scripts/SDK/install.py", "Scripts/SDK/native_artifacts.py")
 GENERATED = ("Package.swift", "docs/agent-sdk/unified-package-manifest.json")
+SEALED_MANIFESTS = Path(__file__).with_name("sealed-artifact-manifests.json")
 CACHE_NAMES = frozenset((".build", ".swiftpm"))
 
 
@@ -271,6 +273,31 @@ def installed_inventory(checkout: Path) -> dict[str, dict]:
     return dict(sorted(rows.items()))
 
 
+def restore_sealed_manifests(checkout: Path, source: Path = SEALED_MANIFESTS) -> list[str]:
+    """Add the small manifests that Hanlin's published Expo archives left out.
+
+    Each framework's own signature seals its manifest, so Xcode rejects a clean
+    install without it. Only bytes that match that original seal are written.
+    An archive that already carries its manifest is verified and left alone.
+    """
+    restored = []
+    for name, text in json.loads(regular_bytes(source)).items():
+        path = checkout / safe_relative(name)
+        require(path.parent.resolve().is_relative_to(checkout.resolve()),
+                "A sealed artifact manifest escapes the application root")
+        resources = plistlib.loads(regular_bytes(path.parent / "_CodeSignature/CodeResources"))
+        seal = resources.get("files2", {}).get(path.name, {}).get("hash2")
+        exists = path.exists() or path.is_symlink()
+        body = regular_bytes(path) if exists else text.encode("utf-8")
+        require(seal is not None and hashlib.sha256(body).digest() == seal,
+                "A manifest does not match its original signature: " + name)
+        if not exists:
+            with path.open("xb") as stream:
+                stream.write(body)
+            restored.append(name)
+    return restored
+
+
 def invoke_original(installer: Path, root: Path, lock_path: Path,
                     cache: Path | None, *, check: bool) -> dict:
     argv = [sys.executable, str(installer), "--host-root", str(root),
@@ -368,6 +395,7 @@ def materialize_application(root: Path, source: Path | None, contract_path: Path
             return observed
         require(not check, "No actual original application installation marker exists")
         invoke_original(installer, root, lock_path, cache, check=False)
+        restore_sealed_manifests(checkout)
         observed = inspect_application(root, contract, raw, installer, lock_path)
         # Create only after both unchanged original validators and the complete
         # physical inventory succeed; interrupted installer receipts remain literal.
