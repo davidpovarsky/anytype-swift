@@ -209,14 +209,31 @@ enum PinkhaNativeBlockNavigation {
         }
         _ = try await waitForRow(blockID: blockID, path: path, context: context, deadline: deadline)
         try context.validate(path: path)
-        editor.revealBlock(blockId: blockID)
-        editor.collectionView.layoutIfNeeded()
+        // A long jump lands on rows that still have estimated heights. They resize once they
+        // appear and push the target away, so scroll again until it is on screen and stays put.
+        try await waitUntilSettled(deadline: deadline) {
+            try context.validate(path: path)
+            editor.revealBlock(blockId: blockID)
+            editor.collectionView.layoutIfNeeded()
+            guard let index = nativeRow(blockID: blockID, editor: editor)?.index,
+                  let frame = editor.collectionView.layoutAttributesForItem(at: index)?.frame,
+                  frame.intersects(visibleRect(editor.collectionView)),
+                  editor.collectionView.indexPathsForVisibleItems.contains(index) else { return nil }
+            return frame
+        }
         try context.validate(path: path)
-        guard let index = nativeRow(blockID: blockID, editor: editor)?.index,
-              let frame = editor.collectionView.layoutAttributesForItem(at: index)?.frame,
-              frame.intersects(visibleRect(editor.collectionView)),
-              editor.collectionView.indexPathsForVisibleItems.contains(index) else {
-            throw PinkhaNativeBlockNavigationError.rowUnavailable
+    }
+
+    /// Returns once `visibleFrame` gives the same frame on two turns in a row; nil means not visible yet.
+    static func waitUntilSettled(deadline: ContinuousClock.Instant,
+                                 visibleFrame: @MainActor () throws -> CGRect?) async throws {
+        var previous: CGRect?
+        while true {
+            try requireTime(deadline)
+            let frame = try visibleFrame()
+            if let frame, frame == previous { return }
+            previous = frame
+            try await Task.sleep(for: .milliseconds(16))
         }
     }
 
