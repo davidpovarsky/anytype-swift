@@ -28,6 +28,39 @@ public struct AnyNativePlainList<Content: View>: View {
     }
 }
 
+/// Same chips as the Heart source search (PinkhaScopeTab), so both engines match.
+struct AnyNativeScopeTabs<Scope: Identifiable & Equatable>: View {
+    let scopes: [Scope]
+    let title: KeyPath<Scope, String>
+    @Binding var selection: Scope
+
+    var body: some View {
+        ScrollView(.horizontal, showsIndicators: false) {
+            HStack(spacing: 0) {
+                ForEach(scopes) { scope in
+                    let isSelected = scope == selection
+                    Button { selection = scope } label: {
+                        AnytypeText(scope[keyPath: title], style: .uxTitle2Medium)
+                            .foregroundStyle(isSelected ? Color.Text.inversion : Color.Text.secondary)
+                            .lineLimit(1)
+                            .padding(.vertical, 6)
+                            .padding(.horizontal, 10)
+                            .background(isSelected ? Color.Control.secondary : .clear)
+                            .clipShape(.rect(cornerRadius: 16))
+                            .contentShape(Rectangle())
+                    }
+                    .buttonStyle(.plain)
+                    .accessibilityAddTraits(isSelected ? .isSelected : [])
+                }
+            }
+            .padding(.vertical, 10)
+            .padding(.horizontal, 6)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityIdentifier("any-native-source-scopes")
+    }
+}
+
 /// Port of ListSectionHeaderView.swift.
 public struct AnyNativeSectionHeader: View {
     private let title: String

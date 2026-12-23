@@ -150,7 +150,7 @@ for checkout in sorted((cache / "checkouts").glob("*")):
     })
 (work / "dependency-inputs.json").write_text(json.dumps(dependencies, indent=2, sort_keys=True) + "\n")
 actual_pins = {d["name"].lower(): d["head"]["stdout"].strip() for d in dependencies}
-pins_match = actual_pins.get("torahinspectorkit") == "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+pins_match = actual_pins.get("torahinspectorkit") == "7f1e3a746d523d809ff820d4782cee5b1ca92f93"
 clean_dependencies = all(d["head"]["exit"] == 0 and d["status"]["exit"] == 0 and not d["status"]["stdout"].strip() for d in dependencies)
 result = {
     "sourceSHA": args.source_sha, "argv": argv, "exit": code,

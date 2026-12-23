@@ -868,7 +868,7 @@ final class NativeLaunchTests: XCTestCase {
         // Resolve real public provider candidates through the retained search.
         // Topic and Word reader pages are intentionally not assumed here.
         tapWhenEnabled(app.buttons["any-native-document-sources"])
-        let scopes = app.segmentedControls.firstMatch
+        let scopes = app.descendants(matching: .any).matching(identifier: "any-native-source-scopes").firstMatch
         tapWhenEnabled(scopes.buttons.matching(NSPredicate(
             format: "label == %@ OR label == %@", "נושאים", "Topics")).firstMatch)
         let search = app.searchFields.firstMatch

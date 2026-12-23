@@ -12,7 +12,7 @@ let package = Package(
         // TorahSpaceNoteCandidate exposes TorahInspectorCore.TorahRelatedDocument
         // across this product's dynamic framework boundary in hosted tests.
         .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-                 revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"),
+                 revision: "7f1e3a746d523d809ff820d4782cee5b1ca92f93"),
         // Root constraints survive SwiftPM product-based pruning of transitive packages.
         .package(url: "https://github.com/apple/swift-asn1.git", exact: "1.7.6")
     ],

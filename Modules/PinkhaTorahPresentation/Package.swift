@@ -10,7 +10,7 @@ if let inspectorRoot = ProcessInfo.processInfo.environment["TORAH_INSPECTOR_KIT_
     pro02InspectorDependency = .package(name: "TorahInspectorKit", path: inspectorRoot)
 } else {
     pro02InspectorDependency = .package(url: "https://github.com/davidpovarsky/TorahInspectorKit.git",
-        revision: "fc4b0aca347e6ad9f9172231b3f06d0fba184fea")
+        revision: "7f1e3a746d523d809ff820d4782cee5b1ca92f93")
 }
 
 let package = Package(

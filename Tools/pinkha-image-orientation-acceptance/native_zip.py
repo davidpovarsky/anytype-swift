@@ -155,7 +155,7 @@ for checkout in sorted((cache / "checkouts").glob("*")):
                   if p.is_file() and not set(p.relative_to(checkout).parts).intersection({".git", ".build"})}})
 (work / "dependency-inputs.json").write_text(json.dumps(dependencies, indent=2, sort_keys=True))
 pins = {pathlib.Path(d["path"]).name.lower(): d["head"]["stdout"].strip() for d in dependencies}
-pins_match = pins.get("zipfoundation") == expected_zip_revision and pins.get("torahinspectorkit") == "fc4b0aca347e6ad9f9172231b3f06d0fba184fea"
+pins_match = pins.get("zipfoundation") == expected_zip_revision and pins.get("torahinspectorkit") == "7f1e3a746d523d809ff820d4782cee5b1ca92f93"
 dependencies_clean = all(d["head"]["exit"] == 0 and d["status"]["exit"] == 0 and not d["status"]["stdout"].strip() for d in dependencies)
 result = {"sourceSHA": args.source_sha, "command": argv, "exit": return_code, "timed_out": timed_out,
     "dependency_pins_exact": pins_match, "dependencies_clean": dependencies_clean,

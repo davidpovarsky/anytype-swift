@@ -184,8 +184,8 @@ final class PinkhaT5NativeAcceptanceUITests: XCTestCase {
 
         // Notes rows carry origin association IDs, not related-result IDs.
         // Reuse the one Note already created and edited by the original journey.
-        let notesPicker = app.segmentedControls["torah-inspector-tools"]
-        try require(notesPicker.waitForExistence(timeout: 30) && notesPicker.isHittable,
+        let notesPicker = app.descendants(matching: .any).matching(identifier: "torah-inspector-tools").firstMatch
+        try require(notesPicker.waitForExistence(timeout: 30),
                     "The existing Inspector tool picker is unavailable")
         let notesChoices = notesPicker.buttons.matching(NSPredicate(format: "label == %@", "Notes"))
         try require(notesChoices.count == 1 && notesChoices.element(boundBy: 0).isEnabled

@@ -77,7 +77,7 @@ def dependency_check(root, scratch, active_package):
     assert pins == sdk_pins, 'original Host and SDK pins must agree'
     required = {x['identity']: x for x in pins}
     assert set(required) == {'torahinspectorkit', 'swift-crypto', 'swift-asn1'}
-    assert required['torahinspectorkit']['state']['revision'] == 'fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+    assert required['torahinspectorkit']['state']['revision'] == '7f1e3a746d523d809ff820d4782cee5b1ca92f93'
     assert required['swift-crypto']['state']['version'] == '3.12.3'
     assert required['swift-asn1']['state']['version'] == '1.7.6'
     state = json.loads((scratch / 'workspace-state.json').read_text())

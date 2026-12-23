@@ -724,11 +724,9 @@ public struct AnyNativeSourceSearchView: View {
         let searchRequest = presenter.makeSearchRequest(debounce: .milliseconds(300))
             AnyNativePlainList {
                 if !presenter.fixedScope, presenter.availableSearchScopes.count > 1 {
-                    Picker(Loc.Pinkha.Torah.sources, selection: $presenter.searchScope) {
-                        ForEach(presenter.availableSearchScopes) { scope in Text(scope.title).tag(scope) }
-                    }.pickerStyle(.segmented)
-                        .padding(.horizontal, 16)
-                        .padding(.vertical, 10)
+                    AnyNativeScopeTabs(scopes: presenter.availableSearchScopes, title: \.title,
+                                       selection: $presenter.searchScope)
+                        .accessibilityLabel(Loc.Pinkha.Torah.sources)
                 }
                 if !presenter.isSelectionOnly, let label = persistenceLabel {
                     HStack(spacing: 8) {

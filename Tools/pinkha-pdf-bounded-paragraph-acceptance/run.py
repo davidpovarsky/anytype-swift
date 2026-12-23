@@ -212,7 +212,7 @@ try:
  else:
   assert checked(['git','-C',str(repo),'rev-parse','HEAD']).strip()==spec['source']
   assert not checked(['git','-C',str(repo),'status','--porcelain']).strip()
-  expectedKit='fc4b0aca347e6ad9f9172231b3f06d0fba184fea'
+  expectedKit='7f1e3a746d523d809ff820d4782cee5b1ca92f93'
   pins=json.loads((package/'Package.resolved').read_text())['pins']
   assert len(pins)==1 and pins[0]['identity']=='torahinspectorkit' and pins[0]['state']['revision']==expectedKit
   assert sha(repo/'Modules/PinkhaKit/Tests/PinkhaKitTests/PinkhaPDFBoundedParagraphTests.swift')==spec['fixtureSHA256']
