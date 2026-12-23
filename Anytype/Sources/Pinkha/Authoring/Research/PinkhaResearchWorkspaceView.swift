@@ -1,3 +1,4 @@
+import AnytypeCore
 import SwiftUI
 import Observation
 import PinkhaKit
