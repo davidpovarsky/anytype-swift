@@ -575,7 +575,7 @@ struct PinkhaResearchWorkspaceView: View {
                 } else if model.activeSourceDrop == nil && model.error == nil {
                     EmptyStateView(
                         title: tr("עדיין אין כאן מקורות", "No sources here yet"),
-                        subtitle: linkedSources.isEmpty || !model.canEdit()
+                        subtitle: !model.canEdit() ? viewOnlyText : linkedSources.isEmpty
                             ? tr("מקורות שתוסיפו למסמך יופיעו כאן. אפשר גם לגרור לכאן מקור.",
                                  "Sources you add to the document appear here. You can also drag a source here.")
                             : tr("הוסיפו מקורות מהמסמך, כדי ללמוד אותם יחד, להשוות ולכתוב עליהם.",
@@ -624,6 +624,10 @@ struct PinkhaResearchWorkspaceView: View {
                     }
             }
         }
+    }
+
+    private var viewOnlyText: String {
+        tr("כרגע אפשר כאן רק לעיין, בלי להוסיף.", "You can only read here for now, not add.")
     }
 
     private var showsSearch: Bool {
@@ -928,7 +932,7 @@ struct PinkhaResearchWorkspaceView: View {
             if model.questions.isEmpty && !model.isLoading && model.error == nil {
                 EmptyStateView(
                     title: tr("עדיין אין כאן קושיות", "No questions here yet"),
-                    subtitle: tr("עמדו על שורה במסמך וכתבו עליה קושיה. אפשר להוסיף תירוץ אחר כך.",
+                    subtitle: !model.canEdit() ? viewOnlyText : tr("עמדו על שורה במסמך וכתבו עליה קושיה. אפשר להוסיף תירוץ אחר כך.",
                                  "Place the cursor on a line in the document and write a question about it. You can add an answer later."),
                     style: .plain,
                     buttonData: model.canEdit() && model.selectedBlockID() != nil
