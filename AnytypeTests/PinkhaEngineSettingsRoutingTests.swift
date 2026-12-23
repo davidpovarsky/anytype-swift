@@ -20,12 +20,16 @@ final class PinkhaEngineSettingsRoutingTests: XCTestCase {
         manager.account = inner
         let stale = try PinkhaHeartAdmission.Source(manager: manager)
         var nested = false
+        // A `try` written directly in the sink makes Swift infer a throwing closure.
+        func assertAdmissionIsRefused() {
+            XCTAssertThrowsError(try PinkhaHeartAdmission.Source(manager: manager))
+        }
         let observation = manager.accountPublisher.dropFirst().sink { value in
             guard value.id == "outer", !nested else { return }
             nested = true
             manager.account = inner
             XCTAssertNotNil(manager.editorWriteLifetime?.token())
-            XCTAssertThrowsError(try PinkhaHeartAdmission.Source(manager: manager))
+            assertAdmissionIsRefused()
         }
         defer { observation.cancel() }
         message.id = "outer"
@@ -47,9 +51,12 @@ final class PinkhaEngineSettingsRoutingTests: XCTestCase {
         XCTAssertTrue(source.id.isEmpty)
         let decision = PinkhaHeartAdmission()
         var observed = false
+        func assertPublicationIsRefused() {
+            XCTAssertThrowsError(try decision.publish(source.account))
+        }
         let observation = manager.accountPublisher.dropFirst().sink { _ in
             observed = true
-            XCTAssertThrowsError(try decision.publish(source.account))
+            assertPublicationIsRefused()
         }
         defer { observation.cancel() }
         var message = Anytype_Model_Account()
@@ -70,7 +77,7 @@ final class PinkhaEngineSettingsRoutingTests: XCTestCase {
     }
 
     @MainActor @Observable
-    private final class CallbackActivity {
+    fileprivate final class CallbackActivity { // The Observable macro extends it from file scope.
         var opening = true
         var draining = true
         var ready: Bool { !opening && !draining }
