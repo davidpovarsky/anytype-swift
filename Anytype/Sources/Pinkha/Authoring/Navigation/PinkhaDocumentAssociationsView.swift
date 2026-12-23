@@ -42,36 +42,22 @@ struct PinkhaDocumentAssociationsView: View {
             ScrollView {
                 LazyVStack(alignment: .leading, spacing: 0) {
                     if all.isEmpty {
-                        Text(text("No document associations"))
-                            .foregroundStyle(Color.Text.secondary).padding()
+                        EmptyStateView(title: text("No document associations"), style: .plain)
                     } else {
                         ForEach(TorahAssociationKind.allCases, id: \.rawValue) { kind in
                             let associations = projection[kind]
                             if !associations.isEmpty {
-                                Text(title(kind)).font(.headline)
-                                    .foregroundStyle(Color.Text.primary)
-                                    .padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 6)
+                                ListSectionHeaderView(title: title(kind), bottomPadding: 4)
+                                    .padding(.horizontal, 16)
                                     .accessibilityAddTraits(.isHeader)
                                 ForEach(associations) { item in
                                     let label = TorahAssociationDisplayFormatter.label(for: item, locale: locale)
                                     let canonical = TorahAssociationDisplayFormatter.label(for: item, locale: locale, style: .canonical)
                                     Button { open(item) } label: {
-                                        HStack(alignment: .top, spacing: 10) {
-                                            Image(systemName: icon(kind)).frame(width: 20)
-                                            VStack(alignment: .leading, spacing: 4) {
-                                                Text(label).foregroundStyle(Color.Text.primary)
-                                                if !canonical.isEmpty, !canonical.utf8.elementsEqual(label.utf8) {
-                                                    Text(canonical).font(.caption)
-                                                        .foregroundStyle(Color.Text.secondary)
-                                                }
-                                            }
-                                            .multilineTextAlignment(.leading)
-                                            .fixedSize(horizontal: false, vertical: true)
-                                            .frame(maxWidth: .infinity, alignment: .leading)
-                                        }
-                                        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-                                        .padding(.horizontal, 16).padding(.vertical, 8)
-                                        .contentShape(Rectangle())
+                                        PinkhaInspectorRow(title: label,
+                                            subtitles: canonical.isEmpty || canonical.utf8.elementsEqual(label.utf8)
+                                                ? [] : [canonical],
+                                            icon: icon(kind))
                                     }
                                     .buttonStyle(.plain)
                                     .accessibilityElement(children: .combine)
@@ -86,37 +72,31 @@ struct PinkhaDocumentAssociationsView: View {
                             }
                         }
                     }
-                    Divider().padding(.top, 12)
-                    HStack {
-                        Text(text("Linked locations"))
-                            .font(.headline).accessibilityAddTraits(.isHeader)
-                        Spacer()
+                    ListSectionHeaderView(title: text("Linked locations"), bottomPadding: 8) {
                         if locations.phase == .loading {
-                            ProgressView()
-                            Button(text("Stop")) {
+                            StandardButton(.text(text("Stop")), style: .secondaryXSmall) {
                                 sectionSourceReview.retire(); occurrenceReview.retire(); cancelLocations()
                             }
                         } else if supportsLocations {
-                            Button(text("Load locations")) {
+                            StandardButton(.text(text("Load locations")), style: .secondaryXSmall) {
                                 sectionSourceReview.retire(); occurrenceReview.retire(); loadLocations()
                             }
-                                .accessibilityIdentifier("pinkha.authoring.sources.loadLocations")
+                            .accessibilityIdentifier("pinkha.authoring.sources.loadLocations")
                         }
                     }
-                    .foregroundStyle(Color.Text.primary)
-                    .padding(.horizontal, 16).padding(.top, 16).padding(.bottom, 8)
+                    .padding(.horizontal, 16)
+                    if locations.phase == .loading {
+                        PinkhaInspectorLoading(label: text("Linked locations"))
+                    }
                     if !supportsLocations {
-                        Text(text("Linked locations are unavailable for this document's editor."))
-                            .foregroundStyle(Color.Text.secondary).padding()
+                        PinkhaInspectorNotice(text("Linked locations are unavailable for this document's editor."))
                     } else if let locationFailure {
-                        Text(locationFailure).foregroundStyle(Color.Text.secondary).padding()
+                        PinkhaInspectorNotice(locationFailure, isError: true)
                     } else if locations.phase == .ready, locations.projection?.rows.isEmpty == true {
-                        Text(text("No block or passage links were found in this document."))
-                            .foregroundStyle(Color.Text.secondary).padding()
+                        PinkhaInspectorNotice(text("No block or passage links were found in this document."))
                     }
                     if let count = locations.projection?.foreignRecordCount, count > 0 {
-                        Text(text("Links from other documents are hidden."))
-                            .font(.caption).foregroundStyle(Color.Text.secondary).padding(.horizontal, 16)
+                        PinkhaInspectorNotice(text("Links from other documents are hidden."))
                     }
                     if let sectionSnapshot {
                         sectionSourceControls(sectionSnapshot, proxy: proxy)
@@ -129,14 +109,7 @@ struct PinkhaDocumentAssociationsView: View {
                             Button {
                                 _ = occurrenceReview.select(row.id, ticket: snapshot.ticket, current: occurrenceContext)
                             } label: {
-                                HStack(alignment: .top, spacing: 0) {
-                                    locationLabel(row)
-                                    if selected {
-                                        Image(systemName: "checkmark.circle.fill")
-                                            .padding(.trailing, 16).padding(.top, 12)
-                                            .accessibilityHidden(true)
-                                    }
-                                }
+                                locationLabel(row, selected: selected)
                             }
                             .buttonStyle(.plain)
                             .accessibilityElement(children: .combine)
@@ -180,10 +153,13 @@ struct PinkhaDocumentAssociationsView: View {
     @ViewBuilder
     private func sectionSourceControls(_ snapshot: PinkhaDocumentSectionSourcePresentation.Snapshot,
                                        proxy: ScrollViewProxy) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Text(text("Sources by chapter"))
-                .font(.headline).accessibilityAddTraits(.isHeader)
-            Picker(text("Chapter"), selection: Binding(
+        VStack(alignment: .leading, spacing: 0) {
+            ListSectionHeaderView(title: text("Sources by chapter"), bottomPadding: 4)
+                .padding(.horizontal, 16)
+                .accessibilityAddTraits(.isHeader)
+            menuPicker(text("Chapter"),
+                       current: snapshot.selectedSection.map { sectionSourceTitle($0) } ?? text("Choose a chapter"),
+                       selection: Binding(
                 get: { snapshot.selectedSectionID },
                 set: { id in
                     _ = sectionSourceReview.focus(id, ticket: snapshot.ticket, current: currentSectionSourceContext)
@@ -197,30 +173,28 @@ struct PinkhaDocumentAssociationsView: View {
                         .tag(Optional(section.id))
                 }
             }
-            .pickerStyle(.menu)
             .accessibilityIdentifier("pinkha.authoring.sources.chapterPicker")
             if snapshot.review.unassignedCount > 0 {
-                Text(text("\(snapshot.review.unassignedCount) occurrences without a verified chapter"))
-                    .font(.caption).foregroundStyle(Color.Text.secondary)
+                PinkhaInspectorNotice(text("\(snapshot.review.unassignedCount) occurrences without a verified chapter"))
             }
             if let section = snapshot.selectedSection {
-                if !section.breadcrumbs.isEmpty {
-                    Text(section.breadcrumbs.map(\.heading.title).joined(separator: " › "))
-                        .font(.subheadline).fixedSize(horizontal: false, vertical: true)
+                if section.breadcrumbs.count > 1 {
+                    PinkhaInspectorNotice(section.breadcrumbs.map(\.heading.title).joined(separator: " › "))
                 }
-                let sources = text("\(section.groups.count) sources")
-                let occurrences = text("\(section.occurrences.count) occurrences")
-                Text(text("\(sources) · \(occurrences)"))
-                    .font(.caption)
-                    .accessibilityIdentifier("pinkha.authoring.sources.chapterCounts")
                 if section.occurrences.isEmpty {
-                    Text(text("No verified occurrences in this chapter."))
-                        .foregroundStyle(Color.Text.secondary)
+                    PinkhaInspectorNotice(text("No verified occurrences in this chapter."))
+                } else {
+                    let sources = text("\(section.groups.count) sources")
+                    let occurrences = text("\(section.occurrences.count) occurrences")
+                    PinkhaInspectorNotice(text("\(sources) · \(occurrences)"))
+                        .accessibilityIdentifier("pinkha.authoring.sources.chapterCounts")
                 }
                 ForEach(section.groups) { group in
-                    Text(groupLabel(for: group.item, kind: group.id.kind,
-                                    providerID: group.id.providerID, count: group.occurrences.count))
-                        .font(.subheadline).accessibilityAddTraits(.isHeader)
+                    ListSectionHeaderView(title: groupLabel(for: group.item, kind: group.id.kind,
+                                                            count: group.occurrences.count),
+                                          increasedTopPadding: false, bottomPadding: 4)
+                        .padding(.horizontal, 16)
+                        .accessibilityAddTraits(.isHeader)
                     ForEach(group.occurrences) { occurrence in
                         Button {
                             if sectionSourceReview.transferOccurrence(occurrence.id,
@@ -230,17 +204,9 @@ struct PinkhaDocumentAssociationsView: View {
                                 proxy.scrollTo("pinkha.authoring.sources.originalOccurrenceReview", anchor: .top)
                             }
                         } label: {
-                            VStack(alignment: .leading, spacing: 4) {
-                                locationLabel(occurrence.row)
-                                if occurrence.crossesBoundary {
-                                    Text(text("Passage crosses chapters."))
-                                        .font(.caption).foregroundStyle(Color.Text.secondary)
-                                }
-                                Label(text("Review occurrence"),
-                                      systemImage: "list.bullet.rectangle")
-                                    .font(.caption)
-                            }
-                            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+                            locationLabel(occurrence.row,
+                                note: occurrence.crossesBoundary ? text("Passage crosses chapters.") : nil,
+                                accessory: .disclosure)
                         }
                         .buttonStyle(.plain)
                         .accessibilityElement(children: .combine)
@@ -250,15 +216,15 @@ struct PinkhaDocumentAssociationsView: View {
                 }
                 let returnAction = PinkhaDocumentSectionSourcePresentation.ReturnToWholeDocumentAction(
                     ticket: snapshot.ticket)
-                Button(text("Review whole document")) {
+                StandardButton(.text(text("Review whole document")), style: .secondarySmall) {
                     returnAction.perform(on: $sectionSourceReview, current: currentSectionSourceContext) {
                         proxy.scrollTo("pinkha.authoring.sources.originalOccurrenceReview", anchor: .top)
                     }
                 }
                 .accessibilityIdentifier("pinkha.authoring.sources.clearChapter")
+                .padding(.horizontal, 16).padding(.vertical, 12)
             }
         }
-        .padding(.horizontal, 16).padding(.vertical, 10)
         .accessibilityIdentifier("pinkha.authoring.sources.chapterReview")
     }
 
@@ -281,8 +247,13 @@ struct PinkhaDocumentAssociationsView: View {
 
     private func occurrenceControls(_ snapshot: PinkhaDocumentSourceOccurrencePresentation.Snapshot,
                                     proxy: ScrollViewProxy) -> some View {
-        VStack(alignment: .leading, spacing: 10) {
-            Picker(text("Source occurrences"), selection: Binding(
+        let focused = snapshot.review.groups.first { $0.id == snapshot.review.focusedSource }
+        return VStack(alignment: .leading, spacing: 0) {
+            menuPicker(text("Source occurrences"),
+                       current: focused.map {
+                           TorahAssociationDisplayFormatter.label(for: $0.item, locale: locale)
+                       } ?? text("All occurrences"),
+                       selection: Binding(
                 get: { snapshot.review.focusedSource },
                 set: { source in
                     _ = occurrenceReview.focus(source, ticket: snapshot.ticket, current: occurrenceContext)
@@ -291,45 +262,64 @@ struct PinkhaDocumentAssociationsView: View {
                 Text(text("All occurrences"))
                     .tag(Optional<PinkhaDocumentSourceOccurrenceReview.SourceID>.none)
                 ForEach(snapshot.review.groups) { group in
-                    Text(groupLabel(for: group.item, kind: group.id.kind,
-                                    providerID: group.id.providerID, count: group.rows.count))
+                    Text(groupLabel(for: group.item, kind: group.id.kind, count: group.rows.count))
                         .tag(Optional(group.id))
                 }
             }
-            .pickerStyle(.menu)
             .accessibilityIdentifier("pinkha.authoring.sources.occurrenceGroup")
-            HStack {
-                Button(PinkhaHeartAuthoringStrings.sidebar("Previous", locale: locale)) {
-                    moveOccurrence(.previous, snapshot: snapshot, proxy: proxy)
-                }
-                .disabled(!snapshot.review.canMove(.previous))
-                .accessibilityIdentifier("pinkha.authoring.sources.previousOccurrence")
-                Spacer()
-                Text(snapshot.review.position.map {
+            PinkhaInspectorPager(
+                position: snapshot.review.position.map {
                     PinkhaHeartAuthoringStrings.sidebar("Occurrence \($0.ordinal) of \($0.count)", locale: locale)
-                } ?? text("Select an occurrence"))
-                    .font(.caption).accessibilityIdentifier("pinkha.authoring.sources.occurrencePosition")
-                Spacer()
-                Button(PinkhaHeartAuthoringStrings.sidebar("Next", locale: locale)) {
-                    moveOccurrence(.next, snapshot: snapshot, proxy: proxy)
-                }
-                .disabled(!snapshot.review.canMove(.next))
-                .accessibilityIdentifier("pinkha.authoring.sources.nextOccurrence")
-            }
+                } ?? text("Select an occurrence"),
+                positionID: "pinkha.authoring.sources.occurrencePosition",
+                previousLabel: PinkhaHeartAuthoringStrings.sidebar("Previous", locale: locale),
+                previousID: "pinkha.authoring.sources.previousOccurrence",
+                previous: snapshot.review.canMove(.previous)
+                    ? { moveOccurrence(.previous, snapshot: snapshot, proxy: proxy) } : nil,
+                nextLabel: PinkhaHeartAuthoringStrings.sidebar("Next", locale: locale),
+                nextID: "pinkha.authoring.sources.nextOccurrence",
+                next: snapshot.review.canMove(.next)
+                    ? { moveOccurrence(.next, snapshot: snapshot, proxy: proxy) } : nil)
             if let row = snapshot.review.selectedRow {
-                locationLabel(row)
-                    .accessibilityIdentifier("pinkha.authoring.sources.selectedOccurrence")
-                Button(text("Reveal linked block")) {
+                Button {
                     if let id = occurrenceReview.takeReveal(ticket: snapshot.ticket, current: occurrenceContext) {
                         revealLocation(id)
                     }
+                } label: {
+                    PinkhaInspectorRow(title: text("Reveal linked block"),
+                        subtitles: [TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale)],
+                        icon: .X24.search)
                 }
+                .buttonStyle(.plain)
                 .disabled(!row.canReveal)
                 .accessibilityHint(text("The original editor revalidates the link; no text range is selected."))
                 .accessibilityIdentifier("pinkha.authoring.sources.revealSelectedOccurrence")
             }
         }
-        .padding(.horizontal, 16).padding(.vertical, 10)
+    }
+
+    /// Text and chevron of the original UnifiedSearchView sort menu; the items
+    /// stay a native Picker so the current choice keeps its checkmark.
+    private func menuPicker<Value: Hashable, Items: View>(_ label: String, current: String,
+                                                          selection: Binding<Value>,
+                                                          @ViewBuilder items: () -> Items) -> some View {
+        Menu {
+            Picker(label, selection: selection, content: items)
+                .pickerStyle(.inline)
+        } label: {
+            HStack(spacing: 2) {
+                AnytypeText(current, style: .previewTitle2Medium)
+                    .foregroundStyle(Color.Text.primary)
+                    .lineLimit(1)
+                Image(asset: .X18.Disclosure.down)
+                    .foregroundStyle(Color.Control.secondary)
+            }
+            .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
+            .fixTappableArea()
+        }
+        .accessibilityLabel(label)
+        .accessibilityValue(current)
+        .padding(.horizontal, 16)
     }
 
     private func moveOccurrence(_ direction: PinkhaDocumentSourceOccurrenceReview.Direction,
@@ -343,25 +333,17 @@ struct PinkhaDocumentAssociationsView: View {
 
     private func locationID(_ row: PinkhaDocumentSourceLocations.Row) -> String { "location:" + row.id }
 
-    private func locationLabel(_ row: PinkhaDocumentSourceLocations.Row) -> some View {
-        VStack(alignment: .leading, spacing: 4) {
-            Text(TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale))
-                .foregroundStyle(Color.Text.primary)
-            Text(TorahSemanticAnchorAssociation.hasReservedMetadata(row.record.item)
-                ? text("Linked passage") : text("Linked block"))
-                .font(.caption).foregroundStyle(Color.Text.secondary)
-            if !row.preview.isEmpty {
-                Text(row.preview).font(.caption).lineLimit(3).foregroundStyle(Color.Text.secondary)
-            }
-            if let unavailable = row.unavailable {
-                Text(unavailableMessage(unavailable)).font(.caption).foregroundStyle(Color.Text.secondary)
-            } else {
-                Text(text("Block available in editor")).font(.caption)
-            }
-        }
-        .multilineTextAlignment(.leading).fixedSize(horizontal: false, vertical: true)
-        .frame(maxWidth: .infinity, minHeight: 44, alignment: .leading)
-        .padding(.horizontal, 16).padding(.vertical, 8).contentShape(Rectangle())
+    private func locationLabel(_ row: PinkhaDocumentSourceLocations.Row, note: String? = nil,
+                               selected: Bool = false,
+                               accessory: PinkhaInspectorRow.Accessory = .none) -> some View {
+        let kind = TorahSemanticAnchorAssociation.hasReservedMetadata(row.record.item)
+            ? text("Linked passage") : text("Linked block")
+        let details: [String?] = [kind, row.preview.isEmpty ? nil : row.preview,
+                                  row.unavailable.map { unavailableMessage($0) }, note]
+        return PinkhaInspectorRow(
+            title: TorahAssociationDisplayFormatter.label(for: row.record.item, locale: locale),
+            subtitles: details.compactMap { $0 },
+            accessory: selected ? .selected : accessory)
     }
 
     private func unavailableMessage(_ reason: PinkhaDocumentSourceLocations.Unavailable) -> String {
@@ -381,10 +363,10 @@ struct PinkhaDocumentAssociationsView: View {
         }
     }
 
-    private func groupLabel(for item: TorahAssociationItem, kind: TorahAssociationKind,
-                            providerID: String, count: Int) -> String {
+    private func groupLabel(for item: TorahAssociationItem, kind: TorahAssociationKind, count: Int) -> String {
         let label = TorahAssociationDisplayFormatter.label(for: item, locale: locale)
-        return text("\(label) · \(title(kind)) · \(providerID) · \(count)")
+        let source = text("\(label) · \(title(kind))")
+        return text("\(source) · \(count)")
     }
 
     private func title(_ kind: TorahAssociationKind) -> String {
@@ -395,11 +377,11 @@ struct PinkhaDocumentAssociationsView: View {
         }
     }
 
-    private func icon(_ kind: TorahAssociationKind) -> String {
+    private func icon(_ kind: TorahAssociationKind) -> ImageAsset {
         switch kind {
-        case .ref: "book"
-        case .topic: "tag"
-        case .word: "character.book.closed"
+        case .ref: .X24.text
+        case .topic: .X24.multiselect
+        case .word: .X24.name
         }
     }
 

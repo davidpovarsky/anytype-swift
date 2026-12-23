@@ -1012,22 +1012,28 @@ struct PinkhaAuthoringNativeHost<Content: View>: View {
             )) {
                 if let sidebar = model.sidebar {
                     let closePresentation = PinkhaAuthoringSidebarPresentation(sidebar)
-                    PinkhaAuthoringSidebarView(model: sidebar,
-                        openAuthoringAction: { model.openAuthoringAction($0) },
-                        refreshSources: model.sourceRefreshRead(in: sidebar),
-                        close: {
-                            guard !model.inspectorPresented else { return }
-                            closePresentation.withCurrentSidebar(model.sidebar) { _ in model.hideSidebar() }
-                        },
-                        openAssociation: { model.openDocumentAssociation($0) },
-                        openBacklinks: { model.openBacklinks($0) },
-                        openLinkedDocument: { model.openLinkedDocument($0) },
-                        openAttachmentPreview: { model.openAttachmentPreview($0) },
-                        openSourceLocation: { model.openSourceLocation($0) },
-                        openLibraryRecent: { model.openLibraryDestination($0) },
-                        openLibrarySearch: { model.openLibrarySearch($0) },
-                        libraryNavigationIsAvailable: model.canOpenLibraryRecent,
-                        openLibrary: { model.openLibraryDestination($0) })
+                    VStack(spacing: 0) {
+                        // Regular width is a system inspector column; compact is a sheet.
+                        if horizontalSizeClass == .compact { DragIndicator() }
+                        PinkhaAuthoringSidebarView(model: sidebar,
+                            openAuthoringAction: { model.openAuthoringAction($0) },
+                            refreshSources: model.sourceRefreshRead(in: sidebar),
+                            close: {
+                                guard !model.inspectorPresented else { return }
+                                closePresentation.withCurrentSidebar(model.sidebar) { _ in model.hideSidebar() }
+                            },
+                            openAssociation: { model.openDocumentAssociation($0) },
+                            openBacklinks: { model.openBacklinks($0) },
+                            openLinkedDocument: { model.openLinkedDocument($0) },
+                            openAttachmentPreview: { model.openAttachmentPreview($0) },
+                            openSourceLocation: { model.openSourceLocation($0) },
+                            openLibraryRecent: { model.openLibraryDestination($0) },
+                            openLibrarySearch: { model.openLibrarySearch($0) },
+                            libraryNavigationIsAvailable: model.canOpenLibraryRecent,
+                            openLibrary: { model.openLibraryDestination($0) })
+                    }
+                        .background(horizontalSizeClass == .compact
+                            ? Color.Background.secondary : Color.Background.primary)
                         .background {
                             if horizontalSizeClass == .compact {
                                 PinkhaAuthoringInspectorAppearance(

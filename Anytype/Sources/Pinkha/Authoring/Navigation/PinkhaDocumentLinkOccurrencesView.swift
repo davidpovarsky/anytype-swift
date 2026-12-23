@@ -47,20 +47,9 @@ struct PinkhaDocumentLinkOccurrencesView: View {
     @Namespace private var rotorNamespace
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 8) {
-            Button(action: close) {
-                Label(text("All links"), systemImage: "list.bullet")
-                    .frame(minHeight: 44)
-            }
-            .buttonStyle(.plain)
-            .accessibilityIdentifier("pinkha.authoring.links.destinations.close")
-            .padding(.horizontal, 16)
-
-            Text(text("Links by destination"))
-                .font(.headline)
-                .accessibilityAddTraits(.isHeader)
-                .padding(.horizontal, 16)
-
+        VStack(alignment: .leading, spacing: 0) {
+            PinkhaInspectorHeader(title: text("Links by destination"), closeLabel: text("All links"),
+                closeID: "pinkha.authoring.links.destinations.close", close: close)
             if let group = review.selectedGroup {
                 destination(group)
             } else {
@@ -81,29 +70,15 @@ struct PinkhaDocumentLinkOccurrencesView: View {
             ScrollView {
                 LazyVStack(spacing: 0) {
                     if items.isEmpty {
-                        Text(text("No links are loaded in this document."))
-                            .font(.caption).padding(16)
+                        EmptyStateView(title: text("No links are loaded in this document."), style: .plain)
                     }
                     ForEach(review.projection.groups) { group in
                         let rowID = "destination-\(group.id)"
                         Button { send(.group(group.id)) } label: {
-                            HStack(spacing: 10) {
-                                Image(systemName: "link").frame(width: 24).accessibilityHidden(true)
-                                VStack(alignment: .leading, spacing: 4) {
-                                    Text(title(group.occurrences[0])).font(.body)
-                                    Text(countLabel(group.occurrences.count))
-                                        .font(.caption).foregroundStyle(Color.Text.secondary)
-                                    if group.targetObjectID.isEmpty {
-                                        Text(stateLabel(.empty)).font(.caption)
-                                    }
-                                }
-                                .multilineTextAlignment(.leading)
-                                .frame(maxWidth: .infinity, alignment: .leading)
-                                Image(systemName: "chevron.forward").accessibilityHidden(true)
-                            }
-                            .frame(minHeight: 44)
-                            .padding(.horizontal, 16).padding(.vertical, 6)
-                            .contentShape(Rectangle())
+                            PinkhaInspectorRow(title: title(group.occurrences[0]),
+                                subtitles: [countLabel(group.occurrences.count)]
+                                    + (group.targetObjectID.isEmpty ? [stateLabel(.empty)] : []),
+                                icon: .X24.object, accessory: .disclosure)
                         }
                         .buttonStyle(.plain)
                         .accessibilityLabel(groupLabel(group))
@@ -128,74 +103,52 @@ struct PinkhaDocumentLinkOccurrencesView: View {
                 label: text("\(positionLabel(offset, total: group.occurrences.count)), \(occurrenceLabel(occurrence))"))
         }
         let ids = rows.map(\.id)
-        return VStack(alignment: .leading, spacing: 8) {
+        return VStack(alignment: .leading, spacing: 0) {
             Button { send(.destinations) } label: {
-                Label(text("Link destinations"), systemImage: "list.bullet")
-                    .frame(minHeight: 44)
+                PinkhaInspectorRow(title: text("Link destinations"), icon: .X24.View.list)
             }
             .buttonStyle(.plain)
-            .padding(.horizontal, 16)
             .accessibilityIdentifier("pinkha.authoring.links.destinations.back")
 
             if let occurrence = review.selectedOccurrence, let index = review.selectedOccurrenceIndex {
-                VStack(alignment: .leading, spacing: 6) {
-                    Text(title(occurrence)).font(.headline)
-                    Text(positionLabel(index, total: group.occurrences.count)).font(.subheadline)
-                    Text(stateLabel(occurrence.targetState)).font(.caption).foregroundStyle(Color.Text.secondary)
-                    HStack {
-                        Button { send(.previous) } label: {
-                            Label(PinkhaHeartAuthoringStrings.sidebar("Previous", locale: locale), systemImage: "chevron.backward")
-                                .frame(minHeight: 44)
-                        }
-                        .disabled(review.action(.previous) == nil)
-                        .accessibilityIdentifier("pinkha.authoring.links.occurrence.previous")
-                        Spacer(minLength: 8)
-                        Button { send(.next) } label: {
-                            Label(PinkhaHeartAuthoringStrings.sidebar("Next", locale: locale), systemImage: "chevron.forward")
-                                .frame(minHeight: 44)
-                        }
-                        .disabled(review.action(.next) == nil)
-                        .accessibilityIdentifier("pinkha.authoring.links.occurrence.next")
-                    }
-                    Button { send(.reveal) } label: {
-                        Label(PinkhaHeartAuthoringStrings.sidebar("Reveal link in editor", locale: locale), systemImage: "scope")
-                            .frame(minHeight: 44)
-                    }
-                    .accessibilityIdentifier("pinkha.authoring.links.occurrence.reveal")
-                    if canOpenTarget {
-                        Button { send(.open) } label: {
-                            Label(PinkhaHeartAuthoringStrings.sidebar("Open destination", locale: locale), systemImage: "arrow.up.forward.square")
-                                .frame(minHeight: 44)
-                        }
-                        .disabled(!occurrence.canOpenTarget)
-                        .accessibilityIdentifier("pinkha.authoring.links.occurrence.open")
-                    }
+                ListSectionHeaderView(title: title(occurrence), bottomPadding: 0)
+                    .padding(.horizontal, 16)
+                    .accessibilityAddTraits(.isHeader)
+                if occurrence.targetState != .available {
+                    PinkhaInspectorNotice(stateLabel(occurrence.targetState))
                 }
-                .multilineTextAlignment(.leading)
-                .frame(maxWidth: .infinity, alignment: .leading)
-                .padding(.horizontal, 16)
+                PinkhaInspectorPager(position: positionLabel(index, total: group.occurrences.count),
+                    previousLabel: PinkhaHeartAuthoringStrings.sidebar("Previous", locale: locale),
+                    previousID: "pinkha.authoring.links.occurrence.previous",
+                    previous: review.action(.previous) == nil ? nil : { send(.previous) },
+                    nextLabel: PinkhaHeartAuthoringStrings.sidebar("Next", locale: locale),
+                    nextID: "pinkha.authoring.links.occurrence.next",
+                    next: review.action(.next) == nil ? nil : { send(.next) })
+                Button { send(.reveal) } label: {
+                    PinkhaInspectorRow(title: PinkhaHeartAuthoringStrings.sidebar("Reveal link in editor", locale: locale),
+                                       icon: .X24.search)
+                }
+                .buttonStyle(.plain)
+                .accessibilityIdentifier("pinkha.authoring.links.occurrence.reveal")
+                if canOpenTarget {
+                    Button { send(.open) } label: {
+                        PinkhaInspectorRow(title: PinkhaHeartAuthoringStrings.sidebar("Open destination", locale: locale),
+                                           icon: .X24.open)
+                    }
+                    .buttonStyle(.plain)
+                    .disabled(!occurrence.canOpenTarget)
+                    .accessibilityIdentifier("pinkha.authoring.links.occurrence.open")
+                }
             }
-            Divider()
             ScrollViewReader { proxy in
                 ScrollView {
                     LazyVStack(spacing: 0) {
                         ForEach(Array(group.occurrences.enumerated()), id: \.element.id) { index, occurrence in
                             Button { send(.occurrence(index)) } label: {
-                                HStack(spacing: 10) {
-                                    Image(systemName: review.selectedOccurrenceIndex == index ? "checkmark.circle.fill" : "circle")
-                                        .frame(width: 24).accessibilityHidden(true)
-                                    VStack(alignment: .leading, spacing: 4) {
-                                        Text(positionLabel(index, total: group.occurrences.count)).font(.body)
-                                        Text(title(occurrence)).font(.subheadline)
-                                        Text(stateLabel(occurrence.targetState))
-                                            .font(.caption).foregroundStyle(Color.Text.secondary)
-                                    }
-                                    .multilineTextAlignment(.leading)
-                                    .frame(maxWidth: .infinity, alignment: .leading)
-                                }
-                                .frame(minHeight: 44)
-                                .padding(.horizontal, 16).padding(.vertical, 6)
-                                .contentShape(Rectangle())
+                                PinkhaInspectorRow(title: positionLabel(index, total: group.occurrences.count),
+                                    subtitles: occurrence.targetState == .available
+                                        ? [] : [stateLabel(occurrence.targetState)],
+                                    accessory: review.selectedOccurrenceIndex == index ? .selected : .none)
                             }
                             .buttonStyle(.plain)
                             .accessibilityLabel(rows[index].label)
