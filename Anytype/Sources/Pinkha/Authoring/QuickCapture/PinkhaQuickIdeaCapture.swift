@@ -242,7 +242,9 @@ struct PinkhaQuickIdeaCaptureView: View {
     @Environment(\.locale) private var locale
     @Environment(\.dismiss) private var dismiss
     @State private var didOpenInitialCapture = false
-    @State private var showNativeCapture = false
+    // The model travels with the presentation. With a separate Bool, SwiftUI kept a sheet
+    // closure that had captured the earlier nil model and showed an empty sheet.
+    @State private var nativeCapture: NativeCapture?
     @State private var captureModel: QuickCaptureCoordinatorViewModel?
     @State private var captured: QuickCaptureCreatedBanner?
     @State private var registration: PinkhaQuickIdeaRegistration?
@@ -254,7 +256,13 @@ struct PinkhaQuickIdeaCaptureView: View {
     @State private var message: String?
     @State private var addedToDocument = false
     @State private var pending: [PinkhaPendingIdeas.Reference] = []
+    @State private var didLoadPending = false
     @State private var nativeTitles: [String: String] = [:]
+
+    private struct NativeCapture: Identifiable {
+        let id = UUID()
+        let model: QuickCaptureCoordinatorViewModel
+    }
 
     init(parentObjectID: String, spaceID: String, source: TorahAssociationItem?,
          metadata: any PinkhaResearchMetadataStore,
@@ -282,6 +290,9 @@ struct PinkhaQuickIdeaCaptureView: View {
                     if let registration, registration.requiresRegistration { registrationStatus(registration) }
                     if let captured { capturedSection(captured) }
                     if !pending.isEmpty { pendingSection }
+                    if didLoadPending, pending.isEmpty, captured == nil, message == nil {
+                        PinkhaSheetMessage(text: title("אין רעיונות שמורים במסמך", "This document has no saved ideas"))
+                    }
                 }
                 .padding(.horizontal, 20)
                 .padding(.bottom, 20)
@@ -309,10 +320,10 @@ struct PinkhaQuickIdeaCaptureView: View {
             catch { message = title("לא ניתן לטעון כרגע את רשימת הרעיונות. התוכן נשמר במסמכים המקוריים.",
                                     "The idea list could not load. Its contents remain in the original documents.") }
         }
-        .sheet(isPresented: $showNativeCapture, onDismiss: {
+        .sheet(item: $nativeCapture, onDismiss: {
             if let captureModel { Task { await captureModel.onDismiss() } }
         }) {
-            if let captureModel { QuickCaptureCoordinatorView(model: captureModel) }
+            QuickCaptureCoordinatorView(model: $0.model)
         }
         .interactiveDismissDisabled(busy || requiresRegistration)
     }
@@ -463,8 +474,8 @@ struct PinkhaQuickIdeaCaptureView: View {
     private func openCapture() {
         guard !busy, !requiresRegistration else { return }
         message = nil
-        captureModel = QuickCaptureCoordinatorViewModel(preferredSpaceID: spaceID) { banner in
-            addedToDocument = false; showNativeCapture = false
+        let model = QuickCaptureCoordinatorViewModel(preferredSpaceID: spaceID) { banner in
+            addedToDocument = false; nativeCapture = nil
             guard banner.spaceId.utf8.elementsEqual(spaceID.utf8) else {
                 captured = nil
                 message = title("הרעיון נשמר במרחב שנבחר בלכידה.", "The idea was saved in the Space selected in Quick Capture.")
@@ -475,7 +486,8 @@ struct PinkhaQuickIdeaCaptureView: View {
             self.registration = registration
             registerPublishedIdea(registration)
         }
-        showNativeCapture = true
+        captureModel = model
+        nativeCapture = NativeCapture(model: model)
     }
 
     private func requestClose() {
@@ -507,6 +519,7 @@ struct PinkhaQuickIdeaCaptureView: View {
 
     private func reloadPending() async throws {
         pending = try await pendingStore.list()
+        didLoadPending = true
         let ids = Set(pending.map(\.objectID))
         nativeTitles = nativeTitles.filter { ids.contains($0.key) }
     }

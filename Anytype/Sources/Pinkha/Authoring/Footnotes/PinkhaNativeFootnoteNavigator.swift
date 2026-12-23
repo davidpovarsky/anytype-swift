@@ -255,7 +255,9 @@ final class PinkhaNativeFootnoteNavigator {
         readTask = Task { @MainActor [weak self] in
             guard let self else { return }
             do {
-                let prepared = try await readOriginal()
+                // Loading the list moves nothing in the editor, and it starts while this sheet is
+                // still animating in. Only navigation needs a settled presentation.
+                let prepared = try await readOriginal(presentation: .documentOnly)
                 guard lifetime.presentation.acceptsRead(readID) else { return }
                 try validate()
                 guard lifetime.presentation.finishRead(readID, snapshotID: prepared.navigator.id) else { return }
@@ -367,10 +369,12 @@ final class PinkhaNativeFootnoteNavigator {
         let context: PinkhaNativeBlockNavigation.Context
     }
 
-    private func readOriginal() async throws -> Prepared {
+    private func readOriginal(
+        presentation: PinkhaNativeBlockNavigation.Context.PresentationRequirement
+    ) async throws -> Prepared {
         try validate()
         guard let editor else { throw PinkhaNativeBlockNavigationError.staleContext }
-        let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: .unchanged)
+        let context = try PinkhaNativeBlockNavigation.Context(editor: editor, presentation: presentation)
         let source = try PinkhaNativeFootnoteSourceFence(document: controller.document)
         let snapshot = try await controller.snapshot(locale: locale, forNavigation: true)
         try validate()
@@ -408,7 +412,7 @@ final class PinkhaNativeFootnoteNavigator {
             actionTask = Task { @MainActor [weak self] in
                 guard let self else { return }
                 do {
-                    let prepared = try await readOriginal()
+                    let prepared = try await readOriginal(presentation: .unchanged)
                     guard lifetime.presentation.acceptsAction(action),
                           selection.anchor == request.anchor,
                           visibleRows.contains(where: { $0.anchor == request.anchor }) else { return }
