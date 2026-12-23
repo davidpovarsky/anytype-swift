@@ -33,6 +33,8 @@ let package = Package(
         .package(name: "HanlinSDK", path: "../../Dependencies/Hanlin"),
         inspectorDependency,
         .package(path: "../PinkhaAnyHost"),
+        .package(path: "../DesignKit"),
+        .package(path: "../Assets"),
         .package(path: "../PinkhaAnyEngine"),
         .package(path: "../PinkhaAnyIntegration"),
         .package(url: "https://github.com/apple/swift-crypto.git", exact: "3.12.3"),
@@ -58,6 +60,8 @@ let package = Package(
             .product(name: "Markdown", package: "swift-markdown")
         ]),
         .target(name: "PinkhaHanlinUI", dependencies: [
+            .product(name: "DesignKit", package: "DesignKit", condition: .when(platforms: [.iOS])),
+            .product(name: "Assets", package: "Assets", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinExternalBridge", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinExternalBridgeUI", package: "HanlinSDK", condition: .when(platforms: [.iOS])),
             .product(name: "HanlinApplication", package: "HanlinSDK", condition: .when(platforms: [.iOS])),

@@ -1,4 +1,6 @@
 #if canImport(UIKit)
+import Assets
+import DesignKit
 import PinkhaHanlinCore
 import UIKit
 
@@ -44,28 +46,33 @@ public final class PinkhaHanlinConsentController: UIViewController {
     public override func viewDidLoad() {
         super.viewDidLoad()
         let identifier = "pinkha.hanlin.consent." + purpose.rawValue
-        view.backgroundColor = .systemBackground
+        view.backgroundColor = .Background.secondary
         view.accessibilityIdentifier = identifier
         view.accessibilityViewIsModal = true
         view.shouldGroupAccessibilityChildren = true
 
         let heading = UILabel()
         heading.text = title
-        heading.font = .preferredFont(forTextStyle: .title2)
+        heading.font = .heading
+        heading.textColor = .Text.primary
         heading.adjustsFontForContentSizeCategory = true
         heading.numberOfLines = 0
         heading.accessibilityTraits.insert(.header)
         heading.accessibilityIdentifier = identifier + ".title"
         let message = UILabel()
         message.text = explanation
-        message.font = .preferredFont(forTextStyle: .body)
+        message.font = .bodyRegular
+        message.textColor = .Text.primary
         message.adjustsFontForContentSizeCategory = true
         message.numberOfLines = 0
         message.accessibilityIdentifier = identifier + ".explanation"
 
         let allow = UIButton(type: .system)
         var allowConfiguration = UIButton.Configuration.filled()
-        allowConfiguration.title = allowTitle
+        allowConfiguration.attributedTitle = AttributedString(allowTitle,
+            attributes: AttributeContainer([.font: UIFont.previewTitle1Medium]))
+        allowConfiguration.baseBackgroundColor = .Control.accent100
+        allowConfiguration.baseForegroundColor = .Text.white
         allow.configuration = allowConfiguration
         allow.titleLabel?.adjustsFontForContentSizeCategory = true
         allow.titleLabel?.numberOfLines = 0
@@ -73,7 +80,9 @@ public final class PinkhaHanlinConsentController: UIViewController {
         allow.addTarget(self, action: #selector(allowPressed), for: .touchUpInside)
         let cancel = UIButton(type: .system)
         var cancelConfiguration = UIButton.Configuration.plain()
-        cancelConfiguration.title = cancelTitle
+        cancelConfiguration.attributedTitle = AttributedString(cancelTitle,
+            attributes: AttributeContainer([.font: UIFont.uxBodyRegular]))
+        cancelConfiguration.baseForegroundColor = .Text.secondary
         cancel.configuration = cancelConfiguration
         cancel.titleLabel?.adjustsFontForContentSizeCategory = true
         cancel.accessibilityIdentifier = identifier + ".cancel"
