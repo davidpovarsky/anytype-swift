@@ -636,6 +636,7 @@ struct AnyTorahInspectorLayer: ViewModifier {
     var onSearchDismissed: (() -> Void)?
     @Environment(\.locale) private var locale
     @Environment(\.anyNativeTorahInspectorNavigation) private var navigation
+    @Environment(\.pinkhaTorahInspectorTheme) private var theme
     private var owns: Bool { session.presentationHost == host }
     private var selection: Binding<TorahInspectorSelection?> {
         .init(get: { owns ? session.selection : nil },
@@ -654,7 +655,7 @@ struct AnyTorahInspectorLayer: ViewModifier {
         // close button separately clears the selection binding first.
         value.onClose = { close?(); didDismiss?() }
         if session.repository.sourceRegistry != nil {
-            value.search = session.unifiedSourceSearch()
+            value.search = session.unifiedSourceSearch(theme: theme ?? .native)
         } else {
             value.search = TorahInspectorSearchCapability { navigation in
                 AnyNativeSourceSearchView(session: session, navigation: navigation)
@@ -674,7 +675,8 @@ struct AnyTorahInspectorLayer: ViewModifier {
                 entryMode: session.inspectorEntryMode, selectedTool: $session.selectedTool,
                 selectedDetent: $session.selectedDetent,
                 configuration: .init(availableTools: [.commentaries, .links, .relatedDocuments, .notes],
-                                     allowsInlineFullSourceNavigation: true),
+                                     allowsInlineFullSourceNavigation: true,
+                                     theme: theme ?? .native),
                 actions: actions)
             .torahInspectorNavigation(navigation?.hooks(for: host))
             .alert(Loc.Pinkha.Torah.title,

@@ -364,6 +364,19 @@ public final class AnyNativeTorahInspectorNavigation {
     }
 }
 
+private struct PinkhaTorahInspectorThemeKey: EnvironmentKey {
+    static var defaultValue: TorahInspectorTheme? { nil }
+}
+
+extension EnvironmentValues {
+    /// The host app's own components. They live in the app target, which this package cannot
+    /// import, so the host passes them down instead of the package keeping a second copy.
+    public var pinkhaTorahInspectorTheme: TorahInspectorTheme? {
+        get { self[PinkhaTorahInspectorThemeKey.self] }
+        set { self[PinkhaTorahInspectorThemeKey.self] = newValue }
+    }
+}
+
 private struct AnyNativeTorahInspectorNavigationKey: EnvironmentKey {
     static let defaultValue: AnyNativeTorahInspectorNavigation? = nil
 }

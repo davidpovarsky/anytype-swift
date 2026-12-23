@@ -12,6 +12,7 @@ import PinkhaAnyEngine
 import PinkhaAnyHost
 import PinkhaAnyUI
 import PinkhaTorahPresentation
+import TorahInspectorUI
 
 enum PinkhaAppEngine: String, CaseIterable, Identifiable {
     case heart, any
@@ -1502,6 +1503,8 @@ struct PinkhaEngineSceneView<HeartContent: View>: View {
             let target: PinkhaAppEngine = PinkhaEmbeddedAnyMiniAppsReturnRouter.shared.receive(url) ? .any : .heart
             owner.selectForOpenURL(target, for: scene, registration: registration)
         }
+        // Both engines show the source inspector with the same original components.
+        .environment(\.pinkhaTorahInspectorTheme, .anytype)
     }
 
     @ViewBuilder
